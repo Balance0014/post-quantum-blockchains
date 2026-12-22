@@ -123,10 +123,10 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-resistant-blockchains')
                 lede = self.lede(h)
-                first = (f'As of {say(self.asof, "en")}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: '
-                         f'{d5} by default and {d4} as an opt-in.') if lang == 'en' else \
-                    f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{d5} 条默认使用，{d4} 条由持币人自选。'
-                self.assertTrue(lede.startswith(first), lede)
+                # the names in it: tests/test_chain_answer.py, test_the_12_questions
+                for part in ((f': {d5} of the {total} blockchains we track, as of {say(self.asof, "en")}.', f'That makes {use} with post-quantum signatures on mainnet.') if lang == 'en' else
+                             (f'，在本站跟踪的 {total} 条区块链里共 {d5} 条（截至 {self.asof}）。', f'主网能用抗量子签名的合计 {use} 条。')):
+                    self.assertIn(part, lede)
                 title = text_of(re.search(r'<h1>(.*?)</h1>', h, re.S).group(1))
                 # 0.7.30: the question this page owns; no count in it ("29 blockchains" read as 29 plain Yes answers, and seven are Partly)
                 self.assertTrue(title.startswith('Which cryptocurrencies are quantum resistant?' if lang == 'en' else '抗量子币和区块链有哪些？'), title)
@@ -222,10 +222,12 @@ class AnswerPages(unittest.TestCase):
                 h = self.page(pre, 'quantum-threat')
                 lede = self.lede(h)
                 if lang == 'en':
-                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, holders can switch to post-quantum signatures on mainnet on only {use} of the {total} blockchains we track.'), lede)
+                    self.assertIn(f'holders cannot use post-quantum signatures today: {total - use} do not accept them on mainnet', lede)
+                    self.assertIn(f'(as of {say(self.asof, "en")})', lede)
                     self.assertIn(btc['exposure']['figure'], lede)
                 else:
-                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。'), lede)
+                    self.assertIn(f'持币人今天还用不上抗量子签名：{total - use} 条主网不接受', lede)
+                    self.assertIn(f'（截至 {self.asof}）', lede)
                     self.assertIn(btc['exposure']['figure_zh'], lede)
                 self.assertIn(btc['exposure']['source_url'], h)
                 self.assertIn('nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', h)

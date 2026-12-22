@@ -152,7 +152,7 @@ class Pages(unittest.TestCase):
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
             sig = text_of(secs['ha-sig'])
-            self.assertTrue(('signs' in holders[c['id']]) != any(x in sig for x in ('not in our sources', 'our sources do not name', '出处里没有')), 'the scheme, or a line saying it is not in our sources')
+            self.assertTrue(('signs' in holders[c['id']]) != any(x in sig for x in ('not in our sources', 'not named in our sources', '出处里没有')), 'the scheme, or a line saying it is not in our sources')
             plan = text_of(secs['ha-plan'])
             if c['stage'] < 4:
                 self.assertRegex(plan, r'Timing|时间')
@@ -165,6 +165,76 @@ class Pages(unittest.TestCase):
         # same plain fact, "the documentation describes no post-quantum signature option")
         for lang in lines:
             self.assertEqual([(t, n) for t, n in lines[lang].items() if n > 4 and not re.match(r'(?:Source|Where we looked|出处|查过的地方)', t)], [], lang)
+
+    def first_sentence(self, h, lang):
+        body = h[h.index('<main'):]
+        m = re.search(r'<h1\b[^>]*>.*?</h1>\s*<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)
+        self.assertIsNotNone(m, 'the answer is the first thing after the title')
+        before = body[:m.end()]
+        self.assertNotRegex(before, r'class="[^"]*\b(?:share|share-b|share-pop|pg-share|embx|cite)\b')
+        return re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', text_of(m.group(1)))
+
+    def test_the_12_questions(self):
+        """The 12 questions we follow in search and AI answers: the first sentence of the page each one lands on answers it."""
+        by = {c['id']: c for c in self.chains}
+        yes = [c for c in self.chains if ANS.of_chain(c) == 'yes']
+        five, four = [c for c in self.chains if c['stage'] == 5], [c for c in self.chains if c['stage'] == 4]
+        none4 = [c for c in four if ANS.of_chain(c) != 'partly']
+        n = len(self.chains)
+        page = lambda rel: (self.site / rel / 'index.html').read_text(encoding='utf-8')
+        chain = lambda cid: lambda s, lang: self.assertTrue(s[0].startswith(ANS.WORDS[ANS.of_chain(by[cid])][lang]), s[0])
+
+        def the_list(s, lang):
+            name = lambda c: c.get('zh_name') or c['name'] if lang == 'zh' else c['name']
+            first = sorted(yes, key=lambda c: (c['name'].lower(), c['id']))[0]
+            self.assertTrue(s[0].startswith(name(first) if lang == 'en' else f'主网默认用抗量子签名的有 {name(first)}'), s[0])
+            for c in five:
+                self.assertIn(name(c), s[0], 'the first sentence names every chain that signs post-quantum by default')
+            self.assertRegex(s[0], rf'\b{len(five)} of the {n} blockchains' if lang == 'en' else rf'{n} 条区块链里共 {len(five)} 条')
+            t = ' '.join(s)
+            for c in four:
+                (self.assertIn if ANS.of_chain(c) == 'partly' else self.assertNotIn)(name(c), t)
+            self.assertIn(f'That makes {len(five) + len(four)} ' if lang == 'en' else f'合计 {len(five) + len(four)} 条', t)
+            for c in five:  # a caveat is said where the name is
+                if ANS.of_chain(c) != 'yes':
+                    self.assertRegex(s[0], rf"{re.escape(name(c))}, which still accepts?|and {re.escape(name(c))}, which" if lang == 'en' else rf'仍接受[^，]*{re.escape(name(c))}')
+
+        def threat(s, lang):
+            self.assertTrue(s[0].startswith('Quantum computers cannot break Bitcoin\'s signatures today' if lang == 'en' else '今天的量子计算机还破解不了比特币的签名'), s[0])
+            self.assertRegex(s[0], r'NIST, October 2026.*large enough future one could.*BIP-360' if lang == 'en' else r'NIST，2026 年 10 月.*将来足够大的量子计算机，可以.*BIP-360')
+            no = n - len(five) - len(four)
+            self.assertGreater(2 * (no + len(none4)), n, '"most" is true')
+            self.assertRegex(s[1], rf'^On most of the {n} chains we list, holders cannot use post-quantum signatures today: {no} .*on {len(none4)} more' if lang == 'en' else rf'^本站收录的 {n} 条链里，大多数链的持币人今天还用不上抗量子签名：{no} 条.*另有 {len(none4)} 条')
+            self.assertNotRegex(' '.join(s), r'(?i)\b(?:safe|secure)\b|安全')
+            h = page(('zh/' if lang == 'zh' else '') + 'quantum-threat')
+            for src in (B.IR8547_URL, B.BIP360_URL):  # both halves of the first sentence have their source on the page
+                self.assertIn(f'href="{src}"', h)
+
+        for q, rel, check in (('is bitcoin quantum resistant', 'chains/bitcoin', chain('bitcoin')), ('which cryptocurrencies are quantum resistant', 'quantum-resistant-blockchains', the_list),
+                              ('quantum resistant blockchain list', 'quantum-resistant-blockchains', the_list), ('is ethereum quantum resistant', 'chains/ethereum', chain('ethereum')),
+                              ('is solana quantum resistant', 'chains/solana', chain('solana')), ('is xrp quantum resistant', 'chains/xrp-ledger', chain('xrp-ledger')),
+                              ('is cardano quantum resistant', 'chains/cardano', chain('cardano')), ('will quantum computing break bitcoin', 'quantum-threat', threat), ('is crypto quantum safe', 'quantum-threat', threat),
+                              ('比特币 抗量子', 'zh/chains/bitcoin', chain('bitcoin')), ('抗量子 区块链 有哪些', 'zh/quantum-resistant-blockchains', the_list), ('量子计算能破解比特币吗', 'zh/quantum-threat', threat)):
+            for r in {rel, rel[3:] if rel.startswith('zh/') else 'zh/' + rel}:  # each question's page in both languages
+                with self.subTest(question=q, page=r):
+                    lang = 'zh' if r.startswith('zh/') else 'en'
+                    check(self.first_sentence(page(r), lang), lang)
+
+    def test_share_never_comes_before_the_answer(self):
+        """On every page that has the Share widget, something that answers the title stands before it in the HTML."""
+        n = 0
+        for f in self.site.rglob('index.html'):
+            rel = f.parent.relative_to(self.site).as_posix()
+            h = f.read_text(encoding='utf-8')
+            i = h.find('<main')
+            m = re.search(r'<div class="[^"]*\b(?:pg-share|share)\b', h[i:]) if i >= 0 else None
+            if not m or rel.startswith('v/'):
+                continue
+            n += 1
+            head = h[i:i + m.start()]
+            self.assertIn('</h1>', head, rel)
+            self.assertGreaterEqual(len(text_of(head.split('</h1>', 1)[1])), 4, f'{rel}: Share comes before anything that answers the title')
+        self.assertGreater(n, 1000)
 
     def test_7_links_say_what_is_behind_them(self):
         for lang, pre in LANGS:

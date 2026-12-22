@@ -9,7 +9,8 @@ const OUT = {};
    so the first paint stays and the main thread is free. A page without prerendered markup is rendered here. */
 let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
-/* one placement rule (专页 12-10): "Share this page" sits after the page's lede when one follows the title, else right after the title */
+/* one placement rule (专页 12-10; 0.7.30): "Share this page" comes after the page's answer: after the lede when one follows the title, else where
+   the page puts <!--pg-share-->, after its first block. Someone who comes from a search reads the answer first, and so does a crawler */
 const LEDE_AFTER_H1 = /<\/h1>(\s*<p\b[^>]*(?:class="(?:lede|vw-d)\b[^"]*"|data-desc)[^>]*>[\s\S]*?<\/p>)?/;
 /* 0.7.14 (A5): a defined term inside a table is not a tab stop (the home table alone had about 100); the row's own link is the stop, a tap still opens the definition */
 const noTermTabs = (h) => h.includes("<table") ? h.replace(/<table[\s\S]*?<\/table>/g, (t) => t.replace(/(class="term[^"]*"[^>]*?) tabindex="0"/g, '$1 tabindex="-1"')) : h;
@@ -202,7 +203,7 @@ const UI = {
     /* a chain whose pre-upgrade keys use broken parameters never gets a bare "Yes" */
     /* the chain page's opening line and its three short answers (scripts/answer.py; 0.7.30) */
     an_chk: (d) => `, checked ${d}: `, ha_sig: (n) => `Which signature does ${n} use now?`, ha_plan: (n) => `What is ${n}'s post-quantum plan?`, ha_act: (n) => `What can a ${n} holder do now?`,
-    ha_nosig: "The scheme's name is not in our sources.", ha_classic: "A classical signature; our sources do not name it.", ha_nodate: "No date on record.", ha_when: "Timing", ha_next: "What to watch next", ha_noact: "Nothing to switch to yet.",
+    ha_nosig: "The scheme's name is not in our sources.", ha_classic: "A classical one, not named in our sources.", ha_nodate: "No date on record.", ha_when: "Timing", ha_next: "What to watch next", ha_noact: "Nothing to switch to yet.",
     today_lead: (s, tool, wal) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : wal ? "Possible on mainnet." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
     own_src: { project: "Read from the project's own node or explorer, not an independent one.", community: "Read from a community-run explorer." },
@@ -4122,9 +4123,9 @@ function renderChanges() {
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue"><h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
-    ${relTop}${lpHTML}
+    ${relTop}${lpHTML}${!RC && relTop + lpHTML ? "<!--pg-share-->" : ""}
     ${IDX && D.flash && D.flash.length ? `<details class="dsc fl-fold"><summary>${esc(L("fl_fold")(D.flash.length))}${ICON_CHEV}</summary>${flashCard(D.flash, true, true)}</details>` : ""}
-    ${CR ? `<details class="dsc cr-all"><summary>${esc(L("cr_all")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.date), CR.version))}</p><div class="cr-list">${groups}</div></details>` : ""}
+    ${CR ? `<details class="dsc cr-all"><summary>${esc(L("cr_all")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.date), CR.version))}</p><div class="cr-list">${groups}</div></details>` : ""}${!RC && !(relTop + lpHTML) ? "<!--pg-share-->" : ""}
     ${olderHTML}
     ${rss}
     ${fixBox}
@@ -4560,7 +4561,7 @@ function renderAbout() {
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(L("ab_title"))}</h1>
     ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
-    ${sec("who", L("ab_who_h"), `<p>${esc(L("about_who"))}</p><p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014 ↗</a><a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014 ↗</a></p>`)}
+    ${sec("who", L("ab_who_h"), `<p>${esc(L("about_who"))}</p><p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014 ↗</a><a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014 ↗</a></p>`)}<!--pg-share-->
     ${sec("rating", L("ab_how_h"), `<p>${esc(L("ab_how")(D.method))}${SEP(L("ab_how")(D.method))}<a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>`)}
     ${sec("review", L("ab_review_h"), `<p>${esc(L("ab_review"))}${SEP(L("ab_review"))}<a href="${URL_LOG}" target="_blank" rel="noopener">${esc(L("ct_log"))} ↗</a></p>`)}
     ${sec("funding", L("ab_money_h"), `<p>${esc(L("about_money"))}</p>`)}
@@ -4576,7 +4577,7 @@ function renderDisclaimer() {
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(L("ds_title"))}</h1>
     ${L("ds").length > 2 ? tocNav(L("ds").map(([h], i) => [`d${i + 1}`, h])) : ""}
-    ${L("ds").map(([h, p], i) => `<h2 id="d${i + 1}">${esc(h)}</h2><p>${esc(p)}</p>`).join("")}
+    ${L("ds").map(([h, p], i) => `<h2 id="d${i + 1}">${esc(h)}</h2><p>${esc(p)}</p>${i ? "" : "<!--pg-share-->"}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
 }
@@ -4600,7 +4601,7 @@ function renderProse() {
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
-    ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}`).join("")}
+    ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
@@ -4852,7 +4853,7 @@ function renderAttention() {
   const stat1 = () => `<div class="att-big"><b>${N0(S.all)}</b><span>${esc(L("at_s1"))} <span class="note-small">${esc(L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}</span></span></div>`;
   put("app", () => `<div class="page att">
     <section class="issue"><h1>${esc(L("at_h")(fmtDate(S.to)))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
-    <div class="card att-main">${stat1()}<div class="att-line">${`<div><b>${up ? "+" : "−"}${pc}%</b> ${esc(L("at_s2"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s2s")(N0(S.prev7)))}${lang === "zh" ? "）" : ")"}</span></div><div><b>${x52}×</b> ${esc(L("at_s3"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s3s")(N0(S.avg52)))}${lang === "zh" ? "）" : ")"}</span></div>${rk ? `<div><b>#${rk}</b> ${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</div>` : ""}`}</div></div>
+    <div class="card att-main">${stat1()}<div class="att-line">${`<div><b>${up ? "+" : "−"}${pc}%</b> ${esc(L("at_s2"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s2s")(N0(S.prev7)))}${lang === "zh" ? "）" : ")"}</span></div><div><b>${x52}×</b> ${esc(L("at_s3"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s3s")(N0(S.avg52)))}${lang === "zh" ? "）" : ")"}</span></div>${rk ? `<div><b>#${rk}</b> ${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</div>` : ""}`}</div></div><!--pg-share-->
     <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "1y", win }), label: L("sh_page"), live: true })}</span></div>
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "3m", L("at_r3m"), L("at_r3m_l"))}${btn("range", "1y", L("at_r1y"), L("at_r1y_l"))}${btn("range", "5y", L("at_r5"), L("at_r5_l"))}${btn("range", "all", L("at_rall"), L("at_rall_l"))}</span><button type="button" class="btn sm att-reset" data-reset hidden>${esc(L("at_reset"))}</button>
         <details class="att-menu"><summary class="btn sm" aria-label="${esc(L("at_scale"))}">${esc(L("at_scale"))}<span class="att-co">${CO()}</span><span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
@@ -5519,7 +5520,7 @@ function renderDesigner() {
     <div class="crumb"><a href="${href("designers/")}#who">← ${esc(L("nav_designers"))}</a></div>
     <h1 ${NO}>${esc(p.n)}${zhName ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}</h1>
     ${zhName ? `<p class="note-small"><a href="${esc(p.zu)}" target="_blank" rel="noopener">${esc(L("dz_zhsrc"))} ↗</a></p>` : ""}
-    <p class="lede" data-desc>${esc(L("dzp_lede")(pn, algos.length, used.length))}</p>
+    <p class="lede" data-desc>${esc(L("dzp_lede")(pn, algos.length, used.length))}</p><!--pg-share-->
     ${p.a.length ? `<p class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></p>` : ""}
     ${p.v.filter((v) => v !== p.n).length ? `<p class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</p>` : ""}
     <h2 id="subs">${esc(L("dzp_subs_h")(algos.length))}</h2>
@@ -5625,7 +5626,7 @@ function renderOfficial() {
     <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
     <h1 id="of-h1">${esc(L("nav_official"))}</h1>
-    ${hero}${ladder}${mean}
+    ${hero}<!--pg-share-->${ladder}${mean}
     <details class="dsc of-all" id="all"><summary><span><b>${esc(L("of_all_h"))}</b><span class="note-small">${esc(L("of_all_n")(items.length))}</span></span>${ICON_CHEV}</summary><div class="of-all-b">
     <p>${esc(L("of_lede"))}</p>
     <figure class="card of-axis-box"><figcaption>${esc(L("of_axis"))}</figcaption>

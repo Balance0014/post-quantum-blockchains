@@ -2820,6 +2820,8 @@ def list_ld(views, lang, asof, url, origin_path):
 ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
+IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
+BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
 def chain_answer_links(v):
@@ -2870,8 +2872,8 @@ def answer_pages(views, head, asof, gov=None):
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
     # 0.7.30: the opt-in chains as their own pages answer: with a wallet or command a holder can use, or on mainnet with none confirmed
     d4_use, d4_no = [v for v in d4 if ANS.of_view(v) == 'partly'], [v for v in d4 if ANS.of_view(v) != 'partly']
+    d5_yes, d5_but = [v for v in d5 if ANS.of_view(v) == 'yes'], [v for v in d5 if ANS.of_view(v) != 'yes']
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
-    mu = {lang: join([nm(v)[lang] for v in major_use], lang) for lang in ('en', 'zh')}
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
               ' '.join(f"{v['name']} is at {stage_l(v['stage'])['en']}." for v in big))
@@ -2882,16 +2884,25 @@ def answer_pages(views, head, asof, gov=None):
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
-        'desc': {'en': f'The {use} blockchains where holders can use post-quantum signatures on mainnet today, each with its scheme, start date and primary source.',
-                 'zh': f'主网今天就能用抗量子签名的 {use} 条区块链，每条写明方案、起始日期和原始出处。'},
-        'lede': {'en': f"As of {say_date(asof, 'en')}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: "
-                       f"{dflt} by default and {optin} as an opt-in. "
-                       + (f"For {len(d4_no)} of the opt-in ones, no wallet or command for holders is confirmed. " if d4_no else '')
-                       + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them: {mu['en']}. " if major_use else
+        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {len(d4_use)} more. The list, each with its scheme, start date and primary source.',
+                 'zh': f'{dflt} 条区块链默认用抗量子签名，另有 {len(d4_use)} 条持币人可以自选。名单里每条都写明方案、起始日期和原始出处。'},
+        # 0.7.30: people ask which coins, so the first sentence names them: the ones whose own page answers Yes, then any whose default
+        # signature comes with a caveat (keys on publicly broken parameters still accepted), then the count
+        'lede': {'en': f"{join([v['name'] for v in d5_yes], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
+                       + (f"; so {'does' if len(d5_but) == 1 else 'do'} {join([v['name'] for v in d5_but], 'en')}, which still {'accepts' if len(d5_but) == 1 else 'accept'} keys on publicly broken parameters" if d5_but else '')
+                       + f": {dflt} of the {total} blockchains we track, as of {say_date(asof, 'en')}. "
+                       + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
+                       + (f"On another {len(d4_no)}, mainnet accepts these signatures but no wallet or command for holders is confirmed. " if d4_no else '')
+                       + f"That makes {use} with post-quantum signatures on mainnet. "
+                       + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
                           f"None of the {len(major)} major chains still on classical signatures offers them yet. ") + big_en,
-                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{dflt} 条默认使用，{optin} 条由持币人自选。"
-                       + (f"自选的链里有 {len(d4_no)} 条还没核实到持币人能用的钱包或命令。" if d4_no else '')
-                       + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用：{mu['zh']}。" if major_use else
+                 'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5_yes], 'zh')}"
+                       + (f"，以及仍接受已被公开攻破参数密钥的 {join([nm(v)['zh'] for v in d5_but], 'zh')}" if d5_but else '')
+                       + f"，在本站跟踪的 {total} 条区块链里共 {dflt} 条（截至 {asof}）。"
+                       + (f"另有 {len(d4_use)} 条，持币人能用钱包或命令自选：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
+                       + (f"还有 {len(d4_no)} 条主网已接受这类签名，但没核实到持币人能用的钱包或命令。" if d4_no else '')
+                       + f"主网能用抗量子签名的合计 {use} 条。"
+                       + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
                           f"还在用传统签名的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
         'sections': [
             {'id': 'default', 'h': {'en': f'Post-quantum signatures by default on mainnet: {len(d5)} chains', 'zh': f'主网默认使用抗量子签名：{len(d5)} 条'},
@@ -3020,6 +3031,7 @@ def answer_pages(views, head, asof, gov=None):
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
     can = (btc or {}).get('four') and btc['four'].get('can')
+    no_use = total - use + len(d4_no)  # chains whose own page does not say a holder can use one today
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
     exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
                                    'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
@@ -3028,17 +3040,28 @@ def answer_pages(views, head, asof, gov=None):
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
-        'desc': {'en': 'What a large quantum computer would threaten for crypto holders, how many coins have exposed public keys, government deadlines, and what holders can do today, with sources.',
-                 'zh': '大型量子计算机会威胁持币人的什么、有多少币的公钥已经公开、各国政府的期限、持币人今天能做什么，都附出处。'},
-        'lede': {'en': f"As of {say_date(asof, 'en')}, holders can switch to post-quantum signatures on mainnet on only {use} of the {total} blockchains we track. "
-                       f"On the rest, a large enough quantum computer running Shor's algorithm could derive a private key from its public key (ECDSA, EdDSA, Schnorr) and sign for the coins. "
+        'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and what holders can do now.",
+                 'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
+        # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
+        'lede': {'en': "Quantum computers cannot break Bitcoin's signatures today, because none powerful enough exists (NIST, October 2026), but a large enough future one could work out a private key from its public key and sign for the coins (BIP-360). "
+                       f"On {'most' if 2 * no_use > total else 'many'} of the {total} chains we list, holders cannot use post-quantum signatures today: {total - use} do not accept them on mainnet"
+                       + (f", and on {len(d4_no)} more no wallet or command for holders is confirmed" if d4_no else '') + f" (as of {say_date(asof, 'en')}). "
                        + (f"Coins whose public key is already on chain are exposed first: for Bitcoin, {btc['expo']['figure']}, per {btc['expo'].get('publisher')}." if btc and (btc.get('expo') or {}).get('figure') else
                           'Coins whose public key is already on chain are exposed first.'),
-                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。"
-                       f"其余的链上，足够大的量子计算机运行 Shor 算法，可以从公钥推出私钥（ECDSA、EdDSA、Schnorr 签名都是这样），再替持币人签名转走币。"
+                 'zh': "今天的量子计算机还破解不了比特币的签名，因为足够强的还没造出来（NIST，2026 年 10 月）；但将来足够大的量子计算机，可以从公钥推出私钥，再替持币人签名转走币（BIP-360）。"
+                       f"本站收录的 {total} 条链里，{'大多数' if 2 * no_use > total else '不少'}链的持币人今天还用不上抗量子签名：{total - use} 条主网不接受"
+                       + (f"，另有 {len(d4_no)} 条没核实到持币人能用的钱包或命令" if d4_no else '') + f"（截至 {asof}）。"
                        + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}，据 {btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}。" if btc and (btc.get('expo') or {}).get('figure') else
                           '公钥已经公开在链上的币首当其冲。')},
         'sections': [
+            {'id': 'bitcoin', 'h': {'en': "Can a quantum computer break Bitcoin's signatures?", 'zh': '量子计算机能破解比特币的签名吗？'},
+             'body': [{'list': [
+                 {'text': {'en': 'Not one that exists: NIST writes that “there are no existing cryptanalytically relevant quantum computers”.', 'zh': '现有的不能：NIST 写明，目前没有能破解现用密码的量子计算机。'},
+                  'src': [{'href': IR8547_URL, 'text': {'en': 'NIST IR 8547, October 2026', 'zh': 'NIST IR 8547，2026 年 10 月'}}]},
+                 {'text': {'en': "A large enough one could: BIP-360 says Shor's algorithm on it “allows the derivation of private keys from public keys”. It also says it is unclear when or if such a machine will come.",
+                           'zh': '足够大的可以：BIP-360 写明，在这样的机器上运行 Shor 算法，能从公钥推出私钥；它也写明，这种机器什么时候出现、会不会出现，都还不清楚。'},
+                  'src': [{'href': BIP360_URL, 'text': {'en': 'BIP-360, draft', 'zh': 'BIP-360（草案）'}}]},
+                 {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]}]},
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
              'tl': {'en': 'A public key shows on chain once an address has been spent from or reused, and in some output types from the start.',
                     'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
@@ -3606,6 +3629,10 @@ def main():
             ld = chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
+            # 0.7.30: an answer page whose first sentence is longer than a search result shows (sixteen coin names) has its own short description
+            own = (d.get('doc') or {}).get('desc') if rel.strip('/') in ANSWER_SLUGS else None
+            if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
+                desc = own
         elif d['page'] == 'chain' and d.get('wpage'):
             # 0.7.24: a chain pending listing is not rated yet; its description said "stage 5 … Yes, by default" from the template
             nw = nm_of(d, lang)

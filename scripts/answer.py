@@ -28,7 +28,7 @@ PENDING = {'en': 'This chain is pending listing, and its evidence is incomplete.
 # what each word means, as the pages explain it
 MEANS = {'yes': {'en': 'new accounts use a post-quantum signature by default, or every transfer needs one (stage 5).', 'zh': '新账户默认用抗量子签名，或每笔转账都必须用（阶段 5）。'},
          'partly': {'en': 'a holder can switch today with an official wallet or command; coins that are not moved keep the old signature (stage 4). Also stage 5 where keys on broken parameters are still accepted.',
-                    'zh': '持币人今天能用官方钱包或命令换过去，没转的币仍用旧签名（阶段 4）；阶段 5 但仍接受已被攻破的旧参数，也算这一档。'},
+                    'zh': '持币人今天能用官方钱包或命令换过去，没转的币仍用旧签名（阶段 4）；阶段 5 但仍接受已被攻破的旧参数，也算部分能。'},
          'no': {'en': 'nothing on mainnet yet, or mainnet accepts it but no wallet or command for holders is confirmed.', 'zh': '主网还没有，或主网已接受但还没核实到持币人能用的钱包或命令。'}}
 TOOL_USES = ('wallet', 'command', 'sdk')
 HOLDER_TOOLS = ('wallet', 'command')  # what a holder can use without writing code

@@ -39,9 +39,9 @@ test.describe('Share', () => {
     test(`/${p}: one "Share" button by the title; the image, then the platforms, then the canonical link`, async ({ page, u, lang }) => {
       await page.goto(u(p));
       const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
-      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share under the h1, or
-      // under the lede where one follows the h1 (0.7.6, 专页 12-10: one placement rule; the sitemap test checks every page)
-      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b, h1 + :is(p.lede, p.vw-d, p[data-desc]) + .pg-share .share-b');
+      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share under the lede, or
+      // after the first block where no lede follows the h1 (专页 12-10, 0.7.30: one placement rule; the test of every page checks it)
+      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : '#app .pg-share .share-b[aria-controls="sh-page"]');
       await expect(b).toHaveCount(1);
       await expect(b).toHaveText(lang === 'zh' ? '分享' : 'Share');
       // 0.7.24: no hint written for technical readers in the panel
@@ -327,7 +327,10 @@ test(`Every page people can share has "Share" after its title and lede, in one b
       if (r(sh).top < r(h1).bottom - 1) out.push('share above the end of the title');
       if (lede && r(sh).top < r(lede).bottom - 1) out.push('share above the end of the lede');
       const h2 = document.querySelector('#app h2');
-      if (h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
+      if (lede && h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
+      // 0.7.30: something that answers the title comes before Share, in the page's text order too
+      const gap = document.createRange(); gap.setStartAfter(h1); gap.setEndBefore(sh);
+      if (gap.toString().trim().length < 4) out.push('share before the answer');
       const bs = [...sh.querySelectorAll('.share-b, .mk-b')].filter((e) => e.closest('.pg-share, .share') && !e.closest('[role="menu"], .pop')).map((e) => { const c = getComputedStyle(e); return `${Math.round(r(e).height)}px/${c.borderTopLeftRadius}/${c.fontSize}`; });
       if (new Set(bs).size > 1) out.push(`buttons differ: ${bs.join(' vs ')}`);
       return out;
