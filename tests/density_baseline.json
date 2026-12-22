@@ -1,5 +1,5 @@
 {
- "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today.",
+ "_note": "0.7.30: reviewed rise from the 2026-12-22 data (ext_links: new source links; phrases: each new event's plain sentence shows in both the newest-change line and the timeline; Algorand, Dogecoin, Starknet, Sui, Zcash, Changes, zh /designers/ 31>33). Long blocks and repeats are not raised. 0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today.",
  "en /": {
   "chips_card": 0,
   "ext_links": 3,
@@ -50,7 +50,7 @@
  },
  "en /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 39,
   "long": 6,
   "phrases": 10,
   "repeated": 4,
@@ -250,9 +250,9 @@
  },
  "en /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 24,
   "long": 5,
-  "phrases": 1,
+  "phrases": 6,
   "repeated": 1,
   "src_alone": 0
  },
@@ -730,7 +730,7 @@
  },
  "en /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 42,
   "long": 6,
   "phrases": 8,
   "repeated": 2,
@@ -746,7 +746,7 @@
  },
  "en /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 54,
+  "ext_links": 55,
   "long": 4,
   "phrases": 4,
   "repeated": 5,
@@ -866,15 +866,15 @@
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 51,
+  "ext_links": 52,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 2,
   "src_alone": 2
  },
  "en /changes/": {
   "chips_card": 0,
-  "ext_links": 153,
+  "ext_links": 159,
   "long": 1,
   "phrases": 0,
   "repeated": 0,
@@ -1034,7 +1034,7 @@
  },
  "zh /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 39,
   "long": 8,
   "phrases": 18,
   "repeated": 1,
@@ -1234,9 +1234,9 @@
  },
  "zh /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 24,
   "long": 6,
-  "phrases": 3,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1714,9 +1714,9 @@
  },
  "zh /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 42,
   "long": 10,
-  "phrases": 13,
+  "phrases": 16,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1730,9 +1730,9 @@
  },
  "zh /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 54,
+  "ext_links": 55,
   "long": 5,
-  "phrases": 8,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1850,7 +1850,7 @@
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 51,
+  "ext_links": 52,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1858,7 +1858,7 @@
  },
  "zh /changes/": {
   "chips_card": 0,
-  "ext_links": 153,
+  "ext_links": 159,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1884,7 +1884,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 78,
-  "phrases": 31,
+  "phrases": 33,
   "repeated": 8,
   "src_alone": 0
  },

@@ -51,6 +51,23 @@ PROPOSAL_REPOS = (
     'solana-foundation/solana-improvement-documents', 'stacksgov/sips', 'tronprotocol/tips', 'monero-project/research-lab',
     'zcash/zips', 'near/NEPs', 'aptos-foundation/AIPs', 'sui-foundation/sips', 'litecoin-project/lips',
     'stellar/stellar-protocol', 'XRPLF/XRPL-Standards', 'dashpay/dips', 'decred/dcps',
+    # added 2026-12-22. Official because the organization is the one that holds the chain's node repository:
+    'dogecoin/dips', 'nervosnetwork/rfcs', 'celestiaorg/CIPs', 'kaiachain/kips', 'Conflux-Chain/CIPs', 'sei-protocol/sips',
+    # GitHub has verified that the organization holds the project's domain (avax.com, ton.org, polygon.technology,
+    # filecoin.io, vechain.org, iota.org, theqrl.org, akash.network, monad.xyz):
+    'avalanche-foundation/ACPs', 'ton-blockchain/TEPs', '0xPolygon/Polygon-Improvement-Proposals', 'filecoin-project/FIPs',
+    'vechain/VIPs', 'iotaledger/IIPs', 'theQRL/qips', 'akash-network/AEP', 'monad-xyz/MIPs',
+    # the project's own pages or the repository say so:
+    'starknet-foundation/SNIPs',  # docs.starknet.io/learn/protocol/accounts links it (as starknet-io/SNIPs)
+    'algorandfoundation/ARCs',  # its README: "the official repository for Algorand Request for Comments"
+    'canton-foundation/cips',  # linked from canton.foundation and sync.global
+    'AztecProtocol/governance',  # aztec.network links the organization; its README: the canonical repository for AZIPs
+)
+# official wallet repositories of listed chains: wallet support lands here and in no proposal repository (added 2026-12-22)
+WALLET_REPOS = (
+    'theQRL/qrl-wallet',  # same verified organization as the node
+    'monero-project/monero-gui',  # same organization as the node
+    'starknet-innovation/bramble',  # bramble.fi says "Built by the Starknet Foundation."; Starknet's account calls it third-party
 )
 # whole organizations searched for new pull requests (checked to exist on 2026-12-18): the ecosystem repositories where
 # post-quantum work lands outside the proposal repositories (leanEthereum: leanSPHINCS, leanXMSS validator keys)
@@ -60,7 +77,7 @@ ECOSYSTEM_ORGS = ('leanEthereum', 'ethereum', 'bnb-chain', 'aptos-labs', 'Mysten
 # repositories that only write about post-quantum work (websites, trackers, analysis bots) are left out of it
 ORG_NOISE = ('ethereum/pq-chain-analysis', 'ethereum/pq-website', 'ethereum/ethereum-org-website', 'bnb-chain/pqc-tracker',
              'bnb-chain/bnb-chain.github.io', 'bnb-chain/bsc-genesis-contract')
-SCOPES = PROPOSAL_REPOS + tuple(f'org:{o}' for o in ECOSYSTEM_ORGS)
+SCOPES = PROPOSAL_REPOS + WALLET_REPOS + tuple(f'org:{o}' for o in ECOSYSTEM_ORGS)
 ADDRESS = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?:pull|issues)/(\d+)')
 REPO_OF = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/')
 MATCH = re.compile(r'post-quantum|quantum|PQC|ML[-_ ]?DSA(?:[-_ ]?(?:44|65|87))?|ML[-_ ]?KEM|Falcon(?:[-_ ]?(?:512|1024))?|SLH[-_ ]?DSA(?:[-_ ](?:SHA2|SHAKE)[-_ ]\d+[sf])?|SPHINCS|Dilithium|Kyber|XMSS(?:\^?MT)?|\bLMS\b|hash-based|lattice|\bUOV\b|\bMAYO\b|SHRINCS|SQIsign', re.I)

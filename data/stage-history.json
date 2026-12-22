@@ -203,6 +203,14 @@
   "nimiq": {
    "date": "2026-12-19",
    "version": "0.7.22"
+  },
+  "rime-network": {
+   "date": "2026-12-22",
+   "version": "0.7.30"
+  },
+  "neural-engine-byte": {
+   "date": "2026-12-22",
+   "version": "0.7.30"
   }
  },
  "changes": {

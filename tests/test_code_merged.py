@@ -33,6 +33,11 @@ class Plan(unittest.TestCase):
     def test_repositories_come_from_code_repo_and_also(self):
         self.assertEqual(M.repo_chains(CHAINS), {'aptos-labs/aptos-core': ['Aptos'], 'Quantus-Network/chain': ['Quantus'], 'Quantus-Network/zk': ['Quantus']})
 
+    def test_a_code_host_other_than_github_is_not_searched(self):
+        elsewhere = {'id': 'aere', 'name': 'Aere', 'code': {'repo': 'aere-network/aere-node', 'host': 'git.aere.network',
+                                                            'host_name': 'Gitea', 'also': ['aere-network/aere-client2']}}
+        self.assertEqual(M.repo_chains(CHAINS + [elsewhere]), M.repo_chains(CHAINS))
+
     def test_never_checked_first_then_oldest_and_the_rest_waits(self):
         repos = ['a/a', 'b/b', 'c/c', 'd/d']
         todo, waiting = M.plan(repos, {'a/a': '2026-12-17', 'b/b': '2026-12-15', 'c/c': '2026-12-16'}, TODAY, 6)  # 2 repositories

@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.30 — December 22, 2026
+
+- Rime Network is added as pending listing at stage 3: its public testnet accepts ML-DSA and SLH-DSA spends and there is no mainnet. Needing both signatures is the official wallet's default, not a consensus rule.
+- Dogecoin (stage 1): draft DIPs for a post-quantum signature opcode are open in dogecoin/dips; we had said there was no DIP. Starknet (stage 4): a fourth account class, from the Bramble wallet, is declared on mainnet. Zcash: ZIP 48 gains a draft revision for post-quantum threshold wallets. Ethereum: EIP-8141's leanSPHINCS parameters changed. Wording updated for Algorand, Sui and TRON. No stage changes.
+- Neural Engine Byte is added as pending listing at stage 4: holders can opt in to post-quantum locks on mainnet; the mainnet is younger than 90 days.
+- The patrol's merged-code search skips repositories hosted outside GitHub.
+- The daily proposal search also watches dogecoin/dips, 18 other official proposal repositories of listed chains and three wallet repositories.
+
 ## 0.7.29 — December 22, 2026
 
 - Everything on the site now says how it relates to post-quantum work. Every timeline row, the Updates box and the changes page lead with one plain sentence that states the link its source gives (for example, a fork that changed mining but kept the quantum-resistant signatures says so); the technical name follows in smaller type. Every milestone carries a `pq` field (core or usability), and validation requires the sentence in both languages.

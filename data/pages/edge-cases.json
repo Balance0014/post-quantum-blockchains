@@ -150,8 +150,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Three Falcon-512 account classes are declared on mainnet: two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, and S2morrow, published by an individual developer. None has a published audit.",
-      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 3 个 Falcon-512 账户类：两个来自 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版），一个是个人开发者发布的 S2morrow。三个都没有公开的审计报告。"
+      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Four post-quantum account classes are declared on mainnet: two Falcon-512 classes from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, S2morrow, published by an individual developer, and the class of the Bramble wallet. None has a published audit.",
+      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 4 个抗量子账户类：两个是 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版）的 Falcon-512 账户类，一个是个人开发者发布的 S2morrow，一个是 Bramble 钱包的账户类。4 个都没有公开的审计报告。"
      }
     },
     {

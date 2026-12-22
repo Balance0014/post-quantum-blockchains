@@ -132,12 +132,12 @@
  },
  "dogecoin": {
   "today": {
-   "en": "Nothing protects funds yet: coins are still spent with ECDSA alone, and Falcon-512 and Dilithium2 exist only in the libdogecoin library.",
-   "zh": "目前没有能保护资金的功能：币仍只靠 ECDSA 签名，Falcon-512 和 Dilithium2 只在 libdogecoin 库中。"
+   "en": "Nothing protects funds yet: coins are still spent with ECDSA alone; post-quantum signatures exist only in library code, draft proposals and reference code.",
+   "zh": "目前没有能保护资金的功能：币仍只靠 ECDSA 签名；抗量子签名只存在于工具库、草案和参考代码里。"
   },
   "signal": {
-   "en": "Watch for the draft entering the dogecoin/dips track, or post-quantum code reaching Dogecoin Core.",
-   "zh": "关注该草案进入 dogecoin/dips，或抗量子代码进入 Dogecoin Core。"
+   "en": "Watch for the OP_CHECKSIGPQVERIFY draft being merged into dogecoin/dips, or post-quantum code reaching Dogecoin Core.",
+   "zh": "关注 OP_CHECKSIGPQVERIFY 草案合并进 dogecoin/dips，或抗量子代码进入 Dogecoin Core。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
@@ -177,23 +177,23 @@
  },
  "starknet": {
   "today": {
-   "en": "On mainnet a holder can opt in by deploying an account from one of three declared Falcon-512 account classes, each a pre-release or by an individual developer and none audited; ordinary accounts use Stark-curve ECDSA.",
-   "zh": "主网上持币人可以用已声明的 3 个 Falcon-512 账户类之一部署账户，自行选用；这些账户类是预发布版或个人开发者发布的，都未审计。普通账户用 Stark 曲线 ECDSA。"
+   "en": "On mainnet a holder can opt in with one of four declared post-quantum account classes (pre-releases, an individual developer's class, or the Bramble wallet's), none audited; ordinary accounts use Stark-curve ECDSA.",
+   "zh": "主网上持币人可以自行选用已声明的 4 个抗量子账户类之一（预发布版、个人开发者版或 Bramble 钱包版），都未审计。普通账户用 Stark 曲线 ECDSA。"
   },
   "signal": {
-   "en": "Watch for a published audit of any of the three Falcon-512 account classes, and for OpenZeppelin's Falcon-512 accounts leaving pre-release.",
-   "zh": "关注三个 Falcon-512 账户类是否公布审计报告，以及 OpenZeppelin 的 Falcon-512 账户是否结束预发布。"
+   "en": "Watch for a published audit of any of the four post-quantum account classes, and for OpenZeppelin's Falcon-512 accounts leaving pre-release.",
+   "zh": "关注 4 个抗量子账户类是否公布审计报告，以及 OpenZeppelin 的 Falcon-512 账户是否结束预发布。"
   },
   "action": {
-   "en": "Opting in means deploying an account from one of the three classes and moving funds to it; none is audited, two are pre-release, and existing accounts stay classical until moved.",
-   "zh": "选用方式是部署其中一个账户类的账户并把资金转过去；三者都未经审计，其中两个是预发布版，现有账户在转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading a Bramble wallet account in place; none of the classes is audited, and other existing accounts stay classical until moved.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或在 Bramble 钱包里原地升级账户；这些账户类都未经审计，其他现有账户在转走资金前仍用传统密钥。"
   },
   "stage": 4
  },
  "algorand": {
   "today": {
-   "en": "On mainnet a holder can opt in to native Falcon-1024 accounts, live since consensus version 42; ordinary Ed25519 accounts remain the default.",
-   "zh": "主网上持币人可以自选原生 Falcon-1024 账户（自共识版本 42 起）；普通 Ed25519 账户仍是默认。"
+   "en": "On mainnet a holder can opt in to native Falcon-1024 accounts, live since consensus version 42; ordinary Ed25519 accounts remain the default. Pera Wallet can create or rekey to a Falcon-1024 account.",
+   "zh": "主网上持币人可以自选原生 Falcon-1024 账户（自共识版本 42 起）；普通 Ed25519 账户仍是默认。Pera 钱包可以新建或换绑到 Falcon-1024 账户。"
   },
   "signal": {
    "en": "Watch for a protocol upgrade that brings in the Falcon-512 and post-quantum LogicSig support added in go-algorand v5.1.1.",
@@ -627,12 +627,12 @@
  },
  "sui": {
   "today": {
-   "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
-   "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
+   "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses. Sui says the Slush wallet is adding them in Developer mode (alpha), with a public release planned for January 2027.",
+   "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址。Sui 称 Slush 钱包先在开发者模式（Alpha）加入，计划 2027 年 1 月正式发布。"
   },
   "signal": {
-   "en": "Wallets adding ML-DSA-65 addresses.",
-   "zh": "钱包支持 ML-DSA-65 地址。"
+   "en": "Slush's public release, planned for January 2027.",
+   "zh": "Slush 正式版，计划 2027 年 1 月发布。"
   },
   "action": {
    "en": "To use it now, create an ML-DSA-65 address with the official SDK or command line and move SUI to it; check that your tools can sign for it first.",
@@ -1674,5 +1674,35 @@
    "zh": "尚无可以换过去的抗量子签名。地址在第一次花费前不公开公钥。"
   },
   "stage": 1
+ },
+ "rime-network": {
+  "today": {
+   "en": "No mainnet yet. On the public testnet the official wallet's default address needs both an ML-DSA-65 and an SLH-DSA-128s signature; that is the wallet's default, not a consensus rule.",
+   "zh": "尚无主网。公开测试网上，官方钱包默认地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名；这是钱包的默认设置，不是共识规则。"
+  },
+  "signal": {
+   "en": "Watch for a mainnet launch and an audit of the code.",
+   "zh": "关注主网上线和代码审计。"
+  },
+  "action": {
+   "en": "There is no mainnet, so there is no post-quantum step for holders to take now; testnet coins have no value.",
+   "zh": "尚无主网，目前持币人没有可做的抗量子操作；测试网的币没有价值。"
+  },
+  "stage": 3
+ },
+ "neural-engine-byte": {
+  "today": {
+   "en": "Yes, if you opt in. The command-line wallet in the node repository can print a lock type 3 address, or close an old address and attach a post-quantum key. Ordinary addresses still spend with Ed25519 alone.",
+   "zh": "能，需自己启用。节点代码库里的命令行钱包可以生成 3 型锁地址，或关闭旧地址后绑定抗量子密钥。普通地址仍只用 Ed25519 花费。"
+  },
+  "signal": {
+   "en": "Watch for an outside audit, a third-party explorer, and whether Ed25519 gets an end height.",
+   "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
+  },
+  "action": {
+   "en": "Opting in means moving coins to a lock type 3 address, or closing an address and attaching a post-quantum key; the code is unaudited.",
+   "zh": "启用方式是把币转到 3 型锁地址，或关闭地址后绑定抗量子密钥；代码未经审计。"
+  },
+  "stage": 4
  }
 }

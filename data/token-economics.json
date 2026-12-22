@@ -3527,6 +3527,42 @@
    "checked_at": "2026-12-19",
    "name": "Nimiq",
    "total_supply_coingecko": null
+  },
+  "rime-network": {
+   "name": "Rime Network",
+   "consensus": "PoW",
+   "consensus_detail": "RandomX proof of work, 120 s blocks (testnet)",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "50 RIME a block, halving every 1,051,200 blocks, then a permanent 0.5 RIME; the whitepaper calls the mainnet terms proposed.",
+   "evidence": [
+    {
+     "field": "issuance",
+     "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/whitepaper.md",
+     "quote": "tail emission of 0.5 RIME/block"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-22"
+  },
+  "neural-engine-byte": {
+   "name": "Neural Engine Byte",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work that trains small neural networks, 60 s block spacing",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "20 NEB a block, halving every 450,000 blocks; 5% of each reward goes to the project output.",
+   "evidence": [
+    {
+     "field": "issuance",
+     "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
+     "quote": "20 coins per block, halving every 450,000 blocks"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-22"
   }
  }
 }
