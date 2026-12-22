@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.28 — December 22, 2026
+
+- Aptos moves from stage 3 to stage 4: governance proposal 208 resolved on 21 December 2026 and switched on mainnet feature 107, SLH-DSA-SHA2-128s accounts under AIP-137, which we read as on in the mainnet feature list on 22 December. Accounts opt in; Ed25519 stays the default. The page says what is not confirmed yet: a first mainnet transaction signed with SLH-DSA, and the public source of the hotfix release mainnet runs.
+- Litecoin moves from stage 0 to stage 1: MWEB developer David Burkett published a post-quantum plan on 21 December, shared by the official Litecoin account. There is no LIP, date or released code.
+- New timeline rows, stages unchanged: BNB Chain's Hooke upgrade added ML-DSA-65 and SLH-DSA verification precompiles on the Chapel testnet (smart accounts only, so stage 2 stays); Sei's governance proposal 132 on SIP-5 passed as a text proposal; Hedera's ML-DSA-87 testnet target of Q1 2027 and its open HIPs; Filecoin's FIP draft.
+- Rollbit Coin is listed among the top-200 coins left out, as an application token.
+
 ## 0.7.27 — December 21, 2026
 
 - Three answer pages for the questions holders ask search engines and AI assistants, in English and Chinese, every number counted from the data at build time: which cryptocurrencies are quantum-resistant, with the list of the 28 chains where holders can use post-quantum signatures on mainnet (each with its signature, start date and primary source); which blockchains use or propose ML-DSA, grouped by where ML-DSA itself stands on each (live on mainnet, on a testnet only, proposed or verification only; chains whose mainnet signs with another scheme say which, and chains whose mainnet Dilithium-family signatures are not shown to be FIPS 204 ML-DSA are listed apart, each with the reason: a new `conformance` note on a signature set in data/chains.json), with parameter sets; and what a quantum computer threatens for holders (coins with exposed public keys, NIST's dates, what a holder can do today). Each opens with one dated sentence, says when it was checked, and carries FAQ and list structured data. The home answer, the questions page and the chain pages link them.
