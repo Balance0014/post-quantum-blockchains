@@ -197,6 +197,8 @@
   "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf": "Provenance Blockchain Post-Quantum Migration Plan",
   "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000": "XION mainnet block 24,718,000 (RPC)",
   "https://stellar.expert/explorer/public/ledger/65633432": "Stellar ledger 65,633,432 (StellarExpert)",
-  "https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0": "Starknet account class 0x01466…9ae0 (Voyager explorer)"
+  "https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0": "Starknet account class 0x01466…9ae0 (Voyager explorer)",
+  "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777": "Aptos mainnet feature list at version 8,596,849,777",
+  "https://api.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777": "Aptos mainnet transaction 8,596,849,777 (epoch change)"
  }
 }

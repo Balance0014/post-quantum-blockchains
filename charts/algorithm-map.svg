@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="990" viewBox="0 0 960 990" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Post-quantum blockchain algorithm map</title>
-<desc id="desc">Algorithm map of 97 listed chains by signature family, and a log-log scatter of public-key versus signature sizes for 34 parameter sets. Data as of December 21, 2026.</desc>
+<desc id="desc">Algorithm map of 97 listed chains by signature family, and a log-log scatter of public-key versus signature sizes for 34 parameter sets. Data as of December 22, 2026.</desc>
 <rect x="0" y="0" width="960" height="990" fill="#fcfcfb"/>
 <text x="32" y="48" font-size="24" fill="#0b0b0b" font-weight="700">Post-Quantum Blockchains · Algorithm map</text>
-<text x="928" y="48" font-size="13" fill="#52514e" text-anchor="end">Data as of December 21, 2026</text>
+<text x="928" y="48" font-size="13" fill="#52514e" text-anchor="end">Data as of December 22, 2026</text>
 <text x="32" y="76" font-size="14" fill="#52514e">97 listed chains, grouped by the signature families they use. The lower panel is a log-log scatter of public-key bytes against signature</text>
 <text x="32" y="96" font-size="14" fill="#52514e">bytes.</text>
 <text x="32" y="134" font-size="12.5" fill="#6e6c66" font-weight="600">Family</text>
 <rect x="86.1" y="124" width="12" height="12" fill="#2a78d6" rx="2"/>
-<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (47)</text>
+<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (48)</text>
 <rect x="230.9" y="124" width="12" height="12" fill="#eb6834" rx="2"/>
 <text x="248.9" y="134" font-size="12.5" fill="#52514e">Hash-based (32)</text>
 <rect x="367.6" y="124" width="12" height="12" fill="#1baf7a" rx="2"/>
@@ -17,14 +17,14 @@
 <text x="511.2" y="134" font-size="12.5" fill="#52514e">Other / not a signature (40)</text>
 <rect x="32" y="164" width="439" height="133" fill="#eaf2fb" rx="6"/>
 <rect x="32" y="164" width="4" height="133" fill="#2a78d6" rx="2"/>
-<text x="44" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 47</text>
+<text x="44" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 48</text>
 <text x="44" y="200" font-size="11" fill="#52514e">Ethereum, BNB Chain, XRP Ledger, Solana, TRON, Dogecoin, Nexus, Starknet,</text>
 <text x="44" y="215" font-size="11" fill="#52514e">Algorand, QRL, Tidecoin, Abelian, Cellframe, QuantumCoin, Quantus, Dash,</text>
 <text x="44" y="230" font-size="11" fill="#52514e">Cardano, NEAR Protocol, Avalanche, Polkadot, Cosmos Hub, Stellar, TON, Sui,</text>
 <text x="44" y="245" font-size="11" fill="#52514e">Hedera, XDC Network, Canton Network, Bittensor, Cronos, Polygon PoS, X</text>
-<text x="44" y="260" font-size="11" fill="#52514e">Layer, Discrete, Dilithion, Aere Network, Quantaureum, Aptos, Provenance</text>
-<text x="44" y="275" font-size="11" fill="#52514e">Blockchain, Tezos, Sei, Monad, Ozone Chain, THORChain, Conflux, IOTA,</text>
-<text x="44" y="290" font-size="11" fill="#52514e">Akash Network, Q-BitX, Verona</text>
+<text x="44" y="260" font-size="11" fill="#52514e">Layer, Discrete, Dilithion, Aere Network, Quantaureum, Filecoin, Aptos,</text>
+<text x="44" y="275" font-size="11" fill="#52514e">Provenance Blockchain, Tezos, Sei, Monad, Ozone Chain, THORChain, Conflux,</text>
+<text x="44" y="290" font-size="11" fill="#52514e">IOTA, Akash Network, Q-BitX, Verona</text>
 <rect x="489" y="164" width="439" height="88" fill="#fdf0eb" rx="6"/>
 <rect x="489" y="164" width="4" height="88" fill="#eb6834" rx="2"/>
 <text x="501" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Hash-based · 32</text>

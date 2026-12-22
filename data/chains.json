@@ -3476,7 +3476,7 @@
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-17",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
@@ -4505,7 +4505,7 @@
      "eqlabs/pathfinder"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A Starknet holder can deploy an account from one of three Falcon-512 account classes declared on mainnet and send funds to it. None of the three is audited, and two are pre-releases.",
@@ -4934,7 +4934,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -7272,7 +7272,7 @@
    "code": {
     "repo": "quantumcoinproject/quantum-coin-go"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Switch block 3,426,263 (defaults/config.go)",
@@ -9048,7 +9048,7 @@
    "code": {
     "repo": "litecoin-project/litecoin"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
@@ -13014,7 +13014,7 @@
      "sui-foundation/sips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; wallet support has not been verified.",
@@ -13378,7 +13378,7 @@
      "hiero-ledger/hiero-improvement-proposals"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "closed_unmerged": [
     {
      "name": "HIP PR #1103",
@@ -19095,8 +19095,8 @@
     "zh": "Filecoin 自己的博客（2026-12-11）发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
    },
    "algo": {
-    "en": "leanXMSS and leanSPHINCS, proposed",
-    "zh": "leanXMSS 和 leanSPHINCS，提案中"
+    "en": "ML-DSA-65 or SLH-DSA under evaluation (leanXMSS, leanSPHINCS also considered)",
+    "zh": "评估中：ML-DSA-65 或 SLH-DSA（也在考虑 leanXMSS、leanSPHINCS）"
    },
    "algo_chips": [
     "none"
@@ -19215,7 +19215,7 @@
    "code": {
     "repo": "filecoin-project/lotus"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "checks": [
     {
      "date": "2026-12-02",
@@ -19624,15 +19624,15 @@
    "layer": "L1",
    "coingecko_id": "aptos",
    "mcap_rank": 116,
-   "stage": 3,
-   "stage_label": "Testnet",
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Feature 107, SLH-DSA-SHA2-128s accounts under AIP-137, is switched on in the Aptos testnet and off on mainnet; no governance proposal to enable it on mainnet exists yet.",
-    "zh": "AIP-137 的 SLH-DSA-SHA2-128s 账户功能（功能 107）已在 Aptos 测试网打开，主网仍关闭；链上尚无在主网启用它的治理提案。"
+    "en": "Since the epoch change of 2026-12-21 15:22:50 UTC, feature 107 is on in the Aptos mainnet: an account can rotate its key to a post-quantum SLH-DSA key (AIP-137).",
+    "zh": "自 2026-12-21 15:22:50 UTC 的纪元切换起，功能 107 已在 Aptos 主网打开：账户可把密钥轮换为抗量子的 SLH-DSA 密钥（AIP-137）。"
    },
    "algo": {
-    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in the testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
-    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在测试网打开。ML-DSA-44（FIPS 204）认证器已合并进主分支，由另一个开关（133 号）控制，测试网和主网均未打开。"
+    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
+    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在主网和测试网打开。ML-DSA-44（FIPS 204）验证器已合并进主代码分支，由另一个开关（133 号）控制，测试网和主网均未打开。"
    },
    "algo_chips": [
     "fips205",
@@ -19643,36 +19643,36 @@
     "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
-    "en": "Not on mainnet. SLH-DSA accounts (feature 107) can be used on the Aptos testnet, where it is on. On mainnet it is off, and no governance proposal to turn it on has been posted.",
-    "zh": "主网上还不能用。SLH-DSA 账户（功能 107）已在 Aptos 测试网打开，可在测试网使用；主网仍关闭，也还没有提出启用它的治理提案。"
+    "en": "An account can rotate its authentication key to an SLH-DSA-SHA2-128s key on mainnet (AIP-137, since 2026-12-21). We did not check which wallets offer it; accounts that do not rotate keep their classical keys.",
+    "zh": "账户可在主网把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137，自 2026-12-21 起）。我们没有核对哪些钱包已支持；不轮换的账户仍用传统密钥。"
    },
    "agility": "fork",
    "note": {
-    "en": "Stage 3 rests on the testnet feature list we read on 2026-12-16. Mainnet stays off until an on-chain governance proposal enables the feature.",
-    "zh": "阶段 3 依据我们 2026-12-16 读取的测试网功能列表。主网要等链上治理提案启用后才会打开。"
+    "en": "Stage 4 rests on our own reads of the mainnet feature list: feature 107 is off at version 8,596,849,776 and on at 8,596,849,777, the epoch change of 2026-12-21 15:22:50 UTC. Our review earlier that day still found it off.",
+    "zh": "阶段 4 依据我们自己读取的主网功能列表：功能 107 在第 8,596,849,776 号版本关闭、第 8,596,849,777 号版本（2026-12-21 15:22:50 UTC 的纪元切换）打开。我们当天较早的复核时它还是关闭的。"
    },
    "four": {
     "today": {
-     "en": "Not on mainnet. SLH-DSA accounts (feature 107) work on the Aptos testnet; on mainnet the feature is off.",
-     "zh": "主网上还不能用。SLH-DSA 账户（功能 107）可在 Aptos 测试网使用；主网该功能关闭。"
+     "en": "An account can switch to an SLH-DSA key on mainnet since 2026-12-21 (feature 107). Wallet support is not checked.",
+     "zh": "自 2026-12-21 起，账户可在主网切换为 SLH-DSA 密钥（功能 107）。钱包支持情况未核对。"
     },
     "watch": {
-     "en": "Whether a governance proposal to enable feature 107 on mainnet is posted; none exists yet.",
-     "zh": "是否会提出在主网启用功能 107 的治理提案；目前还没有。"
+     "en": "Whether ML-DSA-44 (flag 133) is switched on, and whether wallets offer SLH-DSA accounts.",
+     "zh": "ML-DSA-44（133 号开关）是否打开，以及钱包是否提供 SLH-DSA 账户。"
     },
     "can": {
-     "en": "Test SLH-DSA accounts on the testnet; mainnet accounts still sign with classical keys.",
-     "zh": "可在测试网试用 SLH-DSA 账户；主网账户仍用传统密钥签名。"
+     "en": "Rotate an account's key to SLH-DSA-SHA2-128s on mainnet; accounts that do nothing keep classical keys.",
+     "zh": "在主网把账户密钥轮换为 SLH-DSA-SHA2-128s；不操作的账户仍用传统密钥。"
     },
     "next": {
-     "en": "Feature 107 enabled on mainnet would mean stage 4.",
-     "zh": "主网启用功能 107，即到阶段 4。"
+     "en": "Stage 5 would need new accounts to use post-quantum keys by default, or transfers to require them.",
+     "zh": "到阶段 5，需要新账户默认使用抗量子密钥，或转账必须使用抗量子签名。"
     }
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Feature 107 (SLH-DSA-SHA2-128s accounts) was switched on in the Aptos testnet on 2026-12-09 and remains off on mainnet.",
-    "zh": "功能 107（SLH-DSA-SHA2-128s 账户）于 2026-12-09 在 Aptos 测试网打开，主网仍关闭。"
+    "date": "2026-12-21",
+    "text": "Feature 107 (SLH-DSA-SHA2-128s accounts) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC.",
+    "zh": "功能 107（SLH-DSA-SHA2-128s 账户）于 2026-12-21 15:22:50 UTC 的纪元切换时在 Aptos 主网打开。"
    },
    "milestones": [
     {
@@ -19773,6 +19773,22 @@
       "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
       "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
      }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) switched on in the Aptos mainnet at the epoch change of 15:22:50 UTC (version 8,596,849,777)",
+     "zh": "功能 107（SLH-DSA-SHA2-128s 账户，AIP-137）在 15:22:50 UTC 的纪元切换时（第 8,596,849,777 号版本）于 Aptos 主网打开",
+     "status": {
+      "en": "On in mainnet",
+      "zh": "主网已打开"
+     },
+     "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
+     "extra_sources": [
+      "https://api.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -19818,14 +19834,14 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-21",
+   "last_reviewed": "2026-12-22",
    "migration": {
-    "value": "testnet",
-    "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in the testnet and off on mainnet.",
-    "zh": "AIP-137 允许账户把认证密钥轮换为 SLH-DSA 密钥。该功能在测试网已打开，主网关闭。",
-    "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "value": "available",
+    "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
+    "zh": "AIP-137 允许账户把认证密钥轮换为 SLH-DSA 密钥。该功能在主网和测试网均已打开；不会自动迁移。",
+    "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
     "grade": "primary",
-    "date": "2026-12-09"
+    "date": "2026-12-21"
    },
    "x_talk": [
     {
@@ -20002,15 +20018,32 @@
      "extra_sources": [
       "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Aptos mainnet read: feature 107 is off at version 8,596,849,776 and on at version 8,596,849,777, a validator transaction at the epoch change of 2026-12-21 15:22:50 UTC; testnet read: on",
+     "zh": "读取 Aptos 主网：功能 107 在第 8,596,849,776 号版本关闭，在第 8,596,849,777 号版本（2026-12-21 15:22:50 UTC 纪元切换时的验证者交易）打开；读取测试网：已打开",
+     "status": {
+      "en": "On in mainnet and testnet",
+      "zh": "主网和测试网均已打开"
+     },
+     "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
+     "extra_sources": [
+      "https://api.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777",
+      "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+     ]
     }
    ],
    "basis_cite": {
-    "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
     "label": {
-     "en": "Aptos testnet feature list",
-     "zh": "Aptos 测试网功能列表"
+     "en": "Aptos mainnet feature list at version 8,596,849,777",
+     "zh": "Aptos 主网第 8,596,849,777 号版本的功能列表"
     },
-    "supports": "Aptos testnet 0x1::features::Features: feature 107 (SLH_DSA_SHA2_128S_SIGNATURE) is enabled; the same read on mainnet shows it off."
+    "supports": "Aptos mainnet 0x1::features::Features read at version 8,596,849,777 (2026-12-21 15:22:50 UTC): feature 107 (SLH_DSA_SHA2_128S_SIGNATURE) is enabled; at version 8,596,849,776 it is not."
    },
    "sig_sets": [
     {
@@ -20020,16 +20053,16 @@
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",
-     "role": "testnet",
+     "role": "selectable",
      "since": {
-      "en": "Testnet flag 107, 2026-12-09",
-      "zh": "测试网开关 107，2026-12-09"
+      "en": "Mainnet flag 107, 2026-12-21",
+      "zh": "主网开关 107，2026-12-21"
      },
-     "since_date": "2026-12-09",
+     "since_date": "2026-12-21",
      "source": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
      "note": {
-      "en": "Switched on in the testnet by governance; mainnet off.",
-      "zh": "测试网已由治理打开；主网未打开。"
+      "en": "Switched on in the testnet on 2026-12-09 and in mainnet on 2026-12-21.",
+      "zh": "测试网 2026-12-09 打开，主网 2026-12-21 打开。"
      }
     },
     {
@@ -20052,8 +20085,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs a feature flag turned on by an on-chain governance proposal (AIP-137).",
-    "zh": "需通过链上治理提案打开功能开关（AIP-137）。"
+    "en": "Feature flags turned on by on-chain governance select the signature schemes: SLH-DSA (107) is on, ML-DSA-44 (133) is not.",
+    "zh": "由链上治理打开的功能开关决定可用的签名方案：SLH-DSA（107）已打开，ML-DSA-44（133）未打开。"
    }
   },
   {
@@ -21243,7 +21276,7 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (Draft) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",

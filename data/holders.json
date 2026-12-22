@@ -1081,18 +1081,18 @@
  },
  "aptos": {
   "today": {
-   "en": "Not on mainnet. On the Aptos testnet, SLH-DSA accounts (feature 107) are switched on; mainnet accounts still sign with classical keys.",
-   "zh": "主网上还不能用。Aptos 测试网已打开 SLH-DSA 账户（功能 107）；主网账户仍用传统密钥签名。"
+   "en": "The protocol allows it on mainnet since 2026-12-21: an account can rotate its key to an SLH-DSA key (feature 107). Whether your wallet offers it, we did not check.",
+   "zh": "自 2026-12-21 起主网协议已支持：账户可把密钥轮换为 SLH-DSA 密钥（功能 107）。你的钱包是否提供，我们没有核对。"
   },
   "signal": {
-   "en": "Watch for a governance proposal to switch on feature 107 on mainnet.",
-   "zh": "关注在主网打开功能 107 的治理提案。"
+   "en": "Watch for wallets offering SLH-DSA accounts, and for ML-DSA-44 (flag 133) being switched on.",
+   "zh": "关注钱包是否提供 SLH-DSA 账户，以及 ML-DSA-44（133 号开关）是否打开。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; SLH-DSA accounts can only be tried on the testnet.",
-   "zh": "主网上目前没有可做的抗量子操作；SLH-DSA 账户只能在测试网试用。"
+   "en": "Switching is optional; nothing moves by itself. Before rotating a key, make sure your wallet can still sign for the account afterwards.",
+   "zh": "换不换由持币人决定，不会自动迁移。轮换密钥前，先确认钱包之后还能为这个账户签名。"
   },
-  "stage": 3
+  "stage": 4
  },
  "provenance": {
   "today": {

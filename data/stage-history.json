@@ -292,6 +292,14 @@
     "en": "Raised from 2 to 3: feature 107 (SLH-DSA accounts) is on in the Aptos testnet feature list, read on 2026-12-16; it is off on mainnet.",
     "zh": "由 2 升为 3：2026-12-16 读取 Aptos 测试网功能列表，功能 107（SLH-DSA 账户）已打开；主网仍关闭。",
     "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+   },
+   {
+    "date": "2026-12-21",
+    "from": 3,
+    "to": 4,
+    "en": "Raised from 3 to 4: feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC (version 8,596,849,777), so holders can rotate an account's key to a post-quantum one.",
+    "zh": "由 3 升为 4：功能 107（SLH-DSA-SHA2-128s 账户，AIP-137）于 2026-12-21 15:22:50 UTC 的纪元切换时（第 8,596,849,777 号版本）在 Aptos 主网打开，持币人可把账户密钥轮换为抗量子密钥。",
+    "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
    }
   ],
   "akash": [

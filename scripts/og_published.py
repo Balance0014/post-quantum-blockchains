@@ -19,7 +19,7 @@ Usage:
   python3 -B scripts/og_published.py --record <site>   add the built site's new card addresses to the list (the daily
                                                          patrol does this after its build)
   python3 -B scripts/og_published.py --live <base url> [--seed N]
-                                                         the live site answers every address of the current version and a
+                                                         the live site answers a daily random sample of the current version's addresses and a
                                                          random sample of the older ones with an image (see live())"""
 import concurrent.futures
 import datetime
@@ -114,8 +114,12 @@ def record(site, path=LEDGER):
 # for Retry-After (at most RETRY_AFTER_MAX seconds, at most TRIES_429 more asks) and, if it still comes, the address is "not
 # checked", counted, never "stopped answering". A 404, another error status or an answer that is not an image still fails.
 # A run that could check fewer than MIN_CHECKED of what it picked fails and says so: a pass must mean something.
-SAMPLE_OLDER = 300  # older addresses asked per run
-MIN_INTERVAL = 0.15  # seconds between two requests, over all workers (about 7 a second)
+SAMPLE_OLDER = 100  # older addresses asked per run
+SAMPLE_CURRENT = 400  # 12-22: current-version addresses asked per run, a new random set each day (all ~1,650 in about four days).
+# Asking every one of them in 300 seconds kept GitHub Pages answering 429 and failed about one run in two (12-15 to 12-21), so the
+# alarm went red so often that a real outage (block data two days old) was read as more of the same. The build already checks
+# that every card file is in the site (og_published.py --check _site); the live check samples.
+MIN_INTERVAL = 0.25  # seconds between two requests, over all workers (4 a second)
 RETRY_AFTER_MAX = 60  # a longer Retry-After is cut to this
 TRIES_429 = 3  # more asks after a 429, so four in all
 MIN_CHECKED = 0.8  # share of the picked addresses that must have been checked
@@ -186,13 +190,15 @@ def probe(url, opener=urllib.request.urlopen, pacer=None, sleep=time.sleep, head
 
 
 def pick(ledger, day=None, seed=None, sample=SAMPLE_OLDER):
-    """(addresses to ask, how many older addresses exist, the seed): every address of the current version (the recorded
-    og/<lang>/<page>.png cards) and `sample` of the older ones (the 12-10 folders' copies), chosen with random.Random(seed)."""
+    """(addresses to ask, how many older addresses exist, the seed): SAMPLE_CURRENT of the current version's addresses (the
+    recorded og/<lang>/<page>.png cards) and `sample` of the older ones (the 12-10 folders' copies), chosen with random.Random(seed)."""
     seed = random.SystemRandom().randrange(1, 10 ** 9) if seed is None else seed
     now = ['og/' + p for p in sorted(ledger['cards'])]
     cur = set(now)
     older = [a for a in addresses(ledger, day) if a not in cur]
-    return now + sorted(random.Random(seed).sample(older, min(sample, len(older)))), len(older), seed
+    rng = random.Random(seed)
+    return (sorted(rng.sample(now, min(SAMPLE_CURRENT, len(now)))) + sorted(rng.sample(older, min(sample, len(older)))),
+            len(older), seed)
 
 
 def live(base, ledger=None, day=None, workers=4, seed=None, sample=SAMPLE_OLDER, opener=urllib.request.urlopen, pacer=None,
@@ -223,8 +229,8 @@ def judge(r, min_checked=MIN_CHECKED):
     n, lim = len(r['need']), len(r['limited'])
     problems = [f'published card address stopped answering: {b}' for b in r['bad']]
     line = (f"{r['checked'] - len(r['bad'])} of the {n} card addresses picked answer as images; {len(r['bad'])} stopped answering; "
-            f"{lim} not checked (rate limited by the host, 429, or out of time: not judged); picked: every address of the current version "
-            f"and a random sample of the {r['older']} older ones, seed {r['seed']}")
+            f"{lim} not checked (rate limited by the host, 429, or out of time: not judged); picked: a random sample of the current version's addresses "
+            f"and of the {r['older']} older ones, seed {r['seed']}")
     if r['checked'] < min_checked * n:
         problems.append(f"only {r['checked']} of the {n} card addresses picked could be checked ({lim} answered 429 or ran out of time): too few to say the cards still answer")
     return line, problems

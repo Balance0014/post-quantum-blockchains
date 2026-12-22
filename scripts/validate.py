@@ -311,6 +311,11 @@ def validate_chains():
     icons=read('icons.json')['icons']; idir=ROOT/'scripts'/'site'/'icons'; ids={c['id'] for c in chains}
     require(set(icons)<=ids,f'icons.json names only listed chains: {sorted(set(icons)-ids)}')
     require({f.stem for f in idir.glob('*.png')}==set(icons),'every icon file has an entry in icons.json and every entry has a file')
+    # 12-22: 48 chains had no icon and no check noticed (listing a chain never asked for one); now each chain has an icon or a
+    # recorded reason it has none, so a new listing without either fails here
+    none=read('icons.json').get('none',{})
+    require(ids<=set(icons)|set(none),f'every chain has an icon in icons.json or a reason under "none": {sorted(ids-set(icons)-set(none))}')
+    require(not set(icons)&set(none),f'icons.json lists a chain both with an icon and under "none": {sorted(set(icons)&set(none))}')
     for cid,i in icons.items():
         require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
