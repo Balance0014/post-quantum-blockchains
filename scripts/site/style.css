@@ -2794,7 +2794,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr-row .btn[aria-busy]{opacity:.6}
 .adr-m:empty{display:none}
 .adr-m.bad{color:var(--bad)}
-.prose p.adr-key{font-weight:600;font-size:var(--t-sm)}
+.prose p.adr-key{font-weight:600}
 .adr-r{display:grid;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-left:4px solid var(--unk);border-radius:var(--r-lg);max-width:76ch}
 .adr-r.is-yes{border-left-color:var(--warn)}
 .adr-r.is-no{border-left-color:var(--accent)}
@@ -2802,7 +2802,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr-r h2 svg{flex:none;margin-top:4px}
 .is-yes h2 svg{color:var(--warn)}
 .is-no h2 svg{color:var(--accent)}
-.prose .adr-r h3{margin:var(--sp-1) 0 0;font-size:var(--t-md)}
+.prose .adr-r h3{margin:var(--sp-1) 0 0;font-size:var(--t-lg)}
 .adr-f{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);color:var(--ink-2)}
 .prose .adr-r .adr-w{padding:var(--sp-2) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--r-md)}
 .adr-lim{color:var(--ink-2)}

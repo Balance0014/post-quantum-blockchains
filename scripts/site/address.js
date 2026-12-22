@@ -126,7 +126,7 @@ const PQAddr = (() => {
      documentation gives; anything else is a failure with a reason: "slow", "busy" (429), "down" or "odd" (another form) */
   const WAIT = 9000, BTC = [["mempool.space", "https://mempool.space/api"], ["blockstream.info", "https://blockstream.info/api"]], OLD = ["blockchain.com", "https://blockchain.info"],
     ETH = [["PublicNode", "https://ethereum-rpc.publicnode.com"], ["Tenderly", "https://mainnet.gateway.tenderly.co"]],
-    NETS = [["BNB Chain", 56, "https://bsc-rpc.publicnode.com"], ["Base", 8453, "https://base-rpc.publicnode.com"], ["Arbitrum One", 42161, "https://arbitrum-one-rpc.publicnode.com"], ["Polygon", 137, "https://polygon-bor-rpc.publicnode.com"], ["OP Mainnet", 10, "https://optimism-rpc.publicnode.com"], ["Avalanche C-Chain", 43114, "https://avalanche-c-chain-rpc.publicnode.com"]];
+    NETS = [["BNB Chain", 56, "https://bsc-rpc.publicnode.com"], ["Base", 8453, "https://base-rpc.publicnode.com"], ["Arbitrum One", 42161, "https://arbitrum-one-rpc.publicnode.com"], ["Polygon", 137, "https://polygon-bor-rpc.publicnode.com"], ["OP Mainnet", 10, "https://optimism-rpc.publicnode.com"], ["Avalanche", 43114, "https://avalanche-c-chain-rpc.publicnode.com"]];
   const HOSTS = [...BTC, OLD, ...ETH, ...NETS.map((n) => [n[0], n[2]])].map((x) => new URL(x[1]).origin);
   const fail = (why) => Object.assign(new Error(why), { why });
   async function ask(io, url, body) {
@@ -306,7 +306,7 @@ function initAddress() {
     setHTML(out, `<section class="adr-r is-${look}" aria-labelledby="adr-h"><h2 id="adr-h" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[look]}</svg>${esc(u.v[vis])}</h2>
       ${p(why, "adr-why")}<p class="adr-f">${esc(u.types[r.type])}${hold ? `<span>${esc(fill(u.holds, { x: hold }))}</span>` : ""}</p>${warn.map((w) => p(w, "adr-w")).join("")}
       ${does.length ? `<h3>${esc(u.mean)}</h3>${p(look === "yes" ? u.m.yes + (empty ? (lang === "zh" ? "" : " ") + u.m.empty : "") : u.m.no)}<h3>${esc(u.do)}</h3><ul>${does.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${r.vis === false ? p(u.lim, "adr-lim") : ""}${known ? p(u.scam) : ""}
+      ${r.vis === false ? p(u.lim[r.chain], "adr-lim") : ""}${known ? p(u.scam) : ""}
       ${known ? `<div class="adr-go">${shareMenu({ id: "addr", label: u.share, date: D.asof, url: `${D.site_url}${D.doc.slug}/`, say: " ", live: true })}<a class="btn" href="${href(`chains/${btc ? "bitcoin" : "ethereum"}/`)}">${esc(u.where[r.chain])} →</a></div>` : ""}
       <details class="dsc"${known ? "" : " open"}><summary>${esc(u.how)}${ICON_CHEV}</summary><ul>${src}${tx ? `<li><a href="${tx}" target="_blank" rel="noopener noreferrer">${esc(u.tx)} ↗</a></li>` : ""}</ul>${r.block ? p(fill(u.at, { t: time, b: N0(r.block) }), "note-small") : ""}</details></section>`);
     const h = $("adr-h"); h.focus({ preventScroll: true }); h.closest("section").scrollIntoView({ block: "nearest", behavior: "auto" }); if (h.getBoundingClientRect().top < 70) window.scrollBy(0, h.getBoundingClientRect().top - 84);

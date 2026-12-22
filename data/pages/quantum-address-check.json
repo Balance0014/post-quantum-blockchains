@@ -149,8 +149,8 @@
     "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。这次没能读出来。"
    },
    "btcno": {
-    "en": "Nothing has been spent from this address, so its public key does not show on chain.",
-    "zh": "这个地址没有花过币，所以链上看不到它的公钥。"
+    "en": "Nothing has been spent from this address, so it has not published its key on Bitcoin.",
+    "zh": "这个地址没有花过币，所以没有在比特币链上公开过公钥。"
    },
    "unused": {
     "en": "The sources have no record of this address: nothing received, nothing spent.",
@@ -254,10 +254,6 @@
     {
      "en": "Nothing needs to change today. ethereum.org says the same for most holders.",
      "zh": "今天不用做什么，ethereum.org 对大多数持币人也这么说。"
-    },
-    {
-     "en": "A message you signed for an app or a token permit can also reveal the key, and this check cannot see it.",
-     "zh": "给应用签过的消息、代币授权签名也会泄露公钥，这里查不到。"
     }
    ]
   },
@@ -284,8 +280,14 @@
    "zh": "查询时间 {t}（你的时区），查到区块 {b}"
   },
   "lim": {
-   "en": "“Not visible” covers only what we checked, at that time. The same key may be visible elsewhere: on another chain, or in a message you signed.",
-   "zh": "「没有看到」只代表当时查过的范围。同一把密钥仍可能在别处公开，比如另一条链，或你签过的消息。"
+   "btc": {
+    "en": "“Not visible” covers only what we checked, at that time. The same key may be visible elsewhere: on another chain, or in a message you signed.",
+    "zh": "「没有看到」只代表当时查过的范围。同一把密钥仍可能在别处公开，比如另一条链，或你签过的消息。"
+   },
+   "eth": {
+    "en": "“Not visible” covers only what we checked, at that time. The same key may be visible elsewhere: on another network, or in a message you signed, such as an app sign-in or a token permit.",
+    "zh": "「没有看到」只代表当时查过的范围。同一把密钥仍可能在别处公开，比如另一个网络，或你签过的消息（登录应用、代币授权）。"
+   }
   },
   "one": {
    "en": "Only one source answered: {src}.",
