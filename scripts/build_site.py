@@ -1166,6 +1166,7 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
+    'quantum-address-check/': ('Paste an address to see if yours is. No sign-up and no seed phrase.', '粘贴地址就能查，不用注册，也不要助记词。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',

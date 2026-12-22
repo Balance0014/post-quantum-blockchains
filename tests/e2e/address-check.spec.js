@@ -19,19 +19,19 @@ const M = 'https://mempool.space/api', B = 'https://blockstream.info/api';
 // Answers the endpoints from the recording of one case; how(url) may return "down", "busy", "odd" or "hang" for a host. Returns the
 // addresses asked, for the privacy checks.
 async function answer(page, id, how = () => '') {
-  const asked = [], rec = id ? REC[id].answers : {};
+  const asked = [], rec = () => { const i = typeof id === 'function' ? id() : id; return i ? REC[i].answers : {}; };
   await page.context().route((url) => HOSTS.includes(url.origin), async (route) => {
     const r = route.request(), url = r.url(), body = r.postData();
     if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     asked.push({ url, body, headers: r.headers() });
     const h = how(url);
-    if (h === 'down') return route.abort('failed');
+    if (h === 'down') return route.fulfill({ status: 503, headers: CORS, body: '' }); // (a refused connection: tests/address_rules.js; Firefox writes one to its console)
     if (h === 'busy') return route.fulfill({ status: 429, headers: CORS, contentType: 'text/plain', body: 'Too Many Requests' });
     if (h === 'odd') return route.fulfill({ status: 200, headers: CORS, contentType: 'text/html', body: '<!doctype html><title>Welcome</title>' });
     if (h === 'hang') return undefined;
-    const k = body ? `${url.replace(/\/$/, '')} ${body}` : url, hit = [k, k.replace(M, B), k.replace(B, M)].find((x) => x in rec);
-    if (!hit) return route.abort('failed');
-    return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(rec[hit]) });
+    const k = body ? `${url.replace(/\/$/, '')} ${body}` : url, hit = [k, k.replace(M, B), k.replace(B, M)].find((x) => x in rec());
+    if (!hit) return route.fulfill({ status: 503, headers: CORS, body: '' });
+    return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(rec()[hit]) });
   });
   return asked;
 }
@@ -46,10 +46,10 @@ const headOf = (c) => (c.expect.vis === true ? HEAD.yes : c.expect.vis === false
 test.describe('The address check', () => {
   test('Every kind of address gives its result in words, and the address stays in the box', async ({ page, u, lang }) => {
     test.setTimeout(150000);
+    let now = '';
+    const asked = await answer(page, () => now);
     for (const c of CASES.filter((x) => !x.expect.k.startsWith('err:'))) {
-      await page.context().unrouteAll({ behavior: 'ignoreErrors' });
-      await page.context().route((url) => url.origin !== new URL(SITE).origin, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: '' }));
-      const asked = await answer(page, c.id);
+      now = c.id; asked.length = 0;
       await page.goto(u('quantum-address-check/'));
       await check(page, c.input);
       await expect(title(page), c.id).toHaveText(U.v[headOf(c)][lang]);
@@ -96,7 +96,6 @@ test.describe('The address check', () => {
     await page.goto(u('quantum-address-check/'));
     await check(page, by('p2wpkh-spent-coins').input);
     await expect(title(page)).toHaveText(U.v.yes[lang], { timeout: 3000 });
-    await page.context().unrouteAll({ behavior: 'ignoreErrors' });
     await answer(page, 'eth-never-sent', () => 'hang');
     await box(page).fill('');
     await check(page, by('eth-never-sent').input);

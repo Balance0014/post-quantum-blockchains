@@ -2808,3 +2808,4 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr-lim{color:var(--ink-2)}
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 #adr-out:empty{display:none}
+.hq-go.two{flex-direction:row;gap:0 var(--sp-4)}

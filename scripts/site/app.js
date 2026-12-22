@@ -292,7 +292,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
-    ac_go: "Check a Bitcoin or Ethereum address", nf_addr: "This looks like an address, not a coin.",
+    ac_go: "Check a Bitcoin or Ethereum address", ac_home: "Is your address exposed?", nf_addr: "This looks like an address, not a coin.",
     fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
@@ -680,7 +680,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
-    ac_go: "查一个比特币或以太坊地址", nf_addr: "这看起来是一个地址，不是币。",
+    ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
@@ -1448,7 +1448,7 @@ const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria
 /* 0.7.28 (老板 12-21: the card was too dense): the home answer ends on one link, the full list with sources; the other answer pages
    and the status list are linked from the footer, the chain pages and the list page itself */
 const ANS_LIST = "quantum-resistant-blockchains";
-const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a></p>` : "";
+const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go two"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}\u00a0→</a></p>` : "";
 /* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
 const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)} →</a>`).join("")}</nav>` : ""; };
 const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu !== false); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
@@ -3285,7 +3285,7 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <!-- the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share -->
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div><p class="hq-go"><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))}\u00a0→</a></p><!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div><!--pg-share--></div>
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", "", L("nav_chains"), "", `<span class="count h-n mono" id="count" role="status">${esc(tb.count)}</span>`)}
