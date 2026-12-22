@@ -321,7 +321,10 @@ def read_again(chains, entries, wait=time.sleep, read=None):
     """Chains whose last answer is 'could not be checked' because the block was old or the endpoint failed are read once more, RETRY_WAIT_S later.
     One slow block is ordinary (12-17: Bitcoin's newest was 61.5 minutes old against a limit of 60, and its page said for a day that the network could not be checked)."""
     read = read or read_probe
-    late = [i for i, e in entries.items() if e.get('status') == 'unknown' and i in chains and chains[i]['network'].get('probe')]
+    # 12-22: 'stalled' too. Both sources are read in the same minute, so a natural gap between two blocks shows old on both (Litecoin,
+    # one block per 2.5 minutes on average, has a gap over its 15-minute limit about once a day; Poisson: e^-6 of the blocks). A real
+    # stall is still there 10 minutes later, a gap is not: a chain is called stalled only when two reads 10 minutes apart agree.
+    late = [i for i, e in entries.items() if e.get('status') in ('unknown', 'stalled') and i in chains and chains[i]['network'].get('probe')]
     if not late:
         return []
     wait(RETRY_WAIT_S)
@@ -334,8 +337,9 @@ def read_again(chains, entries, wait=time.sleep, read=None):
             continue
         if b.get('ok'):
             entries[i]['block'] = b
+            before = entries[i]['status']
             entries[i]['status'] = status(entries[i])
-            if entries[i]['status'] != 'unknown':
+            if entries[i]['status'] != before and entries[i]['status'] != 'unknown':
                 fixed.append(i)
         print(f"{i:<22} read again: {entries[i]['status']}", flush=True)
     return fixed

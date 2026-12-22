@@ -27,3 +27,13 @@ assert entries['down']['status'] == 'unknown' and entries['still']['status'] == 
 assert seen == ['slow', 'down', 'still'] and waits == [patrol.RETRY_WAIT_S], (seen, waits)
 assert patrol.read_again(chains, {'fine': entries['fine']}, wait=waits.append, read=read) == [] and len(waits) == 1, 'nothing to read again: no wait'
 print('patrol: a chain that could not be checked is read once more')
+
+# 12-22: a natural gap between two blocks (Litecoin, 15-minute limit) shows old on both sources at once; read again, it is running.
+# A stall that is still there ten minutes later stays "stalled".
+gap = {'threshold_min': 15, 'block': {'ok': True, 'age_minutes': 16}, 'check': {'ok': True, 'age_minutes': 16}, 'status': 'stalled'}
+dead = {'threshold_min': 15, 'block': {'ok': True, 'age_minutes': 70}, 'check': {'ok': True, 'age_minutes': 70}, 'status': 'stalled'}
+gc = {'gap': {'network': {'probe': 'gap'}}, 'dead': {'network': {'probe': 'dead'}}}
+w2 = []
+fx = patrol.read_again(gc, {'gap': gap, 'dead': dead}, wait=w2.append, read=lambda p: {'ok': True, 'age_minutes': 2 if p == 'gap' else 80})
+assert fx == ['gap'] and gap['status'] == 'ok' and dead['status'] == 'stalled', (gap['status'], dead['status'])
+print('patrol: a stall is called only when two reads ten minutes apart agree')

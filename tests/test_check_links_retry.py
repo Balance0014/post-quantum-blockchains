@@ -79,5 +79,20 @@ class RecheckTimeouts(unittest.TestCase):
         self.assertIn('recheck_timeouts(results)', body)
 
 
+class BotBlocked403(unittest.TestCase):
+    """12-22: a 403 from a dated bot-blocking host is excused; a 404 or a 5xx from it, and a 403 from any other host, still fail."""
+    def test_only_a_403_from_the_listed_host_is_excused(self):
+        h = 'https://etc.blockscout.com/api/v2/stats'
+        o = 'https://other.example/x'
+        links = {h: ['p'], o: ['p']}
+        broken, _, excused, _ = C.classify({h: (403, ''), o: (403, '')}, links, {})
+        self.assertEqual([r[0] for r in excused], [h])
+        self.assertEqual([r[0] for r in broken], [o])
+        broken, _, excused, _ = C.classify({h: (404, '')}, links, {})
+        self.assertEqual([r[0] for r in broken], [h])
+        broken, _, excused, _ = C.classify({h: (503, '')}, links, {})
+        self.assertEqual([r[0] for r in broken], [h])
+
+
 if __name__ == '__main__':
     sys.exit(unittest.main(verbosity=2))

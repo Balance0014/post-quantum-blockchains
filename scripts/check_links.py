@@ -183,6 +183,14 @@ def base_links(rev):
         return None
 
 
+# 12-22: hosts that answer 403 to every CI machine and to curl without a browser, and 200 to people (a bot wall in front of a public
+# API). Only a 403 from them is excused (listed in the report as "excused", never hidden); a 404, a 5xx, a timeout or a changed
+# answer still fails, so a moved or deleted page is still loud. Each entry has the day it was found; re-check it every quarter.
+BOT_BLOCKS_403 = {
+    'etc.blockscout.com': 'found 2026-12-22: 403 from CI and from curl, /api/v2/stats is the source of the Ethereum Classic block interval',
+}
+
+
 def classify(results, links, allowed, on_base=None):
     """Sort the answers: (broken, inherited, excused, limited). A link that did not open is broken, unless its host is
     allowlisted (excused), the answer was 429 (limited: not judged, listed), or on_base (the links of the pull request's base
@@ -197,7 +205,7 @@ def classify(results, links, allowed, on_base=None):
             continue
         host = urlparse(url).netloc
         row = (url, status, note, links[url])
-        if host in allowed:
+        if host in allowed or (status == 403 and host in BOT_BLOCKS_403):
             excused.append(row)
         elif on_base is not None and url in on_base:
             inherited.append(row)

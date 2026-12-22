@@ -122,6 +122,7 @@ SAMPLE_CURRENT = 400  # 12-22: current-version addresses asked per run, a new ra
 MIN_INTERVAL = 0.25  # seconds between two requests, over all workers (4 a second)
 RETRY_AFTER_MAX = 60  # a longer Retry-After is cut to this
 TRIES_429 = 3  # more asks after a 429, so four in all
+WAIT_5XX = (5, 30, 90)  # seconds before the 1st, 2nd and 3rd re-ask of an address that answered 5xx
 MIN_CHECKED = 0.8  # share of the picked addresses that must have been checked
 BUDGET = 300  # seconds for the whole check; addresses not reached by then are "not checked"
 
@@ -163,7 +164,7 @@ def probe(url, opener=urllib.request.urlopen, pacer=None, sleep=time.sleep, head
     """Ask one address as Twitterbot. Returns ('ok', ''), ('bad', why) or ('limited', why): limited is a 429 that persisted
     through TRIES_429 more asks, each after the Retry-After the server gave; it says nothing about the address."""
     req = urllib.request.Request(url, headers=headers or {'User-Agent': 'Twitterbot/1.0'})
-    err, net, tries_429 = '', 0, 0
+    err, net, tries_429, tries_5xx = '', 0, 0, 0
     while True:
         if pacer:
             pacer.wait()
@@ -172,6 +173,13 @@ def probe(url, opener=urllib.request.urlopen, pacer=None, sleep=time.sleep, head
                 ct = r.headers.get('Content-Type', '')
                 return ('ok', '') if r.status == 200 and ct.startswith('image/') else ('bad', f'{r.status} {ct}'.rstrip())
         except urllib.error.HTTPError as e:
+            if e.code >= 500 and tries_5xx < len(WAIT_5XX):
+                # 12-22: GitHub Pages answers a passing 502/503 for one or two of ~2,000 addresses on most nights (7 of the 13 red
+                # runs in 30 days were one such address); ask again after a pause. A 5xx that lasts through every ask is still "bad".
+                wait = WAIT_5XX[tries_5xx]
+                tries_5xx += 1
+                sleep(wait)  # this address only: holding the pacer would stall every worker and eat the time budget
+                continue
             if e.code != 429:
                 return 'bad', str(e.code)
             if tries_429 >= TRIES_429:
