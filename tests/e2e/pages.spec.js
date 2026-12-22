@@ -768,8 +768,8 @@ test.describe('Chain page top card says each thing once', () => {
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
       await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
-      // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
-      await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
+      // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
+      await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */

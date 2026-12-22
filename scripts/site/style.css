@@ -155,12 +155,6 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fig-h p{font-size:var(--t-sm);color:var(--ink-2)}
 .fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
 .ld-grid{isolation:isolate}
-.wm-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:var(--wm-o);text-align:center;overflow:hidden} /* 12-03 15:14: above the data so no fill or line covers it; faint enough that the data reads through */
-.wm-s{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;--wf:clamp(22px,3.2vw,34px)}
-.wm-s text{text-anchor:middle;dominant-baseline:central}
-/* the two lines sit as the old two-line block did: name 8.8 px above the middle, address below it */
-.wm-h{font:700 var(--wf)/1.1 var(--f-body);letter-spacing:-.01em;transform:translateY(-8.8px)}
-.wm-u{font:500 12px/1.3 var(--f-mono);transform:translateY(calc(var(--wf) * .55 + 1px))}
 .fig-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}
 .fig-f .acts{display:flex;gap:var(--sp-4)}
 .fig-f a{color:var(--ink-2);text-decoration:none;font-weight:500;display:inline-flex;gap:var(--sp-1);align-items:center}@media (hover:hover){.fig-f a:hover{color:var(--accent-ink);text-decoration:underline}}
@@ -1166,10 +1160,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-tk{stroke:var(--sigsz-axis);stroke-width:1.25}
 .sigsz-t{fill:var(--sigsz-tick);font-size:12px;font-family:var(--f-body)}
 .sigsz-ax{fill:var(--ink);font-size:13px;font-weight:600;font-family:var(--f-body)}
-.sigsz-foot{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:var(--sp-3) 0 0}
-.sigsz-foot p{margin:0}
-.sigsz-foot .fig-wm{min-width:min(100%,390px)}
-@media(max-width:640px){.sigsz-foot .fig-wm{min-width:105px}}
+.sigsz-foot{margin:var(--sp-3) 0 0}
 .sigsz-more{margin:var(--sp-2) 0 0;color:var(--ink-3);font-size:var(--t-sm)}
 .sigsz-more p{margin:var(--sp-2) 0 0}
 .sigsz-n{fill:#fff;font:700 14px var(--f-body);pointer-events:none}
@@ -1936,7 +1927,6 @@ main:focus{outline:none}
 .hot-c .en-y{padding-left:var(--sp-3);color:var(--si)}
 .hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
 .of-cd{margin:var(--sp-2) 0 0;color:var(--ink-2);font-size:var(--t-sm)}.of-cd b{font-size:var(--t-lg);color:var(--ink)} /* O4: neutral, not an alarm */
-.answer .sc-mark{margin:var(--sp-2) 0 0;font:500 11.5px/1.4 var(--f-body);color:var(--ink-3)} /* O8: a screenshot of the stage card keeps where it came from */
 /* F1: the algorithm matrix, family by stage */
 .amx-w{overflow-x:auto;scrollbar-width:thin}
 .amx{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
@@ -1978,12 +1968,9 @@ main:focus{outline:none}
 .ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .yr-list .yl{margin-top:2px}
-.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink-3);opacity:1;pointer-events:none;user-select:none}
-.fig-wm text{text-anchor:end;dominant-baseline:central;font:500 11px var(--f-mono)}
 @media (max-width:640px){
   .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
   .sr-b{padding:4px 2px}
-  .fig-wm .wm-u2{display:none}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
 .am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
@@ -2075,15 +2062,13 @@ main:focus{outline:none}
   .kpi.talk .v svg{width:clamp(140px,16vw,220px);height:auto}.kpi.talk .v svg polyline{vector-effect:non-scaling-stroke}
 }
 @media (max-width:640px){
-  /* a chart head on a phone: the title (with its fold button) has the first line; scope, Share and other chips go below */
-  figure .fig-h .fig-t > h2,figure .fig-h .fig-t > h3{flex:1 1 calc(100% - 60px);margin-right:0}
-  figure .fig-h .fig-t > .mf-b{order:1}
-  figure .fig-h .fig-t > :not(h2):not(h3):not(.mf-b):not(.term){order:2}
-  figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 100px)} /* the ⓘ stays beside the title */
+  /* a chart head on a phone: the title, its round Share and its fold button share the first line (0.7.28: Share no longer takes a row
+     of its own under the title); scope and other chips go below */
+  figure .fig-h .fig-t > h2,figure .fig-h .fig-t > h3{flex:1 1 calc(100% - 112px);margin-right:0}
+  figure .fig-h .fig-t > :is(.mf-b,.fig-sh){order:1}
+  figure .fig-h .fig-t > :not(h2):not(h3):not(.mf-b):not(.term):not(.fig-sh){order:2}
+  figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 152px)} /* the ⓘ stays beside the title */
   figure .fig-h .fig-t > h2 + .scope-l,figure .fig-h .fig-t > h3 + .scope-l{margin-left:0}
-  /* the watermark keeps only "@balance0014", a little smaller, so the address line does not cross data labels */
-  .wm-u,.wm-c-svg text:nth-child(2){display:none}
-  .wm-s{--wf:20px}.wm-h{transform:none}
   /* native-chain names wrap to two lines instead of being cut; cards in a row keep one height */
   .en-nat .en-l .hot-c > b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 }
@@ -2630,7 +2615,6 @@ html.bt .lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip;ove
 html.bt .lp-tab .lp-k{white-space:normal}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
-html.bt .sc-mark{overflow-wrap:anywhere}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
 html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}

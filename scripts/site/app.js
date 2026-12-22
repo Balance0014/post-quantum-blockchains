@@ -2108,9 +2108,9 @@ function fig(o) {
   const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
   /* A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the chart's numbers */
   const own = FIG_SHARE[o.id], url = own ? `${D.site_url}charts/${own}/` : `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`;
-  const share = shareMenu({ id: o.id, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
+  const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b"><div class="fig-top">${o.hint ? `<p class="fig-hint">${esc(o.hint)}</p>` : ""}${WML}</div>${o.body}</div></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
 /* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
 const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
@@ -2125,16 +2125,10 @@ const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
 
-/* the watermark every chart carries in the middle of its plot area, under the data: the X handle and the site address, faint
-   (boss 11-29: "my X account's watermark", in the chart's empty middle). The same block is in the archived images, which are
-   screenshots of these charts, and in the saved /attention/ chart. */
+/* the credit printed on what people take away: the X handle and the site address. 0.7.28 (老板 12-21: "@balance0014 这个我认为没有任何
+   价值，可以不用展现"): the page's own charts carry no watermark; the archived images (buildShots), the saved attention chart
+   (attSave), the share cards, the footer, llms.txt and the data files keep it (scripts/credit_check.py) */
 const WM_H = "@balance0014", WM_U = "balance0014.github.io/post-quantum-blockchains";
-// The watermark is drawn as SVG text, like the in-chart watermarks: it is decoration, so it stays out of the text contrast
-// audit (as HTML text at 7% it was only skipped while data happened to cover it, and failed Lighthouse when nothing did).
-/* 0.7.8 (专页 12-10): on a chart the watermark sits at the right end of the row above the plot (beside the line saying what
-   can be tapped), space nothing else uses, so it covers no word or number; the share images carry their own credit lines */
-const WML = `<svg class="fig-wm" aria-hidden="true" focusable="false"><text x="100%" y="50%">${WM_H}<tspan class="wm-u2"> · ${WM_U}</tspan></text></svg>`;
-const WMC = () => `<div class="wm-c" aria-hidden="true"><svg class="wm-s" focusable="false"><text class="wm-h" x="50%" y="50%">${WM_H}</text><text class="wm-u" x="50%" y="50%">${WM_U}</text></svg></div>`;
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
 const crdLine = (c) => `<p class="crd mono">${esc(`${D.site_url.replace(/^https?:\/\//, "")}chains/${c.id}/`)} · @balance0014 · ${esc(L("crd_v")(D.release.data_version))} · ${esc(L("crd_chk")(c.reviewed))}${hasShot(`cards/${c.id}`) ? ` · ${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a>` : ""}</p>`;
@@ -3736,7 +3730,7 @@ function renderChain() {
       ${holder}${ansMore()}
       ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.slug || D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(D.corr.date === c.reviewed ? "" : fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}<!-- 0.7.24 (设计走查 P0-7): the correction sits with the answer it corrects, beside "Report an error" -->
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a>${noGh()}</div>
-      <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
+</section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     ${D.flash ? flashCard([D.flash], false) : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
@@ -4600,7 +4594,7 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
 const ATT_G = (Wd) => ({ Wd, Ht: 314, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 40 }); /* B8: the unit has a line of its own under the dates */
-function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
+function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, wm = false) { /* wm: the credit in the plot, for the saved image only (attSave) */
   const G = ATT_G(Wd), { ml, mr, mb } = G, Ht = G.Ht + room, mt = G.mt + room, iw = Wd - ml - mr, ih = Ht - mt - mb;
   /* the rolling 7 days is a week-sized number: drawn on the weekly chart only */
   const L7 = gran === "w" && l7on && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
@@ -4669,7 +4663,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
       return `<g class="att-l7">${lead}<circle class="att-pulse" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" aria-hidden="true"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
-    ${(() => { /* the watermark: faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
+    ${wm ? (() => { /* the watermark (saved image only): faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
       const big = Wd < 500, s0 = big ? 22 : 32, s1 = big ? 16 : 22, s2 = big ? 9 : 12, hw = Math.max(WM_H.length * s0 * .66, WM_U.length * s2 * .62) / 2 + 4;
       const wbox = (cx, c) => ({ l: cx - hw, r: cx + hw, t: c - s0, b: c + s1 + s2 * .4 }), hit = (a, o) => o.r > a.l && o.l < a.r && o.b > a.t && o.t < a.b;
       const blocks = [...(LB && LB !== "up" ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
@@ -4678,9 +4672,9 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
       spots.sort((a, b) => a[2] - b[2]);
       const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
       const q = spots.find((q) => !score(q)) ?? spots.reduce((a, q) => (score(q) < score(a) ? q : a), spots[0] || [mx0, my0]);
-      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })()}
+      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })() : ""}
   </svg>`;
-  return LB === "up" ? attChart(rows, eps, log, Wd, gran, l7on, 44) : svgOut;
+  return LB === "up" ? attChart(rows, eps, log, Wd, gran, l7on, 44, wm) : svgOut;
 }
 /* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,
    scripts/wiki_views.py): how much the general public looks the subject up, next to the posts on X */
@@ -4699,7 +4693,6 @@ function wikiChart(W = 720) {
     <circle class="att-pulse" cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en}" aria-hidden="true"/><circle cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en};stroke:var(--surface);stroke-width:1.5"/>
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${yrs.map(([m, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${m.slice(0, 4)}</text>`).join("")}
-    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (W < 500 ? 22 : 26)).toFixed(1)}" text-anchor="middle" style="font:500 ${W < 500 ? 8 : 11}px var(--f-mono)">${WM_U}</text></g>
   </svg>`;
 }
 /* the hover and tap card of the page views chart: one month's views, the change on the month before, and a plain line when it is unusual */
@@ -4955,7 +4948,7 @@ const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
   const foot = (h) => `<text x="48" y="${h + 18}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
-  const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
+  const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7, 0, true)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
   const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 30}" width="1440" height="${(h + 30) * 2}" xmlns="http://www.w3.org/2000/svg"`)
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 30}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
@@ -5032,7 +5025,7 @@ function scatterSection() {
       <div class="sigsz-plot" id="sigsz-plot">${scatterSVG("main")}<div class="sigsz-tip" id="sigsz-tip" hidden></div></div>
       <div class="sigsz-sheet" id="sigsz-sheet" hidden></div>
     </div>
-    <div class="sigsz-foot"><p class="note-small">${esc(L("sz_note"))}</p>${WML}</div>
+    <p class="note-small sigsz-foot">${esc(L("sz_note"))}</p>
     <details class="dsc sigsz-more"><summary>${esc(L("sz_more"))}${ICON_CHEV}</summary>
       <p class="note-small">${esc(L("sz_falcon"))}</p>
       <p class="note-small">${esc(L("sz_skip"))}</p>
@@ -5548,7 +5541,7 @@ function renderOfficial() {
     ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked)))}</p>` : ""}
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
-      <div class="ld-grid" style="--tx:${tx}">${WMC()}
+      <div class="ld-grid" style="--tx:${tx}">
         <div class="ld-row ld-head" aria-hidden="true"><div class="ld-name"></div><div class="ld-track">${Array.from({ length: span }, (_, k) => `<span style="left:${cx(ya + k)}%">${ya + k}</span>`).join("")}</div></div>
         ${LD.rows.map(rowHTML).join("")}
         <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>
