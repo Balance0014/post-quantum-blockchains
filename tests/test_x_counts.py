@@ -41,15 +41,17 @@ class Maths(unittest.TestCase):
     def test_partial_windows_show_nothing(self):
         end = '2026-12-21'
         part = {'chains': {'a': {'days': days(end, [3] * 6)}, 'b': {'days': days(end, [3] * 7)}}}
-        self.assertIsNone(X.of_chain(part, 'a'))  # six days: not a week
+        r6 = X.of_chain(part, 'a')  # six complete days: shown with its span, but no comparison
+        self.assertEqual((r6['n'], r6['days'], r6['from'], r6['prev'], r6['month'], r6['pct']), (18, 6, '2026-12-16', None, None, None))
+        self.assertIsNone(X.of_chain({'chains': {'c': {'days': days(end, [3] * 4)}}}, 'c'))  # four days: not enough
         r = X.of_chain(part, 'b')
-        self.assertEqual((r['n'], r['prev'], r['month'], r['q']), (21, None, None, None))  # nothing before it: no comparison, never 0
+        self.assertEqual((r['n'], r['days'], r['prev'], r['month'], r['q']), (21, 7, None, None, None))  # nothing before it: no comparison, never 0
         self.assertIsNone(X.of_chain(part, 'zzz'))
 
     def test_the_week_ends_at_the_newest_date_of_the_file(self):
         doc = {'chains': {'a': {'days': days('2026-12-21', [1] * 7)}, 'b': {'days': days('2026-12-20', [1] * 7)}}}
         self.assertEqual(X.of_chain(doc, 'a')['end'], '2026-12-21')
-        self.assertIsNone(X.of_chain(doc, 'b'))  # b is one day behind the newest date: its week is not complete
+        self.assertIsNone(X.of_chain(doc, 'b'))  # b is a day behind the newest date: no run ends there
 
 
 class Import(unittest.TestCase):
@@ -79,6 +81,32 @@ class Import(unittest.TestCase):
             self.assertEqual(doc['source'], 'src')
 
 
+    def test_partial_days_are_dropped_and_requery_keeps_the_old_series(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            data = d / 'x.json'
+            data.write_text(json.dumps({'chains': {'bitcoin': {'query': 'old', 'quantum_query': 'oq', 'days': [{'date': '2026-12-20', 'count': 5}], 'quantum_days': []}}}))
+            grok = d / 'g.json'
+            grok.write_text(json.dumps({'chain_counts': {'run_at': '2026-12-22T11:00:00Z', 'source': 's', 'chains': {'bitcoin': {'all': [
+                {'date': '2026-12-19', 'count': 40, 'partial': True}, {'date': '2026-12-20', 'count': 50}, {'date': '2026-12-21', 'count': 60}], 'quantum': []}}, 'failed': {}}}))
+            tsv = d / 'q.tsv'
+            tsv.write_text('id\tname\tticker\tmcap_rank\tall_query\tquantum_query\tredo\nbitcoin\tBitcoin\tBTC\t1\tnew\tnq\t1\n')
+            out = []
+
+            class Sink:
+                def write(self, s): out.append(s)
+            r = IMP.run(grok, tsv, data, {'bitcoin'}, out=Sink())
+            b = json.loads(data.read_text())['chains']['bitcoin']
+            self.assertEqual([x['date'] for x in b['days']], ['2026-12-20', '2026-12-21'])  # the partial day is not stored
+            self.assertEqual(b['days'][0]['count'], 50)  # the series was replaced, the old 5 is not kept as current
+            self.assertEqual((b['query'], b['quantum_query']), ('new', 'nq'))
+            self.assertEqual(b['superseded'][0]['query'], 'old')
+            self.assertEqual(b['superseded'][0]['days'], [{'date': '2026-12-20', 'count': 5}])
+            self.assertEqual(b['superseded'][0]['replaced_on'], '2026-12-22')
+            self.assertEqual(r['requeried'], ['bitcoin'])
+            self.assertIn('requeried: 1 (bitcoin)', ''.join(out))
+
+
 class Page(unittest.TestCase):
     def test_block_for_a_chain_with_data_and_nothing_without(self):
         end = '2026-12-21'
@@ -94,11 +122,11 @@ class Page(unittest.TestCase):
                 return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (out / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
             en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
             self.assertIn('Community talk on X', en)
-            self.assertRegex(en, r'Last 7 days: 140 posts\s+↑ 100% vs last week')
+            self.assertRegex(en, r'Last 7 days \(15 Dec to 21 Dec\): 140 posts\s+↑ 100% vs last week')
             self.assertIn('same week last month 70 posts', en)
-            self.assertRegex(en, r'About quantum: 14 posts\s+↓ 50% vs last week')
-            self.assertRegex(zh, r'近 7 天 140 帖\s+↑ 100% 比上周')
-            self.assertIn('上月同期 70 帖', zh)
+            self.assertRegex(en, r'Of these, about quantum: 14 posts\s+↓ 50% vs last week')
+            self.assertIn('近7天（12-15至12-21）140帖↑100%比上周', re.sub(r'\s+', '', zh))
+            self.assertIn('上月同期70帖', re.sub(r'\s+', '', zh))
             self.assertRegex(zh, r'截至 2026-12-21\s*。')
             self.assertNotIn('Community talk on X', text('chains/bitcoin/index.html'))
             csvs = (out / 'data/chains.csv').read_text(encoding='utf-8').splitlines()

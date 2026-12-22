@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MIN_DAYS = 5  # a run shorter than this is not shown
 MIN_BASE = 5  # last week needs at least this many posts before a percentage is shown
 
 
@@ -44,11 +45,32 @@ def change(n, prev):
     return out
 
 
-def series(days, end):
-    n = window_sum(days, end)
-    if n is None:
+def run_of(days, end):
+    """The latest run of up to 7 complete days ending at `end`: (count, number of days, first day), or None when fewer than MIN_DAYS are on file."""
+    m = {x['date']: x['count'] for x in days}
+    e = dt.date.fromisoformat(end)
+    got = []
+    for i in range(7):
+        d = (e - dt.timedelta(days=i)).isoformat()
+        if d not in m:
+            break
+        got.append(d)
+    if len(got) < MIN_DAYS:
         return None
-    return dict(change(n, window_sum(days, end, 7)), month=window_sum(days, end, 28))
+    return sum(m[d] for d in got), len(got), got[-1]
+
+
+def series(days, end):
+    """This week (a run of 5 to 7 complete days; the span is stated) and, only when it is a full 7 days, the comparison with last week and with 4 weeks earlier."""
+    r = run_of(days, end)
+    if r is None:
+        return None
+    n, k, first = r
+    out = {'n': n, 'days': k, 'from': first, 'prev': None, 'pct': None, 'dir': None, 'month': None}
+    if k == 7:
+        out.update(change(n, window_sum(days, end, 7)))
+        out['month'] = window_sum(days, end, 28)
+    return out
 
 
 def of_chain(doc, cid, end=None):

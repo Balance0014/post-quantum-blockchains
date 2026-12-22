@@ -722,7 +722,8 @@ def x_community_errors(root=None):
     except Exception:
         return out
     for cid,c in old.get('chains',{}).items():
-        for k in ('days','quantum_days'):
+        for k,qk in (('days','query'),('quantum_days','quantum_query')):
+            if doc.get('chains',{}).get(cid,{}).get(qk)!=c.get(qk): continue  # the query changed (the old series is kept under superseded): a new series
             new={x['date']:x['count'] for x in doc.get('chains',{}).get(cid,{}).get(k,[])}
             for x in c.get(k,[]):
                 if new.get(x['date'])!=x['count']: out.append(f'x_community: {cid}.{k} {x["date"]} was {x["count"]} and may not change or disappear')

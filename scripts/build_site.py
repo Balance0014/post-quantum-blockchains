@@ -1752,7 +1752,8 @@ def xc_csv(v):
     x = v.get('xc') or {}
     q = x.get('q') or {}
     f = lambda n: '' if n is None else n
-    return [f(x.get('n')), f(x.get('prev')), f(q.get('n')), f(q.get('prev')), x.get('end', '')]
+    full = lambda r: r.get('days') == 7  # the _7d columns are full weeks only
+    return [f(x.get('n') if full(x) else None), f(x.get('prev')), f(q.get('n') if q and full(q) else None), f(q.get('prev')), x.get('end', '')]
 
 
 def sig_sets_csv(v):
