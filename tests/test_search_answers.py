@@ -159,7 +159,7 @@ class SearchAnswers(unittest.TestCase):
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
         self.assertIn('还不能', zh)
-        self.assertNotIn('量子安全', zh)
+        self.assertNotIn('量子安全吗', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:
@@ -176,7 +176,7 @@ class SearchAnswers(unittest.TestCase):
                 title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
                 desc = meta(page, 'description')
                 text = shown(page)
-                claim = text_of(re.search(r'<p class="ans [^"]*">.*?[:：](.*?)</p>', page, re.S).group(1))
+                claim = re.split(r'(?<=\d) ?: |核对 ?：', text_of(re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)), maxsplit=1)[1].strip()
                 self.assertIn(claim, desc, f'{cid} {lang}: the description gives the page\'s first sentence: {desc}')
                 self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
                 self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')

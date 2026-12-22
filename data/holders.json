@@ -322,7 +322,7 @@
   "stage": 4,
   "answer": {
    "en": "Opt-in from the command line (algokey); Ed25519 stays the default.",
-   "zh": "用命令行 algokey 自行启用；默认仍是 Ed25519。"
+   "zh": "用命令行自行启用；默认仍是 Ed25519。"
   },
   "signs": {
    "en": "Ed25519 by default; Falcon-1024 if you opt in",

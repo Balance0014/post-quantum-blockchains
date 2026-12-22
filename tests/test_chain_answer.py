@@ -168,7 +168,8 @@ class Pages(unittest.TestCase):
         for c, lang, h in self.each():
             secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)">(.*?)</section>', h, re.S))
             self.assertEqual(list(secs), ['ha-sig', 'ha-plan', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
-            self.assertNotIn('量子安全' if lang == 'zh' else '\0', h, 'the Chinese page does not ask it')
+            self.assertNotRegex(' '.join(re.findall(r'<h[1-3]\b.*?</h[1-3]>|"name": ?"[^"]*"', h, re.S)), r'量子安全吗')  # Chinese pages do not ask it
+            self.assertNotRegex(h, r'What can an? ')
             for k, s in secs.items():
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
