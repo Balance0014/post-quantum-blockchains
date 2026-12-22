@@ -50,8 +50,13 @@ POST_CHECKED = {'en': 'Post ↗ · this post checked ', 'zh': '原帖 ↗ · 本
 POST_DATE = {'en': re.compile(r'\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}'), 'zh': re.compile(r'\d{4}-\d{2}-\d{2}')}
 
 
+ARCHIVED = {'en': ' Archived ↗', 'zh': ' 存档 ↗'}  # 12-22: the patrol's source_archive.py adds this link after the source on some rows
+
+
 def is_template_row(text, lang):
     pre, suf = TEMPLATE_ROWS[lang]
+    if text.endswith(suf + ARCHIVED[lang]):
+        text = text[:-len(ARCHIVED[lang])]
     mid = text[len(pre):-len(suf)] if text.startswith(pre) and text.endswith(suf) else None
     if mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid:
         return True
@@ -220,7 +225,7 @@ def main():
         rels = DEFAULT_PAGES
     over, total_long, total_rep = 0, 0, 0
     post_bad = []
-    counts, base = {}, None
+    counts, found, base = {}, {}, None
     if args.baseline:
         import json
         base = json.loads(Path(args.baseline).read_text(encoding='utf-8'))
@@ -240,6 +245,7 @@ def main():
             post_bad += [f'{lang} /{rel}: X post summary of {len(x["text"])} characters is over the limit {XPOST_LIMIT[lang]}: {x["text"][:80]}' for x in r['post_over']]
             over += bool(r['long'] or r['repeated'])
             counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases'])}
+            found[f'{lang} /{rel}'] = {'long': r['long'], 'repeated': [s for s, _ in r['repeated']], 'phrases': r['phrases']}
             print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {len(r["phrases"]):>6} {nj:>14}')
             if args.verbose:
                 for t in r['long']:
@@ -266,6 +272,9 @@ def main():
                  for kind in ('long', 'repeated', 'phrases') if v[kind] > base[k].get(kind, v[kind])]
         for w in worse:
             print('MORE THAN THE BASELINE ' + w)
+            k, kind = w.split(': ')[0], w.split(': ')[1].split(' ')[0]
+            for t in found.get(k, {}).get(kind, [])[:12]:  # 12-22: name the text, so the patrol issue says what to fix
+                print(f'    {kind}: {t[:120]}')
         if worse:
             print(f'FAILED: text got denser than {args.baseline}; shorten it, or record a reviewed new baseline with --write-baseline')
             return 1

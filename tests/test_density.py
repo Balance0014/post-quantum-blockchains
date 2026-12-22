@@ -44,6 +44,12 @@ class Phrases(unittest.TestCase):
         self.assertTrue(density.is_template_row('Status: Open · Source ↗', 'en'))
         self.assertFalse(density.is_template_row('Status: Open · github.com · Source ↗', 'en'))
 
+    # 12-22: the patrol adds "Archived ↗" after the source link; the row is still the template (the 12-22 patrol failed on Avalanche)
+    def test_status_row_with_archived_link_is_a_template(self):
+        self.assertTrue(density.is_template_row('Status: Open draft; not merged · Source ↗ Archived ↗', 'en'))
+        self.assertTrue(density.is_template_row('状态：未合并的草稿 · 出处 ↗ 存档 ↗', 'zh'))
+        self.assertFalse(density.is_template_row('Status: Open draft; not merged · Source ↗ Archived ↗ and more', 'en'))
+
     def test_post_check_line_is_a_template_but_dates_in_text_still_count(self):
         page = """<html><body><main>
 <div>原帖 ↗ · 本帖核对 2026-11-28</div><div>原帖 ↗ · 本帖核对 2026-11-28</div>
