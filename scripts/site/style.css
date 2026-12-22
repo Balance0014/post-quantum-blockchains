@@ -811,6 +811,10 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .dsc>summary::-webkit-details-marker{display:none}
 .dsc>summary>.chev{flex:none;margin-left:0}
 .dsc[open]>summary>.chev{transform:rotate(180deg)}
+/* 0.7.28: a chain page's evidence, one closed row under a section-sized title; open, a tight list (the type of each source beside it) */
+.ev-d>summary{color:var(--ink);gap:var(--sp-3)}.ev-d>summary h2{margin:0;font-size:var(--t-xl)}.ev-d>summary .ev-n{font-size:var(--t-sm);font-weight:500;color:var(--ink-3)}
+.ev-b{display:grid;gap:var(--sp-2)}.ev-b ul.src{gap:0;line-height:20px;font-size:var(--t-sm)}.ev-b ul.src li{padding-block:12px}
+.ev-b .src a{display:inline-block;vertical-align:top;min-height:0;padding-block:12px;margin-block:-12px}.ev-b .src .sk{display:inline;margin-left:8px;white-space:nowrap} /* a row is 44px: each link's finger area (12px above and below its 20px line) is its row's padding, so the lines sit 20px apart within a row and the bullet stays on the first */
 @media (hover:hover){.dsc>summary:hover{color:var(--ink)}}
 .dd.open .chev{transform:rotate(180deg)}
 .dd-list{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:100%;width:max-content;max-width:min(320px,90vw);margin:0;padding:var(--sp-1);list-style:none;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop);outline:none}
@@ -1143,9 +1147,9 @@ footer.site{contain-intrinsic-size:auto 280px}
 
 
 /* signature size scatter (P108) */
-.sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
-.sigsz-h h2{margin:0;font-size:var(--t-xl)}
+.sigsz{margin:var(--sp-6) 0 var(--sp-4);padding:var(--sp-4) var(--sp-4) var(--sp-1);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.sigsz-h{display:flex;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
+.sigsz-h h2{margin:0;font-size:var(--t-xl);flex:1 1 0;min-width:0}
 /* 0.7.24: one segmented control, both halves on one line, as a mode switch looks in a mature product */
 .sigsz-tog{display:inline-flex;gap:0;margin:var(--sp-3) 0 var(--sp-2);padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
 .sigsz-tog .btn{border:0;border-radius:999px;background:none;min-height:36px;padding-inline:14px;white-space:nowrap;color:var(--ink-2)}
@@ -1382,13 +1386,13 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   /* a defined term in a section label: the dotted line stays under the word, the target is 44px */
   .scope-l .term{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px;border-bottom:0;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
   /* a source on its own line ("Source: github.com ↗"), in a list of sources or in a table cell: the line grows to 44px */
-  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-flex;align-items:center;min-height:44px}
+  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-block;vertical-align:top;min-height:44px} /* 0.7.28: a block that wraps like text, not inline-flex: a flex link laid each word group of a long title out as a column ("post-quantum world" stacked, 老板 12-21); top-aligned, so its first line sits on the line of the words or bullet before it */
   /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
   #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.tl-closed a,.v-k{position:relative} /* .tl-closed: "Closed without merge: A (date) link; B (date) link", links inside one sentence */
   #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after,.tl-closed a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .v-k::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
   .ql li > a,.qnames a,.box .row a,.am,.rc,.rr,.qrisk{min-height:44px;box-sizing:border-box}
-  .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
+  .ql li > a,.qnames a,.box .row a{display:inline-block;vertical-align:top;padding-block:11px}
   .cum .pt::after{content:"";position:absolute;inset:-18px;border-radius:50%} /* 8px dot + 2 x 18 = a 44px target (12-16) */
   .xc{position:relative}.xc::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px} /* a chain name on /x/: 20px line + 2 x 12 */
 }
@@ -2110,7 +2114,7 @@ main:focus{outline:none}
 .dzq .search:focus-within{box-shadow:none}
 .dzq .search input{width:100%;box-sizing:border-box;border:1px solid var(--line-2);background:var(--surface);padding:var(--sp-2) var(--sp-3) var(--sp-2) 34px;min-height:44px;height:auto;border-radius:var(--r-md);font-size:16px}
 .dzq .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
+.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400;white-space:nowrap}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
 
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
@@ -2348,7 +2352,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 html[data-app="ready"] .lp-tab:not(.all) .lp-x{display:none}
 .lp-more{margin-top:var(--sp-2)}
 html:not([data-app="ready"]) .lp-more{display:none}
-.fl-fold{margin:var(--sp-4) 0}
+.fl-fold{margin:var(--sp-4) 0}.page > .fl-fold{margin-block:0} /* 0.7.28: in the page grid its gap is the space; three closed rows in a row stand evenly */
 .fl-fold>.card.flash{margin-top:var(--sp-2)}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
