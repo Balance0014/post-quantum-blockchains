@@ -13695,8 +13695,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
-    "en": "Contracts can verify ML-DSA-44/65/87 (standard parameters, FIPS 204 pure mode with a caller-chosen context string); accounts still sign with Ed25519",
-    "zh": "合约可以验证 ML-DSA-44/65/87（标准参数，FIPS 204 纯模式，签名上下文字符串由调用方指定）；账户仍用 Ed25519 签名"
+    "en": "Contracts can verify ML-DSA-44/65/87 (standard parameters, FIPS 204 pure mode with a caller-chosen context string); ordinary accounts still sign with Ed25519",
+    "zh": "合约可以验证 ML-DSA-44/65/87（标准参数，FIPS 204 纯模式，签名上下文字符串由调用方指定）；普通账户仍用 Ed25519 签名"
    },
    "algo_chips": [
     "fips204"
@@ -13707,26 +13707,26 @@
     "zh": "拜占庭容错（BFT） · SCP"
    },
    "holder_can_use_today": {
-    "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary accounts (addresses starting with G) and every transaction envelope still sign with Ed25519.",
-    "zh": "主网上，Soroban 合约账户现在可以要求 ML-DSA 签名，因为协议版本 30 加入了 ML-DSA 验证。普通账户（以 G 开头的地址）和所有交易信封仍用 Ed25519 签名。"
+    "en": "Ordinary accounts (addresses starting with G) have no post-quantum option. A contract account, a new address starting with C, can require ML-DSA on mainnet; third-party wallets offer this, some in beta and not yet audited by an outside firm.",
+    "zh": "普通账户（G 开头的地址）没有抗量子选项。合约账户是另一个 C 开头的新地址，在主网上可以要求 ML-DSA 签名；已有第三方钱包提供，有的还是测试版，也没经过外部审计。"
    },
    "agility": "unknown",
    "note": {
-    "en": "Protection exists only inside a custom contract account that someone has to write and deploy; no official ML-DSA account contract was found. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
-    "zh": "保护只存在于自定义合约账户里，合约得有人编写和部署，目前未找到官方的 ML-DSA 账户合约。以 G 开头的地址本身就是 Ed25519 公钥，在加入抗量子签名者之前，经典账户的公钥始终暴露在链上。"
+    "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
+    "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，经典账户的公钥始终暴露在链上。"
    },
    "four": {
     "today": {
-     "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary accounts (addresses starting with G) and every transaction envelope still sign with Ed25519.",
-     "zh": "主网上，Soroban 合约账户现在可以要求 ML-DSA 签名，因为协议版本 30 加入了 ML-DSA 验证。普通账户（以 G 开头的地址）和所有交易信封仍用 Ed25519 签名。"
+     "en": "Ordinary accounts (addresses starting with G) have no post-quantum option. A contract account, a new address starting with C, can require ML-DSA on mainnet; third-party wallets offer this, some in beta and not yet audited by an outside firm.",
+     "zh": "普通账户（G 开头的地址）没有抗量子选项。合约账户是另一个 C 开头的新地址，在主网上可以要求 ML-DSA 签名；已有第三方钱包提供，有的还是测试版，也没经过外部审计。"
     },
     "watch": {
-     "en": "Protection exists only inside a custom contract account that someone has to write and deploy; no official ML-DSA account contract was found. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
-     "zh": "保护只存在于自定义合约账户里，合约得有人编写和部署，目前未找到官方的 ML-DSA 账户合约。以 G 开头的地址本身就是 Ed25519 公钥，在加入抗量子签名者之前，经典账户的公钥始终暴露在链上。"
+     "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
+     "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，经典账户的公钥始终暴露在链上。"
     },
     "can": {
-     "en": "Developers and wallets can build a Soroban custom account that checks ML-DSA signatures and hold XLM in it on mainnet. Ordinary users have no built-in option yet.",
-     "zh": "开发者和钱包可以编写校验 ML-DSA 签名的 Soroban 自定义账户，在主网上把 XLM 存进去。普通用户暂时没有内置选项。"
+     "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address, so moving to one means transferring the balance, and some services do not support C addresses yet; check a wallet's audit status first.",
+     "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换新地址、把余额转过去，有些服务还不支持 C 开头的地址；用哪个钱包都先看它有没有经过审计。"
     },
     "next": {
      "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027), and the signature-format discussion #2057 that prepares for it.",
@@ -13734,19 +13734,19 @@
     }
    },
    "stage_basis": {
-    "en": "Since Protocol 30 implemented CAP-0087, mainnet smart contracts can verify ML-DSA signatures, but accounts still sign with Ed25519.",
-    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名。"
+    "en": "Since Protocol 30 implemented CAP-0087, mainnet smart contracts can verify ML-DSA signatures, but ordinary accounts still sign with Ed25519.",
+    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但普通账户仍用 Ed25519 签名。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "SDF signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish roadmaps (a pledge). Its own update of 2026-12-04 moves post-quantum signers for classic accounts up to Q1 2027.",
-    "zh": "SDF 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布路线图（承诺，不是路线图）。它自己 2026-12-04 的更新把经典账户的抗量子签名者提前到 2027 年第一季度。",
-    "is_check_date": false,
+    "date": "2026-12-15",
+    "text": "A mainnet transfer of 1 MGUSD from a Crossmint contract account was authorized by an ML-DSA-87 signer (ledger 66,014,594); Crossmint and MoneyGram announced it on 17 December. We read the 4,627-byte ML-DSA-87 signature in the transaction. The fee was paid by an ordinary account.",
+    "zh": "主网上一笔 1 MGUSD 的转账从 Crossmint 合约账户转出，由 ML-DSA-87 签名者授权（第 66,014,594 号账本）；Crossmint 和 MoneyGram 在 12 月 17 日公布。我们在交易里读到了 4,627 字节的 ML-DSA-87 签名。手续费由普通账户支付。",
     "pq": "core",
     "news": {
-     "en": "Stellar's foundation pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
-     "zh": "Stellar 基金会承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
-    }
+     "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature.",
+     "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子的 ML-DSA-87 签名转了 1 MGUSD。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -13862,6 +13862,28 @@
      }
     },
     {
+     "date": "2026-12-07",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Manatee Wallet, a third-party wallet, deployed its contracts on mainnet: an account with a new C address, confirmed with an ML-DSA passkey or with an ML-DSA-87 key added beside an ordinary one. It is in beta and has had no outside audit yet.",
+     "zh": "第三方钱包 Manatee Wallet 把合约部署到主网：账户用 C 开头的新地址，付款用 ML-DSA 通行密钥确认，或在普通通行密钥旁再加一把 ML-DSA-87 密钥。它仍是测试版，还没有外部审计。",
+     "status": {
+      "en": "Mainnet, beta; third party; not audited",
+      "zh": "主网测试版；第三方；未经审计"
+     },
+     "source_url": "https://github.com/lightsail-network/manatee-wallet/commit/a511c3ec08d312da9b2f00de1b8814b085234309",
+     "extra_sources": [
+      "https://github.com/lightsail-network/manatee-wallet/blob/a6887a363401be6c6fb03aae7928b8ab4b244165/README.md"
+     ],
+     "progress": false,
+     "news": {
+      "en": "A third-party Stellar wallet with quantum-resistant ML-DSA keys reached mainnet in beta, not yet audited.",
+      "zh": "一个用抗量子 ML-DSA 密钥的第三方 Stellar 钱包在主网推出测试版，尚未审计。"
+     },
+     "verified": true,
+     "pq": "core"
+    },
+    {
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
@@ -13887,6 +13909,72 @@
       "en": "Stellar's foundation pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
       "zh": "Stellar 基金会承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
      }
+    },
+    {
+     "date": "2026-12-11",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Nido, a third-party wallet on testnet, made new accounts need both a passkey signature and an ML-DSA-65 signature by default (pull request #413). No mainnet version and no outside audit yet.",
+     "zh": "测试网上的第三方钱包 Nido 把新账户改为默认同时需要通行密钥签名和 ML-DSA-65 签名（PR #413）。还没有主网版本，也没有外部审计。",
+     "status": {
+      "en": "Testnet; third party; not audited",
+      "zh": "测试网；第三方；未经审计"
+     },
+     "source_url": "https://github.com/nidohq/nido/pull/413",
+     "extra_sources": [
+      "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx"
+     ],
+     "progress": false,
+     "news": {
+      "en": "A third-party Stellar testnet wallet, Nido, now requires a quantum-resistant ML-DSA-65 signature by default; testnet only.",
+      "zh": "第三方 Stellar 钱包 Nido 的新账户默认要求抗量子 ML-DSA-65 签名；仅限测试网。"
+     },
+     "verified": true,
+     "pq": "core"
+    },
+    {
+     "date": "2026-12-14",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Crossmint released v3.0.0 of its smart account contract with ML-DSA-65 and ML-DSA-87 signers, alone or in a multisig. An existing v2 contract account upgrades in place. Halborn reviewed the changes before the release.",
+     "zh": "Crossmint 发布智能账户合约 v3.0.0，加入 ML-DSA-65 和 ML-DSA-87 签名者，可单独用或放进多签；已有的 v2 合约账户可原地升级。发布前由 Halborn 审查过改动。",
+     "status": {
+      "en": "Released; third party",
+      "zh": "已发布；第三方"
+     },
+     "source_url": "https://github.com/crossmint/stellar-smart-account/releases/tag/v3.0.0",
+     "extra_sources": [
+      "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx"
+     ],
+     "progress": false,
+     "news": {
+      "en": "Crossmint, a third party, added quantum-resistant ML-DSA signers to its Stellar account contract.",
+      "zh": "第三方 Crossmint 给它的 Stellar 账户合约加入了抗量子 ML-DSA 签名者。"
+     },
+     "verified": true,
+     "pq": "core"
+    },
+    {
+     "date": "2026-12-15",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "A mainnet transfer of 1 MGUSD from a Crossmint contract account was authorized by an ML-DSA-87 signer (ledger 66,014,594); Crossmint and MoneyGram announced it on 17 December. We read the 4,627-byte ML-DSA-87 signature in the transaction. The fee was paid by an ordinary account.",
+     "zh": "主网上一笔 1 MGUSD 的转账从 Crossmint 合约账户转出，由 ML-DSA-87 签名者授权（第 66,014,594 号账本）；Crossmint 和 MoneyGram 在 12 月 17 日公布。我们在交易里读到了 4,627 字节的 ML-DSA-87 签名。手续费由普通账户支付。",
+     "status": {
+      "en": "Mainnet transaction; third party; does not raise the stage",
+      "zh": "主网交易；第三方；不提升阶段"
+     },
+     "source_url": "https://stellar.expert/explorer/public/tx/b73797a915f81f5c2cdedd51189aba2474abaf676f3e95133fa50aa2dd886caf",
+     "extra_sources": [
+      "https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram"
+     ],
+     "progress": false,
+     "news": {
+      "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature.",
+      "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子的 ML-DSA-87 签名转了 1 MGUSD。"
+     },
+     "verified": true,
+     "pq": "core"
     }
    ],
    "unverified": [],
@@ -13977,9 +14065,10 @@
     "stellar/stellar-protocol issues/PRs: 'quantum', 'ML-DSA' — PRs #1946, #2022 (CAP-0087)",
     "stellar/stellar-core issues/PRs: 'quantum' — none relevant",
     "Stellar GitHub discussions 'quantum': #1915 (CAP-0087 discussion), #2057 (PQ signer format), #1830 (Falcon host function idea), #1921, #2015",
-    "stellar/soroban-examples and OpenZeppelin/stellar-contracts file trees: no ML-DSA account contract",
+    "stellar/soroban-examples and OpenZeppelin/stellar-contracts file trees: no ML-DSA account contract (outdated: soroban-examples added ml_dsa_account on 2026-12-09)",
     "Horizon mainnet and testnet: current_protocol_version 30; first Protocol 30 mainnet ledger 65633432 (2026-11-23T17:00:06Z)",
-    "stellar.org blog: Quantum Preparedness Plan (2026-06-09)"
+    "stellar.org blog: Quantum Preparedness Plan (2026-06-09)",
+    "stellar/stellar-docs quantum-readiness pages (index and ecosystem, commit 5b2be57f92), lightsail-network/manatee-wallet, crossmint/stellar-smart-account v3.0.0, nidohq/nido, and transaction b73797a9…caf on Horizon (2026-12-22)"
    ],
    "sources": [
     "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
@@ -13987,7 +14076,11 @@
     "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
     "https://github.com/orgs/stellar/discussions/2057",
     "https://stellar.expert/explorer/public/ledger/65633432",
-    "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update"
+    "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+    "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/index.mdx",
+    "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx",
+    "https://github.com/lightsail-network/manatee-wallet/blob/a6887a363401be6c6fb03aae7928b8ab4b244165/README.md",
+    "https://github.com/stellar/soroban-examples/commit/53536cff84f45f2a436f00afd3a9e7eb208cc783"
    ],
    "network": {
     "probe": {
@@ -14005,7 +14098,7 @@
      "stellar/stellar-protocol"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "planned",
     "en": "Stellar's Quantum Preparedness Plan would let classic accounts add a post-quantum signer through set_options in 2027, after which the old signer can be removed.",
@@ -14014,8 +14107,8 @@
     "grade": "official"
    },
    "status_note": {
-    "en": "Deployed on mainnet at contract level; no account-level option",
-    "zh": "主网合约层已部署，账户层没有选项"
+    "en": "Deployed on mainnet at contract level; no option for ordinary accounts",
+    "zh": "主网合约层已部署，普通账户没有选项"
    },
    "basis_cite": {
     "url": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
@@ -14026,8 +14119,8 @@
     "supports": "CAP-0087, host functions for ML-DSA signature verification, implemented in Protocol 30."
    },
    "algo_label": {
-    "en": "ML-DSA (live on mainnet for smart contracts; no account-level option)",
-    "zh": "ML-DSA（主网合约层已部署；账户层暂无）"
+    "en": "ML-DSA (live on mainnet for contract accounts; no option for ordinary accounts)",
+    "zh": "ML-DSA（主网合约账户可用；普通账户暂无）"
    },
    "basis_parts": [
     {
@@ -14041,8 +14134,8 @@
      "supports": "CAP-0087, host functions for ML-DSA signature verification, implemented in Protocol 30."
     },
     {
-     "en": "but accounts still sign with Ed25519.",
-     "zh": "但账户仍用 Ed25519 签名。",
+     "en": "but ordinary accounts still sign with Ed25519.",
+     "zh": "但普通账户仍用 Ed25519 签名。",
      "url": "https://github.com/orgs/stellar/discussions/2057",
      "label": {
       "en": "Stellar discussion #2057",
@@ -14067,8 +14160,8 @@
      "since_tag": "fork",
      "source": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md#L71-L119",
      "note": {
-      "en": "Contract host function. Accounts still sign with Ed25519. No official account contract; community contracts already use it (second-hand count).",
-      "zh": "合约宿主函数。账户仍用 Ed25519 签名。没有官方账户合约；社区合约已在使用（二手统计）。"
+      "en": "Contract host function. Ordinary accounts still sign with Ed25519. Stellar publishes an example contract account; third-party wallets use these checks.",
+      "zh": "合约宿主函数。普通账户仍用 Ed25519 签名。Stellar 发布了示例合约账户；第三方钱包在用这些验证。"
      }
     },
     {

@@ -492,6 +492,30 @@
      "zh": "此前写着只核实到命令行。桌面钱包源码的收款页生成的就是抗量子地址；安卓钱包的 README 写明新钱包自带两个抗量子账户。我们读的是代码和 README，没有运行钱包。"
     }
    ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "Third-party wallets already offer ML-DSA accounts",
+    "zh": "第三方钱包已提供 ML-DSA 账户"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had said that only a contract somebody writes can require ML-DSA. Third-party wallets and account contracts already do it on mainnet, some in beta and not yet audited. Ordinary accounts still have no option, so the stage stays 2.",
+     "zh": "此前写着只有别人另写的合约才能要求 ML-DSA。第三方钱包和账户合约已经在主网上做到，有的还是测试版、未经审计。普通账户仍没有选项，阶段仍是 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added four third-party rows: 7, 11, 14 and 15 Dec 2026.",
+     "zh": "补上 4 条第三方记录：2026-12-07、12-11、12-14 和 12-15。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
   }
  ]
 }

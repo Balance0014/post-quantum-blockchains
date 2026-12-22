@@ -969,21 +969,21 @@
  },
  "stellar": {
   "today": {
-   "en": "Ordinary accounts have no post-quantum option; on mainnet only a custom Soroban contract account that someone writes can require an ML-DSA signature.",
-   "zh": "普通账户没有抗量子选项；主网上只有他人编写的自定义 Soroban 合约账户可以要求 ML-DSA 签名。"
+   "en": "Ordinary accounts (addresses starting with G) have no post-quantum option. A contract account, a new address starting with C, can require ML-DSA on mainnet; third-party wallets offer this, some in beta and not yet audited by an outside firm.",
+   "zh": "普通账户（G 开头的地址）没有抗量子选项。合约账户是另一个 C 开头的新地址，在主网上可以要求 ML-DSA 签名；已有第三方钱包提供，有的还是测试版，也没经过外部审计。"
   },
   "signal": {
    "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G), and the signature-format discussion #2057 that prepares for it.",
    "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP，以及为此铺路的签名格式讨论 #2057。"
   },
   "action": {
-   "en": "There is no post-quantum step to take for ordinary accounts now; an address starting with G is the Ed25519 public key itself, so classic accounts stay exposed.",
-   "zh": "普通账户现在没有需要采取的抗量子步骤；以 G 开头的地址本身就是 Ed25519 公钥，经典账户的公钥是公开的。"
+   "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address, so moving to one means transferring the balance, and some services do not support C addresses yet; check a wallet's audit status first.",
+   "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换新地址、把余额转过去，有些服务还不支持 C 开头的地址；用哪个钱包都先看它有没有经过审计。"
   },
   "stage": 2,
   "answer": {
-   "en": "Ordinary accounts sign with Ed25519; only a custom contract can require ML-DSA.",
-   "zh": "普通账户用 Ed25519 签名；只有自写的合约能要求 ML-DSA。"
+   "en": "Ordinary accounts sign with Ed25519; only a separate contract account can require ML-DSA.",
+   "zh": "普通账户用 Ed25519 签名；只有另开的合约账户能要求 ML-DSA。"
   },
   "signs": {
    "en": "Ed25519",

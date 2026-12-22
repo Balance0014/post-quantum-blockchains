@@ -2759,6 +2759,8 @@ def safe_answer(v, nm):
     # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
     st = f' (stage {s}, {label})'
     first = (f'No post-quantum signature on {ps} mainnet yet; no public plan found.' if s == 0 else
+             # 0.7.30: contracts on this mainnet already check such signatures (Stellar), so only ordinary transfers have none
+             f'Ordinary transfers on {ps} mainnet have no post-quantum signature yet{st}.' if s < 3 and v.get('pqc') == 'running' and v.get('netw') == 'mainnet' else
              f'No post-quantum signature on {ps} mainnet yet{st}.' if s < 3 else
              f'Post-quantum signatures are on {ps} public testnet, not mainnet{st}.' if s == 3 else
              f'Holders can opt in to post-quantum signatures on {ps} mainnet{st}.' if s == 4 else

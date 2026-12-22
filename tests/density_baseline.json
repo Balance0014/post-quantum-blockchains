@@ -738,7 +738,7 @@
  },
  "en /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 39,
   "long": 6,
   "phrases": 9,
   "repeated": 0,
@@ -874,7 +874,7 @@
  },
  "en /changes/": {
   "chips_card": 0,
-  "ext_links": 175,
+  "ext_links": 179,
   "long": 1,
   "phrases": 0,
   "repeated": 0,
@@ -1722,9 +1722,9 @@
  },
  "zh /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 39,
   "long": 9,
-  "phrases": 12,
+  "phrases": 18,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1858,7 +1858,7 @@
  },
  "zh /changes/": {
   "chips_card": 0,
-  "ext_links": 175,
+  "ext_links": 179,
   "long": 1,
   "phrases": 1,
   "repeated": 0,

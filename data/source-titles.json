@@ -217,6 +217,8 @@
   "https://www.near.org/blog/near-quantum-safe-roadmap": "NEAR: quantum-safe roadmap",
   "https://github.com/quantumpurse/quantum-purse": "Quantum Purse in quantumpurse/quantum-purse",
   "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml": "Receive page of the Q-BitX desktop wallet",
-  "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md": "Q-BitX Android wallet README"
+  "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md": "Q-BitX Android wallet README",
+  "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/index.mdx": "Stellar docs: Quantum Readiness",
+  "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx": "Stellar docs: Post-Quantum Projects on Stellar"
  }
 }

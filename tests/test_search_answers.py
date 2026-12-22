@@ -152,6 +152,12 @@ class SearchAnswers(unittest.TestCase):
                     self.assertEqual(B.banned_words(a), [], a)
                     self.assertNotRegex(a.replace("not a security rating", '').replace('不是安全评级', ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
 
+    def test_a_chain_whose_contracts_check_such_signatures_speaks_of_ordinary_transfers(self):
+        # Stellar, 12-22: a contract account's transfer on mainnet already carries an ML-DSA-87 signature
+        page = shown(read(self.site, 'chains/stellar'))
+        self.assertIn("Ordinary transfers on Stellar's mainnet have no post-quantum signature yet", page)
+        self.assertNotIn("No post-quantum signature on Stellar's mainnet", page)
+
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
         self.assertIn("No post-quantum signature on Bitcoin's mainnet yet (stage 2, Proposal). A record of what is live, not a security rating.", shown_lines(re.search(r'<h2>Is Bitcoin quantum safe\?</h2>\s*<div class="hs-b">(.*?)</div>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))

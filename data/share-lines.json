@@ -204,8 +204,8 @@
  },
  "stellar": {
   "stage": 2,
-  "en": "Ordinary accounts have no quantum-resistant option. Only a custom contract account that someone writes can require one.",
-  "zh": "普通账户还没有抗量子选项，只有别人另写的合约账户可以要求用。",
+  "en": "Ordinary accounts have no quantum-resistant option. A separate contract account can require one, through third-party wallets.",
+  "zh": "普通账户还没有抗量子选项；另开的合约账户可以要求用，由第三方钱包提供。",
   "src": "hold.today"
  },
  "sui": {
