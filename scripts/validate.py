@@ -872,6 +872,96 @@ def stage_text_errors(chains,holders,edge):
     return out
 
 
+# 0.7.29 (final acceptance, 12-23): the same fact is written in several files and only some were updated. A sentence about now
+# (share line, For holders, the four answers, latest step, recent work, stage and algorithm lines) may not still promise a
+# step that a dated timeline row records as done, and may not call a proposal Draft or Final against its latest dated row.
+NOW_FIELDS=('holder_can_use_today','stage_basis','algo','note','migration','agility_note')
+def now_texts(c,holders,lines):
+    """(where, text) for every sentence of a chain that describes the present, in both languages."""
+    cid=c['id']; out=[]
+    def add(where,obj):
+        for t in json_strings(obj):
+            if isinstance(t,str) and t.strip(): out.append((where,t))
+    for f in NOW_FIELDS: add(f'chains.json {cid}.{f}',c.get(f))
+    for f in ('today','watch','next','can'): add(f'chains.json {cid}.four.{f}',(c.get('four') or {}).get(f))
+    ls=c.get('latest_step') or {}
+    add(f'chains.json {cid}.latest_step',{'en':ls.get('text'),'zh':ls.get('zh')})
+    rw=c.get('recent_work') or {}
+    add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
+    h=holders.get(cid) or {}
+    for f in ('today','signal','action','signal_items'): add(f'holders.json {cid}.{f}',h.get(f))
+    ln=lines.get(cid) or {}
+    add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
+    return out
+
+def past_rows(c,today):
+    return [m for m in c.get('milestones',[]) if re.fullmatch(r'\d{4}-\d{2}-\d{2}',m.get('date') or '') and m['date']<=today and not m.get('checked')]
+
+def row_text(m):
+    return ' '.join(x for x in (m.get('name'),m.get('zh'),(m.get('status') or {}).get('en'),(m.get('status') or {}).get('zh'),m.get('source_url')) if x)
+
+FUT_TESTNET=re.compile(r'\btestnet (?:is |was )?(?:expected|planned|scheduled|targeted|due)\b|\b(?:expect\w*|plan\w*|target\w*) (?:a |the |its )?testnet\b|测试网(?:预计|计划|拟|将于)|(?:预计|计划)[^。；]{0,10}测试网',re.I)
+NOT_RELEASED=re.compile(r'not (?:yet )?(?:a |in a |in any )?(?:GitHub )?release|is not released|尚未(?:作为 GitHub 版本)?发布|(?:还没|尚未)(?:进入|有)(?:正式版本|GitHub 发布版)',re.I)
+NOT_MERGED=re.compile(r'\bto (?:be )?merge\b|being merged|\bnot (?:yet )?merged\b|(?:still )?an open pull request|未合并|是否合并',re.I)
+VERSION=re.compile(r'(?<![\w.])v?(\d+\.\d+(?:\.\d+)?)(?![\w.])')
+PRNUM=re.compile(r'(?:pull request|PR) #(\d+)',re.I)
+def done_step_errors(chains,holders,lines,today):
+    """A present-tense sentence that still promises a testnet, a release or a merge which a dated timeline row records as done."""
+    out=[]
+    for c in chains:
+        rows=past_rows(c,today)
+        for where,t in now_texts(c,holders,lines):
+            if FUT_TESTNET.search(t):
+                done=[m for m in rows if m.get('type')=='testnet']
+                if done: out.append(f'{where}: says a testnet is still to come, but the {done[-1]["date"]} row records it: {t[:110]}')
+            for clause in re.split(r'[;；。]|\.\s',t):
+                if NOT_RELEASED.search(clause):
+                    for v in VERSION.findall(clause):
+                        rel=[m for m in rows if (re.match(r'released\b',(m.get('status') or {}).get('en') or '',re.I) or ((m.get('status') or {}).get('zh') or '').startswith('已发布')) and re.search(r'(?<![\d.])v?'+re.escape(v)+r'(?![\d.])',row_text(m))]
+                        if rel: out.append(f'{where}: says {v} is not released, but the {rel[-1]["date"]} row records the release: {t[:110]}')
+                if NOT_MERGED.search(clause):
+                    for n in PRNUM.findall(clause):
+                        mer=[m for m in rows if ((m.get('status') or {}).get('en') or '').lower().startswith('merged') and re.search(r'(?:pull request|PR) #'+n+r'\b|/pull/'+n+r'\b',row_text(m),re.I)]
+                        if mer: out.append(f'{where}: says pull request #{n} is not merged, but the {mer[-1]["date"]} row records the merge: {t[:110]}')
+    return out
+
+PROP=re.compile(r'\b(SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?(\d+)\b')
+STATUS_EN=re.compile(r'\b(Draft|Final|Review|Last Call|Living|Stagnant|Withdrawn|Accepted|Implemented|Activated)\b')
+STATUS_ZH={'草案':'Draft','终稿':'Final','审阅中':'Review'}
+def prop_id(m): return f'{m.group(1)}-{m.group(2)}'
+def row_status(m):
+    """{proposal id: status} that one timeline row states: a sentence naming one proposal and a status word (the last one, so
+    "from Draft to Final" is Final), or the row's status line when the row names one proposal."""
+    st={}
+    for sent in re.split(r'[;。；]|\.\s',m.get('name') or ''):
+        ids={prop_id(x) for x in PROP.finditer(sent)}
+        w=STATUS_EN.findall(sent)
+        if len(ids)==1 and w and not re.search(r'\bmerged\b(?! as)',sent.split(w[-1])[0][-12:]):
+            st[ids.pop()]=w[-1]
+    ids={prop_id(x) for x in PROP.finditer(m.get('name') or '')}
+    s0=STATUS_EN.match((m.get('status') or {}).get('en') or '')
+    if len(ids)==1 and s0: st.setdefault(next(iter(ids)),s0.group(1))
+    return st
+NOW_STATUS=[re.compile(r'\b(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)\s*\((?P<w>Draft|Final|Review)\)'),
+            re.compile(r'\b(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)\b[^.;]{0,60}?\b(?:is|remains|still)\b(?: still)?(?: an?| marked)? (?P<w>[Dd]raft|[Ff]inal|in Review)\b'),
+            re.compile(r'(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)（(?P<w>草案|终稿)）'),
+            re.compile(r'(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)[^。；]{0,30}?(?:仍是|仍为|已定为|已是|现为)(?P<w>草案|终稿|审阅中)')]
+def proposal_status_errors(chains,holders,lines,today):
+    """"Draft" or "Final" for a proposal in a sentence about now must be the status of its latest dated timeline row that states one."""
+    out=[]
+    for c in chains:
+        last={}
+        for m in sorted(past_rows(c,today),key=lambda m:sort_day(m['date'])):
+            last.update(row_status(m))
+        for where,t in now_texts(c,holders,lines):
+            for rx in NOW_STATUS:
+                for m in rx.finditer(t):
+                    pid=re.sub(r'^([A-Z]+)[- ]?','\\1-',m.group('id'))
+                    w=m.group('w'); w=STATUS_ZH.get(w,w).replace('in Review','Review').capitalize() if w not in STATUS_ZH else STATUS_ZH[w]
+                    if pid in last and last[pid].lower()!=w.lower():
+                        out.append(f'{where}: calls {pid} {w}, but its latest timeline row says {last[pid]}: {t[:110]}')
+    return out
+
 def notes_errors(root=ROOT, site=None):
     """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
     built site (when given), any page under notes/ or zh/notes/ that is not one of the four redirect pages, a redirect page
@@ -1029,6 +1119,11 @@ def validate():
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
+    today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
+    bad=done_step_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
+    require(not bad,'A sentence about now promises a step the timeline records as done (0.7.29):\n'+'\n'.join('  '+x for x in bad))
+    bad=proposal_status_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
+    require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))

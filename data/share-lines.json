@@ -55,9 +55,9 @@
  },
  "bnb-chain": {
   "stage": 2,
-  "en": "A testnet is expected around January 2027. No mainnet date has been given.",
-  "zh": "测试网预计 2027 年 1 月前后上线，主网日期还没公布。",
-  "src": "hold.signal"
+  "en": "It is on the testnet only. No mainnet date has been given.",
+  "zh": "目前只在测试网上，主网日期还没公布。",
+  "src": "hold.today, hold.signal"
  },
  "canton-network": {
   "stage": 1,
