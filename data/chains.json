@@ -29102,8 +29102,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since block 230,000, consensus verifies Dilithium signatures on post-quantum addresses the wallet can make, but classical addresses stay the default and still work, so holders opt in.",
-    "zh": "自第 230,000 个区块起，共识层检查抗量子地址上的 Dilithium 签名，钱包可生成这类地址，但默认仍是传统地址，传统地址也继续有效，所以持币人可自选。"
+    "en": "Since block 230,000, consensus verifies Dilithium signatures on post-quantum addresses the wallets can make, but the node makes classical ones by default and they still work, so holders opt in.",
+    "zh": "自第 230,000 个区块起，共识层检查抗量子地址上的 Dilithium 签名，钱包可生成这类地址，但节点默认仍生成传统地址，传统地址也继续有效，所以持币人可自选。"
    },
    "pq_mainnet_since": {
     "date": "2026-09-24",
@@ -29279,8 +29279,8 @@
     "use": "wallet"
    },
    "algo_note": {
-    "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the wallet's default address type is the classical bech32 one.",
-    "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链。从第 230,000 个区块（2026-09-24）起，这项检查作用于原生抗量子见证输出（src/script/interpreter.cpp，SCRIPT_VERIFY_PQ_WITNESS）；钱包默认地址类型是传统的 bech32。"
+    "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the node wallet's default address type is the classical bech32 one.",
+    "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链。从第 230,000 个区块（2026-09-24）起，这项检查作用于原生抗量子见证输出（src/script/interpreter.cpp，SCRIPT_VERIFY_PQ_WITNESS）；节点自带钱包的默认地址类型是传统的 bech32。"
    },
    "basis_cite": {
     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",

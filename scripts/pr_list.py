@@ -38,7 +38,7 @@ def _github(repo, page, by='updated'):
 
 BATCH, FIRST = 10, 50
 _ready = {}  # (repository, order) -> (pull requests, whether that is all of them)
-QUERY = ('repository(owner:%s, name:%s) {{ defaultBranchRef {{ name }} pullRequests(first:{first}, orderBy:{{field:{field}, direction:DESC}}) {{ pageInfo {{ hasNextPage }} '
+QUERY = ('repository(owner:%s, name:%s) {{ hasPullRequestsEnabled defaultBranchRef {{ name }} pullRequests(first:{first}, orderBy:{{field:{field}, direction:DESC}}) {{ pageInfo {{ hasNextPage }} '
          'nodes {{ url number title {body} state isDraft createdAt updatedAt closedAt mergedAt baseRefName authorAssociation author {{ login }} }} }} }}')
 
 
@@ -60,7 +60,7 @@ def prefetch(repos, by='updated', bodies=False):
             continue
         for j, repo in enumerate(part):
             d = data.get(f'r{j}')
-            if not d:  # moved, removed or refused: the plain listing says which
+            if not d or d.get('hasPullRequestsEnabled') is False:  # moved, removed or refused, or no pull requests there: listing() sorts it out
                 continue
             default = (d.get('defaultBranchRef') or {}).get('name') or ''
             _ready[(repo.lower(), by)] = ([{
@@ -69,6 +69,21 @@ def prefetch(repos, by='updated', bodies=False):
                 'user': {'login': (p.get('author') or {}).get('login') or ''}, 'pull_request': {'merged_at': p.get('mergedAt')},
                 'base': p.get('baseRefName') or '', 'default_branch': default, 'author_association': p.get('authorAssociation') or ''}
                 for p in d['pullRequests']['nodes'] if p], not d['pullRequests']['pageInfo']['hasNextPage'])
+
+
+def _commits(repo, since):
+    """A repository with pull requests turned off (okx/xlayer-reth): its code arrives as commits on the main line, given in the same shape."""
+    out = []
+    for page in range(1, MAX_PAGES + 1):
+        items, _ = patrol.gh(f'repos/{repo}/commits?since={since}T00:00:00Z&per_page={PER_PAGE}&page={page}')
+        for c in items:
+            day = c['commit']['committer']['date']
+            out.append({'html_url': c['html_url'], 'number': c['sha'][:7], 'title': c['commit']['message'].split('\n')[0], 'body': c['commit']['message'], 'state': 'closed',
+                        'draft': False, 'created_at': day, 'updated_at': day, 'closed_at': day, 'user': {'login': (c.get('author') or {}).get('login') or ''},
+                        'pull_request': {'merged_at': day}, 'base': 'main', 'default_branch': 'main', 'author_association': ''})
+        if len(items) < PER_PAGE:
+            return out
+    raise RuntimeError(f'more than {MAX_PAGES} pages of commits since {since}')
 
 
 def _get(url):
@@ -107,7 +122,12 @@ def listing(repo, since, host=None, by='updated'):
     read = (lambda page: _github(repo, page, by)) if not host else \
         (lambda page: _gitlab(host, repo, page)) if 'gitlab' in host else (lambda page: _gitea(host, repo, page))
     for page in range(1, MAX_PAGES + 1):
-        items = read(page)
+        try:
+            items = read(page)
+        except RuntimeError as e:
+            if host or page > 1 or 'HTTP Error 404' not in str(e) or patrol.gh(f'repos/{repo}')[0].get('has_pull_requests') is not False:
+                raise
+            return _commits(repo, since)
         if not items:
             return out
         for it in items:

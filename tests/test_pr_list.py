@@ -92,6 +92,20 @@ class Listing(unittest.TestCase):
         P.prefetch(['o/a'])
         self.assertEqual([x['number'] for x in P.listing('o/a', '2026-12-20')], [77])
 
+    def test_a_repository_without_pull_requests_is_read_by_its_commits(self):
+        def fake(path):
+            if '/pulls' in path:
+                raise RuntimeError('HTTPError: HTTP Error 404: Not Found')
+            if '/commits' in path:
+                return [{'sha': 'abcdef0123', 'html_url': 'https://github.com/o/r/commit/abcdef0123', 'author': None, 'commit': {'message': 'add ML-DSA-65\n\nmore', 'committer': {'date': '2026-12-21T00:00:00Z'}}}], {}
+            return {'has_pull_requests': self.has}, {}
+        patrol.gh, self.has = fake, False
+        p = P.listing('o/r', '2026-12-20')[0]
+        self.assertEqual((p['title'], p['number'], p['pull_request']['merged_at'][:10], p['base'] == p['default_branch']), ('add ML-DSA-65', 'abcdef0', '2026-12-21', True))
+        self.has = True  # any other 404 is still a repository that was not read
+        with self.assertRaises(RuntimeError):
+            P.listing('o/r', '2026-12-20')
+
     def test_gitlab_has_the_same_shape(self):
         def fake(url):
             self.paths.append(url)
