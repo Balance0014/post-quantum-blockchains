@@ -86,7 +86,7 @@
   "chains/stacks/": ["2026-12-22", "0eed757c03115420"],
   "chains/starknet/": ["2026-12-22", "cb5101377b57525f"],
   "chains/stellar/": ["2026-12-22", "493caeeca0283905"],
-  "chains/sui/": ["2026-12-22", "4b76e4f6d8287b95"],
+  "chains/sui/": ["2026-12-22", "4176d88177fbd501"],
   "chains/terra-classic/": ["2026-12-22", "a5b1b170dffb92c2"],
   "chains/tezos/": ["2026-12-22", "8c1fb332efb1ce17"],
   "chains/theta/": ["2026-12-22", "7550ed7aae5a1f65"],

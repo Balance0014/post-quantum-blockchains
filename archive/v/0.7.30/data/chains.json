@@ -14568,7 +14568,7 @@
      "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址。Sui 的时间表写着：Slush 钱包 2026-12-18 推出面向开发者的 Alpha 版，2027 年 1 月正式发布；我们还没核实 Alpha 版是否已推出。"
     },
     "watch": {
-     "en": "The Slush wallet's public release, which Sui plans for January 2027. Address aliases, which let an existing address switch keys, launched in March 2026, according to Sui.",
+     "en": "Sui plans the public release of Slush with post-quantum addresses for January 2027. Address aliases, which let an existing address switch keys, launched in March 2026, according to Sui.",
      "zh": "Sui 计划 2027 年 1 月发布 Slush 钱包正式版。地址别名可以让现有地址更换密钥，Sui 称已在 2026 年 3 月上线。"
     },
     "can": {
