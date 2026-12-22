@@ -40,25 +40,25 @@
    "id": "p2pkh-spent-empty",
    "input": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
    "live": true,
-   "what": "The well-known \"correct horse battery staple\" brain wallet; empty",
+   "what": "The \"correct horse battery staple\" brain wallet: the private key is that phrase's SHA-256, so it is public; empty",
    "expect": {
     "k": "spent",
     "vis": true
    },
    "why": "Every output it received was spent",
-   "src": "https://en.bitcoin.it/wiki/Brainwallet"
+   "src": "https://mempool.space/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T"
   },
   {
    "id": "p2pkh-received",
    "input": "1BitcoinEaterAddressDontSendf59kuE",
    "live": true,
-   "what": "Burn address; received only",
+   "what": "Burn address, spelled out by hand; received only",
    "expect": {
     "k": "hidden",
     "vis": false
    },
    "why": "No known key; nothing can spend from it",
-   "src": "https://en.bitcoin.it/wiki/Proof_of_burn"
+   "src": "https://mempool.space/address/1BitcoinEaterAddressDontSendf59kuE"
   },
   {
    "id": "p2pkh-unused",
