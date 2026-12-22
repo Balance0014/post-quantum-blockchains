@@ -78,6 +78,7 @@ def head(url, ua='pq-blockchains-smoke/1.0'):
 
 
 TWITTERBOT = 'Twitterbot/1.0'  # fetched the way X fetches a link preview
+OG_LIMITED_SHARE = 0.1  # more 429s than a tenth of the pages: the run says nothing about the previews, so it fails
 
 
 def og_image_problems(base, seed=None):
@@ -91,8 +92,13 @@ def og_image_problems(base, seed=None):
             return [f'{name} answered {code}']
         locs += [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
 
+    limited = []  # 12-22: a 429 here is "not checked", as for the cards below (the 12-22 run failed on 3 change pages that answered 429)
+
     def one(loc):
         c, body = get(loc, TWITTERBOT)
+        if c == 429:
+            limited.append(loc)
+            return []
         if c != 200:
             return [f'{loc} answered {c}']
         out = []
@@ -103,12 +109,19 @@ def og_image_problems(base, seed=None):
                 continue
             img = html.unescape(m.group(1))
             c, ctype = head(img, TWITTERBOT)
+            if c == 429:
+                limited.append(img)
+                continue
             if c != 200 or not ctype.startswith('image/'):
                 out.append(f'{loc}: {prop.split(chr(34))[1]} {img} answered {c} {ctype}'.rstrip())
         return out
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         bad = [x for xs in ex.map(one, locs) for x in xs]
-    print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)")
+    if len(limited) > len(locs) * OG_LIMITED_SHARE:
+        bad.append(f'only {len(locs) * 3 - len(limited)} of about {len(locs) * 3} page and image addresses could be checked '
+                   f'({len(limited)} answered 429): too few to say the link previews work')
+    print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)"
+          + (f'; {len(limited)} address(es) answered 429, not judged' if limited else ''))
     # 12-15: not all 6,290 at once (GitHub Pages answered 629 of them with 429, and issues #57 and #62 called that "stopped
     # answering"): every address of the current version and a random sample of the older ones, paced; a 429 is "not checked"
     res = OGP.live(base, seed=seed)

@@ -66,6 +66,11 @@ class Phrases(unittest.TestCase):
         blocks = ['网络数据截至 2026-12-09', '数据核对 2026-12-09', '最近一次在 2026-12-07 上线']
         self.assertEqual(density.repeated_phrases(blocks, 10), [])
 
+    # 12-22: a date led by 于/在, with an optional time, is still only a date
+    def test_date_with_a_preposition_or_time_is_not_counted(self):
+        blocks = ['提案于 2026-12-21 改写', '测试网于 2026-12-21 上线', '主网在 2026-12-21 06:30 UTC 升级', '钱包在 2026-12-21 06:30 UTC 更新']
+        self.assertEqual(density.repeated_phrases(blocks, 10), [])
+
     def test_text_with_a_date_repeated_is_reported(self):
         blocks = ['甲：主网于 2026-12-09 启用新签名', '乙：主网于 2026-12-09 启用新签名']
         found = density.repeated_phrases(blocks, 10)

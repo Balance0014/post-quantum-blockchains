@@ -135,7 +135,10 @@ def sentences(text, lang):
 # 0.7.4 (12-09): the daily patrol writes today's date as the network date, so a page whose review date is also today
 # repeats a bare date and turned main red overnight. A repeated phrase that is, whole, only a date (YYYY-MM-DD) or a
 # piece cut from the front of one ("2026-12-0") is not counted; numbers in general and sentences with a date still are.
-DATE_ONLY = re.compile(r'\d{4}-\d{2}-\d{0,2}')
+# 12-22: also a date led by one Chinese preposition (于/在) and with an optional time ("在 2026-12-21 06:30 UTC"): the 12-21
+# patrol failed on BNB Chain only because two milestones on the same day shared "于 2026-12-2"; a shared day is not a fact
+# written twice. A date with any more words around it still counts.
+DATE_ONLY = re.compile(r'(?:[于在]\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{2}:\d{2}(?:\s*UTC)?)?')
 
 
 def repeated_phrases(blocks, n, kinds=None):
