@@ -77,7 +77,7 @@
  },
  "upcoming": {
   "NIST additional-signatures round 3: next NIST PQC Standardization Conference": {
-   "zh": "NIST 附加签名第 3 轮：下一届 NIST 后量子标准化会议",
+   "zh": "NIST 附加签名第 3 轮：下一届 NIST 抗量子密码标准化会议",
    "timing_zh": "2027 年上半年",
    "src_zh": "NIST IR 8610 第 4 节（结论）"
   },
