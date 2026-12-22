@@ -61,14 +61,18 @@
  },
  "canton-network": {
   "stage": 1,
-  "en": "Parties still sign with ordinary keys by default. The validators approved quantum-resistant keys for 19 Dec; we could not confirm it yet.",
-  "zh": "持有 CC 的各方默认仍用普通密钥签名。验证者投票通过 12-19 启用抗量子密钥，我们还没能确认。",
-  "src": "hold.today"
+  "en": "Ordinary keys stay the default.",
+  "zh": "默认仍用普通密钥。",
+  "src": "hold.today",
+  "hook": {
+   "en": "Canton Network says quantum-resistant signing is live on its mainnet; we have not confirmed it.",
+   "zh": "Canton Network 称主网已能用抗量子签名，我们还没有核实。"
+  }
  },
  "cardano": {
   "stage": 2,
-  "en": "Transactions still use ordinary signatures. A working draft targets a minimum quantum-resistant mode in Q4 2027.",
-  "zh": "交易仍用普通签名。工作草案的目标：2027 年第四季度启用最小抗量子模式。",
+  "en": "Transactions still use ordinary signatures. A roadmap that is not final yet targets a minimum quantum-resistant mode in Q4 2027.",
+  "zh": "交易仍用普通签名。尚未定稿的路线图以 2027 年第四季度启用最小抗量子模式为目标。",
   "src": "hold.today, four.watch"
  },
  "cronos": {
@@ -171,6 +175,13 @@
   "stage": 4,
   "en": "You can create a quantum-resistant address and move coins to it. Default addresses stay ordinary.",
   "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
+  "src": "hold.today"
+ },
+ "quantaureum": {
+  "stage": 5,
+  "en": "",
+  "zh": "",
+  "news": false,
   "src": "hold.today"
  },
  "raqcoin": {

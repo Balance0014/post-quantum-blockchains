@@ -357,6 +357,12 @@ def validate_chains():
         require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
         require(av is None or c['stage']==4,f'avail only on a stage 4 chain: {cid}')
         require(c['network_status']=='mainnet' or c['stage']<=3,f'Stage 4 and 5 need a mainnet: {cid}')
+        # 0.7.30: below stage 3 the "Public audit" box says what post-quantum signature code there is; a chain whose own record names code states it
+        pc=c.get('pq_code')
+        require(pc in (None,'none','unmerged','branch','merged','demo','closed','running'),f'pq_code is none, unmerged, branch, merged, demo, closed or running: {cid}')
+        require(pc is None or c['stage']<3,f'pq_code only below stage 3; from stage 3 record the audit: {cid}')
+        named=[m['name'][:70] for m in c['milestones'] if m['type']=='code' and m.get('pq')=='core']+[s['scheme'] for s in c.get('sig_sets') or [] if s.get('role') in ('experimental','testnet','verify')]
+        require(c['stage']>2 or pc or not named,f'{cid}: the page would say there is no post-quantum signature code, but its record names some ({named[:2]}); write pq_code')
         for f in ['algo','holder_can_use_today','consensus','stage_basis']:
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):

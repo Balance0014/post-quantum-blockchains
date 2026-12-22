@@ -293,8 +293,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Four lines called its Rainbow signatures quantum-resistant; they now say the original set was broken in 2022, old keys still work and the default set 274 has no public analysis.",
-     "zh": "四行原称其 Rainbow 签名抗量子；现写明原参数 2022 年被攻破、旧密钥仍可用、默认配置 274 没有公开分析。"
+     "en": "Four lines called its Rainbow signatures quantum-resistant; they now say the original set was broken in 2022, the chain still accepts old keys and the default set 274 has no public analysis.",
+     "zh": "四行原称其 Rainbow 签名抗量子；现写明原参数 2022 年被攻破、链上仍接受旧密钥、默认配置 274 没有公开分析。"
     }
    ]
   },

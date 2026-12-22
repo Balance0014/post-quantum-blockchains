@@ -186,6 +186,8 @@ def fresh_of(v, asof, days=FRESH_DAYS):
     `news` field in data/chains.json, both languages; a dated, sourced event that is progress), or None. {'d': date, 'en', 'zh'}.
     The share text leads with it only while it is this fresh: it never calls an old event new. A stage change by us, a revision or a
     correction is not news, and an event without a plain sentence of its own gives no news line (0.7.17)."""
+    if _lines().get(v['id'], {}).get('news') is False:  # its newest event only shows what its first line already says (0.7.30, Quantaureum)
+        return None
     lo = (date.fromisoformat(asof) - timedelta(days=days)).isoformat()
     best = None
     for t in v.get('timeline') or []:
@@ -268,6 +270,13 @@ def broken_genesis_year(v):
     return int(r['break']['date'][:4]) if r else None
 
 
+def hook_of(v, lang):
+    """The first line of a chain whose own report goes further than its stage (data/share-lines.json hook, 0.7.30: Canton Network says it
+    is live, we have not confirmed it; the stage's line "nothing is live yet" would deny what it says), while the stage is the line's."""
+    e = _lines().get(v['id']) or {}
+    return (e.get('hook') or {}).get(lang) if e.get('stage') == v['stage'] else None
+
+
 def post_of(v, lang, asof):
     """A chain's facts for its share text: mini() plus the group, the ticker, whether its network restarted and its plain line
     (data/share-lines.json). Nothing of the entry's own sentences goes into a post."""
@@ -277,9 +286,11 @@ def post_of(v, lang, asof):
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
     # 0.7.29: a chain whose genesis signature set has a published break (Raqcoin) is never called quantum-resistant "since its first
-    # block"; bk is the year of the break, and the share text says the old keys still work
+    # block"; bk is the year of the break, and the share text says the chain still accepts old keys
     if broken_genesis_year(v):
         c['bk'] = broken_genesis_year(v)
+    if hook_of(v, lang):
+        c['hk'] = hook_of(v, lang)
     ln = line_of(v, lang)
     if ln:
         c['v'] = ln

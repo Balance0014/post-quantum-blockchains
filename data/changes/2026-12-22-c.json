@@ -215,6 +215,20 @@
      "zh": "之前写「IOG 没有给出日期」是错的。它 2026-12-11 的工作草案写了目标：2027 年第四季度启用最小抗量子模式，2028 年 3 月至 2029 年 1 月更大范围激活，2029 年 12 月前迁移。已补进时间线。"
     }
    ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "Audit box: only unmerged code",
+    "zh": "审计一栏：只有未合并的代码"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The \"Public audit\" box said there was no post-quantum code yet. Sei's validator-key code is in open pull requests, none merged, and the box now says so. The same box is corrected for the other chains below stage 3 whose record names code.",
+     "zh": "「公开审计」一栏原写「尚无抗量子代码」。Sei 的验证人密钥代码在未合并的 PR 里，现已照实写明。阶段 3 以下、记录里提到代码的其他链，同一栏也已改正。"
+    }
+   ]
   }
  ]
 }

@@ -250,7 +250,7 @@ test.describe('No meta labels in the chrome', () => {
     for (const id of half) {
       await page.goto(u(`chains/${id}/`));
       const t = await page.locator('.dhead [data-shu]').getAttribute('data-t');
-      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*official/);
+      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*(official|only a developer tool)/);
     }
   });
 });

@@ -477,7 +477,8 @@ const UI = {
     mig: { native: "Not needed (native)", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unclear" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unclear", noscheme: "No scheme yet" },
     agility: { yes: "Supported", fork: "Requires a protocol upgrade", unknown: "Not stated" },
-    audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unclear", na: "Not applicable (no post-quantum code yet)" },
+    audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unclear", na: "Not applicable (no post-quantum signature code yet)" },
+    pqc: { unmerged: "Not applicable (only unmerged code)", branch: "Not applicable (code only on a test branch)", merged: "Not applicable (code merged, not used to sign transactions)", demo: "Not applicable (only third-party or demo code)", closed: "Unclear (node code is not public)", running: "Not checked yet" },
     scope: { top: `Top ${D.top_n} by market cap`, other: "Others" }, design: { native: "Post-quantum native", upgraded: "Added later", notyet: "Not yet added" }, early_tag: "Pre-mainnet", design_built: "Designed as post-quantum native",
     fl: { custom: "Unpublished construction", var: "Non-standard parameters", noaudit: "No audit found", projdata: "Single-source block data" }, proposed: "Proposed, not deployed", algo_pre: { 1: "Researched", 2: "Proposed", 3: "On testnet" }, algo_nd: "not deployed", young: (d) => `Mainnet since ${d}`, young_re: (d) => `Current mainnet since ${d}`, formerly: (n) => `formerly ${n}`, netw: { mainnet: "Mainnet", testnet: "Pre-mainnet" },
     scope_label: "Scope", design_label: "Design", ss_label: "Standard status", cov_label: "Availability", mig_label: "Migration path", audit_label: "Audit", agility_label: "Crypto-agility", net_label2: "Network status", view_label: "Showing",
@@ -861,7 +862,8 @@ const UI = {
     mig: { native: "无需迁移（原生）", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：暂无公开方案", unknown: "迁移：尚不明确" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "尚不明确", noscheme: "尚无方案" },
     agility: { yes: "已具备", fork: "需协议升级", unknown: "未说明" },
-    audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计报告", unknown: "审计情况尚不明确", na: "不适用（尚无抗量子代码）" },
+    audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计报告", unknown: "审计情况尚不明确", na: "不适用（尚无抗量子签名代码）" },
+    pqc: { unmerged: "不适用（只有未合并的代码）", branch: "不适用（代码只在测试分支）", merged: "不适用（代码已合并，未用于交易签名）", demo: "不适用（只有第三方或演示代码）", closed: "无法判断（节点代码未公开）", running: "尚未核对" },
     scope: { top: `市值前 ${D.top_n} 名`, other: "其他" }, design: { native: "原生抗量子", upgraded: "后续加入", notyet: "尚未加入" }, early_tag: "主网未上线", design_built: "设计为原生抗量子",
     fl: { custom: "未经公开评估的自有构造", var: "非标准参数", noaudit: "未找到审计报告", projdata: "区块数据仅单一来源" }, proposed: "提案中，未部署", algo_pre: { 1: "研究中", 2: "提案中", 3: "测试网" }, algo_nd: "未部署", young: (d) => `主网上线于 ${d}`, young_re: (d) => `现行主网上线于 ${d}`, formerly: (n) => `原名 ${n}`, netw: { mainnet: "主网", testnet: "主网未上线" },
     scope_label: "范围", design_label: "设计", ss_label: "标准状态", cov_label: "可用范围", mig_label: "迁移路径", audit_label: "审计", agility_label: "密码敏捷性", net_label2: "网络状态", view_label: "当前显示",
@@ -1151,7 +1153,7 @@ const DEFS = {
       partial: "Only a library it depends on was audited or formally verified, or the audit covers an older version or part of the code.",
       none_found: "No audit found in the repository, on the project site or in the main auditors' public report lists.",
       unknown: "We could not tell.",
-      na: "There is no post-quantum signing code to audit yet (stage 0 to 2).",
+      na: "No post-quantum signature is in use for accounts yet (stage 0 to 2), so no audit is recorded.",
     },
     scope: { top: `In the CoinGecko top ${D.top_n} by market cap, with a network of its own (layer 1 or layer 2).`, other: `Outside the top ${D.top_n}: chains that already offer post-quantum signatures, or projects built post-quantum.` },
     design: { native: "The current mainnet's default signature has been post-quantum since its genesis block (or the chain has no mainnet yet and is built that way).", upgraded: "Launched with classical signatures; post-quantum signatures were added later and run on a public testnet or mainnet (stage 3 and up).", notyet: "Launched with classical signatures; no post-quantum signature runs on a public network yet (stage 0 to 2)." },
@@ -1263,7 +1265,7 @@ const DEFS = {
       partial: "只审计或形式化验证过它依赖的库，或审计只覆盖旧版本、部分代码。",
       none_found: "代码库、项目官网和主要审计机构公开的报告列表里都没有找到审计。",
       unknown: "无法判断。",
-      na: "还没有抗量子签名代码可审计（阶段 0 至 2）。",
+      na: "账户还没有用上抗量子签名（阶段 0 至 2），所以没有记录审计。",
     },
     scope: { top: `CoinGecko 市值前 ${D.top_n} 中，有自己网络（L1 或 L2）的币。`, other: `市值前 ${D.top_n} 以外：已经提供抗量子签名的链，或按抗量子设计的项目。` },
     design: { native: "现行主网从创世区块起默认就用抗量子签名（还没有主网的，则是按这种方式设计的）。", upgraded: "上线时用传统签名，抗量子签名是后续加入的，已在公开测试网或主网运行（阶段 3 及以上）。", notyet: "上线时用传统签名，还没有抗量子签名在公开网络上运行（阶段 0 到 2）。" },
@@ -3695,7 +3697,7 @@ function renderChain() {
   const algoSummary = `<dl class="algo-summary">
     ${summaryCard("k_family", shortTags((c.sfam && c.sfam.length ? c.sfam : ["none"]).map((f) => f === "own" && lang === "en" ? "Own design" : L("sfam")[f])))}
     ${summaryCard("k_status", shortTags(schemeStatus.length ? schemeStatus : [statusLabel("none")]))}
-    ${summaryCard("k_audit_short", esc(L("audit")[audit]))}
+    ${summaryCard("k_audit_short", esc(!c.audit && c.stage < 3 && L("pqc")[c.pqc] || L("audit")[audit])) /* 0.7.30: below stage 3 the box says what code there is (data/chains.json pq_code) */}
     ${summaryCard("k_ag", esc(L("agility")[c.agility]))}
   </dl>`;
   const algo = `<details class="dsc card algo-details"><summary>${esc(L("k_detail"))}${ICON_CHEV}</summary><div class="algo-field-list">
@@ -5943,8 +5945,8 @@ function renderVerify() {
 /* ---------- glossary: the first time a term appears in a page's text, it gets a dotted underline and explains itself
    on hover, focus or tap (data/glossary.json; the method page lists every term at #terms) ---------- */
 const GL_SKIP = ".hero-lede, a, button, label, summary, h1, h2, h3, code, pre, kbd, .term, .badge, .chip, .gs, input, select, textarea, svg, thead, table, #tbody, .fsheet, .toc, .hot, .menu, .mono, [aria-hidden='true'], [role='img'], .scale6, .legend6, .legend, .keybar, .of-axis, #terms";
-/* 0.7.14 (A7): iOS Safari fires :active only when the page listens for touches; the chain page's sticky contents bar slides away while the
-   reader scrolls down (it and the 57 px header were 13% of a phone screen) and returns on the first scroll up */
+/* 0.7.14 (A7): iOS Safari fires :active only when the page listens for touches; the chain page's sticky contents bar slides away while it is
+   stuck under the header and the reader scrolls down (it and the 57 px header were 13% of a phone screen) and returns on the first scroll up */
 function initFeel() {
   document.addEventListener("touchstart", () => {}, { passive: true });
   const toc = document.querySelector("nav.toc"), bar = document.querySelector(".dtoc");
@@ -5960,11 +5962,15 @@ function initFeel() {
       if (sel.options[0].textContent !== t) { sel.options[0].textContent = t; sel.value = sel.value; } } }; /* (setting the value redraws the site menu's button, ddSelect) */
   let spyT = false; addEventListener("scroll", () => { if (!spyT) { spyT = true; requestAnimationFrame(() => { spyT = false; spy(); }); } }, { passive: true }); spy();
   if (!bar) return;
+  /* 0.7.30: only while it is stuck: sliding up from its own place, before that, it covered the buttons of the card above and left a gap.
+     Its place is read without the slide itself, which may be half done */
+  const stuck = () => { const cs = getComputedStyle(bar), t = cs.transform === "none" ? 0 : new DOMMatrixReadOnly(cs.transform).m42; return bar.getBoundingClientRect().top - t <= parseFloat(cs.top) + 1; };
   let y0 = window.scrollY, tick = false;
   addEventListener("scroll", () => {
     if (tick) return; tick = true;
     requestAnimationFrame(() => { tick = false; const y = window.scrollY, d = y - y0;
-      if (Math.abs(d) > 6) { bar.classList.toggle("away", d > 0 && y > 240 && !bar.contains(document.activeElement)); y0 = y; } });
+      if (!stuck()) { bar.classList.remove("away"); y0 = y; }
+      else if (Math.abs(d) > 6) { bar.classList.toggle("away", d > 0 && !bar.contains(document.activeElement)); y0 = y; } });
   }, { passive: true });
 }
 function glossify(root) {
@@ -6473,7 +6479,7 @@ const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x:
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
 /* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
 const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
-const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.bk && D.bk[c.id] ? { bk: D.bk[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
+const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.bk && D.bk[c.id] ? { bk: D.bk[c.id] } : {}), ...(D.hk && D.hk[c.id] ? { hk: D.hk[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
 /* 0.7.25: a list (a /view/ page or the table shared with filters) carries no "newest news" line: that line goes only where the page is
    about it (the home page, the milestones, the updates), as scripts/share.py has it; the image maker's own pick of chains keeps it */

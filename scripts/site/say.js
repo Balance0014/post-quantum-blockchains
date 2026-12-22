@@ -50,16 +50,17 @@ const PQSay = (() => {
     let hw = false;
     const who = (cn, en) => { hw = true; return z(`${T || n} 持有者：${cn}`, `Holding ${T || n}? ${en}`); };
     const x = c.x ? plain(expoT(c.x)).trim() : "";
-    let h, e, m = [c.v];
+    let h, e, m = [c.v], hm = null;
     const seeTodo = z("看看你要做什么。", "See what you need to do."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
     if (c.u === "default") {
       if (native && c.bk) { /* 0.7.29: the genesis set has a published break (share.py bk): say so, never "quantum-resistant since its first block" */
-        h = who(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，旧密钥仍然有效。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and old keys still work.`);
+        h = who(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，链上仍接受旧密钥。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and the chain still accepts old keys.`);
         m = [c.v];
         e = z("看看它和别的链差在哪。", "See how it compares.");
       } else if (native) {
         h = who(rl ? `${n}从现在这条网络启动起，就用抗量子签名。` : `${n}从第一个区块起就用抗量子签名。`, rl ? `${n} has signed with quantum-resistant keys since its current network started.` : `${n} has signed with quantum-resistant keys since its first block.`);
         m = [up && up.nat ? z(`我们收录的链里，只有 ${up.nat} 条从一开始就用。`, `Only ${up.nat} of the chains we track have had them from the start.`) : "", c.v];
+        if (up && up.nat) hm = [z(`我们收录的链里，只有 ${up.nat} 条从一开始就用抗量子签名。`, `Only ${up.nat} of the chains we track have used quantum-resistant signatures from the start.`), c.v]; /* where the news is the first line, nothing before it says what "them" is */
         e = z("看看它和别的链差在哪。", "See how it compares.");
       } else { h = who(`${n} 的新账户已经默认用抗量子签名了。`, `${n} now uses quantum-resistant signatures by default for new accounts.`); e = z("看看它和别的链差在哪。", "See how it compares."); }
     } else if (c.u === "switch") {
@@ -81,6 +82,7 @@ const PQSay = (() => {
     } else {
       h = who(`没查到 ${n} 有公开的抗量子计划。`, `We found no public plan to make ${n} quantum-resistant.`); e = z("看看走在前面的链做了什么。", "See what the chains ahead of it have done.");
     }
+    if (c.hk) h = who(c.hk, c.hk); /* its own report goes further than its stage (share.py hook_of) */
     const gen = up && up.n ? z(`需要升级的 ${up.n} 条主流链里，${up.k} 条已经能用了。`, `${up.k} of the ${up.n} major chains that need this upgrade already have it live.`) : "";
     if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, c.nw ? "" : gen]; /* where there is news, it takes the place of the filler pair */ /* the home's pair is the value only where the chain has no line of its own */
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
@@ -90,7 +92,7 @@ const PQSay = (() => {
     /* the news: as line 2 where it fits beside the hook, else as the hook itself ("Holding X? On 17 December, ...") with the value lines
        after it (not where the hook is the limit a holder must know: no official wallet or tool); where it fits in neither way it is left out
        (n: the news line, hn: the news as the hook) */
-    return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn } : {}) };
+    return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
   }
 
   /* ---------- one chain ---------- */
@@ -121,7 +123,8 @@ const PQSay = (() => {
     : z(`${x.b}的公钥已经公开在链上${x.p ? `，占已发行的 ${x.p}` : ""}。`, `${x.b} already have public keys exposed on chain${x.p ? `, ${x.p} of the supply issued` : ""}. `);
   function chain(c, up) {
     const n = nm(c), o = (CHAIN[c.u] || CHAIN.low)(n, c.s), low = !CHAIN[c.u] || c.u === "low";
-    if (c.bk && c.g === "native") o.t = z(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，旧密钥仍然有效。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and old keys still work.`);
+    if (c.bk && c.g === "native") o.t = z(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，链上仍接受旧密钥。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and the chain still accepts old keys.`);
+    if (c.hk) { o.t = c.hk; o.h = z("抗量子签名\n[称已上线，未核实]", "Quantum-resistant\nsignatures: [reported\nlive, not confirmed]"); o.sub = z("项目方的说法，我们还没有核实", "The project says so; we have not confirmed it"); }
     if (low && c.x) { o.sub = expoSub(c.x); o.q = expoT(c.x) + z("升级走到哪了：", "How far the upgrade is:"); }
     /* the picture says who it is for before the plain line under its headline (the standard's hook): "Holding ZEC? Real coins can't use them yet."; the plain line alone is the fallback where it does not fit */
     const T = tick(c), sub = o.sub;
@@ -217,7 +220,7 @@ const PQSay = (() => {
     "agility-yes": ["[已具备]密码敏捷性，能换签名算法", "are [crypto-agile]: they can swap the signature algorithm", "is [crypto-agile]: it can swap the signature algorithm"],
     "agility-fork": ["换签名算法[要靠协议升级]", "need [a protocol upgrade] to change the signature algorithm", "needs [a protocol upgrade] to change the signature algorithm"],
     "agility-unknown": ["能否换签名算法[还没说明]", "have [not said] whether they can change the signature algorithm", "has [not said] whether it can change the signature algorithm"],
-    "audit-na": ["还[没有抗量子代码]可审计", "have [no quantum-resistant code] to audit yet", "has [no quantum-resistant code] to audit yet"],
+    "audit-na": ["[没有审计记录]", "have [no audit on record]", "has [no audit on record]"],
     "audit-unknown": ["的抗量子代码[审计情况不明]", "have quantum-resistant code whose audit status is [unclear]", "has quantum-resistant code whose audit status is [unclear]"],
     "cov-contract": ["的抗量子签名[只有合约钱包能用]", "have quantum-resistant signatures [only in contract wallets]", "has quantum-resistant signatures [only in contract wallets]"],
     "mig-noscheme": ["还[没有]可换的抗量子签名方案", "have [no quantum-resistant scheme yet] to switch to", "has [no quantum-resistant scheme yet] to switch to"],
@@ -567,7 +570,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       const make = (m, e, h = o.pl.h) => `${h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
       /* what the reader needs comes first: meaning, then number or action, then the news. The news goes in as line 2 where it fits, else it
          becomes the hook; where neither fits, it is dropped and the value lines shrink before the hook or the closing line do */
-      const tries = []; if (o.pl.n) { tries.push([o.pl.na ? [...o.pl.m, o.pl.n] : [o.pl.n, ...o.pl.m], o.pl.h]); if (o.pl.hn) for (let k = o.pl.m.length; k >= 1; k--) tries.push([o.pl.m.slice(0, k), o.pl.hn]); }
+      const tries = []; if (o.pl.n) { tries.push([o.pl.na ? [...o.pl.m, o.pl.n] : [o.pl.n, ...o.pl.m], o.pl.h]); if (o.pl.hn) { const hm = o.pl.hm || o.pl.m; for (let k = hm.length; k >= 1; k--) tries.push([hm.slice(0, k), o.pl.hn]); } }
       for (let k = o.pl.m.length; k >= 0; k--) tries.push([o.pl.m.slice(0, k), o.pl.h]);
       for (const [m, h] of tries) { const t = make(m, o.pl.e, h); if (fits(t)) return t; }
       return make([], o.pl.e);

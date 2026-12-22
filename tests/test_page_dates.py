@@ -45,6 +45,14 @@ class Signature(unittest.TestCase):
     def sig(self, why='no proposal.', rest=''):
         return PD.signature(self.PAGE.format(why=why, rest=rest))
 
+    def test_a_line_break_rule_moves_no_date(self):
+        """12-23: 0.7.29 began to keep a number and its word on one line; no word changed, but 89 Chinese pages were about to say so."""
+        sig = lambda x: PD.signature('<main><p>' + x + '</p></main>')
+        plain = sig('97 条链中，274，没有一条')
+        self.assertEqual(plain, sig('97\u00a0条链中，<span class="nb-w">274，没</span>有一条'))
+        self.assertEqual(plain, sig('<span class="nb-w">97 条</span>链中\u2060，<span class="nb-w">274，没</span>有一条'))
+        self.assertNotEqual(plain, sig('97 条链中，<span class="nb-w">275，没</span>有一条'))
+
     def test_the_words_count(self):
         self.assertNotEqual(self.sig(), self.sig(why='a draft.'))
         self.assertNotEqual(self.sig(), self.sig(rest='<p>One more fact.</p>'))

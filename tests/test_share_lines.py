@@ -41,7 +41,11 @@ class ShareLines(unittest.TestCase):
             with self.subTest(chain=i):
                 self.assertIn(i, self.views)
                 self.assertIn(e['stage'], range(6))
-                self.assertEqual(set(e), {'stage', 'en', 'zh', 'src'})
+                self.assertEqual(set(e) - {'hook', 'news'}, {'stage', 'en', 'zh', 'src'})
+                self.assertIs(e.get('news', False), False, 'news is only ever false: leave this chain\'s news out of its share text')
+                for lang in ('en', 'zh'):  # hook: a chain whose own report goes further than its stage; it says that we have not confirmed it
+                    h = (e.get('hook') or {}).get(lang)
+                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|没有核实', h) and not BANNED.search(h), h)
 
     def test_plain_words_one_or_two_sentences_in_each_language(self):
         for i, e in self.lines.items():

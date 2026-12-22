@@ -687,6 +687,7 @@
     "fips204",
     "falcon"
    ],
+   "pq_code": "none",
    "consensus": {
     "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
@@ -1563,6 +1564,7 @@
     "fips204",
     "fips205"
    ],
+   "pq_code": "running",
    "consensus": {
     "en": "Proof of Stake (PoS) · PoSA",
     "zh": "权益证明（PoS）· PoSA"
@@ -2051,6 +2053,7 @@
     "fips205",
     "family"
    ],
+   "pq_code": "branch",
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · XRP LCP",
     "zh": "拜占庭容错（BFT） · XRP LCP"
@@ -2418,6 +2421,7 @@
     "fips204",
     "falcon"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
@@ -4060,6 +4064,7 @@
     "fips205",
     "family"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -6169,8 +6174,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "After the original Rainbow set was broken in 2022, the chain added larger Rainbow/UOV sets; old keys still work, and no public quantum analysis covers the new default.",
-      "zh": "原 Rainbow 参数 2022 年被攻破后，链上加入更大的 Rainbow/UOV 参数；旧密钥仍可用，新默认参数没有公开的抗量子分析。"
+      "en": "After the original Rainbow set was broken in 2022, the chain added larger Rainbow/UOV sets; it still accepts old keys, and the new default has no public quantum analysis.",
+      "zh": "原 Rainbow 参数 2022 年被攻破后，链上加入更大的 Rainbow/UOV 参数；链上仍接受旧密钥，新默认参数没有公开的抗量子分析。"
      }
     },
     {
@@ -9626,6 +9631,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "closed",
    "consensus": {
     "en": "Proof of Authority (PoA)",
     "zh": "权威证明（PoA）"
@@ -9852,6 +9858,7 @@
     "fips205",
     "nonstd"
    ],
+   "pq_code": "demo",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -10126,6 +10133,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -10403,6 +10411,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -10741,6 +10750,7 @@
     "fips204",
     "fips205"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -10997,6 +11007,7 @@
    "algo_chips": [
     "fips205"
    ],
+   "pq_code": "branch",
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
@@ -12039,8 +12050,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Adding a post-quantum key does not remove the old ones: an Ed25519 or secp256k1 full-access key left on the account can still move the funds. Validator and block signatures are still Ed25519; a hybrid staking-key hash is merged behind a nightly flag, not in a release. Validator ML-DSA-65 key support is in open pull requests. Validator ML-DSA-65 key support is in open pull requests.",
-    "zh": "添加抗量子密钥不会删掉旧密钥：账户上只要还留着一把 Ed25519 或 secp256k1 完全访问密钥，就仍能用它转走资产。验证人和区块签名仍是 Ed25519；质押密钥的混合哈希已合并，但在 nightly 开关之后，不在正式版本里。验证人 ML-DSA-65 密钥支持还在未合并的 PR 中。验证人 ML-DSA-65 密钥支持还在未合并的 PR 中。"
+    "en": "Adding a post-quantum key does not remove the old ones: an Ed25519 or secp256k1 full-access key left on the account can still move the funds. Validator and block signatures are still Ed25519; a hybrid staking-key hash is merged behind a nightly flag, not in a release. Validator ML-DSA-65 key support is in open pull requests.",
+    "zh": "添加抗量子密钥不会删掉旧密钥：账户上只要还留着一把 Ed25519 或 secp256k1 完全访问密钥，就仍能用它转走资产。验证人和区块签名仍是 Ed25519；质押密钥的混合哈希已合并，但在 nightly 开关之后，不在正式版本里。验证人 ML-DSA-65 密钥支持还在未合并的 PR 中。"
    },
    "four": {
     "today": {
@@ -12475,6 +12486,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
@@ -12994,6 +13006,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Stake (PoS) · CometBFT",
     "zh": "权益证明（PoS）· CometBFT"
@@ -13290,6 +13303,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "none",
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · Internet Computer Consensus",
     "zh": "拜占庭容错（BFT） · Internet Computer Consensus"
@@ -13549,6 +13563,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "running",
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · SCP",
     "zh": "拜占庭容错（BFT） · SCP"
@@ -13976,6 +13991,7 @@
     "fips204",
     "fips205"
    ],
+   "pq_code": "demo",
    "consensus": {
     "en": "Proof of Stake (PoS) · Catchain 2.0",
     "zh": "权益证明（PoS）· Catchain 2.0"
@@ -15130,6 +15146,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS) · XDPoS 2.0",
     "zh": "委托权益证明（DPoS）· XDPoS 2.0"
@@ -15311,6 +15328,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "running",
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · Global Synchronizer",
     "zh": "拜占庭容错（BFT） · Global Synchronizer"
@@ -16189,6 +16207,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Authority (PoA) · CometBFT",
     "zh": "权威证明（PoA）· CometBFT"
@@ -16700,6 +16719,7 @@
     "fips204",
     "fips205"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Stake (PoS) · Bor + Heimdall",
     "zh": "权益证明（PoS）· Bor + Heimdall"
@@ -17365,6 +17385,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "demo",
    "consensus": {
     "en": "Proof of Transfer (PoX)",
     "zh": "转移证明（PoX）"
@@ -17887,6 +17908,7 @@
     "fips205",
     "fips204"
    ],
+   "pq_code": "running",
    "consensus": {
     "en": "Layer 2 rollup",
     "zh": "二层 Rollup"
@@ -22720,6 +22742,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Stake (PoS) · CometBFT",
     "zh": "权益证明（PoS）· CometBFT"
@@ -23720,6 +23743,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS) · Twin Turbo",
     "zh": "委托权益证明（DPoS）· Twin Turbo"
@@ -25005,6 +25029,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Stake (PoS) · CometBFT",
     "zh": "权益证明（PoS）· CometBFT"
@@ -25239,6 +25264,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "none",
    "consensus": {
     "en": "Hybrid (PoW + PoS)",
     "zh": "混合（PoW + PoS）"
@@ -25594,6 +25620,7 @@
     "fips205",
     "falcon"
    ],
+   "pq_code": "branch",
    "consensus": {
     "en": "Hybrid (PoW + PoS)",
     "zh": "混合（PoW + PoS）"
@@ -26062,6 +26089,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "merged",
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
@@ -28252,6 +28280,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "closed",
    "consensus": {
     "en": "Not verified",
     "zh": "未核实"
@@ -28518,6 +28547,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "closed",
    "consensus": {
     "en": "Proof of Math (project's term)",
     "zh": "数学证明（项目自称）"
@@ -29940,6 +29970,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "none",
    "consensus": {
     "en": "Layer 2 rollup",
     "zh": "二层 Rollup"
@@ -30238,6 +30269,7 @@
    "algo_chips": [
     "fips204"
    ],
+   "pq_code": "running",
    "consensus": {
     "en": "Proof of Work (PoW) · SHA3-512",
     "zh": "工作量证明（PoW）· SHA3-512"
@@ -30433,6 +30465,7 @@
    "algo_chips": [
     "none"
    ],
+   "pq_code": "none",
    "consensus": {
     "en": "Proof of Stake (PoS) · Albatross",
     "zh": "权益证明（PoS）· Albatross"
