@@ -3,20 +3,19 @@
 data does not have yet? (patrol, 12-16)
 
 For each repository in PROPOSAL_REPOS (the proposal repositories of listed chains: BIPs, EIPs, CIPs, HIPs and so on) this
-asks GitHub's search for pull requests opened in the last 3 days whose title or text names one of the TERM_GROUPS (quantum,
-post-quantum, PQC, ML-DSA, Falcon, SLH-DSA, SPHINCS, Dilithium, XMSS, LMS, hash-based, lattice, UOV, MAYO, SHRINCS; three
-queries per scope because GitHub allows five OR operators in one). The scopes are the official proposal repositories and,
-since 12-18, ECOSYSTEM_ORGS: whole organizations (leanEthereum and others) where such work lands outside the proposal
-repositories. A pull request whose address is already in data/chains.json (a milestone source, an extra
+reads the pull requests opened in the last 3 days (scripts/pr_list.py) and keeps those whose title or text names one of the
+terms in MATCH (quantum, post-quantum, PQC, ML-DSA, Falcon, SLH-DSA, SPHINCS, Dilithium, XMSS, LMS, hash-based, lattice, UOV,
+MAYO, SHRINCS). The scopes are the official proposal repositories and, since 12-18, ECOSYSTEM_ORGS: whole organizations
+(leanEthereum and others) where such work lands outside the proposal repositories; there only the title is read. A pull request whose address is already in data/chains.json (a milestone source, an extra
 source, a closed item) or in data/proposals-reviewed.json (looked at, with the reason it is not added) is left out. The rest
 goes into the patrol's one issue for a person, who adds a dated milestone to data/chains.json under the inclusion habit
 (an open or merged proposal from the official process is a row; a closed one goes in closed_unmerged) or records the reason
 in data/proposals-reviewed.json. Nothing on the site changes here.
 
-GitHub allows 30 search requests a minute with a token: at most one request every 2.2 seconds, also between a scope's
-term groups. A lookup
-that fails (rate limit, 422 for a repository that moved, a timeout, an incomplete result) is named on stderr and in the
-report, and the exit status is 2: the patrol must not read "nothing found" from a search that did not run.
+Until 0.7.30 it asked GitHub's search, which returned nothing in every patrol run and reported no error (scripts/pr_list.py
+says how that was seen). search() below is still there for a person's machine, where it works and reaches back years. A lookup
+that fails (rate limit, a repository that moved, a timeout) is named on stderr and in the report, and the exit status is 2: the
+patrol must not read "nothing found" from a repository it did not read.
 
     python3 scripts/new_proposals.py                       # print what is new
     python3 scripts/new_proposals.py --report new.md       # also write the issue text
@@ -33,6 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import patrol
+import pr_list
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED = ROOT / 'data' / 'proposals-reviewed.json'
@@ -143,6 +143,18 @@ def search(repo, since, field='created', extra='is:pr', sleep=time.sleep):
     return items
 
 
+def listed(scope, since):
+    """The pull requests of one scope opened on or after `since` whose title (or, in a proposal repository, title or text) names
+    a term. Raises when a repository could not be read."""
+    org = scope.startswith('org:')
+    out = []
+    for repo in pr_list.org_repos(scope[4:], since) if org else [scope]:
+        for it in pr_list.listing(repo, since):
+            if it['created_at'][:10] >= since and MATCH.search(it['title'] if org else f"{it['title']}\n{it['body']}"):
+                out.append(it)
+    return out
+
+
 def repo_of(scope, it):
     """The repository an item belongs to: the scope itself, or for an organization the one in the item's address."""
     if not scope.startswith('org:'):
@@ -163,7 +175,7 @@ def names(text):
     return sorted(best.values(), key=str.lower)
 
 
-def find_new(repos, since, known_set, search_fn=search, sleep=time.sleep):
+def find_new(repos, since, known_set, search_fn=listed, sleep=lambda s: None):
     """([(repo, item, terms named)], [(repo, error)]): pull requests not in known_set, and the repositories that failed."""
     found, failed, done = [], [], set()
     for i, repo in enumerate(repos):
@@ -198,12 +210,12 @@ def report_text(found, failed, since):
             lines.append(f"| {repo} | [#{it['number']}]({it['html_url']}) | {title} | {(it.get('created_at') or '')[:10]} "
                          f"| {(it.get('user') or {}).get('login', '')} | {', '.join(hits)} |")
     if failed:
-        lines += ['', 'Searches that failed this run, so these repositories and organizations were NOT checked: '
+        lines += ['', 'Repositories and organizations that could not be read this run, so they were NOT checked: '
                   + ', '.join(f'{repo} ({err})' for repo, err in failed)]
     return '\n'.join(lines).strip('\n') + '\n'
 
 
-def main(argv=None, today=None, search_fn=search, sleep=time.sleep):
+def main(argv=None, today=None, search_fn=listed, sleep=lambda s: None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--report', help='write the issue text (Markdown) here when something is new or a lookup failed')
     ap.add_argument('--days', type=int, default=DAYS)
@@ -216,11 +228,11 @@ def main(argv=None, today=None, search_fn=search, sleep=time.sleep):
     reviewed = json.loads(rv.read_text(encoding='utf-8')).get('reviewed', {}) if rv.exists() else {}
     known_set = known(json.loads(Path(args.data).read_text(encoding='utf-8'))['chains'], reviewed)
     found, failed = find_new(SCOPES, since, known_set, search_fn, sleep)
-    print(f'{len(SCOPES)} scopes (repositories and organizations) searched since {since}, {len(found)} new pull requests, {len(failed)} searches failed')
+    print(f'{len(SCOPES)} scopes (repositories and organizations) read since {since}, {len(found)} new pull requests, {len(failed)} not read')
     for repo, it, hits in found:
         print(f"NEW {repo}#{it['number']} {it['created_at'][:10]} {it['title']} [{', '.join(hits)}]")
     for repo, err in failed:
-        print(f'search failed: {repo}: {err}', file=sys.stderr)
+        print(f'not read: {repo}: {err}', file=sys.stderr)
     if args.report and (found or failed):
         Path(args.report).write_text(report_text(found, failed, since), encoding='utf-8')
     return 2 if failed else 1 if found else 0

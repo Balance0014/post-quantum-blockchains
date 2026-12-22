@@ -198,8 +198,8 @@
  },
  "starknet": {
   "stage": 4,
-  "en": "You can create an account of one of three quantum-resistant types, but none is audited.",
-  "zh": "可以自己建三种抗量子账户之一。这三种都是预发布版或个人开发者做的，都没有审计。",
+  "en": "You can create an account of one of four quantum-resistant types, but none is audited.",
+  "zh": "可以自己建四种抗量子账户之一，但都没有审计。",
   "src": "hold.today"
  },
  "stellar": {
@@ -210,8 +210,8 @@
  },
  "sui": {
   "stage": 4,
-  "en": "The official developer kit creates quantum-resistant addresses. Wallet support is not checked yet.",
-  "zh": "用官方开发工具包或命令行就能生成抗量子地址。钱包是否支持还没核实。",
+  "en": "The official developer kit creates quantum-resistant addresses. Sui plans wallet support for January 2027.",
+  "zh": "用官方开发工具包或命令行就能生成抗量子地址。钱包支持计划在 2027 年 1 月。",
   "src": "hold.today"
  },
  "tezos": {
@@ -258,8 +258,8 @@
  },
  "zcash": {
   "stage": 4,
-  "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool does.",
-  "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 已支持。",
+  "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool and Zodl do.",
+  "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 和 Zodl 已支持。",
   "src": "four.today"
  }
 }

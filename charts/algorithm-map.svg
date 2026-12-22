@@ -8,23 +8,23 @@
 <text x="32" y="96" font-size="14" fill="#52514e">bytes.</text>
 <text x="32" y="134" font-size="12.5" fill="#6e6c66" font-weight="600">Family</text>
 <rect x="86.1" y="124" width="12" height="12" fill="#2a78d6" rx="2"/>
-<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (48)</text>
+<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (51)</text>
 <rect x="230.9" y="124" width="12" height="12" fill="#eb6834" rx="2"/>
 <text x="248.9" y="134" font-size="12.5" fill="#52514e">Hash-based (34)</text>
 <rect x="367.6" y="124" width="12" height="12" fill="#1baf7a" rx="2"/>
 <text x="385.6" y="134" font-size="12.5" fill="#52514e">Multivariate (2)</text>
 <rect x="493.2" y="124" width="12" height="12" fill="#8f8d86" rx="2"/>
-<text x="511.2" y="134" font-size="12.5" fill="#52514e">Other / not a signature (40)</text>
+<text x="511.2" y="134" font-size="12.5" fill="#52514e">Other / not a signature (37)</text>
 <rect x="32" y="164" width="439" height="133" fill="#eaf2fb" rx="6"/>
 <rect x="32" y="164" width="4" height="133" fill="#2a78d6" rx="2"/>
-<text x="44" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 48</text>
+<text x="44" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 51</text>
 <text x="44" y="200" font-size="11" fill="#52514e">Ethereum, BNB Chain, XRP Ledger, Solana, TRON, Dogecoin, Nexus, Starknet,</text>
 <text x="44" y="215" font-size="11" fill="#52514e">Algorand, QRL, Tidecoin, Abelian, Cellframe, QuantumCoin, Quantus, Dash,</text>
-<text x="44" y="230" font-size="11" fill="#52514e">Cardano, NEAR Protocol, Avalanche, Polkadot, Cosmos Hub, Stellar, TON, Sui,</text>
-<text x="44" y="245" font-size="11" fill="#52514e">Hedera, XDC Network, Canton Network, Bittensor, Cronos, Polygon PoS, X</text>
-<text x="44" y="260" font-size="11" fill="#52514e">Layer, Discrete, Dilithion, Aere Network, Quantaureum, Filecoin, Aptos,</text>
-<text x="44" y="275" font-size="11" fill="#52514e">Provenance Blockchain, Tezos, Sei, Monad, Ozone Chain, THORChain, Conflux,</text>
-<text x="44" y="290" font-size="11" fill="#52514e">IOTA, Akash Network, Q-BitX, Verona</text>
+<text x="44" y="230" font-size="11" fill="#52514e">Cardano, NEAR Protocol, Avalanche, Polkadot, Cosmos Hub, Internet Computer,</text>
+<text x="44" y="245" font-size="11" fill="#52514e">Stellar, TON, Sui, Hedera, XDC Network, Canton Network, Bittensor, Cronos,</text>
+<text x="44" y="260" font-size="11" fill="#52514e">Polygon PoS, Stacks, X Layer, Discrete, Dilithion, Aere Network, Quantaureum,</text>
+<text x="44" y="275" font-size="11" fill="#52514e">Filecoin, Aptos, Provenance Blockchain, Celestia, Tezos, Sei, Monad, Ozone</text>
+<text x="44" y="290" font-size="11" fill="#52514e">Chain, THORChain, Conflux, IOTA, Akash Network, Q-BitX, Verona</text>
 <rect x="489" y="164" width="439" height="88" fill="#fdf0eb" rx="6"/>
 <rect x="489" y="164" width="4" height="88" fill="#eb6834" rx="2"/>
 <text x="501" y="182" font-size="13" fill="#0b0b0b" font-weight="700">Hash-based · 34</text>
@@ -38,13 +38,13 @@
 <text x="44" y="343" font-size="11" fill="#52514e">XRP Ledger, Raqcoin</text>
 <rect x="489" y="262" width="439" height="118" fill="#f4f4f3" rx="6"/>
 <rect x="489" y="262" width="4" height="118" fill="#8f8d86" rx="2"/>
-<text x="501" y="280" font-size="13" fill="#0b0b0b" font-weight="700">Other / not a signature · 40</text>
-<text x="501" y="298" font-size="11" fill="#52514e">Hyperliquid, Monero, Neptune Cash, Litecoin, Ethereum Classic, Beldex, Internet</text>
-<text x="501" y="313" font-size="11" fill="#52514e">Computer, Mantle, KuCoin Community Chain, Gate Layer / GateChain, Injective,</text>
-<text x="501" y="328" font-size="11" fill="#52514e">Pi Network, Stacks, Whitechain, MemeCore, Bitway, Parano1d, Minima, Flare,</text>
-<text x="501" y="343" font-size="11" fill="#52514e">VeChain, Celestia, BitTorrent Chain, Bitcoin SV, Terra Classic, Plasma, Gnosis</text>
-<text x="501" y="358" font-size="11" fill="#52514e">Chain, Beam, Decred, Kaia, SOON, ADI Chain, Arweave, Theta Network,</text>
-<text x="501" y="373" font-size="11" fill="#52514e">Neptune Privacy, Stable, Fetch.ai, Kite, Ritual, Aztec, Nimiq</text>
+<text x="501" y="280" font-size="13" fill="#0b0b0b" font-weight="700">Other / not a signature · 37</text>
+<text x="501" y="298" font-size="11" fill="#52514e">Hyperliquid, Monero, Neptune Cash, Litecoin, Ethereum Classic, Beldex, Mantle,</text>
+<text x="501" y="313" font-size="11" fill="#52514e">KuCoin Community Chain, Gate Layer / GateChain, Injective, Pi Network,</text>
+<text x="501" y="328" font-size="11" fill="#52514e">Whitechain, MemeCore, Bitway, Parano1d, Minima, Flare, VeChain, BitTorrent</text>
+<text x="501" y="343" font-size="11" fill="#52514e">Chain, Bitcoin SV, Terra Classic, Plasma, Gnosis Chain, Beam, Decred, Kaia,</text>
+<text x="501" y="358" font-size="11" fill="#52514e">SOON, ADI Chain, Arweave, Theta Network, Neptune Privacy, Stable, Fetch.ai,</text>
+<text x="501" y="373" font-size="11" fill="#52514e">Kite, Ritual, Aztec, Nimiq</text>
 <text x="32" y="416" font-size="18" fill="#0b0b0b" font-weight="700">Public-key size vs signature size</text>
 <text x="32" y="436" font-size="13" fill="#52514e">Each point is one parameter set. Axes are logarithmic. Bubble size is the number of listed chains that use the set. These are algorithm encodings,</text>
 <text x="32" y="454" font-size="13" fill="#52514e">not transaction sizes. Falcon uses the padded signature.</text>

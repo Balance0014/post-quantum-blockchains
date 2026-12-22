@@ -211,6 +211,12 @@
   "https://api.cantonnodes.com/v0/dso": "Canton MainNet network rules (Scan API)",
   "https://docs.canton.network/global-synchronizer/release-notes/splice": "Splice release notes",
   "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet record of the v35 upgrade",
-  "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf": "A Post-Quantum Migration Roadmap for Cardano"
+  "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf": "A Post-Quantum Migration Roadmap for Cardano",
+  "https://itunes.apple.com/lookup?id=1672392439&country=us": "Zodl in the App Store: version and release notes (Apple)",
+  "https://www.sui.io/post-quantum": "Sui: post-quantum roadmap",
+  "https://www.near.org/blog/near-quantum-safe-roadmap": "NEAR: quantum-safe roadmap",
+  "https://github.com/quantumpurse/quantum-purse": "Quantum Purse in quantumpurse/quantum-purse",
+  "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml": "Receive page of the Q-BitX desktop wallet",
+  "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md": "Q-BitX Android wallet README"
  }
 }
