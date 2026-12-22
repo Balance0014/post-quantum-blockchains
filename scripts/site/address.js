@@ -130,7 +130,7 @@ const PQAddr = (() => {
   const HOSTS = [...BTC, OLD, ...ETH, ...NETS.map((n) => [n[0], n[2]])].map((x) => new URL(x[1]).origin);
   const fail = (why) => Object.assign(new Error(why), { why });
   async function ask(io, url, body) {
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), io.wait || WAIT);
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), Math.max(1, Math.min(io.wait || WAIT, (io.end || Infinity) - Date.now())));
     try {
       let r; try { r = await io.fetch(url, { method: body ? "POST" : "GET", ...(body ? { body: JSON.stringify(body), headers: { "content-type": "application/json" } } : {}), signal: ac.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", mode: "cors" }); } catch (e) { throw fail(ac.signal.aborted ? "slow" : "down"); }
       if (r.status === 429 || r.status === 430) throw fail("busy");
@@ -146,6 +146,14 @@ const PQAddr = (() => {
     return { n: c.tx_count + m.tx_count, got: c.funded_txo_count + m.funded_txo_count, spent: c.spent_txo_count + m.spent_txo_count, sum: c.funded_txo_sum + m.funded_txo_sum, bal: c.funded_txo_sum - c.spent_txo_sum + m.funded_txo_sum - m.spent_txo_sum, wait: !c.spent_txo_count && m.spent_txo_count > 0 };
   }
   const tip = async (io, base) => { const n = await ask(io, `${base}/blocks/tip/height`); want(nat(n) && n > 900000); return n; };
+  /* When only one source is left, nothing shows whether it has fallen behind: its newest block's own time does (three hours for
+     Bitcoin, fifteen minutes for Ethereum). "Not visible" is never said from a source that fails this */
+  async function fresh(io, chain, base) {
+    const now = Date.parse(io.now()) / 1000;
+    if (chain === "btc") { const l = await ask(io, `${base}/blocks`); want(Array.isArray(l) && l[0] && nat(l[0].timestamp)); return Math.abs(now - l[0].timestamp) < 10800; }
+    const d = await ask(io, base, { jsonrpc: "2.0", id: 1, method: "eth_getBlockByNumber", params: ["latest", false] }), t = d && d.result && parseInt(d.result.timestamp, 16); want(nat(t)); return Math.abs(now - t) < 900;
+  }
+  const settled = async (io, chain, rs, list) => { const f = rs.filter((r) => r.ok && !r.old); if (f.length !== 1) return f.length > 1; try { if (await fresh(io, chain, list[rs.indexOf(f[0])][1])) return true; } catch (e) { /* not shown to be up to date */ } f[0].old = true; return false; };
   /* a JSON-RPC batch: the answers by id, each checked; chain: the network's own number, so a wrong network is never read */
   async function rpc(io, url, chain, addr, more) {
     const m = [["eth_chainId", []], ["eth_getTransactionCount", [addr, "latest"]], ["eth_getCode", [addr, "latest"]], ["eth_getBalance", [addr, "latest"]], ...(more ? [["eth_blockNumber", []]] : [])];
@@ -158,7 +166,9 @@ const PQAddr = (() => {
     return { nonce: parseInt(v[1].result, 16), deleg, contract: code !== "0x" && !deleg, bal: v[3].result, block: more ? parseInt(v[4].result, 16) : 0 };
   }
   /* asks several sources at once: [{name, ok, why, ...answer}], in their order; never rejects */
-  const all = (list) => Promise.all(list.map(([name, p]) => p.then((v) => ({ name, ok: true, v }), (e) => ({ name, ok: false, why: e.why || "down" }))));
+  const all = (list) => until(list, () => false);
+  /* the same, but does not wait for the others once one answer passes the test (they stay "late") */
+  const until = (list, test) => new Promise((done) => { const out = list.map(([name]) => ({ name, ok: false, why: "late" })); let n = 0; list.forEach(([name, p], i) => p.then((v) => { out[i] = { name, ok: true, v }; if (test(v)) done(out.slice()); }, (e) => { out[i] = { name, ok: false, why: e.why || "down" }; }).then(() => { if (++n === list.length) done(out.slice()); })); });
 
   /* ---------- the scripts a spend publishes ---------- */
   const pushes = (h) => { const b = unhex(h), o = []; for (let i = 0; i < b.length;) { const op = b[i++]; let n = 0; if (op >= 1 && op <= 75) n = op; else if (op === 76) n = b[i++]; else if (op === 77) { n = b[i] | (b[i + 1] << 8); i += 2; } else if (op === 78) { n = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); i += 4; } if (n > 0) { if (i + n > b.length) return o; o.push(b.slice(i, i + n)); i += n; } } return o; };
@@ -198,7 +208,6 @@ const PQAddr = (() => {
   const p2pk = (key) => hex(sha256(bytes(key.length / 2, unhex(key), 172))); /* Esplora's name for a script: its SHA-256 */
   const best = (rs) => rs.filter((r) => r.ok).sort((a, b) => (b.v.block || b.v.n) - (a.v.block || a.v.n))[0];
 
-  async function btcTip(io) { const t = await all(BTC.map(([n, b]) => [n, tip(io, b)])), ok = t.filter((x) => x.ok).map((x) => x.v); return { h: ok.length ? Math.max(...ok) : 0, by: Object.fromEntries(t.filter((x) => x.ok).map((x) => [x.name, x.v])) }; }
   /* Bitcoin's oldest outputs (P2PK) hold the key itself. Esplora does not count them under the 1… address; blockchain.com does.
      So a larger total there means such outputs may exist; the key is then read from the transaction and its hash compared with the
      address: only that proves it */
@@ -213,21 +222,22 @@ const PQAddr = (() => {
     throw fail("differ");
   }
   async function btc(io, p) {
-    const tp = btcTip(io), done = async (r) => { const t = await tp; return { chain: "btc", type: p.type, block: t.h, at: io.now(), skip: [], ...r }; };
-    if (p.type === "key") return btcKey(io, p, done);
-    const rs = await all(BTC.map(([n, b]) => [n, stats(io, b, "address", p.addr)])), top = best(rs), t = await tp;
-    /* a server more than two blocks behind the other says too little about "nothing spent" */
-    for (const r of rs) if (r.ok && t.by[r.name] && t.h - t.by[r.name] > 2) r.old = true;
+    const done = (r) => ({ chain: "btc", type: p.type, block: Math.max(0, ...(r.src || []).map((x) => (x.ok && x.v.tip) || 0)), at: io.now(), skip: [], ...r });
+    const at = (b, f) => Promise.all([f, tip(io, b).catch(() => 0)]).then(([v, h]) => ({ ...v, tip: h }));
+    /* a source that names no block, or is more than two blocks behind the other, says too little about "nothing spent" */
+    const age = (rs) => { const h = Math.max(...rs.map((r) => (r.ok ? r.v.tip : 0))); for (const r of rs) if (r.ok && (!r.v.tip || h - r.v.tip > 2)) r.old = true; return rs; };
+    if (p.type === "key") return btcKey(io, p, done, at, age);
+    const rs = age(await until(BTC.map(([n, b]) => [n, at(b, stats(io, b, "address", p.addr))]), (v) => p.type === "p2tr" || v.spent > 0)), top = best(rs);
     if (p.type === "p2tr") return done({ k: "tap", vis: true, src: rs, bal: top ? top.v.bal : null, got: top ? top.v.got : null });
     if (!top) return done({ k: "down", vis: null, src: rs });
     const hit = rs.find((r) => r.ok && r.v.spent), bal = top.v.bal, base = BTC[rs.indexOf(hit || top)][1];
     if (hit) {
-      const o = { vis: true, src: rs, bal, spent: hit.v.spent, wait: hit.v.wait, base };
-      if (p.type === "p2pkh" || p.type === "p2wpkh") return done({ k: "spent", ...o }); /* spending is impossible without showing the key (docs/address-check.md) */
+      const o = { src: rs, bal, spent: hit.v.spent, wait: hit.v.wait };
+      if (p.type === "p2pkh" || p.type === "p2wpkh") return done({ k: "spent", vis: true, ...o }); /* spending is impossible without showing the key (docs/address-check.md) */
       let s = null; try { s = await spend(io, base, p); } catch (e) { s = null; }
-      return done(s ? s.keys.length ? { k: "script", ...o, tx: s.tx, keys: s.keys.length } : { k: "nokey", ...o, vis: null, tx: s.tx } : { k: "unread", ...o });
+      return done(s ? s.keys.length ? { k: "script", vis: true, ...o, tx: s.tx, keys: s.keys.length } : { k: "nokey", vis: null, ...o, tx: s.tx } : { k: "unread", vis: null, ...o });
     }
-    if (rs.every((r) => !r.ok || r.old)) return done({ k: "down", vis: null, src: rs });
+    if (!await settled(io, "btc", rs, BTC)) return done({ k: "down", vis: null, src: rs });
     const skip = [], out = { src: rs, bal, got: top.v.got };
     if (p.type === "p2pkh" || p.type === "p2wpkh") {
       const f = forms(p.h), others = Object.keys(f).filter((x) => x !== p.type);
@@ -241,28 +251,72 @@ const PQAddr = (() => {
     return done({ k: top.v.got ? "hidden" : "unused", vis: false, ...out, skip });
   }
   /* a public key was pasted (the oldest outputs have no address): where has it been used? */
-  async function btcKey(io, p, done) {
-    const f = forms(p.h), ids = [["p2pk", "scripthash", p2pk(p.key)], ["p2pkh", "address", f.p2pkh], ...(p.key.length === 66 ? [["p2wpkh", "address", f.p2wpkh], ["p2sh", "address", f.p2sh]] : [])];
-    const one = async ([n, b]) => { const v = await Promise.all(ids.map((x) => stats(io, b, x[1], x[2]))); return { n: v.reduce((s, x) => s + x.n, 0), old: v[0].got, spent: v.slice(1).reduce((s, x) => s + x.spent, 0), got: v.reduce((s, x) => s + x.got, 0), bal: v.reduce((s, x) => s + x.bal, 0) }; };
-    const rs = await all(BTC.map((x) => [x[0], one(x)])), top = best(rs); if (!top) return done({ k: "down", vis: null, src: rs });
-    const seen = rs.find((r) => r.ok && (r.v.old || r.v.spent));
-    return done({ k: seen ? "key" : "keynew", vis: seen ? true : false, src: rs, bal: top.v.bal, got: top.v.got, old: !!(seen && seen.v.old) });
+  async function btcKey(io, p, done, at, age) {
+    const f = forms(p.h), ids = [["p2pk", "scripthash", p2pk(p.key)], ["p2pkh", "address", f.p2pkh], ...(p.key.length === 66 ? [["p2wpkh", "address", f.p2wpkh], ["p2sh", "address", f.p2sh]] : [])], sum = (v, k) => v.reduce((s, x) => s + x[k], 0);
+    const one = async (b) => { const v = await Promise.all(ids.map((x) => stats(io, b, x[1], x[2]))); return { n: sum(v, "n"), old: v[0].got, spent: sum(v.slice(1), "spent"), got: sum(v, "got"), bal: sum(v, "bal") }; };
+    const rs = age(await until(BTC.map(([n, b]) => [n, at(b, one(b))]), (v) => v.old || v.spent)), top = best(rs), seen = rs.find((r) => r.ok && (r.v.old || r.v.spent));
+    if (!top || (!seen && !await settled(io, "btc", rs, BTC))) return done({ k: "down", vis: null, src: rs });
+    return done({ k: seen ? "key" : "keynew", vis: !!seen, src: rs, bal: top.v.bal, got: top.v.got, old: !!(seen && seen.v.old) });
   }
   async function eth(io, p) {
-    const rs = await all(ETH.map(([n, u]) => [n, rpc(io, u, 1, p.addr, true)])), top = best(rs), done = (r) => ({ chain: "eth", type: "eth", block: top ? top.v.block : 0, at: io.now(), src: rs, skip: [], ...r });
+    const rs = await until(ETH.map(([n, u]) => [n, rpc(io, u, 1, p.addr, true)]), (v) => v.contract || v.nonce > 0), top = best(rs), done = (r) => ({ chain: "eth", type: "eth", block: top ? top.v.block : 0, at: io.now(), src: rs, skip: [], ...r });
     if (!top) return done({ k: "down", vis: null });
     for (const r of rs) if (r.ok && top.v.block - r.v.block > 25) r.old = true; /* five minutes of blocks behind the other */
-    const fresh = rs.filter((r) => r.ok && !r.old), bal = top.v.bal, sent = fresh.filter((r) => !r.v.contract && r.v.nonce > 0).sort((a, b) => b.v.nonce - a.v.nonce)[0];
-    if (fresh.some((r) => r.v.contract)) return fresh.every((r) => r.v.contract) ? done({ k: "contract", vis: null, bal }) : done({ k: "differ", vis: null });
+    const live = rs.filter((r) => r.ok && !r.old), bal = top.v.bal, sent = live.filter((r) => !r.v.contract && r.v.nonce > 0).sort((a, b) => b.v.nonce - a.v.nonce)[0];
+    if (live.some((r) => r.v.contract)) return live.every((r) => r.v.contract) ? done({ k: "contract", vis: null, bal }) : done({ k: "differ", vis: null });
     if (sent) return done({ k: sent.v.deleg ? "deleg" : "sent", vis: true, bal, n: sent.v.nonce });
+    if (!await settled(io, "eth", rs, ETH)) return done({ k: "down", vis: null });
     /* nothing sent on Ethereum: the same address on another network is the same key */
     const o = await all(NETS.map(([n, id, u]) => [n, rpc(io, u, id, p.addr, false)])), used = o.filter((r) => r.ok && !r.v.contract && r.v.nonce > 0).sort((a, b) => b.v.nonce - a.v.nonce), code = o.find((r) => r.ok && r.v.contract), out = { bal, nets: o };
     if (used.length) return done({ k: "net", vis: true, ...out, net: used.map((r) => r.name), n: used[0].v.nonce });
     if (code) return done({ k: "netcode", vis: null, ...out, net: [code.name] });
-    const held = parseInt(bal, 16) > 0;
-    return done({ k: held ? "hidden" : "unused", vis: false, ...out, okNets: o.filter((r) => r.ok).map((r) => r.name), skip: o.filter((r) => !r.ok).map((r) => r.name) });
+    return done({ k: "hidden", vis: false, ...out, okNets: o.filter((r) => r.ok).map((r) => r.name), skip: o.filter((r) => !r.ok).map((r) => r.name) });
   }
-  const run = (p, io) => (p.chain === "btc" ? btc(io, p) : eth(io, p));
-  return { parse, run, spend, secret, HOSTS, BTC, ETH, NETS, OLD, ask, stats, tip, rpc, forms, hex, sha256, ripemd160, keccak256, eip55, inputKeys, p2pk, hash160 };
+  const run = (p, io) => { const o = { ...io, end: Date.now() + (io.total || 15000) }; return p.chain === "btc" ? btc(o, p) : eth(o, p); }; /* 15 seconds in all, whatever the sources do */
+  return { parse, run, spend, secret, HOSTS, BTC, ETH, NETS, OLD, ask, stats, tip, fresh, rpc, forms, hex, sha256, ripemd160, keccak256, eip55, inputKeys, p2pk, hash160 };
 })();
 if (typeof module !== "undefined") module.exports = PQAddr;
+
+/* ---------- the page (app.js calls this once it is ready; esc, L, setHTML, shareMenu, PQSay and the rest are app.js's) ---------- */
+function initAddress() {
+  const u = D.doc.ui, $ = (id) => document.getElementById(id), form = $("adr"), inp = $("adr-in"), out = $("adr-out"), msg = $("adr-m"), btn = form.querySelector("button");
+  const fill = (t, v) => Object.keys(v).reduce((s, k) => s.split(`{${k}}`).join(v[k]), t), and = (l) => (lang === "zh" ? l.join("、") : l.length < 3 ? l.join(" and ") : l.slice(0, -1).join(", ") + " and " + l[l.length - 1]);
+  const ICON = { yes: '<path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="10" cy="10" r="2.4"/>', no: '<path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><path d="M4 16 16 4"/>', na: '<circle cx="10" cy="10" r="7.5"/><path d="M10 6.2v4.6M10 13.6v.2"/>' };
+  const amount = (r) => { if (r.bal == null) return ""; const e = r.chain === "eth", v = e ? parseInt(r.bal, 16) / 1e18 : r.bal / 1e8;
+    return `${v && e && v < 0.0001 ? "<0.0001" : v.toLocaleString("en-US", { maximumFractionDigits: e ? 4 : 8 })} ${e ? "ETH" : "BTC"}`; };
+  let run = 0, asked = "", timer = 0;
+  const say = (t, bad) => { msg.textContent = t || ""; msg.classList.toggle("bad", !!bad); if (bad) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); };
+  const stop = () => { run++; clearTimeout(timer); btn.removeAttribute("aria-busy"); out.textContent = ""; };
+  /* a key or a phrase leaves the box at once, before anything is asked; nothing was sent */
+  const refuse = (err) => { stop(); if (err === "secret" || err === "xpub") inp.value = ""; say(u.e[err], true); inp.focus(); };
+  inp.addEventListener("input", (e) => { if (inp.value === asked) return; if (asked || msg.textContent) { stop(); asked = ""; say(""); } /* another address: the answer to the last one goes */
+    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") { const p = PQAddr.parse(inp.value); if (p.err === "secret" || p.err === "xpub") refuse(p.err); } });
+
+  function result(r) {
+    const vis = r.vis === true ? "yes" : r.vis === false ? "no" : r.k === "contract" || r.k === "netcode" ? "contract" : r.k, look = r.vis === true ? "yes" : r.vis === false ? "no" : "na", btc = r.chain === "btc", known = r.vis != null || vis === "contract";
+    const nets = r.net || r.okNets || [], v = { keys: r.keys, b: N0(r.at0 || 0), n: N0(r.n || 0), net: and(nets), nets: and(nets), form: u.form[r.twin] || "" };
+    const why = fill(u.k[r.k === "spent" && r.wait ? "wait" : r.k === "script" && r.keys > 1 ? "scripts" : r.k === "hidden" ? (btc ? "btcno" : nets.length ? "ethno" : "ethno1") : r.k], v);
+    const empty = btc && r.bal === 0, d = u.d, does = r.k === "keynew" || !look || look === "na" ? [] : btc ? (look === "no" ? d.btcno : r.k === "tap" ? [d.btcyes[0], d.btcyes[2]] : empty ? d.btcempty : d.btcyes) : look === "yes" ? d.ethyes : d.ethno;
+    const warn = [...(r.vis === false && r.src.filter((x) => x.ok && !x.old).length === 1 ? [fill(u.one, { src: r.src.find((x) => x.ok && !x.old).name })] : []), ...(btc ? r.skip.map((s) => u.skip[s]) : r.skip.length ? [fill(u.skip.nets, { nets: and(r.skip) })] : [])];
+    const src = [...r.src, ...(r.nets || [])].map((x) => `<li>${esc(x.name)}${CO()}${esc(u.src[x.ok ? (x.old && r.vis !== true ? "old" : "ok") : x.why])}</li>`).join("");
+    const tx = r.tx ? (r.k === "p2pk" ? "https://www.blockchain.com/explorer/transactions/btc/" : "https://mempool.space/tx/") + r.tx : r.k === "p2pk" ? "https://mempool.space/tx/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b" : "";
+    const now = new Date(r.at), two = (n) => String(n).padStart(2, "0"), time = `${fmtDate(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`)} ${two(now.getHours())}:${two(now.getMinutes())}`;
+    const p = (t, c) => (t ? `<p${c ? ` class="${c}"` : ""}>${esc(t)}</p>` : ""), hold = amount(r);
+    if (known) SHARE_LIVE["sh-addr"] = () => ({ id: "addr", url: `${D.site_url}${D.doc.slug}/`, date: D.asof, say: PQSay.of({ t: "addr", v: vis, c: r.chain }).post, job: { kind: "view", size: "og", path: `${D.doc.slug}/`, f: { t: "addr", v: vis, c: r.chain } }, foot: `<p class="note-small">${esc(u.shnote)}</p>` });
+    setHTML(out, `<section class="adr-r is-${look}" aria-labelledby="adr-h"><h2 id="adr-h" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[look]}</svg>${esc(u.v[vis])}</h2>
+      ${p(why, "adr-why")}<p class="adr-f">${esc(u.types[r.type])}${hold ? `<span>${esc(fill(u.holds, { x: hold }))}</span>` : ""}</p>${warn.map((w) => p(w, "adr-w")).join("")}
+      ${does.length ? `<h3>${esc(u.mean)}</h3>${p(look === "yes" ? u.m.yes + (empty ? (lang === "zh" ? "" : " ") + u.m.empty : "") : u.m.no)}<h3>${esc(u.do)}</h3><ul>${does.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${r.vis === false ? p(u.lim, "adr-lim") : ""}${known ? p(u.scam) : ""}
+      ${known ? `<div class="adr-go">${shareMenu({ id: "addr", label: u.share, date: D.asof, url: `${D.site_url}${D.doc.slug}/`, say: " ", live: true })}<a class="btn" href="${href(`chains/${btc ? "bitcoin" : "ethereum"}/`)}">${esc(u.where[r.chain])} →</a></div>` : ""}
+      <details class="dsc"${known ? "" : " open"}><summary>${esc(u.how)}${ICON_CHEV}</summary><ul>${src}${tx ? `<li><a href="${tx}" target="_blank" rel="noopener noreferrer">${esc(u.tx)} ↗</a></li>` : ""}</ul>${r.block ? p(fill(u.at, { t: time, b: N0(r.block) }), "note-small") : ""}</details></section>`);
+    const h = $("adr-h"); h.focus({ preventScroll: true }); h.closest("section").scrollIntoView({ block: "nearest", behavior: "auto" }); if (h.getBoundingClientRect().top < 70) window.scrollBy(0, h.getBoundingClientRect().top - 84);
+  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); let p; try { p = PQAddr.parse(inp.value); } catch (x) { p = { err: "other" }; }
+    if (p.err) { refuse(p.err); return; }
+    stop(); const me = run; asked = inp.value; say(u.busy); btn.setAttribute("aria-busy", "true"); timer = setTimeout(() => { if (me === run) say(u.slow); }, 4000);
+    let r; try { r = await PQAddr.run(p, { fetch: (a, o) => fetch(a, o), now: () => new Date().toISOString() }); } catch (x) { r = { chain: p.chain, type: p.type || "eth", k: "down", vis: null, src: [], skip: [], at: new Date().toISOString(), block: 0 }; } /* whatever went wrong: "could not check", never an answer */
+    if (me !== run) return;
+    clearTimeout(timer); btn.removeAttribute("aria-busy"); say(""); result(r);
+  });
+}

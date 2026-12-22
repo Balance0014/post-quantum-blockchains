@@ -1,0 +1,814 @@
+{
+ "slug": "quantum-address-check",
+ "group": "research",
+ "foot": "data",
+ "updated": "2026-12-22",
+ "tool": "address",
+ "nav": {
+  "en": "Quantum address check",
+  "zh": "地址公钥自查"
+ },
+ "title": {
+  "en": "Is my Bitcoin or Ethereum address exposed to quantum computers?",
+  "zh": "我的比特币、以太坊地址暴露公钥了吗？"
+ },
+ "desc": {
+  "en": "Paste a Bitcoin or Ethereum address to see whether its public key is already on chain, what that means and what to do. No sign-up, no seed phrase; we never receive the address.",
+  "zh": "粘贴比特币或以太坊地址，看它的公钥是否已经公开在链上、这意味着什么、能做什么。不用注册，不要助记词，本站收不到你的地址。"
+ },
+ "lede": {
+  "en": "An address is exposed to a future quantum computer once its public key is on chain. For Bitcoin that is after the first spend, or from the start if the address begins with bc1p; for Ethereum, after the first transaction it sends. No publicly known quantum computer can use that key today.",
+  "zh": "公钥一旦公开在链上，这个地址就暴露给了将来的量子计算机。比特币地址花过第一笔就会公开公钥，bc1p 开头的从一开始就公开；以太坊地址发出第一笔交易后公开。目前已知的量子计算机都还用不了它。"
+ },
+ "ui": {
+  "label": {
+   "en": "Bitcoin or Ethereum address",
+   "zh": "比特币或以太坊地址"
+  },
+  "ph": {
+   "en": "1…, 3…, bc1… or 0x…",
+   "zh": "1…、3…、bc1… 或 0x…"
+  },
+  "go": {
+   "en": "Check",
+   "zh": "查询"
+  },
+  "key": {
+   "en": "Never paste a seed phrase or private key. This check does not need one.",
+   "zh": "不要粘贴助记词或私钥，这里用不到。"
+  },
+  "who": {
+   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space, blockstream.info and, if it starts with 1, blockchain.com. Ethereum: PublicNode and Tenderly.",
+   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info，1 开头的还有 blockchain.com。以太坊：PublicNode、Tenderly。"
+  },
+  "nojs": {
+   "en": "The check needs JavaScript. Without it, the list below tells you by the type of address.",
+   "zh": "查询需要 JavaScript。没有它，也可以按下面的地址类型自己判断。"
+  },
+  "busy": {
+   "en": "Checking…",
+   "zh": "正在查询…"
+  },
+  "slow": {
+   "en": "Still waiting for an answer…",
+   "zh": "还在等查询服务回应…"
+  },
+  "v": {
+   "yes": {
+    "en": "Public key is visible on chain",
+    "zh": "公钥已经公开在链上"
+   },
+   "no": {
+    "en": "Public key not visible in what we checked",
+    "zh": "查过的范围里，没有看到公钥"
+   },
+   "contract": {
+    "en": "A contract has no public key of its own",
+    "zh": "合约账户本身没有公钥"
+   },
+   "nokey": {
+    "en": "No public key found in its script",
+    "zh": "它的脚本里没有找到公钥"
+   },
+   "unread": {
+    "en": "Its script is public; we could not read the keys",
+    "zh": "脚本已经公开，但没能读出里面的公钥"
+   },
+   "down": {
+    "en": "Could not check this address",
+    "zh": "这次没有查到结果"
+   },
+   "differ": {
+    "en": "Could not check: the sources disagree",
+    "zh": "这次没有查到结果：两个来源说法不一"
+   }
+  },
+  "k": {
+   "spent": {
+    "en": "This address has been spent from, and every spend writes its public key on chain.",
+    "zh": "这个地址花过币，每次花费都会把公钥写在链上。"
+   },
+   "wait": {
+    "en": "A spend from this address is waiting to be confirmed, and it already shows the public key.",
+    "zh": "这个地址有一笔花费正在等待确认，公钥已经随它公开。"
+   },
+   "script": {
+    "en": "This address has been spent from. That published its script, and the public key can be read in it.",
+    "zh": "这个地址花过币，它的脚本随之公开，里面能读到公钥。"
+   },
+   "scripts": {
+    "en": "This address has been spent from. That published its script, and {keys} public keys can be read in it.",
+    "zh": "这个地址花过币，它的脚本随之公开，里面能读到 {keys} 个公钥。"
+   },
+   "tap": {
+    "en": "An address that starts with bc1p is itself a public key. Anyone who has the address has the key, spent from or not.",
+    "zh": "bc1p 开头的地址本身就是公钥。有没有花过都一样，谁有这个地址，谁就有公钥。"
+   },
+   "p2pk": {
+    "en": "Nothing has been spent from this address, but an early type of payment to it wrote the full public key on chain, in block {b}.",
+    "zh": "这个地址没有花过币，但区块 {b} 里有一笔早期类型的付款，把完整的公钥写在了链上。"
+   },
+   "twin": {
+    "en": "This address has not been spent from, but the same key has: its {form} address was spent from, which made the key public.",
+    "zh": "这个地址没有花过币，但同一把密钥的 {form} 地址花过，公钥因此已经公开。"
+   },
+   "key": {
+    "en": "This public key is on chain: coins were sent to it directly, or an address made from it has been spent from.",
+    "zh": "这个公钥已经在链上：有人直接付款给它，或者由它生成的地址花过币。"
+   },
+   "keynew": {
+    "en": "We found no use of this public key on chain. Anyone you have shown it to still has it.",
+    "zh": "在链上没有找到这个公钥的使用记录。不过，你给谁看过，谁就有它。"
+   },
+   "sent": {
+    "en": "This account has sent transactions ({n} so far). Its public key can be worked out from the signature on any one of them.",
+    "zh": "这个账户发过交易（目前 {n} 笔），从其中任何一笔的签名都能算出公钥。"
+   },
+   "deleg": {
+    "en": "This account has signed on chain and delegates to a contract (EIP-7702). Its original key still controls it, and that public key can be worked out from its signatures.",
+    "zh": "这个账户在链上签过名，并且委托给了一个合约（EIP-7702）。原来的私钥仍然能控制它，从签名就能算出公钥。"
+   },
+   "net": {
+    "en": "Nothing has been sent from it on Ethereum, but the same address has sent transactions on {net}. It is the same key, so the public key is visible there.",
+    "zh": "它在以太坊上没有发过交易，但同一个地址在 {net} 上发过。用的是同一把密钥，所以公钥在那里已经公开。"
+   },
+   "contract": {
+    "en": "This address is a smart contract, so its code decides who can move what it holds. If it is your smart wallet, check the owner addresses that control it.",
+    "zh": "这个地址是智能合约，由代码决定谁能动用里面的资产。如果它是你的智能钱包，请改查控制它的所有者地址。"
+   },
+   "netcode": {
+    "en": "Nothing has been sent from it on Ethereum, and on {net} the same address is a smart contract. If it is your smart wallet, check the owner addresses that control it.",
+    "zh": "它在以太坊上没有发过交易，而同一个地址在 {net} 上是智能合约。如果它是你的智能钱包，请改查控制它的所有者地址。"
+   },
+   "nokey": {
+    "en": "This address has been spent from, so its script is public. We found no public key in it.",
+    "zh": "这个地址花过币，脚本已经公开，但里面没有找到公钥。"
+   },
+   "unread": {
+    "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. We could not read this one just now.",
+    "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。这次没能读出来。"
+   },
+   "btcno": {
+    "en": "Nothing has been spent from this address, so its public key does not show on chain.",
+    "zh": "这个地址没有花过币，所以链上看不到它的公钥。"
+   },
+   "unused": {
+    "en": "The sources have no record of this address: nothing received, nothing spent.",
+    "zh": "查询服务里没有这个地址的记录：没有收过，也没有花过。"
+   },
+   "ethno": {
+    "en": "This account has sent nothing on Ethereum, nor on {nets}.",
+    "zh": "这个账户在以太坊上没有发过交易，在 {nets} 上也没有。"
+   },
+   "ethno1": {
+    "en": "This account has sent nothing on Ethereum.",
+    "zh": "这个账户在以太坊上没有发过交易。"
+   },
+   "down": {
+    "en": "This says nothing about your address. Wait a minute, then try again.",
+    "zh": "这不代表你的地址有问题。请过一分钟再试。"
+   },
+   "differ": {
+    "en": "One source calls it a contract and the other does not. It may have changed a moment ago; try again in a minute.",
+    "zh": "一个来源说它是合约，另一个说不是，可能刚刚发生变化。请过一分钟再试。"
+   }
+  },
+  "form": {
+   "p2pkh": {
+    "en": "1…",
+    "zh": "1… 开头的"
+   },
+   "p2wpkh": {
+    "en": "bc1q…",
+    "zh": "bc1q… 开头的"
+   },
+   "p2sh": {
+    "en": "3…",
+    "zh": "3… 开头的"
+   }
+  },
+  "mean": {
+   "en": "What it means",
+   "zh": "这意味着什么"
+  },
+  "m": {
+   "yes": {
+    "en": "A future quantum computer strong enough to work out private keys could start from this key. No publicly known one can today.",
+    "zh": "将来足够强的量子计算机，可以从这个公钥推算私钥。目前已知的量子计算机都还做不到。"
+   },
+   "empty": {
+    "en": "Nothing is on this address now, so there is nothing here to take.",
+    "zh": "这个地址现在是空的，没有币可以被转走。"
+   },
+   "no": {
+    "en": "A quantum computer needs the public key to start from, and we did not find this one. It becomes visible the first time you spend or send.",
+    "zh": "量子计算机要先有公钥才能下手，而我们没有找到它。第一次花费或转出之后，它就会公开。"
+   }
+  },
+  "do": {
+   "en": "What you can do",
+   "zh": "你可以做什么"
+  },
+  "d": {
+   "btcyes": [
+    {
+     "en": "There is no deadline today, and no post-quantum Bitcoin address to move to yet.",
+     "zh": "现在没有必须完成的期限，比特币也还没有可以转去的抗量子地址。"
+    },
+    {
+     "en": "Receive on a new address each time instead of reusing this one.",
+     "zh": "以后每次收款都用新地址，不再重复使用这个。"
+    },
+    {
+     "en": "If you move coins anyway, a new 1…, 3… or bc1q… address keeps its key hidden until you spend from it; bc1p… does not.",
+     "zh": "如果你本来就要转币：新的 1…、3… 或 bc1q… 地址在花费之前不公开公钥，bc1p… 会公开。"
+    }
+   ],
+   "btcempty": [
+    {
+     "en": "Do not receive on it again: use a new address each time.",
+     "zh": "不要再用它收款，每次都用新地址。"
+    }
+   ],
+   "btcno": [
+    {
+     "en": "Nothing needs to change today. Receive on a new address each time.",
+     "zh": "今天不用做什么。以后每次收款都用新地址。"
+    },
+    {
+     "en": "Once you have spent from this address, stop receiving on it.",
+     "zh": "从这个地址花过币之后，就不要再用它收款。"
+    }
+   ],
+   "ethyes": [
+    {
+     "en": "ethereum.org says most holders do not need to do anything today.",
+     "zh": "ethereum.org 写明：大多数持币人今天什么都不用做。"
+    },
+    {
+     "en": "The key cannot be hidden again. Ethereum’s planned upgrades would let accounts change the kind of signature they use.",
+     "zh": "公钥公开后无法再藏起来。以太坊计划中的升级会让账户换用新的签名方式。"
+    }
+   ],
+   "ethno": [
+    {
+     "en": "Nothing needs to change today. ethereum.org says the same for most holders.",
+     "zh": "今天不用做什么，ethereum.org 对大多数持币人也这么说。"
+    },
+    {
+     "en": "A message you signed for an app or a token permit can also reveal the key, and this check cannot see it.",
+     "zh": "给应用签过的消息、代币授权签名也会泄露公钥，这里查不到。"
+    }
+   ]
+  },
+  "scam": {
+   "en": "Treat any message that urges you to migrate your coins as a likely scam.",
+   "zh": "凡是催你「迁移」资产的消息，都很可能是骗局。"
+  },
+  "where": {
+   "btc": {
+    "en": "Where Bitcoin stands",
+    "zh": "比特币做到哪一步了"
+   },
+   "eth": {
+    "en": "Where Ethereum stands",
+    "zh": "以太坊做到哪一步了"
+   }
+  },
+  "holds": {
+   "en": "Holds {x}",
+   "zh": "余额 {x}"
+  },
+  "at": {
+   "en": "Checked {t} (your time), up to block {b}",
+   "zh": "查询时间 {t}（你的时区），查到区块 {b}"
+  },
+  "lim": {
+   "en": "“Not visible” covers only what we checked, at that time. The same key may be visible elsewhere: on another chain, or in a message you signed.",
+   "zh": "「没有看到」只代表当时查过的范围。同一把密钥仍可能在别处公开，比如另一条链，或你签过的消息。"
+  },
+  "one": {
+   "en": "Only one source answered: {src}.",
+   "zh": "只有一个来源作了回应：{src}。"
+  },
+  "skip": {
+   "forms": {
+    "en": "Not checked: the other addresses the same key can have.",
+    "zh": "没有查到：同一把密钥的其他地址。"
+   },
+   "p2pk": {
+    "en": "Not settled: whether an early payment already shows the key.",
+    "zh": "没有查清：有没有早期付款已经公开了公钥。"
+   },
+   "nets": {
+    "en": "Not checked: {nets}.",
+    "zh": "没有查到：{nets}。"
+   }
+  },
+  "how": {
+   "en": "How we got this",
+   "zh": "这个结果怎么来的"
+  },
+  "src": {
+   "ok": {
+    "en": "answered",
+    "zh": "已回应"
+   },
+   "late": {
+    "en": "not needed, the other source already showed it",
+    "zh": "没有等，另一个来源已经查到"
+   },
+   "busy": {
+    "en": "too many requests, try later",
+    "zh": "请求太多，稍后再试"
+   },
+   "slow": {
+    "en": "no answer in time",
+    "zh": "超时没有回应"
+   },
+   "down": {
+    "en": "unreachable",
+    "zh": "连不上"
+   },
+   "odd": {
+    "en": "gave an answer we could not read",
+    "zh": "回应的格式读不懂"
+   },
+   "old": {
+    "en": "could not show its data is current, so not used",
+    "zh": "无法确认数据是最新的，没有采用"
+   }
+  },
+  "tx": {
+   "en": "The transaction that shows it",
+   "zh": "公开它的那笔交易"
+  },
+  "types": {
+   "p2pkh": {
+    "en": "Bitcoin, 1… (P2PKH)",
+    "zh": "比特币，1…（P2PKH）"
+   },
+   "p2sh": {
+    "en": "Bitcoin, 3… (P2SH)",
+    "zh": "比特币，3…（P2SH）"
+   },
+   "p2wpkh": {
+    "en": "Bitcoin, bc1q… (P2WPKH)",
+    "zh": "比特币，bc1q…（P2WPKH）"
+   },
+   "p2wsh": {
+    "en": "Bitcoin, long bc1q… (P2WSH)",
+    "zh": "比特币，长的 bc1q…（P2WSH）"
+   },
+   "p2tr": {
+    "en": "Bitcoin, bc1p… (Taproot)",
+    "zh": "比特币，bc1p…（Taproot）"
+   },
+   "key": {
+    "en": "Bitcoin public key",
+    "zh": "比特币公钥"
+   },
+   "eth": {
+    "en": "Ethereum",
+    "zh": "以太坊"
+   }
+  },
+  "e": {
+   "empty": {
+    "en": "Paste an address first.",
+    "zh": "请先粘贴一个地址。"
+   },
+   "secret": {
+    "en": "This looks like a private key or seed phrase. We cleared it and sent nothing. Do not paste it into any website. If it was a transaction ID, paste an address instead.",
+    "zh": "这看起来像私钥或助记词。已经清空，没有发出任何内容。不要把它粘贴到任何网站。如果是交易哈希，请改贴地址。"
+   },
+   "xpub": {
+    "en": "This is an extended public key, which reveals every address in the wallet. We cleared it and sent nothing. Paste one address instead.",
+    "zh": "这是扩展公钥，会暴露钱包里的所有地址。已经清空，没有发出任何内容。请改贴单个地址。"
+   },
+   "typo": {
+    "en": "This address is incomplete or has a typo. Copy it from your wallet again. Nothing was sent.",
+    "zh": "这个地址不完整或有错字。请从钱包里重新复制。没有发出任何内容。"
+   },
+   "testnet": {
+    "en": "This is a test network address. Paste a mainnet address. Nothing was sent.",
+    "zh": "这是测试网地址。请粘贴主网地址。没有发出任何内容。"
+   },
+   "future": {
+    "en": "This kind of Bitcoin address is not in use yet, so there is no key to look for. Nothing was sent.",
+    "zh": "这种比特币地址还没有启用，没有公钥可查。没有发出任何内容。"
+   },
+   "name": {
+    "en": "Paste the 0x… address behind this name. We do not look names up, and nothing was sent.",
+    "zh": "请粘贴这个名字对应的 0x… 地址。本站不查域名，没有发出任何内容。"
+   },
+   "other": {
+    "en": "We can check Bitcoin (1…, 3…, bc1…) and Ethereum (0x…) addresses. Nothing was sent.",
+    "zh": "这里能查比特币地址（1…、3…、bc1…）和以太坊地址（0x…）。没有发出任何内容。"
+   }
+  },
+  "share": {
+   "en": "Share this finding",
+   "zh": "分享这个结论"
+  },
+  "shnote": {
+   "en": "The link, text and image never contain the address.",
+   "zh": "链接、文字和图片里都不含地址。"
+  }
+ },
+ "sections": [
+  {
+   "id": "types",
+   "h": {
+    "en": "When does an address show its public key?",
+    "zh": "什么样的地址会公开公钥？"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "Bitcoin",
+      "zh": "比特币"
+     },
+     "list": [
+      {
+       "text": {
+        "en": "1… and short bc1q… addresses: after the first spend, which has to include the key.",
+        "zh": "1… 和短的 bc1q… 地址：第一次花费之后，因为花费时必须附上公钥。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        },
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0141.mediawiki?plain=1#L96-L97",
+         "text": {
+          "en": "BIP-141",
+          "zh": "BIP-141"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "3… and long bc1q… addresses: after the first spend, which publishes the script and the keys written in it.",
+        "zh": "3… 和长的 bc1q… 地址：第一次花费之后，脚本和写在里面的公钥一起公开。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        },
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0016.mediawiki?plain=1#L29-L38",
+         "text": {
+          "en": "BIP-16",
+          "zh": "BIP-16"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "bc1p… (Taproot) addresses: from the start. The address is itself a public key.",
+        "zh": "bc1p…（Taproot）地址：从一开始就公开，地址本身就是公钥。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0341.mediawiki?plain=1#L46",
+         "text": {
+          "en": "BIP-341",
+          "zh": "BIP-341"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Bitcoin’s earliest outputs (P2PK), including the one in the first block: from the start. Explorers often list them under a 1… address.",
+        "zh": "比特币最早的一类输出（P2PK），包括第一个区块里的那笔：从一开始就公开。区块浏览器常把它们归在 1… 地址下。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        },
+        {
+         "href": "https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/kernel/chainparams.cpp#L72",
+         "text": {
+          "en": "Bitcoin Core",
+          "zh": "Bitcoin Core"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Ethereum",
+      "zh": "以太坊"
+     },
+     "list": [
+      {
+       "text": {
+        "en": "An ordinary account: after the first transaction it sends. Receiving does not show the key.",
+        "zh": "普通账户：发出第一笔交易之后。只收款不会公开公钥。"
+       },
+       "src": [
+        {
+         "href": "https://pq.ethereum.org/faq/",
+         "text": {
+          "en": "Ethereum’s post-quantum FAQ",
+          "zh": "以太坊抗量子问答"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "An account that delegates to a contract (EIP-7702): already shown. The delegation is signed with the key, which keeps control of the account.",
+        "zh": "委托给合约的账户（EIP-7702）：已经公开。委托本身就要用这把私钥签名，它也仍然控制账户。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/ethereum/EIPs/blob/255a0b123e449404e1fa8c732cd14a5afda3ca2b/EIPS/eip-7702.md",
+         "text": {
+          "en": "EIP-7702",
+          "zh": "EIP-7702"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "A contract account, such as a multisig wallet: it has no key of its own. The keys of its owners count.",
+        "zh": "合约账户，比如多签钱包：本身没有公钥，要看所有者的密钥。"
+       },
+       "src": [
+        {
+         "href": "https://pq.ethereum.org/faq/",
+         "text": {
+          "en": "Ethereum’s post-quantum FAQ",
+          "zh": "以太坊抗量子问答"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "h": {
+    "en": "Do I need to move my coins?",
+    "zh": "需要把币转走吗？"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "text": {
+        "en": "Ethereum: not today, for most holders. Accounts are expected to change their signatures through an upgrade.",
+        "zh": "以太坊：对大多数持币人来说，今天不需要。将来通过升级换用新的签名。"
+       },
+       "src": [
+        {
+         "href": "https://pq.ethereum.org/faq/",
+         "text": {
+          "en": "Ethereum’s post-quantum FAQ",
+          "zh": "以太坊抗量子问答"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Bitcoin: there is no post-quantum address to move to yet. A draft (BIP-360) proposes one that keeps the key off the chain until you spend, and tells users not to reuse keys.",
+        "zh": "比特币：现在还没有抗量子地址可以转。BIP-360 草案提议了一种花费前不公开公钥的地址，并提醒不要重复使用公钥。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L307-L309",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "On Bitcoin, use a new address for each payment you receive. It is long-standing advice for privacy, and it also keeps each key hidden until you spend.",
+        "zh": "用比特币收款时，每笔都用新地址。这本来就是保护隐私的老建议，也让公钥在花费之前不公开。"
+       },
+       "src": [
+        {
+         "href": "https://bitcoin.org/en/protect-your-privacy",
+         "text": {
+          "en": "bitcoin.org guide",
+          "zh": "bitcoin.org 指南"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/",
+       "text": {
+        "en": "Where Bitcoin stands",
+        "zh": "比特币做到哪一步了"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/ethereum/",
+       "text": {
+        "en": "Where Ethereum stands",
+        "zh": "以太坊做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "h": {
+    "en": "What this check cannot see",
+    "zh": "这里查不到什么"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "text": {
+        "en": "Messages signed off chain: app sign-ins, token permits and trading orders. Any of them can reveal the key.",
+        "zh": "链下签过的消息：登录应用、代币授权、交易挂单，都可能泄露公钥。"
+       },
+       "src": [
+        {
+         "href": "https://pq.ethereum.org/faq/",
+         "text": {
+          "en": "Ethereum’s post-quantum FAQ",
+          "zh": "以太坊抗量子问答"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Bitcoin keys used on other chains, such as Bitcoin Cash, or shared as an extended public key (xpub).",
+        "zh": "在比特币现金等其他链上用过的比特币密钥，以及当作扩展公钥（xpub）给过别人的密钥。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        }
+       ]
+      },
+      {
+       "en": "For Ethereum we also look at the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche. Other networks are not checked.",
+       "zh": "以太坊地址会顺带查 BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet 和 Avalanche 上的同一地址，其他网络不查。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "h": {
+    "en": "Who receives the address?",
+    "zh": "谁会收到这个地址？"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "text": {
+        "en": "Bitcoin: mempool.space and blockstream.info. For an address that starts with 1 and has never been spent from, also blockchain.com.",
+        "zh": "比特币：mempool.space 和 blockstream.info。1 开头、从没花过币的地址，还会发给 blockchain.com。"
+       },
+       "src": [
+        {
+         "href": "https://mempool.space/privacy-policy",
+         "text": {
+          "en": "mempool.space privacy policy",
+          "zh": "mempool.space 隐私政策"
+         }
+        },
+        {
+         "href": "https://blockstream.com/privacy/",
+         "text": {
+          "en": "Blockstream privacy policy",
+          "zh": "Blockstream 隐私政策"
+         }
+        },
+        {
+         "href": "https://www.blockchain.com/legal/privacy",
+         "text": {
+          "en": "Blockchain.com privacy policy",
+          "zh": "Blockchain.com 隐私政策"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Ethereum: PublicNode (run by Allnodes) and Tenderly. If nothing was sent on Ethereum, PublicNode is also asked about the six other networks.",
+        "zh": "以太坊：PublicNode（由 Allnodes 运营）和 Tenderly。如果在以太坊上没有发过交易，还会通过 PublicNode 查另外六个网络。"
+       },
+       "src": [
+        {
+         "href": "https://www.publicnode.com/",
+         "text": {
+          "en": "About PublicNode",
+          "zh": "PublicNode 介绍"
+         }
+        },
+        {
+         "href": "https://tenderly.co/privacy-policy",
+         "text": {
+          "en": "Tenderly privacy policy",
+          "zh": "Tenderly 隐私政策"
+         }
+        }
+       ]
+      },
+      {
+       "en": "They also see your IP address, as any website does. Their own privacy policies apply.",
+       "zh": "和访问任何网站一样，它们也会看到你的 IP 地址，适用它们各自的隐私政策。"
+      },
+      {
+       "en": "This page keeps nothing: no analytics, no cookies, no address in links or shared images.",
+       "zh": "本页不留任何记录：不做访问统计，不用 Cookie，链接和分享图里也没有地址。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "h": {
+    "en": "How the answer is reached",
+    "zh": "结论是怎么得出的"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "en": "Two sources are asked at the same time. One that shows the key is enough, because a key on chain stays there.",
+       "zh": "同时问两个来源。只要有一个显示公钥已公开就够了，因为上了链就撤不回来。"
+      },
+      {
+       "en": "“Not visible” needs both to agree, or one that proves its data is current. Otherwise the result is “could not check”.",
+       "zh": "「没有看到」要两个来源一致，或者单个来源能证明数据是最新的。否则就显示「没有查到结果」。"
+      },
+      {
+       "en": "For scripts and early Bitcoin outputs, the page reads the key itself and checks that it matches the address.",
+       "zh": "对脚本和比特币早期输出，页面会读出公钥本身，核对它和地址对得上。"
+      },
+      {
+       "en": "For an unspent 1… or bc1q… address, it also checks the other addresses the same key can have.",
+       "zh": "没有花过币的 1… 或 bc1q… 地址，还会查同一把密钥的其他地址。"
+      }
+     ]
+    },
+    {
+     "links": [
+      {
+       "href": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/docs/address-check.md",
+       "text": {
+        "en": "Rules, sources and test addresses",
+        "zh": "判断规则、出处和测试用的地址"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "qa": {
+  "q": {
+   "en": "Is my Bitcoin or Ethereum address exposed to quantum computers?",
+   "zh": "怎么查比特币、以太坊地址的公钥有没有暴露？"
+  },
+  "ids": []
+ }
+}

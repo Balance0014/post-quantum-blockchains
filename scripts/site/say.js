@@ -455,6 +455,16 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       sub: z(`${f.n} 个币，两个问题分开答：会被偷吗，会被读出来吗`, `${f.n} coins, two answers each: theft, and past payments`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo("?"),
       t: z(`大的隐私币还没有用抗量子签名保护隐私付款。我们逐个看了 ${f.n} 个：币会不会被偷，过去的付款会不会被读出来。`, `No large privacy coin protects private payments with post-quantum signatures yet. We looked at ${f.n}: could coins be stolen, and could past payments be read?`),
       q: z("每个币的答案和出处：", "The answers for each coin, with sources:") }),
+    /* 0.7.32: the address check's page, and what a reader shares of a result ("addr"): the finding, never the address */
+    "quantum-address-check": () => ({ tone: "no", h: z("我的地址\n[暴露公钥]了吗？", "Is [my address] exposed to quantum computers?"),
+      sub: z("比特币、以太坊地址，粘贴就能查", "Paste a Bitcoin or Ethereum address to see"), fig: logo("?"),
+      t: z("你的比特币或以太坊地址，公钥已经公开在链上了吗？粘贴就能查，不用注册。", "Is the public key of your Bitcoin or Ethereum address already visible on chain? Paste the address and see, no sign-up."),
+      q: z("查你的地址：", "Check yours:") }),
+    addr: (f) => { const c = f.c === "btc" ? z("比特币", "Bitcoin") : z("以太坊", "Ethereum"), a = f.c === "btc" ? "a Bitcoin" : "an Ethereum";
+      const T = { yes: { h: z(`这个${c}地址\n[公钥已经公开]`, `This ${c} address: [public key visible]`), t: z(`我查了一个${c}地址：公钥已经公开在链上。`, `I checked ${a} address: its public key is already visible on chain.`), m: z("将来足够强的量子计算机可以从公钥推算私钥，目前已知的都还做不到。", "A strong enough quantum computer could one day work out the private key from it. No publicly known one can today.") },
+        no: { h: z(`这个${c}地址\n[没有看到公钥]`, `This ${c} address: [public key not seen]`), t: z(`我查了一个${c}地址：在查过的范围里，没有看到公钥。`, `I checked ${a} address: its public key was not visible in what the check covers.`), m: z("第一次花费或转出之后，公钥就会公开。", "It becomes visible the first time the address spends or sends.") },
+        contract: { h: z(`这个${c}地址\n[是合约账户]`, `This ${c} address [is a contract]`), t: z(`我查了一个${c}地址：它是合约账户，本身没有公钥。`, `I checked ${a} address: it is a contract, with no public key of its own.`), m: z("要看的是控制它的那些地址。", "What counts is the addresses that control it.") } }[f.v];
+      return { tone: f.v === "yes" ? "no" : "v", h: T.h, sub: z("你的地址呢？粘贴就能查", "And yours? Paste it and see"), fig: logo("?"), t: T.t, q: z("查你的地址：", "Check yours:"), pl: { h: T.t, m: [T.m], e: z("你的地址呢？粘贴就能查，不用注册。", "And yours? Paste it and see, no sign-up.") } }; },
     listing: () => ({ tone: "v", h: z("[怎样才能]\n被收录", "How a project [gets listed]"), sub: z("规则公开，收录免费", "The rules are public, and listing is free"), fig: logo("?"),
       t: z("收录规则是公开的：要过哪三项检验、哪些直接拒绝、结果在哪里能看到。", "Want a project listed? The rules are public: the three tests it needs to pass, what is declined, and where each result shows up."), q: z("规则在这里：", "The rules are here:") }),
     "edge-cases": (f) => ({ tone: "v", h: z("难判的链\n[我们怎么判]", "How we judge [the hard cases]"), sub: z("用真实的例子讲清楚", "Shown on real blockchains"), fig: logo("?"),
@@ -531,6 +541,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
     about: ["谁在做、守什么规矩？往下看。", "Who runs this, and by what rules? Read on."], disclaimer: ["这些结论能说明什么、不能说明什么？看看说明。", "What do these results mean, and what don't they? See the limits."],
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
+    "quantum-address-check": ["你的地址呢？粘贴就能查。", "What about yours? Paste it and see."],
     fix: ["在这里提交就行。", "Found one? Send it here."], "quantum-resistant-blockchains": ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."],
     "ml-dsa": ["你的币用的是哪组参数？看看名单和出处。", "Which parameter set does your coin use? See the list and sources."], "quantum-threat": ["你的币暴露了吗？看看今天能做什么。", "Are your coins exposed? See what you can do today."], "quantum-resistant-privacy-coins": ["你用的是哪个隐私币？看看它的两个答案。", "Which privacy coin do you use? See both answers for it."], listing: ["你的项目够格吗？看看要过哪三项检验。", "Does your project qualify? See the three tests."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
     scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],

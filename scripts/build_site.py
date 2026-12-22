@@ -55,7 +55,16 @@ CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https:
 ORIGIN = 'https://balance0014.github.io'
 
 
-def csp_meta(page, analytics):
+# 0.7.32: the only page that talks to other sites. When the reader presses Check on /quantum-address-check/, their browser sends the
+# address to these public endpoints (scripts/site/address.js: which, when and why; docs/address-check.md: their terms). Its policy
+# allows exactly them; every other page keeps connect-src 'self'. tests/test_address_check.py: the two lists are the same.
+TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info', 'https://blockchain.info',
+                          'https://ethereum-rpc.publicnode.com', 'https://mainnet.gateway.tenderly.co',
+                          'https://bsc-rpc.publicnode.com', 'https://base-rpc.publicnode.com', 'https://arbitrum-one-rpc.publicnode.com',
+                          'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com')}
+
+
+def csp_meta(page, analytics, connect=()):
     """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
     hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
     event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
@@ -68,13 +77,13 @@ def csp_meta(page, analytics):
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
              ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
-             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", ' '.join(["'self'", *(['https://cloudflareinsights.com'] if analytics else []), *connect])),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
 
 
-def add_csp(page, analytics):
-    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics), 1)
+def add_csp(page, analytics, connect=()):
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics, connect), 1)
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -1338,7 +1347,7 @@ def archives():
 
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
-    optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
+    optional tool: "address" with ui (the tool's words; scripts/site/address.js), optional qa: {q: {en, zh}, ids: []} (the question its lede answers, as structured data), optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
     {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional), ordered: true (optional, a numbered list: write the items without their numbers)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
@@ -1353,10 +1362,16 @@ def text_pages():
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
         if doc.get('foot', '') not in PAGE_FOOT:
             sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
+        if doc.get('tool', 'address') not in TOOL_HOSTS:
+            sys.exit(f'{where}: tool must be one of {", ".join(TOOL_HOSTS)}')
         if doc.get('group') not in PAGE_GROUPS:
             sys.exit(f'{where}: group must be one of {", ".join(PAGE_GROUPS)}')
         out.append(check_text_doc(doc, where))
     return out
+
+
+# a tool's script is asked for together with app.js and runs before it (async = false keeps the order), so the tool is ready when the page says it is
+TOOL_JS = 's.async=false;var t=document.createElement("script");t.async=false;t.src="{src}";t.onerror=function(){pqE("js",t.src)};document.body.appendChild(t);'
 
 
 def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
@@ -2816,10 +2831,13 @@ def privacy_coins():
     return load(PRIVACY_COINS)
 
 
+ADDRESS_CHAINS = ('bitcoin', 'ethereum')  # the chains whose addresses /quantum-address-check/ can check
+
+
 def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
     on the ML-DSA page; chains with an exposed-key figure on the threat page; privacy coins on theirs)."""
-    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
+    return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
         (['quantum-resistant-privacy-coins'] if v['id'] in {c['id'] for c in privacy_coins()['coins']} else [])
 
 
@@ -3068,7 +3086,8 @@ def answer_pages(views, head, asof, gov=None):
                                 *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)]}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
-                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
+                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a Bitcoin or Ethereum address', 'zh': '查一个比特币或以太坊地址'}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
                                  {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
         ],
         'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
@@ -3312,7 +3331,7 @@ def main():
             tok_reasons.append(r)
         tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
 
-    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
+    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
@@ -3666,6 +3685,7 @@ def main():
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang, rel)
+        tool = (d.get('doc') or {}).get('tool')  # 0.7.32: a page with a tool: its own script, no analytics (a reader types an address there), the tool's hosts in its policy
         if not title:  # 0.7.5 pages: the page's own heading
             h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
             title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
@@ -3704,7 +3724,8 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
-            'analytics': CF_BEACON if args.analytics else '',
+            'analytics': CF_BEACON if args.analytics and not tool else '',
+            'tool': TOOL_JS.replace('{src}', f'{base}assets/{tool}.js?v={version}') if tool else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(r.get('alt') or title),  # what the page's share image says (say.js)
         }
@@ -3720,7 +3741,7 @@ def main():
         page = page.replace('\x00css\x00', css)
         if d.get('wpage') or NOINDEX.match(rel):
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
-        page = add_csp(page, args.analytics)
+        page = add_csp(page, args.analytics and not tool, TOOL_HOSTS.get(tool, ()))
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')
