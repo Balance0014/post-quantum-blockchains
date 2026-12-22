@@ -60,6 +60,10 @@
    "en": "XRP Ledger mainnet has no post-quantum option; an ML-DSA key type exists only on xrpld's experimental alphanet branch (xrpld, formerly rippled).",
    "zh": "XRP Ledger 主网上没有抗量子选项；ML-DSA 密钥类型只在 xrpld（原名 rippled）的实验分支 alphanet 上。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1) or Ed25519",
+   "zh": "ECDSA（secp256k1）或 Ed25519"
+  },
   "signal": {
    "en": "Watch for the ML-DSA key type reaching xrpld's main development branch, or an XLS standard for it.",
    "zh": "关注 ML-DSA 密钥类型进入 xrpld 主开发分支，或出现对应的 XLS 标准。"
@@ -89,6 +93,10 @@
   "today": {
    "en": "Not on mainnet: Falcon-512 signing is switched on only in the Nile testnet, and ML-DSA-44 is built but not switched on.",
    "zh": "主网暂无：只有 Nile 测试网启用了 Falcon-512 签名；ML-DSA-44 已实现，尚未启用。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a mainnet release with a post-quantum parameter, then a governance proposal switching Falcon-512 on.",
@@ -120,6 +128,10 @@
    "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.1 lists receiving and spending post-quantum coins, while Zodl 3.22.1 says support comes in its next update.",
    "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；Zodl 3.22.1 写明下一版才支持。"
   },
+  "signs": {
+   "en": "ECDSA or RedDSA; Bonsai (hash-based) on the new addresses",
+   "zh": "ECDSA 或 RedDSA；新地址用基于哈希的 Bonsai"
+  },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
    "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
@@ -149,6 +161,10 @@
   "today": {
    "en": "Monero has no post-quantum spending option; spend signatures still use elliptic curves.",
    "zh": "门罗币没有抗量子的转账选项，转账签名仍基于椭圆曲线。"
+  },
+  "signs": {
+   "en": "CLSAG ring signatures (ed25519)",
+   "zh": "CLSAG 环签名（ed25519）"
   },
   "signal": {
    "en": "Watch for a proposal or code for post-quantum spend signatures coming out of the Monero Research Lab discussions (issues #159 and #167).",
@@ -360,6 +376,10 @@
    "en": "Every xCoin mainnet transfer is signed with ML-DSA-65 by default, with an SLH-DSA fallback that has to be set up in advance.",
    "zh": "xCoin 主网每笔转账默认用 ML-DSA-65 签名，另有需要事先设定的 SLH-DSA 备用路径。"
   },
+  "signs": {
+   "en": "ML-DSA-65; SLH-DSA as a fallback",
+   "zh": "ML-DSA-65；备用 SLH-DSA"
+  },
   "signal": {
    "en": "It is already at stage 5; watch for node releases that change consensus (the latest, v31.99.1, did not).",
    "zh": "已是阶段 5；可留意改动共识的节点版本（最新的 v31.99.1 没有改共识）。"
@@ -374,6 +394,10 @@
   "today": {
    "en": "Every qtcchain mainnet transfer is signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
    "zh": "qtcchain 主网每笔转账默认用 ML-DSA-44 签名，SLH-DSA 作为备用。"
+  },
+  "signs": {
+   "en": "ML-DSA-44; SLH-DSA as a fallback",
+   "zh": "ML-DSA-44；备用 SLH-DSA"
   },
   "signal": {
    "en": "It is already at stage 5; watch for releases that change mainnet consensus (the latest, v0.2.5, did not).",
@@ -390,6 +414,10 @@
    "en": "Every Soqucoin mainnet transfer is signed with ML-DSA-44 by default.",
    "zh": "Soqucoin 主网每笔转账默认用 ML-DSA-44 签名。"
   },
+  "signs": {
+   "en": "ML-DSA-44",
+   "zh": "ML-DSA-44"
+  },
   "signal": {
    "en": "It is already at stage 5; v2.6.1 is the latest release, and the 2.7.0 notes plan block 131,000, not a signature change.",
    "zh": "已是阶段 5；最新版本是 v2.6.1，2.7.0 发布说明计划在第 131,000 个区块启用 witness v6 部署，不改签名。"
@@ -404,6 +432,10 @@
   "today": {
    "en": "There is no post-quantum option on mainnet; the project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only.",
    "zh": "主网没有抗量子选项；项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上。"
+  },
+  "signs": {
+   "en": "secp256k1; ML-DSA-65 pairing documented for testnet only",
+   "zh": "secp256k1；ML-DSA-65 配对只见于测试网文档"
   },
   "signal": {
    "en": "Primary evidence of XLINK on the testnet, such as code or a checked transaction, and then a mainnet launch.",
@@ -435,6 +467,10 @@
    "en": "Litecoin has no post-quantum signature or migration tool yet; its developers published a plan on 21 Dec 2026. MWEB still uses elliptic-curve keys and Schnorr signatures.",
    "zh": "莱特币还没有抗量子签名或迁移工具；开发者 2026-12-21 发布了计划。MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
   },
+  "signs": {
+   "en": "ECDSA or Schnorr (secp256k1)",
+   "zh": "ECDSA 或 Schnorr（secp256k1）"
+  },
   "signal": {
    "en": "A LIP or released code for the plan, and which scheme Bitcoin settles on.",
    "zh": "计划对应的 LIP 或已发布的代码，以及比特币最终选哪种方案。"
@@ -450,6 +486,10 @@
    "en": "Nothing post-quantum at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a second client implementing them.",
    "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或出现第二个实现它们的客户端。"
@@ -464,6 +504,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform.",
    "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Dash Core 25.0, planned for January 2027, with ML-DSA masternode keys; the plan's 25.1 would add address types for everyone.",
@@ -494,6 +538,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level: no such signature option on mainnet.",
    "zh": "协议层没有；Beldex 主网上没有抗量子签名选项。"
+  },
+  "signs": {
+   "en": "CLSAG ring signatures (ed25519)",
+   "zh": "CLSAG 环签名（ed25519）"
   },
   "signal": {
    "en": "A Beldex roadmap, code or proposal for SLH-DSA beyond exploring.",
@@ -539,6 +587,10 @@
   "today": {
    "en": "There is nothing post-quantum on the Avalanche networks; the precompile is a proof of concept in an open draft pull request.",
    "zh": "Avalanche 网络上还没有抗量子功能；预编译只是未合并草稿 PR 中的概念验证。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for the roadmap the blog announces and for a post-quantum ACP.",
@@ -672,12 +724,12 @@
  },
  "canton-network": {
   "today": {
-   "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
-   "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
+   "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+   "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
   },
   "signal": {
-   "en": "Watch for the December 2026 activations the Foundation lists, and for a CIP covering post-quantum signatures.",
-   "zh": "关注基金会所列 2026 年 12 月的激活，以及涉及抗量子签名的 CIP。"
+   "en": "Watch for an ML-DSA-65 transaction or parameter reading from MainNet, and for wallet support.",
+   "zh": "关注主网上能读到的 ML-DSA-65 交易或参数，以及钱包支持。"
   },
   "action": {
    "en": "There is no post-quantum step for CC holders to take now; the experimental flag is for node operators testing in their own deployments.",
@@ -855,6 +907,10 @@
    "en": "The precompiles are for contracts to verify signatures; holders cannot sign transfers with them, and mainnet has none.",
    "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a node release or proposal that confirms the precompiles, and for a way for holders to sign transfers with them.",
    "zh": "关注节点版本或提案是否确认这些预编译，以及是否出现让持币人用它们给转账签名的方式。"
@@ -899,6 +955,10 @@
   "today": {
    "en": "Native SPLD on Splendor Quantum uses ML-DSA-65 by default: every address and every transfer is signed with it.",
    "zh": "Splendor Quantum 上的原生 SPLD 默认使用 ML-DSA-65：每个地址和每笔转账都用它签名。"
+  },
+  "signs": {
+   "en": "ML-DSA-65",
+   "zh": "ML-DSA-65"
   },
   "signal": {
    "en": "Watch for the bridge from legacy chain 2691 to be published, which starts the 90-day 1:1 migration window, and for validator admission to open.",
@@ -990,6 +1050,10 @@
    "en": "On QoreChain mainnet, Cosmos-lane transfers must carry an ML-DSA-87 signature alongside the classical one; inside a window opened by a post-quantum-signed message, EVM transactions are authorized by secp256k1 alone.",
    "zh": "QoreChain 主网上，Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名；在由抗量子签名消息打开的窗口内，EVM 交易仍只由 secp256k1 授权。"
   },
+  "signs": {
+   "en": "A classical signature plus ML-DSA-87 on Cosmos-lane transfers",
+   "zh": "Cosmos 通道转账：传统签名加 ML-DSA-87"
+  },
   "signal": {
    "en": "Watch for validator consensus keys moving off Ed25519, or a governance change to hybrid_signature_mode.",
    "zh": "关注验证者共识密钥不再用 Ed25519，或治理改动 hybrid_signature_mode。"
@@ -1050,6 +1114,10 @@
    "en": "Nothing post-quantum at the protocol level; Flare's plan targets Q2 2027.",
    "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a post-quantum proposal in Flare's proposal repository or precompile code in go-flare.",
    "zh": "关注 Flare 提案库或 go-flare 里出现抗量子提案或代码。"
@@ -1064,6 +1132,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
    "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a VeChain proposal or release that mentions post-quantum signatures.",
@@ -1095,6 +1167,10 @@
    "en": "Nothing post-quantum at the protocol level: a migration plan is published, but no option exists yet.",
    "zh": "协议层没有：迁移计划已发布，但还没有可用的选项。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a release that accepts ML-DSA validator keys.",
    "zh": "关注接受 ML-DSA 验证者密钥的版本。"
@@ -1124,6 +1200,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
    "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a BitTorrent Chain proposal or release that mentions post-quantum signatures.",
@@ -1155,6 +1235,10 @@
    "en": "Nothing post-quantum at the protocol level: the node code has no such option.",
    "zh": "协议层没有：节点代码中没有抗量子签名选项。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a Terra Classic proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Terra Classic 提到抗量子签名的提案或新版本。"
@@ -1185,6 +1269,10 @@
    "en": "Not yet: SIP-5 passed an on-chain vote, but it is still a Draft with no ML-DSA code.",
    "zh": "目前不能：SIP-5 链上投票已通过，仍是草案，无 ML-DSA 代码。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for ML-DSA-44 account code in sei-chain and SIP-5 running on the Sei public testnet.",
    "zh": "关注 sei-chain 里的 ML-DSA-44 账户代码，以及 SIP-5 在 Sei 公开测试网上运行。"
@@ -1200,6 +1288,10 @@
    "en": "Nothing post-quantum at the protocol level is documented.",
    "zh": "文档中没有提到协议层的抗量子选项。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a Plasma proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Plasma 提到抗量子签名的提案或新版本。"
@@ -1214,6 +1306,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
    "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a Gnosis Chain proposal or release that mentions post-quantum signatures.",
@@ -1244,6 +1340,10 @@
   "today": {
    "en": "Nothing documented for holders: the post-quantum claim covers node-to-node channels, and the node code is a Besu fork.",
    "zh": "文档中没有持币人可用的抗量子选项：抗量子的说法只涉及节点之间的通道，节点代码是 Besu 的分叉。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a published specification or code for post-quantum account signatures; the claim so far names no algorithm.",
@@ -1395,6 +1495,10 @@
    "en": "Classical elliptic-curve signatures on EVM-style accounts.",
    "zh": "EVM 式账户，用传统的椭圆曲线签名。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a Theta Network proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Theta Network 提到抗量子签名的提案或新版本。"
@@ -1409,6 +1513,10 @@
   "today": {
    "en": "By design, transfers are shielded and authorized by a zk-STARK proof built from hash functions, with no elliptic-curve signature.",
    "zh": "按设计，转账由基于哈希函数的 zk-STARK 证明授权，不使用椭圆曲线签名。"
+  },
+  "signs": {
+   "en": "No signature: hash locks proven in STARK proofs",
+   "zh": "没有数字签名：用 STARK 证明哈希锁"
   },
   "signal": {
    "en": "Watch for an independent audit of the STARK zero-knowledge masking, and for visible shielded spends on chain; recent blocks carried no transactions.",
@@ -1455,6 +1563,10 @@
    "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option, and mainnet validators sign with Ed25519.",
    "zh": "协议层没有：官方文档没有提到任何抗量子签名选项，主网验证人使用 Ed25519 签名。"
   },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  },
   "signal": {
    "en": "Watch for a Fetch.ai proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Fetch.ai 提到抗量子签名的提案或新版本。"
@@ -1469,6 +1581,10 @@
   "today": {
    "en": "Nothing post-quantum at the protocol level: the documentation describes standard EVM wallets and no post-quantum signature option.",
    "zh": "协议层没有：官方文档只描述标准的 EVM 钱包，没有提到任何抗量子签名选项。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   },
   "signal": {
    "en": "Watch for a Kite proposal or release that mentions post-quantum signatures.",
@@ -1485,6 +1601,10 @@
    "en": "The wallet creates post-quantum P2QR addresses by default, and the consensus code verifies their ML-DSA-87 signatures.",
    "zh": "钱包默认生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。"
   },
+  "signs": {
+   "en": "ML-DSA-87",
+   "zh": "ML-DSA-87"
+  },
   "signal": {
    "en": "Watch for an independent audit and a check of whether consensus still accepts classical scripts.",
    "zh": "关注独立审计，以及共识层是否还接受传统脚本。"
@@ -1499,6 +1619,10 @@
   "today": {
    "en": "Wallets use witness version 2 ML-DSA-65 addresses by default, verified by the consensus code.",
    "zh": "钱包默认用见证版本 2 的 ML-DSA-65 地址，由共识代码验证。"
+  },
+  "signs": {
+   "en": "ML-DSA-65",
+   "zh": "ML-DSA-65"
   },
   "signal": {
    "en": "The mainnet launched on 2026-12-01; watch for steady blocks, a machine-readable block endpoint and an audit.",
@@ -1515,6 +1639,10 @@
    "en": "No mainnet yet; the testnet's signatures could not be checked, and the node code is not public.",
    "zh": "尚无主网；测试网的签名无法核对，节点代码也不公开。"
   },
+  "signs": {
+   "en": "ML-DSA-65 per the project; testnet only, not checked",
+   "zh": "项目称 ML-DSA-65；仅测试网，未核实"
+  },
   "signal": {
    "en": "Watch for published node code and a mainnet launch.",
    "zh": "关注节点代码公开和主网上线。"
@@ -1529,6 +1657,10 @@
   "today": {
    "en": "No mainnet yet. The official SDK signs only with ML-DSA-44; the node code is not public.",
    "zh": "尚无主网。官方 SDK 只用 ML-DSA-44 签名；节点代码不公开。"
+  },
+  "signs": {
+   "en": "ML-DSA-44 in the SDK; no mainnet",
+   "zh": "SDK 用 ML-DSA-44；没有主网"
   },
   "signal": {
    "en": "Watch for published node code and a mainnet launch.",
@@ -1575,6 +1707,10 @@
    "en": "PQCH is post-quantum by default: the network accepts only post-quantum P2MR outputs, and the wallet makes only pqc1p… addresses.",
    "zh": "PQCH 默认抗量子：网络只接受抗量子 P2MR 输出，钱包只生成 pqc1p… 地址。"
   },
+  "signs": {
+   "en": "ML-DSA-44 together with Schnorr",
+   "zh": "ML-DSA-44 加 Schnorr"
+  },
   "signal": {
    "en": "Watch for independent explorers, nodes and miners; today the only block data comes from the project's own explorer.",
    "zh": "关注独立的区块浏览器、节点和矿工；目前区块数据只有项目自己的区块浏览器。"
@@ -1604,6 +1740,10 @@
   "today": {
    "en": "Post-quantum signing is opt-in on mainnet: an account can use an ML-DSA-44 key or be quantum-locked to one, while secp256k1 stays the default.",
    "zh": "主网上抗量子签名需自行选择开启：账户可以用 ML-DSA-44 密钥，或加量子锁交给 ML-DSA-44 密钥控制；默认仍是 secp256k1。"
+  },
+  "signs": {
+   "en": "secp256k1 by default; ML-DSA-44 if you opt in",
+   "zh": "默认 secp256k1；可自选 ML-DSA-44"
   },
   "signal": {
    "en": "Watch for more validators than the project's one, an external audit and any change to the default key type.",
@@ -1650,6 +1790,10 @@
    "en": "There is no mainnet. On the hosted research network, only the operator can submit transactions; public access is read-only.",
    "zh": "尚无主网。在托管的研究网络上，只有运营方能提交交易；公众只能只读访问。"
   },
+  "signs": {
+   "en": "ML-DSA-87 on a research network; no mainnet",
+   "zh": "研究网络用 ML-DSA-87；没有主网"
+  },
   "signal": {
    "en": "Watch for a public mainnet, and for a way for holders to submit transactions themselves.",
    "zh": "关注公开主网，以及持币人自己提交交易的办法。"
@@ -1680,6 +1824,10 @@
    "en": "No mainnet yet. On the public testnet the official wallet's default address needs both an ML-DSA-65 and an SLH-DSA-128s signature; that is the wallet's default, not a consensus rule.",
    "zh": "尚无主网。公开测试网上，官方钱包默认地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名；这是钱包的默认设置，不是共识规则。"
   },
+  "signs": {
+   "en": "ML-DSA-65 plus SLH-DSA on a testnet (wallet default)",
+   "zh": "测试网钱包默认：ML-DSA-65 加 SLH-DSA"
+  },
   "signal": {
    "en": "Watch for a mainnet launch and an audit of the code.",
    "zh": "关注主网上线和代码审计。"
@@ -1688,12 +1836,20 @@
    "en": "There is no mainnet, so there is no post-quantum step for holders to take now; testnet coins have no value.",
    "zh": "尚无主网，目前持币人没有可做的抗量子操作；测试网的币没有价值。"
   },
-  "stage": 3
+  "stage": 3,
+  "answer": {
+   "en": "Only its public testnet accepts post-quantum signatures; there is no mainnet.",
+   "zh": "只有公开测试网接受抗量子签名，还没有主网。"
+  }
  },
  "neural-engine-byte": {
   "today": {
    "en": "Yes, if you opt in. The command-line wallet in the node repository can print a lock type 3 address, or close an old address and attach a post-quantum key. Ordinary addresses still spend with Ed25519 alone.",
    "zh": "能，需自己启用。节点代码库里的命令行钱包可以生成 3 型锁地址，或关闭旧地址后绑定抗量子密钥。普通地址仍只用 Ed25519 花费。"
+  },
+  "signs": {
+   "en": "Ed25519 by default; SLH-DSA or ML-DSA-65 locks by choice",
+   "zh": "默认 Ed25519；可自选 SLH-DSA 或 ML-DSA-65 锁"
   },
   "signal": {
    "en": "Watch for an outside audit, a third-party explorer, and whether Ed25519 gets an end height.",
@@ -1703,6 +1859,10 @@
    "en": "Opting in means moving coins to a lock type 3 address, or closing an address and attaching a post-quantum key; the code is unaudited.",
    "zh": "启用方式是把币转到 3 型锁地址，或关闭地址后绑定抗量子密钥；代码未经审计。"
   },
-  "stage": 4
+  "stage": 4,
+  "answer": {
+   "en": "Mainnet holders can choose post-quantum locks; ordinary addresses stay Ed25519.",
+   "zh": "主网持币人可以自选抗量子锁；普通地址仍是 Ed25519。"
+  }
  }
 }

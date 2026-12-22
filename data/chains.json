@@ -2385,6 +2385,10 @@
     {
      "label": "xrpld pull request #8825 (UOV)",
      "url": "https://github.com/XRPLF/xrpld/pull/8825"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) or Ed25519, node code",
+     "url": "https://github.com/XRPLF/rippled/blob/91eda1cf7c7b75dbb7c1e3a864c4fa2f1dcb556a/src/libxrpl/protocol/PublicKey.cpp#L218"
     }
    ]
   },
@@ -3220,7 +3224,13 @@
    "agility_note": {
     "en": "Needs a TIP and a committee proposal; the Nile testnet has one for Falcon-512.",
     "zh": "需通过 TIP 和委员会提案启用；Nile 测试网已有一个针对 Falcon-512 的提案。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/tronprotocol/java-tron/blob/7eef75b2bad93c41cf5ffb1df90f376cf29b781a/crypto/src/main/java/org/tron/common/crypto/ECKey.java#L59"
+    }
+   ]
   },
   {
    "id": "hyperliquid",
@@ -3996,6 +4006,16 @@
      },
      "basis": "FIPS 205"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA on transparent addresses",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/5857b3279fab492e8db833be199c7582498359c6/zebra-chain/src/transparent/address.rs#L45"
+    },
+    {
+     "label": "Signature of ordinary accounts today: RedDSA on Orchard shielded spends, node code",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/5857b3279fab492e8db833be199c7582498359c6/zebra-chain/src/orchard/action.rs#L4"
+    }
    ]
   },
   {
@@ -4570,6 +4590,12 @@
      },
      "url": "https://x.com/monero/status/1983259501835763993",
      "checked": "2026-12-02"
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
+     "url": "https://github.com/monero-project/monero/blob/83d90c7cc73856b56d61be755d81c9b3cc14a875/src/ringct/rctSigs.cpp#L239"
     }
    ]
   },
@@ -10225,6 +10251,10 @@
     {
      "label": "Gist \"Post-Quantum Plan for Litecoin\" by David Burkett (21 Dec 2026), shared by the official Litecoin account",
      "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA or Schnorr (secp256k1), node code",
+     "url": "https://github.com/litecoin-project/litecoin/blob/817a1574fa96190d65247cf1d789f89fc96415db/src/pubkey.cpp#L206"
     }
    ],
    "checks": [
@@ -10567,6 +10597,10 @@
     {
      "label": "skinnyCAT by Classix: unaudited demo contract verifying leanSPHINCS signatures on ETC mainnet (third party)",
      "url": "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/etclabscore/core-geth/blob/75f1a476db4b3280fc53159dfe0499bd47bea0eb/core/types/transaction_signing.go#L130"
     }
    ],
    "watch": [
@@ -10898,7 +10932,13 @@
    "agility_note": {
     "en": "Needs a deployment switch set by DIPs; the switches are merged but never active.",
     "zh": "需通过 DIP 定义的部署开关启用；开关已合并，但永不激活。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/dashpay/dash/blob/ff06aedc8a61ad254a0f6e5e4970c836b90fd895/src/pubkey.cpp#L196"
+    }
+   ]
   },
   {
    "id": "kaspa",
@@ -11337,7 +11377,13 @@
    "nothing_public": {
     "checked": "2026-12-16",
     "url": "https://github.com/Beldex-Coin"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
+     "url": "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/ringct/rctSigs.cpp#L222"
+    }
+   ]
   },
   {
    "id": "cardano",
@@ -12663,7 +12709,17 @@
    "agility_note": {
     "en": "Needs an ACP and a network upgrade; there is no ACP yet.",
     "zh": "需通过 ACP 和网络升级启用；还没有 ACP。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/ava-labs/avalanchego/blob/a1c341f021c795e6d2c82412dfdfbfbb9257f2cc/utils/crypto/secp256k1/secp256k1.go#L13"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) on the C-Chain, its EVM library",
+     "url": "https://github.com/ava-labs/libevm/blob/728bc61b2cf4bf429e14f93ac97c972e284017e2/core/types/transaction_signing.go#L129"
+    }
+   ]
   },
   {
    "id": "polkadot",
@@ -15217,13 +15273,13 @@
     "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
-    "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
-    "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
+    "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+    "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
    },
    "agility": "fork",
    "note": {
-    "en": "On 2026-12-19 the Foundation plans an upgrade that makes the global synchronizer require nodes to support ML-DSA-65. Keys stay Ed25519 or elliptic-curve until a holder or node rotates them. We have not confirmed the DevNet (14 Dec) or TestNet (15 Dec) steps. Canton said on X on 2026-12-20 that the Dec 19 MainNet date was reached; we have not confirmed it elsewhere.",
-    "zh": "基金会计划 2026-12-19 通过升级让全局同步器要求各节点支持 ML-DSA-65。持有人或节点自己轮换之前，密钥仍是 Ed25519 或椭圆曲线。DevNet（12-14）和 TestNet（12-15）两步我们没有核实。Canton 在 2026-12-20 的 X 帖中称已到达 12 月 19 日的主网日期；我们没有在别处核实。"
+    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The network's data interfaces refused our requests, so we could not read the parameters after the upgrade.",
+    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。网络的数据接口拒绝了我们的请求，升级后的参数没有读到。"
    },
    "four": {
     "today": {
@@ -15244,8 +15300,8 @@
     }
    },
    "stage_basis": {
-    "en": "Canton 3.7.7 (2026-12-08) ships ML-DSA-65 as a supported feature; the Foundation schedules December 2026 activation, which we have not confirmed. No CIP covers it.",
-    "zh": "Canton 3.7.7（2026-12-08）起 ML-DSA-65 为受支持功能；基金会排期 12 月激活，我们尚未核实。没有对应的 CIP。"
+    "en": "Canton 3.7.7 ships ML-DSA-65 and MainNet scheduled the upgrade that enables it for 19 Dec 2026; we have no reading of the network after that upgrade.",
+    "zh": "Canton 3.7.7 提供 ML-DSA-65，主网把启用它的升级排在 2026-12-19；升级之后的网络状态我们没有读到。"
    },
    "latest_step": {
     "date": "2026-12-15",
@@ -15339,8 +15395,8 @@
      "name": "Canton Foundation: activation schedule for December (DevNet 14, TestNet 15, MainNet 19)",
      "zh": "Canton 基金会：12 月激活排期（DevNet 14 日、TestNet 15 日、MainNet 19 日）",
      "status": {
-      "en": "Scheduled; not confirmed by us",
-      "zh": "已排期；我们尚未核实"
+      "en": "Scheduled; completion not confirmed by us",
+      "zh": "已排期；是否完成我们尚未核实"
      },
      "source_url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
      "verified": true,
@@ -15350,6 +15406,28 @@
       "en": "Canton's foundation scheduled a December rollout of quantum-resistant ML-DSA-65 support; not confirmed by us.",
       "zh": "Canton 基金会排定 12 月推出抗量子 ML-DSA-65 支持；我们尚未证实。"
      }
+    },
+    {
+     "date": "2026-12-09",
+     "type": "code",
+     "grade": "primary",
+     "name": "Splice 0.10.6 moves to Canton 3.7.7: the next synchronizer upgrade after Super Validators adopt it enables ML-DSA-65. The MainNet rules schedule an upgrade for 19 Dec 2026.",
+     "zh": "Splice 0.10.6 升级到 Canton 3.7.7：超级验证者采用后，下一次同步器升级启用 ML-DSA-65。主网规则文件把升级排在 2026-12-19。",
+     "status": {
+      "en": "Released; activation on MainNet not confirmed by us",
+      "zh": "已发布；主网启用我们尚未核实"
+     },
+     "source_url": "https://docs.canton.network/global-synchronizer/release-notes/splice",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Canton's node release prepared its public network for optional quantum-resistant ML-DSA-65 signatures.",
+      "zh": "Canton 节点新版本为公共网络启用可选的抗量子 ML-DSA-65 签名做好了准备。"
+     },
+     "extra_sources": [
+      "https://github.com/canton-foundation/configs-runtime/blob/d6452f64d898ec064323638dc463131d275636a1/configs/MainNet/dso-rules.json#L29-L34",
+      "https://github.com/canton-network/wallet/blob/main/docs/wallet-integration-guide/examples/scripts/20-party-allocation-ml-dsa-65.ts"
+     ]
     },
     {
      "date": "2026-12-15",
@@ -15409,7 +15487,7 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-21",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
@@ -17946,7 +18024,17 @@
    "agility_note": {
     "en": "Needs a hard fork block; the mainnet block is in unreleased code.",
     "zh": "需通过硬分叉区块启用；主网区块在未发布的代码里。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "X Layer docs: an EVM-equivalent Ethereum layer 2",
+     "url": "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "bitway",
@@ -21647,6 +21735,16 @@
      "url": "https://x.com/FlareNetworks/status/2132545715960459575",
      "checked": "2026-12-16"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/flare-foundation/go-flare/blob/103a17525429cd6c84084884b415cc0813245c81/avalanchego/vms/secp256k1fx/fx.go#L4"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) on the C-Chain, its EVM library",
+     "url": "https://github.com/ava-labs/libevm/blob/728bc61b2cf4bf429e14f93ac97c972e284017e2/core/types/transaction_signing.go#L129"
+    }
    ]
   },
   {
@@ -21782,7 +21880,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-16"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/tx/transaction.go#L360"
+    }
+   ]
   },
   {
    "id": "aptos",
@@ -22482,6 +22586,12 @@
      "source_url": "https://github.com/provenance-io/provenance",
      "nothing_found": true
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
+     "url": "https://github.com/provenance-io/cosmos-sdk/blob/9668a2b74846e06a82135de30ed3994dab002e0d/x/auth/ante/sigverify.go#L585"
+    }
    ]
   },
   {
@@ -22783,7 +22893,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/bttcprotocol/bttc/blob/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/core/types/transaction_signing.go#L497"
+    }
+   ]
   },
   {
    "id": "bitcoin-sv",
@@ -22992,7 +23108,13 @@
    "nothing_public": {
     "checked": "2026-12-02",
     "url": "https://github.com/classic-terra/core"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Cosmos SDK v0.53.9",
+     "url": "https://github.com/cosmos/cosmos-sdk/blob/76c51770122517186c321ff36d34ce9d71cb6545/x/auth/ante/sigverify.go#L585"
+    }
+   ]
   },
   {
    "id": "tezos",
@@ -23868,7 +23990,13 @@
    "agility_note": {
     "en": "Needs SIP-5 to be implemented in a governance-approved upgrade; no code exists yet.",
     "zh": "需通过治理批准的升级来实现 SIP-5；目前还没有代码。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/46672aa7856c774bfb936a03a401c7b5a34b5d6d/app/ante/cosmos_checktx.go#L307"
+    }
+   ]
   },
   {
    "id": "plasma",
@@ -23973,7 +24101,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Plasma docs: an EVM-compatible layer 1",
+     "url": "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "gnosis",
@@ -24081,7 +24219,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Gnosis Chain docs: an EVM layer 1",
+     "url": "https://docs.gnosischain.com/about/"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "monad",
@@ -24552,7 +24700,13 @@
      "source_url": "https://github.com/Ozone-chain/Ozonechain"
     }
    ],
-   "sig_sets": []
+   "sig_sets": [],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/Ozone-chain/Ozonechain/blob/9b598446d714661b8cf1c6eb5d4a18a035351107/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L20"
+    }
+   ]
   },
   {
    "id": "beam",
@@ -26414,6 +26568,12 @@
      "source_url": "https://blog.thetatoken.org/",
      "nothing_found": true
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/f60ce0c87b92672986ba5dc7e22d3a61066feae6/crypto/signatureutils.go#L31"
+    }
    ]
   },
   {
@@ -27152,7 +27312,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
+     "url": "https://github.com/fetchai/cosmos-sdk/blob/590efd6e64d2ea9ed4bd3914cde1fefab874c50b/x/auth/ante/sigverify.go#L585"
+    }
+   ]
   },
   {
    "id": "kite-2",
@@ -27279,7 +27445,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Kite docs: an EVM-compatible layer 1",
+     "url": "https://docs.gokite.ai/llms-full.txt"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "kvanta5",
@@ -30837,6 +31013,7 @@
    "last_reviewed": "2026-12-22",
    "pq_tool": {
     "name": "neb-wallet, the command-line wallet in the node repository",
+    "use": "command",
     "zh": "节点代码库里的命令行钱包 neb-wallet",
     "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-wallet/src/main.rs#L46-L56"
    }

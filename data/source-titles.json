@@ -101,7 +101,7 @@
   "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security": "A joint industry commitment on post-quantum cryptography",
   "https://viewblock.io/arweave": "Arweave Explorer",
   "https://web.archive.org/web/20261116121643/https://docs.asterdex.com/aster-chain/overview": "Overview | Aster",
-  "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer": "X Layer Developer Documentation",
+  "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer": "About X Layer",
   "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era": "Solana’s Post-Quantum Path In the AI Era",
   "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification": "Avalanche Publishes Working Proof-of-Concept Post-Quantum Signature Verification",
   "https://www.bitrue.com/blog/what-is-retium-rtm": "What Is Retium (RTM)? Inside the Post-Quantum Blockchain and Its Testnet",
@@ -206,6 +206,7 @@
   "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json": "Enable SLH-DSA-SHA2-128s Signatures (AIP-137)",
   "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de": "Post-Quantum Plan for Litecoin",
   "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
-  "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators"
+  "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
+  "https://docs.canton.network/global-synchronizer/release-notes/splice": "Splice release notes"
  }
 }
