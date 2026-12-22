@@ -60,5 +60,16 @@ class AttentionSvg(unittest.TestCase):
                         self.assertFalse(over, f'{end} {lang}: "{a[0]}" is drawn over "{b[0]}"')
 
 
+    def test_axis_starts_at_the_rise(self):
+        att = att_for('2026-12-06')
+        n = len(att['weeks'])
+        i = B.rise_start(att['weeks'])
+        self.assertGreater(i, n // 3, 'the early years are not drawn')
+        self.assertGreaterEqual(att['weeks'][i][0], '2023-01-01')
+        svg = B.attention_svg(att, 'en')
+        self.assertNotIn('>2018<', svg)
+        self.assertEqual(B.rise_start([['2018-01-01', 5, 0, 0]] * 3), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

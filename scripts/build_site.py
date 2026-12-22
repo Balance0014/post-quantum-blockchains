@@ -1533,6 +1533,8 @@ def attention_svg(att, lang):
                f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
                f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"](l7))}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
+    if len(years) > 1 and x(years[1][1]) - x(years[0][1]) < 40:  # the first year is only a few weeks long: its label would touch the next one
+        years = years[1:]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
     out.append(f'<text x="{W - mr}" y="{mt - 14}" text-anchor="end" font-size="11" fill="{C["ink3"]}">{embeds.REPO_SHORT} · {embeds.HANDLE}</text>')
