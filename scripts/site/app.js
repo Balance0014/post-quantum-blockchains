@@ -2821,7 +2821,10 @@ function initSort(onPick) {
    grey list: the select stays in the page holding the value (hidden), and a .dd-btn with a listbox stands in for it. A pick sets the
    select's value and fires its change event, so every page's own handler is unchanged. Option groups become headings; a list of more
    than DD_FIND options has a search box on top (as the filter pickers). Keys: arrows, Home, End, Enter, Escape, Tab, and typing jumps
-   to the next option that starts with the letters. On a touch screen the phone's own picker is the habit and the select is left as it is. */
+   to the next option that starts with the letters. 0.7.28 (老板 12-21: the iPhone's grey system menu "和整个我们的风格完全不一致"): a
+   touch screen gets the same menu, and a phone gets it as a sheet from the bottom of the screen (a title row with ×, options 44px
+   tall, the page dimmed behind it; a tap outside, ×, Escape or Back closes it and the focus goes back to the button); its search box
+   is there but takes no focus, so no keyboard jumps up. A search box with suggestions (<input list>) keeps the phone's own list. */
 const DD_FIND = 15;
 let DD_N = 0;
 /* 0.7.25: the one site picker. Every list the site opens from a field runs on these three: a select's menu (ddSelect), a search box's
@@ -2878,6 +2881,7 @@ function ddSelect(sel) {
   setHTML(dd, `<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v"></span>${ICON_CHEV}</button><div class="dd-pop" hidden></div>`);
   sel.insertAdjacentElement("afterend", dd); sel.classList.add("dd-nat");
   const btn = dd.querySelector(".dd-btn"), pop = dd.querySelector(".dd-pop"), v = dd.querySelector(".dd-v");
+  let sheet = false; /* this opening is a bottom sheet (a phone): the list is moved to the end of the page while open, so no section clips it */
   const cur = () => sel.options[sel.selectedIndex];
   const sync = () => { const o = cur(), t = o ? o.textContent : ""; v.textContent = t; btn.setAttribute("aria-label", [name(), t].filter(Boolean).join(": ")); if (o && o.hasAttribute("translate")) v.setAttribute("translate", o.getAttribute("translate")); else v.removeAttribute("translate"); };
   /* a script that sets the value (sel.value = x) is shown on the button too */
@@ -2895,7 +2899,7 @@ function ddSelect(sel) {
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
       : opt(c, ++i)).join("");
     const many = sel.options.length > DD_FIND;
-    setHTML(pop, `${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" spellcheck="false">` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" spellcheck="false">` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
@@ -2904,15 +2908,18 @@ function ddSelect(sel) {
   const narrow = () => { menuFind([...list.querySelectorAll("[role=option]")], q.value, none, (o) => PQSearch.norm(o.textContent));
     list.querySelectorAll("ul[role=group]").forEach((g) => { g.parentElement.hidden = !g.querySelector("[role=option]:not([hidden])"); });
     mark(0); };
-  const onMove = () => { if (isOpen()) place(); };
+  const onMove = () => { if (isOpen() && !sheet) place(); };
   const open = () => {
-    if (isOpen()) return; build(); pop.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); place();
+    if (isOpen()) return; sheet = ddSheet(); build(); pop.classList.toggle("dd-sheet", sheet); pop.style.cssText = "";
+    if (sheet) { pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", name()); document.body.appendChild(pop); ddScrim(true); }
+    pop.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); if (!sheet) place();
     const os = opts(), s = os.findIndex((o) => o.getAttribute("aria-selected") === "true"); mark(Math.max(0, s));
-    (q || list).focus({ preventScroll: true });
+    (sheet || !ddFine() ? list : q || list).focus({ preventScroll: true }); /* a touch screen: the search box waits for a tap, so no keyboard covers the list */
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove);
     OVL.open(id, () => close(false));
   };
   const close = (refocus, then) => { if (!isOpen()) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open");
+    if (sheet) { dd.appendChild(pop); ["role", "aria-modal", "aria-label"].forEach((k) => pop.removeAttribute(k)); ddScrim(false); }
     removeEventListener("scroll", onMove, true); removeEventListener("resize", onMove);
     if (refocus) btn.focus({ preventScroll: true }); OVL.end(id, then); };
   /* the choice is told once the menu's history entry is gone, so a jump it makes (a section's #id) is not undone by that step back */
@@ -2922,11 +2929,21 @@ function ddSelect(sel) {
   btn.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
   pop.addEventListener("keydown", nav.key);
   pop.addEventListener("input", (e) => { if (e.target === q) narrow(); });
-  pop.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) pick(o); });
+  pop.addEventListener("click", (e) => { if (e.target.closest(".dd-x")) { close(true); return; } const o = e.target.closest("[role=option]"); if (o) pick(o); });
   pop.addEventListener("mousedown", (e) => { if (e.target !== q) e.preventDefault(); }); /* the box or the list keeps focus while an option is pressed */
   pop.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) { const i = opts().indexOf(o); if (i !== nav.act()) mark(i, false); } });
-  document.addEventListener("pointerdown", (e) => { if (isOpen() && !dd.contains(e.target)) close(false); }, true);
+  /* a tap outside closes (on a sheet it lands on the dimmed layer, so nothing under it is pressed, and the focus goes back to the button) */
+  document.addEventListener("pointerdown", (e) => { if (isOpen() && !dd.contains(e.target) && !pop.contains(e.target)) close(sheet); }, true);
+  /* Tab inside a sheet stays inside it (the page behind is dimmed and out of reach) */
+  pop.addEventListener("keydown", (e) => { if (e.key !== "Tab" || !sheet) return; const f = [...pop.querySelectorAll("button, input, [tabindex='-1'].dd-list")].filter((x) => !x.hidden); const i = f.indexOf(document.activeElement);
+    if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); e.stopPropagation(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }, true);
 }
+/* a select's menu opens as a sheet from the bottom on a phone (a touch screen 640px wide or less); the page behind is dimmed (one
+   shared layer). A narrow desktop window, a phone on its side and a tablet keep the menu by the button. */
+const ddSheet = () => touchScreen() && matchMedia("(max-width:640px)").matches;
+let DD_SCRIM = null;
+const ddScrim = (on) => { if (!DD_SCRIM) { DD_SCRIM = document.createElement("div"); DD_SCRIM.className = "dd-scrim"; DD_SCRIM.hidden = true; document.body.appendChild(DD_SCRIM); }
+  DD_SCRIM.hidden = !on; };
 /* a search box with suggestions (<input list>): on a desktop the site's menu opens under the box as you type (or press the down
    arrow), in place of the browser's grey list, and a pick puts the option's value in the box and fires change, so the page's own
    handler adds it as before. An option the page marks disabled (a chain already compared) shows dimmed. On a touch screen the
@@ -2974,11 +2991,13 @@ function ddCombo(inp) {
 }
 /* every select the page holds now or draws later (a chart's picker is made again when its view changes) */
 function initDDSel() {
-  if (PRE || !ddFine()) return;
+  if (PRE) return;
+  /* 0.7.28: every select, on every screen (a phone gets the sheet); a box with suggestions only where a fine pointer types (ddCombo) */
+  const fine = ddFine(), SEL = fine ? "select, input[list]" : "select";
   const one = (x) => (x.tagName === "SELECT" ? ddSelect(x) : ddCombo(x));
-  const all = (root) => { if (root.querySelectorAll) root.querySelectorAll("select:not([data-dd]), input[list]:not([data-dd])").forEach(one); };
+  const all = (root) => { if (root.querySelectorAll) root.querySelectorAll(SEL.split(", ").map((x) => x + ":not([data-dd])").join(", ")).forEach(one); };
   all(document);
-  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((x) => { if (x.nodeType !== 1) return; if (x.matches("select, input[list]")) one(x); else all(x); }); })
+  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((x) => { if (x.nodeType !== 1) return; if (x.matches(SEL)) one(x); else all(x); }); })
     .observe(document.body, { childList: true, subtree: true });
 }
 /* The labels along a chart's axis and beside its dots are all drawn, then the ones that do not fit are left out: a label that would
@@ -5884,7 +5903,8 @@ function initFeel() {
     if (i < 0 && secs[0]) i = 0;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1; /* the last short section, at the end of the page */
     links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
-    if (sel && sel.options[0]) { const cur = links[i] ? links[i].textContent : ""; sel.options[0].textContent = cur ? `${L("toc")}${CO()}${cur}` : L("toc"); } };
+    if (sel && sel.options[0]) { const cur = links[i] ? links[i].textContent : "", t = cur ? `${L("toc")}${CO()}${cur}` : L("toc");
+      if (sel.options[0].textContent !== t) { sel.options[0].textContent = t; sel.value = sel.value; } } }; /* (setting the value redraws the site menu's button, ddSelect) */
   let spyT = false; addEventListener("scroll", () => { if (!spyT) { spyT = true; requestAnimationFrame(() => { spyT = false; spy(); }); } }, { passive: true }); spy();
   if (!bar) return;
   let y0 = window.scrollY, tick = false;

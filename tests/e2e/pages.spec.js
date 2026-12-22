@@ -1,5 +1,5 @@
 // The chain pages, the method page, the data page, the weekly changes page and the 404 page.
-const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
 // the X page's filters: on a phone they are in the "Filter" sheet, opened for the pick and closed with "Show N posts"
 async function xPick(page, sel) {
   const open = page.locator('#fopen');
@@ -21,14 +21,13 @@ async function contents(page) {
   expect(n).toBeGreaterThan(1);
   /* a long contents list is one "On this page" menu on a phone: every entry is there, and each lands on its section */
   const sel = page.locator('nav.toc .tocsel');
-  if (await sel.isVisible()) {
+  if (await tocMenu(page).isVisible()) { // 0.7.28: the select opens the site's own menu (tocPick)
     const ids = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)));
     expect(await sel.locator('option[value]:not([value=""])').evaluateAll((os) => os.map((o) => o.value)), 'the menu lists every section').toEqual(ids);
     for (const id of ids) {
-      await sel.scrollIntoViewIfNeeded();
-      await sel.selectOption(id);
+      await tocPick(page, id);
+      await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`); // (the menu's history entry goes first, then the jump)
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
-      expect(new URL(page.url()).hash).toBe(`#${id}`);
     }
     return;
   }

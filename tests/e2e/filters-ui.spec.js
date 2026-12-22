@@ -150,6 +150,7 @@ test.describe('Titles and contents', () => {
     if (phone) {
       const head = (await page.locator('#d-prog-h, #d-prog h2').first().textContent()).trim();
       await expect.poll(() => page.locator('.dtoc .tocsel option').first().textContent()).toContain(head);
+      await expect(page.locator('.dtoc .ddsel .dd-v')).toContainText(head); // 0.7.28: what the menu's button shows
     }
   });
 });

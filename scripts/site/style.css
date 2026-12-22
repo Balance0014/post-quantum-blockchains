@@ -1352,7 +1352,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .fon{font:600 11px/18px var(--f-mono);min-width:18px;padding:0 5px;border-radius:var(--r-full);background:var(--accent);color:var(--bg);text-align:center}
 /* finger-sized targets on touch screens and on any narrow window (a phone may not report a coarse pointer) */
 @media (pointer:coarse), (max-width:640px){
-  .btn,.fbtn,.dd-btn,.link-btn,.seg button,.legend6 button{min-height:44px}
+  .btn,.fbtn,.dd-btn,.link-btn,.seg button,.legend6 button,.dd-list li{min-height:44px}
   .btn.icon{width:44px}
   /* the "?" keeps its 16px ring, drawn inside a 44px button; negative margins keep the line as tall as before */
   .term.i{position:relative;width:44px;height:44px;margin:-14px -14px -14px calc(var(--sp-1) - 14px);border:0;border-radius:var(--r-full)}
@@ -2684,6 +2684,11 @@ select.dd-nat{display:none!important}
 .dd-mk-sel{display:block;width:100%}.dd-mk-sel .dd-btn{width:100%}
 .dd-pop{position:fixed;z-index:70;display:flex;flex-direction:column;gap:var(--sp-1);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100vw - 16px));padding:var(--sp-1);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop)}
 .dd-pop[hidden]{display:none}
+/* 0.7.28: on a phone a select's menu is a sheet from the bottom, in the site's own surface, over the dimmed page */
+.dd-pop.dd-sheet{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:min(72dvh,560px);padding:var(--sp-2) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;box-shadow:0 -8px 32px rgba(0,0,0,.35)}
+.dd-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:0 0 var(--sp-1) var(--sp-2)}.dd-top b{font-size:var(--t-md);min-width:0}.dd-top .dd-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}
+.dd-pop.dd-sheet .dd-list li:not(.dd-g){font-size:var(--t-md)}.dd-pop.dd-sheet .dd-list li.dd-g{padding-top:var(--sp-3)}
+.dd-scrim{position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.45)}.dd-scrim[hidden]{display:none}
 .dd-pop .dd-list{position:static;flex:1 1 auto;min-height:0;min-width:0;width:auto;max-width:none;overflow-y:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .dd-pop .dd-list,.dd-pop .dd-list ul{display:block}.dd-pop .dd-list li{flex:none}
 .dd-pop .dd-list ul{list-style:none;margin:0;padding:0}

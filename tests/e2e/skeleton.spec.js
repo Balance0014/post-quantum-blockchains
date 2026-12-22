@@ -45,7 +45,7 @@ test('one page-title size, no eyebrow above a title, one back link', async ({ pa
 test('a page with contents has the phone menu "On this page"; the side list marks the section read', async ({ page, u, phone }) => {
   for (const p of ['about/', 'listing/', 'method/', 'data/']) {
     await page.goto(u(p));
-    if (phone) await expect(page.locator('nav.toc .tocsel').first(), p).toBeVisible();
+    if (phone) await expect(page.locator('nav.toc .ddsel .dd-btn').first(), p).toBeVisible(); // 0.7.28: the site's own menu for the select
     else {
       await page.locator('#app h2').nth(2).scrollIntoViewIfNeeded();
       await page.mouse.wheel(0, 300);
