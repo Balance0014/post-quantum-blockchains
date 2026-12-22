@@ -57,6 +57,10 @@ const PQSay = (() => {
         h = who(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，链上仍接受旧密钥。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and the chain still accepts old keys.`);
         m = [c.v];
         e = z("看看它和别的链差在哪。", "See how it compares.");
+      } else if (native && c.ns) { /* no sourced start date (share.py ns): the page says so, and the post claims no start */
+        h = who(`${n} 默认就用抗量子签名。`, `${n} uses quantum-resistant signatures by default.`);
+        m = [c.v];
+        e = z("看看它和别的链差在哪。", "See how it compares.");
       } else if (native) {
         h = who(rl ? `${n}从现在这条网络启动起，就用抗量子签名。` : `${n}从第一个区块起就用抗量子签名。`, rl ? `${n} has signed with quantum-resistant keys since its current network started.` : `${n} has signed with quantum-resistant keys since its first block.`);
         m = [up && up.nat ? z(`我们收录的链里，只有 ${up.nat} 条从一开始就用。`, `Only ${up.nat} of the chains we track have had them from the start.`) : "", c.v];

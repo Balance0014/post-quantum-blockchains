@@ -829,6 +829,8 @@ def holder_lines(c, holders):
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
     if sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
         out['noact'] = True
+    if ANS.says_again(c, h):  # 0.7.30: the sentences under "Which signature" would say the answer and the plan again
+        out['again'] = True
     return out
 
 

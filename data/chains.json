@@ -25256,7 +25256,7 @@
    "agility": "fork",
    "note": {
     "en": "Merged so far: a node can derive and print an ML-DSA-65 public key from its seed phrase (!5515), and node connections prefer a hybrid ML-KEM key exchange (!5443), which protects traffic and is not a signature. Two of the seven merge requests of 3 December were closed (!5444, !5445). Core-developer status rests on more than 500 merged merge requests over more than six years.",
-    "zh": "已合入的有两项：节点可以从助记词派生并显示 ML-DSA-65 公钥（!5515）；节点连接优先用混合 ML-KEM 密钥交换（!5443），它保护通信，不是签名。12 月 3 日的七个合并请求里有两个已关闭（!5444、!5445）。核心开发者的认定依据是六年多来合入的 500 多个合并请求。"
+    "zh": "已合入的有两项：节点可以从助记词派生并显示 ML-DSA-65 公钥（第 5515 号）；节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里有两个已关闭（第 5444、5445 号）。核心开发者的认定依据是六年多来合入的 500 多个合并请求。"
    },
    "latest_step": {
     "date": "2026-12-22",

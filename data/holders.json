@@ -155,8 +155,8 @@
    "zh": "关注带抗量子参数的主网版本，以及随后启用 Falcon-512 的治理提案。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; Falcon-512 accounts exist only on the Nile testnet.",
-   "zh": "主网上目前没有需要采取的抗量子步骤；Falcon-512 账户只在 Nile 测试网上。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 3,
   "answer": {
@@ -900,8 +900,8 @@
    "zh": "RFC #165 合并进 polkadot-fellows/RFCs，以及它所等待的 NIST FIPS 206（基于 Falcon）定稿。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; RFC #165, the only concrete account design, is still an open draft.",
-   "zh": "现在没有需要采取的抗量子步骤；唯一具体的账户方案 RFC #165 还是未合并的草稿。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -1077,8 +1077,8 @@
    "zh": "出现抗量子签名的 XIP，或 Falcon 原型合并进 XDPoSChain 主分支。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the Falcon prototype covers validator signatures only and sits on an unmerged branch.",
-   "zh": "现在没有需要采取的抗量子步骤；Falcon 原型只涉及验证者签名，还在未合并的分支上。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -1791,8 +1791,8 @@
    "zh": "关注哪个版本包含 ML-DSA-65 账户、开启它的治理投票，以及是否有对应的 CIP。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the ML-DSA-65 accounts are in no release.",
-   "zh": "目前没有可做的抗量子操作；ML-DSA-65 账户还没有随版本发布。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -1910,8 +1910,8 @@
    "zh": "关注 SIP-5 的 PR 合并和发版，以及账户代码。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; SIP-5 is Final, but none of its code is merged or live.",
-   "zh": "目前没有可做的抗量子操作；SIP-5 已定为终稿，但还没有合并或上线的代码。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 2,
   "answer": {
@@ -2045,7 +2045,7 @@
   },
   "signal": {
    "en": "Watch for the merge request on ML-DSA-65 accounts (!5449) being merged, and for a specification of the migration.",
-   "zh": "关注 ML-DSA-65 账户的合并请求（!5449）是否合并，以及迁移方案是否有规范。"
+   "zh": "关注 ML-DSA-65 账户的合并请求（第 5449 号）是否合并，以及迁移方案是否有规范。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",

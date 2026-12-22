@@ -347,7 +347,7 @@
     {
      "field": "data",
      "en": "We had said none of the post-quantum merge requests was merged. That is out of date: node key derivation for ML-DSA-65 (!5515) was merged on 22 December and node transport (!5443) on 21 December. ML-DSA-65 accounts are still open, so the stage stays 1.",
-     "zh": "此前写着抗量子合并请求都没有合并，已经过时：节点 ML-DSA-65 密钥派生（!5515）于 12 月 22 日合入，节点通信（!5443）于 21 日合入。ML-DSA-65 账户仍未合并，阶段仍为 1。"
+     "zh": "此前写着抗量子合并请求都没有合并，已经过时：节点 ML-DSA-65 密钥派生（第 5515 号）于 12 月 22 日合入，节点通信（第 5443 号）于 21 日合入。ML-DSA-65 账户仍未合并，阶段仍为 1。"
     },
     {
      "field": "timeline",

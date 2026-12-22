@@ -289,6 +289,9 @@ def post_of(v, lang, asof):
     # block"; bk is the year of the break, and the share text says the chain still accepts old keys
     if broken_genesis_year(v):
         c['bk'] = broken_genesis_year(v)
+    # a native chain whose start date is not sourced ("Date not yet sourced" on its page) is not said to have signed so since block one
+    if not v.get('since'):
+        c['ns'] = 1
     if hook_of(v, lang):
         c['hk'] = hook_of(v, lang)
     ln = line_of(v, lang)
