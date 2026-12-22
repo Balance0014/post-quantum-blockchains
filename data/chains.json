@@ -4373,7 +4373,7 @@
     "en": "DOGE behind a public key or script already on chain, counted by the author of an unmerged draft proposal at block 6,467,423. The other 27.9% is at addresses never spent from. We have not repeated the count.",
     "zh": "指公钥或脚本已在链上公开的 DOGE，由一份未合并提案草案的作者在第 6,467,423 个区块统计。其余 27.9% 在从未花过的地址里。我们没有重算。",
     "publisher": "Unmerged draft proposal #14",
-    "publisher_zh": "未合并的提案 #14",
+    "publisher_zh": "狗狗币 DIP #14 作者",
     "date": "2026-12-18",
     "source_url": "https://github.com/dogecoin/dips/blob/442d8e60cbc7d33705f29fcc161ba4d209c64277/dip-xanimo-pqrescue.mediawiki",
     "grade": "primary"

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-22",
+ "kind": "corrections",
+ "version": "0.7.31",
+ "about": "Facts added in data on 2026-12-22 for the holders' questions of 0.7.31. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Dogecoin: how much DOGE has its public key on chain",
+  "zh": "狗狗币：有多少 DOGE 的公钥已在链上"
+ },
+ "chains": [
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "Added: 72.1% of spendable DOGE is behind a visible key",
+    "zh": "新增：72.1% 的可花费 DOGE 公钥已公开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: 72.1% of spendable DOGE sits behind a public key or script already on chain, by the count of the author of draft proposal #14 (18 Dec 2026). We have not repeated the count.",
+     "zh": "新增：72.1% 的可花费 DOGE，公钥或脚本已在链上公开。这是提案草案 #14 作者的统计（2026-12-18），我们没有重算。"
+    }
+   ]
+  }
+ ]
+}

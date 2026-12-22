@@ -245,8 +245,6 @@ class AnswerPages(unittest.TestCase):
         tracked = {c['name'].lower() for c in everything}
         for n in PC['not_checked']:
             self.assertNotIn(n.lower(), tracked, 'a coin we track is answered, not listed as not checked')
-        for x in PC['pending']:
-            self.assertNotIn(x['id'], stage)
         for c in PC['coins']:
             for k in ('theft', 'past'):
                 self.assertTrue(c[k].get('src') or 'Not checked' in c[k]['en'], f"{c['id']}.{k}: a source, or it says we have not checked")

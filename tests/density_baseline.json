@@ -170,7 +170,7 @@
  },
  "en /chains/cardano/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 55,
   "long": 4,
   "phrases": 5,
   "repeated": 0,
@@ -250,7 +250,7 @@
  },
  "en /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 28,
   "long": 5,
   "phrases": 6,
   "repeated": 1,
@@ -330,7 +330,7 @@
  },
  "en /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 18,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -370,7 +370,7 @@
  },
  "en /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 6,
   "phrases": 4,
   "repeated": 0,
@@ -402,7 +402,7 @@
  },
  "en /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 30,
   "long": 5,
   "phrases": 7,
   "repeated": 0,
@@ -458,7 +458,7 @@
  },
  "en /chains/monero/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 26,
   "long": 5,
   "phrases": 0,
   "repeated": 0,
@@ -738,7 +738,7 @@
  },
  "en /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 36,
   "long": 6,
   "phrases": 9,
   "repeated": 0,
@@ -802,7 +802,7 @@
  },
  "en /chains/tron/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 31,
   "long": 6,
   "phrases": 4,
   "repeated": 3,
@@ -866,7 +866,7 @@
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 56,
+  "ext_links": 60,
   "long": 6,
   "phrases": 5,
   "repeated": 2,
@@ -1154,7 +1154,7 @@
  },
  "zh /chains/cardano/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 55,
   "long": 3,
   "phrases": 11,
   "repeated": 0,
@@ -1234,7 +1234,7 @@
  },
  "zh /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 28,
   "long": 6,
   "phrases": 7,
   "repeated": 0,
@@ -1314,7 +1314,7 @@
  },
  "zh /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 18,
   "long": 3,
   "phrases": 2,
   "repeated": 0,
@@ -1354,7 +1354,7 @@
  },
  "zh /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1386,7 +1386,7 @@
  },
  "zh /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 30,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1442,7 +1442,7 @@
  },
  "zh /chains/monero/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 26,
   "long": 5,
   "phrases": 4,
   "repeated": 0,
@@ -1722,7 +1722,7 @@
  },
  "zh /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 36,
   "long": 9,
   "phrases": 12,
   "repeated": 0,
@@ -1786,7 +1786,7 @@
  },
  "zh /chains/tron/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 31,
   "long": 5,
   "phrases": 17,
   "repeated": 1,
@@ -1850,7 +1850,7 @@
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 56,
+  "ext_links": 60,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1966,6 +1966,70 @@
   "long": 3,
   "phrases": 6,
   "repeated": 2,
+  "src_alone": 0
+ },
+ "en /chains/neptune-privacy/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /chains/neptune-privacy/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-22-d/": {
+  "chips_card": 0,
+  "ext_links": 2,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /quantum-resistant-privacy-coins/": {
+  "chips_card": 0,
+  "ext_links": 27,
+  "long": 21,
+  "phrases": 4,
+  "repeated": 1,
+  "src_alone": 0
+ },
+ "zh /chains/neptune-privacy/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 2,
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/neptune-privacy/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-22-d/": {
+  "chips_card": 0,
+  "ext_links": 2,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /quantum-resistant-privacy-coins/": {
+  "chips_card": 0,
+  "ext_links": 27,
+  "long": 16,
+  "phrases": 5,
+  "repeated": 0,
   "src_alone": 0
  }
 }

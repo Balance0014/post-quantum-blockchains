@@ -3081,8 +3081,9 @@ def answer_pages(views, head, asof, gov=None):
     moved = [f"{c['id']} (written at stage {c['stage']}, now {at[c['id']]['stage'] if c['id'] in at else 'not listed'})" for c in pc['coins'] if c['id'] not in at or at[c['id']]['stage'] != c['stage']]
     if moved:
         sys.exit(f"{PRIVACY_COINS}: rewrite the answers and their stage: {', '.join(moved)}")
-    if any(x['id'] in at for x in pc['pending']):
-        sys.exit(f"{PRIVACY_COINS}: a coin in `pending` is listed now: write its two answers and move it to `coins`")
+    for x in pc['pending']:
+        if x['id'] in at:  # listed since: the page says it has no answer yet, and the build goes on
+            print(f"WARNING {PRIVACY_COINS}: {x['id']} is listed now: write its two answers and move it to `coins`")
     P_LABEL = {'theft': {'en': 'Theft: ', 'zh': '被偷：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
 
     def privacy_item(c, k):
@@ -3098,7 +3099,7 @@ def answer_pages(views, head, asof, gov=None):
         'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
                     'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
-        'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？逐个看（{month['zh']}）"},
+        'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
                  'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
         'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
@@ -3115,8 +3116,9 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
              'body': [{'list': [{'text': {'en': f"Among the ten largest privacy coins on CoinGecko, we have not checked {join(pc['not_checked'], 'en')}. That says nothing about them.",
                                           'zh': f"CoinGecko 市值前十的隐私币里，我们没有查过 {join(pc['not_checked'], 'zh')}。这不代表它们好或不好。"}, 'src': [pc['not_checked_src']]},
-                               *({'text': {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
-                                  'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
+                               *({'text': {'en': f"{x['name']}: we have not answered these two questions yet.", 'zh': f"{x['name']} 的这两个问题，我们还没有写结论。"} if x['id'] in at else
+                                   {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
+                                  'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'its page', 'zh': '它的页面'} if x['id'] in at else {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
                                  {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},

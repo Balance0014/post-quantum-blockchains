@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.31 — December 29, 2026
+
+- Nine chain pages (TRON, Cardano, Stellar, Zcash, Kaspa, Dogecoin, Monero, Hyperliquid, Litecoin) answer, under "What can X holders do now?", the questions a holder really asks: is my public key already visible, what will I have to do later, and, where a primary source answers it, is a new key enough, is a post-quantum address private, and what about past private payments. Each answer is one to three short sentences with its own source (`asks` in data/holders.json). Lines they replace were taken out.
+- New page, in English and Chinese: which privacy coins are quantum resistant. For ten coins it answers two things apart: could coins be stolen, and could past payments be read. Seven large privacy coins we do not track are named as not checked. The build stops when the stage of a coin on it moves, until its answers are read again (data/privacy-coins.json).
+- Timing lines call a plan's dates targets, and say so when the code or the drafts set no date (Kaspa, Dogecoin, Stellar, Hyperliquid, Cosmos, Polygon, Filecoin).
+- Dogecoin: 72.1% of spendable DOGE is behind a public key or script already on chain, by the count of the author of an unmerged draft proposal; we have not repeated it.
+- New checks: an answer to a holder's question needs a source, never an X post, gives no verdict, and names only schemes in the chain's record; a year in a timing line must be called a target.
+- No stage changes. Titles of existing pages are unchanged.
+
 ## 0.7.30 — December 22, 2026
 
 - Every chain page opens with the question people type ("Is Dogecoin (DOGE) quantum resistant?") and its answer: Yes, Partly or Not yet, the reason in one line and the day it was checked. The word follows from the stage by one written rule (scripts/answer.py; docs/stages.md): 15 of the 97 chains read Yes; 14 read Partly, the 13 opt-in chains and Raqcoin, which still accepts keys on publicly broken parameters; the other 68 read Not yet. The reason of every opt-in chain names its limit: which wallet has it, the command line only, developer tools only, or no tool confirmed. The day a chain was checked is said once, in the answer. Sharing comes after the answer.
