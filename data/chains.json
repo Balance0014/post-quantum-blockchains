@@ -23294,8 +23294,8 @@
      "zh": "目前不能：SIP-5 链上投票已通过，仍是草案，无 ML-DSA 代码。"
     },
     "watch": {
-     "en": "SIP-5 alone does not make Sei quantum-resistant: operator accounts, governance, bridges, oracles and contracts migrate separately.",
-     "zh": "SIP-5 本身不能让 Sei 整体抗量子：运营账户、治理、跨链桥、预言机和合约要各自迁移。"
+     "en": "SIP-5 alone does not make Sei quantum-resistant: bridges, oracles, governance and more migrate separately.",
+     "zh": "SIP-5 不能让 Sei 整体抗量子：桥、预言机、治理等要各自迁移。"
     },
     "can": {
      "en": "No post-quantum option exists on Sei today.",
@@ -27649,8 +27649,8 @@
    ],
    "recent_work": {
     "date": "2026-12-12",
-    "en": "Wallets can now export and import their post-quantum seeds and keys, and recover more reliably.",
-    "zh": "钱包现在可以导出、导入抗量子种子和密钥，恢复也更可靠。",
+    "en": "Added backup and restore of wallet seeds and keys.",
+    "zh": "新增钱包种子和密钥的备份与恢复。",
     "url": "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.4"
    }
   },
