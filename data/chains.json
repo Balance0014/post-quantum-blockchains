@@ -4236,13 +4236,13 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
    },
    "latest_step": {
-    "date": "2026-12-05",
-    "text": "Monero Research Lab issue #167 \"Fully post-quantum Monero\", opened by a Research Lab contributor: a design sketch that proves SPHINCS+ spend authorization inside a zk-STARK and migrates through a post-quantum turnstile. Discussion only; #171 and #172 follow with a key-exchange and a signature candidate.",
-    "zh": "Monero 研究实验室议题 #167「Fully post-quantum Monero」，由研究实验室贡献者提出：设计草案，把 SPHINCS+ 花费授权放进 zk-STARK 里证明，并经抗量子转换池迁移。仅是讨论；#171 与 #172 随后给出密钥交换和签名候选方案。",
+    "date": "2026-12-09",
+    "text": "A Research Lab meeting took a non-binding straw poll on an earlier hard fork with FCMP++ and 384-bit curves, which are classical curves; no date or decision is recorded, and no post-quantum proposal is adopted.",
+    "zh": "研究实验室会议就提前硬分叉（FCMP++ 加 384 位曲线，仍是经典曲线）做了非约束性投票；没有记录日期或决定，也没有被采纳的抗量子提案。",
     "pq": "core",
     "news": {
-     "en": "A Monero researcher sketched a fully quantum-resistant design using SPHINCS+; discussion only, no code.",
-     "zh": "一位门罗研究者提出使用 SPHINCS+ 的完全抗量子设计草图；仅是讨论，没有代码。"
+     "en": "Monero's research meeting polled a priority hard fork with FCMP++ and larger classical curves; no quantum-resistant change, no decision.",
+     "zh": "门罗研究会议就带 FCMP++ 和更大传统曲线的硬分叉做了意向调查；不含抗量子改动，也未决定。"
     }
    },
    "milestones": [
@@ -4297,7 +4297,11 @@
      "source_url": "https://github.com/monero-project/research-lab/issues/170",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "core",
+     "news": {
+      "en": "Monero researchers opened an issue on larger classical curves for FCMP++; it is not about quantum-resistant signatures.",
+      "zh": "门罗研究者提出为 FCMP++ 改用更大的传统曲线；这与抗量子签名无关。"
+     }
     },
     {
      "date": "2026-12-09",
@@ -4312,7 +4316,11 @@
      "source_url": "https://github.com/monero-project/meta/issues/1503",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "core",
+     "news": {
+      "en": "Monero's research meeting polled a priority hard fork with FCMP++ and larger classical curves; no quantum-resistant change, no decision.",
+      "zh": "门罗研究会议就带 FCMP++ 和更大传统曲线的硬分叉做了意向调查；不含抗量子改动，也未决定。"
+     }
     }
    ],
    "unverified": [],
@@ -5861,13 +5869,13 @@
     "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数集，我们没有找到对它的公开分析。"
    },
    "latest_step": {
-    "date": "2023-02-01",
-    "text": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023. The release notes give no reason for the fork. Keys made with the old parameters are still accepted by the current code.",
-    "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。发布说明没有写分叉的原因。用旧参数生成的密钥，在现行代码里仍被接受。",
-    "pq": "core",
+    "date": "2026-01-07",
+    "text": "Community client Raqcoin v0.1.0 released, with builds for all platforms; consensus unchanged.",
+    "zh": "社区客户端 Raqcoin v0.1.0 发布，提供各平台版本；共识不变。",
+    "pq": "usability",
     "news": {
-     "en": "Raqcoin upgraded to larger quantum-resistant Rainbow/UOV key sizes after the original set was broken.",
-     "zh": "Raqcoin 在原参数被攻破后，升级为更大的抗量子 Rainbow/UOV 密钥参数。"
+     "en": "Raqcoin released a community client v0.1.0 for its quantum-resistant, Rainbow-signed chain; consensus unchanged.",
+     "zh": "Raqcoin 发布了社区客户端 v0.1.0，其链使用抗量子的 Rainbow 签名；共识没有改动。"
     }
    },
    "milestones": [
@@ -5907,7 +5915,11 @@
      "zh": "社区以 ABCMint 代码库另起 Raqcoin（RAQ）仓库，沿用同一条链的数据目录；改名由谁授权，没有找到公开说明。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/commits/main",
      "verified": true,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Raqcoin started a new code repository, from the ABCMint codebase, for its chain signed with quantum-resistant Rainbow.",
+      "zh": "Raqcoin 基于 ABCMint 代码新建了代码库，其链使用抗量子的 Rainbow 签名。"
+     }
     },
     {
      "date": "2026-01-07",
@@ -5917,7 +5929,11 @@
      "zh": "社区客户端 Raqcoin v0.1.0 发布，提供各平台版本；共识不变。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/releases/tag/v0.1.0",
      "verified": true,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Raqcoin released a community client v0.1.0 for its quantum-resistant, Rainbow-signed chain; consensus unchanged.",
+      "zh": "Raqcoin 发布了社区客户端 v0.1.0，其链使用抗量子的 Rainbow 签名；共识没有改动。"
+     }
     }
    ],
    "unverified": [],
@@ -6445,13 +6461,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-Q1",
-    "text": "QRL 2.0 Testnet V2 launches as the audit-ready public testnet. QRL 2.0 signs transactions and validator duties with NIST's ML-DSA and moves to proof of stake.",
-    "zh": "QRL 2.0 测试网 V2 上线，是一个已具备审计条件的公开测试网。QRL 2.0 的交易和验证者职责改用 NIST 的 ML-DSA 签名，共识改为权益证明。",
-    "pq": "core",
+    "date": "2026-11-19",
+    "text": "Node v4.0.13 keeps legacy XMSS compatibility and improves fork recovery.",
+    "zh": "节点 v4.0.13 保留对旧版 XMSS 的兼容，并改进分叉恢复。",
+    "pq": "usability",
     "news": {
-     "en": "QRL launched an audit-ready public testnet of QRL 2.0, which signs with quantum-resistant ML-DSA.",
-     "zh": "QRL 上线了可供审计的 QRL 2.0 公开测试网，使用抗量子的 ML-DSA 签名。"
+     "en": "QRL released a node version that makes fork recovery more robust and keeps legacy XMSS compatibility.",
+     "zh": "QRL 发布节点新版本，加强分叉恢复，并保留对旧版 XMSS 的兼容。"
     }
    },
    "milestones": [
@@ -6540,7 +6556,11 @@
      "source_url": "https://github.com/theQRL/QRL/releases/tag/v4.0.13",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "QRL released a node version that makes fork recovery more robust and keeps legacy XMSS compatibility.",
+      "zh": "QRL 发布节点新版本，加强分叉恢复，并保留对旧版 XMSS 的兼容。"
+     }
     }
    ],
    "unverified": [],
@@ -6923,13 +6943,13 @@
     "zh": "升级代码中已实现，不代表主网已启用。"
    },
    "latest_step": {
-    "date": "2026-10-14",
-    "text": "Release candidate v1.0.0rc1 (pre-release) adds further signature schemes and witness-v1 script support, switched on only when AuxPoW activates. Mainnet AuxPoW stays disabled, so mainnet keeps Falcon-512.",
-    "zh": "候选版 v1.0.0rc1（预发布）加入更多签名方案和 witness-v1 脚本支持，只在 AuxPoW 激活后启用。主网 AuxPoW 仍关闭，主网继续用 Falcon-512。",
-    "pq": "core",
+    "date": "2026-12-08",
+    "text": "Stable release v1.0.0 is out; signatures unchanged.",
+    "zh": "v1.0.0 稳定版上线，签名不变。",
+    "pq": "usability",
     "news": {
-     "en": "Tidecoin released a test version with more quantum-resistant schemes; mainnet still uses Falcon-512.",
-     "zh": "Tidecoin 发布了加入更多抗量子方案的测试版；主网仍用 Falcon-512。"
+     "en": "Tidecoin released stable 1.0.0; its signatures, quantum-resistant Falcon-512 on mainnet, stay the same.",
+     "zh": "Tidecoin 发布稳定版 1.0.0；签名不变，主网仍用抗量子的 Falcon-512。"
     }
    },
    "milestones": [
@@ -6978,7 +6998,11 @@
      "source_url": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Tidecoin released stable 1.0.0; its signatures, quantum-resistant Falcon-512 on mainnet, stay the same.",
+      "zh": "Tidecoin 发布稳定版 1.0.0；签名不变，主网仍用抗量子的 Falcon-512。"
+     }
     }
    ],
    "unverified": [],
@@ -7243,13 +7267,13 @@
     "zh": "这些方案不是 ML-DSA。「双工作量证明」指自 Aconcagua 升级起，区块由两种工作量证明算法（ABEL-ETHash 和 ABEL-Nakamoto）挖出，不是工作量证明加权益证明。QDay 是另一条独立的二层网络。"
    },
    "latest_step": {
-    "date": "2024-08-02",
-    "text": "Block 300,000 switches Abelian to the PQRingCTX lattice scheme; from block 340,000 (10 Dec 2024) old PQRingCT transactions are no longer accepted.",
-    "zh": "第 300,000 个区块起 Abelian 改用 PQRingCTX 格密码方案；第 340,000 个区块（2024-12-10）起不再接受旧版 PQRingCT 交易。",
-    "pq": "core",
+    "date": "2025-12-31",
+    "text": "Aconcagua hard fork: dual proof of work. Signing unchanged (PQRingCTX).",
+    "zh": "Aconcagua 硬分叉：改为双工作量证明。签名不变（PQRingCTX）。",
+    "pq": "usability",
     "news": {
-     "en": "Abelian switched to its quantum-resistant PQRingCTX lattice scheme and stopped accepting the old one.",
-     "zh": "Abelian 切换到抗量子的 PQRingCTX 格方案，并不再接受旧方案的交易。"
+     "en": "Abelian switched to dual proof of work; transactions are still signed with its quantum-resistant PQRingCTX scheme.",
+     "zh": "Abelian 改为双工作量证明；交易仍用其抗量子的 PQRingCTX 方案签名。"
     }
    },
    "milestones": [
@@ -7289,7 +7313,11 @@
      "source_url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/params.go",
      "grade": "primary",
      "verified": true,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Abelian switched to dual proof of work; transactions are still signed with its quantum-resistant PQRingCTX scheme.",
+      "zh": "Abelian 改为双工作量证明；交易仍用其抗量子的 PQRingCTX 方案签名。"
+     }
     }
    ],
    "unverified": [],
@@ -8730,7 +8758,11 @@
      "zh": "主网 v1 启动（创世区块时间 UTC 23:00），基于 v0.1.0 标签构建。",
      "source_url": "https://github.com/qtcchain/qtc/releases/tag/v0.1.0",
      "verified": true,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "QTC Chain started its first mainnet, built on quantum-resistant signatures.",
+      "zh": "以抗量子签名为基础的 QTC Chain 启动了第一版主网。"
+     }
     },
     {
      "date": "2026-10-05",
@@ -19093,13 +19125,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-08-21",
-    "text": "Mainnet genesis with signatureless, proof-based ownership.",
-    "zh": "主网创世，采用无签名、基于证明的所有权。",
-    "pq": "usability",
+    "date": "2026-10-05",
+    "text": "Release v2.0.1 (v2 protocol: 30-second blocks, new proof classes).",
+    "zh": "发布 v2.0.1（v2 协议：30 秒出块，新的证明类别）。",
+    "pq": "core",
     "news": {
-     "en": "Parano1d launched its mainnet, a chain that proves ownership with quantum-resistant hash proofs, not signatures.",
-     "zh": "Parano1d 主网上线，这条链用抗量子的哈希证明而非签名证明所有权。"
+     "en": "Parano1d released v2.0.1 with new proof classes for its quantum-resistant ownership proofs.",
+     "zh": "Parano1d 发布 v2.0.1，加入新的证明类别，用于其抗量子的所有权证明。"
     }
    },
    "milestones": [
@@ -19133,7 +19165,11 @@
      },
      "source_url": "https://github.com/ignotusnemo/parano1d/releases/tag/v2.0.1",
      "verified": true,
-     "pq": "none"
+     "pq": "core",
+     "news": {
+      "en": "Parano1d released v2.0.1 with new proof classes for its quantum-resistant ownership proofs.",
+      "zh": "Parano1d 发布 v2.0.1，加入新的证明类别，用于其抗量子的所有权证明。"
+     }
     }
    ],
    "unverified": [
@@ -26655,7 +26691,11 @@
      "source_url": "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.0",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Kvanta5 released 1.0.0, its Genesis Release, for a chain that verifies quantum-resistant ML-DSA-87 signatures.",
+      "zh": "Kvanta5 发布 1.0.0（创世版），这条链验证抗量子的 ML-DSA-87 签名。"
+     }
     },
     {
      "date": "2026-07-30",
@@ -26919,7 +26959,11 @@
      "source_url": "https://github.com/Mercatura-Official/Mercatura-Core/commit/18464e6dfe1a9fcca97adf5ab9d93e0a0aa5cf17",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Mercatura released its first public testnet build; the chain checks quantum-resistant ML-DSA-65 signatures.",
+      "zh": "Mercatura 发布了首个公开测试网版本；这条链验证抗量子的 ML-DSA-65 签名。"
+     }
     },
     {
      "date": "2026-12-01",
@@ -28825,7 +28869,11 @@
      "source_url": "https://aztec.network/blog/aztec-ignition-chain-update",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Aztec launched its Ignition Chain on Ethereum, the network its quantum-resistance work is built for.",
+      "zh": "Aztec 的 Ignition Chain 在以太坊上线，它是其抗量子工作所依托的网络。"
+     }
     },
     {
      "date": "2026-03-31",
@@ -28843,7 +28891,11 @@
      ],
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Aztec's Alpha network went live after a governance vote; its quantum-resistance work is built for this network.",
+      "zh": "Aztec 的 Alpha 网络经治理投票后上线；其抗量子工作以这个网络为基础。"
+     }
     },
     {
      "date": "2026-05-14",
@@ -29298,7 +29350,11 @@
      "source_url": "https://www.nimiq.com/blog/nimiq-transparency-report-2026/",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Nimiq, tracked here for its quantum-resistance path, launched its mainnet.",
+      "zh": "Nimiq（本站跟踪其抗量子进展）主网上线。"
+     }
     },
     {
      "date": "2024-11-19",
@@ -29313,7 +29369,11 @@
      "source_url": "https://www.nimiq.com/blog/nimiq-proof-of-stake-is-now-live/",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "usability",
+     "news": {
+      "en": "Nimiq moved to proof of stake, where validator signatures are part of its quantum-resistance roadmap.",
+      "zh": "Nimiq 改为权益证明；验证者签名是其抗量子路线图的一部分。"
+     }
     },
     {
      "date": "2026-06-09",
@@ -29347,7 +29407,11 @@
      "source_url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v1.7.0",
      "verified": true,
      "progress": false,
-     "pq": "none"
+     "pq": "core",
+     "news": {
+      "en": "Nimiq removed a classical proof system (Groth16); no quantum-resistant scheme has been added yet.",
+      "zh": "Nimiq 移除了传统证明系统 Groth16；尚未加入抗量子方案。"
+     }
     },
     {
      "date": "2026-09-18",
