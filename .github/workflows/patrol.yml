@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   patrol:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 4 * * *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 3 * * *'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -241,7 +241,7 @@ jobs:
           exit 1
 
   pr-status:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 2 * * *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 1 * * *'
     runs-on: ubuntu-24.04
     permissions:
       contents: read

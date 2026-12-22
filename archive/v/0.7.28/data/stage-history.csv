@@ -7,6 +7,7 @@ akash,Akash Network,2026-12-16,0,2,change,"Raised from 0 to 2: AEP-97, a Draft p
 algorand,Algorand,2026-11-27,,4,first_rating,First published stage (version 0.5.0),
 aptos,Aptos,2026-12-02,,2,first_rating,First published stage (version 0.6.0),
 aptos,Aptos,2026-12-16,2,3,change,"Raised from 2 to 3: feature 107 (SLH-DSA accounts) is on in the Aptos testnet feature list, read on 2026-12-16; it is off on mainnet.",https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features
+aptos,Aptos,2026-12-21,3,4,change,"Raised from 3 to 4: feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC (version 8,596,849,777), so holders can rotate an account's key to a post-quantum one.",https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777
 arweave,Arweave,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 avalanche,Avalanche,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 avalanche,Avalanche,2026-12-16,0,1,change,Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification on 2026-12-07 and says a roadmap will follow. No ACP or release yet.,https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification

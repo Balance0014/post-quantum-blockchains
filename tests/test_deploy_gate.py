@@ -37,7 +37,9 @@ def release_problems(text):
 
 
 def patrol_problems(text):
-    return [] if re.search(r'gh workflow run pages\.yml --ref main', text) else ['patrol.yml no longer starts pages.yml after the day\'s data']
+    # 12-22: two publish steps, the full one and the block-data-only one (when the full checks fail); each starts the site build
+    n = len(re.findall(r'gh workflow run pages\.yml --ref main', text))
+    return [] if n >= 2 else [f'patrol.yml starts pages.yml from {n} of its 2 publish steps (the full data, the block data alone)']
 
 
 def main():
