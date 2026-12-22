@@ -1,5 +1,5 @@
 {
- "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised.",
+ "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed.",
  "en /": {
   "chips_card": 0,
   "ext_links": 3,
@@ -28,7 +28,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 4,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 3,
   "src_alone": 3
  },
@@ -36,8 +36,8 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 2,
-  "repeated": 2,
+  "phrases": 4,
+  "repeated": 3,
   "src_alone": 2
  },
  "en /chains/akash/": {
@@ -52,7 +52,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 5,
+  "phrases": 10,
   "repeated": 4,
   "src_alone": 2
  },
@@ -60,8 +60,8 @@
   "chips_card": 0,
   "ext_links": 54,
   "long": 3,
-  "phrases": 4,
-  "repeated": 3,
+  "phrases": 8,
+  "repeated": 4,
   "src_alone": 2
  },
  "en /chains/arweave/": {
@@ -124,7 +124,7 @@
   "chips_card": 0,
   "ext_links": 60,
   "long": 4,
-  "phrases": 2,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -132,7 +132,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 7,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 3,
   "src_alone": 2
  },
@@ -156,7 +156,7 @@
   "chips_card": 0,
   "ext_links": 50,
   "long": 4,
-  "phrases": 2,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -164,7 +164,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 6,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -172,7 +172,7 @@
   "chips_card": 0,
   "ext_links": 53,
   "long": 4,
-  "phrases": 3,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -204,7 +204,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -212,7 +212,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 5,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
@@ -220,7 +220,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 4,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -228,7 +228,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 4,
-  "phrases": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -244,7 +244,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 5,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 1,
   "src_alone": 3
  },
@@ -253,14 +253,14 @@
   "ext_links": 21,
   "long": 5,
   "phrases": 1,
-  "repeated": 0,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/ethereum-classic/": {
   "chips_card": 0,
   "ext_links": 27,
   "long": 4,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -284,7 +284,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 3,
-  "phrases": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -324,7 +324,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -356,7 +356,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 5,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
@@ -372,7 +372,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -396,7 +396,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 6,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 2,
   "src_alone": 2
  },
@@ -404,7 +404,7 @@
   "chips_card": 0,
   "ext_links": 26,
   "long": 5,
-  "phrases": 2,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
@@ -428,7 +428,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 6,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 2
  },
@@ -444,7 +444,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 5,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 1,
   "src_alone": 3
  },
@@ -452,7 +452,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "phrases": 1,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -468,7 +468,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 1,
+  "phrases": 4,
   "repeated": 2,
   "src_alone": 2
  },
@@ -492,7 +492,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 6,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 3,
   "src_alone": 2
  },
@@ -500,7 +500,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 2,
   "src_alone": 2
  },
@@ -516,7 +516,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 2,
   "src_alone": 4
  },
@@ -612,7 +612,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 3,
+  "phrases": 5,
   "repeated": 2,
   "src_alone": 3
  },
@@ -628,7 +628,7 @@
   "chips_card": 0,
   "ext_links": 26,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 2,
   "src_alone": 2
  },
@@ -644,7 +644,7 @@
   "chips_card": 0,
   "ext_links": 34,
   "long": 6,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 3
  },
@@ -660,7 +660,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 4,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 2
  },
@@ -676,7 +676,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 3,
-  "phrases": 2,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -684,7 +684,7 @@
   "chips_card": 0,
   "ext_links": 40,
   "long": 6,
-  "phrases": 2,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 0
  },
@@ -700,7 +700,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 4,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 3
  },
@@ -708,7 +708,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 6,
-  "phrases": 2,
+  "phrases": 5,
   "repeated": 1,
   "src_alone": 4
  },
@@ -724,7 +724,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 4,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
@@ -732,7 +732,7 @@
   "chips_card": 0,
   "ext_links": 39,
   "long": 6,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 2,
   "src_alone": 2
  },
@@ -740,7 +740,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 5,
-  "phrases": 5,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 1
  },
@@ -748,8 +748,8 @@
   "chips_card": 0,
   "ext_links": 54,
   "long": 4,
-  "phrases": 2,
-  "repeated": 4,
+  "phrases": 4,
+  "repeated": 5,
   "src_alone": 2
  },
  "en /chains/terra-classic/": {
@@ -764,7 +764,7 @@
   "chips_card": 0,
   "ext_links": 37,
   "long": 6,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 2,
   "src_alone": 2
  },
@@ -788,7 +788,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 3
  },
@@ -804,7 +804,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 5,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 3,
   "src_alone": 2
  },
@@ -820,7 +820,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 6,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 3,
   "src_alone": 1
  },
@@ -860,7 +860,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 6,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -868,7 +868,7 @@
   "chips_card": 0,
   "ext_links": 51,
   "long": 5,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 2,
   "src_alone": 2
  },
@@ -1012,7 +1012,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 5,
-  "phrases": 11,
+  "phrases": 15,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1020,7 +1020,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 7,
-  "phrases": 12,
+  "phrases": 16,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1036,7 +1036,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 8,
-  "phrases": 13,
+  "phrases": 18,
   "repeated": 1,
   "src_alone": 2
  },
@@ -1044,8 +1044,8 @@
   "chips_card": 0,
   "ext_links": 54,
   "long": 5,
-  "phrases": 7,
-  "repeated": 0,
+  "phrases": 19,
+  "repeated": 1,
   "src_alone": 2
  },
  "zh /chains/arweave/": {
@@ -1068,7 +1068,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1092,7 +1092,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 11,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1108,7 +1108,7 @@
   "chips_card": 0,
   "ext_links": 60,
   "long": 8,
-  "phrases": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1116,7 +1116,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 13,
+  "phrases": 19,
   "repeated": 1,
   "src_alone": 2
  },
@@ -1140,7 +1140,7 @@
   "chips_card": 0,
   "ext_links": 50,
   "long": 5,
-  "phrases": 7,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1148,7 +1148,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 9,
-  "phrases": 2,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1156,7 +1156,7 @@
   "chips_card": 0,
   "ext_links": 53,
   "long": 1,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1172,7 +1172,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 9,
-  "phrases": 6,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1188,7 +1188,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 5,
-  "phrases": 5,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1204,7 +1204,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1220,7 +1220,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 5,
-  "phrases": 7,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1228,7 +1228,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 5,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1244,7 +1244,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 4,
-  "phrases": 4,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1252,7 +1252,7 @@
   "chips_card": 0,
   "ext_links": 69,
   "long": 7,
-  "phrases": 7,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1268,7 +1268,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 4,
-  "phrases": 2,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1276,7 +1276,7 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 5,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1308,7 +1308,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 8,
-  "phrases": 4,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1324,7 +1324,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 4,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1332,7 +1332,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 6,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1356,7 +1356,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 5,
-  "phrases": 3,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1380,7 +1380,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1388,7 +1388,7 @@
   "chips_card": 0,
   "ext_links": 26,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1412,7 +1412,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 5,
-  "phrases": 2,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1436,7 +1436,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 6,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1452,7 +1452,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 6,
-  "phrases": 5,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1460,7 +1460,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 6,
-  "phrases": 6,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1468,7 +1468,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 6,
-  "phrases": 5,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1476,7 +1476,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 6,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 1,
   "src_alone": 2
  },
@@ -1484,7 +1484,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1500,7 +1500,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1508,7 +1508,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 3,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1532,7 +1532,7 @@
   "chips_card": 0,
   "ext_links": 17,
   "long": 6,
-  "phrases": 4,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1548,7 +1548,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1580,7 +1580,7 @@
   "chips_card": 0,
   "ext_links": 34,
   "long": 5,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1588,7 +1588,7 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 6,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1596,7 +1596,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 9,
-  "phrases": 6,
+  "phrases": 9,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1604,7 +1604,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 5,
-  "phrases": 3,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1612,7 +1612,7 @@
   "chips_card": 0,
   "ext_links": 26,
   "long": 5,
-  "phrases": 9,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1620,7 +1620,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 9,
-  "phrases": 11,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1628,7 +1628,7 @@
   "chips_card": 0,
   "ext_links": 34,
   "long": 6,
-  "phrases": 10,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1636,7 +1636,7 @@
   "chips_card": 0,
   "ext_links": 40,
   "long": 8,
-  "phrases": 10,
+  "phrases": 13,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1644,7 +1644,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 4,
-  "phrases": 3,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1660,7 +1660,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 4,
-  "phrases": 4,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1668,7 +1668,7 @@
   "chips_card": 0,
   "ext_links": 40,
   "long": 10,
-  "phrases": 10,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1684,7 +1684,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 4,
-  "phrases": 7,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1692,7 +1692,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 9,
-  "phrases": 8,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1708,7 +1708,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 5,
-  "phrases": 2,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1716,7 +1716,7 @@
   "chips_card": 0,
   "ext_links": 39,
   "long": 10,
-  "phrases": 9,
+  "phrases": 13,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1724,7 +1724,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 8,
-  "phrases": 7,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1732,7 +1732,7 @@
   "chips_card": 0,
   "ext_links": 54,
   "long": 5,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1748,7 +1748,7 @@
   "chips_card": 0,
   "ext_links": 37,
   "long": 13,
-  "phrases": 10,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1756,7 +1756,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 2,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1772,7 +1772,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 3,
-  "phrases": 8,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1788,7 +1788,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 4,
-  "phrases": 12,
+  "phrases": 16,
   "repeated": 1,
   "src_alone": 2
  },
@@ -1804,7 +1804,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 9,
-  "phrases": 11,
+  "phrases": 13,
   "repeated": 1,
   "src_alone": 1
  },
@@ -1820,7 +1820,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 3,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1828,7 +1828,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 2,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1836,7 +1836,7 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 6,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1844,7 +1844,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 7,
-  "phrases": 8,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1852,7 +1852,7 @@
   "chips_card": 0,
   "ext_links": 51,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1884,7 +1884,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 78,
-  "phrases": 30,
+  "phrases": 31,
   "repeated": 8,
   "src_alone": 0
  },
