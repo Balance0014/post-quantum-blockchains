@@ -1874,7 +1874,7 @@ function ssChips(c, full) {
 /* a listed chain that lacks an outside proof or a disclosure says so in a note (scripts/listing.py NOTES); these are not requirements */
 const listNotes = (c) => c.listing && c.listing.notes && c.listing.notes.length ? `<p class="note-small list-notes" role="note">${c.listing.notes.map((n) => esc(T(n))).join(lang === "zh" ? "；" : "; ")}</p>` : "";
 /* cut a text at n characters, never inside a bracket: a cut that leaves （ or ( open goes back to before it */
-const clipText = (t, n) => { const a = [...t]; if (a.length <= n + 2) return t; let s = a.slice(0, n).join(""); for (const [o, c] of [["（", "）"], ["(", ")"]]) if (s.split(o).length > s.split(c).length) s = s.slice(0, s.lastIndexOf(o)); return s.replace(/[\s，、；：,;:]+$/, "") + "…"; };
+const clipText = (t, n) => { const a = [...t]; if (a.length <= n + 2) return t; let k = n; while (k > 0 && /[A-Za-z0-9']/.test(a[k - 1]) && /[A-Za-z0-9']/.test(a[k])) k--; /* never cut inside a Latin word or number */ let s = a.slice(0, k || n).join(""); for (const [o, c] of [["（", "）"], ["(", ")"]]) if (s.split(o).length > s.split(c).length) s = s.slice(0, s.lastIndexOf(o)); return s.replace(/[\s，、；：,;:]+$/, "") + "…"; };
 /* the share button of a chain page's own section (12-18): a link to the section and an image of it, drawn in the browser by cards.js (job.rows) */
 const secSharePath = (c, id) => `chains/${c.id}/share/${id === "d-sigs" ? "sigs" : "progress"}/`;
 const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), use = cur.length ? cur : rows, def = rows.find((r) => r.role === "default") || use[0];
@@ -3114,9 +3114,15 @@ const actLine = (d, k) => `${L("ago")(agoDays(d))} · ${L("act_k")[k]}`;
 /* the Updates box's short line: the milestone's plain-words sentence (news, required by validate.py for progress dated 2026-09-01 or later, so it says what the chain did for post-quantum security); older entries without news show the whole name, never a piece cut at a colon */
 /* the plain post-quantum sentence of a row (news) when it has one, else its name; the technical name stays beside it as a second line or a title */
 const lead = (e) => (e && e.news && T(e.news) ? T(e.news) : T(e));
-const lpShort = (e) => (e.news && T(e.news) ? T(e.news).replace(/[。.]\s*$/, "") : T(e));
+/* the chain name already stands in the column before the sentence, so English drops it from the sentence's start ("Monad's proposal for … moved to review" → "Proposal for … moved to review"); the whole sentence stays in the row's title and on the chain page */
+const lpShort = (e, nm) => {
+  const t = e.news && T(e.news) ? T(e.news).replace(/[。.]\s*$/, "") : T(e);
+  if (lang === "zh" || !nm || !t.startsWith(nm)) return t;
+  const rest = t.slice(nm.length).replace(/^(?:'s)?\s+/, "");
+  return rest && rest !== t.slice(nm.length) ? rest.charAt(0).toUpperCase() + rest.slice(1) : t;
+};
 const lpStrip = () => D.recent3 && D.recent3.length ? `<section class="lp-strip" aria-labelledby="lps-h"><h2 id="lps-h"><a href="${href("changes/")}">${esc(L("lp_h"))} <span aria-hidden="true">→</span></a> <small class="lps-k">${esc(L("lp_k"))}</small></h2><ol>${D.recent3.map((e) => {
-  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpShort(e))}</span></li>`; }).join("")}</ol></section>` : "";
+  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpShort(e, c ? name(c) : ""))}</span></li>`; }).join("")}</ol></section>` : "";
 function entryHTML(top) {
   /* two cards with one structure: title, a big number, one line, eight named chains, "See all" at the foot.
      The upgrade card counts major chains only (the headline's denominator); all listed ones are in its ⓘ */
@@ -3555,7 +3561,7 @@ const srcShort = (u, brief) => {
       if (kind === "pull" && id) return `PR #${id}`;
       if (kind === "issues" && id) return zh ? `议题 #${id}` : `Issue #${id}`;
       if (kind === "commit" && id) return zh ? `提交 ${id.slice(0, 7)}` : `Commit ${id.slice(0, 7)}`;
-      if (kind === "releases" && id === "tag" && rest[0]) return zh ? `发布版 ${rest[0]}` : `Release ${rest[0]}`;
+      if (kind === "releases" && id === "tag" && rest[0]) return zh ? (/[A-Za-z]{4,}/.test(rest[0]) ? `发布版${(rest[0].match(/\d{4}-\d\d-\d\d$/) || [""])[0] ? " " + rest[0].match(/\d{4}-\d\d-\d\d$/)[0] : ""}` : `发布版 ${rest[0]}`) /* a tag made of English words (ghsa-security-fixes-…) is not a version number: the Chinese label keeps only its date, the whole tag stays in the address */ : `Release ${rest[0]}`;
       if (kind === "releases") return zh ? `${rp} 发布页` : `${rp} releases`;
       if ((kind === "blob" || kind === "tree") && rest.length) return zh && !/\./.test(rest[rest.length - 1]) ? `「${rest[rest.length - 1]}」` : rest[rest.length - 1];
       return zh ? "代码库" : "Repository"; /* the code block names the repository; its full name is in the tooltip */
@@ -3731,7 +3737,7 @@ function renderChain() {
      No version numbers, commit counts or tokenomics paragraphs. */
   /* "Recently": what the team shipped or is working on (recent_work, shown while it is at most 45 days old), else the newest post-quantum milestone's news */
   const rw = c.recent || ((m) => m && { date: m.date, en: m.news.en, zh: m.news.zh, url: m.url })((c.timeline || []).filter((m) => m.date && m.date.length === 10 && m.news).sort((a, b) => b.date.localeCompare(a.date))[0]);
-  const recentRow = rw ? kv(L("recent_l"), `<span class="mono">${esc(fmtDate(rw.date))}</span> · ${esc(T(rw))}${rw.url ? ` <span class="note-small">${srcLink(rw.url)}</span>` : ""}`) : "";
+  const recentRow = rw ? kv(L("recent_l"), `<span class="mono">${esc(fmtDate(rw.date))}</span> · ${esc(T(rw))}${rw.url ? `${lang === "zh" ? "" : " "}<span class="note-small">${srcLink(rw.url)}</span>` : ""}`) : "";
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
   const bg = `<div class="card dcard kvgrid">
     ${c.intro && T(c.intro) ? kv(L("intro_label"), `${esc(T(c.intro))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}`) : ""}

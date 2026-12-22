@@ -183,7 +183,7 @@ class Workflow(unittest.TestCase):
     def test_the_patrol_runs_it_keeps_its_state_and_puts_its_report_in_the_issue(self):
         wf = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn('scripts/content_watch.py --write --report "$RUNNER_TEMP/content.md"', wf)
-        self.assertRegex(wf, r'\[ -s "\$r/content\.md" \] && \{[^}]*content\.md')
+        self.assertRegex(wf, r'(?:\[ -s "\$r/content\.md" \] && \{[^}]*content\.md|for x in [a-z ]*\bcontent\b[a-z ]*; do\s+\[ -s "\$r/\$x\.md" \] && \{[^}]*\$x\.md)')  # one line each, or the loop over the report names (12-22)
         self.assertIn('data/content-state.json', wf.split('git add', 1)[1].split('\n', 1)[0])
 
 
