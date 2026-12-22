@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-22",
+ "kind": "corrections",
+ "version": "0.7.30",
+ "about": "Facts changed in data on 2026-12-22 after the second read, one row per change, grouped by chain. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Rime Network and Neural Engine Byte pending listing; Dogecoin draft DIPs; a fourth Starknet account class",
+  "zh": "Rime Network 和 Neural Engine Byte 待收录；狗狗币 DIP 草案；Starknet 第 4 个账户类"
+ },
+ "chains": [
+  {
+   "chain": "rime-network",
+   "short": {
+    "en": "Added as pending listing, stage 3",
+    "zh": "新增为待收录，阶段 3"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: a public testnet accepts ML-DSA and SLH-DSA spends; it has no mainnet, so it is pending listing.",
+     "zh": "新增：公开测试网接受 ML-DSA 和 SLH-DSA 花费；没有主网，所以待收录。"
+    }
+   ]
+  },
+  {
+   "chain": "neural-engine-byte",
+   "short": {
+    "en": "Added as pending listing, stage 4",
+    "zh": "新增为待收录，阶段 4"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: holders can opt in to post-quantum locks on mainnet since 17 Dec 2026. The mainnet is younger than 90 days, so it is pending listing until 16 Feb 2027 at the earliest.",
+     "zh": "新增：2026-12-17 起持币人可在主网自选抗量子锁。主网不满 90 天，最早 2027-02-16 才能收录。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "Draft signature opcode in dogecoin/dips",
+    "zh": "dogecoin/dips 里有签名操作码草案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had said there was no DIP and nothing new. That was wrong: draft DIPs have been open in dogecoin/dips since 6 Dec 2026. None is merged, so the stage stays 1.",
+     "zh": "此前写着还没有 DIP、没有新动静。这是错的：dogecoin/dips 里从 2026-12-06 起就有 DIP 草案合并请求。均未合并，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 6 and 19 Dec 2026 rows.",
+     "zh": "补上 2026-12-06 和 2026-12-19 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 19 Dec 2026.",
+     "zh": "现为 2026-12-19。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "Bramble wallet adds a fourth account class",
+    "zh": "Bramble 钱包带来第 4 个账户类"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A fourth post-quantum account class is declared on mainnet, from the Bramble wallet; it is unaudited. We had written that no class came from the Starknet Foundation; the wallet's website says \"Built by the Starknet Foundation.\" The stage stays 4.",
+     "zh": "主网多了第 4 个抗量子账户类，来自 Bramble 钱包，未经审计。此前写着没有账户类来自 Starknet 基金会；该钱包官网写着 \"Built by the Starknet Foundation.\"。阶段仍为 4。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 and 14 Dec 2026 rows.",
+     "zh": "补上 2026-12-09 和 2026-12-14 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Dec 2026.",
+     "zh": "现为 2026-12-14。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "ZIP 48 adds post-quantum threshold wallets",
+    "zh": "ZIP 48 加入抗量子门限钱包"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: ZIP 48 Revision 1 (draft).",
+     "zh": "补上 2026-12-18 一行：ZIP 48 第 1 版（草案）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "EIP-8141 changes leanSPHINCS parameters",
+    "zh": "EIP-8141 调整 leanSPHINCS 参数"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row and updated the leanSPHINCS parameter set.",
+     "zh": "补上 2026-12-21 一行，并更新 leanSPHINCS 参数。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "Slush wallet support announced in stages",
+    "zh": "Slush 钱包分阶段加入支持"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The holder sentences now say what Sui states about Slush: an early developer version first, a public release planned for January 2027.",
+     "zh": "持币人说明现在写明 Sui 对 Slush 的说法：先给开发者早期版本，计划 2027 年 1 月正式发布。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "Pera Wallet named",
+    "zh": "写明 Pera 钱包"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The holder sentence now says Pera Wallet can create a Falcon-1024 account or rekey to one.",
+     "zh": "持币人说明现在写明 Pera 钱包可以新建或换绑到 Falcon-1024 账户。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "Mainnet v4.8.3 has no post-quantum parameter",
+    "zh": "主网 v4.8.3 没有抗量子参数"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The note now names the latest mainnet release, v4.8.3, read on 22 Dec 2026.",
+     "zh": "备注改为最新主网版本 v4.8.3（2026-12-22 读取）。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "MainNet upgrade enabling ML-DSA-65 was scheduled",
+    "zh": "主网启用 ML-DSA-65 的升级已排期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added what the node release and the MainNet rules file say about ML-DSA-65. Canton reports the 19 Dec upgrade live; we have not read the network after it, so the stage is unchanged.",
+     "zh": "补上节点版本说明和主网规则文件关于 ML-DSA-65 的内容。Canton 称 12-19 的升级已上线；升级之后的网络状态我们没有读到，所以阶段不变。"
+    }
+   ]
+  }
+ ]
+}

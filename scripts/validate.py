@@ -836,6 +836,8 @@ def answer_errors(chains,holders):
             if x is None:
                 if k=='answer':
                     out.append(f'{cid}.answer: missing: the reason that follows Yes, Partly or Not yet at the top of its page')
+                if k=='signs':  # 0.7.30: found in the node code or official documentation for every chain, with its source
+                    out.append(f'{cid}.signs: missing: the signature ordinary accounts use today, from the node code or official documentation')
                 continue
             for lang in ('en','zh'):
                 t=(x.get(lang) or '').strip()

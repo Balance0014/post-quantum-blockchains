@@ -642,6 +642,21 @@
      "next": "stage 5 candidate: transfers will require ML-DSA-44 from that height"
     }
    ]
+  },
+  "neural-engine-byte": {
+   "none": "Stage 5 needs ordinary Ed25519 addresses to stop being the default; spec/pq-locks.md section 10 sets no such height, and there is no file or mark yet that a probe could watch for it"
+  },
+  "rime-network": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "rime-network/rime",
+     "path": "crates/rime-chain/src/chain.rs",
+     "pattern": "pub const MAINNET\\s*:",
+     "label": "Rime node code gains mainnet parameters",
+     "next": "check whether mainnet produces blocks and accepts ML-DSA or SLH-DSA spends (stage 4; starts the 90-day count)"
+    }
+   ]
   }
  }
 }

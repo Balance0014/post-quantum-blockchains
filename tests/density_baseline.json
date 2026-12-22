@@ -162,10 +162,10 @@
  },
  "en /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 33,
   "long": 7,
-  "phrases": 4,
-  "repeated": 0,
+  "phrases": 5,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/cardano/": {
@@ -731,7 +731,7 @@
  "en /chains/starknet/": {
   "chips_card": 0,
   "ext_links": 42,
-  "long": 7,
+  "long": 8,
   "phrases": 9,
   "repeated": 2,
   "src_alone": 2
@@ -747,7 +747,7 @@
  "en /chains/sui/": {
   "chips_card": 0,
   "ext_links": 55,
-  "long": 5,
+  "long": 6,
   "phrases": 5,
   "repeated": 5,
   "src_alone": 2
@@ -1036,7 +1036,7 @@
   "chips_card": 0,
   "ext_links": 39,
   "long": 9,
-  "phrases": 20,
+  "phrases": 21,
   "repeated": 1,
   "src_alone": 2
  },
@@ -1146,7 +1146,7 @@
  },
  "zh /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 33,
   "long": 10,
   "phrases": 10,
   "repeated": 0,
@@ -1716,7 +1716,7 @@
   "chips_card": 0,
   "ext_links": 42,
   "long": 11,
-  "phrases": 16,
+  "phrases": 17,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1731,7 +1731,7 @@
  "zh /chains/sui/": {
   "chips_card": 0,
   "ext_links": 55,
-  "long": 6,
+  "long": 7,
   "phrases": 9,
   "repeated": 0,
   "src_alone": 2

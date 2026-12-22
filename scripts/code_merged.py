@@ -50,6 +50,8 @@ def repo_chains(chains):
     out = {}
     for c in chains:
         code = c.get('code') or {}
+        if code.get('host'):  # hosted outside GitHub: GitHub's search answers 422 for it
+            continue
         for r in [code.get('repo')] + list(code.get('also') or []):
             if r and c['name'] not in out.setdefault(r, []):
                 out[r].append(c['name'])

@@ -12,6 +12,14 @@ Each release opens with a short summary; the details follow.
 - The pages about one designer (726) and one pair of chains (30) stay where they are, with every link, and ask search engines not to list them; they are out of the sitemap. The two index pages stay in.
 - The sitemap's dates are each page's own: the day the words on that page last changed (data/page-dates.json), not the day of the build.
 - Aptos: the share text and card say that only a developer tool was found, as the page does.
+- Rime Network is added as pending listing at stage 3: its public testnet accepts ML-DSA and SLH-DSA spends and there is no mainnet. Needing both signatures is the official wallet's default, not a consensus rule.
+- Dogecoin (stage 1): draft DIPs for a post-quantum signature opcode are open in dogecoin/dips; we had said there was no DIP. Starknet (stage 4): a fourth account class, from the Bramble wallet, is declared on mainnet. Zcash: ZIP 48 gains a draft revision for post-quantum threshold wallets. Ethereum: EIP-8141's leanSPHINCS parameters changed. Wording updated for Algorand, Sui and TRON. No stage changes.
+- Neural Engine Byte is added as pending listing at stage 4: holders can opt in to post-quantum locks on mainnet; the mainnet is younger than 90 days.
+- Canton (stage 1, unchanged): the node release and the MainNet upgrade scheduled for 19 December, which enables ML-DSA-65, are recorded. Canton reports it live; we have no reading from the network yet.
+- Every chain names the signature its ordinary accounts use today, with a source. For X Layer, Plasma, Gnosis and Kite the page says it is inferred: the chain is EVM-compatible and Ethereum's client signs with ECDSA.
+- Starknet and Zcash: the first line follows the wallets. Starknet's Bramble wallet offers it, unaudited, and its own documentation says it is not for mainnet funds yet; Zcash's Zodl for Android has it since 3.23.0.
+- The patrol's merged-code search skips repositories hosted outside GitHub.
+- The daily proposal search also watches dogecoin/dips, 18 other official proposal repositories of listed chains and three wallet repositories.
 
 ## 0.7.29 — December 22, 2026
 

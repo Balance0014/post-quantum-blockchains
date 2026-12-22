@@ -723,14 +723,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "EIP-8558, a post-quantum consensus design called Orbit, was merged as a Draft; it concerns validator signatures, not holders' accounts.",
-    "zh": "EIP-8558（名为 Orbit 的抗量子共识设计）以草案合并；它针对验证者签名，不针对持币人的账户。",
+    "date": "2026-12-21",
+    "text": "EIP-8141 (draft) changes its built-in leanSPHINCS parameters: 40-byte keys, 6,772-byte signatures.",
+    "zh": "EIP-8141（草案）调整内置 leanSPHINCS 参数：公钥 40 字节，签名 6,772 字节。",
     "pq": "core",
     "news": {
-     "en": "A draft design for quantum-resistant consensus signatures was accepted into the EIPs repository (EIP-8558).",
-     "zh": "以太坊收录了抗量子共识签名的草案设计（EIP-8558）。"
-    }
+     "en": "Ethereum's draft frame transaction changed the parameters of its quantum-resistant leanSPHINCS signatures.",
+     "zh": "以太坊框架交易草案调整了抗量子 leanSPHINCS 签名的参数。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -941,6 +942,29 @@
       "en": "A draft design for quantum-resistant consensus signatures was accepted into the EIPs repository (EIP-8558).",
       "zh": "以太坊收录了抗量子共识签名的草案设计（EIP-8558）。"
      }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8141 (draft) changes its built-in leanSPHINCS parameters: 40-byte keys, 6,772-byte signatures.",
+     "zh": "EIP-8141（草案）调整内置 leanSPHINCS 参数：公钥 40 字节，签名 6,772 字节。",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/commit/4f04861db9",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum's draft frame transaction changed the parameters of its quantum-resistant leanSPHINCS signatures.",
+      "zh": "以太坊框架交易草案调整了抗量子 leanSPHINCS 签名的参数。"
+     },
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md",
+      "https://github.com/ethereum/lean-sphincs/blob/27c690a43fef4df2077002ab50bbbd0fd5c79f49/README.md"
+     ]
     },
     {
      "date": null,
@@ -1269,7 +1293,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-18",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "planned",
     "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set.",
@@ -1461,7 +1485,7 @@
     {
      "scheme": "leanSPHINCS",
      "family": "hash",
-     "params": "k=16, a=10, h=18+5+5, w=16",
+     "params": "k=17, a=10, h=20+5+5, w=16",
      "param_std": false,
      "track": "var",
      "role": "proposed",
@@ -1469,10 +1493,10 @@
       "en": "EIP-8141 created 2026-01-29",
       "zh": "EIP-8141 提出于 2026-01-29"
      },
-     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8141.md#L260",
+     "source": "https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md?plain=1#L305",
      "note": {
-      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegotá; still Draft. The repository warns it is under audit and may change.",
-      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegotá; still Draft. The repository warns it is under audit and may change. At most 130,687 signing requests per standard key or 33,981,680 per automated key; not enforced by the protocol.",
+      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。标准密钥最多 130,687 次签名请求，自动化密钥最多 33,981,680 次；协议不强制。"
      }
     },
     {
@@ -2361,6 +2385,10 @@
     {
      "label": "xrpld pull request #8825 (UOV)",
      "url": "https://github.com/XRPLF/xrpld/pull/8825"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) or Ed25519, node code",
+     "url": "https://github.com/XRPLF/rippled/blob/91eda1cf7c7b75dbb7c1e3a864c4fa2f1dcb556a/src/libxrpl/protocol/PublicKey.cpp#L218"
     }
    ]
   },
@@ -2857,8 +2885,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The mainnet API shows no post-quantum parameter on 2026-12-16, and the latest mainnet release (v4.8.2.4) has none. The code is merged only on the unreleased release_post_quantum branch.",
-    "zh": "2026-12-16 主网接口里没有抗量子参数，最新主网版本（v4.8.2.4）也没有。代码只合并在未发布的 release_post_quantum 分支上。"
+    "en": "The mainnet API shows no post-quantum parameter on 2026-12-22, and the latest mainnet release (v4.8.3) has none. The code is merged only on the unreleased release_post_quantum branch.",
+    "zh": "2026-12-22 主网接口里没有抗量子参数，最新主网版本（v4.8.3）也没有。代码只合并在未发布的 release_post_quantum 分支上。"
    },
    "four": {
     "today": {
@@ -3196,7 +3224,13 @@
    "agility_note": {
     "en": "Needs a TIP and a committee proposal; the Nile testnet has one for Falcon-512.",
     "zh": "需通过 TIP 和委员会提案启用；Nile 测试网已有一个针对 Falcon-512 的提案。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/tronprotocol/java-tron/blob/7eef75b2bad93c41cf5ffb1df90f376cf29b781a/crypto/src/main/java/org/tron/common/crypto/ECKey.java#L59"
+    }
+   ]
   },
   {
    "id": "hyperliquid",
@@ -3400,14 +3434,14 @@
     "zh": "Bonsai 源自 SPHINCS+，参数非标准、构造也有改动，不是 FIPS 205 本身；ZIP 273、274、280 仍标为草案。Ironwood 的可恢复性是另一回事，不是抗量子的转账方式。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Post-quantum transparent payments, signed with Bonsai, went live on mainnet with the NU8 upgrade.",
-    "zh": "NU8 升级后，用 Bonsai 签名的抗量子透明支付在主网上线。",
+    "date": "2026-12-18",
+    "text": "ZIP 48 gains Revision 1 (draft): k-of-n post-quantum threshold wallets for Zcash's post-quantum transparent outputs.",
+    "zh": "ZIP 48 新增第 1 版（草案）：为抗量子透明输出提供 k-of-n 抗量子门限钱包。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Zcash turned on quantum-resistant signatures for payments from new transparent addresses.",
-     "zh": "Zcash 主网为新的透明地址启用了抗量子签名。"
+     "en": "Zcash added a draft standard for wallets where several people must sign with quantum-resistant keys.",
+     "zh": "Zcash 新增一份草案：多人共同用抗量子密钥签名的钱包标准。"
     }
    },
    "milestones": [
@@ -3571,6 +3605,28 @@
      "verified": true,
      "checked": false,
      "pq": "core"
+    },
+    {
+     "date": "2026-12-18",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "ZIP 48 gains Revision 1 (draft): k-of-n post-quantum threshold wallets for Zcash's post-quantum transparent outputs.",
+     "zh": "ZIP 48 新增第 1 版（草案）：为抗量子透明输出提供 k-of-n 抗量子门限钱包。",
+     "status": {
+      "en": "Draft; merged into the ZIP repository",
+      "zh": "草案；已合并进 ZIP 仓库"
+     },
+     "source_url": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0048.md",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Zcash added a draft standard for wallets where several people must sign with quantum-resistant keys.",
+      "zh": "Zcash 新增一份草案：多人共同用抗量子密钥签名的钱包标准。"
+     },
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/zcash/zips/pull/1542"
+     ]
     }
    ],
    "unverified": [],
@@ -3953,6 +4009,16 @@
      },
      "basis": "FIPS 205"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA on transparent addresses",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/5857b3279fab492e8db833be199c7582498359c6/zebra-chain/src/transparent/address.rs#L45"
+    },
+    {
+     "label": "Signature of ordinary accounts today: RedDSA on Orchard shielded spends, node code",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/5857b3279fab492e8db833be199c7582498359c6/zebra-chain/src/orchard/action.rs#L4"
+    }
    ]
   },
   {
@@ -3977,15 +4043,17 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "The post-quantum schemes exist only as library code and a draft; mainnet carries commitments to them that no consensus rule verifies.",
-    "zh": "抗量子方案只作为库代码和草案存在；主网上有针对它们的承诺，但没有任何共识规则验证。"
+    "en": "Draft proposals and reference code for post-quantum signatures exist, including open pull requests in dogecoin/dips; none is merged, and Dogecoin consensus verifies no post-quantum signature.",
+    "zh": "抗量子签名已有提案草案和参考代码，包括 dogecoin/dips 里未合并的合并请求；均未合并，狗狗币共识不验证任何抗量子签名。"
    },
    "algo": {
-    "en": "Falcon-512, ML-DSA-44 (Dilithium2) and Raccoon-G-44 commitments in libdogecoin; not verified by Dogecoin consensus",
-    "zh": "libdogecoin 中的 Falcon-512、ML-DSA-44（Dilithium2）和 Raccoon-G-44 承诺；狗狗币共识不验证"
+    "en": "ML-DSA-44, ML-DSA-87 or SLH-DSA-SHA2-128s in a draft DIP; Falcon-512, ML-DSA-44 (Dilithium2) and Raccoon-G-44 commitments in libdogecoin; none verified by Dogecoin consensus",
+    "zh": "DIP 草案中的 ML-DSA-44、ML-DSA-87 或 SLH-DSA-SHA2-128s；libdogecoin 中的 Falcon-512、ML-DSA-44（Dilithium2）和 Raccoon-G-44 承诺；狗狗币共识均不验证"
    },
    "algo_chips": [
     "falcon",
+    "fips204",
+    "fips205",
     "family"
    ],
    "consensus": {
@@ -3998,17 +4066,18 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The draft states it \"can be adapted to a DIP process if/when a formal DIP track is preferred\". Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal. Dogecoin is merge-mined with Litecoin.",
-    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。狗狗币与莱特币联合挖矿。"
+    "en": "The OP_CHECKSIGPQVERIFY drafts are open in dogecoin/dips; a stage 2 needs a merge. Dogecoin is merge-mined with Litecoin.",
+    "zh": "OP_CHECKSIGPQVERIFY 草案在 dogecoin/dips 里尚未合并；合并后才算阶段 2。狗狗币与莱特币联合挖矿。"
    },
    "latest_step": {
-    "date": "2026-05-21",
-    "text": "libdogecoin PR #294 merged: post-quantum carrier support and Raccoon-G, a lattice-based signature that is not a NIST scheme. Library layer only, not Dogecoin Core.",
-    "zh": "libdogecoin 合并 PR #294：抗量子载体支持和 Raccoon-G（格密码签名，不是 NIST 方案）。只在工具库层面，不在 Dogecoin Core 里。",
+    "date": "2026-12-19",
+    "text": "Draft DIPs for a post-quantum signature opcode and its wallet side are open in dogecoin/dips; none is merged.",
+    "zh": "抗量子签名操作码及配套钱包的 DIP 草案在 dogecoin/dips 提交中，均未合并。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Dogecoin's library merged more quantum-resistant signature support, including Raccoon-G; not in Dogecoin Core.",
-     "zh": "狗狗币的代码库合并了更多抗量子签名支持，包括 Raccoon-G；未进狗狗币核心。"
+     "en": "A Dogecoin developer drafted how wallets would hold quantum-resistant keys; it is not merged or active.",
+     "zh": "一位狗狗币开发者起草了钱包如何保存抗量子密钥；未合并、未启用。"
     }
    },
    "milestones": [
@@ -4065,6 +4134,51 @@
       "en": "Dogecoin's library merged more quantum-resistant signature support, including Raccoon-G; not in Dogecoin Core.",
       "zh": "狗狗币的代码库合并了更多抗量子签名支持，包括 Raccoon-G；未进狗狗币核心。"
      }
+    },
+    {
+     "date": "2026-12-06",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44, ML-DSA-87 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork.",
+     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44、ML-DSA-87 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里。",
+     "status": {
+      "en": "Open pull request; not merged, not active",
+      "zh": "合并请求仍开着；未合并、未启用"
+     },
+     "source_url": "https://github.com/dogecoin/dips/pull/12",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A Dogecoin developer proposed a way for the network itself to check quantum-resistant signatures; it is a draft, not active.",
+      "zh": "一位狗狗币开发者提议让网络本身验证抗量子签名；仍是草案，未启用。"
+     },
+     "extra_sources": [
+      "https://github.com/dogecoin/dogecoin/discussions/4123",
+      "https://github.com/xanimo/dogecoin/tree/pqc-opcode-bip341-initpq-when-run"
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Companion draft DIP for the wallet side of OP_CHECKSIGPQVERIFY (keys and addresses) opened as a pull request in dogecoin/dips (not merged).",
+     "zh": "OP_CHECKSIGPQVERIFY 配套的钱包 DIP 草案（密钥与地址）在 dogecoin/dips 提交了合并请求（未合并）。",
+     "status": {
+      "en": "Open pull request; not merged",
+      "zh": "合并请求仍开着；未合并"
+     },
+     "source_url": "https://github.com/dogecoin/dips/pull/15",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A Dogecoin developer drafted how wallets would hold quantum-resistant keys; it is not merged or active.",
+      "zh": "一位狗狗币开发者起草了钱包如何保存抗量子密钥；未合并、未启用。"
+     },
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/dogecoin/dips/pull/13",
+      "https://github.com/dogecoin/dips/pull/14"
+     ]
     }
    ],
    "unverified": [
@@ -4098,33 +4212,33 @@
    },
    "last_reviewed": "2026-12-22",
    "basis_cite": {
-    "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+    "url": "https://github.com/dogecoin/dips/pull/12",
     "label": {
-     "en": "libdogecoin pull request #288",
-     "zh": "libdogecoin 合并请求 #288"
+     "en": "dogecoin/dips pull request #12",
+     "zh": "dogecoin/dips 合并请求 #12"
     },
-    "supports": "libdogecoin PR #288: liboqs-based Falcon-512 and Dilithium2 support in the library layer."
+    "supports": "Open draft pull request adding a DIP for OP_CHECKSIGPQVERIFY (ML-DSA-44, ML-DSA-87, SLH-DSA-SHA2-128s)."
    },
    "basis_parts": [
     {
-     "en": "The post-quantum schemes exist only as library code",
-     "zh": "抗量子方案只作为库代码",
-     "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+     "en": "Draft proposals and reference code for post-quantum signatures exist, including open pull requests in dogecoin/dips;",
+     "zh": "抗量子签名已有提案草案和参考代码，包括 dogecoin/dips 里未合并的合并请求；",
+     "url": "https://github.com/dogecoin/dips/pull/12",
      "label": {
-      "en": "libdogecoin pull request #288",
-      "zh": "libdogecoin 合并请求 #288"
+      "en": "dogecoin/dips pull request #12",
+      "zh": "dogecoin/dips 合并请求 #12"
      },
-     "supports": "libdogecoin PR #288: liboqs-based Falcon-512 and Dilithium2 support in the library layer."
+     "supports": "Open draft pull request adding a DIP for OP_CHECKSIGPQVERIFY."
     },
     {
-     "en": "and a draft; mainnet carries commitments to them that no consensus rule verifies.",
-     "zh": "和草案存在；主网上有针对它们的承诺，但没有任何共识规则验证。",
-     "url": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+     "en": "none is merged, and Dogecoin consensus verifies no post-quantum signature.",
+     "zh": "均未合并，狗狗币共识不验证任何抗量子签名。",
+     "url": "https://github.com/dogecoin/dogecoin/discussions/4123",
      "label": {
-      "en": "Draft: signature commitments",
-      "zh": "草案：签名承诺"
+      "en": "Discussion #4123: reference code",
+      "zh": "讨论 #4123：参考实现"
      },
-     "supports": "Unnumbered draft \"Post-Quantum Signature Commitments\" in the libdogecoin docs."
+     "supports": "The reference implementation is posted for discussion, not as a merge request."
     }
    ],
    "sig_sets": [
@@ -4182,28 +4296,65 @@
       "en": "An experimental in-tree port of a third-party threshold and HD variant, not third-party audited; Raccoon was a NIST additional-signature round-1 candidate and did not advance. Not verified by consensus.",
       "zh": "一个第三方门限与分层确定性变体的实验性移植，没有第三方审计；Raccoon 是 NIST 附加签名第 1 轮候选，没有进入下一轮。共识不验证。"
      }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP pull request, 2026-12-06",
+      "zh": "DIP 草案合并请求，2026-12-06"
+     },
+     "since_date": "2026-12-06",
+     "source": "https://github.com/dogecoin/dips/pull/12",
+     "note": {
+      "en": "In the draft OP_CHECKSIGPQVERIFY DIP, not merged; not verified by consensus.",
+      "zh": "写在未合并的 OP_CHECKSIGPQVERIFY DIP 草案里；共识不验证。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP pull request, 2026-12-06",
+      "zh": "DIP 草案合并请求，2026-12-06"
+     },
+     "since_date": "2026-12-06",
+     "source": "https://github.com/dogecoin/dips/pull/12",
+     "note": {
+      "en": "In the draft OP_CHECKSIGPQVERIFY DIP, not merged; not verified by consensus.",
+      "zh": "写在未合并的 OP_CHECKSIGPQVERIFY DIP 草案里；共识不验证。"
+     },
+     "basis": "FIPS 205"
     }
    ],
    "agility_note": {
-    "en": "Needs a consensus change; there is no BIP or DIP yet, only a draft.",
-    "zh": "需通过共识规则变更启用；目前只有草案，还没有 BIP 或 DIP。"
+    "en": "Needs a consensus change; draft DIPs are open, none merged.",
+    "zh": "需通过共识规则变更启用；DIP 草案在提交中，均未合并。"
    },
    "checks": [
     {
      "date": "2026-12-22",
-     "type": "code",
+     "type": "proposal",
      "grade": "primary",
      "nothing_found": false,
-     "name": "Re-read dogecoin/dogecoin since 2026-12-09: no post-quantum issue, pull request or release. In dogecoinfoundation/libdogecoin, pull requests #465 and #466 (post-quantum commitment carriers, ML-DSA context signing) are open, not merged.",
-     "zh": "复核 dogecoin/dogecoin（2026-12-09 以来）：没有抗量子相关的 issue、PR 或发布。dogecoinfoundation/libdogecoin 的 PR #465、#466（抗量子承诺载体、ML-DSA 上下文签名）仍开着，未合并。",
+     "name": "Re-read on 2026-12-22: in dogecoin/dips, pull requests #12, #13, #14 and #15 (post-quantum signature opcode and companions) are open, not merged; in dogecoinfoundation/libdogecoin, #465 and #466 are open. No post-quantum pull request in dogecoin/dogecoin since 2026-12-09 and no new release.",
+     "zh": "2026-12-22 复核：dogecoin/dips 的合并请求 #12、#13、#14、#15（抗量子签名操作码及配套草案）仍开着，未合并；dogecoinfoundation/libdogecoin 的 #465、#466 仍开着。2026-12-09 以来 dogecoin/dogecoin 没有抗量子合并请求，也没有新版本。",
      "status": {
       "en": "Open pull requests only",
       "zh": "只有未合并的 PR"
      },
-     "source_url": "https://github.com/dogecoinfoundation/libdogecoin/pull/466",
+     "source_url": "https://github.com/dogecoin/dips/pulls",
      "extra_sources": [
       "https://github.com/dogecoinfoundation/libdogecoin/pull/465",
-      "https://github.com/dogecoin/dogecoin/pulls"
+      "https://github.com/dogecoinfoundation/libdogecoin/pull/466"
      ]
     }
    ]
@@ -4443,6 +4594,12 @@
      "url": "https://x.com/monero/status/1983259501835763993",
      "checked": "2026-12-02"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
+     "url": "https://github.com/monero-project/monero/blob/83d90c7cc73856b56d61be755d81c9b3cc14a875/src/ringct/rctSigs.cpp#L239"
+    }
    ]
   },
   {
@@ -4660,23 +4817,24 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Three Falcon-512 account classes declared on mainnet, two by OpenZeppelin and one by an individual developer, none with a published audit, count because every Starknet account is a contract.",
-    "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入阶段。"
+    "en": "Four post-quantum account classes (Falcon-512 or SLH-DSA) are declared on mainnet, none with a published audit; they count because every Starknet account is a contract.",
+    "zh": "主网已声明 4 个抗量子账户类（Falcon-512 或 SLH-DSA），都没有公开审计；Starknet 的每个账户都是合约，所以计入阶段。"
    },
    "algo": {
-    "en": "Falcon-512 account contracts: two OpenZeppelin classes (original Falcon-512 with SHAKE-256 hashing, not FN-DSA) and one S2morrow class (Falcon-512 with Poseidon hashing, a non-standard variant). STARK proofs.",
-    "zh": "Falcon-512 账户合约：两个 OpenZeppelin 类（原版 Falcon-512，SHAKE-256 哈希，不是 FN-DSA）和一个 S2morrow 类（Falcon-512 改用 Poseidon 哈希，属非标准变体）。STARK 证明。"
+    "en": "Falcon-512 account contracts: two OpenZeppelin classes (original Falcon-512 with SHAKE-256 hashing, not FN-DSA) and one S2morrow class (Falcon-512 with Poseidon hashing, a non-standard variant). Bramble class: SLH-DSA-128s with BLAKE2s (not FIPS 205) or Falcon-512 with SHAKE-256. STARK proofs.",
+    "zh": "Falcon-512 账户合约：两个 OpenZeppelin 类（原版 Falcon-512，SHAKE-256 哈希，不是 FN-DSA）和一个 S2morrow 类（Falcon-512 改用 Poseidon 哈希，属非标准变体）。Bramble 账户类：BLAKE2s 版 SLH-DSA-128s（不是 FIPS 205 参数集）或 SHAKE-256 版 Falcon-512。STARK 证明。"
    },
    "algo_chips": [
-    "falcon"
+    "falcon",
+    "nonstd"
    ],
    "consensus": {
     "en": "Layer 2 rollup",
     "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
-    "en": "A holder can deploy an account from one of three Falcon-512 account classes declared on mainnet: two OpenZeppelin pre-release classes, or the S2morrow class by an individual developer. None is audited. Ordinary accounts use Stark-curve ECDSA. Starknet's validity proofs are STARKs, which rest on hash functions.",
-    "zh": "持币人可以用主网上已声明的 3 个 Falcon-512 账户类之一部署账户：两个 OpenZeppelin 预发布版账户类，或由个人开发者发布的 S2morrow 账户类，都未经审计。普通账户使用 Stark 曲线 ECDSA。Starknet 的有效性证明是基于哈希函数的 STARK。"
+    "en": "A holder can deploy an account from one of four post-quantum account classes declared on mainnet: two OpenZeppelin pre-release classes, the S2morrow class by an individual developer, or the Bramble wallet's class. None is audited. Ordinary accounts use Stark-curve ECDSA. Starknet's validity proofs are STARKs, which rest on hash functions.",
+    "zh": "持币人可以用主网上已声明的 4 个抗量子账户类之一部署账户：两个 OpenZeppelin 预发布版账户类、个人开发者发布的 S2morrow 账户类，或 Bramble 钱包的账户类，都未经审计。普通账户使用 Stark 曲线 ECDSA。Starknet 的有效性证明是基于哈希函数的 STARK。"
    },
    "agility": "yes",
    "agility_note": {
@@ -4684,18 +4842,18 @@
     "zh": "每个账户都是合约，账户可以替换自己的验证逻辑；基础协议自身的密钥不变。"
    },
    "note": {
-    "en": "The Falcon account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. Ethereum settlement and bridge dependencies remain. None is published by the protocol or the Starknet Foundation. A starknet.io page announces a separate base layer whose signatures are hash-based from launch; its repository says the code is unaudited and runs only on development networks. It does not change this stage.",
-    "zh": "这些 Falcon 账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。以太坊结算和跨链桥的依赖仍在。这些账户类都不是协议或 Starknet 基金会发布的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
+    "en": "The post-quantum account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. Ethereum settlement and bridge dependencies remain. One class comes from the Bramble wallet, whose website says \"Built by the Starknet Foundation.\"; none is published by the protocol. A starknet.io page announces a separate base layer whose signatures are hash-based from launch; its repository says the code is unaudited and runs only on development networks. It does not change this stage.",
+    "zh": "这些抗量子账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。以太坊结算和跨链桥的依赖仍在。其中一个账户类来自 Bramble 钱包，其官网写着 \"Built by the Starknet Foundation.\"；都不是协议自带的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "StarkWare Industries signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
-    "zh": "StarkWare Industries 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "date": "2026-12-14",
+    "text": "Bramble 0.10.13 ships optional post-quantum account protection, switched on remotely; unaudited.",
+    "zh": "Bramble 0.10.13 发布可选的抗量子账户保护，远程开启；未经审计。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "StarkWare pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
-     "zh": "StarkWare 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
+     "en": "Bramble, a wallet whose site says the Starknet Foundation built it, added optional quantum-resistant protection; unaudited.",
+     "zh": "Bramble 钱包（官网称由 Starknet 基金会开发）加入可选的抗量子保护；未经审计。"
     }
    },
    "milestones": [
@@ -4798,6 +4956,49 @@
       "en": "StarkWare pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
       "zh": "StarkWare 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
      }
+    },
+    {
+     "date": "2026-12-09",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "The Bramble wallet's post-quantum account class (SLH-DSA-128s with BLAKE2s, or Falcon-512; unaudited) is declared on Starknet mainnet (block 19,228,867).",
+     "zh": "Bramble 钱包的抗量子账户类（BLAKE2s 版 SLH-DSA-128s 或 Falcon-512；未经审计）在 Starknet 主网声明（第 19,228,867 个区块）。",
+     "status": {
+      "en": "Declared on mainnet; unaudited",
+      "zh": "已在主网声明；未经审计"
+     },
+     "source_url": "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A new quantum-resistant account type for the Bramble wallet was declared on Starknet; it is unaudited.",
+      "zh": "Bramble 钱包的抗量子账户类型已在 Starknet 主网声明；未经审计。"
+     },
+     "extra_sources": [
+      "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/README.md"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "type": "code",
+     "grade": "primary",
+     "name": "Bramble 0.10.13 ships post-quantum protection, switched on remotely: an OpenZeppelin account made in this wallet can be upgraded in place, or a protected one created. Unaudited.",
+     "zh": "Bramble 0.10.13 加入抗量子保护，远程开启：本钱包创建的 OpenZeppelin 账户可原地升级，也可新建受保护账户。未经审计。",
+     "status": {
+      "en": "Released; switched on; unaudited",
+      "zh": "已发布并开启；未经审计"
+     },
+     "source_url": "https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Bramble, a wallet whose site says the Starknet Foundation built it, added optional quantum-resistant protection; unaudited.",
+      "zh": "Bramble 钱包（官网称由 Starknet 基金会开发）加入可选的抗量子保护；未经审计。"
+     },
+     "extra_sources": [
+      "https://flags.bramble.fi/v1/production.json",
+      "https://bramble.fi/"
+     ]
     }
    ],
    "unverified": [],
@@ -4967,15 +5168,15 @@
    "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
-    "en": "A Starknet holder can deploy an account from one of three Falcon-512 account classes declared on mainnet and send funds to it. None of the three is audited, and two are pre-releases.",
-    "zh": "Starknet 持币人可以用主网上已声明的三个 Falcon-512 账户类之一部署账户，再把资金转过去；这三个都没有经过审计，其中两个是预发布版本。",
+    "en": "A Starknet holder can deploy an account from one of four post-quantum account classes declared on mainnet and send funds to it; a Bramble wallet account can also be upgraded in place. None of the four is audited, and two are pre-releases.",
+    "zh": "Starknet 持币人可以用主网上已声明的 4 个抗量子账户类之一部署账户，再把资金转过去；Bramble 钱包里的账户也可以原地升级。这 4 个都没有经过审计，其中两个是预发布版本。",
     "source_url": "https://github.com/starknet-io/starknet.js/blob/6594d7644ad836c2c66338e37ddefc5a310c2880/src/falcon/accountType.ts#L1",
     "grade": "primary"
    },
    "audit": {
     "value": "none_found",
-    "en": "No independent audit of the Falcon-512 account classes was found; OpenZeppelin's verifier repository calls itself experimental and unaudited.",
-    "zh": "没有找到对 Falcon-512 账户类的独立审计；OpenZeppelin 的验证器仓库自己写明是实验性的、未经审计。",
+    "en": "No independent audit of the Falcon-512 account classes or of the Bramble account class was found; OpenZeppelin's verifier repository calls itself experimental and unaudited, and Bramble's account README says neither the account nor the verifiers have been audited.",
+    "zh": "没有找到对 Falcon-512 账户类或 Bramble 账户类的独立审计；OpenZeppelin 的验证器仓库自己写明是实验性的、未经审计，Bramble 账户说明写明账户和验证器都未经审计。",
     "source_url": "https://github.com/OpenZeppelin/cairo-pq-verifiers",
     "grade": "primary"
    },
@@ -5043,6 +5244,43 @@
       "en": "One account class by an individual developer. The hash step is Poseidon instead of SHAKE-256, so a non-standard variant of Falcon. No audit.",
       "zh": "个人开发者的一个账户类。哈希步骤用 Poseidon 代替 SHAKE-256，是 Falcon 的非标准变体。没有审计。"
      }
+    },
+    {
+     "scheme": "SLH-DSA (BLAKE2s)",
+     "family": "hash",
+     "params": "SLH-DSA-128s, BLAKE2s",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Declared on mainnet 2026-12-09 (block 19,228,867)",
+      "zh": "2026-12-09 在主网声明（第 19,228,867 个区块）"
+     },
+     "since_date": "2026-12-09",
+     "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/README.md",
+     "note": {
+      "en": "The Bramble account class (default scheme). Not FIPS 205; no cryptographic review and no audit, says its README.",
+      "zh": "Bramble 账户类（默认方案）。不是 FIPS 205；其说明写明没有密码学评审，也没有审计。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512, SHAKE-256 (Bramble)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "selectable",
+     "since": {
+      "en": "Declared on mainnet 2026-12-09 (block 19,228,867)",
+      "zh": "2026-12-09 在主网声明（第 19,228,867 个区块）"
+     },
+     "since_date": "2026-12-09",
+     "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/README.md",
+     "param_tag": "pre",
+     "note": {
+      "en": "The second scheme of the Bramble account class; not FN-DSA. Unaudited.",
+      "zh": "Bramble 账户类的第二种方案；不是 FN-DSA。未经审计。"
+     }
     }
    ]
   },
@@ -5087,8 +5325,8 @@
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
-    "en": "Native Falcon-1024 accounts are live on mainnet as an opt-in (since consensus version 42), and Falcon also signs State Proofs. Ordinary Ed25519 accounts remain the default.",
-    "zh": "主网已上线原生 Falcon-1024 账户，可自选（自共识版本 42 起）；Falcon 也用于签署状态证明。普通 Ed25519 账户仍是默认。"
+    "en": "Native Falcon-1024 accounts are live on mainnet as an opt-in (since consensus version 42), and Falcon also signs State Proofs. Ordinary Ed25519 accounts remain the default. Pera Wallet can create a Falcon-1024 account or rekey an existing one to it (opt-in).",
+    "zh": "主网已上线原生 Falcon-1024 账户，可自选（自共识版本 42 起）；Falcon 也用于签署状态证明。普通 Ed25519 账户仍是默认。Pera 钱包可以新建 Falcon-1024 账户，或把现有账户换绑过去（自选）。"
    },
    "agility": "yes",
    "agility_note": {
@@ -5409,6 +5647,10 @@
     {
      "label": "go-algorand v5.1.2-stable release",
      "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable"
+    },
+    {
+     "label": "Pera Wallet support: create or upgrade to a Quantum Account",
+     "url": "https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/"
     }
    ],
    "network": {
@@ -10037,6 +10279,10 @@
     {
      "label": "Gist \"Post-Quantum Plan for Litecoin\" by David Burkett (21 Dec 2026), shared by the official Litecoin account",
      "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA or Schnorr (secp256k1), node code",
+     "url": "https://github.com/litecoin-project/litecoin/blob/817a1574fa96190d65247cf1d789f89fc96415db/src/pubkey.cpp#L206"
     }
    ],
    "checks": [
@@ -10379,6 +10625,10 @@
     {
      "label": "skinnyCAT by Classix: unaudited demo contract verifying leanSPHINCS signatures on ETC mainnet (third party)",
      "url": "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/etclabscore/core-geth/blob/75f1a476db4b3280fc53159dfe0499bd47bea0eb/core/types/transaction_signing.go#L130"
     }
    ],
    "watch": [
@@ -10710,7 +10960,13 @@
    "agility_note": {
     "en": "Needs a deployment switch set by DIPs; the switches are merged but never active.",
     "zh": "需通过 DIP 定义的部署开关启用；开关已合并，但永不激活。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/dashpay/dash/blob/ff06aedc8a61ad254a0f6e5e4970c836b90fd895/src/pubkey.cpp#L196"
+    }
+   ]
   },
   {
    "id": "kaspa",
@@ -11149,7 +11405,13 @@
    "nothing_public": {
     "checked": "2026-12-16",
     "url": "https://github.com/Beldex-Coin"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
+     "url": "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/ringct/rctSigs.cpp#L222"
+    }
+   ]
   },
   {
    "id": "cardano",
@@ -12476,7 +12738,17 @@
    "agility_note": {
     "en": "Needs an ACP and a network upgrade; there is no ACP yet.",
     "zh": "需通过 ACP 和网络升级启用；还没有 ACP。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/ava-labs/avalanchego/blob/a1c341f021c795e6d2c82412dfdfbfbb9257f2cc/utils/crypto/secp256k1/secp256k1.go#L13"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) on the C-Chain, its EVM library",
+     "url": "https://github.com/ava-labs/libevm/blob/728bc61b2cf4bf429e14f93ac97c972e284017e2/core/types/transaction_signing.go#L129"
+    }
+   ]
   },
   {
    "id": "polkadot",
@@ -13998,8 +14270,8 @@
     "zh": "委托权益证明（DPoS）· Mysticeti"
    },
    "holder_can_use_today": {
-    "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
-    "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
+    "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses. Sui says the Slush wallet is adding them in Developer mode (alpha), with a public release planned for January 2027.",
+    "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址。Sui 称 Slush 钱包先在开发者模式（Alpha）加入，计划 2027 年 1 月正式发布。"
    },
    "agility": "unknown",
    "note": {
@@ -14008,20 +14280,20 @@
    },
    "four": {
     "today": {
-     "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
-     "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
+     "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses. Sui says the Slush wallet is adding them in Developer mode (alpha), with a public release planned for January 2027.",
+     "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址。Sui 称 Slush 钱包先在开发者模式（Alpha）加入，计划 2027 年 1 月正式发布。"
     },
     "watch": {
-     "en": "Which wallets add ML-DSA-65 addresses; in-place address aliases remain a Q1 2027 target.",
-     "zh": "哪些钱包支持 ML-DSA-65 地址；原地启用地址别名仍是 2027 年第一季度的目标。"
+     "en": "Slush's public release (January 2027); address aliases are a Q1 2027 target.",
+     "zh": "Slush 正式版（计划 2027 年 1 月）；地址别名仍是 2027 年第一季度的目标。"
     },
     "can": {
      "en": "Create an ML-DSA-65 address with the official TypeScript SDK or the sui keytool, then move SUI to it.",
      "zh": "用官方 TypeScript SDK 或 sui 命令行工具创建 ML-DSA-65 地址，再把 SUI 转进去。"
     },
     "next": {
-     "en": "Wallet support for ML-DSA-65 addresses.",
-     "zh": "钱包支持 ML-DSA-65 地址。"
+     "en": "Stage 5 would need new wallets to create post-quantum addresses by default.",
+     "zh": "要到阶段 5，需要新钱包默认生成抗量子地址。"
     }
    },
    "stage_basis": {
@@ -14386,8 +14658,8 @@
    "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
-    "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; wallet support has not been verified.",
-    "zh": "Sui 持币人可以用官方 SDK 或命令行创建 ML-DSA-65 地址并把资金转进去；钱包支持未核实。",
+    "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; Sui says Slush wallet support is in an early developer version.",
+    "zh": "Sui 持币人可以用官方 SDK 或命令行创建 ML-DSA-65 地址并把资金转进去；Sui 称 Slush 钱包的支持还在开发者早期版本。",
     "source_url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65",
     "grade": "primary",
     "date": "2026-12-09"
@@ -14502,6 +14774,16 @@
       "en": "Planned for Move smart-contract vaults only; the library has no top-level FIPS 205 API yet.",
       "zh": "只计划用于 Move 智能合约保险库；库里还没有顶层的 FIPS 205 接口。"
      }
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "Sui: post-quantum timeline",
+     "url": "https://www.sui.io/post-quantum"
+    },
+    {
+     "label": "Sui blog: post-quantum signatures on mainnet",
+     "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
     }
    ]
   },
@@ -15021,13 +15303,13 @@
     "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
-    "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
-    "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
+    "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026, and Canton reports it live; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+    "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19，Canton 称已上线；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
    },
    "agility": "fork",
    "note": {
-    "en": "On 2026-12-19 the Foundation plans an upgrade that makes the global synchronizer require nodes to support ML-DSA-65. Keys stay Ed25519 or elliptic-curve until a holder or node rotates them. We have not confirmed the DevNet (14 Dec) or TestNet (15 Dec) steps. Canton said on X on 2026-12-20 that the Dec 19 MainNet date was reached; we have not confirmed it elsewhere.",
-    "zh": "基金会计划 2026-12-19 通过升级让全局同步器要求各节点支持 ML-DSA-65。持有人或节点自己轮换之前，密钥仍是 Ed25519 或椭圆曲线。DevNet（12-14）和 TestNet（12-15）两步我们没有核实。Canton 在 2026-12-20 的 X 帖中称已到达 12 月 19 日的主网日期；我们没有在别处核实。"
+    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The network's data interfaces refused our requests, so we could not read the parameters after the upgrade.",
+    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。网络的数据接口拒绝了我们的请求，升级后的参数没有读到。"
    },
    "four": {
     "today": {
@@ -15048,8 +15330,8 @@
     }
    },
    "stage_basis": {
-    "en": "Canton 3.7.7 (2026-12-08) ships ML-DSA-65 as a supported feature; the Foundation schedules December 2026 activation, which we have not confirmed. No CIP covers it.",
-    "zh": "Canton 3.7.7（2026-12-08）起 ML-DSA-65 为受支持功能；基金会排期 12 月激活，我们尚未核实。没有对应的 CIP。"
+    "en": "Canton 3.7.7 ships ML-DSA-65 and MainNet scheduled the upgrade that enables it for 19 Dec 2026. Canton reports it live; we have no reading of the network after that upgrade.",
+    "zh": "Canton 3.7.7 提供 ML-DSA-65，主网把启用它的升级排在 2026-12-19。Canton 称已上线；升级之后的网络状态我们没有读到。"
    },
    "latest_step": {
     "date": "2026-12-15",
@@ -15143,8 +15425,8 @@
      "name": "Canton Foundation: activation schedule for December (DevNet 14, TestNet 15, MainNet 19)",
      "zh": "Canton 基金会：12 月激活排期（DevNet 14 日、TestNet 15 日、MainNet 19 日）",
      "status": {
-      "en": "Scheduled; not confirmed by us",
-      "zh": "已排期；我们尚未核实"
+      "en": "Scheduled; completion not confirmed by us",
+      "zh": "已排期；是否完成我们尚未核实"
      },
      "source_url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
      "verified": true,
@@ -15154,6 +15436,28 @@
       "en": "Canton's foundation scheduled a December rollout of quantum-resistant ML-DSA-65 support; not confirmed by us.",
       "zh": "Canton 基金会排定 12 月推出抗量子 ML-DSA-65 支持；我们尚未证实。"
      }
+    },
+    {
+     "date": "2026-12-09",
+     "type": "code",
+     "grade": "primary",
+     "name": "Splice 0.10.6 moves to Canton 3.7.7: the next synchronizer upgrade after Super Validators adopt it enables ML-DSA-65. The MainNet rules schedule an upgrade for 19 Dec 2026.",
+     "zh": "Splice 0.10.6 升级到 Canton 3.7.7：超级验证者采用后，下一次同步器升级启用 ML-DSA-65。主网规则文件把升级排在 2026-12-19。",
+     "status": {
+      "en": "Released; activation on MainNet not confirmed by us",
+      "zh": "已发布；主网启用我们尚未核实"
+     },
+     "source_url": "https://docs.canton.network/global-synchronizer/release-notes/splice",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Canton's node release prepared its public network for optional quantum-resistant ML-DSA-65 signatures.",
+      "zh": "Canton 节点新版本为公共网络启用可选的抗量子 ML-DSA-65 签名做好了准备。"
+     },
+     "extra_sources": [
+      "https://github.com/canton-foundation/configs-runtime/blob/d6452f64d898ec064323638dc463131d275636a1/configs/MainNet/dso-rules.json#L29-L34",
+      "https://github.com/canton-network/wallet/blob/main/docs/wallet-integration-guide/examples/scripts/20-party-allocation-ml-dsa-65.ts"
+     ]
     },
     {
      "date": "2026-12-15",
@@ -15213,11 +15517,15 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-21",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
      "url": "https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala"
+    },
+    {
+     "label": "The Block, 19 Dec 2026: Canton Network says ML-DSA-65 signing is available on MainNet",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221"
     }
    ],
    "checks": [
@@ -15659,7 +15967,7 @@
    "code": {
     "repo": "RaoFoundation/subtensor",
     "also": [
-     "opentensor/btcli",
+     "RaoFoundation/btcli",
      "opentensor/bittensor"
     ]
    },
@@ -17751,7 +18059,17 @@
    "agility_note": {
     "en": "Needs a hard fork block; the mainnet block is in unreleased code.",
     "zh": "需通过硬分叉区块启用；主网区块在未发布的代码里。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "X Layer docs: an EVM-equivalent Ethereum layer 2",
+     "url": "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "bitway",
@@ -18494,11 +18812,7 @@
     "view_url": "https://quantum-explorer.splendor.org/"
    },
    "code": {
-    "repo": "Splendor-Protocol/splendor-quantum-blockchain",
-    "also": [
-     "Splendor-Protocol/splendor-quantum-explorer",
-     "Splendor-Protocol/splendor-quantum-wallet-extension"
-    ]
+    "repo": "Splendor-Protocol/splendor-quantum-blockchain"
    },
    "last_reviewed": "2026-12-16",
    "projects_id": "splendor-quantum",
@@ -21457,6 +21771,16 @@
      "url": "https://x.com/FlareNetworks/status/2132545715960459575",
      "checked": "2026-12-16"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/flare-foundation/go-flare/blob/103a17525429cd6c84084884b415cc0813245c81/avalanchego/vms/secp256k1fx/fx.go#L4"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1) on the C-Chain, its EVM library",
+     "url": "https://github.com/ava-labs/libevm/blob/728bc61b2cf4bf429e14f93ac97c972e284017e2/core/types/transaction_signing.go#L129"
+    }
    ]
   },
   {
@@ -21592,7 +21916,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-16"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/tx/transaction.go#L360"
+    }
+   ]
   },
   {
    "id": "aptos",
@@ -22293,6 +22623,12 @@
      "source_url": "https://github.com/provenance-io/provenance",
      "nothing_found": true
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
+     "url": "https://github.com/provenance-io/cosmos-sdk/blob/9668a2b74846e06a82135de30ed3994dab002e0d/x/auth/ante/sigverify.go#L585"
+    }
    ]
   },
   {
@@ -22594,7 +22930,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/bttcprotocol/bttc/blob/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/core/types/transaction_signing.go#L497"
+    }
+   ]
   },
   {
    "id": "bitcoin-sv",
@@ -22803,7 +23145,13 @@
    "nothing_public": {
     "checked": "2026-12-02",
     "url": "https://github.com/classic-terra/core"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Cosmos SDK v0.53.9",
+     "url": "https://github.com/cosmos/cosmos-sdk/blob/76c51770122517186c321ff36d34ce9d71cb6545/x/auth/ante/sigverify.go#L585"
+    }
+   ]
   },
   {
    "id": "tezos",
@@ -23737,7 +24085,13 @@
    "agility_note": {
     "en": "Needs SIP-5 in a governance-approved upgrade; its validator code is in open pull requests, none merged.",
     "zh": "需通过治理批准的升级来实现 SIP-5；验证者部分的代码还在未合并的 PR 中。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/46672aa7856c774bfb936a03a401c7b5a34b5d6d/app/ante/cosmos_checktx.go#L307"
+    }
+   ]
   },
   {
    "id": "plasma",
@@ -23842,7 +24196,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Plasma docs: an EVM-compatible layer 1",
+     "url": "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "gnosis",
@@ -23950,7 +24314,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Gnosis Chain docs: an EVM layer 1",
+     "url": "https://docs.gnosischain.com/about/"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "monad",
@@ -24421,7 +24795,13 @@
      "source_url": "https://github.com/Ozone-chain/Ozonechain"
     }
    ],
-   "sig_sets": []
+   "sig_sets": [],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/Ozone-chain/Ozonechain/blob/9b598446d714661b8cf1c6eb5d4a18a035351107/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L20"
+    }
+   ]
   },
   {
    "id": "beam",
@@ -26283,6 +26663,12 @@
      "source_url": "https://blog.thetatoken.org/",
      "nothing_found": true
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
+     "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/f60ce0c87b92672986ba5dc7e22d3a61066feae6/crypto/signatureutils.go#L31"
+    }
    ]
   },
   {
@@ -27021,7 +27407,13 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
+     "url": "https://github.com/fetchai/cosmos-sdk/blob/590efd6e64d2ea9ed4bd3914cde1fefab874c50b/x/auth/ante/sigverify.go#L585"
+    }
+   ]
   },
   {
    "id": "kite-2",
@@ -27148,7 +27540,17 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Kite docs: an EVM-compatible layer 1",
+     "url": "https://docs.gokite.ai/llms-full.txt"
+    },
+    {
+     "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
+     "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
+    }
+   ]
   },
   {
    "id": "kvanta5",
@@ -30196,6 +30598,547 @@
     }
    ],
    "sig_sets": []
+  },
+  {
+   "id": "rime-network",
+   "name": "Rime Network",
+   "zh_name": null,
+   "aliases": [
+    "Rime",
+    "RIME"
+   ],
+   "pinyin": [],
+   "ticker": "RIME",
+   "kind": "native",
+   "network_status": "testnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-22",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/README.md",
+    "note": {
+     "en": "There is no mainnet: the project runs a public testnet (testnet-t0r1) only.",
+     "zh": "尚无主网：项目目前只运行公开测试网（testnet-t0r1）。"
+    }
+   },
+   "stage": 3,
+   "stage_label": "Testnet",
+   "stage_basis": {
+    "en": "Rime's public testnet runs node code in which holders can authorize a transfer with ML-DSA or SLH-DSA signatures; there is no mainnet.",
+    "zh": "Rime 公开测试网运行的节点代码支持持币人用 ML-DSA 或 SLH-DSA 签名授权转账；尚无主网。"
+   },
+   "algo": {
+    "en": "ML-DSA-65 + SLH-DSA-SHAKE-128s (official wallet's default vault address needs both); ML-DSA-87 and SLH-DSA 192s/256s also accepted",
+    "zh": "ML-DSA-65 + SLH-DSA-SHAKE-128s（官方钱包默认的 vault 地址两个都要签）；也接受 ML-DSA-87 和 SLH-DSA 192s/256s"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · RandomX",
+    "zh": "工作量证明（PoW）· RandomX"
+   },
+   "holder_can_use_today": {
+    "en": "No mainnet yet. On the testnet, the official command-line wallet's default vault address needs both ML-DSA-65 and SLH-DSA-128s signatures. That is the wallet's default, not a consensus rule.",
+    "zh": "尚无主网。在测试网上，官方命令行钱包默认的 vault 地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名都通过。这是钱包的默认设置，不是共识规则。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Testnet only. Older nodes accept unknown algorithm numbers as room for soft forks, so a new scheme would arrive by protocol upgrade.",
+    "zh": "仅测试网。旧节点放行未知的算法编号，为软分叉预留，所以新方案要靠协议升级引入。"
+   },
+   "note": {
+    "en": "The dual signature is the official wallet's default, not a consensus rule. Consensus accepts whatever spending rule an output commits to, including a single signature or a branch with no signature at all (a hash lock or time lock). Testnet only, unaudited, and block data comes from one source, the project's own explorer.",
+    "zh": "两个签名都要签只是官方钱包的默认设置，不是共识规则。共识接受输出里承诺的任何花费条件，包括单个签名，或完全不需要签名的分支（哈希锁或时间锁）。只有测试网，代码未经审计，区块数据只有项目自己浏览器这一个来源。"
+   },
+   "latest_step": {
+    "date": "2026-12-14",
+    "text": "Rime's public testnet testnet-t0r1 started; its node code accepts ML-DSA and SLH-DSA spends.",
+    "zh": "Rime 公开测试网 testnet-t0r1 启动；节点代码接受 ML-DSA 和 SLH-DSA 花费。",
+    "is_check_date": false,
+    "pq": "core",
+    "news": {
+     "en": "Rime's public testnet started with quantum-resistant ML-DSA and SLH-DSA signatures; there is no mainnet.",
+     "zh": "Rime 公开测试网上线，使用抗量子 ML-DSA 和 SLH-DSA 签名；尚无主网。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-14",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Rime's public testnet testnet-t0r1 started; its node code accepts ML-DSA and SLH-DSA spends.",
+     "zh": "Rime 公开测试网 testnet-t0r1 启动；节点代码接受 ML-DSA 和 SLH-DSA 花费。",
+     "status": {
+      "en": "Running on testnet",
+      "zh": "测试网运行中"
+     },
+     "source_url": "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Rime's public testnet started with quantum-resistant ML-DSA and SLH-DSA signatures; there is no mainnet.",
+      "zh": "Rime 公开测试网上线，使用抗量子 ML-DSA 和 SLH-DSA 签名；尚无主网。"
+     },
+     "extra_sources": [
+      "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+      "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-chain/src/chain.rs"
+     ]
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "github.com/rime-network/rime at c4690ca (node code, documents); not run",
+    "The project-run explorer data on 2026-12-22: every block from 0 to 6351",
+    "CoinGecko search \"rime\" on 2026-12-22: no matching coin"
+   ],
+   "sources": [
+    "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/README.md",
+    "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+    "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-chain/src/chain.rs",
+    "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
+    "https://rime.network/explorer/"
+   ],
+   "extra_sources": [
+    {
+     "label": "Official wallet code: the vault address needs both signatures, the standard address either one",
+     "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/keys.rs"
+    },
+    {
+     "label": "Consensus code: spending rules an output can commit to",
+     "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/policy.rs"
+    },
+    {
+     "label": "Consensus code: unknown algorithm numbers are not checked",
+     "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/witness.rs"
+    },
+    {
+     "label": "Known issues: unaudited, single seed node",
+     "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/known-issues.md"
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "We read blocks 0 to 6351 from the project's explorer data: one transaction other than mining rewards, in block 3376 (2026-12-18). Its size matches the two vault signatures (our calculation); the signature bytes are not shown.",
+     "zh": "我们通过项目的浏览器数据读了第 0 到 6351 个区块：除挖矿奖励外只有 1 笔交易，在第 3376 个区块（2026-12-18）。它的大小与 vault 的两个签名相符（我们的推算）；签名内容没有展示。",
+     "status": {
+      "en": "Testnet producing blocks",
+      "zh": "测试网在出块"
+     },
+     "source_url": "https://rime.network/explorer/"
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+    "label": {
+     "en": "Node code: signature check",
+     "zh": "节点代码：验签"
+    },
+    "supports": "alg.rs verify: ML-DSA-65/87 and SLH-DSA-SHAKE-128s/192s/256s."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet, 2026-12-14",
+      "zh": "测试网，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+     "note": {
+      "en": "In the official wallet's default vault address together with SLH-DSA-128s.",
+      "zh": "官方钱包默认的 vault 地址里与 SLH-DSA-128s 一起使用。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet, 2026-12-14",
+      "zh": "测试网，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+     "note": {
+      "en": "In the official wallet's default vault address together with ML-DSA-65.",
+      "zh": "官方钱包默认的 vault 地址里与 ML-DSA-65 一起使用。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet, 2026-12-14",
+      "zh": "测试网，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+     "note": {
+      "en": "Accepted by consensus.",
+      "zh": "共识接受。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-192s, 256s (16224 / 29792 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet, 2026-12-14",
+      "zh": "测试网，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+     "note": {
+      "en": "Accepted by consensus.",
+      "zh": "共识接受。"
+     }
+    }
+   ],
+   "audit": {
+    "value": "none_found",
+    "en": "The project states that no part of the code or its cryptographic libraries has been audited for this use.",
+    "zh": "项目自己写明，代码和所用密码库的任何部分都没有为这一用途做过审计。",
+    "source_url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/known-issues.md",
+    "grade": "primary"
+   },
+   "migration": {
+    "value": "native",
+    "en": "The node code has no classical signature algorithm, so there are no classical-key coins to move; testnet only so far.",
+    "zh": "节点代码里没有传统签名算法，因此没有传统密钥下的币需要迁移；目前只有测试网。",
+    "source_url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
+    "grade": "primary"
+   },
+   "network": {
+    "probe": {
+     "url": "https://faucet.rime.network",
+     "steps": [
+      {
+       "url": "https://faucet.rime.network/api/blocks?limit=1",
+       "extract": {
+        "height": "blocks.0.height",
+        "time": "blocks.0.time"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 120,
+    "block_interval_source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-chain/src/pow.rs#L7",
+    "probe_source": "faucet.rime.network/api is the data behind the project's explorer rime.network/explorer",
+    "source_kind": "project",
+    "view_url": "https://rime.network/explorer/"
+   },
+   "code": {
+    "repo": "rime-network/rime",
+    "also": [
+     "rime-network/rime-wallet"
+    ]
+   },
+   "x_talk": [],
+   "intro": {
+    "en": "Rime is a proof-of-work chain written in Rust whose official wallet signs with post-quantum schemes. Only a public testnet runs; the mainnet launch rules are still a draft.",
+    "zh": "Rime 是用 Rust 编写的工作量证明链，官方钱包用抗量子方案签名。目前只有公开测试网在运行；主网启动规则仍是草案。"
+   },
+   "intro_sources": [
+    "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/README.md",
+    "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/rfc/0003-mainnet-fair-launch.md"
+   ],
+   "last_reviewed": "2026-12-22"
+  },
+  {
+   "id": "neural-engine-byte",
+   "name": "Neural Engine Byte",
+   "zh_name": null,
+   "aliases": [
+    "NEB"
+   ],
+   "pinyin": [],
+   "ticker": "NEB",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "neural-engine-byte",
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-22",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2027-02-16",
+    "source": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
+    "note": {
+     "en": "Mainnet started on 18 November 2026, less than 90 days ago; block data comes only from the project's own node and explorer.",
+     "zh": "主网 2026 年 11 月 18 日启动，不满 90 天；区块数据只来自项目自己的节点和浏览器。"
+    }
+   },
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
+   "stage_basis": {
+    "en": "Holders can choose lock type 3 on mainnet, spent by SLH-DSA or by Ed25519 plus ML-DSA-65; ordinary addresses stay Ed25519.",
+    "zh": "主网持币人可以自选 3 型锁，用 SLH-DSA 花费，或用 Ed25519 加 ML-DSA-65 花费；普通地址仍是 Ed25519。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md",
+    "label": {
+     "en": "Specification: key locks",
+     "zh": "规范：密钥锁"
+    },
+    "supports": "spec/pq-locks.md: lock type 3, from block 41940 on mainnet."
+   },
+   "algo": {
+    "en": "SLH-DSA-SHA2-128s, or Ed25519 plus ML-DSA-65 (both signatures required), in opt-in locks; Ed25519 by default",
+    "zh": "自选锁里用 SLH-DSA-SHA2-128s，或 Ed25519 加 ML-DSA-65（两个签名都要）；默认仍是 Ed25519"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes, if you opt in. The command-line wallet in the node repository can print a lock type 3 address, or close an old address and attach a post-quantum key. Ordinary addresses still spend with Ed25519 alone.",
+    "zh": "能，需自己启用。节点代码库里的命令行钱包可以生成 3 型锁地址，或关闭旧地址后绑定抗量子密钥。普通地址仍只用 Ed25519 花费。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Signature schemes are fixed in consensus; a new one needs a network upgrade.",
+    "zh": "签名方案写在共识规则里，换新方案需要网络升级。"
+   },
+   "note": {
+    "en": "One developer maintains the project and no audit was found. Block data comes only from the project's own node and explorer: we decoded one lock type 3 spend from that node, and no third party shows it.",
+    "zh": "项目由一名开发者维护，没有找到审计。区块数据只来自项目自己的节点和浏览器：我们从该节点解出过一笔 3 型锁花费，没有第三方能展示它。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-17",
+    "basis": "activation",
+    "event": {
+     "en": "Lock type 3 switched on at mainnet block 41,940.",
+     "zh": "3 型锁在主网第 41,940 个区块启用。"
+    },
+    "source_url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-node/src/mainnet.rs#L52",
+    "grade": "primary"
+   },
+   "milestones": [
+    {
+     "date": "2026-11-18",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet started (genesis), with Ed25519 signatures only.",
+     "zh": "主网启动（创世区块），当时只有 Ed25519 签名。",
+     "status": {
+      "en": "Live",
+      "zh": "已上线"
+     },
+     "source_url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
+     "verified": true,
+     "progress": false,
+     "pq": "none"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Lock type 3 (SLH-DSA-SHA2-128s, or Ed25519 plus ML-DSA-65) switched on at mainnet block 41,940 with release v1.2.0.",
+     "zh": "v1.2.0 在主网第 41,940 个区块启用 3 型锁（SLH-DSA-SHA2-128s，或 Ed25519 加 ML-DSA-65）。",
+     "status": {
+      "en": "Live, opt-in",
+      "zh": "已上线，自选"
+     },
+     "source_url": "https://github.com/SilasEigen/neb/releases/tag/v1.2.0",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Neural Engine Byte holders can now choose quantum-resistant locks on mainnet; ordinary addresses are unchanged.",
+      "zh": "Neural Engine Byte 持币人现在可以在主网上自选抗量子锁；普通地址不变。"
+     },
+     "extra_sources": [
+      "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md",
+      "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-chain/src/keys.rs",
+      "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-node/src/mainnet.rs#L52"
+     ]
+    }
+   ],
+   "latest_step": {
+    "date": "2026-12-17",
+    "text": "Lock type 3 (SLH-DSA-SHA2-128s, or Ed25519 plus ML-DSA-65) switched on at mainnet block 41,940 with release v1.2.0.",
+    "zh": "v1.2.0 在主网第 41,940 个区块启用 3 型锁（SLH-DSA-SHA2-128s，或 Ed25519 加 ML-DSA-65）。",
+    "is_check_date": false,
+    "pq": "core",
+    "news": {
+     "en": "Neural Engine Byte holders can now choose quantum-resistant locks on mainnet; ordinary addresses are unchanged.",
+     "zh": "Neural Engine Byte 持币人现在可以在主网上自选抗量子锁；普通地址不变。"
+    }
+   },
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "We decoded block 42,471 from the project's node: one transaction spends a lock type 3 output (made in block 42,465) with the Ed25519 plus ML-DSA-65 form. We did not verify the signature.",
+     "zh": "我们解码了项目节点的第 42,471 个区块：一笔交易用 Ed25519 加 ML-DSA-65 的形式花掉了一个 3 型锁输出（第 42,465 个区块创建）。我们没有验证签名本身。",
+     "status": {
+      "en": "Mainnet producing blocks",
+      "zh": "主网在出块"
+     },
+     "source_url": "https://neuralenginebyte.org/#/explorer/tx/441da3000f09ade6b11129070ffdb54f15c9c4eef85967472609c7fddc92fe31/42471"
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "github.com/SilasEigen/neb at v1.2.0 (9ee2cdc): specification, node code, documents; not run",
+    "The project's public node on 2026-12-22: blocks 41940 to 42471 decoded, tip 49363",
+    "CoinGecko search on 2026-12-22: listed as neural-engine-byte"
+   ],
+   "sources": [
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/README.md",
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md",
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-chain/src/keys.rs",
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
+    "https://github.com/SilasEigen/neb/releases/tag/v1.2.0",
+    "https://neuralenginebyte.org/#/explorer"
+   ],
+   "extra_sources": [
+    {
+     "label": "Consensus code: how lock witnesses are checked",
+     "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-chain/src/auth.rs"
+    },
+    {
+     "label": "Consensus code: mainnet switch heights",
+     "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-node/src/mainnet.rs#L52"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 41,940, 2026-12-17",
+      "zh": "主网第 41,940 个区块，2026-12-17"
+     },
+     "since_date": "2026-12-17",
+     "source": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-chain/src/keys.rs",
+     "note": {
+      "en": "One of the two key types of lock type 3.",
+      "zh": "3 型锁两种密钥之一。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 41,940, 2026-12-17",
+      "zh": "主网第 41,940 个区块，2026-12-17"
+     },
+     "since_date": "2026-12-17",
+     "source": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-chain/src/keys.rs",
+     "note": {
+      "en": "Always paired with an Ed25519 signature; both are required.",
+      "zh": "总是和一个 Ed25519 签名配对，两个都要通过。"
+     }
+    }
+   ],
+   "audit": {
+    "value": "none_found",
+    "en": "No independent audit of the post-quantum code was found; the submitter states there is none yet.",
+    "zh": "没有找到对抗量子代码的独立审计；提交人写明目前还没有。",
+    "source_url": "https://github.com/Balance0014/post-quantum-blockchains/issues/125",
+    "grade": "primary"
+   },
+   "migration": {
+    "value": "available",
+    "en": "A holder can send coins to a lock type 3 address, or close an existing address and attach a post-quantum key to it with a STARK proof.",
+    "zh": "持币人可以把币转到 3 型锁地址，或关闭现有地址后用 STARK 证明给它绑定抗量子密钥。",
+    "source_url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md",
+    "grade": "primary",
+    "date": "2026-12-17"
+   },
+   "network": {
+    "probe": {
+     "url": "https://neuralenginebyte.org/rpc",
+     "height_only": true,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "steps": [
+      {
+       "url": "https://neuralenginebyte.org/rpc",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "1.0",
+        "id": 1,
+        "method": "getblockcount",
+        "params": []
+       },
+       "extract": {
+        "height": "result"
+       }
+      }
+     ]
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
+    "probe_source": "the public node of the project site neuralenginebyte.org",
+    "source_kind": "project",
+    "view_url": "https://neuralenginebyte.org/#/explorer"
+   },
+   "code": {
+    "repo": "SilasEigen/neb"
+   },
+   "x_talk": [],
+   "intro": {
+    "en": "Neural Engine Byte is a proof-of-work chain whose mining trains small neural networks on exoplanet data. Holders can opt in to post-quantum locks.",
+    "zh": "Neural Engine Byte 是一条工作量证明链，挖矿过程在系外行星数据上训练小型神经网络。持币人可以自选抗量子锁。"
+   },
+   "intro_sources": [
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/README.md",
+    "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md"
+   ],
+   "last_reviewed": "2026-12-22",
+   "pq_tool": {
+    "name": "neb-wallet, the command-line wallet in the node repository",
+    "use": "command",
+    "zh": "节点代码库里的命令行钱包 neb-wallet",
+    "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-wallet/src/main.rs#L46-L56"
+   }
   }
  ],
  "not_listed_reasons": {

@@ -1,6 +1,9 @@
 {
  "about": "The page title of each source page that a chain page or /changes/ links to without its own words (0.7.26: link text was built from the address, e.g. \"Solanas post quantum path in the ai era\"). Read from the page itself (og:title or <title>, site name dropped). A source not listed here is named by its site only, never by its address.",
  "titles": {
+  "https://github.com/ethereum/EIPs/commit/4f04861db9": "EIP-8141 update in ethereum/EIPs",
+  "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754": "Voyager: Bramble account class",
+  "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0048.md": "ZIP 48 in zcash/zips",
   "https://aere.network/audits.html": "AERE Network, Audit Status",
   "https://aere.network/docs/network/forks": "Fork history · AERE Documentation",
   "https://aere.network/press-release-post-quantum-identity.html": "Aere Network Completes the Post-Quantum Validator Stack on Its Public Mainnet",
@@ -98,7 +101,7 @@
   "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security": "A joint industry commitment on post-quantum cryptography",
   "https://viewblock.io/arweave": "Arweave Explorer",
   "https://web.archive.org/web/20261116121643/https://docs.asterdex.com/aster-chain/overview": "Overview | Aster",
-  "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer": "X Layer Developer Documentation",
+  "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer": "About X Layer",
   "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era": "Solana’s Post-Quantum Path In the AI Era",
   "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification": "Avalanche Publishes Working Proof-of-Concept Post-Quantum Signature Verification",
   "https://www.bitrue.com/blog/what-is-retium-rtm": "What Is Retium (RTM)? Inside the Post-Quantum Blockchain and Its Testnet",
@@ -204,6 +207,8 @@
   "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de": "Post-Quantum Plan for Litecoin",
   "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
   "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
-  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Upgrade plan v35, applied on mainnet (API)"
+  "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
+  "https://docs.canton.network/global-synchronizer/release-notes/splice": "Splice release notes",
+  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet record of the v35 upgrade"
  }
 }

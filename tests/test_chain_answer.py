@@ -59,6 +59,8 @@ class Rule(unittest.TestCase):
             with self.subTest(chain=c['id']):
                 self.assertEqual(k, 'partly')
                 self.assertTrue(ANS.limited(a), a)
+                self.assertNotRegex(H[c['id']]['today']['en'], r'^Yes\b', 'under "Partly" no line says Yes')
+                self.assertNotRegex(H[c['id']]['today']['zh'], r'^(?:能|可以)[，：。]')
                 use = (c.get('pq_tool') or {}).get('use')
                 if use == 'command':
                     self.assertRegex(a['en'], r'(?i)command'); self.assertIn('命令', a['zh'])
@@ -174,7 +176,8 @@ class Pages(unittest.TestCase):
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
             sig = text_of(secs['ha-sig'])
-            self.assertTrue(('signs' in holders[c['id']]) != any(x in sig for x in ('not in our sources', 'not named in our sources', '出处里没有')), 'the scheme, or a line saying it is not in our sources')
+            self.assertIn(holders[c['id']]['signs'][lang].split(' ')[0], sig, 'the signature in use is named')
+            self.assertNotRegex(sig, r'not in our sources|not named in our sources|出处里没有', 'every chain names its scheme')
             plan = text_of(secs['ha-plan'])
             if c['stage'] < 4:
                 self.assertRegex(plan, r'Timing|时间')
