@@ -15,6 +15,8 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import attention
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -423,7 +425,7 @@ def _facts(lang, rel, d, ctx):
         days = [w[0] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:] + [a['from']]
         bars = weeks + [a['all']]
         pk = max(range(len(bars)), key=lambda i: bars[i]) if bars else None
-        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), \
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': attention.pct_round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), \
             {'w': bars, **({'pk': pk, 'pkd': days[pk]} if pk is not None and len(days) == len(bars) else {})}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}

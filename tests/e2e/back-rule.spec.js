@@ -7,7 +7,7 @@
 //    closed another way;
 //  - the language switch keeps the choices and adds no entry.
 // Each page is entered from /method/, so "leaving" is a change of path.
-const { test, expect, pathOf } = require('./helpers');
+const { test, expect, pathOf, tocPick, tocMenu } = require('./helpers');
 
 /* everything on the page that folds, except the phone's menu (a reader does not open that to read the page) */
 const openContent = (page) => page.evaluate(() => {
@@ -144,11 +144,11 @@ test('Back rule: a link to another section is an ordinary step and returns to wh
   // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
   const pick = !(await toc.isVisible());
-  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  const ctl = pick ? tocMenu(page) : toc;
   await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await page.evaluate(() => scrollY);
-  if (pick) await ctl.selectOption('review'); else await toc.click();
+  if (pick) await tocPick(page, 'review'); else await toc.click();
   await expect.poll(() => hash(page)).toBe('#review');
   await page.goBack();
   await expect.poll(() => hash(page)).toBe('');

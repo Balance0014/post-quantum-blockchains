@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -64,6 +64,16 @@ test.describe('Home', () => {
     await expect(page.locator('.kpis .kpi.talk a[href$="/attention/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.talk a[href$="/x/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
+    // 0.7.28 (老板 12-21: "点任何地方它都可以跳转进去"): the whole card opens the attention page (one link whose area covers the card, no
+    // link inside a link); the "?" term and the link to the posts on X stay on top of it and do their own thing
+    const card = page.locator('.kpis .kpi.talk');
+    await card.scrollIntoViewIfNeeded();
+    for (const [fx, fy] of [[0.75, 0.35], [0.5, 0.6], [0.95, 0.1]]) {
+      const hit = await card.evaluate((c, [a, b]) => { const r = c.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width * a, r.top + r.height * b); return e && e.closest('a') ? e.closest('a').getAttribute('href') : null; }, [fx, fy]);
+      expect(hit, `a tap on the card at ${fx}, ${fy}`).toMatch(/\/attention\/$/);
+    }
+    await expect(card.locator('a a, a[href] a[href]')).toHaveCount(0);
+    expect(await card.locator('a[href$="/x/"]').evaluate((a) => { const r = a.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a') === a; })).toBe(true);
   });
 
   // 12-16: on a phone the lattice table's last column ("Chains") was cut to one character and the table scrolled sideways. At the
@@ -1162,11 +1172,11 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
   const pick = !(await toc.isVisible());
-  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  const ctl = pick ? tocMenu(page) : toc;
   await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await y();
-  if (pick) await ctl.selectOption('review'); else await toc.click();
+  if (pick) await tocPick(page, 'review'); else await toc.click();
   await expect.poll(() => new URL(page.url()).hash).toBe('#review');
   await expect.poll(y).not.toBe(y0);
   await page.goBack();

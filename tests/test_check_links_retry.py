@@ -40,9 +40,30 @@ class RecheckTimeouts(unittest.TestCase):
                                       {u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')})
         self.assertEqual(results[u][0], 0)
 
-    def test_two_timeouts_stay_a_failure(self):
-        results, _, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': TIMEOUT})
-        self.assertEqual(results['https://a.example/'][0], 0)
+    def test_two_timeouts_then_an_answer_is_open(self):
+        u = 'https://pqch.example/'
+        answers = iter([TIMEOUT, (200, '')])
+        results = {u: TIMEOUT}
+        again = C.recheck_timeouts(results, fetch_one=lambda _: next(answers), wait=0)
+        self.assertEqual(again, [u])
+        self.assertEqual(results[u][0], 200)
+
+    def test_three_timeouts_stay_a_failure(self):
+        u = 'https://a.example/'
+        asked = []
+        results = {u: TIMEOUT}
+        C.recheck_timeouts(results, fetch_one=lambda x: asked.append(x) or TIMEOUT, wait=0)
+        self.assertEqual(len(asked), 2)
+        self.assertEqual(results[u][0], 0)
+
+    def test_a_timeout_on_an_allowlisted_host_is_excused_and_a_404_is_not(self):
+        links = {'https://medium.com/a': 'x', 'https://gone.example/': 'x'}
+        results = {'https://medium.com/a': TIMEOUT, 'https://gone.example/': (404, 'Not Found')}
+        broken, _, excused, _ = C.classify(results, links, {'medium.com': 'bot protection'})
+        self.assertEqual([r[0] for r in excused], ['https://medium.com/a'])
+        self.assertEqual([r[0] for r in broken], ['https://gone.example/'])
+        src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
+        self.assertIn('::warning::allowlisted host timed out', src)
 
     def test_a_404_or_a_certificate_error_is_not_asked_again(self):
         first = {'https://gone.example/': (404, 'Not Found'),

@@ -89,69 +89,21 @@ test.describe('Controls and chart labels', () => {
   }
 });
 
-// 0.7.14: the watermark stays on the page: a screenshot is the most common copy, and it must carry its source (12-02).
-// The watermark (boss 11-29, again 12-03; 12-03 15:14 it was covered by the data): every chart carries "@balance0014" with the
-// site address in the middle of its plot area (so it cannot be cropped off), drawn ABOVE the data so no fill or line covers
-// it, faint (5–8% opacity, no fill box) so the data reads through, and never in the way of a click; no chart or card prints a
-// credit line along its bottom.
-// 0.7.8 (专页 12-10): on the charts built by fig() (home and milestones) the watermark covered words and bars ("水印不压任何
-// 文字和数据"): it now sits at the right end of the row above the plot, beside the tap hint, in space nothing else uses.
-test.describe('Chart watermark beside the plot', () => {
-  for (const p of ['', 'milestones/']) {
-    test(`/${p}: every chart has the watermark above its plot, clear of every word and mark; none along a card's bottom`, async ({ page, u }) => {
+// 0.7.28 (老板 12-21: "@balance0014 这个我认为没有任何价值，可以不用展现"): no chart, card or answer on the page carries the
+// "@balance0014" signature any more; it took a row of its own on a phone and said nothing to the reader. The credit goes with what
+// leaves the site: the share image, the saved PNG and SVG, the citation text, the footer, llms.txt and the CSV (credit_check.py and
+// the saved-SVG test below). (0.7.14 to 0.7.27 drew it beside or across every chart.)
+test.describe('Chart watermark', () => {
+  for (const p of ['', 'milestones/', 'official/', 'attention/', 'designers/', 'chains/qrl/']) {
+    test(`/${p}: no chart or card on the page carries the signature`, async ({ page, u }) => {
       await page.goto(u(p));
       await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
-      const charts = await page.evaluate(() => [...document.querySelectorAll('figure.fig')].map((f) => {
-        const w = f.querySelector('.fig-b > .fig-top > svg.fig-wm'); if (!w) return { id: f.id, ok: false };
-        const t = w.querySelector('text').getBoundingClientRect(), cs = getComputedStyle(w);
-        const hit = [...f.querySelectorAll('.fig-b *')].filter((e) => !e.closest('.fig-top') && e.getClientRects().length && (e.children.length === 0 || e.matches('.mc i, .sr-bar i')))
-          .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top; })
-          .map((e) => e.className || e.tagName);
-        const b = f.querySelector('.fig-b').getBoundingClientRect();
-        return { id: f.id, ok: true, text: w.textContent, op: +cs.opacity, pe: cs.pointerEvents, hit, top: t.top - b.top < 60 };
-      }));
-      expect(charts.length, 'charts found').toBeGreaterThan(0);
-      for (const c of charts) {
-        expect(c.ok, `${c.id} has a watermark`).toBe(true);
-        expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
-        expect(c.hit, `${c.id} watermark covers nothing`).toEqual([]);
-        expect(c.top, `${c.id} watermark sits above the plot`).toBe(true);
-        // 0.7.16: the signature is no longer faint: it is read as text, 4.5:1 or more (contrast.spec.js measures it in both themes), so it must not be drawn fainter than that
-        expect(c.op, `${c.id} signature is drawn at full strength, not faded`).toBeGreaterThanOrEqual(0.99);
-        expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
-      }
-      await expect(page.locator('.wm, .svg-wm, .fig-f .crd, figure.fig .fig-b > .wm-c')).toHaveCount(0);
-    });
-  }
-});
-
-test.describe('Chart watermark', () => {
-  for (const p of ['official/', 'attention/']) {
-    test(`/${p}: every chart has the watermark in its middle, faint and above the data; no credit line under a card`, async ({ page, u, phone }) => {
-      await page.goto(u(p));
-      const charts = await page.evaluate(() => [...document.querySelectorAll('.ld-grid, .att-chart')].map((c) => {
-        const w = c.querySelector(':scope > .wm-c, svg .wm-c-svg'); if (!w) return { id: c.closest('[id]')?.id, ok: false };
-        const cs = getComputedStyle(w), r = w.getBoundingClientRect(), b = c.getBoundingClientRect();
-        return { id: c.closest('[id]')?.id || c.className, ok: true, text: w.textContent, op: +cs.opacity, pe: cs.pointerEvents,
-          above: w.tagName === 'g' ? (() => { const k = [...w.parentNode.children], i = k.indexOf(w); return k.slice(i + 1).every((x) => !x.querySelector?.('path') && x.tagName !== 'path') && k.some((x) => x.tagName === 'path'); })() : +cs.zIndex > 0,
-          box: w.tagName === 'g' ? !!w.querySelector('rect') : cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || [...w.children].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)'),
-          mid: b.width === 0 || Math.abs((r.left + r.right) / 2 - (b.left + b.right) / 2) < b.width * 0.1,
-          svg: [...w.querySelectorAll('*')].every((x) => !x.childElementCount ? x.closest('svg') || !x.textContent.trim() : true) && !!w.querySelector('text') };
-      }));
-      expect(charts.length, 'charts found').toBeGreaterThan(0);
-      for (const c of charts) {
-        expect(c.ok, `${c.id} has a watermark`).toBe(true);
-        expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
-        expect(c.op, `${c.id} watermark is faint`).toBeLessThanOrEqual(0.08);
-        expect(c.op, `${c.id} watermark still reads`).toBeGreaterThanOrEqual(0.05);
-        expect(c.box, `${c.id} watermark has no fill box`).toBe(false);
-        expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
-        expect(c.above, `${c.id} watermark is above the data`).toBe(true);
-        // decoration at 7% would fail the text contrast audit whenever nothing covers it (Lighthouse, 12-10): its words are SVG text
-        expect(c.svg, `${c.id} watermark words are SVG text, not HTML text`).toBe(true);
-        expect(c.mid, `${c.id} watermark sits in the middle`).toBe(true);
-      }
-      await expect(page.locator('.wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
+      await expect(page.locator('.fig-wm, .wm-c, .wm-c-svg, .sc-mark, .wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
+      // (the Share menu inside a card holds the credit line of what is shared: that one stays)
+      const signed = await page.evaluate(() => [...document.querySelectorAll('main figure, main .ld-grid, main .att-chart, main .sigsz, main .answer, main svg')]
+        .filter((e) => { const c = e.cloneNode(true); c.querySelectorAll('.share, .share-pop').forEach((x) => x.remove()); return /@balance0014/.test(c.textContent); })
+        .map((e) => e.id || e.className.baseVal || e.className));
+      expect(signed, 'charts and cards that still print the signature').toEqual([]);
     });
   }
   test('the saved attention SVG still carries the watermark', async ({ page, u }) => {
@@ -197,7 +149,7 @@ test.describe('Tap targets on a phone: every page type', () => {
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button, summary')].filter((e) => e.offsetParent).map((e) => {
         const q = e.getBoundingClientRect(); if (!q.width) return null;
-        let par = e.parentElement; while (par.classList.contains('zh-keep')) par = par.parentElement; // (the Chinese line-break wrapper is not text of its own)
+        let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;
         if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b); }

@@ -156,4 +156,15 @@ async function openEverything(page) {
   });
 }
 
-module.exports = { test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+// 0.7.28: the "On this page" menu (a <select class="tocsel">) opens the site's own menu on every screen, a sheet from the bottom on a
+// phone; the select itself is hidden. Choose a section as a reader does: tap the menu's button, then the section's line.
+async function tocPick(page, id) {
+  const btn = page.locator('nav.toc .ddsel .dd-btn').first();
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  const i = await page.locator('nav.toc select.tocsel').first().evaluate((s, v) => [...s.options].findIndex((o) => o.value === v), id);
+  await page.locator(`.dd-pop:not([hidden]) [role=option][data-i="${i}"]`).click();
+}
+const tocMenu = (page) => page.locator('nav.toc .ddsel .dd-btn').first();
+
+module.exports = { test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything, tocPick, tocMenu };

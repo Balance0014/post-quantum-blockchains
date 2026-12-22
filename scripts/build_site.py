@@ -29,6 +29,7 @@ import itertools
 import json
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -239,8 +240,43 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
               ('hash', ('hash', 'poseidon', 'stark', 'preimage', 'wots', 'xmss', 'sphincs')))
 
 
+LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
+
+
+SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'))
+
+
+def scheme_roles(c):
+    """{scheme key: role} for a chain at stage 4 or 5 whose signature set for that scheme is not in use on mainnet ('proposed',
+    'testnet', ...): the chain page lists such a scheme after the ones in use and says what it is. Schemes in use are absent."""
+    if c['stage'] < 4 or not live_families(c):
+        return {}
+    got = {}
+    for s in c.get('sig_sets') or []:
+        k = next((key for w, key in SET_KEY if w in s['scheme'].lower()), None)
+        if k:
+            got.setdefault(k, []).append(s.get('role'))
+    return {k: next((r for r in ('testnet', 'proposed') if r in rs), rs[0]) for k, rs in got.items() if not any(r in LIVE_ROLES for r in rs)}
+
+
+def live_families(c):
+    """The families of the chain's signature sets in use on mainnet, or None when the chain is below stage 4 or its sets name none
+    (then nothing is filtered). A chain at stage 4 or 5 is grouped by what it runs, not by what it has proposed or tries on a testnet."""
+    if c['stage'] < 4:
+        return None
+    fams = {s['family'] for s in c.get('sig_sets') or [] if s.get('role') in LIVE_ROLES}
+    return fams or None
+
+
 def nist_map(c):
-    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes."""
+    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes (a chain at stage 4 or 5: the
+    families it has in use on mainnet only, see live_families)."""
+    out = _nist_map(c)
+    live = live_families(c)
+    return out if live is None else [n for n in out if n['fam'] == 'other' or n['fam'] in live]
+
+
+def _nist_map(c):
     text = (c['algo'].get('en') or '').lower()
     out = []
     for k, st in schemes(c):
@@ -302,8 +338,12 @@ def sig_families(c):
 SS_FILTER = STATUSES
 
 
+SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate'}
+
+
 def ss_filter(c):
-    sts = {st for _, st in schemes(c)}
+    live = live_families(c)  # a chain at stage 4 or 5 filters by the schemes it runs on mainnet, as sig_families does
+    sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
     return [k for k in SS_FILTER if k in sts]
 
 
@@ -392,11 +432,25 @@ def progress(c, checked):
     return {'n90': n90, 'y1': y1, 'latest': latest, 'last': last}
 
 
+GITHUB_LABEL = re.compile(r'^GitHub · (\S+/\S+) · (.+)$')
+
+
+def source_label_zh(label):
+    """A source label the data gives the same in both languages ("GitHub · owner/repo · README.md") reads in Chinese the way the
+    page names a repository elsewhere (「GitHub 代码库 owner/repo」); the file or proposal name after it stays as written."""
+    if isinstance(label, dict) and label.get('en') == label.get('zh'):
+        m = GITHUB_LABEL.match(label['en'])
+        if m:
+            return {'en': label['en'], 'zh': f'GitHub 代码库 {m.group(1)} · {m.group(2)}'}
+    return label
+
+
 def field(c, key):
     """A researched field (migration, audit, exposure) as the page shows it, or None when not recorded."""
     x = c.get(key)
     if not x:
         return None
+    x = dict(x, source_label=source_label_zh(x['source_label'])) if x.get('source_label') else x
     return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'source_label', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
 
 
@@ -824,7 +878,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'ssf': ss_filter(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
@@ -1416,17 +1470,30 @@ ATT_SVG_TEXT = {
            'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
            'mark': lambda l: f"7 days to {l['to']}",
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
-           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
            'sub': lambda l: f"截至 {l['to']} 的 7 天：{l['all']:,} 条，是此前 52 周周均的 {l['vs_52w_avg_x']} 倍",
            'mark': lambda l: f"截至 {l['to']} 的 7 天",
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
+
+
+ATT_RISE, ATT_SPAN, ATT_LEAD = 0.01, 13, 13  # the saved chart starts 13 weeks before the rise: the first week from which the median of the next 13 weeks is 1% of the highest week
+
+
+def rise_start(rows):
+    """Where the saved chart's axis starts: a little before the rise, not at 2018 (the early years sit on the baseline beside the
+    peaks, a blank half of the picture). A lone early spike does not count as the rise, so it is the first week that opens a sustained
+    run (the median of ATT_SPAN weeks at ATT_RISE of the highest week), less ATT_LEAD weeks, never before row 0."""
+    tot = [r[1] + r[2] + r[3] for r in rows]
+    bar = ATT_RISE * max(tot)
+    first = next((i for i in range(len(tot)) if statistics.median(tot[i:i + ATT_SPAN]) >= bar), 0)
+    return max(0, first - ATT_LEAD)
 
 
 def attention_svg(att, lang):
@@ -1436,7 +1503,7 @@ def attention_svg(att, lang):
     T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
     W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
     iw, ih = W - ml - mr, H - mt - mb
-    rows = att['weeks']
+    rows = att['weeks'][rise_start(att['weeks']):]
     tot = [r[1] + r[2] + r[3] for r in rows]
     mx = max(tot)
     raw = mx / 4
@@ -1486,6 +1553,8 @@ def attention_svg(att, lang):
                f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
                f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"](l7))}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
+    if len(years) > 1 and x(years[1][1]) - x(years[0][1]) < 40:  # the first year is only a few weeks long: its label would touch the next one
+        years = years[1:]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
     out.append(f'<text x="{W - mr}" y="{mt - 14}" text-anchor="end" font-size="11" fill="{C["ink3"]}">{embeds.REPO_SHORT} · {embeds.HANDLE}</text>')
@@ -2653,6 +2722,14 @@ def safe_answer(v, nm, lang):
     return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), lines + ['A record of what is live, not a security rating.']
 
 
+def home_card(lines):
+    """0.7.28 (老板 12-21: the home answer card was too dense): the card says the conclusion only, the sentence and the row of
+    the major chains' names that it introduces; the all-chains count is the hero's, and Bitcoin, Ethereum and the date are on the
+    list page the card links to. llms.txt keeps the whole answer (llms_answers)."""
+    k = next((i for i, x in enumerate(lines) if isinstance(x, list)), 0)
+    return lines[:k + 1]
+
+
 def home_faq_ld(q, a, asof, url, lang):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
             'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}]}
@@ -2945,7 +3022,7 @@ def recent_events(views, upto, days=90):
     have the same date, the same source and the same group text, when there are two or more: one line with the count and the chains
     by name, made from the data (0.7.11: the 15 chains that signed the same joint letter). Chain pages keep their own rows."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan')}
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan'), 'news': t.get('news')}
            for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
     sets = {}
     for e in out:
@@ -3143,6 +3220,7 @@ def main():
                             'pages': [dict({'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)}, **({'menu': False} if d.get('menu') is False else {})) for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
+        ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
         home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['recent3'] = one_per_chain(home['recent3'])
@@ -3292,7 +3370,7 @@ def main():
               'dateModified': asof,  # the data date its citations give, as on the home page
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, watch_n=len(watch), origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
         # the words the chain picker on /x/ searches besides the name: ticker, other spellings, pinyin (only for chains with posts)
         xwords = {v['id']: [w for w in [v.get('ticker'), *(v.get('aliases') or []), *(v.get('pinyin') or [])] if w] for v in views if any(t['chain'] == v['id'] for t in xposts)}
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords,

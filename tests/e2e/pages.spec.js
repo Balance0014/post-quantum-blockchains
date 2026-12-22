@@ -1,5 +1,5 @@
 // The chain pages, the method page, the data page, the weekly changes page and the 404 page.
-const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
 // the X page's filters: on a phone they are in the "Filter" sheet, opened for the pick and closed with "Show N posts"
 async function xPick(page, sel) {
   const open = page.locator('#fopen');
@@ -21,14 +21,13 @@ async function contents(page) {
   expect(n).toBeGreaterThan(1);
   /* a long contents list is one "On this page" menu on a phone: every entry is there, and each lands on its section */
   const sel = page.locator('nav.toc .tocsel');
-  if (await sel.isVisible()) {
+  if (await tocMenu(page).isVisible()) { // 0.7.28: the select opens the site's own menu (tocPick)
     const ids = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)));
     expect(await sel.locator('option[value]:not([value=""])').evaluateAll((os) => os.map((o) => o.value)), 'the menu lists every section').toEqual(ids);
     for (const id of ids) {
-      await sel.scrollIntoViewIfNeeded();
-      await sel.selectOption(id);
+      await tocPick(page, id);
+      await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`); // (the menu's history entry goes first, then the jump)
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
-      expect(new URL(page.url()).hash).toBe(`#${id}`);
     }
     return;
   }
@@ -768,8 +767,8 @@ test.describe('Chain page top card says each thing once', () => {
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
       await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
-      // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
-      await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
+      // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
+      await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */

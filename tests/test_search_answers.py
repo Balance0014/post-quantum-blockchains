@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """What people search for and AI assistants quote (12-16), on a site built from the real data, in both languages:
 
-- the home page answers "Which blockchains are quantum-resistant?" in one visible block with the counts, the names and the date,
-  and its FAQPage says exactly what that block says; every number equals the count of the data;
+- the home page answers "Which blockchains are quantum-resistant?" in one visible block, one sentence and the names (0.7.28; the
+  full answer with the all-chains count, Bitcoin, Ethereum and the date is in llms.txt), and its FAQPage says exactly what that
+  block says; every number equals the count of the data;
 - every chain page answers the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？) in its FAQ with facts,
   word for word as the page shows it, and never calls the chain safe or secure;
 - /view/ is the status list: indexable, its intro opens with the date, every chain once in the group of what a holder can do, no ranking;
@@ -96,25 +97,32 @@ class SearchAnswers(unittest.TestCase):
                 self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
 
     def test_home_answer_numbers_equal_the_data(self):
+        """0.7.28 (老板 12-21 "做减法"): the home card, and so its FAQ, is the one sentence and the names; the all-chains count, where
+        Bitcoin and Ethereum stand and the date are in the full answer, which llms.txt keeps (checked here) and the answer page gives."""
         views = B.site_views()[4]
         major = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])
         usable = [v for v in major if v['stage'] >= 4]
+        llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
         for lang, pre in LANGS:
-            a = next(b for b in blocks(read(self.site, pre.rstrip('/'))) if b['@type'] == 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']
+            card = next(b for b in blocks(read(self.site, pre.rstrip('/'))) if b['@type'] == 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']
             nm = lambda v: v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             with self.subTest(lang=lang):
+                for v in usable:
+                    self.assertIn(nm(v), card)
+                self.assertNotIn('Counting all' if lang == 'en' else '全部', card, 'the home card is one sentence and the names')
                 if lang == 'en':
-                    self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
-                    self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
-                    self.assertTrue(a.endswith(f'Data as of {B.say_date(self.asof, "en")}.'), a)
+                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:'), card)
                 else:
-                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：', a)
-                    self.assertIn(f'全部 {len(self.chains)} 条链里共 {self.use} 条：{self.n[5]} 条默认，{self.n[4]} 条自选。', a)
-                    self.assertTrue(a.endswith(f'数据截至 {self.asof}。'), a)
+                    self.assertTrue(card.startswith(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
+                    continue  # llms.txt is English
+                a = next(x for x in llms.split('\n') if x.startswith('- Which blockchains are quantum-resistant? '))
+                self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
+                self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
+                self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
                 for v in usable:
                     self.assertIn(nm(v), a)
                 for v in major[:2]:
-                    self.assertIn(f'阶段 {v["stage"]}' if lang == 'zh' else f'stage {v["stage"]}', a)
+                    self.assertIn(f'stage {v["stage"]}', a)
                     self.assertIn(nm(v), a)
 
     def test_home_answer_stays_inside_the_size_limit(self):
