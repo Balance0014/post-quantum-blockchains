@@ -76,7 +76,7 @@ class Fresh(unittest.TestCase):
                 outside = say(lang, [{'t': 'chain', 'c': S.post_of(v, lang, later), 'up': self.up}])[0]
                 if not S.fresh_of(v, later):
                     self.assertNotIn(sentence, outside, f'{lang} {v["id"]}: old news presented as new: {outside}')
-        self.assertGreaterEqual(found, 27, 'every chain with news carries its sentence (both languages), but Starknet in English, whose hook is the limit a holder must know, and Aptos (stage 4 with no official wallet or tool recorded, so its text does not lead with news)')
+        self.assertGreaterEqual(found, 27, 'every chain with news carries its sentence (both languages), but Starknet in English, whose hook is the limit a holder must know, and Aptos in English (0.7.28: its 17 Dec testnet news does not fit beside the stage-4 "switch over yourself" hook)')
 
     def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
         # Bitcoin: the exposed coins and the question stay; Zcash: what to do; Aztec: the reason

@@ -9095,7 +9095,8 @@
     "https://github.com/litecoin-project/lips",
     "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki",
     "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
-    "https://github.com/litecoin-project/litecoin/pull/1179"
+    "https://github.com/litecoin-project/litecoin/pull/1179",
+    "https://github.com/litecoin-project/litecoin/pull/1084"
    ],
    "network": {
     "probe": {
@@ -19775,8 +19776,8 @@
     "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
-    "en": "Only by opting in. An Aptos account can rotate its authentication key to an SLH-DSA-SHA2-128s key (AIP-137) and keep its address. We have not yet seen a mainnet transaction signed with SLH-DSA, and we have not checked wallet support.",
-    "zh": "需自行选用。Aptos 账户可以把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137），地址不变。我们还没有看到主网上用 SLH-DSA 签名的交易，也没有核对钱包支持。"
+    "en": "Only by opting in. An Aptos account can rotate its authentication key to an SLH-DSA-SHA2-128s key (AIP-137) and keep its address; the official Aptos TypeScript SDK supports this from version 8.0 (4 December 2026). We have not yet seen a mainnet transaction signed with SLH-DSA, and have not checked which wallet apps offer it.",
+    "zh": "需自行选用。Aptos 账户可以把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137），地址不变。Aptos 官方 TypeScript SDK 从 8.0 版（2026-12-04）起支持。我们还没有看到主网上用 SLH-DSA 签名的交易，也没有核对哪些钱包应用提供这项功能。"
    },
    "agility": "fork",
    "note": {
@@ -20271,6 +20272,10 @@
     "zh": "没有找到已发布的 SLH-DSA 实现审计报告。主网提案写明未对审计状态作出说明。",
     "source_url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
     "grade": "primary"
+   },
+   "pq_tool": {
+    "name": "Aptos TypeScript SDK 8.0 (SLH-DSA-SHA2-128s)",
+    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
    }
   },
   {
