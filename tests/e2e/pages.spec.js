@@ -1,5 +1,5 @@
 // The chain pages, the method page, the data page, the weekly changes page and the 404 page.
-const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu, openEverything } = require('./helpers');
 // the X page's filters: on a phone they are in the "Filter" sheet, opened for the pick and closed with "Show N posts"
 async function xPick(page, sel) {
   const open = page.locator('#fopen');
@@ -21,14 +21,13 @@ async function contents(page) {
   expect(n).toBeGreaterThan(1);
   /* a long contents list is one "On this page" menu on a phone: every entry is there, and each lands on its section */
   const sel = page.locator('nav.toc .tocsel');
-  if (await sel.isVisible()) {
+  if (await tocMenu(page).isVisible()) { // 0.7.28: the select opens the site's own menu (tocPick)
     const ids = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)));
     expect(await sel.locator('option[value]:not([value=""])').evaluateAll((os) => os.map((o) => o.value)), 'the menu lists every section').toEqual(ids);
     for (const id of ids) {
-      await sel.scrollIntoViewIfNeeded();
-      await sel.selectOption(id);
+      await tocPick(page, id);
+      await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`); // (the menu's history entry goes first, then the jump)
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
-      expect(new URL(page.url()).hash).toBe(`#${id}`);
     }
     return;
   }
@@ -113,6 +112,7 @@ test.describe('Chain pages', () => {
       // the prerendered page is drawn again in the browser, with the visitor's clock
       if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
       else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
+      await openEverything(page); // 0.7.29: the block time and the check day are in the chain's Basics, a closed fold
       const body = await page.locator('main').innerText();
       expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);
       expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
@@ -207,11 +207,12 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // 0.7.3 改单 O9 (12-03, replaces the 12-02 choice to hide it): the 7-day community count shows as one line, counted
-    // only; no post is listed
-    const n = c.x_community_7d;
-    if (n) await expect(page.locator('.xtalk.xnone .note-small')).toContainText(new RegExp(`\\b${n}\\b`));
-    else await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
+    // 0.7.29: the community count left the note for its own block, "Community talk on X", counted from the daily data (weekly
+    // windows) like every other chain's; the note is one line, and no post is listed
+    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
+    const xc = page.locator('.prog-xc');
+    if (c.x_community_7d) await expect(xc).toHaveCount(1);
+    if (await xc.count()) { await xc.locator('summary').first().click(); await expect(xc.locator('.progress-context > p').first()).toContainText(/\d/); }
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
@@ -355,10 +356,10 @@ test.describe('Data page', () => {
     const sel = page.locator('#emb-c');
     const code = page.locator('#emb-b #sn-md');
     if (await sel.isVisible()) { await sel.scrollIntoViewIfNeeded(); await sel.selectOption('algorand'); }
-    else { // a desktop (0.7.25): the site's own menu stands in for the select, which keeps the value
+    else { // a desktop (0.7.25) and a touch screen (0.7.28): the site's own menu stands in for the select, which keeps the value; on a phone it is a sheet moved to the end of the page while open
       const i = await sel.evaluate((s) => [...s.options].findIndex((o) => o.value === 'algorand'));
       await page.locator('#emb-c + .ddsel .dd-btn').click();
-      await page.locator(`#emb-c + .ddsel [role=option][data-i="${i}"]`).click();
+      await page.locator(`.dd-pop:not([hidden]) [role=option][data-i="${i}"]`).click();
       await expect(sel).toHaveValue('algorand');
     }
     await expect(code).toContainText('chains/algorand/');
@@ -768,8 +769,8 @@ test.describe('Chain page top card says each thing once', () => {
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
       await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
-      // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
-      await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
+      // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
+      await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */
@@ -843,7 +844,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview but offers no image to download; the share panel ends with the ID of the archived original, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
@@ -858,7 +859,9 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
     const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/\\s·\\s@balance0014\\s·\\s.*v[\\d.]+\\s·\\s.*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4})\\s·\\s.*v[\\d.]+-bitcoin$`));
+    // 0.7.29 (老板 12-21, "@balance0014 … 可以不用展现"): no address, @balance0014, version or date on the page; the credit rides on what
+    // leaves (shared text, cards, the citation panel). The foot keeps the ID, which opens the original
+    await expect(crd).toHaveText(lang === 'zh' ? /^编号\s+v[\d.]+-bitcoin$/ : /^ID\s+v[\d.]+-bitcoin$/);
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
@@ -956,14 +959,16 @@ test.describe('Warning labels', () => {
     expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
     expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
   });
-  test('The native-chain card on the home page shows every chain it names, two per row', async ({ page, u }) => {
+  test('The native-chain card on the home page shows every chain it names: one per row on a phone, side by side from 641px', async ({ page, u }) => {
     await page.goto(u(''));
     const li = page.locator('.en-nat .en-l li');
     const n = await li.count();
     expect(n).toBeGreaterThanOrEqual(8);
     expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'none hidden').toBe(n);
     const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].map((e) => e.getBoundingClientRect().width) }));
-    for (const x of w.li) expect(x, 'each name takes half the row').toBeLessThan(w.ul * 0.6);
+    // 0.7.29 (12-22 review B2): each chain's recent line is shown whole, so a phone gives each chain the full row; a wider screen sets them side by side
+    const narrow = await page.evaluate(() => innerWidth <= 640);
+    for (const x of w.li) if (narrow) expect(x, 'each chain takes the row').toBeGreaterThan(w.ul * 0.95); else expect(x, 'chains side by side').toBeLessThan(w.ul * 0.6);
   });
   test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
     await page.goto(u('?shot=1'));

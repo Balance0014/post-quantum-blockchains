@@ -1,57 +1,102 @@
 name: Visual check
-# Manual only. Compares full-page screenshots of the home page, /chains/bitcoin/ and /attention/ (dark and light, English and Chinese,
-# desktop and phone) between a base ref and the ref this run is started on. Pictures depend on the system's fonts, so none are stored
-# in the repository: this run makes the baseline from the base ref on the same Ubuntu runner, then compares. A failure means a page
-# changed by more than 1% of its pixels; the report ("visual-report" artifact) shows old, new and difference.
+# Compares full-page screenshots of the home page, /chains/bitcoin/ and /attention/ (dark and light, English and Chinese, desktop and
+# phone) between a base and the commit being checked. It runs on every pull request whose base branch is main, on every version tag
+# (v*), and by hand. It never blocks: a difference is reported (the "visual-report" artifact shows old, new and difference; a failure
+# means a page changed by more than 1% of its pixels) and a run that cannot make or find a baseline is skipped with a notice.
+#
+# How a baseline is set: no picture is stored in the repository (pictures depend on the system's fonts). The baseline is made in the
+# same run, on the same Ubuntu runner, by building the base and taking its pictures (--update-snapshots). The base is
+#   - a pull request: the commit of main the pull request starts from, so merging to main is what moves the baseline;
+#   - a version tag: the previous version tag, so a release is compared with the one before it;
+#   - a manual run: the branch, tag or commit typed in "base_ref" (default main).
+# When the base cannot be resolved (the first tag, a deleted branch) or its build fails, the compare step is skipped and the run stays green.
 on:
+  pull_request:
+    branches: [main]
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       base_ref:
         description: 'Branch, tag or commit to compare against'
         required: false
         default: 'main'
+concurrency:
+  group: visual-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    continue-on-error: true  # non-blocking: the run reports, it never holds a merge or a release
     steps:
       - uses: actions/checkout@v4
         with:
           path: head
-      - uses: actions/checkout@v4
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Find the baseline
+        id: base
+        working-directory: head
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          INPUT_BASE: ${{ inputs.base_ref }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          base=""
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true) ;;
+            *) base="${INPUT_BASE:-main}" ;;
+          esac
+          if [ -z "$base" ] || ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
+            echo "::notice::No baseline to compare with ($EVENT); the visual check is skipped."
+            echo "ref=" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=$base" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.base.outputs.ref != ''
+        uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.base_ref }}
+          ref: ${{ steps.base.outputs.ref }}
           path: base
-      - uses: actions/setup-python@v5
+      - if: steps.base.outputs.ref != ''
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - if: steps.base.outputs.ref != ''
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build both versions under their published path
+      - if: steps.base.outputs.ref != ''
+        name: Build both versions under their published path
         run: |
           python3 -B base/scripts/build_site.py --out "$RUNNER_TEMP/serve-base/post-quantum-blockchains"
           python3 -B head/scripts/build_site.py --out "$RUNNER_TEMP/serve-head/post-quantum-blockchains"
-      - name: Install Playwright and Chromium
+      - if: steps.base.outputs.ref != ''
+        name: Install Playwright and Chromium
         working-directory: head/tests/e2e
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Make the baseline pictures from the base ref
+      - if: steps.base.outputs.ref != ''
+        name: Make the baseline pictures from the base ref
         working-directory: head/tests/e2e
         env:
           VISUAL: '1'
           SERVE_DIR: ${{ runner.temp }}/serve-base
         run: npx playwright test visual.spec.js --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone --update-snapshots --reporter=line
-      - name: Compare this ref with the baseline
+      - if: steps.base.outputs.ref != ''
+        name: Compare this ref with the baseline
         working-directory: head/tests/e2e
         env:
           VISUAL: '1'
           SERVE_DIR: ${{ runner.temp }}/serve-head
         run: npx playwright test visual.spec.js --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone --retries=0
-      - if: always()
+      - if: always() && steps.base.outputs.ref != ''
         uses: actions/upload-artifact@v4
         with:
           name: visual-report

@@ -61,6 +61,7 @@ test.describe('Feel: one class, one check', () => {
         .map((e) => e.textContent.trim().slice(0, 40)));
       expect(cut, `${p}: cut cells`).toEqual([]);
       const titles = await page.evaluate(() => [...document.querySelectorAll('[title]:not(.latest .x):not(.lps-t):not(.algo .a):not(a.arc)')].map((e) => e.getAttribute('title'))
+        .filter((t) => !/^[^\s]+\/[^\s]*$/.test(t.trim())) // 12-22: a bare address (a source link's full address in its hover) may hold a date in its path (0.7.28: a GitHub proposal file named 2026-12-16-...); the hover that says a date in words still fails
         .filter((t) => /\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|\d{4}-\d\d-\d\d|\d{4}年|\d+月\d+日/.test(t)));
       expect(titles, `${p}: a date only in a hover`).toEqual([]);
     }

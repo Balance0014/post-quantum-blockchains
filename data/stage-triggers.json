@@ -1,0 +1,647 @@
+{
+ "about": "Daily probes of the signal that would move each chain at stage 2, 3 or 4 to its next stage, or switch its post-quantum option off (scripts/stage_triggers.py, run by the patrol). A probe that fires opens one issue for a person to re-read the chain under docs/stages.md; nothing changes on the site by itself. After the data is updated, replace the probe with the next signal. Written 2026-12-22; every probe was read that day and none fired.",
+ "chains": {
+  "aere-network": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://rpc.aere.network",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_getTransactionByHash",
+      "params": [
+       "0x7cb5bdaceb475a6fee881c6a68aadf69734e78c1fd5648865c4fdde243d602e5"
+      ]
+     },
+     "path": "result.type",
+     "op": "not_equals",
+     "value": "0x50",
+     "label": "the first ML-DSA transaction (block 19,900,028) is no longer served as type 0x50 by the mainnet RPC",
+     "next": "regression or chain reset: the type-0x50 evidence is gone; re-read. Stage 5 (ML-DSA as the default account) has no machine-readable signal"
+    }
+   ]
+  },
+  "akash": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "akash-network/AEP",
+     "path": "spec/aep-97/README.md",
+     "pattern": "^status:\\s*(?!Draft)\\S+",
+     "label": "AEP-97 status leaves Draft",
+     "next": "still stage 2; AEP-97 accepted or final"
+    },
+    {
+     "type": "github_release",
+     "repo": "akash-network/node",
+     "pattern": "ML-?DSA|post-quantum|AEP-?97\\b",
+     "since": "2026-12-21",
+     "label": "akash node release whose notes name ML-DSA, post-quantum or AEP-97",
+     "next": "stage 3 candidate: node release with ML-DSA account keys; check testnet activation"
+    }
+   ]
+  },
+  "algorand": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://mainnet-api.algonode.cloud/v2/status",
+     "method": "GET",
+     "path": "last-version",
+     "op": "not_equals",
+     "value": "https://github.com/algorandfoundation/specs/tree/73c43b4a9699390884c51e2a9598d49e28373d10",
+     "label": "mainnet consensus protocol changed (today: version 43, spec 73c43b4a)",
+     "next": "protocol upgrade: re-read whether post-quantum accounts became the default (stage 5), ML-DSA accounts went live, or Falcon accounts were removed; update the value after each upgrade"
+    }
+   ]
+  },
+  "aptos": {
+   "probes": [
+    {
+     "type": "aptos_feature",
+     "network": "mainnet",
+     "feature": 107,
+     "fires_when": "off",
+     "label": "feature 107 SLH_DSA_SHA2_128S_SIGNATURE off in mainnet",
+     "next": "regression: SLH-DSA account keys switched off in mainnet"
+    },
+    {
+     "type": "aptos_feature",
+     "network": "mainnet",
+     "feature": 133,
+     "fires_when": "on",
+     "label": "feature 133 ML_DSA_44_SIGNATURE on in mainnet",
+     "next": "still stage 4: a second post-quantum account scheme (ML-DSA-44) on in mainnet; update the algorithm"
+    },
+    {
+     "type": "aptos_feature",
+     "network": "testnet",
+     "feature": 133,
+     "fires_when": "on",
+     "label": "feature 133 ML_DSA_44_SIGNATURE on in testnet",
+     "next": "ML-DSA-44 account keys on in testnet; mainnet usually follows within weeks"
+    }
+   ]
+  },
+  "asentum": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.github.com/orgs/asentum-network",
+     "method": "GET",
+     "path": "public_repos",
+     "op": "gte",
+     "value": 4,
+     "label": "asentum-network GitHub organisation publishes a new repository (3 today; none is the node)",
+     "next": "possible public node code: with a checked ML-DSA-65 testnet transaction this would lift the cap to stage 3"
+    }
+   ]
+  },
+  "aztec": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "aztec-labs-eng/aztec-node",
+     "path": "noir-projects/noir-contracts/Nargo.toml",
+     "pattern": "contracts/account/\\w*(falcon|ml_?dsa|slh_?dsa|sphincs|dilithium|xmss|quantum|pq_)\\w*",
+     "label": "a post-quantum account contract joins the official account contracts (today ECDSA and Schnorr only)",
+     "next": "stage 3 candidate: every Aztec account is a contract, so check whether the class is deployed on the public testnet"
+    }
+   ]
+  },
+  "bitcoin": {
+   "probes": [
+    {
+     "type": "github_pr",
+     "repo": "bitcoin/bips",
+     "number": 2407,
+     "fires_when": "merged",
+     "label": "BIP 363 (SHRINCS signature) merged into bitcoin/bips",
+     "next": "still stage 2, but the first merged post-quantum signature BIP; re-read whether code and a test network run it (stage 3)"
+    },
+    {
+     "type": "github_release",
+     "repo": "bitcoin-inquisition/bitcoin",
+     "pattern": "SHRINCS|BIP[- ]?36[0-3]\\b|P2MR",
+     "since": "2026-12-21",
+     "label": "Bitcoin Inquisition (signet) release that names BIP 360-363, P2MR or SHRINCS",
+     "next": "stage 3 candidate: post-quantum output or signature running on signet"
+    }
+   ]
+  },
+  "bittensor": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://lite.chain.opentensor.ai",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "state_getStorage",
+      "params": [
+       "0x8bffaf71bb005c925b131caf0d156cb67f029e7591d5d47507165e49e1af5795"
+      ]
+     },
+     "path": "result",
+     "op": "equals",
+     "value": "0x01",
+     "label": "storage PqKeys.EcFrozen is true on mainnet (Sudo froze sr25519/ed25519/ECDSA authorisation of transfers)",
+     "next": "stage 5 candidate: moving TAO requires a post-quantum key"
+    },
+    {
+     "type": "json",
+     "url": "https://lite.chain.opentensor.ai",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "state_getStorage",
+      "params": [
+       "0xb8c7f96c134ebb49eb7e77df71f098ad49132e778b2fabee5ebed9469a9561da"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x01",
+     "label": "storage AdminUtils.HashedAccountsEnabled is no longer true on mainnet",
+     "next": "regression: hashed (ML-DSA-65 / Falcon) accounts switched off or the storage item moved; re-read"
+    }
+   ]
+  },
+  "bnb-chain": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://bsc-dataseed.bnbchain.org",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+       {
+        "to": "0x0000000000000000000000000000000000000071",
+        "data": "0x00"
+       },
+       "latest"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x",
+     "label": "ML-DSA-65 precompile 0x71 answers on BSC mainnet (Hooke active)",
+     "next": "Hooke live on mainnet: contracts can verify ML-DSA/SLH-DSA; not an account signature by itself, re-read"
+    },
+    {
+     "type": "github_file",
+     "repo": "bnb-chain/bsc",
+     "path": "params/config.go",
+     "pattern": "HookeTime:\\s*newUint64\\([\\s\\S]*?HookeTime:\\s*newUint64\\(",
+     "label": "a second network (mainnet) gets a Hooke fork time in bsc params/config.go",
+     "next": "Hooke scheduled for BSC mainnet"
+    }
+   ]
+  },
+  "cardano": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "cardano-foundation/CIPs",
+     "path": "CIP-0206/README.md",
+     "pattern": "^Status:\\s*(?!Proposed)\\S+",
+     "label": "CIP-0206 status leaves Proposed (Active means implemented and enabled)",
+     "next": "CIP-0206 builtins active or withdrawn; re-read (contract-level verification, not an account signature by itself)"
+    },
+    {
+     "type": "github_file",
+     "repo": "cardano-foundation/CIPs",
+     "path": "CIP-0206/README.md",
+     "pattern": "^Implementors:(?!\\s*\\[\\]\\s*$)",
+     "label": "CIP-0206 names an implementor (today an empty list)",
+     "next": "an implementation of the ML-DSA / SLH-DSA builtins exists; testnet could follow"
+    },
+    {
+     "type": "github_pr",
+     "repo": "cardano-foundation/CIPs",
+     "number": 1346,
+     "fires_when": "merged",
+     "label": "CIP pull request #1346 'Post-Quantum Credential Migration' merged",
+     "next": "still stage 2: first merged CIP for post-quantum account credentials"
+    }
+   ]
+  },
+  "ethereum": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "eth-clients/hoodi",
+     "path": "metadata/genesis.json",
+     "pattern": "\"(bogota|hegota)Time\"\\s*:\\s*\\d+",
+     "label": "Hegotá (execution fork Bogotá) time set for the Hoodi testnet",
+     "next": "stage 3 candidate: EIP-8141 frame transactions scheduled on a public testnet; re-read which post-quantum verifiers ship"
+    },
+    {
+     "type": "github_file",
+     "repo": "eth-clients/sepolia",
+     "path": "metadata/genesis.json",
+     "pattern": "\"(bogota|hegota)Time\"\\s*:\\s*\\d+",
+     "label": "Hegotá (execution fork Bogotá) time set for the Sepolia testnet",
+     "next": "stage 3 candidate: EIP-8141 frame transactions scheduled on a public testnet"
+    },
+    {
+     "type": "github_file",
+     "repo": "ethereum/EIPs",
+     "path": "EIPS/eip-8081.md",
+     "pattern": "Scheduled for Inclusion\\s*\\n(?:\\s*\\n|\\*[^\\n]*\\n)*?\\*\\s*\\[EIP-(8051|8052)\\]",
+     "label": "EIP-8051 or EIP-8052 (ML-DSA / Falcon precompile) listed as Scheduled for Inclusion in the Hegotá meta EIP",
+     "next": "still stage 2; the signature precompiles join the next fork"
+    }
+   ]
+  },
+  "ethereum-classic": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "ethereumclassic/ECIPs",
+     "path": "_specs/ecip-1133.md",
+     "pattern": "^-\\s*`?\\d[\\d,_ ]*`?\\s+on Mordor testnet",
+     "label": "ECIP-1133 (fork 2, frame transactions with leanSPHINCS) gets a Mordor block number in place of TBD",
+     "next": "stage 3 candidate: post-quantum account path scheduled on the Mordor testnet"
+    },
+    {
+     "type": "github_file",
+     "repo": "ethereumclassic/ECIPs",
+     "path": "_specs/ecip-1132.md",
+     "pattern": "^-\\s*`?\\d[\\d,_ ]*`?\\s+on Mordor testnet",
+     "label": "ECIP-1132 (fork 1, Wasp) gets a Mordor block number in place of TBD",
+     "next": "still stage 2: the preparatory fork is scheduled on Mordor"
+    },
+    {
+     "type": "github_file",
+     "repo": "ethereumclassic/ECIPs",
+     "path": "_specs/ecip-1133.md",
+     "pattern": "^status:\\s*(?!Draft)\\S+",
+     "label": "ECIP-1133 status leaves Draft",
+     "next": "still stage 2; re-read the new status"
+    }
+   ]
+  },
+  "monad": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://rpc.monad.xyz",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+       {
+        "to": "0x0000000000000000000000000000000000001003",
+        "data": "0x00"
+       },
+       "latest"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x",
+     "label": "SLH-DSA precompile 0x1003 (MIP-24) answers on Monad mainnet",
+     "next": "MIP-24 active on mainnet: contracts can verify SLH-DSA; not an account signature by itself, re-read"
+    },
+    {
+     "type": "json",
+     "url": "https://testnet-rpc.monad.xyz",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+       {
+        "to": "0x0000000000000000000000000000000000001003",
+        "data": "0x00"
+       },
+       "latest"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x",
+     "label": "SLH-DSA precompile 0x1003 (MIP-24) answers on Monad testnet",
+     "next": "MIP-24 active on testnet (contract-level verification)"
+    },
+    {
+     "type": "github_file",
+     "repo": "monad-xyz/MIPs",
+     "path": "MIPs/MIP-24.md",
+     "pattern": "^status:\\s*(?!Review|Draft)\\S+",
+     "label": "MIP-24 status leaves Review",
+     "next": "still stage 2; MIP-24 in last call or final, a fork should name it"
+    }
+   ]
+  },
+  "near": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "near/near-cli-rs",
+     "path": "src/common/mod.rs",
+     "pattern": "ML-?DSA-?65[^\\n]{0,80}\\bdefault\\b",
+     "label": "near-cli-rs describes ML-DSA-65 as the default key type (today the word default sits on Ed25519)",
+     "next": "stage 5 candidate: the official CLI creates post-quantum keys by default"
+    }
+   ]
+  },
+  "nervos-ckb": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://mainnet.ckb.dev/rpc",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "get_live_cell",
+      "params": [
+       {
+        "tx_hash": "0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
+        "index": "0x0"
+       },
+       false
+      ]
+     },
+     "path": "result.status",
+     "op": "not_equals",
+     "value": "live",
+     "label": "the SPHINCS+ lock-script code cell (tx 0x4598d00d…f500a, output 0) is no longer live on mainnet",
+     "next": "regression or redeploy: the deployed lock script was consumed or replaced; re-read the deployment table"
+    }
+   ]
+  },
+  "nexus": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "Nexusoft/LLL-TAO",
+     "path": "src/TAO/API/extract.cpp",
+     "pattern": "\"scheme\",\\s*\"string\"\\)\\)\\s*return\\s+TAO::Ledger::SIGNATURE::FALCON",
+     "label": "ExtractScheme falls back to FALCON when no scheme is given (today BRAINPOOL)",
+     "next": "stage 5: new signature chains use Falcon-512 by default"
+    }
+   ]
+  },
+  "pearl": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.github.com/repos/pearl-research-labs/pearl/issues/113",
+     "method": "GET",
+     "path": "state",
+     "op": "equals",
+     "value": "closed",
+     "label": "issue #113 'native P2MR-XMSS wallet support' closed",
+     "next": "stage 5 candidate: re-read whether the official wallet now creates P2MR (XMSS) addresses by default"
+    },
+    {
+     "type": "github_release",
+     "repo": "pearl-research-labs/pearl",
+     "pattern": "P2MR[^\\n]{0,120}wallet|wallet[^\\n]{0,120}P2MR",
+     "since": "2026-12-21",
+     "label": "Pearl release whose notes pair wallet with P2MR",
+     "next": "stage 5 candidate: wallet release with P2MR support; check the default address type"
+    }
+   ]
+  },
+  "q-bitx": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "q-bitx/Source-",
+     "path": "src/wallet/wallet.h",
+     "pattern": "DEFAULT_ADDRESS_TYPE\\{OutputType::(?!BECH32\\}|BECH32M\\}|LEGACY\\}|P2SH_SEGWIT\\})\\w+\\}",
+     "label": "wallet DEFAULT_ADDRESS_TYPE is no longer a classical type (today OutputType::BECH32)",
+     "next": "stage 5 candidate: the official wallet creates post-quantum addresses by default"
+    }
+   ]
+  },
+  "qanplatform": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.github.com/orgs/QANplatform",
+     "method": "GET",
+     "path": "public_repos",
+     "op": "gte",
+     "value": 19,
+     "label": "QANplatform GitHub organisation publishes a new repository (18 today; none is a node)",
+     "next": "possible public node code: with a checked ML-DSA testnet transaction this would lift the cap to stage 3"
+    }
+   ]
+  },
+  "retium": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.github.com/orgs/Retium-Org",
+     "method": "GET",
+     "path": "public_repos",
+     "op": "gte",
+     "value": 2,
+     "label": "Retium-Org GitHub organisation publishes a new repository (1 today: retium-sdk)",
+     "next": "possible public node code: with a checked ML-DSA-44 testnet transaction this would lift the cap to stage 3"
+    }
+   ]
+  },
+  "sei": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "sei-protocol/sips",
+     "path": "sips/sip-5.md",
+     "pattern": "^\\|\\s*Status\\s*\\|\\s*(?!Draft|Final)\\w+",
+     "label": "SIP-5 status moves on from Final (Sei marks a shipped SIP Implemented or Activated)",
+     "next": "stage 3 candidate if a sei-chain release carries SIP-5; check which network it activates on"
+    },
+    {
+     "type": "github_release",
+     "repo": "sei-protocol/sei-chain",
+     "pattern": "ML-?DSA|post-quantum|SIP-?5\\b",
+     "since": "2026-12-22",
+     "label": "sei-chain release whose notes name ML-DSA, post-quantum or SIP-5",
+     "next": "stage 3 candidate: node release with SIP-5; check which network it activates on"
+    }
+   ]
+  },
+  "starknet": {
+   "none": "Declared account classes cannot be undeclared, so there is no off switch to read, and stage 5 would be the default account class of the main wallets, which no protocol parameter or official repository states."
+  },
+  "stellar": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "stellar/stellar-protocol",
+     "path": "core/README.md",
+     "pattern": "^\\|\\s*\\[CAP-\\d+\\][^\\n]*\\b(post-quantum|quantum|ML-DSA|SLH-DSA|Falcon)\\b[^\\n]*\\bsigner",
+     "label": "a CAP for post-quantum account signers appears in the CAP index",
+     "next": "still stage 2: the signer CAP of SDF's plan is in the proposal repository"
+    },
+    {
+     "type": "json",
+     "url": "https://horizon-testnet.stellar.org/",
+     "method": "GET",
+     "path": "current_protocol_version",
+     "op": "gte",
+     "value": 31,
+     "label": "Stellar testnet moves past protocol 30",
+     "next": "stage 3 candidate: re-read whether the new protocol adds post-quantum signers to classic accounts"
+    },
+    {
+     "type": "json",
+     "url": "https://horizon.stellar.org/",
+     "method": "GET",
+     "path": "current_protocol_version",
+     "op": "gte",
+     "value": 31,
+     "label": "Stellar mainnet moves past protocol 30",
+     "next": "stage 4 candidate if the new protocol carries post-quantum account signers"
+    }
+   ]
+  },
+  "sui": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://graphql.mainnet.sui.io/graphql",
+     "method": "POST",
+     "body": {
+      "query": "{ protocolConfigs { protocolVersion featureFlag(key:\"mldsa65_auth\"){ key value } } }"
+     },
+     "path": "data.protocolConfigs.featureFlag.value",
+     "op": "not_equals",
+     "value": true,
+     "label": "mainnet feature flag mldsa65_auth is no longer true",
+     "next": "regression: ML-DSA-65 account signatures switched off or the flag renamed; re-read"
+    }
+   ]
+  },
+  "tezos": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://rpc.tzbeta.net/chains/main/blocks/head/context/constants",
+     "method": "GET",
+     "path": "tz5_account_enable",
+     "op": "equals",
+     "value": true,
+     "label": "mainnet protocol constant tz5_account_enable is true",
+     "next": "stage 4: tz5 (ML-DSA-44) accounts on in Tezos mainnet"
+    },
+    {
+     "type": "json",
+     "url": "https://rpc.tzbeta.net/chains/main/blocks/head/votes/current_period",
+     "method": "GET",
+     "path": "voting_period.kind",
+     "op": "not_equals",
+     "value": "proposal",
+     "label": "mainnet governance left the proposal period: a protocol proposal is being voted (exploration, cooldown, promotion or adoption)",
+     "next": "a protocol upgrade is on its way; re-read whether it turns tz5_account_enable on (stage 4 path)"
+    }
+   ]
+  },
+  "ton": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "ton-blockchain/ton",
+     "path": "crypto/vm/tonops.cpp",
+     "pattern": "ML[-_]?DSA|SLH[-_]?DSA|DILITHIUM|FALCON|SPHINCS",
+     "label": "a post-quantum signature check appears in the TVM opcodes (crypto/vm/tonops.cpp)",
+     "next": "node code can verify a post-quantum signature; testnet activation would be stage 3"
+    }
+   ]
+  },
+  "tron": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.trongrid.io/wallet/getchainparameters",
+     "method": "GET",
+     "path": "chainParameter",
+     "op": "contains",
+     "value": {
+      "key": "getAllowFnDsa512",
+      "value": 1
+     },
+     "label": "mainnet chain parameter getAllowFnDsa512 = 1 (list contains this exact object)",
+     "next": "stage 4: Falcon-512 (FN-DSA-512) signatures switched on in Tron mainnet"
+    },
+    {
+     "type": "github_file",
+     "repo": "tronprotocol/java-tron",
+     "path": "actuator/src/main/java/org/tron/core/utils/ProposalUtil.java",
+     "pattern": "ALLOW_FN_DSA_512",
+     "label": "ALLOW_FN_DSA_512 proposal parameter reaches java-tron's default branch",
+     "next": "mainnet client code carries the Falcon switch; a mainnet proposal can follow (stage 4 path)"
+    },
+    {
+     "type": "github_release",
+     "repo": "tronprotocol/java-tron",
+     "pattern": "FN-?DSA|Falcon|ML-?DSA|post-quantum",
+     "since": "2026-12-21",
+     "label": "java-tron mainnet release whose notes name FN-DSA, Falcon, ML-DSA or post-quantum",
+     "next": "mainnet release with post-quantum signature support (stage 4 path)"
+    }
+   ]
+  },
+  "verona": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params",
+     "method": "GET",
+     "path": "params.sig_verify_cost_mldsa65",
+     "op": "not_equals",
+     "value": "750",
+     "label": "mainnet auth parameter sig_verify_cost_mldsa65 changed or disappeared (a missing value must count as not equal)",
+     "next": "regression if gone: ML-DSA-65 account keys may be off; a changed cost needs only a value update"
+    },
+    {
+     "type": "github_pr",
+     "repo": "burnt-labs/xion",
+     "number": 782,
+     "fires_when": "merged",
+     "label": "xion pull request #782 (chain-wide classical signature policy) merged into release/v36",
+     "next": "stage 5 path: a switch that can refuse classical signatures is in the next release"
+    }
+   ]
+  },
+  "zcash": {
+   "none": "NU8 is a consensus rule that cannot be switched off without a new network upgrade, and stage 5 is a wallet default (Zodl/Zashi and others) announced only in app releases with no fixed wording or parameter to read."
+  },
+  "zetaphy": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://129-221-199-191.sslip.io/evm",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "zetaphy_securityStatus",
+      "params": []
+     },
+     "path": "result.qdayHeight",
+     "op": "gte",
+     "value": 1,
+     "label": "Q-day height set on mainnet (governance scheduled the block from which ECDSA-signed transactions are refused)",
+     "next": "stage 5 candidate: transfers will require ML-DSA-44 from that height"
+    }
+   ]
+  }
+ }
+}

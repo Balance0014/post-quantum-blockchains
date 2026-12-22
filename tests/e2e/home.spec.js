@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -51,19 +51,34 @@ test.describe('Home', () => {
       await expectAtTable(page);
     }
     await page.goto(page.url().split('#')[0]);
-    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with its date and what it did
     await expect(page.locator('.entries .entry')).toHaveCount(1);
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(1);
     await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
-    const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
+    // 0.7.29 (12-22 review B2): each chain's date sits on its name's line, and what it did lately is shown whole, never cut with an ellipsis
+    const act = await page.locator('.entries .en-nat .nat-d').evaluateAll((ws) => ws.map((w) => w.getAttribute('datetime')));
+    expect(act).toHaveLength(8);
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
-    for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
+    const cut = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.filter((w) => !w.textContent.trim() || w.scrollWidth > w.clientWidth + 1 || getComputedStyle(w).textOverflow === 'ellipsis').map((w) => w.textContent));
+    expect(cut, 'every sentence shown whole').toEqual([]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.talk a[href$="/attention/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.talk a[href$="/x/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
+    // 0.7.28 (老板 12-21: "点任何地方它都可以跳转进去"): the whole card opens the attention page (one link whose area covers the card, no
+    // link inside a link); the "?" term and the link to the posts on X stay on top of it and do their own thing
+    const card = page.locator('.kpis .kpi.talk');
+    await card.scrollIntoViewIfNeeded();
+    // 0.7.29: the card sits below the table, in a section drawn lazily (content-visibility: auto); a tap comes after it is painted
+    await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+    for (const [fx, fy] of [[0.75, 0.35], [0.5, 0.6], [0.95, 0.1]]) {
+      const hit = await card.evaluate((c, [a, b]) => { const r = c.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width * a, r.top + r.height * b); return e && e.closest('a') ? e.closest('a').getAttribute('href') : null; }, [fx, fy]);
+      expect(hit, `a tap on the card at ${fx}, ${fy}`).toMatch(/\/attention\/$/);
+    }
+    await expect(card.locator('a a, a[href] a[href]')).toHaveCount(0);
+    expect(await card.locator('a[href$="/x/"]').evaluate((a) => { const r = a.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a') === a; })).toBe(true);
   });
 
   // 12-16: on a phone the lattice table's last column ("Chains") was cut to one character and the table scrolled sideways. At the
@@ -131,12 +146,25 @@ test.describe('Home', () => {
     await expect(li).toHaveCount(3);
     // on a phone each one is a single line, 44 px high since 0.7.26 (a finger's target; 28 px before), and the whole line opens the chain (12-03)
     if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(43.5); expect(h).toBeLessThan(56); }
+    // 0.7.29: the strip sits below the table, in a lazily drawn section: scroll to it and let it paint before testing the tap
+    if (phone) { await li.first().scrollIntoViewIfNeeded(); await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))); }
     if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
     await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim().replace(/\u00a0/g, ' '))).toBe(true); // a no-break space (zhKeep) reads as a space
+    // the line is the milestone's plain-words sentence (its news, without the chain's name in English, which stands just before it), or,
+    // for an entry with no news, the start of its name; the title holds the whole record either way (0.7.29, tests/test_updates_line.py)
+    const ev3 = await page.evaluate(() => window.PQ.recent3.map((e) => ({ news: e.news ? e.news[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'] : '' })));
+    const sp = (x) => x.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); // a no-break space (zhKeep) reads as a space
+    const ts = await page.locator('.lp-strip .lps-t').all();
+    for (const [i, t] of ts.entries()) {
+      const line = sp(await t.textContent()), title = sp(await t.getAttribute('title'));
+      expect(line.length, 'a line').toBeGreaterThan(5);
+      expect(title.length, 'the whole record in the title').toBeGreaterThanOrEqual(line.length * 0.5);
+      if (ev3[i].news) expect(sp(ev3[i].news).toLowerCase(), 'the line is the news sentence').toContain(line.toLowerCase().replace(/[。.]$/, ''));
+      else expect(title.startsWith(line), 'an entry with no news shows the start of its name').toBe(true);
+    }
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -153,11 +181,13 @@ test.describe('Home', () => {
   // motion off, the line carries no dash pattern, so it is whole
   test('The quantum-talk sparkline is whole once drawn, and with motion off', async ({ page, browser }) => {
     const sp = page.locator('.kpis .kpi.attk svg.spark polyline');
+    await sp.scrollIntoViewIfNeeded(); // 0.7.29: the card is below the table, and draws in when it comes on screen
     await page.waitForTimeout(1800);
     expect(await sp.evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const p2 = await ctx.newPage();
     await p2.goto(page.url());
+    await p2.locator('.kpis .kpi.attk svg.spark polyline').scrollIntoViewIfNeeded();
     expect(await p2.locator('.kpis .kpi.attk svg.spark polyline').evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
     await ctx.close();
   });
@@ -1162,11 +1192,11 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
   const pick = !(await toc.isVisible());
-  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  const ctl = pick ? tocMenu(page) : toc;
   await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await y();
-  if (pick) await ctl.selectOption('review'); else await toc.click();
+  if (pick) await tocPick(page, 'review'); else await toc.click();
   await expect.poll(() => new URL(page.url()).hash).toBe('#review');
   await expect.poll(y).not.toBe(y0);
   await page.goBack();
@@ -1184,6 +1214,9 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await expect.poll(() => page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open)).toBe(open0);
   // a chain page's "badge code" opens the Share menu's embed section; Back closes it
   await page.goto(u('chains/bitcoin/'));
+  // 0.7.29: on a phone the project-team section is a closed fold; the reader opens it first
+  const team = page.locator('#d-team details');
+  if (!(await team.evaluate((d) => d.open))) { await team.locator('summary').scrollIntoViewIfNeeded(); await team.locator('summary').click(); }
   const tm = page.locator('a.tm-code').first();
   await tm.scrollIntoViewIfNeeded();
   await tm.click();

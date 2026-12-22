@@ -29,10 +29,12 @@ import itertools
 import json
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
 from datetime import date, timedelta
+import xcount as XC
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -239,8 +241,43 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
               ('hash', ('hash', 'poseidon', 'stark', 'preimage', 'wots', 'xmss', 'sphincs')))
 
 
+LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
+
+
+SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'))
+
+
+def scheme_roles(c):
+    """{scheme key: role} for a chain at stage 4 or 5 whose signature set for that scheme is not in use on mainnet ('proposed',
+    'testnet', ...): the chain page lists such a scheme after the ones in use and says what it is. Schemes in use are absent."""
+    if c['stage'] < 4 or not live_families(c):
+        return {}
+    got = {}
+    for s in c.get('sig_sets') or []:
+        k = next((key for w, key in SET_KEY if w in s['scheme'].lower()), None)
+        if k:
+            got.setdefault(k, []).append(s.get('role'))
+    return {k: next((r for r in ('testnet', 'proposed') if r in rs), rs[0]) for k, rs in got.items() if not any(r in LIVE_ROLES for r in rs)}
+
+
+def live_families(c):
+    """The families of the chain's signature sets in use on mainnet, or None when the chain is below stage 4 or its sets name none
+    (then nothing is filtered). A chain at stage 4 or 5 is grouped by what it runs, not by what it has proposed or tries on a testnet."""
+    if c['stage'] < 4:
+        return None
+    fams = {s['family'] for s in c.get('sig_sets') or [] if s.get('role') in LIVE_ROLES}
+    return fams or None
+
+
 def nist_map(c):
-    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes."""
+    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes (a chain at stage 4 or 5: the
+    families it has in use on mainnet only, see live_families)."""
+    out = _nist_map(c)
+    live = live_families(c)
+    return out if live is None else [n for n in out if n['fam'] == 'other' or n['fam'] in live]
+
+
+def _nist_map(c):
     text = (c['algo'].get('en') or '').lower()
     out = []
     for k, st in schemes(c):
@@ -302,8 +339,12 @@ def sig_families(c):
 SS_FILTER = STATUSES
 
 
+SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate'}
+
+
 def ss_filter(c):
-    sts = {st for _, st in schemes(c)}
+    live = live_families(c)  # a chain at stage 4 or 5 filters by the schemes it runs on mainnet, as sig_families does
+    sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
     return [k for k in SS_FILTER if k in sts]
 
 
@@ -376,7 +417,7 @@ def progress(c, checked):
     (not our own checks, and not entries marked progress: false, such as ordinary releases, comments or target dates).
     n90 counts those with a primary source in the 90 days to the check date; latest is the newest of any grade."""
     today = date.fromisoformat(checked)
-    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
+    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
     age = lambda m: (today - date.fromisoformat(day_of(m['date']))).days
     n90 = sum(1 for m in ev if m.get('grade', 'primary') == 'primary' and 0 <= age(m) <= 90)
     y1 = any(0 <= age(m) <= 365 for m in ev)
@@ -385,11 +426,24 @@ def progress(c, checked):
               'url': last.get('source_url'), 'type': last['type']} if last else None
     # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
     # progress (progress: false) still shows there, marked as not counted
-    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and DATED.match(m.get('date') or '')]
+    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and DATED.match(m.get('date') or '')]
     row = max(rows, key=lambda m: day_of(m['date']), default=None)
     last = {'date': row['date'], 'en': row['name'], 'zh': row.get('zh'), 'grade': row.get('grade', 'primary'),
-            'url': row.get('source_url'), 'type': row['type'], 'np': row.get('progress') is False} if row else None
+            'url': row.get('source_url'), 'type': row['type'], 'news': row.get('news'), 'np': row.get('progress') is False} if row else None
     return {'n90': n90, 'y1': y1, 'latest': latest, 'last': last}
+
+
+GITHUB_LABEL = re.compile(r'^GitHub · (\S+/\S+) · (.+)$')
+
+
+def source_label_zh(label):
+    """A source label the data gives the same in both languages ("GitHub · owner/repo · README.md") reads in Chinese the way the
+    page names a repository elsewhere (「GitHub 代码库 owner/repo」); the file or proposal name after it stays as written."""
+    if isinstance(label, dict) and label.get('en') == label.get('zh'):
+        m = GITHUB_LABEL.match(label['en'])
+        if m:
+            return {'en': label['en'], 'zh': f'GitHub 代码库 {m.group(1)} · {m.group(2)}'}
+    return label
 
 
 def field(c, key):
@@ -397,6 +451,7 @@ def field(c, key):
     x = c.get(key)
     if not x:
         return None
+    x = dict(x, source_label=source_label_zh(x['source_label'])) if x.get('source_label') else x
     return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'source_label', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
 
 
@@ -729,7 +784,7 @@ def basis_source(c, projects, sources):
     if ranked:
         return min(ranked, key=lambda s: SOURCE_ORDER.index(s['source_type']))['url']
     basis = words(c['stage_basis']['en'])
-    ms = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('source_url')
+    ms = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and m.get('source_url')
           and m.get('grade', 'primary') in ('primary', 'official') and not NODE_ENDPOINT.search(m['source_url'])]
     best = lambda xs: max(xs, key=lambda m: (len(words(m['name']) & basis), m.get('grade', 'primary') == 'primary', m.get('date') or ''))
     hits = [m for m in ms if m['type'] in BASIS_TYPES.get(c['stage'], ())]
@@ -769,6 +824,29 @@ def holder_lines(c, holders):
     if h.get('signal_items'):
         out['signal_items'] = h['signal_items']
     return out
+
+
+def recent_work(c, checked):
+    """What the chain's team shipped or is working on lately (data field recent_work: date, en, zh, url): shown for 45 days, then not at all."""
+    r = c.get('recent_work')
+    if not r or not r.get('date'):
+        return None
+    if (date.fromisoformat(checked) - date.fromisoformat(r['date'])).days > RECENT_WORK_DAYS:
+        return None
+    return {'date': r['date'], 'en': r['en'], 'zh': r['zh'], 'url': r['url']}
+
+
+RECENT_WORK_DAYS = 45
+
+
+_XC_DOC = {}
+
+
+def x_community_doc():
+    k = str(XC.path())
+    if k not in _XC_DOC:
+        _XC_DOC[k] = XC.load()
+    return _XC_DOC[k]
 
 
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
@@ -824,15 +902,15 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'ssf': ss_filter(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
-        'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
+        'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
-        'x_count': c.get('x_community_7d') and {'n': c['x_community_7d'], 'from': c['x_community_7d_window']['start'][:10], 'to': c['x_community_7d_window']['end'][:10]},
+        'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
@@ -851,13 +929,15 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4}
-                     for m in c.get('milestones', []) if m.get('verified', True)],
+                     for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
         'unverified': c.get('unverified', []),
         'sources': srcs,
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
+        'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
+        'recent': recent_work(c, checked),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
@@ -923,6 +1003,31 @@ def split_top(sel):
 
 # how much of a page's HTML counts as its first screen (on the home page: the answer, the figures and the first two charts)
 CRITICAL_CHARS = 26000
+
+# 0.7.29 moved the chain list up to the first screen of the home page, under the answer; the 26000 characters then ended inside
+# the filter sheet (30 KB of chips, a closed sheet on a phone), so the list's own rules (its heading row, the table, the rows)
+# were missing from the inline style: the phone painted the list 12 px low and moved it when the stylesheet arrived (CLS 0.16
+# to 0.20 in CI Lighthouse, home 92 and zh home 89). When the window cuts into the list, it runs on through the list's first
+# FIRST_ROWS rows, so everything a reader sees in the first screen is drawn once, in its place.
+FIRST_ROWS = 8
+
+
+def first_screen(app_html):
+    """The part of a page's app HTML that is its first screen: CRITICAL_CHARS characters, and when those cut into the chain
+    list (#chains), on to the end of its first FIRST_ROWS rows."""
+    end = CRITICAL_CHARS
+    i = app_html.find('id="chains"')
+    if 0 <= i < end:
+        t = app_html.find('<tbody id="tbody"', i)
+        if t >= 0:
+            for _ in range(FIRST_ROWS):
+                n = app_html.find('</tr>', t)
+                if n < 0:
+                    break
+                t = n + 5
+            end = max(end, t)
+    return app_html[:end]
+
 
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
@@ -1416,17 +1521,30 @@ ATT_SVG_TEXT = {
            'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
            'mark': lambda l: f"7 days to {l['to']}",
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
-           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
            'sub': lambda l: f"截至 {l['to']} 的 7 天：{l['all']:,} 条，是此前 52 周周均的 {l['vs_52w_avg_x']} 倍",
            'mark': lambda l: f"截至 {l['to']} 的 7 天",
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
+
+
+ATT_RISE, ATT_SPAN, ATT_LEAD = 0.01, 13, 13  # the saved chart starts 13 weeks before the rise: the first week from which the median of the next 13 weeks is 1% of the highest week
+
+
+def rise_start(rows):
+    """Where the saved chart's axis starts: a little before the rise, not at 2018 (the early years sit on the baseline beside the
+    peaks, a blank half of the picture). A lone early spike does not count as the rise, so it is the first week that opens a sustained
+    run (the median of ATT_SPAN weeks at ATT_RISE of the highest week), less ATT_LEAD weeks, never before row 0."""
+    tot = [r[1] + r[2] + r[3] for r in rows]
+    bar = ATT_RISE * max(tot)
+    first = next((i for i in range(len(tot)) if statistics.median(tot[i:i + ATT_SPAN]) >= bar), 0)
+    return max(0, first - ATT_LEAD)
 
 
 def attention_svg(att, lang):
@@ -1436,7 +1554,7 @@ def attention_svg(att, lang):
     T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
     W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
     iw, ih = W - ml - mr, H - mt - mb
-    rows = att['weeks']
+    rows = att['weeks'][rise_start(att['weeks']):]
     tot = [r[1] + r[2] + r[3] for r in rows]
     mx = max(tot)
     raw = mx / 4
@@ -1486,6 +1604,8 @@ def attention_svg(att, lang):
                f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
                f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"](l7))}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
+    if len(years) > 1 and x(years[1][1]) - x(years[0][1]) < 40:  # the first year is only a few weeks long: its label would touch the next one
+        years = years[1:]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
     out.append(f'<text x="{W - mr}" y="{mt - 14}" text-anchor="end" font-size="11" fill="{C["ink3"]}">{embeds.REPO_SHORT} · {embeds.HANDLE}</text>')
@@ -1585,7 +1705,12 @@ def home_view(v, lang):
     if h['prog'].get('latest'):
         h['prog'] = dict(h['prog'], latest={'date': h['prog']['latest']['date']})
     if h['prog'].get('last'):
-        h['prog'] = dict(h['prog'], last=one_lang({k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}, lang))
+        # 0.7.29: the home column reads the plain news sentence of the row (its technical name is on the chain page and /changes/), which keeps the rows inside the page budget
+        lt = {k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}
+        if lt.get('news'):
+            lt['en'], lt['zh'] = lt['news']['en'], lt['news']['zh']
+        lt.pop('news', None)
+        h['prog'] = dict(h['prog'], last=one_lang(lt, lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None
     h['net'] = {'status': n['status'], 'q': n.get('q'), 'run': n.get('run'), 'block': {'ok': bool(b.get('ok')), 't': b.get('t'), 'url': bool(b.get('url'))},
                 'code': {'repo': bool(code.get('repo')), 'c90': code.get('c90')} if code else None}
@@ -1632,7 +1757,8 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
-               'data_version', 'data_checked', 'listing', 'signature_sets')  # columns are only added at the end, never moved; listing: listed or watch
+               'data_version', 'data_checked', 'listing', 'signature_sets',
+               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
@@ -1644,6 +1770,15 @@ def listing_view(c):
     if L.get('notes') is not None:
         L = {**L, 'notes': [LST.NOTES[k] for k in L['notes']]}
     return L if (c.get('listing') or L.get('notes')) else None
+
+
+def xc_csv(v):
+    """x_posts_7d, x_posts_prev_7d, x_quantum_7d, x_quantum_prev_7d, x_window_end: empty where a window is not complete."""
+    x = v.get('xc') or {}
+    q = x.get('q') or {}
+    f = lambda n: '' if n is None else n
+    full = lambda r: r.get('days') == 7  # the _7d columns are full weeks only
+    return [f(x.get('n') if full(x) else None), f(x.get('prev')), f(q.get('n') if q and full(q) else None), f(q.get('prev')), x.get('end', '')]
 
 
 def sig_sets_csv(v):
@@ -1759,7 +1894,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     asof = asof or checked
     d = out / 'data'
     d.mkdir()
-    for name in ('network.json', 'projects.json', 'sources.json'):
+    for name in ('network.json', 'projects.json', 'sources.json', 'release.json'):  # 12-22: release.json too, so scripts read the live version, not main
         shutil.copyfile(ROOT / 'data' / name, d / name)
     if (ROOT / 'data' / 'source-archive.json').exists():  # §6.6: the web-archive copies of the sources, published as found
         shutil.copyfile(ROOT / 'data' / 'source-archive.json', d / 'source-archive.json')
@@ -1783,7 +1918,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
-                    release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v)])
+                    release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v),
+                    *xc_csv(v)])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -2487,25 +2623,24 @@ FEATURED_NATIVE = tuple(json.loads(re.search(r'FEATURED_NATIVE = (\[[^\]]*\])', 
 
 
 def native_activity(views, checked, n=8):
-    """The latest activity of each post-quantum native chain, newest first: the newest of its latest dated timeline event, its
-    latest post on X by the project's official account, and its latest code release or commit (from the weekly network check).
-    On the same day an event outranks a post, a post a release, a release a commit. Only dates up to the check date count."""
-    rank = {'tl': 0, 'x': 1, 'rel': 2, 'commit': 3}
+    """0.7.29: the post-quantum fact of each post-quantum native chain, newest first: its newest post-quantum milestone (the plain
+    news sentence of that row, which the build only has for milestones that are about post-quantum work), else the date its
+    post-quantum signatures became the default on mainnet. No commit or release counts, no ordering by them. Only dates up to the check date."""
     out = []
     for v in views:
         if v['category'] != 'native':
             continue
-        cand = [(m['date'], 'tl') for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked]
-        cand += [(t['date'], 'x') for t in v['x_talk'] if t.get('role') == 'official' and t['date'] <= checked]
-        code = (v['net'] or {}).get('code') or {}
-        if code.get('rel_date') and code['rel_date'][:10] <= checked:
-            cand.append((code['rel_date'][:10], 'rel'))
-        if code.get('last') and code['last'][:10] <= checked:
-            cand.append((code['last'][:10], 'commit'))
-        if not cand:
+        rows = [m for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked and m.get('news')]
+        if v.get('recent') and v['recent']['date'] <= checked:
+            d, fact = v['recent']['date'], {'en': v['recent']['en'], 'zh': v['recent']['zh']}
+        elif rows:
+            m = max(rows, key=lambda x: x['date'])
+            d, fact = m['date'], m['news']
+        elif v.get('since') and v['since'].get('date') and v['since']['date'] <= checked:
+            d, fact = v['since']['date'], {'en': 'Quantum-resistant signatures on mainnet by default', 'zh': '主网默认使用抗量子签名'}
+        else:
             continue
-        d, k = max(cand, key=lambda x: (x[0], -rank[x[1]]))
-        out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'kind': k, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
+        out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'fact': fact, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
     out = sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
     shown = out[:n]
     for f in FEATURED_NATIVE:  # the owner's rule: a featured chain is always among the shown ones, in place of the least recent (never QRL)
@@ -2651,6 +2786,14 @@ def safe_answer(v, nm, lang):
     else:
         lines = [first]
     return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), lines + ['A record of what is live, not a security rating.']
+
+
+def home_card(lines):
+    """0.7.28 (老板 12-21: the home answer card was too dense): the card says the conclusion only, the sentence and the row of
+    the major chains' names that it introduces; the all-chains count is the hero's, and Bitcoin, Ethereum and the date are on the
+    list page the card links to. llms.txt keeps the whole answer (llms_answers)."""
+    k = next((i for i, x in enumerate(lines) if isinstance(x, list)), 0)
+    return lines[:k + 1]
 
 
 def home_faq_ld(q, a, asof, url, lang):
@@ -2945,7 +3088,7 @@ def recent_events(views, upto, days=90):
     have the same date, the same source and the same group text, when there are two or more: one line with the count and the chains
     by name, made from the data (0.7.11: the 15 chains that signed the same joint letter). Chain pages keep their own rows."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan')}
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan'), 'news': t.get('news')}
            for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
     sets = {}
     for e in out:
@@ -3143,6 +3286,7 @@ def main():
                             'pages': [dict({'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)}, **({'menu': False} if d.get('menu') is False else {})) for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
+        ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
         home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['recent3'] = one_per_chain(home['recent3'])
@@ -3292,7 +3436,7 @@ def main():
               'dateModified': asof,  # the data date its citations give, as on the home page
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, watch_n=len(watch), origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
         # the words the chain picker on /x/ searches besides the name: ticker, other spellings, pinyin (only for chains with posts)
         xwords = {v['id']: [w for w in [v.get('ticker'), *(v.get('aliases') or []), *(v.get('pinyin') or [])] if w] for v in views if any(t['chain'] == v['id'] for t in xposts)}
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords,
@@ -3328,6 +3472,7 @@ def main():
             d['up'] = S.up_of(views)
         if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
             d['sl'] = {v['id']: ln for v in views if (ln := S.line_of(v, lang))}
+            d['bk'] = {v['id']: y for v in views if (y := S.broken_genesis_year(v))}  # a genesis set with a published break (share.py post_of)
             d['nw'] = {v['id']: nw for v in views if (nw := S.fresh_of(v, asof))}  # the freshest news of each chain, for the image maker's texts
         elif d['page'] in ('home', 'compare'):  # the share text of a list or a comparison leads with the newest news among them: the page's own language only
             d['nw'] = {v['id']: {'d': nw['d'], lang: nw[lang]} for v in views if (nw := S.fresh_of(v, asof))}
@@ -3512,7 +3657,7 @@ def main():
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
+        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')

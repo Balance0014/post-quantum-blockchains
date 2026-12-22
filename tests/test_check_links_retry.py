@@ -40,9 +40,30 @@ class RecheckTimeouts(unittest.TestCase):
                                       {u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')})
         self.assertEqual(results[u][0], 0)
 
-    def test_two_timeouts_stay_a_failure(self):
-        results, _, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': TIMEOUT})
-        self.assertEqual(results['https://a.example/'][0], 0)
+    def test_two_timeouts_then_an_answer_is_open(self):
+        u = 'https://pqch.example/'
+        answers = iter([TIMEOUT, (200, '')])
+        results = {u: TIMEOUT}
+        again = C.recheck_timeouts(results, fetch_one=lambda _: next(answers), wait=0)
+        self.assertEqual(again, [u])
+        self.assertEqual(results[u][0], 200)
+
+    def test_three_timeouts_stay_a_failure(self):
+        u = 'https://a.example/'
+        asked = []
+        results = {u: TIMEOUT}
+        C.recheck_timeouts(results, fetch_one=lambda x: asked.append(x) or TIMEOUT, wait=0)
+        self.assertEqual(len(asked), 2)
+        self.assertEqual(results[u][0], 0)
+
+    def test_a_timeout_on_an_allowlisted_host_is_excused_and_a_404_is_not(self):
+        links = {'https://medium.com/a': 'x', 'https://gone.example/': 'x'}
+        results = {'https://medium.com/a': TIMEOUT, 'https://gone.example/': (404, 'Not Found')}
+        broken, _, excused, _ = C.classify(results, links, {'medium.com': 'bot protection'})
+        self.assertEqual([r[0] for r in excused], ['https://medium.com/a'])
+        self.assertEqual([r[0] for r in broken], ['https://gone.example/'])
+        src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
+        self.assertIn('::warning::allowlisted host timed out', src)
 
     def test_a_404_or_a_certificate_error_is_not_asked_again(self):
         first = {'https://gone.example/': (404, 'Not Found'),
@@ -56,6 +77,70 @@ class RecheckTimeouts(unittest.TestCase):
         src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
         body = src[src.index('def main():'):]
         self.assertIn('recheck_timeouts(results)', body)
+
+
+class BotBlocked403(unittest.TestCase):
+    """12-22: a 403 from a dated bot-blocking host is excused; a 404 or a 5xx from it, and a 403 from any other host, still fail."""
+    def test_only_a_403_from_the_listed_host_is_excused(self):
+        h = 'https://etc.blockscout.com/api/v2/stats'
+        o = 'https://other.example/x'
+        links = {h: ['p'], o: ['p']}
+        broken, _, excused, _ = C.classify({h: (403, ''), o: (403, '')}, links, {})
+        self.assertEqual([r[0] for r in excused], [h])
+        self.assertEqual([r[0] for r in broken], [o])
+        broken, _, excused, _ = C.classify({h: (404, '')}, links, {})
+        self.assertEqual([r[0] for r in broken], [h])
+        broken, _, excused, _ = C.classify({h: (503, '')}, links, {})
+        self.assertEqual([r[0] for r in broken], [h])
+
+    def test_the_printed_list_names_a_bot_wall_host_without_crashing(self):
+        # 12-22: classify() excused the host, then the printed list looked it up in the allowlist only and raised
+        # KeyError: 'etc.blockscout.com', so the run died before it named the one broken link
+        h = 'https://etc.blockscout.com/api/v2/stats'
+        a = 'https://medium.com/a'
+        links = {h: ['p'], a: ['p']}
+        allowed = {'medium.com': 'bot protection'}
+        _, _, excused, _ = C.classify({h: (403, ''), a: TIMEOUT}, links, allowed)
+        lines = C.excused_lines(excused, allowed)
+        self.assertTrue(any(h in ln and 'bot wall' in ln and 'found 2026-12-22' in ln for ln in lines), lines)
+        self.assertTrue(any(a in ln and 'bot protection' in ln for ln in lines), lines)
+
+    def test_every_bot_wall_entry_is_dated(self):
+        for host, why in C.BOT_BLOCKS_403.items():
+            self.assertRegex(why, r'found \d{4}-\d{2}-\d{2}', host)
+
+    def test_main_prints_the_excused_through_the_shared_reason(self):
+        src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
+        body = src[src.index('def main():'):]
+        self.assertIn('excused_lines(excused, allowed)', body)
+        self.assertNotIn('allowed[urlparse', body)
+
+
+class CiTimeouts(unittest.TestCase):
+    """12-22: pqch.org times out from every CI runner on all three tries and answers from elsewhere. Only a timeout (or a refused or
+    reset connection) from a dated CI-timeout host is excused; a 404, a 5xx, a dead host name or a certificate error from it still
+    fails, and a timeout from any other host still fails."""
+    def test_only_a_timeout_from_the_listed_host_is_excused(self):
+        p, q, o = 'https://pqch.org', 'https://pqch.org/', 'https://other.example/'
+        links = {p: ['a'], q: ['b'], o: ['c']}
+        broken, _, excused, _ = C.classify({p: TIMEOUT, q: (0, 'ConnectionRefusedError: [Errno 111] Connection refused'), o: TIMEOUT}, links, {})
+        self.assertEqual(sorted(r[0] for r in excused), [p, q])
+        self.assertEqual([r[0] for r in broken], [o])
+        for bad in ((404, 'Not Found'), (503, ''), (0, 'URLError: <urlopen error [Errno -2] Name or service not known>'),
+                    (0, 'URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed>')):
+            broken, _, excused, _ = C.classify({p: bad}, {p: ['a']}, {})
+            self.assertEqual(([r[0] for r in broken], excused), ([p], []), bad)
+
+    def test_the_printed_list_names_the_reason_and_warns(self):
+        p = 'https://pqch.org'
+        _, _, excused, _ = C.classify({p: TIMEOUT}, {p: ['a']}, {})
+        lines = C.excused_lines(excused, {})
+        self.assertTrue(any(ln.startswith('::warning::') and p in ln for ln in lines), lines)
+        self.assertTrue(any(p in ln and 'times out from CI' in ln and 'found 2026-12-22' in ln for ln in lines), lines)
+
+    def test_every_entry_is_dated(self):
+        for host, why in C.CI_TIMEOUTS.items():
+            self.assertRegex(why, r'found \d{4}-\d{2}-\d{2}', host)
 
 
 if __name__ == '__main__':

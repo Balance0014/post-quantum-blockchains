@@ -185,6 +185,25 @@ class PacerTest(unittest.TestCase):
         self.assertEqual(slept[-1], 20.0)
 
 
+class Passing5xx(unittest.TestCase):
+    """12-22: a passing 503 from GitHub Pages is asked again; one that never clears, and a 404, still fail."""
+    def test_a_503_that_clears_is_ok(self):
+        sv = Server({'og/en/p1.png': [http_error(503), http_error(502), Resp()]})
+        slept = []
+        self.assertEqual(OGP.probe(BASE + 'og/en/p1.png', sv, None, slept.append), ('ok', ''))
+        self.assertEqual(slept, [5, 30])
+
+    def test_a_503_that_never_clears_is_bad(self):
+        sv = Server({'og/en/p1.png': [http_error(503)]})
+        self.assertEqual(OGP.probe(BASE + 'og/en/p1.png', sv, None, lambda s: None), ('bad', '503'))
+        self.assertEqual(len(sv.asked), 1 + len(OGP.WAIT_5XX))
+
+    def test_a_404_is_not_asked_again(self):
+        sv = Server({'og/en/p1.png': [http_error(404)]})
+        self.assertEqual(OGP.probe(BASE + 'og/en/p1.png', sv, None, lambda s: None), ('bad', '404'))
+        self.assertEqual(len(sv.asked), 1)
+
+
 class Wiring(unittest.TestCase):
     def test_smoke_live_uses_the_sample_and_prints_what_was_not_checked(self):
         src = (ROOT / 'scripts/smoke_live.py').read_text(encoding='utf-8')

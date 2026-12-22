@@ -12,10 +12,10 @@
   "src": "hold.today"
  },
  "aptos": {
-  "stage": 3,
-  "en": "Turning it on for mainnet takes a governance vote. Until then, mainnet accounts keep using ordinary keys.",
-  "zh": "要在主网打开，得先过治理投票。在那之前，主网账户仍用普通密钥。",
-  "src": "hold.today, hold.signal"
+  "stage": 4,
+  "en": "The official developer kit switches accounts to a quantum-resistant key. Wallet support is not checked yet.",
+  "zh": "用官方开发工具包就能把账户换成抗量子密钥。钱包是否支持还没核实。",
+  "src": "hold.today"
  },
  "avalanche": {
   "stage": 1,
@@ -55,9 +55,9 @@
  },
  "bnb-chain": {
   "stage": 2,
-  "en": "A testnet is expected around January 2027. No mainnet date has been given.",
-  "zh": "测试网预计 2027 年 1 月前后上线，主网日期还没公布。",
-  "src": "hold.signal"
+  "en": "It is on the testnet only. No mainnet date has been given.",
+  "zh": "目前只在测试网上，主网日期还没公布。",
+  "src": "hold.today, hold.signal"
  },
  "canton-network": {
   "stage": 1,
@@ -120,9 +120,9 @@
   "src": "hold.today"
  },
  "litecoin": {
-  "stage": 0,
-  "en": "A maintainer said in September 2026 that they are looking into it.",
-  "zh": "有维护者在 2026 年 9 月说正在研究。",
+  "stage": 1,
+  "en": "Its developers published a post-quantum plan on 21 Dec 2026. There is no code yet.",
+  "zh": "开发者在 2026 年 12 月 21 日发布了抗量子计划，还没有代码。",
   "src": "hold.signal"
  },
  "memecore": {
@@ -173,6 +173,12 @@
   "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
   "src": "hold.today"
  },
+ "raqcoin": {
+  "stage": 5,
+  "en": "New keys default to settings that have no public analysis yet.",
+  "zh": "新密钥默认用的设置还没有公开分析。",
+  "src": "hold.today"
+ },
  "solana": {
   "stage": 1,
   "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
@@ -217,7 +223,7 @@
  },
  "verona": {
   "stage": 4,
-  "en": "Accounts can use a quantum-resistant key. Ordinary is the default; Ledger supports only that.",
+  "en": "Accounts can use a quantum-resistant key. Ledger supports only ordinary keys, the default.",
   "zh": "升级后账户可以用抗量子密钥，普通密钥仍是默认；Ledger 硬件钱包目前只支持普通密钥。",
   "src": "hold.today, hold.signal"
  },

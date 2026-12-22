@@ -1205,10 +1205,5 @@
    "name": "Rollbit Coin"
   }
  ],
- "pending": [
-  {
-   "id": "rollbit-coin",
-   "since": "2026-12-22"
-  }
- ]
+ "pending": []
 }

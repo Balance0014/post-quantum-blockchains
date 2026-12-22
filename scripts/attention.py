@@ -36,6 +36,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -65,6 +66,12 @@ def load_flags():
 
 def normal(w):
     return w['complete'] and not w['flag']
+
+
+def pct_round(x):
+    """A percentage change as a whole number, the way the site's pages round it (app.js N0 on the absolute value, then the
+    sign): halves round away from zero. Python's round() takes halves to even, so -40.5 became -40 while the home page said -41."""
+    return int(math.copysign(math.floor(abs(x) + 0.5), x))
 
 
 def weekly(days, flags=None):

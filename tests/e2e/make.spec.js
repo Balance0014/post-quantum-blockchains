@@ -11,12 +11,13 @@
 //    /_/from/x/ (or tg) and the page removes the marker from the address bar. Making an image counts one visit to /_/made/.
 const { test, expect } = require('./helpers');
 
-// 0.7.25: on a desktop a select opens the site's own menu (the select itself is hidden); a phone keeps the select
+// 0.7.25: on a desktop a select opens the site's own menu (the select itself is hidden); since 0.7.28 a touch screen does too, and a
+// phone gets it as a sheet from the bottom, moved to the end of the page while it is open: the open menu is found wherever it is
 async function choose(page, sel, value) {
   if (await page.locator(sel).isVisible()) return page.locator(sel).selectOption(value);
   const i = await page.locator(sel).evaluate((s, v) => [...s.options].findIndex((o) => o.value === v), value);
   await page.locator(`${sel} + .ddsel .dd-btn`).click();
-  await page.locator(`${sel} + .ddsel [role=option][data-i="${i}"]`).click();
+  await page.locator(`.dd-pop:not([hidden]) [role=option][data-i="${i}"]`).click();
   await expect(page.locator(sel)).toHaveValue(value);
 }
 
@@ -242,6 +243,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.goto(u('chains/bitcoin/'));
     const team = page.locator('#d-team');
     await expect(team).toBeVisible();
+    // 0.7.29: on a phone the section is a closed fold with its heading and count; a tap opens it
+    if (!(await team.locator('details').evaluate((d) => d.open))) await team.locator('summary').click();
     await expect(team.locator('img[src*="/badges/"]')).toBeVisible();
     await expect(team.locator('a[href*="make/?k="]')).toHaveCount(1);
     expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);

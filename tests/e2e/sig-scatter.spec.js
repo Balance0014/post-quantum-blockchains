@@ -9,8 +9,9 @@ test.describe('Signature size scatter', () => {
     const chart = page.locator('#sig-sizes');
     const who = page.locator('#who');
     await expect(chart).toBeVisible();
-    await expect(chart.locator('.sigsz-svg .wm-c-svg')).toHaveCount(0);
-    await expect(chart.locator('.sigsz-foot .fig-wm')).toContainText('@balance0014');
+    // 0.7.28 (老板 12-21): no "@balance0014" under the chart; the note under it is the chart's own caveat
+    await expect(chart.locator('.sigsz-svg .wm-c-svg, .fig-wm')).toHaveCount(0);
+    await expect(chart.locator('.sigsz-foot')).not.toContainText('@balance0014');
     expect(await std.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await chart.evaluate((e) => e.getBoundingClientRect().top));
     expect(await chart.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await who.evaluate((e) => e.getBoundingClientRect().top));
     await expect(page.locator('#sig-sizes-h')).toHaveText(lang === 'zh' ? '三大类算法：公钥和签名有多大' : /public key and the signature/i);

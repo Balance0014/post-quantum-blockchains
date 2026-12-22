@@ -183,6 +183,47 @@ def base_links(rev):
         return None
 
 
+# 12-22: hosts that answer 403 to every CI machine and to curl without a browser, and 200 to people (a bot wall in front of a public
+# API). Only a 403 from them is excused (listed in the report as "excused", never hidden); a 404, a 5xx, a timeout or a changed
+# answer still fails, so a moved or deleted page is still loud. Each entry has the day it was found; re-check it every quarter.
+BOT_BLOCKS_403 = {
+    'etc.blockscout.com': 'found 2026-12-22: 403 from CI and from curl, /api/v2/stats is the source of the Ethereum Classic block interval',
+}
+
+# 12-22: hosts that time out from every GitHub Actions runner, on every retry, and answer people and plain curl from elsewhere at once.
+# Only a timeout or a refused or reset connection that is still there after the retries (recheck_timeouts) is excused, listed as
+# "excused" with a warning; a 404, a 5xx, a certificate error or a host name that no longer exists still fails, so a site that is
+# really gone is still loud. Each entry has the day it was found; re-check it every quarter.
+CI_TIMEOUTS = {
+    'pqch.org': 'found 2026-12-22: times out from CI runners on all three tries (12-22 main and PR #146) while it answers 302 to its '
+                'explorer from elsewhere; PQCH\'s own site, cited for its intro and listing',
+}
+
+
+def excuse(host, status, allowed, note=''):
+    """Why a failed answer from host is excused, or None: the allowlist's reason, a dated bot-wall entry (403 only) or a dated
+    CI-timeout entry (a timeout or refused connection only). classify() and the printed list both ask here, so a host excused by
+    one is always named by the other (12-22: the printed list read only the allowlist and crashed with KeyError on the first
+    bot-wall host)."""
+    if host in allowed:
+        return allowed[host]
+    if status == 403 and host in BOT_BLOCKS_403:
+        return f'bot wall, {BOT_BLOCKS_403[host]}'
+    if host in CI_TIMEOUTS and is_transient(status, note):
+        return f'times out from CI, {CI_TIMEOUTS[host]}'
+    return None
+
+
+def excused_lines(excused, allowed):
+    """The printed lines for the excused links, one per link, plus a warning for an allowlisted host that timed out."""
+    out = []
+    for url, status, note, where in excused:
+        if is_transient(status, note):
+            out.append(f'::warning::allowlisted host timed out or refused, not judged: {url} ({status or note})')
+        out.append(f'  allowlisted {status or note}: {url} ({excuse(urlparse(url).netloc, status, allowed, note)})')
+    return out
+
+
 def classify(results, links, allowed, on_base=None):
     """Sort the answers: (broken, inherited, excused, limited). A link that did not open is broken, unless its host is
     allowlisted (excused), the answer was 429 (limited: not judged, listed), or on_base (the links of the pull request's base
@@ -197,7 +238,7 @@ def classify(results, links, allowed, on_base=None):
             continue
         host = urlparse(url).netloc
         row = (url, status, note, links[url])
-        if host in allowed:
+        if excuse(host, status, allowed, note):
             excused.append(row)
         elif on_base is not None and url in on_base:
             inherited.append(row)
@@ -322,6 +363,7 @@ def fetch(url):
 # refused connections at web.archive.org) is not a broken link. Only these get the second round; a 404, a certificate or
 # DNS error is judged at once, and a link that fails the same way twice is still broken.
 RECHECK_WAIT = 45
+RECHECK_ROUNDS = 2  # a one-off timeout is asked up to twice more before it is judged (12-22: a red main for one pqch.org timeout)
 
 
 TRANSIENT = ('timed out', 'connection refused', 'connection reset', 'connectionrefusederror', 'connectionreseterror')
@@ -332,15 +374,20 @@ def is_transient(status, note):
     return status == 0 and (any(t in n for t in TRANSIENT) or note.startswith(('TimeoutError', 'timeout')))
 
 
-def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT):
-    """Ask the links whose first round ended in a timeout or a refused or reset connection once more, after wait seconds;
-    returns the URLs asked again."""
-    again = [u for u, (s, n) in results.items() if is_transient(s, n)]
-    if again:
+def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_ROUNDS):
+    """Ask the links whose answer was a timeout or a refused or reset connection again, up to `rounds` more times, after wait seconds
+    each; a link that answers stops being asked. Returns the URLs asked again (at least once). A 404 or a certificate error is
+    never asked again."""
+    asked = []
+    for _ in range(rounds):
+        again = [u for u, (s, n) in results.items() if is_transient(s, n)]
+        if not again:
+            break
         time.sleep(wait)
         with ThreadPoolExecutor(max_workers=8) as pool:
             results.update(zip(again, pool.map(fetch_one or fetch, again)))
-    return again
+        asked += [u for u in again if u not in asked]
+    return asked
 
 
 def main():
@@ -357,7 +404,7 @@ def main():
         results = dict(zip(links, pool.map(fetch, links)))
     again = recheck_timeouts(results)
     if again:
-        print(f'{len(again)} links timed out or were refused, asked again after {RECHECK_WAIT} s')
+        print(f'{len(again)} links timed out or were refused, asked again (up to {RECHECK_ROUNDS} more times, {RECHECK_WAIT} s apart)')
     soft = take_soft(results, view_only())
     entering = []
     if args.state:
@@ -377,8 +424,8 @@ def main():
           f'{len(x_links)} links to X not requested, {len(soft)} explorer pages not judged')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
-    for url, status, note, where in excused:
-        print(f'  allowlisted {status or note}: {url} ({allowed[urlparse(url).netloc]})')
+    for line in excused_lines(excused, allowed):
+        print(line)
     for url, status, note, where in inherited:
         print(f'::warning::link already broken on {args.base_rev[:10]}, not changed by this pull request: {url} ({status or note})')
         print(f'  BROKEN BEFORE THIS PULL REQUEST (warning, does not fail it) {status or note}: {url} (in {where})')

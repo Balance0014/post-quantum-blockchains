@@ -80,6 +80,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # exit 1 is a change (listed in the issue), exit 2 a failed lookup with no change (named in the issue); the SHAs are kept in data/content-state.json
         run: python3 -B scripts/content_watch.py --write --report "$RUNNER_TEMP/content.md" || [ $? -le 2 ]
+      - name: Read each stage 2-4 chain's signal for its next stage (chain parameters, proposal files, releases; scripts/stage_triggers.py; probes in data/stage-triggers.json)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # 12-22: Aptos switched its post-quantum accounts on in mainnet and nothing here read that switch. Exit 1 is a probe
+        # that fired (one issue each, opened below); exit 2 a failed read with nothing fired (named in the daily issue)
+        run: python3 -B scripts/stage_triggers.py --report "$RUNNER_TEMP/triggers.md" || [ $? -le 2 ]
       - name: Look for post-quantum code merged in the listed chains' code repositories (about 50 repositories a day, oldest check first; scripts/code_merged.py)
         continue-on-error: true
         timeout-minutes: 15
@@ -182,6 +189,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/intake.py --daily --report "$RUNNER_TEMP/intake.md"
+      - name: Open one issue per stage trigger that fired (the patrol never closes these; a person re-reads the chain, comments and closes)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          f="$RUNNER_TEMP/triggers.md"; d="$RUNNER_TEMP/trig"
+          [ -s "$f" ] || exit 0
+          mkdir -p "$d"
+          awk -v d="$d" '/^### Stage trigger: /{n++; t=substr($0,5); print t > (d "/" n ".title"); next} /^### /{n=0} n{print > (d "/" n ".md")}' "$f"
+          for t in "$d"/*.title; do
+            [ -e "$t" ] || continue
+            export T="$(cat "$t")"
+            open="$(gh issue list --state open --search 'in:title "Stage trigger"' --limit 200 --json number,title --jq '.[] | select(.title == env.T) | .number' | head -1)"
+            [ -n "$open" ] && continue
+            { cat "${t%.title}.md"; echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > "$t.body"
+            gh issue create --title "$T" --body-file "$t.body"
+          done
       - name: Open one issue with what a person must check today
         if: always()
         env:
@@ -190,13 +214,26 @@ jobs:
           r="$RUNNER_TEMP"
           body="$r/today.md"
           judge=0
+          # 12-22: what may change a stage comes first, upkeep after, so a stage signal is not buried under link and rank lines
+          stage="$r/stage.md"; : > "$stage"
+          if [ -s "$r/triggers.md" ] && grep -q '^### Stage trigger reads that failed' "$r/triggers.md"; then
+            sed -n '/^### Stage trigger reads that failed/,$p' "$r/triggers.md" >> "$stage"; echo "" >> "$stage"
+          fi
+          if [ -s "$r/triggers.md" ] && grep -q '^### Stage trigger: ' "$r/triggers.md"; then
+            { echo "Stage triggers fired today, each in its own issue titled \"Stage trigger: ...\":"
+              grep '^### Stage trigger: ' "$r/triggers.md" | sed 's/^### /- /'; echo ""; } >> "$stage"
+          fi
+          for x in official sources proposals content codemerged eprint; do
+            [ -s "$r/$x.md" ] && { cat "$r/$x.md" >> "$stage"; echo "" >> "$stage"; }
+          done
+          if [ -s "$stage" ]; then judge=1; { echo "## May change a stage"; echo ""; cat "$stage"; echo ""; echo "## Upkeep"; echo ""; } > "$body"; else : > "$body"; fi
           if [ -f "$r/report.md" ]; then
-            cat "$r/report.md" > "$body"
+            cat "$r/report.md" >> "$body"
             # changes since the last patrol (a list item other than "None.")
             n="$(awk '/^## Changes since the last patrol/{f=1;next} /^## /{f=0} f && /^- / && !/^- None\./' "$r/report.md" | wc -l)"
             [ "$n" -gt 0 ] && judge=1
           else
-            echo "The patrol script did not finish; see the run log." > "$body"; judge=1
+            echo "The patrol script did not finish; see the run log." >> "$body"; judge=1
           fi
           [ -s "$r/rank.md" ] && { cat "$r/rank.md" >> "$body"; judge=1; }
           if [ "${{ steps.links.outcome }}" = failure ] && [ -s "$r/links.md" ]; then
@@ -205,12 +242,6 @@ jobs:
               echo "Replace each with a working or archived copy of the same page, or add the host to data/link-allowlist.json with the reason if it only blocks automated requests."
               echo ""; cat "$r/links.md"; } >> "$body"
           fi
-          [ -s "$r/official.md" ] && { cat "$r/official.md" >> "$body"; judge=1; }
-          [ -s "$r/sources.md" ] && { echo "" >> "$body"; cat "$r/sources.md" >> "$body"; judge=1; }
-          [ -s "$r/proposals.md" ] && { echo "" >> "$body"; cat "$r/proposals.md" >> "$body"; judge=1; }
-          [ -s "$r/content.md" ] && { echo "" >> "$body"; cat "$r/content.md" >> "$body"; judge=1; }
-          [ -s "$r/codemerged.md" ] && { echo "" >> "$body"; cat "$r/codemerged.md" >> "$body"; judge=1; }
-          [ -s "$r/eprint.md" ] && { echo "" >> "$body"; cat "$r/eprint.md" >> "$body"; judge=1; }
           [ -s "$r/intake.md" ] && { echo "" >> "$body"; cat "$r/intake.md" >> "$body"; judge=1; }
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi

@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
+import stage_triggers
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,6 +105,10 @@ NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothin
 YES_EN=re.compile(r'^\s*yes\b',re.I)
 YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
 
+PQ_CLASSES=('core','usability','none')
+PQ_EN=r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
+PQ_ZH=r'抗量子|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
+
 def sort_day(d):
     """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
     (the convention of build_site.day_of and sortKey in app.js)."""
@@ -138,13 +143,17 @@ def timeline_errors(c):
             out.append(f'{w}: status {status!r} marks a negative statement or a closed-without-merge item: delete the row, fold it into its proposal row, or use closed_unmerged')
     # latest_step is the newest dated milestone; without one it has no date, or it is the date of our last check
     ls=c.get('latest_step') or {}
-    dated=[m for m in ms if m.get('date')]
+    dated=[m for m in ms if m.get('date') and m.get('pq')!='none']
     if dated:
         top=max(sort_day(m['date']) for m in dated)
         if ls.get('date') not in {m['date'] for m in dated if sort_day(m['date'])==top}:
             out.append(f'{cid}: latest_step date {ls.get("date")} is not the newest milestone date {[m["date"] for m in dated if sort_day(m["date"])==top][0]}')
         if ls.get('is_check_date'):
             out.append(f'{cid}: latest_step is a milestone, not a check date')
+        # 0.7.29: latest_step.news is a copy of its row's news (the download and the home lead read the copy, the timeline the row);
+        # a row corrected without its copy left six chains saying two things, so the copy must equal the news of a row of that date
+        if ls.get('news') and ls['news'] not in [m.get('news') for m in dated if m['date']==ls.get('date')]:
+            out.append(f'{cid}: latest_step.news differs from the news of its {ls.get("date")} row; copy the row\'s news into latest_step')
     elif ls.get('date'):
         last=max([k.get('date') or '' for k in c.get('checks') or []] or [''])
         if not (ls.get('is_check_date') is True and ls['date']==last):
@@ -316,6 +325,10 @@ def validate_chains():
     none=read('icons.json').get('none',{})
     require(ids<=set(icons)|set(none),f'every chain has an icon in icons.json or a reason under "none": {sorted(ids-set(icons)-set(none))}')
     require(not set(icons)&set(none),f'icons.json lists a chain both with an icon and under "none": {sorted(set(icons)&set(none))}')
+    # 12-22: every chain at stage 2-4 has a daily probe of the signal for its next stage, or the reason none exists
+    tp=ROOT/'data'/'stage-triggers.json'
+    tbad=stage_triggers.problems(json.loads(tp.read_text(encoding='utf-8')),chains) if tp.exists() else ['data/stage-triggers.json is missing']
+    require(not tbad,'Stage triggers (data/stage-triggers.json):\n'+'\n'.join('  '+x for x in tbad[:40]))
     for cid,i in icons.items():
         require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
@@ -357,6 +370,12 @@ def validate_chains():
         ls=c['latest_step']
         require(ls.get('date') is None or DATE_RE.match(ls['date']),f'Latest step date: {cid}')
         bilingual({'en':ls.get('text'),'zh':ls.get('zh')},f'{cid}.latest_step')
+        require(ls.get('pq') in ('core','usability'),f'latest_step needs pq core or usability: {cid}')
+        ln=ls.get('news') or {}
+        if ln:
+            require(ln.get('en') and ln.get('zh') and re.search(PQ_EN,ln['en'],re.I) and re.search(PQ_ZH,ln['zh']),f'latest_step news must be bilingual and say quantum-resistant: {cid}')
+        else:  # a check or a one-line statement: its own text has to say it
+            require(re.search(PQ_EN,ls.get('text') or '',re.I) and re.search(PQ_ZH,ls.get('zh') or ''),f'latest_step without news must itself say post-quantum in both languages: {cid}')
         # A date on the review day is either our own check or a project event that happened that day: say which.
         require(ls.get('date')!=c['last_reviewed'] or isinstance(ls.get('is_check_date'),bool),f'Latest step dated on the review day needs is_check_date true or false: {cid}')
         for i,m in enumerate(c['milestones']):
@@ -369,12 +388,33 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+            # 0.7.29: every milestone says how it relates to post-quantum: core (the work itself), usability (decides whether post-quantum features can be used) or none (kept in the data, shown nowhere)
+            require(m.get('pq') in PQ_CLASSES,f'milestone needs pq core, usability or none: {w}')
+            if m.get('pq') in ('core','usability'):
+                nn=m.get('news') or {}
+                require(nn.get('en') and nn.get('zh'),f'milestone with pq {m.get("pq")} needs news.en and news.zh: {w}')
+                if nn.get('en') and nn.get('zh'):
+                    require(re.search(PQ_EN,nn['en'],re.I) is not None,f'news.en must say quantum-resistant or name a scheme: {w}')
+                    require(re.search(PQ_ZH,nn['zh'],re.I) is not None,f'news.zh must say 抗量子 or name a scheme: {w}')
+            else:
+                require(not m.get('news'),f'a milestone with pq none has no news: {w}')
             nws=m.get('news')
             if nws is not None:  # 0.7.17: the plain sentence a share text leads with while the event is fresh
                 require(isinstance(nws,dict) and nws.get('en') and nws.get('zh'),f'news has en and zh: {w}')
                 require(len(nws['en'])<=170 and len(nws['zh'])<=80,f'news is one or two short sentences: {w}')
                 require(re.search(r'(moved up a step|had new code|new proposal|was revised|往前走了一步|有新提案|有新代码|进度有调整)',nws['en']+nws['zh'],re.I) is None,f'news must say what happened, not that something moved: {w}')
-                require(len(m.get('date',''))==10 and m.get('source_url') and m.get('progress',True),f'news needs a day and a source: {w}')
+                require(m.get('source_url'),f'news needs a source: {w}')
+        if c.get('intro') is not None or c.get('intro_sources') is not None:  # 0.7.29: the project introduction of the Basics block
+            bilingual(c.get('intro') or {},f'{cid}.intro')
+            require(isinstance(c.get('intro_sources'),list) and c['intro_sources'],f'intro needs intro_sources: {cid}')
+            for u in c['intro_sources']: https(u,f'{cid}.intro_sources')
+        rw=c.get('recent_work')
+        if rw is not None:  # 0.7.29: what the team shipped or works on lately; the page shows it for 45 days
+            require(DATE_RE.match(rw.get('date') or ''),f'recent_work date: {cid}')
+            bilingual({'en':rw.get('en'),'zh':rw.get('zh')},f'{cid}.recent_work')
+            require(len((rw.get('en') or '').split())<=18,f'recent_work.en is at most 18 words: {cid}')
+            require(rw.get('url'),f'recent_work needs a url: {cid}')
+            https(rw.get('url'),f'{cid}.recent_work')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
@@ -667,6 +707,33 @@ def consensus_errors(chains,econ):
     return out
 
 
+def x_community_errors(root=None):
+    """data/attention/x_community.json: dates sorted and unique, counts whole numbers from 0, and a date already published never changes (compared with git HEAD)."""
+    import subprocess
+    root=root or ROOT
+    f=root/'data/attention/x_community.json'
+    if not f.exists(): return []
+    doc=json.loads(f.read_text()); out=[]
+    ids={c['id'] for c in read('chains.json')['chains']}
+    for cid,c in doc.get('chains',{}).items():
+        if cid not in ids: out.append(f'x_community: {cid} is not a chain on the site')
+        for k in ('days','quantum_days'):
+            ds=[x.get('date') for x in c.get(k,[])]
+            if not all(isinstance(d,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) for d in ds) or ds!=sorted(set(ds)): out.append(f'x_community: {cid}.{k} dates are ISO, sorted and unique')
+            if not all(type(x.get('count')) is int and x['count']>=0 for x in c.get(k,[])): out.append(f'x_community: {cid}.{k} counts are whole numbers from 0')
+    try:
+        old=json.loads(subprocess.run(['git','show','HEAD:data/attention/x_community.json'],cwd=root,capture_output=True,text=True,check=True).stdout)
+    except Exception:
+        return out
+    for cid,c in old.get('chains',{}).items():
+        for k,qk in (('days','query'),('quantum_days','quantum_query')):
+            if doc.get('chains',{}).get(cid,{}).get(qk)!=c.get(qk): continue  # the query changed (the old series is kept under superseded): a new series
+            new={x['date']:x['count'] for x in doc.get('chains',{}).get(cid,{}).get(k,[])}
+            for x in c.get(k,[]):
+                if new.get(x['date'])!=x['count']: out.append(f'x_community: {cid}.{k} {x["date"]} was {x["count"]} and may not change or disappear')
+    return out
+
+
 def corrections_errors(chains,root=ROOT):
     """A chain's newest "Now <date>" row (in the newest corrections issue that has one for it) must match the chain's latest
     milestone, so a later data change cannot leave it stale. An older issue's row is the record of that release (0.7.4,
@@ -771,6 +838,96 @@ def stage_text_errors(chains,holders,edge):
                         out.append(f"pages/edge-cases.json {sec['id']}: heading says stage {m.group(1)}; the chain is at stage {st[sec['id']]}: {t}")
     return out
 
+
+# 0.7.29 (final acceptance, 12-23): the same fact is written in several files and only some were updated. A sentence about now
+# (share line, For holders, the four answers, latest step, recent work, stage and algorithm lines) may not still promise a
+# step that a dated timeline row records as done, and may not call a proposal Draft or Final against its latest dated row.
+NOW_FIELDS=('holder_can_use_today','stage_basis','algo','note','migration','agility_note')
+def now_texts(c,holders,lines):
+    """(where, text) for every sentence of a chain that describes the present, in both languages."""
+    cid=c['id']; out=[]
+    def add(where,obj):
+        for t in json_strings(obj):
+            if isinstance(t,str) and t.strip(): out.append((where,t))
+    for f in NOW_FIELDS: add(f'chains.json {cid}.{f}',c.get(f))
+    for f in ('today','watch','next','can'): add(f'chains.json {cid}.four.{f}',(c.get('four') or {}).get(f))
+    ls=c.get('latest_step') or {}
+    add(f'chains.json {cid}.latest_step',{'en':ls.get('text'),'zh':ls.get('zh')})
+    rw=c.get('recent_work') or {}
+    add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
+    h=holders.get(cid) or {}
+    for f in ('today','signal','action','signal_items'): add(f'holders.json {cid}.{f}',h.get(f))
+    ln=lines.get(cid) or {}
+    add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
+    return out
+
+def past_rows(c,today):
+    return [m for m in c.get('milestones',[]) if re.fullmatch(r'\d{4}-\d{2}-\d{2}',m.get('date') or '') and m['date']<=today and not m.get('checked')]
+
+def row_text(m):
+    return ' '.join(x for x in (m.get('name'),m.get('zh'),(m.get('status') or {}).get('en'),(m.get('status') or {}).get('zh'),m.get('source_url')) if x)
+
+FUT_TESTNET=re.compile(r'\btestnet (?:is |was )?(?:expected|planned|scheduled|targeted|due)\b|\b(?:expect\w*|plan\w*|target\w*) (?:a |the |its )?testnet\b|测试网(?:预计|计划|拟|将于)|(?:预计|计划)[^。；]{0,10}测试网',re.I)
+NOT_RELEASED=re.compile(r'not (?:yet )?(?:a |in a |in any )?(?:GitHub )?release|is not released|尚未(?:作为 GitHub 版本)?发布|(?:还没|尚未)(?:进入|有)(?:正式版本|GitHub 发布版)',re.I)
+NOT_MERGED=re.compile(r'\bto (?:be )?merge\b|being merged|\bnot (?:yet )?merged\b|(?:still )?an open pull request|未合并|是否合并',re.I)
+VERSION=re.compile(r'(?<![\w.])v?(\d+\.\d+(?:\.\d+)?)(?![\w.])')
+PRNUM=re.compile(r'(?:pull request|PR) #(\d+)',re.I)
+def done_step_errors(chains,holders,lines,today):
+    """A present-tense sentence that still promises a testnet, a release or a merge which a dated timeline row records as done."""
+    out=[]
+    for c in chains:
+        rows=past_rows(c,today)
+        for where,t in now_texts(c,holders,lines):
+            if FUT_TESTNET.search(t):
+                done=[m for m in rows if m.get('type')=='testnet']
+                if done: out.append(f'{where}: says a testnet is still to come, but the {done[-1]["date"]} row records it: {t[:110]}')
+            for clause in re.split(r'[;；。]|\.\s',t):
+                if NOT_RELEASED.search(clause):
+                    for v in VERSION.findall(clause):
+                        rel=[m for m in rows if (re.match(r'released\b',(m.get('status') or {}).get('en') or '',re.I) or ((m.get('status') or {}).get('zh') or '').startswith('已发布')) and re.search(r'(?<![\d.])v?'+re.escape(v)+r'(?![\d.])',row_text(m))]
+                        if rel: out.append(f'{where}: says {v} is not released, but the {rel[-1]["date"]} row records the release: {t[:110]}')
+                if NOT_MERGED.search(clause):
+                    for n in PRNUM.findall(clause):
+                        mer=[m for m in rows if ((m.get('status') or {}).get('en') or '').lower().startswith('merged') and re.search(r'(?:pull request|PR) #'+n+r'\b|/pull/'+n+r'\b',row_text(m),re.I)]
+                        if mer: out.append(f'{where}: says pull request #{n} is not merged, but the {mer[-1]["date"]} row records the merge: {t[:110]}')
+    return out
+
+PROP=re.compile(r'\b(SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?(\d+)\b')
+STATUS_EN=re.compile(r'\b(Draft|Final|Review|Last Call|Living|Stagnant|Withdrawn|Accepted|Implemented|Activated)\b')
+STATUS_ZH={'草案':'Draft','终稿':'Final','审阅中':'Review'}
+def prop_id(m): return f'{m.group(1)}-{m.group(2)}'
+def row_status(m):
+    """{proposal id: status} that one timeline row states: a sentence naming one proposal and a status word (the last one, so
+    "from Draft to Final" is Final), or the row's status line when the row names one proposal."""
+    st={}
+    for sent in re.split(r'[;。；]|\.\s',m.get('name') or ''):
+        ids={prop_id(x) for x in PROP.finditer(sent)}
+        w=STATUS_EN.findall(sent)
+        if len(ids)==1 and w and not re.search(r'\bmerged\b(?! as)',sent.split(w[-1])[0][-12:]):
+            st[ids.pop()]=w[-1]
+    ids={prop_id(x) for x in PROP.finditer(m.get('name') or '')}
+    s0=STATUS_EN.match((m.get('status') or {}).get('en') or '')
+    if len(ids)==1 and s0: st.setdefault(next(iter(ids)),s0.group(1))
+    return st
+NOW_STATUS=[re.compile(r'\b(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)\s*\((?P<w>Draft|Final|Review)\)'),
+            re.compile(r'\b(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)\b[^.;]{0,60}?\b(?:is|remains|still)\b(?: still)?(?: an?| marked)? (?P<w>[Dd]raft|[Ff]inal|in Review)\b'),
+            re.compile(r'(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)（(?P<w>草案|终稿)）'),
+            re.compile(r'(?P<id>(?:SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?\d+)[^。；]{0,30}?(?:仍是|仍为|已定为|已是|现为)(?P<w>草案|终稿|审阅中)')]
+def proposal_status_errors(chains,holders,lines,today):
+    """"Draft" or "Final" for a proposal in a sentence about now must be the status of its latest dated timeline row that states one."""
+    out=[]
+    for c in chains:
+        last={}
+        for m in sorted(past_rows(c,today),key=lambda m:sort_day(m['date'])):
+            last.update(row_status(m))
+        for where,t in now_texts(c,holders,lines):
+            for rx in NOW_STATUS:
+                for m in rx.finditer(t):
+                    pid=re.sub(r'^([A-Z]+)[- ]?','\\1-',m.group('id'))
+                    w=m.group('w'); w=STATUS_ZH.get(w,w).replace('in Review','Review').capitalize() if w not in STATUS_ZH else STATUS_ZH[w]
+                    if pid in last and last[pid].lower()!=w.lower():
+                        out.append(f'{where}: calls {pid} {w}, but its latest timeline row says {last[pid]}: {t[:110]}')
+    return out
 
 def notes_errors(root=ROOT, site=None):
     """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
@@ -913,6 +1070,8 @@ def validate():
     validate_chains()
     errs=corrections_errors(read('chains.json')['chains'])
     require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
+    errs=x_community_errors()
+    require(not errs,'x_community.json:\n  '+'\n  '.join(errs))
     errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
     bad=issuance_errors(read('token-economics.json'))
     require(not bad,'Issuance category contradicts the note:\n'+'\n'.join('  '+x for x in bad))
@@ -925,6 +1084,11 @@ def validate():
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
+    today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
+    bad=done_step_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
+    require(not bad,'A sentence about now promises a step the timeline records as done (0.7.29):\n'+'\n'.join('  '+x for x in bad))
+    bad=proposal_status_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
+    require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))

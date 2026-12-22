@@ -15,6 +15,8 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import attention
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -85,7 +87,8 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
         if plo < e['date'] <= upto and e.get('url') and not e.get('np') and (e['id'], e['date']) not in moved:
             h = hashlib.sha256(f"{e['url']}\n{e['en']}".encode('utf-8')).hexdigest()[:6]
             keep.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], 'en': e['en'], 'zh': e.get('zh'),
-                         'url': e['url'], 'slug': f"{e['id']}-{e['date']}-p{h}", 'fresh': True})
+                         'url': e['url'], 'slug': f"{e['id']}-{e['date']}-p{h}", 'fresh': True,
+                         **({'news': {'en': e['news']['en'], 'zh': e['news']['zh']}} if (e.get('news') or {}).get('en') and (e.get('news') or {}).get('zh') else {})})
     return keep
 
 
@@ -256,6 +259,12 @@ def up_of(views):
     return {'n': len(maj), 'k': sum(1 for v in maj if v['stage'] >= 4), 'nat': len(nat)}
 
 
+def broken_genesis_year(v):
+    """The year of the published break of the signature set a chain used from genesis (still accepted, role legacy), or None."""
+    r = next((r for r in v.get('sig_sets') or [] if r.get('role') == 'legacy' and r.get('break') and r.get('since_tag') == 'genesis'), None)
+    return int(r['break']['date'][:4]) if r else None
+
+
 def post_of(v, lang, asof):
     """A chain's facts for its share text: mini() plus the group, the ticker, whether its network restarted and its plain line
     (data/share-lines.json). Nothing of the entry's own sentences goes into a post."""
@@ -264,6 +273,10 @@ def post_of(v, lang, asof):
         c['k'] = v['ticker']
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
+    # 0.7.29: a chain whose genesis signature set has a published break (Raqcoin) is never called quantum-resistant "since its first
+    # block"; bk is the year of the break, and the share text says the old keys still work
+    if broken_genesis_year(v):
+        c['bk'] = broken_genesis_year(v)
     ln = line_of(v, lang)
     if ln:
         c['v'] = ln
@@ -309,6 +322,8 @@ def news_facts(f, v, lang, up=None):
     """One item of the news style (flash_items): the chain, the day, and the stage change or the progress line."""
     o = {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
          'c': post_of(v, lang, None), 'tx': {'en': f.get('en'), 'zh': f.get('zh')}}
+    if f.get('news'):  # 0.7.29: the event's own plain sentence, not the chain's newest one (which may be a later event)
+        o['nw'] = {'d': f['date'], 'en': f['news']['en'], 'zh': f['news']['zh']}
     return dict(o, up=up) if up else o
 
 
@@ -423,7 +438,7 @@ def _facts(lang, rel, d, ctx):
         days = [w[0] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:] + [a['from']]
         bars = weeks + [a['all']]
         pk = max(range(len(bars)), key=lambda i: bars[i]) if bars else None
-        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), \
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': attention.pct_round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), \
             {'w': bars, **({'pk': pk, 'pkd': days[pk]} if pk is not None and len(days) == len(bars) else {})}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}

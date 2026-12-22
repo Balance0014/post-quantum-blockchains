@@ -218,7 +218,7 @@ class Workflow(unittest.TestCase):
     def test_the_patrol_runs_it_and_puts_its_report_in_the_issue_for_a_person(self):
         wf = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn('scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md"', wf)
-        self.assertRegex(wf, r'\[ -s "\$r/proposals\.md" \] && \{[^}]*proposals\.md')
+        self.assertRegex(wf, r'(?:\[ -s "\$r/proposals\.md" \] && \{[^}]*proposals\.md|for x in [a-z ]*\bproposals\b[a-z ]*; do\s+\[ -s "\$r/\$x\.md" \] && \{[^}]*\$x\.md)')  # one line each, or the loop over the report names (12-22)
         self.assertIsNotNone(re.search(r'scripts/new_proposals\.py', (ROOT / 'scripts' / 'main_checks.sh').read_text()))
 
 

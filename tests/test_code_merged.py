@@ -161,7 +161,7 @@ class Workflow(unittest.TestCase):
     def test_the_patrol_runs_it_and_puts_its_report_in_the_issue_for_a_person(self):
         wf = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn('scripts/code_merged.py --write --report "$RUNNER_TEMP/codemerged.md"', wf)
-        self.assertRegex(wf, r'\[ -s "\$r/codemerged\.md" \] && \{[^}]*codemerged\.md')
+        self.assertRegex(wf, r'(?:\[ -s "\$r/codemerged\.md" \] && \{[^}]*codemerged\.md|for x in [a-z ]*\bcodemerged\b[a-z ]*; do\s+\[ -s "\$r/\$x\.md" \] && \{[^}]*\$x\.md)')  # one line each, or the loop over the report names (12-22)
 
 
 if __name__ == '__main__':

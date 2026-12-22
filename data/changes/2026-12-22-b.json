@@ -1,0 +1,316 @@
+{
+ "date": "2026-12-22",
+ "kind": "corrections",
+ "version": "0.7.29",
+ "about": "Facts changed in data on 2026-12-21, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Litecoin publishes a post-quantum plan; Sei's SIP-5 passes its vote and is marked Final",
+  "zh": "莱特币发布抗量子计划；Sei 的 SIP-5 通过投票并定为终稿"
+ },
+ "chains": [
+  {
+   "chain": "sei",
+   "short": {
+    "en": "SIP-5 passed its vote and is Final; code in open pull requests",
+    "zh": "SIP-5 投票通过并定为终稿；代码在未合并的 PR 中"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added two 22 Dec 2026 rows: SIP-5 was marked Final, and six pull requests with its validator-key code were opened in sei-chain, none merged. No code is live, so the stage stays 2.",
+     "zh": "补上 2026-12-22 两行：SIP-5 定为终稿；sei-chain 提交了六个含验证者密钥代码的 PR，均未合并。没有上线的代码，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 20 Dec 2026 row: text proposal 132 for SIP-5 passed with no votes against.",
+     "zh": "补上 2026-12-20 一行：SIP-5 的文本提案 132 获通过，无反对票。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row: SIP-5 was expanded to ML-DSA-44 validator keys and optional SLH-DSA backup keys (pull request #22).",
+     "zh": "补上 2026-12-16 一行：SIP-5 扩充为验证者 ML-DSA-44 密钥和可选的 SLH-DSA 备用密钥（PR #22）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "Hooke precompiles live on the Chapel testnet",
+    "zh": "Hooke 预编译已在 Chapel 测试网生效"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The stage sentence said the testnet had no such feature; since the Hooke upgrade of 21 Dec 2026 the precompiles answer on Chapel (read from the chain). Contracts can verify the signatures; accounts still sign classically, so the stage stays 2.",
+     "zh": "阶段说明原写测试网尚无此功能；自 2026-12-21 Hooke 升级起，预编译已在 Chapel 测试网应答（链上读取）。合约可以验证这类签名，账户仍用传统签名，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "MIP-27 moved to Review",
+    "zh": "MIP-27 转为审阅中"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "MIP-27 is now in Review, not Draft.",
+     "zh": "MIP-27 现为审阅中，不再是草案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "SLH-DSA added to TIP-899",
+    "zh": "TIP-899 加入 SLH-DSA"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: SLH-DSA joined TIP-899 under its own governance switch, off by default.",
+     "zh": "补上 2026-12-18 一行：TIP-899 加入 SLH-DSA，有单独的治理开关，默认关闭。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "block signing with ML-DSA-44 recorded",
+    "zh": "补记 ML-DSA-44 区块签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row from the project's docs: block producers and finalizers sign with ML-DSA-44. Not read from the chain by us; the stage stays 4.",
+     "zh": "据项目文档补上 2026-12-17 一行：出块和最终确认节点用 ML-DSA-44 签名。我们未在链上读取；阶段仍为 4。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "Developers publish a post-quantum plan; stage 0 to 1",
+    "zh": "开发者发布抗量子计划；阶段 0 升到 1"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Raised from 0 to 1: on 21 Dec 2026 David Burkett published \"Post-Quantum Plan for Litecoin\" and the official Litecoin account shared it as the developers' plan. MWEB would become exit-only only on credible evidence of a threat, and holders need do nothing. No LIP and no released code yet.",
+     "zh": "由 0 升到 1：2026-12-21 David Burkett 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。只有出现可信的威胁证据，MWEB 才会改为只出不进，持币人无需做任何事。目前没有 LIP，也没有发布代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 row (an outside contributor's regtest tests of hybrid signatures; it does not raise the stage) and the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-12 一行（外部贡献者在 regtest 上测试混合签名，不提高阶段）和 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "Testnet target for ML-DSA-87 keys restated",
+    "zh": "重申 ML-DSA-87 密钥上测试网的目标"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: the official account restated the Q1 2027 testnet target; HIP-1594 to 1596 are open and none is merged.",
+     "zh": "补上 2026-12-21 一行：官方账号重申 2027 年第一季度上测试网的目标；HIP-1594 至 1596 均未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "Draft FIP for f5 post-quantum addresses",
+    "zh": "f5 抗量子地址的 FIP 草稿"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row (draft FIP pull request #1339) and the 21 Dec 2026 row (the official plan restated).",
+     "zh": "补上 2026-12-17 一行（FIP 草稿 PR #1339）和 2026-12-21 一行（官方重申计划）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "Official SDK supports SLH-DSA accounts",
+    "zh": "官方 SDK 支持 SLH-DSA 账户"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added the tool holders can use: the official Aptos TypeScript SDK supports SLH-DSA-SHA2-128s accounts from version 8.0 (released 4 Dec 2026).",
+     "zh": "补上持币人可用的工具：Aptos 官方 TypeScript SDK 从 8.0 版（2026-12-04 发布）起支持 SLH-DSA-SHA2-128s 账户。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "SLH-DSA pull request was already merged",
+    "zh": "SLH-DSA 的 PR 其实已合并"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The \"what to watch\" line still said pull request #746 (SLH-DSA) was not merged; it was merged on 16 Dec 2026 and is not yet in a release.",
+     "zh": "「接下来看什么」一句仍写 PR #746（SLH-DSA）未合并；它已于 2026-12-16 合并，尚未进入正式版本。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "Release 2.7.0 published",
+    "zh": "2.7.0 版已发布"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: release 2.7.0, whose witness version 6 rules switch on at mainnet block 131,000. The 7 Dec row no longer says 2.7.0 has no release.",
+     "zh": "补上 2026-12-18 一行：2.7.0 版发布，其 witness version 6 规则将在主网第 131,000 个区块启用。2026-12-07 一行不再写 2.7.0 未发布。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "v35 upgrade applied on mainnet",
+    "zh": "v35 升级已在主网生效"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: the v35 upgrade was applied at height 27,328,000; it adds ML-DSA-65 login checks, account keys are unchanged, so the stage stays 4. The 18 Dec row no longer says mainnet still runs v34. The signature notes now say mainnet runs v35 and still accepts ML-DSA-65.",
+     "zh": "补上 2026-12-22 一行：v35 升级在高度 27,328,000 生效，加入 ML-DSA-65 登录验签，账户密钥不变，阶段仍为 4。2026-12-18 一行不再写主网仍运行 v34。签名说明改为主网现为 v35，仍接受 ML-DSA-65。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "Zodl for Android supports post-quantum addresses",
+    "zh": "安卓版 Zodl 支持抗量子地址"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The holder answer said Zodl does not support post-quantum addresses yet; Zodl for Android 3.23.0 (18 Dec 2026) adds them. Zodl's public iOS code does not mention them.",
+     "zh": "持币人一栏原写 Zodl 还不支持抗量子地址；安卓版 Zodl 3.23.0（2026-12-18）已加入。Zodl 公开的 iOS 代码没有提到。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 17 Oct 2025 line no longer says Zcash finalized a recovery design: ZIP 2005 is an outline and on its own does not make Zcash quantum-resistant.",
+     "zh": "2025-10-17 一行不再写 Zcash「定稿」了恢复设计：ZIP 2005 只是概述，本身不能让 Zcash 抗量子。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "Proposals credited to their authors",
+    "zh": "提案写明作者"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 15 Oct, 28 Nov and 17 Dec 2026 lines said Cardano proposed them; they come from an outside team (Quantova) and a community author.",
+     "zh": "2026-10-15、11-28、12-17 三行原写是 Cardano 提的；实际来自外部团队 Quantova 和一位社区作者。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "Rainbow no longer called quantum-resistant without its caveats",
+    "zh": "不再无保留地称 Rainbow 抗量子"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Four lines called its Rainbow signatures quantum-resistant; they now say the original set was broken in 2022, old keys still work and the default set 274 has no public analysis.",
+     "zh": "四行原称其 Rainbow 签名抗量子；现写明原参数 2022 年被攻破、旧密钥仍可用、默认配置 274 没有公开分析。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "P2MR line says what it protects",
+    "zh": "P2MR 一行写清保护范围"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 11 Feb 2026 line now says P2MR (BIP-360) resists only long-exposure attacks; keys shown while a spend confirms are not covered.",
+     "zh": "2026-02-11 一行现写明 P2MR（BIP-360）只防长时间暴露的攻击，转出确认期间露出的公钥不在其内。"
+    }
+   ]
+  }
+ ]
+}

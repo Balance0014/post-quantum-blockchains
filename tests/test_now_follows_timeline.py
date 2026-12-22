@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""A sentence about now may not contradict a dated timeline row (0.7.29 final acceptance, 12-23).
+
+The same fact is written in several files (chains.json, holders.json, share-lines.json) and only some were updated: BNB Chain's
+share line still said "a testnet is expected around January 2027" after the 21 Dec testnet row; Sei's pages said SIP-5 "is still
+a Draft" after it was marked Final; Soqucoin's latest step said 2.7.0 "is not yet a GitHub release" after the release. This runs
+scripts/validate.py's two checks on small fixtures, and on the real data.
+
+  python3 -B tests/test_now_follows_timeline.py
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import validate as V  # noqa: E402
+
+
+def row(date, type_, name, status_en, **kw):
+    m = {'date': date, 'type': type_, 'name': name, 'zh': '行', 'status': {'en': status_en, 'zh': '状态'}, 'source_url': 'https://example.org/r'}
+    m.update(kw)
+    return m
+
+
+def chain(rows, **kw):
+    c = {'id': 't', 'stage': 2, 'milestones': rows, 'latest_step': {'date': rows[-1]['date'], 'text': 'x', 'zh': 'x'}}
+    c.update(kw)
+    return c
+
+
+class DoneSteps(unittest.TestCase):
+    def test_a_testnet_still_expected_after_the_testnet_row(self):
+        c = chain([row('2026-12-21', 'testnet', 'Live on the testnet.', 'On the testnet')])
+        lines = {'t': {'en': 'A testnet is expected around January 2027.', 'zh': '测试网预计 2027 年 1 月前后上线。'}}
+        bad = V.done_step_errors([c], {}, lines, '2026-12-22')
+        self.assertEqual(len(bad), 2, bad)
+        self.assertEqual(V.done_step_errors([c], {}, lines, '2026-12-20'), [], 'a row dated after today is not done yet')
+        lines = {'t': {'en': 'It is on the testnet only. No mainnet date has been given.', 'zh': '目前只在测试网上，主网日期还没公布。'}}
+        self.assertEqual(V.done_step_errors([c], {}, lines, '2026-12-22'), [])
+
+    def test_a_version_not_released_after_its_release_row(self):
+        rows = [row('2026-12-07', 'code', 'Release notes for 2.7.0.', 'Planned; not released'),
+                row('2026-12-18', 'code', 'Core 2.7.0 is released.', 'Released; activates at block 131,000')]
+        c = chain(rows, latest_step={'date': '2026-12-18', 'text': 'The notes plan block 131,000; 2.7.0 is not yet a GitHub release.', 'zh': '2.7.0 尚未作为 GitHub 版本发布。'})
+        self.assertEqual(len(V.done_step_errors([c], {}, {}, '2026-12-22')), 2)
+        self.assertEqual(V.done_step_errors([c], {}, {}, '2026-12-10'), [], 'before the release row only "planned; not released" is on file')
+
+    def test_a_pull_request_not_merged_after_its_merge_row(self):
+        c = chain([row('2026-12-16', 'code', 'Pull request #746 merged: SLH-DSA support.', 'Merged')])
+        h = {'t': {'signal': {'en': 'Watch for pull request #746 to merge.', 'zh': '关注 PR #746 是否合并。'}}}
+        self.assertEqual(len(V.done_step_errors([c], h, {}, '2026-12-22')), 2)
+        h = {'t': {'signal': {'en': 'SLH-DSA support (pull request #746) was merged and is not yet in a release.', 'zh': 'x'}}}
+        self.assertEqual(V.done_step_errors([c], h, {}, '2026-12-22'), [])
+
+
+class ProposalStatus(unittest.TestCase):
+    ROWS = [row('2026-07-27', 'proposal', 'SIP-5 is merged as Draft.', 'Draft'),
+            row('2026-12-22', 'proposal', "SIP-5's status changes from Draft to Final (sips pull request #24).", 'Final; no code merged')]
+
+    def test_draft_after_a_final_row(self):
+        c = chain(self.ROWS, algo={'en': 'SIP-5 (Draft) proposes ML-DSA-44.', 'zh': 'SIP-5（草案）提议用 ML-DSA-44。'},
+                  holder_can_use_today={'en': 'Not yet: SIP-5 is still a Draft with no code.', 'zh': '目前不能：SIP-5 仍是草案。'})
+        bad = V.proposal_status_errors([c], {}, {}, '2026-12-22')
+        self.assertEqual(len(bad), 4, bad)
+        self.assertEqual(V.proposal_status_errors([c], {}, {}, '2026-12-21'), [], 'before the Final row, Draft is right')
+
+    def test_final_matches(self):
+        c = chain(self.ROWS, algo={'en': 'SIP-5 (Final) specifies ML-DSA-44.', 'zh': 'SIP-5（终稿）规定用 ML-DSA-44。'})
+        self.assertEqual(V.proposal_status_errors([c], {}, {}, '2026-12-22'), [])
+
+    def test_a_row_with_two_proposals_and_one_status_line_is_not_read_as_either(self):
+        self.assertEqual(V.row_status(row('2026-12-14', 'proposal', 'BEPs pull request #743 updates BEP-736; BEP-713 is open.', 'Merged')), {})
+
+
+class RealData(unittest.TestCase):
+    def test_the_data_passes_both_checks(self):
+        r = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf-8'))
+        ch, h, s = r('chains.json')['chains'], r('holders.json'), r('share-lines.json')
+        today = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
+        self.assertEqual(V.done_step_errors(ch, h, s, today), [])
+        self.assertEqual(V.proposal_status_errors(ch, h, s, today), [])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

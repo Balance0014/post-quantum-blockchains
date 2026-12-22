@@ -155,12 +155,6 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fig-h p{font-size:var(--t-sm);color:var(--ink-2)}
 .fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
 .ld-grid{isolation:isolate}
-.wm-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:var(--wm-o);text-align:center;overflow:hidden} /* 12-03 15:14: above the data so no fill or line covers it; faint enough that the data reads through */
-.wm-s{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;--wf:clamp(22px,3.2vw,34px)}
-.wm-s text{text-anchor:middle;dominant-baseline:central}
-/* the two lines sit as the old two-line block did: name 8.8 px above the middle, address below it */
-.wm-h{font:700 var(--wf)/1.1 var(--f-body);letter-spacing:-.01em;transform:translateY(-8.8px)}
-.wm-u{font:500 12px/1.3 var(--f-mono);transform:translateY(calc(var(--wf) * .55 + 1px))}
 .fig-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}
 .fig-f .acts{display:flex;gap:var(--sp-4)}
 .fig-f a{color:var(--ink-2);text-decoration:none;font-weight:500;display:inline-flex;gap:var(--sp-1);align-items:center}@media (hover:hover){.fig-f a:hover{color:var(--accent-ink);text-decoration:underline}}
@@ -817,6 +811,10 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .dsc>summary::-webkit-details-marker{display:none}
 .dsc>summary>.chev{flex:none;margin-left:0}
 .dsc[open]>summary>.chev{transform:rotate(180deg)}
+/* 0.7.28: a chain page's evidence, one closed row under a section-sized title; open, a tight list (the type of each source beside it) */
+.ev-d>summary{color:var(--ink);gap:var(--sp-3)}.ev-d>summary h2{margin:0;font-size:var(--t-xl)}.ev-d>summary .ev-n{font-size:var(--t-sm);font-weight:500;color:var(--ink-3)}
+.ev-b{display:grid;gap:var(--sp-2)}.ev-b ul.src{gap:0;line-height:20px;font-size:var(--t-sm)}.ev-b ul.src li{padding-block:12px}
+.ev-b .src a{display:inline-block;vertical-align:top;min-height:0;padding-block:12px;margin-block:-12px}.ev-b .src .sk{display:inline;margin-left:8px;white-space:nowrap} /* a row is 44px: each link's finger area (12px above and below its 20px line) is its row's padding, so the lines sit 20px apart within a row and the bullet stays on the first */
 @media (hover:hover){.dsc>summary:hover{color:var(--ink)}}
 .dd.open .chev{transform:rotate(180deg)}
 .dd-list{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:100%;width:max-content;max-width:min(320px,90vw);margin:0;padding:var(--sp-1);list-style:none;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop);outline:none}
@@ -996,8 +994,8 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .fls{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .fl{display:inline-block;font-size:var(--t-xs);line-height:1.3;padding:1px 7px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--ink-2);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
 .cap .fls{margin:0 0 0 auto}
-/* narrow phones: the brand name wraps onto two lines instead of being cut off */
-@media (max-width:440px){.brand .bn{font-size:14px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;hyphens:manual}}
+/* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
+@media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand{min-width:44px}} /* the logo alone is still a 44px tap target */
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and
@@ -1016,11 +1014,11 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #charts{contain-intrinsic-size:auto 700px}
 #fig-algo{contain-intrinsic-size:auto 70px}
 #contact{contain-intrinsic-size:auto 510px}
-.figs{contain-intrinsic-size:auto 580px}
+.figs{contain-intrinsic-size:auto 530px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 560px}
-.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 540px} /* the home answer card: 500 to 600 px tall on a phone (0.7.27: a row of answer-page links) */
-@media (max-width:440px){.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 600px}} /* two links under the answer wrap on a narrow phone */
+.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 300px} /* the home answer card: 280 to 330 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
+.layer.below-fold{contain-intrinsic-size:auto 1020px} /* 0.7.29: the progress strip, the native-chains card with each recent-work line whole, the X card: 850 to 1200 px on a phone */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
@@ -1030,6 +1028,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 880px}
   #fig-algo{contain-intrinsic-size:auto 400px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
+  .layer.below-fold{contain-intrinsic-size:auto 840px} /* 710 to 1050 px from 641 to 900 */
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 212 to 236 px from 641 px up */
   footer.site{contain-intrinsic-size:auto 126px}
 }
 @media (min-width:900px){
@@ -1043,7 +1043,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 800px}
   #fig-algo{contain-intrinsic-size:auto 365px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 390px} /* 0.7.27: the home answer card with its answer-page links, 340 to 440 px */
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
+  .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
 }
 @media (min-width:1000px){
   #chains{contain-intrinsic-size:auto 2550px}
@@ -1097,7 +1098,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .snip-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:6px 6px 6px var(--sp-3);border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-sm);color:var(--ink-2)}
 .snip pre{margin:0;padding:10px var(--sp-3);font:var(--t-xs)/1.6 var(--f-mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .btn.sm{min-height:32px;padding:4px 12px;font-size:var(--t-xs)}
-.row-btns{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.row-btns{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.row-btns .btn{white-space:normal} /* a label longer than a 320px phone's row wraps inside its button instead of widening the page */
 .row-btns .rb-l{flex-basis:100%;font-size:14px;color:var(--ink-2)}
 .dpage .scale td code{white-space:normal;overflow-wrap:anywhere}
 #check-x .ei{display:grid;gap:var(--sp-2)}
@@ -1150,9 +1151,9 @@ footer.site{contain-intrinsic-size:auto 280px}
 
 
 /* signature size scatter (P108) */
-.sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
-.sigsz-h h2{margin:0;font-size:var(--t-xl)}
+.sigsz{margin:var(--sp-6) 0 var(--sp-4);padding:var(--sp-4) var(--sp-4) var(--sp-1);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.sigsz-h{display:flex;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
+.sigsz-h h2{margin:0;font-size:var(--t-xl);flex:1 1 0;min-width:0}
 /* 0.7.24: one segmented control, both halves on one line, as a mode switch looks in a mature product */
 .sigsz-tog{display:inline-flex;gap:0;margin:var(--sp-3) 0 var(--sp-2);padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
 .sigsz-tog .btn{border:0;border-radius:999px;background:none;min-height:36px;padding-inline:14px;white-space:nowrap;color:var(--ink-2)}
@@ -1166,10 +1167,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-tk{stroke:var(--sigsz-axis);stroke-width:1.25}
 .sigsz-t{fill:var(--sigsz-tick);font-size:12px;font-family:var(--f-body)}
 .sigsz-ax{fill:var(--ink);font-size:13px;font-weight:600;font-family:var(--f-body)}
-.sigsz-foot{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:var(--sp-3) 0 0}
-.sigsz-foot p{margin:0}
-.sigsz-foot .fig-wm{min-width:min(100%,390px)}
-@media(max-width:640px){.sigsz-foot .fig-wm{min-width:105px}}
+.sigsz-foot{margin:var(--sp-3) 0 0}
 .sigsz-more{margin:var(--sp-2) 0 0;color:var(--ink-3);font-size:var(--t-sm)}
 .sigsz-more p{margin:var(--sp-2) 0 0}
 .sigsz-n{fill:#fff;font:700 14px var(--f-body);pointer-events:none}
@@ -1362,7 +1360,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .fon{font:600 11px/18px var(--f-mono);min-width:18px;padding:0 5px;border-radius:var(--r-full);background:var(--accent);color:var(--bg);text-align:center}
 /* finger-sized targets on touch screens and on any narrow window (a phone may not report a coarse pointer) */
 @media (pointer:coarse), (max-width:640px){
-  .btn,.fbtn,.dd-btn,.link-btn,.seg button,.legend6 button{min-height:44px}
+  .btn,.fbtn,.dd-btn,.link-btn,.seg button,.legend6 button,.dd-list li{min-height:44px}
   .btn.icon{width:44px}
   /* the "?" keeps its 16px ring, drawn inside a 44px button; negative margins keep the line as tall as before */
   .term.i{position:relative;width:44px;height:44px;margin:-14px -14px -14px calc(var(--sp-1) - 14px);border:0;border-radius:var(--r-full)}
@@ -1392,13 +1390,13 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   /* a defined term in a section label: the dotted line stays under the word, the target is 44px */
   .scope-l .term{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px;border-bottom:0;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
   /* a source on its own line ("Source: github.com ↗"), in a list of sources or in a table cell: the line grows to 44px */
-  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-flex;align-items:center;min-height:44px}
+  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-block;vertical-align:top;min-height:44px} /* 0.7.28: a block that wraps like text, not inline-flex: a flex link laid each word group of a long title out as a column ("post-quantum world" stacked, 老板 12-21); top-aligned, so its first line sits on the line of the words or bullet before it */
   /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
   #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.tl-closed a,.v-k{position:relative} /* .tl-closed: "Closed without merge: A (date) link; B (date) link", links inside one sentence */
   #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after,.tl-closed a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .v-k::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
   .ql li > a,.qnames a,.box .row a,.am,.rc,.rr,.qrisk{min-height:44px;box-sizing:border-box}
-  .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
+  .ql li > a,.qnames a,.box .row a{display:inline-block;vertical-align:top;padding-block:11px}
   .cum .pt::after{content:"";position:absolute;inset:-18px;border-radius:50%} /* 8px dot + 2 x 18 = a 44px target (12-16) */
   .xc{position:relative}.xc::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px} /* a chain name on /x/: 20px line + 2 x 12 */
 }
@@ -1729,6 +1727,8 @@ body:has(.fsheet.open) .totop{display:none}
 .holder .crd{margin-top:var(--sp-3)}
 @media (max-width:640px){
   .share-b{min-height:44px;padding-inline:14px}
+  /* 0.7.28: a Share that sits in a heading row is the round icon alone (its name is its aria-label) */
+  .share-b.ico{width:44px;padding:0;justify-content:center}.share-b.ico > span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.share-b.ico svg{width:16px;height:16px}
   .wm{font-size:10px}
   .share-pop{position:fixed;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:86dvh;overscroll-behavior:contain}
   .sp-l .btn,:is(.sp-cite,.sp-txt) .btn,.sp-r > a,.sp-dl > a{min-height:44px;display:inline-flex;align-items:center}
@@ -1869,6 +1869,8 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 /* home: one card for quantum talk on X (0.7.3), and the lead-in before the chains on mainnet today */
 .kpis:has(> .talk){display:block;max-width:620px;margin-inline:0;padding:0;overflow:visible}
 .kpi.talk{display:grid;gap:6px}
+.xk-main::after{content:"";position:absolute;inset:0}.talk :is(.term,.xk-go+.xk-go){position:relative;z-index:1} /* 0.7.28: the whole card opens the attention page; the keyboard ring stays on its link */
+@media (hover:hover){.talk:has(.xk-main:hover){border-color:var(--ink-3)}}
 .talk-h{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm)}
 .talk-go{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
 .kpi.talk .xk-n{display:block;margin-top:6px} /* inside the description; on a phone it runs on after it (below) */
@@ -1936,7 +1938,6 @@ main:focus{outline:none}
 .hot-c .en-y{padding-left:var(--sp-3);color:var(--si)}
 .hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
 .of-cd{margin:var(--sp-2) 0 0;color:var(--ink-2);font-size:var(--t-sm)}.of-cd b{font-size:var(--t-lg);color:var(--ink)} /* O4: neutral, not an alarm */
-.answer .sc-mark{margin:var(--sp-2) 0 0;font:500 11.5px/1.4 var(--f-body);color:var(--ink-3)} /* O8: a screenshot of the stage card keeps where it came from */
 /* F1: the algorithm matrix, family by stage */
 .amx-w{overflow-x:auto;scrollbar-width:thin}
 .amx{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
@@ -1978,12 +1979,9 @@ main:focus{outline:none}
 .ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .yr-list .yl{margin-top:2px}
-.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink-3);opacity:1;pointer-events:none;user-select:none}
-.fig-wm text{text-anchor:end;dominant-baseline:central;font:500 11px var(--f-mono)}
 @media (max-width:640px){
   .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
   .sr-b{padding:4px 2px}
-  .fig-wm .wm-u2{display:none}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
 .am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
@@ -2075,15 +2073,13 @@ main:focus{outline:none}
   .kpi.talk .v svg{width:clamp(140px,16vw,220px);height:auto}.kpi.talk .v svg polyline{vector-effect:non-scaling-stroke}
 }
 @media (max-width:640px){
-  /* a chart head on a phone: the title (with its fold button) has the first line; scope, Share and other chips go below */
-  figure .fig-h .fig-t > h2,figure .fig-h .fig-t > h3{flex:1 1 calc(100% - 60px);margin-right:0}
-  figure .fig-h .fig-t > .mf-b{order:1}
-  figure .fig-h .fig-t > :not(h2):not(h3):not(.mf-b):not(.term){order:2}
-  figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 100px)} /* the ⓘ stays beside the title */
+  /* a chart head on a phone: the title, its round Share and its fold button share the first line (0.7.28: Share no longer takes a row
+     of its own under the title); scope and other chips go below */
+  figure .fig-h .fig-t > h2,figure .fig-h .fig-t > h3{flex:1 1 calc(100% - 112px);margin-right:0}
+  figure .fig-h .fig-t > :is(.mf-b,.fig-sh){order:1}
+  figure .fig-h .fig-t > :not(h2):not(h3):not(.mf-b):not(.term):not(.fig-sh){order:2}
+  figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 152px)} /* the ⓘ stays beside the title */
   figure .fig-h .fig-t > h2 + .scope-l,figure .fig-h .fig-t > h3 + .scope-l{margin-left:0}
-  /* the watermark keeps only "@balance0014", a little smaller, so the address line does not cross data labels */
-  .wm-u,.wm-c-svg text:nth-child(2){display:none}
-  .wm-s{--wf:20px}.wm-h{transform:none}
   /* native-chain names wrap to two lines instead of being cut; cards in a row keep one height */
   .en-nat .en-l .hot-c > b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 }
@@ -2107,6 +2103,9 @@ main:focus{outline:none}
 .lp-tab .lp-s a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} /* the link is inline-flex by default, where the ellipsis does not apply and the line was cut dead */
 @media (max-width:760px){.lp-tab .lp-s{white-space:normal}.lp-tab .lp-s a{display:inline;overflow-wrap:anywhere}}
 .lp-tab tr.np .lp-t{color:var(--ink-3)}
+.xc-ch{font-weight:600;font-variant-numeric:tabular-nums}
+.tl .l-tech{margin-top:2px;font-size:var(--t-md);line-height:1.5;color:var(--ink-3)}
+.lp-tab .lp-tech{display:block;margin-top:3px;font-size:var(--t-md);line-height:1.6;color:var(--ink-3)}
 .lp-tab .lp-names{display:block;margin-top:4px;font-size:var(--t-xs);line-height:1.7}.lp-tab .lp-names a{color:var(--ink-2)}
 @media (max-width:760px){
   .lp-tab,.lp-tab tbody{display:block}.lp-tab colgroup,.lp-tab thead{display:none}
@@ -2122,7 +2121,7 @@ main:focus{outline:none}
 .dzq .search:focus-within{box-shadow:none}
 .dzq .search input{width:100%;box-sizing:border-box;border:1px solid var(--line-2);background:var(--surface);padding:var(--sp-2) var(--sp-3) var(--sp-2) 34px;min-height:44px;height:auto;border-radius:var(--r-md);font-size:16px}
 .dzq .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
+.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400;white-space:nowrap}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
 
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
@@ -2157,7 +2156,17 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 @media (max-width:600px){.nat-a{padding-inline:2px;gap:4px}.nat-n{gap:4px}.nat-n b{font-size:var(--t-xs)}}
 @media (max-width:400px){.nat-n b{white-space:normal;overflow-wrap:anywhere}}
 .nat-n .sdot{width:7px;height:7px}
-.nat-w{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nat-w{font-size:var(--t-xs);color:var(--ink-3)}
+/* 0.7.29 (12-22 review B2): what each chain did lately is read whole. The name's line carries the date at its end; the sentence
+   wraps under the name, as many lines as it takes, never cut. One column on a phone, columns of at least 300 px from 641 px up. */
+.entries .en-nat .nat-l{grid-template-columns:minmax(0,1fr);gap:4px var(--sp-4)}
+@media (min-width:641px){.entries .en-nat .nat-l{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.en-nat .nat-a{align-items:flex-start;padding-block:8px;flex:1 1 auto;width:100%;box-sizing:border-box}.en-nat .nat-a > .cic{margin-top:2px;flex:none}
+.en-nat .nat-t{flex:1 1 auto}
+@media (max-width:640px){.en-nat .nat-a{padding-block:4px}.entries .en-nat .nat-l{row-gap:0}.en-nat .nat-w{margin-left:-24px}} /* 0.7.29: eight whole lines in one column on a phone; rows stay at least 44px; each line runs under the logo (20px and its 4px gap), so a line of about 90 characters takes two lines, not three */
+.en-nat .nat-n b{font-size:var(--t-sm)}
+.en-nat .nat-d{margin-left:auto;padding-left:var(--sp-2);flex:none;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.en-nat .nat-w{margin-top:2px;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */
 @media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:44px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:0;bottom:0;left:0;right:0} /* 0.7.26: rows 44px tall, the whole row answers the tap (28px rows shared their hit areas) */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cu{font-variant-numeric:tabular-nums}
@@ -2204,7 +2213,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
 .vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
 .mk-wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}
-.mk-f{display:flex;flex-direction:column;gap:var(--sp-5)}
+.mk-f{display:flex;flex-direction:column;gap:var(--sp-5);min-width:0} /* 0.7.29: the "which number" menu shows a long sentence on one line, cut with "…"; the form keeps its column's width, so the page never scrolls sideways */
 .mk-f fieldset{border:0;padding:0;margin:0;min-width:0}
 .mk-f legend,.mk-by>span,.mk-t>span{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:var(--sp-2);padding:0}
 .mk-seg{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
@@ -2360,7 +2369,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 html[data-app="ready"] .lp-tab:not(.all) .lp-x{display:none}
 .lp-more{margin-top:var(--sp-2)}
 html:not([data-app="ready"]) .lp-more{display:none}
-.fl-fold{margin:var(--sp-4) 0}
+.fl-fold{margin:var(--sp-4) 0}.page > .fl-fold{margin-block:0} /* 0.7.28: in the page grid its gap is the space; three closed rows in a row stand evenly */
 .fl-fold>.card.flash{margin-top:var(--sp-2)}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
@@ -2428,7 +2437,7 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
   .nmr a,.xc,.timeline .body a,h2>a,.prose p>a:not(.btn),.bp-src{position:relative;z-index:1}
   .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after,.dcard .more-l::after,.prose p>a:not(.btn)::after,.bp-src::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}
   .dcard .more-l{position:relative}
-  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
+  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
   .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }
 
@@ -2630,7 +2639,6 @@ html.bt .lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip;ove
 html.bt .lp-tab .lp-k{white-space:normal}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
-html.bt .sc-mark{overflow-wrap:anywhere}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
 html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
@@ -2697,6 +2705,11 @@ select.dd-nat{display:none!important}
 .dd-mk-sel{display:block;width:100%}.dd-mk-sel .dd-btn{width:100%}
 .dd-pop{position:fixed;z-index:70;display:flex;flex-direction:column;gap:var(--sp-1);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100vw - 16px));padding:var(--sp-1);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop)}
 .dd-pop[hidden]{display:none}
+/* 0.7.28: on a phone a select's menu is a sheet from the bottom, in the site's own surface, over the dimmed page */
+.dd-pop.dd-sheet{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:min(72dvh,560px);padding:var(--sp-2) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;box-shadow:0 -8px 32px rgba(0,0,0,.35)}
+.dd-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:0 0 var(--sp-1) var(--sp-2)}.dd-top b{font-size:var(--t-md);min-width:0}.dd-top .dd-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}
+.dd-pop.dd-sheet .dd-list li:not(.dd-g){font-size:var(--t-md)}.dd-pop.dd-sheet .dd-list li.dd-g{padding-top:var(--sp-3)}
+.dd-scrim{position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.45)}.dd-scrim[hidden]{display:none}
 .dd-pop .dd-list{position:static;flex:1 1 auto;min-height:0;min-width:0;width:auto;max-width:none;overflow-y:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .dd-pop .dd-list,.dd-pop .dd-list ul{display:block}.dd-pop .dd-list li{flex:none}
 .dd-pop .dd-list ul{list-style:none;margin:0;padding:0}
@@ -2728,3 +2741,28 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (prefers-reduced-motion:reduce){.sigsz-sheet.sigsz-bs{transition:none}}
 /* 0.7.25: on a touch screen every text box is 16px (a smaller one makes an iPhone zoom the page on focus) and a finger's 44px tall */
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
+/* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
+   Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
+.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
+@media (min-width:641px){.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
+.dsec + .dsec,.layer + .layer{margin-top:32px}
+.dsec{gap:16px}
+.holder{padding-top:24px}
+@media (max-width:640px){.layer + .layer{margin-top:16px;padding-top:24px}} /* 40 between sections on a phone, twice what it was: the home page stays within eight screens (home.spec.js) */
+/* a source link sits on the same line as its fact */
+.kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
+/* the network row is several facts, one per line (status; latest block and where to check it; why it matters): its own line breaks stay,
+   so it never reads 「运行中最新区块」 or leaves 「义。」 alone on a line (12-22 review) */
+.kv .v > .kv-stack{display:block}
+/* the folded sections (chain basics, for project teams): the evidence row's look, with a count */
+.fold-ph>summary h2{font-size:var(--t-xl)}
+.ev-b > .note-small{margin:0 0 8px}
+/* the attention page: one main number, three lines under it */
+.att-main{display:grid;gap:16px;padding:24px;max-width:860px}
+.att-big{display:grid;gap:4px}.att-big b{font:600 40px var(--f-mono);line-height:1.1}.att-big > span{font-size:15px;color:var(--ink-2)}
+.att-line{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
+.att-line b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+@media (max-width:640px){.att-big b{font-size:32px}.att-main{padding:16px}}
+/* compare and answer pages: a source link follows its text instead of taking a line */
+.answer .cite-src,.answer .facts dd > a{display:inline}
+.below-fold{margin-top:32px}
