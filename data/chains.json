@@ -1583,7 +1583,11 @@
      "extra_sources": [
       "https://bsc-testnet-dataseed.bnbchain.org"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "BNB Chain's testnet can now verify quantum-resistant signatures in contracts.",
+      "zh": "BNB Chain 测试网的合约已能验证抗量子签名。"
+     }
     }
    ],
    "unverified": [],
@@ -2733,7 +2737,11 @@
      "extra_sources": [
       "https://github.com/tronprotocol/java-tron/pull/7150"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "TRON added a second quantum-resistant signature (SLH-DSA) to its proposal TIP-899.",
+      "zh": "TRON 在提案 TIP-899 中加入第二种抗量子签名（SLH-DSA）。"
+     }
     }
    ],
    "unverified": [],
@@ -14062,7 +14070,11 @@
      "extra_sources": [
       "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Bittensor's docs say its blocks are now signed with ML-DSA-44.",
+      "zh": "据 Bittensor 文档，其区块现已用 ML-DSA-44 签名。"
+     }
     }
    ],
    "unverified": [
@@ -19855,7 +19867,11 @@
      "extra_sources": [
       "https://api.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Aptos switched on quantum-resistant accounts in mainnet (SLH-DSA).",
+      "zh": "Aptos 在主网开放了抗量子账户（SLH-DSA）。"
+     }
     }
    ],
    "unverified": [],
@@ -21326,7 +21342,11 @@
      "extra_sources": [
       "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Sei's validators approved the quantum-resistant accounts proposal (SIP-5) in an on-chain vote.",
+      "zh": "Sei 链上投票通过了抗量子账户提案（SIP-5）。"
+     }
     }
    ],
    "unverified": [],
@@ -21881,7 +21901,11 @@
       "zh": "审阅中"
      },
      "source_url": "https://github.com/monad-xyz/MIPs/pull/138",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Monad's proposal for quantum-resistant signature checks (MIP-27) moved to review.",
+      "zh": "Monad 的抗量子验签提案（MIP-27）进入审阅。"
+     }
     }
    ],
    "unverified": [],
