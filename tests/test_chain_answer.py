@@ -176,6 +176,12 @@ class Pages(unittest.TestCase):
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
             sig = text_of(secs['ha-sig'])
+            if re.search(r'\breports\b', holders[c['id']]['answer']['en']):  # the project says it is live and we have not read it: no box may say it is not deployed
+                box = text_of(h[h.index('class="card answer'):h.index('id="holders"')])
+                self.assertNotRegex(box, r'not deployed|None yet|未部署|尚无')
+                self.assertRegex(box, r'not confirmed by us|未核实')
+            if [x for x in c.get('extra_sources', []) if isinstance(x, dict) and "Ethereum's signing code" in x.get('label', '')]:  # inferred, not the project's own statement
+                self.assertRegex(sig, r"EVM-compatible; Ethereum's client|兼容 EVM；以太坊客户端", 'the page says the signature is inferred')
             self.assertIn(holders[c['id']]['signs'][lang].split(' ')[0], sig, 'the signature in use is named')
             self.assertNotRegex(sig, r'not in our sources|not named in our sources|出处里没有', 'every chain names its scheme')
             plan = text_of(secs['ha-plan'])

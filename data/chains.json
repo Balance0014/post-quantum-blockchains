@@ -15303,13 +15303,13 @@
     "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
-    "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026, and Canton reports it live; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
-    "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19，Canton 称已上线；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
+    "en": "Not confirmed on the public network. The Super Validators approved an upgrade enabling ML-DSA-65 for 19 Dec 2026, and Canton Network says it is available. With it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+    "zh": "公共网络上尚未得到确认。超级验证者投票通过，把启用 ML-DSA-65 的升级排在 2026-12-19；Canton Network 称已可使用。启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
    },
    "agility": "fork",
    "note": {
-    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The network's data interfaces refused our requests, so we could not read the parameters after the upgrade.",
-    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。网络的数据接口拒绝了我们的请求，升级后的参数没有读到。"
+    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The open network data we could read shows the approved schedule, not whether the upgrade ran.",
+    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。我们能读到的公开网络数据只有投票通过的排期，看不出升级是否已经完成。"
    },
    "four": {
     "today": {
@@ -15317,8 +15317,8 @@
      "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
     },
     "watch": {
-     "en": "ML-DSA-65 is not the default scheme. The activation dates are the Foundation's schedule, not confirmed by us, and shown without a rating.",
-     "zh": "ML-DSA-65 不是默认方案。激活日期是基金会的排期，我们尚未核实，只展示、不评级。"
+     "en": "ML-DSA-65 is not the default scheme. The validators approved the MainNet upgrade for 19 Dec 2026; we have not confirmed that it ran, and show it without a rating.",
+     "zh": "ML-DSA-65 不是默认方案。验证者投票通过的主网升级排在 2026-12-19；是否完成我们尚未确认，只展示、不评级。"
     },
     "can": {
      "en": "Node operators can use ML-DSA-65 in 3.7.7 deployments. CC holders have nothing to switch on until it is active on the public network.",
@@ -15330,17 +15330,17 @@
     }
    },
    "stage_basis": {
-    "en": "Canton 3.7.7 ships ML-DSA-65 and MainNet scheduled the upgrade that enables it for 19 Dec 2026. Canton reports it live; we have no reading of the network after that upgrade.",
-    "zh": "Canton 3.7.7 提供 ML-DSA-65，主网把启用它的升级排在 2026-12-19。Canton 称已上线；升级之后的网络状态我们没有读到。"
+    "en": "Canton 3.7.7 ships ML-DSA-65, and the Super Validators approved the MainNet upgrade that enables it for 19 Dec 2026; we have no reading of the network after that upgrade.",
+    "zh": "Canton 3.7.7 提供 ML-DSA-65，超级验证者投票通过，把主网启用它的升级排在 2026-12-19；升级之后的网络状态我们没有读到。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Silence Laboratories published a demonstration of threshold ML-DSA-65 signing on a Canton test network; we did not confirm the DevNet or TestNet activations the Foundation scheduled for 14 and 15 Dec.",
-    "zh": "Silence Laboratories 发布了在 Canton 测试网上用门限 ML-DSA-65 签名的演示；基金会排在 12 月 14 日和 15 日的 DevNet、TestNet 激活，我们没有核实。",
+    "date": "2026-12-19",
+    "text": "Canton Network says post-quantum signing is available on MainNet (its own post, quoted by The Block); we have no reading from the network yet.",
+    "zh": "Canton Network 称主网已可使用抗量子签名（它自己的帖子，由 The Block 引用）；我们还没有从网络上读到。",
     "pq": "core",
     "news": {
-     "en": "A third party showed quantum-resistant ML-DSA-65 keys split into shares signing on a Canton test network.",
-     "zh": "第三方展示了拆分成多份的抗量子 ML-DSA-65 密钥在 Canton 测试网上签名。"
+     "en": "Canton Network says quantum-resistant signing is now available on its MainNet; we have not confirmed it.",
+     "zh": "Canton Network 称主网已可使用抗量子签名；我们还没有核实。"
     }
    },
    "milestones": [
@@ -15477,6 +15477,44 @@
       "en": "A third party showed quantum-resistant ML-DSA-65 keys split into shares signing on a Canton test network.",
       "zh": "第三方展示了拆分成多份的抗量子 ML-DSA-65 密钥在 Canton 测试网上签名。"
      }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Super Validator vote \"LSU to enable ML-DSA-65 Post Quantum Cryptography\" accepted at 11:00 UTC with 13 votes in favor. It schedules the MainNet upgrade for 19 Dec 2026, 14:00 UTC.",
+     "zh": "超级验证者投票「LSU to enable ML-DSA-65 Post Quantum Cryptography」于 11:00 UTC 通过，13 票赞成。它把主网升级排在 2026-12-19 14:00 UTC。",
+     "status": {
+      "en": "Accepted; we could not confirm that the upgrade ran",
+      "zh": "已通过；升级是否完成我们还没能确认"
+     },
+     "source_url": "https://api.cantonnodes.com/v0/dso",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Canton's validators voted to turn on quantum-resistant ML-DSA-65 signatures on 19 December.",
+      "zh": "Canton 的验证者投票通过，定于 12 月 19 日启用抗量子签名 ML-DSA-65。"
+     }
+    },
+    {
+     "date": "2026-12-19",
+     "type": "research",
+     "grade": "official",
+     "name": "Canton Network's own post, as quoted by The Block: \"Post-quantum signing is now available for production use on Canton MainNet.\" The approved upgrade time was 14:00 UTC that day.",
+     "zh": "Canton Network 自己的帖子，由 The Block 引用，称抗量子签名现已可在 Canton 主网的生产环境使用。投票通过的升级时间是当天 14:00 UTC。",
+     "status": {
+      "en": "Stated by the project; not confirmed by us",
+      "zh": "项目方声明；我们尚未核实"
+     },
+     "source_url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Canton Network says quantum-resistant signing is now available on its MainNet; we have not confirmed it.",
+      "zh": "Canton Network 称主网已可使用抗量子签名；我们还没有核实。"
+     }
     }
    ],
    "unverified": [],
@@ -15487,7 +15525,8 @@
     "Canton release notes v3.7.0 and v3.6.3: no PQ mention",
     "forum.canton.network: 'DA Position on Post-Quantum Cryptography' (2025-04-14, update 2026-08-26)",
     "Global Synchronizer Scan API (sv-1 on sync.global and digitalasset.com): 403 for unauthenticated requests",
-    "2026-12-16: Canton Foundation schedule page, 3.7.7 release notes (ML-DSA-65 no longer experimental, not the default) and the Silence Laboratories blog of 2026-12-15 read; no confirmation of the DevNet and TestNet activations was found"
+    "2026-12-16: Canton Foundation schedule page, 3.7.7 release notes (ML-DSA-65 no longer experimental, not the default) and the Silence Laboratories blog of 2026-12-15 read; no confirmation of the DevNet and TestNet activations was found",
+    "2026-12-22: open Scan API (POST api.cantonnodes.com/v0/admin/sv/voteresults, GET /v0/dso): the vote \"LSU to enable ML-DSA-65 Post Quantum Cryptography\" accepted 2026-12-18 11:00 UTC, 13 in favor; upgrade time 2026-12-19 14:00 UTC, protocol version 37. No reading of the network after the upgrade. The Foundation's site and forum were read: only the schedule. The Block (2026-12-19) quotes Canton Network's own post that it is available on MainNet. The Block (2026-12-19) quotes Canton Network's own post that it is available on MainNet"
    ],
    "sources": [
     "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
@@ -15496,7 +15535,9 @@
     "https://github.com/canton-foundation/cips",
     "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
     "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
-    "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future"
+    "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
+    "https://api.cantonnodes.com/v0/dso",
+    "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221"
    ],
    "network": {
     "probe": null,
@@ -15522,10 +15563,6 @@
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
      "url": "https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala"
-    },
-    {
-     "label": "The Block, 19 Dec 2026: Canton Network says ML-DSA-65 signing is available on MainNet",
-     "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221"
     }
    ],
    "checks": [
@@ -15632,6 +15669,18 @@
    "agility_note": {
     "en": "Needs a synchronizer upgrade that requires nodes to support it; planned for 2026-12-19.",
     "zh": "需通过同步器升级，要求各节点支持；计划 2026-12-19。"
+   },
+   "algo_label": {
+    "en": "ML-DSA-65 (reported live; not confirmed by us)",
+    "zh": "ML-DSA-65（项目称已上线，我们未核实）"
+   },
+   "status_note": {
+    "en": "Reported live; not confirmed by us",
+    "zh": "项目称已上线，我们未核实"
+   },
+   "avail_note": {
+    "en": "Not confirmed by us",
+    "zh": "我们尚未核实"
    }
   },
   {

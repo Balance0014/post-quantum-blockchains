@@ -61,7 +61,7 @@
   "ext_links": 54,
   "long": 3,
   "phrases": 8,
-  "repeated": 5,
+  "repeated": 4,
   "src_alone": 2
  },
  "en /chains/arweave/": {
@@ -162,10 +162,10 @@
  },
  "en /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 36,
   "long": 7,
   "phrases": 5,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 0
  },
  "en /chains/cardano/": {
@@ -874,7 +874,7 @@
  },
  "en /changes/": {
   "chips_card": 0,
-  "ext_links": 163,
+  "ext_links": 165,
   "long": 1,
   "phrases": 0,
   "repeated": 0,
@@ -1146,9 +1146,9 @@
  },
  "zh /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 10,
-  "phrases": 10,
+  "ext_links": 36,
+  "long": 11,
+  "phrases": 13,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1858,7 +1858,7 @@
  },
  "zh /changes/": {
   "chips_card": 0,
-  "ext_links": 163,
+  "ext_links": 165,
   "long": 1,
   "phrases": 1,
   "repeated": 0,

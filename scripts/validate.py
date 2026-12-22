@@ -631,6 +631,9 @@ def validate_chains():
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')
+        if c.get('avail_note') is not None:  # a deployment the project reports and we have not confirmed: the page may not say "none yet"
+            bilingual(c['avail_note'],f'{cid}.avail_note')
+            require(c.get('algo_label') is not None and c['stage']<4,f'avail_note goes with an algo_label, below stage 4: {cid}')
         if (c.get('exposure') or {}).get('explain') is not None:
             bilingual(c['exposure']['explain'],f'{cid}.exposure.explain')
         w7=c.get('x_community_7d_window')

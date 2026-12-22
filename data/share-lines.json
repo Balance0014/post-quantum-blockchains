@@ -61,8 +61,8 @@
  },
  "canton-network": {
   "stage": 1,
-  "en": "Parties still sign with ordinary keys by default. Outside parties can use a quantum-resistant key since version 3.7.7.",
-  "zh": "持有 CC 的各方默认仍用普通密钥签名。外部方从 3.7.7 版软件起可以用抗量子密钥，公共网络上还没核实。",
+  "en": "Parties still sign with ordinary keys by default. The validators approved quantum-resistant keys for 19 Dec; we could not confirm it yet.",
+  "zh": "持有 CC 的各方默认仍用普通密钥签名。验证者投票通过 12-19 启用抗量子密钥，我们还没能确认。",
   "src": "hold.today"
  },
  "cardano": {

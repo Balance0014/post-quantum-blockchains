@@ -167,14 +167,19 @@
   {
    "chain": "canton-network",
    "short": {
-    "en": "MainNet upgrade enabling ML-DSA-65 was scheduled",
-    "zh": "主网启用 ML-DSA-65 的升级已排期"
+    "en": "Validators approved a MainNet upgrade enabling ML-DSA-65",
+    "zh": "验证者投票通过主网启用 ML-DSA-65"
    },
    "items": [
     {
      "field": "data",
-     "en": "Added what the node release and the MainNet rules file say about ML-DSA-65. Canton reports the 19 Dec upgrade live; we have not read the network after it, so the stage is unchanged.",
-     "zh": "补上节点版本说明和主网规则文件关于 ML-DSA-65 的内容。Canton 称 12-19 的升级已上线；升级之后的网络状态我们没有读到，所以阶段不变。"
+     "en": "Added the validators' vote of 18 Dec, which approved the MainNet upgrade enabling ML-DSA-65 for 19 Dec, and what the node release says. Canton Network says it is live; we have no reading from the network yet, so the stage is unchanged.",
+     "zh": "补上验证者 12-18 的投票（通过，把启用 ML-DSA-65 的主网升级排在 12-19）和节点版本说明。Canton Network 称已上线；我们还没有从网络上读到，所以阶段不变。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 19 Dec 2026.",
+     "zh": "现为 2026-12-19。"
     }
    ]
   }

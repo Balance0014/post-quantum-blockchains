@@ -1092,8 +1092,8 @@
  },
  "canton-network": {
   "today": {
-   "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026, and Canton reports it live; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
-   "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19，Canton 称已上线；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
+   "en": "Not confirmed on the public network. The Super Validators approved an upgrade enabling ML-DSA-65 for 19 Dec 2026, and Canton Network says it is available. With it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+   "zh": "公共网络上尚未得到确认。超级验证者投票通过，把启用 ML-DSA-65 的升级排在 2026-12-19；Canton Network 称已可使用。启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
   },
   "signal": {
    "en": "Watch for an ML-DSA-65 transaction or parameter reading from MainNet, and for wallet support.",
@@ -1113,8 +1113,8 @@
    "zh": "默认 Ed25519"
   },
   "when": {
-   "en": "Scheduled for 19 Dec 2026. Canton reports it live; we have not confirmed it.",
-   "zh": "升级排在 2026-12-19。Canton 称已上线，我们还没有核实。"
+   "en": "Validators approved the upgrade for 19 Dec 2026, 14:00 UTC.",
+   "zh": "验证者投票通过，升级排在 2026-12-19 14:00 UTC。"
   }
  },
  "bittensor": {
@@ -1741,7 +1741,7 @@
    "zh": "关注钱包是否提供 SLH-DSA 账户，以及 ML-DSA-44（133 号开关）是否打开。"
   },
   "action": {
-   "en": "Switching is optional; nothing moves by itself. Before rotating a key, make sure your wallet can still sign for the account afterwards.",
+   "en": "Switching is optional. Before rotating a key, make sure your wallet can still sign for the account afterwards.",
    "zh": "换不换由持币人决定，不会自动迁移。轮换密钥前，先确认钱包之后还能为这个账户签名。"
   },
   "stage": 4,
