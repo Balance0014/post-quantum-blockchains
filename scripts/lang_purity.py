@@ -176,6 +176,12 @@ def data_names():
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))
 
+    # privacy coins the privacy-coin page names as not checked (0.7.31)
+    p = ROOT / 'data/privacy-coins.json'
+    if p.exists():
+        for n in json.loads(p.read_text(encoding='utf-8'))['not_checked']:
+            names.update(LATIN.findall(n))
+
     # signature schemes submitted to NIST, by name
     p = ROOT / 'data/nist-signature-people.json'
     if p.exists():

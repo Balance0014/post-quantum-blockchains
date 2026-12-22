@@ -152,6 +152,13 @@
         "en": "What is exposed today",
         "zh": "今天哪些币已经暴露"
        }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
+       "text": {
+        "en": "Privacy coins",
+        "zh": "隐私币"
+       }
       }
      ]
     }

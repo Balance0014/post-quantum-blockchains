@@ -1,0 +1,364 @@
+{
+ "about": "The answers of /quantum-resistant-privacy-coins/ (0.7.31): for each privacy coin we track, whether a large enough quantum computer could steal coins (theft) and whether it could read past payments (past), each from a primary source opened on `reviewed`. `stage` is the chain's stage when the answers were written: the build stops when it differs, so nobody forgets to rewrite them. `not_checked`: privacy coins in CoinGecko's ten largest that we do not track; they are named as not checked, never as stage 0. `pending`: privacy coins still pending listing here; named with a link to their page, without an answer.",
+ "reviewed": "2026-12-22",
+ "coins": [
+  {
+   "id": "zcash",
+   "group": "classical",
+   "stage": 4,
+   "theft": {
+    "en": "Possible for private (shielded) coins and older addresses. Coins on a new Bonsai address need a post-quantum signature to move.",
+    "zh": "隐私池（屏蔽池）和旧地址里的币有可能。新的 Bonsai 地址上的币，要抗量子签名才能转走。",
+    "src": [
+     {
+      "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Readable if the attacker knows the address that was paid. Payments to a Bonsai address are public anyway.",
+    "zh": "攻击者知道收款地址，就读得出来。付到 Bonsai 地址的款，本来就是公开的。",
+    "src": [
+     {
+      "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     },
+     {
+      "href": "https://github.com/zcash/zips/blob/e579a70813331c451cd31e177a5cc3f1fa6c03cc/zips/zip-0273.md",
+      "text": {
+       "en": "ZIP 273",
+       "zh": "ZIP 273"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "monero",
+   "group": "classical",
+   "stage": 1,
+   "theft": {
+    "en": "Possible. No post-quantum signature exists yet.",
+    "zh": "有可能。目前还没有抗量子签名。",
+    "src": [
+     {
+      "href": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "The sender could be revealed. The planned next upgrade hides new payments from anyone who does not know your address.",
+    "zh": "付款人可能被查出来。计划中的下次升级，能让不知道你地址的人看不到新的付款。",
+    "src": [
+     {
+      "href": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     },
+     {
+      "href": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
+      "text": {
+       "en": "next upgrade",
+       "zh": "下次升级"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "litecoin",
+   "group": "classical",
+   "stage": 1,
+   "theft": {
+    "en": "Possible, in MWEB (its private part) too. The plan adds a guard against counterfeit coins there.",
+    "zh": "有可能，隐私部分 MWEB 也一样。计划给 MWEB 加的，是防凭空造币的开关。",
+    "src": [
+     {
+      "href": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "The plan does not cover past MWEB payments.",
+    "zh": "计划没有提到过去的 MWEB 付款。",
+    "src": [
+     {
+      "href": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "decred",
+   "group": "classical",
+   "stage": 1,
+   "theft": {
+    "en": "Possible. Coins are spent with classical signatures.",
+    "zh": "有可能。花费用的是传统签名。",
+    "src": [
+     {
+      "href": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Amounts are public already. The mixing that hides the owner has a post-quantum key exchange since version 2.0.0.",
+    "zh": "金额本来就公开。用来隐藏归属的混币，从 2.0.0 版起用了抗量子密钥交换。",
+    "src": [
+     {
+      "href": "https://docs.decred.org/privacy/cspp/overview/",
+      "text": {
+       "en": "amounts",
+       "zh": "金额"
+      }
+     },
+     {
+      "href": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
+      "text": {
+       "en": "mixing",
+       "zh": "混币"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "dash",
+   "group": "classical",
+   "stage": 1,
+   "theft": {
+    "en": "Possible once an address has been spent from. New post-quantum address types are a target for February 2027.",
+    "zh": "花过一次的地址有可能。新的抗量子地址类型，目标是 2027 年 2 月。",
+    "src": [
+     {
+      "href": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Ordinary payments are not hidden. Mixing is optional and off by default; we have not checked it.",
+    "zh": "普通付款不隐藏。混币是可选功能，默认关闭，我们没有查过。",
+    "src": [
+     {
+      "href": "https://docs.dash.org/en/stable/docs/user/wallets/dashcore/coinjoin-instantsend.html",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "beldex",
+   "group": "classical",
+   "stage": 0,
+   "theft": {
+    "en": "Possible. No post-quantum signature exists yet; the team says it is exploring one.",
+    "zh": "有可能。目前还没有抗量子签名，团队说正在探索。",
+    "src": [
+     {
+      "href": "https://beldex.io/blog/can-quantum-computers-break-beldex",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Not checked by us.",
+    "zh": "我们没有查过。"
+   }
+  },
+  {
+   "id": "aztec",
+   "group": "classical",
+   "stage": 2,
+   "theft": {
+    "en": "Possible. Accounts sign with Schnorr or ECDSA.",
+    "zh": "有可能。账户用 Schnorr 或 ECDSA 签名。",
+    "src": [
+     {
+      "href": "https://aztec.network/blog/post-quantum-aztec",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "The team says data collected today could be decrypted later, depending on how an app sends it.",
+    "zh": "团队说，今天被收集的数据以后可能被解密，要看应用用什么方式发送。",
+    "src": [
+     {
+      "href": "https://aztec.network/blog/post-quantum-aztec",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "abelian",
+   "group": "native",
+   "stage": 5,
+   "theft": {
+    "en": "Every transfer needs a lattice-based signature. It is the project's own scheme, not a NIST standard.",
+    "zh": "每笔转账都要基于格的签名。这是项目自己的方案，不是 NIST 标准。",
+    "src": [
+     {
+      "href": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/params.go#L386-L403",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Amounts are encrypted with Kyber, a post-quantum method. Only full-privacy addresses hide the owner.",
+    "zh": "金额用抗量子的 Kyber 加密。只有「完全隐私」地址才隐藏归属。",
+    "src": [
+     {
+      "href": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/pqringctxkem/config.go",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     },
+     {
+      "href": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlpkeys.go#L24-L39",
+      "text": {
+       "en": "address types",
+       "zh": "地址类型"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "neptune-cash",
+   "group": "native",
+   "stage": 5,
+   "theft": {
+    "en": "Coins are guarded by hashes, not elliptic curves. A critical bug in its proof system paused the network in January 2026.",
+    "zh": "币由哈希保护，不用椭圆曲线。2026 年 1 月，它的证明系统查出严重漏洞，网络曾暂停。",
+    "src": [
+     {
+      "href": "https://neptune.cash/articles/version-0.6.0",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     },
+     {
+      "href": "https://neptune.cash/articles/critical-vulnerability-disclosure",
+      "text": {
+       "en": "the bug",
+       "zh": "漏洞"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "Payment details are encrypted with a lattice-based key exchange.",
+    "zh": "付款内容用基于格的密钥交换加密。",
+    "src": [
+     {
+      "href": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-wallet/src/address/generation_address.rs#L1-L8",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "neptune-privacy",
+   "group": "native",
+   "stage": 5,
+   "theft": {
+    "en": "A fork of Neptune Cash with the same kind of hash lock. We could not confirm recent blocks.",
+    "zh": "Neptune Cash 的分叉，用同一类哈希锁。我们没能确认它近期有没有出块。",
+    "src": [
+     {
+      "href": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "The same lattice-based key exchange as Neptune Cash.",
+    "zh": "和 Neptune Cash 一样，用基于格的密钥交换。",
+    "src": [
+     {
+      "href": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/state/wallet/address/generation_address.rs#L1-L8",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "pending": [
+  {
+   "id": "genoryn",
+   "name": "Genoryn"
+  }
+ ],
+ "not_checked": [
+  "MimbleWimbleCoin",
+  "Zano",
+  "Pirate Chain",
+  "Nockchain",
+  "Verge",
+  "Epic Cash",
+  "Firo"
+ ],
+ "not_checked_src": {
+  "href": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=privacy-coins&order=market_cap_desc&per_page=10",
+  "text": {
+   "en": "CoinGecko, 22 Dec 2026",
+   "zh": "CoinGecko，2026-12-22"
+  }
+ }
+}

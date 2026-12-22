@@ -229,8 +229,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "Target: a technical proposal in Q1 2027, then testnet and mainnet.",
-   "zh": "目标：2027 年第一季度公布技术提案，之后是测试网和主网。"
+   "en": "Target: the proposal in Q1 2027. No mainnet date.",
+   "zh": "目标：2027 年第一季度出提案，主网没有日期。"
   },
   "asks": [
    {
@@ -420,7 +420,7 @@
      {
       "url": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
       "en": "Insight review, September 2020",
-      "zh": "Insight 评审，2020 年 9 月"
+      "zh": "门罗币量子评审，2020 年 9 月"
      }
     ]
    },
@@ -449,7 +449,7 @@
      {
       "url": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
       "en": "Insight review, September 2020",
-      "zh": "Insight 评审，2020 年 9 月"
+      "zh": "门罗币量子评审，2020 年 9 月"
      },
      {
       "url": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
@@ -1039,7 +1039,7 @@
    {
     "k": "later",
     "en": "No migration plan is published yet. A draft would keep the key hidden until you spend, in a new kind of address.",
-    "zh": "还没有公布迁移方案。有份草案想用一种新地址，把公钥藏到花费时。",
+    "zh": "还没有公布迁移方案。有份草案想换一种新地址，花之前不露出公钥。",
     "src": [
      {
       "url": "https://github.com/kaspanet/kips/blob/b031344f82f4491b9066ef556163509f93833cd6/kip-0022.md",
@@ -1259,8 +1259,8 @@
    "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP，以及为此铺路的签名格式讨论 #2057。"
   },
   "action": {
-   "en": "Ordinary accounts have nothing to switch to yet.",
-   "zh": "普通账户目前没有可切换的选项。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 2,
   "answer": {
@@ -1284,7 +1284,7 @@
      {
       "url": "https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0023.md",
       "en": "SEP-23, address format",
-      "zh": "SEP-23（地址格式）"
+      "zh": "Stellar 地址格式规范"
      }
     ]
    },

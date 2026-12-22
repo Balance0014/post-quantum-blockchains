@@ -197,6 +197,23 @@ class Pages(unittest.TestCase):
         for lang in lines:
             self.assertEqual([(t, n) for t, n in lines[lang].items() if n > 4 and not re.match(r'(?:Source|Where we looked|出处|查过的地方)', t)], [], lang)
 
+    def test_3b_the_questions_a_holder_asks(self):
+        """0.7.31: under "What can X holders do now?", each recorded question with its answer in whole sentences and its source."""
+        holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+        n = 0
+        for c, lang, h in self.each():
+            act = re.search(r'<section class="hs" id="ha-act">(.*?)</section>', h, re.S).group(1)
+            blocks = re.findall(r'<div class="ask"><h3>(.*?)</h3>(.*?)</div>', act, re.S)
+            asks = holders[c['id']].get('asks') or []
+            self.assertEqual(len(blocks), len(asks), c['id'])
+            for (q, body), a in zip(blocks, asks):
+                n += 1
+                self.assertTrue(text_of(q).endswith('？' if lang == 'zh' else '?'), q)
+                shown = re.sub(r'\s', '', text_of(re.sub(r'<span class="ask-src">.*?</span>', '', body)))
+                self.assertEqual(shown, re.sub(r'\s', '', a[lang]))
+                self.assertEqual(re.findall(r'<a class="bp-src" href="([^"]+)"', body), [s['url'] for s in a['src']])
+        self.assertGreaterEqual(n, 2 * 9 * 2, 'nine chains, two languages')
+
     def first_sentence(self, h, lang):
         body = h[h.index('<main'):]
         m = re.search(r'<h1\b[^>]*>.*?</h1>\s*<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)
