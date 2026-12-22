@@ -28211,6 +28211,42 @@
     "zh": "PREDICT 是 BNB Chain 上预测市场平台 Predict.fun 的代币，不是任何独立网络的燃料币或质押币。"
    },
    "source": "https://docs.predict.fun/"
+  },
+  {
+   "coingecko_id": "astherus-usdf",
+   "name": "Aster USDF",
+   "symbol": "USDF",
+   "reason": "stablecoin"
+  },
+  {
+   "coingecko_id": "apyusd",
+   "name": "apyUSD",
+   "symbol": "APYUSD",
+   "reason": "stablecoin"
+  },
+  {
+   "coingecko_id": "tradable-latam-middle-market-lender-sstl",
+   "name": "Tradable LatAm Middle-Market Lender SSTL",
+   "symbol": "PC0000085",
+   "reason": "fund"
+  },
+  {
+   "coingecko_id": "useless-3",
+   "name": "Useless Coin",
+   "symbol": "USELESS",
+   "reason": "meme"
+  },
+  {
+   "coingecko_id": "theo-short-duration-us-treasury-fund",
+   "name": "Theo Short Duration US Treasury Fund",
+   "symbol": "THBILL",
+   "reason": "fund"
+  },
+  {
+   "coingecko_id": "energy-substantiation-wti-crude-oil",
+   "name": "Energy Substantiation WTI Crude Oil",
+   "symbol": "WTIC",
+   "reason": "fund"
   }
  ]
 }
