@@ -178,7 +178,9 @@ def repeated_phrases(blocks, n, kinds=None):
     return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()))
 
 
-EXT_LINK = re.compile(r'<a [^>]*href="https?://(?!(?:balance0014\.github\.io|github\.com/Balance0014)[/"])[^"]*"')
+# 12-23: nor the "Archived" copy beside a source: the daily patrol adds one whenever it finds one (data/source-archive.json), and
+# counting it held back a whole day of chain data on 12-23 (issue #152: Ethereum 72 > 69, Celestia 23 > 22).
+EXT_LINK = re.compile(r'<a [^>]*href="https?://(?!(?:(?:balance0014\.github\.io|github\.com/Balance0014)[/"]|web\.archive\.org/web/))[^"]*"')
 SRC_ALONE = re.compile(r'<br>\s*<span class="note-small">\s*(?:Source|出处)')  # a fact's source link that takes a line of its own
 CHIP = re.compile(r'class="chip[ "]')
 # 0.7.30 (12-23): every post on X that is listed must carry the link to its own original, so counting that link made each new post
