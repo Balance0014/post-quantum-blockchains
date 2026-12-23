@@ -451,7 +451,7 @@
     "to": 2,
     "en": "Raised from 1 to 2: Hyperliquid's documentation and example code specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. There is no proposal process; the core team published the format. We found no address with such a key, and the node's code is not public.",
     "zh": "由 1 升为 2：Hyperliquid 的文档和示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。它没有提案流程，格式由核心团队公布。我们没找到已设置这种密钥的地址，节点代码也没有公开。",
-    "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+    "source_url": "https://github.com/hyperliquid-dex/slh-auth-example"
    }
   ],
   "conflux": [

@@ -28778,7 +28778,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum plan or proposal for today's Fetch.ai network appears in its proposal repositories (FIPs), node code or documentation. The published plan is for ASI Chain, a separate future chain.",
-    "zh": "Fetch.ai 现有网络的提案库（FIPs）、节点代码和官方文档中，都没有抗量子研究、路线图或提案。已公布的计划针对的是 ASI Chain，那是另一条还没上线的链。"
+    "zh": "Fetch.ai 现有网络的提案库（FIPs）、节点代码和官方文档中，都没有抗量子计划或提案。已公布的计划针对的是 ASI Chain，那是另一条还没上线的链。"
    },
    "algo": {
     "en": "None",

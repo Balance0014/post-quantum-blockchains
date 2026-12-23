@@ -841,6 +841,10 @@ def restage_errors(chains,history):
             newest=max(x['date'] for x in c['checks'] if x.get('date'))
             if newest<last[cid]:
                 out.append(f'{cid}: newest check {newest} is older than the last stage change {last[cid]} (re-check the other fields)')
+        # 0.7.30: the updates page dates a stage change by the timeline row with the same source; a raise without one showed the day we rated it
+        for h in (history.get('changes') or {}).get(cid) or []:
+            if h['date']>='2026-12-23' and h.get('from') is not None and h['to']>h['from'] and h.get('source_url') not in {m.get('source_url') for m in c.get('milestones') or []}:
+                out.append(f"{cid}: the stage change of {h['date']} cites {h.get('source_url')}, which no timeline row has: the updates page cannot say when it happened")
     return out
 
 # 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
