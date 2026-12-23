@@ -4553,7 +4553,7 @@ function numbersHTML() {
   const H = D.head; if (!H) return "";
   DF.kpi = kpiDefs(H);
   const stages = [...new Set(H.big.map((b) => b.stage))];
-  const bigLine = stages.map((st) => esc(L("big")(list(H.big.filter((b) => b.stage === st).map((b) => b[lang] || b.en)), st, "\u0001")).replace("\u0001", stageTerm(st))).join(" ");
+  const bigLine = stages.map((st) => esc(L("big")(list(H.big.filter((b) => b.stage === st).map((b) => b[lang] || b.en)), st, "\u0001")).replace("\u0001", stageTerm(st))).join(lang === "zh" ? "" : " ");
   const nn = list(H.not_nat.map((b) => b[lang] || b.en)), ne = list((H.nat_extra || []).map((b) => b[lang] || b.en));
   /* the sentence names both differences, and only when they add up */
   const migOk = H.nat_mig !== H.default && H.nat_mig === H.default - H.not_nat.length + (H.nat_extra || []).length;
