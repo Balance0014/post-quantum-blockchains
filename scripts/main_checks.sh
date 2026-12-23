@@ -23,7 +23,7 @@ python3 -B scripts/validate.py --site _site
 python3 -B tests/test_notes_withdrawn.py
 python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
 python3 -B tests/test_density.py
-for t in tests/test_*.py; do python3 -B "$t" > /dev/null 2>&1 || { python3 -B "$t"; exit 1; }; done
+python3 -B scripts/run_tests.py
 python3 -B tests/test_release_dates.py
 python3 -B tests/test_timeline_rules.py
 python3 -B tests/test_changes_page.py

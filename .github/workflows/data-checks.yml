@@ -45,7 +45,7 @@ jobs:
         if: matrix.python-version == '3.12'
         run: pip install --quiet Pillow==12.3.0
       - name: Every unit test in tests/ (a new test file runs without being listed here)
-        run: for t in tests/test_*.py; do python3 -B "$t" > /dev/null 2>&1 || { python3 -B "$t"; exit 1; }; done
+        run: python3 -B scripts/run_tests.py
       - name: 'Milestones citing a GitHub release or a line of code: the offline rules on fixtures (tests/test_release_dates.py)'
         run: python3 -B tests/test_release_dates.py
       - name: 'Timelines list key events only: dates in order, no check rows, latest step = newest row, "Yes, if you opt in" only with an official tool (tests/test_timeline_rules.py)'
