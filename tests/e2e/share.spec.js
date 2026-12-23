@@ -306,7 +306,8 @@ test(`Every page in the sitemap has "Share" after its title and lede, in one but
   const missing = [], said = new Map();
   for (const p of paths) {
     if (p.replace(/^zh\//, '') in NO_SHARE) continue;
-    await page.goto(p);
+    const st = (await page.goto(p)).status();
+    if (st !== 200) { missing.push(`${p} answered ${st}`); continue; } // 12-23: three of the live check's "no Share" were GitHub Pages' own 503 page
     if (!(await page.locator('.share-b[aria-controls]').count())) { missing.push(`${p}: no "Share"`); continue; }
     // 0.7.6 (专页 12-10): one placement rule (after the title, and after the lede where one follows it; before the first
     // section heading) and one button style (the buttons beside it have its height, corners and type size)
@@ -642,6 +643,18 @@ test.describe('One Share button and one panel (0.7.13)', () => {
   });
 });
 
+// The facts a page carries (its "sf" object), or null with the page's answer written to `bad`. 12-22: the live check said only "SyntaxError:
+// Expected property name" while the page the list's Share names, /view/net-old/, answered 404.
+const factsOn = async (request, path, bad) => {
+  const r = await request.get(path);
+  if (r.status() !== 200) { bad.push(`${path} answered ${r.status()}`); return null; }
+  const h = await r.text(), i = h.indexOf('"sf":'), k0 = h.indexOf('{', i);
+  if (i < 0) { bad.push(`${path} carries no facts ("sf")`); return null; }
+  let d = 0, j = k0;
+  for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
+  return JSON.parse(h.slice(k0, j + 1));
+};
+
 // 0.7.13: the words of an image and of the text that goes with it are one thing. The link image of a page is drawn from the page's own
 // facts (D.sf); the image maker (/make/) works the same facts out again in the browser from the page's data. For every chain page,
 // every designer's page and the official page, in both languages, the two must say the same headline, supporting line and text.
@@ -665,46 +678,44 @@ test(`The facts behind a page's image and behind its text are identical on every
   }
   expect(jobs.length, 'this part has pages').toBeGreaterThan(0);
   for (const [rel, qs] of jobs) {
-    const html = await (await request.get(pre + rel)).text(), i = html.indexOf('"sf":');
-    let d = 0, j = html.indexOf('{', i); const k0 = j;
-    for (; j < html.length; j++) { if (html[j] === '{') d++; else if (html[j] === '}' && --d === 0) break; }
-    const sf = JSON.parse(html.slice(k0, j + 1));
+    const sf = await factsOn(request, pre + rel, bad);
+    if (!sf) continue;
     const [a, b] = await page.evaluate(([sf, qs]) => { const w = (f) => { const o = PQSay.of(f); return JSON.stringify([o.big || null, o.h, o.sub || null, o.t || null, o.post]); }; return [w(sf), w(PQMK.job(qs).f)]; }, [sf, qs]);
     if (a !== b) bad.push(`${pre}${rel}: the page's image says ${a} but the image maker and its text say ${b}`);
   }
-  // designer search hits and home-list filters: first part only (they are not page walks)
+  // designer search hits and home-list filters. 12-23: spread over the parts like the pages. All of them sat in part 1, which took 1.4 to
+  // 2.9 minutes against the live site when it passed and is cut at 3: in English its first try failed in every run from 12-19 on, and the
+  // first two of its three tries on 12-19 and 12-22
+  const mine = (all, sample) => fullShare() ? all.filter((_, i) => i % SHARE_PARTS === part) : all.slice(0, sample);
   let hitsChecked = 0, viewsChecked = 0;
-  if (part === 0) {
-    await page.goto(pre + 'designers/');
-    const sampleNames = fullShare() ? names : names.slice(0, 8);
-    for (const [name, slug] of sampleNames) {
-      await page.fill('#dzq-i', name); await page.keyboard.press('Enter');
-      const hit = page.locator(`#dz-res li:has(a[href$="/designers/${slug}/"]) [data-t]`).first();
-      await expect(page.locator('#dz-res li').first()).toBeVisible();
-      if (!(await hit.count())) continue; // a name many people share lists only the first ten hits; this one is not among them
-      const [t, want] = await Promise.all([hit.getAttribute('data-t'), request.get(pre + `designers/${slug}/`).then((r) => r.text()).then((h) => { const i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j; for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; } return JSON.parse(h.slice(k0, j + 1)); })]);
-      const said = await page.evaluate((sf) => PQSay.of(sf).post, want);
-      hitsChecked++;
-      if (t !== said) bad.push(`${pre}designers/ search for ${name}: the hit's text says ${JSON.stringify(t.split('\n')[0])} but the designer's page says ${JSON.stringify(said.split('\n')[0])}`);
-    }
-    if (fullShare()) expect(hitsChecked).toBeGreaterThan(100);
-    await page.goto(pre);
-    const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
-    expect(views.length).toBeGreaterThan(30);
-    const sampleViews = fullShare() ? views : views.slice(0, 6);
-    for (const [k, v, slug] of sampleViews) {
-      await page.goto('about:blank');
-      await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
-      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
-      // a retired filter (0.7.25: availability, native and testnet-only paths, "n/a" audits, no scheme) still has its /view/ page so
-      // old links do not break, but the home reads it as today's filter or drops it: that page is not the list's Share any more
-      if (o.on.join('&') !== `${k}=${v}`) continue;
-      const h = await (await request.get(`${pre}view/${slug}/`)).text(), i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j;
-      for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
-      const said = await page.evaluate((sf) => PQSay.of(sf).post, JSON.parse(h.slice(k0, j + 1)));
-      viewsChecked++;
-      if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
-    }
+  await page.goto(pre + 'designers/');
+  for (const [name, slug] of mine(names, 8)) {
+    await page.fill('#dzq-i', name); await page.keyboard.press('Enter');
+    const hit = page.locator(`#dz-res li:has(a[href$="/designers/${slug}/"]) [data-t]`).first();
+    await expect(page.locator('#dz-res li').first()).toBeVisible();
+    if (!(await hit.count())) continue; // a name many people share lists only the first ten hits; this one is not among them
+    const [t, want] = await Promise.all([hit.getAttribute('data-t'), factsOn(request, pre + `designers/${slug}/`, bad)]);
+    if (!want) continue;
+    const said = await page.evaluate((sf) => PQSay.of(sf).post, want);
+    hitsChecked++;
+    if (t !== said) bad.push(`${pre}designers/ search for ${name}: the hit's text says ${JSON.stringify(t.split('\n')[0])} but the designer's page says ${JSON.stringify(said.split('\n')[0])}`);
+  }
+  if (fullShare()) expect(hitsChecked).toBeGreaterThan(100 / SHARE_PARTS);
+  await page.goto(pre);
+  const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
+  expect(views.length).toBeGreaterThan(30);
+  for (const [k, v, slug] of mine(views, 6)) {
+    await page.goto('about:blank');
+    await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
+    const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
+    // a retired filter (0.7.25: availability, native and testnet-only paths, "n/a" audits, no scheme) still has its /view/ page so
+    // old links do not break, but the home reads it as today's filter or drops it: that page is not the list's Share any more
+    if (o.on.join('&') !== `${k}=${v}`) continue;
+    const sf = await factsOn(request, `${pre}view/${slug}/`, bad);
+    if (!sf) continue;
+    const said = await page.evaluate((sf) => PQSay.of(sf).post, sf);
+    viewsChecked++;
+    if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
   }
   expect(bad, `${bad.length} disagreements (${jobs.length} chain and designer pages, ${hitsChecked} designer search hits, ${viewsChecked} filters)`).toEqual([]);
 });

@@ -19,6 +19,7 @@ Exit 0 when everything passes, 1 otherwise. Needs only the standard library; ask
 """
 import argparse
 import concurrent.futures
+import gzip
 import html
 import json
 import re
@@ -52,12 +53,27 @@ def once_more(fetch):
     return run
 
 
+def text_of(r):
+    """The body as text, unpacked when the host packed it, as a browser does. A packed body that was cut off raises, so it counts as no answer."""
+    raw = r.read()
+    if (r.headers.get('Content-Encoding') or '').lower() == 'gzip':
+        raw = gzip.decompress(raw)
+    return raw.decode('utf-8', 'replace')
+
+
+def seen(body):
+    """What came back, for a page that lacks something it must have. In the run of 12-13, 333 of 1,004 pages "named no og:image" and the zh home
+    showed no data version, though the deployment had drawn a card for each of its pages and the zh home was right again later in the
+    run. The log kept nothing of what had come back, so the cause could not be found."""
+    return f'what came back held {len(body)} characters, {"complete" if "</html>" in body[-200:].lower() else "with no end of page"}, starting {body[:60]!r}'
+
+
 @once_more
 def get(url, ua='pq-blockchains-smoke/1.0'):
-    req = urllib.request.Request(url, headers={'User-Agent': ua})
+    req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept-Encoding': 'gzip'})  # the copy a browser gets
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status, r.read().decode('utf-8', 'replace')
+            return r.status, text_of(r)
     except urllib.error.HTTPError as e:
         return e.code, ''
     except Exception as e:  # network trouble is a failed check, not a crash
@@ -79,6 +95,10 @@ def head(url, ua='pq-blockchains-smoke/1.0'):
 
 TWITTERBOT = 'Twitterbot/1.0'  # fetched the way X fetches a link preview
 OG_LIMITED_SHARE = 0.1  # more 429s than a tenth of the pages: the run says nothing about the previews, so it fails
+# 12-23: seconds between two requests of the page walk, over all workers (10 a second). It had no pace: about 3,080 requests in 15 to 40
+# seconds, and GitHub Pages then answered 429 to what came next, the card sample: 6 of 1,948 cards could be checked on 12-19 13:21 and
+# 0 of 2,264 on 12-22 02:36, and both runs were red for it. Each image is also asked for once now, not twice.
+PAGE_INTERVAL = 0.1
 
 
 def og_image_problems(base, seed=None):
@@ -93,8 +113,19 @@ def og_image_problems(base, seed=None):
         locs += [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
 
     limited = []  # 12-22: a 429 here is "not checked", as for the cards below (the 12-22 run failed on 3 change pages that answered 429)
+    pacer, images = OGP.Pacer(PAGE_INTERVAL), {}
+
+    def image(url):
+        """The answer of an image address, asked for once: og:image and twitter:image of a page name the same file."""
+        if url not in images:
+            pacer.wait()
+            images[url] = head(url, TWITTERBOT)
+            if images[url][0] == 429:
+                limited.append(url)
+        return images[url]
 
     def one(loc):
+        pacer.wait()
         c, body = get(loc, TWITTERBOT)
         if c == 429:
             limited.append(loc)
@@ -105,12 +136,11 @@ def og_image_problems(base, seed=None):
         for prop in ('property="og:image"', 'name="twitter:image"'):
             m = re.search(r'<meta ' + prop + r' content="([^"]+)"', body)
             if not m:
-                out.append(f'{loc} names no {prop.split(chr(34))[1]}')
+                out.append(f'{loc} names no {prop.split(chr(34))[1]}: {seen(body)}')
                 continue
             img = html.unescape(m.group(1))
-            c, ctype = head(img, TWITTERBOT)
+            c, ctype = image(img)
             if c == 429:
-                limited.append(img)
                 continue
             if c != 200 or not ctype.startswith('image/'):
                 out.append(f'{loc}: {prop.split(chr(34))[1]} {img} answered {c} {ctype}'.rstrip())
@@ -118,7 +148,8 @@ def og_image_problems(base, seed=None):
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         bad = [x for xs in ex.map(one, locs) for x in xs]
     if len(limited) > len(locs) * OG_LIMITED_SHARE:
-        bad.append(f'only {len(locs) * 3 - len(limited)} of about {len(locs) * 3} page and image addresses could be checked '
+        asked = len(locs) + len(images)
+        bad.append(f'only {asked - len(limited)} of {asked} page and image addresses could be checked '
                    f'({len(limited)} answered 429): too few to say the link previews work')
     print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)"
           + (f'; {len(limited)} address(es) answered 429, not judged' if limited else ''))
@@ -168,7 +199,7 @@ def main():
         for path, label in (('', 'home'), ('zh/', 'home (zh)')):
             m = re.search(r'"data_version":"([^"]+)"', pages.get(path, ''))
             if not m:
-                problems.append(f'{label} does not show a data version')
+                problems.append(f'{label} does not show a data version: {seen(pages.get(path, ""))}')
             elif m.group(1) != shown:
                 problems.append(f'{label} shows v{m.group(1)} but data/chains.json says {served}: two builds are mixed')
         print(f'live data version: {served} (pages show v{shown})')

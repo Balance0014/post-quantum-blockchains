@@ -29,11 +29,13 @@ def site(n, image_code):
 class OgImage429(unittest.TestCase):
     def setUp(self):
         self.saved = S.get, S.head, S.OGP.live, S.OGP.judge
+        self.pace, S.PAGE_INTERVAL = S.PAGE_INTERVAL, 0
         S.OGP.live = lambda base, seed=None: {'limited': []}
         S.OGP.judge = lambda res: ('cards ok', [])
 
     def tearDown(self):
         S.get, S.head, S.OGP.live, S.OGP.judge = self.saved
+        S.PAGE_INTERVAL = self.pace
 
     def test_a_few_429s_are_not_problems(self):
         S.get, S.head = site(100, lambda u: 429 if u.startswith(BASE + 'p1/') else 200)
