@@ -33345,7 +33345,7 @@
     "zh": "尚未上线（验证代码已合并但未启用：Falcon-1024 padded、SQIsign-I、UOV-Is-pkc）"
    },
    "algo_chips": [
-    "none"
+    "falcon"
    ],
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · dBFT",
@@ -33586,8 +33586,8 @@
      "scheme": "SQIsign",
      "family": "isogeny",
      "params": "SQIsign-I",
-     "param_std": false,
-     "track": "var",
+     "param_std": true,
+     "track": "round3",
      "role": "proposed",
      "since": {
       "en": "Merged 2026-12-18, not switched on",
@@ -33643,7 +33643,7 @@
     "zh": "主网暂无（团队分支为 Gateway 地址加入 SLH-DSA-SHAKE-128s）"
    },
    "algo_chips": [
-    "none"
+    "fips205"
    ],
    "consensus": {
     "en": "Hybrid (PoW + PoS) · Zarcanum",
@@ -34698,9 +34698,11 @@
      "en": "No public RPC or machine-readable block data: the site says RPC, chain ID and explorer open at public mainnet.",
      "zh": "没有公开的 RPC 或机器可读的区块数据：官网称 RPC、链 ID 和浏览器在公开主网时开放。"
     },
-    "block_interval_s": 12,
-    "block_interval_source": "https://www.naox.org/build (project statement, 12 s blocks on the pre-mainnet)",
-    "view_url": "https://www.naox.org/"
+    "view_url": null,
+    "view_none": {
+     "en": "No public block explorer: the project says one opens at public mainnet (checked 2026-12-23).",
+     "zh": "没有公开的区块浏览器：项目称公开主网时开放（2026-12-23 核对）。"
+    }
    },
    "last_reviewed": "2026-12-22",
    "checks": [
