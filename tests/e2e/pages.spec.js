@@ -1246,7 +1246,8 @@ test.describe('Each thing said once', () => {
       for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
         s = s.replace(/\s+/g, ' ').trim();
         const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
-        if (n >= 8) seen.set(s, (seen.get(s) || 0) + 1);
+        // a card of the stream names its chain at the top and not in the sentence, so two chains may have done the same thing (0.7.31)
+        if (n >= 8) { const of = e.closest('.upd')?.querySelector('.upd-c')?.textContent.trim() || ''; seen.set(of + s, (seen.get(of + s) || 0) + 1); }
       }
     }
     return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);

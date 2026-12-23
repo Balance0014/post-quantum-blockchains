@@ -62,7 +62,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   const drawn = await page.locator('#fig-since .pt').count(), live = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4).length);
   expect(drawn + want.length, 'drawn and named make the whole').toBe(live);
   if (await page.locator('#fig-since .mf-b').isVisible()) await page.locator('#fig-since .mf-b').click(); // a phone opens a chart from its heading
-  const over = await page.locator('#fig-since .plot').evaluate((p) => [...p.querySelectorAll('.sl .chl')].filter((e) => e.getBoundingClientRect().left < p.getBoundingClientRect().left).map((e) => e.textContent));
+  const over = await page.locator('#fig-since .plot').evaluate((p) => [...p.querySelectorAll('.sl .chl')].filter((e) => e.getClientRects().length && e.getBoundingClientRect().left < p.getBoundingClientRect().left).map((e) => e.textContent));
   expect(over, 'a name beside a dot stays inside the plot').toEqual([]);
   expect(await page.locator('#fig-since .goal-d .cic').count(), 'a mark in every ring').toBe(await page.locator('#goal-rows > li').count());
   for (const f of ['#fig-since']) {

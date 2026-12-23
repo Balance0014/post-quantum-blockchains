@@ -959,12 +959,12 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .fig-t{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}
 .mo-note{margin-top:var(--sp-2)}
 /* ---------- motion: transform and opacity only, once, and never with reduced motion ---------- */
-.anim .fig:not(.in) .grow-y > *:not(.yax){transform:scaleY(.02);opacity:0}
+.anim .fig:not(.in) .grow-y > *:not(.yax):not(.sl){transform:scaleY(.02);opacity:0}
 .anim .fig .grow-y > *{transform-origin:bottom;transition:transform 600ms cubic-bezier(.2,.7,.2,1),opacity 400ms ease}
 .anim .fig:not(.in) .stack.grow-x button{transform:scaleX(.02);opacity:0}
 .anim .fig .stack.grow-x button{transform-origin:left center;transition:transform 600ms cubic-bezier(.2,.7,.2,1),opacity 400ms ease,filter var(--ease),box-shadow var(--ease)}
 .anim .fig:not(.in) .cum .pt,.anim .fig:not(.in) .cum .sl{opacity:0}
-.anim .fig .cum .pt,.anim .fig .cum .sl{transition:opacity 500ms ease 200ms,box-shadow var(--ease),transform var(--ease)}
+.anim .fig .cum .pt{transition:opacity 500ms ease 200ms,box-shadow var(--ease),transform var(--ease)}.anim .fig .cum .sl{transition:opacity 500ms ease 200ms}
 tbody.enter tr{animation:rowin 250ms ease both}
 @keyframes rowin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (hover:hover){.card.ct:hover,.file:hover{transform:translateY(-2px)}}
 .card.ct,.file{transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease),background var(--ease)}
@@ -2249,7 +2249,7 @@ table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(-
 table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
 table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}table.cmp th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
 .lad{list-style:none;margin:8px 0 0;padding:0;font-size:var(--t-sm)}.lad .wy-s{max-width:260px;display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:4px;font-size:var(--t-sm);line-height:20px}.lad .wy-s:not(:last-child)::before{left:9px;top:20px}
-.lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}.lad .now .lad-d{color:var(--ink)}
+.lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}.lad .now .lad-d{color:var(--ink)}table.cmp .df :is(.none,.later) .nm,table.cmp .df :not(.now)>.lad-d{color:var(--ink-2)}
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
 table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
 table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
