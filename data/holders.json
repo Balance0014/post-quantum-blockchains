@@ -2892,8 +2892,8 @@
    "zh": "没有传统密钥下的币需要迁移；私钥要保密并备份。"
   },
   "answer": {
-   "en": "Consensus rejects classical signatures.",
-   "zh": "共识拒绝传统签名。"
+   "en": "Consensus rejects ECDSA and Schnorr signatures.",
+   "zh": "共识拒绝 ECDSA 和 Schnorr 这类传统签名。"
   },
   "signs": {
    "en": "ML-DSA-44 or SLH-DSA-SHAKE-128s",
