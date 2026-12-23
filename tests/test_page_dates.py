@@ -111,7 +111,9 @@ class Sitemap(unittest.TestCase):
         s = net.read_text(encoding='utf-8')
         doc = json.loads(s)
         day = max(re.findall(r'(\d{4}-\d{2}-\d{2})T', s))
-        nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+        recorded = max(v[0] for v in json.loads((root / 'data/page-dates.json').read_text(encoding='utf-8'))['pages'].values())
+        # after both the last reading and the last recorded day: words recorded on a release day later than the last patrol moved no date on that same day
+        nxt = (datetime.date.fromisoformat(max(day, recorded)) + datetime.timedelta(days=1)).isoformat()
 
         def higher(x):
             for k, v in (x.items() if isinstance(x, dict) else enumerate(x)):

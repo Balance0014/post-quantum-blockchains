@@ -1433,7 +1433,8 @@ const TYPE_STAGE = { research: 1, proposal: 2, code: 2, testnet: 3, mainnet: 4, 
 
 /* a chain's own scheme name (slab) replaces the standard chip of that scheme, so the chip and the status line say the same */
 const CHIP_SCHEME = { fips204: "mldsa", falcon: "falcon", fips205: "slhdsa", sphincs: "slhdsa", xmss: "xmss" };
-function chips(ids, slab) { return `<span class="chips">${ids.map((k) => { const c = D.chips[k], own = slab && slab[CHIP_SCHEME[k]]; return termRef(`<span class="chip ${c.tone}">${esc(own ? T(own) : T(c))}</span>`, "chips." + k, own ? T(own) : T(c), "plain"); }).join("")}</span>`; }
+function chips(ids, slab, ch) { /* ch: the chain, so a scheme it does not use says so here too, after the ones it uses */ const at = (k) => { const i = ch ? ch.schemes.findIndex(([x]) => x === CHIP_SCHEME[k]) : -1; return i < 0 ? 99 : i; };
+  return `<span class="chips">${[...ids].sort((a, b) => at(a) - at(b)).map((k) => { const c = D.chips[k], own = slab && slab[CHIP_SCHEME[k]]; return termRef(`<span class="chip ${c.tone}">${esc(withRole(own ? T(own) : T(c), ch || {}, CHIP_SCHEME[k]))}</span>`, "chips." + k, own ? T(own) : T(c), "plain"); }).join("")}</span>`; }
 function kindKey(c) { return c.category === "pre_mainnet" ? "k_early" : (c.kind === "native" ? "k_native" : "k_upgrading"); }
 const kindTerm = (c) => termRef(esc(L(kindKey(c))), kindKey(c), L(kindKey(c)));
 /* C3 (0.7.4): a chain with no mainnet yet says which network is running */
@@ -1881,7 +1882,8 @@ const roleSfx = (c, k) => { const r = (c.srole || {})[k]; return r ? ` · ${L("r
 /* the role stands right after the scheme's name: a table cell cuts a long tag at its end, and "testnet only" must not be what goes */
 /* the schemes a page names for a chain: one whose sets are the chain's own (QRL's XMSS) is not named a second time as the standard's; the filter still finds it */
 const namedSchemes = (c) => (c.schemes || []).filter(([k, st]) => k !== "none" && !(st === "hash" && c.schemes.some(([k2, s2]) => k2 === k && s2 === "var")));
-const ssTag = (c, k, st, full) => { const t = ssText(c, k, st, full), i = t.indexOf(" · "); return i < 0 ? t + roleSfx(c, k) : t.slice(0, i) + roleSfx(c, k) + t.slice(i); };
+const withRole = (t, c, k) => { const i = t.indexOf(" · "); return i < 0 ? t + roleSfx(c, k) : t.slice(0, i) + roleSfx(c, k) + t.slice(i); };
+const ssTag = (c, k, st, full) => withRole(ssText(c, k, st, full), c, k);
 function ssChips(c, full) {
   const real = namedSchemes(c); /* what the chain uses comes first (build_site.schemes); one only proposed, in code, checked or on a testnet says so */
   if (!real.length) return ssChip("none");
@@ -3710,7 +3712,7 @@ function renderChain() {
     ${summaryCard("k_ag", esc(L("agility")[c.agility]))}
   </dl>`;
   const algo = `<details class="dsc card algo-details"><summary>${esc(L("k_detail"))}${ICON_CHEV}</summary><div class="algo-field-list">
-    ${kv(L("d_algo"), `${esc(T(c.algo))}${((ks) => ks.length ? chips(ks, c.slab) : "")(c.chips.filter((k) => !["broken", "nonstd", "custom", "none"].includes(k)))}${designerLinks(c)}`, DF.th_algo)}
+    ${kv(L("d_algo"), `${esc(T(c.algo))}${((ks) => ks.length ? chips(ks, c.slab, c) : "")(c.chips.filter((k) => !["broken", "nonstd", "custom", "none"].includes(k)))}${designerLinks(c)}`, DF.th_algo)}
     ${c.category === "pre_mainnet" ? kv(L("design_label"), esc(L("design_built")), DF.design[c.design]) : ""}
     ${c.schemes.some(([k]) => k !== "none") ? kv(L("k_status"), esc(namedSchemes(c).map(([k, st]) => ssTag(c, k, st, true)).join(lang === "zh" ? "；" : "; ")) + (proposedChip(c) ? (lang === "zh" ? `<span class="vh">；</span>` : `<span class="vh">;</span> `) + proposedChip(c) : ""), [...new Set(c.schemes.map(([k, st]) => `${L("ss")[ssKey(k, st)]}${CO()}${DF.ss[ssKey(k, st)]}`))].join("\n")) : ""}
     ${c.stage >= 3 && ap.level != null ? kv(L("k_level"), esc(L("level")(ap.level, ap.open)), DF.level) : ""}
