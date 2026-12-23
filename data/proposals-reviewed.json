@@ -54,7 +54,6 @@
   "https://github.com/celestiaorg/celestia-app/pull/8968": "2026-12-23: operator tooling for ML-DSA-65 work that is recorded separately.",
   "https://github.com/celestiaorg/celestia-app/pull/8967": "2026-12-23: test for ML-DSA-65 work that is recorded separately.",
   "https://github.com/celestiaorg/celestia-app/pull/8984": "2026-12-23: test fix for ML-DSA-65 work that is recorded separately.",
-  "https://github.com/okx/xlayer-toolkit/commit/779bdf7965f3b660dd425b666684f5a185cb0123": "2026-12-23: benchmarking tool for ML-DSA checks, which are listed.",
   "https://github.com/ethereum/execution-specs/pull/4236": "2026-12-23: draft tracking branch for EIP-8483, which is listed; its author says it is not yet a merge request.",
   "https://github.com/leanEthereum/leanVM/pull/1233": "2026-12-23: speeds up leanSPHINCS signing; signatures are unchanged.",
   "https://github.com/ethereum/lean-sphincs/pull/167": "2026-12-23: security-proof constants, documentation or formal checks for leanSPHINCS; no scheme or parameter change.",
@@ -68,12 +67,6 @@
   "https://github.com/starknet-innovation/bramble/pull/1264": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
   "https://github.com/starknet-innovation/bramble/pull/1262": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
   "https://github.com/starknet-innovation/bramble/pull/1259": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
-  "https://github.com/starknet-innovation/bramble/pull/1258": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
-  "https://eprint.iacr.org/2026/3543": "2026-12-23: the abstract aggregates ML-DSA signatures; it does not break or weaken a parameter set a listed chain uses.",
-  "https://eprint.iacr.org/2026/3539": "2026-12-23: the abstract speeds up arithmetic, including SQIsign verification; it does not break or weaken a parameter set a listed chain uses.",
-  "https://eprint.iacr.org/2026/3534": "2026-12-23: the abstract is about zero-knowledge lattice proofs; it does not break or weaken a parameter set a listed chain uses.",
-  "https://eprint.iacr.org/2026/3532": "2026-12-23: the abstract uses ML-DSA-65 for photo provenance; it does not break or weaken a parameter set a listed chain uses.",
-  "https://eprint.iacr.org/2026/3504": "2026-12-23: the abstract improves the maths used after side-channel leakage of ML-DSA nonces, an implementation attack; it does not break or weaken a parameter set a listed chain uses.",
-  "https://eprint.iacr.org/2026/3500": "2026-12-23: the abstract builds signcryption from isogenies; it does not break or weaken a parameter set a listed chain uses."
+  "https://github.com/starknet-innovation/bramble/pull/1258": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released."
  }
 }

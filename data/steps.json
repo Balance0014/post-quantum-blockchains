@@ -613,7 +613,7 @@
   },
   "avalanche": {
    "need": {
-    "zh": "一份抗量子 ACP 合并（ACP-312、ACP-313、ACP-314 都还是草案）",
+    "zh": "一份抗量子 ACP 合并（ACP-312 到 314 都是草案）",
     "en": "A post-quantum ACP merged (ACP-312, ACP-313 and ACP-314 are still drafts)"
    },
    "plan": {
