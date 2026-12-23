@@ -73,6 +73,11 @@
      "field": "data",
      "en": "Added what the emergency brake does: while it is on, old keys cannot move funds.",
      "zh": "补上紧急刹车的作用：打开期间，旧密钥不能动用资金。"
+    },
+    {
+     "field": "note",
+     "en": "After attaching an ML-DSA-44 key, browser extensions and Ledger cannot sign for the account for now. Accounts of the EVM kind sign with ECDSA.",
+     "zh": "挂上 ML-DSA-44 密钥后，浏览器插件和 Ledger 暂时不能再为这个账户签名。EVM 账户用 ECDSA 签名。"
     }
    ]
   },
@@ -440,6 +445,11 @@
      "field": "data",
      "en": "The page now says half of each fee is burned, as the project states.",
      "zh": "页面写明每笔手续费的一半会销毁（项目方说法）。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -497,6 +507,11 @@
      "field": "data",
      "en": "Edgenet was restarted on 23 Dec 2026 with a lifetime of 14 days; ML-DSA-44 transactions still work on it.",
      "zh": "Edgenet 于 2026-12-23 重新启动，有效期 14 天；上面仍能用 ML-DSA-44 签交易。"
+    },
+    {
+     "field": "note",
+     "en": "Two third-party tools outside the protocol are named.",
+     "zh": "写明协议之外的两个第三方工具。"
     }
    ]
   },
@@ -541,8 +556,8 @@
   {
    "chain": "zcash",
    "short": {
-    "en": "two more drafts",
-    "zh": "又合并两份草案"
+    "en": "move out of the old Sapling pool before 12 January",
+    "zh": "旧 Sapling 池的币 1 月 12 日前转出"
    },
    "items": [
     {
@@ -564,6 +579,16 @@
      "field": "timeline",
      "en": "Added the 2 Dec 2026 row: two open drafts for post-quantum privacy of shielded payments.",
      "zh": "补上 2026-12-02 一行：屏蔽支付的抗量子隐私，两份草案，未合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 22 and 23 December 2026: a pause of the old Sapling pool is proposed for 12 January 2027, and holders in FROST multisigs are asked to move out.",
+     "zh": "补上 2026-12-22、12-23 两行：提案从 2027-01-12 起暂停旧的 Sapling 池；请 FROST 多签里的持有人转出。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 December 2026.",
+     "zh": "现为 2026-12-23。"
     }
    ]
   },
@@ -665,6 +690,16 @@
      "field": "timeline",
      "en": "Added drafts #1347, #1348 and #1373: retiring old signatures, funds not moved in time, and keys of stake pools.",
      "zh": "补上草案 #1347、#1348 和 #1373：停用旧签名、没及时迁移的资金、矿池密钥。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 9 December 2026: the three-step plan shown to the Technical Steering Committee.",
+     "zh": "补上 2026-12-09：向技术指导委员会介绍的三步计划。"
+    },
+    {
+     "field": "timeline",
+     "en": "Pull request #1341 has the candidate number CIP-0213 since 9 December 2026; the page said it had none.",
+     "zh": "PR #1341 自 2026-12-09 起有候选编号 CIP-0213；原先写的是还没有编号。"
     }
    ]
   },
@@ -776,6 +811,11 @@
      "field": "latest",
      "en": "Now 22 December 2026.",
      "zh": "现为 2026-12-22。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -814,6 +854,11 @@
      "field": "timeline",
      "en": "Added the 14 Dec 2026 row: a draft switch to refuse Ed25519 and ECDSA account signatures.",
      "zh": "补上 2026-12-14 一行：停止接受 Ed25519 和 ECDSA 账户签名的开关草案。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -899,6 +944,16 @@
      "field": "timeline",
      "en": "Added the 12 and 16 Dec 2026 rows: ML-DSA-65 checks in test-network contracts, and validator keys and node connections.",
      "zh": "补上 2026-12-12 和 12-16 两行：测试网合约验证 ML-DSA-65，以及验证者密钥和节点连接。"
+    },
+    {
+     "field": "note",
+     "en": "Accounts made with a Google or Apple login have no post-quantum way yet.",
+     "zh": "用谷歌、苹果账号登录的账户还没有抗量子的办法。"
+    },
+    {
+     "field": "data",
+     "en": "An account can change its signature scheme; the page said this was not stated.",
+     "zh": "账户可以换签名方案；原先写的是未说明。"
     }
    ]
   },
@@ -1501,6 +1556,11 @@
      "field": "timeline",
      "en": "Added 19 December 2026: the documentation opens RC1 to anyone.",
      "zh": "补上 2026-12-19：官方文档让任何人都能加入 RC1。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -1596,6 +1656,16 @@
      "field": "data",
      "en": "Audit: the project names Hashlock (2025); no report found.",
      "zh": "审计：项目称由 Hashlock 做过（2025 年）；没有找到报告。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 9 December 2026: keys derived from the phrase a holder already has.",
+     "zh": "补上 2026-12-09：从原有助记词生成密钥。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 December 2026.",
+     "zh": "现为 2026-12-09。"
     }
    ]
   },
@@ -1615,6 +1685,11 @@
      "field": "timeline",
      "en": "Added 11 December 2026: the desktop wallet can show a post-quantum receiving address.",
      "zh": "补上 2026-12-11：桌面钱包可以显示抗量子收款地址。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -1643,6 +1718,11 @@
      "field": "data",
      "en": "The page said \"Nothing to switch to yet\". On this chain post-quantum is already the default, so it now says there is nothing to move. It also tells of the shielded pool closed in August.",
      "zh": "页面原来写「目前没有可切换的选项」。这条链默认就是抗量子的，现改为写明没有需要迁移的币；并写上 8 月关闭的屏蔽池。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -1686,6 +1766,11 @@
      "field": "data",
      "en": "Validators are due to sign with both keys from block 4,924,700.",
      "zh": "验证者预计从第 4,924,700 个区块起用两把密钥签名。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -1780,6 +1865,11 @@
      "field": "data",
      "en": "The code can turn ML-DSA off by soft fork; the site states no team reserve; no independent audit was found.",
      "zh": "代码可以用软分叉关掉 ML-DSA；官网写明没有团队预留；没有找到独立审计。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },
@@ -1799,6 +1889,11 @@
      "field": "data",
      "en": "The node's command line can make an ML-DSA-65 key; no wallet app is confirmed.",
      "zh": "节点命令行可以生成 ML-DSA-65 密钥；没有确认到有钱包应用支持。"
+    },
+    {
+     "field": "data",
+     "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
+     "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
     }
    ]
   },

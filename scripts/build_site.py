@@ -409,6 +409,10 @@ PARAMS = ((r'ML-DSA-44', 'ML-DSA-44', 2, 'mldsa44'), (r'ML-DSA-65|Dilithium3', '
           (r'SLH-DSA-SHAKE-256s', 'SLH-DSA-SHAKE-256s', 5, 'slh256s'))
 
 
+# how the reference sizes name a set (the size records tell encodings of one set apart; the line already gives the bytes)
+SET_NAME = {'falcon512c': 'Falcon-512', 'falcon512n': 'Falcon-512'}
+
+
 def algo_params(c, sizes):
     """NIST security category and reference sizes of the parameter sets the chain's algorithm text names.
     A project's own construction or variant is 'unassessed': we do not rate a scheme no outside body has reviewed."""
@@ -417,6 +421,27 @@ def algo_params(c, sizes):
         return {'level': 'unassessed', 'params': []}
     if st == 'none':
         return {'level': None, 'params': []}
+    # 0.7.32: a chain with a signature table is read from that table, not from the wording above it. Four pages said "parameter set not
+    # stated" over a table that stated it (Ethereum, TRON, Sui, Bittensor), and TRON's key size differed by a byte between the two.
+    if c.get('sig_sets') is not None:
+        by, params, levels, rows = {p['id']: p for p in sizes.values()}, [], set(), SIG.current_sets(c)
+        # the category covers what an account can sign with now: on the mainnet, or, where nothing runs there, on the test network
+        counted = next((x for x in (('default', 'selectable'), ('testnet',)) if any(r['role'] in x for r in rows)), ())
+        given = {i for r in rows if re.search(r'\(\d+ B, [\d-]+ B', r.get('params') or '') for i in SIG.size_ids_of(r)}  # the table gives these bytes: not said twice
+        for r in rows:
+            for i in SIG.size_ids_of(r):
+                p = by[i]
+                if r['role'] in counted and p['nist_category']:
+                    levels.add(p['nist_category'])
+                name = SET_NAME.get(i, p['name'])
+                if i in given or not re.match(r'(?:ML-DSA|Falcon|FN-DSA|SLH-DSA)-[\w-]+$', name):
+                    continue
+                if 'SHAKE' in r['params'] and 'SHA2' not in r['params']:
+                    name = name.replace('SHA2', 'SHAKE')
+                row = {'name': name, 'level': p['nist_category'], 'pk': p['public_key_bytes'], 'sig': p['signature_bytes']}
+                if row not in params:
+                    params.append(row)
+        return {'level': sorted(levels) or 'no_category', 'params': params, 'open': []}
     text = c['algo']['en'].replace('Falcon-512/1024', 'Falcon-512, Falcon-1024')
     # validator-only signatures (e.g. block seals) are not holders' signatures and carry no level here
     text = '; '.join(part for part in text.split('; ') if 'validator' not in part.lower())
