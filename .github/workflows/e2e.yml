@@ -59,8 +59,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { id: chromium en-desktop, engine: chromium, args: '--project=en-desktop', speed: true }
-          - { id: chromium zh-desktop, engine: chromium, args: '--project=zh-desktop' }
+          - { id: chromium en-desktop 1/2, engine: chromium, args: '--project=en-desktop --shard=1/2', speed: true }
+          - { id: chromium en-desktop 2/2, engine: chromium, args: '--project=en-desktop --shard=2/2' }
+          - { id: chromium zh-desktop 1/2, engine: chromium, args: '--project=zh-desktop --shard=1/2' }
+          - { id: chromium zh-desktop 2/2, engine: chromium, args: '--project=zh-desktop --shard=2/2' }
           - { id: chromium en-phone, engine: chromium, args: '--project=en-phone' }
           - { id: chromium zh-phone, engine: chromium, args: '--project=zh-phone' }
           - { id: webkit 1/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=1/6' }
