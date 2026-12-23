@@ -508,7 +508,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .ledger tr.grp td{background:var(--bg);padding:var(--sp-4) var(--sp-3) 10px}
 .grp .gt{font-family:var(--f-display);font-weight:600;font-size:var(--t-base);color:var(--ink)}
 .grp .gs{font-size:var(--t-sm);color:var(--ink-3);margin-left:10px}
-.ledger .c-chain{width:16%}.ledger .c-stage{width:14%}.ledger .c-algo{width:24%}.ledger .c-cov{width:11%}.ledger .c-go{width:36px;padding-left:0;padding-right:var(--sp-3);text-align:right}
+.ledger .c-chain{width:16%}.ledger .c-stage{width:14%}.ledger .c-algo{width:25.5%}.ledger .c-cov{width:10%}.ledger .c-go{width:36px;padding-left:0;padding-right:var(--sp-3);text-align:right}
 .chain{display:grid;gap:3px;min-width:0}
 .chain .nm{font-weight:600;font-size:var(--t-base);color:var(--ink);text-decoration:none}@media (hover:hover){.chain .nm:hover{text-decoration:underline}}
 .chain .sub{font-size:var(--t-xs);color:var(--ink-3)}
@@ -864,7 +864,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 /* the dot belongs to the name's last word: out of the flow, it stands where the text ends, so it can neither drop to a line by itself nor
    stand at the end of the widest line when the name takes two (0.7.31). 1lh = the line's height; .45em for browsers without it */
 .nmt{min-width:0;padding-right:18px}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}
-@media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt .nm{white-space:nowrap}} /* on a computer every name stands on one line; the milestone column gives the room */.nmt .newb{vertical-align:middle;margin-left:6px}
+@media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt{white-space:nowrap}} /* on a computer every name stands on one line, its dot with it even before the web font is there; the milestone column gives the room */.nmt .newb{vertical-align:middle;margin-left:6px}
 .sdot{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:var(--unk);cursor:help}
 .sdot.ok{background:var(--ok)}.sdot.quiet{background:var(--warn)}.sdot.stalled{background:var(--bad)}.sdot.old{background:transparent;box-shadow:inset 0 0 0 1.5px var(--unk)}
 .sdot.ok::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:breathe 2.6s ease-out infinite}
@@ -2146,7 +2146,7 @@ main:focus{outline:none}
 
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
-.since-s .dg{margin-left:2px}
+.since-s .dg{margin-left:2px}@media (max-width:480px){.since-na{white-space:normal;max-width:11em;margin-left:auto;text-align:right;text-wrap:balance}} /* one line of it left the name beside it too little room, and the dot fell off its line */
 
 /* the reader's place (12-03): while a page is scrolled back to where the reader was, it is not shown, and lazily drawn
    sections are drawn in full so their heights are exact; cross-document view transitions make the swap a fade where supported */

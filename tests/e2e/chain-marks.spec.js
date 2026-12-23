@@ -14,7 +14,7 @@ const bare = (page) => page.evaluate((NAMES) => {
     if (!names || !names.some((x) => said(a.textContent).includes(x))) continue;
     n++;
     /* an answer list's entry starts with the mark and ends with a link that is a question ("Is Zcash quantum resistant?") */
-    const li = a.closest('.prose li'), first = li && li.firstElementChild, prev = a.previousElementSibling;
+    const li = a.closest('.prose li'), first = li && li.firstElementChild, prev = (a.closest('.nmt') || a).previousElementSibling; /* .nmt: the home table's name with its dot */
     if (a.querySelector('.cic') || [first, prev].some((e) => e && e.matches('.cic'))) continue;
     out.push(`${m[1]}: "${said(a.textContent).slice(0, 60)}"`);
   }
@@ -101,4 +101,22 @@ test('The 404 page\'s "Did you mean" names chains with their marks', async ({ pa
   await expect(a.first()).toBeVisible();
   const n = await a.count();
   await expect(page.locator('.nf-r:visible .dym a .cic')).toHaveCount(n);
+});
+
+test('The home table: the dot stands right after the last word of the name, in every row; from 1200px on every name takes one line', async ({ page, u, phone }) => {
+  await page.goto(u(''));
+  const all = page.locator('#showall button');
+  if (await all.isVisible()) await all.click();
+  for (const width of phone ? [430, 412, 390, 375, 360, 344] : [1200, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const got = await page.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].filter((r) => r.offsetHeight).map((r) => {
+      const a = r.querySelector('.nm'), d = r.querySelector('.sdot'), g = document.createRange();
+      g.selectNodeContents(a);
+      const q = [...g.getClientRects()].filter((x) => x.width > 1), last = q[q.length - 1], e = d && d.getBoundingClientRect(), mid = e && (e.top + e.bottom) / 2;
+      return { name: a.textContent, lines: new Set(q.map((x) => Math.round(x.top))).size, off: !!e && (mid < last.top || mid > last.bottom || e.left < last.right - 1 || e.left > last.right + 40) };
+    }));
+    expect(got.length).toBeGreaterThan(90);
+    expect(got.filter((x) => x.off).map((x) => x.name), `${width}px: the dot is on another line than the name's last word`).toEqual([]);
+    if (!phone) expect(got.filter((x) => x.lines > 1).map((x) => x.name), `${width}px: names on two lines`).toEqual([]);
+  }
 });
