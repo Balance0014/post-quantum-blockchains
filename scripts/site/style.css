@@ -2844,6 +2844,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .ask-a p{margin:0;max-width:75ch}
 .ask-src{white-space:nowrap}
 .ask-src .bp-src{font-size:inherit;margin-inline-end:4px}
+@media (max-width:900px){.ask-src .bp-src{position:relative}.ask-src .bp-src::after{content:"";position:absolute;inset:-14px -5px}} /* a lone arrow was 21 px to a finger (0.7.32) */
 @media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}
 /* 0.7.31: text at 150% on a phone (a page 268px wide) and the narrowest phones: one rule for the whole site. Nothing holds its line any more, nothing in a row or a grid keeps
    more room than the page has; a box that scrolls sideways by itself (a wide table, code) goes on doing so. tests/e2e/large-text.spec.js looks at every page type */
