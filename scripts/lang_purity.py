@@ -56,7 +56,7 @@ ePrint Beullens Hess q Gitea SIDH SIKE Shor LICENSE APA BibTeX PNG SVG
 ECDSA EdDSA Ed25519 Ed448 Schnorr BLS secp256k1 secp256r1 P256 Curve25519 RSA ElGamal ZK STARK SNARK zk
 PoW PoS DPoS PoX BFT KES VRF Rollup OP Stack L1 L2 EVM WASM VM SDK CLI RPC P2P UTXO DeFi NFT
 BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD MIP FLIP PR
-CoinGecko
+CoinGecko App Store
 DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse

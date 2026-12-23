@@ -213,7 +213,6 @@
   "https://docs.canton.network/global-synchronizer/release-notes/splice": "Splice release notes",
   "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet record of the v35 upgrade",
   "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf": "A Post-Quantum Migration Roadmap for Cardano",
-  "https://itunes.apple.com/lookup?id=1672392439&country=us": "Zodl in the App Store: version and release notes (Apple)",
   "https://www.sui.io/post-quantum": "Sui: post-quantum roadmap",
   "https://www.near.org/blog/near-quantum-safe-roadmap": "NEAR: quantum-safe roadmap",
   "https://github.com/quantumpurse/quantum-purse": "Quantum Purse in quantumpurse/quantum-purse",
@@ -294,6 +293,7 @@
   "https://blog.zano.org/zanos-post-quantum-plan/": "How Zano Is Preparing for the Quantum Era",
   "https://www.nimiq.com/roadmap/": "Nimiq roadmap",
   "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-3": "Nimiq's Road to Quantum Resistance, part 3",
-  "https://soqu.org/security": "Why ML-DSA-44: security FAQ"
+  "https://soqu.org/security": "Why ML-DSA-44: security FAQ",
+  "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439": "Zodl in the App Store: version history"
  }
 }
