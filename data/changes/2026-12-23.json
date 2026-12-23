@@ -750,6 +750,20 @@
      "zh": "此前写着最新区块是 12 月 11 日的第 215,775 块，没有更新的区块。那是公开接口当时停住了；现在它显示链一直在出块，2026-12-23 到了第 225,033 块。此前的上线日期 2026-05-29 是创世区块里写的日期，第 1 个区块在 2026-06-02 挖出。连续运行满 90 天这一条正在重新核实，核实完之前仍在待收录名单。"
     }
    ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "Post-quantum since 9 October, when block 1 was made",
+    "zh": "抗量子起始日改为 10 月 9 日，第 1 个区块的日期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The date since when its mainnet has post-quantum signatures is now 9 October 2026, the date of block 1, and no longer 21 September 2026, the day the repository gives for the re-mint of the genesis block.",
+     "zh": "主网有抗量子签名的起始日改为第 1 个区块的日期 2026-10-09；此前写的 2026-09-21 是仓库写明的创世块重新铸造日。"
+    }
+   ]
   }
  ]
 }

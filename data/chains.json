@@ -19936,7 +19936,8 @@
     "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L11-L14",
     "https://splendor.org/news/introducing-splendor-quantum",
     "https://splendor.org/news/splendor-quantum-migration",
-    "https://splendor.org/news/splendor-quantum-wallet-for-chrome"
+    "https://splendor.org/news/splendor-quantum-wallet-for-chrome",
+    "https://quantum-rpc.splendor.org/block/1"
    ],
    "network": {
     "probe": {
@@ -19962,7 +19963,7 @@
    "code": {
     "repo": "Splendor-Protocol/splendor-quantum-blockchain"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "projects_id": "splendor-quantum",
    "migration": {
     "value": "planned",
@@ -19973,14 +19974,14 @@
     "date": "2026-11-13"
    },
    "pq_mainnet_since": {
-    "date": "2026-09-21",
+    "date": "2026-10-09",
     "basis": "relaunch",
     "event": {
-     "en": "The current splendor-quantum-1 mainnet was re-minted with ML-DSA-65 accounts, transactions and blocks from genesis.",
-     "zh": "现在的 splendor-quantum-1 主网重新铸造创世区块，从创世起账户、交易和区块都用 ML-DSA-65。"
+     "en": "Block 1 of the current mainnet, the first after its genesis, is dated 2026-10-09 07:46:18 UTC. The repository dates the re-mint of the genesis 2026-09-21; accounts, transactions and blocks use ML-DSA-65 from the start.",
+     "zh": "现行主网的第 1 个区块，也就是创世块之后的第一个区块，时间是 2026-10-09 07:46:18 UTC。仓库写明创世块于 2026-09-21 重新铸造；从一开始账户、交易和区块就都用 ML-DSA-65。"
     },
-    "source_url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md",
-    "grade": "official"
+    "source_url": "https://quantum-rpc.splendor.org/block/1",
+    "grade": "primary"
    },
    "audit": {
     "value": "none_found",
@@ -20018,10 +20019,10 @@
      "track": "std",
      "role": "default",
      "since": {
-      "en": "Genesis re-minted, 2026-09-21",
-      "zh": "创世重铸，2026-09-21"
+      "en": "Block 1, 2026-10-09",
+      "zh": "区块 1，2026-10-09"
      },
-     "since_date": "2026-09-21",
+     "since_date": "2026-10-09",
      "since_tag": "genesis",
      "source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/9321102e9f19d480d94adb68a6cdc1eafc00ede9/core/crypto/mldsa.go#L1-L45",
      "note": {

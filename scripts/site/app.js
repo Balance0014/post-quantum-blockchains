@@ -1876,12 +1876,18 @@ const schemeName = (k) => SCHEME[k] || L("scheme_other");
 const slabShort = (t) => t.split(/ \(|（|，|, /)[0];
 const ssKey = (k, st) => st === "std" && k === "mldsa" ? "std204" : st === "std" && k === "slhdsa" ? "std205" : st; /* a standard status names its own standard: ML-DSA is FIPS 204, SLH-DSA FIPS 205 */
 const ssText = (c, k, st, full) => c.slab && c.slab[k] ? (!full && (st === "dropped" || st === "custom") ? `${slabShort(T(c.slab[k]))} · ${L("ss_s")[st]}` : !full && st === "var" && (k === "uov" || k === "other") ? slabShort(T(c.slab[k])) : T(c.slab[k])) : SCHEME[k] ? `${SCHEME[k]} · ${(full ? L("ss") : L("ss_s"))[full ? ssKey(k, st) : st]}` : L("ss")[st];
+/* what a scheme that is not in use on mainnet is ("testnet only", "proposed", ...), said in its tag wherever the scheme is named */
+const roleSfx = (c, k) => { const r = (c.srole || {})[k]; return r ? ` · ${L("role_not_live")[r] || L("role_not_live").proposed}` : ""; };
+/* the role stands right after the scheme's name: a table cell cuts a long tag at its end, and "testnet only" must not be what goes */
+/* the schemes a page names for a chain: one whose sets are the chain's own (QRL's XMSS) is not named a second time as the standard's; the filter still finds it */
+const namedSchemes = (c) => (c.schemes || []).filter(([k, st]) => k !== "none" && !(st === "hash" && c.schemes.some(([k2, s2]) => k2 === k && s2 === "var")));
+const ssTag = (c, k, st, full) => { const t = ssText(c, k, st, full), i = t.indexOf(" · "); return i < 0 ? t + roleSfx(c, k) : t.slice(0, i) + roleSfx(c, k) + t.slice(i); };
 function ssChips(c, full) {
-  const sr = c.srole || {}, real = c.schemes.filter(([k]) => k !== "none").sort((a, b) => (sr[a[0]] ? 1 : 0) - (sr[b[0]] ? 1 : 0)); /* in use on mainnet first; one only proposed or on a testnet after, and says so */
+  const real = namedSchemes(c); /* what the chain uses comes first (build_site.schemes); one only proposed, in code, checked or on a testnet says so */
   if (!real.length) return ssChip("none");
-  if (real.length === 1 && !full && !(c.slab && c.slab[real[0][0]])) return ssChip(real[0][1]);
+  if (real.length === 1 && !full && !(c.slab && c.slab[real[0][0]]) && !roleSfx(c, real[0][0])) return ssChip(real[0][1]);
   /* a hidden "; " between chips, so copied text and screen readers do not run "NIST standard" into "Falcon" */
-  return real.map(([k, st]) => termRef(`<span class="chip ss ${st}">${esc(ssText(c, k, st, full) + (sr[k] ? ` · ${L("role_not_live")[sr[k]] || L("role_not_live").proposed}` : ""))}</span>`, "ss." + (full ? ssKey(k, st) : st), L("ss")[full ? ssKey(k, st) : st], "plain")).join(`<span class="vh">${lang === "zh" ? "；" : "; "}</span>`);
+  return real.map(([k, st]) => termRef(`<span class="chip ss ${st}">${esc(ssTag(c, k, st, full))}</span>`, "ss." + (full ? ssKey(k, st) : st), L("ss")[full ? ssKey(k, st) : st], "plain")).join(`<span class="vh">${lang === "zh" ? "；" : "; "}</span>`);
 }
 /* below stage 4 the hero's algorithm row says what the scheme is so far (rule D4): "Proposed: ML-DSA, Falcon (not deployed)" */
 /* a listed chain that lacks an outside proof or a disclosure says so in a note (scripts/listing.py NOTES); these are not requirements */
@@ -1894,6 +1900,7 @@ const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r)
   return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: use.length, std: use.filter((r) => r.param_std).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c), cb: use.filter((r) => r.break).length,
     /* the page's own line (sigSummary): none live on mainnet, all proposals, every set in use default or selectable, the broken legacy set (share.py sigs_facts) */
     ...(rows.length && rows.every((r) => ["proposed", "experimental", "testnet"].includes(r.role)) ? { nl: 1, ...(rows.every((r) => r.role === "proposed") ? { pr: 1 } : {}) } : {}),
+    ...(rows.some((r) => r.role === "verify") && rows.every((r) => ["proposed", "experimental", "testnet", "verify"].includes(r.role)) ? { vf: 1 } : {}),
     ...(cur.length && cur.every((r) => ["default", "selectable"].includes(r.role)) ? { on: 1 } : {}),
     ...((o) => o ? { old: [o.params, +o.break.date.slice(0, 4), rows.some((r) => r.role === "legacy" && r.since_tag === "genesis") ? 1 : 0] } : {})(rows.find((r) => r.role === "legacy" && r.break)) }; };
 const progFactsOf = (c) => { const tl = (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))), full = tl.find((m) => m.date.length === 10);
@@ -1962,7 +1969,7 @@ const algoPre = (c) => {
 };
 /* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note, shown even without a scheme) */
 /* a status phrase stays one line in a table row and may be cut on a desktop: its whole wording is its tooltip (12-09) */
-const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
+const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : Object.keys(c.srole || {}).length ? "" /* each tag says what its scheme is */ : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
 const levelText = (lv, open) => lv == null ? "" : termRef(esc(L("level")(lv, open)), "level", L("k_level"));
 /* the stage cell: the badge, and for stage 4–5 the post-quantum launch date under it; a † stays on the line of what it
    qualifies (never alone on a line): after the date when the date or the stage rests on the project's own statement, else after the badge */
@@ -3691,7 +3698,7 @@ function renderChain() {
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const statusLabel = (st) => ({ std204: "FIPS 204", std205: "FIPS 205" })[st] || L("ss_s")[st];
-  const schemeStatus = [...new Set(c.schemes.map(([k, st]) => statusLabel(ssKey(k, st))))];
+  const schemeStatus = [...new Set(namedSchemes(c).map(([k, st]) => statusLabel(ssKey(k, st)) + roleSfx(c, k)))];
   const agilityNote = T(c.agility_note || {});
   const audit = c.audit ? c.audit.value : c.stage >= 3 ? "unknown" : "na";
   const summaryCard = (label, value) => `<div class="algo-fact"><dt>${esc(L(label))}</dt><dd>${value}</dd></div>`;
@@ -3705,7 +3712,7 @@ function renderChain() {
   const algo = `<details class="dsc card algo-details"><summary>${esc(L("k_detail"))}${ICON_CHEV}</summary><div class="algo-field-list">
     ${kv(L("d_algo"), `${esc(T(c.algo))}${((ks) => ks.length ? chips(ks, c.slab) : "")(c.chips.filter((k) => !["broken", "nonstd", "custom", "none"].includes(k)))}${designerLinks(c)}`, DF.th_algo)}
     ${c.category === "pre_mainnet" ? kv(L("design_label"), esc(L("design_built")), DF.design[c.design]) : ""}
-    ${c.schemes.some(([k]) => k !== "none") ? kv(L("k_status"), esc(c.schemes.filter(([k]) => k !== "none").map(([k, st]) => ssText(c, k, st, true)).join(lang === "zh" ? "；" : "; ")) + (proposedChip(c) ? (lang === "zh" ? `<span class="vh">；</span>` : `<span class="vh">;</span> `) + proposedChip(c) : ""), [...new Set(c.schemes.map(([k, st]) => `${L("ss")[ssKey(k, st)]}${CO()}${DF.ss[ssKey(k, st)]}`))].join("\n")) : ""}
+    ${c.schemes.some(([k]) => k !== "none") ? kv(L("k_status"), esc(namedSchemes(c).map(([k, st]) => ssTag(c, k, st, true)).join(lang === "zh" ? "；" : "; ")) + (proposedChip(c) ? (lang === "zh" ? `<span class="vh">；</span>` : `<span class="vh">;</span> `) + proposedChip(c) : ""), [...new Set(c.schemes.map(([k, st]) => `${L("ss")[ssKey(k, st)]}${CO()}${DF.ss[ssKey(k, st)]}`))].join("\n")) : ""}
     ${c.stage >= 3 && ap.level != null ? kv(L("k_level"), esc(L("level")(ap.level, ap.open)), DF.level) : ""}
     ${c.stage >= 3 ? kv(L("k_hybrid"), esc(L(c.hybrid ? "yes" : "no")), DF.hybrid) : ""}
     ${kv(L("k_sizes"), sizes)}
@@ -6176,12 +6183,12 @@ const FACT = {
   /* below stage 4 nothing post-quantum runs on mainnet: the schemes are said as researched, proposed or on testnet, as the
      chain page's algorithm line says them (专页 12-10: "ML-DSA · NIST standard" read as in use); a chain that states its own
      deployment (algo_label) is said its way */
-  scheme: (c) => { const real = (c.schemes || []).filter(([k]) => k !== "none");
+  scheme: (c) => { const real = namedSchemes(c);
     if (c.alab) return T(c.alab);
     if (!real.length) return L("sf_none");
     if (c.stage < 4) return `${L("sf_main_none")} · ${L("algo_pre")[Math.min(Math.max(c.stage, 1), 3)]}${CO()}${[...new Set(real.map(([k]) => c.slab && c.slab[k] ? slabShort(T(c.slab[k])) : schemeName(k)))].join(lang === "zh" ? "、" : ", ")}`;
     /* schemes with the same status share it: "ML-DSA, Falcon, SLH-DSA · Variant · no outside review" */
-    const g = new Map(); for (const p of real.map(([k, st]) => ssText(c, k, st, true))) { const i = p.indexOf(" · "), r = i > 0 ? p.slice(i) : "", h = i > 0 ? p.slice(0, i) : p; g.set(r, [...(g.get(r) || []), h]); }
+    const g = new Map(); for (const p of real.map(([k, st]) => ssTag(c, k, st, true))) { const i = p.indexOf(" · "), r = i > 0 ? p.slice(i) : "", h = i > 0 ? p.slice(0, i) : p; g.set(r, [...(g.get(r) || []), h]); }
     return [...g].map(([r, hs]) => [...new Set(hs)].join(lang === "zh" ? "、" : ", ") + r).join(lang === "zh" ? "；" : "; "); },
   /* what is still exposed: the published figure, or what the stage means (the rule); never another field such as the chain's
      "keep in mind" sentence (专页 12-10: Pearl showed its XMSS caveat here) */

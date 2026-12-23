@@ -190,7 +190,15 @@ SCHEME_NAMES = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xms
 
 
 def schemes(c):
-    """[(scheme, status)] in the order the chain names them."""
+    """[(scheme, status)], what the chain uses first: a default scheme, then one holders choose, and one that is only checked by contracts,
+    on a testnet, in code or proposed after them (0.7.30: the home table led Aptos with ML-DSA, which is off there; its accounts use SLH-DSA).
+    Every tag, list and export reads this order; scheme_roles gives the words for the ones not in use."""
+    roles = scheme_best_roles(c)
+    return sorted(_schemes(c), key=lambda x: ROLE_ORDER[roles.get(x[0]) or ('selectable' if c['stage'] >= 4 else 'proposed')])
+
+
+def _schemes(c):
+    """[(scheme, status)] in a fixed order of the schemes a chain names."""
     chips, text = set(c['algo_chips']), (c['algo'].get('en') or '').lower()
     out = []
     add = lambda k, st: out.append((k, st)) if (k, st) not in out else None
@@ -246,20 +254,31 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
 LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
 
 
-SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'))
+SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'), ('winternitz', 'wots'),
+           ('rainbow', 'rainbow'), ('uov', 'uov'))
+ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'experimental': 5, 'proposed': 6, 'legacy': 7}
 
 
-def scheme_roles(c):
-    """{scheme key: role} for a chain at stage 4 or 5 whose signature set for that scheme is not in use on mainnet ('proposed',
-    'testnet', ...): the chain page lists such a scheme after the ones in use and says what it is. Schemes in use are absent."""
-    if c['stage'] < 4 or not live_families(c):
-        return {}
+def scheme_best_roles(c):
+    """{scheme key: the role nearest to use among the chain's signature sets of that scheme}; a scheme without a set is absent."""
     got = {}
     for s in c.get('sig_sets') or []:
         k = next((key for w, key in SET_KEY if w in s['scheme'].lower()), None)
-        if k:
-            got.setdefault(k, []).append(s.get('role'))
-    return {k: next((r for r in ('testnet', 'proposed') if r in rs), rs[0]) for k, rs in got.items() if not any(r in LIVE_ROLES for r in rs)}
+        if k and (k not in got or ROLE_ORDER[s['role']] < ROLE_ORDER[got[k]]):
+            got[k] = s['role']
+    return got
+
+
+def scheme_roles(c):
+    """{scheme key: role} for each scheme of a chain that is not in use on mainnet ('testnet', 'proposed', 'experimental', 'verify', ...): its tag
+    says so, on the home table and the chain page alike. A scheme in use on mainnet is absent. Below stage 3, a chain whose schemes are all
+    proposals gets none here: one "Proposed" tag says it for all of them (proposedChip in app.js)."""
+    best = scheme_best_roles(c)
+    if c['stage'] >= 4:
+        return {k: r for k, r in best.items() if r not in LIVE_ROLES} if live_families(c) else {}
+    if c['stage'] < 3 and (c.get('status_note') or all(r == 'proposed' for r in best.values())):  # a chain's own status note says it instead
+        return {}
+    return {k: best.get(k, 'proposed') for k, _ in _schemes(c) if k != 'none'}
 
 
 def live_families(c):
@@ -1681,6 +1700,8 @@ def home_view(v, lang):
         h['slab'] = v['slab']
     if v['snote']:
         h['snote'] = v['snote']
+    if v['srole']:  # 0.7.30: without it the table named a scheme that is only proposed as if it were in use (Aptos, QRL, Tidecoin)
+        h['srole'] = v['srole']
     if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
         h['alab'] = one_lang(v['alab'], lang)
     if v['flab']:

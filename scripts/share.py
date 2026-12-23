@@ -528,6 +528,8 @@ def sigs_facts(v, lang):
         f['nl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):
             f['pr'] = 1
+    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'experimental', 'testnet', 'verify') for r in rows):
+        f['vf'] = 1  # mainnet only checks such signatures (Stellar, Cosmos Hub): "signs with ML-DSA" would be wrong
     if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
         f['on'] = 1
     if old:
