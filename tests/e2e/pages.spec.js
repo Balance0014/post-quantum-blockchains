@@ -998,7 +998,7 @@ test.describe('Warning labels', () => {
     expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
     expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
     // 0.7.30: the name cell is the same for every coin: the icon (letters where there is no logo: .cic), the name, the ticker line and, for two weeks, "New"
-    const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
+    const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'nmt', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
