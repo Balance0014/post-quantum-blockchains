@@ -185,13 +185,20 @@ test.describe('The address check', () => {
   test('It fits the screen: the button is in reach, nothing runs off the side, targets are big enough', async ({ page, u, phone }) => {
     await answer(page, 'p2wsh-spent-coins');
     await page.goto(u('quantum-address-check/'));
-    const b = await go(page).boundingBox(), i = await box(page).boundingBox();
+    const size = page.viewportSize(), b = await go(page).boundingBox(), i = await box(page).boundingBox();
     expect(b.height).toBeGreaterThanOrEqual(44); expect(i.height).toBeGreaterThanOrEqual(44);
     expect(b.y + b.height, 'the form is on the first screen').toBeLessThan(page.viewportSize().height);
     expect(parseFloat(await box(page).evaluate((e) => getComputedStyle(e).fontSize)), 'an iPhone zooms into smaller text').toBeGreaterThanOrEqual(16);
     await check(page, by('p2wsh-spent-coins').input);
     await expect(title(page)).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    // the two cards hold what is in them, at the narrowest phones too (22 Dec: at 360 px the button stood outside its card, and the page did not scroll, so the line above saw nothing)
+    await page.locator('#adr-out summary').click(); // open: Firefox keeps the old width of what a closed fold hides
+    for (const width of [page.viewportSize().width, 360, 320]) {
+      await page.setViewportSize({ width, height: 740 });
+      expect(await page.evaluate(() => [...document.querySelectorAll('#adr *, .adr-r *')].filter((e) => { const r = e.getBoundingClientRect(), b = e.closest('#adr, .adr-r').getBoundingClientRect(); return r.width && (r.right > b.right + 0.5 || r.left < b.left - 0.5); }).map((e) => e.className || e.tagName)), `${width} px`).toEqual([]);
+    }
+    await page.setViewportSize(size);
     if (phone) for (const s of ['.adr-go .share-b', '.adr-go .btn', '#adr-out summary']) expect((await page.locator(s).first().boundingBox()).height, s).toBeGreaterThanOrEqual(40);
   });
 
