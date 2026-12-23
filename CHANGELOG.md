@@ -16,6 +16,7 @@ Each release opens with a short summary; the details follow.
 - One title pattern for every chain page: the question, the answer and the month. The list page has the question "Which cryptocurrencies are quantum resistant?" to itself; the home page and /view/ say what they are instead.
 - The list page's first sentence names the coins: the 16 that use post-quantum signatures by default, then the 7 a holder can opt in on, with the counts from the data. The page on the quantum threat opens with Bitcoin: no quantum computer that exists can break its signatures (NIST IR 8547, October 2026), and a large enough future one could work out a private key from its public key (BIP-360); then on how many chains holders cannot use post-quantum signatures today.
 - On every page, Share stands after the first thing that answers the title.
+- Every network status has a page of its own at all times. The home list's filter "Not checked in the last 36 hours" shared an address that did not exist (404, in both languages); it now opens the filtered list, worked out on the reader's clock, with its own preview image.
 - The pages about one designer (726) and one pair of chains (30) stay where they are, with every link, and ask search engines not to list them; they are out of the sitemap. The two index pages stay in.
 - The sitemap's dates are each page's own: the day the words on that page last changed (data/page-dates.json), not the day of the build.
 - Aptos: the share text and card say that only a developer tool was found, as the page does.

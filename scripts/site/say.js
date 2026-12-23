@@ -259,6 +259,8 @@ const PQSay = (() => {
     if (!v) return { tone: "v", h: z(`${f.N} 条区块链里\n[${f.n} 条]符合这个条件`, `[${f.n} of ${f.N}] blockchains match this filter`), fig, t: z(`${f.N} 条区块链里，${f.n} 条符合这个条件。`, `${f.n} of ${f.N} blockchains match this filter.`), q: z("看看是哪几条：", "See which ones:") };
     /* the count is bold, the part that answers is coloured */
     const en = v[one ? 2 : 1], cn = v[0].replace(/^的/, "");
+    /* 0.7.30: a network status no chain has today (its page is always there: app.js viewIndex). The list fills with the reader's clock, so no count is said */
+    if (!f.n) return { tone: "v", h: z(`哪些链${v[0]}？`, `Which blockchains ${en}?`), fig: { k: "logo", g: "?" }, t: z(`哪些链${plain(v[0])}？`, `Which blockchains ${plain(en)}?`), q: z("看现在的名单：", "See the list as it stands:") };
     return { tone: "v", who: one && f.c ? f.c.id : null, h: one && f.c ? z(cn.replace(/，/, "，\n"), en.replace(/^(\[?)(\w)/, (m, b, a) => b + a.toUpperCase())) : z(`${f.n} 条链${/^的/.test(v[0]) ? "的" : ""}\n${cn}`, `${f.n} blockchain${one ? "" : "s"} ${en}`),
       fig, t: one && f.c ? z(`${f.N} 条区块链里，只有 ${nm(f.c)} ${plain(v[0])}。`, `1 of ${f.N} blockchains, ${nm(f.c)}, ${plain(en)}.`) : z(`${f.N} 条区块链里，${f.n} 条${plain(v[0])}。`, `${f.n} of ${f.N} blockchains ${plain(en)}.`),
       q: one ? z("来龙去脉和出处：", "The story, with sources:") : z("看看是哪几条：", "See which ones:") };

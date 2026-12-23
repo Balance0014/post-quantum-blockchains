@@ -139,6 +139,37 @@ test.describe('Chain pages', () => {
     await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
+  // 0.7.30: on the home list, "Not checked in the last 36 hours" + Share gave /view/net-old/, a page the build never made (404 in both
+  // languages): a status no chain had at the build. Every status has its page now, and the page is worked out on the reader's clock
+  test('Network status: at any clock, the filtered list shares an address that opens the same list, with its image', async ({ page, u, request }) => {
+    test.setTimeout(120000);
+    const net = await (await request.get('data/network.json')).json(), run = Date.parse(net.checked_at_utc);
+    // a build whose cards are still to be drawn (scripts/og_cards.py) lists them in og/jobs.json
+    const jobs = await request.get('og/jobs.json'), plan = jobs.ok() ? (await jobs.json()).jobs.map((j) => j.file) : null;
+    let seen = 0;
+    for (const hours of [1, 36.2, 200]) {
+      await page.clock.setFixedTime(new Date(run + hours * 36e5));
+      await page.goto('about:blank'); await page.goto(u(''));
+      const views = await page.evaluate(() => F.net.vals.map((v) => { Object.assign(state, DEFAULT, { net: v }); const t = tableShareOpts(); return { v, ids: filtered().map((c) => c.id), url: t.url, say: t.say }; }));
+      expect(views.find((x) => x.v === 'old').ids.length > 0, `${hours} h: "old" has chains only after 36 hours`).toBe(hours > 36);
+      for (const { v, ids, url, say } of views) {
+        const slug = `view/net-${v}/`;
+        if (ids.length) { seen++; expect(url, `${hours} h, ${v}: the address the list shares`).toMatch(new RegExp(slug + '$')); }
+        const res = await page.goto(u(slug));
+        expect(res.status(), `${hours} h: /${slug}`).toBe(200);
+        expect(await page.locator('table.ledger tbody tr').count(), `${hours} h, ${v}: chains on the page`).toBe(ids.length);
+        if (ids.length) expect((await page.locator('h1').innerText()).replace(/\s/g, ' '), `${hours} h, ${v}: the title counts them`).toMatch(new RegExp(`(^| )${ids.length} `));
+        else if (hours > 36) await expect(page.locator(`.vw-none a[href$="view/net-old/"]`), `${hours} h, ${v}: says where the chains are`).toHaveCount(1);
+        const txt = await page.evaluate(() => { const e = document.querySelector('.pg-share [data-t], .pg-share [data-say]'); return e ? e.dataset.t || e.dataset.say : null; });
+        if (ids.length && txt) expect(txt.split('\n')[0], `${hours} h, ${v}: the page and the list share the same text`).toBe(say.split('\n')[0]);
+        const img = await page.locator('meta[property="og:image"]').getAttribute('content');
+        const file = img.split('/post-quantum-blockchains/')[1];
+        expect(plan ? plan.includes(file) : (await request.get(file)).status() === 200, `${slug}: its preview image ${img} is drawn`).toBe(true);
+      }
+    }
+    expect(seen).toBeGreaterThan(2);
+  });
+
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
     test(`${id}: contents links land on each section`, async ({ page, u }) => {
       await page.goto(u(`chains/${id}/`));

@@ -3347,7 +3347,10 @@ def main():
         pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '',
                       dict(list_ld(views, lang, asof, ORIGIN + path_for(lang, 'view/'), path_for(lang, '')), name='', description='')))
         for x in vindex:
-            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
+            # a network status is the reader's clock's (app.js renderView): its page carries every chain, and the ones it had at the build
+            net = x['k'] == 'net'
+            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=list(hv.values()) if net else [hv[i] for i in x['ids']],
+                                                           view={'k': x['k'], 'v': x['v'], 'slug': x['slug'], **({'ids': x['ids']} if net else {})}), '', '', None))
         # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
         # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
         pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in list(cv.values()) + [home_view(w, lang) for w in watch]]), '', '', None))

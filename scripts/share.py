@@ -414,7 +414,7 @@ def _facts(lang, rel, d, ctx):
         w = d['view']
         if w['k'] == 'top':
             return dict(home, top=1), ids20
-        cs = _cap([by[c['id']] for c in d['chains']])
+        cs = _cap([by[i] for i in w['ids']] if 'ids' in w else [by[c['id']] for c in d['chains']])  # ids: a network status, whose page carries every chain
         f = {'t': 'view', 'slug': w['slug'], 'n': len(cs), 'N': n}
         return (dict(f, c=m(cs[0])) if len(cs) == 1 else f), {'ids': [v['id'] for v in cs][:GRID_MAX]}
     if page == 'view':

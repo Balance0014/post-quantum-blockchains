@@ -419,7 +419,7 @@ const UI = {
       native: (n) => `of the ${n} chains we track: post-quantum from the first block`, zero: (n) => `of the ${n} chains we track: no public post-quantum plan`, up30: "chains, in the last 30 days" },
     num_line: { use: (k, n) => `${k} of the ${n} chains we track let holders use post-quantum signatures on mainnet today`, zero: (k, n) => `${k} of the ${n} chains we track have no public post-quantum plan yet`,
       up30: (k) => `${k} ${k === 1 ? "chain" : "chains"} moved up a stage in the last 30 days` },
-    vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
+    vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_net_h: (lab) => `Chains by network status: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
     vw_top_d: "The 20 largest chains we track, by market cap, with each one's stage and the source behind it.",
         vw_use_h: (n) => `All ${n} chains by post-quantum stage`,
@@ -804,7 +804,7 @@ const UI = {
       native: (n) => `收录的 ${n} 条链里，从第一个区块起就抗量子的`, zero: (n) => `收录的 ${n} 条链里，还没有公开抗量子计划的`, up30: "条链，近 30 天" },
     num_line: { use: (k, n) => `收录的 ${n} 条链里，主网今天能用抗量子签名的有 ${k} 条`, zero: (k, n) => `收录的 ${n} 条链里，${k} 条还没有公开的抗量子计划`,
       up30: (k) => `近 30 天有 ${k} 条链升了阶段` },
-    vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
+    vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_net_h: (lab) => `按网络状态看：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
         vw_use_h: (n) => `全部 ${n} 条链，按抗量子阶段分组`,
@@ -6228,10 +6228,12 @@ const top20 = () => D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank
 /* a share address that X and Telegram can show a card for: a real path, never a #fragment (专页 12-09) */
 const VIEW_SLUG = (k, v) => k === "top" ? "top-20" : `${k}-${String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const viewPath = (k, v) => `view/${VIEW_SLUG(k, v)}/`;
-/* the filter views that have a page of their own: one value of one filter, with at least one chain (build_site.py reads this) */
+/* the filter views that have a page of their own: one value of one filter, with at least one chain (build_site.py reads this).
+   0.7.30: every network status has its page always, with or without a chain today. A status changes with the reader's clock and with each
+   daily check: once the check is 36 hours old every chain is "not checked", and the list's Share gave /view/net-old/, a page never built */
 function viewIndex() {
   const out = [{ k: "top", v: "20", ids: top20().map((c) => c.id) }];
-  for (const k of [...KEYS, "cov"]) for (const v of F[k].vals) { const ids = D.chains.filter((c) => F[k].test(c, v)).map((c) => c.id); if (ids.length) out.push({ k, v, ids }); } /* "cov": the availability pages stay at their address (0.7.25: the home row went) */
+  for (const k of [...KEYS, "cov"]) for (const v of F[k].vals) { const ids = D.chains.filter((c) => F[k].test(c, v)).map((c) => c.id); if (ids.length || k === "net") out.push({ k, v, ids }); } /* "cov": the availability pages stay at their address (0.7.25: the home row went) */
   return out.map((x) => ({ ...x, slug: VIEW_SLUG(x.k, x.v) }));
 }
 /* what the list's Share panel shares (0.7.13): the filter that is on, as text, image and link together. No filter: the home view.
@@ -6318,7 +6320,9 @@ function renderView() {
   chrome("view");
   const V = D.view;
   let cs, title, def, k = V && V.k, v = V && V.v, pk = [];
-  if (V) { cs = D.chains; }
+  /* a network status is worked out on the reader's clock, as the table does it: the page carries every chain (V.ids: the ones at the build) */
+  const NET = V && k === "net", stale = NET && v !== "old" ? D.chains.filter((c) => F.net.test(c, "old")).length : 0;
+  if (V) { cs = NET ? D.chains.filter((c) => F.net.test(c, v)) : D.chains; if (NET && !PRE && (stale || cs.length !== V.ids.length || cs.some((c) => !V.ids.includes(c.id)))) HYD = false; }
   else { /* the general page: the filters are in the query (?stage=4&cat=native), read as the table reads #chains?… */
     const p = PRE ? new URLSearchParams("") : new URLSearchParams(location.search);
     Object.assign(state, DEFAULT);
@@ -6339,7 +6343,7 @@ function renderView() {
       <ul class="vw-list">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
   if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
-  else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
+  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => F[kk].lab(state[kk])).concat(state.q ? [`“${state.q}”`] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }
@@ -6351,8 +6355,8 @@ function renderView() {
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
     <header class="dhead"><h1>${esc(title)}</h1>
       <p class="vw-d" data-desc>${esc(def || L("vw_d")(D.chain_count))}</p>
-      <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, make: n ? mk : "", ...(V || LIST ? { card: ogOf(V ? url : D.site_url + "view/") } : { job: { kind: "view", size: "og", path: "view/", f: viewFacts }, fn: "post-quantum-view" + (lang === "zh" ? "-zh" : "") }), say: V ? undefined : PQSay.of(pk.length || KEYS.some((kk) => state[kk] != null) || state.q ? viewFacts : D.sf).post })}</div></header>
-    ${n ? (LIST ? groups() : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}</p>`}
+      <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, make: n ? mk : "", ...(V || LIST ? { card: ogOf(V ? url : D.site_url + "view/") } : { job: { kind: "view", size: "og", path: "view/", f: viewFacts }, fn: "post-quantum-view" + (lang === "zh" ? "-zh" : "") }), say: NET && n !== V.ids.length ? PQSay.of({ t: "view", slug: VIEW_SLUG(k, v), n, N: D.chain_count }).post : V ? undefined : PQSay.of(pk.length || KEYS.some((kk) => state[kk] != null) || state.q ? viewFacts : D.sf).post })}</div></header>
+    ${n ? (LIST ? groups() : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
     <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
 }
