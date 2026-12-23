@@ -590,7 +590,6 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .since-line .k{font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
 .since-line b{font-size:var(--t-base);color:var(--ink)}
 .since-line .src{color:var(--ink-3);overflow-wrap:anywhere}
-.fig-nd{margin:var(--sp-3) 0 0}
 .since-line.na{display:block;color:var(--ink-3)}
 .answer{border-left:4px solid var(--sc);padding:var(--sp-5) var(--sp-6);display:grid;gap:10px}
 .answer .basis{font-size:16px;color:var(--ink-2);max-width:75ch}
@@ -1162,6 +1161,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .kpi > .term.i{position:absolute;top:var(--sp-3);right:var(--sp-3);margin:0}
 /* step labels near the left edge: one name per line, narrow enough to stay inside the card */
 .cum .sl .chl + .chl{margin-left:6px}.cum .sl.r .chl + .chl{margin-left:0}
+@media (max-width:640px){.cum .sl:not(.r) .chl{display:flex;justify-content:flex-end}.cum .sl:not(.r) .chl + .chl{margin:2px 0 0}} /* one name to a line: side by side they ran over the axis */
 .cum .sl.r{transform:translate(calc(-100% - 6px),-1px);white-space:pre;text-align:right}
 /* chain page: the embed code behind one button at the foot */
 .embx-b{display:grid;gap:var(--sp-4);margin-top:var(--sp-4)}

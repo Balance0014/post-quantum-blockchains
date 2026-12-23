@@ -56,6 +56,24 @@ test('A bar of the years chart lists its chains with logo, name and month; the u
   await expect(page.locator('#fig-years .und .cic')).toHaveCount(want.no);
 });
 
+test('The two charts of first usable dates on /milestones/ name the chains they cannot draw, and why', async ({ page, u, lang }) => {
+  await page.goto(u('milestones/'));
+  const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4 && !c.since).map((c) => c.id).sort());
+  const drawn = await page.locator('#fig-run .rr[href]').count(), live = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4).length);
+  expect(drawn + want.length, 'drawn and named make the whole').toBe(live);
+  if (await page.locator('#fig-since .mf-b').isVisible()) await page.locator('#fig-since .mf-b').click(); // a phone opens a chart from its heading
+  const over = await page.locator('#fig-since .plot').evaluate((p) => [...p.querySelectorAll('.sl .chl')].filter((e) => e.getBoundingClientRect().left < p.getBoundingClientRect().left).map((e) => e.textContent));
+  expect(over, 'a name beside a dot stays inside the plot').toEqual([]);
+  for (const f of ['#fig-since', '#fig-run']) {
+    const l = page.locator(`${f} .und`);
+    await expect(l).toHaveCount(want.length ? 1 : 0);
+    if (!want.length) continue;
+    expect((await l.locator('a[href*="/chains/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href').match(/chains\/([^/]+)/)[1]))).sort(), f).toEqual(want);
+    await expect(l.locator('.cic')).toHaveCount(want.length);
+    await expect(l).toContainText(lang === 'zh' ? '日期暂无出处' : 'no sourced date');
+  }
+});
+
 test('Lists that open: the search suggestions, the chain filter and the card of a chart dot carry the mark', async ({ page, u, phone }) => {
   await page.goto(u(''));
   await page.locator('#check-q').fill('co');

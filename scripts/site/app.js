@@ -463,7 +463,7 @@ const UI = {
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
     cum_note: (n, k, y, t) => `${k} of the ${n} dated chains arrived in ${y}${t > n ? ` (${n} of the ${t} have a known date)` : ""}.`,
-    cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
+    cum_total: "chains",
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
@@ -849,7 +849,7 @@ const UI = {
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
     cum_note: (n, k, y, t) => (t > n ? `${t} 条里 ${n} 条有日期，其中 ${k} 条在 ${y} 年上线。` : `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`),
-    cum_total: "条", nd_note: (n) => `未显示：日期暂无出处（${n}）。`,
+    cum_total: "条",
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
@@ -2163,8 +2163,8 @@ function fig(o) {
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
   return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
-/* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
-const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
+/* under every chart of first usable dates: the chains on mainnet it cannot draw, by name, and why */
+const undLine = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since).sort(byName); return u.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(u)}</div>` : ""; };
 /* the one-line scope every module carries at its top, in one style: which chains it counts */
 const scopeL = (t, tag = "p") => `<${tag} class="scope-l">${esc(L("scope_l")(t))}</${tag}>`;
 /* ---------- sharing and citing: every chart and chain page offers its image with our credit printed on it, and a citation
@@ -2567,7 +2567,7 @@ function cumHTML() {
     body: `<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
       <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
-      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${catKeys(live, true)}` });
+      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${catKeys(live, true)}${undLine()}` });
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
@@ -2629,7 +2629,7 @@ const yrList = (y) => { const dated = datedLive(); return `<p class="am-lh">${es
     const tip = L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis]);
     return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}"${cardAttr(msDotCard(c, dated.indexOf(c), dated))} aria-label="${esc(tip)}">${chainLab(c, 20)}<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span></a>`; }).join("")}</div>`; };
 function sinceHTML() {
-  const live = D.chains.filter((c) => c.stage >= 4), dated = datedLive(), undated = live.filter((c) => !c.since).sort(byName);
+  const live = D.chains.filter((c) => c.stage >= 4), dated = datedLive();
   let chart = "", title = L("since_title"), say = { y0: "", y: "", k: 0 };
   if (dated.length) {
     const y0 = +dated[0].since.date.slice(0, 4), y1 = +D.checked.slice(0, 4), years = [];
@@ -2645,9 +2645,9 @@ function sinceHTML() {
     const xl = years.map((r) => `<span><b>${r.y}</b></span>`).join("");
     chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars" style="--cols:${years.length}">${WM_BOX}${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
   }
-  const sub = esc(L("yr_scope")(live.length)), und = undated.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(undated)}</div>` : "";
+  const sub = esc(L("yr_scope")(live.length));
   return fig({ id: "fig-years", say, h: "h3", title, sub, csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    hint: L("yr_hint"), body: `${chart}${catKeys(live)}${und}<div class="am-list yr-list" id="yr-list" hidden></div>` });
+    hint: L("yr_hint"), body: `${chart}${catKeys(live)}${undLine()}<div class="am-list yr-list" id="yr-list" hidden></div>` });
 }
 /* how long post-quantum signatures have run on each mainnet: one bar per chain, from its start date to the check date */
 function runHTML() {
@@ -2671,7 +2671,7 @@ function runHTML() {
   /* B1: the share names every chain tied at the top with the length the chart prints (8.5 years, not a rounded-down 8) */
   const lenOf = (c) => L("run_len")(Math.round((T1 - msUTC(c.since.date)) / 864e5)), tied = dated.filter((c) => lenOf(c) === lenOf(dated[0]));
   return fig({ id: "fig-run", say: { n: name(dated[0]), ns: tied.map(name), len: lenOf(dated[0]) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="run grow-x" id="run-rows">${WM_BOX}${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}${dg}` });
+    body: `<div class="run grow-x" id="run-rows">${WM_BOX}${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}${dg}${undLine()}` });
 }
 const NFAMS = ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric"]; /* NIST's names, in the filter's order */
 const NSTS = ["fips", "draft", "sp800208", "round3", "dropped", "broken", "notnist"];
