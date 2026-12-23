@@ -1692,10 +1692,10 @@
   "kcc": {
    "consensus": "DPoS",
    "consensus_detail": "Proof of Staked Authority (PoSA): the 29 validators with the most votes (KCS staked) become active",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
-   "burn": false,
-   "issuance_detail": "Block rewards come from a reserve pool funded by transaction fees and foundation donations rather than newly minted coins, but no primary page was found stating KCS total supply, genesis amount or a cap.",
+   "supply_cap": 200000000,
+   "issuance": "fixed-supply",
+   "burn": true,
+   "issuance_detail": "The KCS whitepaper states a total of 200 million with no further issue; KuCoin buys coins back and burns them, with a target of 100 million. On KCC, block rewards come from a reserve pool funded by fees and donations.",
    "evidence": [
     {
      "field": "consensus",
@@ -1703,18 +1703,18 @@
      "quote": "Those 29 validators who have received the most votes in the network will become active validators responsible for mining and validating the blocks."
     },
     {
-     "field": "burn",
-     "url": "https://docs.kcc.io/developers/run-a-node/run-a-validator-node/block-rewards.md",
-     "quote": "all the transaction fees will go to the reserve pool first"
+     "field": "supply_cap",
+     "url": "https://www.kcs.foundation/kcs-whitepaper.pdf",
+     "quote": "The total supply of KCS is 200 million. There will never be an overissue."
     },
     {
      "field": "burn",
-     "url": "https://docs.kcc.io/developers/run-a-node/run-a-validator-node/block-rewards.md",
-     "quote": "a fixed amount of KCS will be taken out of the reserve pool as a block reward and distributed to all the validators and stakers"
+     "url": "https://www.kcs.foundation/kcs-whitepaper.pdf",
+     "quote": "Through the process of continuous burning, the supply will eventually stabilize at 100 million."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 142155021.2773955,
    "name": "KuCoin Community Chain"
   },
@@ -2102,15 +2102,20 @@
   "qbit": {
    "consensus": "PoW",
    "consensus_detail": "SHA-256 PoW with ASERT difficulty and AuxPoW merge mining",
-   "supply_cap": "unverified",
+   "supply_cap": 210000000,
    "issuance": "capped-emission",
    "burn": "unverified",
-   "issuance_detail": "Subsidy starts at 210 coins and is multiplied by 598/625 every 43,200 blocks; the code states no maximum supply, so a finite total is only implied.",
+   "issuance_detail": "Subsidy starts at 210 coins and is multiplied by 598/625 every 43,200 blocks; the v1.0.0 release notes state a fixed cap of 210,000,000 QBT.",
    "evidence": [
     {
      "field": "consensus",
      "url": "https://raw.githubusercontent.com/Qbit-Org/qbit/main/README.md",
      "quote": "ASERT/Cadence/AuxPoW mining"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/Qbit-Org/qbit/releases/tag/v1.0.0",
+     "quote": "210,000,000 QBT cap"
     },
     {
      "field": "issuance",
@@ -2119,7 +2124,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
    "name": "Qbit"
   },
@@ -3405,8 +3410,8 @@
    "consensus_detail": "Proof of stake on CometBFT (Cosmos EVM), one bonded validator, up to 100",
    "supply_cap": null,
    "issuance": "other",
-   "burn": "unverified",
-   "issuance_detail": "The mint module's inflation is set to 0 (inflation_min and inflation_max) and max_supply is 0, meaning no cap in code; total supply was about 1,000,000,000 ZETAPHY when read on 2026-12-10. Shown as 'other': no new coins under the current parameters, which governance can change.",
+   "burn": true,
+   "issuance_detail": "The mint module's inflation is set to 0 and max_supply is 0, so the code sets no cap; the project's notice states a supply of 1,000,000,000 ZTPHY with no inflation and says half of each fee is burned. Shown as 'other': governance can change the parameters.",
    "evidence": [
     {
      "field": "consensus",
@@ -3417,10 +3422,15 @@
      "field": "supply_cap",
      "url": "https://129-221-199-191.sslip.io/rest/cosmos/mint/v1beta1/params",
      "quote": "\"inflation_max\":\"0.000000000000000000\""
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/pospos191-alt/zetaphy/blob/main/docs/ZETAPHY-MAINNET-NOTICE.md",
+     "quote": "half of each fee and the dEaD address burn coins"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-10"
+   "checked_at": "2026-12-24"
   },
   "adi": {
    "consensus": "Rollup",

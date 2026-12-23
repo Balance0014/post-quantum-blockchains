@@ -45,7 +45,7 @@ LABELS = {
 }
 NOTES = {
     'independent': {'en': 'Block data from a single source', 'zh': '区块数据只有一个来源'},
-    'disclosure': {'en': 'Responsible party, presale or team coins not stated', 'zh': '未写明负责人、预售或团队留币'},
+    'disclosure': {'en': 'Responsible party, presale or team coins not all stated', 'zh': '负责人、预售、团队留币没有都写明'},
 }
 # the two words the site uses for this, in both languages everywhere
 WORDS = {'watch': {'en': 'Pending listing', 'zh': '待收录'}, 'watchlist': {'en': 'Pending listing', 'zh': '待收录名单'}}

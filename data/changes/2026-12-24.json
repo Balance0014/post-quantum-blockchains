@@ -2,7 +2,7 @@
  "date": "2026-12-24",
  "kind": "corrections",
  "version": "0.7.32",
- "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, and ten pages read again sentence by sentence on 2026-12-24 by readers who had not written them; each fact read at its source. Written by hand, not by the patrol.",
+ "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, and twenty pages read again sentence by sentence on 2026-12-24 by readers who had not written them; each fact read at its source. Written by hand, not by the patrol.",
  "title": {
   "en": "Cronos moves to stage 3, Injective and Beldex to stage 1",
   "zh": "Cronos 升到阶段 3，Injective 和 Beldex 升到阶段 1"
@@ -34,6 +34,11 @@
      "field": "timeline",
      "en": "Added the 5 Dec 2026 row: hash-based single-use spends under today's rules (PQSB), experimental.",
      "zh": "补上 2026-12-05 一行：不改协议、用哈希签单笔花费的 PQSB，实验性。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said the post-quantum signature BIP that BIP-361 requires does not exist yet; BIP-361 does not name one yet.",
+     "zh": "更正：页面原来写 BIP-361 依赖的抗量子签名 BIP 尚不存在；实际是 BIP-361 还没指定用哪一个。"
     }
    ]
   },
@@ -271,6 +276,158 @@
      "field": "data",
      "en": "Corrected: the page said GNO had no maximum supply; the docs we read state none, so it now says not verified.",
      "zh": "更正：页面原来写 GNO 无上限；我们读到的文档没有写上限，现在写未核实。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "launch date confirmed in the code",
+    "zh": "上线日期在代码里核实"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page called the launch of 27 April 2026 media reports only; the genesis block in the node code carries that date.",
+     "zh": "更正：页面原来写 2026-04-27 上线仅有媒体报道；节点代码里的创世区块就是这个日期。"
+    }
+   ]
+  },
+  {
+   "chain": "discrete",
+   "short": {
+    "en": "a public testnet and two later steps",
+    "zh": "补上公开测试网等两步"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 1 Dec 2026 row: a public testnet for the next version of ML-DSA-65 signing.",
+     "zh": "补上 2026-12-01 一行：试下一版 ML-DSA-65 签名的公开测试网。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row: an open pull request prepares for a break of ML-DSA-65.",
+     "zh": "补上 2026-12-17 一行：为 ML-DSA-65 被攻破的情况做准备的 PR，未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "minima",
+   "short": {
+    "en": "start dates added",
+    "zh": "补上起始日期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the first block of the running chain is dated 13 Jan 2023; the page said no date was found.",
+     "zh": "补上：现在这条链的第 1 个区块是 2023-01-13；页面原来写没有查到日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the March 2023 row: mainnet launched with Winternitz signatures; the page had no dated step.",
+     "zh": "补上 2023 年 3 月一行：主网上线并使用 Winternitz 签名；页面原来没有带日期的进展。"
+    },
+    {
+     "field": "latest",
+     "en": "Now March 2023.",
+     "zh": "现为 2023 年 3 月。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "maximum supply 210,000,000",
+    "zh": "最大供应量 2.1 亿"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the maximum supply was shown as not verified; the release notes state 210,000,000 QBT.",
+     "zh": "更正：最大供应量原来写未核实；发布说明写的是 210,000,000 QBT。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "the testnet switched to ML-DSA-44 in September",
+    "zh": "测试网 9 月改用 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 14 Sep 2026 row: the project says its testnet switched to ML-DSA-44.",
+     "zh": "补上 2026-09-14 一行：项目方称测试网改用 ML-DSA-44。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said no upgrade path is described; the project describes a version byte on each signature.",
+     "zh": "更正：页面原来写没有描述升级路径；项目方写了每个签名带版本字节。"
+    }
+   ]
+  },
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "coins coming back over the bridges need an ML-DSA-44 approval",
+    "zh": "跨链转回的币要一道 ML-DSA-44 批准"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 row: the two bridge vaults also need an ML-DSA-44 approval.",
+     "zh": "补上 2026-12-12 一行：两个跨链金库还要一道 ML-DSA-44 批准。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 12 Dec 2026.",
+     "zh": "现为 2026-12-12。"
+    },
+    {
+     "field": "data",
+     "en": "The page now says half of each fee is burned, as the project states.",
+     "zh": "页面写明每笔手续费的一半会销毁（项目方说法）。"
+    }
+   ]
+  },
+  {
+   "chain": "kcc",
+   "short": {
+    "en": "supply cap, coin burn and last release",
+    "zh": "供应上限、销毁和最近一次发布"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: KCS has a cap of 200,000,000 and is burned; the page said the cap was not verified and that no coins are burned.",
+     "zh": "更正：KCS 上限 200,000,000 枚，并有销毁；页面原来写上限未核实、没有销毁。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the last node release is v1.4.9 of 3 Dec 2026, not v1.4.8. The block explorer link is back.",
+     "zh": "更正：最近一次节点发布是 2026-12-03 的 v1.4.9，不是 v1.4.8。区块浏览器链接恢复。"
+    }
+   ]
+  },
+  {
+   "chain": "adi",
+   "short": {
+    "en": "the research plan has an official source",
+    "zh": "研究计划有官方原文"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said the plan with The Vault was known only from media; The Vault published the joint announcement on 11 Nov 2026. The stage stays 0.",
+     "zh": "更正：页面原来写与 The Vault 的计划只有媒体报道；The Vault 2026-11-11 发布了联合公告。阶段仍为 0。"
     }
    ]
   }
