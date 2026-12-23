@@ -128,7 +128,7 @@ test.describe('Titles and contents', () => {
   test('desktop: a title becomes the site\'s own tip on hover (no grey system bubble); the element keeps its name', async ({ page, u, phone }) => {
     test.skip(phone, 'a pointer that hovers');
     await page.goto(u('chains/bitcoin/'));
-    const a = page.locator('.appeal a.btn');
+    const a = page.locator('.wy-foot a[target]');
     const [t, name] = [await a.getAttribute('title'), (await a.innerText()).trim()];
     expect(t).toBeTruthy();
     await a.scrollIntoViewIfNeeded();
@@ -141,9 +141,9 @@ test.describe('Titles and contents', () => {
     expect((await a.innerText()).trim()).toBe(name);
   });
 
-  test('a chain page\'s contents start with "For holders" and mark the section being read; the phone\'s menu names it', async ({ page, u, phone }) => {
+  test('a chain page\'s contents start with where it stands and mark the section being read; the phone\'s menu names it', async ({ page, u, phone }) => {
     await page.goto(u('chains/bitcoin/'));
-    await expect(page.locator('.dtoc a').first()).toHaveAttribute('href', '#holders');
+    await expect(page.locator('.dtoc a').first()).toHaveAttribute('href', '#ha-plan'); // 0.7.31: the way from stage to stage is the first card
     await page.evaluate(() => { const e = document.getElementById('d-prog'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); });
     await expect(page.locator('.dtoc a[href="#d-prog"]')).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.dtoc a[aria-current]')).toHaveCount(1);

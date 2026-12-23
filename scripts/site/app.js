@@ -3070,9 +3070,9 @@ function initDDSel() {
    The list under the chart and the dots' tooltips still name every chain. */
 function fitLabels(root) {
   const box = root.getBoundingClientRect(), kept = [], pad = 4;
-  const ok = (el) => { el.style.visibility = ""; const r = el.getBoundingClientRect();
+  const ok = (el) => { el.style.visibility = el.style.display = ""; const r = el.getBoundingClientRect();
     const hit = r.left < box.left - 1 || r.right > box.right + 1 || kept.some((k) => r.left < k.right + pad && r.right > k.left - pad && r.top < k.bottom + pad && r.bottom > k.top - pad);
-    if (hit) el.style.visibility = "hidden"; else kept.push(r); };
+    if (!hit) kept.push(r); else if (el.matches(".sl")) el.style.display = "none"; /* out of the flow: a label that is only made invisible still widens the page */ else el.style.visibility = "hidden"; };
   const ax = [...root.querySelectorAll(".xax span")], yrs = ax.filter((x) => !x.classList.contains("mt")).reverse(), mts = ax.filter((x) => x.classList.contains("mt"));
   if (ax.length) [yrs[0], ...mts, ...yrs.slice(1)].filter(Boolean).forEach(ok);
   kept.length = 0; [...root.querySelectorAll(".sl")].reverse().forEach(ok);

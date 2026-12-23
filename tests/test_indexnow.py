@@ -57,10 +57,10 @@ class IndexNow(unittest.TestCase):
         self.assertEqual(self.deploy(None), [])
 
     def test_at_most_500_the_shortest_addresses_first(self):
-        got = self.deploy({p: [d, 'before'] for p, (d, _) in NOW.items()})
+        got = self.deploy({**{p: [d, 'before'] for p, (d, _) in NOW.items()}, **{f'gone/{i:04d}/{"x" * 60}/': ['2026-12-01', 'x'] for i in range(600)}})
         self.assertEqual(len(got), 500)
         self.assertEqual(got[0], N.SITE, 'the home page')
-        self.assertLessEqual(max(map(len, got)), min(len(N.SITE + p) for p in NOW if N.SITE + p not in got))
+        self.assertLessEqual({N.SITE + p for p in NOW}, set(got), 'the pages with short addresses before the long ones')
 
     def test_the_deploy_keeps_the_version_before_and_reports_after(self):
         y = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')

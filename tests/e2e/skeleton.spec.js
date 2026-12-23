@@ -11,7 +11,7 @@ test('every expand/collapse is the one component: its chevron, no browser triang
   const seen = new Set();
   for (const p of FOLD_PAGES) {
     await page.goto(u(p));
-    const rows = await page.evaluate(() => [...document.querySelectorAll('details:not(.menu):not(.att-menu) > summary')].filter((s) => s.getClientRects().length).map((s) => {
+    const rows = await page.evaluate(() => [...document.querySelectorAll('details:not(.menu):not(.att-menu) > summary:not(.att-ev summary)')].filter((s) => s.getClientRects().length).map((s) => {
       const cs = getComputedStyle(s);
       return { cls: s.parentElement.className, dsc: s.parentElement.classList.contains('dsc'), chev: !!s.querySelector(':scope > .chev'), list: cs.listStyleType, display: cs.display, h: s.getBoundingClientRect().height, fs: cs.fontSize, fw: cs.fontWeight };
     }));
@@ -24,6 +24,11 @@ test('every expand/collapse is the one component: its chevron, no browser triang
     }
   }
   expect([...seen].length, [...seen].join(' ')).toBe(1);
+  // 0.7.31: a peak on /attention/ is a row of a list that opens where it stands; it carries the same chevron, no triangle, and is as tall as a finger needs
+  await page.goto(u('attention/'));
+  const peaks = await page.locator('.att-ev summary').evaluateAll((all) => all.map((s) => [!!s.querySelector(':scope > .chev'), getComputedStyle(s).listStyleType, s.getBoundingClientRect().height >= 43.5].join()));
+  expect(peaks.length).toBeGreaterThan(5);
+  expect([...new Set(peaks)]).toEqual(['true,none,true']);
 });
 
 test('one page-title size, no eyebrow above a title, one back link', async ({ page, u }) => {
