@@ -16549,8 +16549,8 @@
      "role": "official",
      "type": "release",
      "summary": {
-      "en": "Says post-quantum protection from third-party Aragon is live on Polygon.",
-      "zh": "称第三方 Aragon 的抗量子防护已在 Polygon 上线。"
+      "en": "Says post-quantum protection from Aragon, a third-party project, is live on Polygon.",
+      "zh": "称第三方项目 Aragon 提供的抗量子防护已在 Polygon 上线。"
      },
      "url": "https://x.com/0xPolygon/status/2135382030460580260",
      "checked": "2026-12-23"
