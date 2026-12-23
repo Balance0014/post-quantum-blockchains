@@ -461,8 +461,8 @@
     }
    },
    "need": {
-    "zh": "Mordor 测试网定下分叉区块，或有第二个客户端实现草案",
-    "en": "A fork block on the Mordor testnet, or a second client that implements the drafts"
+    "zh": "Mordor 测试网定下分叉区块，或有客户端实现 ECIP-1133",
+    "en": "A fork block on the Mordor testnet, or a client that implements ECIP-1133"
    },
    "plan": {},
    "code": {
@@ -632,8 +632,8 @@
   },
   "polkadot": {
    "need": {
-    "zh": "RFC #165 合并；它在等 NIST 的 FIPS 206 定稿",
-    "en": "RFC #165 merged; it waits for NIST's final FIPS 206"
+    "zh": "RFC #165 合并（其中 SLH-DSA 账户可先做）",
+    "en": "RFC #165 merged (its SLH-DSA accounts can go first)"
    },
    "targets": [
     {
@@ -831,7 +831,11 @@
     }
    ],
    "code": {
-    "state": "no_record"
+    "state": "merged_library_only",
+    "covers": "accounts_and_nodes",
+    "url": "https://github.com/hiero-ledger/hiero-cryptography/pull/820",
+    "zh": "并入了密码库，网络还没用上",
+    "en": "Merged into the cryptography library; the network does not use it yet"
    },
    "proposal": {
     "kind": "open",
@@ -887,8 +891,8 @@
     "state": "running_mainnet_not_verified",
     "covers": "accounts_and_nodes",
     "url": "https://www.canton.network/canton-network-press-releases/canton-network-fast-tracks-its-first-post-quantum-upgrade",
-    "zh": "项目说主网已排期启用，我们没有读到",
-    "en": "The project scheduled it for mainnet; we have no reading of it yet"
+    "zh": "项目说主网已排期启用，没有公开接口能核实",
+    "en": "The project scheduled it for mainnet; no open interface shows that it ran"
    },
    "proposal": {
     "kind": "plan",
@@ -1052,14 +1056,26 @@
     "zh": "公开测试网的账户能用抗量子签名授权转账，含手续费",
     "en": "Public testnet accounts that sign a transfer and its fee with a post-quantum signature"
    },
-   "plan": {
-    "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable"
-   },
    "code": {
     "state": "running_mainnet",
     "covers": "contracts_only",
     "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
-   }
+   },
+   "targets": [
+    {
+     "date": "2026-12-23",
+     "due": "testnet",
+     "zh": "测试网上试账户升级",
+     "en": "Account upgrades tried on testnet",
+     "set_by": "team",
+     "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
+     "checked": true,
+     "say": {
+      "zh": "2026-12-15 至 23 日",
+      "en": "15 to 23 December 2026"
+     }
+    }
+   ]
   },
   "pearl": {
    "need": {

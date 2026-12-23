@@ -866,16 +866,16 @@
  },
  "bitcoin-cash": {
   "today": {
-   "en": "There is no protocol-level post-quantum signature; third-party Quantumroot vault contracts add an LM-OTS path but are unaudited and not counted in the stage.",
-   "zh": "协议层没有抗量子签名；第三方 Quantumroot 保险库合约多一条 LM-OTS 路径，但未经审计，不计入阶段。"
+   "en": "There is no protocol-level post-quantum signature. Third-party vault contracts (PQVault, Quantumroot) add one on mainnet, have no published outside audit and are not counted in the stage.",
+   "zh": "协议层没有抗量子签名。第三方保险库合约（PQVault、Quantumroot）在主网上多加一个，没有公布过外部审计，不计入阶段。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
    "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级；若在 chipnet 上激活，即到阶段 3。"
   },
   "action": {
-   "en": "There is no protocol-level step to take now; Quantumroot's author advised in December 2025 against putting real funds in it before an audited wallet exists.",
-   "zh": "协议层没有现成的步骤；Quantumroot 作者 2025 年 12 月表示，在有审计过的钱包前不宜存入真实资金。"
+   "en": "There is no protocol-level step to take now. The third-party vaults have no published outside audit; Quantumroot's author advised in December 2025 against putting real funds in before an audited wallet exists.",
+   "zh": "协议层没有现成的步骤。第三方保险库都没有公布过外部审计；Quantumroot 作者 2025 年 12 月表示，在有审计过的钱包前不宜存入真实资金。"
   },
   "stage": 1,
   "answer": {
@@ -944,9 +944,14 @@
    },
    {
     "k": "past",
-    "en": "The plan does not say. It does say that leaving MWEB after the switch would make the amount public.",
-    "zh": "计划没有写。它写明的是：开关打开后再转出 MWEB，金额会公开。",
+    "en": "Amounts sent in MWEB before the switch stay hidden, says the draft LIP-0003. Leaving MWEB after it would make the amount public, says the plan.",
+    "zh": "LIP-0003 草案写明：开关打开之前在 MWEB 里转的金额仍然隐藏。计划写明：打开之后再转出 MWEB，金额会公开。",
     "src": [
+     {
+      "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki",
+      "en": "LIP-0003 (draft)",
+      "zh": "LIP-0003（草案）"
+     },
      {
       "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
       "en": "Post-Quantum Plan for Litecoin",
@@ -962,8 +967,8 @@
    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
   "signal": {
-   "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a second client implementing them.",
-   "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或出现第二个实现它们的客户端。"
+   "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a client that implements ECIP-1133 on Ethereum Classic.",
+   "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -971,8 +976,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Three merged drafts describe post-quantum accounts, but no fork block is set.",
-   "zh": "三份已合并的草案写了抗量子账户，但还没定分叉区块。"
+   "en": "A merged draft, ECIP-1133, describes post-quantum accounts, but no fork block is set.",
+   "zh": "已合并的草案 ECIP-1133 写了抗量子账户，但还没定分叉区块。"
   },
   "when": {
    "en": "No fork block is set. A Classix article targets a first fork in Q1 2027.",
@@ -1158,7 +1163,7 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Meteor Wallet, says NEAR, and the command line have it; classical keys stay the default.",
+   "en": "You can add such a key with the command line or, says NEAR, Meteor Wallet; classical keys stay the default.",
    "zh": "NEAR 称 Meteor Wallet 已支持，命令行工具也行；默认仍是传统密钥。"
   },
   "signs": {
@@ -1366,8 +1371,8 @@
  },
  "sui": {
   "today": {
-   "en": "Opt-in, with the official TypeScript SDK or the command line: a new ML-DSA-65 address, or an ML-DSA-65 key added to the existing address as an alias. Sui plans Slush wallet support for January 2027.",
-   "zh": "需自己选用，用官方 TypeScript SDK 或命令行：新建 ML-DSA-65 地址，或给现有地址加一把 ML-DSA-65 密钥作别名。Sui 计划 2027 年 1 月让 Slush 钱包支持。"
+   "en": "Opt-in, with the official TypeScript SDK or the command line: a new ML-DSA-65 address, or an ML-DSA-65 key added to the existing address as an alias. The Slush wallet has a developer version; its public release is planned for January 2027.",
+   "zh": "需自己选用，用官方 TypeScript SDK 或命令行：新建 ML-DSA-65 地址，或给现有地址加一把 ML-DSA-65 密钥作别名。Slush 钱包有面向开发者的早期测试版，正式版计划 2027 年 1 月推出。"
   },
   "signal": {
    "en": "The Slush wallet's public release, planned for January 2027, with post-quantum addresses by default for new wallets of the supported types.",
@@ -1379,8 +1384,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Command line or developer SDK only; the Slush wallet is planned for January 2027.",
-   "zh": "只有命令行或开发者 SDK 能用；Slush 钱包计划 2027 年 1 月支持。"
+   "en": "Developer tools only (SDK, command line, Slush alpha); the public Slush release is planned for January 2027.",
+   "zh": "只有命令行和开发者工具能用；Slush 钱包正式版计划 2027 年 1 月推出。"
   },
   "signs": {
    "en": "Classical keys by default; ML-DSA-65 if you opt in",
@@ -1456,8 +1461,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Canton reports its 19 Dec ML-DSA-65 upgrade live; we have no reading from the network yet.",
-   "zh": "Canton 称 12-19 已启用 ML-DSA-65；我们还没从网络上核实。"
+   "en": "Canton reports its 19 Dec ML-DSA-65 upgrade live; no open interface lets us confirm it.",
+   "zh": "Canton 称 12-19 已启用 ML-DSA-65；没有公开接口能让我们核实。"
   },
   "signs": {
    "en": "Ed25519 by default",
@@ -1478,8 +1483,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, a holder could still move an old account to a new key with a proof from the recovery phrase and keep the address.",
-   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，持币人仍可凭助记词生成的证明给旧账户换新密钥，地址不变。"
+   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, old keys could no longer move funds; a holder could still move the account to a new key with a proof from the recovery phrase and keep the address.",
+   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，旧密钥就不能再动用资金；持币人仍可凭助记词生成的证明给账户换新密钥，地址不变。"
   },
   "stage": 4,
   "answer": {
@@ -1764,8 +1769,8 @@
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX: timing for mainnet accounts to be confirmed.",
-   "zh": "OKX：主网账户的时间还待确认。"
+   "en": "OKX target: account tests on testnet 15 to 23 Dec 2026, no result published yet. Mainnet: to be confirmed.",
+   "zh": "OKX 目标：12 月 15 至 23 日在测试网试账户，还没公布结果；主网待定。"
   }
  },
  "bitway": {

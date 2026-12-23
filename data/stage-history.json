@@ -415,8 +415,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification on 2026-12-07 and says a roadmap will follow. No ACP or release yet.",
-    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，并称随后会给出路线图。目前还没有 ACP 或版本。",
+    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
+    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，以及一份没有日期的路线图。当时还没有 ACP 或版本。",
     "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
    }
   ],

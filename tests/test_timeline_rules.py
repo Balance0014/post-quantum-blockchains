@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import validate as V  # noqa: E402
+import build_site as B  # noqa: E402
 
 
 def ms(date, name='Mainnet launches.', status=None, **kw):
@@ -35,6 +36,18 @@ def chain(milestones, ls_date, stage=2, **kw):
 def check(date, nothing=True):
     return {'date': date, 'type': 'research', 'grade': 'primary', 'name': 'Repo: nothing', 'zh': '代码库：没有',
             'source_url': 'https://example.org/c', 'nothing_found': nothing}
+
+
+class NothingFoundStillHolds(unittest.TestCase):
+    """0.7.32: "searched, nothing found" is not shown beside a later step that found it (rereading 12-24: 42 old lines)."""
+    def test_a_later_step_of_that_kind_retires_the_line(self):
+        code = {'date': '2026-12-02', 'type': 'code', 'grade': 'primary', 'name': 'Repo: no code', 'zh': '代码库：没有', 'nothing_found': True}
+        row = lambda day, kind: {'date': day, 'type': kind, 'pq': 'core'}
+        show = lambda *rows: len(B.still_nothing({'checks': [code], 'milestones': list(rows)}))
+        self.assertEqual(show(), 1)
+        self.assertEqual(show(row('2026-12-22', 'code')), 0)
+        self.assertEqual(show(row('2026-12-22', 'proposal')), 1)   # a proposal does not disprove "no code"
+        self.assertEqual(show(row('2026-12-01', 'code')), 1)       # an older step: the check saw it
 
 
 class LatestNewsIsTheRowsNews(unittest.TestCase):

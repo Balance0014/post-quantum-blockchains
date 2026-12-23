@@ -52,7 +52,7 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 3,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 1,
   "src_alone": 3
  },
@@ -84,7 +84,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 2,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -108,7 +108,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 4,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 1
  },
@@ -356,8 +356,8 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 4,
-  "phrases": 2,
-  "repeated": 0,
+  "phrases": 3,
+  "repeated": 1,
   "src_alone": 1
  },
  "en /chains/iota/": {
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 44,
+  "ext_links": 45,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1340,7 +1340,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 1,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1428,7 +1428,7 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 4,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1668,7 +1668,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 6,
-  "phrases": 12,
+  "phrases": 13,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 44,
+  "ext_links": 45,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

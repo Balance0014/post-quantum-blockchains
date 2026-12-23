@@ -30,8 +30,8 @@
    "zh": "约 287 亿是 kaspa.org 上维基页写的数；代码里 290 亿 KAS 的限制只针对单笔交易金额。"
   },
   "near": {
-   "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. News reports say a proposal to lower the ceiling to 1.6% (HSP-029) was approved in November 2026; it needs a protocol upgrade before it applies.",
-   "zh": "较早的 NEAR 文档写的是 5% 通胀；现行主网配置是每年最多 2.5%。据媒体报道，把上限降到 1.6% 的提案（HSP-029）已于 2026 年 11 月通过，要等协议升级后才生效。"
+   "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. NEAR says a proposal to lower the ceiling to 1.6% over 24 months (HSP-029) was ratified in November 2026; it is not in the configuration yet.",
+   "zh": "较早的 NEAR 文档写的是 5% 通胀；现行主网配置是每年最多 2.5%。NEAR 官方博客说，用 24 个月把上限降到 1.6% 的提案（HSP-029）已于 2026 年 11 月通过；现行配置里还没有改。"
   },
   "cosmos": {
    "en": "The inflation range of 7% to 10% comes from the chain's current on-chain parameters.",
