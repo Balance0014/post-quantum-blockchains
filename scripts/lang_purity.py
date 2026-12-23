@@ -65,6 +65,10 @@ SVM
 Linea Scroll Offchain BoLD Council
 PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
 '''.split())
+# Words no name on a Chinese page needs: an English sentence in the data's Chinese text let its own words through as names,
+# since each also stands in the data's English text (0.7.32; found by planting one).
+NOT_NAMES = set('''and or but with without from into if is are was were be been has have had not its it their they which when
+while than then there'''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
@@ -412,8 +416,18 @@ def review_locks(rel, zh, page):
     return list(dict.fromkeys(out))
 
 
+def without(text, names):
+    for n in names:
+        text = text.replace(n, ' ')
+    return text
+
+
 def check(site):
-    allowed = ALLOWED | data_names()
+    allowed = (ALLOWED | data_names()) - NOT_NAMES
+    # a coin's or a NIST submission's whole name may hold such a word ("Ape and Pepe", "EHTv3 and EHTv4")
+    whole = [c['name'] for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']]
+    whole += [a['name'] for a in json.loads((ROOT / 'data/nist-signature-people.json').read_text(encoding='utf-8'))['algorithms']]
+    whole = [n for n in whole if NOT_NAMES & set(LATIN.findall(n))]
     errors = []
     for p in sorted(site.rglob('*.html')):
         rel = p.relative_to(site).as_posix()
@@ -432,7 +446,7 @@ def check(site):
             if zh:
                 if where == 'a' and not CJK.search(text):
                     continue  # a link whose whole text is a name, a path or a title in its own language
-                bad = sorted({w for w in words(text) if w not in allowed and not any(ch.isdigit() for ch in w)})
+                bad = sorted({w for w in words(without(text, whole)) if w not in allowed and not any(ch.isdigit() for ch in w)})
                 for w in bad:
                     if (w, text) not in seen:
                         seen.add((w, text))

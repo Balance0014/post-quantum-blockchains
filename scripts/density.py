@@ -275,6 +275,20 @@ def check_page(path, lang):
             'posts': len(p.posts), 'post_over': post_over, 'layout': lay}
 
 
+KINDS = ('long', 'repeated', 'phrases', 'ext_links', 'src_alone', 'chips_card')
+
+
+def raised(base, counts):
+    """Raise each count of base (in place) that counts exceeds, and say which."""
+    up = []
+    for k, v in counts.items():
+        for kind in KINDS:
+            if k in base and v[kind] > base[k].get(kind, v[kind]):
+                up.append(f'{k}: {kind} {base[k][kind]} -> {v[kind]}')
+                base[k][kind] = v[kind]
+    return up
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--site', default='_site', help='the built site (the folder that holds index.html and zh/)')
@@ -286,6 +300,7 @@ def main():
     g.add_argument('--strict', action='store_true', help='exit 1 when a page has a repeated sentence or a block over the limit')
     ap.add_argument('--baseline', help='fail when a page has more long blocks or repeated sentences than this JSON file records')
     ap.add_argument('--write-baseline', help='write the counts of this run to this JSON file')
+    ap.add_argument('--raise-baseline', help='raise the counts in this JSON file that this run exceeds, and change nothing else in it (the daily patrol)')
     args = ap.parse_args()
     site = Path(args.site)
     if not (site / 'index.html').exists():
@@ -338,12 +353,21 @@ def main():
         import json
         Path(args.write_baseline).write_text(json.dumps(counts, indent=1, sort_keys=True) + '\n', encoding='utf-8')
         print(f'baseline written to {args.write_baseline}')
+    if args.raise_baseline:
+        # the file is kept by hand (notes, chosen pages): the patrol adds data, not words, so it raises what its data raised and no more
+        import json
+        f = Path(args.raise_baseline)
+        old = json.loads(f.read_text(encoding='utf-8'))
+        up = raised(old, counts)
+        if up:
+            f.write_text(json.dumps(old, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        print('\n'.join(['raised ' + u for u in up] or ['no count to raise']))
     if post_bad and (base is not None or args.strict):
         print(f'FAILED: {len(post_bad)} X post summary(ies) or answer sentence(s) over the hard limit (XPOST_LIMIT, ANSWER_LIMIT); shorten them')
         return 1
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
-                 for kind in ('long', 'repeated', 'phrases', 'ext_links', 'src_alone', 'chips_card') if v[kind] > base[k].get(kind, v[kind])]
+                 for kind in KINDS if v[kind] > base[k].get(kind, v[kind])]
         for w in worse:
             print('MORE THAN THE BASELINE ' + w)
             k, kind = w.split(': ')[0], w.split(': ')[1].split(' ')[0]

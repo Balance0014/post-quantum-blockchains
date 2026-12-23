@@ -3980,7 +3980,7 @@
      "type": "research",
      "grade": "official",
      "name": "Zcash Foundation and Zcash Open Development Lab signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
-     "zh": "Zcash Foundation and Zcash Open Development Lab 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "zh": "Zcash Foundation 和 Zcash Open Development Lab 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
      "status": {
       "en": "Pledge; not a roadmap",
       "zh": "承诺；不是路线图"
