@@ -18,7 +18,6 @@ const key = (u, o) => (o && o.body ? `${u} ${o.body}` : u);
 /* only the fields the page reads are recorded: a page of transactions is up to 1 MB */
 function trim(u, j, addr) {
   if (/\/txs(\/chain\/\w+)?$/.test(u)) { let kept = 0; return j.map((t) => ({ txid: t.txid, status: { confirmed: !!(t.status && t.status.confirmed) }, vin: t.vin.filter((v) => v.prevout && v.prevout.scriptpubkey_address === addr && kept++ < 3).map((v) => ({ prevout: { scriptpubkey_address: addr }, scriptsig: v.scriptsig, witness: v.witness })) })); }
-  if (/\/rawaddr\//.test(u)) return { address: j.address, n_tx: j.n_tx, txs: j.txs.map((t) => ({ hash: t.hash, block_height: t.block_height, out: t.out.filter((o) => /^(21|41).*ac$/.test(o.script)).map((o) => ({ script: o.script })) })) };
   if (/\/blocks$/.test(u)) return j.slice(0, 1).map((b) => ({ height: b.height, timestamp: b.timestamp }));
   return j;
 }
@@ -33,7 +32,7 @@ async function replay() {
       const k = [key(u, o), key(u, o).replace(P.BTC[0][1], P.BTC[1][1]), key(u, o).replace(P.BTC[1][1], P.BTC[0][1])].find((x) => x in f.answers); if (!k) throw new Error("not recorded: " + u); const a = f.answers[k]; return { status: 200, ok: true, json: async () => JSON.parse(JSON.stringify(a)) }; } };
     const r = await one(c, io), got = verdict(r), want = `${c.expect.k} ${c.expect.vis}`;
     if (got !== want || (r.skip && r.skip.length)) bad.push(`${c.id}: expected ${want}, got ${got}${r.skip && r.skip.length ? ", skipped " + r.skip : ""}`);
-    for (const k of ["keys", "at0", "twin", "net", "tx"]) if (k in c.expect && JSON.stringify(r[k]) !== JSON.stringify(c.expect[k])) bad.push(`${c.id}: ${k} is ${JSON.stringify(r[k])}, expected ${JSON.stringify(c.expect[k])}`);
+    for (const k of ["keys", "at0", "twin", "net", "tx", "early"]) if (k in c.expect && JSON.stringify(r[k]) !== JSON.stringify(c.expect[k])) bad.push(`${c.id}: ${k} is ${JSON.stringify(r[k])}, expected ${JSON.stringify(c.expect[k])}`);
   }
   console.log(bad.length ? "FAILED\n" + bad.join("\n") : `OK: ${CASES.length} addresses, each with the expected result`); return bad.length ? 1 : 0;
 }
@@ -65,7 +64,6 @@ const io = { fetch: liveFetch, now: () => new Date().toISOString(), wait: 15000 
 const PROBES = [
   ...P.BTC.flatMap(([n, b]) => [[`${n} address`, "btc", () => P.stats(io, b, "address", A_BTC)], [`${n} newest block`, "", async () => { await P.tip(io, b); await P.fresh(io, "btc", b); }],
     [`${n} transactions`, "", async () => { const p = P.parse("bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65"), s = await P.spend(io, b, p); if (!s || s.keys.length !== 3) throw Object.assign(new Error(), { why: "odd" }); }]]),
-  [`${P.OLD[0]} balance`, "", async () => { const j = await P.ask(io, `${P.OLD[1]}/balance?active=${A_BTC}&cors=true`); if (!(j[A_BTC] && Number.isInteger(j[A_BTC].total_received) && Number.isInteger(j[A_BTC].n_tx))) throw Object.assign(new Error(), { why: "odd" }); }],
   ...P.ETH.map(([n, u]) => [`${n} Ethereum`, "eth", async () => { await P.rpc(io, u, 1, A_ETH, true); await P.fresh(io, "eth", u); }]),
   ...P.NETS.map(([n, id, u]) => [`PublicNode ${n}`, "", () => P.rpc(io, u, id, A_ETH, false)]),
 ];

@@ -82,7 +82,7 @@ class Privacy(unittest.TestCase):
     def test_the_page_names_every_receiver_before_the_button_is_pressed(self):
         for lang in ('en', 'zh'):
             who = DOC['ui']['who'][lang]
-            for name in ('mempool.space', 'blockstream.info', 'blockchain.com', 'PublicNode', 'Tenderly'):
+            for name in ('mempool.space', 'blockstream.info', 'PublicNode', 'Tenderly'):
                 self.assertIn(name, who)
 
     def test_words(self):

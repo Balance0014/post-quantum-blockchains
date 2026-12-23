@@ -19,10 +19,11 @@
    "input": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
    "what": "Block 9 address, sender of the first Bitcoin payment (block 170)",
    "expect": {
-    "k": "p2pk",
-    "vis": true
+    "k": "hidden",
+    "vis": false,
+    "early": true
    },
-   "why": "Its earliest outputs are P2PK; Esplora does not list their spends under the 1… address",
+   "why": "Its key is on chain in P2PK outputs, which the sources do not list under the 1… address: the result must carry the early-payment note",
    "src": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16"
   },
   {
@@ -55,7 +56,8 @@
    "what": "Burn address, spelled out by hand; received only",
    "expect": {
     "k": "hidden",
-    "vis": false
+    "vis": false,
+    "early": true
    },
    "why": "No known key; nothing can spend from it",
    "src": "https://mempool.space/address/1BitcoinEaterAddressDontSendf59kuE"
@@ -66,7 +68,8 @@
    "what": "P2PKH form of BIP-360's example P2WPKH address; no history",
    "expect": {
     "k": "unused",
-    "vis": false
+    "vis": false,
+    "early": true
    },
    "why": "No output on either source",
    "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"

@@ -38,8 +38,8 @@
    "zh": "不要粘贴助记词或私钥，这里用不到。"
   },
   "who": {
-   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space, blockstream.info and, if it starts with 1, blockchain.com. Ethereum: PublicNode and Tenderly.",
-   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info，1 开头的还有 blockchain.com。以太坊：PublicNode、Tenderly。"
+   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space and blockstream.info. Ethereum: PublicNode and Tenderly.",
+   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info。以太坊：PublicNode、Tenderly。"
   },
   "nojs": {
    "en": "The check needs JavaScript. Without it, the list below tells you by the type of address.",
@@ -148,13 +148,17 @@
     "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. We could not read this one just now.",
     "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。这次没能读出来。"
    },
+   "btcold": {
+    "en": "The sources list no spend from this address. Spending is what usually puts the key on chain.",
+    "zh": "查询服务里没有这个地址花币的记录。公钥通常是在花币时上链的。"
+   },
    "btcno": {
     "en": "Nothing has been spent from this address, so it has not published its key on Bitcoin.",
     "zh": "这个地址没有花过币，所以没有在比特币链上公开过公钥。"
    },
    "unused": {
-    "en": "The sources have no record of this address: nothing received, nothing spent.",
-    "zh": "查询服务里没有这个地址的记录：没有收过，也没有花过。"
+    "en": "The sources list no payments to or from this address.",
+    "zh": "查询服务里没有这个地址的收付款记录。"
    },
    "ethno": {
     "en": "This account has sent nothing on Ethereum, nor on {nets}.",
@@ -275,6 +279,10 @@
    "en": "Holds {x}",
    "zh": "余额 {x}"
   },
+  "listed": {
+   "en": "{x} listed",
+   "zh": "查到余额 {x}"
+  },
   "at": {
    "en": "Checked {t} (your time), up to block {b}",
    "zh": "查询时间 {t}（你的时区），查到区块 {b}"
@@ -293,14 +301,14 @@
    "en": "Only one source answered: {src}.",
    "zh": "只有一个来源作了回应：{src}。"
   },
+  "early": {
+   "en": "If it received coins in Bitcoin’s first years (mostly 2009–2010), its key may already be visible: an early type of payment wrote the full key on chain, and this page cannot see that type or the coins in it.",
+   "zh": "如果这个地址在比特币最早几年（主要是 2009–2010 年）收过币，公钥可能已经公开：当时有一类付款会把完整公钥直接写在链上，本页查不到这类付款，也看不到里面的币。"
+  },
   "skip": {
    "forms": {
     "en": "Not checked: the other addresses the same key can have.",
     "zh": "没有查到：同一把密钥的其他地址。"
-   },
-   "p2pk": {
-    "en": "Not settled: whether an early payment already shows the key.",
-    "zh": "没有查清：有没有早期付款已经公开了公钥。"
    },
    "nets": {
     "en": "Not checked: {nets}.",
@@ -672,6 +680,21 @@
       },
       {
        "text": {
+        "en": "Early Bitcoin payments made straight to a public key (P2PK), mostly from 2009–2010. The sources do not list them under a 1… address. The page knows only the one in the first block.",
+        "zh": "比特币早期直接付给公钥的付款（P2PK），主要在 2009–2010 年。查询服务不会把它们归到 1… 地址下，本页只认得第一个区块里的那一笔。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "text": {
+          "en": "BIP-360, draft",
+          "zh": "BIP-360（草案）"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
         "en": "Bitcoin keys used on other chains, such as Bitcoin Cash, or shared as an extended public key (xpub).",
         "zh": "在比特币现金等其他链上用过的比特币密钥，以及当作扩展公钥（xpub）给过别人的密钥。"
        },
@@ -704,8 +727,8 @@
      "list": [
       {
        "text": {
-        "en": "Bitcoin: mempool.space and blockstream.info. For an address that starts with 1 and has never been spent from, also blockchain.com.",
-        "zh": "比特币：mempool.space 和 blockstream.info。1 开头、从没花过币的地址，还会发给 blockchain.com。"
+        "en": "Bitcoin: mempool.space and blockstream.info.",
+        "zh": "比特币：mempool.space 和 blockstream.info。"
        },
        "src": [
         {
@@ -720,13 +743,6 @@
          "text": {
           "en": "Blockstream privacy policy",
           "zh": "Blockstream 隐私政策"
-         }
-        },
-        {
-         "href": "https://www.blockchain.com/legal/privacy",
-         "text": {
-          "en": "Blockchain.com privacy policy",
-          "zh": "Blockchain.com 隐私政策"
          }
         }
        ]
@@ -783,8 +799,8 @@
        "zh": "「没有看到」要两个来源一致，或者单个来源能证明数据是最新的。否则就显示「没有查到结果」。"
       },
       {
-       "en": "For scripts and early Bitcoin outputs, the page reads the key itself and checks that it matches the address.",
-       "zh": "对脚本和比特币早期输出，页面会读出公钥本身，核对它和地址对得上。"
+       "en": "For scripts, the page reads the key itself and checks that it matches the address.",
+       "zh": "对脚本，页面会读出公钥本身，核对它和地址对得上。"
       },
       {
        "en": "For an unspent 1… or bc1q… address, it also checks the other addresses the same key can have.",

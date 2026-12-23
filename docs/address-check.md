@@ -24,13 +24,14 @@ or Ethereum address whether its public key is already visible on chain. The chec
 3. Anything else is **could not check**. An answer in an unexpected form counts as a failure, never as "nothing found".
 4. For a spent `3…` or long `bc1q…` address the page reads up to three pages of transactions, takes the script from a spend, checks that
    it hashes to the address and reads the keys in it. A script without a key is reported as such.
-5. For an unspent `1…` address the page compares the total received with blockchain.com, which also counts P2PK outputs. If that is
-   larger, it reads the key from the transaction and checks that it hashes to the address. If it cannot find it, the result says so.
+5. Early P2PK outputs under a `1…` address: the sources do not list them there, and no source we found both lists them and allows this
+   use. The page knows the one in block 0. Every other `1…` address without a spend gets a note beside the result: an early type of
+   payment (mostly 2009–2010) may already show the key, and this page cannot see that type or the coins in it.
 6. For an unspent `1…` or short `bc1q…` address it also asks about the other two addresses the same key can have.
 7. For an Ethereum address that has sent nothing it asks for the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and
    Avalanche. One key has one address on all of them.
 
-Not covered: messages signed off chain, other networks, Bitcoin keys used on forks such as Bitcoin Cash, extended public keys shared
+Not covered: P2PK outputs under a `1…` address other than block 0's, messages signed off chain, other networks, Bitcoin keys used on forks such as Bitcoin Cash, extended public keys shared
 with others, bare multisig outputs. The result says so.
 
 Input that could be a private key, a recovery phrase or an extended public key is refused and cleared before any request. A
@@ -41,7 +42,6 @@ Input that could be a private key, a recovery phrase or an extended public key i
 | Host (allowed in this page's `connect-src` only) | Asked for | Published limits |
 |---|---|---|
 | `mempool.space`, `blockstream.info` | Every Bitcoin address | mempool.space: [limits enforced, 429, repeated abuse can be banned](https://mempool.space/docs/faq). Blockstream: none published that we found |
-| `blockchain.info` (Blockchain.com) | A `1…` address without a spend | [Default rate limits without a key](https://www.blockchain.com/explorer/api) |
 | `ethereum-rpc.publicnode.com` | Every Ethereum address | [Shared limit, 429, back off; use in apps allowed without a key](https://www.publicnode.com/llms.txt) |
 | `mainnet.gateway.tenderly.co` | Every Ethereum address | [20 read requests per second per IP address, 1 GB a day, without a key](https://docs.tenderly.co/node-rpc/overview) |
 | `bsc-rpc`, `base-rpc`, `arbitrum-one-rpc`, `polygon-bor-rpc`, `optimism-rpc`, `avalanche-c-chain-rpc`, all `.publicnode.com` | An Ethereum address that has sent nothing on Ethereum | As PublicNode |

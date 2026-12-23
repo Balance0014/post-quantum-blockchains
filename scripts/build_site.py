@@ -58,7 +58,7 @@ ORIGIN = 'https://balance0014.github.io'
 # 0.7.32: the only page that talks to other sites. When the reader presses Check on /quantum-address-check/, their browser sends the
 # address to these public endpoints (scripts/site/address.js: which, when and why; docs/address-check.md: their terms). Its policy
 # allows exactly them; every other page keeps connect-src 'self'. tests/test_address_check.py: the two lists are the same.
-TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info', 'https://blockchain.info',
+TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
                           'https://ethereum-rpc.publicnode.com', 'https://mainnet.gateway.tenderly.co',
                           'https://bsc-rpc.publicnode.com', 'https://base-rpc.publicnode.com', 'https://arbitrum-one-rpc.publicnode.com',
                           'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com')}

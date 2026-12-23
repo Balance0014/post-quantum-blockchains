@@ -5,16 +5,15 @@ const P = require("../scripts/site/address.js");
 const NOW = 1797980000, H = 981238, io = (f, x) => ({ now: () => new Date(NOW * 1000).toISOString(), fetch: f, wait: 60, total: 600, ...x });
 const res = (j, status = 200) => ({ status, ok: status < 400, json: async () => j });
 const st = (addr, got, spent, sum = got * 1000) => { const id = /^[0-9a-f]{64}$/.test(addr) ? { scripthash: addr } : { address: addr }; return { ...id, chain_stats: { funded_txo_count: got, funded_txo_sum: sum, spent_txo_count: spent, spent_txo_sum: spent * 1000, tx_count: got }, mempool_stats: { funded_txo_count: 0, funded_txo_sum: 0, spent_txo_count: 0, spent_txo_sum: 0, tx_count: 0 } }; };
-/* a made-up Bitcoin: o[host] = {got, spent, tip, time, status, odd, hang}; old: what blockchain.com says */
+/* a made-up Bitcoin: o[host] = {got, spent, tip, time, status, odd, hang} */
 function btc(o, log = []) { return async (u, opt) => {
   log.push(u); const url = new URL(u), h = url.host, c = o[h] || {};
   if (c.hang) await new Promise((r, no) => opt.signal.addEventListener("abort", () => no(new Error("aborted"))));
   if (c.dead) throw new TypeError("Failed to fetch"); if (c.status) return res({}, c.status); if (c.odd) return res(c.odd === true ? { hello: 1 } : c.odd);
-  if (h === "blockchain.info") { const a = url.searchParams.get("active"); return a ? res({ [a]: { final_balance: 0, n_tx: 1, total_received: c.sum || 0 } }) : res({ address: url.pathname.split("/").pop(), txs: c.txs || [] }); }
   if (/tip\/height/.test(u)) return res(c.tip || H); if (/\/blocks$/.test(u)) return res([{ height: c.tip || H, timestamp: c.time || NOW - 600 }]);
   if (/\/txs/.test(u)) return res(c.txs || []);
   const a = url.pathname.split("/").pop(); return res(st(a, (c.of && c.of[a] ? c.of[a][0] : c.got) || 0, (c.of && c.of[a] ? c.of[a][1] : c.spent) || 0)); }; }
-const M = "mempool.space", B = "blockstream.info", O = "blockchain.info";
+const M = "mempool.space", B = "blockstream.info";
 function eth(o, log = []) { return async (u, opt) => {
   const h = new URL(u).host, c = o[h] || {}, b = JSON.parse(opt.body); log.push(u); if (c.dead) throw new TypeError("x"); if (c.status) return res({}, c.status); if (c.err) return res({ jsonrpc: "2.0", error: { code: -32005, message: c.err } });
   if (!Array.isArray(b)) return res({ jsonrpc: "2.0", id: 1, result: { timestamp: "0x" + (c.time || NOW - 5).toString(16) } });
@@ -45,16 +44,16 @@ const tests = {
   async "a script is believed only if it hashes to the address"() { const a = "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65", F = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/address-answers.json"), "utf8"))["p2wsh-spent-coins"].answers, k = Object.keys(F).find((x) => /txs$/.test(x)), txs = JSON.parse(JSON.stringify(F[k]));
     let r = await go(a, btc({ [M]: { got: 2, spent: 1, txs }, [B]: { got: 2, spent: 1, txs } })); assert.equal(r.k + r.keys, "script3");
     for (const t of txs) for (const v of t.vin) v.witness[v.witness.length - 1] = "51"; r = await go(a, btc({ [M]: { got: 2, spent: 1, txs }, [B]: { got: 2, spent: 1, txs } })); assert.equal(r.k + r.vis, "unreadnull"); r = await go(a, btc({ [M]: { got: 2, spent: 1 }, [B]: { got: 2, spent: 1 } })); assert.equal(r.k, "unread"); },
-  async "an early payment counts only when its key is shown and hashes to the address"() { const key = "0411db93e1dcdb8a016b49840f8c53bc1eb68a382e97b1482ecad7b148a6909a5cb2e0eaddfb84ccf9744464f82e160bfa9b8b64f9d4c03f999b8643f656b412a3", A = "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S", tx = (k) => [{ hash: "ab", block_height: 9, out: [{ script: "41" + k + "ac" }] }], two = { [M]: { got: 1 }, [B]: { got: 1 } };
-    let r = await go(A, btc({ ...two, [O]: { sum: 9e9, txs: tx(key) } })); assert.equal(r.k + r.at0, "p2pk9"); r = await go(A, btc({ ...two, [O]: { sum: 9e9, txs: tx(key.replace(/3$/, "4")) } })); assert.equal(r.k + r.vis + r.skip, "hiddenfalsep2pk");
-    r = await go(A, btc({ ...two, [O]: { dead: 1 } })); assert.equal(r.k + r.skip, "hiddenp2pk"); r = await go(A, btc({ ...two, [O]: { sum: 1000 } })); assert.equal(r.k + r.skip.length + r.p2pk, "hidden0true"); },
+  async "a 1… address without a spend always says that an early payment would not be seen; block 0's is known; no other kind says it"() { const two = { [M]: { got: 1 }, [B]: { got: 1 } }, none = { [M]: {}, [B]: {} };
+    for (const o of [two, none, { [M]: { got: 1 }, [B]: { dead: 1 } }]) for (const a of [EATER, "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S"]) { const r = await go(a, btc(o)); assert.equal(`${r.k} ${r.vis} ${r.early}`, `${o === none ? "unused" : "hidden"} false true`); }
+    for (const o of [two, none]) { const r = await go("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", btc(o)); assert.equal(`${r.k} ${r.vis} ${r.at0} ${r.early}`, "p2pk true 0 undefined"); }
+    let r = await go(W, btc(two)); assert.equal(r.k + r.early, "hiddenundefined"); r = await go(EATER, btc({ [M]: { got: 1, spent: 1 }, [B]: { got: 1, spent: 1 } })); assert.equal(r.k + r.early, "spentundefined"); },
   async "the same key under another address counts"() { const f = P.forms(P.parse(W).h); for (const t of ["p2pkh", "p2sh"]) { const r = await go(W, btc({ [M]: { got: 1, of: { [f[t]]: [1, 1] } }, [B]: { got: 1, of: { [f[t]]: [1, 1] } } })); assert.equal(r.k + r.twin, "twin" + t); } },
   async "Ethereum: another network, a contract elsewhere, networks that did not answer"() { const two = { [PN]: {}, [TD]: {} };
     let r = await go(X, eth({ ...two, "base-rpc.publicnode.com": { n: 3 } })); assert.equal(r.k + r.vis + r.net, "nettrueBase"); r = await go(X, eth({ ...two, "base-rpc.publicnode.com": { n: 1, code: "0x60" } })); assert.equal(r.k + r.vis, "netcodenull");
     r = await go(X, eth({ ...two, "base-rpc.publicnode.com": { dead: 1 } })); assert.equal(r.k + r.skip, "hiddenBase"); assert.equal(r.okNets.length, 5); r = await go(X, eth({ [PN]: { n: 4, code: "0xef0100" + "ab".repeat(20) }, [TD]: { n: 4, code: "0xef0100" + "ab".repeat(20) } })); assert.equal(r.k + r.vis, "delegtrue"); },
   async "refused input reaches no source; requests carry no cookie, cache or referrer; only named hosts are asked"() { const seen = [], f = btc({ [M]: { got: 1 }, [B]: { got: 1 } }); await go(EATER, async (u, o) => { seen.push([u, o]); return f(u, o); }); await go(X, async (u, o) => { seen.push([u, o]); return eth({})(u, o); });
-    assert.ok(seen.length > 8); for (const [u, o] of seen) { assert.ok(P.HOSTS.includes(new URL(u).origin), u); assert.equal(`${o.credentials} ${o.cache} ${o.referrerPolicy}`, "omit no-store no-referrer"); }
-    const one = []; await go(W, btc({ [M]: { got: 1 }, [B]: { got: 1 } }, one)); assert.ok(!one.some((u) => u.includes("blockchain.info")), "blockchain.com is asked only about a 1… address"); const sp = []; await go(EATER, btc({ [M]: { got: 1, spent: 1 }, [B]: { got: 1, spent: 1 } }, sp)); assert.ok(!sp.some((u) => u.includes("blockchain.info"))); },
-  async "it always ends within its limit"() { const t = Date.now(), r = await go(EATER, btc({ [M]: { hang: 1 }, [B]: { hang: 1 }, [O]: { hang: 1 } })); assert.equal(r.k, "down"); assert.ok(Date.now() - t < 900); },
+    assert.ok(seen.length > 8); for (const [u, o] of seen) { assert.ok(P.HOSTS.includes(new URL(u).origin), u); assert.equal(`${o.credentials} ${o.cache} ${o.referrerPolicy}`, "omit no-store no-referrer"); } },
+  async "it always ends within its limit"() { const t = Date.now(), r = await go(EATER, btc({ [M]: { hang: 1 }, [B]: { hang: 1 } })); assert.equal(r.k, "down"); assert.ok(Date.now() - t < 900); },
 };
 (async () => { let bad = 0; for (const [n, f] of Object.entries(tests)) { try { await f(); console.log("ok   " + n); } catch (e) { bad++; console.log("FAIL " + n + "\n     " + String(e.message).split("\n").slice(0, 6).join(" ")); } } console.log(bad ? `FAILED ${bad} of ${Object.keys(tests).length}` : `OK: ${Object.keys(tests).length} rules`); process.exitCode = bad ? 1 : 0; })();

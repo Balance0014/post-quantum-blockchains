@@ -84,11 +84,21 @@ test.describe('The address check', () => {
     await expect(title(page)).toHaveText(U.v.down[lang]);
     await expect(src.nth(1)).toContainText(U.src.old[lang]);
     await box(page).fill('');
-    // blockchain.com is down: the answer stands and says what was not settled
-    mode = (x) => (x.includes('blockchain.info') ? 'down' : '');
-    await check(page, c.input);
-    await expect(title(page)).toHaveText(U.v.no[lang]);
-    await expect(page.locator('.adr-w')).toHaveText(U.skip.p2pk[lang]);
+  });
+
+  test('A 1… address that was never spent from says that an early payment would not be seen, and never that it holds nothing', async ({ page, u, lang }) => {
+    let now = '';
+    await answer(page, () => now);
+    for (const id of ['p2pk-block9', 'p2pkh-received', 'p2pkh-unused', 'p2wpkh-received', 'p2pk-genesis', 'p2pkh-spent-coins']) {
+      now = id;
+      await page.goto(u('quantum-address-check/'));
+      await check(page, by(id).input);
+      await expect(title(page), id).toBeVisible();
+      const early = !!by(id).expect.early;
+      await expect(page.locator('.adr-w'), id).toHaveText(early ? [U.early[lang]] : []);
+      if (early) await expect(page.locator('.adr-f'), id).not.toHaveText(/\b0 BTC/);
+      if (early) await expect(page.locator('.adr-w + h3'), 'the note stands with the finding, above everything else').toHaveCount(1);
+    }
   });
 
   test('A source that never answers: the reader is told, and one that shows the key is enough', async ({ page, u, lang }) => {
