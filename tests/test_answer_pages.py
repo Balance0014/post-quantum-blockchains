@@ -17,13 +17,13 @@ each answered by one page in its title and first paragraph, on a site built from
 """
 import json
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from datetime import date, timedelta
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -50,17 +50,11 @@ def say(d, lang):
 class AnswerPages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
         cls.sitemap = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
         cls.n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def page(self, pre, rel):
         return (self.site / pre / rel / 'index.html').read_text(encoding='utf-8')

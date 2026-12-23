@@ -19,14 +19,14 @@ Also the description trimmer (build_site.fit_text) on small cases. Runs without 
 """
 import json
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from datetime import datetime
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -160,10 +160,7 @@ class FitText(unittest.TestCase):
 class BuiltSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT,
-                       stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         sys.path.insert(0, str(ROOT / 'scripts'))
         import listing as LST
         # the chains the site counts and lists; a chain on the watchlist (scripts/listing.py) is in no total, table or sitemap
@@ -174,10 +171,6 @@ class BuiltSite(unittest.TestCase):
             for lang, pre in (('en', ''), ('zh', 'zh/')):
                 cls.pages[c['id'], lang] = (cls.site / pre / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8')
         cls.home = {lang: (cls.site / pre / 'index.html').read_text(encoding='utf-8') for lang, pre in (('en', ''), ('zh', 'zh/'))}
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def faq(self, page):
         return next(b for b in blocks(page) if b['@type'] == 'FAQPage')

@@ -13,16 +13,15 @@
 
 Run: python3 -B tests/test_chain_slots.py   (PQ_SITE=<built site folder> reuses a build)"""
 import json
-import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -136,19 +135,8 @@ def top_of(page):
 class Built(unittest.TestCase):
     @classmethod
     def setUpClass(cls_):
-        cls_.tmp = None
-        if os.environ.get('PQ_SITE'):
-            cls_.site = Path(os.environ['PQ_SITE'])
-        else:
-            cls_.tmp = tempfile.TemporaryDirectory()
-            cls_.site = Path(cls_.tmp.name) / 'site'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls_.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls_.site = built.site()
         cls_.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
-
-    @classmethod
-    def tearDownClass(cls_):
-        if cls_.tmp:
-            cls_.tmp.cleanup()
 
     def html(self, rel):
         return (self.site / rel).read_text(encoding='utf-8')

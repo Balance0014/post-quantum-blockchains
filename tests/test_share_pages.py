@@ -4,11 +4,11 @@
   python3 -B tests/test_share_pages.py
 """
 import json
-import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -19,19 +19,13 @@ import share as S  # noqa: E402
 class SharePages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.views = B.site_views()[4]
         cls.watch = [v for v in cls.views if (v.get('listing') or {}).get('status') == 'watch']
         data, mc, mcap, checked, views, watch = B.site_all()
         cls.listed, cls.watch = views, watch
         spec = cls.site / 'og' / 'jobs.json'
         cls.jobs = {j['file'] for j in json.loads(spec.read_text(encoding='utf-8'))['jobs']} if spec.is_file() else set()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def pages(self):
         out = []

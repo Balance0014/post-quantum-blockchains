@@ -1,7 +1,7 @@
 name: Website
 # Builds the site from data/ and publishes it to GitHub Pages
 # (https://balance0014.github.io/post-quantum-blockchains/). Pages must use "GitHub Actions" as its source.
-# After each deploy it tells IndexNow which pages changed since the version before (scripts/indexnow.py).
+# After each deploy it sends IndexNow the pages that changed (scripts/indexnow.py).
 # Deploy gate (12-10, release process step 7): a merge to main does not deploy. This workflow is started only by
 # - a release: pushing a version tag v* runs release.yml, which starts this with ref=<the tag>;
 # - the daily patrol, after it publishes the day's chain data to main (patrol.yml: gh workflow run pages.yml --ref main);
@@ -74,12 +74,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - name: Keep the page ledger of the version still live (for IndexNow, below)
+      - name: Keep the live site's page signatures, to know afterwards which pages changed
         continue-on-error: true
-        # a roll back to a version up to 0.7.30 has the older script, which would report every page: then nothing is reported
-        run: grep -q -- --before scripts/indexnow.py && python3 -B scripts/indexnow.py --before "$RUNNER_TEMP/live-pages.json"
+        run: python3 -B scripts/indexnow.py --save "$RUNNER_TEMP/before.json"
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Tell search engines which pages changed (IndexNow)
         continue-on-error: true
-        run: test -s "$RUNNER_TEMP/live-pages.json" && python3 -B scripts/indexnow.py --after "$RUNNER_TEMP/live-pages.json"
+        run: python3 -B scripts/indexnow.py --before "$RUNNER_TEMP/before.json"

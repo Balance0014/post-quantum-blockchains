@@ -11,13 +11,13 @@ the test, so a new scenario cannot ship unchecked.
 """
 import json
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from collections import defaultdict
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -116,19 +116,12 @@ def page(site, lang, cid):
 class ScenarioSample(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)],
-                       check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
         cls.combos = combinations(cls.chains)
         cls.home = {lang: (cls.site / ('zh/index.html' if lang == 'zh' else 'index.html')).read_text(encoding='utf-8')
                     for lang in ('en', 'zh')}
         cls.index = json.loads((cls.site / 'data/chains/index.json').read_text(encoding='utf-8'))
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def test_every_combination_has_a_representative(self):
         missing = [k for k, members in self.combos.items() if pick(members) is None]

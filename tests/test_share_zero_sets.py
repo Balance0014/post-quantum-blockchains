@@ -16,6 +16,8 @@ import unittest
 from html import unescape
 from pathlib import Path
 
+import built  # tests/built.py: the one built site
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_site as B  # noqa: E402
@@ -31,13 +33,7 @@ POP = re.compile(r'<div class="share-pop" id="([^"]+)"[^>]*?data-u="([^"]*)"[^>]
 class ZeroSets(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = None
-        if os.environ.get('PQ_SITE'):
-            cls.site = Path(os.environ['PQ_SITE'])
-        else:
-            cls.tmp = tempfile.TemporaryDirectory()
-            cls.site = Path(cls.tmp.name) / 'site'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
         cls.none = {c['id'] for c in chains if 'sig_sets' in c and not c['sig_sets']}
         cls.site_url = B.ORIGIN + B.PUBLIC_BASE  # the site's root; a Chinese page's links carry zh/ after it
@@ -46,11 +42,6 @@ class ZeroSets(unittest.TestCase):
             for p in sorted(base.glob('*/index.html')):
                 html = p.read_text(encoding='utf-8')
                 cls.pages[(lang, p.parent.name)] = [(i, unescape(u), unescape(t)) for i, u, t in POP.findall(html)]
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls.tmp:
-            cls.tmp.cleanup()
 
     def test_every_chain_page_was_read(self):
         self.assertGreater(len(self.pages), 150)
