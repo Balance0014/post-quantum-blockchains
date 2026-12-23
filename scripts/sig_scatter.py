@@ -49,6 +49,7 @@ RULES = (
     (r'^Dilithium', r'Dilithium3', 'dilithium3'),
     (r'^Dilithium', r'Dilithium5', 'dilithium5'),
     (r'^UOV', r'OV-Ip', 'uovip'),
+    (r'^UOV$', r'UOV-Is-pkc', 'uovc'),
     (r'^Rainbow$', r'Rainbow\(16,72,8,48\)', 'raq-rb-16-72-8-48'),
     (r'^Rainbow$', r'Rainbow\(256,104,8,64\)', 'raq-rb-256-104-8-64'),
     (r'^Rainbow$', r'Rainbow\(256,148,8,96\)', 'raq-rb-256-148-8-96'),
@@ -129,6 +130,10 @@ def skip_reason(row):
         return 'pre-standard Dilithium round 2; sizes not in the round 3 table'
     if row.get('scheme') == 'SLH-DSA-SHA2-128s-bounded30':
         return 'bounded variant; not a FIPS 205 parameter set'
+    if row.get('scheme') == 'SQIsign':
+        return 'no size record for this candidate yet'
+    if row.get('track') == 'custom' and (row.get('params') or '').startswith('BLAKE3'):
+        return "hash-based with the project's own parameters"
     return 'no matching size record'
 
 
