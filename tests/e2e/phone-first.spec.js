@@ -29,7 +29,7 @@ test('The home list on a phone says what † means over the first cards that car
   if (!phone) { await expect(page.locator('.dg-key:visible'), 'a computer has the tip').toHaveCount(0); return; }
   const words = await page.evaluate(() => L('dagger_key'));
   const look = () => page.evaluate(() => { const seen = (e) => e.getClientRects().length > 0, m = [...document.querySelectorAll('#tbody .dg')].find(seen), k = [...document.querySelectorAll('.dg-key')].filter(seen);
-    return { mark: m && m.getBoundingClientRect().top, keys: k.map((e) => [e.textContent, e.getBoundingClientRect().top]), heads: [...document.querySelectorAll('#tbody tr.grp')].filter(seen).map((e) => e.getBoundingClientRect().top) }; });
+    return { mark: m && m.getBoundingClientRect().top, keys: k.map((e) => [e.textContent.replace(/\u00a0/g, ' '), e.getBoundingClientRect().top]), heads: [...document.querySelectorAll('#tbody tr.grp')].filter(seen).map((e) => e.getBoundingClientRect().top) }; });
   const a = await look();
   expect(a.mark, 'a card of the first ones carries the mark').toBeTruthy();
   expect(a.keys.map((k) => k[0])).toEqual([words]);
