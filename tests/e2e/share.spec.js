@@ -181,12 +181,13 @@ test.describe('Updates (/changes/)', () => {
     const asof = new Date(d[0]); expect(Math.round((asof - new Date(d[d.length - 1])) / 864e5)).toBeLessThanOrEqual(90);
     // every row: date, chain link, type tag, one line of text, and its source
     // (a row that stands for several chains, e.g. one joint letter, says how many and links each of them under its text)
-    for (const r of await rows.all()) {
-      const names = r.locator('.lp-names a');
-      if (await names.count()) await expect(r.locator('.lp-c')).toHaveText(new RegExp(`^${await names.count()}\\s?(chains|条链)$`));
-      else await expect(r.locator('.lp-c a')).toHaveCount(1);
-      await expect(r.locator('.ttag')).toHaveCount(1);
-    }
+    // read in one go: about 170 rows, row by row took WebKit over 90 seconds (12-23)
+    const wrong = await rows.evaluateAll((rs) => rs.map((r, i) => {
+      const names = r.querySelectorAll('.lp-names a').length, c = r.querySelector('.lp-c');
+      const chain = names ? new RegExp(`^${names}\\s?(chains|条链)$`).test(c ? c.textContent.trim() : '') : r.querySelectorAll('.lp-c a').length === 1;
+      return chain && r.querySelectorAll('.ttag').length === 1 ? null : `row ${i}: ${r.textContent.trim().slice(0, 80)}`;
+    }).filter(Boolean));
+    expect(wrong).toEqual([]);
     const pos = await page.evaluate(() => ['.rel, .rel-none', '.lp-tab', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos.every((x) => x >= 0)).toBe(true);
     expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
