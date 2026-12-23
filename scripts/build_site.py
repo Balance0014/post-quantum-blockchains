@@ -433,7 +433,9 @@ def algo_params(c, sizes):
     return {'level': levels, 'params': params, 'open': open_}
 
 
-HYBRID = re.compile(r'\bhybrid\b|paired with', re.I)
+# "ML-DSA-44 together with Schnorr" and "Ed25519 plus ML-DSA-65 (both signatures required)" are hybrid signatures too: until 0.7.31 those
+# two pages said "Hybrid signature: No" under a table that said the opposite (tests/test_pq_pages.py holds the two together)
+HYBRID = re.compile(r'\bhybrid\b|paired with|together with|both (?:signatures )?required', re.I)
 COVERAGE = {5: 'default', 4: 'optin', 3: 'testnet'}
 DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')

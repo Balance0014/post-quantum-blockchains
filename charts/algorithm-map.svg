@@ -53,10 +53,10 @@
 <rect x="32" y="382" width="439" height="103" fill="#f4f4f3" rx="6"/>
 <rect x="32" y="382" width="4" height="103" fill="#8f8d86" rx="2"/>
 <text x="44" y="400" font-size="13" fill="#0b0b0b" font-weight="700">Not chosen yet · 33</text>
-<text x="44" y="418" font-size="11" fill="#52514e">Monero, Litecoin, Beldex, Mantle, KuCoin Community Chain, Gate Layer /</text>
-<text x="44" y="433" font-size="11" fill="#52514e">GateChain, Injective, Pi Network, Whitechain, MemeCore, Bitway, Filecoin,</text>
-<text x="44" y="448" font-size="11" fill="#52514e">VeChain, BitTorrent Chain, Terra Classic, Plasma, Gnosis Chain, Ozone Chain,</text>
-<text x="44" y="463" font-size="11" fill="#52514e">Beam, Decred, Kaia, SOON, ADI Chain, IOTA, Arweave, Theta Network, Stable,</text>
+<text x="44" y="418" font-size="11" fill="#52514e">Monero, Litecoin, Beldex, Mantle, KuCoin Community Chain, Gate Layer,</text>
+<text x="44" y="433" font-size="11" fill="#52514e">Injective, Pi Network, Whitechain, MemeCore, Bitway, Filecoin, VeChain,</text>
+<text x="44" y="448" font-size="11" fill="#52514e">BitTorrent Chain, Terra Classic, Plasma, Gnosis Chain, Ozone Chain, Beam,</text>
+<text x="44" y="463" font-size="11" fill="#52514e">Decred, Kaia, SOON, ADI Chain, IOTA, Arweave, Theta Network, Stable,</text>
 <text x="44" y="478" font-size="11" fill="#52514e">Fetch.ai, Kite, Ritual, Aztec, Nimiq, Mina Protocol</text>
 <text x="32" y="521" font-size="18" fill="#0b0b0b" font-weight="700">Public-key size vs signature size</text>
 <text x="32" y="541" font-size="13" fill="#52514e">Each point is one parameter set. Axes are logarithmic. Bubble size is the number of listed chains that use the set or plan to. These are algorithm</text>
