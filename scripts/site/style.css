@@ -1837,7 +1837,7 @@ body:has(.fsheet.open) .totop{display:none}
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
 .prose > :is(p,ul,ol,h1,h2),.about > p,.prose li,.dmain p{max-width:min(76ch,var(--read))}
-:is(.dhead .ans,.dsec .kv > .v,.dsec .l-tech,.dsec .why,.dsec .xc-how > div,.how .dsc p,.how .numbers > p,.dref p,.how .m-tl){max-width:var(--read)}
+:is(.dhead .ans,.dsec .kv > .v,.dsec .l1 .txt,.dsec .l2,.dsec .l-tech,.unv .it > *,.dsec .why,.dsec .xc-how > div,.how .dsc p,.how .numbers > p,.dref p,.how .m-tl){max-width:var(--read)}
 .prose > p.dz-counts{max-width:none} /* 12-03: the count line's rules run the full column */
 /* a page with contents on a wide screen: everything in one column, its contents list held in a rail at the right from the top of the page */
 @media (min-width:1100px){
@@ -1895,7 +1895,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){footer.site .fmain{margin-left:0;flex-basis:100%}}
 /* data page field table: field names never break mid-word; a request address wraps at its slashes (12-09: it was held on one
    line and ran under its Copy button in Firefox and Safari) */
-@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px}}
+@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px;white-space:normal}.scalebox td a.mono{white-space:normal;overflow-wrap:anywhere}} /* 0.7.32: a long name or a file's path takes a second line rather than push the last columns out of sight */
 /* a caught script error: one bar at the foot of the screen with the report link */
 .errbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:var(--sp-3);max-width:calc(100% - 2 * var(--sp-4));padding:8px 8px 8px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-2);font-size:var(--t-sm);color:var(--ink)}
 .errbar a{white-space:nowrap;color:var(--accent-ink)}
@@ -2682,7 +2682,7 @@ html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
-html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .prose .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
 .sigs-h{font-size:var(--t-md)}
 .sigs{margin-top:var(--sp-2)}

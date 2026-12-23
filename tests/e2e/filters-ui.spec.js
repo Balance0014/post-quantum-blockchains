@@ -141,16 +141,13 @@ test.describe('Titles and contents', () => {
     expect((await a.innerText()).trim()).toBe(name);
   });
 
-  test('a chain page\'s contents start with where it stands and mark the section being read; the phone\'s menu names it', async ({ page, u, phone }) => {
+  test('a chain page\'s contents start with where it stands and mark the section being read, on a phone too', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    await expect(page.locator('.dtoc a').first()).toHaveAttribute('href', '#ha-plan'); // 0.7.31: the way from stage to stage is the first card
+    await expect(page.locator('nav.toc a').first()).toHaveAttribute('href', '#ha-plan'); // 0.7.31: the way from stage to stage is the first card
     await page.evaluate(() => { const e = document.getElementById('d-prog'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); });
-    await expect(page.locator('.dtoc a[href="#d-prog"]')).toHaveAttribute('aria-current', 'location');
-    await expect(page.locator('.dtoc a[aria-current]')).toHaveCount(1);
-    if (phone) {
-      const head = (await page.locator('#d-prog-h, #d-prog h2').first().textContent()).trim();
-      await expect.poll(() => page.locator('.dtoc .tocsel option').first().textContent()).toContain(head);
-      await expect(page.locator('.dtoc .ddsel .dd-v')).toContainText(head); // 0.7.28: what the menu's button shows
-    }
+    await expect(page.locator('nav.toc a[href="#d-prog"]')).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('nav.toc a[aria-current]')).toHaveCount(1);
+    await expect(page.locator('nav.toc a[href="#d-prog"]')).toBeInViewport(); // the row moves along with the reader
+    expect((await page.locator('nav.toc a[href="#d-prog"]').textContent()).trim()).toBe((await page.locator('#d-prog-h').textContent()).trim());
   });
 });

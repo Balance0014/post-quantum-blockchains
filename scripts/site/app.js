@@ -6123,14 +6123,17 @@ function initFeel() {
   const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
     const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
     toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
-  const spy = () => { let i = -1; /* the last section whose heading has passed the upper third of the screen */
-    secs.forEach((x, k) => { if (x && x.getBoundingClientRect().top <= innerHeight / 3) i = k; });
-    if (i < 0) i = 0;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1; /* the last short section, at the end of the page */
+  const spy = () => { let i = 0; /* the last section whose heading has come up to where a tap on its entry would put it */
+    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), line = parseFloat(getComputedStyle(secs[1] || secs[0]).scrollMarginTop) + 40;
+    y.forEach((t, k) => { if (t <= line) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const h = secs.findIndex((x) => x && x.id === decHash(location.hash.slice(1))); /* the end of the page: the short section asked for, else the last */
+      i = h >= i && h >= 0 && y[h] < innerHeight ? h : secs.length - 1; }
     if (i === was) return;
     links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
     show(links[i], was < 0 || reduced() ? "auto" : "smooth"); was = i; };
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; spy(); }); } }, { passive: true }); spy();
+  toc.addEventListener("click", () => setTimeout(spy, 60)); /* at the end of the page a tap moves nothing: the mark still follows it */
+  toc.addEventListener("keyup", (e) => { if (e.key === "Tab") show(e.target.closest("a"), "auto"); }); /* a reader going through the entries by key sees each one whole */
 }
 function glossify(root) {
   const G = (D.gloss || []).map((g) => ({ ...g, rx: new RegExp(g.m.map((m) => {
@@ -6292,8 +6295,6 @@ const PLACE = (() => {
   const hop = () => { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { clearTimeout(st); save(here());
     if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) hop(); } }, true);
-  /* the "On this page" picker (0.7.25: the contents on a phone) jumps as a #section link does: the place is saved the same way */
-  P.hop = () => { clearTimeout(st); save(here()); hop(); };
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* the language switch: the other page reads the anchors once it has been drawn */
   P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };

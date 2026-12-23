@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -1168,14 +1168,12 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   const y = () => page.evaluate(() => scrollY);
   // the about page's contents: a section further down
   await page.goto(u('about/'));
-  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
-  const toc = page.locator('a[href="#review"]').first();
-  const pick = !(await toc.isVisible());
-  const ctl = pick ? tocMenu(page) : toc;
-  await ctl.scrollIntoViewIfNeeded();
+  // the contents: a rail beside the text on a wide screen, a row of chapters under the header on a phone (0.7.32)
+  const toc = page.locator('nav.toc a[href="#review"]');
+  await toc.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await y();
-  if (pick) await tocPick(page, 'review'); else await toc.click();
+  await toc.click();
   await expect.poll(() => new URL(page.url()).hash).toBe('#review');
   await expect.poll(y).not.toBe(y0);
   await page.goBack();

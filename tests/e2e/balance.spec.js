@@ -6,7 +6,7 @@
 const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'milestones/', 'designers/', 'about/', 'data/', 'official/', 'attention/', 'method/', 'x/'];
-const PILLS = '.chip, .tag, .ttag, .nptag, .fbtn, .hot-c, .toc a';
+const PILLS = '.chip, .tag, .ttag, .nptag, .fbtn, .hot-c';
 
 const scan = (PILLS) => {
   // sections off screen skip layout (content-visibility: auto) and report a placeholder height: lay them out first

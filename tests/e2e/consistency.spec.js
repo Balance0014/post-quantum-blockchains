@@ -12,7 +12,7 @@ const read = (page) => page.evaluate(() => {
   const shown = (e) => !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
   // a section counts when its heading is on the page (a folded block still shows its heading); the sticky contents menu,
   // the filter sheet and the header are layout
-  const heads = [...document.querySelectorAll('main h2, main h3.xmh')].filter((h) => !h.closest('.fsheet, .dtoc, .toc, header, .menu') && shown(h)).map((h) => h.textContent.replace(/\s+/g, ' ').trim());
+  const heads = [...document.querySelectorAll('main h2, main h3.xmh')].filter((h) => !h.closest('.fsheet, .toc, header, .menu') && shown(h)).map((h) => h.textContent.replace(/\s+/g, ' ').trim());
   const rows = [...document.querySelectorAll('#tbody tr.row[data-id]')].slice(0, 20).map((r) => r.dataset.id);
   const posts = [...document.querySelectorAll('#xlist li[data-t]')].slice(0, 20).map((l) => `${l.dataset.c}:${l.dataset.t}`);
   const filters = [...document.querySelectorAll('.fbtn')].map((b) => Object.entries(b.dataset).filter(([k]) => /^(k|v|xt|xc|xm)$/.test(k)).map(([k, v]) => `${k}=${v}`).join('&')).filter(Boolean);

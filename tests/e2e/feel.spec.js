@@ -83,42 +83,6 @@ test.describe('Feel: one class, one check', () => {
     }
   });
 
-  test('A7: the chain page contents bar slides away on scroll down and returns on scroll up (phone)', async ({ page, u, phone }) => {
-    test.skip(!phone, 'phone only');
-    await page.goto(u('chains/bitcoin/'));
-    const bar = page.locator('.dtoc'), y = await bar.evaluate((b) => b.getBoundingClientRect().top + scrollY); // it slides only from its stuck place
-    await page.evaluate((v) => scrollTo(0, v), y + 200);
-    await page.waitForTimeout(200);
-    await page.evaluate((v) => scrollTo(0, v), y + 700);
-    await expect(bar).toHaveClass(/away/);
-    await page.waitForTimeout(200);
-    await page.evaluate((v) => scrollTo(0, v), y + 400);
-    await expect(bar).not.toHaveClass(/away/);
-  });
-
-  test('A7: the contents bar never slides over the card above it: it goes away only once it is stuck under the header (0.7.30)', async ({ page, u, phone }) => {
-    test.skip(!phone, 'phone only');
-    for (const p of ['chains/sei/', 'chains/bitcoin/']) {
-      await page.goto(u(p));
-      const at = await page.evaluate(() => { const b = document.querySelector('.dtoc'), r = b.getBoundingClientRect(); return { y: r.top + scrollY, h: r.height, top: parseFloat(getComputedStyle(b).top) }; });
-      expect(at.y, `${p}: the bar starts well below the fold`).toBeGreaterThan(900);
-      const state = () => page.evaluate(() => { const b = document.querySelector('.dtoc'); return { away: b.classList.contains('away'), over: Math.round(b.previousElementSibling.getBoundingClientRect().bottom - b.getBoundingClientRect().top) }; });
-      // down in steps of a thumb's flick, stopping while the bar is still in its own place, on the screen
-      const end = at.y - at.top - 120;
-      for (let y = 300; y < end; y += 250) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(60); }
-      await page.evaluate((v) => scrollTo(0, v), end);
-      await page.waitForTimeout(350); // longer than the slide
-      expect(await state(), `${p}: in its place, not over the card above`).toEqual({ away: false, over: expect.any(Number) });
-      expect((await state()).over, `${p}: pixels over the card above`).toBeLessThanOrEqual(0);
-      // stuck, and further down: it goes; back up past its place: it is there again
-      await page.evaluate((v) => scrollTo(0, v), at.y + 300); await page.waitForTimeout(120);
-      await page.evaluate((v) => scrollTo(0, v), at.y + 700);
-      await expect(page.locator('.dtoc')).toHaveClass(/away/);
-      await page.evaluate((v) => scrollTo(0, v), end); await page.waitForTimeout(350);
-      expect((await state()).away).toBe(false);
-    }
-  });
-
   test('A7: on a phone every link and button outside running text has a 44 px hit area', async ({ page, u, phone }) => {
     test.skip(!phone, 'phone only');
     for (const p of ['', 'view/', 'method/', 'about/', 'x/', 'changes/', 'chains/bitcoin/']) {

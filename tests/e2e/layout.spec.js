@@ -73,10 +73,12 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     await expect(page.locator('#count')).toBeVisible();
   });
 
-  test('a long text page: the contents column spans exactly the blocks beside it', async ({ page, u }) => {
-    await page.goto(u('data/'));
-    const n = await page.evaluate(() => { const t = document.querySelector('nav.toc:not(.dtoc)'); return [t.parentElement.children.length - 1, t.style.getPropertyValue('--toc-rows')]; });
-    expect(Number(n[1]), 'the --toc-rows the page carries').toBe(n[0]);
+  test('a page with contents: the rail spans exactly the blocks beside it', async ({ page, u }) => {
+    for (const p of ['data/', 'about/', 'chains/bitcoin/']) {
+      await page.goto(u(p));
+      const n = await page.evaluate(() => { const t = document.querySelector('nav.toc'); return [t.parentElement.children.length - 1, t.style.getPropertyValue('--toc-rows')]; });
+      expect(Number(n[1]), `${p}: the --toc-rows the page carries`).toBe(n[0]);
+    }
   });
 
   test('the files on the data page: a longer description does not pull the text of the cards beside it apart', async ({ page, u }) => {

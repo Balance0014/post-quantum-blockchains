@@ -89,33 +89,34 @@ test.describe('Menus: the site\'s own, on a desktop and as a sheet on a phone', 
     await expect(sel).toHaveValue(await sel.inputValue());
   });
 
-  test('a short list: arrows, type-ahead and a click; "On this page" jumps', async ({ page, u, phone, lang }) => {
-    test.skip(phone, 'the phone\'s sheet is tested above; its "On this page" in pages.spec.js (tocPick)');
-    await page.setViewportSize({ width: 600, height: 800 }); // the jump menu shows on a narrow window
-    await page.goto(u('edge-cases/'));
-    const btn = page.locator('.toc .ddsel .dd-btn');
+  test('a short list: arrows, type-ahead and a click', async ({ page, u, phone, lang }) => {
+    test.skip(phone, 'the phone\'s sheet is tested above');
+    await page.setViewportSize({ width: 600, height: 800 });
+    await page.goto(u('make/?k=number'));
+    const btn = page.locator('#mk-num-f .ddsel .dd-btn');
     await expect(btn).toBeVisible();
-    await expect(page.locator('.toc select.tocsel')).toBeHidden();
+    await expect(page.locator('#mk-num')).toBeHidden();
     await btn.focus();
     await page.keyboard.press('Enter');
-    const list = page.locator('.toc .dd-list');
+    const list = page.locator('#mk-num-f .dd-list');
     await expect(list).toBeFocused();
-    await expect(page.locator('.toc .dd-q')).toHaveCount(0);
-    const opts = page.locator('.toc [role=option]');
+    await expect(page.locator('#mk-num-f .dd-q')).toHaveCount(0);
+    const opts = page.locator('#mk-num-f [role=option]');
     const last = (await opts.last().textContent()).trim();
     await page.keyboard.press('End');
     await expect(opts.last()).toHaveClass(/act/);
     await page.keyboard.press('Home');
     if (lang === 'en') { // type-ahead: the letter typed moves to the next option that starts with it
       await page.keyboard.press(last[0]);
-      await expect(page.locator('.toc [role=option].act')).toContainText(last[0]);
+      await expect(page.locator('#mk-num-f [role=option].act')).toContainText(last[0]);
     }
     await page.keyboard.press('Escape');
     await expect(list).toBeHidden();
     await btn.click();
-    const id = await page.evaluate(() => document.querySelector('.toc select.tocsel').options[2].value);
-    await opts.nth(1).click();
-    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    const id = await page.evaluate(() => document.querySelector('#mk-num').options[2].value);
+    await opts.nth(2).click();
+    await expect(page.locator('#mk-num')).toHaveValue(id);
+    await expect(page).toHaveURL(new RegExp(`[?&]n=${id}(&|$)`));
   });
 
   // CI 0.7.25: Firefox on Linux reports no hovering pointer ((hover:none), no (pointer:fine)) while a mouse is in use, as a headless
