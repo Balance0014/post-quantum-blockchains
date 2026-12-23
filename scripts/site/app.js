@@ -1938,8 +1938,8 @@ const clipText = (t, n) => { const a = [...t]; if (a.length <= n + 2) return t; 
 const secSharePath = (c, id) => `chains/${c.id}/share/${id === "d-sigs" ? "sigs" : "progress"}/`;
 /* a parameter set counts as a NIST standard only when its scheme is one (FIPS 204, FIPS 205, SP 800-208): a round 3 candidate or a draft standard with its own published parameters does not (share.py is_std) */
 const isStd = (r) => !!r.param_std && ["std", "hash"].includes(r.track);
-const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), use = cur.length ? cur : rows, def = rows.find((r) => r.role === "default") || use[0];
-  return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: use.length, std: use.filter(isStd).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c), cb: use.filter((r) => r.break).length,
+const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), use = sigUniq(cur.length ? cur : rows), def = rows.find((r) => r.role === "default") || use[0];
+  return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: use.length, std: use.filter(isStd).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c), cb: use.filter((r) => r.break).length, ...(use.some((r) => r.param_tag === "pre") ? { pre: use.filter((r) => r.param_tag === "pre").length } : {}),
     /* the page's own line (sigSummary): none live on mainnet, all proposals, every set in use default or selectable, nothing said about breaks (nb: an older set has one, so "none found" would be wrong; share.py sigs_facts) */
     ...(rows.length && rows.every((r) => ["proposed", "experimental", "testnet"].includes(r.role)) ? { nl: 1, ...(rows.every((r) => r.role === "proposed") ? { pr: 1 } : {}) } : {}),
     ...(rows.some((r) => r.role === "verify") && rows.every((r) => ["proposed", "experimental", "testnet", "verify"].includes(r.role)) ? { vf: 1 } : {}),
@@ -1968,19 +1968,23 @@ const sigStd = (r) => r.params === "parameter set not stated" ? "" : L("sigs_std
 const sigPar = (c, r) => (lang === "zh" && c.par_zh && c.par_zh[r.params]) || r.params; /* sig_scatter.params_zh */
 const sigName = (r) => r.zh_name && lang === "zh" ? `${r.scheme} ${r.zh_name}` : r.scheme;
 const sigComboWord = (r) => !sigCombo(r) ? "" : r.combo === "and" ? (r.scheme.split(" + ").length > 2 ? L("sigs_combo").hy : L("sigs_combo").and) : L("sigs_combo").un;
-/* one sentence made from the rows: the default, how many current sets are standard, whether any has a published break */
+/* one sentence made from the rows: the default, how many current sets are standard, whether any has a published break; counted by parameter set, not by row: a set in two rows (accounts and blocks) is one, a row naming three is three */
+const sigIds = (r) => { const p = r.params.replace(/ \([^)]*\)/g, ""), out = []; let h = "";
+  if (/^(ML|SLH)-DSA$/.test(r.scheme)) for (const m of p.matchAll(/(SHA2|SHAKE)?-?\b(44|65|87|(?:128|192|256)[sf])\b/g)) out.push(`${r.scheme} ${h = m[1] || h} ${m[2]}`);
+  return out.length ? out : [`${r.scheme} ${p}`]; };
+const sigUniq = (rows) => { const seen = new Set(); return rows.flatMap((r) => sigIds(r).filter((k) => !seen.has(k) && seen.add(k)).map(() => r)); };
 function sigSummary(c) {
-  const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), def = rows.find((r) => r.role === "default"), n = cur.length, std = cur.filter(isStd).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
+  const rows = c.sig_sets || [], now = rows.filter((r) => r.role !== "legacy"), cur = sigUniq(now), def = [...new Set(rows.filter((r) => r.role === "default").map((r) => r.scheme))], n = cur.length, std = cur.filter(isStd).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
   const NL = ["proposed", "experimental", "testnet"];
-  if (rows.length && rows.every((r) => NL.includes(r.role))) { const cnt = (x) => rows.filter((r) => r.role === x).length,
+  if (rows.length && rows.every((r) => NL.includes(r.role))) { const cnt = (x) => sigUniq(rows.filter((r) => r.role === x)).length,
       part = zh ? { testnet: (n) => `${n} 个在测试网`, experimental: (n) => `${n} 个是实验版本`, proposed: (n) => `${n} 个已提出` } : { testnet: (n) => `${n} on testnet`, experimental: (n) => `${n} experimental`, proposed: (n) => `${n} proposed` };
-    return (zh ? "主网尚未启用；" : "Not enabled on mainnet; ") + ["testnet", "experimental", "proposed"].filter(cnt).map((x) => tnSay(c, part[x](cnt(x)))).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
-  if (rows.length === 1) return zh ? `只有 1 个参数集：${rows[0].param_tag === "pre" ? "标准前版本" : std ? "标准参数" : "非标准参数"}，${brk ? "已有公开攻击" : "未发现公开攻击"}。` : `One parameter set: ${rows[0].param_tag === "pre" ? "pre-standard version" : std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
+    return (zh ? "主网尚未启用。参数集：" : "Not enabled on mainnet. Parameter sets: ") + ["testnet", "experimental", "proposed"].filter(cnt).map((x) => tnSay(c, part[x](cnt(x)))).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
+  if (sigUniq(rows).length === 1) return zh ? `只有 1 个参数集：${rows[0].param_tag === "pre" ? "标准前版本" : std ? "标准参数" : "非标准参数"}，${brk ? "已有公开攻击" : "未发现公开攻击"}。` : `One parameter set: ${rows[0].param_tag === "pre" ? "pre-standard version" : std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
   if (n > 1 && cur.every((r) => r.param_tag === "pre")) return `${L("sigs_pre_sum")(n)}${zh ? "；" : "; "}${brk === 0 ? (zh ? "都没有公开攻击。" : "none has a published break.") : (zh ? `其中 ${brk} 个已有公开攻击。` : `${brk} have a published break.`)}`;
-  const only = cur.every((r) => ["default", "selectable"].includes(r.role)), p = [];
-  if (def) p.push(zh ? `新密钥默认用 ${def.scheme}。` : `Default: ${def.scheme}. `);
+  const only = now.every((r) => ["default", "selectable"].includes(r.role)), p = [];
+  if (def.length) p.push(zh ? `新密钥默认用 ${def.join("、").replace(/ \(([^)]*)\)/g, "（$1）")}。` : `Default: ${def.join(", ")}. `);
   const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 个参数集${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 个是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `${n === 2 ? "Both" : `All ${n}`} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets ${std === 1 ? "is" : "are"} standard`);
-  const b = zh ? (brk === 0 ? "都没有公开攻击" : `其中 ${brk} 个已有公开攻击`) : (brk === 0 ? `${n === 2 ? "neither" : "none"} has a published break` : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
+  const b = n === 1 ? (zh ? (brk ? "已有公开攻击" : "未发现公开攻击") : brk ? "it has a published break" : "it has no published break") : zh ? (brk === 0 ? "都没有公开攻击" : `其中 ${brk} 个已有公开攻击`) : (brk === 0 ? `${n === 2 ? "neither" : "none"} has a published break` : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
   p.push(zh ? `${a}，${b}` : `${a}; ${b}`);
   p.push(zh ? "。" : "."); /* 0.7.30: the sentence is about the sets in use; an older set has its own row below, with its break and sources */
   return p.join("");

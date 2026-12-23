@@ -972,7 +972,7 @@
   },
   "qanplatform": {
    "consensus": "PoA",
-   "consensus_detail": "Public TestNet uses Proof-of-Authority with dedicated validator nodes; MainNet design uses Proof-of-Randomness (PoR) with staked validation tickets (not yet live per docs)",
+   "consensus_detail": "The documentation describes Proof-of-Authority with dedicated validator nodes for the TestNet. Its blocks now have the format of Ethereum's proof-of-stake blocks (read 24 December 2026), and the project names Lighthouse as its consensus client. The MainNet design uses staked validation tickets and is not live.",
    "supply_cap": 3333333000,
    "issuance": "fixed-supply",
    "burn": false,
@@ -3868,10 +3868,10 @@
    "name": "Neural Engine Byte",
    "consensus": "PoW",
    "consensus_detail": "Proof of work that trains small neural networks, 60 s block spacing",
-   "supply_cap": null,
-   "issuance": "inflationary",
+   "supply_cap": 18030212,
+   "issuance": "capped-emission",
    "burn": false,
-   "issuance_detail": "20 NEB a block, halving every 450,000 blocks; 5% of each reward goes to the project output.",
+   "issuance_detail": "20 NEB a block, halving every 450,000 blocks; 5% of each reward goes to the project output. Rewards sum to just under 18 million NEB; the genesis block added 30,212 NEB carried over from the test networks.",
    "evidence": [
     {
      "field": "issuance",
@@ -3882,6 +3882,11 @@
      "field": "burn",
      "url": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/docs/whitepaper.md?plain=1#L396-L398",
      "quote": "Of each reward, 5% goes to the project in a second coinbase output that the rules make mandatory (`spec/node.md` section 6.3); the miner gets the"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/SilasEigen/neb/blob/main/docs/mainnet.md",
+     "quote": "the rewards sum to 17,999,999.9415 coins; the genesis block adds the carry-over of the test networks"
     }
    ],
    "basis": "fetched",

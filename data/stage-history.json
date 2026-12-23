@@ -647,6 +647,16 @@
     "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这一页没有从首页链接，我们之前漏掉了。这是计划，没有找到代码。",
     "source_url": "https://beldex.io/roadmap"
    }
+  ],
+  "quantum-bitcoin": [
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: a chain without a proposal process reaches stage 2 with its core team's specification. Its network rules, public since 18 December, name ML-DSA-87. We had not applied that rule here.",
+    "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 18 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
+    "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
+   }
   ]
  }
 }

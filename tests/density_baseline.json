@@ -74,7 +74,7 @@
  },
  "en /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 18,
   "long": 2,
   "phrases": 3,
   "repeated": 0,
@@ -83,7 +83,7 @@
  "en /chains/avalanche/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 2,
+  "long": 3,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -414,7 +414,7 @@
   "long": 2,
   "phrases": 2,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/litecoin/": {
   "chips_card": 0,
@@ -446,19 +446,19 @@
   "long": 3,
   "phrases": 3,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/midstate/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 3,
+  "long": 4,
   "phrases": 0,
   "repeated": 1,
   "src_alone": 3
  },
  "en /chains/mina/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 15,
   "long": 4,
   "phrases": 0,
   "repeated": 0,
@@ -498,11 +498,11 @@
  },
  "en /chains/naoris/": {
   "chips_card": 0,
-  "ext_links": 12,
-  "long": 1,
+  "ext_links": 15,
+  "long": 2,
   "phrases": 3,
   "repeated": 1,
-  "src_alone": 1
+  "src_alone": 2
  },
  "en /chains/near/": {
   "chips_card": 0,
@@ -530,7 +530,7 @@
  },
  "en /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 22,
   "long": 3,
   "phrases": 1,
   "repeated": 1,
@@ -614,7 +614,7 @@
   "long": 3,
   "phrases": 4,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/provenance/": {
   "chips_card": 0,
@@ -634,11 +634,11 @@
  },
  "en /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 18,
+  "ext_links": 22,
   "long": 2,
   "phrases": 2,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/qbit/": {
   "chips_card": 0,
@@ -650,7 +650,7 @@
  },
  "en /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 3,
   "phrases": 1,
   "repeated": 0,
@@ -851,7 +851,7 @@
  "en /chains/ton/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 2,
+  "long": 3,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 2
@@ -891,7 +891,7 @@
  "en /chains/x-layer/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 1,
+  "long": 2,
   "phrases": 2,
   "repeated": 0,
   "src_alone": 2
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 46,
+  "ext_links": 47,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1108,7 +1108,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "phrases": 15,
+  "phrases": 16,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1146,16 +1146,16 @@
  },
  "zh /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 15,
-  "long": 2,
-  "phrases": 3,
+  "ext_links": 18,
+  "long": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 2
  },
  "zh /chains/avalanche/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 4,
+  "long": 5,
   "phrases": 8,
   "repeated": 0,
   "src_alone": 1
@@ -1180,7 +1180,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 11,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1235,7 +1235,7 @@
  "zh /chains/btx/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 1,
+  "long": 2,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 3
@@ -1388,7 +1388,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 2,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1486,7 +1486,7 @@
   "long": 2,
   "phrases": 2,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/litecoin/": {
   "chips_card": 0,
@@ -1507,7 +1507,7 @@
  "zh /chains/memecore/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 1,
+  "long": 2,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -1516,21 +1516,21 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 1,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/midstate/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 2,
+  "long": 3,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 3
  },
  "zh /chains/mina/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 15,
   "long": 5,
   "phrases": 2,
   "repeated": 0,
@@ -1570,11 +1570,11 @@
  },
  "zh /chains/naoris/": {
   "chips_card": 0,
-  "ext_links": 12,
-  "long": 1,
-  "phrases": 6,
+  "ext_links": 15,
+  "long": 3,
+  "phrases": 8,
   "repeated": 2,
-  "src_alone": 1
+  "src_alone": 2
  },
  "zh /chains/near/": {
   "chips_card": 0,
@@ -1602,9 +1602,9 @@
  },
  "zh /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 22,
   "long": 2,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1686,7 +1686,7 @@
   "long": 3,
   "phrases": 6,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/provenance/": {
   "chips_card": 0,
@@ -1700,17 +1700,17 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 2,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 1,
   "src_alone": 3
  },
  "zh /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 18,
+  "ext_links": 22,
   "long": 4,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/qbit/": {
   "chips_card": 0,
@@ -1722,9 +1722,9 @@
  },
  "zh /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 3,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1836,7 +1836,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 6,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 4
  },
@@ -1923,7 +1923,7 @@
  "zh /chains/ton/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 2,
+  "long": 3,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 2
@@ -1963,8 +1963,8 @@
  "zh /chains/x-layer/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 2,
-  "phrases": 7,
+  "long": 3,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1995,7 +1995,7 @@
  "zh /chains/zano/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 5,
+  "long": 6,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 1
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 46,
+  "ext_links": 47,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

@@ -595,10 +595,31 @@ def is_std(r):
     return bool(r.get('param_std')) and r.get('track') in ('std', 'hash')
 
 
+def sig_ids(r):
+    """The parameter sets one row names (sigIds in app.js): "ML-DSA-44, -65, -87" is three."""
+    p, half, out = re.sub(r' \([^)]*\)', '', r.get('params') or ''), '', []
+    if r.get('scheme') in ('ML-DSA', 'SLH-DSA'):
+        for h, n in re.findall(r'(SHA2|SHAKE)?-?\b(44|65|87|(?:128|192|256)[sf])\b', p):
+            half = h or half
+            out.append((r['scheme'], half, n))
+    return out or [(r.get('scheme'), p)]
+
+
+def sig_uniq(rows):
+    """One row per parameter set: a set in two rows (accounts and blocks) counts once (sigUniq in app.js)."""
+    seen, out = set(), []
+    for r in rows:
+        for k in sig_ids(r):
+            if k not in seen:
+                seen.add(k)
+                out.append(r)
+    return out
+
+
 def sigs_facts(v, lang):
     rows = v.get('sig_sets') or []
     cur = [r for r in rows if r.get('role') != 'legacy']
-    use = cur or rows
+    use = sig_uniq(cur or rows)
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
     # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)

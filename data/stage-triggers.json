@@ -1150,6 +1150,28 @@
      }
     ]
    }
+  },
+  "quantum-bitcoin": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://explorer.qbxchain.org/chain.json",
+     "method": "GET",
+     "path": "network",
+     "op": "not_equals",
+     "value": "QBX-devnet-v7",
+     "label": "the project's explorer shows a network other than its research network QBX-devnet-v7",
+     "next": "read who can submit transactions there: stage 3 when anyone can sign a transfer with ML-DSA-87 on a public test network"
+    },
+    {
+     "type": "github_release",
+     "repo": "Rezamoradifar/Quantum-Bitcoin",
+     "pattern": "testnet|mainnet",
+     "since": "2026-12-24",
+     "label": "Quantum-Bitcoin release whose notes name a testnet or mainnet",
+     "next": "read whether holders can join it and sign"
+    }
+   ]
   }
  }
 }

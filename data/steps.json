@@ -1723,6 +1723,15 @@
   "nimiq": {
    "targets": [
     {
+     "date": "2027",
+     "due": "mainnet",
+     "zh": "混合用户签名和验证者签名",
+     "en": "Hybrid user signatures and validator signatures",
+     "set_by": "team",
+     "url": "https://www.nimiq.com/roadmap/",
+     "checked": true
+    },
+    {
      "date": "2029",
      "due": "mainnet",
      "zh": "主要部分到位",
@@ -1867,7 +1876,15 @@
      "url": "https://www.naox.org/build",
      "checked": true
     }
-   ]
+   ],
+   "audit": {
+    "value": "unknown",
+    "en": "The project's MiCA paper says Hashlock audited its smart contracts and protocol in 2025. We found no published report.",
+    "zh": "项目的 MiCA 文件称 Hashlock 在 2025 年审计过智能合约和协议。我们没有找到公开的报告。",
+    "source_url": "https://www.naox.org/mica-compliance-white-paper",
+    "grade": "official",
+    "date": "2026-12-24"
+   }
   },
   "injective": {
    "need": {
@@ -1916,6 +1933,30 @@
    "proposal": {
     "kind": "plan",
     "url": "https://ozonechain.io/roadmap/"
+   }
+  },
+  "quantum-bitcoin": {
+   "audit": {
+    "value": "none_found",
+    "en": "The README calls it an unaudited development network.",
+    "zh": "README 自述为未经审计的开发网络。",
+    "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/main/README.md",
+    "grade": "primary",
+    "date": "2026-12-24"
+   }
+  },
+  "qanplatform": {
+   "code": {
+    "state": "not_public"
+   },
+   "audit": {
+    "value": "partial",
+    "en": "QANplatform says Hacken audited XLINK, its post-quantum component (announced 20 November 2025). That was before the change to ML-DSA-87. An audit of the full MainNet code has begun.",
+    "zh": "QANplatform 称 Hacken 审计过抗量子组件 XLINK（2025-11-20 公布），那是在改用 ML-DSA-87 之前。主网整套代码的审计已经开始。",
+    "source_url": "https://learn.qanplatform.com/audits/qan-xlink-audit",
+    "grade": "official",
+    "date": "2026-12-24",
+    "auditor": "Hacken"
    }
   }
  }
