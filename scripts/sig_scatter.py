@@ -58,6 +58,25 @@ def short_names(rows):
     return out
 
 
+ROLE_ORDER = ('default', 'selectable', 'validators', 'testnet', 'verify', 'experimental', 'proposed')
+
+
+def sig_tags(chain, planned=None):
+    """The signature column of the tables (0.7.31, P215): at most two names, the furthest along first, each with how far it is (the role of its
+    set), and how many more there are. A name is given once, where it is furthest. With no set on record, what the project says it plans
+    (steps.json `planned`); with neither, no names: "none yet"."""
+    rows, tags = current_sets(chain) or [], []
+    for role in ROLE_ORDER:
+        for n in short_names([r for r in rows if r['role'] == role]):
+            if n not in [t['n'] for t in tags]:
+                tags.append({'n': n, 'r': role})
+    one = {t['n']['en'] for t in tags}
+    tags = [t for t in tags if not (' + ' in t['n']['en'] and set(t['n']['en'].split(' + ')) <= one)]  # Rainbow, UOV and "Rainbow + UOV" are two names
+    if not rows and planned:
+        tags = [{'n': {'en': s, 'zh': s}, 'r': planned['status']} for s in planned['schemes']] or [{'n': None, 'r': planned['status']}]
+    return {'t': tags[:2], 'm': max(0, len(tags) - 2)}
+
+
 def families_of(chain):
     """The families a chain has chosen, in the table's order; [] when it has not chosen one. A design of the project's own ('own': Minima's key
     tree) is not a family: it stands beside the family it is built on, which counts (validate.py refuses it alone)."""

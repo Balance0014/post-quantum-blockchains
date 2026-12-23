@@ -83,7 +83,7 @@ test.describe('Phone and desktop: same content, order and filters', () => {
 // uses (stage 4 and 5: on mainnet; stage 3: on its public testnet), and a scheme not in use on mainnet says so in its own tag.
 const NAMES = [[/ML-DSA|Dilithium/i, 'mldsa'], [/Falcon|FN-DSA/i, 'falcon'], [/SLH-DSA|SPHINCS/i, 'slhdsa'], [/XMSS/i, 'xmss'], [/WOTS|Winternitz/i, 'wots'], [/Rainbow/i, 'rainbow'], [/UOV/i, 'uov']];
 const keyOf = (t) => (NAMES.find(([re]) => re.test(t)) || [])[1];
-const NOT_LIVE = /testnet only|proposed|experimental|verification only|仅测试网|提案|实验版本|只做验证/;
+const NOT_LIVE = /testnet|proposed|experimental|verification only|测试网|提案|实验版本|只做验证/;
 const badTags = (c, tags) => {
   const sets = c.sig_sets || [], live = ['default', 'selectable', 'validators'], use = c.stage >= 4 ? live : ['testnet'];
   const inUse = sets.filter((s) => use.includes(s.role)).map((s) => keyOf(s.scheme)), k0 = keyOf(tags[0] || ''), bad = [];
@@ -100,10 +100,19 @@ test('The first algorithm tag is a scheme the chain uses, on the home table', as
   await page.goto(u(''));
   const all = page.locator('#showall button');
   if (await all.isVisible() && (await all.getAttribute('aria-expanded')) === 'false') await all.click();
-  const rows = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tbody tr.row[data-id]')].map((r) => [r.dataset.id, [...r.querySelectorAll('.c-algo .chip.ss')].map((e) => e.textContent.trim())])));
+  const rows = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tbody tr.row[data-id]')].map((r) => [r.dataset.id, [...r.querySelectorAll('.c-algo .tags .chip')].flatMap((e) => { const i = e.textContent.search(/\s·\s/); return e.textContent.slice(0, i).split(/、|, /).map((n) => n.trim() + e.textContent.slice(i)); })])));
   const here = RATED.filter((c) => rows[c.id]);
   expect(here.length, 'rated chains in the table').toBeGreaterThan(25);
-  expect(here.flatMap((c) => badTags(c, rows[c.id]))).toEqual([]);
+  expect(here.flatMap((c) => badTags(c, rows[c.id].slice(0, 1)))).toEqual([]);
+});
+
+// 0.7.31 (P215): the column names signatures in tags; the sentence it held ran to eight lines
+test('No signature cell of the home table is over two lines', async ({ page, u }) => {
+  await page.goto(u(''));
+  const all = page.locator('#showall button');
+  if (await all.isVisible() && (await all.getAttribute('aria-expanded')) === 'false') await all.click();
+  const tall = await page.evaluate(() => [...document.querySelectorAll('#tbody .c-algo')].filter((e) => e.offsetParent).filter((e) => { const r = document.createRange(); r.selectNodeContents(e); const tops = [...r.getClientRects()].filter((q) => q.width > 1 && q.height < 24).map((q) => q.top).sort((a, b) => a - b); return tops.filter((y, i) => !i || y - tops[i - 1] > 7).length > 2; }).map((e) => e.innerText));
+  expect(tall).toEqual([]);
 });
 
 test('The first algorithm tag is a scheme the chain uses, on every chain page at stage 3 and up', async ({ page, u }) => {

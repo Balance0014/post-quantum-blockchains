@@ -946,6 +946,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
         # 0.7.31: the way from stage to stage, as the steps on the chain page, the timeline and the comparison show it (scripts/steps.py)
+        'tags': SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
@@ -1769,13 +1770,12 @@ def home_view(v, lang):
         h['srole'] = v['srole']
     if v['sfro']:  # the family table's lists: a family the chain has only proposed or tries on a testnet
         h['sfro'] = v['sfro']
+    h['tags'] = {'t': [[t['n'] and t['n'][lang], t['r']] for t in v['tags']['t']], 'm': v['tags']['m']}
     if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
         h['alab'] = one_lang(v['alab'], lang)
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
         h['listing'] = {**LST.gates(v['listing'], v['netw'] == 'mainnet', v['net']['status'] == 'stalled'), 'on': v['listing'].get('eligible_on')}
-    h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
-    h['level_open'] = v['ap'].get('open') or []
     h['mig'] = {'value': v['mig']['value']} if v['mig'] else None
     h['audit'] = v['audit']['value'] if v['audit'] else None
     h['next'] = one_lang((v['four'] or {}).get('next'), lang) if v['stage'] == 3 else None
@@ -3006,8 +3006,9 @@ def answer_pages(views, head, asof, gov=None):
     way_of = STEPS.load()['chains']
     signs = lambda v: {lang: ('、' if lang == 'zh' else ', ').join(x[lang] for x in SIG.short_names([r for r in v['sig_sets'] if r['role'] == ('default' if v['stage'] == 5 else 'selectable')])) for lang in ('en', 'zh')}
     card = lambda v: {'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': signs(v)}
-    row = lambda v: dict(card(v), tool=(lambda t: {'kind': t['kind'], 'url': t['url'], 'text': {'en': t['en'], 'zh': t['zh']}})(way_of[v['id']]['tool']), old=way_of[v['id']]['old_coins']['value'])
-    rows = lambda vs: [row(v) for v in sorted(vs, key=lambda v: (STEPS.TOOLS.index(way_of[v['id']]['tool']['kind']), v['rank'] or 9999, v['name'].lower()))]
+    tool_of = lambda v: STEPS.tool_of(v, way_of.get(v['id'], {}))
+    row = lambda v: dict(card(v), tool=(lambda t: {'kind': t['kind'], 'url': t['url'], 'text': {'en': t['en'], 'zh': t['zh']}})(tool_of(v)), old=(way_of.get(v['id'], {}).get('old_coins') or {}).get('value'))
+    rows = lambda vs: [row(v) for v in sorted(vs, key=lambda v: (STEPS.TOOLS.index(tool_of(v)['kind']), v['rank'] or 9999, v['name'].lower()))]
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else

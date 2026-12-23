@@ -186,6 +186,27 @@ def errors(doc, chains):
     return out
 
 
+def tool_of(c, rec):
+    """What a holder turns it on with. A chain that joins by its own date before its row was reviewed gets what its data already names, else "none
+    confirmed" with the source of its stage."""
+    if rec.get('tool'):
+        return rec['tool']
+    p = c.get('pq_tool') or c.get('tool') or {}
+    if ANS.has_tool(p):
+        return {'kind': 'wallet' if p.get('use') == 'wallet' else 'cli', 'zh': p['zh'], 'en': p['name'], 'url': p['url']}
+    return {'kind': 'none', 'zh': '出处', 'en': 'Source', 'url': c.get('basis_src') or c['listing']['source']}
+
+
+def ahead(chains, today):
+    """What the timeline shows to the right of today: every date the chains not yet usable have published, in order, and the chains with a plan but
+    no date and with nothing dated on record. With the usable chains they are all the chains given."""
+    recs = {c['id']: load()['chains'].get(c['id'], {}) for c in chains}
+    ways = {c['id']: way(c, recs[c['id']]) for c in chains}
+    goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past')}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
+    return {'goals': sorted(goals, key=lambda g: (g['to'], g['due'] != 'mainnet', next(c['name'] for c in chains if c['id'] == g['id']).lower())),
+            **{k: [c['id'] for c in sorted(chains, key=lambda c: c['name'].lower()) if ways[c['id']] == k] for k in ('plan', 'none')}}
+
+
 def way(c, rec):
     """Where a listed chain stands on the way to mainnet: usable today, a target date, a plan without a date, or nothing dated on record."""
     return 'usable' if c['stage'] >= 4 else 'target' if rec.get('targets') else 'plan' if 'plan' in rec else 'none'
