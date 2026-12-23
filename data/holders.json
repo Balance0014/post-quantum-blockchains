@@ -1716,8 +1716,8 @@
    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
   },
   "signal": {
-   "en": "Watch for accounts on the testnet that sign with a post-quantum key; OKX targeted 15 to 23 December 2026 for testing them.",
-   "zh": "关注测试网上能用抗量子密钥签名的账户；OKX 定的测试目标时间是 2026-12-15 到 23 日。"
+   "en": "Watch for accounts on the testnet that sign with a post-quantum key. OKX aimed to test them by 23 December 2026; we have found none yet.",
+   "zh": "关注测试网上能用抗量子密钥签名的账户。OKX 原定 2026-12-23 前测试，目前还没找到。"
   },
   "action": {
    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
