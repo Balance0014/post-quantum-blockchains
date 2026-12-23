@@ -361,3 +361,25 @@ test.describe('Chinese on a narrow phone', () => {
     });
   }
 });
+
+test('English headings never break inside "post-quantum"; the size chart\'s note on unused families is one run of text', async ({ page, u, lang }) => {
+  if (lang === 'en') {
+    for (const p of ['', 'milestones/', 'quantum-resistant-privacy-coins/', 'quantum-resistant-blockchains/']) {
+      await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
+      expect(await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3')].flatMap((h) => {
+        const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), out = [];
+        for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.data.matchAll(/post-quantum/gi)) {
+          const g = document.createRange();
+          g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length);
+          if (new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size > 1) out.push(h.textContent.trim());
+        }
+        return out;
+      })), `/${p}`).toEqual([]);
+    }
+  }
+  await page.goto(u('designers/'));
+  const note = page.locator('.sigsz-unused');
+  await expect(note).toBeVisible();
+  expect(await note.evaluate((e) => getComputedStyle(e).display), 'its words and terms are not laid out as columns').toBe('block');
+});

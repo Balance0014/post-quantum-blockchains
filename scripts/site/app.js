@@ -2165,13 +2165,15 @@ const FIG_PAGE = { "fig-since": "milestones/", "fig-months": "milestones/" };
 const FIG_SHARE = { "fig-stages": "stages", "fig-years": "years", "fig-algo": "algorithms" }; /* share.py CHART_PAGES */ /* charts shown on the milestones page, not the home page */
 const FOLD_M = new Set(["fig-stages", "fig-since", "fig-months", "fig-years", "fig-algo"]); /* charts a phone shows folded (the stage chart's bar is also in the first entry card) */
 const OPEN_M = new Set(["fig-stages", "fig-since"]); /* the first chart of the home and milestones pages starts open on a phone (12-03) */
+/* a heading as HTML: "post-quantum" is not broken after its hyphen */
+const hT = (t) => esc(t).replace(/post-quantum/gi, '<span class="nb-w">$&</span>');
 function fig(o) {
   const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
   /* A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the chart's numbers */
   const own = FIG_SHARE[o.id], url = own ? `${D.site_url}charts/${own}/` : `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`;
   const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${hT(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
 /* under every chart of first usable dates: the chains on mainnet it cannot draw, by name, and why */
 const undLine = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since).sort(byName); return u.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(u)}</div>` : ""; };
@@ -2512,7 +2514,7 @@ const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anch
 const tocNav = (items, cls = "") => { const long = true; /* 0.7.25: every page with contents has the phone's "On this page" menu */
   return `<nav class="toc${cls ? " " + cls : ""}${long ? " long" : ""}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}${long ? `<select class="tocsel" aria-label="${esc(L("toc"))}"><option value="">${esc(L("toc"))}</option>${items.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join("")}</select>` : ""}</nav>`; };
 if (typeof document !== "undefined") document.addEventListener("change", (e) => { const t = e.target; if (t.classList && t.classList.contains("tocsel") && t.value) { if (PLACE.hop) PLACE.hop(); location.hash = t.value; t.value = ""; } });
-const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${esc(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
+const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${hT(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
    and its count, each said once; the title states the answer (worked out from the data) and the line under it the scope.
    A row is a button that lists its chains in place under it, with a link to the same chains in the table (a step in the
@@ -3372,7 +3374,7 @@ function renderHome() {
         ${talkCard()}
       </div>
     </section>
-    <section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${chainLink(chainById(n.id))}${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}${ansFull()}</div></div></section>` : ""}
+    <section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${hT(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${chainLink(chainById(n.id))}${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}${ansFull()}</div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>
@@ -4752,7 +4754,7 @@ function renderProse() {
   put("app", () => `<div class="page"><section class="how"><article class="prose${d.bar ? " qlist" : ""}">
     <h1>${esc(d.title)}</h1>${d.bar ? `${bar(d.bar)}<div class="qls-r"><details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary><p class="lede" data-desc>${esc(d.lede)}</p></details><!--pg-share--></div>` : d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}${d.tool ? toolHTML(d.ui) : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
-    ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
+    ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}">${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);

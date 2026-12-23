@@ -1244,7 +1244,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-fam i,.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:0;vertical-align:middle}
 .sigsz-fam[aria-pressed="true"],.sigsz-fam.sigsz-hot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .sigsz-leg:has(.sigsz-fam.sigsz-hot) .sigsz-fam:not(.sigsz-hot){opacity:.45}
-.sigsz-ownk,.sigsz-unused{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-sm);color:var(--ink-3)}.sigsz-ownk{padding:0 8px;color:var(--ink-2)}.sigsz-unused{flex-basis:100%}
+.sigsz-ownk{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-sm);padding:0 8px;color:var(--ink-2)}.sigsz-unused{flex-basis:100%;font-size:var(--t-sm);color:var(--ink-3)}
 .sigsz-leg .sigsz-ownk i{width:14px;height:14px;background:#b84d21;box-shadow:inset 0 0 0 1px #b84d21,inset 0 0 0 3px #fff}
 .sigsz-own{fill:none;stroke:#fff;stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke}
 /* the chains that are not in the chart, by reason */
