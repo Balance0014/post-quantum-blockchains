@@ -56,7 +56,8 @@ class Fresh(unittest.TestCase):
         self.assertTrue(f['en'] and f['zh'])
         d = date.fromisoformat(f['d'])
         self.assertIsNotNone(S.fresh_of(v, (d + timedelta(days=29)).isoformat()))
-        self.assertIsNone(S.fresh_of(v, (d + timedelta(days=31)).isoformat()), 'older than 30 days is not news')
+        later = S.fresh_of(v, (d + timedelta(days=31)).isoformat())  # a newer entry of its own may be the news by then
+        self.assertTrue(later is None or later['d'] > f['d'], 'older than 30 days is not news')
         before = S.fresh_of(v, (d - timedelta(days=1)).isoformat())
         self.assertTrue(before is None or before['d'] < f['d'], 'a change after the data date is not known yet')
 

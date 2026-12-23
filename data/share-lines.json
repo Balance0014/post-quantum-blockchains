@@ -258,7 +258,7 @@
  },
  "zcash": {
   "stage": 4,
-  "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool and Zodl do.",
+  "en": "You must move your coins to a new quantum-resistant address yourself; the Zkool and Zodl wallets support it.",
   "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 和 Zodl 已支持。",
   "src": "four.today"
  }

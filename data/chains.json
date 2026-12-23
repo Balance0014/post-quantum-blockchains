@@ -3470,7 +3470,7 @@
     "zh": "iPhone 版 Zodl 3.23.1：App Store 更新说明写到抗量子页面和转移资金的按钮。安卓版 Zodl 已在 12 月 18 日的 3.23.0 加入抗量子透明地址。",
     "pq": "usability",
     "news": {
-     "en": "Zcash's Zodl wallet lists quantum-resistant options on iPhone as well as Android.",
+     "en": "Zcash's Zodl wallet listed quantum-resistant options on iPhone as well as Android.",
      "zh": "Zcash 钱包 Zodl 的 iPhone 版和安卓版都写明有抗量子选项。"
     },
     "is_check_date": false
@@ -3675,7 +3675,7 @@
      ],
      "pq": "usability",
      "news": {
-      "en": "Zcash's Zodl wallet lists quantum-resistant options on iPhone as well as Android.",
+      "en": "Zcash's Zodl wallet listed quantum-resistant options on iPhone as well as Android.",
       "zh": "Zcash 钱包 Zodl 的 iPhone 版和安卓版都写明有抗量子选项。"
      },
      "verified": true

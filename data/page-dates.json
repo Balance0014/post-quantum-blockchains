@@ -1,7 +1,7 @@
 {
  "about": "For each page in the sitemap: the day its own words last changed, and a signature of those words. Written by scripts/page_dates.py --record; the sitemap reads its lastmod here.",
  "pages": {
-  "": ["2026-12-22", "094bc715fe62338a"],
+  "": ["2026-12-23", "fe3f287b52a0eff5"],
   "about/": ["2026-12-20", "e811ced7348e3ca0"],
   "attention/": ["2026-12-22", "12dc73d5f809b92f"],
   "chains/abelian/": ["2026-12-22", "b8d4be110971cadb"],
@@ -100,8 +100,8 @@
   "chains/x-layer/": ["2026-12-22", "d1791828e4d96543"],
   "chains/xdc-network/": ["2026-12-22", "cc6b435c476130b0"],
   "chains/xrp-ledger/": ["2026-12-22", "2328883529c98ca2"],
-  "chains/zcash/": ["2026-12-22", "3a6efe649aae9ddf"],
-  "changes/": ["2026-12-22", "00a85226dd835cb1"],
+  "chains/zcash/": ["2026-12-23", "796782d7b05ae64a"],
+  "changes/": ["2026-12-23", "bf08e3a5ca246c3a"],
   "changes/2026-12-03/": ["2026-12-16", "69139fe3aff83ce9"],
   "changes/2026-12-09/": ["2026-12-16", "0bb8d965911d3e18"],
   "changes/2026-12-10/": ["2026-12-16", "bc4537b5f143e125"],
