@@ -619,7 +619,7 @@ def validate_chains():
         n7=c.get('x_community_7d')
         require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
         for k,lab in (c.get('scheme_label') or {}).items():
-            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, other): {cid}')
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','sqisign','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, sqisign, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
         sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
         if sets is not None:

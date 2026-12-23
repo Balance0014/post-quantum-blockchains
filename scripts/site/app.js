@@ -1556,7 +1556,7 @@ const SFAMS = ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "
 const FAM_OLD = { mldsa: "lattice", falcon: "lattice", slhdsa: "hash", hash: "hash", other: "notsig", own: "notsig" };
 const STATUSES = ["std", "sel", "hash", "round3", "dropped", "var", "custom", "none"];
 const ssLab = (v) => v === "none" && lang !== "zh" ? L("v_none") : L("ss")[v]; /* the words of L("ss"): the same on rows, chain pages, the map and here */
-const SCHEME = { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", xmss: "XMSS", wots: "WOTS+", rainbow: "Rainbow", uov: "UOV" };
+const SCHEME = { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", xmss: "XMSS", wots: "WOTS+", rainbow: "Rainbow", uov: "UOV", sqisign: "SQIsign" };
 const hasSS = (c, v) => c.schemes.some(([, st]) => st === v);
 const COVS = ["default", "optin", "contract", "validators", "testnet", "none"];
 const MIGS = ["native", "available", "testnet", "planned", "none", "unknown", "noscheme"];
