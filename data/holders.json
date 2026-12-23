@@ -269,8 +269,8 @@
  },
  "zcash": {
   "today": {
-   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum screens on Android (since 3.23.0) and iPhone (App Store notes for 3.23.1).",
-   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 安卓版（3.23.0 起）和 iPhone 版（见 App Store 3.23.1 更新说明）都有抗量子页面。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum transparent addresses on Android and iPhone since 3.23.0 (18 December).",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
@@ -866,8 +866,8 @@
  },
  "bitcoin-cash": {
   "today": {
-   "en": "There is no protocol-level post-quantum signature. Third-party vault contracts (PQVault, Quantumroot) add one on mainnet, have no published outside audit and are not counted in the stage.",
-   "zh": "协议层没有抗量子签名。第三方保险库合约（PQVault、Quantumroot）在主网上多加一个，没有公布过外部审计，不计入阶段。"
+   "en": "No protocol-level post-quantum signature. Third-party vault contracts work on mainnet today: PQVault (SLH-DSA beside the normal Schnorr key) and Quantumroot (one-time LM-OTS keys). They are not part of the protocol, and no outside audit has been published.",
+   "zh": "协议层没有抗量子签名。现在主网上能用的是第三方保险库合约：PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）和 Quantumroot（一次性的 LM-OTS 密钥）。它们不属于协议，也没有公布过外部审计。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
@@ -1158,8 +1158,8 @@
    "zh": "主网区块的混合签名，NEAR 的目标是 2027 年 2 月初。新账户默认使用抗量子密钥即到阶段 5。"
   },
   "action": {
-   "en": "A holder can add an ML-DSA-65 key with near-cli-rs or, according to NEAR, in Meteor Wallet; classical keys stay the default and keep working until deleted, since an Ed25519 or secp256k1 full-access key can still move the funds.",
-   "zh": "持币人可以用 near-cli-rs 添加 ML-DSA-65 密钥，NEAR 称也可以在 Meteor Wallet 里添加；传统密钥仍是默认，删掉前一直有效，因为 Ed25519 或 secp256k1 完全访问密钥仍能转走资产。"
+   "en": "A holder can open a new account from an ML-DSA-65 key with near-cli-rs (from v0.33.0), or add such a key to an existing account there or, according to NEAR, in Meteor Wallet. An old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted.",
+   "zh": "持币人可以用 near-cli-rs（v0.33.0 起）直接用 ML-DSA-65 密钥开新账户，也可以给现有账户添加这种密钥；NEAR 称在 Meteor Wallet 里也能添加。旧的 Ed25519 或 secp256k1 完全访问密钥没删掉之前，仍能转走资产。"
   },
   "stage": 4,
   "answer": {
@@ -1223,8 +1223,8 @@
  },
  "cosmos": {
   "today": {
-   "en": "Nothing on the Cosmos Hub: accounts still sign with secp256k1, and the Hub accepts only Ed25519 and secp256k1 signatures.",
-   "zh": "Cosmos Hub 上暂无：账户仍用 secp256k1 签名，Hub 只接受 Ed25519 和 secp256k1 签名。"
+   "en": "Nothing on the Cosmos Hub: accounts sign with secp256k1 or secp256r1 and validators with Ed25519, all classical.",
+   "zh": "Cosmos Hub 上暂无：账户用 secp256k1 或 secp256r1 签名，验证者用 Ed25519，都是传统签名。"
   },
   "signal": {
    "en": "The final version of the roadmap, after feedback closes on 5 January 2027, and a Gaia release on the Cosmos SDK v0.56 family.",
@@ -1236,8 +1236,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "The Cosmos Hub accepts only Ed25519 and secp256k1 signatures.",
-   "zh": "Cosmos Hub 只接受 Ed25519 和 secp256k1 签名。"
+   "en": "The Cosmos Hub accepts only classical signatures: secp256k1, secp256r1 and Ed25519.",
+   "zh": "Cosmos Hub 只接受传统签名（secp256k1、Ed25519 等）。"
   },
   "signs": {
    "en": "secp256k1",
@@ -1775,8 +1775,8 @@
  },
  "bitway": {
   "today": {
-   "en": "Bitway's docs list BTW as a token on BNB Chain and Ethereum, which use those chains' signatures; its own chain uses classical Cosmos SDK account keys. No post-quantum option is public.",
-   "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，用那两条链的签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
+   "en": "Bitway's docs list BTW as a token on BNB Chain and Ethereum, where accounts sign with ECDSA; its own chain uses classical Cosmos SDK account keys. No post-quantum option is public.",
+   "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，那两条链的账户用 ECDSA 签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
   },
   "signal": {
    "en": "Watch for an official research note, roadmap item or proposal from the core team.",
@@ -1788,12 +1788,12 @@
   },
   "stage": 0,
   "answer": {
-   "en": "Holders sign with classical Cosmos SDK keys, and we found no public post-quantum work.",
-   "zh": "持有者用传统的 Cosmos SDK 密钥签名，也没找到公开的抗量子工作。"
+   "en": "BTW is a token on BNB Chain and Ethereum, held with ECDSA keys; we found no post-quantum work.",
+   "zh": "BTW 是 BNB Chain 和以太坊代币，用 ECDSA 密钥持有；没找到抗量子工作。"
   },
   "signs": {
-   "en": "Classical Cosmos SDK account keys",
-   "zh": "传统的 Cosmos SDK 账户密钥"
+   "en": "ECDSA on BNB Chain and Ethereum; classical Cosmos SDK keys on its own chain",
+   "zh": "BNB Chain 和以太坊上用 ECDSA；它自己的链用传统的 Cosmos SDK 密钥"
   }
  },
  "pearl": {
@@ -1829,8 +1829,8 @@
    "zh": "关注旧链 2691 的迁移桥公布（由此开始 90 天 1:1 迁移窗口），以及验证者准入开放。"
   },
   "action": {
-   "en": "New addresses starting with \"SQ:\" can only use ML-DSA-65, as the chain has no ECDSA account type; SPLD still on legacy EVM chain 2691 is not covered until it is migrated.",
-   "zh": "以「SQ:」开头的新地址只能用 ML-DSA-65，这条链没有 ECDSA 账户类型；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。"
+   "en": "New addresses starting with \"SQ:\" can only use ML-DSA-65, as the chain has no ECDSA account type; SPLD still on legacy EVM chain 2691 is not covered until it is migrated. A 0x address does not belong to this chain.",
+   "zh": "以「SQ:」开头的新地址只能用 ML-DSA-65，这条链没有 ECDSA 账户类型；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。0x 开头的地址不属于这条链。"
   },
   "stage": 5,
   "answer": {
@@ -3227,8 +3227,8 @@
  },
  "kusama": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level.",
-   "zh": "协议层面暂无。"
+   "en": "Nothing post-quantum at the protocol level: KSM accounts sign with Sr25519, Ed25519 or ECDSA keys.",
+   "zh": "协议层面暂无：KSM 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名。"
   },
   "signal": {
    "en": "Watch for RFC #165 being merged and for post-quantum accounts appearing on Kusama.",

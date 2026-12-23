@@ -1059,6 +1059,15 @@ UNREAD=re.compile(r'not (?:yet )?(?:read|confirmed|verified) by us|could not (?:
 SAID={'en':re.compile(r"\b(?:docs?|documentation|document(?:s|ed)|says?|states?|stated|reports?|reported|per|according|announced|scheduled|approved|confirm(?:ed)?|voted?|ships)\b",re.I),
       'zh':re.compile(r'文档|称|据|声明|宣布|排期|排在|投票|核实|确认|提供')}
 PARAM=re.compile(r'(?:ML-DSA|SLH-DSA|Falcon|FN-DSA|ML-KEM)-[A-Z0-9]+(?:-[0-9a-z]+)*')
+def holder_copy_errors(chains,holders):
+    """0.7.32: the page shows holders.json `today` and `action`. chains.json repeats them for people who download it; those copies had aged on 48 chains."""
+    out=[]
+    for c in chains:
+        h=holders.get(c['id']) or {}; four=c.get('four') or {}
+        for key,where,x in (('today','holder_can_use_today',c.get('holder_can_use_today')),('today','four.today',four.get('today')),('action','four.can',four.get('can'))):
+            if h.get(key) and x and x!=h[key]: out.append(f"{c['id']} {where} differs from holders.json {key}, the text the page shows: write it there and copy it")
+    return out
+
 def unread_claim_errors(chains,holders,today):
     """A sentence about now that states flatly what only an unread or unconfirmed milestone says."""
     out=[]
@@ -1272,6 +1281,8 @@ def validate():
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
     require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
+    bad=holder_copy_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'One text, two versions (0.7.32):\n'+'\n'.join('  data/chains.json '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=asks_errors(read('chains.json')['chains'],read('holders.json'))

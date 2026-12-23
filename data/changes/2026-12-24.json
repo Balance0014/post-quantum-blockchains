@@ -259,6 +259,11 @@
      "field": "data",
      "en": "Added: Bitway's docs list BTW on BNB Chain and Ethereum. Corrected: the node that reported the supply has been stuck since 16 Aug 2026.",
      "zh": "补上：Bitway 文档列出的 BTW 在 BNB Chain 和以太坊上。更正：报告供应量的那个节点从 2026-08-16 起就停住了。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the first line said holders sign with Cosmos SDK keys; the BTW that Bitway lists is on BNB Chain and Ethereum, where accounts sign with ECDSA.",
+     "zh": "更正：开头一句原来写持有者用 Cosmos SDK 密钥签名；Bitway 列出的 BTW 在 BNB Chain 和以太坊上，那里的账户用 ECDSA 签名。"
     }
    ]
   },
@@ -401,6 +406,16 @@
      "field": "data",
      "en": "Corrected: the page said no upgrade path is described; the project describes a version byte on each signature.",
      "zh": "更正：页面原来写没有描述升级路径；项目方写了每个签名带版本字节。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected: the SDK has been public since 14 October 2026; 23 September is the date of its first commit.",
+     "zh": "更正：SDK 是 2026-10-14 公开的；9 月 23 日是它第一次提交的日期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 October 2026.",
+     "zh": "现为 2026-10-14。"
     }
    ]
   },
@@ -539,6 +554,16 @@
      "field": "latest",
      "en": "Now 22 Dec 2026.",
      "zh": "现为 2026-12-22。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected: Zodl for iPhone has post-quantum addresses since 3.23.0 of 18 December, the same day as Android; the page said 3.23.1 of 21 December.",
+     "zh": "更正：iPhone 版 Zodl 从 12 月 18 日的 3.23.0 起就有抗量子地址，和安卓版同一天；页面原来写 12 月 21 日的 3.23.1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 2 Dec 2026 row: two open drafts for post-quantum privacy of shielded payments.",
+     "zh": "补上 2026-12-02 一行：屏蔽支付的抗量子隐私，两份草案，未合并。"
     }
    ]
   },
@@ -741,6 +766,16 @@
      "field": "data",
      "en": "The vote to lower the issuance ceiling to 1.6% now names NEAR's own announcement, not news reports.",
      "zh": "把增发上限降到 1.6% 的投票，出处从媒体报道换成 NEAR 官方公告。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: the official command-line tool can open an account from an ML-DSA-65 key.",
+     "zh": "补上 2026-12-22 一行：官方命令行工具可以直接用 ML-DSA-65 密钥开账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 December 2026.",
+     "zh": "现为 2026-12-22。"
     }
    ]
   },
@@ -930,6 +965,11 @@
      "field": "timeline",
      "en": "Added the 18 June 2026 row: the first roadmap. The December newsletter restates it.",
      "zh": "补上 2026-06-18 一行：首次公布路线图。12 月的通讯是重申。"
+    },
+    {
+     "field": "data",
+     "en": "Added from Algorand's documentation: about half of application and multisig addresses stay open to a forged Ed25519 signature.",
+     "zh": "按 Algorand 官方文档补上：约一半的应用地址和多签地址仍可能被伪造 Ed25519 签名。"
     }
    ]
   },
@@ -1148,6 +1188,11 @@
      "field": "timeline",
      "en": "Added the 18 Dec 2026 row: the new pull requests for changing an account's key. Corrected the 28 July row: a network has to enable the ML-DSA-65 key type first.",
      "zh": "补上 2026-12-18 一行：账户换密钥的新 PR。更正 7 月 28 日一行：网络要先启用 ML-DSA-65 密钥类型。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the Hub also accepts secp256r1 account keys; the page named only secp256k1 and Ed25519. All three are classical.",
+     "zh": "更正：Hub 的账户也能用 secp256r1 密钥，页面原来只写了 secp256k1 和 Ed25519。三种都是传统签名。"
     }
    ]
   },

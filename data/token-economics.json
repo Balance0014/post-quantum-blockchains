@@ -1286,7 +1286,7 @@
     },
     {
      "field": "issuance",
-     "url": "https://raw.githubusercontent.com/near/nearcore/master/core/primitives/res/epoch_configs/mainnet/143.json",
+     "url": "https://raw.githubusercontent.com/near/nearcore/master/core/primitives/res/epoch_configs/mainnet/85.json",
      "quote": "\"max_inflation_rate\": [ 1, 40 ]"
     },
     {
