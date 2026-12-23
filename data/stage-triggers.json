@@ -1003,6 +1003,76 @@
      "next": "mainnet switched it off: the stage stays 2 (contracts only); correct the sentences that say it is on (note, holder text, signature table, 23 Dec row)"
     }
    ]
+  },
+  "neo": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://testnet1.neo.coz.io:443",
+     "method": "POST",
+     "op": "exists",
+     "path": "result.stack.0.value",
+     "label": "the testnet Policy contract returns an activation height for HF_Iara",
+     "next": "stage 3 candidate: a test network with the post-quantum checks switched on; re-read",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "invokefunction",
+      "params": [
+       "0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b",
+       "getHardforkActivationHeight",
+       [
+        {
+         "type": "String",
+         "value": "Iara"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "json",
+     "url": "https://mainnet1.neo.coz.io:443",
+     "method": "POST",
+     "op": "exists",
+     "path": "result.stack.0.value",
+     "label": "the mainnet Policy contract returns an activation height for HF_Iara",
+     "next": "the post-quantum checks are scheduled on mainnet (contract verification, not account signing); re-read",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "invokefunction",
+      "params": [
+       "0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b",
+       "getHardforkActivationHeight",
+       [
+        {
+         "type": "String",
+         "value": "Iara"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "zano": {
+   "probes": [
+    {
+     "type": "zano_gateway",
+     "url": "https://testnet.explorer.zano.org/api",
+     "blocks": 2000,
+     "label": "testnet has a Gateway transaction",
+     "next": "see whether its signature is SLH-DSA; a post-quantum transaction on testnet is a stage 3 candidate"
+    },
+    {
+     "type": "github_path",
+     "repo": "hyle-team/zano",
+     "path": "src/crypto/pq.cpp",
+     "label": "the post-quantum signature code reaches the default branch",
+     "next": "the code is merged; re-read pq_code and the stage"
+    }
+   ]
   }
  }
 }

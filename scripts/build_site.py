@@ -1877,6 +1877,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
+             f'需要升级、在自己网络上运行的链，CoinGecko 市值前 {TOP_N} 名的都收录。{LST.RULE["zh"]}收录规则：{oz}listing/', '',
              '## 页面',
              f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
              f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
@@ -1949,9 +1950,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
              f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
-             f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap, or when '
-             f'their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; '
-             'post-quantum native chains and pre-mainnet projects are listed whatever their market cap. '
+             f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',

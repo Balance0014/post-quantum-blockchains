@@ -12,6 +12,8 @@ Listing is free, is not for sale and is not a recommendation or a rating. The sa
 
 **Who it applies to.** Every project outside the top 200 coins by market cap on CoinGecko, whether its team submitted it, someone else did, or we found it, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.
 
+**What we add ourselves.** Outside the top 200 we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top 200 must pass the same three listing tests.
+
 **Listed.** All three tests must be true:
 
 1. The mainnet is producing blocks, and the block data is public (the project's own block explorer counts).

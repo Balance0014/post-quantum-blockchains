@@ -2,7 +2,7 @@
  "slug": "listing",
  "group": "about",
  "foot": "about",
- "updated": "2026-12-17",
+ "updated": "2026-12-23",
  "nav": {
   "en": "How a project gets listed",
   "zh": "怎样才能被收录"
@@ -31,6 +31,12 @@
      "p": {
       "en": "Every project outside the top 200 coins by market cap on CoinGecko, whether it was submitted by its team, by someone else or found by us, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.",
       "zh": "市值（CoinGecko）前 200 以外的所有项目，不管是项目方自己提交的、别人代提的，还是我们自己发现的，也不管是新的还是已收录的。前 200 由我们主动收录，不走这套规则。因为当时在前 200 而收录、后来掉出去的，保留。"
+     }
+    },
+    {
+     "p": {
+      "en": "Outside the top 200 we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top 200 must pass the same three listing tests.",
+      "zh": "前 200 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 200 名以外的项目，都要过同样的三项收录检验。"
      }
     },
     {

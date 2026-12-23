@@ -1193,12 +1193,24 @@ def validate():
     import listing
     bad=listing.listing_errors(read('chains.json')['chains'])+listing.listing_errors(read('projects.json')['projects'])
     require(not bad,'Listing bar (data/chains.json "listing"):\n'+'\n'.join('  '+x for x in bad))
+    bad=listing.outside_rule_errors(read('chains.json')['chains'],ever_top_ids())
+    require(not bad,'Which chains are listed (docs/stages.md):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.age_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'A chain pending listing states an age that goes false by itself (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
     require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
     require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
+
+def ever_top_ids():
+    """The chains that had a market-cap rank in a released version (archive/v/*/data/chains.json): one that dropped out of the
+    top TOP_N keeps its place."""
+    out=set()
+    for f in (ROOT/'archive'/'v').glob('*/data/chains.json'):
+        a=json.loads(f.read_text(encoding='utf-8'))
+        out|={c['id'] for c in (a if isinstance(a,list) else a['chains']) if c.get('mcap_rank') is not None}
+    return out
+
 
 def first_release_ids():
     """The chains of the first release (0.5), as its archive keeps them: the only chains without a first entry in

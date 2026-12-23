@@ -3747,6 +3747,215 @@
     "last_commit": "2026-12-20"
    },
    "status": "ok"
+  },
+  "sonic": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 84498690,
+    "time_utc": "2026-12-23T08:31:39Z",
+    "queried_at_utc": "2026-12-23T08:31:40Z",
+    "age_minutes": 0.0,
+    "source": "https://rpc.soniclabs.com",
+    "reads": 3,
+    "heights_seen": [
+     84498686,
+     84498687,
+     84498690
+    ]
+   },
+   "code": {
+    "repo": "0xsoniclabs/sonic",
+    "release": "v2.2.8",
+    "release_date": "2026-11-27",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 142,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-23T08:31:47Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "neo": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 15952630,
+    "time_utc": "2026-12-23T08:31:58Z",
+    "queried_at_utc": "2026-12-23T08:32:00Z",
+    "age_minutes": 0.0,
+    "source": "https://mainnet1.neo.coz.io:443",
+    "reads": 3,
+    "heights_seen": [
+     15952627,
+     15952628,
+     15952630
+    ]
+   },
+   "code": {
+    "repo": "neo-project/neo",
+    "release": "v3.11.6",
+    "release_date": "2026-12-22",
+    "prerelease": false,
+    "branch": "master-n3",
+    "commits_90d": 186,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-23T08:32:07Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "zano": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 3958762,
+    "time_utc": "2026-12-23T08:28:12Z",
+    "queried_at_utc": "2026-12-23T08:32:10Z",
+    "age_minutes": 4.0,
+    "source": "https://explorer.zano.org/api/get_info/4294967295",
+    "reads": 2,
+    "heights_seen": [
+     3958762
+    ]
+   },
+   "code": {
+    "repo": "hyle-team/zano",
+    "release": "2.2.3.609",
+    "release_date": "2026-11-16",
+    "prerelease": false,
+    "branch": "master",
+    "commits_90d": 55,
+    "bot_commits_90d": 9,
+    "queried_at_utc": "2026-12-23T08:32:19Z",
+    "last_commit": "2026-11-16"
+   },
+   "status": "ok"
+  },
+  "mina": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 584411,
+    "time_utc": "2026-12-23T08:30:00Z",
+    "queried_at_utc": "2026-12-23T08:32:22Z",
+    "age_minutes": 2.4,
+    "source": "https://api.minascan.io/node/mainnet/v1/graphql",
+    "reads": 2,
+    "heights_seen": [
+     584411
+    ]
+   },
+   "code": {
+    "repo": "MinaProtocol/mina",
+    "release": "4.0.5",
+    "release_date": "2026-12-14",
+    "prerelease": false,
+    "branch": "compatible",
+    "commits_90d": 1799,
+    "bot_commits_90d": 2,
+    "queried_at_utc": "2026-12-23T08:33:07Z",
+    "last_commit": "2026-12-21"
+   },
+   "status": "ok"
+  },
+  "kusama": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 36634454,
+    "time_utc": "2026-12-23T08:33:09Z",
+    "queried_at_utc": "2026-12-23T08:35:10Z",
+    "age_minutes": 2.0,
+    "source": "https://kusama-rpc.polkadot.io",
+    "reads": 2,
+    "heights_seen": [
+     36634434,
+     36634454
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "polkadot-fellows/runtimes",
+    "release": "v2.8.0",
+    "release_date": "2026-12-21",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 56,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-23T08:35:17Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "btx": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 315019,
+    "time_utc": "2026-12-23T08:34:25Z",
+    "queried_at_utc": "2026-12-23T08:35:21Z",
+    "age_minutes": 0.9,
+    "source": "https://api.btxscan.io",
+    "reads": 2,
+    "heights_seen": [
+     315019
+    ]
+   },
+   "code": {
+    "repo": "btxchain/btx",
+    "release": "v0.34.18",
+    "release_date": "2026-11-29",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 2121,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-23T08:36:12Z",
+    "last_commit": "2026-12-15"
+   },
+   "status": "ok"
+  },
+  "midstate": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 434047,
+    "time_utc": "2026-12-23T08:36:14Z",
+    "queried_at_utc": "2026-12-23T08:38:15Z",
+    "age_minutes": 2.0,
+    "source": "https://rpc.cypherpunk.gold/state",
+    "reads": 2,
+    "heights_seen": [
+     434046,
+     434047
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "ciphernom/midstate",
+    "release": "v7.1.12",
+    "release_date": "2026-12-23",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 180,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-23T08:38:23Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "naoris": {
+   "threshold_min": 10,
+   "block": {
+    "ok": false,
+    "source": null,
+    "error": {
+     "en": "No public RPC or machine-readable block data: the site says RPC, chain ID and explorer open at public mainnet.",
+     "zh": "没有公开的 RPC 或机器可读的区块数据：官网称 RPC、链 ID 和浏览器在公开主网时开放。"
+    }
+   },
+   "status": "unknown"
   }
  }
 }
