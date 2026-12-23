@@ -144,7 +144,7 @@ for v in views:
 src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
 site = ROOT / '_site' / 'view'
 for d in sorted(p.name for p in site.iterdir() if p.is_dir()) if site.is_dir() else []:
-    check(f'"{d}":' in VIEW or d == 'top-20', f'/view/{d}/ has no words in say.js VIEW')
+    check(f'"{d}":' in VIEW or d == 'top-20' or f'view/{d}/' in B.CHAIN_REDIRECTS, f'/view/{d}/ has no words in say.js VIEW')
 
 # 0.7.26 (独立验收 #2): a chart's image says what its share text says, with the same two numbers ("7 of 70 support", not "63 of
 # 70 do not yet" beside it); and the chart's link-preview job prints the chart's own address, not the home page
