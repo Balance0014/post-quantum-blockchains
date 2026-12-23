@@ -1392,12 +1392,12 @@
  },
  "x-layer": {
   "today": {
-   "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
-   "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
+   "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
+   "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
   },
   "signal": {
-   "en": "Watch for accounts on the testnet that sign with a post-quantum key (OKX targeted 15 to 23 December 2026 for testing them), and for mainnet switching the checks on.",
-   "zh": "关注测试网上能用抗量子密钥签名的账户（OKX 定的测试目标时间是 2026-12-15 到 23 日），以及主网何时打开验签功能。"
+   "en": "Watch for accounts on the testnet that sign with a post-quantum key; OKX targeted 15 to 23 December 2026 for testing them.",
+   "zh": "关注测试网上能用抗量子密钥签名的账户；OKX 定的测试目标时间是 2026-12-15 到 23 日。"
   },
   "action": {
    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
@@ -1405,8 +1405,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Signature checks are for contracts, and off on mainnet.",
-   "zh": "验签功能只供合约使用，主网还关着。"
+   "en": "Contracts can check such signatures; accounts still sign with ECDSA.",
+   "zh": "合约能验证这类签名，账户仍用 ECDSA 签名。"
   },
   "signs": {
    "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",

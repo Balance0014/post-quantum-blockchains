@@ -18880,16 +18880,16 @@
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
-    "en": "Verification precompiles that contracts can call: ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205), standard parameters; on the testnet, switched off on mainnet",
-    "zh": "供合约调用的验证预编译：ML-DSA-65（FIPS 204）和 SLH-DSA-SHA2-128s（FIPS 205），均为标准参数；测试网可用，主网关着"
+    "en": "Verification precompiles that contracts can call: ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205), standard parameters; switched on in the testnet and, since 23 December 2026, on mainnet",
+    "zh": "供合约调用的验证预编译：ML-DSA-65（FIPS 204）和 SLH-DSA-SHA2-128s（FIPS 205），均为标准参数；测试网已打开，主网自 2026-12-23 起打开"
    },
    "algo_chips": [
     "fips205",
     "fips204"
    ],
    "algo_label": {
-    "en": "For contracts only, on the testnet: ML-DSA, SLH-DSA; off on mainnet",
-    "zh": "只供合约使用，测试网已打开：ML-DSA、SLH-DSA；主网关着"
+    "en": "For contracts only: ML-DSA, SLH-DSA checks, on mainnet since 23 Dec 2026",
+    "zh": "只供合约使用：ML-DSA、SLH-DSA 验签，主网自 2026-12-23 起打开"
    },
    "pq_code": "running",
    "consensus": {
@@ -18897,18 +18897,18 @@
     "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
-    "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
-    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
+    "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
+    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
    },
    "agility": "fork",
    "note": {
-    "en": "The upgrade took effect on mainnet at block 79,227,000 on 23 December 2026. Read from the chain at 03:23 UTC that day: X Layer's mainnet settings have both signature checks switched off, with no change scheduled, and neither address answers; on the testnet both are on. OKX set 15 to 23 December 2026 as its target for testing post-quantum accounts on the testnet; we found no release or documentation of such accounts. Its date for mainnet accounts and OKX Wallet is to be confirmed.",
-    "zh": "这次升级 2026-12-23 在主网区块 79,227,000 生效。当天 03:23 UTC 从链上读到：X Layer 主网的设置里，两项验签功能都关着，也没有排定改动，两个地址都没有返回；测试网上两项都开着。OKX 把 2026-12-15 到 23 日定为在测试网测试抗量子账户的目标时间；我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
+    "en": "Two steps on mainnet on 23 December 2026: the upgrade took effect at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC). We read this from the chain's own settings; the testnet has had both on since 12 December. OKX set 15 to 23 December 2026 as its target for testing post-quantum accounts on the testnet; we found no release or documentation of such accounts. Its date for mainnet accounts and OKX Wallet is to be confirmed.",
+    "zh": "2026 年 12 月 23 日主网上有两步：升级在区块 79,227,000 生效；两项验签功能在区块 79,229,500（04:02 UTC）打开。这是我们从链自己的设置里读到的；测试网自 12 月 12 日起两项都开着。OKX 把 2026-12-15 到 23 日定为在测试网测试抗量子账户的目标时间；我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
    },
    "four": {
     "today": {
-     "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
-     "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
+     "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
+     "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
     },
     "can": {
      "en": "Nothing for accounts. The checks serve contracts only.",
@@ -18933,12 +18933,12 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000. The chain's own settings report both signature checks switched off, with no change scheduled (read 03:23 UTC); on the testnet both are on.",
-    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效。链上的设置显示两项验签功能都关着，没有排定改动（03:23 UTC 读取）；测试网上两项都开着。",
+    "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户仍用 ECDSA 签名。",
     "pq": "core",
     "news": {
-     "en": "X Layer's upgrade took effect on mainnet, with its quantum-resistant signature checks still switched off.",
-     "zh": "X Layer 的升级已在主网生效，抗量子验签功能还关着。"
+     "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
+     "zh": "X Layer 主网上，合约可以验证抗量子签名了。"
     },
     "is_check_date": false
    },
@@ -19011,24 +19011,23 @@
     },
     {
      "date": "2026-12-23",
-     "type": "code",
+     "type": "mainnet",
      "grade": "primary",
-     "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000. The chain's own settings report both signature checks switched off, with no change scheduled (read 03:23 UTC); on the testnet both are on.",
-     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效。链上的设置显示两项验签功能都关着，没有排定改动（03:23 UTC 读取）；测试网上两项都开着。",
+     "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户仍用 ECDSA 签名。",
      "status": {
-      "en": "Upgrade active; the signature checks are off",
-      "zh": "升级已生效；验签功能还关着"
+      "en": "Live on mainnet, contract level only (does not raise the stage)",
+      "zh": "主网已上线，仅限合约层（不提升阶段）"
      },
      "source_url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
      "verified": true,
      "pq": "core",
-     "progress": false,
      "extra_sources": [
       "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs"
      ],
      "news": {
-      "en": "X Layer's upgrade took effect on mainnet, with its quantum-resistant signature checks still switched off.",
-      "zh": "X Layer 的升级已在主网生效，抗量子验签功能还关着。"
+      "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
+      "zh": "X Layer 主网上，合约可以验证抗量子签名了。"
      },
      "checked": false
     }
@@ -19040,7 +19039,8 @@
     "web search 'OKX X Layer OKB post-quantum roadmap': only OKX Orbit articles about Core chain (a different chain); X Layer public roadmap has no quantum item",
     "OKX/X Layer have no own proposal repo; okx/KIPs is a 2023 OKC repo (last push 2023-03), not X Layer",
     "2026-12-16: okx/xlayer-sdk README at the pinned commit read; eth_call on the testnet and mainnet RPC endpoints for both precompile addresses; the X Layer node release notes do not mention them",
-    "2026-12-23: xlayer-reth releases up to v0.0.8.2 and the okx/optimism code it uses read; on mainnet (two endpoints) and testnet, eth_call to both precompile addresses and to the settings precompile 0x786c617965720000000000000000000000000000 (getConfig, getPendingConfig, getFeatureEnabled 3 and 4), before and after block 79,227,000; xlayer-sdk, xlayer-toolkit and OKX's plan page read for post-quantum accounts on the testnet: only a load-test contract, no account type"
+    "2026-12-23: xlayer-reth releases up to v0.0.8.2 and the okx/optimism code it uses read; on mainnet (two endpoints) and testnet, eth_call to both precompile addresses and to the settings precompile 0x786c617965720000000000000000000000000000 (getConfig, getPendingConfig, getFeatureEnabled 3 and 4), before and after block 79,227,000; xlayer-sdk, xlayer-toolkit and OKX's plan page read for post-quantum accounts on the testnet: only a load-test contract, no account type",
+    "2026-12-23: getPendingConfig on mainnet was empty at 03:23 UTC and at 03:46 UTC scheduled both checks for block 79,229,500; after that block (04:02 UTC) getFeatureEnabled(3) and (4) answer 1 on two endpoints, and both precompile addresses answer"
    ],
    "sources": [
     "https://github.com/okx/xlayer-reth",
@@ -19163,16 +19163,16 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "testnet",
+     "role": "verify",
      "since": {
-      "en": "Testnet block 48,577,000, 2026-12-12",
-      "zh": "测试网区块 48,577,000，2026-12-12"
+      "en": "Mainnet block 79,229,500, 2026-12-23",
+      "zh": "主网区块 79,229,500，2026-12-23"
      },
-     "since_date": "2026-12-12",
+     "since_date": "2026-12-23",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_ml_dsa.rs#L1-L16",
      "note": {
-      "en": "A verification precompile for contracts. Switched on in the testnet, off in the mainnet settings (read 2026-12-23).",
-      "zh": "供合约调用的验证预编译。测试网已打开；主网设置里关着（2026-12-23 读取）。"
+      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026.",
+      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。"
      }
     },
     {
@@ -19182,16 +19182,16 @@
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",
-     "role": "testnet",
+     "role": "verify",
      "since": {
-      "en": "Testnet block 48,577,000, 2026-12-12",
-      "zh": "测试网区块 48,577,000，2026-12-12"
+      "en": "Mainnet block 79,229,500, 2026-12-23",
+      "zh": "主网区块 79,229,500，2026-12-23"
      },
-     "since_date": "2026-12-12",
+     "since_date": "2026-12-23",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_slh_dsa.rs#L1-L14",
      "note": {
-      "en": "A verification precompile for contracts. Switched on in the testnet, off in the mainnet settings (read 2026-12-23).",
-      "zh": "供合约调用的验证预编译。测试网已打开；主网设置里关着（2026-12-23 读取）。"
+      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026.",
+      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。"
      }
     }
    ],

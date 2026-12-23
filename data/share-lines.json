@@ -254,8 +254,8 @@
   "zh": "新功能只供合约使用，持币人还不能用这类密钥给转账签名。",
   "src": "hold.today",
   "hook": {
-   "en": "X Layer's node software can check quantum-resistant signatures in contracts; on mainnet that is still switched off.",
-   "zh": "X Layer 的节点软件已能让合约验证抗量子签名，但主网还没打开这项功能。"
+   "en": "X Layer's mainnet can now check quantum-resistant signatures in contracts; ordinary accounts cannot use them yet.",
+   "zh": "X Layer 主网的合约已能验证抗量子签名，普通账户还用不上。"
   }
  },
  "xrp-ledger": {

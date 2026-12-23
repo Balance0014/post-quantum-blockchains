@@ -113,8 +113,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. The upgrade took effect on 23 December, but the mainnet settings still have both signature checks switched off. Holders cannot sign a transfer with them.",
-     "zh": "此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。升级 12 月 23 日生效，但主网设置里两项验签功能都还关着。持币人不能用它们给转账签名。"
+     "en": "Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. On 23 December mainnet switched both signature checks on. They are for contracts; holders cannot sign a transfer with them.",
+     "zh": "此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。主网 12 月 23 日打开了两项验签功能。它们是给合约用的，持币人不能用它们给转账签名。"
     },
     {
      "field": "timeline",

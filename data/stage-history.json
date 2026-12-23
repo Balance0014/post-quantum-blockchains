@@ -355,8 +355,8 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 2,
-    "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. X Layer has no proposal process, so its core team's published specification counts. The checks are still switched off on mainnet, and accounts sign with ECDSA.",
-    "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。X Layer 没有提案流程，所以看核心团队公布的规范。主网上这些功能还关着，账户仍用 ECDSA 签名。",
+    "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. X Layer has no proposal process, so its core team's published specification counts. On 23 December mainnet switched the checks on; accounts still sign with ECDSA.",
+    "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。X Layer 没有提案流程，所以看核心团队公布的规范。主网 12 月 23 日打开了这些功能，账户仍用 ECDSA 签名。",
     "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
    }
   ],

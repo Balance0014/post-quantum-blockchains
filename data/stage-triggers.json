@@ -976,9 +976,9 @@
      },
      "path": "result",
      "op": "not_equals",
-     "value": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
-     "label": "X Layer's mainnet settings switch the ML-DSA-65 check on",
-     "next": "mainnet switched it on: the stage stays 2 (contracts only); correct the sentences that say it is off (note, holder text, 23 Dec row)"
+     "value": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+     "label": "X Layer's mainnet settings no longer report the ML-DSA-65 check as switched on",
+     "next": "mainnet switched it off: the stage stays 2 (contracts only); correct the sentences that say it is on (note, holder text, signature table, 23 Dec row)"
     },
     {
      "type": "json",
@@ -998,9 +998,9 @@
      },
      "path": "result",
      "op": "not_equals",
-     "value": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
-     "label": "X Layer's mainnet settings switch the SLH-DSA check on",
-     "next": "mainnet switched it on: the stage stays 2 (contracts only); correct the sentences that say it is off (note, holder text, 23 Dec row)"
+     "value": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+     "label": "X Layer's mainnet settings no longer report the SLH-DSA check as switched on",
+     "next": "mainnet switched it off: the stage stays 2 (contracts only); correct the sentences that say it is on (note, holder text, signature table, 23 Dec row)"
     }
    ]
   }
