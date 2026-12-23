@@ -727,6 +727,24 @@ def issuance_errors(te):
     return out
 
 
+CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d',re.I)
+
+def same_fact_errors(chains,te):
+    """12-24: one page, one fact, one answer. Qbit's introduction said "capped at 210 million" while its Basics said the
+    maximum supply was not verified; Minima's page said no date was on record while a correction on it named one."""
+    out=[]
+    for c in chains:
+        e=te['chains'].get(c['id']) or {}
+        said=[c.get('intro') or {},c.get('note') or {},*((c.get('four') or {}).values()),{'en':e.get('issuance_detail') or ''}]
+        hit=next((m[0] for x in said for m in [CAP_SAID.search(x.get('en') or '')] if m),None)
+        if hit and not isinstance(e.get('supply_cap'),(int,float)):
+            out.append(f"{c['id']}: the text says {hit!r}, but data/token-economics.json has supply_cap {e.get('supply_cap')!r}")
+        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and m.get('pq')=='usability' and m.get('date')),None)
+        if c['stage']>=4 and day and not c.get('pq_mainnet_since'):
+            out.append(f"{c['id']}: a mainnet milestone is dated {day}, but pq_mainnet_since is missing, so the page says no date is on record")
+    return out
+
+
 def consensus_errors(chains,econ):
     """N (0.7.3): a chain's consensus as shown starts with the standard name of its category in data/token-economics.json,
     optionally followed by " · " and an engine name (Proof of Stake (PoS) · CometBFT)."""
@@ -1228,6 +1246,8 @@ def validate():
     errs=x_community_errors()
     require(not errs,'x_community.json:\n  '+'\n  '.join(errs))
     errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
+    bad=same_fact_errors(read('chains.json')['chains'],read('token-economics.json'))
+    require(not bad,'One fact, two answers on a page:\n'+'\n'.join('  '+x for x in bad))
     bad=issuance_errors(read('token-economics.json'))
     require(not bad,'Issuance category contradicts the note:\n'+'\n'.join('  '+x for x in bad))
     require(not errs,'Consensus names (0.7.3 N):\n  '+'\n  '.join(errs))

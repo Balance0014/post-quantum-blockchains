@@ -567,7 +567,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
-   "last_reviewed": "2026-12-19",
+   "last_reviewed": "2026-12-24",
    "watch": [
     {
      "type": "file",
@@ -592,8 +592,8 @@
    ],
    "migration": {
     "value": "planned",
-    "en": "BIP-361 (Draft) would phase out old signatures in stages; it depends on a post-quantum signature BIP that does not exist yet.",
-    "zh": "BIP-361（草案）提议分阶段停用旧签名，依赖一个尚不存在的抗量子签名 BIP。",
+    "en": "BIP-361 (Draft) would phase out old signatures in stages; it requires a post-quantum signature BIP and does not yet name which one.",
+    "zh": "BIP-361（草案）提议分阶段停用旧签名；它需要一个抗量子签名 BIP，但还没指定是哪一个。",
     "source_url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki#L24-L26",
     "grade": "primary",
     "date": "2026-04-14"
@@ -5024,7 +5024,7 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "x_talk": [
     {
      "date": "2026-12-11",
@@ -18266,8 +18266,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "KCC is a low-activity chain (last node release v1.4.8 in July 2025, last KIP in 2022), so a near-term proposal is unlikely to appear.",
-    "zh": "KCC 活跃度很低（最近一次节点发布是 2025 年 7 月的 v1.4.8，最近的 KIP 在 2022 年）。"
+    "en": "The last node release, v1.4.9 on 3 December 2026, has nothing on quantum resistance; the last improvement proposal (KIP) is from 2022.",
+    "zh": "最近一次节点发布是 2026-12-03 的 v1.4.9，和抗量子无关；最近的改进提案（KIP）在 2022 年。"
    },
    "four": {
     "today": {
@@ -18275,8 +18275,8 @@
      "zh": "KCC 账户只用 secp256k1（EVM）签名。"
     },
     "watch": {
-     "en": "KCC is a low-activity chain (last node release v1.4.8 in July 2025, last KIP in 2022), so a near-term proposal is unlikely to appear.",
-     "zh": "KCC 活跃度很低（最近一次节点发布是 2025 年 7 月的 v1.4.8，最近的 KIP 在 2022 年）。"
+     "en": "The last node release, v1.4.9 on 3 December 2026, has nothing on quantum resistance; the last improvement proposal (KIP) is from 2022.",
+     "zh": "最近一次节点发布是 2026-12-03 的 v1.4.9，和抗量子无关；最近的改进提案（KIP）在 2022 年。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level.",
@@ -18292,9 +18292,9 @@
     "zh": "KCC 的提案仓库（KIPs）和节点代码库中，都没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-24",
+    "text": "As of 2026-12-24, no public post-quantum work found.",
+    "zh": "截至 2026-12-24 未找到公开的抗量子工作。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -18303,7 +18303,7 @@
    "searched": [
     "kcc-community/kcc 'quantum' (0)",
     "kcc-community/KIPs 'quantum' (0)",
-    "kcc-community/kcc releases (latest v1.4.8-stable, 2025-07-02)",
+    "kcc-community/kcc releases (latest v1.4.9-stable, 2026-12-03)",
     "Web search: KuCoin / KCC post-quantum — only the exchange's HTTPS gateway PoC"
    ],
    "sources": [
@@ -18317,11 +18317,7 @@
     },
     "block_interval_s": 3,
     "block_interval_source": "https://rpc-mainnet.kcc.network",
-    "view_url": null,
-    "view_none": {
-     "en": "The two block explorers in KCC's official docs (scan.kcc.io and explorer.kcc.io) did not load on 2026-12-10.",
-     "zh": "KCC 官方文档列出的两个区块浏览器（scan.kcc.io 和 explorer.kcc.io）2026-12-10 都打不开。"
-    }
+    "view_url": "https://scan.kcc.io"
    },
    "code": {
     "repo": "kcc-community/kcc",
@@ -18329,10 +18325,10 @@
      "kcc-community/KIPs"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
-     "date": "2026-11-27",
+     "date": "2026-12-24",
      "type": "research",
      "grade": "primary",
      "name": "kcc-community/KIPs (proposal repository, last push 2022-05-13): no quantum-related proposal.",
@@ -18345,7 +18341,7 @@
      "nothing_found": true
     },
     {
-     "date": "2026-11-27",
+     "date": "2026-12-24",
      "type": "research",
      "grade": "primary",
      "name": "kcc-community/kcc: no quantum-related issue or PR.",
@@ -18359,7 +18355,7 @@
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27"
+    "checked": "2026-12-24"
    },
    "intro": {
     "en": "KuCoin Community Chain (KCC) is an Ethereum-compatible blockchain whose coin, KCS, pays transaction fees. It launched on 16 June 2021, built by developer fans of KuCoin and KCS.",
@@ -19620,7 +19616,7 @@
      "WhiteBIT-Exchange/wbt"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "checks": [
     {
      "date": "2026-11-27",
@@ -19749,7 +19745,7 @@
    "code": {
     "repo": "MemeCore-Foundation/Go-MemeCore"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-23",
    "checks": [
     {
      "date": "2026-11-27",
@@ -20380,12 +20376,12 @@
    },
    "latest_step": {
     "date": "2026-12-22",
-    "text": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four shorter hash-based FXMSS profiles for P2MR outputs.",
-    "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种签名更短的哈希签名 FXMSS。",
+    "text": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
+    "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种哈希签名 FXMSS。",
     "pq": "core",
     "news": {
-     "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and shorter hash-based ones.",
-     "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和更短的哈希签名。"
+     "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and new hash-based ones.",
+     "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和新的哈希签名。"
     },
     "is_check_date": false
    },
@@ -20475,8 +20471,8 @@
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "primary",
-     "name": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four shorter hash-based FXMSS profiles for P2MR outputs.",
-     "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种签名更短的哈希签名 FXMSS。",
+     "name": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
+     "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种哈希签名 FXMSS。",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "未合并的 PR"
@@ -20485,24 +20481,12 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and shorter hash-based ones.",
-      "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和更短的哈希签名。"
+      "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and new hash-based ones.",
+      "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和新的哈希签名。"
      }
     }
    ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "Mainnet launched 2026-04-27",
-      "zh": "主网于 2026-04-27 上线"
-     },
-     "reason": {
-      "en": "Only media reports; not needed for the stage (releases up to v1.5.8 on 2026-11-23 and a live blockbook confirm a running chain).",
-      "zh": "仅有媒体报道；不影响阶段（截至 2026-11-23 已有 v1.5.8 版本，区块索引服务也在运行）。"
-     },
-     "url": "https://www.onebullex.com/news/articles/pearl-research-labs-launches-proof-of-useful-work-mainnet-on-april-27-2026-2"
-    }
-   ],
+   "unverified": [],
    "searched": [
     "pearl-research-labs/pearl: gh search issues/prs 'quantum','xmss','P2MR' — PR #111, #137, #463, issue #113",
     "pearl-research-labs/pips: PIPS/pip-0001..0003 read — none quantum",
@@ -20549,7 +20533,7 @@
      "pearl-research-labs/pips"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-24",
    "migration": {
     "value": "available",
     "en": "A holder can move coins to a P2MR address and spend them with an XMSS signature.",
@@ -21282,7 +21266,7 @@
    "code": {
     "repo": "Qbit-Org/qbit"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-24",
    "projects_id": "qbit",
    "migration": {
     "value": "native",
@@ -21422,13 +21406,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-07-15",
-    "text": "Mainnet live with ML-DSA-65 ownership from genesis.",
-    "zh": "主网上线，自创世起所有权使用 ML-DSA-65。",
-    "pq": "usability",
+    "date": "2026-12-17",
+    "text": "Pull request #69 prepares for a break of ML-DSA-65: a registry of signature suites that can be retired, and code for a rescue path. No consensus change.",
+    "zh": "PR #69：登记可以停用的签名方案，并加入救援代码，应对 ML-DSA-65 被攻破。不改共识。",
+    "pq": "core",
     "news": {
-     "en": "Discrete launched its mainnet, with quantum-resistant ML-DSA-65 ownership from the first block.",
-     "zh": "Discrete 主网上线，从第一个区块起使用抗量子 ML-DSA-65 所有权。"
+     "en": "Discrete started preparing a fallback in case its quantum-resistant signature is broken.",
+     "zh": "Discrete 为抗量子签名失效准备退路。"
     }
    },
    "milestones": [
@@ -21448,6 +21432,42 @@
      "news": {
       "en": "Discrete launched its mainnet, with quantum-resistant ML-DSA-65 ownership from the first block.",
       "zh": "Discrete 主网上线，从第一个区块起使用抗量子 ML-DSA-65 所有权。"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "v.0.9.11 opens a public testnet that switches on the next version of ML-DSA-65 transaction signing at height 100, and adds an optional hybrid post-quantum encrypted link between nodes (off by default). Mainnet rules are unchanged.",
+     "zh": "v.0.9.11 开放公开测试网，在高度 100 启用下一版 ML-DSA-65 交易签名；节点之间可选用混合抗量子加密连接（默认关闭）。主网规则不变。",
+     "status": {
+      "en": "Released; not scheduled on mainnet",
+      "zh": "已发布；主网未排期"
+     },
+     "source_url": "https://github.com/discretecoin/discrete/releases/tag/v.0.9.11",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Discrete opened a public testnet for a new version of its quantum-resistant signing.",
+      "zh": "Discrete 开放公开测试网，试用新一版抗量子签名格式。"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #69 prepares for a break of ML-DSA-65: a registry of signature suites that can be retired, and code for a rescue path. No consensus change.",
+     "zh": "PR #69：登记可以停用的签名方案，并加入救援代码，应对 ML-DSA-65 被攻破。不改共识。",
+     "status": {
+      "en": "Open, not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/discretecoin/discrete/pull/69",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Discrete started preparing a fallback in case its quantum-resistant signature is broken.",
+      "zh": "Discrete 为抗量子签名失效准备退路。"
      }
     }
    ],
@@ -21530,7 +21550,7 @@
      "discretecoin/discrete-webwallet"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-24",
    "projects_id": "discrete",
    "migration": {
     "value": "native",
@@ -22956,19 +22976,42 @@
     "zh": "币由脚本锁定，脚本校验持币人密钥树中的 Winternitz 签名；主网上线以来每笔交易都这样签名，主网在运行。"
    },
    "latest_step": {
-    "date": null,
-    "text": "No dated post-quantum milestone recorded.",
-    "zh": "暂无带日期的抗量子里程碑记录。",
-    "pq": "core"
+    "date": "2023-03",
+    "text": "Mainnet launched; the project says every transaction since then has been signed with Winternitz one-time signatures.",
+    "zh": "主网上线；项目方称此后每笔交易都用 Winternitz 一次性签名。",
+    "pq": "usability",
+    "news": {
+     "en": "Minima launched its mainnet, where every transaction carries a quantum-resistant Winternitz signature.",
+     "zh": "Minima 主网上线，每笔交易都带抗量子的 Winternitz 签名。"
+    }
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2023-03",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Mainnet launched; the project says every transaction since then has been signed with Winternitz one-time signatures.",
+     "zh": "主网上线；项目方称此后每笔交易都用 Winternitz 一次性签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "Minima launched its mainnet, where every transaction carries a quantum-resistant Winternitz signature.",
+      "zh": "Minima 主网上线，每笔交易都带抗量子的 Winternitz 签名。"
+     }
+    }
+   ],
    "unverified": [],
    "searched": [
     "minima-global/Minima: README, repo tree (keys/Winternitz.java, keys/TreeKey.java, kissvm/functions/sigs; no ecdsa/secp files), CHECKSIG.java",
     "explorer.minima.global tRPC: txpow.stats, txpow.getBlocks",
     "CoinGecko Quantum-Resistant category (minima listed); CoinMarketCap minima-global page (platforms empty, dateLaunched 2024-11-26)",
-    "minimaglobal.substack.com archive and 'Mainnet Tokenomics' post (2024-08-16; no launch date)",
-    "Web search for the mainnet launch date (no project source found)"
+    "explorer.minima.global: block 1 dated 2023-01-13 12:30 UTC (read 2026-12-24)",
+    "minimaglobal.substack.com 'The quantum reckoning has a deadline': mainnet launched in March 2023"
    ],
    "sources": [
     "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/Winternitz.java",
@@ -23002,7 +23045,7 @@
    "code": {
     "repo": "minima-global/Minima"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-24",
    "projects_id": "minima",
    "migration": {
     "value": "native",
@@ -23131,7 +23174,17 @@
    "intro_sources": [
     "https://github.com/minima-global/Minima/blob/master/README.md",
     "https://minima.global"
-   ]
+   ],
+   "pq_mainnet_since": {
+    "date": "2023-01-13",
+    "basis": "genesis",
+    "event": {
+     "en": "Block 1 of the running chain; the project dates its mainnet launch to March 2023.",
+     "zh": "现在这条链的第 1 个区块；项目方说的主网上线是 2023 年 3 月。"
+    },
+    "source_url": "https://explorer.minima.global/blocks/0x981DC715296DD2E6F7D9DCC15EFC008FB410FC21277D52400FE47FA004C1E389",
+    "grade": "primary"
+   }
   },
   {
    "id": "quantaureum",
@@ -23855,7 +23908,7 @@
    "code": {
     "repo": "flare-foundation/go-flare"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-12-02",
@@ -28684,8 +28737,8 @@
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
-    "en": "No post-quantum content was found in ADI's repositories or documentation. A partnership reported by media is listed as unverified.",
-    "zh": "ADI 的代码仓和文档中未发现抗量子内容；媒体报道的合作列为未核实。"
+    "en": "No post-quantum work was found in ADI's code or documentation. A joint announcement with The Vault plans research on custody wallets, without a roadmap yet.",
+    "zh": "ADI 的代码和文档中未发现抗量子内容；与 The Vault 的联合公告只说要研究托管钱包，还没有路线图。"
    },
    "algo": {
     "en": "None",
@@ -28704,8 +28757,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. A research partnership reported by media is unverified and does not set a stage.",
-    "zh": "阶段 0 只反映公开信息。媒体报道的研究合作未核实，不决定阶段。"
+    "en": "ADI Foundation and The Vault announced joint research on 11 November 2026: The Vault leads work on ML-DSA signing for custody wallets, and a working group is to define a roadmap. It has no code or date and does not cover ADI account signatures.",
+    "zh": "ADI Foundation 与 The Vault 2026-11-11 宣布联合研究：The Vault 牵头研究托管钱包的 ML-DSA 签名，路线图由待成立的工作组制定。目前没有代码和日期，也不涉及 ADI 的账户签名。"
    },
    "four": {
     "today": {
@@ -28713,8 +28766,8 @@
      "zh": "ADI 账户是 EVM 账户，用 ECDSA 签名。"
     },
     "watch": {
-     "en": "Media report a research partnership with The Vault on quantum-resistant signing for MPC wallets; we found no official text, so it is unverified.",
-     "zh": "媒体报道 ADI 与 The Vault 合作研究 MPC 钱包的抗量子签名；未找到官方原文，列为未核实。"
+     "en": "ADI Foundation and The Vault announced joint research on 11 November 2026: The Vault leads work on ML-DSA signing for custody wallets, and a working group is to define a roadmap. It has no code or date and does not cover ADI account signatures.",
+     "zh": "ADI Foundation 与 The Vault 2026-11-11 宣布联合研究：The Vault 牵头研究托管钱包的 ML-DSA 签名，路线图由待成立的工作组制定。目前没有代码和日期，也不涉及 ADI 的账户签名。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level on the L2.",
@@ -28727,35 +28780,24 @@
    },
    "latest_step": {
     "date": null,
-    "text": "As of 2026-12-16, no post-quantum work was found in ADI's repositories, documentation or blog. A partnership reported by media on 2026-11-11 is listed as unverified.",
-    "zh": "截至 2026-12-16，ADI 的代码仓、文档和博客中未发现抗量子工作。2026-11-11 媒体报道的合作列为未核实。",
+    "text": "As of 2026-12-24, ADI Foundation and The Vault plan joint research on quantum-resistant custody wallets; no roadmap, code or proposal.",
+    "zh": "截至 2026-12-24，ADI Foundation 与 The Vault 计划联合研究抗量子托管钱包；暂无路线图、代码或提案。",
     "pq": "core"
    },
    "milestones": [],
-   "unverified": [
-    {
-     "claim": {
-      "en": "ADI Foundation and The Vault partner on custody and on research into quantum-resistant signing for MPC wallets, based on ML-DSA (reported 2026-11-11).",
-      "zh": "ADI Foundation 与 The Vault 合作，涉及托管，以及基于 ML-DSA 的 MPC 钱包抗量子签名研究（2026-11-11 报道）。"
-     },
-     "reason": {
-      "en": "Media report, no official source found. The reports describe a plan to set up a working group and a research roadmap; no code, specification or date. The research concerns third-party custody wallets, not ADI account signatures.",
-      "zh": "媒体报道，未找到官方原文。报道只提到将成立工作组、制定研究路线图，没有代码、规范或日期。研究对象是第三方托管钱包，不是 ADI 的账户签名。"
-     },
-     "url": "https://www.hokanews.com/2026/11/adi-foundation-partners-with-vault-to.html"
-    }
-   ],
+   "unverified": [],
    "searched": [
     "ADI-Foundation-Labs: all 20 public repositories cloned at their default branch (2026-12-16) and searched for quantum, post-quantum, ML-DSA, Dilithium, Falcon, SPHINCS, SLH-DSA, XMSS, Lamport: 0 hits outside lock files",
     "gh search code and issues in ADI-Foundation-Labs for quantum, post-quantum, Dilithium, ML-DSA, Falcon, SPHINCS, PQC: 0 hits",
     "docs.adi.foundation llms.txt and llms-full.txt (351 KB): 'quantum' 0 hits",
     "adi.foundation home page and blog: 'quantum' 0 hits",
-    "Web search: ADI Foundation post-quantum — media reprints of a 2026-11-11 partnership with The Vault; no official text found"
+    "The Vault newsroom: joint announcement with ADI Foundation, 2026-11-11"
    ],
    "sources": [
     "https://docs.adi.foundation/adi-networks/adi-mainnet",
     "https://github.com/ADI-Foundation-Labs",
-    "https://docs.adi.foundation/llms.txt"
+    "https://docs.adi.foundation/llms.txt",
+    "https://thevault.inc/company/newsroom/adi-foundation-vault-custody-post-quantum/"
    ],
    "network": {
     "probe": {
@@ -28772,7 +28814,7 @@
      "ADI-Foundation-Labs/ADI-Stack-zkOS"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-12-16",
@@ -28799,6 +28841,19 @@
      },
      "source_url": "https://docs.adi.foundation/llms.txt",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "official",
+     "name": "The Vault's newsroom, 11 Nov 2026, joint announcement with ADI Foundation: research planned; no roadmap, code or proposal",
+     "zh": "The Vault 新闻室 2026-11-11 与 ADI Foundation 的联合公告：计划研究；没有路线图、代码或提案",
+     "status": {
+      "en": "Exploring only",
+      "zh": "仅在探索"
+     },
+     "source_url": "https://thevault.inc/company/newsroom/adi-foundation-vault-custody-post-quantum/",
+     "nothing_found": false
     }
    ],
    "nothing_public": {
@@ -29114,7 +29169,7 @@
    "code": {
     "repo": "ArweaveTeam/arweave"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-23",
    "checks": [
     {
      "date": "2026-12-02",
@@ -31403,6 +31458,24 @@
    },
    "milestones": [
     {
+     "date": "2026-09-14",
+     "type": "testnet",
+     "grade": "official",
+     "name": "The project says its testnet switched to ML-DSA-44 for transactions, validator votes and links between nodes.",
+     "zh": "项目方称测试网改用 ML-DSA-44：交易、验证者投票和节点间通信都用它签名。",
+     "status": {
+      "en": "Project statement; node code not public",
+      "zh": "项目方说法；节点代码不公开"
+     },
+     "source_url": "https://medium.com/@retiumchain/retium-moved-to-post-quantum-signatures-6a5ca1ea3fe0",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Retium moved its testnet to quantum-resistant ML-DSA-44 signatures, by its own account.",
+      "zh": "Retium 称测试网已改用抗量子 ML-DSA-44 签名。"
+     }
+    },
+    {
      "date": "2026-09-23",
      "type": "code",
      "grade": "primary",
@@ -31471,7 +31544,7 @@
     "source_kind": "project",
     "view_url": "https://retium.net/"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-24",
    "migration": {
     "value": "native",
     "en": "The whitepaper and the SDK use ML-DSA-44 as the only scheme from the first block, so there are no classical-key coins to move; the node code is not public.",
@@ -31545,8 +31618,8 @@
     }
    ],
    "agility_note": {
-    "en": "Not live: the project has only a testnet, and no upgrade path is described.",
-    "zh": "尚未启用：项目只有测试网，没有描述升级路径。"
+    "en": "Not live: the project has only a testnet. It says a version byte on each signature lets software add another scheme later.",
+    "zh": "尚未启用：项目只有测试网。项目方称每个签名带一个版本字节，以后可以用软件升级加入别的方案。"
    },
    "intro": {
     "en": "Retium (RTM) is a layer-1 smart-contract blockchain built on prime-number mathematics, which its site says is original code and not a fork. A public testnet is running; the site’s roadmap lists a mainnet release without a date.",
@@ -32586,8 +32659,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
-    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
+    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. Coins returning over the bridges from BNB Chain and Base also need one ML-DSA-44 approval; we did not check the outgoing side. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
+    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。从 BNB Chain 和 Base 跨链转回的币还要一道 ML-DSA-44 批准；转出方向我们没有核实。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
    },
    "four": {
     "today": {
@@ -32595,8 +32668,8 @@
      "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
     },
     "watch": {
-     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
-     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
+     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. Coins returning over the bridges from BNB Chain and Base also need one ML-DSA-44 approval; we did not check the outgoing side. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
+     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。从 BNB Chain 和 Base 跨链转回的币还要一道 ML-DSA-44 批准；转出方向我们没有核实。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
     },
     "can": {
      "en": "A holder can set up an account with an ML-DSA-44 key and move coins to it, or quantum-lock an existing ECDSA account to an ML-DSA-44 key.",
@@ -32622,13 +32695,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-12-03",
-    "text": "The project's validator operator account was quantum-locked to an ML-DSA-44 key (block 341,040).",
-    "zh": "项目方的验证者运营账户加了量子锁，交给 ML-DSA-44 密钥控制（第 341,040 个区块）。",
+    "date": "2026-12-12",
+    "text": "The two vaults that release coins returning from BNB Chain and Base now also need an ML-DSA-44 approval, on top of the ECDSA check.",
+    "zh": "从 BNB Chain 和 Base 转回的币，两个金库放行前除 ECDSA 验证外，还要一道 ML-DSA-44 批准。",
     "pq": "core",
     "news": {
-     "en": "Zetaphy's validator operator account was locked to a quantum-resistant ML-DSA-44 key.",
-     "zh": "Zetaphy 验证者运营账户绑定到了抗量子 ML-DSA-44 密钥。"
+     "en": "Zetaphy added a quantum-resistant ML-DSA-44 approval to coins coming back over its bridges.",
+     "zh": "Zetaphy 给跨链转回的币加了一道抗量子 ML-DSA-44 批准。"
     }
    },
    "milestones": [
@@ -32687,6 +32760,25 @@
       "en": "Zetaphy's validator operator account was locked to a quantum-resistant ML-DSA-44 key.",
       "zh": "Zetaphy 验证者运营账户绑定到了抗量子 ML-DSA-44 密钥。"
      }
+    },
+    {
+     "date": "2026-12-12",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "The two vaults that release coins returning from BNB Chain and Base now also need an ML-DSA-44 approval, on top of the ECDSA check.",
+     "zh": "从 BNB Chain 和 Base 转回的币，两个金库放行前除 ECDSA 验证外，还要一道 ML-DSA-44 批准。",
+     "status": {
+      "en": "On; one approver, not audited",
+      "zh": "已启用；批准人只有一个，未审计"
+     },
+     "source_url": "https://github.com/pospos191-alt/zetaphy/blob/main/docs/SAPHAN-PQ-INBOUND.md",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Zetaphy added a quantum-resistant ML-DSA-44 approval to coins coming back over its bridges.",
+      "zh": "Zetaphy 给跨链转回的币加了一道抗量子 ML-DSA-44 批准。"
+     }
     }
    ],
    "unverified": [
@@ -32728,7 +32820,7 @@
    "code": {
     "repo": "pospos191-alt/zetaphy"
    },
-   "last_reviewed": "2026-12-10",
+   "last_reviewed": "2026-12-24",
    "migration": {
     "value": "available",
     "en": "A ZETAPHY holder can move coins to an account with an ML-DSA-44 key, or quantum-lock an ECDSA account to an ML-DSA-44 key; secp256k1 accounts keep working, so moving is the holder's choice.",
