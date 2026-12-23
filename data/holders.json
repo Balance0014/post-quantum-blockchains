@@ -1069,21 +1069,25 @@
    "zh": "协议层没有；Beldex 主网上没有抗量子签名选项。"
   },
   "signal": {
-   "en": "A Beldex roadmap, code or proposal for SLH-DSA beyond exploring.",
-   "zh": "Beldex 就 SLH-DSA 给出路线图、代码或提案。"
+   "en": "Watch for a specification or code for the post-quantum hard fork that the roadmap plans for Q1 2027.",
+   "zh": "关注路线图里 2027 年第一季度抗量子硬分叉的规范或代码。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now, as no option exists on Beldex today.",
-   "zh": "现在没有需要采取的抗量子步骤，因为 Beldex 上目前没有这样的选项。"
+   "en": "There is no post-quantum step to take now; Beldex says holders need do nothing today.",
+   "zh": "现在没有需要采取的抗量子步骤；Beldex 也说持币人目前什么都不用做。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Mainnet has no such signature option, and we found no public post-quantum work.",
-   "zh": "主网没有这种签名选项，也没找到公开的抗量子工作。"
+   "en": "Mainnet has no such signature option; a hard fork is on the roadmap.",
+   "zh": "主网没有这种签名选项；路线图上有一次硬分叉。"
   },
   "signs": {
    "en": "CLSAG ring signatures (Ed25519 curve)",
    "zh": "CLSAG 环签名（Ed25519 曲线）"
+  },
+  "when": {
+   "en": "Target: a post-quantum hard fork in Q1 2027.",
+   "zh": "目标：2027 年第一季度做抗量子硬分叉。"
   }
  },
  "cardano": {
@@ -1489,25 +1493,29 @@
  },
  "cronos": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level. Accounts use secp256k1 (EVM) signatures only, and the merged code is not in a release.",
-   "zh": "协议层没有。账户只用 secp256k1（EVM）签名，已合并的代码也还没有进入任何版本。"
+   "en": "Nothing post-quantum on mainnet: accounts on Cronos (EVM) and on Cronos POS Chain sign with secp256k1.",
+   "zh": "主网还没有：Cronos（EVM）和 Cronos POS 链的账户都用 secp256k1 签名。"
   },
   "signal": {
-   "en": "Watch for a Cronos release that contains the merged code, and the governance vote that would allow ML-DSA-65 validator keys.",
-   "zh": "关注包含已合并代码的 Cronos 版本，以及允许 ML-DSA-65 验证者密钥的治理投票。"
+   "en": "Watch for the version 9 upgrade of Cronos POS Chain, targeted for 12 January 2027. For Cronos (EVM), watch for any plan for account keys; none is published.",
+   "zh": "关注 Cronos POS 链的第 9 版升级，目标是 2027 年 1 月 12 日。Cronos（EVM）关注有没有账户密钥的计划，目前没有公布。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; v1.9 targets validator consensus keys, not user accounts.",
-   "zh": "目前没有可做的抗量子操作；v1.9 针对验证者共识密钥，不是用户账户。"
+   "en": "Nothing to do now. Existing accounts are not affected; the new keys need a new account.",
+   "zh": "现在什么都不用做。现有账户不受影响；要用新密钥，得开新账户。"
   },
-  "stage": 1,
+  "stage": 3,
   "answer": {
-   "en": "Accounts sign with secp256k1; the merged code covers validators only.",
-   "zh": "账户用 secp256k1 签名；已合并的代码只管验证者。"
+   "en": "Works only on the public testnet of Cronos POS Chain, which shares the CRO coin; not on mainnet.",
+   "zh": "只在同用 CRO 的 Cronos POS 链的公开测试网上能用；主网还没有。"
   },
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
+  },
+  "when": {
+   "en": "Target: Cronos POS Chain mainnet on 12 January 2027; none for Cronos (EVM).",
+   "zh": "目标：Cronos POS 链主网 2027-01-12；Cronos（EVM）没有。"
   }
  },
  "mantle": {
@@ -1616,21 +1624,25 @@
    "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（及以太坊式）签名。"
   },
   "signal": {
-   "en": "Watch for an Injective improvement proposal (IIP) or a release that adopts post-quantum signatures.",
-   "zh": "关注采用抗量子签名的 Injective 改进提案（IIP）或新版本。"
+   "en": "Watch for the public launch of Frontier, the post-quantum testnet being voted on until 27 December 2026.",
+   "zh": "关注抗量子测试网 Frontier 何时向公众开放；投票到 2026 年 12 月 27 日结束。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the upstream Cosmos SDK ML-DSA-65 issues are not an Injective plan.",
-   "zh": "目前没有可做的抗量子操作；上游 Cosmos SDK 的 ML-DSA-65 议题不是 Injective 的计划。"
+   "en": "Nothing to do now. The proposal aims to let accounts change keys and keep their address.",
+   "zh": "现在什么都不用做。提案的目标是：账户换密钥，地址不变。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Accounts use only secp256k1 signatures, and we found no plan of Injective's own.",
-   "zh": "账户只用 secp256k1 签名，也没找到 Injective 自己的计划。"
+   "en": "Accounts use only secp256k1; a post-quantum testnet is being voted on and is not live.",
+   "zh": "账户只用 secp256k1；抗量子测试网正在投票，还没有上线。"
   },
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
+  },
+  "when": {
+   "en": "No date: the testnet follows the vote, and a roadmap is promised.",
+   "zh": "没有日期：测试网在投票之后，路线图也只是承诺。"
   }
  },
  "pi-network": {
@@ -1648,8 +1660,8 @@
   },
   "stage": 0,
   "answer": {
-   "en": "Accounts use only Ed25519 signatures, and we found no public post-quantum work.",
-   "zh": "账户只用 Ed25519 签名，也没找到公开的抗量子工作。"
+   "en": "Accounts use only Ed25519 signatures, and we found no post-quantum work of Pi's own.",
+   "zh": "账户只用 Ed25519 签名，也没找到 Pi 自己的抗量子工作。"
   },
   "signs": {
    "en": "Ed25519",
@@ -1758,8 +1770,8 @@
  },
  "bitway": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; holders sign with the chain's classical Cosmos SDK account keys.",
-   "zh": "主网上目前无法使用抗量子签名；持币人用的是该链传统的 Cosmos SDK 账户密钥签名。"
+   "en": "Bitway's docs list BTW as a token on BNB Chain and Ethereum, which use those chains' signatures; its own chain uses classical Cosmos SDK account keys. No post-quantum option is public.",
+   "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，用那两条链的签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
   },
   "signal": {
    "en": "Watch for an official research note, roadmap item or proposal from the core team.",

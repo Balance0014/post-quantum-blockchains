@@ -1587,9 +1587,9 @@ const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(srcAuto(x.src), 
 /* the first Monday of a month after the day given (YYYY-MM-DD): the day the monthly re-check issue opens (patrol.yml) */
 const nextRecheck = (d) => { let [y, m] = d.split("-").map(Number); for (let k = 0; k < 3; k++) { const t = new Date(Date.UTC(y, m - 1, 1)); t.setUTCDate(1 + ((8 - t.getUTCDay()) % 7)); const iso = t.toISOString().slice(0, 10); if (iso > d) return iso; m++; if (m > 12) { m = 1; y++; } } return d; };
 const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${x.srcl ? esc(L("source")) + CO() + srcLink(x.src, T(x.srcl)) : srcRow(x.src)}${x.src2 ? " · " + (x.src2l ? srcLink(x.src2, T(x.src2l)) : srcRow(x.src2)) : ""}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
-/* zh also gives the round figure in 万 or 亿 */
+/* zh also gives the round figure in 万, 亿 or 万亿 */
 function bigZh(n) {
-  const [u, w] = n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
+  const [u, w] = n >= 1e12 ? [1e12, "万亿"] : n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
   if (!u) return "";
   const r = +(n / u).toFixed(n / u >= 100 ? 0 : 2);
   return L("cap_about")(r + " " + w, Math.abs(r * u - n) < 0.5);

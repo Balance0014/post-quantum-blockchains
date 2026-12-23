@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1095" viewBox="0 0 960 1095" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Post-quantum blockchain algorithm map</title>
-<desc id="desc">Algorithm map of 104 listed chains by signature family, and a log-log scatter of public-key versus signature sizes for 38 parameter sets. Data as of December 23, 2026.</desc>
+<desc id="desc">Algorithm map of 104 listed chains by signature family, and a log-log scatter of public-key versus signature sizes for 38 parameter sets. Data as of December 24, 2026.</desc>
 <rect x="0" y="0" width="960" height="1095" fill="#fcfcfb"/>
 <text x="32" y="48" font-size="24" fill="#0b0b0b" font-weight="700">Post-Quantum Blockchains · Algorithm map</text>
-<text x="928" y="48" font-size="13" fill="#52514e" text-anchor="end">Data as of December 23, 2026</text>
+<text x="928" y="48" font-size="13" fill="#52514e" text-anchor="end">Data as of December 24, 2026</text>
 <text x="32" y="76" font-size="14" fill="#52514e">104 listed chains, grouped by the post-quantum signature families they have chosen. The lower panel is a log-log scatter of public-key</text>
 <text x="32" y="96" font-size="14" fill="#52514e">bytes against signature bytes.</text>
 <text x="32" y="134" font-size="12.5" fill="#6e6c66" font-weight="600">Family</text>
 <rect x="86.1" y="124" width="12" height="12" fill="#2a78d6" rx="2"/>
-<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (51)</text>
+<text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (52)</text>
 <rect x="230.9" y="124" width="12" height="12" fill="#eb6834" rx="2"/>
 <text x="248.9" y="134" font-size="12.5" fill="#52514e">Hash-based (44)</text>
 <rect x="367.6" y="124" width="12" height="12" fill="#1baf7a" rx="2"/>
@@ -18,17 +18,17 @@
 <rect x="638" y="124" width="12" height="12" fill="#8f8d86" rx="2"/>
 <text x="656" y="134" font-size="12.5" fill="#52514e">Proof instead of a signature (3)</text>
 <rect x="86.1" y="146" width="12" height="12" fill="#8f8d86" rx="2"/>
-<text x="104.1" y="156" font-size="12.5" fill="#52514e">Not chosen yet (33)</text>
+<text x="104.1" y="156" font-size="12.5" fill="#52514e">Not chosen yet (32)</text>
 <rect x="32" y="186" width="439" height="133" fill="#eaf2fb" rx="6"/>
 <rect x="32" y="186" width="4" height="133" fill="#2a78d6" rx="2"/>
-<text x="44" y="204" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 51</text>
+<text x="44" y="204" font-size="13" fill="#0b0b0b" font-weight="700">Lattice-based · 52</text>
 <text x="44" y="222" font-size="11" fill="#52514e">Ethereum, BNB Chain, XRP Ledger, Solana, TRON, Dogecoin, Nexus, Starknet,</text>
 <text x="44" y="237" font-size="11" fill="#52514e">Algorand, QRL, Tidecoin, Abelian, Cellframe, QuantumCoin, Quantus, Dash,</text>
 <text x="44" y="252" font-size="11" fill="#52514e">Cardano, NEAR Protocol, Avalanche, Polkadot, Cosmos Hub, Internet Computer,</text>
 <text x="44" y="267" font-size="11" fill="#52514e">Stellar, TON, Sui, Hedera, Canton Network, Bittensor, Cronos, Polygon PoS,</text>
-<text x="44" y="282" font-size="11" fill="#52514e">Stacks, X Layer, Discrete, Dilithion, Aere Network, Quantaureum, Flare, Aptos,</text>
-<text x="44" y="297" font-size="11" fill="#52514e">Provenance Blockchain, Celestia, Tezos, Sei, Monad, THORChain, Conflux,</text>
-<text x="44" y="312" font-size="11" fill="#52514e">Akash Network, Q-BitX, Verona, Sonic, Neo, BTX</text>
+<text x="44" y="282" font-size="11" fill="#52514e">Injective, Stacks, X Layer, Discrete, Dilithion, Aere Network, Quantaureum, Flare,</text>
+<text x="44" y="297" font-size="11" fill="#52514e">Aptos, Provenance Blockchain, Celestia, Tezos, Sei, Monad, THORChain,</text>
+<text x="44" y="312" font-size="11" fill="#52514e">Conflux, Akash Network, Q-BitX, Verona, Sonic, Neo, BTX</text>
 <rect x="489" y="186" width="439" height="118" fill="#fdf0eb" rx="6"/>
 <rect x="489" y="186" width="4" height="118" fill="#eb6834" rx="2"/>
 <text x="501" y="204" font-size="13" fill="#0b0b0b" font-weight="700">Hash-based · 44</text>
@@ -52,12 +52,12 @@
 <text x="501" y="403" font-size="11" fill="#52514e">Neptune Cash, Parano1d, Neptune Privacy</text>
 <rect x="32" y="382" width="439" height="103" fill="#f4f4f3" rx="6"/>
 <rect x="32" y="382" width="4" height="103" fill="#8f8d86" rx="2"/>
-<text x="44" y="400" font-size="13" fill="#0b0b0b" font-weight="700">Not chosen yet · 33</text>
-<text x="44" y="418" font-size="11" fill="#52514e">Monero, Litecoin, Beldex, Mantle, KuCoin Community Chain, Gate Layer,</text>
-<text x="44" y="433" font-size="11" fill="#52514e">Injective, Pi Network, Whitechain, MemeCore, Bitway, Filecoin, VeChain,</text>
-<text x="44" y="448" font-size="11" fill="#52514e">BitTorrent Chain, Terra Classic, Plasma, Gnosis Chain, Ozone Chain, Beam,</text>
-<text x="44" y="463" font-size="11" fill="#52514e">Decred, Kaia, SOON, ADI Chain, IOTA, Arweave, Theta Network, Stable,</text>
-<text x="44" y="478" font-size="11" fill="#52514e">Fetch.ai, Kite, Ritual, Aztec, Nimiq, Mina Protocol</text>
+<text x="44" y="400" font-size="13" fill="#0b0b0b" font-weight="700">Not chosen yet · 32</text>
+<text x="44" y="418" font-size="11" fill="#52514e">Monero, Litecoin, Beldex, Mantle, KuCoin Community Chain, Gate Layer, Pi</text>
+<text x="44" y="433" font-size="11" fill="#52514e">Network, Whitechain, MemeCore, Bitway, Filecoin, VeChain, BitTorrent Chain,</text>
+<text x="44" y="448" font-size="11" fill="#52514e">Terra Classic, Plasma, Gnosis Chain, Ozone Chain, Beam, Decred, Kaia, SOON,</text>
+<text x="44" y="463" font-size="11" fill="#52514e">ADI Chain, IOTA, Arweave, Theta Network, Stable, Fetch.ai, Kite, Ritual, Aztec,</text>
+<text x="44" y="478" font-size="11" fill="#52514e">Nimiq, Mina Protocol</text>
 <text x="32" y="521" font-size="18" fill="#0b0b0b" font-weight="700">Public-key size vs signature size</text>
 <text x="32" y="541" font-size="13" fill="#52514e">Each point is one parameter set. Axes are logarithmic. Bubble size is the number of listed chains that use the set or plan to. These are algorithm</text>
 <text x="32" y="559" font-size="13" fill="#52514e">encodings, not transaction sizes. Falcon uses the padded signature.</text>
@@ -111,7 +111,7 @@
 <text x="404.6" y="774.5" font-size="10" fill="#52514e">ML-DSA-44</text>
 <circle cx="411.9" cy="799.9" r="7.9" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-1024: public key 1,793 bytes, signature 1,280 bytes, 4 chains</title></circle>
 <circle cx="418.3" cy="756.2" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Dilithium3 (round 3): public key 1,952 bytes, signature 3,293 bytes, 1 chains</title></circle>
-<circle cx="418.3" cy="756" r="15.3" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-65: public key 1,952 bytes, signature 3,309 bytes, 29 chains</title></circle>
+<circle cx="418.3" cy="756" r="15.5" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-65: public key 1,952 bytes, signature 3,309 bytes, 30 chains</title></circle>
 <circle cx="425.4" cy="776.1" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>LM-OTS (SHA-256, n=32, w=4): public key 2,144 bytes, signature 2,144 bytes, 1 chains</title></circle>
 <circle cx="425.4" cy="776.1" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>WOTS+ (SHA-256, n=32, w=16): public key 2,144 bytes, signature 2,144 bytes, 1 chains</title></circle>
 <circle cx="439.8" cy="740.8" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Dilithium5 (round 3): public key 2,592 bytes, signature 4,595 bytes, 1 chains</title></circle>

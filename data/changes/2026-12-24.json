@@ -2,10 +2,10 @@
  "date": "2026-12-24",
  "kind": "corrections",
  "version": "0.7.32",
- "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, each fact read at its source. Written by hand, not by the patrol.",
+ "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, and ten pages read again sentence by sentence on 2026-12-24 by readers who had not written them; each fact read at its source. Written by hand, not by the patrol.",
  "title": {
-  "en": "Bitcoin, Bittensor and Kaspa: missing steps and sizes added; no stage changes",
-  "zh": "比特币、Bittensor、Kaspa：补上漏掉的进展和签名大小；阶段不变"
+  "en": "Cronos moves to stage 3, Injective and Beldex to stage 1",
+  "zh": "Cronos 升到阶段 3，Injective 和 Beldex 升到阶段 1"
  },
  "chains": [
   {
@@ -72,6 +72,205 @@
      "field": "data",
      "en": "Added the signature sizes of the two hash-based schemes in the code, and that the vault prototype is not meant for real funds.",
      "zh": "补上代码里两种哈希签名的大小，并写明保险库原型不能放真钱。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "stage 1 to 3: account keys on the testnet of Cronos POS Chain",
+    "zh": "阶段 1 升为 3：Cronos POS 链测试网有了账户密钥"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 to 3: ML-DSA-65 account keys are on in the public testnet of Cronos POS Chain, read from the chain. Accounts on Cronos (EVM) are unchanged.",
+     "zh": "阶段 1 升为 3：Cronos POS 链的公开测试网已启用 ML-DSA-65 账户密钥，依据链上读取。Cronos（EVM）的账户没有变化。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 17 and 21 Dec 2026 rows: version 9 of Cronos POS Chain released, then switched on in its testnet.",
+     "zh": "补上 2026-12-17 和 2026-12-21 两行：Cronos POS 链发布第 9 版，随后在测试网启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said nothing existed for user accounts. That holds for Cronos (EVM) only; the page had left out Cronos POS Chain, which uses the same coin.",
+     "zh": "更正：页面原来写用户账户没有任何抗量子功能。这只对 Cronos（EVM）成立；页面漏了使用同一种代币的 Cronos POS 链。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "stage 0 to 1: a post-quantum testnet is put to a vote",
+    "zh": "阶段 0 升为 1：抗量子测试网提交投票"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: a member of the Injective Labs team proposed Frontier, a public post-quantum testnet, on chain.",
+     "zh": "阶段 0 升为 1：Injective Labs 的团队成员在链上提出公开抗量子测试网 Frontier。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: proposal 729, in voting until 27 December.",
+     "zh": "补上 2026-12-23 一行：第 729 号提案，投票到 12 月 27 日。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "source",
+     "en": "The repository we had read is retired, so the page wrongly said the code had been still for 90 days. The page now says that the node source code is not public.",
+     "zh": "我们原来读的代码库已停用，页面因此误写代码 90 天没有动静。现在写明节点源代码不公开。"
+    }
+   ]
+  },
+  {
+   "chain": "beldex",
+   "short": {
+    "en": "stage 0 to 1: a hard fork is on its roadmap",
+    "zh": "阶段 0 升为 1：路线图上有抗量子硬分叉"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: the roadmap page plans a post-quantum hard fork for Q1 2027.",
+     "zh": "阶段 0 升为 1：路线图页计划 2027 年第一季度做抗量子硬分叉。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 7 May and 7 Dec 2026 rows: the roadmap page and the article on SLH-DSA.",
+     "zh": "补上 2026-05-07 和 2026-12-07 两行：路线图页和关于 SLH-DSA 的文章。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said there was no roadmap.",
+     "zh": "更正：页面原来写没有路线图。"
+    }
+   ]
+  },
+  {
+   "chain": "provenance",
+   "short": {
+    "en": "when keys change, corrected",
+    "zh": "更正换密钥的时间"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: keys move from Q2 2027, not Q1; the first quarter is for groundwork. The plan is published, not a draft.",
+     "zh": "更正：密钥从 2027 年第二季度起换，不是第一季度；第一季度是打基础。计划已经发布，不是草案。"
+    }
+   ]
+  },
+  {
+   "chain": "pi-network",
+   "short": {
+    "en": "the testnet can check ML-DSA in contracts",
+    "zh": "测试网的合约能验证 ML-DSA"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: Pi's testnet has run Stellar protocol 30 since 18 Nov 2026, which lets contracts check ML-DSA signatures. It is upstream software; the stage does not change.",
+     "zh": "补上：Pi 的测试网 2026-11-18 起运行 Stellar 协议 30，合约能验证 ML-DSA 签名。这是上游软件带来的，阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "an outdated doubt removed",
+    "zh": "去掉一条过时的存疑"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Removed the note that no Polygon announcement was found: its blog of 3 Dec 2026 names the pull request as its own. Added that validator signatures come next, without a date.",
+     "zh": "去掉「没找到 Polygon 官方说明」：它 2026-12-03 的博客已写明这个 PR 是自己的。补上：之后轮到验证者签名，没有日期。"
+    }
+   ]
+  },
+  {
+   "chain": "gate-layer",
+   "short": {
+    "en": "what we could read, said exactly",
+    "zh": "写准我们读到了什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: Gate publishes node programs, not their source code; the finding rests on its release repository and docs.",
+     "zh": "更正：Gate 只公布节点程序，没有公布源代码；结论依据的是它的发布仓库和文档。"
+    }
+   ]
+  },
+  {
+   "chain": "bitway",
+   "short": {
+    "en": "where BTW is held",
+    "zh": "写清 BTW 在哪些链上"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: Bitway's docs list BTW on BNB Chain and Ethereum. Corrected: the node that reported the supply has been stuck since 16 Aug 2026.",
+     "zh": "补上：Bitway 文档列出的 BTW 在 BNB Chain 和以太坊上。更正：报告供应量的那个节点从 2026-08-16 起就停住了。"
+    }
+   ]
+  },
+  {
+   "chain": "bittorrent-chain",
+   "short": {
+    "en": "maximum supply corrected",
+    "zh": "更正最大供应量"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: BTT has a fixed supply of 990 trillion; the page said there was no maximum.",
+     "zh": "更正：BTT 总量固定为 990 万亿；页面原来写无上限。"
+    }
+   ]
+  },
+  {
+   "chain": "vechain",
+   "short": {
+    "en": "what is burned",
+    "zh": "写清销毁的是什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the coin that is burned is VTHO, the fee token, not VET.",
+     "zh": "补上：销毁的是手续费代币 VTHO，不是 VET。"
+    }
+   ]
+  },
+  {
+   "chain": "gnosis",
+   "short": {
+    "en": "maximum supply not verified",
+    "zh": "最大供应量未核实"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said GNO had no maximum supply; the docs we read state none, so it now says not verified.",
+     "zh": "更正：页面原来写 GNO 无上限；我们读到的文档没有写上限，现在写未核实。"
     }
    ]
   }

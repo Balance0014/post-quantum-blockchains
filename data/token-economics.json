@@ -2463,10 +2463,10 @@
   "bittorrent-chain": {
    "consensus": "PoS",
    "consensus_detail": "Proof-of-stake validators (Delivery layer and Bttc block producers) staking BTT",
-   "supply_cap": null,
-   "issuance": "unverified",
+   "supply_cap": 990000000000000,
+   "issuance": "fixed-supply",
    "burn": "unverified",
-   "issuance_detail": "The BTTC docs we read describe staking but not supply, issuance or burning.",
+   "issuance_detail": "The BTTC whitepaper: BTT has a fixed issuance; after the 1:1,000 redenomination the total supply is 990,000,000,000,000.",
    "evidence": [
     {
      "field": "consensus",
@@ -2477,10 +2477,20 @@
      "field": "consensus",
      "url": "https://raw.githubusercontent.com/bttcprotocol/bttc-docs/master/docs/basics/bttc-basics/who-is-a-validator.md",
      "quote": "locks up BTT tokens in the system"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://bt.io/doc/BitTorrent-ChainWhitepaper_EN.pdf",
+     "quote": "adjusting the total supply to 990,000,000,000,000"
+    },
+    {
+     "field": "issuance",
+     "url": "https://bt.io/doc/BitTorrent-ChainWhitepaper_EN.pdf",
+     "quote": "BTT has a fixed issuance"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "BitTorrent Chain"
   },
   "bitcoin-sv": {
@@ -2639,7 +2649,7 @@
   "gnosis": {
    "consensus": "PoS",
    "consensus_detail": "Proof of stake with staked GNO; gas is paid in xDAI",
-   "supply_cap": null,
+   "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": false,
    "issuance_detail": "Validators earn GNO, but the docs read give no supply cap or issuance rule. The EIP-1559 base fee is sent to a fee collector, not burned.",
