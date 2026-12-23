@@ -125,7 +125,7 @@ const PQAddr = (() => {
      Each is asked once, with a time limit, without cookies, cache or referrer. An answer counts only in the exact form its
      documentation gives; anything else is a failure with a reason: "slow", "busy" (429), "down" or "odd" (another form) */
   const WAIT = 9000, BTC = [["mempool.space", "https://mempool.space/api"], ["blockstream.info", "https://blockstream.info/api"]],
-    ETH = [["PublicNode", "https://ethereum-rpc.publicnode.com"], ["Tenderly", "https://mainnet.gateway.tenderly.co"]],
+    ETH = [["PublicNode", "https://ethereum-rpc.publicnode.com"], ["Pocket Network", "https://eth.api.pocket.network"]],
     NETS = [["BNB Chain", 56, "https://bsc-rpc.publicnode.com"], ["Base", 8453, "https://base-rpc.publicnode.com"], ["Arbitrum One", 42161, "https://arbitrum-one-rpc.publicnode.com"], ["Polygon", 137, "https://polygon-bor-rpc.publicnode.com"], ["OP Mainnet", 10, "https://optimism-rpc.publicnode.com"], ["Avalanche", 43114, "https://avalanche-c-chain-rpc.publicnode.com"]];
   const HOSTS = [...BTC, ...ETH, ...NETS.map((n) => [n[0], n[2]])].map((x) => new URL(x[1]).origin);
   const fail = (why) => Object.assign(new Error(why), { why });
@@ -133,7 +133,7 @@ const PQAddr = (() => {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), Math.max(1, Math.min(io.wait || WAIT, (io.end || Infinity) - Date.now())));
     try {
       let r; try { r = await io.fetch(url, { method: body ? "POST" : "GET", ...(body ? { body: JSON.stringify(body), headers: { "content-type": "application/json" } } : {}), signal: ac.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", mode: "cors" }); } catch (e) { throw fail(ac.signal.aborted ? "slow" : "down"); }
-      if (r.status === 429 || r.status === 430) throw fail("busy");
+      if (r.status === 429 || r.status === 430 || r.status === 402) throw fail("busy");
       if (!r.ok) throw fail(r.status >= 500 || r.status === 403 ? "down" : "odd");
       try { return await r.json(); } catch (e) { throw fail(ac.signal.aborted ? "slow" : "odd"); }
     } finally { clearTimeout(t); }

@@ -39,12 +39,23 @@ Input that could be a private key, a recovery phrase or an extended public key i
 
 ## Who receives the address
 
-| Host (allowed in this page's `connect-src` only) | Asked for | Published limits |
+| Host (allowed in this page's `connect-src` only) | Asked for |
+|---|---|
+| `mempool.space`, `blockstream.info` | Every Bitcoin address |
+| `ethereum-rpc.publicnode.com`, `eth.api.pocket.network` | Every Ethereum address. Pocket Network passes the request to one of its [independent node operators](https://docs.pocket.network/foundation/api-portal/) |
+| `bsc-rpc`, `base-rpc`, `arbitrum-one-rpc`, `polygon-bor-rpc`, `optimism-rpc`, `avalanche-c-chain-rpc`, all `.publicnode.com` | An Ethereum address that has sent nothing on Ethereum |
+
+May a free public website let its visitors' browsers call them without a key? Read on 22 December 2026:
+
+| Service | What it says | Limits it publishes |
 |---|---|---|
-| `mempool.space`, `blockstream.info` | Every Bitcoin address | mempool.space: [limits enforced, 429, repeated abuse can be banned](https://mempool.space/docs/faq). Blockstream: none published that we found |
-| `ethereum-rpc.publicnode.com` | Every Ethereum address | [Shared limit, 429, back off; use in apps allowed without a key](https://www.publicnode.com/llms.txt) |
-| `mainnet.gateway.tenderly.co` | Every Ethereum address | [20 read requests per second per IP address, 1 GB a day, without a key](https://docs.tenderly.co/node-rpc/overview) |
-| `bsc-rpc`, `base-rpc`, `arbitrum-one-rpc`, `polygon-bor-rpc`, `optimism-rpc`, `avalanche-c-chain-rpc`, all `.publicnode.com` | An Ethereum address that has sent nothing on Ethereum | As PublicNode |
+| PublicNode, all seven networks | Yes. [Terms](https://www.publicnode.com/terms), "Automated Access": endpoints may be used in production and what they return may be displayed to users; access may not be resold. [Usage notes](https://www.publicnode.com/llms.txt): no account | Shared limit, 429, back off |
+| Pocket Network | Yes, in its documentation: [free for production, no key, no sign-up](https://api.pocket.network/llms.txt); ["moderate production use"](https://docs.pocket.network/foundation/api-portal/). The foundation's general [terms](https://pocket.network/terms-of-use/) do not mention the endpoints and reserve all use it has not authorized. The "fair use policy" is not published anywhere we found, and the portal's own terms link is dead | 2,000 requests per second. We were refused for half a minute after about 20 checks in a row |
+| mempool.space | Not forbidden, and not granted in so many words. The [terms](https://mempool.space/terms-of-service) cover the API and set no rule on who may call it or from where. Its [own library](https://github.com/mempool/mempool.js/blob/a27b4a61e813b2382f927659fae3c437b7369597/README.md) shows other websites how to call it from a page without a key | [Limits enforced, 429, repeated abuse can be banned](https://mempool.space/docs/api/rest) |
+| blockstream.info | Not forbidden, and not granted in so many words. The [terms](https://blockstream.com/terms) do not mention the API. Its [documentation](https://github.com/Blockstream/esplora/blob/ecb8e3fc9e3cc15bde14cfb21c392988f35fa27e/API.md) calls it a public API, and its [API page](https://blockstream.info/docs) sends requests without a key from the browser | None that we found |
+
+Not used: Bitcoin explorers whose terms need an issued key or a customer agreement, or cannot be read; and Tenderly's keyless gateway
+(its [terms](https://tenderly.co/terms-of-service), sections 1.1 and 1.3: personal use, registration required).
 
 One check makes 4 to 14 small requests. They carry no cookie and no referrer. They do show the reader's IP address to these services.
 The page has no analytics script, so its visits are not counted.

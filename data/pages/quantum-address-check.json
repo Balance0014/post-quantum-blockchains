@@ -38,8 +38,8 @@
    "zh": "不要粘贴助记词或私钥，这里用不到。"
   },
   "who": {
-   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space and blockstream.info. Ethereum: PublicNode and Tenderly.",
-   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info。以太坊：PublicNode、Tenderly。"
+   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space and blockstream.info. Ethereum: PublicNode and Pocket Network.",
+   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info。以太坊：PublicNode、Pocket Network。"
   },
   "nojs": {
    "en": "The check needs JavaScript. Without it, the list below tells you by the type of address.",
@@ -749,8 +749,8 @@
       },
       {
        "text": {
-        "en": "Ethereum: PublicNode (run by Allnodes) and Tenderly. If nothing was sent on Ethereum, PublicNode is also asked about the six other networks.",
-        "zh": "以太坊：PublicNode（由 Allnodes 运营）和 Tenderly。如果在以太坊上没有发过交易，还会通过 PublicNode 查另外六个网络。"
+        "en": "Ethereum: PublicNode (run by Allnodes) and Pocket Network, which passes the question to one of its independent node operators. If nothing was sent on Ethereum, PublicNode is also asked about the six other networks.",
+        "zh": "以太坊：PublicNode（由 Allnodes 运营）和 Pocket Network；后者会把查询转给它网络里的一家独立节点运营商。如果在以太坊上没有发过交易，还会通过 PublicNode 查另外六个网络。"
        },
        "src": [
         {
@@ -761,10 +761,17 @@
          }
         },
         {
-         "href": "https://tenderly.co/privacy-policy",
+         "href": "https://docs.pocket.network/foundation/api-portal/",
          "text": {
-          "en": "Tenderly privacy policy",
-          "zh": "Tenderly 隐私政策"
+          "en": "How Pocket Network’s endpoint works",
+          "zh": "Pocket Network 节点说明"
+         }
+        },
+        {
+         "href": "https://pocket.network/privacy-policy/",
+         "text": {
+          "en": "Pocket Network privacy policy",
+          "zh": "Pocket Network 隐私政策"
          }
         }
        ]

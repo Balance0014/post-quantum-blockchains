@@ -55,7 +55,7 @@ CoinGecko
 DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 KOL
-PublicNode Allnodes Tenderly Mainnet xpub IP Cookie
+PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
