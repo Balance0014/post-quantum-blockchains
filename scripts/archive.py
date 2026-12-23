@@ -2,11 +2,12 @@
 """Render and keep the images of one data version: every home chart and every chain's share card, in English and Chinese,
 as PNG and SVG with our credit lines, chart ID and logo printed on them, plus the data files of that version and a
 SHA256SUMS of all of them.
-They go to archive/v/<version>/ and are never changed afterwards: the site serves them at /v/<version>/, uses the
+They go to archive/v/<version>/ and are never changed afterwards (for versions up to 0.7.30 the deploy serves smaller
+PNGs: scripts/shrink_archive.py, docs/archive.md): the site serves them at /v/<version>/, uses the
 current version's chain cards as link previews (og:image), and /verify/ opens an ID such as v0.5-C03.
 
 Usage:
-  python3 scripts/archive.py           render archive/v/<data version>/ (needs Chrome and Node 22+; refuses if it exists)
+  python3 scripts/archive.py           render archive/v/<data version>/ (needs Chrome, Node 22+ and Pillow; refuses if it exists)
   python3 scripts/archive.py --check   exit 1 if the current data version has no archive, its images no longer match
                                        the data, or an archived file was changed (no Chrome needed)
   python3 scripts/archive.py --release-check SITE
@@ -32,9 +33,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site as B  # noqa: E402
 import embeds as E  # noqa: E402
+import shrink_archive as SA  # noqa: E402
 
 ROOT = B.ROOT
-DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'chart-algorithm-map.csv', 'stage-history.csv')
+DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'chart-algorithm-map.csv', 'stage-history.csv', 'x-posts-daily.csv')
+# data files a version may lack: archived when the build serves them. No version up to 0.7.30 has the daily X counts
+OPTIONAL_DATA = ('x-posts-daily.csv',)
+LAST_TRUECOLOUR = (0, 7, 30)  # up to here the archived PNGs are full colour and lack OPTIONAL_DATA; later ones have a palette
+
+
+def number(version):
+    """'0.7.30' as (0, 7, 30), to compare versions."""
+    return tuple(int(x) for x in version.split('.'))
 
 
 def current():
@@ -58,6 +68,11 @@ def check():
             p = m.parent / rel
             if not p.exists() or sha(p) != h:
                 errors.append(f'archive/v/{man["version"]}/{rel} was changed or removed; archived files never change')
+        if number(man['version']) > LAST_TRUECOLOUR:
+            big = [p for p in sorted(m.parent.rglob('*.png')) if SA.truecolour(p.read_bytes()[:26])]
+            if big:
+                errors.append(f'archive/v/{man["version"]}/ has {len(big)} full-colour PNGs (e.g. {big[0].name}), more than twice '
+                              'the size they should be: delete the folder and run scripts/archive.py with Pillow installed')
     m = B.ARCHIVE / cur['version'] / 'manifest.json'
     if not m.exists():
         errors.append(f'data version {cur["version"]} has no archived images. Run: python3 scripts/archive.py')
@@ -111,6 +126,9 @@ def data_drift(folder, site):
     out = []
     for f in DATA_FILES:
         a, b = folder / 'data' / f, Path(site) / 'data' / f
+        old = re.fullmatch(r'[\d.]+', folder.name) and number(folder.name) <= LAST_TRUECOLOUR
+        if f in OPTIONAL_DATA and not a.exists() and (old or not b.exists()):
+            continue
         if not a.exists() or not b.exists():
             out.append(f'{f}: {"not archived" if not a.exists() else "not in the built site"}')
             continue
@@ -150,26 +168,14 @@ def release_check(site):
 
 
 def shrink(folder):
-    """Fewer bytes per PNG with no visible change: pngquant when installed, else a 256-colour palette with Pillow."""
-    pngs = list(folder.rglob('*.png'))
-    if shutil.which('pngquant'):
-        for p in pngs:
-            subprocess.run(['pngquant', '--force', '--skip-if-larger', '--quality', '80-98', '--output', str(p), '--', str(p)], check=False)
-        return
+    """Every PNG with a 256-colour palette, so a version takes less than half the room (scripts/shrink_archive.py)."""
     try:
-        from PIL import Image
+        import PIL  # noqa: F401
     except ImportError:
-        print('note: neither pngquant nor Pillow is installed; PNGs are kept as Chrome wrote them', file=sys.stderr)
-        return
-    for p in pngs:
-        before = p.stat().st_size
-        tmp = p.with_suffix('.q.png')
-        with Image.open(p) as im:
-            im.convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(tmp, optimize=True)
-        if tmp.stat().st_size < before:
-            tmp.replace(p)
-        else:
-            tmp.unlink()
+        sys.exit('Pillow is missing, and without it the archive is more than twice the size it should be: '
+                 'run this with a Python that has Pillow')
+    for p in folder.rglob('*.png'):
+        p.write_bytes(SA.smaller(p.read_bytes()))
 
 
 def credit_fields(version, rel):
@@ -234,14 +240,15 @@ def render():
         stamp(out, cur['version'])
         (out / 'data').mkdir()
         for f in DATA_FILES:
-            shutil.copyfile(site / 'data' / f, out / 'data' / f)
+            if f not in OPTIONAL_DATA or (site / 'data' / f).exists():
+                shutil.copyfile(site / 'data' / f, out / 'data' / f)
         # SHA256SUMS: every image and data file of this version, for `sha256sum -c SHA256SUMS` in a downloaded copy
         files = sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file())
         (out / 'SHA256SUMS').write_text(''.join(f'{sha(out / f)}  {f}\n' for f in files), encoding='utf-8')
         files = sorted(files + ['SHA256SUMS'])
         manifest = {'version': cur['version'], 'release': cur['release'], 'date': cur['date'], 'fingerprint': cur['fingerprint'],
                     'cards_fingerprint': cur['cards_fingerprint'], 'stable_fingerprint': cur['stable_fingerprint'], 'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
-                    'data': list(DATA_FILES), 'sha256': {f: sha(out / f) for f in files}}
+                    'data': [f for f in DATA_FILES if (out / 'data' / f).exists()], 'sha256': {f: sha(out / f) for f in files}}
         (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         B.ARCHIVE.mkdir(parents=True, exist_ok=True)
         shutil.copytree(out, dest)
