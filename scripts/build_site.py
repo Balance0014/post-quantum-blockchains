@@ -472,6 +472,13 @@ def algo_params(c, sizes):
 # "ML-DSA-44 together with Schnorr" and "Ed25519 plus ML-DSA-65 (both signatures required)" are hybrid signatures too: until 0.7.31 those
 # two pages said "Hybrid signature: No" under a table that said the opposite (tests/test_pq_pages.py holds the two together)
 HYBRID = re.compile(r'\bhybrid\b|paired with|together with|both (?:signatures )?required', re.I)
+def hybrid_of(c):
+    """True when the chain's own scheme is hybrid; 'some' when only one of its account types is (Starknet's Bramble class, 12-24)."""
+    if HYBRID.search(c['algo']['en']):
+        return True
+    return 'some' if any(r['role'] in ('default', 'selectable') and HYBRID.search(r['note']['en']) for r in c.get('sig_sets') or [] if r.get('note')) else False
+
+
 COVERAGE = {5: 'default', 4: 'optin', 3: 'testnet'}
 DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
@@ -1008,7 +1015,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # 0.7.31: the way from stage to stage, as the steps on the chain page, the timeline and the comparison show it (scripts/steps.py)
         'tags': SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': hybrid_of(c),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',

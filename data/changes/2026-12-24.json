@@ -131,6 +131,11 @@
      "field": "data",
      "en": "Added the maximum supply, 100 billion CRO, and how new CRO is issued.",
      "zh": "补上最大供应量 1000 亿 CRO，以及新 CRO 怎么发行。"
+    },
+    {
+     "field": "data",
+     "en": "Burning filled in as \"Yes\": part of the new CRO goes to a pool that votes then burn, 428 million CRO in five burns so far.",
+     "zh": "销毁一栏补为「有」：新发的 CRO 有一部分进公共池，再由投票销毁，五次共 4.28 亿枚。"
     }
    ]
   },
@@ -330,6 +335,11 @@
      "field": "data",
      "en": "Corrected: the page called the launch of 27 April 2026 media reports only; the genesis block in the node code carries that date.",
      "zh": "更正：页面原来写 2026-04-27 上线仅有媒体报道；节点代码里的创世区块就是这个日期。"
+    },
+    {
+     "field": "note",
+     "en": "The fix for the 32nd signature is an open pull request, not yet merged.",
+     "zh": "第 32 个签名的修复还是未合并的 PR。"
     }
    ]
   },
@@ -383,6 +393,11 @@
      "field": "latest",
      "en": "Now March 2023.",
      "zh": "现为 2023 年 3 月。"
+    },
+    {
+     "field": "timeline",
+     "en": "The launch entry now gives both dates: block 1 on 13 January 2023, and the launch in March 2023 by the project's account.",
+     "zh": "上线那条写明两个日期：第 1 个区块是 2023-01-13；项目方说主网 2023 年 3 月上线。"
     }
    ]
   },
@@ -455,6 +470,11 @@
      "field": "data",
      "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
      "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
+    },
+    {
+     "field": "data",
+     "en": "Supply corrected: a fixed 1 billion ZTPHY. The page said there was no maximum.",
+     "zh": "更正供应量：固定 10 亿 ZTPHY。此前页面写没有上限。"
     }
    ]
   },
@@ -488,6 +508,11 @@
      "field": "data",
      "en": "Corrected: the page said the plan with The Vault was known only from media; The Vault published the joint announcement on 11 Nov 2026. The stage stays 0.",
      "zh": "更正：页面原来写与 The Vault 的计划只有媒体报道；The Vault 2026-11-11 发布了联合公告。阶段仍为 0。"
+    },
+    {
+     "field": "data",
+     "en": "\"Consensus\" no longer names ZKsync OS, which is the software that runs transactions. ADI is a zk rollup that settles on Ethereum.",
+     "zh": "「共识机制」一栏去掉了 ZKsync 的软件名：它负责执行交易，不是共识；ADI 是在以太坊上结算的 zk Rollup。"
     }
    ]
   },
@@ -855,6 +880,11 @@
      "field": "data",
      "en": "Added: accounts will not switch by themselves; the draft SIP has holders move funds to a new address, first by choice and later as a requirement.",
      "zh": "补上：账户不会自动切换；按 SIP 草案，持币人要把资产转到新地址，先自愿、以后强制。"
+    },
+    {
+     "field": "data",
+     "en": "Burning filled in as \"Yes\": the STX paid to register a name in the chain's naming contract is destroyed.",
+     "zh": "销毁一栏补为「有」：在链自带的域名合约里注册名字，付的 STX 会销毁。"
     }
    ]
   },
@@ -960,6 +990,16 @@
      "field": "note",
      "en": "Added the plan for the first half of 2027: ML-DSA-87, SLH-DSA and post-quantum encryption.",
      "zh": "补上 2027 年上半年的计划：ML-DSA-87、SLH-DSA 和抗量子加密。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the official Wallet SDK 1.9.0 of 21 December, which signs with ML-DSA-65.",
+     "zh": "补上 12 月 21 日的官方钱包开发包 1.9.0，能用 ML-DSA-65 签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
     }
    ]
   },
@@ -1027,6 +1067,11 @@
      "field": "latest",
      "en": "Now 22 Dec 2026.",
      "zh": "现为 2026-12-22。"
+    },
+    {
+     "field": "since",
+     "en": "The draft for ML-DSA-87 keys (HIP-1594) dates from 12 December, not 16 December.",
+     "zh": "ML-DSA-87 密钥草案（HIP-1594）的日期是 12 月 12 日，不是 16 日。"
     }
    ]
   },
@@ -1041,6 +1086,11 @@
      "field": "data",
      "en": "Corrected: the page said RFC #165 waits for NIST's final Falcon standard; only its hybrid Falcon accounts do, and its SLH-DSA accounts can go first. Its last change was on 27 November, not 8 December.",
      "zh": "更正：页面原来写 RFC #165 要等 NIST 的 Falcon 标准定稿；只有其中的 Falcon 混合账户要等，SLH-DSA 账户可以先做。它最近一次改动是 11 月 27 日，不是 12 月 8 日。"
+    },
+    {
+     "field": "data",
+     "en": "Burning corrected to \"No\": since the November runtime, coretime revenue, treasury burns and slashes go to a protocol account and are no longer destroyed.",
+     "zh": "销毁一栏更正为「无」：11 月的运行时之后，核心时间收入、国库销毁和罚没的 DOT 都转进协议账户，不再销毁。"
     }
    ]
   },
@@ -1089,6 +1139,11 @@
      "field": "timeline",
      "en": "Added the 18 Dec 2026 row: open pull requests for ML-DSA in the node software.",
      "zh": "补上 2026-12-18 一行：节点软件里加入 ML-DSA 的几个未合并 PR。"
+    },
+    {
+     "field": "data",
+     "en": "Added Ava Labs' target for Quill on the C-Chain: the first quarter of 2027, after an audit.",
+     "zh": "补上 Ava Labs 的目标：审计通过后，2027 年第一季度 Quill 上 C 链。"
     }
    ]
   },
@@ -1132,6 +1187,11 @@
      "field": "data",
      "en": "Added how many coins have an exposed public key: 132.0 million ETC, counted by Classix on 8 October 2026.",
      "zh": "补上公钥已公开的币有多少：1.32 亿枚 ETC，Classix 于 2026-10-08 统计。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the ML-DSA precompile code is an open pull request, not merged. \"What holders can do\" now names the third-party contract on mainnet.",
+     "zh": "更正：ML-DSA 预编译的代码还是未合并的 PR。「持币人要做什么」补上主网上的第三方合约。"
     }
    ]
   },
@@ -1170,6 +1230,11 @@
      "field": "latest",
      "en": "Now 23 Dec 2026.",
      "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Added the roadmap's nearest target: account authentication on the public alpha testnet in January 2027.",
+     "zh": "补上路线图最近的目标：2027 年 1 月，账户认证上公开 alpha 测试网。"
     }
    ]
   },
@@ -1189,6 +1254,16 @@
      "field": "timeline",
      "en": "Added the 7 and 17 Dec 2026 rows: post-quantum Platform addresses in the development branch, and a draft that would freeze large ECDSA-only coins.",
      "zh": "补上 2026-12-07 和 12-17 两行：开发分支里的抗量子 Platform 地址，以及冻结大额 ECDSA 币的草案。"
+    },
+    {
+     "field": "note",
+     "en": "Corrected: a rule that stops today's signatures is not written yet. What exists is a draft for amounts over 100 DASH, with its code not merged.",
+     "zh": "更正：停用现有签名的规则还没有写成代码；现有的是针对超过 100 DASH 的草案，代码未合并。"
+    },
+    {
+     "field": "data",
+     "en": "The signature table now lists Dash Platform's ML-DSA-44 and SLH-DSA identity keys, both in the development branch.",
+     "zh": "签名表补上 Dash Platform 身份用的 ML-DSA-44 和 SLH-DSA，都只在开发分支。"
     }
    ]
   },
@@ -1237,6 +1312,11 @@
      "field": "note",
      "en": "Added: post-quantum consensus is planned for the upgrade after Vienna.",
      "zh": "补上：抗量子共识计划放进 Vienna 之后的下一次升级。"
+    },
+    {
+     "field": "since",
+     "en": "ML-DSA-44 on a test network dates from 24 September, when Quantumnet opened; 3 February was the day the switch was added to the code.",
+     "zh": "测试网上的 ML-DSA-44 从 9 月 24 日 Quantumnet 开放算起；2 月 3 日是代码里加上开关的日子。"
     }
    ]
   },
@@ -1251,6 +1331,11 @@
      "field": "data",
      "en": "Corrected: the page said that no devnet can be reached by the public; four answer. They are devnets and change no stage. The prototypes are named in full: XMSS and Falcon, for validators only.",
      "zh": "更正：页面原来写没有公众能连上的开发网，实际有 4 个能连。它们是开发网，不影响阶段。原型的名称写全：XMSS 和 Falcon，都只用于验证者。"
+    },
+    {
+     "field": "data",
+     "en": "Burning corrected to \"No\": on mainnet the whole fee goes to the masternode owner, and burning the base fee is still a proposal.",
+     "zh": "销毁一栏更正为「无」：主网上手续费全部给主节点的所有者，销毁基础费还只是提案。"
     }
    ]
   },
@@ -1322,6 +1407,11 @@
      "field": "latest",
      "en": "The newest item is a roadmap page without a date.",
      "zh": "最新一条是没写日期的路线图页。"
+    },
+    {
+     "field": "data",
+     "en": "The opening answer now also names the new signature schemes that the roadmap says it will explore.",
+     "zh": "开头的回答补上：路线图还写了要「探索」新的签名方案。"
     }
    ]
   },
@@ -1341,6 +1431,11 @@
      "field": "data",
      "en": "The page said this was not stated; the project's own plan states it.",
      "zh": "页面原来写未说明；项目自己的计划里写了。"
+    },
+    {
+     "field": "timeline",
+     "en": "The draft for post-quantum f5 addresses (pull request #1339) has been ready for review since 21 December.",
+     "zh": "抗量子 f5 地址的草案（PR #1339）12 月 21 日已转为待评审。"
     }
    ]
   },
@@ -1365,6 +1460,11 @@
      "field": "timeline",
      "en": "Added 5 October 2026: a testnet transaction signed with an ML-DSA key in a phone's hardware.",
      "zh": "补上 2026-10-05：用手机硬件里的 ML-DSA 密钥签的一笔测试网交易。"
+    },
+    {
+     "field": "data",
+     "en": "\"Hybrid signature\" now reads \"On some accounts\": by default the Bramble account class needs the Stark signature and a post-quantum one. The page had said No.",
+     "zh": "「混合签名」改为「部分账户是」：Bramble 账户类默认要 Stark 签名和抗量子签名两个都有。此前页面写「否」。"
     }
    ]
   },
@@ -1408,6 +1508,11 @@
      "field": "note",
      "en": "The page now says how many coins were created for the project or earlier holders at the start.",
      "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
+    },
+    {
+     "field": "data",
+     "en": "New warning for users of the abewalletmlp command-line wallet, from the project's notice of October 2026.",
+     "zh": "新增提醒，写给用命令行钱包 abewalletmlp 的人，出自项目 2026 年 10 月的公告。"
     }
    ]
   },
@@ -1427,6 +1532,16 @@
      "field": "latest",
      "en": "The newest item is now the developer package of 19 December.",
      "zh": "最新一条改为 12-19 的开发者工具包。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added a draft RFC of March 2025 for multisig accounts that mix secp256k1 and SPHINCS+ keys.",
+     "zh": "补上 2025 年 3 月的 RFC 草案：多签账户可以混用 secp256k1 和 SPHINCS+ 密钥。"
+    },
+    {
+     "field": "stage",
+     "en": "The step to stage 3 now shows its record, the testnet deployment of November 2025.",
+     "zh": "阶段 3 那一步补上记录：2025 年 11 月部署到测试网。"
     }
    ]
   },
@@ -1651,6 +1766,11 @@
      "field": "note",
      "en": "The page now says how many coins were created for the project or earlier holders at the start.",
      "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two early entries of QRL 2.0 corrected: the public devnet ran from September 2022, and Testnet V1 (Q1 2025) signed with Dilithium, not yet ML-DSA.",
+     "zh": "更正 QRL 2.0 的两条早期进展：公开开发网 2022 年 9 月就在运行；2025 年第一季度的测试网 V1 用的是 Dilithium，还不是 ML-DSA。"
     }
    ]
   },
@@ -1684,6 +1804,11 @@
      "field": "timeline",
      "en": "Added 24 January 2022.",
      "zh": "补上 2022-01-24。"
+    },
+    {
+     "field": "data",
+     "en": "Added that the protocol also accepts Ed25519 signatures, which are not post-quantum either.",
+     "zh": "补上：协议也接受 Ed25519 签名，它同样不抗量子。"
     }
    ]
   },
@@ -1722,6 +1847,21 @@
      "field": "latest",
      "en": "Now 20 December 2026.",
      "zh": "现为 2026-12-20。"
+    },
+    {
+     "field": "note",
+     "en": "Corrected: the planned step protects only coins moved to a new hashed address; coins left where they are stay uncovered.",
+     "zh": "更正：计划中的那一步只保护转进新哈希地址的币，留在原地址的不受保护。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected: the code merged in December adds a hash next to each public key; keys are still visible.",
+     "zh": "更正：12 月合并的代码只是在公钥旁边多存一份哈希，公钥仍然可见。"
+    },
+    {
+     "field": "data",
+     "en": "Basic facts filled in: no maximum supply (every block creates 360 MINA), and the 1 MINA paid to open an account is destroyed.",
+     "zh": "补全基本情况：供应没有上限（每个区块新增 360 MINA）；开新账户付的 1 MINA 会销毁。"
     }
    ]
   },
@@ -1794,6 +1934,11 @@
      "field": "data",
      "en": "The desktop wallet gives reusable MSS addresses by default; the command line gives one-time WOTS addresses. The page now says that the chain was reset in April 2026.",
      "zh": "桌面钱包默认给可重复使用的 MSS 地址；命令行给一次性的 WOTS 地址。页面现在写明链在 2026 年 4 月重置过。"
+    },
+    {
+     "field": "data",
+     "en": "Issuance now reads \"Ongoing issuance\" instead of \"Other\": after the last halving every block still creates 1 MDS, with no maximum.",
+     "zh": "发行方式由「其他」改为「持续增发」：最后一次减半后，每个区块仍新增 1 MDS，没有上限。"
     }
    ]
   },
@@ -1832,6 +1977,11 @@
      "field": "data",
      "en": "Audit: none, by its own README.",
      "zh": "审计：README 自述没有。"
+    },
+    {
+     "field": "timeline",
+     "en": "The network rules that name ML-DSA-87 were published on 16 December, not 18 December.",
+     "zh": "写明 ML-DSA-87 的网络规则是 12 月 16 日公布的，不是 18 日。"
     }
    ]
   },
@@ -1861,6 +2011,16 @@
      "field": "data",
      "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
      "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
+    },
+    {
+     "field": "data",
+     "en": "Supply corrected: about 5.01 billion QOR at most (4.42 billion at genesis plus a hard total of 590 million new coins). The page said there was no maximum.",
+     "zh": "更正供应量：最多约 50.1 亿 QOR（创世 44.2 亿，加上总量封顶 5.9 亿的增发）。此前页面写没有上限。"
+    },
+    {
+     "field": "data",
+     "en": "The validators’ ML-DSA-65 keys now have a row in the signature table; the page had said ML-DSA-87 was the only scheme.",
+     "zh": "签名表加上验证者用的 ML-DSA-65；此前页面写只有 ML-DSA-87 一种。"
     }
    ]
   },
@@ -1875,6 +2035,11 @@
      "field": "data",
      "en": "The current whitepaper rejects ECDSA without exception, so the line about a temporary switch is gone.",
      "zh": "现版白皮书一律拒绝 ECDSA，所以删去「可以临时启用」那句。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the project's own wallet (Android and browser extensions), which the page had missed.",
+     "zh": "补上项目自己的钱包（安卓和浏览器扩展），此前页面漏了。"
     }
    ]
   },
@@ -1913,6 +2078,11 @@
      "field": "data",
      "en": "SLH-DSA seals have been in anchor certificates since block 17,047,600 (4 September 2026).",
      "zh": "SLH-DSA 封印自第 17,047,600 个区块（2026-09-04）起就在锚定证书里。"
+    },
+    {
+     "field": "since",
+     "en": "The validators' Falcon-512 seals date from 9 August (block 13,014,000), not 4 September, when SLH-DSA was added.",
+     "zh": "验证者的 Falcon-512 封印从 8 月 9 日（区块 13,014,000）开始；9 月 4 日是加上 SLH-DSA 的日子。"
     }
    ]
   },
@@ -1927,6 +2097,11 @@
      "field": "data",
      "en": "The home page does show live block heights; we had read the page before its script filled them in.",
      "zh": "官网首页显示的是实时区块高度；此前读到的是脚本填数之前的页面。"
+    },
+    {
+     "field": "note",
+     "en": "Added the upgrade that DIL nodes and wallets need before block 145,000.",
+     "zh": "补上 DIL 节点和钱包在第 145,000 个区块前要做的升级。"
     }
    ]
   },
@@ -1946,6 +2121,11 @@
      "field": "latest",
      "en": "Now 6 December 2026.",
      "zh": "现为 2026-12-06。"
+    },
+    {
+     "field": "note",
+     "en": "New warning: wallet backups made before v0.4.2 may hold private keys unencrypted.",
+     "zh": "新增提醒：v0.4.2 之前做的钱包备份，私钥可能没有加密。"
     }
    ]
   },
@@ -1989,6 +2169,16 @@
      "field": "data",
      "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
      "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the official roadmap of 16 December: four more upgrades, no dates.",
+     "zh": "补上 12 月 16 日的官方路线图：还有四次升级，没有日期。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: fees above what staking rewards need are burned; the page had said nothing is.",
+     "zh": "更正：手续费超过质押奖励所需的部分会销毁；此前页面写没有销毁。"
     }
    ]
   },
@@ -2051,6 +2241,11 @@
      "field": "note",
      "en": "The page now says how many coins were created for the project or earlier holders at the start.",
      "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the official phone wallet, which has signed with ML-DSA-65 since 2 November.",
+     "zh": "补上官方手机钱包：11 月 2 日起能用 ML-DSA-65 签名。"
     }
    ]
   },
@@ -2089,6 +2284,11 @@
      "field": "data",
      "en": "5 of the 60 latest blocks carried transactions on 24 December 2026; asset tokens signed with ML-DSA-87 are not switched on; the audit text is corrected.",
      "zh": "2026-12-24 最近 60 个区块里 5 个带交易；用 ML-DSA-87 签名的资产代币主网未启用；审计说明已改正。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the recovery phrase does not bring back swaps in progress; they are stored only in the wallet file.",
+     "zh": "更正：恢复短语找不回进行中的互换，它们只存在钱包文件里。"
     }
    ]
   },
@@ -2113,6 +2313,11 @@
      "field": "latest",
      "en": "Now 23 October 2026.",
      "zh": "现为 2026-10-23。"
+    },
+    {
+     "field": "data",
+     "en": "New warning: coins at short (dCTIDH) addresses made before v0.3 have to be moved to a current-format address. The page had said there was nothing to move.",
+     "zh": "新增提醒：v0.3 之前生成的短地址（dCTIDH）里的币要转到新格式地址。此前页面写没有需要迁移的币。"
     }
    ]
   },
@@ -2184,6 +2389,16 @@
      "field": "data",
      "en": "The known vulnerabilities named on 31 March 2026 are those of the launch, not of the version running now.",
      "zh": "2026-03-31 那行写的已知漏洞是上线时的，不是现在运行的版本。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the zkVM announcement of 23 December, with a browser demo of the post-quantum prover.",
+     "zh": "补上 12 月 23 日改用 zkVM 的公告，和抗量子证明程序的浏览器演示。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
     }
    ]
   },
@@ -2213,6 +2428,11 @@
      "field": "latest",
      "en": "Now 23 December 2026.",
      "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Burning corrected to \"No\": only block rewards withheld from penalised validators are destroyed, and penalties do not count.",
+     "zh": "销毁一栏更正为「无」：只有受罚验证者拿不到的出块奖励会销毁，处罚不算。"
     }
    ]
   },
@@ -2227,6 +2447,20 @@
      "field": "note",
      "en": "The page now says how many coins were created for the project or earlier holders at the start.",
      "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
+    }
+   ]
+  },
+  {
+   "chain": "kusama",
+   "short": {
+    "en": "Basic facts",
+    "zh": "基本情况"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Maximum supply filled in as \"No maximum\": Kusama keeps issuing about 10% new KSM a year.",
+     "zh": "供应上限补为「无上限」：Kusama 每年持续增发约 10% 的 KSM。"
     }
    ]
   }

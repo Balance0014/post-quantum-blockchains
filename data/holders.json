@@ -488,8 +488,8 @@
    "zh": "关注让 Falcon-512 成为默认的节点版本；5.1.6 版本仍需自行选用。"
   },
   "action": {
-   "en": "Opt in by switching your signature chain from Brainpool to Falcon-512 with the profile update command; until you do, the account stays classical.",
-   "zh": "用 profile update 命令把签名链从 Brainpool 换成 Falcon-512 即可选用；在此之前账户仍用传统密钥。"
+   "en": "Opt in by switching your signature chain from Brainpool to Falcon-512 with the profile update command; until you do, the account stays classical. A new account can also be created with Falcon-512 directly.",
+   "zh": "用 profile update 命令把签名链从 Brainpool 换成 Falcon-512 即可选用；在此之前账户仍用传统密钥。新账户也可以在创建时直接选 Falcon-512。"
   },
   "stage": 4,
   "answer": {
@@ -585,8 +585,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Signs with Rainbow or UOV by default; addresses from before the upgrade of 1 Feb 2023 still use the old parameters.",
-   "zh": "默认用 Rainbow 或 UOV 签名；2023-02-01 升级前的旧地址仍用旧参数。"
+   "en": "Signs with Rainbow by default, or UOV; addresses from before 1 Feb 2023 use the old parameters.",
+   "zh": "默认用 Rainbow 签名，可选 UOV；2023-02-01 升级前的旧地址仍用旧参数。"
   },
   "signs": {
    "en": "Rainbow or UOV (multivariate)",
@@ -672,8 +672,8 @@
    "zh": "关注下一次硬分叉 Blanc 的确定日期（路线图写 2027 年，待定），以及 Abelian 关于 10 月公开的漏洞是否被用过的说明。"
   },
   "action": {
-   "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis. If you run a node, use abec v3.3.0 or later, which fixes the flaw disclosed in October 2026.",
-   "zh": "没有需要迁移的币：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。如果你运行节点，要用 abec v3.3.0 或更新的版本，它修复了 2026 年 10 月公开的漏洞。"
+   "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis. If you run a node, use abec v3.3.0 or later, which fixes the flaw disclosed in October 2026. If others may have seen what the abewalletmlp tool printed when you made a wallet, make a new one with v3.1.0 and move your coins.",
+   "zh": "没有需要迁移的币：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。如果你运行节点，要用 abec v3.3.0 或更新的版本，它修复了 2026 年 10 月公开的漏洞。用命令行工具 abewalletmlp 建的钱包，当时的输出可能被别人看到的话，用 v3.1.0 新建一个，把币转过去。"
   },
   "stage": 5,
   "answer": {
@@ -976,8 +976,8 @@
    "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   "en": "Ethereum Classic itself has no post-quantum step to take yet. The skinnyCAT contract works on mainnet, but it is a third party's unaudited demo.",
+   "zh": "以太经典本身还没有可做的抗量子操作。skinnyCAT 合约在主网能用，但它是第三方的演示，没有审计。"
   },
   "stage": 2,
   "answer": {
@@ -1197,6 +1197,10 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "when": {
+   "en": "Ava Labs' target for Quill on the C-Chain: Q1 2027, after an audit.",
+   "zh": "Ava Labs 的目标：审计通过后，2027 年第一季度 Quill 上 C 链。"
   }
  },
  "polkadot": {
@@ -1461,8 +1465,8 @@
    "zh": "关注主网上能读到的 ML-DSA-65 交易或参数，以及钱包支持。"
   },
   "action": {
-   "en": "Canton says participants can opt in by moving assets to a compatible wallet, and that wallet support varies at launch. The official Wallet Gateway still had open tasks for ML-DSA on 22 Dec 2026.",
-   "zh": "Canton 称参与方把资产转到兼容的钱包就能选用，各钱包的支持情况目前不一；2026-12-22 时，官方 Wallet Gateway 的 ML-DSA 任务仍未完成。"
+   "en": "Canton says participants can opt in by moving assets to a compatible wallet, and that wallet support varies at launch. Its Wallet SDK for developers signs with ML-DSA-65 since 21 Dec 2026; the official Wallet Gateway still had open tasks for it on 22 Dec.",
+   "zh": "Canton 称参与方把资产转到兼容的钱包就能选用，各钱包的支持情况目前不一。给开发者的 Wallet SDK 自 2026-12-21 起能用 ML-DSA-65 签名；官方 Wallet Gateway 到 12-22 还没做完这部分。"
   },
   "stage": 1,
   "answer": {
@@ -1826,8 +1830,8 @@
  },
  "splendor-quantum": {
   "today": {
-   "en": "Native SPLD on Splendor Quantum uses ML-DSA-65 by default: every address and every transfer is signed with it.",
-   "zh": "Splendor Quantum 上的原生 SPLD 默认使用 ML-DSA-65：每个地址和每笔转账都用它签名。"
+   "en": "Native SPLD on Splendor Quantum uses ML-DSA-65 by default: every address and every transfer is signed with it. The official Splendor Wallet app (iPhone and Android) and a Chrome extension both sign with it.",
+   "zh": "Splendor Quantum 上的原生 SPLD 默认使用 ML-DSA-65：每个地址和每笔转账都用它签名。官方手机钱包 Splendor Wallet（iOS、安卓）和 Chrome 扩展都用它签名。"
   },
   "signal": {
    "en": "Watch for the bridge from legacy chain 2691 to be published, which starts the 90-day 1:1 migration window, and for validator admission to open.",
@@ -2018,8 +2022,8 @@
    "zh": "关注是否开放验证节点、出现第三方浏览器或节点、外部审计，以及改用 FIPS 204 的 ML-DSA。"
   },
   "action": {
-   "en": "The node can be built from source; the wallet SDKs for Go and TypeScript derive Dilithium3 keys. No public staking and no exchange listing.",
-   "zh": "可从源码编译节点；Go 和 TypeScript 钱包 SDK 能派生 Dilithium3 密钥。没有公开质押，没有交易所上架。"
+   "en": "The project's website offers an official wallet with Dilithium accounts, for Android, Chrome, Edge and Firefox; we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. No public staking and no exchange listing.",
+   "zh": "项目官网提供官方钱包，账户用 Dilithium，有安卓版和 Chrome、Edge、Firefox 扩展；我们没有试用过。开发者可以从源码编译节点，或用 Go 和 TypeScript SDK。没有公开质押，没有交易所上架。"
   },
   "stage": 5,
   "answer": {
@@ -2381,8 +2385,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "Targets: precompiles in January 2027, accounts in Q1 2027, consensus in H1 2027.",
-   "zh": "目标：2027 年 1 月预编译，第一季度账户，上半年共识。"
+   "en": "Targets: precompiles and an account testnet in January 2027, accounts in Q1, consensus in H1.",
+   "zh": "目标：2027 年 1 月预编译和账户测试网，第一季度账户，上半年共识。"
   }
  },
  "ozone-chain": {
@@ -2400,8 +2404,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Accounts sign with ECDSA; the roadmap only lists quantum-resistant links between nodes.",
-   "zh": "账户用 ECDSA 签名；路线图只列了节点之间的抗量子通道。"
+   "en": "Accounts sign with ECDSA; the roadmap plans node links and only \"explores\" new signatures.",
+   "zh": "账户用 ECDSA 签名；路线图只排了节点通道，新签名方案还在「探索」。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -2460,8 +2464,8 @@
  },
  "decred": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: spending uses secp256k1 signatures.",
-   "zh": "协议层没有：花费用的是传统的 secp256k1 签名。"
+   "en": "Nothing post-quantum at the protocol level: spending uses secp256k1 signatures, and the protocol also accepts Ed25519. Neither is post-quantum.",
+   "zh": "协议层没有：花费用 secp256k1 签名，协议也接受 Ed25519；两种都不抗量子。"
   },
   "signal": {
    "en": "Watch for a post-quantum signature proposal in decred/dcps; the post-quantum part of dcrd 2.0.0 protects only the mixing key exchange.",
@@ -2477,8 +2481,8 @@
    "zh": "花费用 secp256k1 签名；只有混币用了抗量子密钥交换。"
   },
   "signs": {
-   "en": "secp256k1",
-   "zh": "secp256k1"
+   "en": "secp256k1; Ed25519 is also accepted",
+   "zh": "secp256k1；也接受 Ed25519"
   }
  },
  "kaia": {
@@ -2668,8 +2672,8 @@
    "zh": "关注对 STARK 零知识掩码的独立审计。"
   },
   "action": {
-   "en": "Nothing to move, as there are no classical-key coins; the recovery phrase is the only backup.",
-   "zh": "没有需要迁移的币；恢复短语是唯一的备份。"
+   "en": "Nothing to move, as there are no classical-key coins. Keep the recovery phrase; swaps in progress are stored only in the wallet file, so finish or refund them before relying on the phrase alone.",
+   "zh": "没有需要迁移的币。记好恢复短语；进行中的互换只存在钱包文件里，只靠短语恢复之前，要先完成或退款。"
   },
   "stage": 5,
   "answer": {
@@ -2691,8 +2695,8 @@
    "zh": "关注独立审计；它是 Neptune Cash 的分叉，用的是同一套证明系统。"
   },
   "action": {
-   "en": "Nothing to move, as there are no classical-key coins; keep the wallet file private and backed up.",
-   "zh": "没有需要迁移的币；钱包文件要保密并备份。"
+   "en": "If you used a short (dCTIDH) address made before v0.3, move those coins to a current-format address. Other coins need no move; keep the wallet file private and backed up.",
+   "zh": "用过 v0.3 之前生成的短地址（dCTIDH）的，要把那些币转到新格式地址。其他的币不用搬；钱包文件要保密并备份。"
   },
   "stage": 5,
   "answer": {
@@ -3026,8 +3030,8 @@
    "zh": "Schnorr 或 ECDSA"
   },
   "when": {
-   "en": "Target: a fully post-quantum network by the end of 2027.",
-   "zh": "目标：2027 年底前全网抗量子。"
+   "en": "Targets: Alpha V7 in Q1 2027; a fully post-quantum network by the end of 2027.",
+   "zh": "目标：2027 年第一季度 Alpha V7；2027 年底前全网抗量子。"
   }
  },
  "quantum-bitcoin": {

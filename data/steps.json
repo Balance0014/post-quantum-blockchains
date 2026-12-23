@@ -384,6 +384,14 @@
    "old_coins": {
     "value": "new_address",
     "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/docs/simple.md"
+   },
+   "path": {
+    "3": {
+     "date": "2025-11-25",
+     "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script#testnet",
+     "zh": "SPHINCS+ 锁定脚本部署到公开测试网。",
+     "en": "Deployed the SPHINCS+ lock script on the public testnet."
+    }
    }
   },
   "mochimo": {
@@ -617,9 +625,6 @@
     "zh": "一份抗量子 ACP 合并（ACP-312 到 314 都是草案）",
     "en": "A post-quantum ACP merged (ACP-312, ACP-313 and ACP-314 are still drafts)"
    },
-   "plan": {
-    "url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
-   },
    "code": {
     "state": "unmerged",
     "covers": "accounts_and_nodes",
@@ -628,7 +633,18 @@
    "proposal": {
     "kind": "open",
     "url": "https://github.com/avalanche-foundation/ACPs/pull/313"
-   }
+   },
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "Quill 上 C 链，要先过审计",
+     "en": "Quill on the C-Chain, after an audit",
+     "set_by": "team",
+     "url": "https://www.avalanche.com/quill",
+     "checked": true
+    }
+   ]
   },
   "polkadot": {
    "need": {
@@ -1420,6 +1436,15 @@
    },
    "targets": [
     {
+     "date": "2027-01",
+     "due": "testnet",
+     "zh": "账户认证上公开 alpha 测试网",
+     "en": "Account authentication on the public alpha testnet",
+     "set_by": "team",
+     "url": "https://monad.xyz/post-quantum",
+     "checked": true
+    },
+    {
      "date": "2027-Q1",
      "due": "mainnet",
      "zh": "抗量子账户",
@@ -1700,6 +1725,15 @@
    },
    "targets": [
     {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "Alpha V7，全面抗量子的网络版本",
+     "en": "Alpha V7, a fully post-quantum version",
+     "set_by": "team",
+     "url": "https://aztec.network/roadmap",
+     "checked": true
+    },
+    {
      "date": "2027",
      "due": "mainnet",
      "zh": "全网抗量子",
@@ -1855,6 +1889,9 @@
    "proposal": {
     "kind": "plan",
     "url": "https://www.o1labs.org/blog/path-to-post-quantum-security"
+   },
+   "now": {
+    "date": "2026-12-11"
    }
   },
   "kusama": {
