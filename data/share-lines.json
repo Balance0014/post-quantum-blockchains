@@ -188,12 +188,6 @@
   "news": false,
   "src": "hold.today"
  },
- "raqcoin": {
-  "stage": 5,
-  "en": "New keys default to settings that have no public analysis yet.",
-  "zh": "新密钥默认用的设置还没有公开分析。",
-  "src": "hold.today"
- },
  "solana": {
   "stage": 3,
   "en": "The mainnet target is February 2027. Then you'd move your coins to a new address yourself.",

@@ -1,5 +1,5 @@
 {
- "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today. 0.7.29 acceptance rounds 1–3: ext_links raised only for added sources (Sei six pull requests and the Final SIP; Verona v35 plan; Zcash Zodl releases; Soqucoin 2.7.0; launch-date sources of Mochimo, Neptune Cash, Qbit, QRL, Quantus; /changes/). Phrases raised only where the repeated words are the correction asked for: Raqcoin (every Rainbow line carries its caveat), Litecoin (the MWEB condition), BNB Chain (ML-DSA-65 and SLH-DSA rows), Zcash (Zodl, funders), Verona (v35 row), Sei (Final), Soqucoin (2.7.0), Ethereum (latest line now equals its corrected row), Solana and Algorand (corrected news lines). Long and repeated counts not raised. 12-23 daily X update: ext_links of /x/ 220->223 in both languages, one original-post link for each of the three new posts; reviewed, nothing else raised. 0.7.30: chain pages (long, repeated, phrases), reviewed: the three short answers under their own headings are paragraphs now (they were <dd> and list text the count did not read), and the signature line names the scheme the Algorithm section also names. No sentence is new to the page except the one-line answer, which has its own limit (ANSWER_LIMIT in scripts/density.py). External links, and long or repeated text on the home, updates and designers pages: the sources and dated news lines added on 22 Dec. 0.7.30, 23 Dec, reviewed: ext_links no longer counts the one link each X post must carry to its own original (own_post_links in scripts/density.py), so /x/ and the chain pages with posts are recorded lower. Raised: the chain pages whose text was corrected against the projects' own sources (new plans, dates, sources and advice; the limit \"not on testnet, devnet or mainnet\" stands both in the answer and in the plan on the stage 3 pages), /changes/ (their correction rows), /method/ (rules 6 to 8) and /edge-cases/ (which test networks count). No repeated sentence is allowed: the only raised count is the section heading \"Availability\" on the English Solana and XRP Ledger pages, which every page has from stage 3 on.",
+ "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today. 0.7.29 acceptance rounds 1–3: ext_links raised only for added sources (Sei six pull requests and the Final SIP; Verona v35 plan; Zcash Zodl releases; Soqucoin 2.7.0; launch-date sources of Mochimo, Neptune Cash, Qbit, QRL, Quantus; /changes/). Phrases raised only where the repeated words are the correction asked for: Raqcoin (every Rainbow line carries its caveat), Litecoin (the MWEB condition), BNB Chain (ML-DSA-65 and SLH-DSA rows), Zcash (Zodl, funders), Verona (v35 row), Sei (Final), Soqucoin (2.7.0), Ethereum (latest line now equals its corrected row), Solana and Algorand (corrected news lines). Long and repeated counts not raised. 12-23 daily X update: ext_links of /x/ 220->223 in both languages, one original-post link for each of the three new posts; reviewed, nothing else raised. 0.7.30: chain pages (long, repeated, phrases), reviewed: the three short answers under their own headings are paragraphs now (they were <dd> and list text the count did not read), and the signature line names the scheme the Algorithm section also names. No sentence is new to the page except the one-line answer, which has its own limit (ANSWER_LIMIT in scripts/density.py). External links, and long or repeated text on the home, updates and designers pages: the sources and dated news lines added on 22 Dec. 0.7.30, 23 Dec, reviewed: ext_links no longer counts the one link each X post must carry to its own original (own_post_links in scripts/density.py), so /x/ and the chain pages with posts are recorded lower. Raised: the chain pages whose text was corrected against the projects' own sources (new plans, dates, sources and advice; the limit \"not on testnet, devnet or mainnet\" stands both in the answer and in the plan on the stage 3 pages), /changes/ (their correction rows), /method/ (rules 6 to 8) and /edge-cases/ (which test networks count). Source lists name each new source by its page's title (long, phrases). No repeated sentence is allowed: the only raised count is the section heading \"Availability\" on the English Solana and XRP Ledger pages, which every page has from stage 3 on.",
  "en /": {
   "chips_card": 0,
   "ext_links": 3,
@@ -123,8 +123,8 @@
  "en /chains/bitcoin/": {
   "chips_card": 0,
   "ext_links": 45,
-  "long": 6,
-  "phrases": 5,
+  "long": 7,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -364,7 +364,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 5,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
@@ -650,11 +650,11 @@
  },
  "en /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 41,
   "long": 6,
   "phrases": 6,
   "repeated": 2,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/retium/": {
   "chips_card": 0,
@@ -684,7 +684,7 @@
   "chips_card": 0,
   "ext_links": 37,
   "long": 7,
-  "phrases": 16,
+  "phrases": 15,
   "repeated": 1,
   "src_alone": 2
  },
@@ -764,7 +764,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 7,
-  "phrases": 10,
+  "phrases": 9,
   "repeated": 2,
   "src_alone": 2
  },
@@ -859,7 +859,7 @@
  "en /chains/xrp-ledger/": {
   "chips_card": 0,
   "ext_links": 31,
-  "long": 7,
+  "long": 6,
   "phrases": 7,
   "repeated": 1,
   "src_alone": 2
@@ -923,7 +923,7 @@
  "en /method/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 55,
+  "long": 56,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 0
@@ -1011,7 +1011,7 @@
  "zh /chains/abelian/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 7,
+  "long": 8,
   "phrases": 17,
   "repeated": 1,
   "src_alone": 3
@@ -1067,7 +1067,7 @@
  "zh /chains/avalanche/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 6,
+  "long": 7,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 0
@@ -1099,7 +1099,7 @@
  "zh /chains/bitcoin-sv/": {
   "chips_card": 0,
   "ext_links": 15,
-  "long": 4,
+  "long": 5,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 0
@@ -1107,7 +1107,7 @@
  "zh /chains/bitcoin/": {
   "chips_card": 0,
   "ext_links": 45,
-  "long": 9,
+  "long": 10,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 1
@@ -1179,7 +1179,7 @@
  "zh /chains/conflux/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 4,
+  "long": 5,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 0
@@ -1252,7 +1252,7 @@
   "chips_card": 0,
   "ext_links": 59,
   "long": 10,
-  "phrases": 19,
+  "phrases": 20,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1347,7 +1347,7 @@
  "zh /chains/kaia/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 3,
+  "long": 4,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 0
@@ -1355,8 +1355,8 @@
  "zh /chains/kaspa/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 5,
-  "phrases": 8,
+  "long": 6,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1531,7 +1531,7 @@
  "zh /chains/polkadot/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 7,
+  "long": 8,
   "phrases": 11,
   "repeated": 0,
   "src_alone": 0
@@ -1595,8 +1595,8 @@
  "zh /chains/qrl/": {
   "chips_card": 0,
   "ext_links": 30,
-  "long": 10,
-  "phrases": 11,
+  "long": 11,
+  "phrases": 10,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1634,11 +1634,11 @@
  },
  "zh /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 41,
   "long": 8,
   "phrases": 19,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/retium/": {
   "chips_card": 0,
@@ -1668,7 +1668,7 @@
   "chips_card": 0,
   "ext_links": 37,
   "long": 11,
-  "phrases": 21,
+  "phrases": 20,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1748,7 +1748,7 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 14,
-  "phrases": 15,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1844,7 +1844,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 8,
-  "phrases": 16,
+  "phrases": 15,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1907,7 +1907,7 @@
  "zh /method/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 44,
+  "long": 45,
   "phrases": 9,
   "repeated": 0,
   "src_alone": 0

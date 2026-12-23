@@ -696,19 +696,22 @@ test(`The facts behind a page's image and behind its text are identical on every
     }
     if (fullShare()) expect(hitsChecked).toBeGreaterThan(100);
     await page.goto(pre);
-    const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
+    // a network status no chain has today keeps its page (0.7.30), but the home has no list to share then
+    const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top' && v.ids.length).map((v) => [v.k, v.v, v.slug]));
     expect(views.length).toBeGreaterThan(30);
     const sampleViews = fullShare() ? views : views.slice(0, 6);
     for (const [k, v, slug] of sampleViews) {
       await page.goto('about:blank');
       await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
-      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
+      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, n: filtered().length, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
       // a retired filter (0.7.25: availability, native and testnet-only paths, "n/a" audits, no scheme) still has its /view/ page so
       // old links do not break, but the home reads it as today's filter or drops it: that page is not the list's Share any more
       if (o.on.join('&') !== `${k}=${v}`) continue;
       const h = await (await request.get(`${pre}view/${slug}/`)).text(), i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j;
       for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
-      const said = await page.evaluate((sf) => PQSay.of(sf).post, JSON.parse(h.slice(k0, j + 1)));
+      const sf = JSON.parse(h.slice(k0, j + 1));
+      if (k === 'net' && sf.n !== +(o.n || 0)) sf.n = o.n; // the page counts on the reader's clock too, and says the same (pages.spec.js, the 36-hour rule)
+      const said = await page.evaluate((f) => PQSay.of(f).post, sf);
       viewsChecked++;
       if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
     }

@@ -477,7 +477,7 @@
 
     }
     const tiles = R.kind === "sigs"
-      ? [[String(R.n || (R.rows || []).length), en ? ((R.n || (R.rows || []).length) === 1 ? "parameter set" : "parameter sets") : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [R.brk ? String(R.brk) : (en ? "None" : "未发现"), en ? (R.brk === 1 ? "published break found" : "published breaks found") : "公开攻击"]] /* the page's own words: "None found" / "未发现", never "0 published breaks" */
+      ? [[String(R.n || (R.rows || []).length), en ? ((R.n || (R.rows || []).length) === 1 ? "parameter set" : "parameter sets") : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], ...(R.brk === null ? [] : [[R.brk ? String(R.brk) : (en ? "None" : "未发现"), en ? (R.brk === 1 ? "published break found" : "published breaks found") : "公开攻击"]])] /* null: nothing said about breaks (say.js sigs, nb); the page's own words: "None found" / "未发现", never "0 published breaks" */
       : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
     const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
     tiles.forEach(([n, lab], i) => {

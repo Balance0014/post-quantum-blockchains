@@ -71,7 +71,7 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 - **Rainbow(16,72,8,48):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin default for new keys; not a NIST Rainbow parameter set.
 - **Rainbow(256,104,8,64):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
 - **Rainbow(256,148,8,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
-- **Rainbow(16,32,32,32):** Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE. Legacy Raqcoin keys; this parameter set was broken in 2022.
+- **Rainbow(16,32,32,32):** Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE. Raqcoin keys made before the upgrade of February 1, 2023.
 - **UOV(256,112,44):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
 - **UOV(256,184,72):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
 - **UOV(256,244,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.

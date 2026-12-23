@@ -234,6 +234,25 @@
   "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": "Starknet L1 code is now public",
   "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": "Starknet L1: Consensus and Finality, discussion and governance poll",
   "https://discourse.luncgoblins.com/t/486": "Post-Quantum Roadmap RFC (Pre-Formal Discussion)",
-  "https://discourse.luncgoblins.com/t/640": "Post-Quantum Era: Preparing Terra Classic (LUNC & USTC) for the Future"
+  "https://discourse.luncgoblins.com/t/640": "Post-Quantum Era: Preparing Terra Classic (LUNC & USTC) for the Future",
+  "https://github.com/cosmos/security/blob/8af3dbf237ee07059984ae5d7d08a36607be5c47/PQROADMAP.md": "Technical Roadmap For Cosmos PQ Cryptography Enablement",
+  "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche": "Introducing Quill: Quantum-Resistance on Avalanche",
+  "https://aztec.network/blog/accelerating-post-quantum-aztec": "Accelerating Post-Quantum Aztec",
+  "https://aztec.network/blog/post-quantum-aztec-running-internally": "Post-Quantum Aztec Running Internally",
+  "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/": "Celestia's Transition to Post-Quantum Cryptography",
+  "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/": "How Kaia Becomes Post-Quantum Ready by Q1 2027",
+  "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/": "Post-quantum roadmap for the BSV blockchain",
+  "https://edgenet.solana.com/": "pq · edgenet",
+  "https://forum.conflux.fun/t/24813": "Conflux post-quantum migration roadmap",
+  "https://hegota-devnet-0.ethpandaops.io/": "hegota-devnet-0",
+  "https://pages.xrpl.foundation/quantum-migration/": "the work on AlphaNet so far",
+  "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era": "Preparing Polkadot for the Post-Quantum Era",
+  "https://pqabelian.io/en/blog/abelian-november-2026-update": "Abelian November 2026 Update",
+  "https://research-development.nomadic-labs.com/vienna-announcement.html": "Vienna: two Tezos protocol proposals to stay ahead of quantum and AI threats",
+  "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e": "Kaspa's roadmap to the PQAI era",
+  "https://t.me/toncore/142": "@toncore post 142",
+  "https://www.theqrl.org/weekly/2026-december-18/": "QRL Weekly, 2026-December-18",
+  "https://x.com/Mantle_Official/status/2128505666126147973": "@Mantle_Official: Mantle's post-quantum roadmap",
+  "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs": "X Layer precompiles in okx/optimism"
  }
 }

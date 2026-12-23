@@ -47,7 +47,7 @@ class SignatureRows(unittest.TestCase):
             for part in r['text']['en'].split('. ')[0].split(': ', 1)[1].split('; '):
                 bits = part.split(' · ')
                 self.assertEqual(len(bits), 3, part)
-                self.assertRegex(bits[2], r'^(since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^date not found\.?$', part)
+                self.assertRegex(bits[2], r'^(since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
             for part in r['text']['zh'].split('。')[0].split('：', 1)[1].split('；'):
                 self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起)?|20\d\d 年第.季度起|日期没找到)$')
 
@@ -56,7 +56,7 @@ class SignatureRows(unittest.TestCase):
         s = lambda text, role='selectable': B.since_day(dict(v, sig_sets=[{'role': role}]), {'role': role, 'since': {'en': text}})
         self.assertEqual(s('mainnet protocol 135 (2026-12-09)'), '2026-12-09')
         self.assertEqual(s('after block 3,426,263'), '2026-02-03', 'the day the timeline gives for that block')
-        for t in ('seen live 2026-12-20', 'date not found', 'in the code since 2026-01-02', 'scheduled for 2027-01-01', 'block 9,999,999'):
+        for t in ('seen live 2026-12-20', 'no date found', 'in the code since 2026-01-02', 'scheduled for 2027-01-01', 'block 9,999,999'):
             self.assertIsNone(s(t), t)
         self.assertEqual(s('', 'default'), '2020-01-01', "the only default set: the chain's first usable date")
 

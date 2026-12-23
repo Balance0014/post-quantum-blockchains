@@ -3,7 +3,7 @@
 One rule decides the word, for every listed chain, from data the page already shows (data/chains.json); nothing else does:
 
   Yes      stage 5: transfers require a post-quantum signature, or a new wallet gets one by default. Not when the chain still
-           accepts keys on parameters that were publicly broken (the `broken` label): that is Partly.
+           accepts keys on parameters that were publicly broken (`broken` in the record's algo_chips): that is Partly.
   Partly   stage 4: mainnet lets a holder choose a post-quantum signature, and it is not the default. The reason after the word
            says what stands in the way: which wallet has it, the command line only, developer tools only, or no tool confirmed
            (`limited` below; scripts/validate.py stops a stage 4 reason that does not).
@@ -28,8 +28,9 @@ WORDS = {'yes': {'en': 'Yes', 'zh': '能'}, 'partly': {'en': 'Partly', 'zh': '�
 PENDING = {'en': 'This chain is pending listing, and its evidence is incomplete.', 'zh': '这条链待收录，证据还不完整。'}
 # what each word means, as the pages explain it
 MEANS = {'yes': {'en': 'new accounts use a post-quantum signature by default, or every transfer needs one (stage 5).', 'zh': '新账户默认用抗量子签名，或每笔转账都必须用（阶段 5）。'},
-         'partly': {'en': 'mainnet lets holders choose a post-quantum signature, but it is not the default, and the tools may be limited (stage 4). Also stage 5 where keys on broken parameters are still accepted.',
-                    'zh': '主网允许持币人自选抗量子签名，但不是默认，能用的工具也可能有限（阶段 4）；阶段 5 但仍接受已被攻破的旧参数，也算部分能。'},
+         'partly': {'en': 'mainnet lets holders choose a post-quantum signature, but it is not the default, and the tools may be limited (stage 4).',
+                    'zh': '主网允许持币人自选抗量子签名，但不是默认，能用的工具也可能有限（阶段 4）。'},
+         'partly5': {'en': 'new accounts use a post-quantum signature by default (stage 5), with the limit named here.', 'zh': '新账户默认用抗量子签名（阶段 5），但有这里写明的限制。'},
          'no': {'en': 'holders cannot choose a post-quantum signature on mainnet yet (stages 0 to 3).', 'zh': '持币人在主网上还不能选用抗量子签名（阶段 0 到 3）。'}}
 TOOL_USES = ('wallet', 'command', 'sdk')
 HOLDER_TOOLS = ('wallet', 'command')  # what a holder can use without writing code
@@ -65,7 +66,7 @@ def of_chain(c):
 
 def of_view(v):
     """The verdict of a chain as the pages read it (chain_view in scripts/build_site.py)."""
-    return verdict(v['stage'], 'broken' in (v.get('chips') or []), LST.is_watch_view(v))
+    return verdict(v['stage'], bool(v.get('oldk')), LST.is_watch_view(v))
 
 
 def full_name(c, lang):

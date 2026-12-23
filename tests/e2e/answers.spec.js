@@ -33,7 +33,8 @@ test.describe('Search answers', () => {
     if (lang === 'zh') await expect(page.locator('main')).not.toContainText('量子安全');
     const dt = page.locator('.holder .hs h2', { hasText: q });
     await expect(dt).toBeVisible();
-    const dd = (await dt.locator('xpath=following-sibling::div[1]').innerText()).replace(/\s+/g, ' ').trim();
+    // the FAQ has the answer's words; the link to the source of a figure (0.7.30: the count of coins with an exposed key) is the page's
+    const dd = (await dt.locator('xpath=following-sibling::div[1]').evaluate((el) => { const src = [...el.querySelectorAll('a.bp-src')]; src.forEach((a) => { a.style.display = 'none'; }); const t = el.innerText; src.forEach((a) => { a.style.display = ''; }); return t; })).replace(/\s+/g, ' ').trim();
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     const item = faq.mainEntity.find((x) => x.name === q);
     expect(item.acceptedAnswer.text.replace(/\s+/g, '')).toBe(dd.replace(/\s+/g, ''));

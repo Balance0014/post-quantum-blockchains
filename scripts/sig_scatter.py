@@ -17,14 +17,22 @@ if str(ROOT / 'scripts') not in sys.path:
 # all read families_of, so "not chosen yet" is one number everywhere. A chain has chosen what its sig_sets name: the project's own code,
 # proposal or roadmap says so (a trial, an evaluation or "we will follow Bitcoin" has no row). 'notsig' is a proof in place of a signature.
 FAMILIES = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'notsig')
-USE_ROLES = frozenset({'default', 'selectable', 'validators', 'legacy'})
+USE_ROLES = frozenset({'default', 'selectable', 'validators'})
 ROLE_NEAR = ('testnet', 'verify', 'proposed', 'experimental')  # what is not in use, the nearest to use first
+
+
+def current_sets(chain):
+    """The chain's signature sets as every page, list, chart and image reads them (0.7.31, P217): what it uses now, checks, tests or proposes.
+    A 'legacy' row (Raqcoin's keys from before its 2023 upgrade) is history: it stays in the data, the downloads, and the signature table and
+    dated progress of the chain's own page."""
+    rows = chain.get('sig_sets')
+    return rows if rows is None else [r for r in rows if r['role'] != 'legacy']
 
 
 def families_of(chain):
     """The families a chain has chosen, in the table's order; [] when it has not chosen one. A design of the project's own ('own': Minima's key
     tree) is not a family: it stands beside the family it is built on, which counts (validate.py refuses it alone)."""
-    got = {r['family'] for r in chain.get('sig_sets') or []}
+    got = {r['family'] for r in current_sets(chain) or []}
     return [f for f in FAMILIES if f in got]
 
 
@@ -35,7 +43,7 @@ def family_roles(chain):
     if chain['stage'] < 3:
         return out
     for f in families_of(chain):
-        roles = {r['role'] for r in chain['sig_sets'] if r['family'] == f}
+        roles = {r['role'] for r in current_sets(chain) if r['family'] == f}
         if not roles & USE_ROLES and not (chain['stage'] == 3 and 'testnet' in roles):
             out[f] = next(r for r in ROLE_NEAR if r in roles)
     return out
@@ -46,7 +54,7 @@ def family_schemes(chains, most=3):
     that more chains run on mainnet; a combination or a variant in brackets is not a name of its own."""
     seen = {}
     for c in chains:
-        for r in c.get('sig_sets') or []:
+        for r in current_sets(c) or []:
             if r['family'] in FAMILIES and ' + ' not in r['scheme'] and '(' not in r['scheme']:
                 a = seen.setdefault(r['family'], {}).setdefault(r['scheme'], [set(), set()])
                 a[0].add(c['id'])
@@ -192,7 +200,7 @@ def chart_groups(listed, points, rank=None):
     in_chart = {'main': {i for p in points for i in p['chains']['mainnet']}, 'all': {i for p in points for bag in p['chains'].values() for i in bag}}
     out = {}
     for mode in ('main', 'all'):
-        rows_of = {c['id']: [r for r in c.get('sig_sets') or [] if mode == 'all' or r['role'] in USE_ROLES] for c in listed}
+        rows_of = {c['id']: [r for r in current_sets(c) or [] if mode == 'all' or r['role'] in USE_ROLES] for c in listed}
         group = [c for c in listed if mode == 'all' or rows_of[c['id']]]
         by = {k: [] for k in OUT_GROUPS}
         for c in sorted(group, key=lambda c: (rank.get(c['id']) or 9999, c['name'])):
@@ -217,7 +225,7 @@ def payload(chains=None, sizes=None, sources=None, rank=None):
     points = {}
     skipped = []
     for c in listed:
-        for row in c.get('sig_sets') or []:
+        for row in current_sets(c) or []:
             ids = size_ids_of(row)
             if not ids:
                 skipped.append({'chain': c['id'], 'scheme': row.get('scheme'), 'params': row.get('params'),

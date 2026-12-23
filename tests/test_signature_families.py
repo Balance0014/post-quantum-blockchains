@@ -69,7 +69,7 @@ class SizeChart(unittest.TestCase):
         cls.d = S.payload()
 
     def test_drawn_and_named_add_up_to_the_button(self):
-        use = {c['id'] for c in CHAINS if any(r['role'] in ('default', 'selectable', 'validators', 'legacy') for r in c.get('sig_sets') or [])}
+        use = {c['id'] for c in CHAINS if any(r['role'] in ('default', 'selectable', 'validators') for r in c.get('sig_sets') or [])}
         for mode, group in (('main', use), ('all', {c['id'] for c in CHAINS})):
             g = self.d['groups'][mode]
             drawn = {i for p in self.d['points'] for k, bag in p['chains'].items() if mode == 'all' or k == 'mainnet' for i in bag}

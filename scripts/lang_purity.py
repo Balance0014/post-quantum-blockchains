@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
+# libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
@@ -57,6 +58,7 @@ DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
+libevm
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")

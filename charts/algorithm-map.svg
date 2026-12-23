@@ -116,7 +116,7 @@
 <text x="670.2" y="880.2" font-size="10" fill="#52514e">Rainbow(16,72,8,48)</text>
 <circle cx="685.6" cy="867.8" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>UOV-Is, compact public key: public key 66,576 bytes, signature 96 bytes, 0 chains</title></circle>
 <text x="694.3" y="871.8" font-size="10" fill="#52514e">UOV-Is, compact public key</text>
-<circle cx="748.1" cy="886.5" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>Rainbow(16,32,32,32): public key 152,097 bytes, signature 64 bytes, 1 chains</title></circle>
+<circle cx="748.1" cy="886.5" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>Rainbow(16,32,32,32): public key 152,097 bytes, signature 64 bytes, 0 chains</title></circle>
 <circle cx="764.7" cy="819.6" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>UOV(256,184,72): public key 189,254 bytes, signature 272 bytes, 1 chains</title></circle>
 <circle cx="771.6" cy="835.7" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>Rainbow(256,104,8,64): public key 207,430 bytes, signature 192 bytes, 1 chains</title></circle>
 <circle cx="823.6" cy="867.8" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>UOV-Is, expanded public key: public key 412,160 bytes, signature 96 bytes, 0 chains</title></circle>

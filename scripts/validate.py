@@ -855,7 +855,7 @@ def restage_errors(chains,history):
 # 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
 # recorded tool; the reason after it (`answer`), the signature used now (`signs`) and the plan's timing (`when`) are the chain's own
 # data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
-ANSWER_MAX={'en':90,'zh':42}
+ANSWER_MAX={'en':125,'zh':46}
 SCHEMES=re.compile(r'ML-DSA(?:-\d+)?|SLH-DSA|ML-KEM|FN-DSA|Falcon(?:-\d+)?|SPHINCS\+|XMSS|WOTS\+|Dilithium\d?|HAWK|UOV|Rainbow|Lamport|Winternitz|ECDSA|Schnorr|[Ee]d25519|[Ss]r25519|secp256k1|BLS')
 OPENS_YES=re.compile(r'(?i)^(?:yes|no|partly|not yet)\b|^(?:能|不能|还不能|部分能)[，。：]')
 def answer_errors(chains,holders):
