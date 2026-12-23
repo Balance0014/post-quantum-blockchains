@@ -3,7 +3,7 @@
  "titles": {
   "https://github.com/ethereum/EIPs/commit/4f04861db9": "EIP-8141 update in ethereum/EIPs",
   "https://github.com/lightsail-network/manatee-wallet/commit/a511c3ec08d312da9b2f00de1b8814b085234309": "Manatee Wallet: record the mainnet deployment",
-  "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754": "Voyager: Bramble account class",
+  "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754": "Bramble account class",
   "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0048.md": "ZIP 48 in zcash/zips",
   "https://aere.network/audits.html": "AERE Network, Audit Status",
   "https://aere.network/docs/network/forks": "Fork history · AERE Documentation",
@@ -159,7 +159,7 @@
   "https://www.quantus.com/blog/weekly-update-09-16-2026/": "Quantus Weekly: Mainnet Is Live",
   "https://www.quantus.com/whitepaper/": "Quantus Whitepaper",
   "https://www.starknet.io/blog/starknets-new-sequencer/": "Starknet’s new Sequencer",
-  "https://www.starknet.io/l1": "Starknet L1: Post-Quantum, AI-Ready",
+  "https://www.starknet.io/l1": "Starknet L1 (paper)",
   "https://www.starknet.io/staking/": "Stake STRK or Bitcoin on Starknet",
   "https://www.theqrl.org/2/": "QRL 2.0: A blockchain engineered for the post-quantum world",
   "https://www.theqrl.org/blog/happy-two-year-qrl-anniversary/": "Happy two year QRL anniversary!",
@@ -273,6 +273,11 @@
   "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69": "Zano commit: experimental SLH-DSA code",
   "https://beldex.io/roadmap": "Beldex roadmap",
   "https://beldex.io/blog/can-quantum-computers-break-beldex": "Beldex article on quantum computers",
-  "https://injhub.com/proposal/729/": "Injective proposal 729"
+  "https://injhub.com/proposal/729/": "Injective proposal 729",
+  "https://monad.xyz/post-quantum": "Monad: post-quantum page",
+  "https://monad.xyz/blog/pqai-readiness-q1-2027": "Monad: readiness by Q1 2027",
+  "https://voyager.online/class/0x024c8f3dfa5425b4436f859316920f738fdddcc96d42a5c3ed174e084ad20b93": "Falcon-512 account class (Poseidon)",
+  "https://voyager.online/class/0x07447ab103ca93652ba42729ff22f60f68784a7b57ac4383b71be5a159b3bd9": "SLH-DSA account class (BLAKE2s)",
+  "https://voyager.online/class/0x077bbf717b8d23178d2e21e9373e05526cc042c762a4421e65fcb9695f2b4c9c": "SLH-DSA account class (tagged BLAKE2s)"
  }
 }

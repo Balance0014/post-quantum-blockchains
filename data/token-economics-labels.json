@@ -30,8 +30,8 @@
    "zh": "约 287 亿是 kaspa.org 上维基页写的数；代码里 290 亿 KAS 的限制只针对单笔交易金额。"
   },
   "near": {
-   "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. News reports say a proposal to lower the ceiling to 1.6% (HSP-029) was approved in November 2026; it needs a protocol upgrade before it applies.",
-   "zh": "较早的 NEAR 文档写的是 5% 通胀；现行主网配置是每年最多 2.5%。据媒体报道，把上限降到 1.6% 的提案（HSP-029）已于 2026 年 11 月通过，要等协议升级后才生效。"
+   "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. NEAR says a proposal to lower the ceiling to 1.6% over 24 months (HSP-029) was ratified in November 2026; it is not in the configuration yet.",
+   "zh": "较早的 NEAR 文档写的是 5% 通胀；现行主网配置是每年最多 2.5%。NEAR 官方博客说，用 24 个月把上限降到 1.6% 的提案（HSP-029）已于 2026 年 11 月通过；现行配置里还没有改。"
   },
   "cosmos": {
    "en": "The inflation range of 7% to 10% comes from the chain's current on-chain parameters.",
@@ -74,8 +74,8 @@
    "zh": "销毁的是付手续费的 VTHO，不是 VET。vechain/docs 仓库最后更新于 2022 年，仍把共识称为权威证明；thor 节点代码和文档描述的是较新的、基于质押的验证者集合。Hayabusa 之后的手续费分配没有重新核实。"
   },
   "aptos": {
-   "en": "Holders voted in March 2026 for a maximum of 2.1 billion APT, with the code to follow; we did not find that limit in the code yet.",
-   "zh": "持币人 2026 年 3 月投票通过最多 21 亿枚 APT，代码随后实现；我们还没有在代码里找到这个上限。"
+   "en": "Holders voted in March 2026 for a maximum of 2.1 billion APT, to be enforced by later code; we did not find that limit in the code yet.",
+   "zh": "持币人 2026 年 3 月投票通过最多 21 亿枚 APT，上限要靠之后的代码落实；我们还没有在代码里找到它。"
   },
   "terra-classic": {
    "en": "Chain parameters were read from a community node (publicnode), not an official endpoint; parameters can change by governance.",
@@ -94,8 +94,8 @@
    "zh": "GNO 用于共识质押，但手续费用 xDAI 支付；销毁一项说的是 xDAI 的基础费用。"
   },
   "stable": {
-   "en": "Gas is paid in USDT0, so STABLE is listed for staking and consensus only.",
-   "zh": "Gas 用 USDT0 支付，所以 STABLE 只列质押和共识用途。"
+   "en": "Gas is paid in USDT0, not in STABLE.",
+   "zh": "Gas 用 USDT0 支付，不用 STABLE。"
   },
   "fetch-ai": {
    "en": "FET also exists as an ERC-20 token on Ethereum; this entry covers the native afet coin of the Fetch.ai mainnet. Gas payment in afet was confirmed from a mainnet transaction fee (15000000afet) and the chain registry, not from a documentation sentence.",

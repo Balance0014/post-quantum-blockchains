@@ -901,6 +901,15 @@ def x_community_doc():
     return _XC_DOC[k]
 
 
+def still_nothing(c):
+    """The checks that found nothing and still hold: a search for code, a proposal or a plan stops being shown once a
+    later step of that kind (or a step further on) is in the timeline. The dated record itself stays in chains.json."""
+    after = {'research': ('research', 'proposal', 'code', 'testnet', 'mainnet'), 'proposal': ('proposal', 'testnet', 'mainnet'), 'code': ('code', 'testnet', 'mainnet')}
+    core = [m for m in c.get('milestones') or [] if m.get('date') and m.get('pq') == 'core']
+    return [x for x in c.get('checks') or [] if x.get('nothing_found')
+            and not any(m['type'] in after.get(x.get('type'), after['research']) and m['date'] > (x.get('date') or '') for m in core)]
+
+
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
     n = net.get('chains', {}).get(c['id'], {})
     if (n.get('code') or {}).get('repo') and n['code']['repo'] != (c.get('code') or {}).get('repo'):  # 12-24: the last check read a repository the record no longer names (Injective): its counts say nothing about the chain
@@ -954,8 +963,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'icon': (ICONS / f"{c['id']}.png").exists(),
         # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
-        # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
-        'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
+        # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found);
+        # 0.7.32: not a check that a later step on the same page has overtaken
+        'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in still_nothing(c)] if c['stage'] <= 1 else [],
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': [k for k in c['algo_chips'] if k != 'broken'], 'oldk': 'broken' in c['algo_chips'], 'fam': families(c), 'sfam': SIG.families_of(c) or ['none'], 'sfro': SIG.family_roles(c), 'pfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))},

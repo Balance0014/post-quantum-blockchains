@@ -498,12 +498,12 @@
  },
  "starknet": {
   "today": {
-   "en": "On mainnet a holder can opt in with one of four declared post-quantum account classes (pre-releases, an individual developer's class, or the Bramble wallet's), none audited; ordinary accounts use Stark-curve ECDSA.",
-   "zh": "主网上持币人可以自行选用已声明的 4 个抗量子账户类之一（预发布版、个人开发者版或 Bramble 钱包版），都未审计。普通账户用 Stark 曲线 ECDSA。"
+   "en": "On mainnet a holder can opt in with one of seven declared post-quantum account classes: six that developers can use through starknet.js, and the Bramble wallet's. None is audited; ordinary accounts use Stark-curve ECDSA.",
+   "zh": "主网上持币人可以自行选用已声明的 7 个抗量子账户类之一：6 个开发者可通过 starknet.js 使用，另一个是 Bramble 钱包的。都未审计。普通账户用 Stark 曲线 ECDSA。"
   },
   "signal": {
-   "en": "A published audit of any of the four account classes, OpenZeppelin's Falcon-512 accounts leaving pre-release, and StarkWare's 2027 target for full post-quantum security.",
-   "zh": "4 个账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
+   "en": "A published audit of any of these account classes, OpenZeppelin's Falcon-512 accounts leaving pre-release, and StarkWare's 2027 target for full post-quantum security.",
+   "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
    "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes is audited. Other accounts stay classical until moved.",
@@ -515,8 +515,8 @@
    "zh": "Bramble 钱包提供，未经审计；它自己的文档写着还不要用于主网资金。"
   },
   "signs": {
-   "en": "Stark-curve ECDSA; Falcon-512 if you deploy such an account",
-   "zh": "Stark 曲线 ECDSA；可部署 Falcon-512 账户"
+   "en": "Stark-curve ECDSA; Falcon-512 or SLH-DSA if you deploy such an account",
+   "zh": "Stark 曲线 ECDSA；可部署 Falcon-512 或 SLH-DSA 账户"
   }
  },
  "algorand": {
@@ -866,16 +866,16 @@
  },
  "bitcoin-cash": {
   "today": {
-   "en": "There is no protocol-level post-quantum signature; third-party Quantumroot vault contracts add an LM-OTS path but are unaudited and not counted in the stage.",
-   "zh": "协议层没有抗量子签名；第三方 Quantumroot 保险库合约多一条 LM-OTS 路径，但未经审计，不计入阶段。"
+   "en": "There is no protocol-level post-quantum signature. Third-party vault contracts (PQVault, Quantumroot) add one on mainnet, have no published outside audit and are not counted in the stage.",
+   "zh": "协议层没有抗量子签名。第三方保险库合约（PQVault、Quantumroot）在主网上多加一个，没有公布过外部审计，不计入阶段。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
    "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级；若在 chipnet 上激活，即到阶段 3。"
   },
   "action": {
-   "en": "There is no protocol-level step to take now; Quantumroot's author advised in December 2025 against putting real funds in it before an audited wallet exists.",
-   "zh": "协议层没有现成的步骤；Quantumroot 作者 2025 年 12 月表示，在有审计过的钱包前不宜存入真实资金。"
+   "en": "There is no protocol-level step to take now. The third-party vaults have no published outside audit; Quantumroot's author advised in December 2025 against putting real funds in before an audited wallet exists.",
+   "zh": "协议层没有现成的步骤。第三方保险库都没有公布过外部审计；Quantumroot 作者 2025 年 12 月表示，在有审计过的钱包前不宜存入真实资金。"
   },
   "stage": 1,
   "answer": {
@@ -944,9 +944,14 @@
    },
    {
     "k": "past",
-    "en": "The plan does not say. It does say that leaving MWEB after the switch would make the amount public.",
-    "zh": "计划没有写。它写明的是：开关打开后再转出 MWEB，金额会公开。",
+    "en": "Amounts sent in MWEB before the switch stay hidden, says the draft LIP-0003. Leaving MWEB after it would make the amount public, says the plan.",
+    "zh": "LIP-0003 草案写明：开关打开之前在 MWEB 里转的金额仍然隐藏。计划写明：打开之后再转出 MWEB，金额会公开。",
     "src": [
+     {
+      "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki",
+      "en": "LIP-0003 (draft)",
+      "zh": "LIP-0003（草案）"
+     },
      {
       "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
       "en": "Post-Quantum Plan for Litecoin",
@@ -962,8 +967,8 @@
    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
   "signal": {
-   "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a second client implementing them.",
-   "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或出现第二个实现它们的客户端。"
+   "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a client that implements ECIP-1133 on Ethereum Classic.",
+   "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -971,8 +976,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Three merged drafts describe post-quantum accounts, but no fork block is set.",
-   "zh": "三份已合并的草案写了抗量子账户，但还没定分叉区块。"
+   "en": "A merged draft, ECIP-1133, describes post-quantum accounts, but no fork block is set.",
+   "zh": "已合并的草案 ECIP-1133 写了抗量子账户，但还没定分叉区块。"
   },
   "when": {
    "en": "No fork block is set. A Classix article targets a first fork in Q1 2027.",
@@ -993,8 +998,8 @@
    "zh": "计划 2027 年 1 月发布的 Dash Core 25.0（含 ML-DSA 主节点密钥）；计划中的 25.1 才会给所有人加入新地址类型。"
   },
   "action": {
-   "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional.",
-   "zh": "目前还没有抗量子地址。Dash 官方的建议是：不要重复使用地址；已经花过币的地址，把剩下的币转到新地址。按计划，新的地址类型由持币人自愿使用。"
+   "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional; a draft would later limit large amounts that only have today's signatures.",
+   "zh": "目前还没有抗量子地址。Dash 官方的建议是：不要重复使用地址；已经花过币的地址，把剩下的币转到新地址。按计划，新的地址类型由持币人自愿使用；另有草案，以后可能限制只有现有签名的大额币。"
   },
   "stage": 1,
   "answer": {
@@ -1158,7 +1163,7 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Meteor Wallet, says NEAR, and the command line have it; classical keys stay the default.",
+   "en": "You can add such a key with the command line or, says NEAR, Meteor Wallet; classical keys stay the default.",
    "zh": "NEAR 称 Meteor Wallet 已支持，命令行工具也行；默认仍是传统密钥。"
   },
   "signs": {
@@ -1366,8 +1371,8 @@
  },
  "sui": {
   "today": {
-   "en": "Opt-in, with the official TypeScript SDK or the command line: a new ML-DSA-65 address, or an ML-DSA-65 key added to the existing address as an alias. Sui plans Slush wallet support for January 2027.",
-   "zh": "需自己选用，用官方 TypeScript SDK 或命令行：新建 ML-DSA-65 地址，或给现有地址加一把 ML-DSA-65 密钥作别名。Sui 计划 2027 年 1 月让 Slush 钱包支持。"
+   "en": "Opt-in, with the official TypeScript SDK or the command line: a new ML-DSA-65 address, or an ML-DSA-65 key added to the existing address as an alias. The Slush wallet has a developer version; its public release is planned for January 2027.",
+   "zh": "需自己选用，用官方 TypeScript SDK 或命令行：新建 ML-DSA-65 地址，或给现有地址加一把 ML-DSA-65 密钥作别名。Slush 钱包有面向开发者的早期测试版，正式版计划 2027 年 1 月推出。"
   },
   "signal": {
    "en": "The Slush wallet's public release, planned for January 2027, with post-quantum addresses by default for new wallets of the supported types.",
@@ -1379,8 +1384,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Command line or developer SDK only; the Slush wallet is planned for January 2027.",
-   "zh": "只有命令行或开发者 SDK 能用；Slush 钱包计划 2027 年 1 月支持。"
+   "en": "Developer tools only (SDK, command line, Slush alpha); the public Slush release is planned for January 2027.",
+   "zh": "只有命令行和开发者工具能用；Slush 钱包正式版计划 2027 年 1 月推出。"
   },
   "signs": {
    "en": "Classical keys by default; ML-DSA-65 if you opt in",
@@ -1420,8 +1425,8 @@
    "zh": "持币人暂无：XDC 账户是以太坊式的 secp256k1 账户，节点软件也没有合入任何抗量子签名。"
   },
   "signal": {
-   "en": "An XIP for post-quantum signatures, or the Falcon prototype being merged into XDPoSChain's main branch.",
-   "zh": "出现抗量子签名的 XIP，或 Falcon 原型合并进 XDPoSChain 主分支。"
+   "en": "An XIP for post-quantum signatures, or a validator prototype (XMSS or Falcon) being merged into XDPoSChain's main branch.",
+   "zh": "出现抗量子签名的 XIP，或验证者原型（XMSS 或 Falcon）合并进 XDPoSChain 主分支。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1429,8 +1434,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Accounts sign with secp256k1; the Falcon prototype covers validators only.",
-   "zh": "账户用 secp256k1 签名；Falcon 原型只管验证者。"
+   "en": "Accounts sign with secp256k1; the unmerged prototypes (XMSS, Falcon) cover validators only.",
+   "zh": "账户用 secp256k1 签名；未合并的原型（XMSS、Falcon）只管验证者。"
   },
   "signs": {
    "en": "secp256k1",
@@ -1456,8 +1461,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Canton reports its 19 Dec ML-DSA-65 upgrade live; we have no reading from the network yet.",
-   "zh": "Canton 称 12-19 已启用 ML-DSA-65；我们还没从网络上核实。"
+   "en": "Canton reports its 19 Dec ML-DSA-65 upgrade live; no open interface lets us confirm it.",
+   "zh": "Canton 称 12-19 已启用 ML-DSA-65；没有公开接口能让我们核实。"
   },
   "signs": {
    "en": "Ed25519 by default",
@@ -1478,8 +1483,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, a holder could still move an old account to a new key with a proof from the recovery phrase and keep the address.",
-   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，持币人仍可凭助记词生成的证明给旧账户换新密钥，地址不变。"
+   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, old keys could no longer move funds; a holder could still move the account to a new key with a proof from the recovery phrase and keep the address.",
+   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，旧密钥就不能再动用资金；持币人仍可凭助记词生成的证明给账户换新密钥，地址不变。"
   },
   "stage": 4,
   "answer": {
@@ -1678,8 +1683,8 @@
    "zh": "关注 stacksgov/sips 合并 SIP #287 或后续 SIP，以及目标 2027 年 2 月上主网的、经过审计的保险库。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now. Stacks Labs says any account can register a post-quantum key after the upgrade.",
-   "zh": "主网上现在没有可做的抗量子操作。Stacks Labs 称，升级之后任何账户都能登记抗量子密钥。"
+   "en": "There is no post-quantum step to take on mainnet now. In the draft SIP, holders move funds to a new post-quantum address: first by choice, later as a requirement. No date is set.",
+   "zh": "主网上现在没有可做的抗量子操作。按 SIP 草案，以后要把资产转到新的抗量子地址：先自愿，后强制，日期未定。"
   },
   "stage": 1,
   "answer": {
@@ -1764,8 +1769,8 @@
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX: timing for mainnet accounts to be confirmed.",
-   "zh": "OKX：主网账户的时间还待确认。"
+   "en": "OKX target: account tests on testnet 15 to 23 Dec 2026, no result published yet. Mainnet: to be confirmed.",
+   "zh": "OKX 目标：12 月 15 至 23 日在测试网试账户，还没公布结果；主网待定。"
   }
  },
  "bitway": {
@@ -2158,8 +2163,8 @@
    "zh": "关注哪个版本包含 ML-DSA-65 账户、开启它的治理投票，以及是否有对应的 CIP。"
   },
   "action": {
-   "en": "Celestia says no action is required of users in the near term. There is nothing to switch to on mainnet yet.",
-   "zh": "Celestia 称用户近期不需要做什么。主网上还没有可切换的抗量子方案。"
+   "en": "Celestia says no action is required of users in the near term; there is nothing to switch to on mainnet yet. It says that governance could already stop transfers if ECDSA were broken in practice.",
+   "zh": "Celestia 称用户近期不需要做什么，主网上还没有可切换的抗量子方案。它还说，万一 ECDSA 真被攻破，治理现在就能暂停转账。"
   },
   "stage": 1,
   "answer": {
@@ -2200,8 +2205,8 @@
  },
  "bitcoin-sv": {
   "today": {
-   "en": "Nothing to use yet: spending uses ECDSA on secp256k1. The BSV Association calls its hash-based scripts experimental and not yet suitable for holding value.",
-   "zh": "目前没有可用的：花费用的是 secp256k1 上的 ECDSA 签名。BSV 协会说它的哈希签名脚本仍是实验性的，还不适合存放资产。"
+   "en": "No released wallet offers it: spending uses ECDSA on secp256k1. Developers can build scripts that add a hash-based signature; the BSV Association calls them experimental and not yet suitable for holding value.",
+   "zh": "还没有正式发布的钱包能用：花费用的是 secp256k1 上的 ECDSA 签名。开发者可以用多加一个哈希签名的脚本；BSV 协会说它们是实验性的，还不适合存放资产。"
   },
   "signal": {
    "en": "Watch for the BSV Association's open-source wallet and the independent security review; both are planned by 31 March 2027, the review only if an auditor is available.",
@@ -2213,8 +2218,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Spending uses ECDSA; hash-based scripts are a plan, still experimental and unaudited.",
-   "zh": "花费仍用 ECDSA；哈希签名脚本还在计划里，是实验性的，没有审计。"
+   "en": "Spending uses ECDSA; scripts that add a hash-based signature are experimental and unaudited.",
+   "zh": "花费仍用 ECDSA；多加一个哈希签名的脚本还是实验性的，没有审计。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -2254,21 +2259,21 @@
  },
  "tezos": {
   "today": {
-   "en": "On Quantumnet, tz5 accounts (ML-DSA-44) can authorize transactions. On mainnet the tz5_account_enable flag is off.",
-   "zh": "在 Quantumnet 上，tz5 账户（ML-DSA-44）可以授权交易；主网的 tz5_account_enable 开关是关闭的。"
+   "en": "On public test networks, accounts can sign with ML-DSA-44 (tz5): Quantumnet, and since 18 December Vnet and Viennanet, which also take SLH-DSA (tz6) keys. On mainnet the tz5_account_enable flag is off.",
+   "zh": "在公开测试网上，账户可以用 ML-DSA-44（tz5）签名：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet，后两个还支持 SLH-DSA（tz6）密钥。主网的 tz5_account_enable 开关是关闭的。"
   },
   "signal": {
    "en": "Watch the governance vote on Vienna A and Vienna B, the two upgrade proposals of 18 December 2026. The proposal period ends on 31 December 2026.",
    "zh": "关注治理对 Vienna A 和 Vienna B 的投票，这是 2026-12-18 提交的两个升级提案。提案期到 2026-12-31 结束。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; developers can create tz5 accounts and send test transactions on Quantumnet.",
-   "zh": "主网上目前没有需要采取的抗量子步骤；开发者可以在 Quantumnet 上创建 tz5 账户并发送测试交易。"
+   "en": "There is no post-quantum step to take on mainnet now; developers can create accounts with post-quantum keys on Quantumnet, Vnet and Viennanet.",
+   "zh": "主网上目前没有需要采取的抗量子步骤；开发者可以在 Quantumnet、Vnet 和 Viennanet 上试用带抗量子密钥的账户。"
   },
   "stage": 3,
   "answer": {
-   "en": "ML-DSA-44 accounts work on the Quantumnet testnet; on mainnet they are switched off.",
-   "zh": "ML-DSA-44 账户只在 Quantumnet 测试网可用，主网上是关闭的。"
+   "en": "ML-DSA-44 and SLH-DSA accounts work on public testnets; on mainnet they are off.",
+   "zh": "ML-DSA-44 和 SLH-DSA 账户只在公开测试网可用，主网上没有启用。"
   },
   "signs": {
    "en": "Classical keys on mainnet",
@@ -2281,12 +2286,12 @@
  },
  "sei": {
   "today": {
-   "en": "Not yet: SIP-5 is Final, but none of its code is merged.",
-   "zh": "目前不能：SIP-5 已定为终稿，但代码都还没合并。"
+   "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
+   "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
   },
   "signal": {
-   "en": "Watch for the SIP-5 pull requests to be merged and released, and for account code.",
-   "zh": "关注 SIP-5 的 PR 合并和发版，以及账户代码。"
+   "en": "Watch for the SIP-5 pull requests to be merged into sei-chain and released, and for a testnet that accepts ML-DSA-44 accounts.",
+   "zh": "关注 SIP-5 的 PR 合并进 sei-chain 并发版，以及接受 ML-DSA-44 账户的测试网。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -2294,8 +2299,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "SIP-5 is Final, but its validator code is not merged and there is no account code yet.",
-   "zh": "SIP-5 已定为终稿，但验证者代码还没合并，账户部分还没有代码。"
+   "en": "SIP-5 is Final, but the software that runs the network does not have its code yet.",
+   "zh": "SIP-5 已定为终稿，但运行网络的软件里还没有它的代码。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -2377,25 +2382,29 @@
  },
  "ozone-chain": {
   "today": {
-   "en": "Nothing documented for holders: the post-quantum claim covers node-to-node channels, and the node code is a Besu fork.",
-   "zh": "文档中没有持币人可用的抗量子选项：抗量子的说法只涉及节点之间的通道，节点代码是 Besu 的分叉。"
+   "en": "Nothing for holders: accounts sign with ECDSA, and no post-quantum option is documented.",
+   "zh": "持币人暂无可用的：账户用 ECDSA 签名，文档里没有抗量子选项。"
   },
   "signal": {
-   "en": "Watch for a published specification or code for post-quantum account signatures; the claim so far names no algorithm.",
-   "zh": "关注抗量子账户签名的公开规范或代码；目前的说法没有写明算法。"
+   "en": "Watch for a published specification or code for post-quantum account signatures; the site names no algorithm so far.",
+   "zh": "关注抗量子账户签名的公开规范或代码；官网目前没有写明算法。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "The post-quantum claim covers links between nodes, not holders' signatures.",
-   "zh": "抗量子的说法只针对节点之间的通道，不涉及持有者的签名。"
+   "en": "Accounts sign with ECDSA; the roadmap only lists quantum-resistant links between nodes.",
+   "zh": "账户用 ECDSA 签名；路线图只列了节点之间的抗量子通道。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "when": {
+   "en": "Nothing planned for accounts; the roadmap targets channels between nodes in Q1 2027.",
+   "zh": "账户没有计划；路线图的目标是 2027 年第一季度建节点通道。"
   }
  },
  "beam": {

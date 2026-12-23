@@ -52,7 +52,7 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 3,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 1,
   "src_alone": 3
  },
@@ -84,13 +84,13 @@
   "chips_card": 0,
   "ext_links": 32,
   "long": 2,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
  "en /chains/beam/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 13,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -108,15 +108,15 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 4,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 1
  },
  "en /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 3,
-  "phrases": 1,
+  "ext_links": 26,
+  "long": 4,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -187,7 +187,7 @@
  "en /chains/celestia/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 2,
+  "long": 3,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 1
@@ -227,7 +227,7 @@
  "en /chains/dash/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 3,
+  "long": 4,
   "phrases": 2,
   "repeated": 0,
   "src_alone": 1
@@ -356,7 +356,7 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 4,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -426,9 +426,9 @@
  },
  "en /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 18,
   "long": 3,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -554,9 +554,9 @@
  },
  "en /chains/ozone-chain/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 19,
   "long": 2,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -770,7 +770,7 @@
  },
  "en /chains/stable/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 13,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -779,7 +779,7 @@
  "en /chains/stacks/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 2,
+  "long": 3,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 1
@@ -788,7 +788,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 4,
-  "phrases": 4,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 44,
+  "ext_links": 45,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1162,7 +1162,7 @@
  },
  "zh /chains/beam/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 13,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -1186,9 +1186,9 @@
  },
  "zh /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 26,
   "long": 3,
-  "phrases": 3,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1260,7 +1260,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 4,
-  "phrases": 11,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1299,8 +1299,8 @@
  "zh /chains/dash/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 4,
-  "phrases": 7,
+  "long": 5,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1340,7 +1340,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 1,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1428,7 +1428,7 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 4,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1498,7 +1498,7 @@
  },
  "zh /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 18,
   "long": 4,
   "phrases": 4,
   "repeated": 0,
@@ -1626,9 +1626,9 @@
  },
  "zh /chains/ozone-chain/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 3,
-  "phrases": 0,
+  "ext_links": 19,
+  "long": 4,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1668,7 +1668,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 6,
-  "phrases": 12,
+  "phrases": 13,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1812,7 +1812,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 4,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1842,7 +1842,7 @@
  },
  "zh /chains/stable/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 13,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1859,7 +1859,7 @@
  "zh /chains/starknet/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 10,
+  "long": 12,
   "phrases": 14,
   "repeated": 0,
   "src_alone": 3
@@ -1931,7 +1931,7 @@
  "zh /chains/tron/": {
   "chips_card": 0,
   "ext_links": 30,
-  "long": 2,
+  "long": 3,
   "phrases": 11,
   "repeated": 1,
   "src_alone": 3
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 44,
+  "ext_links": 45,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

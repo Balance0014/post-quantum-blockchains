@@ -1317,7 +1317,7 @@
    "basis": "fetched",
    "checked_at": "2026-12-02",
    "total_supply_coingecko": 1313236714.0,
-   "disagreement": "Older NEAR docs/forum cite 5% inflation; nearcore mainnet epoch config now shows 1/40 (2.5%). Media (The Block, Nov 2026) report House of Stake approved HSP-029 cutting the ceiling to 1.6% over 24 months, not yet binding (needs validator protocol upgrade); primary proposal page not fetched.",
+   "disagreement": "Older NEAR docs/forum cite 5% inflation; nearcore mainnet epoch config now shows 1/40 (2.5%). NEAR says on its own blog (2026-11-16) that HSP-029 is ratified: the ceiling goes from 2.5% to 1.6% over 24 months. It is not in the mainnet configuration yet.",
    "name": "NEAR Protocol"
   },
   "avalanche": {

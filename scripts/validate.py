@@ -398,6 +398,14 @@ def validate_chains():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')
         require(c['algo_chips'] and set(c['algo_chips'])<=set(CHIPS),f'Unknown algorithm label: {cid}')
+        # 12-24: the tags (home table, filters, designers page) and the signature table (chain page, /ml-dsa/) are one fact: ten chains had a
+        # proposed scheme in the table and the tag "none", so two pages counted 40 and 44 chains for ML-DSA. 'family' covers pre-standard
+        # versions, and 'nonstd' already stands for a hash-based scheme of the SLH-DSA family (Ethereum: leanSPHINCS)
+        if 'family' not in c['algo_chips']:
+            for chip,name,tracks in (('fips204','ML-DSA',('std',)),('fips205','SLH-DSA',('std',)),('falcon','Falcon',('pre3','sel'))):
+                named=[s for s in rows_ if (name in s['scheme'] or name=='Falcon' and ('FN-DSA' in s['scheme'] or 'Falcon' in (s.get('params') or ''))) and s['role']!='legacy']
+                own=[s for s in named if name in s['scheme'] and s.get('track') in tracks and not s.get('conformance')]
+                require((not own or chip in c['algo_chips'] or chip=='fips205' and 'nonstd' in c['algo_chips']) and (named or chip not in c['algo_chips']),f'{cid}: the tag {chip} and the signature table (sig_sets) disagree on {name}')
         ls=c['latest_step']
         require(ls.get('date') is None or DATE_RE.match(ls['date']),f'Latest step date: {cid}')
         bilingual({'en':ls.get('text'),'zh':ls.get('zh')},f'{cid}.latest_step')
@@ -801,6 +809,8 @@ def corrections_errors(chains,root=ROOT):
                 m=re.fullmatch(r'现为 (\S+)。',x.get('zh','')) if x.get('field')=='latest' else None
                 if m:
                     now[g['chain']]=(f.name,m.group(1))
+                elif x.get('field')=='latest':
+                    now.pop(g['chain'],None)  # a newer row says that the newest item has no date (12-24: a roadmap page without one)
     for cid,(name,d) in sorted(now.items()):
         if d!=latest.get(cid):
             out.append(f"{name}: {cid} says the latest milestone is now {d}; data/chains.json has {latest.get(cid)} (add a newer corrections row)")
