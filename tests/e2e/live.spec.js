@@ -12,7 +12,7 @@ test.describe('Live smoke', () => {
     await page.press('#check-q', 'Enter');
     await page.waitForURL('**/chains/bitcoin/');
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
-    await expect(page.locator('.badge').first()).toBeVisible();
+    await expect(page.locator('.wy-s.now .nm')).toBeVisible(); // 0.7.31: the step the chain is on (before, its stage badge)
     await page.locator('.dhead .share-b').click();
     const pop = page.locator('#sh-chain');
     await expect(pop).toBeVisible();
