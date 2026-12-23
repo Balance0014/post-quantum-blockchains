@@ -369,7 +369,7 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Signs with Rainbow or UOV by default; addresses from before the upgrade of February 1, 2023 still use the old parameters.",
+   "en": "Signs with Rainbow or UOV by default; addresses from before the upgrade of 1 Feb 2023 still use the old parameters.",
    "zh": "默认用 Rainbow 或 UOV 签名；2023-02-01 升级前的旧地址仍用旧参数。"
   },
   "signs": {

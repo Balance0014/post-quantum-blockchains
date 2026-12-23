@@ -913,7 +913,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .run{display:grid;gap:3px}
 .rr{display:grid;grid-template-columns:150px 76px minmax(0,1fr);gap:var(--sp-3);align-items:center;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);padding:2px 0;transition:background var(--ease)}
 .rr:focus-visible{background:var(--sunk);outline:none}@media (hover:hover){.rr:not(.ax):hover{background:var(--sunk);outline:none}}
-.rn{font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn{margin-left:-3px;padding-left:3px;font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* the ring of the mark is not cut */
 .rt{position:relative;height:16px}
 .rb{position:absolute;top:3px;bottom:3px;left:0;border-radius:3px;background:var(--sc);transform-origin:left center}
 .rb.s4{box-shadow:inset 0 0 0 1px var(--s5)}

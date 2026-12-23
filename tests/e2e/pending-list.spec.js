@@ -16,7 +16,7 @@ test.describe('pending list', () => {
     const box = page.locator('#watchlist'), n = CHAINS.length - WAIT.length;
     await expect(box.locator('.watch-h .count')).toHaveText(String(WAIT.length));
     await expect(box.locator('p.note-small')).toContainText(lang === 'zh' ? `这 ${WAIT.length} 条不算在主表的 ${n} 条里` : `These ${WAIT.length} are not among the ${n} chains`);
-    await expect(box.locator('p.note-small')).toContainText(lang === 'zh' ? '不会自动进' : 'nothing moves up by itself');
+    await expect(box.locator('p.note-small')).toContainText(lang === 'zh' ? '不会自动进' : 'Nothing moves up by itself');
     await expect(box.locator('a[href$="listing/"]')).toHaveCount(1);
   });
 

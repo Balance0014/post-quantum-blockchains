@@ -146,7 +146,7 @@
     {
      "p": {
       "en": "A project that hits no decline rule but fails one of the three tests is put pending listing. Its page stays up and is marked \"Pending listing\", with what is missing. It is not counted in the table, the charts or any total.",
-      "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项和哪天可以收录；不进主表、图表和任何数字。"
+      "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项；不进主表、图表和任何数字。"
      }
     },
     {
