@@ -278,6 +278,11 @@
   "https://monad.xyz/blog/pqai-readiness-q1-2027": "Monad: readiness by Q1 2027",
   "https://voyager.online/class/0x024c8f3dfa5425b4436f859316920f738fdddcc96d42a5c3ed174e084ad20b93": "Falcon-512 account class (Poseidon)",
   "https://voyager.online/class/0x07447ab103ca93652ba42729ff22f60f68784a7b57ac4383b71be5a159b3bd9": "SLH-DSA account class (BLAKE2s)",
-  "https://voyager.online/class/0x077bbf717b8d23178d2e21e9373e05526cc042c762a4421e65fcb9695f2b4c9c": "SLH-DSA account class (tagged BLAKE2s)"
+  "https://voyager.online/class/0x077bbf717b8d23178d2e21e9373e05526cc042c762a4421e65fcb9695f2b4c9c": "SLH-DSA account class (tagged BLAKE2s)",
+  "https://www.plasma.org/docs/get-started/xpl/tokenomics": "XPL tokenomics",
+  "https://www.plasma.org/docs/get-started/xpl/mica-whitepaper": "MiCA white paper",
+  "https://pqabelian.io/en/security/asa-2026-001": "ASA-2026-001",
+  "https://pqabelian.io/en/blog/when-could-a-quantum-computer-break-bitcoin": "When could a quantum computer break Bitcoin?",
+  "https://community.pqabelian.io/en/learn/cryptographic-agility": "Cryptographic agility"
  }
 }

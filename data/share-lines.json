@@ -271,5 +271,11 @@
   "en": "A developer has opened a roadmap for discussion. There is no vote, date or code yet.",
   "zh": "一名开发者发起了路线图讨论，还没有投票、日期和代码。",
   "src": "basis, hold.when"
+ },
+ "conflux": {
+  "stage": 3,
+  "en": "Works only on a development network; mainnet accounts have not changed.",
+  "zh": "只在开发网络上能用，主网账户没有变。",
+  "src": "hold.today"
  }
 }

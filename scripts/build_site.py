@@ -405,7 +405,8 @@ def standard_status(c):
 PARAMS = ((r'ML-DSA-44', 'ML-DSA-44', 2, 'mldsa44'), (r'ML-DSA-65|Dilithium3', 'ML-DSA-65', 3, 'mldsa65'),
           (r'ML-DSA-87|Dilithium-5', 'ML-DSA-87', 5, 'mldsa87'), (r'Falcon-512', 'Falcon-512', 1, 'falcon512'),
           (r'Falcon-1024', 'Falcon-1024', 5, 'falcon1024'), (r'SLH-DSA-SHA2-128s', 'SLH-DSA-SHA2-128s', 1, 'slh128s'),
-          (r'SLH-DSA-SHAKE-128s', 'SLH-DSA-SHAKE-128s', 1, 'slh128s'))
+          (r'SLH-DSA-SHAKE-128s', 'SLH-DSA-SHAKE-128s', 1, 'slh128s'), (r'SLH-DSA-SHAKE-256f', 'SLH-DSA-SHAKE-256f', 5, 'slh256f'),
+          (r'SLH-DSA-SHAKE-256s', 'SLH-DSA-SHAKE-256s', 5, 'slh256s'))
 
 
 def algo_params(c, sizes):

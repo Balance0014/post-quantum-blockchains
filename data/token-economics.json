@@ -658,32 +658,17 @@
    "total_supply_coingecko": null
   },
   "mochimo": {
-   "consensus": "PoW",
-   "consensus_detail": "Proof-of-work mining; official node repo ships a GPU miner (solo mining). A 2026 PoS migration was NOT found in official repo or wiki.",
-   "supply_cap": 76493180,
-   "issuance": "capped-emission",
+   "consensus": "PoS",
+   "consensus_detail": "Proof of stake since block 1,136,384 (2026-11-01); proof of work before that",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
    "burn": false,
-   "issuance_detail": "Coins are mined over roughly 22 years in three reward phases up to block 2,097,152, with a stated maximum supply of 76,493,180 MCM (wiki last edited 2022).",
+   "issuance_detail": "Under proof of work, coins were to be mined up to block 2,097,152, with a maximum of 76,493,180 MCM. Since the switch the project's interface gives a block reward that falls to a floor of about 0.71 MCM, with no end stated.",
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/mochimodev/mochimo/master/README.md",
-     "quote": "It includes a fully functional cryptocurrency network node and (NVIDIA-only) GPU Miner."
-    },
-    {
-     "field": "supply_cap",
-     "url": "https://github.com/mochimodev/mochimo/wiki",
-     "quote": "Maximum Supply 76,493,180 MCM"
-    },
-    {
-     "field": "issuance",
-     "url": "https://github.com/mochimodev/mochimo/wiki",
-     "quote": "Mining Duration ~22 years"
-    },
-    {
-     "field": "issuance",
-     "url": "https://github.com/mochimodev/mochimo/wiki",
-     "quote": "Block Range 0 - 17,185 17,185 - 373,761 373,761 - 2,097,152"
+     "url": "https://mochimo.org/faq",
+     "quote": "Mochimo now runs on proof of stake. Mining and proof of work are retired"
     },
     {
      "field": "burn",
@@ -694,7 +679,8 @@
    "basis": "fetched",
    "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
-   "name": "Mochimo"
+   "name": "Mochimo",
+   "disagreement": "maximum supply dates from proof of work; the current reward rule states no end"
   },
   "qrl": {
    "consensus": "PoW",
@@ -2534,7 +2520,7 @@
    "consensus_detail": "Validators stake VET in a staking contract and join a 101-validator leader group (Hayabusa, replacing proof of authority)",
    "supply_cap": 86712634466,
    "issuance": "fixed-supply",
-   "burn": true,
+   "burn": false,
    "issuance_detail": "The docs list a VET total supply of 86,712,634,466 and say no new VET will be created. 70% of the VTHO fee is burned per the docs.",
    "evidence": [
     {
@@ -3321,7 +3307,7 @@
    "consensus_detail": "Multi-level BFT; THETA is staked by validator and guardian nodes",
    "supply_cap": 1000000000,
    "issuance": "fixed-supply",
-   "burn": true,
+   "burn": false,
    "issuance_detail": "THETA supply is fixed at 1 billion. Gas on the chain is paid in TFUEL, a second token, which is newly generated for stakers and partly burned when it is spent.",
    "evidence": [
     {
@@ -3939,7 +3925,7 @@
    "consensus_detail": "dBFT consensus by a small validator set; the node ships a DBFT plugin and the mainnet configuration sets 7 validators",
    "supply_cap": 100000000,
    "issuance": "fixed-supply",
-   "burn": true,
+   "burn": false,
    "issuance_detail": "All 100,000,000 NEO exist from genesis; the token contract returns that constant as the total supply. Fees are paid in GAS, a second token, and the system part of each fee is burned.",
    "evidence": [
     {

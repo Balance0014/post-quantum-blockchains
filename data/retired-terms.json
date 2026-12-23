@@ -119,7 +119,7 @@
   {
    "term": "Blocks flowing, code quiet",
    "match": "contains",
-   "now": "Running · no commits in 90 days"
+   "now": "Running · main branch quiet for 90 days"
   },
   {
    "term": "Blocks stopped",
@@ -234,7 +234,7 @@
   {
    "term": "Sources differ",
    "match": "exact",
-   "now": "Sources disagree"
+   "now": "Note"
   },
   {
    "term": "How we rate",
@@ -414,7 +414,7 @@
   {
    "term": "在出块，代码 90 天无提交",
    "match": "contains",
-   "now": "运行中 · 代码 90 天无提交"
+   "now": "运行中 · 主分支 90 天无提交"
   },
   {
    "term": "出块停了",
@@ -579,7 +579,7 @@
   {
    "term": "出处说法不一",
    "match": "exact",
-   "now": "出处不一致"
+   "now": "说明"
   },
   {
    "term": "来源",
@@ -865,6 +865,16 @@
    "term": "Post-quantum signatures live on mainnet since",
    "match": "exact",
    "now": "Post-quantum signatures first usable on mainnet"
+  },
+  {
+   "term": "Running · no commits in 90 days",
+   "match": "contains",
+   "now": "Running · main branch quiet for 90 days"
+  },
+  {
+   "term": "运行中 · 代码 90 天无提交",
+   "match": "contains",
+   "now": "运行中 · 主分支 90 天无提交"
   }
  ]
 }

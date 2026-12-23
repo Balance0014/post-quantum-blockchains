@@ -1109,6 +1109,47 @@
      }
     ]
    }
+  },
+  "conflux": {
+   "probes": [
+    {
+     "type": "github_path",
+     "repo": "Conflux-Chain/conflux-rust",
+     "path": "crates/cfx_pq_signature",
+     "label": "the post-quantum signature code is on the default branch of conflux-rust, the one mainnet releases are made from",
+     "next": "stage 4 path: a mainnet release can carry it; read the activation height and whether a CIP covers it"
+    },
+    {
+     "type": "github_release",
+     "repo": "Conflux-Chain/conflux-rust",
+     "pattern": "post-?\\s?quantum|ML-?DSA|SLH-?DSA|FN-?DSA",
+     "since": "2026-12-24",
+     "label": "conflux-rust release whose notes name post-quantum signatures",
+     "next": "read which network it is for; stage 4 only when mainnet accounts can use them"
+    }
+   ],
+   "holds": {
+    "network": "net8888",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://net8888cfx.confluxrpc.com",
+      "method": "POST",
+      "body": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "method": "cfx_getTransactionByHash",
+       "params": [
+        "0xdc4e4835f94e857e5230d1be31fa2ccbdab23e045a706478d39d650e92179dea"
+       ]
+      },
+      "path": "result.pqSignature.scheme",
+      "op": "equals",
+      "value": "0x1",
+      "label": "net8888 answers and still holds the ML-DSA-44 transfer of 9 December"
+     }
+    ]
+   }
   }
  }
 }
