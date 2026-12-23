@@ -846,7 +846,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   table.scale thead{display:none}
   table.scale tr{padding:var(--sp-3) 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
   table.scale tr + tr{margin-top:var(--sp-2)}
-  table.scale td,.scale tbody tr:last-child td{padding:3px 0;border:0;white-space:normal}
+  table.scale td,.scale tbody tr:last-child td{padding:3px 0;border:0;white-space:normal;overflow-wrap:anywhere}
   table.scale td + td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin:6px 0 1px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

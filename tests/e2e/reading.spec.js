@@ -113,7 +113,10 @@ test.describe('Chapters on a phone', () => {
     await page.goto(u('method/'));
     const links = page.locator('nav.toc a'), n = await links.count();
     await links.first().focus();
-    for (let i = 1; i < n; i++) await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const key = await links.nth(1).evaluate((e) => e === document.activeElement) ? 'Tab' : 'Alt+Tab'; // Safari on a Mac goes from link to link with Option+Tab
+    if (key !== 'Tab') await links.first().focus();
+    for (let i = key === 'Tab' ? 2 : 1; i < n; i++) await page.keyboard.press(key);
     await expect(links.last()).toBeFocused();
     await expect(links.last()).toBeInViewport({ ratio: 0.9 });
     await page.keyboard.press('Enter');
