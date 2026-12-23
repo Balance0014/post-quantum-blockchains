@@ -225,9 +225,10 @@ class Pages(unittest.TestCase):
             for c in four:
                 (self.assertIn if ANS.has_tool(c.get('pq_tool')) else self.assertNotIn)(name(c), t)
             self.assertIn(f'That makes {len(five) + len(four)} ' if lang == 'en' else f'合计 {len(five) + len(four)} 条', t)
-            for c in five:  # a caveat is said where the name is
-                if ANS.of_chain(c) != 'yes':
-                    self.assertRegex(s[0], rf"{re.escape(name(c))}, which still accepts?|and {re.escape(name(c))}, which" if lang == 'en' else rf'仍接受[^，]*{re.escape(name(c))}')
+            # 0.7.30 (P217): one plain list, every coin written the same; what a coin's page says stands on that page
+            five_names = sorted((name(c) for c in five), key=str.lower)
+            got = re.match(r'(.+?) use ' if lang == 'en' else r'主网默认用抗量子签名的有 (.+?)，在本站', s[0]).group(1)
+            self.assertEqual(sorted(re.split(r', | and ' if lang == 'en' else r'、', got), key=str.lower), five_names)
 
         def threat(s, lang):
             self.assertTrue(s[0].startswith('Quantum computers cannot break Bitcoin\'s signatures today' if lang == 'en' else '今天的量子计算机还破解不了比特币的签名'), s[0])

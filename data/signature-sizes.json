@@ -429,7 +429,7 @@
       "nist_category": null,
       "category_kind": "none",
       "encoding": "Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE",
-      "status_note": "Legacy Raqcoin keys; this parameter set was broken in 2022",
+      "status_note": "Raqcoin keys made before the upgrade of February 1, 2023",
       "shown_in_published_chart": true,
       "reference": false,
       "sources": [

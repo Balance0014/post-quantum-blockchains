@@ -230,21 +230,16 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.xtalk .xl li')).toHaveCount(0);
   });
 
-  test('A project with no company: a neutral tag by the name, and a note instead of posts on X', async ({ page, u, lang, request }) => {
+  test('A chain with no posts on X has no X block, whoever is behind it; what is known of that stands in its introduction', async ({ page, u, request, lang }) => {
     const all = await (await request.get('data/chains.json')).json();
     const c = all.chains.find((x) => x.no_team);
     test.skip(!c, 'no chain is marked no_team');
     await page.goto(u(`chains/${c.id}/`));
-    await expect(page.locator('.dhead .meta .nteam')).toHaveCount(1);
-    await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
-    await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // 0.7.29: the community count left the note for its own block, "Community talk on X", counted from the daily data (weekly
-    // windows) like every other chain's; the note is one line, and no post is listed
-    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
-    const xc = page.locator('.prog-xc');
-    if (c.x_community_7d) await expect(xc).toHaveCount(1);
-    if (await xc.count()) { await xc.locator('summary').first().click(); await expect(xc.locator('.progress-context > p').first()).toContainText(/\d/); }
+    await expect(page.locator('.xtalk')).toHaveCount(0);
+    await openEverything(page);
+    await expect(page.locator('#d-bg')).toContainText(lang === 'zh' ? '没有公开的公司或团队' : 'no publicly known company or team');
   });
+
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
@@ -802,12 +797,10 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      /* 0.7.30: below stage 3 the answer under the title is the one sentence; the card has none */
-      await expect(page.locator('.answer .claim')).toHaveCount(await page.locator('.answer.s3, .answer.s4, .answer.s5').count());
-      const claim = (await page.locator('.answer .claim, .dhead .ans').last().innerText()).trim();
-      const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
-      /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */
-      if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);
+      /* 0.7.30: the answer under the title is the one sentence, at every stage; the card opens with its three facts and has no line of its own */
+      await expect(page.locator('.dhead .ans')).toHaveCount(1);
+      expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('dl.facts'))).toBe(true);
+      await expect(page.locator('.answer .facts > div')).toHaveCount(3);
       const facts = await page.locator('.answer .facts').innerText();
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
     });
@@ -951,10 +944,8 @@ test.describe('Sharing and citing', () => {
 });
 
 test.describe('Warning labels', () => {
-  /* A warning label ("old parameters broken", a risk note) belongs where it has room
-     to explain itself: the table, which has its own column and filter, and the chain page. Overview places (the home
-     page's cards and charts, the X page, the attention page, lists and summary strips, the share cards behind link
-     previews) show none. */
+  /* No warning label (a risk note, "old parameters broken") stands in an overview place: the home page's cards and charts, the X page,
+     the attention page, lists and summary strips, the share cards behind link previews. */
   const LABEL = '.chip.warn, .en-w, p.risk, .risk[role="note"]';
   const TEXT = /old parameters broken|旧参数已被攻破/i;
   const OVERVIEW = [
@@ -973,17 +964,21 @@ test.describe('Warning labels', () => {
       expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
     });
   }
-  test('The chain page still carries the warning (Raqcoin, listed under the three-test bar, with the note naming the parameter set and no amber bar', async ({ page, u }) => {
-    // Raqcoin has this label; its page also says, as a note, that its block data has one source (not a requirement)
+  // 0.7.30 (P217): one form for every coin. What a coin's record says about an older parameter set stands in the rows every coin has (the
+  // signature table, the dated progress), and the category page that held one coin leads to that coin
+  test('Raqcoin reads like every other coin: no line, label or colour of its own; the old set in the signature table; the old view address opens its page', async ({ page, u }) => {
     await page.goto(u('chains/raqcoin/'));
-    await expect(page.locator('.answer .risk')).toHaveCount(0);
-    await expect(page.locator('.answer .facts-note')).toHaveText(/Rainbow[(（]16,32,32,32[)）].*267,120/);
-    await expect(page.locator('#watch-note')).toHaveCount(0);
-    await expect(page.locator('.list-notes')).toContainText(/single source|只有一个来源/);
+    await expect(page.locator('.answer .risk, .answer .facts-note, .answer .lims, .list-notes, .nteam, #watch-note')).toHaveCount(0);
+    expect(await page.locator('.dhead').innerText() + await page.locator('.answer').innerText()).not.toMatch(/broken|caveat|攻破|需要注意/i);
+    await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
+    await openEverything(page);
+    await expect(page.locator('#d-bg .ln-independent')).toHaveText(/single source|只有一个来源/);
     await page.goto(u('#chains?view=broken'));
-    // 12-18: Raqcoin is listed now, so the broken-parameters view holds exactly its row
     await expect(page.locator('#tbody tr.row')).toHaveCount(1);
     await expect(page.locator('#tbody tr.row')).toHaveAttribute('data-id', 'raqcoin');
+    await page.goto(u('view/view-broken/'));
+    await expect(page).toHaveURL(new RegExp(u('chains/raqcoin/') + '$'));
+    await expect(page.locator('.dhead h1')).toContainText('Raqcoin');
   });
   test('The table rows carry no warning, audit or recoverability label', async ({ page, u }) => {
     await page.goto(u('#chains'));
@@ -991,6 +986,10 @@ test.describe('Warning labels', () => {
     await expect(page.locator('#tbody tr.row').first()).toBeAttached();
     expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
     expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
+    // 0.7.30: the name cell is the same for every coin: the icon (letters where there is no logo: .cic), the name, the ticker line and, for two weeks, "New"
+    const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
+    expect(cells.length).toBeGreaterThan(90);
+    expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
   test('The native-chain card on the home page shows every chain it names: one per row on a phone, side by side from 641px', async ({ page, u }) => {
     await page.goto(u(''));
@@ -1229,7 +1228,7 @@ test.describe('Each thing said once', () => {
     const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
     const zh = document.documentElement.lang.startsWith('zh');
     const seen = new Map();
-    const BLOCK = 'p, dd, blockquote, li, .txt, .claim, .basis';
+    const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
     for (const e of main.querySelectorAll(BLOCK)) {
       if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
       const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
