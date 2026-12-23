@@ -16,13 +16,14 @@ The answers come from one rule, scripts/answer.py, checked here case by case and
 """
 import collections
 import json
+import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -31,7 +32,6 @@ import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
 
 LANGS = (('en', ''), ('zh', 'zh/'))
-SITE = None
 
 
 def text_of(html):
@@ -86,21 +86,10 @@ class Rule(unittest.TestCase):
 class Pages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = None
-        if SITE:
-            cls.site = Path(SITE)
-        else:
-            cls.tmp = tempfile.TemporaryDirectory()
-            cls.site = Path(cls.tmp.name) / 'post-quantum-blockchains'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.all = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
         cls.chains = LST.listed(cls.all)
         cls.pages = {(c['id'], lang): (cls.site / pre / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8') for c in cls.all for lang, pre in LANGS}
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls.tmp:
-            cls.tmp.cleanup()
 
     def each(self, chains=None):
         """Every (chain, language, page); a failure names the page through longMessage."""
@@ -304,5 +293,5 @@ class Pages(unittest.TestCase):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and not sys.argv[1].startswith('-'):
-        SITE = sys.argv.pop(1)
+        os.environ['PQ_SITE'] = sys.argv.pop(1)
     unittest.main(verbosity=1)

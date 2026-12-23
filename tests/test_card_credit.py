@@ -4,28 +4,26 @@ citation panels, and the footer. And recent_work shows for 45 days only."""
 import html
 import importlib.util
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class CardCredit(unittest.TestCase):
     def test_cards_carry_no_credit_line(self):
-        with tempfile.TemporaryDirectory() as d:
-            out = Path(d) / 'post-quantum-blockchains'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(out)], check=True, capture_output=True)
-            bad = []
-            for rel in ('index.html', 'zh/index.html', 'chains/solana/index.html', 'zh/chains/solana/index.html', 'chains/bitcoin/index.html', 'chains/qrl/index.html'):
-                page = (out / rel).read_text(encoding='utf-8')
-                page = re.sub(r'<script.*?</script>|<style.*?</style>|<head>.*?</head>|<footer.*?</footer>|<pre.*?</pre>|<nav.*?</nav>', '', page, flags=re.S)
-                page = re.sub(r'\s(data-d|alt|title|aria-label|data-tip)="[^"]*"', '', page)
-                if '@balance0014' in html.unescape(page):
-                    bad.append(rel)
-            self.assertEqual([], bad)
+        out = built.site()
+        bad = []
+        for rel in ('index.html', 'zh/index.html', 'chains/solana/index.html', 'zh/chains/solana/index.html', 'chains/bitcoin/index.html', 'chains/qrl/index.html'):
+            page = (out / rel).read_text(encoding='utf-8')
+            page = re.sub(r'<script.*?</script>|<style.*?</style>|<head>.*?</head>|<footer.*?</footer>|<pre.*?</pre>|<nav.*?</nav>', '', page, flags=re.S)
+            page = re.sub(r'\s(data-d|alt|title|aria-label|data-tip)="[^"]*"', '', page)
+            if '@balance0014' in html.unescape(page):
+                bad.append(rel)
+        self.assertEqual([], bad)
 
     def test_recent_work_shows_for_45_days(self):
         spec = importlib.util.spec_from_file_location('bs', ROOT / 'scripts/build_site.py')

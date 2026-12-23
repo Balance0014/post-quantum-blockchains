@@ -3,11 +3,11 @@
 release counts as activity, and every dated timeline row names post-quantum work (a plain sentence or a scheme name)."""
 import html
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parents[1]
 BANNED = re.compile(r'代码提交|代码发布|code commit|code release|\d\s*次提交', re.I)
@@ -21,13 +21,7 @@ def text_of(frag):
 class PqPages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.out = Path(cls.tmp.name) / 'post-quantum-blockchains'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.out)], check=True, capture_output=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
+        cls.out = built.site()
 
     def pages(self):
         for rel in ('index.html', 'zh/index.html'):
