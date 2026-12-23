@@ -4990,8 +4990,8 @@
      "date": "2026-12-11",
      "who": "Monero",
      "relation": {
-      "en": "Official Monero project's main X account",
-      "zh": "Monero project's main X account 官方号"
+      "en": "Monero project's main X account",
+      "zh": "Monero 项目主账号"
      },
      "role": "community",
      "type": "plan",
@@ -19433,8 +19433,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore's validators are chosen each epoch from stake delegated by holders and produce blocks with a Proof of Authority algorithm; its docs describe Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。MemeCore 的验证者每个周期按质押和委托选出，用权威证明（PoA）算法出块；它的文档说 Proof of Meme（PoM）是给 meme 币项目的框架，不是共识模型。"
+    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore's validators are chosen each epoch from stake delegated by holders and produce blocks with a Proof of Authority algorithm; its docs mostly describe Proof of Meme (PoM) as a framework for meme coin projects, though the validator page also calls it a consensus mechanism.",
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。MemeCore 的验证者每个周期按质押和委托选出，用权威证明（PoA）算法出块；它的文档主要把 Proof of Meme（PoM）说成给 meme 币项目的框架，验证者页面也称它为共识机制。"
    },
    "four": {
     "today": {
@@ -20090,8 +20090,8 @@
      "zh": "官方钱包尚不支持（议题 #113），持币人要自己用工具签名。"
     },
     "watch": {
-     "en": "The XMSS library is stateful: reusing a message uid breaks it, and each key can sign only 32 times.",
-     "zh": "XMSS 库是有状态的：重复使用消息编号会使其失效，每个密钥只能签 32 次。"
+     "en": "The XMSS library is stateful: reusing a message uid breaks it. Each key has 32 one-time slots, and until a fix is merged (PR #569) the 32nd gives a signature that nodes reject.",
+     "zh": "XMSS 库是有状态的：重复使用消息编号会使其失效。每把密钥有 32 个一次性签名名额，修复（PR #569）合并前，第 32 个签出的签名会被节点拒绝。"
     },
     "can": {
      "en": "Send coins to a P2MR address and spend them with an XMSS signature, using your own signing tools.",
@@ -20107,14 +20107,15 @@
     "zh": "节点代码在共识层验证 XMSS 签名（OP_CHECKXMSSSIG），只接受 P2TR、P2MR 和 OP_RETURN 三种输出，持币人可以自选 P2MR 抗量子地址；主网上已确认这样的花费。"
    },
    "latest_step": {
-    "date": "2026-10-26",
-    "text": "Partial post-quantum wallet support removed ahead of a full P2MR wallet.",
-    "zh": "为开发完整 P2MR 钱包，移除了部分抗量子钱包支持。",
+    "date": "2026-12-22",
+    "text": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four shorter hash-based FXMSS profiles for P2MR outputs.",
+    "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种签名更短的哈希签名 FXMSS。",
     "pq": "core",
     "news": {
-     "en": "Pearl removed partial quantum-resistant wallet support ahead of a full wallet for its P2MR outputs.",
-     "zh": "Pearl 在推出完整 P2MR 钱包之前，移除了部分抗量子钱包支持。"
-    }
+     "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and shorter hash-based ones.",
+     "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和更短的哈希签名。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -20196,6 +20197,24 @@
      "news": {
       "en": "Pearl removed partial quantum-resistant wallet support ahead of a full wallet for its P2MR outputs.",
       "zh": "Pearl 在推出完整 P2MR 钱包之前，移除了部分抗量子钱包支持。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four shorter hash-based FXMSS profiles for P2MR outputs.",
+     "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种签名更短的哈希签名 FXMSS。",
+     "status": {
+      "en": "Open pull request; not merged",
+      "zh": "未合并的 PR"
+     },
+     "source_url": "https://github.com/pearl-research-labs/pips/pull/20",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and shorter hash-based ones.",
+      "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和更短的哈希签名。"
      }
     }
    ],
@@ -20380,8 +20399,8 @@
      "break": null,
      "source": "https://github.com/pearl-research-labs/pearl/tree/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss",
      "note": {
-      "en": "Built on the RFC 8391 reference code; the code comment says this set is not in RFC 8391. Stateful: each key signs 32 times at most and reusing an index breaks it. P2MR outputs only; the default stays P2TR.",
-      "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥最多签 32 次，重复使用编号会失效。只用于 P2MR 输出；默认仍是 P2TR。"
+      "en": "Built on the RFC 8391 reference code; the code comment says this set is not in RFC 8391. Stateful: 32 one-time slots per key and reusing an index breaks it; the last slot currently gives an invalid signature (issue #389). P2MR outputs only; the default stays P2TR.",
+      "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥 32 个一次性名额，重复使用编号会失效；目前最后一个名额签出的签名无效（议题 #389）。只用于 P2MR 输出；默认仍是 P2TR。"
      }
     }
    ],
@@ -20778,8 +20797,8 @@
     ],
     "source": "https://qbit.org",
     "note": {
-     "en": "Only the project's own explorer was found; no pool's own site, audit or CoinGecko-tracked exchange market was found.",
-     "zh": "只找到项目方自己的区块浏览器，没有找到矿池自己的公开支持、审计，也没有 CoinGecko 收录交易所上的交易对。"
+     "en": "A mining pool (Himpool) has its own Qbit page and the project site links a community explorer (qbitinfo.org); no audit or CoinGecko-tracked exchange market was found.",
+     "zh": "矿池 Himpool 有自己的 Qbit 页面，项目官网还链接了社区做的浏览器 qbitinfo.org；没有找到审计，也没有 CoinGecko 收录交易所上的交易对。"
     }
    },
    "stage": 5,
@@ -22671,19 +22690,7 @@
     "pq": "core"
    },
    "milestones": [],
-   "unverified": [
-    {
-     "claim": {
-      "en": "Mainnet launch date: CoinMarketCap lists 2024-11-26 as the coin's launch date; a community timeline places mainnet in 2022 or 2023.",
-      "zh": "主网上线日期：CoinMarketCap 记的上线日期是 2024-11-26；一个社区整理的时间线把主网放在 2022 或 2023 年。"
-     },
-     "reason": {
-      "en": "Third-party sources disagree, and no project source with a date was found (minima.global posts, the project Substack archive, the explorer).",
-      "zh": "第三方来源说法不一，也未找到项目自己写明日期的出处（minima.global 文章、项目 Substack 存档、区块浏览器）。"
-     },
-     "url": "https://coinmarketcap.com/currencies/minima-global/"
-    }
-   ],
+   "unverified": [],
    "searched": [
     "minima-global/Minima: README, repo tree (keys/Winternitz.java, keys/TreeKey.java, kissvm/functions/sigs; no ecdsa/secp files), CHECKSIG.java",
     "explorer.minima.global tRPC: txpow.stats, txpow.getBlocks",
@@ -31231,8 +31238,8 @@
     "zh": "尚未启用：项目只有测试网，没有描述升级路径。"
    },
    "intro": {
-    "en": "Retium (RTM) is a layer-1 smart-contract blockchain built on prime-number mathematics, which its site says is original code and not a fork. A public testnet is running; mainnet has not been announced.",
-    "zh": "Retium（RTM）是一层智能合约区块链，建立在素数数学之上，官网称代码为原创而非分叉。公开测试网正在运行；主网尚未宣布。"
+    "en": "Retium (RTM) is a layer-1 smart-contract blockchain built on prime-number mathematics, which its site says is original code and not a fork. A public testnet is running; the site’s roadmap lists a mainnet release without a date.",
+    "zh": "Retium（RTM）是一层智能合约区块链，建立在素数数学之上，官网称代码为原创而非分叉。公开测试网正在运行；官网路线图列了主网发布，但没有日期。"
    },
    "intro_sources": [
     "https://retium.org",
@@ -32245,8 +32252,8 @@
     "eligible_on": "2027-02-11",
     "source": "https://github.com/Balance0014/post-quantum-blockchains/issues/29",
     "note": {
-     "en": "Mainnet started on 13 November 2026; the running node could not be matched to the published code, there is one project-run validator and no external audit, and the submitter has not placed the verification line.",
-     "zh": "主网 2026 年 11 月 13 日上线；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计，提交人也还没有放置验证语。"
+     "en": "Mainnet started on 13 November 2026; the running node could not be matched to the published code, and there is one project-run validator and no external audit.",
+     "zh": "主网 2026 年 11 月 13 日上线；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计。"
     }
    },
    "stage": 4,
@@ -32268,8 +32275,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
-    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
+    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
+    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
    },
    "four": {
     "today": {
@@ -32277,8 +32284,8 @@
      "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
     },
     "watch": {
-     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
-     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
+     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. The project publishes reproducible node releases since 21 December, but the public node does not yet report which release it runs, so we cannot confirm it was built from this code.",
+     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
     },
     "can": {
      "en": "A holder can set up an account with an ML-DSA-44 key and move coins to it, or quantum-lock an existing ECDSA account to an ML-DSA-44 key.",

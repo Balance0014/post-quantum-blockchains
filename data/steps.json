@@ -100,21 +100,10 @@
      "en": "Published test results for ML-DSA-44 signatures; throughput fell."
     }
    },
-   "targets": [
-    {
-     "date": "2027-01",
-     "due": "testnet",
-     "zh": "上测试网",
-     "en": "On testnet",
-     "set_by": "team",
-     "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
-     "checked": true,
-     "say": {
-      "zh": "2027 年 1 月前后",
-      "en": "Around January 2027"
-     }
-    }
-   ],
+   "need": {
+    "zh": "测试网上能用抗量子密钥签一笔转账（现在只有合约能验签）",
+    "en": "A transfer on a public testnet signed with a post-quantum key (today only contracts can check one)"
+   },
    "code": {
     "state": "running_testnet",
     "covers": "contracts_only",

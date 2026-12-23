@@ -420,9 +420,14 @@
    },
    {
     "k": "later",
-    "en": "Nothing for the next upgrade: today's addresses keep working. A later design would have coins moved over; it is a sketch with no date.",
-    "zh": "下一次升级不用做什么，现在的地址照样能用。更后面的设计才要把币迁过去，目前只是草图，没有日期。",
+    "en": "Nothing yet. Developers may move the next upgrade to larger classical curves, with new addresses. A quantum-resistant design is only a sketch with no date.",
+    "zh": "现在什么都不用做。开发者在讨论下次升级换更大的传统曲线，那样要换新地址，还没决定。抗量子设计只是草图，没有日期。",
     "src": [
+     {
+      "url": "https://github.com/monero-project/research-lab/issues/170",
+      "en": "Research Lab issue #170",
+      "zh": "研究实验室议题 #170"
+     },
      {
       "url": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
       "en": "Carrot specification",
@@ -1816,8 +1821,8 @@
    "zh": "关注激活某个预留 P2MR 叶版本、引入另一种签名系统的软分叉。"
   },
   "action": {
-   "en": "New addresses are post-quantum by default and there are no classical-key coins to move; keep each key in one wallet, since the usage limit is tracked per wallet.",
-   "zh": "新地址默认抗量子，也没有传统密钥下的币需要迁移；每个密钥只放在一个钱包里，因为用量上限按钱包计。"
+   "en": "New addresses are post-quantum by default and there are no classical-key coins to move; keep each key in one wallet, since the usage limit is tracked per wallet. If you encrypted a wallet with v1.0.0, upgrade, unlock it once and make a new backup: older files can still hold unencrypted keys.",
+   "zh": "新地址默认抗量子，也没有传统密钥下的币需要迁移；每个密钥只放在一个钱包里，因为用量上限按钱包计。如果用 v1.0.0 加密过钱包，请升级后解锁一次并重新备份：旧文件里可能还有未加密的私钥。"
   },
   "stage": 5,
   "answer": {
