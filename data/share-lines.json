@@ -171,9 +171,9 @@
  },
  "polkadot": {
   "stage": 1,
-  "en": "Account keys are not quantum-resistant yet. A proposal is waiting for the US standards body to finalize its signature standard.",
-  "zh": "账户密钥还不抗量子。有一份提案在等美国标准局定稿相关签名标准。",
-  "src": "hold.today, hold.signal"
+  "en": "Account keys are not quantum-resistant yet. Parity's target for parachains is the end of Q1 2027.",
+  "zh": "账户密钥还不抗量子。Parity 的目标是 2027 年第一季度末前让平行链能用上。",
+  "src": "hold.today, hold.when"
  },
  "q-bitx": {
   "stage": 4,
@@ -249,15 +249,19 @@
   "src": "hold.today"
  },
  "x-layer": {
-  "stage": 1,
-  "en": "What is planned lets contracts check such signatures. Holders still could not sign transfers with it.",
-  "zh": "计划中的功能只让合约能验证这类签名，持币人还不能用它转账。",
-  "src": "hold.today"
+  "stage": 2,
+  "en": "The new checks are for contracts. Holders still cannot sign transfers with these keys.",
+  "zh": "新功能只供合约使用，持币人还不能用这类密钥给转账签名。",
+  "src": "hold.today",
+  "hook": {
+   "en": "X Layer's node software can check quantum-resistant signatures in contracts; on mainnet that is still switched off.",
+   "zh": "X Layer 的节点软件已能让合约验证抗量子签名，但主网还没打开这项功能。"
+  }
  },
  "xrp-ledger": {
   "stage": 3,
-  "en": "No algorithm is chosen yet. The XRPL Foundation says you will keep your address and need do nothing now.",
-  "zh": "还没有选定算法。XRPL 基金会说到时地址不变，现在什么都不用做。",
+  "en": "No algorithm is chosen yet. The XRPL Foundation says you will keep your address.",
+  "zh": "还没有选定算法。XRPL 基金会说到时地址不变。",
   "src": "basis, hold.action"
  },
  "zcash": {
@@ -268,8 +272,14 @@
  },
  "mantle": {
   "stage": 1,
-  "en": "The plan starts with the keys that control upgrades. For holders, Mantle says nothing changes today.",
+  "en": "The plan starts with the keys that control upgrades. For holders, Mantle says nothing changes now.",
   "zh": "计划先从控制升级的密钥做起。Mantle 说持币人现在不用做什么。",
   "src": "hold.action, basis"
+ },
+ "terra-classic": {
+  "stage": 1,
+  "en": "A developer has opened a roadmap for discussion. There is no vote, date or code yet.",
+  "zh": "一名开发者发起了路线图讨论，还没有投票、日期和代码。",
+  "src": "basis, hold.when"
  }
 }

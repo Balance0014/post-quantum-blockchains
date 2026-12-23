@@ -462,8 +462,8 @@
    "zh": "Abelian 主网每笔转账都用自研的格密码方案 PQRingCT 或 PQRingCTX，不是 ML-DSA。"
   },
   "signal": {
-   "en": "Watch Abelian's releases for changes to signing.",
-   "zh": "关注 Abelian 的版本更新是否改动签名。"
+   "en": "Watch for a date for Blanc, the next hard fork: Abelian says it is designed to support more than one post-quantum signature scheme.",
+   "zh": "关注下一次硬分叉 Blanc 的日期：Abelian 说它会支持不止一种抗量子签名方案。"
   },
   "action": {
    "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis.",
@@ -900,8 +900,8 @@
    "zh": "协议层面暂无：DOT 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
   },
   "signal": {
-   "en": "RFC #165 being merged into polkadot-fellows/RFCs, and the Gray Paper proposal for hash-based validator keys being published.",
-   "zh": "RFC #165 合并进 polkadot-fellows/RFCs，以及给验证者配哈希主密钥的 Gray Paper 提案公布。"
+   "en": "Watch for post-quantum accounts on Polkadot's parachains (Parity's target: the end of Q1 2027), and for RFC #165 being merged into polkadot-fellows/RFCs.",
+   "zh": "关注 Polkadot 平行链上的抗量子账户（Parity 的目标：2027 年第一季度末前），以及 RFC #165 合并进 polkadot-fellows/RFCs。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -917,8 +917,8 @@
    "zh": "Sr25519、Ed25519 或 ECDSA"
   },
   "when": {
-   "en": "No date for accounts. Late 2027 was named as a comfortable launch target for JAM.",
-   "zh": "账户没有日期。JAM 的上线目标，开发者说 2027 年底比较从容。"
+   "en": "Parity's target for accounts on parachains: the end of Q1 2027.",
+   "zh": "Parity 的目标：2027 年第一季度末前，平行链可用。"
   }
  },
  "cosmos": {
@@ -1392,25 +1392,29 @@
  },
  "x-layer": {
   "today": {
-   "en": "The precompiles are for contracts to verify signatures; holders cannot sign transfers with them, and mainnet has none.",
-   "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
+   "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
+   "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
   },
   "signal": {
-   "en": "Watch for a node release or proposal that confirms the precompiles, and for a way for holders to sign transfers with them.",
-   "zh": "关注节点版本或提案是否确认这些预编译，以及是否出现让持币人用它们给转账签名的方式。"
+   "en": "Watch for accounts on the testnet that sign with a post-quantum key (OKX targeted 15 to 23 December 2026 for testing them), and for mainnet switching the checks on.",
+   "zh": "关注测试网上能用抗量子密钥签名的账户（OKX 定的测试目标时间是 2026-12-15 到 23 日），以及主网何时打开验签功能。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
+   "zh": "OKX 说你现在不需要转移资金、换钱包或升级账户，并提醒不要理会主动发来的迁移链接。"
   },
-  "stage": 1,
+  "stage": 2,
   "answer": {
-   "en": "The testnet checks are for contracts; holders cannot sign transfers with them.",
-   "zh": "测试网上的验签只供合约使用；持有者不能用来签转账。"
+   "en": "Signature checks are for contracts, and off on mainnet.",
+   "zh": "验签功能只供合约使用，主网还关着。"
   },
   "signs": {
    "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
+  },
+  "when": {
+   "en": "OKX: timing for mainnet accounts to be confirmed.",
+   "zh": "OKX：主网账户的时间还待确认。"
   }
  },
  "bitway": {
@@ -1872,25 +1876,29 @@
  },
  "terra-classic": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: the node code has no such option.",
-   "zh": "协议层没有：节点代码中没有抗量子签名选项。"
+   "en": "Nothing post-quantum to use: accounts sign with ECDSA, and the node code has no other option yet.",
+   "zh": "没有可用的抗量子签名：账户用 ECDSA 签名，节点代码里还没有别的选项。"
   },
   "signal": {
-   "en": "Watch for a Terra Classic proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Terra Classic 提到抗量子签名的提案或新版本。"
+   "en": "Watch for a governance proposal that opens the roadmap for formal comments, and for a Terra Classic release built on Cosmos SDK v0.55.",
+   "zh": "关注是否有治理提案为路线图开启正式征求意见，以及基于 Cosmos SDK v0.55 的 Terra Classic 版本。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "We found no post-quantum plan, and the node code has no such option.",
-   "zh": "没找到抗量子计划，节点代码里也没有这种选项。"
+   "en": "Accounts sign with ECDSA; a post-quantum roadmap is only being discussed.",
+   "zh": "账户用 ECDSA 签名；抗量子路线图还只是讨论。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "when": {
+   "en": "No date has been given.",
+   "zh": "没有给出日期。"
   }
  },
  "tezos": {

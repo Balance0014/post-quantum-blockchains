@@ -947,6 +947,62 @@
      "next": "stage 3 path: look for an address on the testnet with such a key set and an action it signed afterwards"
     }
    ]
+  },
+  "x-layer": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "okx/xlayer-reth",
+     "pattern": "(?i)post-quantum account|PQ account|EIP-8141|frame transaction|ML-?DSA (?:account|signer|transaction)",
+     "since": "2026-12-22",
+     "label": "an X Layer node release whose notes name post-quantum accounts or transactions",
+     "next": "stage 3 path: read on the testnet whether an account can authorize a transfer, fee included, with a post-quantum signature"
+    },
+    {
+     "type": "json",
+     "url": "https://rpc.xlayer.tech",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+       {
+        "to": "0x786c617965720000000000000000000000000000",
+        "data": "0x07eb73130000000000000000000000000000000000000000000000000000000000000003"
+       },
+       "latest"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+     "label": "X Layer's mainnet settings switch the ML-DSA-65 check on",
+     "next": "mainnet switched it on: the stage stays 2 (contracts only); correct the sentences that say it is off (note, holder text, 23 Dec row)"
+    },
+    {
+     "type": "json",
+     "url": "https://rpc.xlayer.tech",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+       {
+        "to": "0x786c617965720000000000000000000000000000",
+        "data": "0x07eb73130000000000000000000000000000000000000000000000000000000000000004"
+       },
+       "latest"
+      ]
+     },
+     "path": "result",
+     "op": "not_equals",
+     "value": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+     "label": "X Layer's mainnet settings switch the SLH-DSA check on",
+     "next": "mainnet switched it on: the stage stays 2 (contracts only); correct the sentences that say it is off (note, holder text, 23 Dec row)"
+    }
+   ]
   }
  }
 }

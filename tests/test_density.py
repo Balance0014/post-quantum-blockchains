@@ -74,7 +74,7 @@ class Phrases(unittest.TestCase):
 
     # 12-22: a date led by 于/在, with an optional time, is still only a date
     def test_date_with_a_preposition_or_time_is_not_counted(self):
-        blocks = ['提案于 2026-12-21 改写', '测试网于 2026-12-21 上线', '主网在 2026-12-21 06:30 UTC 升级', '钱包在 2026-12-21 06:30 UTC 更新']
+        blocks = ['提案于 2026-12-21 改写', '测试网于 2026-12-21 上线', '主网在 2026-12-21 06:30 UTC 升级', '钱包在 2026-12-21 06:30 UTC 更新', '帖数截至 2026-12-21', '市值截至 2026-12-21']
         self.assertEqual(density.repeated_phrases(blocks, 10), [])
 
     def test_text_with_a_date_repeated_is_reported(self):

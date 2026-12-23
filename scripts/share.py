@@ -279,8 +279,9 @@ def broken_genesis_year(v):
 
 
 def hook_of(v, lang):
-    """The first line of a chain whose own report goes further than its stage (data/share-lines.json hook, 0.7.30: Canton Network says it
-    is live, we have not confirmed it; the stage's line "nothing is live yet" would deny what it says), while the stage is the line's."""
+    """The first line where the stage's own one would mislead (data/share-lines.json hook, 0.7.30), while the stage is the line's: Canton
+    Network says it is live and we have not confirmed it; Hyperliquid's key exists on its testnet only; X Layer's check is in the node
+    software and switched off on mainnet. The hook names that limit (tests/test_share_lines.py)."""
     e = _lines().get(v['id']) or {}
     return (e.get('hook') or {}).get(lang) if e.get('stage') == v['stage'] else None
 

@@ -4,8 +4,8 @@
  "version": "0.7.30",
  "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol.",
  "title": {
-  "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid to 2 and Bitcoin SV to 1; about 30 chains checked against what the projects themselves publish",
-  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 到 2，Bitcoin SV 到 1；约 30 条链对照项目方自己公布的内容改正"
+  "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish",
+  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，Bitcoin SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正"
  },
  "chains": [
   {
@@ -105,6 +105,30 @@
    ]
   },
   {
+   "chain": "x-layer",
+   "short": {
+    "en": "Stage 1 → 2: a node release specifies signature checks for contracts",
+    "zh": "阶段 1 → 2：节点版本写明了合约验签"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. The upgrade took effect on 23 December, but the mainnet settings still have both signature checks switched off. Holders cannot sign a transfer with them.",
+     "zh": "此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。升级 12 月 23 日生效，但主网设置里两项验签功能都还关着。持币人不能用它们给转账签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec and 23 Dec 2026 rows; the 12 Dec row now says the checks are on in the testnet.",
+     "zh": "补上 2026-12-18 和 2026-12-23 两行；12 月 12 日那行改为测试网已启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  },
+  {
    "chain": "bitcoin-sv",
    "short": {
     "en": "Stage 0 → 1: a roadmap was published",
@@ -125,6 +149,30 @@
      "field": "latest",
      "en": "Now 22 Dec 2026.",
      "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "terra-classic",
+   "short": {
+    "en": "Stage 0 → 1: a roadmap opened for discussion",
+    "zh": "阶段 0 → 1：路线图在讨论"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said there was no research, roadmap or proposal. That was wrong: a core developer opened an informal post-quantum roadmap on the forum on 5 May 2026. It has no vote, no date and no code. We had searched only the code repository.",
+     "zh": "此前写着没有研究、路线图或提案，这不对：一名核心开发者 2026-05-05 在论坛发起了非正式的抗量子路线图讨论，没有投票、日期和代码。我们此前只查了代码库。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 May and 8 Dec 2026 rows.",
+     "zh": "补上 2026-05-05 和 2026-12-08 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
     }
    ]
   },
@@ -285,8 +333,18 @@
    "items": [
     {
      "field": "data",
-     "en": "The page now names StarkWare's target of full post-quantum security in 2027, and says that a base layer of Starknet's own is only being researched, with no decision made.",
-     "zh": "页面补上 StarkWare 的目标：2027 年全部改为抗量子；并写明 Starknet 自己的底层链只在研究，没有决定。"
+     "en": "The page now names StarkWare's target of full post-quantum security in 2027. It also says that a base layer of Starknet's own is only being researched: early, unaudited code is public since 9 December, a poll on its design opened on 22 December, and no decision has been made.",
+     "zh": "页面补上 StarkWare 的目标：2027 年全部改为抗量子。并写明 Starknet 自己的底层链只在研究：12 月 9 日公开了早期、未经审计的代码，12 月 22 日开始就设计投票，还没有决定。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row.",
+     "zh": "补上 2026-12-22 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
     }
    ]
   },
@@ -383,14 +441,19 @@
   {
    "chain": "polkadot",
    "short": {
-    "en": "Plans for validator keys in JAM",
-    "zh": "JAM 的验证者密钥计划"
+    "en": "Account target: the end of Q1 2027",
+    "zh": "账户目标：2027 年第一季度末前"
    },
    "items": [
     {
+     "field": "data",
+     "en": "We had no date for accounts. Parity's post of 9 December targets support on parachains by the end of Q1 2027, and names mid 2027 for JAM; on the call of 15 December a developer called late 2027 comfortable. The page gives both.",
+     "zh": "此前写着账户没有日期。Parity 12 月 9 日的文章把目标定在 2027 年第一季度末前让平行链能用上，并说 JAM 在 2027 年年中上线；12 月 15 日的会议上，一名开发者说 2027 年底比较从容。两个说法都写上了。"
+    },
+    {
      "field": "timeline",
-     "en": "Added the 15 Dec 2026 row: a Gray Paper proposal for hash-based validator keys is being prepared.",
-     "zh": "补上 2026-12-15 一行：正在准备 Gray Paper 提案，给验证者配基于哈希的主密钥。"
+     "en": "Added the 9 Dec and 15 Dec 2026 rows.",
+     "zh": "补上 2026-12-09 和 2026-12-15 两行。"
     },
     {
      "field": "latest",
@@ -647,6 +710,30 @@
      "field": "data",
      "en": "The page now gives Justin Sun's target of 5 December, the first quarter of 2027, as his. No mainnet proposal switches post-quantum signatures on yet; the stage stays 3.",
      "zh": "页面现在写明孙宇晨 12 月 5 日说的目标：2027 年第一季度。主网还没有提案开启抗量子签名，阶段仍为 3。"
+    }
+   ]
+  },
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "The next hard fork: more than one scheme",
+    "zh": "下次硬分叉：不止一种方案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added what Abelian says about its next hard fork, Blanc: designed to support more than one post-quantum signature scheme, with no manual migration and no date.",
+     "zh": "补上 Abelian 对下一次硬分叉 Blanc 的说法：支持不止一种抗量子签名方案，不用手动迁移，没有日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 30 Nov 2026 row.",
+     "zh": "补上 2026-11-30 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Nov 2026.",
+     "zh": "现为 2026-11-30。"
     }
    ]
   }

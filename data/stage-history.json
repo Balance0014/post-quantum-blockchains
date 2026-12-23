@@ -350,6 +350,14 @@
     "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. No node release or proposal confirms them.",
     "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。节点版本或提案里尚无确认。",
     "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
+   },
+   {
+    "date": "2026-12-23",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. X Layer has no proposal process, so its core team's published specification counts. The checks are still switched off on mainnet, and accounts sign with ECDSA.",
+    "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。X Layer 没有提案流程，所以看核心团队公布的规范。主网上这些功能还关着，账户仍用 ECDSA 签名。",
+    "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
    }
   ],
   "filecoin": [
@@ -552,6 +560,16 @@
     "en": "Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. We had looked on its site, docs, forum and repositories, where it is not. It is a plan without dates.",
     "zh": "由 0 升为 1：Mantle 官方账号 12 月 3 日发布抗量子路线图。此前我们查的是官网、文档、论坛和代码库，那里都没有。这是计划，没有日期。",
     "source_url": "https://x.com/Mantle_Official/status/2128505666126147973"
+   }
+  ],
+  "terra-classic": [
+   {
+    "date": "2026-12-23",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. We had searched only the code repository, not the forum. There is no vote, no date and no code.",
+    "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。此前我们只查了代码库，没有查论坛。没有投票、日期和代码。",
+    "source_url": "https://discourse.luncgoblins.com/t/486"
    }
   ]
  }

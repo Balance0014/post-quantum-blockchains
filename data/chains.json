@@ -1623,6 +1623,10 @@
     "fips204",
     "fips205"
    ],
+   "algo_label": {
+    "en": "For contracts only, on the testnet: ML-DSA, SLH-DSA",
+    "zh": "只供合约使用，测试网已启用：ML-DSA、SLH-DSA"
+   },
    "pq_code": "running",
    "consensus": {
     "en": "Proof of Stake (PoS) · PoSA",
@@ -3484,6 +3488,10 @@
    "algo_chips": [
     "fips205"
    ],
+   "algo_label": {
+    "en": "On the testnet only, by its documentation: SLH-DSA",
+    "zh": "按它的文档，只限测试网：SLH-DSA"
+   },
    "pq_code": "closed",
    "consensus": {
     "en": "Proof of Stake (PoS) · HyperBFT",
@@ -5165,19 +5173,19 @@
     "zh": "每个账户都是合约，账户可以替换自己的验证逻辑；基础协议自身的密钥不变。"
    },
    "note": {
-    "en": "The post-quantum account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. StarkWare targets full post-quantum security in 2027; settlement, the bridge and messages still depend on Ethereum. Whether Starknet should move to a base layer of its own is under research, with no decision made. One class comes from the Bramble wallet, whose website says \"Built by the Starknet Foundation.\"; none is published by the protocol. A starknet.io page announces a separate base layer whose signatures are hash-based from launch; its repository says the code is unaudited and runs only on development networks. It does not change this stage.",
-    "zh": "这些抗量子账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。StarkWare 的目标是 2027 年全部改为抗量子；结算、跨链桥和消息仍依赖以太坊。Starknet 是否改用自己的底层链还在研究，没有决定。其中一个账户类来自 Bramble 钱包，其官网写着 \"Built by the Starknet Foundation.\"；都不是协议自带的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
+    "en": "The post-quantum account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. StarkWare targets full post-quantum security in 2027; settlement, the bridge and messages still depend on Ethereum. Whether Starknet should move to a base layer of its own is under research, with no decision made; StarkWare published early, unaudited node code for it on 9 December, and a poll on its consensus design opened on 22 December. One class comes from the Bramble wallet, whose website says \"Built by the Starknet Foundation.\"; none is published by the protocol. A starknet.io page announces a separate base layer whose signatures are hash-based from launch; its repository says the code is unaudited and runs only on development networks. It does not change this stage.",
+    "zh": "这些抗量子账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。StarkWare 的目标是 2027 年全部改为抗量子；结算、跨链桥和消息仍依赖以太坊。Starknet 是否改用自己的底层链还在研究，没有决定；StarkWare 12 月 9 日公开了早期、未经审计的节点代码，12 月 22 日开始就共识设计投票。其中一个账户类来自 Bramble 钱包，其官网写着 \"Built by the Starknet Foundation.\"；都不是协议自带的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Bramble 0.10.13 ships optional post-quantum account protection, switched on remotely; unaudited.",
-    "zh": "Bramble 0.10.13 发布可选的抗量子账户保护，远程开启；未经审计。",
-    "is_check_date": false,
+    "date": "2026-12-22",
+    "text": "A governance poll opens on the consensus design of a possible Starknet L1, a separate base layer: proof of work, merged-mined with Bitcoin. StarkWare published its early, unaudited node code on 9 December. No decision to move has been made.",
+    "zh": "就可能的 Starknet L1（一条独立的底层链）的共识设计开始治理投票：采用工作量证明，与比特币合并挖矿。StarkWare 12 月 9 日公开了早期、未经审计的节点代码。是否迁移还没有决定。",
     "pq": "core",
     "news": {
-     "en": "Bramble, a wallet whose site says the Starknet Foundation built it, added optional quantum-resistant protection; unaudited.",
-     "zh": "Bramble 钱包（官网称由 Starknet 基金会开发）加入可选的抗量子保护；未经审计。"
-    }
+     "en": "Starknet opened a poll on how a possible quantum-resistant base layer of its own would reach consensus.",
+     "zh": "Starknet 开始投票：如果建自己的抗量子底层链，用什么共识。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -5322,6 +5330,28 @@
       "https://flags.bramble.fi/v1/production.json",
       "https://bramble.fi/"
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "type": "proposal",
+     "grade": "official",
+     "name": "A governance poll opens on the consensus design of a possible Starknet L1, a separate base layer: proof of work, merged-mined with Bitcoin. StarkWare published its early, unaudited node code on 9 December. No decision to move has been made.",
+     "zh": "就可能的 Starknet L1（一条独立的底层链）的共识设计开始治理投票：采用工作量证明，与比特币合并挖矿。StarkWare 12 月 9 日公开了早期、未经审计的节点代码。是否迁移还没有决定。",
+     "status": {
+      "en": "Poll open; no decision to move",
+      "zh": "投票进行中；是否迁移还没有决定"
+     },
+     "source_url": "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585",
+     "verified": true,
+     "pq": "core",
+     "extra_sources": [
+      "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538"
+     ],
+     "progress": false,
+     "news": {
+      "en": "Starknet opened a poll on how a possible quantum-resistant base layer of its own would reach consensus.",
+      "zh": "Starknet 开始投票：如果建自己的抗量子底层链，用什么共识。"
+     }
     }
    ],
    "unverified": [],
@@ -5513,7 +5543,9 @@
     "https://github.com/starknet-io/starknet.js/blob/6594d7644ad836c2c66338e37ddefc5a310c2880/src/falcon/accountType.ts#L1-L17",
     "https://github.com/feltroidprime/s2morrow/tree/4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b",
     "https://voyager.online/class/0x016111958d61eedfa5a950b608997abb4981b548f1862d620cc9247461ddeeb1",
-    "https://quantum.starkware.co/roadmap"
+    "https://quantum.starkware.co/roadmap",
+    "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538",
+    "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585"
    ],
    "pq_mainnet_since": {
     "date": "2026-02-26",
@@ -7934,13 +7966,13 @@
     "zh": "这些方案不是 ML-DSA。「双工作量证明」指自 Aconcagua 升级起，区块由两种工作量证明算法（ABEL-ETHash 和 ABEL-Nakamoto）挖出，不是工作量证明加权益证明。QDay 是另一条独立的二层网络。"
    },
    "latest_step": {
-    "date": "2025-12-31",
-    "text": "Aconcagua hard fork: dual proof of work. Signing unchanged (PQRingCTX).",
-    "zh": "Aconcagua 硬分叉：改为双工作量证明。签名不变（PQRingCTX）。",
-    "pq": "usability",
+    "date": "2026-11-30",
+    "text": "Abelian says its next hard fork, Blanc, is designed to support more than one post-quantum signature scheme, with no manual migration for ABEL or AUT holders. No date.",
+    "zh": "Abelian 说下一次硬分叉 Blanc 会支持不止一种抗量子签名方案，ABEL 和 AUT 持有者不用手动迁移。没有给出日期。",
+    "pq": "core",
     "news": {
-     "en": "Abelian switched to dual proof of work; transactions are still signed with its quantum-resistant PQRingCTX scheme.",
-     "zh": "Abelian 改为双工作量证明；交易仍用其抗量子的 PQRingCTX 方案签名。"
+     "en": "Abelian plans a hard fork, Blanc, that supports more than one quantum-resistant signature scheme; no date.",
+     "zh": "Abelian 计划通过 Blanc 硬分叉支持不止一种抗量子签名方案；没有日期。"
     }
    },
    "milestones": [
@@ -7984,6 +8016,25 @@
      "news": {
       "en": "Abelian switched to dual proof of work; transactions are still signed with its quantum-resistant PQRingCTX scheme.",
       "zh": "Abelian 改为双工作量证明；交易仍用其抗量子的 PQRingCTX 方案签名。"
+     }
+    },
+    {
+     "date": "2026-11-30",
+     "type": "research",
+     "grade": "official",
+     "name": "Abelian says its next hard fork, Blanc, is designed to support more than one post-quantum signature scheme, with no manual migration for ABEL or AUT holders. No date.",
+     "zh": "Abelian 说下一次硬分叉 Blanc 会支持不止一种抗量子签名方案，ABEL 和 AUT 持有者不用手动迁移。没有给出日期。",
+     "status": {
+      "en": "Plan; no date",
+      "zh": "计划；没有日期"
+     },
+     "source_url": "https://pqabelian.io/en/blog/abelian-november-2026-update",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Abelian plans a hard fork, Blanc, that supports more than one quantum-resistant signature scheme; no date.",
+      "zh": "Abelian 计划通过 Blanc 硬分叉支持不止一种抗量子签名方案；没有日期。"
      }
     }
    ],
@@ -8059,7 +8110,7 @@
    "code": {
     "repo": "pqabelian/abec"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "migration": {
     "value": "native",
     "en": "Abelian has used its own lattice-based PQRingCT/PQRingCTX schemes for every transfer since the April 2022 genesis, so there are no classical-key coins to move.",
@@ -8080,7 +8131,8 @@
     "zh": "自研的格密码方案 PQRingCT/PQRingCTX。密码方案带版本号；挖矿算法的选择是另一回事。"
    },
    "sources": [
-    "https://api.pqabelian.io/v2/block/detail?height=300000"
+    "https://api.pqabelian.io/v2/block/detail?height=300000",
+    "https://pqabelian.io/en/blog/abelian-november-2026-update"
    ],
    "basis_cite": {
     "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/abecryptox/abecrypto.go#L256-L286",
@@ -13373,8 +13425,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "None yet (RFC #165 draft proposes SLH-DSA, with Falcon hybrids later)",
-    "zh": "暂无（RFC #165 草案先提议 SLH-DSA，之后再加 Falcon 混合账户）"
+    "en": "None yet (Parity's plan names ML-DSA; the RFC #165 draft proposes SLH-DSA, with Falcon hybrids later)",
+    "zh": "暂无（Parity 的计划写的是 ML-DSA；RFC #165 草案先提议 SLH-DSA，之后再加 Falcon 混合账户）"
    },
    "algo_chips": [
     "none"
@@ -13389,8 +13441,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The only concrete account design, RFC #165, is an open draft. It proposes SLH-DSA-SHAKE-128s first and Falcon hybrid accounts only after NIST finalizes FN-DSA.",
-    "zh": "目前唯一具体的账户方案 RFC #165 仍是未合并的草案。它先提议 SLH-DSA-SHAKE-128s，等 NIST 定稿 FN-DSA 之后才加 Falcon 混合账户。"
+    "en": "The plans do not agree yet. Parity's post of 9 December names ML-DSA keys for accounts and validators. RFC #165, the only concrete account design, is an open draft that proposes SLH-DSA-SHAKE-128s first and Falcon hybrid accounts only after NIST finalizes FN-DSA.",
+    "zh": "几份计划还不一致。Parity 12 月 9 日的文章说账户和验证者都用 ML-DSA 密钥。目前唯一具体的账户方案 RFC #165 仍是未合并的草案，它先提议 SLH-DSA-SHAKE-128s，等 NIST 定稿 FN-DSA 之后才加 Falcon 混合账户。"
    },
    "four": {
     "today": {
@@ -13398,8 +13450,8 @@
      "zh": "协议层面暂无。DOT 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
     },
     "watch": {
-     "en": "RFC #165, the draft for accounts, proposes SLH-DSA-SHAKE-128s first and Falcon hybrids only after NIST finalizes FN-DSA. For validators, a change to the Gray Paper is being prepared so that JAM, Polkadot's next design, starts with one hash-based master key per validator; some keys would stay on elliptic curves.",
-     "zh": "账户方面，草案 RFC #165 先提议 SLH-DSA-SHAKE-128s，等 NIST 定稿 FN-DSA 之后才加 Falcon 混合账户。验证者方面，正在准备修改 Gray Paper，让 Polkadot 的下一代设计 JAM 一上线就给每个验证者一把基于哈希的主密钥；部分密钥仍用椭圆曲线。"
+     "en": "Accounts: Parity aims to have support available to parachains by the end of Q1 2027, first by switching to ML-DSA keys. Validators, in JAM: Parity's post names one ML-DSA key per operator; on the 15 December call a developer named one hash-based master key per validator. Both keep some keys on elliptic curves. JAM's launch: mid 2027 in Parity's post; late 2027 as \"comfortable\" on that call.",
+     "zh": "账户：Parity 的目标是 2027 年第一季度末前让平行链能用上，先改用 ML-DSA 密钥。JAM 里的验证者：Parity 的文章说每个运营者一把 ML-DSA 密钥；12 月 15 日的会议上，一名开发者说每个验证者一把基于哈希的主密钥。两种说法都保留部分椭圆曲线密钥。JAM 上线时间：Parity 的文章说 2027 年年中；那次会议上说 2027 年底比较从容。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level. RFC #165 proposes a hybrid account design.",
@@ -13411,8 +13463,8 @@
     }
    },
    "stage_basis": {
-    "en": "The Web3 Foundation has published a post-quantum roadmap, and RFC #165 (hash-based and hybrid post-quantum accounts) is an open draft pull request, but nothing is merged or in polkadot-sdk.",
-    "zh": "Web3 基金会发布了抗量子路线图，RFC #165（基于哈希的混合抗量子账户）仍是未合并的草案 PR；polkadot-sdk 中尚无相关代码。"
+    "en": "The Web3 Foundation and Parity have published post-quantum plans, and RFC #165 (hash-based and hybrid post-quantum accounts) is an open draft pull request; nothing is merged or in polkadot-sdk.",
+    "zh": "Web3 基金会和 Parity 都发布了抗量子计划，RFC #165（基于哈希的混合抗量子账户）仍是未合并的草案 PR；polkadot-sdk 中尚无相关代码。"
    },
    "latest_step": {
     "date": "2026-12-15",
@@ -13432,16 +13484,16 @@
      "name": "Web3 Foundation research team publishes a post-quantum roadmap for Polkadot and JAM: Falcon for account signatures, ML-DSA elsewhere, and the current hash functions kept.",
      "zh": "Web3 基金会研究团队发布波卡与 JAM 的抗量子路线图：账户签名用 Falcon，其他环节用 ML-DSA，现有哈希函数继续沿用。",
      "status": {
-      "en": "Published roadmap, no dates",
-      "zh": "已发布路线图，未给日期"
+      "en": "Published roadmap",
+      "zh": "已发布路线图"
      },
      "source_url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Polkadot's research team published a quantum-resistance roadmap using Falcon for accounts; no dates.",
-      "zh": "Polkadot 研究团队发布了抗量子路线图，账户签名用 Falcon；没有日期。"
+      "en": "Polkadot's research team published a quantum-resistance roadmap using Falcon for accounts.",
+      "zh": "Polkadot 研究团队发布了抗量子路线图，账户签名用 Falcon。"
      }
     },
     {
@@ -13482,6 +13534,25 @@
      }
     },
     {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Parity, which develops Polkadot, sets a target: support for post-quantum accounts available to Polkadot's parachains by the end of Q1 2027. Users could first switch to ML-DSA keys; a way to keep the existing account would follow. JAM, Polkadot's next design, is due to launch in mid 2027, and its operators would register one ML-DSA validator key.",
+     "zh": "开发 Polkadot 的 Parity 定下目标：2027 年第一季度末前，让 Polkadot 的平行链可以采用抗量子账户。用户先可改用 ML-DSA 密钥，之后再提供保留原账户的办法。Polkadot 的下一代设计 JAM 定于 2027 年年中上线，运营者登记一把 ML-DSA 验证者密钥。",
+     "status": {
+      "en": "Plan; dates are targets",
+      "zh": "计划；日期是目标"
+     },
+     "source_url": "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Parity targets quantum-resistant accounts for Polkadot's parachains by the end of Q1 2027.",
+      "zh": "Parity 的目标：2027 年第一季度末前，Polkadot 的平行链能用上抗量子账户。"
+     }
+    },
+    {
      "date": "2026-12-15",
      "type": "research",
      "grade": "official",
@@ -13518,7 +13589,8 @@
     "https://github.com/polkadot-fellows/RFCs/pull/165",
     "https://github.com/polkadot-fellows/RFCs/tree/main/text",
     "https://forum.polkadot.network/t/19991",
-    "https://forum.polkadot.network/t/19829"
+    "https://forum.polkadot.network/t/19829",
+    "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era"
    ],
    "network": {
     "probe": {
@@ -18805,57 +18877,70 @@
    "layer": "L2",
    "coingecko_id": "okb",
    "mcap_rank": 45,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "algo": {
-    "en": "Contract-callable verification precompiles for ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205), standard parameters; testnet only",
-    "zh": "供合约调用的验证预编译：ML-DSA-65（FIPS 204）和 SLH-DSA-SHA2-128s（FIPS 205），均为标准参数；仅测试网"
+    "en": "Verification precompiles that contracts can call: ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205), standard parameters; on the testnet, switched off on mainnet",
+    "zh": "供合约调用的验证预编译：ML-DSA-65（FIPS 204）和 SLH-DSA-SHA2-128s（FIPS 205），均为标准参数；测试网可用，主网关着"
    },
    "algo_chips": [
     "fips205",
     "fips204"
    ],
+   "algo_label": {
+    "en": "For contracts only, on the testnet: ML-DSA, SLH-DSA; off on mainnet",
+    "zh": "只供合约使用，测试网已打开：ML-DSA、SLH-DSA；主网关着"
+   },
    "pq_code": "running",
    "consensus": {
     "en": "Layer 2 rollup",
     "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
-    "en": "The precompiles are for contracts to verify signatures; holders cannot sign transfers with them, and mainnet has none.",
-    "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
+    "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
+    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
    },
    "agility": "fork",
    "note": {
-    "en": "OKX's node code (okx/optimism, used by xlayer-reth v0.0.8) has the precompiles, live on testnet since block 48,577,000. A mainnet block (79,227,000, 2026-12-23 per a code comment) is in unreleased code, but the mainnet config does not turn them on.",
-    "zh": "OKX 的节点代码（okx/optimism，xlayer-reth v0.0.8 使用）已有这两个预编译，测试网自第 48,577,000 块起可用。代码注释写主网区块为 79,227,000（2026-12-23），该代码尚未发布，且主网配置并未启用。"
+    "en": "The upgrade took effect on mainnet at block 79,227,000 on 23 December 2026. Read from the chain at 03:23 UTC that day: X Layer's mainnet settings have both signature checks switched off, with no change scheduled, and neither address answers; on the testnet both are on. OKX set 15 to 23 December 2026 as its target for testing post-quantum accounts on the testnet; we found no release or documentation of such accounts. Its date for mainnet accounts and OKX Wallet is to be confirmed.",
+    "zh": "这次升级 2026-12-23 在主网区块 79,227,000 生效。当天 03:23 UTC 从链上读到：X Layer 主网的设置里，两项验签功能都关着，也没有排定改动，两个地址都没有返回；测试网上两项都开着。OKX 把 2026-12-15 到 23 日定为在测试网测试抗量子账户的目标时间；我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
    },
    "four": {
     "today": {
-     "en": "The precompiles are for contracts to verify signatures; holders cannot sign transfers with them, and mainnet has none.",
-     "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
+     "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts: switched on in the testnet and off on mainnet. A holder cannot sign a transfer with them.",
+     "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网还关着。持币人不能用它给转账签名。"
     },
     "can": {
-     "en": "Nothing post-quantum at the protocol level.",
-     "zh": "目前没有抗量子选项。"
+     "en": "Nothing for accounts. The checks serve contracts only.",
+     "zh": "账户没有可用的。验签功能只供合约使用。"
     },
     "next": {
-     "en": "A proposal or node release that specifies the precompiles would mean stage 2.",
-     "zh": "出现规定这些预编译的提案或节点版本，即到阶段 2。"
+     "en": "Accounts on the public testnet that authorize a transfer, fee included, with a post-quantum signature would mean stage 3.",
+     "zh": "公开测试网上有账户用抗量子签名授权转账，手续费也算在内，即到阶段 3。"
     }
    },
    "stage_basis": {
-    "en": "X Layer's node code has ML-DSA-65 and SLH-DSA verification precompiles, live on testnet; mainnet has not turned them on.",
-    "zh": "X Layer 的节点代码已有 ML-DSA-65 和 SLH-DSA 验证预编译，测试网可用；主网尚未启用。"
+    "en": "X Layer's node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; X Layer has no proposal process. Accounts still sign with ECDSA.",
+    "zh": "X Layer 的节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；X Layer 没有提案流程。账户仍用 ECDSA 签名。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
+    "label": {
+     "en": "xlayer-reth v0.0.8.2 release notes",
+     "zh": "xlayer-reth v0.0.8.2 发布说明"
+    },
+    "supports": "The release notes of 18 December 2026: a hard fork release that adds an ML-DSA-65 and an SLH-DSA-SHA2-128s verification precompile at fixed addresses, with activation at testnet block 48,577,000 and mainnet block 79,227,000."
    },
    "latest_step": {
-    "date": "2026-12-12",
-    "text": "The SDK README now lists the two precompiles as available on the testnet and not yet on mainnet.",
-    "zh": "SDK 自述文件现称这两个预编译已在测试网提供，主网尚未提供。",
+    "date": "2026-12-23",
+    "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000. The chain's own settings report both signature checks switched off, with no change scheduled (read 03:23 UTC); on the testnet both are on.",
+    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效。链上的设置显示两项验签功能都关着，没有排定改动（03:23 UTC 读取）；测试网上两项都开着。",
     "pq": "core",
     "news": {
-     "en": "X Layer's code docs list two addresses for quantum-resistant signature checks; not confirmed in a release.",
-     "zh": "X Layer 的代码文档列出两个抗量子签名验证地址；未在发布版中证实。"
-    }
+     "en": "X Layer's upgrade took effect on mainnet, with its quantum-resistant signature checks still switched off.",
+     "zh": "X Layer 的升级已在主网生效，抗量子验签功能还关着。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -18887,22 +18972,65 @@
     },
     {
      "date": "2026-12-12",
-     "type": "code",
+     "type": "testnet",
      "grade": "primary",
-     "name": "okx/xlayer-sdk README: two precompile addresses",
-     "zh": "okx/xlayer-sdk 自述文件：两个预编译地址",
+     "name": "X Layer testnet turned on two verification precompiles, ML-DSA-65 and SLH-DSA-SHA2-128s, at block 48,577,000. The SDK README lists both addresses. Contracts can check these signatures; accounts cannot sign with them.",
+     "zh": "X Layer 测试网在区块 48,577,000 启用两个验证预编译：ML-DSA-65 和 SLH-DSA-SHA2-128s。SDK 自述文件列出了两个地址。合约可以验证这类签名，账户不能用它们签名。",
      "status": {
-      "en": "README only; not confirmed in a node release",
-      "zh": "仅见于自述文件；节点版本中未确认"
+      "en": "On the testnet, for contracts only",
+      "zh": "测试网已启用，只供合约使用"
      },
      "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md",
      "verified": true,
-     "progress": false,
      "pq": "core",
      "news": {
-      "en": "X Layer's code docs list two addresses for quantum-resistant signature checks; not confirmed in a release.",
-      "zh": "X Layer 的代码文档列出两个抗量子签名验证地址；未在发布版中证实。"
+      "en": "X Layer turned on quantum-resistant signature checks for contracts on its testnet.",
+      "zh": "X Layer 在测试网启用了供合约使用的抗量子验签。"
+     },
+     "extra_sources": [
+      "https://www.okx.com/learn/x-layer-post-quantum-verifiable"
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "type": "code",
+     "grade": "primary",
+     "name": "xlayer-reth v0.0.8.2 ships both verification precompiles, with testnet block 48,577,000 and mainnet block 79,227,000 for activation. Its notes call it a hard fork release; GitHub marks it as a pre-release. It also adds EoaPolicy, a contract that can restrict signing with retired or compromised ECDSA keys.",
+     "zh": "xlayer-reth v0.0.8.2 带上了这两个验证预编译，启用区块为测试网 48,577,000、主网 79,227,000。发布说明称它是硬分叉版本；GitHub 上标为预发布。它还加入 EoaPolicy 合约，可以限制用已停用或已泄露的 ECDSA 密钥签名。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "X Layer released node software with quantum-resistant ML-DSA-65 and SLH-DSA signature checks for contracts.",
+      "zh": "X Layer 发布节点软件，带有供合约使用的抗量子 ML-DSA-65 和 SLH-DSA 验签。"
      }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000. The chain's own settings report both signature checks switched off, with no change scheduled (read 03:23 UTC); on the testnet both are on.",
+     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效。链上的设置显示两项验签功能都关着，没有排定改动（03:23 UTC 读取）；测试网上两项都开着。",
+     "status": {
+      "en": "Upgrade active; the signature checks are off",
+      "zh": "升级已生效；验签功能还关着"
+     },
+     "source_url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs"
+     ],
+     "news": {
+      "en": "X Layer's upgrade took effect on mainnet, with its quantum-resistant signature checks still switched off.",
+      "zh": "X Layer 的升级已在主网生效，抗量子验签功能还关着。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -18911,12 +19039,17 @@
     "web3.okx.com/xlayer/docs llms.txt: grep 'quantum' — nothing",
     "web search 'OKX X Layer OKB post-quantum roadmap': only OKX Orbit articles about Core chain (a different chain); X Layer public roadmap has no quantum item",
     "OKX/X Layer have no own proposal repo; okx/KIPs is a 2023 OKC repo (last push 2023-03), not X Layer",
-    "2026-12-16: okx/xlayer-sdk README at the pinned commit read; eth_call on the testnet and mainnet RPC endpoints for both precompile addresses; the X Layer node release notes do not mention them"
+    "2026-12-16: okx/xlayer-sdk README at the pinned commit read; eth_call on the testnet and mainnet RPC endpoints for both precompile addresses; the X Layer node release notes do not mention them",
+    "2026-12-23: xlayer-reth releases up to v0.0.8.2 and the okx/optimism code it uses read; on mainnet (two endpoints) and testnet, eth_call to both precompile addresses and to the settings precompile 0x786c617965720000000000000000000000000000 (getConfig, getPendingConfig, getFeatureEnabled 3 and 4), before and after block 79,227,000; xlayer-sdk, xlayer-toolkit and OKX's plan page read for post-quantum accounts on the testnet: only a load-test contract, no account type"
    ],
    "sources": [
     "https://github.com/okx/xlayer-reth",
     "https://web3.okx.com/xlayer",
-    "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
+    "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md",
+    "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
+    "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
+    "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
+    "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs"
    ],
    "network": {
     "probe": {
@@ -18934,7 +19067,7 @@
      "okx/xlayer-docs"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "checks": [
     {
      "date": "2026-11-27",
@@ -18974,6 +19107,19 @@
       "zh": "测试网有返回；主网为空"
      },
      "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "X Layer mainnet and testnet: settings contract and both precompile addresses read by eth_call; xlayer-toolkit and OKX's plan page read for post-quantum accounts",
+     "zh": "X Layer 主网和测试网：用 eth_call 读取设置合约和两个预编译地址；查看 xlayer-toolkit 和 OKX 计划页里有没有抗量子账户",
+     "status": {
+      "en": "Switched on in the testnet, off on mainnet; no post-quantum accounts found",
+      "zh": "测试网已打开，主网关着；没找到抗量子账户"
+     },
+     "source_url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs"
     }
    ],
    "x_talk": [
@@ -19025,8 +19171,8 @@
      "since_date": "2026-12-12",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_ml_dsa.rs#L1-L16",
      "note": {
-      "en": "A verification precompile for contracts. Mainnet block 79,227,000 is in unreleased code, but the mainnet config leaves it off.",
-      "zh": "供合约调用的验证预编译。主网区块 79,227,000 在未发布的代码里，但主网配置没有打开它。"
+      "en": "A verification precompile for contracts. Switched on in the testnet, off in the mainnet settings (read 2026-12-23).",
+      "zh": "供合约调用的验证预编译。测试网已打开；主网设置里关着（2026-12-23 读取）。"
      }
     },
     {
@@ -19044,14 +19190,22 @@
      "since_date": "2026-12-12",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_slh_dsa.rs#L1-L14",
      "note": {
-      "en": "A verification precompile for contracts.",
-      "zh": "供合约调用的验证预编译。"
+      "en": "A verification precompile for contracts. Switched on in the testnet, off in the mainnet settings (read 2026-12-23).",
+      "zh": "供合约调用的验证预编译。测试网已打开；主网设置里关着（2026-12-23 读取）。"
      }
     }
    ],
    "agility_note": {
-    "en": "Needs a hard fork block; the mainnet block is in unreleased code.",
-    "zh": "需通过硬分叉区块启用；主网区块在未发布的代码里。"
+    "en": "The code comes with a hard fork release; after that, a settings contract switches each check on or off.",
+    "zh": "代码随硬分叉版本上线；之后由一个设置合约打开或关闭每项功能。"
+   },
+   "migration": {
+    "value": "planned",
+    "en": "OKX aims to keep existing addresses where the upgrade design allows it, and will test account upgrades before settling on a mainnet path. No mainnet date.",
+    "zh": "OKX 的目标是在升级方案允许时保留现有地址，会先测试账户升级，再定主网的做法。主网没有日期。",
+    "source_url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
+    "grade": "official",
+    "date": "2026-12-14"
    },
    "extra_sources": [
     {
@@ -24159,15 +24313,23 @@
    "layer": "L1",
    "coingecko_id": "terra-luna",
    "mcap_rank": 142,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in the Terra Classic node code.",
-    "zh": "Terra Classic 的节点代码中，没有抗量子研究、路线图或提案。"
+    "en": "A core developer opened an informal, non-binding post-quantum roadmap for comments on 5 May 2026. There is no vote, no date and no code yet.",
+    "zh": "一名核心开发者 2026-05-05 公开了一份抗量子路线图征求意见，非正式、无约束力。目前没有投票、日期和代码。"
+   },
+   "basis_cite": {
+    "url": "https://discourse.luncgoblins.com/t/486",
+    "label": {
+     "en": "Terra Classic forum: Post-Quantum Roadmap RFC",
+     "zh": "Terra Classic 论坛：Post-Quantum Roadmap RFC"
+    },
+    "supports": "The opening post by fragwuerdig, 5 May 2026: an informal, non-binding discussion, \"Not a governance proposal\". The same account published the v4.2.1-patch.1 release of classic-terra/core on 2 December 2026."
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None chosen yet",
+    "zh": "尚未选定"
    },
    "algo_chips": [
     "none"
@@ -24177,29 +24339,93 @@
     "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum at the protocol level: the node code has no such option.",
-    "zh": "协议层没有：节点代码中没有抗量子签名选项。"
+    "en": "Nothing post-quantum to use: accounts sign with ECDSA, and the node code has no other option yet.",
+    "zh": "没有可用的抗量子签名：账户用 ECDSA 签名，节点代码里还没有别的选项。"
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
+    "en": "The author calls the roadmap informal and planned a governance proposal to open a formal comment round. We found no such proposal among those submitted up to 19 December 2026, and the roadmap file linked in the thread could not be opened on 23 December. On 8 December the author wrote that much of the work is now done in Cosmos SDK v0.55, which Terra Classic does not run yet.",
+    "zh": "作者说明这份路线图是非正式的，原计划另提治理提案，开启正式征求意见。截至 2026-12-19 提交的提案里，我们没有找到这样的提案；帖子里链接的路线图文件，12 月 23 日已打不开。12 月 8 日作者写道，很多工作已由 Cosmos SDK v0.55 完成；Terra Classic 还没有用上这个版本。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum to use: accounts sign with ECDSA, and the node code has no other option yet.",
+     "zh": "没有可用的抗量子签名：账户用 ECDSA 签名，节点代码里还没有别的选项。"
+    },
+    "watch": {
+     "en": "What the author said on 8 December remains: move the chain to Cosmos SDK v0.55, find a way for users to migrate their signing keys, wait for wallets to support the new signatures, and have validators rotate their consensus keys. Links to other chains (IBC) are a condition for going ahead.",
+     "zh": "作者 12 月 8 日列出的剩余工作：把链升级到 Cosmos SDK v0.55；找到让用户迁移签名密钥的办法；等钱包支持新签名；请验证者轮换共识密钥。能否和其他链保持连接（IBC），是决定要不要推进的条件。"
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level.",
+     "zh": "协议层面没有抗量子功能可用。"
+    },
+    "next": {
+     "en": "Post-quantum signing merged into classic-terra/core, or a protocol specification from the core team (stage 2).",
+     "zh": "classic-terra/core 合并抗量子签名，或核心团队发布协议规范（到阶段 2）。"
+    }
    },
    "latest_step": {
-    "date": null,
-    "text": "As of 2026-12-02, no public post-quantum work found. The classic-terra/core repository and its issues have no related code or text.",
-    "zh": "截至 2026-12-02 未找到公开的抗量子工作。classic-terra/core 代码库及其议题中没有相关内容。",
-    "pq": "core"
+    "date": "2026-12-08",
+    "text": "fragwuerdig says much of the roadmap is now done in Cosmos SDK v0.55. What remains: move Terra Classic to v0.55, find a migration path for users' signing keys, wait for wallet support, and have validators rotate their consensus keys.",
+    "zh": "fragwuerdig 说路线图里的很多工作已由 Cosmos SDK v0.55 完成。剩下的是：把 Terra Classic 升级到 v0.55，为用户的签名密钥找到迁移办法，等钱包支持，并请验证者轮换共识密钥。",
+    "pq": "core",
+    "news": {
+     "en": "Terra Classic's quantum roadmap now relies on moving the chain to Cosmos SDK v0.55, its author says.",
+     "zh": "Terra Classic 抗量子路线图的作者说，关键是把链升级到 Cosmos SDK v0.55。"
+    }
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-05-05",
+     "type": "research",
+     "grade": "official",
+     "name": "fragwuerdig, a developer who publishes classic-terra/core releases, opens \"Post-Quantum Roadmap RFC (Pre-Formal Discussion)\" on the Terra Classic forum: an informal, non-binding discussion, not a governance proposal.",
+     "zh": "发布 classic-terra/core 版本的开发者 fragwuerdig 在 Terra Classic 论坛发起《Post-Quantum Roadmap RFC》：非正式、无约束力的讨论，不是治理提案。",
+     "status": {
+      "en": "Informal discussion; no vote, date or code",
+      "zh": "非正式讨论；没有投票、日期和代码"
+     },
+     "source_url": "https://discourse.luncgoblins.com/t/486",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "A Terra Classic developer opened a discussion of a roadmap to quantum-resistant signatures; it is not binding.",
+      "zh": "Terra Classic 一名开发者发起抗量子路线图讨论，没有约束力。"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "type": "research",
+     "grade": "official",
+     "name": "fragwuerdig says much of the roadmap is now done in Cosmos SDK v0.55. What remains: move Terra Classic to v0.55, find a migration path for users' signing keys, wait for wallet support, and have validators rotate their consensus keys.",
+     "zh": "fragwuerdig 说路线图里的很多工作已由 Cosmos SDK v0.55 完成。剩下的是：把 Terra Classic 升级到 v0.55，为用户的签名密钥找到迁移办法，等钱包支持，并请验证者轮换共识密钥。",
+     "status": {
+      "en": "Forum post; no date",
+      "zh": "论坛帖；没有日期"
+     },
+     "source_url": "https://discourse.luncgoblins.com/t/640",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Terra Classic's quantum roadmap now relies on moving the chain to Cosmos SDK v0.55, its author says.",
+      "zh": "Terra Classic 抗量子路线图的作者说，关键是把链升级到 Cosmos SDK v0.55。"
+     }
+    }
+   ],
    "unverified": [],
    "searched": [
     "classic-terra/core (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — no hits outside a README port description",
     "classic-terra org issues/PRs 'quantum': none",
-    "No separate improvement-proposal repository found; changes are decided by on-chain governance, which we did not search"
+    "No separate improvement-proposal repository found; changes are decided by on-chain governance, which we did not search",
+    "2026-12-23: discourse.luncgoblins.com threads 486 and 640 read in full; the roadmap PDF linked there (a branch of fragwuerdig/core) returns 404; the latest 250 governance proposals (11609 to 12243) searched for \"quantum\" and \"v0.55\" through the public LCD: none"
    ],
    "sources": [
-    "https://github.com/classic-terra/core"
+    "https://github.com/classic-terra/core",
+    "https://discourse.luncgoblins.com/t/486",
+    "https://discourse.luncgoblins.com/t/640"
    ],
    "network": {
     "probe": {
@@ -24215,7 +24441,7 @@
    "code": {
     "repo": "classic-terra/core"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "checks": [
     {
      "date": "2026-12-02",
@@ -24229,12 +24455,21 @@
      },
      "source_url": "https://github.com/classic-terra/core",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-23",
+     "type": "research",
+     "grade": "primary",
+     "name": "Terra Classic forum threads 486 and 640 read in full; the latest 250 governance proposals (up to 19 December 2026) and classic-terra/core issues: none mentions quantum",
+     "zh": "通读 Terra Classic 论坛 486、640 两帖；最近 250 个治理提案（截至 2026-12-19）和 classic-terra/core 的议题：都没有提到抗量子",
+     "status": {
+      "en": "A roadmap discussion; no proposal or code",
+      "zh": "有路线图讨论；没有提案或代码"
+     },
+     "source_url": "https://discourse.luncgoblins.com/t/486",
+     "nothing_found": false
     }
    ],
-   "nothing_public": {
-    "checked": "2026-12-02",
-    "url": "https://github.com/classic-terra/core"
-   },
    "extra_sources": [
     {
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Cosmos SDK v0.53.9",

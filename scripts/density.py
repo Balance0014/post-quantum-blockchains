@@ -147,8 +147,8 @@ def sentences(text, lang):
 # piece cut from the front of one ("2026-12-0") is not counted; numbers in general and sentences with a date still are.
 # 12-22: also a date led by one Chinese preposition (于/在) and with an optional time ("在 2026-12-21 06:30 UTC"): the 12-21
 # patrol failed on BNB Chain only because two milestones on the same day shared "于 2026-12-2"; a shared day is not a fact
-# written twice. A date with any more words around it still counts.
-DATE_ONLY = re.compile(r'(?:[于在]\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{2}:\d{2}(?:\s*UTC)?)?')
+# written twice. 0.7.30: "截至 2026-12-22" (as of) under two figures is the same case. A date with any more words around it still counts.
+DATE_ONLY = re.compile(r'(?:(?:[于在]|截至)\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{2}:\d{2}(?:\s*UTC)?)?')
 
 
 def repeated_phrases(blocks, n, kinds=None):
