@@ -267,12 +267,12 @@ test.describe('Tap targets on a phone (12-16)', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(u('milestones/'));
     await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).length)).toBeGreaterThan(5);
-    const dots = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => {
+    const dotSizes = () => page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => {
       const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
       return a.position === 'absolute' ? Math.round(Math.min(r.width - parseFloat(a.left) - parseFloat(a.right), r.height - parseFloat(a.top) - parseFloat(a.bottom))) : Math.round(Math.min(r.width, r.height));
     }));
-    expect(dots.length).toBeGreaterThan(5);
-    expect(dots.filter((d) => d < 44), 'dots with a smaller hit area').toEqual([]);
+    expect((await dotSizes()).length).toBeGreaterThan(5);
+    await expect.poll(async () => (await dotSizes()).filter((d) => d < 44), 'dots with a smaller hit area once the chart has grown in').toEqual([]);
   });
 });
 

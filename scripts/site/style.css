@@ -20,14 +20,14 @@
   --s0-ink:#14131f; --s1-ink:#14131f; --s2-ink:#14131f; --s3-ink:#14131f; --s4-ink:#ffffff; --s5-ink:#ffffff;
   --s0-edge:#7d838e; --s1-edge:#8577d6; --s2-edge:#7a69dc; /* the three light stages get an edge of 3:1 or more against the page (WCAG 1.4.11) */
   /* network status */
-  --ok:#1b7a4b; --ok-bg:#e3f3ea; --warn:#8f5c10; --warn-bg:#fbf0dc; --bad:#b0352e; --bad-bg:#fbe5e3; --unk:#686779;
+  --ok:#1b7a4b; --warn:#8f5c10; --warn-bg:#fbf0dc; --bad:#b0352e; --bad-bg:#fbe5e3; --unk:#686779;
   /* standard status: NIST standard, NIST-selected, stateful hash, own construction, broken, none */
   --ss-std:#0e7468; --ss-sel:#2459c9; --nist-r3:#b02d7a; --ss-hash:#5d6b12; --ss-custom:var(--warn); --ss-var:#8a4fc4; --ss-broken:var(--bad); --nist-dropped:#5f6f86; --ss-none:var(--unk);
   /* type */
   --f-display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --f-body:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --t-xs:12.5px; --t-sm:13px; --t-md:14px; --t-base:15px; --t-lg:17px; --t-xl:20px; --t-2xl:24px; --t-3xl:30px; --t-4xl:40px; --t-5xl:48px;
+  --t-xs:12.5px; --t-sm:13px; --t-md:14px; --t-base:15px; --t-lg:17px; --t-xl:20px; --t-2xl:24px; --t-3xl:30px;
   /* spacing: a 4px grid */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
   /* radii, elevation, motion */
@@ -47,7 +47,7 @@
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
   --s0-ink:#eeecf6; --s1-ink:#eeecf6; --s2-ink:#eeecf6; --s3-ink:#0f0e18; --s4-ink:#0f0e18; --s5-ink:#0f0e18;
   --s0-edge:#6e727b; --s1-edge:#7d73c2; --s2-edge:#8a80d0;
-  --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
+  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
@@ -60,13 +60,13 @@
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
   --s0-ink:#eeecf6; --s1-ink:#eeecf6; --s2-ink:#eeecf6; --s3-ink:#0f0e18; --s4-ink:#0f0e18; --s5-ink:#0f0e18;
   --s0-edge:#6e727b; --s1-edge:#7d73c2; --s2-edge:#8a80d0;
-  --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
+  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light;--sigsz-axis:rgba(20,19,31,.42);--sigsz-grid:rgba(20,19,31,.12);--sigsz-tick:#4b495c}
+:root[data-theme="light"]{color-scheme:light}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -863,7 +863,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .nmr{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0}
 /* the dot belongs to the name's last word: out of the flow, it stands where the text ends, so it can neither drop to a line by itself nor
    stand at the end of the widest line when the name takes two (0.7.31). 1lh = the line's height; .45em for browsers without it */
-.nmt{min-width:0;padding-right:18px}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}
+.nmt{min-width:0;padding-right:18px}.nmt.one{white-space:nowrap}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}
 @media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt{white-space:nowrap}} /* on a computer every name stands on one line, its dot with it even before the web font is there; the milestone column gives the room */.nmt .newb{vertical-align:middle;margin-left:6px}
 .sdot{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:var(--unk);cursor:help}
 .sdot.ok{background:var(--ok)}.sdot.quiet{background:var(--warn)}.sdot.stalled{background:var(--bad)}.sdot.old{background:transparent;box-shadow:inset 0 0 0 1.5px var(--unk)}
@@ -1050,6 +1050,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .cap .fls{margin:0 0 0 auto}
 /* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
 @media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand{min-width:44px}} /* the logo alone is still a 44px tap target */
+/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button */
+@media (min-width:390px) and (max-width:440px){:lang(en) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
+@media (min-width:360px) and (max-width:440px){:lang(zh) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and
@@ -2146,7 +2149,7 @@ main:focus{outline:none}
 
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
-.since-s .dg{margin-left:2px}@media (max-width:480px){.since-na{white-space:normal;max-width:11em;margin-left:auto;text-align:right;text-wrap:balance}} /* one line of it left the name beside it too little room, and the dot fell off its line */
+.since-s .dg{margin-left:2px}@media (max-width:480px){.since-s.since-na{white-space:normal;max-width:11em;margin-left:auto;text-align:right;text-wrap:balance}} /* one line of it left the name beside it too little room, and the dot fell off its line */
 
 /* the reader's place (12-03): while a page is scrolled back to where the reader was, it is not shown, and lazily drawn
    sections are drawn in full so their heights are exact; cross-document view transitions make the swap a fade where supported */
@@ -2837,9 +2840,6 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
   main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.nv-yrs span:nth-child(odd){display:none}
 }
 @media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}
-/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button */
-@media (min-width:390px) and (max-width:440px){:lang(en) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
-@media (min-width:360px) and (max-width:440px){:lang(zh) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
 @media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.4rem 1fr}}
 @media (max-width:640px){
   table.sigtab td .v a:not([href^="#"]){display:inline;min-height:0;position:relative}table.sigtab td .v a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}

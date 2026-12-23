@@ -2042,7 +2042,7 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   /* the rank and the dot before it never split (12-09: "#10 by / market cap", then "HYPE · PoS ·" left hanging) */
   const sub = [esc(c.ticker), cons].filter(Boolean).join(" · ") + (c.rank ? ` <span class="rk">· ${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
-    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<span class="nmt${/\s/.test(name(c)) ? "" : " nb-w"}"><a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span></span><span class="sub">${sub}</span></div></td>
+    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<span class="nmt${/\s/.test(name(c)) ? "" : " one"}"><a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span></span><span class="sub">${sub}</span></div></td>
     <td class="c-stage">${stageTd(c)}</td>
     <td class="c-algo">${sigTags(c.tags)}</td>
     <td class="c-cov">${covCell(c)}</td>
