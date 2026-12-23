@@ -230,8 +230,9 @@ const PQSay = (() => {
     "cons-other": CONS("[别的办法]", "[another kind] of consensus"), "cons-poa": CONS("[授权节点]", "[approved] block producers"), "cons-pom": CONS("[自称的“数学证明”]", "what the project calls [Proof of Math]"),
     "cons-pos": CONS("[质押]", "[staking]"), "cons-pow": ["靠[挖矿]出块", "run on [mining]", "runs on [mining]"], "cons-pox": CONS("[转移证明]", "[proof of transfer]"),
     "cons-rollup": ["是[二层网络]", "are [layer 2 networks]", "is [a layer 2 network]"], "cons-storageproof": CONS("[存储证明]", "[proof of storage]"), "cons-unverified": ["的出块方式[还没核实]", "have a consensus method [we have not verified]", "has a consensus method [we have not verified]"],
-    "fam-falcon": ALG("[Falcon]", "[Falcon]"), "fam-mldsa": ALG("[ML-DSA]", "[ML-DSA]"), "fam-slhdsa": ALG("[SLH-DSA]", "[SLH-DSA]"), "fam-hash": ALG("[别的哈希]", "[other hash-based]"), "fam-other": ALG("[自研或别的]", "[custom or other]"),
-    "fam-lattice": ALG("[格密码]", "[lattice-based]"), "fam-multivariate": ALG("[多变量]", "[multivariate]"), "fam-own": ["在用或考虑[自研方案]的签名", "use or consider signatures [of their own design]", "uses or considers a signature [of its own design]"],
+    /* NIST's names (app.js SFAMS): each has its words before a chain picks it */
+    "fam-lattice": ALG("[格密码]", "[lattice-based]"), "fam-hash": ALG("[哈希]", "[hash-based]"), "fam-multivariate": ALG("[多变量]", "[multivariate]"), "fam-code": ALG("[编码]", "[code-based]"), "fam-isogeny": ALG("[同源]", "[isogeny-based]"),
+    "fam-mpcith": ALG("[MPC-in-the-Head]", "[MPC-in-the-Head]"), "fam-symmetric": ALG("[对称密码]", "[symmetric-based]"), "fam-notsig": ["[用证明代替签名]", "use [a proof instead of a signature]", "uses [a proof instead of a signature]"],
     "fam-none": ["[还没选定]抗量子签名算法", "have [not picked] a quantum-resistant signature", "has [not picked] a quantum-resistant signature"],
     "issue-capped-emission": ["[总量有上限]，慢慢发行", "have [a supply cap] and issue coins over time", "has [a supply cap] and issues coins over time"], "issue-fixed-supply": ["的币[总量固定]", "have [a fixed supply]", "has [a fixed supply]"],
     "issue-inflationary": ["[一直在增发]", "[keep issuing] new coins", "[keeps issuing] new coins"], "issue-other": ["用[别的发行方式]", "issue coins [another way]", "issues coins [another way]"], "issue-unverified": ["的发行方式[还没核实]", "have an issuance model [we have not verified]", "has an issuance model [we have not verified]"],

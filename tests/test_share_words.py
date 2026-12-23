@@ -138,9 +138,11 @@ for v in views:
     fig = (v.get('expo') or {}).get('figure')
     for lang in ('en', 'zh'):
         check(not fig or S.expo_of(v, lang), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
-# nothing about today's data is written into the words: no chain's name
+# nothing about today's data is written into the words: no chain's name (0.7.31: but for the two pages whose subject is Bitcoin or Ethereum)
+OWN = r'\n    (?:"ethereum-layer-2"|"quantum-address-check"|addr): \(f?\) => .*?(?=\n    (?:"[\w-]+"|\w+): |\n    /\*)'
+check(len(re.findall(OWN, SAY, flags=re.S)) == 3, 'say.js: the words of the layer 2 page, the address check and its result were not found')
 for v in views:
-    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY, flags=re.S)):
+    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', re.sub(OWN, '', SAY, flags=re.S), flags=re.S)):
         check(v['name'] in ('Falcon',), f'say.js names {v["name"]}')
 src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
 site = Path(os.environ.get('PQ_SITE') or ROOT / '_site') / 'view'

@@ -150,6 +150,7 @@ def use_of(v):
 
 
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
+_FIG_SHARE = re.compile(r'^([\d.]+%) of spendable ([A-Z]{2,6})$')
 # a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
 # source, kept out of the share image and texts, which have no room for that
 FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
@@ -162,6 +163,9 @@ def expo_of(v, lang):
     fails on one, so the form is added here)."""
     fig = (v.get('expo') or {}).get('figure')
     m = _FIG_EN.match(fig or '')
+    if s := not m and _FIG_SHARE.match(fig or ''):  # a share without an amount
+        w = f'{s[1]} 的可花费 {s[2]}' if lang == 'zh' else fig
+        return {'a': w, 'b': w}
     if not m:
         return None
     num, unit, tk, pct, top = m.groups()
