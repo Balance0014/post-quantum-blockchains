@@ -86,12 +86,13 @@
   },
   {
    "id": "ethereum-eip8141-draft",
-   "fact": "EIP-8141 (Frame Transaction) is a Draft; it is scheduled for inclusion in the Hegotá upgrade with no activation date, so Ethereum is at stage 2.",
+   "fact": "EIP-8141 (Frame Transaction) is a Draft, scheduled for inclusion in the Hegotá upgrade with no activation date; it runs on hegota-devnet-0, a public developer network, so Ethereum is at stage 3.",
    "data": [
-    {"chain": "ethereum", "field": "stage", "equals": 2},
-    {"chain": "ethereum", "field": "milestones", "contains": ["EIP-8141", "Scheduled for Inclusion"]}
+    {"chain": "ethereum", "field": "stage", "equals": 3},
+    {"chain": "ethereum", "field": "milestones", "contains": ["EIP-8141", "Scheduled for Inclusion"]},
+    {"chain": "ethereum", "field": "milestones", "contains": ["hegota-devnet-0", "developer network", "leanSPHINCS"]}
    ],
-   "source": {"repo": "ethereum/EIPs", "ref": "fbc43ec3a187f0b3dd448e995a041227f4baa7b1", "path": "EIPS/eip-8141.md", "lines": [3, 7], "contains": ["Frame Transaction", "status: Draft"]}
+   "source": {"repo": "ethereum/EIPs", "ref": "4f04861db98989304507e1bce87ae11e0de4f33f", "path": "EIPS/eip-8141.md", "lines": [3, 7], "contains": ["Frame Transaction", "status: Draft"]}
   }
  ]
 }

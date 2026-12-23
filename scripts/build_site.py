@@ -254,6 +254,7 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
 LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
 
 
+LIVE_STATUS = re.compile(r'(?:Live|Mainnet running)\b')  # how a timeline row's status says that the event has happened
 SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'), ('winternitz', 'wots'),
            ('rainbow', 'rainbow'), ('uov', 'uov'))
 ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'experimental': 5, 'proposed': 6, 'legacy': 7}
@@ -929,20 +930,19 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': [k for k in c['algo_chips'] if k != 'broken'], 'oldk': 'broken' in c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
-        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
         'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'flab': c.get('flag_label') or {}, 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -954,8 +954,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
                       'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
                       'grp': m.get('group'),
-                      # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
-                      'plan': m['type'] == 'mainnet' and c['stage'] < 4}
+                      # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned";
+                      # 0.7.30: never one whose own status says it is live (contract-level checks on Stellar and X Layer, a mainnet's launch)
+                      'plan': m['type'] == 'mainnet' and c['stage'] < 4 and not LIVE_STATUS.match((m.get('status') or {}).get('en') or '')}
                      for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
@@ -1413,6 +1414,8 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
 # /notes/ (notes on big events) was withdrawn in 0.7.3: its four old addresses stay as redirect pages to the edge case they
 # covered, and scripts/validate.py checks that nothing else is published under /notes/
 NOTES_REDIRECTS = {'notes/': 'edge-cases/#lattice-2026-11-30', 'notes/lattice-papers-2026-11-30/': 'edge-cases/#lattice-2026-11-30'}
+# 0.7.30: a category page that held one chain went; its address leads to that chain's page (both languages: tests/test_chain_slots.py)
+CHAIN_REDIRECTS = {'view/view-broken/': 'raqcoin'}
 
 
 GLOSSARY = 'data/glossary.json'  # one-line explanations of terms, shown where each first appears on a page
@@ -1687,7 +1690,7 @@ def home_view(v, lang):
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'nist', 'hybrid',
-            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
+            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
         h['agility'] = v['agility']
@@ -1704,8 +1707,6 @@ def home_view(v, lang):
         h['srole'] = v['srole']
     if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
         h['alab'] = one_lang(v['alab'], lang)
-    if v['flab']:
-        h['flab'] = v['flab']
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
         h['listing'] = {'since': v['listing']['since'], 'missing': v['listing']['missing'], 'note': one_lang(v['listing']['note'], lang), 'eligible_on': v['listing'].get('eligible_on')}
     h['level'] = v['ap']['level']
@@ -1782,7 +1783,7 @@ def listing_view(c):
     """The chain's listing as the site uses it: scripts/listing.py's decision, with the notes of a listed chain as {en, zh} texts."""
     L = LST.effective(c.get('listing'))
     if L.get('notes') is not None:
-        L = {**L, 'notes': [LST.NOTES[k] for k in L['notes']]}
+        L = {**L, 'notes': [{'k': k, **LST.NOTES[k]} for k in L['notes']]}
     return L if (c.get('listing') or L.get('notes')) else None
 
 
@@ -1928,7 +1929,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         mig, aud, prog = v['mig'] or {}, v['audit'] or {}, v['prog']
         w.writerow([v['id'], v['name'], v['ticker'], v['group'], v['kind'], v['rank'] or '', v['stage'], STAGE_NAMES['en'][v['stage']],
                     v['algo']['en'], 'post-quantum' if v['stage'] == 5 else 'classical', status_csv(v), level_csv(v['ap']) if v['stage'] >= 3 else 'not_applicable',
-                    'yes' if 'broken' in v['chips'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
+                    'yes' if v['oldk'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
@@ -2006,8 +2007,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
         extra = ''.join(f'; {k} {x["value"].replace("_", " ")}' for k, x in (('migration', v['mig']), ('audit', v['audit'])) if x)
-        warn = f"; {CHIPS['broken']['en'].lower()}" if 'broken' in v['chips'] else ''  # same caveat as the table and the chain page
-        lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{warn}{extra}")
+        lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{extra}")
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
@@ -2767,7 +2767,7 @@ def page_answer(v, lang):
     the chain was last checked."""
     k = ANS.of_view(v)
     r = ANS.PENDING if k == 'pending' else v['hold']['answer']
-    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v), 'm': ANS.MEANS.get(k, {}).get(lang)}
+    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v), 'm': ANS.MEANS.get('partly5' if k == 'partly' and v['stage'] == 5 else k, {}).get(lang)}
 
 
 def safe_answer(v, nm):
@@ -2880,14 +2880,11 @@ def answer_pages(views, head, asof, gov=None):
         else:
             text = {'en': f"{n['en']} ({v['ticker']}): {a['en']}; mainnet start date not sourced yet", 'zh': f"{n['zh']}（{v['ticker']}）：{a.get('zh') or a['en']}；主网起始日期还没有出处"}
             src = src_basis(v)
-        if v['stage'] == 5 and ANS.of_view(v) != 'yes':  # the default signature, but the chain page's answer is not a plain Yes: its reason goes with it
-            text = {'en': f"{text['en']}. {v['hold']['answer']['en']}", 'zh': f"{text['zh']}。{v['hold']['answer']['zh']}"}
         return {'text': text, 'src': src}
     by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
     # 0.7.30: the opt-in chains (Partly, on their own pages) in two lists: with a wallet or command a holder can use, or on mainnet with none confirmed
     d4_use, d4_no = [v for v in d4 if ANS.has_tool(v.get('tool'))], [v for v in d4 if not ANS.has_tool(v.get('tool'))]
-    d5_yes, d5_but = [v for v in d5 if ANS.of_view(v) == 'yes'], [v for v in d5 if ANS.of_view(v) != 'yes']
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
@@ -2901,18 +2898,16 @@ def answer_pages(views, head, asof, gov=None):
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
                  'zh': f'{dflt} 条区块链默认用抗量子签名，另有 {optin} 条持币人可以自选。名单里每条都写明方案、起始日期和原始出处。'},
-        # 0.7.30: people ask which coins, so the first sentence names them: the ones whose own page answers Yes, then any whose default
-        # signature comes with a caveat (keys on publicly broken parameters still accepted), then the count
-        'lede': {'en': f"{join([v['name'] for v in d5_yes], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
-                       + (f"; so {'does' if len(d5_but) == 1 else 'do'} {join([v['name'] for v in d5_but], 'en')}, which still {'accepts' if len(d5_but) == 1 else 'accept'} keys on publicly broken parameters" if d5_but else '')
+        # 0.7.30: people ask which coins, so the first sentence names them all, then the count (every coin the same way; what its page says after the
+        # answer word stays on its page)
+        'lede': {'en': f"{join([v['name'] for v in d5], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
                        + f": {dflt} of the {total} blockchains we track, as of {say_date(asof, 'en')}. "
                        + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
                        + (f"On another {len(d4_no)}, mainnet accepts these signatures but no wallet or command for holders is confirmed. " if d4_no else '')
                        + f"That makes {use} with post-quantum signatures on mainnet. "
                        + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
                           f"None of the {len(major)} major chains still on classical signatures offers them yet. ") + big_en,
-                 'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5_yes], 'zh')}"
-                       + (f"，以及仍接受已被公开攻破参数密钥的 {join([nm(v)['zh'] for v in d5_but], 'zh')}" if d5_but else '')
+                 'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5], 'zh')}"
                        + f"，在本站跟踪的 {total} 条区块链里共 {dflt} 条（截至 {asof}）。"
                        + (f"另有 {len(d4_use)} 条，持币人能用钱包或命令自选：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
                        + (f"还有 {len(d4_no)} 条主网已接受这类签名，但没核实到持币人能用的钱包或命令。" if d4_no else '')
@@ -3298,7 +3293,7 @@ def main():
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
-        common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
+        common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': {k: x for k, x in CHIPS.items() if k != 'broken'}, 'checked': checked, 'mcap_date': mcap_date,
                   'att_x': ((att or {}).get('last7') or {}).get('vs_52w_avg_x'),
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
@@ -3345,7 +3340,10 @@ def main():
         pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '',
                       dict(list_ld(views, lang, asof, ORIGIN + path_for(lang, 'view/'), path_for(lang, '')), name='', description='')))
         for x in vindex:
-            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
+            # a network status is the reader's clock's (app.js renderView): its page carries every chain, and the ones it had at the build
+            net = x['k'] == 'net'
+            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=list(hv.values()) if net else [hv[i] for i in x['ids']],
+                                                           view={'k': x['k'], 'v': x['v'], 'slug': x['slug'], **({'ids': x['ids']} if net else {})}), '', '', None))
         # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
         # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
         pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in list(cv.values()) + [home_view(w, lang) for w in watch]]), '', '', None))
@@ -3494,7 +3492,7 @@ def main():
         if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
             d['sl'] = {v['id']: ln for v in views if (ln := S.line_of(v, lang))}
             d['hk'] = {v['id']: h for v in views if (h := S.hook_of(v, lang))}  # a chain whose own report goes further than its stage
-            d['bk'] = {v['id']: y for v in views if (y := S.broken_genesis_year(v))}  # a genesis set with a published break (share.py post_of)
+            d['ns'] = [v['id'] for v in views if S.broken_genesis_year(v)]  # not said to have signed so since its first block (share.py no_start)
             d['nw'] = {v['id']: nw for v in views if (nw := S.fresh_of(v, asof))}  # the freshest news of each chain, for the image maker's texts
         elif d['page'] in ('home', 'compare'):  # the share text of a list or a comparison leads with the newest news among them: the page's own language only
             d['nw'] = {v['id']: {'d': nw['d'], lang: nw[lang]} for v in views if (nw := S.fresh_of(v, asof))}
@@ -3591,6 +3589,16 @@ def main():
                 f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                 f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
                 f'<body><p>{line}</p></body></html>\n', encoding='utf-8')
+    for rel, cid in CHAIN_REDIRECTS.items():
+        v = next(x for x in views + watch if x['id'] == cid)
+        for l in ('en', 'zh'):
+            to, name = path_for(l, f'chains/{cid}/'), v['zh_name'] if l == 'zh' and v['zh_name'] else v['name']
+            dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(
+                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
+                f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
     write_feeds(out, changes, base, names)
@@ -3752,7 +3760,7 @@ def main():
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                    'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '签名算法明细' if lang == 'zh' else 'Signature algorithms',
-                                                    'date': checked, 'kind': 'sigs', 'n': f['n'], 'std': f['std'], 'brk': f['brk'], 'sch': f['sch'],
+                                                    'date': checked, 'kind': 'sigs', 'n': f['n'], 'std': f['std'], 'brk': None if f.get('nb') else f['brk'], 'sch': f['sch'],
                                                     'rows': S.sigs_rows(v, lang)}}})
             dated = [m for m in (v.get('timeline') or []) if m.get('date')]
             if dated:

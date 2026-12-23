@@ -6662,6 +6662,10 @@
      },
      "break": null,
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
+     "note": {
+      "en": "Configuration 274, the default for new keys. We found no public analysis of this parameter set.",
+      "zh": "配置 274，新密钥的默认配置。没有找到对这组参数的公开分析。"
+     },
      "zh_name": "彩虹",
      "since_date": "2023-02-01",
      "since_tag": "fork"
@@ -6865,8 +6869,8 @@
     }
    },
    "intro": {
-    "en": "Raqcoin is a payments coin that describes itself as an experimental digital currency. Its code is built on the ABCMint codebase, and the chain's first block dates from June 2018.",
-    "zh": "Raqcoin 是一种支付型加密货币，自称“实验性数字货币”。其代码基于 ABCMint 代码库，链的创世区块出现于 2018 年 6 月。"
+    "en": "Raqcoin is a payments coin that describes itself as an experimental digital currency. Its code is built on the ABCMint codebase, and the chain's first block dates from June 2018. It is a decentralized project with no publicly known company or team behind it.",
+    "zh": "Raqcoin 是一种支付型加密货币，自称“实验性数字货币”。其代码基于 ABCMint 代码库，链的创世区块出现于 2018 年 6 月。去中心化项目，没有公开的公司或团队。"
    },
    "intro_sources": [
     "https://github.com/RAQ-coin/Raqcoin/blob/main/README.md",

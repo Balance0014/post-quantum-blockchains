@@ -278,6 +278,12 @@ def broken_genesis_year(v):
     return int(r['break']['date'][:4]) if r else None
 
 
+def no_start(v):
+    """A native chain that is not said to have signed so "since its first block": its start date is not sourced ("Date not yet sourced" on
+    its page), or its genesis signature set has a published break (0.7.30: the text says what new accounts use, as for every other coin)."""
+    return not v.get('since') or broken_genesis_year(v) is not None
+
+
 def hook_of(v, lang):
     """The first line where the stage's own one would mislead (data/share-lines.json hook, 0.7.30), while the stage is the line's: Canton
     Network says it is live and we have not confirmed it; Hyperliquid's key exists on its testnet only; X Layer's check is in the node
@@ -294,12 +300,7 @@ def post_of(v, lang, asof):
         c['k'] = v['ticker']
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
-    # 0.7.29: a chain whose genesis signature set has a published break (Raqcoin) is never called quantum-resistant "since its first
-    # block"; bk is the year of the break, and the share text says the chain still accepts old keys
-    if broken_genesis_year(v):
-        c['bk'] = broken_genesis_year(v)
-    # a native chain whose start date is not sourced ("Date not yet sourced" on its page) is not said to have signed so since block one
-    if not v.get('since'):
+    if no_start(v):
         c['ns'] = 1
     if hook_of(v, lang):
         c['hk'] = hook_of(v, lang)
@@ -414,7 +415,7 @@ def _facts(lang, rel, d, ctx):
         w = d['view']
         if w['k'] == 'top':
             return dict(home, top=1), ids20
-        cs = _cap([by[c['id']] for c in d['chains']])
+        cs = _cap([by[i] for i in w['ids']] if 'ids' in w else [by[c['id']] for c in d['chains']])  # ids: a network status, whose page carries every chain
         f = {'t': 'view', 'slug': w['slug'], 'n': len(cs), 'N': n}
         return (dict(f, c=m(cs[0])) if len(cs) == 1 else f), {'ids': [v['id'] for v in cs][:GRID_MAX]}
     if page == 'view':
@@ -516,8 +517,7 @@ def sigs_facts(v, lang):
     use = cur or rows
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
-    # proposals), on every set in use is a default or selectable one, old the broken legacy set still accepted [params, year, genesis]
-    old = next((r for r in rows if r.get('role') == 'legacy' and r.get('break')), None)
+    # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)
     f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
@@ -532,8 +532,8 @@ def sigs_facts(v, lang):
         f['vf'] = 1  # mainnet only checks such signatures (Stellar, Cosmos Hub): "signs with ML-DSA" would be wrong
     if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
         f['on'] = 1
-    if old:
-        f['old'] = [old['params'], int(old['break']['date'][:4]), 1 if any(r.get('since_tag') == 'genesis' for r in rows if r.get('role') == 'legacy') else 0]
+    if any(r.get('role') == 'legacy' and r.get('break') for r in rows):
+        f['nb'] = 1
     return f
 
 
@@ -548,7 +548,7 @@ def sigs_rows(v, lang):
     out = []
     for r in rows:
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
-        if r.get('break'):
+        if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
         out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out

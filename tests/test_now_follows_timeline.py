@@ -95,5 +95,29 @@ class RealData(unittest.TestCase):
         self.assertEqual(V.unread_claim_errors(ch, h, today), [])
 
 
+class PlannedTag(unittest.TestCase):
+    """0.7.30: the row of 23 December said "Planned" beside "X Layer's mainnet began to let contracts verify": the tag followed the chain's
+    stage alone. A mainnet row is tagged "Planned" only when its own status does not say that it is live."""
+    def test_a_live_mainnet_event_is_never_tagged_planned(self):
+        import build_site as B
+        views = B.site_views()[-1]
+        raw = {c['id']: c for c in json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+        seen = 0
+        for v in views:
+            says = {(m.get('date'), m['name']): (m.get('status') or {}).get('en') or '' for m in raw[v['id']]['milestones']}
+            for t in v['timeline']:
+                if t['type'] != 'mainnet' or v['stage'] >= 4:
+                    continue
+                seen += 1
+                st = says[(t['date'], t['en'])]
+                self.assertEqual(t['plan'], not st.startswith(('Live', 'Mainnet running')), f"{v['id']} {t['date']}: {st}")
+        self.assertGreaterEqual(seen, 6)
+
+    def test_a_mainnet_step_without_such_a_status_stays_planned(self):
+        import build_site as B
+        for st in ('', 'Planned', 'Scheduled for mainnet', 'Lively debate'):
+            self.assertIsNone(B.LIVE_STATUS.match(st), st)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

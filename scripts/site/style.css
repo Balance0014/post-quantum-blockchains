@@ -552,7 +552,6 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .fig-nd{margin:var(--sp-3) 0 0}
 .since-line.na{display:block;color:var(--ink-3)}
 .answer{border-left:4px solid var(--sc);padding:var(--sp-5) var(--sp-6);display:grid;gap:10px}
-.answer .claim{font-family:var(--f-display);font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:600;color:var(--ink);text-wrap:pretty}
 .answer .basis{font-size:16px;color:var(--ink-2);max-width:75ch}
 .answer .cite-src{display:inline-flex;gap:6px;align-items:center;font-size:var(--t-md);color:var(--ink-3);overflow-wrap:anywhere}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:var(--sp-8);align-items:start}
@@ -975,7 +974,6 @@ tbody.enter tr{animation:rowin 250ms ease both}
 @media (max-width:600px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .holder dt{font-weight:600;font-size:var(--t-sm);color:var(--ink-3)}
 .holder dd{margin:0;color:var(--ink-2)}
-.holder .hold-list{margin:0;padding-left:1.1em}.holder .hold-list li{margin:.15em 0}
 @media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 /* 0.7.5: "Missing or misplaced?" for this chain, beside "Report an error"; on /fix/, which chain the forms are about */
@@ -1125,9 +1123,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 /* who is speaking, and a project with no company: neutral labels, never a judgement */
 .xroles{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px var(--sp-4)}
 .xroles li{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-sm)}.xroles .n{color:var(--ink-3)}
-.xrole,.nteam{font-size:12px;line-height:1.3;padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);white-space:nowrap}
-.nteam{display:inline-block;width:fit-content;margin-top:4px}
-.dhead h1 .nteam{margin:0;font-size:var(--t-sm);font-weight:500;letter-spacing:0;line-height:1.3}
+.xrole{font-size:12px;line-height:1.3;padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);white-space:nowrap}
 .xnone p{margin:0;font-size:var(--t-sm);color:var(--ink-2)}
 @media (max-width:640px){.stat.xs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* long labels (such as the NIST family label) wrap on a phone instead of widening the page */
@@ -1574,7 +1570,7 @@ section.arch-i{margin-block:var(--sp-6)}
 /* the list of data versions is navigation, but its links read as text links, not as the header's menu buttons */
 .vf-nav a{padding:0;border-radius:0;color:var(--accent-ink);text-decoration:underline;font-weight:inherit;font-size:inherit;transition:none}@media (hover:hover){.vf-nav a:hover{background:none;color:var(--accent-ink)}}
 /* running text that quotes code names or bare addresses (hash_lock_from_after_image_192_bit_security, a PDF path) breaks inside them rather than widen the page on a phone */
-.prose p,.prose li,.answer .claim,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
+.prose p,.prose li,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
 /* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
 @media (max-width:640px){#contact .ct-list{display:none}}
 /* quantum attention page */
@@ -2168,7 +2164,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .en-nat .nat-d{margin-left:auto;padding-left:var(--sp-2);flex:none;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .en-nat .nat-w{margin-top:2px;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */
-@media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:44px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:0;bottom:0;left:0;right:0} /* 0.7.26: rows 44px tall, the whole row answers the tap (28px rows shared their hit areas) */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:44px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:0;bottom:0;left:0;right:0}.lp-strip .term.gl{pointer-events:none} /* 0.7.26: rows 44px tall, the whole row answers the tap (28px rows shared their hit areas) */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cu{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){.spark polyline{stroke-dasharray:1 3;stroke-dashoffset:1;animation:spk-draw 1.1s ease-out .15s forwards}}
 /* 12-03: a browser that measures the line a little longer than pathLength showed a gap and a stray piece; the gap is now
@@ -2179,8 +2175,6 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .mini6-k li{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.mini6-k b{color:var(--ink-2);font-weight:600}
 .mini6-k .sw{width:8px;height:8px;border-radius:2px;display:inline-block}
 .f-nofc{color:inherit}
-.lims{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:4px 0 0;font-size:var(--t-sm);color:var(--ink-2)}
-.lims b{color:var(--warn);font-weight:600}.lims .lim + .lim::before{content:"·";margin-right:8px;color:var(--ink-3)}
 /* 12-03: every dropdown that remains (too many options for a row: /x/ month and chain, the embed chain, the phone contents
    menu) looks like the option chips beside it: same height, full radius, border, hover and focus ring */
 .xmsel select,.tocsel,.emb-ctl select,.fsel{font:inherit;font-size:var(--t-sm);min-height:32px;padding:5px 30px 5px var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-full);background:var(--surface);color:var(--ink-2);cursor:pointer;-webkit-appearance:none;appearance:none;
@@ -2649,9 +2643,8 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab .mono{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
 .sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
 @media (min-width:761px){.sigtab td:nth-child(1){min-width:10.5em}.sigtab td:nth-child(3){min-width:6.5em}.sigtab td:nth-child(4){min-width:8em}.sigtab td:nth-child(6){white-space:nowrap}.sigtab td:nth-child(5){min-width:10em}}
-.sigtab .sig-warn td{background:var(--warn-bg)}.sigtab .sig-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 .sigtab .sig-n td{padding-top:0}
-@media (max-width:760px){.sigtab .mono{white-space:normal;overflow-wrap:anywhere}.sigs .tscroll{border:0;overflow:visible}.sigtab,.sigtab tbody{display:block}.sigtab thead{display:none}.sigtab tr{display:block}table.sigtab .sig-r,table.sigtab .sig-n{padding:0;background:var(--surface)}.sigtab .sig-r{border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow:hidden}.sigtab .sig-r.has-n{border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;margin-bottom:0}.sigtab .sig-n{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-md) var(--r-md)}table.sigtab td{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--sp-2);padding:4px var(--sp-3)}table.sigtab .sig-r td::before{content:attr(data-l);display:block;margin:0;color:var(--ink-3);font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.sigtab .v{min-width:0}table.sigtab .sig-n td{display:block}.sigtab .sig-warn td:first-child{box-shadow:none}}
+@media (max-width:760px){.sigtab .mono{white-space:normal;overflow-wrap:anywhere}.sigs .tscroll{border:0;overflow:visible}.sigtab,.sigtab tbody{display:block}.sigtab thead{display:none}.sigtab tr{display:block}table.sigtab .sig-r,table.sigtab .sig-n{padding:0;background:var(--surface)}.sigtab .sig-r{border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow:hidden}.sigtab .sig-r.has-n{border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;margin-bottom:0}.sigtab .sig-n{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-md) var(--r-md)}table.sigtab td{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--sp-2);padding:4px var(--sp-3)}table.sigtab .sig-r td::before{content:attr(data-l);display:block;margin:0;color:var(--ink-3);font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.sigtab .v{min-width:0}table.sigtab .sig-n td{display:block}}
 .sigs .tscroll{border:1px solid var(--line);border-radius:var(--r-md)}
 .sec-hd,.sigs-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3)}
 .sec-hd h2,.sigs-hd h3{margin:0;min-width:0;flex:1 1 auto}
@@ -2743,8 +2736,8 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
-.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
-@media (min-width:641px){.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
+.answer .basis,.holder dd,.holder dd p,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
+@media (min-width:641px){.answer .basis,.holder dd,.holder dd p,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
 .dsec + .dsec,.layer + .layer{margin-top:32px}
 .dsec{gap:16px}
 .holder{padding-top:24px}

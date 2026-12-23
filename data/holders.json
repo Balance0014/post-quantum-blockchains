@@ -60,23 +60,13 @@
    "zh": "BNB Chain 主网上没有抗量子选项。BEP-736 于 2026-12-17 改写，为智能合约加入 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译；这些预编译已随 Hooke 分叉于 2026-12-21 在 Chapel 测试网生效，主网未排期。BEP-713 仍是未合并的 PR。"
   },
   "signal": {
-   "en": "A mainnet date for Hooke; BEP-713 merged.",
-   "zh": "Hooke 的主网日期；BEP-713 合并。"
+   "en": "A mainnet date for the Hooke precompiles. BEP-713 being merged.",
+   "zh": "Hooke 预编译的主网日期。BEP-713 是否合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now: the precompiles are on the Chapel testnet only, and BSC mainnet has none.",
    "zh": "目前没有需要采取的抗量子步骤：这些预编译只在 Chapel 测试网上，BSC 主网还没有。"
   },
-  "signal_items": [
-   {
-    "en": "A mainnet date for the Hooke precompiles.",
-    "zh": "Hooke 预编译的主网日期。"
-   },
-   {
-    "en": "BEP-713 being merged.",
-    "zh": "BEP-713 是否合并。"
-   }
-  ],
   "stage": 2,
   "answer": {
    "en": "Post-quantum checks for contracts are on a testnet only; accounts sign with ECDSA.",
@@ -366,21 +356,21 @@
  },
  "raqcoin": {
   "today": {
-   "en": "Every address signs with Rainbow or UOV keys. New keys default to configuration 274, which has no public analysis.",
-   "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。新密钥默认用配置 274，这组配置没有公开分析。"
+   "en": "Every address signs with Rainbow or UOV; new keys use configuration 274 by default.",
+   "zh": "每个地址都用 Rainbow 或 UOV 签名；新密钥默认用配置 274。"
   },
   "signal": {
    "en": "Watch for any public analysis of configuration 274; none found as of 2026-11-27.",
    "zh": "关注是否出现针对配置 274 的公开分析；截至 2026-11-27 尚未找到。"
   },
   "action": {
-   "en": "Keys created before the upgrade still use the broken parameters.",
-   "zh": "升级前生成的密钥仍用已被攻破的参数。"
+   "en": "Nothing to do for a new address. Coins on an address from before the upgrade of 1 Feb 2023 can be moved to a new one.",
+   "zh": "新地址不用做什么；2023-02-01 升级前的旧地址，可以把币转到新地址。"
   },
   "stage": 5,
   "answer": {
-   "en": "New keys use parameters with no public analysis; older keys use broken ones.",
-   "zh": "新密钥用的参数没有公开分析，旧密钥仍用已被攻破的参数。"
+   "en": "Signs with Rainbow or UOV by default; addresses from before the upgrade of 1 Feb 2023 still use the old parameters.",
+   "zh": "默认用 Rainbow 或 UOV 签名；2023-02-01 升级前的旧地址仍用旧参数。"
   },
   "signs": {
    "en": "Rainbow or UOV (multivariate)",

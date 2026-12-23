@@ -32,8 +32,8 @@ A chain page opens with "Is X quantum resistant?" and one word. The word follows
 
 | Answer | When |
 | --- | --- |
-| Yes | Stage 5: transfers require a post-quantum signature, or a new wallet gets one by default in every official wallet, and the chain does not still accept keys on publicly broken parameters |
-| Partly | Stage 4: mainnet lets holders choose a post-quantum signature, and it is not the default. Also stage 5 where keys on publicly broken parameters are still accepted (Raqcoin) |
+| Yes | Stage 5: transfers require a post-quantum signature, or a new wallet gets one by default in every official wallet |
+| Partly | Stage 4: mainnet lets holders choose a post-quantum signature, and it is not the default. Also stage 5 while the chain still accepts keys on publicly broken parameters |
 | Not yet | Stages 0 to 3 |
 
 After "Partly" at stage 4 the reason names what stands in a holder's way: which wallet has it, the command line only, developer tools only, or no wallet or tool confirmed. A wallet whose own documentation says it is not for mainnet funds yet is named with that warning and is not recorded as a tool (`pq_tool`). The list of quantum-resistant chains shows the opt-in chains with a wallet or command (`pq_tool.use` is `wallet` or `command`) apart from those without one.
@@ -70,7 +70,7 @@ The stage answers one question. The table and chain pages add the dimensions bel
 
 | Dimension | What it counts | Where it comes from | How often | Limits |
 | --- | --- | --- | --- | --- |
-| Standard status | Given per scheme, so a chain that names two schemes has two statuses (Ethereum: ML-DSA is a NIST standard, Falcon is selected but not final). Each scheme is a NIST standard (ML-DSA, SLH-DSA), NIST-selected but not final (Falcon / FN-DSA, SPHINCS+), a variant whose version no outside body has reviewed (a project's own Dilithium, a deterministic Falcon, a reduced-usage SLH-DSA profile), stateful hash-based (XMSS, WOTS+), the project's own construction, or none. Keys made before an upgrade on parameters that were later publicly broken, which nodes still verify, get a separate flag | The algorithm labels in `chains.json` | Each review | Says what the scheme is, not how well the chain implemented it |
+| Standard status | Given per scheme, so a chain that names two schemes has two statuses (Ethereum: ML-DSA is a NIST standard, Falcon is selected but not final). Each scheme is a NIST standard (ML-DSA, SLH-DSA), NIST-selected but not final (Falcon / FN-DSA, SPHINCS+), a variant whose version no outside body has reviewed (a project's own Dilithium, a deterministic Falcon, a reduced-usage SLH-DSA profile), stateful hash-based (XMSS, WOTS+), the project's own construction, or none. | The algorithm labels in `chains.json` | Each review | Says what the scheme is, not how well the chain implemented it |
 | NIST security category | Stage 3 and up only ("not applicable" before a scheme is deployed). The NIST category of each parameter set the entry names (ML-DSA-44 is 2, ML-DSA-65 is 3, ML-DSA-87 is 5, Falcon-512 is 1, Falcon-1024 is 5, SLH-DSA-SHA2-128s is 1) | The parameter set named in the algorithm text | Each review | A family named without a parameter set is shown as not stated; an own construction is not assessed |
 | Design | Post-quantum native (the current mainnet has signed post-quantum by default since genesis), added later (launched with classical signatures, post-quantum signatures now run on a public testnet or mainnet: stage 3 and up), or not yet (stage 0 to 2) | `kind` and the stage | Each review | A chain relaunched from a new genesis counts as native from that genesis |
 | Evidence boundary | Tags beside a stage 4 or 5 rating: own construction, variant not reviewed, no audit found, and no independent network data (outside the top `TOP_N`, where the only block data we read comes from the project's own node or explorer) | Standard status, `audit` and `network` in `chains.json` | Each review | The stage is unchanged; the tags show where the evidence stops |
@@ -143,7 +143,6 @@ Public RPCs often sit behind load balancers, and a lagging node can answer with 
 | A component of XMSS (RFC 8391); not approved on its own in NIST SP 800-208 | A one-time signature such as WOTS+, a building block of standards like XMSS |
 | Not a NIST standard | Not standardized by NIST or the IETF |
 | Custom construction | Designed by the project itself, without an outside standard |
-| Old parameters broken | An earlier parameter set was broken; keys made with it still use it. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label |
 | No post-quantum scheme yet | The chain has no post-quantum signature scheme |
 
 ### On the algorithm map
