@@ -117,5 +117,20 @@ class DownloadCard(unittest.TestCase):
             self.assertIn(words, B.shown_text(re.search(r'<main.*?</main>', (site / lang / 'data/index.html').read_text(encoding='utf-8'), re.S).group(0)))
 
 
+class TheDagger(unittest.TestCase):
+    def test_the_line_on_the_dagger_says_what_rule_4_says(self):
+        """0.7.32: the line said a project's statement is "not used to raise a stage", while rule 4 lets a roadmap on the project's own
+        channel reach stage 1 (BSV, Mantle, Provenance) and never stages 3 to 5"""
+        rule = re.search(r'(?m)^4\. .*$', (ROOT / 'docs/stages.md').read_text(encoding='utf-8')).group(0)
+        self.assertIn('is enough for stage 1', rule)
+        self.assertIn("A project's own statements can never establish stages 3 to 5", rule)
+        lines = re.findall(r'dagger_key: "([^"]*)"', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'))
+        self.assertEqual(len(lines), 2)
+        for line, words in zip(lines, ('cannot reach stage 3', '到不了阶段 3')):
+            self.assertTrue(line.startswith('† '), line)
+            self.assertIn(words, line)
+            self.assertNotRegex(line, r'(?i)not used|不用于')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
