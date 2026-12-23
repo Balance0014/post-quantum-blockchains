@@ -2832,7 +2832,7 @@ def list_ld(views, lang, asof, url, origin_path):
 # page and the primary source behind it. They are text pages (rendered by renderProse) made here instead of in data/pages/,
 # because their words carry the counts. Not in the top menu ("menu": False): the home answer, the footer, the chain pages
 # and the questions page link them.
-ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
+ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2')
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
@@ -2842,7 +2842,113 @@ BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb
 def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
     on the ML-DSA page; chains with an exposed-key figure on the threat page)."""
-    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else [])
+    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + (['ethereum-layer-2'] if v['id'] == 'ethereum' else [])
+
+
+# /ethereum-layer-2/: what each network has published about post-quantum signatures, read at its own address on LAYER2_CHECKED.
+# A line changes only after that page is read again. A network with its own chain page is not typed here: its answer, reason and
+# stage come from the data (LAYER2_CHAINS).
+LAYER2_CHECKED = '2026-12-23'
+LAYER2_CHAINS = ('starknet', 'mantle', 'polygon', 'x-layer', 'aztec')
+ARB_PQ = 'https://blog.arbitrum.io/post-quantum-roadmap-2027/'
+BASE_PQ = 'https://blog.base.org/post-quantum-roadmap'
+OP_PQ = 'https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains'
+OP_PQ_FIRST = 'https://www.optimism.io/blog/a-post-quantum-roadmap-for-the-superchain'
+ZKSYNC_PQ = 'https://www.zksync.io/blog/beyond-bn254-airbender-prime'
+LINEA_PQ = 'https://linea.build/blog/linea-mainnet-pqai-2027-roadmap'
+SCROLL_DOC = 'https://docs.scroll.io/en/technology/chain/accounts/'
+ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
+
+
+def layer2_page(views):
+    """The answer page for Ethereum layer 2s: one answer for all of them, then what each has said itself."""
+    site = ORIGIN + PUBLIC_BASE
+    by = {v['id']: v for v in views}
+    if by['ethereum']['stage'] >= 4:
+        sys.exit('answer page ethereum-layer-2: its answer says Ethereum mainnet takes no post-quantum signature; rewrite it')
+    a = lambda href, en, zh=None: {'href': href, 'text': {'en': en, 'zh': zh or en}}
+    item = lambda en, zh, *src: {'text': {'en': en, 'zh': zh}, 'src': list(src)}
+
+    def chain_item(v):
+        k, s = ANS.of_view(v), v['stage']
+        r = v['hold']['answer']
+        return item(f"{v['name']}: {ANS.WORDS[k]['en']}. {r['en']} Stage {s}, {STAGE_NAMES['en'][s]}.",
+                    f"{v['zh_name'] or v['name']}：{ANS.WORDS[k]['zh']}。{r['zh']}阶段 {s}，{STAGE_NAMES['zh'][s]}。",
+                    {'href': f"{site}chains/{v['id']}/", 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}})
+    arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
+    op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
+    lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
+    return {
+        'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
+        'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}: each network's own posts and documents, linked below.",
+                    'zh': f'核对日期 {LAYER2_CHECKED}：下面链接的各项目自己的文章和文档。'},
+        'nav': {'en': 'Are Ethereum layer 2s quantum resistant?', 'zh': '以太坊 layer 2 抗量子吗？'},
+        'title': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?',
+                  'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'},
+        'desc': {'en': 'Not today. What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
+                 'zh': '还不能。Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
+        'lede': {'en': 'Not today: ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
+                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs and Linea tie new account signatures to Ethereum’s upgrades; '
+                       'Base targets the first quarter of 2027.',
+                 'zh': '还不能：Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
+                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+        'sections': [
+            {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
+             'body': [{'list': [
+                 item('Arbitrum, 17 December 2026: Offchain Labs proposed a roadmap. An existing account would register a post-quantum key and keep its address. It aims to finish its work in 2027; upgrades need Arbitrum DAO approval.',
+                      'Arbitrum，2026-12-17：Offchain Labs 提出路线图。现有账户登记一把抗量子密钥，地址不变。它的目标是 2027 年完成自己的工作，升级要经 Arbitrum DAO 批准。',
+                      a(ARB_PQ, 'source', '出处')),
+                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments.',
+                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。',
+                      a(BASE_PQ, 'source', '出处')),
+                 item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
+                      'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
+                      a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
+                 item('ZKsync, 8 December 2026: accounts use the same elliptic-curve signatures as Ethereum, and moving them to post-quantum schemes is a separate track. The post gives no date for it.',
+                      'ZKsync，2026-12-08：账户用和以太坊一样的椭圆曲线签名，换成抗量子方案是另一条线。文章没有给日期。',
+                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are final. No date.',
+                      'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
+                      a(LINEA_PQ, 'source', '出处')),
+                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 23 December 2026. Its documents say it has the same account types as Ethereum.',
+                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-23 查）。它的文档写明账户类型和以太坊一样。',
+                      a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'documents', '文档'))]}]},
+            {'id': 'tracked', 'h': {'en': 'Networks with their own page here', 'zh': '本站有单独页面的链'},
+             'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
+            {'id': 'differs', 'h': {'en': 'Where the risk differs from Ethereum', 'zh': '风险和以太坊不同的地方'},
+             'body': [{'list': [
+                 item('ethereum.org: switching your account protects what that account controls; apps, bridges and layer 2 networks have their own security and will update it separately.',
+                      '以太坊官网：换掉账户的签名，只保护这个账户控制的东西；应用、跨链桥和 layer 2 网络各管各的，要另外升级。',
+                      a(ETH_ORG_PQ, 'source', '出处')),
+                 item('Arbitrum: Offchain says work to move the Security Council multisig to post-quantum signing is under way, and that the BoLD fraud proofs are built mostly on hash functions.',
+                      'Arbitrum：Offchain 说，Security Council 多签改用抗量子签名的工作已经开始；欺诈证明 BoLD 主要基于哈希函数。',
+                      a(ARB_PQ, 'source', '出处')),
+                 item('Base: its post lists multisigs, proving and bridges among what must change; signing and bridge verification are targeted for the first half of 2027.',
+                      'Base：它的文章把多签、证明系统和跨链桥列为要改的部分；签名操作和跨链桥验证的目标是 2027 年上半年。',
+                      a(BASE_PQ, 'source', '出处')),
+                 item('OP Stack chains: sequencer block signing and batch submission are to move to hash-based signatures, and the Ethereum contracts they rely on need to migrate too.',
+                      'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
+                      a(OP_PQ, 'source', '出处')),
+                 item('ZKsync: the final check of its proofs on Ethereum uses the BN254 elliptic curve. It aims to propose a second, hash-based proof by the end of 2026.',
+                      'ZKsync：它的证明在以太坊上的最后一步验证用 BN254 椭圆曲线。目标是 2026 年底前提交第二套纯哈希证明的升级提案。',
+                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
+                      'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
+                      a(LINEA_PQ, 'source', '出处'))]}]},
+            {'id': 'what-to-do', 'h': {'en': 'What a holder can do now', 'zh': '持币人现在能做什么'},
+             'body': [{'list': [
+                 item('Arbitrum, Base, OP Labs, ZKsync and Linea each write that users need to do nothing today.',
+                      'Arbitrum、Base、OP Labs、ZKsync、Linea 都写明：用户今天不需要做任何事。', arb, base, op, zks, lin),
+                 item('OP Labs adds, for holders of large wallets, what it calls “bunker mode”.', 'OP Labs 另外向大额钱包持有者提到它所说的 “bunker mode”。', a(OP_PQ, 'source', '出处')),
+                 item('ethereum.org: “Never share your recovery phrase with anyone who says they can make your wallet quantum-safe. That is a scam.”',
+                      '以太坊官网提醒：任何人说能让你的钱包抗量子、向你要助记词，都是骗局。', a(ETH_ORG_PQ, 'source', '出处'))]},
+                      {'p': {'en': 'A record of published statements; not a security rating, not investment advice.', 'zh': '这里只记录公开发表的说法；不是安全评级，也不是投资建议。'}},
+                      {'links': [{'href': site + 'chains/ethereum/', 'text': {lang: ANS.question(dict(by['ethereum'], ticker=''), lang) for lang in ('en', 'zh')}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?', 'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'}, 'ids': []},
+        'sf': {},
+    }
 
 
 def answer_pages(views, head, asof, gov=None):
@@ -3090,6 +3196,7 @@ def answer_pages(views, head, asof, gov=None):
         'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
         'sf': {'n': total, 'u': use},
     })
+    pages.append(layer2_page(views))  # 0.7.30: Ethereum layer 2s, which have no chain page each
     for p in pages:
         check_text_doc(p, f'answer page {p["slug"]}')
     return pages
