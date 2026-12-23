@@ -113,7 +113,7 @@ class DownloadCard(unittest.TestCase):
             kinds = collections.Counter(r['listing'] for r in csv.DictReader(f))
         self.assertEqual(set(kinds), {'listed', 'watch'})
         n, w = kinds['listed'], kinds['watch']
-        for lang, words in (('', f'The CSV has {n + w} rows, one per chain: the {n} listed here and {w} pending listing, marked as such.'), ('zh/', f'CSV 共 {n + w} 行，每条链一行：已收录 {n} 条，待收录 {w} 条（文件里有标注）。')):
+        for lang, words in (('', f'The CSV has {n + w} rows, one per chain: {n} listed and {w} pending listing, marked as such.'), ('zh/', f'CSV 共 {n + w} 行：已收录 {n} 条链，待收录 {w} 条（有标注）。')):
             self.assertIn(words, B.shown_text(re.search(r'<main.*?</main>', (site / lang / 'data/index.html').read_text(encoding='utf-8'), re.S).group(0)))
 
 
