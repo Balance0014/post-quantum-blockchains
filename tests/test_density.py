@@ -77,6 +77,12 @@ class Phrases(unittest.TestCase):
         blocks = ['提案于 2026-12-21 改写', '测试网于 2026-12-21 上线', '主网在 2026-12-21 06:30 UTC 升级', '钱包在 2026-12-21 06:30 UTC 更新']
         self.assertEqual(density.repeated_phrases(blocks, 10), [])
 
+    def test_archived_copy_beside_a_source_is_not_an_external_link(self):
+        # 12-23 (issue #152): the patrol adds these by itself; one more must never hold back the day's chain data
+        a = '<a class="arc" href="https://web.archive.org/web/20261223000000/https://ethereum.org/x">Archived</a>'
+        self.assertEqual(density.layout_counts('<main>' + a * 3)['ext_links'], 0)
+        self.assertEqual(density.layout_counts('<main>' + a + '<a href="https://ethereum.org/x">x</a>')['ext_links'], 1)
+
     def test_text_with_a_date_repeated_is_reported(self):
         blocks = ['甲：主网于 2026-12-09 启用新签名', '乙：主网于 2026-12-09 启用新签名']
         found = density.repeated_phrases(blocks, 10)
