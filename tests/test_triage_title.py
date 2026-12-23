@@ -37,10 +37,18 @@ class TitleStandsInForLabel(unittest.TestCase):
         self.assertNotIn('nothing to do', out)
         self.assertTrue(out.strip())
 
+    def test_any_other_reader_gets_a_first_answer(self):
+        """#163 proposed a chain under its own title and waited without an answer"""
+        issue = {'title': 'Coverage submission: Foo', 'labels': [], 'number': 163, 'user': {'login': 'someone', 'type': 'User'}, 'body': 'x'}
+        self.assertIn('replies within', run(issue))
+        for user in ({'login': 'Balance0014', 'type': 'User'}, {'login': 'github-actions[bot]', 'type': 'Bot'}):
+            self.assertIn('nothing to do', run(dict(issue, user=user)))
+
     def test_workflow_condition_reads_the_title(self):
         y = (ROOT / '.github' / 'workflows' / 'triage.yml').read_text(encoding='utf-8')
         self.assertIn("startsWith(github.event.issue.title, 'Correction:')", y)
         self.assertIn("startsWith(github.event.issue.title, 'Project:')", y)
+        self.assertIn('github.event.issue.user.login != github.repository_owner', y)
 
 
 if __name__ == '__main__':
