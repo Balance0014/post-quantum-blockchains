@@ -23,12 +23,12 @@ const put = (id, html) => { if (HYD) return; let h = noTermTabs(zhKeep(oneDateSt
    are applied the way put() applies them to the page, so a line cannot end on "第" with its number on the next. tests/test_html_writes.py fails on a
    direct write. */
 const setHTML = (el, h) => { el.innerHTML = zhKeep(oneDateStyle(el.closest("table") || el.tagName === "TBODY" ? noTermTabs("<table>" + h + "</table>").slice(7, -8) : h)); }; /* html-ok */
-/* 12-09 hotfix: a text page's contents list (the left column on a wide screen) spans exactly the rows of the blocks beside
-   it. It spanned 99 rows; the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/.
-   The rows are counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
+/* the contents list is a rail at the right on a wide screen: it spans exactly the rows of the blocks beside it. It spanned 99 rows
+   once (12-09); the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/. The rows are
+   counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 function tocRows(h) {
-  const at = h.search(/<nav class="toc(?![^"]*\bdtoc\b)/); if (at < 0) return h;
+  const at = h.search(/<nav class="toc"/); if (at < 0) return h;
   const stack = [], tag = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g; let m, parent = null, rows = 0;
   while ((m = tag.exec(h))) {
     const kid = () => { if (stack.length) stack[stack.length - 1].n++; };
@@ -1990,7 +1990,7 @@ const sigTable = (c) => {
     const trk = !combo && first ? `<br><span class="note-small"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}</span>` : "";
     const since = `${esc(T(r.since))}${r.since_date && !T(r.since).includes(r.since_date.slice(0, 7)) ? `<br><span class="note-small">${esc(r.since_date)}</span>` : ""}${r.since_tag ? ` <span class="chip">${esc(L("sigs_tag")[r.since_tag])}</span>` : ""}`;
     const brk = r.break ? `${r.break.nodate ? "" : `${esc(fmtDate(r.break.date))} · `}${esc(T(r.break.note))}${lang === "zh" ? "" : " "}${srcLink(r.break.url, L("sigs_src")[sigKind(r.break.url)])}${r.break.url2 ? ` ${srcLink(r.break.url2, L("sigs_src")[sigKind(r.break.url2)])}` : ""}` : esc(L("sigs_none"));
-    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r))}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
+    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r)).replace(/(\d) B\b/g, "$1\u00a0B")}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
   }).join("");
   return `<div class="sigs"><p class="sigs-sum">${esc(sigSummary(c))}</p><div class="tscroll"><table class="scale sigtab"><thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 };
@@ -2512,12 +2512,11 @@ function tokHint() {
   return `<span class="tok">${L("nf_tok").map((w, i) => i % 2 ? `<a href="${chainURL(TOK_CHAINS[(i - 1) / 2])}">${esc(w)}</a>` : esc(w)).join("")}</span>`;
 }
 const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anchor="${id}" aria-label="${esc(L("copy_link"))}${CO()}${esc(title)}">${ICON_LINK}</button>`;
-/* a page's contents: pills that wrap so every entry is in view; a long list (more than 8) is one "On this page" menu on
-   phones instead, so it does not fill the first screen. A chain page's sticky contents (dtoc) is always that menu on a
-   phone (0.7.4, 12-09): a row of pills scrolled sideways cut its last label ("Chain fac") at the screen edge */
-const tocNav = (items, cls = "") => { const long = true; /* 0.7.25: every page with contents has the phone's "On this page" menu */
-  return `<nav class="toc${cls ? " " + cls : ""}${long ? " long" : ""}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}${long ? `<select class="tocsel" aria-label="${esc(L("toc"))}"><option value="">${esc(L("toc"))}</option>${items.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join("")}</select>` : ""}</nav>`; };
-if (typeof document !== "undefined") document.addEventListener("change", (e) => { const t = e.target; if (t.classList && t.classList.contains("tocsel") && t.value) { if (PLACE.hop) PLACE.hop(); location.hash = t.value; t.value = ""; } });
+/* a page's contents (0.7.32): on a wide screen a rail at the right of the text; below 1100 px one row of the chapters that stays in
+   view under the header, instead of the "On this page" menu, so the reader always sees where they are and the next chapter is one tap away */
+/* a long heading's label is the part before its colon, without its brackets ("Kaspa", "Every metric"): the heading itself has the rest */
+const tocLab = (t) => { const m = /^(.{3,}?)(?:: |：)/.exec(t); return m ? m[1].replace(/\s*[（(][^（()）]*[)）]/g, "") : t; };
+const tocNav = (items) => `<nav class="toc" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
 const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${hT(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
    and its count, each said once; the title states the answer (worked out from the data) and the line under it the scope.
@@ -3677,7 +3676,7 @@ const txAt = (seg) => { for (let k = seg.length - 2; k >= 0; k--) if (/^(tx|tran
 /* a source page's title as link words: a headline's verdict words are not ours to repeat (the site's banned words), so such a
    title is left out and the site alone names the link; a long title is cut at a word */
 const titleOk = (t) => !t || /\b(safe|safety|secure|security|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b|安全/i.test(t) ? "" : t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, "") + "…" : t;
-const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : addrTip(u)}>${esc(label || srcShort(u, true))} ↗</a>` : "";
+const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : addrTip(u)}>${esc(label || srcShort(u, true))}\u00a0↗</a>` : ""; /* the arrow stays with its last word */
 function tlItem(m, plain = false) {
   /* two lines: type and what happened; then status and source. A milestone that does not count toward the stage is the
      same row in grey (its reason is on hover and read out), and only an official claim carries a grade mark */
@@ -3858,6 +3857,7 @@ function renderChain() {
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(D.ans.q)}</span></h1>
     <p class="ans a-${D.ans.k}"><b>${D.ans.m ? term(esc(D.ans.w), D.ans.m, D.ans.w) : esc(D.ans.w)}</b>${chk}${esc(D.ans.r)}</p><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
     ${D.wpage ? watchNote(c) : ""}
+    ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     <!-- 0.7.30 (P217): this card and everything above the progress list are the same slots, in the same order, on every chain page; a fact only one coin has goes into the slot it belongs to, never into a line, label or block of its own (tests/test_chain_slots.py) -->
     <section class="card answer s${c.stage}" aria-label="${esc(L("st_toc"))}">
       ${stepsCard(c)}
@@ -3867,7 +3867,6 @@ function renderChain() {
 </section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     ${D.flash ? flashCard([D.flash], false) : ""}
-    ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
     <div class="dmain">
       ${dsec("d-algo", L("d_algo_h"), algoSummary + (c.sig_sets ? `<div class="sigs-hd"><h3 class="sigs-h" id="d-sigs">${esc(L("sigs_h"))}</h3>${c.sig_sets.length ? secShare(c, "d-sigs", L("sigs_h"), sigRowsOf(c)) : ""}</div>` : "") + sigTable(c) + algo + (foldCov ? cov : ""))}
       ${foldCov ? "" : dsec("d-cov", L("d_cov_h"), cov)}
@@ -5970,7 +5969,7 @@ document.addEventListener("pointerover", (e) => { hcPT = e.pointerType; }, true)
 const hcFine = () => hcPT === "mouse" || hcPT === "pen" || (hcPT !== "touch" && !(matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0))); /* a touch screen (nothing hovers, and the finger is coarse or there are touch points): no card. Before any pointer has moved, a browser that reports no pointer at all is a desktop (keyboard focus shows the card) */
 const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
 const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
-const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, .dtoc, nav, header.top") && hcId(el) ? el : null; };
+const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, nav, header.top") && hcId(el) ? el : null; };
 function hcHide() { clearTimeout(HC.t); clearTimeout(HC.h); if (HC.el) { if (HC.el.dataset.hcT) { HC.el.setAttribute("title", HC.el.dataset.hcT); delete HC.el.dataset.hcT; } HC.el = null; } if (pop.classList.contains("hc")) { pop.hidden = true; pop.classList.remove("hc", "pqc-pop"); } }
 function hcShow(el) {
   fdChains().then((list) => {
@@ -6114,33 +6113,24 @@ function renderVerify() {
 /* ---------- glossary: the first time a term appears in a page's text, it gets a dotted underline and explains itself
    on hover, focus or tap (data/glossary.json; the method page lists every term at #terms) ---------- */
 const GL_SKIP = ".hero-lede, .wy-s .nm, .wy-s.none, .wy-s.next, .wy-s.later, a, button, label, summary, h1, h2, h3, code, pre, kbd, .term, .badge, .chip, .gs, input, select, textarea, svg, thead, table, #tbody, .fsheet, .toc, .hot, .menu, .mono, [aria-hidden='true'], [role='img'], .scale6, .legend6, .legend, .keybar, .of-axis, #terms";
-/* 0.7.14 (A7): iOS Safari fires :active only when the page listens for touches; the chain page's sticky contents bar slides away while it is
-   stuck under the header and the reader scrolls down (it and the 57 px header were 13% of a phone screen) and returns on the first scroll up */
+/* 0.7.14 (A7): iOS Safari fires :active only when the page listens for touches. 0.7.32: the contents list marks the section being read
+   (aria-current) and keeps that entry in view: in the row under the header (up to 1099 px) and in the rail at the right */
 function initFeel() {
   document.addEventListener("touchstart", () => {}, { passive: true });
-  const toc = document.querySelector("nav.toc"), bar = document.querySelector(".dtoc");
-  if (!toc) return;
-  /* 0.7.25: the contents (a chain page's bar, a text page's side list) mark the section being read (aria-current), and the phone's menu names it */
-  const links = [...toc.querySelectorAll("a[href^='#']")], secs = links.map((a) => document.getElementById(decHash(a.getAttribute("href").slice(1)))), sel = toc.querySelector(".tocsel");
+  const toc = document.querySelector("nav.toc"); if (!toc) return;
+  const links = [...toc.querySelectorAll("a[href^='#']")], secs = links.map((a) => document.getElementById(decHash(a.getAttribute("href").slice(1))));
+  let was = -1, tick = false;
+  const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
+    const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+    toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
   const spy = () => { let i = -1; /* the last section whose heading has passed the upper third of the screen */
     secs.forEach((x, k) => { if (x && x.getBoundingClientRect().top <= innerHeight / 3) i = k; });
-    if (i < 0 && secs[0]) i = 0;
+    if (i < 0) i = 0;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1; /* the last short section, at the end of the page */
+    if (i === was) return;
     links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
-    if (sel && sel.options[0]) { const cur = links[i] ? links[i].textContent : "", t = cur ? `${L("toc")}${CO()}${cur}` : L("toc");
-      if (sel.options[0].textContent !== t) { sel.options[0].textContent = t; sel.value = sel.value; } } }; /* (setting the value redraws the site menu's button, ddSelect) */
-  let spyT = false; addEventListener("scroll", () => { if (!spyT) { spyT = true; requestAnimationFrame(() => { spyT = false; spy(); }); } }, { passive: true }); spy();
-  if (!bar) return;
-  /* 0.7.30: only while it is stuck: sliding up from its own place, before that, it covered the buttons of the card above and left a gap.
-     Its place is read without the slide itself, which may be half done */
-  const stuck = () => { const cs = getComputedStyle(bar), t = cs.transform === "none" ? 0 : new DOMMatrixReadOnly(cs.transform).m42; return bar.getBoundingClientRect().top - t <= parseFloat(cs.top) + 1; };
-  let y0 = window.scrollY, tick = false;
-  addEventListener("scroll", () => {
-    if (tick) return; tick = true;
-    requestAnimationFrame(() => { tick = false; const y = window.scrollY, d = y - y0;
-      if (!stuck()) { bar.classList.remove("away"); y0 = y; }
-      else if (Math.abs(d) > 6) { bar.classList.toggle("away", d > 0 && !bar.contains(document.activeElement)); y0 = y; } });
-  }, { passive: true });
+    show(links[i], was < 0 || reduced() ? "auto" : "smooth"); was = i; };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; spy(); }); } }, { passive: true }); spy();
 }
 function glossify(root) {
   const G = (D.gloss || []).map((g) => ({ ...g, rx: new RegExp(g.m.map((m) => {

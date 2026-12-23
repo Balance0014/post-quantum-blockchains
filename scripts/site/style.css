@@ -38,6 +38,7 @@
   --ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
   --ease:150ms ease;
   --hh:61px; /* header height, for sticky offsets */
+  --read:680px; /* the widest line of running text (0.7.32): about 85 letters; tables, charts and cards take the room they need */
   --page:1200px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -722,10 +723,18 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .prose h2{font-size:22px;margin-top:18px}
 .prose .lede{font-size:var(--t-lg);color:var(--ink-2)}
 .prose ul,.prose ol.ol-n{margin:0;padding-left:var(--sp-5);display:grid;gap:var(--sp-2)}
-.toc{display:flex;flex-wrap:wrap;gap:6px}
-.toc a{font-size:var(--t-sm);text-decoration:none;color:var(--ink-2);border:1px solid var(--line);background:var(--surface);border-radius:var(--r-full);padding:var(--sp-1) var(--sp-3);transition:border-color var(--ease),color var(--ease)}@media (hover:hover){.toc a:hover{border-color:var(--line-2);color:var(--ink)}}
-.tocsel{display:none;overflow:hidden;font:inherit;font-size:var(--t-sm);min-height:44px;max-width:100%;padding:6px 10px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
-@media (max-width:640px){.toc.long > a{display:none}.toc.long .tocsel{display:block;width:100%}}
+/* the contents list (0.7.32): up to 1099 px one row of the chapters under the header, always in view; it goes to the screen's edges, where
+   the labels fade, and the chapter being read is underlined and kept in the middle. From 1100 px a rail at the right of the text */
+.toc{--gut:var(--sp-5);position:sticky;top:var(--hh);z-index:5;display:flex;margin-inline:calc(-1*var(--gut));background:var(--bg);box-shadow:inset 0 -1px 0 var(--line);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toc::-webkit-scrollbar{display:none}
+.toc::before,.toc::after{content:"";position:sticky;z-index:1;flex:none;width:var(--gut);background:linear-gradient(to right,var(--bg) 25%,transparent);pointer-events:none}
+.toc::before{left:0}.toc::after{right:0;transform:scaleX(-1)}
+.toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,80vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
+.toc a[aria-current]{color:var(--accent-ink);background:none;box-shadow:inset 0 -2px 0 var(--accent)}
+@media (hover:hover){.toc a:hover{color:var(--ink)}}
+.toc a:focus-visible{outline-offset:-3px}
+@media (max-width:640px){.toc{--gut:var(--sp-4)}}
+@media (max-width:1099px){.toc ~ * [id],.toc ~ [id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
 /* URLs on the data page: break only after a slash, never inside a hyphenated segment; the text copied is the plain URL */
 .urlbox{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px}
 .urlbox .verb{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);padding:3px 0}
@@ -974,11 +983,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .card.ct,.file{transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease),background var(--ease)}
 @media (max-width:980px){.ledger tr.row{transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease)}@media (hover:hover){.ledger tr.row:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}}}
 /* ---------- chain page sections ---------- */
-.dtoc{position:sticky;top:calc(var(--hh) + 0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);padding-block:var(--sp-2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dmain{display:grid;gap:var(--sp-8);grid-template-columns:minmax(0,1fr);max-width:960px}
 .dmain > *{min-width:0}
 .dsec{display:grid;gap:var(--sp-3)}
-@media (max-width:1099px){.dmain :is(.dsec,.sigs-h)[id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
 .dsec .section-h{margin-bottom:0;display:grid;gap:var(--sp-1)}
 .dcard{padding:var(--sp-4) var(--sp-5)}
 .kvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-6)}
@@ -1448,7 +1455,6 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   /* the credit line wraps with a link on each line: lines 30px apart, so each 44px target stops short of the next line's link */
   footer.site .fcredit{line-height:30px}footer.site .fcredit a{margin-block:-7px}
   .eyebrow a{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px}
-  .toc a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
   .values a{min-height:44px;margin-block:-12px} /* 44px tap height, rows 24px apart (WCAG 2.5.8 spacing) */
   .btn.sm{min-height:44px}
   .dym a,.nf-q input,.nf-q .btn{min-height:44px}.dym a{display:inline-flex;align-items:center;gap:.3em}
@@ -1539,10 +1545,6 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .ledger tr.row td.c-cov .cv{width:fit-content;padding:1px 8px;border:1px solid var(--line-2);border-radius:var(--r-full);font-size:var(--t-xs)}.ledger tr.row td.c-cov .term{border:0}
   .ledger tr.row td.c-stage{align-self:start}
   .ledger tr.row{padding-block:8px;gap:3px var(--sp-3)}
-  /* F12: chain page contents in one line that swipes sideways, pinned under the header (one line covers little); a thin
-     scrollbar stays, so a mouse can scroll it and the reader sees there is more */
-  .dtoc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-  .dtoc a{white-space:nowrap;flex:none}
   .ledger tr.ml{display:none}
   .grp .gs{font-size:var(--t-xs)}
   /* algorithm map: the count per family first, every chain one tap away */
@@ -1834,17 +1836,18 @@ body:has(.fsheet.open) .totop{display:none}
 /* one page width across the site; running text keeps a readable measure inside it */
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
-.prose > p,.prose > ul,.prose > ol,.about > p,.prose li,.dmain p{max-width:76ch}
+.prose > :is(p,ul,ol,h1,h2),.about > p,.prose li,.dmain p{max-width:min(76ch,var(--read))}
+:is(.dhead .ans,.dsec .kv > .v,.dsec .l-tech,.dsec .why,.dsec .xc-how > div,.how .dsc p,.how .numbers > p,.dref p,.how .m-tl){max-width:var(--read)}
 .prose > p.dz-counts{max-width:none} /* 12-03: the count line's rules run the full column */
-/* chain pages on a wide screen: the sections in one column, their contents list held in a right rail */
+/* a page with contents on a wide screen: everything in one column, its contents list held in a rail at the right from the top of the page */
 @media (min-width:1100px){
-  .page:has(> .dmain){grid-template-columns:minmax(0,1fr) 220px;column-gap:var(--sp-8);grid-auto-flow:row dense}
-  .page:has(> .dmain) > *{grid-column:1/-1}
-  .page:has(> .dmain) > .dmain{grid-column:1}
-  .page:has(> .dmain) > .dtoc{grid-column:2;align-self:start;position:sticky;top:84px;display:grid;gap:2px;flex-direction:column;border:0;padding:0;background:none}
-  .page:has(> .dmain) > .dtoc a{display:block;padding:6px 10px;border-left:2px solid var(--line);border-radius:0;white-space:normal}@media (hover:hover){.page:has(> .dmain) > .dtoc a:hover{border-left-color:var(--accent);color:var(--ink)}}
-  .page:has(> .dmain) > .dtoc a[aria-current]{border-left-color:var(--accent);border-radius:0 var(--r-xs) var(--r-xs) 0}
-  .page:has(> .dmain) > .dtoc::before{content:attr(aria-label);padding:0 10px var(--sp-2);font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em} /* 0.7.25: the rail says what it is */
+  :is(.page,.prose):has(> .toc){grid-template-columns:minmax(0,1fr) 220px;column-gap:var(--sp-8);align-items:start}
+  :is(.page,.prose):has(> .toc) > *{grid-column:1}
+  :is(.page,.prose):has(> .toc) > .toc{grid-column:2;grid-row:1 / span var(--toc-rows,1);top:calc(var(--hh) + var(--sp-4));display:grid;margin:0;max-height:calc(100vh - var(--hh) - 2 * var(--sp-4));overflow:auto;background:none;box-shadow:inset 2px 0 0 var(--line)}
+  :is(.page,.prose):has(> .toc) > .toc::before{content:attr(aria-label);position:static;width:auto;padding:0 12px var(--sp-2);background:var(--bg);font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em} /* 0.7.25: the rail says what it is */
+  :is(.page,.prose):has(> .toc) > .toc::after{content:none}
+  :is(.page,.prose):has(> .toc) > .toc a{max-width:none;min-height:0;padding:6px 12px;box-shadow:inset 2px 0 0 transparent}
+  :is(.page,.prose):has(> .toc) > .toc a[aria-current]{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
 }
 
 /* ---------- highlights: one accent, one style each (NEW badge, rolling-window pulse, change block) ---------- */
@@ -1893,14 +1896,6 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 /* data page field table: field names never break mid-word; a request address wraps at its slashes (12-09: it was held on one
    line and ran under its Copy button in Firefox and Safari) */
 @media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px}}
-/* long text pages (method, data, about): the contents list is a sticky left column on wide screens, one scrolling row on phones */
-@media (min-width:1100px){
-  :is(.page,.prose):has(> nav.toc:not(.dtoc)){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:var(--sp-8);align-items:start;max-width:none}
-  :is(.page,.prose):has(> nav.toc:not(.dtoc)) > *{grid-column:2}
-  :is(.page,.prose) > nav.toc:not(.dtoc){grid-column:1;grid-row:1 / span var(--toc-rows,99);position:sticky;top:calc(var(--hh) + var(--sp-4));flex-direction:column;flex-wrap:nowrap;gap:0;max-height:calc(100vh - var(--hh) - 2 * var(--sp-4));overflow:auto;border-left:1px solid var(--line);padding-left:var(--sp-2)}
-  :is(.page,.prose) > nav.toc:not(.dtoc) a{border:0;background:none;border-radius:var(--r-sm);padding:5px 8px;font-size:var(--t-sm)}@media (hover:hover){:is(.page,.prose) > nav.toc:not(.dtoc) a:hover{background:var(--sunk)}}
-}
-/* phones: the contents list wraps like the chain page's, so every entry is in view (no row that swipes out of sight) */
 /* a caught script error: one bar at the foot of the screen with the report link */
 .errbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:var(--sp-3);max-width:calc(100% - 2 * var(--sp-4));padding:8px 8px 8px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-2);font-size:var(--t-sm);color:var(--ink)}
 .errbar a{white-space:nowrap;color:var(--accent-ink)}
@@ -2196,11 +2191,11 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .f-nofc{color:inherit}
 /* 12-03: every dropdown that remains (too many options for a row: /x/ month and chain, the embed chain, the phone contents
    menu) looks like the option chips beside it: same height, full radius, border, hover and focus ring */
-.xmsel select,.tocsel,.emb-ctl select,.fsel{font:inherit;font-size:var(--t-sm);min-height:32px;padding:5px 30px 5px var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-full);background:var(--surface);color:var(--ink-2);cursor:pointer;-webkit-appearance:none;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;box-shadow:none}@media (hover:hover){.xmsel select:hover,.tocsel:hover,.emb-ctl select:hover,.fsel:hover{border-color:var(--ink-3);color:var(--ink)}}
-.xmsel select:focus,.tocsel:focus,.emb-ctl select:focus,.fsel:focus{outline:none;box-shadow:none}
-.xmsel select:focus-visible,.tocsel:focus-visible,.emb-ctl select:focus-visible,.fsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:760px){.xmsel select,.tocsel,.emb-ctl select,.fsel{min-height:44px}}
+.xmsel select,.emb-ctl select,.fsel{font:inherit;font-size:var(--t-sm);min-height:32px;padding:5px 30px 5px var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-full);background:var(--surface);color:var(--ink-2);cursor:pointer;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;box-shadow:none}@media (hover:hover){.xmsel select:hover,.emb-ctl select:hover,.fsel:hover{border-color:var(--ink-3);color:var(--ink)}}
+.xmsel select:focus,.emb-ctl select:focus,.fsel:focus{outline:none;box-shadow:none}
+.xmsel select:focus-visible,.emb-ctl select:focus-visible,.fsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.xmsel select,.emb-ctl select,.fsel{min-height:44px}}
 
 /* 0.7.4: each part of a stage sentence followed by its own source */
 /* 0.7.4 (B15): the method-versions table keeps its short headings on one line (zh "因此重评的链" wrapped to three) */
@@ -2313,8 +2308,8 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 }
 /* 0.7.8 §五.7 (专页 12-10): the header and the contents bar are see-through only where the browser blurs what passes under
    them; elsewhere (no backdrop-filter, or no color-mix) they are solid, so text and the logo never show through */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
-@supports not (background:color-mix(in srgb,red 50%,blue)){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--surface)}}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.top{background:var(--surface)}}
 /* 0.7.8 §五.7: with nothing picked, the compare page says what to do right under the box, with two ready comparisons */
 .cmp-on:empty{display:none}
 .cmpp .vw-none{margin:var(--sp-2) 0 0;padding:0}
@@ -2468,14 +2463,12 @@ html:not([data-app="ready"]) .rel-more{display:none}
 @media (min-width:641px){.entries .nat-l{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 /* 0.7.14 (A4): the count sits beside its heading and reads "x of y" only while a filter is on */
 .h2row .h-n{font-size:var(--t-md,16px);font-weight:500;color:var(--ink-3);align-self:baseline;margin-left:var(--sp-1)}
-/* 0.7.14 (A7): feel. Every interactive element answers a press; the chain page's contents bar slides away on scroll down; list links
+/* 0.7.14 (A7): feel. Every interactive element answers a press; list links
    have a 44 px hit area on touch screens (the hit area, not the visual size) */
 a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,[role=tab]:active,select:active,.term[tabindex]:active{opacity:.7;transition-duration:.05s}
 .btn:active,.fbtn:active,.fchip:active,.share-b:active,.link-btn:active{transform:translateY(1px) scale(.98)}
-.dtoc{transition:transform .2s ease}
-@media (max-width:1099px){.dtoc.away{transform:translateY(-130%)}}
 @media (pointer:coarse){
-  li>a:not(.btn):not(.hot-c):not(.news-a),td>a,td .zh-keep>a,dd>a,.sr-cl a,.toc a,.fcol a,.fmain a,.mg a,.ng-pop a,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
+  li>a:not(.btn):not(.hot-c):not(.news-a),td>a,td .zh-keep>a,dd>a,.sr-cl a,.fcol a,.fmain a,.mg a,.ng-pop a,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
   li>a:not(.btn):not(.hot-c):not(.news-a)::after,td>a::after,td .zh-keep>a::after,dd>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)} /* 0.7.25: 44 px wide too (a short name, "TON") */
 }
 /* 0.7.14 (A6): no clipped facts. The milestone, algorithm and strip cells wrap; nothing in them is cut with an ellipsis or a line clamp */
@@ -2499,6 +2492,7 @@ details.cmp-more{margin-top:var(--sp-3)}
 .dcard-b{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
 .dcard-b .dcode{flex:1 1 18em;min-width:0}
 @media (max-width:760px){.dcard{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:761px){.dcard.kvgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-6);align-items:start}} /* a chain page's facts: two equal columns, not the data page's label and buttons */
 .dcard h2{font-size:var(--t-md,16px);margin:0}
 .dcard p{margin:0;color:var(--ink-2);font-size:var(--t-sm)}
 .dcard .btn{justify-self:start}
@@ -2694,7 +2688,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sigs{margin-top:var(--sp-2)}
 .sigtab{width:100%;font-size:var(--t-sm)}
 .sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:6px var(--sp-2)}
-.sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab .mono{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
+.sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
 .sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
 @media (min-width:761px){.sigtab td:nth-child(1){min-width:10.5em}.sigtab td:nth-child(3){min-width:6.5em}.sigtab td:nth-child(4){min-width:8em}.sigtab td:nth-child(6){white-space:nowrap}.sigtab td:nth-child(5){min-width:10em}}
 .sigtab .sig-n td{padding-top:0}
@@ -2747,8 +2741,6 @@ select.dd-nat{display:none!important}
 .ddsel{min-width:0;max-width:100%}
 .ddsel .dd-btn{max-width:100%;justify-content:space-between}
 .ddsel .dd-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
-.dd-tocsel{display:none}
-@media (max-width:640px){.toc.long .dd-tocsel{display:block;width:100%}.dd-tocsel .dd-btn{width:100%}}
 .dd-mk-sel{display:block;width:100%}.dd-mk-sel .dd-btn{width:100%}
 .dd-pop{position:fixed;z-index:70;display:flex;flex-direction:column;gap:var(--sp-1);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100vw - 16px));padding:var(--sp-1);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop)}
 .dd-pop[hidden]{display:none}
