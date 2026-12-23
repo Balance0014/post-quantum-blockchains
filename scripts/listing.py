@@ -121,6 +121,15 @@ def missing(chain):
     return list(effective(chain.get('listing')).get('missing') or [])
 
 
+def gates(listing, mainnet, quiet=False):
+    """The three tests of a chain pending listing as its row on the home page shows them, from the same fields the decision is made from:
+    code: the node code is public; main: the mainnet produces blocks ('yes', 'quiet': no recent blocks, 'no': there is no mainnet);
+    days: the 90 days in a row are 'met', counting to eligible_on ('count'), being checked ('check') or not begun ('no')."""
+    miss = (listing or {}).get('missing') or []
+    days = 'no' if not mainnet else 'met' if 'mainnet_90d' not in miss else 'count' if listing.get('eligible_on') else 'check'
+    return {'code': 'code' not in miss, 'main': 'no' if not mainnet else 'quiet' if quiet else 'yes', 'days': days}
+
+
 def of_view(v):
     """The same decision for a site view (build_site.chain_view carries the chain's `listing` field)."""
     return effective(v.get('listing'))

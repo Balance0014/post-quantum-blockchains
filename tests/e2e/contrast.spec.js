@@ -74,8 +74,8 @@ test.describe('Contrast: every text, both themes', () => {
       const box = page.locator('#watchlist');
       await box.scrollIntoViewIfNeeded();
       await box.locator('[data-wf]').click();
-      await expect(box.locator('.watch-i:not([hidden])').first()).toBeVisible();
-      expect(await box.locator('.watch-i[hidden]').count(), 'every row shown').toBe(0);
+      await expect(box.locator('.watch-i').first()).toBeVisible();
+      expect(await box.locator('.watch-i').evaluateAll((r) => r.filter((e) => !e.getClientRects().length).length), 'every row shown').toBe(0);
       await page.waitForTimeout(400);
       // the theme really is the one asked for: the page colour is light in light, dark in dark
       const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number));

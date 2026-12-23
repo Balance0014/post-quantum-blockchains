@@ -1818,14 +1818,15 @@ body:has(.fsheet.open) .totop{display:none}
 }
 /* chain page top: the verdict, a risk bar when there is one, a row of key facts, the scale; the reasons fold */
 .answer .risk{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--warn,#d9a441);background:color-mix(in srgb,var(--warn,#d9a441) 12%,transparent);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink);font-size:var(--t-sm);font-weight:500}
-.answer .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2) var(--sp-4);margin:var(--sp-2) 0 0}
-.answer .facts > div{display:grid;gap:2px;min-width:0}
+/* the columns take the width of what is in them and share the rest, so one tag or three fill the row alike; tags wrap when there is no room */
+.answer .facts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:var(--sp-2) var(--sp-5);margin:var(--sp-2) 0 0}
+.answer .facts > div{display:grid;align-content:start;gap:2px;min-width:0}
 .answer .facts dt{font-size:var(--t-xs);color:var(--ink-3);font-weight:500}
-.answer .facts dd{margin:0;font-size:var(--t-sm);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.answer .facts dd{margin:0;font-size:var(--t-sm);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;min-height:22px}
 .answer .why[open] > summary .chev{transform:rotate(180deg)}
 .answer .why[open]{display:grid;gap:var(--sp-2)}
 .answer .appeal{display:flex;align-items:center;gap:var(--sp-3)}
-@media (max-width:640px){.answer .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.answer .facts{display:flex;flex-wrap:wrap}.answer .facts > div{flex:1 1 auto;max-width:100%}.answer .facts > div:first-child{flex-basis:100%}}
 /* one page width across the site; running text keeps a readable measure inside it */
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
@@ -2062,7 +2063,6 @@ main:focus{outline:none}
   .dzq .search input{min-height:44px;height:44px}
 }
 .src .sk{display:block;font-size:12px;color:var(--ink-3)} /* F12: the source type on its own line, so no "·" hangs at a line start */
-@media (max-width:640px){.answer .facts > div:has(.chip),.answer .facts > div:has(.nw){grid-column:1/-1}} /* F12: the algorithm chip and the network status get the full row on a phone, so neither breaks at its "·" */
 
 /* 12-03 visual review */
 .kpis:has(> .kpi:only-child){grid-template-columns:minmax(0,1fr);max-width:none} /* one card fills the row */
@@ -2484,9 +2484,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .entries .entry .en-go{justify-self:start;margin-top:0}
 @media (max-width:640px){.entries .entry .en-h{padding-right:0}.entries .entry > .en-go{position:absolute;grid-column:auto}}
 /* 0.7.14: on a phone the two columns of "At a glance" share their label row, so a label that wraps to two lines no longer lets the value beside it sit higher */
-@media (max-width:640px){.answer .facts{row-gap:var(--sp-2)}.answer .facts > div:not(:has(.chip)):not(:has(.nw)){grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;gap:2px var(--sp-4)}}
 @media (max-width:640px){.answer .facts dd a{min-height:0;padding-block:13px;margin-block:-13px}}
-@media (max-width:640px){.answer .facts dd{align-items:flex-start;align-content:flex-start}}
 /* a printout shows every section at once (lazy drawing is for the screen only) */
 @media print{.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:visible}}
 .cmp-sum tr[hidden]{display:none}
@@ -2545,11 +2543,19 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .watch-t th,.watch-t td{text-align:left;vertical-align:top;padding:var(--sp-3) var(--sp-2);border-top:1px solid var(--line)}
 .watch-t th{font-weight:400}
 .watch-t:not(.wnote-t) th,.watch-t:not(.wnote-t) td{vertical-align:middle;padding-block:var(--sp-1)}
+.watch-t thead th{padding-block:var(--sp-2);border-top:0;color:var(--ink-2);white-space:nowrap}
+.w-ok{color:var(--ok);font-weight:600}.w-no{color:var(--ink-2)}.w-l,.w-less,.w-m1{display:none}
+.w-bar{display:inline-block;width:112px;height:5px;margin-right:var(--sp-2);border-radius:3px;background:var(--line);vertical-align:middle;overflow:hidden}
+.w-bar i{display:block;height:100%;background:var(--accent)}
+.w-d{white-space:nowrap}
+.watchbox:not(.open) .watch-i:nth-child(n+12){display:none} /* WL_SHOW in app.js */
+.watchbox.open .w-less{display:inline}.watchbox.open :is(.w-m0,.w-m1){display:none}
 .watch-n a{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;color:var(--ink);text-decoration:none;margin-right:var(--sp-2)}
-.watch-x{color:var(--ink-2);overflow-wrap:anywhere}
-@media (min-width:641px){.watch-t:not(.wnote-t) .watch-n{width:34%}}
+@media (min-width:641px){.watch-t:not(.wnote-t) .watch-n{width:24%}.watch-more.ph{display:none}}
 .watch-more{margin-top:var(--sp-2)}
-@media (max-width:640px){.watch-t,.watch-t tbody,.watch-t tr,.watch-t th,.watch-t td{display:block}.watch-t tr{padding:var(--sp-2) 0;border-top:1px solid var(--line)}.watch-t th,.watch-t td{border:0;padding:var(--sp-1) 0}.watch-m{white-space:normal}}
+@media (max-width:640px){.watch-t,.watch-t tbody,.watch-t tr,.watch-t th,.watch-t td{display:block}.watch-t tr{padding:var(--sp-2) 0;border-top:1px solid var(--line)}.watch-t th,.watch-t td{border:0;padding:var(--sp-1) 0}.watch-t thead{display:none}
+  .watch-i th,.w-90{width:100%}.watch-t .watch-i{display:flex;flex-wrap:wrap;gap:2px var(--sp-4);padding-bottom:var(--sp-3)}.watch-i :is(th,td){padding:0}.watch-i .watch-n{margin-bottom:-6px}.watch-i .watch-n a{display:flex}.w-90.is-count{display:flex;flex-wrap:wrap;align-items:center}.w-bar{flex:1 0 40px;max-width:112px}.w-d{white-space:normal}.watch-i td:empty,.w-90.is-no{display:none}.w-l{display:inline;color:var(--ink-2)}
+  .watchbox:not(.open) .watch-i:nth-child(n+5){display:none}.w-m0{display:none}.watchbox:not(.open) .w-m1{display:inline}}
 .wnote-t th{width:9rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
 .wnote-t td{max-width:68ch;overflow-wrap:anywhere}
 @media (max-width:640px){.wnote-t th{width:auto}}

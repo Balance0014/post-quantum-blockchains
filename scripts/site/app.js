@@ -360,8 +360,8 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "Method", "The six stages and the evidence each one needs."], ["data/", "Data", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
-    wl_h: "Pending listing", wl_p: "Not listed, counted nowhere. Listing is not a recommendation or rating.", wl_rules: "How a project gets listed", wl_rules2: "What moves a project off this list", wl_tag: "Pending listing", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Pending listing, not listed yet:", mk_watch: "is pending listing and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
-    wl_eta: (d) => ` (possible from ${d})`, wl_more: (n) => `Show ${n} more`, wl_short: { code: "public code", mainnet_90d: "90-day check", independent: "outside proof", represents: "who speaks for it", disclosure: "who is responsible" }, wl_eta_s: (d) => ` (from ${d})`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Our check that mainnet has run for 90 days in a row", independent: "One proof from outside the project that anyone can check", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
+    wl_h: "Pending listing", wl_p: (w, n) => `Submitted to us, or found by us, and still short of at least one of the three tests below. A project that passes all three is then checked by us, and only after that check does it join the table: nothing moves up by itself. These ${w} are not among the ${n} chains in the table.`, wl_rules: "How a project gets listed", wl_rules2: "The three tests in detail", wl_cols: ["Chain", "Node code public", "Mainnet producing blocks", "90 days in a row"], wl_code: "Node code", wl_main: "Mainnet", wl_90: "90 days in a row", wl_yes: "Yes", wl_nocode: "Not public", wl_nomain: "No mainnet yet", wl_wait: "Starts with the mainnet", wl_check: "Being checked again", wl_met: "90 days reached", wl_n: (n, d) => `${n} / 90 days · ${d ? `complete ${d}` : "our check comes next"}`, wl_tag: "Pending listing", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Pending listing, not listed yet:", mk_watch: "is pending listing and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
+    wl_eta: (d) => ` (possible from ${d})`, wl_more: (n) => `Show ${n} more`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Our check that mainnet has run for 90 days in a row", independent: "One proof from outside the project that anyone can check", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
     wc_h: "Pending listing, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is our reading of the public record. It is not counted in the table, the charts or any total on this site.`, wc_status: "Status", wc_found: "What we found", wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
@@ -749,8 +749,8 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "方法说明", "六个阶段，以及每个阶段需要什么证据。"], ["data/", "数据", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
-    wl_h: "待收录名单", wl_p: "未收录，不计入任何数字。收录不是推荐或评级。", wl_rules: "怎样才能被收录", wl_rules2: "怎样才能离开这个名单", wl_tag: "待收录", nf_watch_h: (q) => `主表里没有“${q}”。`, nf_watch_p: "在待收录名单里，还没正式收录：", mk_watch: "在待收录名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
-    wl_eta: (d) => `（${d} 起可以核实）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "90 天核实", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d) => `（${d} 起）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "由我们核实主网已连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wl_h: "待收录名单", wl_p: (w, n) => `别人提交的，或我们自己找到的，还没有满足全部三个条件。都满足后由我们核实，核实通过才进主表，不会自动进。这 ${w} 条不算在主表的 ${n} 条里。`, wl_rules: "怎样才能被收录", wl_rules2: "三个条件的详细说明", wl_cols: ["链", "节点代码公开", "主网在出块", "连续运行满 90 天"], wl_code: "节点代码", wl_main: "主网出块", wl_90: "连续 90 天", wl_yes: "是", wl_nocode: "没公开", wl_nomain: "主网还没上线", wl_wait: "主网上线后开始算", wl_check: "重新核对中", wl_met: "已满 90 天", wl_n: (n, d) => `${n} / 90 天 · ${d ? `${d} 满` : "等我们核实"}`, wl_tag: "待收录", nf_watch_h: (q) => `主表里没有“${q}”。`, nf_watch_p: "在待收录名单里，还没正式收录：", mk_watch: "在待收录名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
+    wl_eta: (d) => `（${d} 起可以核实）`, wl_more: (n) => `再显示 ${n} 条`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "由我们核实主网已连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
     wc_h: "待收录，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_status: "状态", wc_found: "我们查到的", wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
@@ -996,7 +996,7 @@ Object.assign(UI.en, {
   dp_not_l: "Not allowed", dp_not: "dropping the credit, presenting our stages as your rating, implying we endorse a project.",
   dp_ai_h: "Give it to your AI", dp_ai_p: "Copy a ready prompt: your AI reads llms.txt and calls the files.", dp_ai_b: "Copy the prompt",
   dp_prompt: (llms, oas, f) => `Read ${llms} and answer from it. For code, call ${f} (replace {id} with a chain id, for example bitcoin; spec: ${oas}). Credit: Post-Quantum Blockchains, github.com/Balance0014/post-quantum-blockchains.`,
-  dp_dl_h: "Download", dp_dl_p: (n, w) => `One row per chain, ${n + w} in all. The site counts ${n}; the other ${w} are pending listing and are marked as such in the file. Leave them out and the numbers match the site.`, dp_dl_more: "All files",
+  dp_dl_h: "Download", dp_dl_p: (n, w) => `One row per chain: the ${n} this site counts, plus ${w} pending listing, marked as such.`, dp_dl_more: "All files",
   dp_code_h: "Call it from code", dp_code_p: "One chain, one line.",
   dp_cr_h: "Credit", dp_cr_p: "Credit is the only condition. Put this line where the data is shown:", dp_cr_ask: "We also ask you to show the check date and keep your copy up to date: a request, not a condition.",
   dp_credit_line: (site, d) => `Data: Post-Quantum Blockchains (${site}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of ${d}`,
@@ -1036,7 +1036,7 @@ Object.assign(UI.zh, {
   dp_not_l: "不能做的", dp_not: "去掉署名转发；把我们的阶段说成你的评级；暗示我们为项目背书。",
   dp_ai_h: "交给你的 AI", dp_ai_p: "复制一段现成的提示：AI 读 llms.txt，再去调用数据文件。", dp_ai_b: "复制提示",
   dp_prompt: (llms, oas, f) => `请读 ${llms} 并据此回答。写代码时调用 ${f}（把 {id} 换成链的 id，例如 bitcoin；接口说明：${oas}）。署名：抗量子区块链进度表，github.com/Balance0014/post-quantum-blockchains。`,
-  dp_dl_h: "下载", dp_dl_p: (n, w) => `每条链一行，共 ${n + w} 条。网站计 ${n} 条；另外 ${w} 条待收录，文件里有标注。去掉这些，数字就和网站一致。`, dp_dl_more: "全部文件",
+  dp_dl_h: "下载", dp_dl_p: (n, w) => `每条链一行：网站统计的 ${n} 条，加上待收录的 ${w} 条（文件里有标注）。`, dp_dl_more: "全部文件",
   dp_code_h: "用代码调用", dp_code_p: "一条链，一行命令。",
   dp_cr_h: "署名", dp_cr_p: "署名是唯一的条件。在用到数据的地方放上这一行：", dp_cr_ask: "也请标出核对日期并及时更新副本：这是请求，不是条件。",
   dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 ${d}`,
@@ -2671,7 +2671,7 @@ function runHTML() {
     return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}"${card} aria-label="${esc(tip)}"><span class="rn">${chainLab(c)}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="width:${W(days)}%"></i></span></a>`;
   }).join("");
   const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
-  const xl = []; for (let y = 0; y <= maxY; y++) xl.push(`<span${y % 2 && y !== maxY ? ' class="d2"' : ""} style="left:${W(y * 365.25)}%">${esc(y ? L("run_ax")(y) : "0")}</span>`);
+  const xl = []; for (let y = 0; y <= maxY; y++) xl.push(`<span${y % Math.ceil(maxY / 3) ? ' class="d2"' : ""} style="left:${W(y * 365.25)}%">${esc(y ? L("run_ax")(y) : "0")}</span>`);
   const dg = dated.some((c) => c.since.grade === "official") ? `<p class="note-small">${esc("† " + L("since_dagger"))}</p>` : ""; /* B13: the key to the † beside a name */
   /* B1: the share names every chain tied at the top with the length the chart prints (8.5 years, not a rounded-down 8) */
   const lenOf = (c) => L("run_len")(Math.round((T1 - msUTC(c.since.date)) / 864e5)), tied = dated.filter((c) => lenOf(c) === lenOf(dated[0]));
@@ -3178,6 +3178,7 @@ const newsHTML = () => !(D.news && D.news.length) ? "" : `<section class="news" 
 const NEWS_MS = 4500;
 function initNews() {
   document.querySelectorAll("time[data-ago]").forEach((t) => { t.textContent = L("ago")(agoDays(t.dateTime)); }); /* the page was drawn on the build's day */
+  document.querySelectorAll("[data-d90]").forEach((t) => { setHTML(t, w90(t.dataset.d90)); });
   const box = document.querySelector(".news"); if (!box) return;
   const w = box.querySelector(".news-w"), li = [...box.querySelectorAll(".news-l > li")], b = box.querySelector(".news-p"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   let i = 0, off = false, seen = true;
@@ -3452,8 +3453,8 @@ function renderHome() {
       else { expanded = false; renderTable(true); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
-    const fd = e.target.closest("[data-fold], [data-wf]"); /* data-wf: the watchlist's own "show more", apart from the question lists' */
-    if (fd) { foldList(fd); return; }
+    const fd = e.target.closest("[data-fold], [data-wf]"); /* data-wf: the pending list's own "show more", apart from the question lists' */
+    if (fd) { (fd.hasAttribute("data-wf") ? foldWatch : foldList)(fd); return; }
     const sg = e.target.closest("[data-suggest]");
     if (sg) { state.q = sg.dataset.suggest; q.value = state.q; renderTable(true); q.focus(); return; }
     const sb = e.target.closest(".ledger th button");
@@ -3878,7 +3879,7 @@ const designerLinks = (c) => { if (!(D.extra && D.extra.designers)) return "";
 /* a list that shows its first few items: the button opens the rest and folds them again, keeping the button in place */
 function foldList(fd) {
   const open = fd.getAttribute("aria-expanded") !== "true", y = fd.getBoundingClientRect().top;
-  fd.closest("ul, ol, .watchbox").querySelectorAll("li[data-x], tr[data-x]").forEach((li) => { li.hidden = !open; });
+  fd.closest("ul, ol").querySelectorAll("li[data-x]").forEach((li) => { li.hidden = !open; });
   fd.setAttribute("aria-expanded", String(open));
   fd.textContent = open ? L("list_less") : L(fd.dataset.more || "list_more")(+fd.dataset.n);
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
@@ -3904,13 +3905,24 @@ function xList(ts, who, nock) {
 /* the 90-day point may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
 /* 0.7.30: nothing about the 90 days depends on the day it is read: what is missing is our check, and the date is the first day it can be made */
 const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")).join(lang === "zh" ? "；" : "; ");
-const WCS = (c) => (c.listing.missing || []).map((k) => L("wl_short")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta_s")(fmtDate(c.listing.eligible_on)) : "")).join(" · "); /* the row: short, one line where it fits */
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
-const WL_SHOW = 4; /* the watchlist can hold twenty rows: four show, the rest open with one button */
+/* one row a chain, its three tests side by side (0.7.31, P207; worked out in scripts/listing.py, gates()). How many of the 90 days have passed is
+   counted on the reader's day; the day they are complete is a date, not a promise: a person still checks. A phone shows each row as a card, with
+   the test's name in front of its answer */
+const WL_SHOW = [11, 4]; /* rows shown before "Show more": wide screen, phone (style.css .watchbox) */
+const w90 = (d) => { const n = Math.max(0, Math.min(90, 90 - Math.round((Date.parse(d) - (PRE ? Date.parse(D.checked) : Date.parse(new Date().toISOString().slice(0, 10)))) / 864e5)));
+  return `<span class="w-bar" aria-hidden="true"><i style="width:${(n / 0.9).toFixed(1)}%"></i></span><span class="w-d">${esc(L("wl_n")(n, n < 90 ? fmtDate(d) : ""))}</span>`; };
 const watchHTML = () => { const W = isDefault() ? (D.watch || []) : watchRows(); if (!W.length) return "";
-  /* a table: each row is a fact sheet (project, what is missing, the day), which a phone shows as a stacked card */
-  const row = (c, i) => `<tr class="watch-i"${i >= WL_SHOW ? " hidden data-x" : ""}><th scope="row" class="watch-n"><a href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a></th><td class="watch-x">${esc(WCS(c))}</td></tr>`;
-  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules2"))}</a></div><table class="watch-t"><caption class="sr">${esc(L("wl_h"))}</caption><tbody>${W.map(row).join("")}</tbody></table>${W.length > WL_SHOW ? `<div class="watch-more"><button type="button" class="link-btn" data-wf data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></div>` : ""}</div>`; };
+  const yes = `<span class="w-ok" aria-hidden="true">✓</span><span class="sr">${esc(L("wl_yes"))}</span>`, no = (k) => `<span class="w-no">${esc(L(k))}</span>`, lab = (k, c) => `<span class="w-l">${esc(L(k))}${c ? CO() : " "}</span>`, cols = L("wl_cols");
+  const row = (c) => { const g = c.listing; return `<tr class="watch-i"><th scope="row" class="watch-n"><a href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a></th><td>${lab("wl_code", !g.code)}${g.code ? yes : no("wl_nocode")}</td><td>${g.main === "no" ? no("wl_nomain") : lab("wl_main", g.main !== "yes") + (g.main === "yes" ? yes : no("st_stalled"))}</td><td class="w-90 is-${g.days}"${g.days === "count" ? ` data-d90="${g.on}"` : ""}>${g.days === "count" ? w90(g.on) : g.days === "met" ? `<span class="w-ok" aria-hidden="true">✓</span> ${esc(L("wl_met"))}` : g.days === "check" ? lab("wl_90", 1) + no("wl_check") : no("wl_wait")}</td></tr>`; };
+  const more = WL_SHOW.map((n, i) => (W.length > n ? `<span class="w-m${i}">${esc(L("wl_more")(W.length - n))}</span>` : "")).join("");
+  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p")(D.watch.length, D.chains.length))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules2"))}</a></div><table class="watch-t"><caption class="sr">${esc(L("wl_h"))}</caption><thead><tr>${cols.map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${W.map(row).join("")}</tbody></table>${more ? `<div class="watch-more${W.length > WL_SHOW[0] ? "" : " ph"}"><button type="button" class="link-btn" data-wf aria-expanded="false">${more}<span class="w-less">${esc(L("list_less"))}</span></button></div>` : ""}</div>`; };
+/* open or close the rest of the pending list; closing keeps the button where the reader pressed it */
+function foldWatch(b) {
+  const y = b.getBoundingClientRect().top, open = b.closest(".watchbox").classList.toggle("open");
+  b.setAttribute("aria-expanded", String(open));
+  if (!open) window.scrollBy(0, b.getBoundingClientRect().top - y);
+}
 /* a chain pending listing: the notice at the top of its page */
 const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></td></tr></tbody></table></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */

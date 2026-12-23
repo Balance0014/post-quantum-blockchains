@@ -79,3 +79,25 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     expect(Number(n[1]), 'the --toc-rows the page carries').toBe(n[0]);
   });
 });
+
+// 0.7.31 (老板 12-23, the Aere Network page): with two or three schemes the tags stood in a tall column and the other values floated in the middle
+// of an empty area. Every value of the first card's row starts right under its label, the values of one line at one height, and the tags stand side
+// by side, wrapping only when the next one has no room.
+test('chain page, first card: each value starts under its label and the tags stand side by side', async ({ page, u, phone }) => {
+  const one = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed).find((c) => !c.algo_chips.length || c.algo_chips.join() === 'none');
+  for (const id of ['aere-network', 'algorand', 'raqcoin', 'solana', ...(one ? [one.id] : [])]) for (const w of phone ? [360, 390] : [1240, 760]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto(u(`chains/${id}/`));
+    const r = await page.locator('.answer .facts').evaluate((dl) => {
+      const box = dl.getBoundingClientRect(), chips = [...dl.querySelectorAll('.chip.ss')].map((e) => e.getBoundingClientRect());
+      const cells = [...dl.children].map((d) => { const dt = d.querySelector('dt').getBoundingClientRect(), first = [], rg = document.createRange(), tw = document.createTreeWalker(d.querySelector('dd'), NodeFilter.SHOW_TEXT);
+        while (tw.nextNode()) { rg.selectNodeContents(tw.currentNode); first.push(...[...rg.getClientRects()].filter((x) => x.width > 1 && x.height > 8)); } return { top: Math.round(dt.top), right: dt.left, gap: Math.min(...first.map((x) => x.top)) - dt.bottom, end: d.getBoundingClientRect().right }; });
+      return { cells, over: cells.some((c) => c.end > box.right + 1), early: chips.filter((c, i) => i && c.top > chips[i - 1].top + 4 && chips[i - 1].right + 6 + c.width <= dl.children[0].getBoundingClientRect().right).length };
+    });
+    const at = `${id} at ${w}px`;
+    for (const c of r.cells) { expect(c.gap, `${at}: the value is right under its label`).toBeGreaterThanOrEqual(0); expect(c.gap, `${at}: the value is right under its label`).toBeLessThan(9); }
+    if (!phone) expect(new Set(r.cells.map((c) => c.top)).size, `${at}: one row`).toBe(1);
+    expect(r.early, `${at}: a tag wrapped although it had room`).toBe(0);
+    expect(r.over, at).toBe(false);
+  }
+});

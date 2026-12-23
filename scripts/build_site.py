@@ -1766,7 +1766,7 @@ def home_view(v, lang):
     if v['flab']:
         h['flab'] = v['flab']
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
-        h['listing'] = {'since': v['listing']['since'], 'missing': v['listing']['missing'], 'note': one_lang(v['listing']['note'], lang), 'eligible_on': v['listing'].get('eligible_on')}
+        h['listing'] = {**LST.gates(v['listing'], v['netw'] == 'mainnet', v['net']['status'] == 'stalled'), 'on': v['listing'].get('eligible_on')}
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []
