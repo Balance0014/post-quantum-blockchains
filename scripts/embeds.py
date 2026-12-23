@@ -4,7 +4,9 @@ Every embed carries the credit the license asks for: the badge and the card name
 handle (@balance0014), link to the chain's page, and the HTML snippets add the full credit line with three links. Badges and cards are rebuilt from the data on every build, so a page
 that embeds one always shows the current stage and check date without copying anything.
 """
+import re
 from html import escape
+from pathlib import Path
 
 SITE_EN = 'Post-Quantum Blockchains'
 SITE_ZH = '抗量子区块链进度表'
@@ -24,9 +26,11 @@ DATA_LICENSE = {
     'commercial_use': 'Allowed, with the attribution (CC BY 4.0).',
     'terms': LICENSE_URL,
 }
-# the site's stage colours (light theme), with text that reads on each
-STAGE_BG = ['#e5e8ec', '#cfccf1', '#aea7ed', '#8c7de4', '#6b4fd1', '#4c2ba3']
-STAGE_FG = ['#1c1630', '#1c1630', '#1c1630', '#ffffff', '#ffffff', '#ffffff']
+# the light theme's own colours, read where the pages get them (the first :root of style.css), so a badge, a card and a chart
+# picture never keep a colour the pages have dropped
+LIGHT = dict(re.findall(r'--([\w-]+):(#[0-9a-f]{6})\b', re.search(r':root\{(.*?)\n\}', (Path(__file__).resolve().parent / 'site/style.css').read_text(encoding='utf-8'), re.S).group(1)))
+STAGE_BG = [LIGHT[f's{i}'] for i in range(6)]
+STAGE_FG = [LIGHT[f's{i}-ink'] for i in range(6)]
 BRAND_BG = '#1c1630'
 FONT = "Verdana, Geneva, 'DejaVu Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif"
 

@@ -6060,7 +6060,7 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
 const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
-const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f8f8fb"; };
+const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
 themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();
@@ -6862,7 +6862,7 @@ function renderMake() {
     if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g", range: "r", gran: "i" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose();
       /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
       if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
-      if (k === "k" && mkPicks(st2.k)) st2.s = "pick";
+      if (k === "k") { if (mkPicks(st2.k)) st2.s = "pick"; else if (st2.k !== "overview") st2.s = "top20"; } /* a style with no choice of chains keeps none: the address does not hold it, so Forward would not bring it back */
       if (k === "k" && st2.k === "overview" && !st2.c.length) st2.s = "top20";
       if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
       st2.c = st2.c.slice(0, MK.max[st2.k] || 40); draw(); return; }

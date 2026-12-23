@@ -1119,7 +1119,30 @@ def critical_css(css, first_html):
                 if keep:
                     out.append(f'{",".join(keep)}{{{body}}}')
         return ''.join(out)
-    return walk(css)
+    crit = walk(css)
+    while True:  # a color or size named (--x) that no rule kept here and nothing in the first screen asks for waits for the full stylesheet too (0.7.32)
+        used = set(re.findall(r'var\((--[\w-]+)', crit + first_html))
+        less = re.sub(r'(?<=[{;])(--[\w-]+):[^;{}]*(;|(?=\}))', lambda m: m.group(0) if m.group(1) in used else '', crit)
+        if less == crit:
+            return crit
+        crit = less
+
+
+def css_in(css, lang):
+    """The stylesheet without what only the other language's pages can match (:lang(zh) on an English page), for the first screen's
+    inline style (0.7.32: the Chinese type rules cost an English page nothing). The full stylesheet still holds both."""
+    other = re.compile(r'(?<!:not\():lang\(' + ('en' if lang == 'zh' else 'zh') + r'\)')
+    out = []
+    for pre, body in css_blocks(css):
+        if pre.startswith(('@media', '@supports', '@layer')):
+            out.append(f'{pre}{{{css_in(body, lang)}}}')
+        elif pre.startswith('@'):
+            out.append(f'{pre}{{{body}}}')
+        else:
+            keep = [x for x in split_top(pre) if not other.search(x)]
+            if keep:
+                out.append(f'{",".join(keep)}{{{body}}}')
+    return ''.join(out)
 
 
 def shown_text(fragment):
@@ -1565,7 +1588,7 @@ def attention_view(views):
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
 
 
-ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
+ATT_COL = {k: embeds.LIGHT[v] for k, v in {'en': 'att-en', 'zh': 'att-zh', 'other': 'att-o', 'surface': 'surface', 'ink': 'ink', 'ink2': 'ink-2', 'ink3': 'ink-3', 'line': 'line'}.items()}
 ATT_SVG_TEXT = {
     'en': {'title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, per week',
            'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
@@ -3627,6 +3650,7 @@ def main():
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')
+    css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
     page_tpl = (SITE_SRC / 'page.html').read_text(encoding='utf-8')
     page_tpl = re.sub(r'\n[ \t]+(?=<)', '\n', page_tpl)  # the template's indentation is not sent (the home page's size limit is tight)
@@ -4048,7 +4072,7 @@ def main():
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
+        crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
@@ -4204,7 +4228,7 @@ def main():
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'
-        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f8f8fb"</script>'
+        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
         + fail_script(nf_fail) +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

@@ -159,7 +159,7 @@ test.describe('A file that does not load', () => {
 // dark page on a light system does not open on a white canvas. Neither file is let through here.
 test.describe('The chosen theme is set before any style or script arrives', () => {
   for (const [pname, path] of [['home', ''], ['404', 'no-such-page/']]) {
-    for (const [theme, bar] of [['light', '#f8f8fb'], ['dark', '#0d0c13']]) {
+    for (const [theme, bar] of [['light', '#f2f2f7'], ['dark', '#0d0c13']]) {
       test(`${pname} page, ${theme} chosen, system the other way`, async ({ page, site, u }) => {
         site.rules.fail.push({ match: 'assets/style.css', status: 503 }, { match: 'assets/app.js', status: 503 });
         await page.emulateMedia({ colorScheme: theme === 'light' ? 'dark' : 'light' });

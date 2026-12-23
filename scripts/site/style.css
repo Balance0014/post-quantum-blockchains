@@ -9,20 +9,21 @@
 :root{
   --flame-o:#ff4a12; --flame-i:#ffc928; /* the attention flame: the same vivid red-orange and yellow in both themes */
   --wm-o:.1; /* the big faint watermark behind a chart: the light page needs a little more of it to be as visible as on the dark one */
-  --sigsz-axis:rgba(20,19,31,.42); --sigsz-grid:rgba(20,19,31,.12); --sigsz-tick:#4b495c;
-  --att-en:#3d6be0; --att-zh:#2fb5a0; --att-o:#a99cf2; /* the attention chart's three layers on the light page: softer than the standard colours, still apart by lightness for colour-blind readers */
-  /* colour: surfaces and text */
-  --bg:#f8f8fb; --surface:#ffffff; --sunk:#f1f1f6; --line:#dcdce6; --line-2:#c9c9d6;
-  --ink:#14131f; --ink-2:#4b495c; --ink-3:#686779;
-  --accent:#643fd1; --accent-ink:#5935be; --accent-soft:#efedff;
+  --sigsz-axis:rgba(20,19,31,.55); --sigsz-grid:rgba(20,19,31,.14); --sigsz-tick:#413f55;
+  --att-en:#2f58cf; --att-zh:#14917f; --att-o:#8e7ff0; /* the attention chart's three layers on the light page: 3:1 or more on a card, and apart by lightness for colour-blind readers */
+  /* colour: surfaces and text. The light theme was drawn again on its own in 0.7.32 (the dark one is unchanged): the page, a card and a sunk part
+     are three steps the eye can tell apart. Lines: --line only divides, --line-2 is the edge of what can be pressed, --line-3 of what can be typed in (3:1) */
+  --bg:#f2f2f7; --surface:#ffffff; --sunk:#e9e9f1; --line:#d2d2de; --line-2:#b8b8c8; --line-3:#858497;
+  --ink:#14131f; --ink-2:#413f55; --ink-3:#5a596c;
+  --accent:#643fd1; --accent-ink:#5935be; --accent-soft:#e9e5ff;
   /* stage scale 0-5 and the text colour that reads on each (every pair at least 4.5:1) */
-  --s0:#e5e8ec; --s1:#cfccf1; --s2:#aea7ed; --s3:#8c7de4; --s4:#6b4fd1; --s5:#4c2ba3;
-  --s0-ink:#14131f; --s1-ink:#14131f; --s2-ink:#14131f; --s3-ink:#14131f; --s4-ink:#ffffff; --s5-ink:#ffffff;
-  --s0-edge:#7d838e; --s1-edge:#8577d6; --s2-edge:#7a69dc; /* the three light stages get an edge of 3:1 or more against the page (WCAG 1.4.11) */
+  --s0:#dbdee4; --s1:#bcb3e9; --s2:#9789df; --s3:#7561d1; --s4:#5530be; --s5:#330e7d;
+  --s0-ink:#14131f; --s1-ink:#14131f; --s2-ink:#14131f; --s3-ink:#ffffff; --s4-ink:#ffffff; --s5-ink:#ffffff;
+  --s0-edge:#757b86; --s1-edge:#7d6fd0; --s2-edge:#6a57cc; /* the three light stages get an edge of 3:1 or more against the page (WCAG 1.4.11) */
   /* network status */
-  --ok:#1b7a4b; --warn:#8f5c10; --warn-bg:#fbf0dc; --bad:#b0352e; --bad-bg:#fbe5e3; --unk:#686779;
+  --ok:#146c40; --warn:#80500a; --warn-bg:#f8ead0; --bad:#a82f29; --bad-bg:#f9dedb; --unk:#5a596c;
   /* standard status: NIST standard, NIST-selected, stateful hash, own construction, broken, none */
-  --ss-std:#0e7468; --ss-sel:#2459c9; --nist-r3:#b02d7a; --ss-hash:#5d6b12; --ss-custom:var(--warn); --ss-var:#8a4fc4; --ss-broken:var(--bad); --nist-dropped:#5f6f86; --ss-none:var(--unk);
+  --ss-std:#0b6a5f; --ss-sel:#2459c9; --nist-r3:#b02d7a; --ss-hash:#566310; --ss-custom:var(--warn); --ss-var:#7e42ba; --ss-broken:var(--bad); --nist-dropped:#556479; --ss-none:var(--unk);
   /* type */
   --f-display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --f-body:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
@@ -32,9 +33,9 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
   /* radii, elevation, motion */
   --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-full:999px;
-  --sh-1:0 1px 2px rgba(20,19,31,.07),0 2px 8px rgba(20,19,31,.05);
-  --sh-2:0 2px 4px rgba(20,19,31,.06),0 8px 24px rgba(20,19,31,.08);
-  --sh-pop:0 12px 32px rgba(20,19,31,.18);
+  --sh-1:0 1px 2px rgba(20,19,31,.08),0 1px 3px rgba(20,19,31,.06);
+  --sh-2:0 2px 4px rgba(20,19,31,.07),0 8px 24px rgba(20,19,31,.1);
+  --sh-pop:0 0 0 1px rgba(20,19,31,.06),0 4px 10px rgba(20,19,31,.1),0 16px 40px rgba(20,19,31,.2);
   --ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
   --ease:150ms ease;
   --hh:61px; /* header height, for sticky offsets */
@@ -42,7 +43,7 @@
   --page:1200px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946;
+  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946; --line-3:#3a3946;
   --ink:#eeeef5; --ink-2:#bdbccc; --ink-3:#9a99a9;
   --accent:#b0a8fc; --accent-ink:#c3bdff; --accent-soft:#252142;
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
@@ -55,7 +56,7 @@
   --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946;
+  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946; --line-3:#3a3946;
   --ink:#eeeef5; --ink-2:#bdbccc; --ink-3:#9a99a9;
   --accent:#b0a8fc; --accent-ink:#c3bdff; --accent-soft:#252142;
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
@@ -471,7 +472,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .search{flex:1 1 280px;min-width:0;position:relative}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}
-.search input{width:100%;font:inherit;font-size:var(--t-md);min-height:38px;padding:var(--sp-2) 36px var(--sp-2) 34px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);transition:border-color var(--ease),box-shadow var(--ease)}
+.search input{width:100%;font:inherit;font-size:var(--t-md);min-height:38px;padding:var(--sp-2) 36px var(--sp-2) 34px;border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink);transition:border-color var(--ease),box-shadow var(--ease)}
 .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .search input:focus + kbd,.search input:not(:placeholder-shown) + kbd{display:none}
 select{font:inherit;font-size:var(--t-sm);min-height:38px;padding:var(--sp-2) 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -726,7 +727,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 /* the contents list (0.7.32): up to 1099 px one row of the chapters under the header, always in view; it goes to the screen's edges, where
    the labels fade, and the chapter being read is underlined and kept in the middle. From 1100 px a rail at the right of the text */
 .toc{--gut:var(--sp-5);position:sticky;top:var(--hh);z-index:5;display:flex;margin-inline:calc(-1*var(--gut));background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
-.scroll-x{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scroll-x::-webkit-scrollbar{display:none} /* a strip that slides by itself */
+.scroll-x{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent} /* a strip that slides by itself; the thin bar is for a mouse, a phone shows it only while the strip moves */
 .toc::before,.toc::after{content:"";position:sticky;z-index:1;flex:none;width:var(--gut);background:linear-gradient(to right,var(--bg) 25%,transparent);pointer-events:none}
 .toc::before{left:0}.toc::after{right:0;transform:scaleX(-1)}
 .toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,80vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
@@ -777,7 +778,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .nf-l{display:grid;gap:var(--sp-3)}
 .nf p{margin:0;color:var(--ink-2);max-width:60ch}
 .nf-q{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.nf-q input{flex:1 1 220px;min-width:0;font:inherit;font-size:var(--t-md);padding:var(--sp-2) var(--sp-3);min-height:44px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink)}
+.nf-q input{flex:1 1 220px;min-width:0;font:inherit;font-size:var(--t-md);padding:var(--sp-2) var(--sp-3);min-height:44px;border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink)}
 .nf-q input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .nf-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}.nf-r:empty{display:none}
 .nf .row{display:flex;gap:var(--sp-2);flex-wrap:wrap}
@@ -1624,7 +1625,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .arch-c figure{margin:0}.arch-c figcaption{margin-top:var(--sp-2);font-size:var(--t-sm)}
 .arch-c figcaption .note-small{margin:var(--sp-1) 0}
 .vf-r{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
+.vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
 .vf-f label{display:block;margin-bottom:var(--sp-2);font-weight:600}
 .vf-m{color:var(--danger,#b42318);margin-top:var(--sp-2)}
 /* the list of data versions is navigation, but its links read as text links, not as the header's menu buttons */
@@ -2138,7 +2139,7 @@ main:focus{outline:none}
 /* 12-03: the /designers/ search is one clean field like the home search (no darker inner box, one border) */
 .dzq .search{display:block;flex:1 1 220px;border:0;padding:0;background:none;min-height:0;box-shadow:none}
 .dzq .search:focus-within{box-shadow:none}
-.dzq .search input{width:100%;box-sizing:border-box;border:1px solid var(--line-2);background:var(--surface);padding:var(--sp-2) var(--sp-3) var(--sp-2) 34px;min-height:44px;height:auto;border-radius:var(--r-md);font-size:16px}
+.dzq .search input{width:100%;box-sizing:border-box;border:1px solid var(--line-3);background:var(--surface);padding:var(--sp-2) var(--sp-3) var(--sp-2) 34px;min-height:44px;height:auto;border-radius:var(--r-md);font-size:16px}
 .dzq .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400;white-space:nowrap}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
 
@@ -2231,7 +2232,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .mk-pick{margin-top:var(--sp-3)}
 .mk-pick .search,.cmp-pick .search{display:block;flex:none} /* 0.7.8 §五.7: in a column, .search's 280px basis made the box 280px tall, its icon halfway down */
 .mk-by{display:flex;flex-direction:column}
-.mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
+.mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
 .mk-t textarea{font-size:var(--t-sm);line-height:1.55;resize:vertical}
 .mk-out{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .mk-cv{position:relative;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-3);display:flex;justify-content:center}
@@ -2383,7 +2384,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .pk-x[hidden]{display:none}@media (hover:hover){.pk-x:hover{border-color:var(--ink-3);color:var(--ink)}}
 .pk-p{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:min(340px,88vw);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-2,0 8px 28px rgba(0,0,0,.28));padding:8px}
 .pk-p[hidden]{display:none}
-.pk-s{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:40px;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg,var(--surface));color:var(--ink)}
+.pk-s{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:40px;padding:6px 12px;border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--bg,var(--surface));color:var(--ink)}
 .pk-o{list-style:none;margin:6px 0 0;padding:0;max-height:min(320px,48vh);overflow-y:auto;overscroll-behavior:contain}
 .pk-o li{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:36px;padding:6px 10px;border-radius:var(--r-md);cursor:pointer;font-size:var(--t-sm);color:var(--ink-2)}
 .pk-o li[hidden]{display:none}
@@ -2760,7 +2761,7 @@ select.dd-nat{display:none!important}
 .dd-pop .dd-list li .dd-sub{margin-left:auto;padding-left:var(--sp-3);font-size:var(--t-xs);color:var(--ink-3)}
 /* 0.7.25: a picker box draws no browser glyph of its own (the datalist ▾, the search ×): the site's menu, or the phone's own list, is the picker */
 .cmp-pick input::-webkit-calendar-picker-indicator,.mk-pick input::-webkit-calendar-picker-indicator,#mk-dz-f input::-webkit-calendar-picker-indicator,.cmp-pick input::-webkit-search-cancel-button,.mk-pick input::-webkit-search-cancel-button,#mk-dz-f input::-webkit-search-cancel-button{display:none!important;-webkit-appearance:none}
-.dd-q{flex:none;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:36px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--bg,var(--surface));color:var(--ink)}
+.dd-q{flex:none;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:36px;padding:6px 10px;border:1px solid var(--line-3);border-radius:var(--r-sm);background:var(--bg,var(--surface));color:var(--ink)}
 .dd-q:focus{outline:none;border-color:var(--accent)}
 .dd-none{margin:var(--sp-2) var(--sp-3);font-size:var(--t-sm);color:var(--ink-3)}
 .dd-none[hidden]{display:none}
@@ -2780,6 +2781,17 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (prefers-reduced-motion:reduce){.sigsz-sheet.sigsz-bs{transition:none}}
 /* 0.7.25: on a touch screen every text box is 16px (a smaller one makes an iPhone zoom the page on focus) and a finger's 44px tall */
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
+/* ---------- Chinese (0.7.32) ----------
+   Han characters have no capitals and fill their square: a heading set tight crowds them, a small label set wide falls apart, so neither is spaced.
+   One selector each, not :is(): the first-screen style takes only those the page has. */
+:lang(zh) body{line-break:strict;text-autospace:normal}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(zh) .eyebrow,:lang(zh) .mg-h,:lang(zh) .hot-l,:lang(zh) .scope-l,:lang(zh) .fig-t .scope-l,:lang(zh) .frow .lab,:lang(zh) .keybar .kt,
+:lang(zh) .ledger th,:lang(zh) .four h3,:lang(zh) .ttag,:lang(zh) .panel h3,:lang(zh) .scale th,:lang(zh) footer.site .fcol h2,:lang(zh) table.scale td + td::before,
+:lang(zh) .check-l li.cl-h,:lang(zh) .sp-r > b,:lang(zh) .newb,:lang(zh) .nptag,:lang(zh) .tl-nd h3,:lang(zh) .dsec .card.watch h3,
+:lang(zh) .mk-f legend,:lang(zh) .mk-by>span,:lang(zh) .mk-t>span,:lang(zh) table.cmp tbody th,:lang(zh) .dcb-l,:lang(zh) .wnote-t th,:lang(zh) table.sigtab .sig-r td::before{letter-spacing:0}
+:lang(zh) :is(.page,.prose):has(> .toc) > .toc::before{letter-spacing:0} /* on its own: a browser without :has() drops the whole rule */
+:lang(zh) .ttag{font-size:12px} /* bold Han strokes run together at 11px */
+
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
 .progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
@@ -2843,7 +2855,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);max-width:76ch}
 .adr-l{font-weight:600}
 .adr-row{display:flex;gap:var(--sp-2)}
-.adr-row input{flex:1;min-width:0;min-height:48px;padding:0 var(--sp-3);font:500 16px/1.4 var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-md)}
+.adr-row input{flex:1;min-width:0;min-height:48px;padding:0 var(--sp-3);font:500 16px/1.4 var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line-3);border-radius:var(--r-md)}
 .adr-row input[aria-invalid]{border-color:var(--bad)}
 .adr-row .btn{min-height:48px;padding:0 var(--sp-5)}
 .adr-row .btn[aria-busy]{opacity:.6}
