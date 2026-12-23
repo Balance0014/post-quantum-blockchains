@@ -102,6 +102,23 @@ class Shrink(unittest.TestCase):
         self.assertEqual(SA.shrink_site(again, self.cache, jobs=2), (len(PICTURES), len(PICTURES)))
         self.assertEqual(before, {n: (d / n).read_bytes() for n in before})
 
+    def test_only_the_newest_versions_keep_their_cards_on_the_site(self):
+        top = Path(self.tmp.name) / 'many'
+        names = ['C01.svg', 'cards/bitcoin.png']
+        versions = [f'0.7.{n}' for n in range(5, 5 + SA.KEEP_CARDS + 2)]  # 0.7.9 before 0.7.10: numbers, not text
+        for v in versions:
+            (top / 'v' / v / 'cards').mkdir(parents=True)
+            for n in names:
+                (top / 'v' / v / n).write_bytes((self.folder / n).read_bytes())
+            (top / 'v' / v / 'SHA256SUMS').write_text(SA.sums(top / 'v' / v, names), encoding='utf-8')
+        SA.shrink_site(top, jobs=1)
+        for i, v in enumerate(versions):
+            d = top / 'v' / v
+            self.assertEqual((d / 'cards/bitcoin.png').exists(), i >= 2, v)
+            self.assertEqual([n for _, n in SA.listed(d / 'SHA256SUMS')], names if i >= 2 else names[:1], v)
+            if i < 2:
+                self.assertEqual([n for _, n in SA.listed(d / 'SHA256SUMS.original')], names, v)
+
     def test_a_file_that_is_not_the_published_one_stops_the_build(self):
         bad = Path(self.tmp.name) / 'bad' / 'v' / '0.7.30'
         bad.mkdir(parents=True)

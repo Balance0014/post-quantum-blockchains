@@ -7,12 +7,16 @@ chunks, about 0.4 of the bytes. Pictures already stored with a palette (0.7.30 a
 docs/archive.md says how checksums stay true: SHA256SUMS lists the files as served, SHA256SUMS.original the files as
 first published.
 
+The chain cards (two pictures and two drawings per chain) are more than four fifths of a version. The site serves them for
+the newest KEEP_CARDS versions; an older version's page links to its cards in the repository, where all of them stay.
+
 Usage: python3 -B scripts/shrink_archive.py <built site folder> [--cache DIR]
 Needs Pillow, in the version below: the same version on the same kind of machine gives the same bytes, so the checksums
 do not move from one deploy to the next. --cache keeps the smaller files for the next run."""
 import hashlib
 import io
 import os
+import shutil
 import struct
 import sys
 import time
@@ -21,6 +25,7 @@ from pathlib import Path
 
 PILLOW = '12.3.0'  # the workflows install this one; a change moves the checksum of every shrunk picture (docs/archive.md)
 SETTINGS = 'maxcoverage-kmeans2-256'
+KEEP_CARDS = 10  # versions whose chain cards the site itself serves
 SIG = b'\x89PNG\r\n\x1a\n'
 
 
@@ -80,12 +85,19 @@ def listed(sums_file):
     return [tuple(line.split('  ', 1)) for line in sums_file.read_text(encoding='utf-8').splitlines()]
 
 
+def without_cards(versions):
+    """The versions, of those given, whose chain cards are only in the repository."""
+    return set(sorted(versions, key=lambda v: [int(x) for x in v.split('.')])[:-KEEP_CARDS])
+
+
 def shrink_site(site, cache=None, jobs=None):
     """Shrink every version under site/v/ and write its checksums. Returns (pictures made smaller, taken from the cache)."""
     if cache:
         Path(cache).mkdir(parents=True, exist_ok=True)
     work, changed = [], []
-    for d in sorted(p.parent for p in Path(site).glob('v/*/SHA256SUMS')):
+    folders = sorted(p.parent for p in Path(site).glob('v/*/SHA256SUMS'))
+    old = without_cards([d.name for d in folders])
+    for d in folders:
         if (d / 'SHA256SUMS.original').exists():
             continue  # this site has been through here already
         rows = listed(d / 'SHA256SUMS')
@@ -93,17 +105,21 @@ def shrink_site(site, cache=None, jobs=None):
         bad = [n for h, n in rows if hashlib.sha256((d / n).read_bytes()).hexdigest() != h]
         if bad:
             sys.exit(f'{d}: {len(bad)} file(s) differ from SHA256SUMS before shrinking, e.g. {bad[0]}')
+        if d.name in old and (d / 'cards').is_dir():
+            shutil.rmtree(d / 'cards')
+            rows = [(h, n) for h, n in rows if not n.startswith('cards/')]
+            changed.append(d)
         pngs = [str(d / n) for _, n in rows if n.endswith('.png') and truecolour((d / n).read_bytes()[:26])]
         if pngs:
             work += [(p, str(cache) if cache else None) for p in pngs]
-            changed.append(d)
+            changed += [] if d in changed else [d]
     hits = []
     if work:
         with ProcessPoolExecutor(jobs or os.cpu_count()) as pool:
             hits = list(pool.map(one, work, chunksize=16))
     for d in changed:
         first = (d / 'SHA256SUMS').read_bytes()
-        served = sums(d, [n for _, n in listed(d / 'SHA256SUMS')]).encode('utf-8')
+        served = sums(d, [n for _, n in listed(d / 'SHA256SUMS') if (d / n).exists()]).encode('utf-8')
         if served != first:
             (d / 'SHA256SUMS.original').write_bytes(first)
             (d / 'SHA256SUMS').write_bytes(served)

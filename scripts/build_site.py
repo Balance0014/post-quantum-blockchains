@@ -14,6 +14,7 @@ import argparse
 import base64
 import embeds
 import share as S
+import shrink_archive as SA
 import og_published as OGP
 import schema_check
 import listing as LST
@@ -3557,6 +3558,7 @@ def main():
     release = {'version': release['version'], 'date': release['published_on'],
                'data_version': data_version(release['version'])}
     archs = archives()
+    far = SA.without_cards([a['version'] for a in archs])  # their chain cards are in the repository only
     fp, cfp = shot_fingerprint(views, months), card_fingerprint(views)
     cur = next((a for a in archs if a['version'] == release['data_version']), None)
     shots = matching_shots(cur, fp, cfp, shot_fingerprint(views, months, with_top=False))
@@ -3789,7 +3791,7 @@ def main():
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
         for a in archs:
-            pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=a, latest=release['data_version'],
+            pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=dict(a, cards_at=f"{REPO}/blob/main/archive/v/{a['version']}/") if a['version'] in far else a, latest=release['data_version'],
                                                          names=names, figs={n: f for f, n in CHART_IDS.items()}),
                           t['arch_title'].format(v='v' + a['version']) + t['title_tail'], '', None))
         if archs:
