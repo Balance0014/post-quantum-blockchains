@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-24",
+ "kind": "corrections",
+ "version": "0.7.32",
+ "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, each fact read at its source. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Bitcoin, Bittensor and Kaspa: missing steps and sizes added; no stage changes",
+  "zh": "比特币、Bittensor、Kaspa：补上漏掉的进展和签名大小；阶段不变"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "the 17 December redesign added",
+    "zh": "补上 12 月 17 日的新版设计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row: the ten developers' design is revised and renamed Waystone.",
+     "zh": "补上 2026-12-17 一行：十位开发者的设计改版并改名 Waystone。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    },
+    {
+     "field": "data",
+     "en": "The page now says what BIP-361 (draft) would mean for coins on old addresses.",
+     "zh": "页面写明 BIP-361（草案）对旧地址上的币意味着什么。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "existing accounts can attach an ML-DSA-44 key",
+    "zh": "现有账户可以挂上 ML-DSA-44 密钥"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: the first existing account attached an ML-DSA-44 key, at block 9,750,673.",
+     "zh": "补上 2026-12-18 一行：第一个现有账户挂上 ML-DSA-44 密钥，在第 9,750,673 个区块。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said the only way was to move TAO to a new account, and that a Falcon key could be bound to an existing address. An existing address takes ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s.",
+     "zh": "更正：页面原来写只能把 TAO 转到新账户，还写 Falcon 密钥能绑定到现有地址。现有地址能挂的是 ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "signature sizes and the vault prototype",
+    "zh": "签名大小和保险库原型"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added the signature sizes of the two hash-based schemes in the code, and that the vault prototype is not meant for real funds.",
+     "zh": "补上代码里两种哈希签名的大小，并写明保险库原型不能放真钱。"
+    }
+   ]
+  }
+ ]
+}

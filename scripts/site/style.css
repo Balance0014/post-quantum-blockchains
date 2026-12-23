@@ -1069,9 +1069,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .cap .fls{margin:0 0 0 auto}
 /* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
 @media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand{min-width:44px}} /* the logo alone is still a 44px tap target */
-/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button */
-@media (min-width:390px) and (max-width:440px){:lang(en) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;font-size:12px;white-space:normal;line-height:1.2}} /* two lines, not a cut name, where the web font does not load */
-@media (min-width:360px) and (max-width:440px){:lang(zh) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;font-size:12px}}
+/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button. Where the whole name has no
+   room (English below 390px, or a wider stand-in font), it moves to a second row the box does not show: the logo alone, never two lines or a cut name */
+@media (min-width:360px) and (max-width:440px){body:has(#overview) .brand{flex-wrap:wrap;height:44px;overflow:hidden}.brand .logo{margin:11px 0}body:has(#overview) .bn{position:static;width:auto;height:44px;margin:0;min-width:0;overflow:visible;font-size:12px;line-height:44px}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and

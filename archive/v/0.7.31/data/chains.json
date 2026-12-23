@@ -32506,7 +32506,7 @@
     {
      "scheme": "SLH-DSA",
      "family": "hash",
-     "params": "SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s (32 B, 7856 B each)",
+     "params": "SLH-DSA-SHA2-128s, SLH-DSA-SHAKE-128s (32 B, 7856 B)",
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",

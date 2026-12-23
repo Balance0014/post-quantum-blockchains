@@ -2846,6 +2846,7 @@ def headline(views, checked):
 
 
 MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+LARGEST = 15  # the list page opens with this many of the largest chains
 COMPARE_TOP = 6  # /compare/ lists this many of the largest chains, with a link to each pair among them
 
 
@@ -3186,7 +3187,9 @@ def answer_pages(views, head, asof, gov=None):
     tool_of = lambda v: STEPS.tool_of(v, way_of.get(v['id'], {}))
     row = lambda v: dict(card(v), tool=(lambda t: {'kind': t['kind'], 'url': t['url'], 'text': {'en': t['en'], 'zh': t['zh']}})(tool_of(v)), old=(way_of.get(v['id'], {}).get('old_coins') or {}).get('value'))
     rows = lambda vs: [row(v) for v in sorted(vs, key=lambda v: (STEPS.TOOLS.index(tool_of(v)['kind']), v['rank'] or 9999, v['name'].lower()))]
-    top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
+    # 0.7.32: the coins most readers hold come first (they were seven screens down on a phone), each with the answer its own page gives
+    top = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:LARGEST]
+    says = lambda v: {lang: f"{ANS.WORDS[ANS.verdict(v['stage'], v.get('oldk'))][lang]} · {STAGE_NAMES[lang][v['stage']]}" for lang in ('en', 'zh')}
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
               ' '.join(f"{v['name']} is at {stage_l(v['stage'])['en']}." for v in big))
@@ -3222,15 +3225,16 @@ def answer_pages(views, head, asof, gov=None):
                     ('opt-in', d4_use, {'en': 'You turn it on', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
                     ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'no tool confirmed', 'zh': '没核实到工具'})) if vs]},
         'sections': [
+            {'id': 'largest', 'h': {'en': f'Are the {len(top)} largest coins quantum resistant?', 'zh': f'市值最大的 {len(top)} 条链能抗量子吗？'},
+             'body': [{'p': {'en': 'Not yet: holders cannot choose a post-quantum signature on mainnet today. The second word is the step the chain has reached.', 'zh': '“还不能”：今天在主网上还不能选用抗量子签名。后面是这条链走到的一步。'}},
+                      {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]},
+                      {'links': [chain_l(v) for v in top[:4]]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures; there is nothing to turn on.', 'zh': '新钱包默认就用抗量子签名，不用自己打开。'}}, {'cards': [card(v) for v in d5]}]},
             *([{'id': 'opt-in', 'h': {'en': f'You turn it on · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
                 'body': [{'p': {'en': 'The default is still a classical signature; these tools switch you over.', 'zh': '默认还是传统签名，要用下面的工具换过去。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
             *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures; this is what we found so far.', 'zh': '主网接受这类签名，目前查到的只有这些。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
-            {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
-             'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
-                                 'src': src_basis(v), 'chain': mark(v)} for v in top10]}]},
             {'id': 'how', 'h': {'en': 'What counts as quantum resistant here', 'zh': '这里怎样才算抗量子'},
              'body': [{'list': [{lang: f"{ANS.WORDS[k][lang]}{'：' if lang == 'zh' else ': '}{ANS.MEANS[k][lang]}" for lang in ('en', 'zh')} for k in ('yes', 'partly', 'no')]},
                       {'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',

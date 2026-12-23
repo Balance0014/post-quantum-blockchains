@@ -25,7 +25,21 @@
   "when": {
    "en": "No activation date. Nine developers intend to draft proposals by the end of January 2027.",
    "zh": "没有激活日期。九位开发者打算在 2027 年 1 月底前起草提案。"
-  }
+  },
+  "asks": [
+   {
+    "k": "later",
+    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit payments to and from old addresses.",
+    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址收款和转出。",
+    "src": [
+     {
+      "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
+      "en": "BIP-361, draft",
+      "zh": "BIP-361（草案）"
+     }
+    ]
+   }
+  ]
  },
  "ethereum": {
   "today": {
@@ -1452,16 +1466,16 @@
  },
  "bittensor": {
   "today": {
-   "en": "On mainnet, a holder can opt in to an ML-DSA-65 or Falcon account, while Sr25519 and Ed25519 stay the default; a live mainnet transaction signed this way has not been verified here.",
-   "zh": "在主网上，持币人可以选用 ML-DSA-65 或 Falcon 账户，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实交易。"
+   "en": "On mainnet, a holder can opt in to an ML-DSA-44, ML-DSA-65 or Falcon key, while Sr25519 and Ed25519 stay the default; a live mainnet transfer signed this way has not been verified here.",
+   "zh": "在主网上，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实转账。"
   },
   "signal": {
    "en": "Whether the post-quantum account types become the default in btcli and the SDK, which would mean stage 5.",
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "Optional: a holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. The project's guide says most holders don't need one right now. If governance ever switches on its emergency brake, a holder could move an old account to a new key with a proof from the recovery phrase and keep the address.",
-   "zh": "可选：持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人现在不需要。以后如果治理打开紧急刹车，持币人可以凭助记词生成的证明给旧账户换新密钥，地址不变。"
+   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, a holder could still move an old account to a new key with a proof from the recovery phrase and keep the address.",
+   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，持币人仍可凭助记词生成的证明给旧账户换新密钥，地址不变。"
   },
   "stage": 4,
   "answer": {
@@ -1469,8 +1483,8 @@
    "zh": "只核实到命令行工具 btcli 能用；没换的账户仍是传统签名。"
   },
   "signs": {
-   "en": "Sr25519 or Ed25519 by default; ML-DSA-65 or Falcon if you opt in",
-   "zh": "默认 Sr25519 或 Ed25519；可选 ML-DSA-65 或 Falcon"
+   "en": "Sr25519 or Ed25519 by default; ML-DSA or Falcon if you opt in",
+   "zh": "默认 Sr25519 或 Ed25519；可选 ML-DSA 或 Falcon"
   }
  },
  "cronos": {
