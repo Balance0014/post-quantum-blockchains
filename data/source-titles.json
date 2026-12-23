@@ -220,6 +220,20 @@
   "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml": "Receive page of the Q-BitX desktop wallet",
   "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md": "Q-BitX Android wallet README",
   "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/index.mdx": "Stellar docs: Quantum Readiness",
-  "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx": "Stellar docs: Post-Quantum Projects on Stellar"
+  "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx": "Stellar docs: Post-Quantum Projects on Stellar",
+  "https://bitcoincashresearch.org/t/2823": "CHIP-2026-12_PQR: Bitcoin Cash Post-Quantum Readiness Roadmap",
+  "https://bitcoincashresearch.org/t/2732": "CHIP-2026-12_PQKM: Post-Quantum Key Migration for Bitcoin Cash",
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint": "Core endpoint",
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing": "Signing",
+  "https://monad.xyz/blog/post-quantum-roadmap": "Monad's post-quantum roadmap",
+  "https://www.near.org/blog/near-2026-milestones": "NEAR Shipped: A 2026 Recap",
+  "https://forum.polkadot.network/t/19991": "Polkadot Technical Fellowship: OpenDev Call, Proceedings, 15 December 2026",
+  "https://forum.polkadot.network/t/19829": "Our post-quantum and AI resilience transition after the advances in Nov 2026",
+  "https://www.stacks.co/blog/stacks-post-quantum-roadmap": "The Stacks Post-Quantum Roadmap",
+  "https://www.stacks.co/blog/stacks-post-quantum-vault-testnet": "The Stacks Post-Quantum Vault Is Live on Testnet",
+  "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": "Starknet L1 code is now public",
+  "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": "Starknet L1: Consensus and Finality, discussion and governance poll",
+  "https://discourse.luncgoblins.com/t/486": "Post-Quantum Roadmap RFC (Pre-Formal Discussion)",
+  "https://discourse.luncgoblins.com/t/640": "Post-Quantum Era: Preparing Terra Classic (LUNC & USTC) for the Future"
  }
 }

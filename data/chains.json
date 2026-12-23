@@ -936,8 +936,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Ethereum's developer network for the Hegotá upgrade accepts transfers signed with quantum-resistant leanSPHINCS; not on Sepolia, Hoodi or mainnet.",
-      "zh": "以太坊为 Hegotá 升级搭的开发网络，已接受用抗量子 leanSPHINCS 签名的转账；Sepolia、Hoodi 和主网都没有。"
+      "en": "Ethereum's developer network for the Hegotá upgrade accepts transfers signed with quantum-resistant leanSPHINCS; Sepolia, Hoodi and mainnet do not.",
+      "zh": "以太坊为 Hegotá 升级搭的开发网络，已接受用抗量子 leanSPHINCS 签名的转账；Sepolia、Hoodi 和主网还不行。"
      },
      "extra_sources": [
       "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
@@ -1341,8 +1341,8 @@
    "last_reviewed": "2026-12-23",
    "migration": {
     "value": "testnet",
-    "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired; core developers have not set a date.",
-    "zh": "在开发网络 hegota-devnet-0 上，账户已经能用 leanSPHINCS 授权转账。主网的计划是账户保留、换保护方式，并停用原来的密钥；核心开发者还没有定日期。",
+    "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
+    "zh": "在开发网络 hegota-devnet-0 上，账户已经能用 leanSPHINCS 授权转账。主网的计划是账户保留、换保护方式，并停用原来的密钥。主网日期还没有定。",
     "source_url": "https://ethereum.org/roadmap/security/quantum-resistance/",
     "grade": "official",
     "date": "2026-12-14"
@@ -1548,8 +1548,8 @@
      },
      "source": "https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md?plain=1#L305",
      "note": {
-      "en": "A built-in verifier in the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. It runs on hegota-devnet-0 with the parameters from before the change of 21 December (36-byte keys, 5,646-byte signatures); not on Sepolia, Hoodi or mainnet. The repository warns it is under audit and may change. At most 130,687 signing requests per standard key or 33,981,680 per automated key; not enforced by the protocol.",
-      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”。它在 hegota-devnet-0 上运行，用的是 12 月 21 日改动之前的参数（公钥 36 字节，签名 5,646 字节）；Sepolia、Hoodi 和主网都没有。代码仓警告它仍在审计，可能修改。标准密钥最多 130,687 次签名请求，自动化密钥最多 33,981,680 次；协议不强制。"
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. It runs on hegota-devnet-0 with the parameters from before the change of 21 December (36-byte keys, 5,646-byte signatures). The repository warns it is under audit and may change. At most 130,687 signing requests per standard key or 33,981,680 per automated key; not enforced by the protocol.",
+      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”。它在 hegota-devnet-0 上运行，用的是 12 月 21 日改动之前的参数（公钥 36 字节，签名 5,646 字节）。代码仓警告它仍在审计，可能修改。标准密钥最多 130,687 次签名请求，自动化密钥最多 33,981,680 次；协议不强制。"
      },
      "since_date": "2026-12-14"
     },
@@ -2131,7 +2131,7 @@
    },
    "algo": {
     "en": "On AlphaNet, an experimental test network: account keys with ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, original Falcon-512 (padded), UOV (round 3) and SHRINCS (draft). None is on Testnet, Devnet or Mainnet, and no algorithm is chosen.",
-    "zh": "在实验测试网 AlphaNet 上：账户密钥可用 ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。Testnet、Devnet 和 Mainnet 都没有，也还没有选定算法。"
+    "zh": "在实验测试网 AlphaNet 上：账户密钥可用 ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。Testnet、Devnet、Mainnet 一种都没有，算法也还没有选定。"
    },
    "algo_chips": [
     "fips204",
@@ -2486,8 +2486,8 @@
     "value": "none_found",
     "en": "No independent audit of the post-quantum key code was found in the XRPL Foundation's report or the xrpld repository.",
     "zh": "在 XRPL 基金会的报告和 xrpld 代码库里，没有找到对抗量子密钥代码的独立审计。",
-    "source_url": "https://pages.xrpl.foundation/quantum-migration/",
-    "grade": "official"
+    "source_url": "https://github.com/XRPLF/xrpld",
+    "grade": "primary"
    },
    "extra_sources": [
     {
@@ -2542,7 +2542,7 @@
    },
    "algo": {
     "en": "On Edgenet, a separate test cluster: ML-DSA-44 (FIPS 204), signing whole transactions and paying their fee (SIMD-0759). Not on testnet, devnet or mainnet.",
-    "zh": "在单独的测试集群 Edgenet 上：ML-DSA-44（FIPS 204），可签整笔交易并付手续费（SIMD-0759）。测试网、devnet 和主网都没有。"
+    "zh": "在单独的测试集群 Edgenet 上：ML-DSA-44（FIPS 204），可签整笔交易并付手续费（SIMD-0759）。测试网、devnet、主网都还不能用。"
    },
    "algo_chips": [
     "fips204"
@@ -2704,7 +2704,7 @@
      "zh": "Edgenet 启动（12 月 17 日 19:50 UTC）：Solana 基金会运行的公开抗量子测试集群，有公开的 RPC 和水龙头。从创世起就启用的功能接受用 ML-DSA-44 签名的交易，手续费也由它付。它运行 Agave v5.0 的开发版本，和 Solana 的测试网、devnet 分开。",
      "status": {
       "en": "Separate test cluster, may be short-lived; not on testnet, devnet or mainnet",
-      "zh": "单独的测试集群，可能只开一段时间；测试网、devnet 和主网都没有"
+      "zh": "单独的测试集群，可能只开一段时间；不在测试网、devnet 或主网上"
      },
      "source_url": "https://edgenet.solana.com/",
      "verified": true,
@@ -3007,8 +3007,8 @@
      },
      "source": "https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md#L18",
      "note": {
-      "en": "Typed transaction signers (SIMD-0759, merged on 17 December, status still Idea). Edgenet runs them on a development build of Agave v5.0 under a temporary feature ID; not on testnet, devnet or mainnet. Other code is in open pull requests (solana-sdk #1137, firedancer #13202). The Falcon-512 proposal SIMD-0461 was closed unmerged on 2026-06-17.",
-      "zh": "类型化交易签名者（SIMD-0759，12 月 17 日合并，状态仍是 Idea）。Edgenet 用 Agave v5.0 的开发版本和一个临时功能编号运行它；测试网、devnet 和主网都没有。其他代码在未合并的 PR 里（solana-sdk #1137、firedancer #13202）。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。"
+      "en": "Typed transaction signers (SIMD-0759, merged on 17 December, status still Idea). Edgenet runs them on a development build of Agave v5.0 under a temporary feature ID. Other code is in open pull requests (solana-sdk #1137, firedancer #13202). The Falcon-512 proposal SIMD-0461 was closed unmerged on 2026-06-17.",
+      "zh": "类型化交易签名者（SIMD-0759，12 月 17 日合并，状态仍是 Idea）。Edgenet 用 Agave v5.0 的开发版本和一个临时功能编号运行它。其他代码在未合并的 PR 里（solana-sdk #1137、firedancer #13202）。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。"
      },
      "since_date": "2026-12-17"
     }
@@ -3029,8 +3029,8 @@
     "value": "none_found",
     "en": "No independent audit of the ML-DSA-44 transaction code was found on Solana's upgrade page or in SIMD-0759.",
     "zh": "在 Solana 的升级说明和 SIMD-0759 里，没有找到对 ML-DSA-44 交易代码的独立审计。",
-    "source_url": "https://github.com/solana-foundation/solana-com/blob/248ae2165b1c3999f962915fa162bee1627abcc5/apps/media/content/upgrades/post-quantum-transaction-signing.mdx",
-    "grade": "official"
+    "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+    "grade": "primary"
    },
    "searched": [
     "2026-12-23: anza-xyz/solana-sdk #1137 'support typed signers and mldsa44' (open draft, 2026-12-21, GitHub shows no tie between its author and Anza) and firedancer-io/firedancer #13202 (open, 2026-12-22: 'very much a rough draft', 'uses a stub implementation of ML-DSA-44') read"
@@ -18984,7 +18984,7 @@
    "latest_step": {
     "date": "2026-12-23",
     "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
-    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户仍用 ECDSA 签名。",
+    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
     "pq": "core",
     "news": {
      "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
@@ -19064,7 +19064,7 @@
      "type": "mainnet",
      "grade": "primary",
      "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
-     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户仍用 ECDSA 签名。",
+     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
       "zh": "主网已上线，仅限合约层（不提升阶段）"
