@@ -722,7 +722,7 @@ const UI = {
     sz_more: "说明",
     sz_src: "图式来自 Balance 的抗量子研究",
     sz_main: "主网在用", sz_all: "全部", sz_btn: (t, n) => `${t} · ${n} 条`, sz_num: (n, m) => `圆点数字 = 用它的链数；图里 ${n} 条${m ? `，图下 ${m} 条` : ""}。`,
-    sz_own: "白圈：项目自己定的参数", sz_unused: (f, more, n) => `${f}${more ? "等几类" : ""}：${n} 条链里没有一条在用。`,
+    sz_own: "白圈：项目自己定的参数", sz_unused: (f, more, n) => `${f}${more ? `${/[A-Za-z]$/.test(f) ? " " : ""}等几类` : ""}：${n} 条链里没有一条在用。`,
     sz_out: (n) => `没画进图的 ${n} 条，各是什么原因`, sz_why: { proof: "用证明代替签名", varies: "签名大小不固定，或没公布", unstated: "没写用哪组参数", none: "还没选定" },
     sz_fam: { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" },
     sz_nist: (n) => `NIST 安全类别 ${n}`, sz_tgt: (n) => `目标类别 ${n}`, sz_nocat: "无 NIST 安全类别",

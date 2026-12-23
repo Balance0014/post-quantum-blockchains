@@ -641,8 +641,8 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     if (phone) expect(ahead.y).toBeGreaterThan(line.y + line.height);
     else { expect(ahead.x).toBeGreaterThanOrEqual(line.x + line.width); expect(Math.abs(ahead.y - line.y), 'the same top').toBeLessThanOrEqual(1); }
     const out = await page.locator('#fig-since .goal-p').evaluate((p) => { const nist = p.querySelector('.goal-n').getBoundingClientRect(); return [...p.querySelectorAll('.goal-c')].flatMap((c) => { const b = c.querySelector('.goal-s').getBoundingClientRect();
-      return [...c.querySelectorAll('.goal-d')].filter((d) => { const r = d.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || (r.right > nist.left && r.left < nist.right && r.top < nist.bottom && r.bottom > nist.top); }).map((d) => c.innerText.trim()); }); });
-    expect(out, 'every ring inside its own quarter or year, none under the NIST line\'s label').toEqual([]);
+      return [...c.querySelectorAll('.goal-d')].filter((d) => { const r = d.getBoundingClientRect(); return Math.abs(r.width - r.height) > 1 || r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || (r.right > nist.left && r.left < nist.right && r.top < nist.bottom && r.bottom > nist.top); }).map((d) => c.innerText.trim()); }); });
+    expect(out, 'every ring round and inside its own quarter or year, none under the NIST line\'s label').toEqual([]);
     const rows = page.locator('#goal-rows > li'), n = await rows.count();
     await expect(page.locator('#goal-rows > li:visible')).toHaveCount(Math.min(n, 8));
     if (n > 8) { await page.locator('[data-run]').click(); await expect(page.locator('#goal-rows > li:visible')).toHaveCount(n); }
@@ -1273,7 +1273,8 @@ test.describe('Each thing said once', () => {
     await page.goto(u('chains/bitcoin/')); // the time of its last block, in Basics
     const t = await page.locator('#app').evaluate((e) => e.textContent); // a phone folds some sections; their text is still the page's
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
-    expect(t).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    // a block of the day of the check is written with its time alone
+    expect(t).toMatch(lang === 'zh' ? /(\d{4}-\d{2}-\d{2} |[^\d\s-]\s*)\d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   });
   // 12-03: the rules above and below the designers' count line run the full width of the column
   test('The designers count line spans its column', async ({ page, u }) => {

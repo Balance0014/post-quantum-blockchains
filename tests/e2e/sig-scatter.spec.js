@@ -39,7 +39,12 @@ test.describe('Signature size scatter', () => {
     // a project's own parameters carry a white ring, and the legend says what it means
     await expect(box.locator('.sigsz-ownk')).toContainText(lang === 'zh' ? '白圈：项目自己定的参数' : "White ring: the project's own parameters");
     expect(await page.evaluate(() => [...document.querySelectorAll('.sigsz-pt:not(.sigsz-ref)')].filter((g) => !!g.querySelector('.sigsz-own') !== D.scatter.points.find((p) => p.id === g.dataset.id).own).length)).toBe(0);
-    await expect(box.locator('.sigsz-unused')).toHaveText(lang === 'zh' ? /^编码、同源等几类：\d+\s条链里没有一条在用。$/ : /^Code-based, Isogeny-based and other families: none of the \d+ chains uses them\.$/);
+// the families named are the data's (0.7.31: a chain now proposes an isogeny-based signature, so that one left the sentence)
+    const un = await page.evaluate(() => D.scatter.unused.slice(0, 2).map((f) => L('nfam')[f]));
+    expect(un.length).toBeGreaterThan(0);
+    const say = await box.locator('.sigsz-unused').textContent();
+    expect(say).toMatch(lang === 'zh' ? /^.+?等几类：\d+\s条链里没有一条在用。$/ : /^.+ and other families: none of the \d+ chains uses them\.$/);
+    for (const f of un) expect(say).toContain(f);
   });
 
   test('the chart sits under the NIST standards and above the designers; Raqcoin is reachable', async ({ page, u, lang }) => {
