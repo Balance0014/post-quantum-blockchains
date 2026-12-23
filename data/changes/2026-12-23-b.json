@@ -2,10 +2,10 @@
  "date": "2026-12-23",
  "kind": "corrections",
  "version": "0.7.31",
- "about": "Facts added on the evening of 2026-12-23 from the patrol list of that day, each read at its source. Written by hand, not by the patrol.",
+ "about": "Facts added on the evening of 2026-12-23 from the patrol list of that day, each read at its source. Written by hand, not by the patrol, and from a re-read of ten chains the same evening.",
  "title": {
-  "en": "Seven chains: new code and draft proposals of 14 to 23 December; no stage changes",
-  "zh": "7 条链：12 月 14 日到 23 日的新代码和提案草案；阶段都不变"
+  "en": "Verona, Ethereum, Pearl and others: new code, draft proposals and corrections; no stage changes",
+  "zh": "Verona、以太坊、Pearl 等：新代码、提案草案和更正；阶段都不变"
  },
  "chains": [
   {
@@ -147,6 +147,133 @@
      "field": "data",
      "en": "The time beside the newest block is now the block's own. It had been the time of the first of our two reads, up to two minutes off.",
      "zh": "最新区块旁边的时间改成区块自己的时间。之前写的是我们两次读取中第一次的时刻，最多差两分钟。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "a draft for ML-DSA signatures; the last one-time slot does not work",
+    "zh": "ML-DSA 签名的草案；最后一个一次性名额不能用"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: PIP-4, an open draft for ML-DSA and shorter hash-based signatures.",
+     "zh": "补上 2026-12-22 一行：PIP-4 草案，增加 ML-DSA 和更短的哈希签名，未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    },
+    {
+     "field": "data",
+     "en": "A key has 32 one-time slots, but until PR #569 is merged the 32nd signature is rejected by nodes; we had written that it can sign 32 times.",
+     "zh": "每把密钥有 32 个一次性名额，但 PR #569 合并前第 32 个签名会被节点拒绝；此前写的是能签 32 次。"
+    }
+   ]
+  },
+  {
+   "chain": "minima",
+   "short": {
+    "en": "the project does give a mainnet date",
+    "zh": "项目方写过主网日期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Removed the note that no project source gives a mainnet date: its post of 3 Dec 2026 says March 2023.",
+     "zh": "删去「未找到项目自己写明主网日期」：项目方 2026-12-03 的文章写的是 2023 年 3 月。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "a mining pool has its own page; a step for older wallets",
+    "zh": "有矿池自己的页面；旧钱包要做的一步"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The listing note now names a mining pool with its own Qbit page and a community explorer.",
+     "zh": "收录说明补上有自己 Qbit 页面的矿池和社区做的浏览器。"
+    },
+    {
+     "field": "data",
+     "en": "Added what to do with a wallet encrypted with v1.0.0: upgrade, unlock once, back up again.",
+     "zh": "补上用 v1.0.0 加密过的钱包要做的事：升级、解锁一次、重新备份。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "the roadmap lists a mainnet release",
+    "zh": "路线图列了主网发布"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The roadmap lists a mainnet release without a date; we had written that mainnet was not announced.",
+     "zh": "路线图列了主网发布，没有日期；此前写的是主网尚未宣布。"
+    }
+   ]
+  },
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "reproducible node releases since 21 December",
+    "zh": "12 月 21 日起有可复现的节点版本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The project publishes reproducible node releases; the public node does not yet report which one it runs. The verification line is in place.",
+     "zh": "项目方已发布可复现的节点版本，公开节点还没有标出运行的是哪个版本；验证语已放置。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "a proposal that would change addresses is under discussion",
+    "zh": "会换地址的提议正在讨论"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "What holders should do now mentions the open proposal to move the next upgrade to larger classical curves, which would need new addresses.",
+     "zh": "「现在要做什么」补上正在讨论的提议：下次升级改用更大的传统曲线，那样要换新地址。"
+    }
+   ]
+  },
+  {
+   "chain": "memecore",
+   "short": {
+    "en": "how the docs describe Proof of Meme",
+    "zh": "文档怎么说 Proof of Meme"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The validator page of its docs also calls Proof of Meme a consensus mechanism.",
+     "zh": "文档的验证者页面也称 Proof of Meme 为共识机制。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "what the next step still needs",
+    "zh": "下一步还需要什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The testnet target was met with the Hooke fork of 21 Dec; the page now says what the next stage needs.",
+     "zh": "测试网这个目标已随 12 月 21 日的 Hooke 分叉达成，页面改为写下一阶段还需要什么。"
     }
    ]
   }
