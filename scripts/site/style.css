@@ -165,8 +165,8 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 /* definitions: every label explains itself on hover, focus or tap */
 .zh-keep{white-space:nowrap}
 .term{border-bottom:1px dotted color-mix(in srgb,currentColor 55%,transparent);cursor:help}
-:is(h1,h2,h3) .term.nb,.answer .facts .nw{white-space:nowrap} /* a short defined term in a heading, and the network dot with its first word, never split */
-@media (max-width:640px){:is(h1,h2,h3) .term.nb{white-space:normal}.answer .facts dd{overflow-wrap:anywhere}} /* phones: wrap rather than widen the page */
+:is(h1,h2,h3) .term.nb{white-space:nowrap} /* a short defined term in a heading is never split */
+@media (max-width:640px){:is(h1,h2,h3) .term.nb{white-space:normal}} /* phones: wrap rather than widen the page */
 .term:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .term.plain{border-bottom:0}
 .term.i{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:var(--sp-1);border:1px solid var(--line-2);border-radius:50%;font-size:10px;font-weight:600;color:var(--ink-3);vertical-align:1px;text-transform:none;letter-spacing:0}
@@ -574,8 +574,6 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .dhead .meta span{display:inline-flex;align-items:center;gap:6px}
 /* 0.7.8 §五.7: where the line wraps (narrow screens), a "·" ended a line on its own; there the gap alone separates the items */
 @media (max-width:900px){.dhead .meta{column-gap:18px}.dhead .meta>span[aria-hidden="true"]{display:none}}
-.scalebox6{padding:var(--sp-5);display:grid;gap:14px}
-.scalebox6 .cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .sc-k{display:none}.scale6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-1)}
 .scale6 .lv{display:grid;gap:var(--sp-2);align-content:start;color:var(--ink-3);font-size:var(--t-xs);line-height:1.3}
 .scale6 .blk{height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line-2)}
@@ -586,14 +584,42 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .scale6 .lv.cur .blk{height:26px;margin-block:-5px;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--sc)}
 .scale6 .lv.cur{color:var(--ink)}
 .scale6 .lv.cur .nm{font-weight:600}
-.since-line{margin-top:var(--sp-1);padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);font-size:var(--t-md);color:var(--ink-2)}
-.since-line .k{font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
-.since-line b{font-size:var(--t-base);color:var(--ink)}
-.since-line .src{color:var(--ink-3);overflow-wrap:anywhere}
-.since-line.na{display:block;color:var(--ink-3)}
 .answer{border-left:4px solid var(--sc);padding:var(--sp-5) var(--sp-6);display:grid;gap:10px}
-.answer .basis{font-size:16px;color:var(--ink-2);max-width:75ch}
-.answer .cite-src{display:inline-flex;gap:6px;align-items:center;font-size:var(--t-md);color:var(--ink-3);overflow-wrap:anywhere}
+/* 0.7.31: the steps of a chain page's first card (stepsCard): number, name, what is on record. A phone puts the text under the name.
+   A filled circle with a check mark is a step passed, a ring with its number one whose condition is not met, the filled one with a second
+   ring where the chain is now, a dashed one the next */
+.steps h2{font-size:var(--t-xl);line-height:1.35;margin:0;text-wrap:balance}
+.wys{list-style:none;margin:var(--sp-5) 0 0;padding:0;display:grid}
+.wy-s{position:relative;display:grid;grid-template-columns:28px minmax(0,148px) minmax(0,1fr);gap:0 var(--sp-4);align-items:start;padding-bottom:16px;font-size:15px;line-height:28px}
+.wy-s:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line-2)}
+.wy-s .no{position:relative;z-index:1;width:28px;height:28px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--f-mono);background:var(--surface);color:var(--ink-3);border:2px solid var(--line-2)}
+.wy-s.done .no{border-color:var(--sc);background:var(--sc);color:var(--si)}
+.wy-s.done.open .no{background:var(--surface);color:var(--ink)}
+.wy-s.now .no{border-color:var(--sc);background:var(--sc);color:var(--si);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--sc)}
+.wy-s.next .no{border:2px dashed var(--accent);color:var(--accent-ink)}
+.wy-s:is(.none,.later) .no{font-size:11px;letter-spacing:-.04em}
+.wy-s .nm{font-weight:600;color:var(--ink)}
+.wy-s:is(.none,.later) :is(.nm,.wy-b){color:var(--ink-3)}
+.wy-b{min-width:0;color:var(--ink-2);line-height:28px;overflow-wrap:anywhere}
+.wy-d{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--ink-3);margin-inline-end:4px;white-space:nowrap}
+.wy-here{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-xs);line-height:20px;white-space:nowrap}
+.wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
+.wy-a{white-space:nowrap}
+.wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
+.wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
+.wy-nx dt{font-weight:600;color:var(--accent-ink)}
+.wy-nx dd{margin:0;min-width:0}
+.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}
+.wy-past{color:var(--warn);font-size:var(--t-sm)}
+.answer .holder{padding-top:var(--sp-5);margin-top:var(--sp-1)}
+.answer .row-btns{margin-top:var(--sp-3)}
+.wy-foot{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ink-3);font-size:var(--t-sm);line-height:1.6}.wy-foot p{margin:0}
+@media (max-width:640px){
+  .steps h2{font-size:20px}
+  .wy-s{grid-template-columns:28px minmax(0,1fr);gap:0 12px}.wy-b{grid-column:2;line-height:1.6}
+  .wy-nx{margin-top:4px;padding-inline:12px}:lang(zh) .wy-nx>div{grid-template-columns:2.4em minmax(0,1fr)}
+  .wy-foot{gap:0 24px}.wy-foot p{flex-basis:100%}.wy-foot a{display:inline-flex;align-items:center;min-height:44px}
+}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:var(--sp-8);align-items:start}
 .dgrid > div{grid-template-columns:minmax(0,1fr)}
 .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
@@ -948,7 +974,6 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .kvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-6)}
 .kvgrid .kv .v{line-height:1.5}
 .kvgrid .kv .chips{margin-top:6px}
-.answer .scalebox6{padding:var(--sp-4) 0 0;border-top:1px solid var(--line);margin-top:var(--sp-2)}
 .tlbox{display:grid;gap:var(--sp-3)}
 
 .algo-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,166px),1fr));gap:var(--sp-2);margin:0}
@@ -997,13 +1022,6 @@ tbody.enter tr{animation:rowin 250ms ease both}
 /* chain page: what it means for a holder, and the report button */
 .holder{border-top:1px solid var(--line);padding-top:var(--sp-4);display:grid;gap:var(--sp-2)}
 .holder h2{font-size:var(--t-md);margin:0}
-.holder dl{display:grid;gap:var(--sp-2);margin:0}
-.holder dl div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:var(--sp-3)}
-@media (max-width:600px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
-.holder dt{font-weight:600;font-size:var(--t-sm);color:var(--ink-3)}
-.holder dd{margin:0;color:var(--ink-2)}
-@media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
-.appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 /* 0.7.5: "Missing or misplaced?" for this chain, beside "Report an error"; on /fix/, which chain the forms are about */
 .fx-chain{font-weight:600}
 .fx-on{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--accent);background:var(--surface)}
@@ -1087,7 +1105,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sub-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-3)}.gh{font-size:var(--t-xs);color:var(--ink-3)}
 .subbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);margin-top:var(--sp-4);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:linear-gradient(90deg,var(--accent-soft),var(--surface) 70%)}
 .sub-go{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.subbox p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2);max-width:62ch}.subbox .nogh,.appeal .nogh{flex-basis:100%}
+.subbox p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2);max-width:62ch}.subbox .nogh{flex-basis:100%}
 .fixrow{display:grid;gap:var(--sp-3);max-width:820px}
 .fixrow .subbox{margin-top:0}
 .check-x{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-2)}
@@ -1430,7 +1448,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   /* a defined term in a section label: the dotted line stays under the word, the target is 44px */
   .scope-l .term{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px;border-bottom:0;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
   /* a source on its own line ("Source: github.com ↗"), in a list of sources or in a table cell: the line grows to 44px */
-  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-block;vertical-align:top;min-height:44px} /* 0.7.28: a block that wraps like text, not inline-flex: a flex link laid each word group of a long title out as a column ("post-quantum world" stacked, 老板 12-21); top-aligned, so its first line sits on the line of the words or bullet before it */
+  .src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-block;vertical-align:top;min-height:44px} /* 0.7.28: a block that wraps like text, not inline-flex: a flex link laid each word group of a long title out as a column ("post-quantum world" stacked, 老板 12-21); top-aligned, so its first line sits on the line of the words or bullet before it */
   /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
   #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.tl-closed a,.v-k{position:relative} /* .tl-closed: "Closed without merge: A (date) link; B (date) link", links inside one sentence */
   #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after,.tl-closed a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
@@ -1609,7 +1627,7 @@ section.arch-i{margin-block:var(--sp-6)}
 /* the list of data versions is navigation, but its links read as text links, not as the header's menu buttons */
 .vf-nav a{padding:0;border-radius:0;color:var(--accent-ink);text-decoration:underline;font-weight:inherit;font-size:inherit;transition:none}@media (hover:hover){.vf-nav a:hover{background:none;color:var(--accent-ink)}}
 /* running text that quotes code names or bare addresses (hash_lock_from_after_image_192_bit_security, a PDF path) breaks inside them rather than widen the page on a phone */
-.prose p,.prose li,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
+.prose p,.prose li,.ev,.note-small{overflow-wrap:anywhere}
 /* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
 @media (max-width:640px){#contact .ct-list{display:none}}
 /* quantum attention page */
@@ -1812,17 +1830,7 @@ body:has(.fsheet.open) .totop{display:none}
   #tbody tr.row .chain .sub{white-space:nowrap}
   #tbody tr.row td{padding-block:10px}
 }
-/* chain page top: the verdict, a risk bar when there is one, a row of key facts, the scale; the reasons fold */
-.answer .risk{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--warn,#d9a441);background:color-mix(in srgb,var(--warn,#d9a441) 12%,transparent);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink);font-size:var(--t-sm);font-weight:500}
 /* the columns take the width of what is in them and share the rest, so one tag or three fill the row alike; tags wrap when there is no room */
-.answer .facts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:var(--sp-2) var(--sp-5);margin:var(--sp-2) 0 0}
-.answer .facts > div{display:grid;align-content:start;gap:2px;min-width:0}
-.answer .facts dt{font-size:var(--t-xs);color:var(--ink-3);font-weight:500}
-.answer .facts dd{margin:0;font-size:var(--t-sm);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;min-height:22px}
-.answer .why[open] > summary .chev{transform:rotate(180deg)}
-.answer .why[open]{display:grid;gap:var(--sp-2)}
-.answer .appeal{display:flex;align-items:center;gap:var(--sp-3)}
-@media (max-width:640px){.answer .facts{display:flex;flex-wrap:wrap}.answer .facts > div{flex:1 1 auto;max-width:100%}.answer .facts > div:first-child{flex-basis:100%}}
 /* one page width across the site; running text keeps a readable measure inside it */
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
@@ -1957,7 +1965,6 @@ main:focus{outline:none}
 .tl-src{font-size:var(--t-sm);white-space:nowrap}
 /* D4: hidden separators between chips (copy and screen readers); the hero's "Proposed: …" algorithm line */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.scalebox6 .cap .young{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .chips > *{min-width:0;max-width:100%} /* a chip inside its hover wrapper may shrink to the line and end in an ellipsis */
 .fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */
 .term:has(> .chip){min-width:0;max-width:100%} /* any chip in its hover wrapper, in any flex row (hero facts too), may shrink to the line */
@@ -2064,7 +2071,6 @@ main:focus{outline:none}
 .kpis:has(> .kpi:only-child){grid-template-columns:minmax(0,1fr);max-width:none} /* one card fills the row */
 .gov{max-width:none}
 @media (max-width:760px){.kpis .kpi:only-child{flex-basis:100%}}
-.answer .facts .chip.ss{white-space:normal;overflow:visible;text-overflow:clip;border-radius:var(--r-md);text-align:left} /* a status that is a phrase wraps instead of being cut */
 .rel{max-width:860px;display:grid;gap:var(--sp-2)}.rel h2{font-size:19px;margin:0}.rel ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.rel p{margin:0}
 /* one stage change per line under its day (a day with three changes ran past one line on a phone) */
 .cr-all{max-width:860px}
@@ -2196,7 +2202,6 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 @media (max-width:760px){.xmsel select,.tocsel,.emb-ctl select,.fsel{min-height:44px}}
 
 /* 0.7.4: each part of a stage sentence followed by its own source */
-.basis.bparts .bp-src{font-size:var(--t-md);white-space:nowrap;margin-inline-end:.25em}
 /* 0.7.4 (B15): the method-versions table keeps its short headings on one line (zh "因此重评的链" wrapped to three) */
 table.scale.mvt th{white-space:nowrap}
 /* 欠账总表 §6.3: method page, one line per section with the detail folded under it */
@@ -2256,7 +2261,6 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .fx-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
 .fx-two .card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
 .fx-two .card h2{margin:0;font-size:var(--t-lg)}.fx-two .card p{margin:0;color:var(--ink-2)}
-.card-src{font-size:var(--t-xs);color:var(--ink-3);margin:var(--sp-2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px var(--sp-4)}
 @media (max-width:860px){
   .mk-wrap{grid-template-columns:1fr;gap:var(--sp-5)}
   .mk-out{order:-1;container-type:inline-size} /* phones: the image first, the choices under it */
@@ -2327,7 +2331,6 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .cmp-sum{margin:var(--sp-5) 0 0}.cmp-sum h2{margin:0 0 var(--sp-2);font-size:var(--t-lg)}
 .cmp-sum th[scope=row] a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .cmp-pairs{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:var(--t-sm)}.cmp-pairs a,.cmp-ex a{white-space:nowrap;text-decoration:none}@media (max-width:640px){.cmp-pairs{gap:0 20px}.cmp-pairs a{display:inline-flex;align-items:center;min-height:44px}}@media (hover:hover){.cmp-pairs a:hover,.cmp-ex a:hover{text-decoration:underline}}
-.holder dd p{margin:0}.holder dd p+p{margin-top:2px}
 
 /* a filter with many options: a field with a search box and a list (pickInit in app.js); the list opens under the field, on a phone inside the sheet */
 .pk-w{position:relative;display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
@@ -2374,7 +2377,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 .fl-fold>.card.flash{margin-top:var(--sp-2)}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
-  .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
+  .fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
   .sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .sub-rl{margin-top:calc(var(--sp-1) + 24px)} /* two stacked links with 44px hit areas: the areas must not overlap, or the lower one takes the upper one's touches */
@@ -2433,8 +2436,8 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
 /* 0.7.14 (A6): no clipped facts. The milestone, algorithm and strip cells wrap; nothing in them is cut with an ellipsis or a line clamp */
 /* more link kinds whose hit area is under 44 px on a phone (their size stays; the area around them answers the tap) */
 @media (pointer:coarse){
-  .nmr a,.xc,.timeline .body a,h2>a,.prose p>a:not(.btn),.bp-src{position:relative;z-index:1}
-  .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after,.dcard .more-l::after,.prose p>a:not(.btn)::after,.bp-src::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}
+  .nmr a,.xc,.timeline .body a,h2>a,.prose p>a:not(.btn),.wy-a{position:relative;z-index:1}
+  .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after,.dcard .more-l::after,.prose p>a:not(.btn)::after,.wy-a::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}
   .dcard .more-l{position:relative}
   .lp-strip h2 a,th>a,td>a:where(:not(.btn)) /* a button has its own 44px: with these margins the image buttons on a phone lay over their date line */,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
   th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
@@ -2478,13 +2481,12 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .entries .entry .en-go{justify-self:start;margin-top:0}
 @media (max-width:640px){.entries .entry .en-h{padding-right:0}.entries .entry > .en-go{position:absolute;grid-column:auto}}
 /* 0.7.14: on a phone the two columns of "At a glance" share their label row, so a label that wraps to two lines no longer lets the value beside it sit higher */
-@media (max-width:640px){.answer .facts dd a{min-height:0;padding-block:13px;margin-block:-13px}}
 /* a printout shows every section at once (lazy drawing is for the screen only) */
 @media print{.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:visible}}
 .cmp-sum tr[hidden]{display:none}
 @media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2;min-width:0;overflow-wrap:anywhere}} /* a long name at large text breaks inside its column (the dates carry the year since 0.7.25) */
 @media (max-width:640px){.rel-rows .rel-t{justify-self:end}}
-@media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.card-src li > a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}}
 
 /* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
@@ -2746,8 +2748,8 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
-.answer .basis,.holder dd,.holder dd p,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
-@media (min-width:641px){.answer .basis,.holder dd,.holder dd p,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
+.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
+@media (min-width:641px){.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
 .dsec + .dsec,.layer + .layer{margin-top:32px}
 .dsec{gap:16px}
 .holder{padding-top:24px}
@@ -2767,18 +2769,14 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .att-line b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
 @media (max-width:640px){.att-big b{font-size:32px}.att-main{padding:16px}}
 /* compare and answer pages: a source link follows its text instead of taking a line */
-.answer .cite-src,.answer .facts dd > a{display:inline}
 .below-fold{margin-top:32px}
-/* 0.7.30: a chain page opens with the question people type (h1) and its answer in one sentence; Share comes after the answer. In the
-   card, three short answers with their own headings: on a wide screen the heading sits beside its text, on a phone above it */
+/* 0.7.30: a chain page opens with the question people type (h1) and its answer in one sentence; Share comes after the answer */
 .dhead h1 > .dh-n{flex:1;min-width:0}
 .dhead .ans{margin:0;max-width:75ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);text-wrap:pretty}
 .dhead .ans b{font-weight:700}
-.holder .hs{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px var(--sp-4);align-items:start;padding-top:var(--sp-3)}
-.holder .hs + .hs{border-top:1px solid var(--line)}
-.holder .hs h2{font-size:var(--t-base);line-height:1.4}
-.hs-b{display:grid;gap:8px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
-.hs-b p,.hs-b ul{margin:0}
+.holder .hs{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:4px var(--sp-4);align-items:baseline}
+.holder .hs h2{font-size:15px;font-weight:400;line-height:1.6;color:var(--ink-3)}
+.hs-b{display:grid;gap:4px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.hs-b p{margin:0;max-width:75ch}
 .hs-b b{color:var(--ink)}
-@media (min-width:641px){.hs-b{font-size:16px}}
 @media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}

@@ -38,6 +38,7 @@ import sys
 import tempfile
 from datetime import date, timedelta
 import xcount as XC
+import steps as STEPS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -853,8 +854,6 @@ def holder_lines(c, holders):
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
     if sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
         out['noact'] = True
-    if ANS.says_again(c, h):  # 0.7.30: the sentences under "Which signature" would say the answer and the plan again
-        out['again'] = True
     return out
 
 
@@ -946,7 +945,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        # 0.7.31: the way from stage to stage, as the steps on the chain page, the timeline and the comparison show it (scripts/steps.py)
+        'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1239,7 +1240,7 @@ def chain_desc(v, lang, card):
         out = out[:out.rindex('阶段 ' if zh else ' Stage ')]
     lo, room = META_RANGE[lang][0], DESC_MAX[lang] - len(out) - (not zh)
     if len(out) < lo:
-        for text in [card['rows'][0][1].split('\n')[-1], card['rows'][1][1]]:
+        for text in [card['rows'][k][1] for k in ('ha-sig', 'ha-plan')]:
             more = fit_text(text, room, lang)
             if more and not more.endswith('…') and len(out) + len(more) >= lo - 1:
                 return out + ('' if zh else ' ') + more
@@ -1248,21 +1249,22 @@ def chain_desc(v, lang, card):
 
 def chain_card(app_html, where):
     """What a rendered chain page says at its top, as the reader sees it: the question (H1), the answer sentence under it, and each
-    short answer of the card as (heading, text). The page's structured data and description are cut from these, so they say only
-    what the page shows. A source link or a date row is not part of an answer's text."""
-    part = lambda rx, t: (lambda m: m.group(1) if m else '')(re.search(rx, t, re.S))
+    short answer of the card as {id: (question, text)}: the plan (the steps: where the chain is now, what is missing, the target), the
+    signature used now, what a holder does. The question is the section's data-q, its text what the page shows (0.7.31). The page's
+    structured data and description are cut from these. A source link is not part of an answer's text."""
+    part = lambda rx, x: (lambda m: m.group(1) if m else '')(re.search(rx, x, re.S))
+    clean = lambda x: shown_text(re.sub(r'<a class="wy-a"[^>]*>.*?</a>|<b class="wy-here">.*?</b>', '', x, flags=re.S))
     q, ans = part(r'<h1[^>]*>(.*?)</h1>', app_html), part(r'<p class="ans [^"]*">(.*?)</p>', app_html)
-    rows = []
-    for h, body in re.findall(r'<section class="hs"[^>]*><h2>(.*?)</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
-        body = re.sub(r'<p class="(?:cite-src|since-line)[^"]*">.*?</p>', '', body, flags=re.S)
-        body = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', body, flags=re.S)  # a basis in parts (0.7.4) has a ↗ source link after each part
-        # a label ends a line on the page; read as one text it needs its mark: "ECDSA." and "Timing: no date on record"
-        stop, colon = ('。', '：') if re.search(r'[\u4e00-\u9fff]', shown_text(h)) else ('.', ': ')
-        body = re.sub(r'(<p class="hs-k">)(.*?)</p>', lambda m: m.group(1) + m.group(2) + stop + '</p>', body, flags=re.S)
-        body = re.sub(r'(<p class="hs-[wn]"><b>[^<]*)</b>\s*', lambda m: m.group(1) + colon + '</b>', body)
-        rows.append((shown_text(h), '\n'.join(x for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x)))
-    if not (q and ans and len(rows) >= 3):
-        sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans) and three short answers (section.hs in '
+    rows, stop = {}, lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if re.search(r'[\u4e00-\u9fff]', shown_text(q)) else '.')
+    steps, asked = part(r'<section class="steps" id="ha-plan"(.*?</ol>)</section>', app_html), part(r'<section class="steps" id="ha-plan" data-q="([^"]*)"', app_html)
+    if steps:
+        now = clean(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', steps))
+        ahead = [f"{shown_text(k)}{'：' if stop('') == '。' else ': '}{stop(clean(x))}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', steps, re.S)]
+        rows['ha-plan'] = (html.unescape(asked), '\n'.join([stop(now), *ahead]))
+    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)" data-q="([^"]*)"><h2>.*?</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
+        rows[sid] = (html.unescape(h), '\n'.join(stop(x) for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x))
+    if not (q and ans and {'ha-plan', 'ha-sig', 'ha-act'} <= set(rows)):
+        sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans), steps (section.steps) and two short answers (section.hs in '
                  'renderChain, scripts/site/app.js); the page description and structured data are cut from them')
     return {'q': shown_text(q), 'ans': shown_text(ans), 'rows': rows}
 
@@ -1274,7 +1276,7 @@ def chain_ld(v, nm, lang, card, url, home):
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
-    qa = [(card['q'], card['ans'], v['basis_src'])] + [(q, a.replace('\n', '' if lang == 'zh' else ' '), None) for q, a in card['rows']]
+    qa = [(card['q'], card['ans'], v['basis_src'])] + [(q, a.replace('\n', '' if lang == 'zh' else ' '), None) for q, a in card['rows'].values()]
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""The first card of a chain page is the way from stage to stage (0.7.31, scripts/steps.py, data/steps.json). Read from the built site, in
+English and Chinese: every page has the same grid; each level stands in exactly one row; a check mark only on a step with a day and a
+source; the present step is the chain's stage; the next one says what is missing and the date somebody gave for it; one fact is said once.
+And data/steps.json itself: what the check refuses, what a date means, when a target is past.
+
+Run: python3 -B tests/test_chain_steps.py   (PQ_SITE=<built site folder> reuses a build)"""
+import copy
+import json
+import re
+import sys
+import unittest
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'tests')]
+import build_site as B  # noqa: E402
+import listing as LST  # noqa: E402
+import steps as S  # noqa: E402
+from test_chain_slots import Built, LANGS  # noqa: E402
+
+DOC = json.loads((ROOT / 'data/steps.json').read_text(encoding='utf-8'))
+CH = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', h))).replace('\xa0', ' ').strip()
+
+
+class Steps(Built):
+    at = ''
+
+    def _formatMessage(self, msg, standard):
+        return f'{self.at}: {super()._formatMessage(msg, standard)}'
+
+    def pages(self):
+        for c in self.chains:
+            for lang, pre in LANGS.items():
+                h = self.html(f"{pre}chains/{c['id']}/index.html")
+                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol></section>', h, re.S)
+                self.at = f"/{pre}chains/{c['id']}/"
+                self.assertEqual(len(m), 1, 'one card of steps')
+                rows = [(cl.split(), no, nm, body) for cl, no, nm, body in re.findall(r'<li class="wy-s ([^"]*)"><span class="no" aria-hidden="true">(.*?)</span><b class="nm">(.*?)</b><div class="wy-b">(.*?)</div></li>', m[0][1], re.S)]
+                yield c, lang, h, plain(m[0][0]), rows
+
+    def test_the_same_grid_on_every_page(self):
+        for c, lang, h, head, rows in self.pages():
+            s, name = c['stage'], B.STAGE_NAMES[lang]
+            lv = []
+            for cl, no, nm, body in rows:
+                a = re.match(r'(\d)(?:–(\d))? ', plain(nm))
+                lv += range(int(a[1]), int(a[2] or a[1]) + 1)
+                self.assertTrue(plain(body), 'no empty row')
+            self.assertEqual(lv, list(range(0 if s == 0 else 1, 6)), 'each level in one row, in order')
+            kinds = [cl[0] for cl, *_ in rows]
+            self.assertEqual(kinds.count('now'), 1)
+            self.assertEqual(kinds.count('next'), int(s < 5))
+            self.assertNotIn(('none', 'none'), list(zip(kinds, kinds[1:])), 'levels without a record share one row')
+            self.assertIn(str(s), head)
+            if 0 < s < 5:
+                self.assertIn(name[s + 1].lower(), head.lower())
+            cl, no, nm, body = rows[kinds.index('now')]
+            self.assertTrue(plain(nm).startswith(f'{s} {name[s]}'), nm)
+            self.assertIn('class="wy-here"', body)
+            self.assertIn('class="wy-a"', body, 'the present step names its source')
+
+    def test_a_check_mark_needs_a_day_and_a_source(self):
+        by = {c['id']: c for c in CH}
+        for c, lang, h, head, rows in self.pages():
+            path = DOC['chains'].get(c['id'], {}).get('path') or {}
+            for cl, no, nm, body in rows:
+                self.assertEqual(no == '✓', cl[0] == 'done' and 'open' not in cl)
+                if cl[0] == 'done':
+                    p = path[re.match(r'\d', plain(nm))[0]]
+                    self.assertIn(p[lang], plain(body))
+                    self.assertIn(p['date'] if lang == 'zh' else B.say_date(p['date'], 'en'), plain(body))
+                    self.assertIn(f'href="{p["url"]}"'.replace('&', '&amp;'), body)
+                    self.assertTrue(any(m.get('date') == p['date'] and m['source_url'] == p['url'] for m in by[c['id']]['milestones']))
+            self.assertEqual(sum(cl[0] == 'done' for cl, *_ in rows), len(path), 'every recorded step is shown')
+
+    def test_the_next_step_says_what_is_missing_and_whose_date(self):
+        for c, lang, h, head, rows in self.pages():
+            if c['stage'] == 5:
+                continue
+            r = DOC['chains'].get(c['id'], {})
+            t = plain(next(b for cl, no, nm, b in rows if cl[0] == 'next'))
+            self.assertIn((r.get('need') or S.NEED[c['stage']])[lang], t)
+            for x in r.get('targets') or []:
+                self.assertIn((x.get('say') or {lang: S.say_target(x['date'], lang)})[lang], t)
+                self.assertIn((x.get('by') or S.SET_BY[x['set_by']])[lang], t, 'who set the date')
+            if not r.get('targets'):
+                self.assertRegex(t, r'without a date|没给日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+
+    def test_one_fact_is_said_once(self):
+        clauses = lambda x: {re.sub(r'^(?:但|目前|but |and )', '', y).strip().lower() for y in re.split(r'[；。，：;,:]|\.(?=\s|$)', x)}
+        for c, lang, h, head, rows in self.pages():
+            said = {'answer': plain(re.search(r'<p class="ans [^"]*">(.*?)</p>', h, re.S)[1]), 'now': plain(next(b for cl, no, nm, b in rows if cl[0] == 'now')),
+                    'next': ' '.join(plain(b) for cl, no, nm, b in rows if cl[0] == 'next'), 'do': plain(re.search(r'id="ha-act".*?<div class="hs-b">(.*?)</div>', h, re.S)[1])}
+            ks = list(said)
+            for i, a in enumerate(ks):
+                for b in ks[i + 1:]:
+                    self.assertEqual({x for x in clauses(said[a]) & clauses(said[b]) if len(x) >= (12 if lang == 'zh' else 36)}, set(), f'{a} and {b}')
+
+    def test_what_the_card_replaced_is_gone(self):
+        for c, lang, h, head, rows in self.pages():
+            card = h[h.index('class="card answer'):h.index('class="dmain"')]
+            self.assertNotRegex(card, r'scale6|class="facts"|class="basis|What to watch next|接下来看什么')
+
+
+class Data(unittest.TestCase):
+    def test_every_listed_chain_is_accounted_for_once(self):
+        ways = [S.way(c, DOC['chains'].get(c['id'], {})) for c in CH if LST.is_listed(c)]
+        self.assertEqual(len(ways), sum(LST.is_listed(c) for c in CH))
+        self.assertEqual(ways.count('usable'), sum(c['stage'] >= 4 for c in CH if LST.is_listed(c)))
+        self.assertEqual({'usable', 'target', 'plan', 'none'}, set(ways))
+
+    def test_the_check_refuses_what_the_page_may_not_show(self):
+        self.assertEqual(S.errors(DOC, CH), [])
+        stage = lambda n: next(c['id'] for c in CH if c['stage'] == n and LST.is_listed(c))
+        some = next(k for k, r in DOC['chains'].items() if r.get('path'))
+
+        def bad(cid, **put):
+            d = copy.deepcopy(DOC)
+            d['chains'].setdefault(cid, {}).update(put)
+            return S.errors(d, CH)
+        t = {'date': '2027-Q1', 'due': 'mainnet', 'en': 'x', 'zh': 'x', 'set_by': 'team', 'url': 'https://x.org', 'checked': True}
+        self.assertEqual(bad(stage(0), targets=[t]), [])
+        for cid, put in ((stage(4), {'targets': [t]}), (stage(5), {'targets': [dict(t, due='default')]}), (stage(0), {'targets': [dict(t, due='default')]}), (stage(0), {'targets': [dict(t, set_by='us')]}),
+                         (stage(0), {'targets': [dict(t, date='soon')]}), (stage(0), {'targets': [t], 'plan': {}}), (stage(0), {'path': {'1': {'date': '2026-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}),
+                         (some, {'path': {'1': {'date': '1999-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}), (stage(0), {'need': {'en': 'x', 'zh': '长' * 41}}), ('no-such-chain', {})):
+            self.assertTrue(bad(cid, **put), (cid, put))
+
+    def test_a_target_date_and_the_day_it_is_past(self):
+        for d, en, zh, last in (('2027', '2027', '2027 年', '2027-12-31'), ('2027-H1', 'First half of 2027', '2027 年上半年', '2027-06-30'), ('2027-Q1', 'Q1 2027', '2027 年第一季度', '2027-03-31'),
+                                ('2027-02', 'Feb 2027', '2027 年 2 月', '2027-02-28'), ('2028-05-15', '15 May 2028', '2028-05-15', '2028-05-15')):
+            self.assertEqual((S.say_target(d, 'en'), S.say_target(d, 'zh'), S.span(d)[1].isoformat()), (en, zh, last))
+            rec = {'targets': [{'date': d, 'due': 'mainnet', 'en': 'x', 'zh': 'x', 'set_by': 'team', 'url': 'https://x.org'}]}
+            self.assertFalse(S.targets_of(rec, last)[0]['past'], 'on its last day it is not past')
+            self.assertTrue(S.targets_of(rec, f'{last[:4]}-12-31' if last[5:] != '12-31' else '2028-01-01')[0]['past'])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

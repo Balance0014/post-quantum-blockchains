@@ -88,24 +88,26 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
   });
 });
 
-// 0.7.31 (老板 12-23, the Aere Network page): with two or three schemes the tags stood in a tall column and the other values floated in the middle
-// of an empty area. Every value of the first card's row starts right under its label, the values of one line at one height, and the tags stand side
-// by side, wrapping only when the next one has no room.
-test('chain page, first card: each value starts under its label and the tags stand side by side', async ({ page, u, phone }) => {
-  const one = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed).find((c) => !c.algo_chips.length || c.algo_chips.join() === 'none');
-  for (const id of ['aere-network', 'algorand', 'raqcoin', 'solana', ...(one ? [one.id] : [])]) for (const w of phone ? [360, 390] : [1240, 760]) {
+// 0.7.31: the steps of a chain page's first card stand on one grid on every coin's page: circles in one column on one line, texts from one left
+// edge, nothing off the card, a phone puts the text under the step's name. (The three cells this replaced had the tags of the Aere Network page
+// in a tall column, 老板 12-23.)
+test('chain page, first card: the steps stand on one grid', async ({ page, u, phone }) => {
+  const at = {};
+  for (const id of ['aere-network', 'algorand', 'raqcoin', 'solana', 'bitcoin', 'beldex', 'ethereum']) for (const w of phone ? [360, 390] : [1240, 760]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto(u(`chains/${id}/`));
-    const r = await page.locator('.answer .facts').evaluate((dl) => {
-      const box = dl.getBoundingClientRect(), chips = [...dl.querySelectorAll('.chip.ss')].map((e) => e.getBoundingClientRect());
-      const cells = [...dl.children].map((d) => { const dt = d.querySelector('dt').getBoundingClientRect(), first = [], rg = document.createRange(), tw = document.createTreeWalker(d.querySelector('dd'), NodeFilter.SHOW_TEXT);
-        while (tw.nextNode()) { rg.selectNodeContents(tw.currentNode); first.push(...[...rg.getClientRects()].filter((x) => x.width > 1 && x.height > 8)); } return { top: Math.round(dt.top), right: dt.left, gap: Math.min(...first.map((x) => x.top)) - dt.bottom, end: d.getBoundingClientRect().right }; });
-      return { cells, over: cells.some((c) => c.end > box.right + 1), early: chips.filter((c, i) => i && c.top > chips[i - 1].top + 4 && chips[i - 1].right + 6 + c.width <= dl.children[0].getBoundingClientRect().right).length };
+    const r = await page.locator('.answer').evaluate((card) => {
+      const box = card.getBoundingClientRect(), R = (e) => e.getBoundingClientRect();
+      const li = [...card.querySelectorAll('.wy-s')].map((x) => { const n = R(x.querySelector('.no')), nm = R(x.querySelector('.nm')), b = R(x.querySelector('.wy-b')); return { no: Math.round(n.left - box.left), size: [Math.round(n.width), Math.round(n.height)], nm: Math.round(nm.left - box.left), b: Math.round(b.left - box.left), under: b.top >= nm.bottom - 1, end: b.right, inner: x.querySelector('.wy-b').scrollWidth - x.querySelector('.wy-b').clientWidth }; });
+      return { li, right: box.right, rows: [...card.querySelectorAll('.hs-b')].map((x) => Math.round(R(x).left - box.left)) };
     });
-    const at = `${id} at ${w}px`;
-    for (const c of r.cells) { expect(c.gap, `${at}: the value is right under its label`).toBeGreaterThanOrEqual(0); expect(c.gap, `${at}: the value is right under its label`).toBeLessThan(9); }
-    if (!phone) expect(new Set(r.cells.map((c) => c.top)).size, `${at}: one row`).toBe(1);
-    expect(r.early, `${at}: a tag wrapped although it had room`).toBe(0);
-    expect(r.over, at).toBe(false);
+    const where = `${id} at ${w}px`;
+    expect(new Set(r.li.map((x) => `${x.no}|${x.nm}|${x.b}|${x.size}|${x.under}`)).size, `${where}: every row on the same grid`).toBe(1);
+    expect(r.li[0].size, where).toEqual([28, 28]);
+    expect(r.li[0].under, `${where}: the text under the name on a phone, beside it on a desktop`).toBe(!!phone);
+    for (const x of r.li) { expect(x.end, where).toBeLessThanOrEqual(r.right); expect(x.inner, `${where}: nothing cut`).toBeLessThanOrEqual(0); }
+    if (w === 1240) expect(new Set([r.li[0].b, ...r.rows]).size, `${where}: the rows below start on the same edge`).toBe(1);
+    (at[w] = at[w] || new Set()).add(`${r.li[0].no}|${r.li[0].nm}|${r.li[0].b}`);
   }
+  for (const [w, s] of Object.entries(at)) expect(s.size, `the same grid on every coin's page at ${w}px`).toBe(1);
 });

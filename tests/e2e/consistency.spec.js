@@ -111,8 +111,8 @@ test('The first algorithm tag is a scheme the chain uses, on every chain page at
   const bad = [];
   for (const c of RATED) {
     await page.goto(u(`chains/${c.id}/`), { waitUntil: 'domcontentloaded' });
-    const tags = await page.locator('dl.facts .chip.ss').allTextContents();
-    if (!tags.length) { expect(await page.locator('dl.facts .algo-pre').count(), `${c.id}: the page states what runs in its own words`).toBeGreaterThan(0); continue; }
+    const tags = await page.locator('.algo-details .chip.ss').allTextContents();
+    if (!tags.length) { expect((await page.locator('#ha-sig .hs-b').textContent()).trim().length, `${c.id}: the page states what runs in its own words`).toBeGreaterThan(3); continue; }
     bad.push(...badTags(c, tags.map((t) => t.trim())));
   }
   expect(bad).toEqual([]);

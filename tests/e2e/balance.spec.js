@@ -36,7 +36,7 @@ const scan = (PILLS) => {
       if (used < 0.7) out.push(`card "${(c.querySelector('h2,h3,b')?.textContent || c.className).trim().slice(0, 30)}" is ${Math.round((1 - used) * 100)}% empty`);
     }
     for (const e of c.querySelectorAll('*')) {
-      if (!vis(e) || e.closest('.share-pop, .amx-w, .scalebox, .scalebox6, svg, [class*="scroll"]')) continue;
+      if (!vis(e) || e.closest('.share-pop, .amx-w, .scalebox, svg, [class*="scroll"]')) continue;
       const er = e.getBoundingClientRect();
       if (e.children.length === 0 && e.textContent.trim() && er.right > r.right + 1) { out.push(`text runs past its card: "${e.textContent.trim().slice(0, 40)}"`); break; }
     }

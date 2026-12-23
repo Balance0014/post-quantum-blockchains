@@ -13,6 +13,7 @@ from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
 import answer as ANS
+import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -930,6 +931,8 @@ def now_texts(c,holders,lines):
     for f in ('today','signal','action','signal_items','answer','signs','when'): add(f'holders.json {cid}.{f}',h.get(f))
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
+    st=STEPS.load()['chains'].get(cid) or {}
+    for x in (st.get('need'),st.get('now')): add(f'steps.json {cid}',{l:(x or {}).get(l) for l in ('en','zh')})
     return out
 
 def past_rows(c,today):
@@ -1178,6 +1181,8 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
+    require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))

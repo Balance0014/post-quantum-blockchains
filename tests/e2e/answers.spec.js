@@ -44,7 +44,7 @@ test.describe('Search answers', () => {
 
   // 0.7.30: whoever comes from a search sees the question and its answer before anything else, Share included
   for (const id of ['bitcoin', 'dogecoin', 'zcash', 'qrl', 'zetaphy']) {
-    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; three short answers under their own headings`, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; the steps and short answers under their own headings`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('h1')).toContainText(lang === 'zh' ? '能抗量子吗？' : 'quantum resistant?');
       const ans = page.locator('.dhead .ans');
@@ -54,7 +54,8 @@ test.describe('Search answers', () => {
       expect(at.bottom, 'the whole answer is on the first screen').toBeLessThan(at.h);
       expect(at.share, 'Share comes after the answer').toBeGreaterThanOrEqual(at.bottom - 1);
       if (id !== 'zetaphy') { // a chain pending listing shows what is missing instead
-        await expect(page.locator('.holder .hs')).toHaveCount(lang === 'zh' ? 3 : 4);
+        await expect(page.locator('.holder .hs')).toHaveCount(lang === 'zh' ? 2 : 3);
+        await expect(page.locator('.answer .wy-s.now .wy-here')).toBeVisible();
         for (const b of await page.locator('.holder .hs .hs-b').all()) expect((await b.innerText()).trim().length).toBeGreaterThan(4);
       }
       expect(await noSideScroll(page)).toBe(true);

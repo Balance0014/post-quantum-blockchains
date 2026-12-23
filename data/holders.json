@@ -295,8 +295,8 @@
    "zh": "4 个账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it; none of the classes is audited. The Bramble wallet can upgrade an account in place, but its documentation says it is not for mainnet funds yet. Other accounts stay classical until moved.",
-   "zh": "选用方式是部署抗量子账户并把资金转过去；这些账户类都未经审计。Bramble 钱包能原地升级账户，但它自己的文档写明还不要用于主网资金。其他账户在转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes is audited. Other accounts stay classical until moved.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或用 Bramble 钱包原地升级；这些账户类都没有公开审计。其他账户在转走资金前仍用传统密钥。"
   },
   "stage": 4,
   "answer": {
@@ -871,8 +871,8 @@
    "zh": "关注 ACP-312（ML-DSA 节点证书）是否合并，以及有没有 ACP 把 Quill 的验签带到 C 链。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now. Quill on the testnet is only for trying out.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。测试网上的 Quill 只供试用。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -1098,8 +1098,8 @@
    "zh": "关注主网上能读到的 ML-DSA-65 交易或参数，以及钱包支持。"
   },
   "action": {
-   "en": "Canton says participants can opt in by moving assets to a compatible wallet, and that wallet support varies at launch. We have not confirmed it on the network, and the official Wallet Gateway still had open tasks for ML-DSA on 22 Dec 2026.",
-   "zh": "Canton 称参与方把资产转到兼容的钱包就能选用，各钱包的支持情况目前不一。我们还没从网络上核实；2026-12-22 时，官方 Wallet Gateway 的 ML-DSA 任务仍未完成。"
+   "en": "Canton says participants can opt in by moving assets to a compatible wallet, and that wallet support varies at launch. The official Wallet Gateway still had open tasks for ML-DSA on 22 Dec 2026.",
+   "zh": "Canton 称参与方把资产转到兼容的钱包就能选用，各钱包的支持情况目前不一；2026-12-22 时，官方 Wallet Gateway 的 ML-DSA 任务仍未完成。"
   },
   "stage": 1,
   "answer": {

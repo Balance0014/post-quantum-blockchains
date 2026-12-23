@@ -105,7 +105,7 @@ test.describe('Chain pages', () => {
   test('Network status: block time and check day, and no status once the check is 36 hours old', async ({ page, u, request }) => {
     const net = await (await request.get('data/network.json')).json();
     const b = net.chains.bitcoin.block, q = Date.parse(b.queried_at_utc || net.checked_at_utc);
-    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    const fact = page.locator('#d-bg .kv-stack .term').first(); // 0.7.31: the status stands in the chain's Basics, a closed fold
     for (const [hours, old] of [[1, false], [37, true]]) {
       await page.clock.setFixedTime(new Date(q + hours * 36e5));
       await page.goto(u('chains/bitcoin/'));
@@ -135,7 +135,7 @@ test.describe('Chain pages', () => {
     expect(await n('old'), 'every chain counts as not checked').toBe(ids.length);
     for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
     await page.goto(u(`chains/${unread}/`));
-    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    const fact = page.locator('#d-bg .kv-stack .term').first(); // 0.7.31: the status stands in the chain's Basics, a closed fold
     await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
@@ -798,11 +798,11 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      /* 0.7.30: the answer under the title is the one sentence, at every stage; the card opens with its three facts and has no line of its own */
+      /* 0.7.30: the answer under the title is the one sentence, at every stage; 0.7.31: the card opens with the steps */
       await expect(page.locator('.dhead .ans')).toHaveCount(1);
-      expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('dl.facts'))).toBe(true);
-      await expect(page.locator('.answer .facts > div')).toHaveCount(3);
-      const facts = await page.locator('.answer .facts').innerText();
+      expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
+      await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
+      const facts = await page.locator('.answer').innerText();
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
     });
   }

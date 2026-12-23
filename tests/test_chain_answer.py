@@ -133,17 +133,18 @@ class Pages(unittest.TestCase):
             self.assertNotRegex(ans, r'(?i)\b(?:safe|secure|price|invest\w*|buy|sell)\b|安全|后量子|价格|投资')
 
     def test_1_the_facts_shown_before_all_remain(self):
+        views = {v['id']: v['steps'] for v in B.site_views()[4]}
         for c, lang, h in self.each():
             t = text_of(h[h.index('<main'):])
             facts = [B.STAGE_NAMES[lang][c['stage']], c.get('ticker') or c['name']]
             self.assertTrue(all(f.lower() in t.lower() for f in facts), facts)
             for sel in ('class="card answer', 'id="d-algo"', 'id="d-prog"', 'id="d-ev"', 'id="d-bg"', 'id="holders"', 'class="pg-share"', 'data-ref="cat.'):
                 self.assertIn(sel, h)
-            self.assertRegex(h, r'<dl class="facts"')
             flat = lambda x: re.sub(r'\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}|[\s↗]+', '', x)  # the page writes its dates its own way
-            parts = [p[lang] for p in c.get('basis_parts') or []] or [c['stage_basis'][lang]]
-            for p in parts:
-                self.assertIn(flat(p), flat(t), 'why it is at this stage')
+            # 0.7.31: the present step's sentence (scripts/steps.py: the stage sentence, without the day that stands in front of it)
+            now = next(r for r in views[c['id']] if r['k'] == 'now')
+            for p in now['parts']:
+                self.assertIn(flat(p[lang]), flat(t), 'why it is at this stage')
 
     def test_2_titles(self):
         seen = collections.Counter()
@@ -168,8 +169,9 @@ class Pages(unittest.TestCase):
         holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
         lines = {'en': collections.Counter(), 'zh': collections.Counter()}
         for c, lang, h in self.each():
-            secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)">(.*?)</section>', h, re.S))
-            self.assertEqual(list(secs), ['ha-sig', 'ha-plan', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
+            # 0.7.31: the plan is the steps (tests/test_chain_steps.py); under them the signature and what a holder does
+            secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)" data-q="[^"]+">(.*?)</section>', h, re.S))
+            self.assertEqual(list(secs), ['ha-sig', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
             self.assertNotRegex(' '.join(re.findall(r'<h[1-3]\b.*?</h[1-3]>|"name": ?"[^"]*"', h, re.S)), r'量子安全吗')  # Chinese pages do not ask it
             self.assertNotRegex(h, r'What can an? ')
             for k, s in secs.items():
@@ -179,15 +181,12 @@ class Pages(unittest.TestCase):
             if re.search(r'\breports\b', holders[c['id']]['answer']['en']):  # the project says it is live and we have not read it: no box may say it is not deployed
                 box = text_of(h[h.index('class="card answer'):h.index('id="holders"')])
                 self.assertNotRegex(box, r'not deployed|None yet|未部署|尚无')
-                self.assertRegex(box, r'not confirmed by us|未核实')
+                self.assertRegex(box, r'no reading of the network|没有读到')
             if [x for x in c.get('extra_sources', []) if isinstance(x, dict) and "Ethereum's signing code" in x.get('label', '')]:  # inferred, not the project's own statement
                 self.assertRegex(sig, r"EVM-compatible; Ethereum's client|兼容 EVM；以太坊客户端", 'the page says the signature is inferred')
             self.assertIn(holders[c['id']]['signs'][lang].split(' ')[0], sig, 'the signature in use is named')
             self.assertNotRegex(sig, r'not in our sources|not named in our sources|出处里没有', 'every chain names its scheme')
-            plan = text_of(secs['ha-plan'])
-            if c['stage'] < 4:
-                self.assertRegex(plan, r'Timing|时间')
-            for k in ('ha-sig', 'ha-plan', 'ha-act'):
+            for k in ('ha-sig', 'ha-act'):
                 for p in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', secs[k].split('</h2>')[1], re.S):
                     t = text_of(p)
                     if len(t) > (45 if lang == 'en' else 20):
