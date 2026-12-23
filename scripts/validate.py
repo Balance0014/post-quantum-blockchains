@@ -191,6 +191,10 @@ def timeline_errors(c):
         if t.get('use') not in ANS.TOOL_USES:
             out.append(f"{cid}: pq_tool.use must say who can use it, one of {', '.join(ANS.TOOL_USES)}")
     elif c.get('stage')==4:
+        # 12-23: Aere's timeline said its wallet had opened on mainnet while the page's first sentence still said no wallet was found
+        for m in c.get('milestones') or []:
+            if m.get('type')=='wallet' and m.get('verified'):
+                out.append(f"{cid}: a wallet is on the timeline ({m.get('date')}) but no tool is recorded (pq_tool); record it, or give the entry another type")
         for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
             if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
                 out.append(f'{cid}.{where}: opens with "Yes" but no official wallet or tool is recorded (pq_tool)')

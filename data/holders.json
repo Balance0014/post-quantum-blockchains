@@ -1396,8 +1396,8 @@
    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
   },
   "signal": {
-   "en": "Watch for accounts on the testnet that sign with a post-quantum key; OKX targeted 15 to 23 December 2026 for testing them.",
-   "zh": "关注测试网上能用抗量子密钥签名的账户；OKX 定的测试目标时间是 2026-12-15 到 23 日。"
+   "en": "Watch for accounts on the testnet that sign with a post-quantum key; OKX had set 15 to 23 December 2026 for testing them.",
+   "zh": "关注测试网上能用抗量子密钥签名的账户；OKX 原定在 2026-12-15 到 23 日测试。"
   },
   "action": {
    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
@@ -1588,13 +1588,13 @@
    "zh": "关注 ML-DSA 账户成为默认，以及第三方审计。"
   },
   "action": {
-   "en": "Opting in means creating an ML-DSA account with the project's signing library and sending funds to it with a type-0x50 transaction; ordinary secp256k1 accounts stay exposed until moved.",
-   "zh": "选用方式是用项目的签名库创建 ML-DSA 账户，再用 0x50 类型交易转入资金；普通 secp256k1 账户在转移前仍暴露。"
+   "en": "Opting in means creating an ML-DSA account in the project's Aere Quantum Wallet and moving funds to it; ordinary secp256k1 accounts stay exposed until moved.",
+   "zh": "选用方式是在项目的 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。"
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts ML-DSA accounts; we confirmed only a developer library, no wallet.",
-   "zh": "主网接受 ML-DSA 账户；只核实到项目的开发库，没核实到钱包。"
+   "en": "Its own browser wallet can do it, with no outside review yet; the default is classical.",
+   "zh": "用项目自己的网页钱包，还没经外部审查；默认仍是传统签名。"
   },
   "signs": {
    "en": "secp256k1 by default; ML-DSA if you opt in",
@@ -1693,8 +1693,8 @@
    "zh": "ECDSA（secp256k1）或 BLS"
   },
   "when": {
-   "en": "A roadmap is due in January 2027.",
-   "zh": "路线图定于 2027 年 1 月公布。"
+   "en": "Roadmap due in January 2027; target: fully post-quantum by the end of 2027.",
+   "zh": "路线图定于 2027 年 1 月公布；目标是 2027 年底前全面抗量子。"
   }
  },
  "flare": {

@@ -4328,8 +4328,8 @@
     "grade": "primary"
    },
    "pq_tool": {
-    "name": "zcashd (Zebra-compatible build)",
-    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+    "name": "Zodl",
+    "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446",
     "use": "wallet"
    },
    "sig_sets": [
@@ -21428,13 +21428,18 @@
      "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输仍使用 secp256k1（项目自己公布的局限）。"
     },
     "can": {
-     "en": "A holder can generate an ML-DSA account with the project's open signing library and transfer funds to it with a type-0x50 transaction, which needs wallet and library support.",
-     "zh": "持币人可以用项目开源的签名库生成 ML-DSA 账户，再用 0x50 类型交易把资金转过去；这类交易需要钱包和库支持。"
+     "en": "A holder can create an ML-DSA account in the project's Aere Quantum Wallet, a browser wallet, and send funds to it. The project says no outside firm has reviewed the wallet and to start with small amounts.",
+     "zh": "持币人可以在项目的网页钱包 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去。项目说这个钱包还没有外部机构审过，建议先用小额。"
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5 on this site) and a third-party audit.",
      "zh": "把 ML-DSA 账户设为默认（本站阶段 5）以及第三方审计。"
     }
+   },
+   "pq_tool": {
+    "name": "Aere Quantum Wallet",
+    "url": "https://aere.network/tools/pqwallet/README.md",
+    "use": "wallet"
    },
    "stage_basis": {
     "en": "Since block 19,900,000, mainnet accepts a transaction type signed only with ML-DSA, and the project's explorer shows one in block 19,900,028; secp256k1 accounts stay the default, so holders opt in.",

@@ -1,5 +1,5 @@
 {
- "about": "Each chain icon is the project's own mark in its own colors, 64 px, copied into scripts/site/icons/ on the date below (entries added later were copied on 2026-12-22) and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder; \"none\" records why, one line per chain. Each icon is the project's own mark; its copyright stays with the project.",
+ "about": "Each chain icon is the project's own mark in its own colors, 64 px, copied into scripts/site/icons/ on the date below (entries added later were copied on 2026-12-22 and 2026-12-23) and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository, documentation or website. A chain whose icon has no clear source from the project itself gets no icon and no placeholder; \"none\" records why, one line per chain. Each icon is the project's own mark; its copyright stays with the project.",
  "fetched": "2026-11-28",
  "icons": {
   "bitcoin": {
@@ -409,20 +409,44 @@
   "vechain": {
    "github": "vechain",
    "src": "https://github.com/vechain.png"
+  },
+  "bitcoin-cash": {
+   "github": "bitcoin-cash-node",
+   "src": "https://bitcoincash.org/img/bitcoin-cash-circle.svg"
+  },
+  "parano1d": {
+   "github": "ignotusnemo",
+   "src": "https://raw.githubusercontent.com/ignotusnemo/parano1d/HEAD/noid_gui/assets/app-icons/Parano1d-256.png"
+  },
+  "aere-network": {
+   "github": "aere-network",
+   "src": "https://aere.network/lovable-uploads/9ce66fab-374d-478d-8ae8-62122cc6648b.png"
+  },
+  "plasma": {
+   "github": "PlasmaLaboratories",
+   "src": "https://www.plasma.org/icon.svg"
+  },
+  "verona": {
+   "github": "burnt-labs",
+   "src": "https://verona.dev/icon.svg"
+  },
+  "xcoin": {
+   "github": "SystemThreat",
+   "src": "https://superknet.com/xcoin-mark.png?v=20260916"
+  },
+  "zetaphy": {
+   "github": "pospos191-alt",
+   "src": "https://raw.githubusercontent.com/pospos191-alt/zetaphy/HEAD/brand/zetaphy-logo.svg"
+  },
+  "neural-engine-byte": {
+   "github": "SilasEigen",
+   "src": "https://neuralenginebyte.org/apple-touch-icon.png"
   }
  },
  "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry).",
  "none": {
-  "aere-network": "Code on Gitea, no GitHub organization; the logo address on its site answers 404",
-  "bitcoin-cash": "The node project's avatar is a block pattern, not the BCH mark; no project repository publishes the green mark",
   "ozone-chain": "The organization avatar is a wordmark that cannot be read at icon size; no logo file published",
-  "parano1d": "Published from a personal account whose avatar is not a coin mark",
-  "plasma": "The listed GitHub organization is a different project; its documentation publishes only a favicon",
   "quantum-bitcoin": "Published from a personal account whose avatar is not the project's mark",
-  "verona": "Code lives in another project's organization (Xion), whose avatar is that project's mark",
-  "xcoin": "The account avatar and the site's favicon differ, so neither is clearly the project's mark",
-  "zetaphy": "Published from a personal account, not a project organization",
-  "rime-network": "Added 2026-12-22; no icon copied from the project yet",
-  "neural-engine-byte": "Added 2026-12-22; no icon copied from the project yet"
+  "rime-network": "Added 2026-12-22; no icon copied from the project yet"
  }
 }
