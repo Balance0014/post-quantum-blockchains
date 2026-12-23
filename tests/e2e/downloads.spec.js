@@ -58,6 +58,8 @@ test.describe('Downloads and copies', () => {
       const ctl = page.locator('a[download], button[data-att-dl]');
       const n = await ctl.count();
       if (p === 'attention/') expect(n, 'the chart offers SVG and PNG').toBeGreaterThanOrEqual(2);
+      // the updates page gains a download with each news item (over 60 by 0.7.30): the time follows their number; each one still has 15 s
+      test.setTimeout(Math.max(90_000, 30_000 + n * 3_000));
       for (let i = 0; i < n; i++) {
         const el = ctl.nth(i);
         await reveal(page, el);

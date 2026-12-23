@@ -2547,6 +2547,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-22",
+     "who": "Solana Developers",
+     "relation": {
+      "en": "Official Solana developer account",
+      "zh": "Solana 开发者官方账号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Says Solana is going post-quantum and introduces the Solana Quantum Readiness Challenges: 10 hands-on challenges to help developers master post-quantum cryptography on Solana.",
+      "zh": "称 Solana 正在转向抗量子，并推出 Solana Quantum Readiness Challenges：10 个动手挑战，帮助开发者掌握 Solana 上的抗量子密码学。"
+     },
+     "url": "https://x.com/solana_devs/status/2135412695109185563",
+     "checked": "2026-12-23"
+    },
+    {
      "date": "2026-12-20",
      "who": "Solana",
      "relation": {
@@ -4800,6 +4816,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-22",
+     "who": "StarkWare",
+     "relation": {
+      "en": "Official account of StarkWare, which develops Starknet",
+      "zh": "StarkWare 官方账号，Starknet 的开发公司"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Says post-quantum design means rethinking consensus: larger post-quantum signatures can increase communication overhead in PoS, one reason it sees PoW as a better fit for Starknet L1, with a finality mechanism that requires no additional signatures.",
+      "zh": "称为抗量子时代设计区块链需要重新考虑共识：更大的抗量子签名会增加 PoS 的通信开销，这是其认为 PoW 更适合 Starknet L1 的原因之一，并称终局性机制无需额外签名。"
+     },
+     "url": "https://x.com/StarkWareLtd/status/2135372721110532428",
+     "checked": "2026-12-23"
+    },
     {
      "date": "2026-12-21",
      "who": "Starknet",
@@ -16505,7 +16537,25 @@
    "agility_note": {
     "en": "Needs a hard fork; the draft PR cannot merge until the Go 1.27 bump lands.",
     "zh": "需通过硬分叉启用；草案 PR 要等 Go 1.27 升级合入后才能合并。"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-22",
+     "who": "Polygon",
+     "relation": {
+      "en": "Official Polygon account",
+      "zh": "Polygon 官方账号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Says post-quantum protection from Aragon, a third-party project, is live on Polygon.",
+      "zh": "称第三方项目 Aragon 提供的抗量子防护已在 Polygon 上线。"
+     },
+     "url": "https://x.com/0xPolygon/status/2135382030460580260",
+     "checked": "2026-12-23"
+    }
+   ]
   },
   {
    "id": "gate-layer",
