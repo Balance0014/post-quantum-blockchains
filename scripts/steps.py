@@ -171,6 +171,13 @@ def errors(doc, chains):
                 out.append(f'{cid}.targets[{i}].date: YYYY, YYYY-H1, YYYY-Q1, YYYY-MM or YYYY-MM-DD')
             if not both(t) or not str(t.get('url')).startswith('https://') or t.get('due') not in DUE or t.get('set_by') not in SET_BY or type(t.get('checked')) is not bool:
                 out.append(f'{cid}.targets[{i}]: en, zh, an https url, due ({", ".join(DUE)}), set_by ({", ".join(SET_BY)}) and checked (true or false)')
+        p, k = r.get('proposal'), r.get('code')
+        if p is not None and (p.get('kind') not in PROPOSAL or not str(p.get('url')).startswith('https://')):
+            out.append(f'{cid}.proposal: kind ({", ".join(PROPOSAL)}) and an https url')
+        if k is not None and (k.get('state') not in (*CODE, 'no_record') or k.get('state') != 'no_record' and not both(k) and not CODE[k['state']] or 'url' in k and not str(k['url']).startswith('https://')):
+            out.append(f'{cid}.code: state (no_record, {", ".join(CODE)}), an https url; en and zh where the state alone does not say it')
+        if c['stage'] in (1, 2) and LST.is_listed(c) and k is None:
+            out.append(f'{cid}.code: at stage 1 and 2 (state no_record when there is none)')
     # a chain holders have to turn it on for says with what, and what becomes of the coins they hold (the list page and the comparison)
     for cid, c in by.items():
         if c['stage'] != 4 or not LST.is_listed(c):
@@ -205,6 +212,28 @@ def ahead(chains, today):
     goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past')}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
     return {'goals': sorted(goals, key=lambda g: (g['to'], g['due'] != 'mainnet', next(c['name'] for c in chains if c['id'] == g['id']).lower())),
             **{k: [c['id'] for c in sorted(chains, key=lambda c: c['name'].lower()) if ways[c['id']] == k] for k in ('plan', 'none')}}
+
+
+# the pages of stage 1 and 2: how far the proposal and the code are; what the code covers is said when it is not accounts
+PROPOSAL = {'merged': {'en': 'In the proposal repository', 'zh': '已收进提案库'}, 'open': {'en': 'Proposal under review', 'zh': '提案在审'}, 'discussion': {'en': 'Under discussion', 'zh': '讨论中'},
+            'motion': {'en': 'Research motion adopted', 'zh': '研究动议已通过'}, 'plan': {'en': 'Plan published, no proposal', 'zh': '公布了计划，没有提案'}}
+CODE = {'no_core_code': {'en': 'Demo code only', 'zh': '只有演示代码'}, 'not_public': {'en': 'Code not public', 'zh': '代码没有公开'}, 'unmerged': {'en': 'Written, not merged', 'zh': '写了，还没合并'},
+        'test_branch': {'en': 'On a test branch', 'zh': '在测试分支里'}, 'merged': {'en': 'Merged, not switched on', 'zh': '已合并，还没启用'}, 'merged_library_only': None,
+        'running_testnet': {'en': 'Running on testnet', 'zh': '测试网在用'}, 'running_mainnet': {'en': 'Running on mainnet', 'zh': '主网在用'}, 'running_mainnet_not_verified': None}
+COVERS = {'nodes_validators': {'en': 'nodes only', 'zh': '只管节点'}, 'contracts_only': {'en': 'contracts only', 'zh': '只管合约'}, 'credentials_only': {'en': 'credentials only', 'zh': '只管凭证'}}
+NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
+
+
+def early_of(c, rec, lang, today):
+    """One row of the stage 1 and 2 groups: the proposal, how far the code is, the next date. A cell with nothing on record says so (k: 0)."""
+    p, k = rec.get('proposal'), rec.get('code') or {'state': 'no_record'}
+    none = {'t': NO_RECORD[lang], 'k': 0}
+    code = none if k['state'] == 'no_record' else {'t': k.get(lang) or CODE[k['state']][lang], **({'u': k['url']} if k.get('url') else {}), **({'g': COVERS[k['covers']][lang]} if k.get('covers') in COVERS else {})}
+    ts = targets_of(rec, today)
+    t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
+    goal = {'t': t['when'][lang], 's': t[lang], 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})} if t else \
+        {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else none
+    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else none, code, goal]
 
 
 def way(c, rec):

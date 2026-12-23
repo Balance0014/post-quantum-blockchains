@@ -209,7 +209,7 @@ class SearchAnswers(unittest.TestCase):
                 seen = []
                 for sec in secs:
                     s = int(re.search(r'aria-labelledby="vw-g(\d)"', sec).group(1))
-                    names = [text_of(x) for x in re.findall(r'<li><a [^>]*>(.*?)</a></li>', sec)]
+                    names = [text_of(x) for x in re.findall(r'(?:<li>|<th scope="row">)<a [^>]*>(.*?)</a>', sec)]  # stages 1 and 2 are rows (0.7.31)
                     self.assertEqual(len(names), self.n[s], f'stage {s}')
                     self.assertEqual(int(text_of(re.search(r'<span class="vw-n">(.*?)</span>', sec).group(1))), self.n[s])
                     seen += re.findall(r'href="[^"]*chains/([a-z0-9-]+)/"', sec)

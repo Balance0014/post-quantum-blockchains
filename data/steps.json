@@ -1,5 +1,5 @@
 {
- "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence from the same source, when the stage sentence would repeat the answer at the top of the page. need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). code, planned: how far proposal and code are, and which signature is considered. Reviewed 23 December 2026; scripts/validate.py checks the file.",
+ "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence from the same source, when the stage sentence would repeat the answer at the top of the page. need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). proposal: merged into the proposal repository, open for review, under discussion, a research motion adopted, or only a plan published. code: how far the code is and what it covers. planned: which signature is considered. Reviewed 23 December 2026; scripts/validate.py checks the file.",
  "checked": "2026-12-23",
  "chains": {
   "bitcoin": {
@@ -32,11 +32,11 @@
    "code": {
     "state": "unmerged",
     "covers": "accounts",
-    "url": "https://github.com/bitcoin/bitcoin/pull/33163",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/bitcoin/bips/blob/HEAD/bip-0360.mediawiki"
-    }
+    "url": "https://github.com/bitcoin/bitcoin/pull/33163"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/bitcoin/bips/blob/HEAD/bip-0360.mediawiki"
    }
   },
   "ethereum": {
@@ -118,11 +118,11 @@
    "code": {
     "state": "running_testnet",
     "covers": "contracts_only",
-    "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/bnb-chain/BEPs/pull/743"
-    }
+    "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/bnb-chain/BEPs/pull/743"
    }
   },
   "xrp-ledger": {
@@ -249,12 +249,7 @@
    ],
    "code": {
     "state": "not_public",
-    "covers": "accounts",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/hyperliquid-dex/slh-auth-example"
-    }
+    "covers": "accounts"
    }
   },
   "zcash": {
@@ -286,21 +281,21 @@
     "state": "merged_library_only",
     "covers": "accounts",
     "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/294",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/dogecoin/dips/pull/12"
-    }
+    "zh": "并入了官方开发库，不是节点软件",
+    "en": "Merged into the official developer library, not the node software"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/dogecoin/dips/pull/12"
    }
   },
   "monero": {
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/monero-project/research-lab/issues/167"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "discussion",
+    "url": "https://github.com/monero-project/research-lab/issues/167"
    }
   },
   "nexus": {
@@ -423,11 +418,11 @@
    "code": {
     "state": "no_core_code",
     "covers": "accounts",
-    "url": "https://github.com/bitjson/quantumroot",
-    "proposal": {
-     "merged": false,
-     "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs"
-    }
+    "url": "https://github.com/bitjson/quantumroot"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs"
    }
   },
   "litecoin": {
@@ -441,11 +436,11 @@
    "code": {
     "state": "unmerged",
     "covers": "accounts",
-    "url": "https://github.com/litecoin-project/litecoin/pull/1179",
-    "proposal": {
-     "merged": false,
-     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
-    }
+    "url": "https://github.com/litecoin-project/litecoin/pull/1179"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
    },
    "planned": {
     "status": "follows_other",
@@ -472,11 +467,11 @@
    "code": {
     "state": "unmerged",
     "covers": "contracts_only",
-    "url": "https://github.com/ethereumclassic/core-geth/pull/5",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/ethereumclassic/ECIPs/pull/592"
-    }
+    "url": "https://github.com/ethereumclassic/core-geth/pull/5"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/ethereumclassic/ECIPs/pull/592"
    }
   },
   "dash": {
@@ -507,11 +502,11 @@
    "code": {
     "state": "merged",
     "covers": "accounts_and_nodes",
-    "url": "https://github.com/dashpay/dash/pull/8395",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/dashpay/dips/pull/202"
-    }
+    "url": "https://github.com/dashpay/dash/pull/8395"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/dashpay/dips/pull/202"
    }
   },
   "kaspa": {
@@ -541,11 +536,11 @@
    "code": {
     "state": "test_branch",
     "covers": "accounts",
-    "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/kaspanet/kips/pull/48"
-    }
+    "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/kaspanet/kips/pull/48"
    }
   },
   "cardano": {
@@ -579,11 +574,11 @@
    "code": {
     "state": "no_core_code",
     "covers": "none",
-    "url": "https://github.com/input-output-hk/cardano-pq-explorations",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/cardano-foundation/CIPs/blob/HEAD/CIP-0206/README.md"
-    }
+    "url": "https://github.com/input-output-hk/cardano-pq-explorations"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/HEAD/CIP-0206/README.md"
    }
   },
   "near": {
@@ -627,11 +622,11 @@
    "code": {
     "state": "unmerged",
     "covers": "accounts_and_nodes",
-    "url": "https://github.com/ava-labs/avalanchego/pull/6480",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/avalanche-foundation/ACPs/pull/312"
-    }
+    "url": "https://github.com/ava-labs/avalanchego/pull/6480"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/avalanche-foundation/ACPs/pull/312"
    }
   },
   "polkadot": {
@@ -655,13 +650,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/polkadot-fellows/RFCs/pull/165"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/polkadot-fellows/RFCs/pull/165"
    }
   },
   "cosmos": {
@@ -688,10 +681,12 @@
     "state": "merged_library_only",
     "covers": "accounts_and_nodes",
     "url": "https://github.com/cosmos/cosmos-sdk/pull/26472",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/cosmos/security/blob/8af3dbf237ee07059984ae5d7d08a36607be5c47/PQROADMAP.md"
-    }
+    "zh": "并入了 SDK，Cosmos Hub 还没用上",
+    "en": "Merged into the SDK; the Cosmos Hub does not use it yet"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://github.com/cosmos/security/blob/8af3dbf237ee07059984ae5d7d08a36607be5c47/PQROADMAP.md"
    }
   },
   "internet-computer": {
@@ -706,10 +701,12 @@
     "state": "merged",
     "covers": "not_connected",
     "url": "https://github.com/dfinity/ic/pull/12490",
-    "proposal": {
-     "merged": false,
-     "url": "https://dashboard.internetcomputer.org/proposal/35660"
-    }
+    "zh": "并入了验证代码，还没有地方用到",
+    "en": "Verification code merged; nothing uses it yet"
+   },
+   "proposal": {
+    "kind": "motion",
+    "url": "https://dashboard.internetcomputer.org/proposal/35660"
    }
   },
   "stellar": {
@@ -744,11 +741,11 @@
    "code": {
     "state": "running_mainnet",
     "covers": "contracts_only",
-    "url": "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/stellar/stellar-protocol/blob/HEAD/core/cap-0087.md"
-    }
+    "url": "https://github.com/stellar/stellar-core/releases/tag/v30.0.0"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/stellar/stellar-protocol/blob/HEAD/core/cap-0087.md"
    }
   },
   "ton": {
@@ -764,11 +761,11 @@
    "code": {
     "state": "unmerged",
     "covers": "contracts_only",
-    "url": "https://github.com/ton-blockchain/ton/pull/2671",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/ton-blockchain/TEPs/blob/HEAD/text/0911-post-quantum-backup-commitments.md"
-    }
+    "url": "https://github.com/ton-blockchain/ton/pull/2671"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/HEAD/text/0911-post-quantum-backup-commitments.md"
    }
   },
   "sui": {
@@ -833,13 +830,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594"
    }
   },
   "xdc-network": {
@@ -851,11 +846,11 @@
    "code": {
     "state": "test_branch",
     "covers": "nodes_validators",
-    "url": "https://github.com/XinFinOrg/XDPoSChain/commit/a398a1444d8713f86eda6b731bbce38ca71b978a",
-    "proposal": {
-     "merged": false,
-     "url": "https://xdc.network/quantum-roadmap"
-    }
+    "url": "https://github.com/XinFinOrg/XDPoSChain/commit/a398a1444d8713f86eda6b731bbce38ca71b978a"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://xdc.network/quantum-roadmap"
    }
   },
   "canton-network": {
@@ -891,10 +886,12 @@
     "state": "running_mainnet_not_verified",
     "covers": "accounts_and_nodes",
     "url": "https://www.canton.network/canton-network-press-releases/canton-network-fast-tracks-its-first-post-quantum-upgrade",
-    "proposal": {
-     "merged": false,
-     "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/"
-    }
+    "zh": "项目说主网已排期启用，我们没有读到",
+    "en": "The project scheduled it for mainnet; we have no reading of it yet"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/"
    }
   },
   "bittensor": {
@@ -932,11 +929,7 @@
    "code": {
     "state": "merged",
     "covers": "nodes_validators",
-    "url": "https://github.com/crypto-org-chain/cronos/pull/2263",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/crypto-org-chain/cronos/pull/2263"
-    }
+    "url": "https://github.com/crypto-org-chain/cronos/pull/2263"
    }
   },
   "mantle": {
@@ -949,12 +942,11 @@
    },
    "code": {
     "state": "not_public",
-    "covers": "contracts_only",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://x.com/Mantle_Official/status/2128505666126147973"
-    }
+    "covers": "contracts_only"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://x.com/Mantle_Official/status/2128505666126147973"
    },
    "planned": {
     "status": "experimented",
@@ -991,11 +983,11 @@
    "code": {
     "state": "unmerged",
     "covers": "contracts_only",
-    "url": "https://github.com/0xPolygon/bor/pull/2516",
-    "proposal": {
-     "merged": false,
-     "url": "https://polygon.technology/blog/polygon-post-quantum-readiness"
-    }
+    "url": "https://github.com/0xPolygon/bor/pull/2516"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://polygon.technology/blog/polygon-post-quantum-readiness"
    }
   },
   "stacks": {
@@ -1026,11 +1018,11 @@
    "code": {
     "state": "unmerged",
     "covers": "nodes_validators",
-    "url": "https://github.com/stacks-network/stacks-core/pull/7988",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/stacksgov/sips/pull/287"
-    }
+    "url": "https://github.com/stacks-network/stacks-core/pull/7988"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/stacksgov/sips/pull/287"
    }
   },
   "x-layer": {
@@ -1048,11 +1040,7 @@
    "code": {
     "state": "running_mainnet",
     "covers": "contracts_only",
-    "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
-    }
+    "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
    }
   },
   "pearl": {
@@ -1125,13 +1113,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/filecoin-project/FIPs/pull/1339"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/filecoin-project/FIPs/pull/1339"
    },
    "planned": {
     "status": "evaluating",
@@ -1159,13 +1145,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://flare.network/news/flares-path-to-post-quantum"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://flare.network/news/flares-path-to-post-quantum"
    }
   },
   "aptos": {
@@ -1217,13 +1201,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
    }
   },
   "celestia": {
@@ -1282,13 +1264,11 @@
     }
    ],
    "code": {
-    "state": "no_core_code",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
    }
   },
   "terra-classic": {
@@ -1300,13 +1280,11 @@
     "url": "https://discourse.luncgoblins.com/t/486"
    },
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://discourse.luncgoblins.com/t/486"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "discussion",
+    "url": "https://discourse.luncgoblins.com/t/486"
    },
    "planned": {
     "status": "proposed_informally",
@@ -1372,11 +1350,11 @@
    "code": {
     "state": "unmerged",
     "covers": "accounts_and_nodes",
-    "url": "https://github.com/sei-protocol/sei-chain/pull/5189",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/sei-protocol/sips/pull/24"
-    }
+    "url": "https://github.com/sei-protocol/sei-chain/pull/5189"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/sei-protocol/sips/pull/24"
    }
   },
   "monad": {
@@ -1402,11 +1380,11 @@
    "code": {
     "state": "unmerged",
     "covers": "contracts_only",
-    "url": "https://github.com/monad-xyz/MIPs/pull/138",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/monad-xyz/MIPs/blob/HEAD/MIPs/MIP-27.md"
-    }
+    "url": "https://github.com/monad-xyz/MIPs/pull/138"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/monad-xyz/MIPs/blob/HEAD/MIPs/MIP-27.md"
    }
   },
   "thorchain": {
@@ -1417,11 +1395,7 @@
    "code": {
     "state": "merged",
     "covers": "nodes_validators",
-    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5515",
-    "proposal": {
-     "merged": false,
-     "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449"
-    }
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5515"
    }
   },
   "decred": {
@@ -1430,13 +1404,7 @@
     "en": "A post-quantum signature proposal merged into decred/dcps"
    },
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/decred/dcps"
-    }
+    "state": "no_record"
    }
   },
   "kaia": {
@@ -1456,13 +1424,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/"
    },
    "planned": {
     "status": "planned",
@@ -1498,11 +1464,11 @@
    "code": {
     "state": "test_branch",
     "covers": "accounts",
-    "url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153",
-    "proposal": {
-     "merged": false,
-     "url": "https://forum.conflux.fun/t/24813"
-    }
+    "url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://forum.conflux.fun/t/24813"
    }
   },
   "iota": {
@@ -1524,11 +1490,7 @@
    "code": {
     "state": "merged",
     "covers": "credentials_only",
-    "url": "https://github.com/iotaledger/identity/pull/1625",
-    "proposal": {
-     "merged": false,
-     "url": "https://github.com/iotaledger/iota/pull/8634"
-    }
+    "url": "https://github.com/iotaledger/identity/pull/1625"
    }
   },
   "akash": {
@@ -1552,13 +1514,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md"
    }
   },
   "neptune-privacy": {
@@ -1656,13 +1616,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": "https://github.com/aztec-labs-eng/aztec-node/pull/852",
-    "proposal": {
-     "merged": true,
-     "url": "https://github.com/AztecProtocol/governance/blob/HEAD/AZIPs/azip-8.md"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/AztecProtocol/governance/blob/HEAD/AZIPs/azip-8.md"
    },
    "planned": {
     "status": "not_chosen",
@@ -1689,13 +1647,11 @@
     }
    ],
    "code": {
-    "state": "no_record",
-    "covers": "none",
-    "url": null,
-    "proposal": {
-     "merged": false,
-     "url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/"
-    }
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/"
    },
    "planned": {
     "status": "not_chosen",

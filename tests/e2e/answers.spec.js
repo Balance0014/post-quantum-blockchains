@@ -68,7 +68,7 @@ test.describe('Search answers', () => {
     await expect(page.locator('p.vw-d')).toContainText(/2026/);
     const groups = page.locator('.vw-g');
     expect(await groups.count()).toBeGreaterThanOrEqual(4);
-    const n = await page.locator('.vw-g .vw-list li').count();
+    const n = await page.locator('.vw-g .vw-list li, .vw-g .early tbody tr').count();
     const total = (await page.evaluate(() => window.PQ.chains.length));
     expect(n).toBe(total);
     await expect(page.locator('table.ledger')).toHaveCount(0);

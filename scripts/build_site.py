@@ -3479,12 +3479,14 @@ def main():
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
         for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
             pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
-        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '',
+        early = {v['id']: STEPS.early_of(v, STEPS.load()['chains'].get(v['id'], {}), lang, asof) for v in views if v['stage'] in (1, 2)}
+        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values()), early=early), '', '',
                       dict(list_ld(views, lang, asof, ORIGIN + path_for(lang, 'view/'), path_for(lang, '')), name='', description='')))
         for x in vindex:
             # a network status is the reader's clock's (app.js renderView): its page carries every chain, and the ones it had at the build
             net = x['k'] == 'net'
             pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=list(hv.values()) if net else [hv[i] for i in x['ids']],
+                                                           **({'early': {i: early[i] for i in x['ids']}} if x['k'] == 'stage' and x['v'] in (1, 2) else {}),
                                                            view={'k': x['k'], 'v': x['v'], 'slug': x['slug'], **({'ids': x['ids']} if net else {})}), '', '', None))
         # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
         # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
