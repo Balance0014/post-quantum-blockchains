@@ -9,13 +9,9 @@
    "en": "Proposals to make inflation fall faster (SIMD-0550, in review; SIMD-0228, which did not reach quorum) have not taken effect; Solana's docs call the current schedule a proposed one.",
    "zh": "加快通胀下降的提案（SIMD-0550 仍在评审；SIMD-0228 未达到法定票数）都还没有生效；Solana 文档把现行的发行计划标为「拟议」。"
   },
-  "hyperliquid": {
-   "en": "CoinGecko shows a maximum supply of 1,000,000,000; the official docs state no maximum, so the cap is left unverified.",
-   "zh": "CoinGecko 显示最大供应量 1,000,000,000，官方文档没有写上限，所以上限记为未核实。"
-  },
   "dogecoin": {
-   "en": "The code's MAX_MONEY constant is 10 billion DOGE (a code comment says 100B). It limits each output and each transaction's total output, not total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
-   "zh": "代码里的 MAX_MONEY 常量是 100 亿 DOGE（源码注释写的是 100B，与常量不一致）。它只限制单个输出和一笔交易的输出总额，不是总量上限；CoinGecko 显示总量已约 1570 亿。区块奖励代码把每块 10,000 DOGE 的奖励称为「持续通胀」。"
+   "en": "The code's MAX_MONEY constant is 10 billion DOGE (a code comment says at most about 100 billion coins in all and 10 billion in one transaction). It limits each output and each transaction's total output, not total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
+   "zh": "代码里的 MAX_MONEY 常量是 100 亿 DOGE（源码注释写总量最多约 1000 亿枚、单笔最多 100 亿枚）。它只限制单个输出和一笔交易的输出总额，不是总量上限；CoinGecko 显示总量已约 1570 亿。区块奖励代码把每块 10,000 DOGE 的奖励称为「持续通胀」。"
   },
   "starknet": {
    "en": "The docs describe minting with no end date and state no maximum; CoinGecko also shows no maximum, with about 10.2 billion in total supply.",
@@ -30,12 +26,8 @@
    "zh": "没有找到明确的总量上限：文档预计总量在 1774 万到 1892 万之间，代码里的 2100 万只是校验用的界限。"
   },
   "kaspa": {
-   "en": "The often-quoted 28.7 billion was not found on an official page; the 29 billion KAS limit in the code applies to a single transaction amount.",
-   "zh": "常见的「287 亿」没有在官方页面上找到；代码里 290 亿 KAS 的限制只针对单笔交易金额。"
-  },
-  "beldex": {
-   "en": "The project's docs state no maximum supply; CoinGecko also shows none, with about 9.94 billion in total supply.",
-   "zh": "项目文档没有写最大供应量；CoinGecko 同样没有，总量约 99.4 亿。"
+   "en": "About 28.7 billion is the figure on the wiki at kaspa.org; the 29 billion KAS limit in the code applies to a single transaction amount.",
+   "zh": "约 287 亿是 kaspa.org 上维基页写的数；代码里 290 亿 KAS 的限制只针对单笔交易金额。"
   },
   "near": {
    "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. News reports say a proposal to lower the ceiling to 1.6% (HSP-029) was approved in November 2026; it needs a protocol upgrade before it applies.",
@@ -48,10 +40,6 @@
   "stellar": {
    "en": "Stellar's docs say about 50 billion; its official supply page lists 50,001,786,839.91, and CoinGecko shows 50,001,786,837.",
    "zh": "Stellar 文档写的是约 500 亿；官方供应量页面列出 50,001,786,839.91，CoinGecko 显示 50,001,786,837。"
-  },
-  "cronos": {
-   "en": "CoinGecko shows a maximum supply of 100 billion; the Cronos docs state no maximum.",
-   "zh": "CoinGecko 显示最大供应量 1000 亿，Cronos 文档没有写上限。"
   },
   "mantle": {
    "en": "CoinGecko's 6.22 billion is not a cap: the project's docs state there is no hard cap, and the token contract lets its owner mint up to 2% a year (switched off for now).",
@@ -86,8 +74,8 @@
    "zh": "销毁的是付手续费的 VTHO，不是 VET。vechain/docs 仓库最后更新于 2022 年，仍把共识称为权威证明；thor 节点代码和文档描述的是较新的、基于质押的验证者集合。Hayabusa 之后的手续费分配没有重新核实。"
   },
   "aptos": {
-   "en": "The Aptos pages we read do not state a cap, so the maximum supply is left blank rather than confirmed as none.",
-   "zh": "我们读到的 Aptos 页面没有写最大供应量，所以供应上限留空，不代表确认没有上限。"
+   "en": "Holders voted in March 2026 for a maximum of 2.1 billion APT, with the code to follow; we did not find that limit in the code yet.",
+   "zh": "持币人 2026 年 3 月投票通过最多 21 亿枚 APT，代码随后实现；我们还没有在代码里找到这个上限。"
   },
   "terra-classic": {
    "en": "Chain parameters were read from a community node (publicnode), not an official endpoint; parameters can change by governance.",
@@ -116,6 +104,26 @@
   "kite-2": {
    "en": "The tokenomics page was written before mainnet and describes some utility as planned; mainnet itself is confirmed live by the public RPC and the mainnet information page.",
    "zh": "代币经济页写于主网上线之前，部分用途写的是计划；主网本身已由公开 RPC 和主网信息页确认上线。"
+  },
+  "theta": {
+   "en": "Burning applies to TFUEL, the token fees are paid in, not to THETA.",
+   "zh": "销毁的是付手续费的 TFUEL，不是 THETA。"
+  },
+  "neo": {
+   "en": "Burning applies to GAS, the token fees are paid in, not to NEO.",
+   "zh": "销毁的是付手续费的 GAS，不是 NEO。"
+  },
+  "adi": {
+   "en": "The white paper fixes the supply, but the token contract can be upgraded, and its README says an admin can create more.",
+   "zh": "白皮书写明供应固定；但代币合约可以升级，它的说明文件还写着管理员可以增发。"
+  },
+  "akash": {
+   "en": "Akash's website gives a maximum of 388,539,008 AKT; the chain's own parameters keep issuing 3% to 4% a year and set no limit.",
+   "zh": "Akash 官网写最大供应量 388,539,008 AKT；链上参数却是每年持续增发 3% 到 4%，没有设上限。"
+  },
+  "nexus": {
+   "en": "The home page gives 78,000,000 NXS as the most that is mined; the wiki it links to and the node code keep issuing new coins after that.",
+   "zh": "官网首页写最多挖出 78,000,000 NXS；它链到的维基页和节点代码则在那之后仍持续增发。"
   }
  }
 }

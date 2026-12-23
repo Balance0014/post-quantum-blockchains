@@ -71,7 +71,7 @@
  },
  "cardano": {
   "stage": 2,
-  "en": "Transactions still use ordinary signatures. A roadmap that is not final yet targets a minimum quantum-resistant mode in Q4 2027.",
+  "en": "Transactions still use ordinary signatures. An unfinished roadmap aims for a minimum quantum-resistant mode in Q4 2027.",
   "zh": "交易仍用普通签名。尚未定稿的路线图以 2027 年第四季度启用最小抗量子模式为目标。",
   "src": "hold.today, four.watch"
  },

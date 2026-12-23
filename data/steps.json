@@ -101,8 +101,8 @@
     }
    },
    "need": {
-    "zh": "测试网上能用抗量子密钥签转账（现在只有合约能验签）",
-    "en": "A testnet transfer signed with a post-quantum key (today only contracts check one)"
+    "zh": "测试网上由协议认可的抗量子签名转账（合约账户的演示不算）",
+    "en": "A testnet transfer the protocol itself accepts with a post-quantum signature (smart-account demos do not count)"
    },
    "code": {
     "state": "running_testnet",
@@ -129,16 +129,29 @@
    },
    "targets": [
     {
-     "date": "2028",
-     "due": "mainnet",
-     "zh": "全面转用抗量子签名",
-     "en": "Full move to post-quantum signatures",
+     "date": "2027-Q1",
+     "due": "proposal",
+     "zh": "抗量子签名交验证者投票",
+     "en": "Post-quantum signatures ready for a validator vote",
      "set_by": "team",
-     "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+     "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
      "checked": true,
      "by": {
-      "zh": "Ripple 的路线图",
-      "en": "from Ripple’s roadmap"
+      "zh": "XRPL 官方博客",
+      "en": "from the XRPL blog"
+     }
+    },
+    {
+     "date": "2027",
+     "due": "mainnet",
+     "zh": "主网全面过渡到抗量子签名",
+     "en": "Full mainnet move to post-quantum signatures",
+     "set_by": "team",
+     "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+     "checked": true,
+     "by": {
+      "zh": "XRPL 官方博客",
+      "en": "from the XRPL blog"
      }
     }
    ]
@@ -152,11 +165,10 @@
      "en": "The developer team Anza opened draft code for post-quantum signatures."
     },
     "2": {
-     "date": "2026-12-17",
-     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
-     "zh": "提案 SIMD-0759 收进了提案库，状态还是「初步构想」，不是正式草案。",
-     "en": "SIMD-0759 entered the proposal repository as an “Idea”, not yet a formal draft.",
-     "open": true
+     "date": "2026-12-23",
+     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+     "zh": "SIMD-0772（共识的抗量子终局）成为正式草案；签交易用的 SIMD-0759 仍是「初步构想」。",
+     "en": "SIMD-0772, post-quantum finality for consensus, became a formal Draft; SIMD-0759, for signing transactions, is still an “Idea”."
     }
    },
    "now": {

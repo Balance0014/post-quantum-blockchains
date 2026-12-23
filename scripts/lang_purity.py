@@ -36,6 +36,7 @@ import json
 import re
 import sys
 from html.parser import HTMLParser
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,7 +75,8 @@ LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
     r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
-    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
+    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b',
+    r'\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b')]  # a short commit id (53536cf)
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')
@@ -423,13 +425,23 @@ def without(text, names):
 
 
 def check(site):
+    """Every page, in page order. The 2,100 pages are read by four processes (5 seconds instead of 14)."""
+    pages = sorted(site.rglob('*.html'))
+    if len(pages) < 200:
+        return check_pages(site, pages)
+    n = len(pages) // 16 + 1
+    with ProcessPoolExecutor(4) as ex:
+        return [e for part in ex.map(check_pages, [site] * 16, [pages[i:i + n] for i in range(0, 16 * n, n)]) for e in part]
+
+
+def check_pages(site, pages):
     allowed = (ALLOWED | data_names()) - NOT_NAMES
     # a coin's or a NIST submission's whole name may hold such a word ("Ape and Pepe", "EHTv3 and EHTv4")
     whole = [c['name'] for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']]
     whole += [a['name'] for a in json.loads((ROOT / 'data/nist-signature-people.json').read_text(encoding='utf-8'))['algorithms']]
     whole = [n for n in whole if NOT_NAMES & set(LATIN.findall(n))]
     errors = []
-    for p in sorted(site.rglob('*.html')):
+    for p in pages:
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')

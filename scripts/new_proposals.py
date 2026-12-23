@@ -12,6 +12,11 @@ goes into the patrol's one issue for a person, who adds a dated milestone to dat
 (an open or merged proposal from the official process is a row; a closed one goes in closed_unmerged) or records the reason
 in data/proposals-reviewed.json. Nothing on the site changes here.
 
+Since 12-24 it also reports proposals MERGED in the last 3 days (official repositories only) that the data does not have, and
+asks again about one that was reviewed while it was open: SIMD-0772, two ZIPs and EIP-8530 were each opened weeks before they
+were merged, so a list of newly opened ones never named the day they became an official draft. A merged change to a proposal we
+describe is reported too: leanXMSS went from w=8 to w=4 that way and the page kept the old figure.
+
 Until 0.7.30 it asked GitHub's search, which returned nothing in every patrol run and reported no error (scripts/pr_list.py
 says how that was seen). search() below is still there for a person's machine, where it works and reaches back years. A lookup
 that fails (rate limit, a repository that moved, a timeout) is named on stderr and in the report, and the exit status is 2: the
@@ -200,8 +205,42 @@ def find_new(repos, since, known_set, search_fn=listed, sleep=lambda s: None):
     return found, failed
 
 
-def report_text(found, failed, since):
+def find_merged(repos, since, chains_known, reviewed, listing=None):
+    """([(repo, item, terms named)], [(repo, error)]): pull requests merged on or after `since` in the official repositories that name
+    a term and are neither in the data nor reviewed on or after the day they were merged."""
+    listing = listing or (lambda repo: pr_list.listing(repo, since))
+    judged = {}
+    for u, why in reviewed.items():
+        a = ADDRESS.match(u)
+        if a:
+            judged[(a.group(1).lower(), int(a.group(2)))] = str(why)[:10]
+    found, failed = [], []
+    for repo in repos:
+        try:
+            items = listing(repo)
+        except Exception as e:
+            failed.append((repo, str(e)[:120]))
+            continue
+        for it in items:
+            day, key = ((it.get('pull_request') or {}).get('merged_at') or '')[:10], (repo.lower(), it['number'])
+            text = f"{it.get('title') or ''}\n{it.get('body') or ''}"
+            if day >= since and MATCH.search(text) and key not in chains_known and judged.get(key, '') < day:
+                found.append((repo, it, names(text)))
+    return found, failed
+
+
+def report_text(found, failed, since, merged=()):
     lines = []
+    if merged:
+        lines += [f'## Post-quantum proposals merged since {since} that the data does not have', '',
+                  'Merged into the official repository: read each, add a milestone dated the day of the merge (or change what the page says '
+                  'about the proposal it updates), or write the reason in data/proposals-reviewed.json.', '',
+                  '| Repository | Pull request | Title | Merged | Author | Names |', '|---|---|---|---|---|---|']
+        for repo, it, hits in merged:
+            title = (it.get('title') or '').replace('|', '/')
+            lines.append(f"| {repo} | [#{it['number']}]({it['html_url']}) | {title} | {it['pull_request']['merged_at'][:10]} "
+                         f"| {(it.get('user') or {}).get('login', '')} | {', '.join(hits)} |")
+        lines.append('')
     if found:
         lines += [f'## New post-quantum pull requests in official proposal repositories and ecosystem organizations (opened since {since})', '',
                   'Not in data/chains.json. Read each, then add a dated milestone (or a closed_unmerged item) under the inclusion habit, '
@@ -218,7 +257,7 @@ def report_text(found, failed, since):
     return '\n'.join(lines).strip('\n') + '\n'
 
 
-def main(argv=None, today=None, search_fn=listed, sleep=lambda s: None):
+def main(argv=None, today=None, search_fn=listed, sleep=lambda s: None, merged_fn=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--report', help='write the issue text (Markdown) here when something is new or a lookup failed')
     ap.add_argument('--days', type=int, default=DAYS)
@@ -229,18 +268,30 @@ def main(argv=None, today=None, search_fn=listed, sleep=lambda s: None):
     since = ((today or datetime.now(timezone.utc)) - timedelta(days=args.days)).strftime('%Y-%m-%d')
     rv = Path(args.reviewed)
     reviewed = json.loads(rv.read_text(encoding='utf-8')).get('reviewed', {}) if rv.exists() else {}
-    known_set = known(json.loads(Path(args.data).read_text(encoding='utf-8'))['chains'], reviewed)
+    chains = json.loads(Path(args.data).read_text(encoding='utf-8'))['chains']
+    known_set = known(chains, reviewed)
+    merged, unread = [], []
     if search_fn is listed:
-        pr_list.prefetch([r for r in SCOPES if not r.startswith('org:')], 'created', bodies=True)
+        official = [r for r in SCOPES if not r.startswith('org:')]
+        pr_list.prefetch(official, 'created', bodies=True)
+        pr_list.prefetch(official, 'updated', bodies=True)
+        merged, unread = find_merged(official, since, known(chains, {}), reviewed)
+    elif merged_fn:
+        merged, unread = find_merged(PROPOSAL_REPOS, since, known(chains, {}), reviewed, merged_fn)
     found, failed = find_new(SCOPES, since, known_set, search_fn, sleep)
-    print(f'{len(SCOPES)} scopes (repositories and organizations) read since {since}, {len(found)} new pull requests, {len(failed)} not read')
+    seen = {(r, it['number']) for r, it, _ in merged}
+    found = [x for x in found if (x[0], x[1]['number']) not in seen]  # opened and merged in the same days: said once, as merged
+    failed += [x for x in unread if x[0] not in {r for r, _ in failed}]
+    print(f'{len(SCOPES)} scopes (repositories and organizations) read since {since}, {len(found)} new pull requests, {len(merged)} merged ones the data lacks, {len(failed)} not read')
     for repo, it, hits in found:
         print(f"NEW {repo}#{it['number']} {it['created_at'][:10]} {it['title']} [{', '.join(hits)}]")
+    for repo, it, hits in merged:
+        print(f"MERGED {repo}#{it['number']} {it['pull_request']['merged_at'][:10]} {it['title']} [{', '.join(hits)}]")
     for repo, err in failed:
         print(f'not read: {repo}: {err}', file=sys.stderr)
-    if args.report and (found or failed):
-        Path(args.report).write_text(report_text(found, failed, since), encoding='utf-8')
-    return 2 if failed else 1 if found else 0
+    if args.report and (found or failed or merged):
+        Path(args.report).write_text(report_text(found, failed, since, merged), encoding='utf-8')
+    return 2 if failed else 1 if found or merged else 0
 
 
 if __name__ == '__main__':

@@ -153,7 +153,7 @@ def use_of(v):
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
 # a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
 # source, kept out of the share image and texts, which have no room for that
-FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
+FIG_PCT = re.compile(r'^[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts)$')
 
 
 def expo_of(v, lang):
@@ -562,9 +562,9 @@ GRID_MAX = 20  # icons on a card's grid (say.js and cards.js draw no more than f
 
 ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
-           'proposed': 'Proposal', 'experimental': 'Experimental branch (off by default)', 'validators': 'Validators only', 'verify': 'Verification only'},
+           'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验分支（默认关闭）', 'validators': '仅验证者', 'verify': '仅验证'},
+           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '仅验证'},
 }
 
 

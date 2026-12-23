@@ -200,7 +200,7 @@ def families(c):
 # dropped not selected (Rainbow, 2022) · var a variant, or a published scheme with non-standard parameters · custom own design · none.
 STATUSES = ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none')
 SCHEME_NAMES = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+',
-                'rainbow': 'Rainbow', 'uov': 'UOV', 'other': None, 'none': None}
+                'rainbow': 'Rainbow', 'uov': 'UOV', 'sqisign': 'SQIsign', 'other': None, 'none': None}
 
 
 def schemes(c):
@@ -248,6 +248,8 @@ def _schemes(c):
         add('wots', 'var')  # a component of XMSS; on its own or in another tree no NIST standard covers it
     if 'uov' in text and 'nonstd' not in chips:  # a chain that proposes or tests UOV with the round 3 parameters (XRP Ledger alphanet)
         add('uov', 'round3')
+    if 'sqisign' in text:  # the same call's isogeny candidate (Neo's merged verifiers)
+        add('sqisign', 'round3')
     if 'custom' in chips:
         add('other', 'custom')
     if not out:
@@ -270,7 +272,7 @@ LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles 
 
 LIVE_STATUS = re.compile(r'(?:Live|Mainnet running)\b')  # how a timeline row's status says that the event has happened
 SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'), ('winternitz', 'wots'),
-           ('rainbow', 'rainbow'), ('uov', 'uov'))
+           ('rainbow', 'rainbow'), ('uov', 'uov'), ('sqisign', 'sqisign'))
 ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'experimental': 5, 'proposed': 6, 'legacy': 7}
 
 
@@ -326,6 +328,9 @@ def _nist_map(c):
         if k == 'uov':  # a round 3 candidate of the additional signatures; the chain uses non-standard parameters
             out.append({'fam': 'multivariate', 'scheme': 'UOV', 'st': 'round3', 'var': dict(schemes(c)).get('uov') != 'round3'})
             continue
+        if k == 'sqisign':  # a round 3 candidate, used with its round 3 parameters
+            out.append({'fam': 'isogeny', 'scheme': 'SQIsign', 'st': 'round3', 'var': False})
+            continue
         if k == 'other':
             fam = next((f for f, words in OWN_FAMILY if any(w in text for w in words)), None)
             out.append({'fam': fam or 'other', 'scheme': None, 'st': 'notnist', 'var': False})
@@ -347,6 +352,10 @@ def scheme_labels(c):
     out = {}
     if 'sphincs' in c['algo_chips'] and 'fips205' not in c['algo_chips']:
         out['slhdsa'] = {'en': CHIPS['sphincs']['en'], 'zh': CHIPS['sphincs']['zh']}
+    for k, st in _schemes(c):  # every set of a scheme is a version from before the standard: the signature table says "pre-standard", so does the line above it
+        sets = [s for s in c.get('sig_sets') or [] if next((key for w, key in SET_KEY if w in s['scheme'].lower()), None) == k]
+        if st == 'var' and sets and all(s.get('param_tag') == 'pre' for s in sets):
+            out[k] = {'en': sets[0]['scheme'] + ' · pre-standard version', 'zh': sets[0]['scheme'] + ' · 标准前版本'}
     out.update(c.get('scheme_label') or {})
     return out
 
@@ -376,7 +385,7 @@ def sig_families(c):
 SS_FILTER = STATUSES
 
 
-SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate'}
+SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate', 'sqisign': 'isogeny'}
 
 
 def ss_filter(c):
@@ -2373,7 +2382,7 @@ def chain_nav(v, order, n_related=6):
 # the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
 CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
 # a scheme the algorithm map (nist_map) names with no chip of its own, and its NIST submission
-MAP_SUBMISSION = {'Rainbow': 'rainbow', 'UOV': 'uov'}
+MAP_SUBMISSION = {'Rainbow': 'rainbow', 'UOV': 'uov', 'SQIsign': 'sqisign'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 

@@ -9,6 +9,7 @@ wrong claim, so the words are checked here, not only the counts (those are in te
 
   python3 -B tests/test_filters_nist.py
 """
+import json
 import re
 import sys
 import unittest
@@ -116,7 +117,7 @@ class Classes(unittest.TestCase):
         """One status per scheme as used: a variant or non-standard parameters is only 'var'; WOTS+ alone is never SP 800-208."""
         for v in self.all:
             for n in v['nist']:
-                want = {'ML-DSA': 'std', 'SLH-DSA': 'std', 'Falcon': 'sel', 'XMSS': 'hash', 'Rainbow': 'dropped', 'UOV': 'round3'}.get(n['scheme'])
+                want = {'ML-DSA': 'std', 'SLH-DSA': 'std', 'Falcon': 'sel', 'XMSS': 'hash', 'Rainbow': 'dropped', 'UOV': 'round3', 'SQIsign': 'round3'}.get(n['scheme'])
                 if n['scheme'] == 'WOTS+':
                     self.assertIn('var', v['ssf'], v['id'])
                 elif want and n['var']:
@@ -134,6 +135,15 @@ class Classes(unittest.TestCase):
             text = (v['algo'].get('en') or '').lower()
             if 'rainbow' in text or 'uov' in text:
                 self.assertIn('multivariate', v['sfam'], v['id'])
+
+    def test_every_family_of_the_table_is_named(self):
+        """A chain below stage 4 shows every family its signature table lists (Neo's page left out SQIsign's, isogeny)."""
+        sets = {c['id']: c for c in json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+        for v in self.all:
+            c = sets[v['id']]
+            if c['stage'] < 4:
+                missing = {s['family'] for s in c.get('sig_sets') or [] if s['role'] != 'legacy'} - set(v['sfam'])
+                self.assertEqual(missing, set(), v['id'])
 
 
 if __name__ == '__main__':

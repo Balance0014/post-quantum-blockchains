@@ -77,6 +77,11 @@
      "field": "data",
      "en": "Added the signature sizes of the two hash-based schemes in the code, and that the vault prototype is not meant for real funds.",
      "zh": "补上代码里两种哈希签名的大小，并写明保险库原型不能放真钱。"
+    },
+    {
+     "field": "data",
+     "en": "Added the maximum supply, about 28.7 billion KAS, from the wiki at kaspa.org.",
+     "zh": "补上最大供应量约 287 亿 KAS，出自 kaspa.org 的维基页。"
     }
    ]
   },
@@ -106,6 +111,11 @@
      "field": "data",
      "en": "Corrected: the page said nothing existed for user accounts. That holds for Cronos (EVM) only; the page had left out Cronos POS Chain, which uses the same coin.",
      "zh": "更正：页面原来写用户账户没有任何抗量子功能。这只对 Cronos（EVM）成立；页面漏了使用同一种代币的 Cronos POS 链。"
+    },
+    {
+     "field": "data",
+     "en": "Added the maximum supply, 100 billion CRO, and how new CRO is issued.",
+     "zh": "补上最大供应量 1000 亿 CRO，以及新 CRO 怎么发行。"
     }
    ]
   },
@@ -164,6 +174,11 @@
      "field": "data",
      "en": "Corrected: the page said there was no roadmap.",
      "zh": "更正：页面原来写没有路线图。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: a block creates 10 new BDX, not 6.5, and there is no maximum supply.",
+     "zh": "更正：每个区块产生 10 枚新 BDX，不是 6.5 枚；没有最大供应量。"
     }
    ]
   },
@@ -428,6 +443,306 @@
      "field": "data",
      "en": "Corrected: the page said the plan with The Vault was known only from media; The Vault published the joint announcement on 11 Nov 2026. The stage stays 0.",
      "zh": "更正：页面原来写与 The Vault 的计划只有媒体报道；The Vault 2026-11-11 发布了联合公告。阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "a draft for quantum-resistant finality",
+    "zh": "共识抗量子终局的草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: SIMD-0772, post-quantum finality for consensus, was merged as a Draft.",
+     "zh": "补上 2026-12-23 一行：共识抗量子终局的提案 SIMD-0772 作为草案合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Edgenet was restarted on 23 Dec 2026 with a lifetime of 14 days; ML-DSA-44 transactions still work on it.",
+     "zh": "Edgenet 于 2026-12-23 重新启动，有效期 14 天；上面仍能用 ML-DSA-44 签交易。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "SLH-DSA and the latest build corrected",
+    "zh": "更正 SLH-DSA 和最新版本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the signature table said TIP-899 leaves SLH-DSA out; it has been in the proposal since 18 Dec 2026, off by default.",
+     "zh": "更正：签名表原来写 TIP-899 不含 SLH-DSA；2026-12-18 起它已写进提案，默认关闭。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the latest post-quantum build on Nile is v4.8.3-PQ1-build2 of 17 Dec 2026.",
+     "zh": "更正：Nile 上最新的抗量子版本是 2026-12-17 的 v4.8.3-PQ1-build2。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "first commitments on mainnet corrected",
+    "zh": "更正主网首个承诺的区块"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the first Falcon and ML-DSA commitments on mainnet are in blocks 6,173,849 and 6,173,855.",
+     "zh": "更正：主网首个 Falcon 和 ML-DSA 承诺在第 6,173,849 和 6,173,855 个区块。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: a draft rule for spending coins at old addresses.",
+     "zh": "补上 2026-12-18 一行：旧地址的币怎么花的规则草案。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "two more drafts",
+    "zh": "又合并两份草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: two merged drafts, one of them for a single post-quantum signature over many coins.",
+     "zh": "补上 2026-12-22 一行：合并了两份草案，其中一份让多枚币只签一次抗量子签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "two upgrades get their post-quantum parts",
+    "zh": "两次升级排进抗量子改动"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row: two changes that let an account retire its old key are scheduled for Hegotá.",
+     "zh": "补上 2026-12-17 一行：让账户停用原密钥的两项改动排进 Hegotá。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: post-quantum consensus (EIP-8558) is the main change of the Izar upgrade.",
+     "zh": "补上 2026-12-22 一行：抗量子共识（EIP-8558）定为 Izar 升级的主要改动。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: EIP-8530, XMSS signatures for validators, merged as a draft.",
+     "zh": "补上 2026-12-03 一行：验证者改用 XMSS 签名的 EIP-8530 作为草案合并。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the leanXMSS parameter is w=4, not w=8; the leanSpec repository the page named was archived on 29 Nov 2026.",
+     "zh": "更正：leanXMSS 的参数是 w=4，不是 w=8；页面提到的规范仓库已在 2026-11-29 归档。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "the target moves from 2028 to 2027",
+    "zh": "抗量子目标改为 2027 年"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: Ripple and the XRPL Foundation now target a validator vote by the end of Q1 2027.",
+     "zh": "补上 2026-12-23 一行：Ripple 和 XRPL 基金会的目标改为 2027 年第一季度结束前交验证者投票。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Added a published count: 60.4% of the XRP held in accounts is behind public keys already on chain, per the XRPL Foundation. The page used to say no figure was published.",
+     "zh": "补上已发表的数据：账户里 60.4% 的 XRP 公钥已在链上，出自 XRPL 基金会。页面原来写「暂无已发表的数据」。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "testnet transfers with quantum-resistant checks",
+    "zh": "测试网上出现抗量子验签的转账"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: BNB Chain's demo sent testnet transfers from accounts that check post-quantum signatures.",
+     "zh": "补上 2026-12-21 一行：BNB Chain 的演示从验证抗量子签名的账户发出测试网转账。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 11 Aug 2026 row: BEP-707 and BEP-708.",
+     "zh": "补上 2026-08-11 一行：BEP-707 和 BEP-708。"
+    },
+    {
+     "field": "source",
+     "en": "Corrected: the page linked the 3 December version of BEP-736, which named ML-DSA-44, for a sentence about ML-DSA-65. It now links the current version.",
+     "zh": "更正：讲 ML-DSA-65 的句子原来链到 BEP-736 在 12 月 3 日的版本，那一版写的是 ML-DSA-44；现在链到现行版本。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "migration drafts described as they now stand",
+    "zh": "迁移草案按现行版本改写"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: draft #1346 now has two stages and covers payment credentials too (the page said three stages, governance and staking only); CPS-0030 has one author at IOG, not all four.",
+     "zh": "更正：草案 #1346 现在分两步，也包括支付凭证（页面原来写分三步、只含治理和质押）；CPS-0030 的四位作者中只有一位来自 IOG。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added drafts #1347, #1348 and #1373: retiring old signatures, funds not moved in time, and keys of stake pools.",
+     "zh": "补上草案 #1347、#1348 和 #1373：停用旧签名、没及时迁移的资金、矿池密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "how frozen accounts could be recovered",
+    "zh": "被冻结的账户怎么找回"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said accounts that never add a post-quantum key are frozen, without saying that the foundation plans a way to recover them.",
+     "zh": "更正：页面原来只写一直没加抗量子密钥的账户会被冻结，没写基金会计划提供找回办法。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 and 17 Dec 2026 rows: example code, and open discussions on recovery and on validators.",
+     "zh": "补上 2026-12-09 和 12-17 两行：示例代码，以及关于找回和验证者的讨论。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "what the extra key does not cover",
+    "zh": "加的密钥管不到什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the signature table called this an experimental branch that is off by default; the node code is not public, so there is no branch to point to. Added that API wallets are not covered.",
+     "zh": "更正：签名表原来写「实验分支（默认关闭）」；节点代码不公开，没有可指的分支。补充：API 钱包不受这把密钥约束。"
+    },
+    {
+     "field": "data",
+     "en": "Added the maximum supply, 1 billion HYPE, as the exchange's own interface reports it.",
+     "zh": "补上最大供应量 10 亿 HYPE，取自交易所自己的接口。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "a draft for links between nodes",
+    "zh": "节点间连接的草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: SIP-9, post-quantum links between Sei Giga nodes.",
+     "zh": "补上 2026-12-23 一行：SIP-9，Sei Giga 节点间的抗量子连接。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Added the maximum supply, 10 billion SEI.",
+     "zh": "补上最大供应量 100 亿 SEI。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "a standard for post-quantum keys from a seed phrase",
+    "zh": "用助记词推导抗量子密钥的标准"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: NEP-649, post-quantum keys derived from a seed phrase, merged as Final.",
+     "zh": "补上 2026-12-07 一行：从助记词推导抗量子密钥的 NEP-649 以终稿合并。"
+    }
+   ]
+  },
+  {
+   "chain": "stacks",
+   "short": {
+    "en": "block reward corrected",
+    "zh": "更正出块奖励"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: since SIP-045 the block reward is 1,000 STX per Bitcoin block with no scheduled reductions; the page described the older halving plan.",
+     "zh": "更正：SIP-045 起出块奖励为每个比特币区块 1,000 STX，不再按计划减少；页面原来写的是旧的减半安排。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "the maximum holders voted for",
+    "zh": "持币人投票通过的上限"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added the vote of March 2026 for a maximum of 2.1 billion APT; the limit is not in the code yet.",
+     "zh": "补上 2026 年 3 月的投票：最多 21 亿枚 APT；代码里还没有这个上限。"
+    }
+   ]
+  },
+  {
+   "chain": "akash",
+   "short": {
+    "en": "how AKT is issued",
+    "zh": "AKT 怎么发行"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added how AKT is issued: 3% to 4% a year with no limit in the chain's parameters, while the website names a maximum.",
+     "zh": "补上 AKT 的发行方式：链上参数每年增发 3% 到 4%、没有上限，官网则写了一个最大值。"
     }
    ]
   }
