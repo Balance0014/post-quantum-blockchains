@@ -1206,17 +1206,17 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 34433734,
-    "time_utc": "2026-12-23T11:27:56Z",
-    "queried_at_utc": "2026-12-23T11:29:56Z",
-    "age_minutes": 2.0,
+    "height": 34434944,
+    "time_utc": "2026-12-23T13:31:00Z",
+    "queried_at_utc": "2026-12-23T13:31:04Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.polkadot.io",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     34433714,
-     34433734
-    ],
-    "height_only": true
+     34434942,
+     34434943,
+     34434944
+    ]
    },
    "code": {
     "repo": "paritytech/polkadot-sdk",
@@ -1229,27 +1229,6 @@
     "queried_at_utc": "2026-12-23T11:29:59Z",
     "last_commit": "2026-12-22"
    },
-   "code_also": [
-    {
-     "repo": "polkadot-fellows/runtimes",
-     "release": "v2.8.0",
-     "release_date": "2026-12-21",
-     "prerelease": false,
-     "branch": "main",
-     "commits_90d": 56,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-23T11:30:01Z",
-     "last_commit": "2026-12-23"
-    },
-    {
-     "repo": "polkadot-fellows/RFCs",
-     "branch": "main",
-     "commits_90d": 2,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-23T11:30:12Z",
-     "last_commit": "2026-11-18"
-    }
-   ],
    "status": "ok"
   },
   "cosmos": {
@@ -3846,17 +3825,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 36637160,
-    "time_utc": "2026-12-23T13:12:04Z",
-    "queried_at_utc": "2026-12-23T13:14:06Z",
-    "age_minutes": 2.0,
+    "height": 36637326,
+    "time_utc": "2026-12-23T13:31:12Z",
+    "queried_at_utc": "2026-12-23T13:31:13Z",
+    "age_minutes": 0.0,
     "source": "https://kusama-rpc.polkadot.io",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     36637140,
-     36637160
-    ],
-    "height_only": true
+     36637325,
+     36637326
+    ]
    },
    "code": {
     "repo": "polkadot-fellows/runtimes",
@@ -3901,10 +3879,18 @@
   "midstate": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-23T13:14:14Z",
+    "ok": true,
+    "height": 434324,
+    "time_utc": "2026-12-23T13:31:21Z",
+    "queried_at_utc": "2026-12-23T13:33:23Z",
+    "age_minutes": 2.0,
     "source": "https://rpc.cypherpunk.gold/state",
-    "error": "block count did not rise in 120 s (434309 then 434309); the endpoint gives no block time"
+    "reads": 2,
+    "heights_seen": [
+     434321,
+     434324
+    ],
+    "height_only": true
    },
    "code": {
     "repo": "ciphernom/midstate",
@@ -3917,7 +3903,7 @@
     "queried_at_utc": "2026-12-23T08:38:23Z",
     "last_commit": "2026-12-23"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "naoris": {
    "threshold_min": 10,

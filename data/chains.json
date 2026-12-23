@@ -749,13 +749,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "EIP-8141 (draft) changes its built-in leanSPHINCS parameters: 40-byte keys, 6,772-byte signatures.",
-    "zh": "EIP-8141（草案）调整内置 leanSPHINCS 参数：公钥 40 字节，签名 6,772 字节。",
+    "date": "2026-12-22",
+    "text": "Two draft EIPs are opened: a specification of the hash-based leanSPHINCS signature (#13011) and a built-in verifier for it in EIP-8141 frame transactions (#13013). Neither is merged.",
+    "zh": "两份 EIP 草案提交：哈希签名 leanSPHINCS 的规范（#13011），以及在 EIP-8141 帧交易里内置它的验证器（#13013）。均未合并。",
     "pq": "core",
     "news": {
-     "en": "Ethereum's draft frame transaction changed the parameters of its quantum-resistant leanSPHINCS signatures.",
-     "zh": "以太坊框架交易草案调整了抗量子 leanSPHINCS 签名的参数。"
+     "en": "Ethereum got two draft proposals that write down its quantum-resistant leanSPHINCS signature; neither is accepted yet.",
+     "zh": "以太坊有两份草案写明抗量子 leanSPHINCS 签名的规则，尚未被收录。"
     },
     "is_check_date": false
    },
@@ -1015,6 +1015,27 @@
       "https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md",
       "https://github.com/ethereum/lean-sphincs/blob/27c690a43fef4df2077002ab50bbbd0fd5c79f49/README.md"
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Two draft EIPs are opened: a specification of the hash-based leanSPHINCS signature (#13011) and a built-in verifier for it in EIP-8141 frame transactions (#13013). Neither is merged.",
+     "zh": "两份 EIP 草案提交：哈希签名 leanSPHINCS 的规范（#13011），以及在 EIP-8141 帧交易里内置它的验证器（#13013）。均未合并。",
+     "status": {
+      "en": "Open pull requests; not merged",
+      "zh": "未合并的 PR"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/pull/13011",
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/pull/13013"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum got two draft proposals that write down its quantum-resistant leanSPHINCS signature; neither is accepted yet.",
+      "zh": "以太坊有两份草案写明抗量子 leanSPHINCS 签名的规则，尚未被收录。"
+     }
     },
     {
      "date": null,
@@ -7275,14 +7296,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "QRL says Release Candidate 1 of QRL 2.0, which signs with ML-DSA, runs as a private network and is being tested by partners. A public release will follow after more testing.",
-    "zh": "QRL 称 QRL 2.0 的候选版 RC1（用 ML-DSA 签名）作为私有网络运行，由合作方测试；再测一轮后公开发布。",
+    "date": "2026-12-23",
+    "text": "go-qrl pull request #155 is merged into the dev branch of QRL 2.0: nodes identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024, replacing secp256k1.",
+    "zh": "go-qrl 合并 PR #155 到 QRL 2.0 的 dev 分支：节点之间用 Falcon-1024 密钥认证身份、用 ML-KEM-1024 协商密钥，替换 secp256k1。",
     "pq": "core",
     "news": {
-     "en": "QRL is testing the first release candidate of QRL 2.0, with ML-DSA signatures, on a private network with partners.",
-     "zh": "QRL 正在私有网络上和合作方测试 QRL 2.0 的首个候选版，使用抗量子的 ML-DSA 签名。"
-    }
+     "en": "QRL's next version now protects the links between its computers against quantum attack; not live yet.",
+     "zh": "QRL 下一版让节点之间的通信也能抗量子攻击，尚未上线。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -7394,6 +7416,26 @@
       "en": "QRL is testing the first release candidate of QRL 2.0, with ML-DSA signatures, on a private network with partners.",
       "zh": "QRL 正在私有网络上和合作方测试 QRL 2.0 的首个候选版，使用抗量子的 ML-DSA 签名。"
      }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "go-qrl pull request #155 is merged into the dev branch of QRL 2.0: nodes identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024, replacing secp256k1.",
+     "zh": "go-qrl 合并 PR #155 到 QRL 2.0 的 dev 分支：节点之间用 Falcon-1024 密钥认证身份、用 ML-KEM-1024 协商密钥，替换 secp256k1。",
+     "status": {
+      "en": "Merged into the dev branch; QRL 2.0 is not on mainnet",
+      "zh": "已合并进 dev 分支；QRL 2.0 尚未上主网"
+     },
+     "source_url": "https://github.com/theQRL/go-qrl/pull/155",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "QRL's next version now protects the links between its computers against quantum attack; not live yet.",
+      "zh": "QRL 下一版让节点之间的通信也能抗量子攻击，尚未上线。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -13314,14 +13356,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "ACP-312, a draft by an Ava Labs engineer, would let validators use ML-DSA keys in the staking certificates that identify their nodes. It is not merged, and it changes no account or transaction signature.",
-    "zh": "Ava Labs 工程师提出 ACP-312 草案，让验证者在标识节点身份的质押证书里使用 ML-DSA 密钥。尚未合并，也不改变账户或交易签名。",
+    "date": "2026-12-23",
+    "text": "Draft ACP-313 (a precompile that verifies ML-DSA-44, -65 and -87 signatures) and ACP-314 (a standard contract wallet signer for one ML-DSA key) are opened by Ava Labs' Head of Engineering. Neither is merged.",
+    "zh": "Ava Labs 工程负责人提交两份草案：ACP-313（验证 ML-DSA-44、-65、-87 签名的预编译合约）和 ACP-314（为单个 ML-DSA 公钥做标准化的合约签名人）。均未合并。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Avalanche got a draft proposal for quantum-resistant ML-DSA node certificates (ACP-312); not merged.",
-     "zh": "Avalanche 有了抗量子 ML-DSA 节点证书的提案草案（ACP-312）；尚未合并。"
+     "en": "Avalanche engineers proposed letting contract wallets be signed with quantum-resistant ML-DSA; still drafts.",
+     "zh": "Avalanche 提案让合约钱包可以用抗量子 ML-DSA 签名，目前只是草案。"
     }
    },
    "milestones": [
@@ -13446,6 +13488,28 @@
       "en": "Avalanche got a draft proposal for quantum-resistant ML-DSA node certificates (ACP-312); not merged.",
       "zh": "Avalanche 有了抗量子 ML-DSA 节点证书的提案草案（ACP-312）；尚未合并。"
      }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Draft ACP-313 (a precompile that verifies ML-DSA-44, -65 and -87 signatures) and ACP-314 (a standard contract wallet signer for one ML-DSA key) are opened by Ava Labs' Head of Engineering. Neither is merged.",
+     "zh": "Ava Labs 工程负责人提交两份草案：ACP-313（验证 ML-DSA-44、-65、-87 签名的预编译合约）和 ACP-314（为单个 ML-DSA 公钥做标准化的合约签名人）。均未合并。",
+     "status": {
+      "en": "Open draft pull requests; not merged",
+      "zh": "未合并的草案"
+     },
+     "source_url": "https://github.com/avalanche-foundation/ACPs/pull/313",
+     "extra_sources": [
+      "https://github.com/avalanche-foundation/ACPs/pull/314"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Avalanche engineers proposed letting contract wallets be signed with quantum-resistant ML-DSA; still drafts.",
+      "zh": "Avalanche 提案让合约钱包可以用抗量子 ML-DSA 签名，目前只是草案。"
+     },
+     "checked": false
     }
    ],
    "unverified": [
@@ -13855,24 +13919,8 @@
    ],
    "network": {
     "probe": {
-     "url": "https://rpc.polkadot.io",
-     "height_only": true,
-     "steps": [
-      {
-       "url": "https://rpc.polkadot.io",
-       "method": "POST",
-       "body": {
-        "id": 1,
-        "jsonrpc": "2.0",
-        "method": "chain_getHeader",
-        "params": []
-       },
-       "extract": {
-        "height": "result.number"
-       }
-      }
-     ],
-     "height_fmt": "hex"
+     "preset": "substrate",
+     "url": "https://rpc.polkadot.io"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/polkadot/constants/src/lib.rs",
@@ -15550,14 +15598,14 @@
     "zh": "主网自第 1336 纪元（2026-12-09）起运行协议版本 145，开启了 ML-DSA-65 账户签名，持币人可以为地址选用这种签名方案，单独用或放进多签。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Mainnet protocol 145 (epoch 1336) turns on ML-DSA-65 account signatures.",
-    "zh": "主网协议版本 145（第 1336 纪元）开启 ML-DSA-65 账户签名。",
+    "date": "2026-12-22",
+    "text": "Merged code gives validators an Ed25519 + FN-DSA-512 key for signing consensus blocks (#28975, #28980) and sets protocol version 149 to turn it on for devnet, with keys registered at genesis (#28993). Devnet ran version 148, with it off, on 23 December.",
+    "zh": "已合并的代码让验证者用 Ed25519 + FN-DSA-512 双密钥签共识区块（#28975、#28980），并设定协议版本 149 在开发网开启、创世时登记密钥（#28993）。12 月 23 日开发网仍是 148 版本，未开启。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Sui switched on quantum-resistant account signatures on mainnet.",
-     "zh": "Sui 主网开启了抗量子账户签名。"
+     "en": "Sui added quantum-resistant signing for validators' blocks, for its developer network only; holders see no change.",
+     "zh": "Sui 为验证者出块加入抗量子签名代码，只针对开发网，持币人无变化。"
     }
    },
    "milestones": [
@@ -15719,6 +15767,29 @@
      "news": {
       "en": "Mysten Labs, Sui's developer, pledged to build on NIST's quantum-resistant standards; a pledge only.",
       "zh": "Sui 开发方 Mysten Labs 承诺基于 NIST 抗量子标准开发；仅是承诺。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "Merged code gives validators an Ed25519 + FN-DSA-512 key for signing consensus blocks (#28975, #28980) and sets protocol version 149 to turn it on for devnet, with keys registered at genesis (#28993). Devnet ran version 148, with it off, on 23 December.",
+     "zh": "已合并的代码让验证者用 Ed25519 + FN-DSA-512 双密钥签共识区块（#28975、#28980），并设定协议版本 149 在开发网开启、创世时登记密钥（#28993）。12 月 23 日开发网仍是 148 版本，未开启。",
+     "status": {
+      "en": "Merged; set for devnet from protocol 149, not yet running",
+      "zh": "已合并；设定开发网自协议 149 起启用，尚未运行"
+     },
+     "source_url": "https://github.com/MystenLabs/sui/pull/28993",
+     "extra_sources": [
+      "https://github.com/MystenLabs/sui/pull/28975",
+      "https://github.com/MystenLabs/sui/pull/28980"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sui added quantum-resistant signing for validators' blocks, for its developer network only; holders see no change.",
+      "zh": "Sui 为验证者出块加入抗量子签名代码，只针对开发网，持币人无变化。"
      }
     }
    ],
@@ -23832,14 +23903,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "Feature 107 (SLH-DSA-SHA2-128s accounts) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC.",
-    "zh": "功能 107（SLH-DSA-SHA2-128s 账户）于 2026-12-21 15:22:50 UTC 的纪元切换时在 Aptos 主网打开。",
+    "date": "2026-12-22",
+    "text": "aptos-core pull request #21282 is merged: Move contracts get a function to verify ML-DSA-44 signatures, behind feature flag 134. It is in the main branch, in no release.",
+    "zh": "aptos-core 合并 PR #21282：Move 合约可调用函数验证 ML-DSA-44 签名，由功能开关 134 控制。代码在主分支，还没有版本发布。",
     "pq": "core",
     "news": {
-     "en": "Aptos switched on quantum-resistant accounts in mainnet (SLH-DSA).",
-     "zh": "Aptos 在主网开放了抗量子账户（SLH-DSA）。"
-    }
+     "en": "Aptos merged code that lets apps check quantum-resistant ML-DSA signatures; it is not released.",
+     "zh": "Aptos 合并了让应用验证抗量子 ML-DSA 签名的代码，尚未发布。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -23987,6 +24059,25 @@
       "zh": "Aptos 在主网开放了抗量子账户（SLH-DSA）。"
      },
      "pq": "core"
+    },
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "aptos-core pull request #21282 is merged: Move contracts get a function to verify ML-DSA-44 signatures, behind feature flag 134. It is in the main branch, in no release.",
+     "zh": "aptos-core 合并 PR #21282：Move 合约可调用函数验证 ML-DSA-44 签名，由功能开关 134 控制。代码在主分支，还没有版本发布。",
+     "status": {
+      "en": "Merged into main; in no release",
+      "zh": "已合并进主分支；尚未发布"
+     },
+     "source_url": "https://github.com/aptos-labs/aptos-core/pull/21282",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Aptos merged code that lets apps check quantum-resistant ML-DSA signatures; it is not released.",
+      "zh": "Aptos 合并了让应用验证抗量子 ML-DSA 签名的代码，尚未发布。"
+     },
+     "checked": false
     }
    ],
    "unverified": [
@@ -24557,8 +24648,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Celestia's post of 4 December 2026 plans the roll-out for late Q1 2027, with a governance vote before accounts can use it. From v14, planned for Q3 2027, it wants no new ECDSA accounts and the ability to freeze old ones, and in Q4 2027 a way to recover such accounts with a proof of the recovery phrase. These are plans.",
-    "zh": "Celestia 2026-12-04 的文章计划 2027 年第一季度末推出，账户要能用还得先经治理投票。它打算从 v14（计划 2027 年第三季度）起不再允许新建 ECDSA 账户，并能冻结旧账户；第四季度再提供凭助记词证明找回账户的办法。这些都是计划。"
+    "en": "Celestia's post of 4 December 2026 plans the roll-out for late Q1 2027, with a governance vote before accounts can use it. From v14, planned for Q3 2027, it wants no new ECDSA accounts and the ability to freeze old ones, and in Q4 2027 a way to recover such accounts with a proof of the recovery phrase. These are plans. Validator ML-DSA-65 consensus keys are merged too: off unless governance allows them, from v13; in no release.",
+    "zh": "Celestia 2026-12-04 的文章计划 2027 年第一季度末推出，账户要能用还得先经治理投票。它打算从 v14（计划 2027 年第三季度）起不再允许新建 ECDSA 账户，并能冻结旧账户；第四季度再提供凭助记词证明找回账户的办法。这些都是计划。验证者的 ML-DSA-65 共识密钥代码也已合并：自 v13 起须经治理允许，默认关闭，尚未发布。"
    },
    "four": {
     "today": {
@@ -24644,6 +24735,29 @@
      "source_url": "https://github.com/celestiaorg/cosmos-sdk/pull/317",
      "verified": true,
      "pq": "core"
+    },
+    {
+     "date": "2026-12-14",
+     "type": "code",
+     "grade": "primary",
+     "name": "celestia-app merged ML-DSA-65 consensus keys for validators: key rotation (#8917) and a governance setting that can allow them from v13, off by default (#8918). On 21 December Fibre certificate checks learned to verify them (#8965).",
+     "zh": "celestia-app 合并验证者的 ML-DSA-65 共识密钥：密钥轮换（#8917），以及自 v13 起可经治理允许、默认关闭的设置（#8918）。12 月 21 日 Fibre 证书验证也支持它（#8965）。",
+     "status": {
+      "en": "Merged into main; off by default, in no v13 release",
+      "zh": "已合并进主分支；默认关闭，没有 v13 版本发布"
+     },
+     "source_url": "https://github.com/celestiaorg/celestia-app/pull/8918",
+     "extra_sources": [
+      "https://github.com/celestiaorg/celestia-app/pull/8917",
+      "https://github.com/celestiaorg/celestia-app/pull/8965"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Celestia merged quantum-resistant keys for validators, switched off and not yet released.",
+      "zh": "Celestia 合并了验证者用的抗量子密钥代码，默认关闭，尚未发布。"
+     }
     },
     {
      "date": "2026-12-18",
@@ -31822,8 +31936,8 @@
      "name": "Four pull requests for release/v36 were opened: ML-DSA-65 validator keys (#779), a signature-check query for contracts (#780), a switch to refuse classical signatures (#782) and ML-DSA-65 for smart accounts (#786).",
      "zh": "面向 release/v36 的四个 PR 已提交：验证者密钥改用 ML-DSA-65（#779）、供合约调用的验签查询（#780）、可拒收传统签名的开关（#782）、智能账户支持 ML-DSA-65（#786）。",
      "status": {
-      "en": "In release candidate v36.0.0-rc2 since 22 Dec 2026; in no final release",
-      "zh": "2026-12-22 起进入候选版 v36.0.0-rc2；还没有正式版包含"
+      "en": "Merged on 22 Dec 2026; in release candidate tag v36.0.0-rc2, in no final release",
+      "zh": "2026-12-22 合并；在候选版标签 v36.0.0-rc2 里，还没有正式版"
      },
      "source_url": "https://github.com/burnt-labs/xion/pull/786",
      "verified": true,
@@ -31884,6 +31998,31 @@
      "news": {
       "en": "Verona's mainnet upgraded to v35, which checks quantum-resistant ML-DSA-65 keys for logins; account signatures unchanged.",
       "zh": "Verona 主网升级到 v35，开始验证登录用的抗量子 ML-DSA-65 密钥；账户签名不变。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull requests #779, #780, #782, #786 and #890 are merged into release/v36: a guard for validator key types (ML-DSA-65 can be enabled by governance), a contract-callable check for ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s, a switch to refuse classical signatures (shipped set to allow them) and ML-DSA-65 for smart accounts. They are in release candidate tag v36.0.0-rc2, not on mainnet.",
+     "zh": "PR #779、#780、#782、#786、#890 合并进 release/v36：验证者密钥类型保护（治理可开启 ML-DSA-65）、合约可调用的 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s 验签、可拒收传统签名的开关（默认仍接受）、智能账户支持 ML-DSA-65。它们在候选版标签 v36.0.0-rc2 里，主网未上线。",
+     "status": {
+      "en": "Merged; in release candidate tag v36.0.0-rc2, not on mainnet",
+      "zh": "已合并；在候选版标签 v36.0.0-rc2 里，主网还没有"
+     },
+     "source_url": "https://github.com/burnt-labs/xion/pull/786",
+     "extra_sources": [
+      "https://github.com/burnt-labs/xion/pull/779",
+      "https://github.com/burnt-labs/xion/pull/780",
+      "https://github.com/burnt-labs/xion/pull/782",
+      "https://github.com/burnt-labs/xion/pull/890",
+      "https://github.com/burnt-labs/xion/tree/v36.0.0-rc2"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Verona merged quantum-resistant options for smart accounts and contracts into its next version; mainnet does not have them yet.",
+      "zh": "Verona 把智能账户和合约用的抗量子功能合并进下一版本，主网还没有。"
      }
     }
    ],
@@ -32054,7 +32193,7 @@
     {
      "scheme": "SLH-DSA",
      "family": "hash",
-     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "params": "SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s (32 B, 7856 B each)",
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",
@@ -32066,8 +32205,8 @@
      "since_date": "2026-12-15",
      "source": "https://github.com/burnt-labs/xion/pull/780",
      "note": {
-      "en": "Contract-callable check only, not an account signature. In release candidate v36.0.0-rc2, in no final release.",
-      "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+      "en": "Contract-callable check only, not an account signature (SHAKE added by #890). In release candidate v36.0.0-rc2, in no final release.",
+      "zh": "只是合约可调用的验签查询，不是账户签名（SHAKE 由 #890 加入）。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
      }
     }
    ],
@@ -34757,24 +34896,8 @@
    ],
    "network": {
     "probe": {
-     "url": "https://kusama-rpc.polkadot.io",
-     "steps": [
-      {
-       "url": "https://kusama-rpc.polkadot.io",
-       "method": "POST",
-       "body": {
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "chain_getHeader",
-        "params": []
-       },
-       "extract": {
-        "height": "result.number"
-       }
-      }
-     ],
-     "height_only": true,
-     "height_fmt": "hex"
+     "preset": "substrate",
+     "url": "https://kusama-rpc.polkadot.io"
     },
     "view_url": "https://kusama.subscan.io/",
     "source_kind": "project",

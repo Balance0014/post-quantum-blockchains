@@ -1149,8 +1149,8 @@
    "zh": "Avalanche 主网上还没有任何抗量子功能。Ava Labs 开放了 Quill 供试用，它给多签账户加抗量子签名，只在一条专用测试网上运行；那是一条单独的链，不是 C 链、P 链或 X 链。"
   },
   "signal": {
-   "en": "Watch for ACP-312 (ML-DSA node certificates) to merge, and for an ACP that would bring Quill's signature check to the C-Chain.",
-   "zh": "关注 ACP-312（ML-DSA 节点证书）是否合并，以及有没有 ACP 把 Quill 的验签带到 C 链。"
+   "en": "Watch for ACP-313 and ACP-314, two drafts that would let C-Chain contracts check ML-DSA signatures the way Quill does, and for ACP-312 (ML-DSA node certificates), to merge.",
+   "zh": "关注 ACP-313、ACP-314（让 C 链合约像 Quill 那样验证 ML-DSA 签名）和 ACP-312（ML-DSA 节点证书）这三份草案是否合并。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",

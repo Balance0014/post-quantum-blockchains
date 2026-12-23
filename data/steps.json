@@ -613,8 +613,8 @@
   },
   "avalanche": {
    "need": {
-    "zh": "一份抗量子 ACP 合并（未合并的 ACP-312 只管节点证书）",
-    "en": "A post-quantum ACP merged (the open ACP-312 is about node certificates)"
+    "zh": "一份抗量子 ACP 合并（ACP-312 到 314 都是草案）",
+    "en": "A post-quantum ACP merged (ACP-312, ACP-313 and ACP-314 are still drafts)"
    },
    "plan": {
     "url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
@@ -626,7 +626,7 @@
    },
    "proposal": {
     "kind": "open",
-    "url": "https://github.com/avalanche-foundation/ACPs/pull/312"
+    "url": "https://github.com/avalanche-foundation/ACPs/pull/313"
    }
   },
   "polkadot": {

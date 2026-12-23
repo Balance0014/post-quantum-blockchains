@@ -76,6 +76,7 @@ def http(url, method='GET', body=None, headers=None, timeout=20, tries=3):
 
 # ---------- latest block ----------
 
+SUBSTRATE_NOW = '0xf0c365c3cf59d671eb72da0e7a4113c49f1f0515f462cdcf84e0f1d6045dfcbb'  # storage key of Timestamp.Now, the same on every Substrate chain
 PRESETS = {
     # Ethereum-compatible JSON-RPC
     'evm': lambda u: {'steps': [{'url': u, 'method': 'POST', 'body': {'jsonrpc': '2.0', 'id': 1, 'method': 'eth_getBlockByNumber', 'params': ['latest', False]},
@@ -100,6 +101,11 @@ PRESETS = {
                                       'extract': {'height': 'result.block_number', 'time': 'result.timestamp'}}], 'time_fmt': 's'},
     'ckb': lambda u: {'steps': [{'url': u, 'method': 'POST', 'body': {'jsonrpc': '2.0', 'id': 1, 'method': 'get_tip_header', 'params': []},
                                  'extract': {'height': 'result.number', 'time': 'result.timestamp'}}], 'height_fmt': 'hex', 'time_fmt': 'hex_ms'},
+    # Substrate chains (Polkadot, Kusama): the time is the block's own, kept in storage by the timestamp module (Timestamp.Now), read at the same block as the height
+    'substrate': lambda u: {'steps': [{'url': u, 'method': 'POST', 'body': {'jsonrpc': '2.0', 'id': 1, 'method': 'chain_getBlockHash', 'params': []}, 'extract': {'hash': 'result'}},
+                                      {'url': u, 'method': 'POST', 'body': {'jsonrpc': '2.0', 'id': 1, 'method': 'chain_getHeader', 'params': ['{hash}']}, 'extract': {'height': 'result.number'}},
+                                      {'url': u, 'method': 'POST', 'body': {'jsonrpc': '2.0', 'id': 1, 'method': 'state_getStorage', 'params': [SUBSTRATE_NOW, '{hash}']}, 'extract': {'time': 'result'}}],
+                            'height_fmt': 'hex', 'time_fmt': 'hex_le_ms'},
     'blockchair': lambda u: {'steps': [{'url': u, 'extract': {'height': 'data.best_block_height', 'time': 'data.best_block_time'}}], 'time_fmt': 'iso_space'},
 }
 
@@ -136,7 +142,7 @@ def fill(template, values):
     return template
 
 
-TIME_FMTS = ('iso', 'iso_space', 'rfc2822', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'ripple')
+TIME_FMTS = ('iso', 'iso_space', 'rfc2822', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'hex_le_ms', 'ripple')
 
 
 def parse_time(v, fmt):
@@ -152,6 +158,7 @@ def parse_time(v, fmt):
         return datetime.strptime(str(v), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
     n = {'s': lambda x: float(x), 'ms': lambda x: float(x) / 1e3, 'us': lambda x: float(x) / 1e6, 'ns': lambda x: float(x) / 1e9,
          'hex_s': lambda x: int(x, 16), 'hex_ms': lambda x: int(x, 16) / 1e3,
+         'hex_le_ms': lambda x: int.from_bytes(bytes.fromhex(x[2:]), 'little') / 1e3,  # SCALE: least significant byte first
          'ripple': lambda x: float(x) + 946684800}[fmt](v)
     return datetime.fromtimestamp(n, timezone.utc)
 

@@ -14,6 +14,17 @@ Each release opens with a short summary; the details follow.
 - Dogecoin: 72.1% of spendable DOGE is behind a public key or script already on chain, by the count of the author of an unmerged draft proposal; we have not repeated it.
 - The archive of earlier versions takes less space. The deploy saves its pictures with a palette of 256 colours, at the same address and pixel size; the repository keeps the first files, and each version lists both sets of checksums (docs/archive.md). The preview and the deploy stop when the whole site reaches 800 MB.
 - New checks: an answer to a holder's question needs a source, never an X post, gives no verdict, and names only schemes in the chain's record; a year in a timing line must be called a target or a proposal.
+- A chain page opens with one card of steps: the stages it has reached with dates and sources, the one it is at, and what the next one still needs, with a target date where the project set one. Every chain has the same card.
+- Every chain is shown as its mark and name wherever it can be opened, the six layer 2s on their page included. In the tables a name takes one line, and the open dot stands beside its last letter.
+- One place for what is new: "Updates" is on the first level of the menu, with everything, progress and posts on X as three views; a post stands beside the latest step we checked ourselves. The home page shows the newest ones on the first screen. The attention page keeps to how much a chain is talked about.
+- The pending list shows each project's three tests (public code, a mainnet producing blocks, 90 days in a row) with progress and dates, and says that nothing is listed automatically.
+- The timeline goes on to the dates projects have set for themselves, as open dots with who set them; a target that has passed says so. The compare page puts the steps of each chain side by side. The list of quantum-resistant blockchains groups the coins by who has to do something.
+- The signature-size chart draws only what holders or validators can use now, and its count follows the buttons; the table of families holds every chain, also those that have not chosen.
+- Seven chains have new rows, each read at its source, and no stage changes: Verona, Ethereum, Avalanche, Sui, Aptos, Celestia and QRL.
+- Polkadot and Kusama: the time beside the newest block is the block's own. It had been the time of our first reading, up to two minutes off.
+- The chain cards of all but the ten newest versions leave the site and stay in the repository, linked from each version's page (docs/archive.md); charts and data of every version stay on the site.
+- Search engines are told only about the pages a release changed.
+- On a phone: text at 150% no longer runs over the charts or off the screen; labels, buttons and parameter cells that were cut, mixed in language or hard to tap are corrected.
 - No chain already listed changes stage. Titles of existing pages are unchanged.
 
 ## 0.7.30 — December 23, 2026

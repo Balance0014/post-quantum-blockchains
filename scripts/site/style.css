@@ -2163,7 +2163,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .nat-l{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
 .nat-a{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;min-width:0}@media (hover:hover){.nat-a:hover{background:var(--sunk)}}
 .nat-t{display:flex;flex-direction:column;min-width:0}
-.nb-w{white-space:nowrap}.hq{display:inline-block}.cmp .nb-w{white-space:normal}.cmp .nb-w svg{vertical-align:-2px;margin-inline-end:4px}
+.nb-w{white-space:nowrap}.nb-q{display:inline-block}.cmp .nb-w{white-space:normal}.cmp .nb-w svg{vertical-align:-2px;margin-inline-end:4px}
 .nat-n{display:flex;align-items:center;gap:6px;min-width:0}.nat-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-sm)}
 /* on a phone the two columns are narrow: less padding and a name in the small size, so a name such as "Splendor Quantum" stays whole on one line (below 400 px it wraps rather than being cut); below 400 px it wraps
    */
