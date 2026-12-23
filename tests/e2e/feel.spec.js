@@ -123,6 +123,7 @@ test.describe('Feel: one class, one check', () => {
     test.skip(!phone, 'phone only');
     for (const p of ['', 'view/', 'method/', 'about/', 'x/', 'changes/', 'chains/bitcoin/']) {
       await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { d.open = true; })); // a link in a closed fold cannot be brought on screen, so nothing could be measured there: every fold is opened first
       const small = await page.evaluate(() => [...document.querySelectorAll('a[href],button,summary')].filter((e) => {
         if (!e.offsetParent) return false;
         const b = e.getBoundingClientRect();
