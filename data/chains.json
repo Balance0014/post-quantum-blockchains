@@ -12491,8 +12491,8 @@
      "name": "CIP pull request #1371, \"Post-quantum migration: technical foundations and transition mechanisms\", opened: it covers pool keys, KES, the VRF, credentials and Plutus, and says final scheme selection, specifications and activation dates remain open.",
      "zh": "CIP PR #1371「Post-quantum migration: technical foundations and transition mechanisms」已提出：涵盖矿池密钥、KES、VRF、凭证和 Plutus，并称最终方案、规范和激活日期都还没定。",
      "status": {
-      "en": "Open; no CIP number",
-      "zh": "未合并；还没有 CIP 编号"
+      "en": "Open; no CIP number. Now titled \"Post-Quantum Technical Migration Roadmap\"",
+      "zh": "未合并；还没有 CIP 编号。标题现为「Post-Quantum Technical Migration Roadmap」"
      },
      "source_url": "https://github.com/cardano-foundation/CIPs/pull/1371",
      "verified": true,
@@ -19499,8 +19499,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Two steps on mainnet on 23 December 2026: the upgrade took effect at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC). We read this from the chain's own settings; the testnet has had both on since 12 December. OKX set 15 to 23 December 2026 as its target for testing post-quantum accounts on the testnet; we found no release or documentation of such accounts. Its date for mainnet accounts and OKX Wallet is to be confirmed.",
-    "zh": "2026 年 12 月 23 日主网上有两步：升级在区块 79,227,000 生效；两项验签功能在区块 79,229,500（04:02 UTC）打开。这是我们从链自己的设置里读到的；测试网自 12 月 12 日起两项都开着。OKX 把 2026-12-15 到 23 日定为在测试网测试抗量子账户的目标时间；我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
+    "en": "Two steps on mainnet on 23 December 2026: the upgrade took effect at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC). We read this from the chain's own settings; the testnet has had both on since 12 December. OKX set 15 to 23 December 2026 as its target for testing post-quantum accounts on the testnet. That window has passed, and we found no release or documentation of such accounts. Its date for mainnet accounts and OKX Wallet is to be confirmed.",
+    "zh": "2026 年 12 月 23 日主网上有两步：升级在区块 79,227,000 生效；两项验签功能在区块 79,229,500（04:02 UTC）打开。这是我们从链自己的设置里读到的；测试网自 12 月 12 日起两项都开着。OKX 把 2026-12-15 到 23 日定为在测试网测试抗量子账户的目标时间。这段时间已经过了，我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
    },
    "four": {
     "today": {
