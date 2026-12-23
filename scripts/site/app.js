@@ -4735,7 +4735,7 @@ function renderProse() {
   const d = D.doc;
   chrome(d.slug);
   /* a list item may carry the sources of its one statement: bracketed links after it, as the data writes them */
-  const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", ""] : ["[", "]", " "];
+  const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", "<wbr>"] : ["[", "]", " "]; /* <wbr>: Safari does not break a line between two pieces that each hold together */
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
   const li = (x) => typeof x === "string" ? esc(x) : (x.chain ? chainIcon(x.chain, 20) + " " : "") + esc(x.text) + x.src.map((a) => `${sp}${a.text.length > (lang === "zh" ? 16 : 28) ? `${bo}${srcA(a)}${bc}` : `<span class="nb-w">${bo}${srcA(a)}${bc}</span>`}`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone); a long one breaks between its words, or it runs past the edge of a phone (0.7.31) */
   /* 0.7.31 (P215): the list page's cards (logo, name, signature) and rows (with what to turn it on, what to do with the coins already held) */

@@ -2,15 +2,15 @@
 // here every kind of page is opened at that width: nothing is wider than the screen, nothing is cut at its edge, no name lies under a pill or a bar.
 const { test, expect } = require('./helpers');
 
-const PAGES = ['', 'changes/', 'x/', 'attention/', 'milestones/', 'signatures/', 'designers/', 'data/', 'badges/', 'use/', 'method/', 'listing/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'view/', 'view/stage-1/',
-  'quantum-resistant-blockchains/', 'quantum-threat/', 'ml-dsa/', 'about/', 'timeline/', 'eco/', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'chains/bittensor/', 'chains/qbit/', 'chains/solana/'];
+const PAGES = ['', 'changes/', 'x/', 'attention/', 'milestones/', 'designers/', 'data/', 'method/', 'listing/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'view/', 'view/stage-1/',
+  'quantum-resistant-blockchains/', 'quantum-threat/', 'ml-dsa/', 'about/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'quantum-address-check/', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'chains/bittensor/', 'chains/qbit/', 'chains/solana/'];
 
 test.describe('Text at 150% on a phone', () => {
   test.use({ viewport: { width: 268, height: 560 } });
   for (const p of PAGES) {
     test(`/${p}: nothing runs past the edge of the screen`, async ({ page, u }) => {
       const r = await page.goto(u(p));
-      test.skip(r.status() === 404, 'no such page');
+      expect(r.status()).toBe(200);
       const got = await page.evaluate(() => {
         const W = document.documentElement.clientWidth, own = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };
         return { page: document.documentElement.scrollWidth - W, out: [...document.querySelectorAll('main *, #app *')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && q.right > W + 1 && !e.closest('svg svg, [hidden]') && getComputedStyle(e).position !== 'fixed' && !own(e); }).slice(0, 4).map((e) => `${e.tagName}.${e.className.baseVal ?? e.className} "${e.textContent.trim().slice(0, 30)}"`) };
