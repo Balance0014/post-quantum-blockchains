@@ -12,20 +12,21 @@
    Loaded only on /make/ (app.js adds it when the page opens), never on other pages. */
 "use strict";
 (function () {
-  const SIZES = { og: [1200, 630], x: [1200, 675], tg: [1080, 1080] };
+  const SIZES = { og: [1200, 630], x: [1200, 675], tg: [1080, 1080], board: [1080, 1440] }; /* board: 3:4, the tallest a post on X shows whole */
   const C = { bg: "#0d0c15", ink: "#f3f2fa", ink2: "#cbc8dc", bold: "#ffffff", foot: "#b9b5cf", label: "#a19db8", dark: "#211f30", lit: ["#8d7cf0", "#5a4bb0"], idle: "#3a3658", tile: "#1b1928", tileOn: "#123527" };
   const TONE = { no: ["#ffb066", "#b5651f"], yes: ["#54e0a0", "#1f8f5e"], v: ["#b9adff", "#6a5bd0"] };
   const LOGO = [["#5a4d9c", 5], ["#6f5dc2", 9], ["#8873e0", 13], ["#a596f4", 17], ["#c5bcfd", 21], ["#ece8ff", 26]];
   const FONT = '"Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
   const zh = () => lang === "zh";
   const byId = () => { if (!byId.m) byId.m = new Map((D.chains || []).map((c) => [c.id, c])); return byId.m; };
-  const chainOf = (id) => byId().get(id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
+  const chainOf = (id) => byId().get(id) || (D.watch || []).find((c) => c.id === id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
-  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, MARKED = false; /* ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
+  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, BOARD = null, MARKED = false; /* BOARD: the rows a board or a list of changes shows, ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
   /* no text under 24 px on a 1200-px wide image, the same share of the width on the square */
   const floorOf = (W) => Math.round(24 * W / 1200);
-  const fnt = (x, wt, px, sp = 0) => { MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`; return px; };
+  const RUN = FONT.replace('"Space Grotesk", ', ""); /* running text on the board: Noto Sans SC's Latin letters are narrower, so the text can be larger */
+  const fnt = (x, wt, px, sp = 0, fam = FONT) => { MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`; return px; };
   const text = (x, t, X, Y) => { if (t) TEXTS.push(t); x.fillText(t, X, Y); };
 
   /* where a line may break (专页 12-10): Chinese only between words, by the browser's word segmenter (never 「方/案」), never
@@ -42,7 +43,7 @@
       const prev = out[out.length - 1];
       const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
         || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev))
-        || (/抗$/.test(prev) && /^量/.test(t)) || (/抗量子$/.test(prev) && /^[签的]/.test(t)) || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || (OF.test(prev) && /^(?:of|the|top|these) $/.test(t)) || /[（「『《【“(\[]$/.test(prev));
+        || (/主$/.test(prev) && /^网/.test(t)) || (/抗$/.test(prev) && /^量/.test(t)) || (/抗量子$/.test(prev) && /^[签的]/.test(t)) || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || (OF.test(prev) && /^(?:of|the|top|these) $/.test(t)) || /[（「『《【“(\[]$/.test(prev));
       if (glue) out[out.length - 1] = prev + t; else out.push(t);
       off += t.length;
     }
@@ -66,7 +67,7 @@
     out.open = st; return out;
   }
   /* sty(mark) → {wt, px, fill}: the pieces of one token, each in its own font */
-  const setF = (x, s) => fnt(x, s.wt, s.px, s.sp || 0);
+  const setF = (x, s) => fnt(x, s.wt, s.px, s.sp || 0, s.fam);
   function pieces(line, sty, open) {
     const runs = runsOf(line, open), full = runs.map((r) => r[0]).join(""), toks = toksOf(full), out = []; let ri = 0, ro = 0;
     for (const t of toks) { const ps = []; let n = t.length;
@@ -89,7 +90,7 @@
     return best[n] && best[n][1].map(([i, j]) => line(i, j));
   }
   /* the lines of a marked text at a width; null when a word is wider than the width */
-  function flow(x, src, maxW, sty0) {
+  function flow(x, src, maxW, sty0, full) { /* full: running text, each line as full as it goes (a headline's lines are evened out) */
     const memo = new Map(), sty = (m) => { if (!memo.has(m)) memo.set(m, sty0(m)); return memo.get(m); };
     const at = (toks, W) => { const ls = []; let cur = [];
       for (const t of toks) { const nx = merge([...cur, ...t]); if (!cur.length || widthOf(x, trimEnd(nx)) <= W) { cur = nx; continue; } ls.push(trimEnd(cur)); cur = merge(t.map((p, i) => i ? p : [p[0].trimStart(), p[1]])); }
@@ -98,7 +99,7 @@
     for (const para of String(src).split("\n")) {
       const toks = pieces(para, sty, open); open = toks.open; let ls = at(toks, maxW);
       if (ls.some((l) => widthOf(x, l) > maxW + 0.5)) return null;
-      if (ls.length > 1) ls = even(x, toks, maxW, ls.length) || ls;
+      if (ls.length > 1 && !full) ls = even(x, toks, maxW, ls.length) || ls;
       out.push(...ls);
     }
     return out;
@@ -133,7 +134,7 @@
   const IC = new Map(); /* the icons this image needs, loaded before it is drawn */
   /* a chain's mark, round or as a rounded square; a chain without an icon shows its ticker, or its first letter when the
      ticker does not fit (a mark like an icon, not a text to read: it is outside the size floor) */
-  function mark(x, id, X, Y, s, round, grey) {
+  function mark(x, id, X, Y, s, round, grey, nm) { /* nm: the name of a chain this page's data does not carry */
     const c = chainOf(id), i = IC.get(id), r = round ? s / 2 : s * 0.26;
     x.save(); rr(x, X, Y, s, s, r); x.clip();
     if (grey && "filter" in x) x.filter = "grayscale(1)";
@@ -141,7 +142,7 @@
     if (i && DIM.get(id)) { x.fillStyle = "#e6e3f5"; x.fillRect(X, Y, s, s); const k = s * 0.66 / DIM.get(id); x.drawImage(i, X + (s - k) / 2, Y + (s - k) / 2, k, k); }
     else if (i) x.drawImage(i, X, Y, s, s);
     else {
-      x.fillStyle = "#39345c"; x.fillRect(X, Y, s, s); const tk = ((c && (c.ticker || c.name)) || "?").toUpperCase();
+      x.fillStyle = "#39345c"; x.fillRect(X, Y, s, s); const tk = ((c && (c.ticker || c.name)) || nm || "?").toUpperCase();
       x.fillStyle = "#f3f2fa"; x.textAlign = "center"; x.textBaseline = "middle"; if ("letterSpacing" in x) x.letterSpacing = "0px";
       let t = tk.slice(0, 1), px = s * 0.5; if (tk.length <= 4) { x.font = `700 ${s * 0.33}px ${FONT}`; if (x.measureText(tk).width <= s * 0.86) { t = tk; px = s * 0.33; } }
       x.font = `700 ${px}px ${FONT}`; x.fillText(t, X + s / 2, Y + s / 2 + px * 0.05);
@@ -420,11 +421,12 @@
   function logoMark(x, X, Y, s) { LOGO.forEach(([c, h], i) => { x.fillStyle = c; rr(x, X + (1 + i * 5.2) / 32 * s, Y + (29 - h) / 32 * s, 4.4 / 32 * s, h / 32 * s, 1.5, 0.5); x.fill(); }); }
   /* the footer, one line: the logo mark and the page's address. An address too long for the line even with smaller, closer
      letters gives the list it belongs to, else the site: always a page that opens */
-  function foot(x, W, H, pad, path) {
+  function foot(x, W, H, pad, path, by) { /* by: the maker's handle at the end of the line (the board, which is meant to be passed on by itself) */
     const root = D.public_root.replace(/^https?:\/\//, "") + (zh() ? "zh/" : ""), up = /^(compare|designers|view|changes)\//.exec(path || ""), fl = floorOf(W);
-    const s = 44, X = pad + s + 16, y = H - 47; logoMark(x, pad, H - 80, s); x.fillStyle = C.foot;
+    const s = 44, X = pad + s + 16, y = H - 47; logoMark(x, pad, H - 80, s); x.fillStyle = C.foot; let free = W - X - pad;
+    if (by) { fnt(x, 700, 27); x.textAlign = "right"; text(x, by, W - pad, y); x.textAlign = "left"; free -= x.measureText(by).width + 24; }
     for (const a of [root + (path || ""), up && root + up[0], root].filter(Boolean)) for (const [px, sp] of [[27, 0], [26, 0], [24, 0], [24, -1], [fl, 0], [fl, -1], [fl, -1.6]]) {
-      fnt(x, 500, px, sp); if (x.measureText(a).width > W - X - pad) continue;
+      fnt(x, 500, px, sp); if (x.measureText(a).width > free) continue;
       TEXTS.push(a); FOOT = { text: a, lines: 1 }; x.fillText(a, X, y); if ("letterSpacing" in x) x.letterSpacing = "0px"; return;
     }
     CUTS.push(`address: ${path}`);
@@ -532,6 +534,85 @@
     }
     if (!count) CUTS.push("rows: nothing fits");
   }
+  /* 0.7.32: six small bars, the reached step in the card's colour: the same scale as the staircase, small enough for a row */
+  function bars6(x, X, Y, w, h, at, col) { const g = w * 0.06, b = (w - g * 5) / 6; for (let i = 0; i < 6; i++) { const k = h * (0.24 + 0.76 * i / 5); x.fillStyle = i === at ? col : i < at ? C.lit[0] : "#34314c"; rr(x, X + i * (b + g), Y + h - k, b, k, 3, 1); x.fill(); } }
+  const clean = (s) => { const t = String(s || "").replace(/[[\]{}*\n]/g, " ").replace(/\s+/g, " ").trim(); return zh() ? t : t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); }; /* the data's own words carry none of the marks of say.js; a curly quote is a full-width sign in Noto Sans SC */
+  const dayOf = (d, now) => { if (zh()) return d.slice(0, 4) === now.slice(0, 4) && d.length === 10 ? `${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : d; const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+d.slice(5, 7) - 1]; return `${d.length === 10 ? +d.slice(8, 10) + " " : ""}${M || ""}${d.slice(0, 4) === now.slice(0, 4) && d.length === 10 ? "" : (M ? " " : "") + d.slice(0, 4)}`; };
+  /* 0.7.32: the post-quantum progress board. Every chain has the same row: its mark and name, the step it has reached (the word and six
+     bars), its newest step with the date, and the next date with who set it. One text size for all rows, the largest that fits */
+  function boardCard(x, W, H, job, o) {
+    const en = !zh(), pad = 40, CW = W - pad * 2, fl = floorOf(W), S = PQSay.STEPS(), R = o.fig.rows, now = o.fig.d;
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H); foot(x, W, H, pad, job.path, "@balance0014");
+    const h = fitText(x, o.h, CW, sizesFrom(en ? 62 : 68, 40, 2), 1.1, 1, 100, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: C.ink }));
+    const sb = fitText(x, o.sub, CW, sizesFrom(29, fl, 1), 1.3, 1, 60, (m, px) => ({ wt: 500, px, sp: 0, fill: C.label }));
+    if (!h || !sb) { CUTS.push(PQSay.plain(o.h)); return; }
+    drawLines(x, h.ls, pad, 38 + h.px * 0.9, h.lh); drawLines(x, sb.ls, pad, 38 + h.h + 4 + sb.px, sb.lh);
+    if ("letterSpacing" in x) x.letterSpacing = "0px";
+    const top = 38 + h.h + 4 + sb.lh + 14, bottom = H - 98, gap = 10, px0 = 20, pv = 12, IW = CW - px0 * 2, IC1 = 52;
+    const lab = en ? ["Latest", "Next"] : ["最近一步", "下一步"];
+    const say = (r) => { const [d, t] = r.l || [], g = r.g;
+      return [`[${lab[0]}] ${d ? `{${dayOf(d, now)}} ${t ? clean(t) : en ? "checked, no public work found" : "核对过，没找到公开进展"}` : en ? "nothing on record" : "没有记录"}`,
+        `[${lab[1]}] ${g ? `{${clean(g.t)}}${g.p ? (en ? " (this date has passed)" : "（日期已过）") : ""}${g.s ? ` ${clean(g.s)}` : ""}${g.b ? (en ? `, ${clean(g.b)}` : `，${clean(g.b)}`) : ""}` : en ? "no date published" : "还没给出日期"}`]; };
+    const sty = (m, px) => ({ wt: m ? 700 : 500, px, sp: 0, fam: RUN, fill: m === "[" ? TONE.v[0] : m === "{" ? C.bold : C.ink2 });
+    let L2 = null;
+    for (const px of sizesFrom(38, fl, 1)) { const lh = Math.round(px * (en ? 1.24 : 1.34)), ts = R.map((r) => say(r).map((t) => flow(x, t, IW, (m) => sty(m, px), true))); if (ts.some((a) => a.some((l) => !l))) continue;
+      const hs = ts.map((a) => pv * 2 + IC1 + 6 + (a[0].length + a[1].length) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); if (tot <= bottom - top) { L2 = { px, lh, ts, hs, left: (bottom - top - tot) / R.length }; break; } }
+    if (!L2) { CUTS.push("board: the rows do not fit"); return; }
+    const extra = Math.min(L2.left, 26); let Y = top;
+    R.forEach((r, i) => {
+      const col = TONE[r.s >= 4 ? "yes" : "no"][0], RH = L2.hs[i] + extra, X = pad + px0; let y = Y + pv + extra / 2;
+      x.fillStyle = C.tile; rr(x, pad, Y, CW, RH, 18); x.fill();
+      mark(x, r.id, X, y, IC1, false);
+      bars6(x, pad + CW - px0 - 112, y + 4, 112, IC1 - 10, r.s, col);
+      fnt(x, 700, 38, -0.3); const sw = x.measureText(S[r.s]).width; x.fillStyle = col; text(x, S[r.s], pad + CW - px0 - 112 - 18 - sw, y + IC1 / 2 + 13);
+      const room = CW - px0 * 2 - 112 - 18 - sw - 24 - IC1 - 18; let np = 42; for (; np > 28; np -= 2) { fnt(x, 700, np, -0.4); if (x.measureText(r.n).width <= room) break; }
+      if (x.measureText(r.n).width > room) CUTS.push(r.n); x.fillStyle = C.ink; text(x, r.n, X + IC1 + 18, y + IC1 / 2 + np * 0.35); if ("letterSpacing" in x) x.letterSpacing = "0px";
+      y += IC1 + 6;
+      L2.ts[i].forEach((ls, k) => { drawLines(x, ls, X, y + (k ? 4 : 0) + L2.px * 0.98, L2.lh); y += ls.length * L2.lh; });
+      Y += RH + gap;
+    });
+    BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], lines: L2.ts[i].map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
+  }
+  /* 0.7.32: what a dated update changed, a row per chain: its mark and name, then the two steps or the update's short line. The rows that do
+     not fit are counted under them, never dropped in silence */
+  function changesCard(x, W, H, job, o) {
+    const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), S = PQSay.STEPS(), all = o.fig.rows;
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H); foot(x, W, H, pad, job.path);
+    const h = fitText(x, o.h, CW, sizesFrom(sq ? 68 : 58, 36, 2), 1.12, 1, 90, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? TONE.v[0] : C.ink }));
+    if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
+    const y0 = sq ? 60 : 40; drawLines(x, h.ls, pad, y0 + h.px * 0.92, h.lh); if ("letterSpacing" in x) x.letterSpacing = "0px";
+    const top = y0 + h.h + 20, bottom = H - (sq ? 116 : 98), KEY = 40;
+    const line = (r) => r.m ? `{${S[r.m[0]]} →} [${S[r.m[1]]}]` : clean(r.x), up = (r) => r.m && r.m[1] >= 4;
+    const layout = (n, px) => { const rows = all.slice(0, n); fnt(x, 700, px, -0.2); const nw = Math.min(CW * 0.4, Math.max(...rows.map((r) => x.measureText(r.n).width)) + 4), ic = Math.round(px * 1.5), TX = ic + 16 + nw + 26, tw = CW - 36 - TX;
+      if (rows.some((r) => { fnt(x, 700, px, -0.2); return x.measureText(r.n).width > nw + 1; })) return null;
+      const ls = rows.map((r) => flow(x, line(r), tw, (m) => m === "[" ? { wt: 700, px, sp: 0, fill: up(r) ? TONE.yes[0] : TONE.no[0] } : m === "{" ? { wt: 500, px, sp: 0, fill: C.label } : { wt: 500, px, sp: 0, fill: C.ink2 }, true)); if (ls.some((l) => !l || l.length > 2)) return null;
+      const lh = Math.round(px * 1.28), hs = ls.map((l) => Math.max(ic, l.length * lh) + 14), tot = hs.reduce((a, b) => a + b, 0) + 8 * (n - 1), room = bottom - top - (o.fig.n > n ? KEY : 0);
+      return tot <= room ? { rows, ls, lh, hs, ic, TX, px, left: (room - tot) / n } : null; };
+    let L2 = null; const nMax = all.length, ok = Math.max(fl + 4, 28), moves = all.filter((r) => r.m).length;
+    /* every row, as large as they go; else as many as fit at a comfortable size (at least three); else smaller */
+    for (let px = sq ? 48 : 44; px >= ok && !L2; px--) L2 = layout(nMax, px);
+    for (let n = nMax - 1; n >= Math.min(3, nMax) && !L2; n--) L2 = layout(n, ok);
+    for (let px = ok - 1; px >= fl && !L2; px--) for (let n = nMax; n >= 1 && !L2; n--) L2 = layout(n, px);
+    if (!L2) { CUTS.push("changes: the rows do not fit"); return; }
+    const rest = () => { const k = o.fig.n - BOARD.rows.length; BOARD.rest = k; if (k > 0) { fnt(x, 500, Math.max(fl, 26)); x.fillStyle = C.label; text(x, en ? `and ${k} more on the page` : `另有 ${k} 条，见页面`, pad, bottom - 8); } };
+    /* more stage changes than rows: they are short, so two columns, each chain's name over its two steps */
+    if (moves > L2.rows.length) {
+      const rows = all.slice(0, moves), g = 10, k = Math.ceil(rows.length / 2), w = (CW - g) / 2, RH = Math.min(sq ? 150 : 104, (bottom - top - (o.fig.n > rows.length ? KEY : 0) - 8 * (k - 1)) / k), ic = Math.min(64, RH - 26); let px = 30, mx = 28;
+      const seg2 = (r) => flow(x, line(r), w - ic - 48, (m) => ({ wt: m === "[" ? 700 : 500, px: mx, sp: 0, fill: m === "[" ? up(r) ? TONE.yes[0] : TONE.no[0] : C.label }));
+      for (; mx > fl && rows.some((r) => { const l = seg2(r); return !l || l.length > 1; }); mx--);
+      rows.forEach((r, i) => { const X = pad + (i % 2) * (w + g), Y = top + Math.floor(i / 2) * (RH + 8), ls = seg2(r); x.fillStyle = C.tile; rr(x, X, Y, w, RH, 12); x.fill(); mark(x, r.id, X + 16, Y + (RH - ic) / 2, ic, false, false, r.n);
+        const tx = X + 16 + ic + 16; let np = px; for (; np > fl; np--) { fnt(x, 700, np, -0.2); if (x.measureText(r.n).width <= w - ic - 48) break; } x.fillStyle = C.ink; text(x, r.n, tx, Y + RH / 2 - 7);
+        if (!ls || ls.length > 1) CUTS.push(`${r.n}: ${line(r)}`); else drawLines(x, ls, tx, Y + RH / 2 + mx * 0.98, mx); });
+      BOARD = { px: mx, rows: rows.map((r) => ({ id: r.id, name: r.n, line: `${S[r.m[0]]} → ${S[r.m[1]]}` })) }; rest(); return;
+    }
+    const extra = Math.min(L2.left, 46); let Y = top;
+    L2.rows.forEach((r, i) => { const RH = L2.hs[i] + extra; x.fillStyle = C.tile; rr(x, pad, Y, CW, RH, 12); x.fill();
+      mark(x, r.id, pad + 18, Y + (RH - L2.ic) / 2, L2.ic, false, false, r.n);
+      fnt(x, 700, L2.px, -0.2); x.fillStyle = C.ink; text(x, r.n, pad + 18 + L2.ic + 16, Y + RH / 2 + L2.px * 0.35);
+      drawLines(x, L2.ls[i], pad + 18 + L2.TX, Y + (RH - L2.ls[i].length * L2.lh) / 2 + L2.px * 0.98, L2.lh);
+      Y += RH + 8; });
+    BOARD = { px: L2.px, rows: L2.rows.map((r, i) => ({ id: r.id, name: r.n, line: L2.ls[i].map((l) => l.map((p) => p[0]).join("")).join(" ") })) }; rest();
+  }
   function scatterCard(x, W, H, job, o) {
     const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
@@ -561,7 +642,7 @@
   }
   function card(x, W, H, job) {
     if (job.rows) return rowsCard(x, W, H, job);
-    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o);
+    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o); if (o.fig && o.fig.k === "board") return boardCard(x, W, H, job, o); if (o.fig && o.fig.k === "rows") return changesCard(x, W, H, job, o);
     const tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
@@ -612,7 +693,7 @@
     const spare = stacked ? Math.max(0, full - textH - (sq ? 36 : 22)) : 0;
     const few = fig.k === "cols" && fig.cols.length < 3, figH = stacked ? (eco ? spare : Math.min(spare, sq ? (few ? 480 : 620) : 400)) : 0; if (stacked) Y = top + Math.max(0, (spare - figH) / (few ? 2 : 3));
     if (o.who) {
-      const c = chainOf(o.who), nm2 = (job.f.c ? job.f.c.n : c.name); mark(x, o.who, pad, Y, 76, false); let px = 46;
+      const c = chainOf(o.who), nm2 = o.nm || (job.f.c ? job.f.c.n : c.name); mark(x, o.who, pad, Y, 76, false, false, o.nm); let px = 46;
       const room = (job.by ? CW * 0.6 : stacked ? CW : Math.max(L2.TW, CW * 0.62)) - 98;
       for (; px > 30; px -= 2) { fnt(x, 700, px, -0.4); if (x.measureText(nm2).width <= room) break; }
       fnt(x, 700, px, -0.4); if (x.measureText(nm2).width > room) CUTS.push(nm2); x.fillStyle = C.ink; text(x, nm2, pad + 98, Y + 38 + px * 0.36); if ("letterSpacing" in x) x.letterSpacing = "0px";
@@ -658,7 +739,7 @@
         .map((f) => document.fonts.load(f, sample).catch(() => null)))), () => api.fontWait);
     return fontsP;
   }
-  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids), ...(o.fig.pts || []).flatMap((p) => p.ids || [])].filter(Boolean);
+  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids), ...(o.fig.rows || []).map((r) => r.id), ...(o.fig.pts || []).flatMap((p) => p.ids || [])].filter(Boolean);
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
   async function draw(job, canvas) {
     const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
@@ -673,7 +754,7 @@
     const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
     for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; MARKED = false;
+      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
       await within(document.fonts.ready, Math.max(0, until - Date.now()));
@@ -683,7 +764,7 @@
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
     const empty = band(x, W, H);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, handle: MARKED });
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, board: BOARD, handle: MARKED });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

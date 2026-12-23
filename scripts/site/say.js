@@ -31,6 +31,8 @@ const PQSay = (() => {
   const stairs = (c) => ({ k: "stairs", at: c.s, id: c.id });
   const date = (d) => isZh() ? `${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]}`;
 
+  const day = (d) => (isZh() ? d : `${date(d)} ${d.slice(0, 4)}`);
+
   /* ---------- the share text standard (2026-12-17): a hook, the value, a reason to click ----------
      o.pl = { h: the hook, m: [lines of value, the last dropped first when the post is too long], e: the reason to click }.
      Every line comes from the page's own facts; a fact the entry lacks leaves its line out. */
@@ -426,9 +428,17 @@ const PQSay = (() => {
       t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.first ? `，最早的是 ${f.first[1]} 年的 ${f.first[0]}` : ""}。`, `${f.n} blockchains support quantum-resistant signatures on mainnet${f.first ? `. The first was ${f.first[0]}, in ${f.first[1]}` : ""}.`), q: f.first ? z("后来是谁：", "Who came next:") : z("都有谁：", "Who they are:") }),
     ch: (f) => ({ tone: "v", h: f.n ? z(`近${f.m ? "一" : "三"}个月，[${f.n} 条]链的\n抗量子进度往前走了一步`, `[${f.n} blockchain${f.n === 1 ? "" : "s"}] reached a higher stage in ${f.m ? "a month" : "three months"}`) : z("谁的抗量子升级\n[往前走了]", "Who [moved closer] to quantum resistance"), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
       t: f.n ? z(`近${f.m ? "一" : "三"}个月，${f.n} 条区块链在这张进度表上往前走了一步。`, `${f.n} blockchain${f.n === 1 ? "" : "s"} reached a higher stage on this tracker in the last ${f.m ? "month" : "three months"}.`) : z("每条链的抗量子升级有没有往前走，按日期记在一页上。", "Every step blockchains take toward quantum resistance, listed by date."), q: z("是哪几条、走到哪了：", "Which ones, and where they are now:") }),
-    iss: (f) => f.plain ? { tone: "v", h: z(`${date(f.d)}的[更新记录]`, `[Update log:]
-${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，每一条都附出处。`, `What the ${date(f.d)} update changed, each change with its source.`), q: z("改了什么、出处在哪：", "What changed, with sources:") } : ({ tone: "v", h: z(`${date(f.d)}更新：\n[${f.n} 条]链有变化`, `${date(f.d)}:\n[${f.n} blockchain${f.n === 1 ? "" : "s"}]\nchanged`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
-      t: z(`${date(f.d)}这次更新${f.v ? `（数据 v${f.v}）` : ""}，${f.n} 条区块链的抗量子记录有变化。`, `${f.n} blockchain${f.n === 1 ? "" : "s"} changed in the ${date(f.d)} update${f.v ? ` (data v${f.v})` : ""} on quantum resistance.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }),
+    /* 0.7.32: a dated update says what changed, chain by chain (share.py issue_rows): a stage change as the two steps, anything else in the
+       update's own short line. One chain: its name, the change and the steps; several: a row each */
+    iss: (f) => { const cap1 = (t) => (/^[a-z]+(?:[ -]|$)/.test(t || "") ? t[0].toUpperCase() + t.slice(1) : t), r = (f.rows || []).map((x) => ({ ...x, ...(x.x ? { x: cap1(x.x) } : {}) })), one = r.length === 1 && r[0], m = one && one.m, up = (x) => x.m && x.m[1] >= 4;
+      return { tone: r.some(up) ? "yes" : r.some((x) => x.m) ? "no" : "v", ...(one ? { who: one.id, nm: one.n } : {}), asis: 1,
+        h: m ? `${STEPS()[m[0]]} →\n[${STEPS()[m[1]]}]` : one ? one.x : z(`${date(f.d)}更新：[改了什么]`, `${date(f.d)} update: [what changed]`),
+        sub: one ? (m && one.x ? [z(`${one.x}（${date(f.d)}更新）`, `${one.x} (${date(f.d)} update)`), z(`${date(f.d)}更新`, `${date(f.d)} update`)] : z(`${date(f.d)}更新`, `${date(f.d)} update`)) : "",
+        fig: m ? { k: "stairs", at: m[1], id: one.id } : one || !r.length ? logo() : { k: "rows", rows: r, n: f.n },
+        t: z(`${date(f.d)}这次更新改了哪些记录，每一条都附出处。`, `What the ${date(f.d)} update changed, each change with its source.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }; },
+    /* 0.7.32: the post-quantum progress board (share.py board_facts): the largest chains side by side, the same cells for each */
+    board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows, d: f.d },
+      t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     of: (f) => ({ tone: "no", h: z(`NIST：ECDSA 这类签名\n[${f.y} 年后不再允许]`, `NIST: ECDSA-type\nsignatures [disallowed\nafter ${f.y}]`), sub: z("NIST 标准管美国政府系统，不管区块链", "NIST standards cover US government systems, not blockchains"), fig: { k: "steps", labels: z(`现在|${f.y0} 年后|${f.y} 年后`, `Now|After ${f.y0}|After ${f.y}`).split("|"), at: 2, small: z("在用|不推荐|不再允许", "In use|Deprecated|Disallowed").split("|") },
       t: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。管的是美国政府系统，不是区块链。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}. The rule covers US government systems, not blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
     dzs: (f) => ({ tone: "v", h: z(`[${f.n} 人]设计了\n送 NIST 评选的\n抗量子签名`, `[${f.n} people] designed the quantum-resistant signatures sent to NIST`), sub: z("NIST 是美国定标准的机构", "NIST is the US standards body"), fig: logo(),
@@ -539,7 +549,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
     view: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], views: ["你的币在哪一组？找找看。", "Which group is your coin in? Find it."],
     list: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], group: ["你的币在这一组吗？看看是哪几条。", "Is your coin in this group? See which ones."],
     des: ["哪些方案走得最远？看看各自走到哪一步。", "Which designs got furthest? See how far each one got."], ms: ["谁最早、谁最新？看看时间线。", "Who got there first, and who is newest? See the timeline."],
-    ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."], iss: ["到底改了什么？看每一条改动和出处。", "What exactly changed? See each change and its source."],
+    ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."],
     dzs: ["是谁设计的？看看每个人和他们的方案。", "Who designed them? See each person and their schemes."], x: ["你的币的团队说过什么？看看他们的原话。", "What has your coin's team said? See their own posts."],
     questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["换成你，会怎么判？看看这些案例。", "How would you call these? See the cases."],
     use: ["想用我们的数据？看看怎么引用、怎么接入。", "Want to use our data? See how to cite it or plug it in."], method: ["每一步要什么证据？看看判定方法。", "What does each step need? See the evidence required."],
@@ -553,6 +563,24 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
+  /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
+  const POST_ROOM = 280 - 23 - 1 - 6;
+  withPl("iss", (f, o) => {
+    const r = f.rows || [], e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS(), fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
+    if (!r.length) return { h: o.t, m: [], e };
+    const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
+    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从「${S[x.m[0]]}」到「${S[x.m[1]]}」。`, `${d} update: ${x.n} went from “${S[x.m[0]]}” to “${S[x.m[1]]}”.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
+    if (mv.length) { const g = [...new Set(mv.map((x) => x.m[1]))].sort((a, b) => b - a).map((s) => mv.filter((x) => x.m[1] === s));
+      for (let k = g.length; k >= 1; k--) { const on = g.slice(0, k), n = on.flat().length;
+        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到「${S[xs[0].m[1]]}」`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to “${S[xs[0].m[1]]}”`).join(", ")}${more(f.n - n)}.`);
+        if (fit(h, "") || k === 1) return { h, m: [], e }; } }
+    for (let k = Math.min(3, r.length); ; k--) { const h = z(`${d}更新了 ${join(r.slice(0, k).map((x) => x.n))}${f.n > k ? `等 ${f.n} 条链` : ""}的记录。`, `${d} update: ${f.n > k ? `${r.slice(0, k).map((x) => x.n).join(", ")} and ${f.n - k} more blockchain${f.n - k === 1 ? "" : "s"}` : join(r.slice(0, k).map((x) => x.n))}.`);
+      const m = r.slice(0, k).map((x) => z(`${x.n}：${x.x}。`, `${x.n}: ${x.x}.`)); if (k > 1 && !fit(h, m[0])) continue; return { h, m, e }; }
+  });
+  /* the board: which chains stand on which step, from the furthest */
+  withPl("board", (f) => ({ h: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步了？截至 ${date(f.d)}。`, `How far have the ${f.rows.length} largest blockchains got with quantum resistance? As of ${date(f.d)}.`),
+    m: [...new Set(f.rows.map((r) => r.s))].sort((a, b) => b - a).map((s) => z(`${STEPS()[s]}：${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}。`, `${STEPS()[s]}: ${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}.`)),
+    e: z("你的币呢？看看它最近一步和下一个日期。", "And your coin? See its latest step and next date.") }));
   withPl("cmp0", (f, o) => ({ h: o.t.split(isZh() ? "。" : ". ")[0].replace(/[.。]$/, "") + z("。", "."), m: [], e: z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") }));
 
   /* ---------- the charts on the home and milestones pages ---------- */
@@ -609,6 +637,6 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
   }
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
-  const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
+  const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, ...(o.asis ? {} : { h: nowAll(o.h), sub: nowAll(o.sub) }), post: post(o) }; }; /* asis: a headline that names our steps as the staircase under it does */
   return { of, desFacts, ECO_KEYS, FEATURED_NATIVE, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

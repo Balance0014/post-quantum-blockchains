@@ -402,7 +402,7 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum signatures work only on a testnet", "Accounts that have not switched to post-quantum signatures", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
+    mk_kind: "Style", mk_kinds: { board: "Progress board", chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" },
@@ -413,7 +413,7 @@ const UI = {
     mk_pick: "Add a chain", mk_bad: (b, f) => `No listed chain matches “${b}”.${f ? ` Showing ${f} instead.` : ""}`, mk_go_pick: "Pick chains", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`, mk_empty: "No image yet", mk_empty_d: (n) => n === 1 ? "Add a chain under “Chains” and its image appears here." : `Add at least ${n} chains under “Chains” and their image appears here.`,
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied", mk_copy_no: "This browser would not copy it", mk_hold: "Press and hold the image to save it", mk_hold_alt: "The finished image",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
-    mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
+    mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
     copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Ready to post", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes of the last 30 days and new progress of the last 7, with images. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
@@ -445,7 +445,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -794,7 +794,7 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子签名只在测试网上可用", "没有换成抗量子签名的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
+    mk_kind: "样式", mk_kinds: { board: "进度榜", chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" },
@@ -805,7 +805,7 @@ const UI = {
     mk_pick: "加一条链", mk_bad: (b, f) => `没找到“${b}”这条链。${f ? `先换成了 ${f}。` : ""}`, mk_go_pick: "去选链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`, mk_empty: "还没有图", mk_empty_d: (n) => `在“选哪些链”里至少加 ${n} 条，图就会出现在这里。`,
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
-    mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
+    mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
     copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "现成的图和文字", fl_fold: (n) => `现成的图和文字（${n} 条）`, fl_d: "近 30 天的阶段变化、近 7 天的新进展，图已做好，CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
@@ -835,7 +835,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -2216,6 +2216,8 @@ const netIcon = (k) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="cu
 const ICON_COPYLINK = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const ICON_SAVE = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_SYS = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M6 11v9h12v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 0.7.32: the progress board: rows of a list */
+const ICON_BOARD = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h3M4.5 12h3M4.5 18h3M11 6h8.5M11 12h6M11 18h3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const ICON_STYLE = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 16.5l4-4.5 3 3 2-2 2.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 /* one round mark: its name for screen readers and as the tooltip */
 const rnd = (label, icon) => `title="${esc(label)}" aria-label="${esc(label)}">${icon}<span class="vh">${esc(label)}</span>`;
@@ -2364,6 +2366,8 @@ function shareOpen(b, viaLink) {
   if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild); }
   /* the platform addresses of a prerendered page are made as the panel opens (they are three encodings of the text on every panel) */
   if (!p.querySelector("a[data-net]")) { const t = document.createElement("div"); setHTML(t, shareNets(p.dataset.u, p.dataset.t)); p.querySelector(".sp-sys").after(...t.children); }
+  /* 0.7.32: the ready comparison picture, one tap from every Share panel (added as it opens, like the platforms) */
+  const act = p.querySelector(".sp-act"); if (act && !act.querySelector("[data-board]")) { const t = document.createElement("div"); setHTML(t, `<a class="shm" data-board href="${esc(makeURL("k=board"))}" ${rnd(L("sh_board"), ICON_BOARD)}</a>`); act.append(t.firstElementChild); }
   p.hidden = false; b.setAttribute("aria-expanded", "true");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
@@ -6629,9 +6633,11 @@ function renderFix() {
 
 /* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
    then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
+const MK = { kinds: ["board", "chain", "number", "flash", "compare", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
   max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
+/* 0.7.32: the progress board, drawn at every deploy at one address for good (build_site.py, og_jobs) */
+const BOARD_IMG = `board/${lang}.png`;
 const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
 /* a chain in a custom overview's address (printed on the image, 专页 12-10): its ticker in lower case where no other chain
    has it, else its id; the maker reads either */
@@ -6681,6 +6687,7 @@ const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k);
   if (st.k === "flash" && st.e) p.set("e", st.e);
   if (st.k === "designer" && st.p) p.set("p", st.p);
   if (st.k === "attention") { if (st.r !== "2y") p.set("r", st.r); if (st.i !== "w") p.set("i", st.i); }
+  if (st.k === "board") return p.toString(); /* one picture: no size, no name */
   if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
 /* the address an image's link opens: the same view as a page of its own (requirement §2) */
 function mkLanding(st) {
@@ -6690,7 +6697,7 @@ function mkLanding(st) {
   if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r);
-  if (st.k === "eco") return D.site_url; /* the home page, where the table of every chain is */
+  if (st.k === "eco" || st.k === "board") return D.site_url; /* the home page, where the table of every chain is */
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
@@ -6722,6 +6729,7 @@ function mkFacts(st) {
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
   if (st.k === "eco") return ecoFacts();
+  if (st.k === "board") return D.board; /* share.py board_facts: the same record the deploy draws from */
   if (st.k === "number") {
     if (st.n === "use") return v("view-use", cap((c) => c.stage >= 4));
     if (st.n === "native") return v("cat-native", cap((c) => c.category === "native"));
@@ -6739,7 +6747,7 @@ function mkFacts(st) {
   if (st.s === "native") return v("cat-native", cs);
   return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), ...ltOf(cs), fig: steps };
 }
-const mkJob = (st) => ({ kind: st.k, size: st.z, by: st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
+const mkJob = (st) => ({ kind: st.k, size: st.k === "board" ? "board" : st.z, by: st.k === "board" ? "" : st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
 /* the text to post with the image: what the image says, the line that leads to the page, and the link that opens the same view;
    within X's 280, a link counted as 23 (say.js, post) */
 const mkText = (st, url) => sayLink(PQSay.of(mkFacts(st)).post, url);
@@ -6769,8 +6777,8 @@ function renderMake() {
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
           <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("")}</datalist>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
-        <fieldset><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
-        <label class="mk-by"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
+        <fieldset id="mk-size-f"><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
+        <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
       </form>
       <div class="mk-out">
         <div class="mk-cv" id="mk-cv-box"><canvas id="mk-cv" width="1200" height="675" role="img" aria-label="${esc(L("mk_title"))}"></canvas><p class="mk-wait" id="mk-wait">${esc(L("mk_wait"))}</p><div class="mk-none" id="mk-none" role="status" hidden>${ICON_IMG}<b>${esc(L("mk_empty"))}</b><span id="mk-none-d"></span><button type="button" class="btn sm" id="mk-none-go">${esc(L("mk_go_pick"))} ↓</button></div></div>
@@ -6779,6 +6787,7 @@ function renderMake() {
         <label class="mk-t"><span>${esc(L("mk_text"))}</span><textarea id="mk-text" rows="6" readonly></textarea></label>
         <div class="row-btns"><button type="button" class="btn" id="mk-copy-t">${esc(L("mk_copy_t"))}</button><a class="btn" id="mk-x" target="_blank" rel="noopener" href="#">${esc(L("mk_post_x"))} ↗</a><a class="btn" id="mk-tg" target="_blank" rel="noopener" href="#">${esc(L("mk_post_tg"))} ↗</a></div>
         <p class="note-small" id="mk-land-p">${esc(L("mk_link"))}${CO()}<a id="mk-land" href="#"></a></p>
+        <p class="note-small" id="mk-fix" hidden>${esc(L("mk_fix"))}${CO()}<a href="${D.base}${BOARD_IMG}">${esc((D.public_root + BOARD_IMG).replace(/^https?:\/\//, ""))}</a></p>
         <p class="note-small">${esc(L("mk_note"))}${SEP(L("mk_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
       </div>
     </div>
@@ -6798,11 +6807,13 @@ function renderMake() {
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
   const $ = (id) => document.getElementById(id);
-  const cv = $("mk-cv");
+  const cv = $("mk-cv"), mkFile = () => st2.k === "board" ? `post-quantum-progress-board-${D.asof}${lang === "zh" ? "-zh" : ""}` : `post-quantum-${st2.k}-${st2.z}`;
+  if (st2.k === "board") { cv.width = 1080; cv.height = 1440; } /* the room it will take, before it is drawn */
   const sync = () => {
     document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g, range: st2.r, gran: st2.i }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur)); });
     const picks = mkPicks(st2.k) || (st2.k === "overview" && st2.s === "pick");
     $("mk-scope").hidden = !(mkPicks(st2.k) || st2.k === "overview"); $("mk-scope-seg").hidden = st2.k !== "overview";
+    ["mk-size-f", "mk-by-f"].forEach((id) => { $(id).hidden = st2.k === "board"; }); $("mk-fix").hidden = st2.k !== "board";
     $("mk-g-f").hidden = st2.k !== "overview"; $("mk-att-f").hidden = st2.k !== "attention"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
     const flC = st2.k === "flash" && flFrom && mkFlash().length ? D.chains.find((x) => x.id === flFrom) : null;
     $("mk-fl-n").hidden = !flC; $("mk-fl-n").textContent = flC ? L("mk_fl_other")(name(flC)) : "";
@@ -6833,6 +6844,7 @@ function renderMake() {
     try { await window.PQCards.draw(job, tmp); } catch (e) { if (me === drawing) $("mk-wait").textContent = L("mk_fail"); return; }
     if (me !== drawing) return;
     cv.width = w; cv.height = h; cv.getContext("2d").drawImage(tmp, 0, 0); cv.style.aspectRatio = `${w} / ${h}`;
+    cv.setAttribute("aria-label", st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
     $("mk-wait").hidden = true;
     blob = await new Promise((r) => tmp.toBlob(r, "image/png"));
     const land = mkLanding(st2), text = mkText(st2, land);
@@ -6840,7 +6852,7 @@ function renderMake() {
     $("mk-x").href = `https://x.com/intent/post?text=${encodeURIComponent(text.replace(land, "").trim())}&url=${encodeURIComponent(land)}`; /* the address once, in its own url value */
     $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(land)}&text=${encodeURIComponent(text.replace(land, "").trim())}`;
     $("mk-dl").disabled = false;
-    const file = new File([blob], `post-quantum-${job.kind}-${st2.z}.png`, { type: "image/png" });
+    const file = new File([blob], `${mkFile()}.png`, { type: "image/png" });
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;
     $("mk-share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] })); $("mk-share").disabled = false;
     $("mk-share").onclick = () => navigator.share({ files: [file], text }).then(() => made(st2.k, "share")).catch(() => {});
@@ -6876,7 +6888,7 @@ function renderMake() {
   let holdURL = "";
   const hold = () => { if (!blob) return; if (holdURL) URL.revokeObjectURL(holdURL); holdURL = URL.createObjectURL(blob); $("mk-hold-i").src = holdURL; $("mk-hold").hidden = false; };
   const unhold = () => { $("mk-hold").hidden = true; };
-  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); if (IN_APP) hold(); made(st2.k, "download"); });
+  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${mkFile()}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); if (IN_APP) hold(); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); hold(); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
   $("mk-x").addEventListener("click", () => made(st2.k, "x"));

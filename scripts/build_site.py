@@ -3514,7 +3514,7 @@ def in_search(d, rel):
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco')
+MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
 MARKERS = ('from/x', 'from/tg') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
@@ -3684,7 +3684,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, board=S.board_facts(views, lang, asof, stp), **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
         # /compare/ lists the largest chains with a link to each pair among them (COMPARE_TOP)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_TOP]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids, side=side), '', '', None))
@@ -3977,8 +3977,10 @@ def main():
     by_id = {v['id']: v for v in views}
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'size': z, 'path': f"chains/{f['id']}/", 'f': S.news_facts(f, by_id[f['id']], lang, S.up_of(views))},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
+    # 0.7.32: the post-quantum progress board, drawn with the day's data at every deploy, always at board/en.png and board/zh.png
+    og_jobs += [{'lang': lang, 'rel': 'board/', 'job': {'kind': 'board', 'size': 'board', 'path': '', 'f': S.board_facts(views, lang, asof)}, 'file': f'board/{lang}.png'} for lang in ('en', 'zh')]
     og_files = {j['file'] for j in og_jobs}
-    og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
+    og_copies = OGP.copies(OGP.load(), {f for f in og_files if f.startswith('og/')})
     og_files |= {dst for dst, _ in og_copies}
     (out / 'og').mkdir(exist_ok=True)
     (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
@@ -4159,7 +4161,7 @@ def main():
                     '', f"og/{lang}/home.png", '#chains', '全部链' if lang == 'zh' else 'All chains')
     og_jobs += share_jobs
     og_files = {j['file'] for j in og_jobs}
-    og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
+    og_copies = OGP.copies(OGP.load(), {f for f in og_files if f.startswith('og/')})
     og_files |= {dst for dst, _ in og_copies}
     (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
 
