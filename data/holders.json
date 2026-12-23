@@ -364,8 +364,8 @@
    "zh": "关注是否出现针对配置 274 的公开分析；截至 2026-11-27 尚未找到。"
   },
   "action": {
-   "en": "Nothing to do for a new address. Coins on an address from before the upgrade of 1 Feb 2023 can be moved to a new one.",
-   "zh": "新地址不用做什么；2023-02-01 升级前的旧地址，可以把币转到新地址。"
+   "en": "Nothing to do for a new address. An address from before the upgrade of 1 Feb 2023 uses key parameters that were broken in 2022; its coins can be moved to a new one.",
+   "zh": "新地址不用做什么。2023-02-01 升级前的旧地址，用的那组密钥参数 2022 年已被攻破，可以把币转到新地址。"
   },
   "stage": 5,
   "answer": {
