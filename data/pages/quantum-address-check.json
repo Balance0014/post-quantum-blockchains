@@ -204,6 +204,10 @@
     "en": "Nothing is on this address now, so there is nothing here to take.",
     "zh": "这个地址现在是空的，没有币可以被转走。"
    },
+   "early": {
+    "en": "A quantum computer needs the public key to start from, and we did not find this one. If it is not visible yet, the first spend will show it.",
+    "zh": "量子计算机要先有公钥才能下手，而我们没有找到它。如果它还没有公开，第一次花费之后就会公开。"
+   },
    "no": {
     "en": "A quantum computer needs the public key to start from, and we did not find this one. It becomes visible the first time you spend or send.",
     "zh": "量子计算机要先有公钥才能下手，而我们没有找到它。第一次花费或转出之后，它就会公开。"

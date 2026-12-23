@@ -96,6 +96,7 @@ test.describe('The address check', () => {
       await expect(title(page), id).toBeVisible();
       const early = !!by(id).expect.early;
       await expect(page.locator('.adr-w'), id).toHaveText(early ? [U.early[lang]] : []);
+      if (early) await expect(page.locator('.adr-r'), id).toContainText(U.m.early[lang]);
       if (early) await expect(page.locator('.adr-f'), id).not.toHaveText(/\b0 BTC/);
       if (early) await expect(page.locator('.adr-w + h3'), 'the note stands with the finding, above everything else').toHaveCount(1);
     }

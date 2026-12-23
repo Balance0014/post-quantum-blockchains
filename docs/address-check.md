@@ -31,8 +31,9 @@ or Ethereum address whether its public key is already visible on chain. The chec
 7. For an Ethereum address that has sent nothing it asks for the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and
    Avalanche. One key has one address on all of them.
 
-Not covered: P2PK outputs under a `1…` address other than block 0's, messages signed off chain, other networks, Bitcoin keys used on forks such as Bitcoin Cash, extended public keys shared
-with others, bare multisig outputs. The result says so.
+Not covered: P2PK outputs under a `1…` address other than block 0's, messages signed off chain, other networks, Bitcoin keys used on
+forks such as Bitcoin Cash, extended public keys
+shared with others, bare multisig outputs. The result says so.
 
 Input that could be a private key, a recovery phrase or an extended public key is refused and cleared before any request. A
 64-character hexadecimal text is refused too: it can be a private key.
