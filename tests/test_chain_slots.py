@@ -190,7 +190,7 @@ class SameSlots(Built):
             cells = re.findall(r'<tr class="row[^"]*" data-id="([^"]+)">\s*<td class="c-chain">(.*?)</td>', self.html(pre + 'index.html'), re.S)
             self.assertGreater(len(cells), 10)  # the rows in the page as it is sent; tests/e2e/pages.spec.js reads all of them
             for cid, cell in cells:
-                own = {re.split(r'\s+', x)[0] for x in re.findall(r'<span class="([^"]+)"', cell)} - {'cic', 'nmr', 'sub', 'newb', 'rk', 'sdot', 'term'}
+                own = {re.split(r'\s+', x)[0] for x in re.findall(r'<span class="([^"]+)"', cell)} - {'cic', 'nmr', 'nmt', 'sub', 'newb', 'rk', 'sdot', 'term'}
                 self.assertEqual(own, set(), f'{lang} {cid}: {cell[:300]}')
 
 
@@ -279,6 +279,13 @@ class OwnPageOnly(Built):
             self.assertIn('<meta name="robots" content="noindex">', h)
             self.assertIn(f'<a href="{to}">', h)
         self.assertNotIn('view-broken', self.html('sitemap.xml'))
+
+    def test_a_chain_has_one_name(self):
+        """0.7.31: "Gate Layer / GateChain" was the one record with two names, and the one row of two lines on a computer. The other name
+        belongs in aliases, where search finds it."""
+        chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        self.assertEqual([c['name'] for c in chains if re.search(r'[/|(（]|, ', c['name'])], [])
+        self.assertIn('GateChain', next(c for c in chains if c['id'] == 'gate-layer')['aliases'])
 
 
 if __name__ == '__main__':

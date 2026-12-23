@@ -48,5 +48,16 @@ class PqPages(unittest.TestCase):
         self.assertEqual([], bad[:20])
 
 
+    def test_hybrid_line_agrees_with_the_signature_table(self):
+        """"Hybrid signature: No" under a table that says two signatures are needed together (PQCH, Neural Engine Byte; until 0.7.31)."""
+        bad = []
+        for rel, page in self.pages():
+            if rel.startswith('chains/'):
+                t = re.sub(r'\s+', ' ', text_of(re.sub(r'<script.*?</script>', '', page, flags=re.S)))
+                if 'Hybrid signature No' in t and re.search(r'\(hybrid signature\)|both signatures required|together with (?:Schnorr|ECDSA|Ed25519)', t):
+                    bad.append(rel)
+        self.assertEqual([], bad)
+
+
 if __name__ == '__main__':
     unittest.main()
