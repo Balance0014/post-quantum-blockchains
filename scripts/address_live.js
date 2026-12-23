@@ -75,9 +75,9 @@ async function live() {
   await again((x) => x[2] !== "ok", 60000);
   const dead = (ch) => st.filter((x) => x[1] === ch).every((x) => x[2] !== "ok");
   for (let i = 0; i < 2 && (dead("btc") || dead("eth")); i++) await again((x) => x[1] && x[2] !== "ok", 270000);
-  for (const [n, , why] of st) { console.log(`${why.padEnd(5)} ${n}`); if (why === "odd") red.push(`${n}: the answer has another form, or browsers may no longer read it`); else if (why !== "ok") note("warning", `${n}: ${why}; the page uses the other source`); }
+  for (const [n, , why] of st) { console.log(`${why.padEnd(5)} ${n}`); if (why === "odd") red.push(`${n}: the answer has another form, or browsers may no longer read it`); else if (why !== "ok") note("warning", `${n}: ${why}; ${n === "PublicNode Ethereum" ? "until it is back the page can only show visible keys" : "the page uses the other source"}`); }
   for (const [ch, t] of [["btc", "Bitcoin"], ["eth", "Ethereum"]]) if (dead(ch)) red.push(`${t}: no source gives a usable answer`);
-  const wrong = async (l) => { const o = []; for (const c of l) { const r = await one(c, io), got = r.vis === null && ["down", "unread", "differ"].includes(r.k) ? null : BREAK === "result" ? "broken" : String(r.vis); console.log(`${got === null ? "none " : got === String(c.expect.vis) ? "ok   " : "WRONG"} ${c.id}: ${verdict(r)}`); if (got !== null && got !== String(c.expect.vis)) o.push(c); await sleep(2500); } return o; };
+  const wrong = async (l) => { const o = []; for (const c of l) { const r = await one(c, io), got = r.vis === null && ["down", "unread"].includes(r.k) ? null : r.k === "differ" ? "differ" : BREAK === "result" ? "broken" : String(r.vis); console.log(`${got === null ? "none " : got === String(c.expect.vis) ? "ok   " : "WRONG"} ${c.id}: ${verdict(r)}`); if (got !== null && got !== String(c.expect.vis)) o.push(c); await sleep(2500); } return o; };
   const w1 = await wrong(CASES.filter((c) => c.live)); let w2 = []; if (w1.length) { await sleep(fast ? 500 : 60000); w2 = await wrong(w1); }
   for (const c of w2) red.push(`${c.id}: the result is not "${c.expect.k}"`);
   for (const t of red) note("error", t); console.log(red.length ? "FAILED" : "OK: every endpoint answers in the documented form, or its partner does; the results are right"); return red.length ? 1 : 0;

@@ -173,8 +173,8 @@
     "zh": "这不代表你的地址有问题。请过一分钟再试。"
    },
    "differ": {
-    "en": "One source calls it a contract and the other does not. It may have changed a moment ago; try again in a minute.",
-    "zh": "一个来源说它是合约，另一个说不是，可能刚刚发生变化。请过一分钟再试。"
+    "en": "The two sources say different things about this address. It may have changed a moment ago; try again in a minute.",
+    "zh": "两个来源对这个地址的说法不一样，可能刚刚发生变化。请过一分钟再试。"
    }
   },
   "form": {
@@ -347,6 +347,10 @@
    "odd": {
     "en": "gave an answer we could not read",
     "zh": "回应的格式读不懂"
+   },
+   "alone": {
+    "en": "answered, but its word alone is not enough here",
+    "zh": "已回应，但只有它一家说，这里不采用"
    },
    "old": {
     "en": "could not show its data is current, so not used",
@@ -802,12 +806,16 @@
     {
      "list": [
       {
-       "en": "Two sources are asked at the same time. One that shows the key is enough, because a key on chain stays there.",
-       "zh": "同时问两个来源。只要有一个显示公钥已公开就够了，因为上了链就撤不回来。"
+       "en": "Two sources are asked at the same time. For Bitcoin, one that shows the key is enough, because a key on chain stays there.",
+       "zh": "同时问两个来源。查比特币时，只要有一个显示公钥已公开就够了，因为上了链就撤不回来。"
       },
       {
-       "en": "“Not visible” needs both to agree, or one that proves its data is current. Otherwise the result is “could not check”.",
-       "zh": "「没有看到」要两个来源一致，或者单个来源能证明数据是最新的。否则就显示「没有查到结果」。"
+       "en": "For Ethereum, PublicNode leads. If Pocket Network says something different, the result is “could not check”. If only Pocket Network answers, it can show a visible key, but never “not visible”.",
+       "zh": "查以太坊时，以 PublicNode 为主。Pocket Network 说法不同，就显示「没有查到结果」。只有 Pocket Network 回应时，它能说明公钥已公开，但不会据此说「没有看到」。"
+      },
+      {
+       "en": "“Not visible” needs both to agree, or one that proves its data is current (for Ethereum, only PublicNode counts). Otherwise the result is “could not check”.",
+       "zh": "「没有看到」要两个来源一致，或者单个来源能证明数据是最新的（以太坊只认 PublicNode）。否则就显示「没有查到结果」。"
       },
       {
        "en": "For scripts, the page reads the key itself and checks that it matches the address.",

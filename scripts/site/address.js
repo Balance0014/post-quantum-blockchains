@@ -167,8 +167,8 @@ const PQAddr = (() => {
   }
   /* asks several sources at once: [{name, ok, why, ...answer}], in their order; never rejects */
   const all = (list) => until(list, () => false);
-  /* the same, but does not wait for the others once one answer passes the test (they stay "late") */
-  const until = (list, test) => new Promise((done) => { const out = list.map(([name]) => ({ name, ok: false, why: "late" })); let n = 0; list.forEach(([name, p], i) => p.then((v) => { out[i] = { name, ok: true, v }; if (test(v)) done(out.slice()); }, (e) => { out[i] = { name, ok: false, why: e.why || "down" }; }).then(() => { if (++n === list.length) done(out.slice()); })); });
+  /* the same, but once an answer passes the test the others get only hold more milliseconds (then they stay "late") */
+  const until = (list, test, hold = 0) => new Promise((done) => { const out = list.map(([name]) => ({ name, ok: false, why: "late" })); let n = 0; list.forEach(([name, p], i) => p.then((v) => { out[i] = { name, ok: true, v }; if (test(v, i)) hold ? setTimeout(() => done(out.slice()), hold) : done(out.slice()); }, (e) => { out[i] = { name, ok: false, why: e.why || "down" }; }).then(() => { if (++n === list.length) done(out.slice()); })); });
 
   /* ---------- the scripts a spend publishes ---------- */
   const pushes = (h) => { const b = unhex(h), o = []; for (let i = 0; i < b.length;) { const op = b[i++]; let n = 0; if (op >= 1 && op <= 75) n = op; else if (op === 76) n = b[i++]; else if (op === 77) { n = b[i] | (b[i + 1] << 8); i += 2; } else if (op === 78) { n = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); i += 4; } if (n > 0) { if (i + n > b.length) return o; o.push(b.slice(i, i + n)); i += n; } } return o; };
@@ -247,14 +247,21 @@ const PQAddr = (() => {
     if (!top || (!seen && !await settled(io, "btc", rs, BTC))) return done({ k: "down", vis: null, src: rs });
     return done({ k: seen ? "key" : "keynew", vis: !!seen, src: rs, bal: top.v.bal, got: top.v.got, old: !!(seen && seen.v.old) });
   }
+  /* PublicNode leads. Pocket Network hands each question to an operator nobody can name, so its answer can stop a finding, never
+     overturn one or reassure: if the two say different things there is no answer; alone it may show a visible key, nothing else */
   async function eth(io, p) {
-    const rs = await until(ETH.map(([n, u]) => [n, rpc(io, u, 1, p.addr, true)]), (v) => v.contract || v.nonce > 0), top = best(rs), done = (r) => ({ chain: "eth", type: "eth", block: top ? top.v.block : 0, at: io.now(), src: rs, skip: [], ...r });
+    const says = (v) => (v.contract ? "contract" : v.nonce > 0 || v.deleg ? "key" : "none");
+    const rs = await until(ETH.map(([n, u]) => [n, rpc(io, u, 1, p.addr, true)]), (v, i) => i === 0 && says(v) === "key", io.hold || 2000), [a, b] = rs, only = !a.ok, top = a.ok ? a : b.ok ? b : null;
+    const done = (r) => ({ chain: "eth", type: "eth", block: top ? top.v.block : 0, at: io.now(), src: rs, skip: [], ...r });
     if (!top) return done({ k: "down", vis: null });
-    for (const r of rs) if (r.ok && top.v.block - r.v.block > 25) r.old = true; /* five minutes of blocks behind the other */
-    const live = rs.filter((r) => r.ok && !r.old), bal = top.v.bal, sent = live.filter((r) => !r.v.contract && r.v.nonce > 0).sort((a, b) => b.v.nonce - a.v.nonce)[0];
-    if (live.some((r) => r.v.contract)) return live.every((r) => r.v.contract) ? done({ k: "contract", vis: null, bal }) : done({ k: "differ", vis: null });
-    if (sent) return done({ k: sent.v.deleg ? "deleg" : "sent", vis: true, bal, n: sent.v.nonce });
-    if (!await settled(io, "eth", rs, ETH)) return done({ k: "down", vis: null });
+    const w = says(top.v), bal = only ? null : top.v.bal;
+    if (only && w !== "key") { b.alone = true; return done({ k: "down", vis: null }); }
+    if (!only && b.ok && says(b.v) !== w) return done({ k: "differ", vis: null });
+    if (w === "contract") return done({ k: "contract", vis: null, bal });
+    if (w === "key") return done({ k: top.v.deleg ? "deleg" : "sent", vis: true, bal, n: top.v.nonce, only });
+    /* nothing sent: both at the same height (25 blocks are five minutes), or PublicNode shows that its own newest block is recent */
+    if (b.ok && a.v.block - b.v.block > 25) b.old = true;
+    if (!(b.ok && Math.abs(a.v.block - b.v.block) <= 25) && !await settled(io, "eth", [a], ETH)) return done({ k: "down", vis: null });
     /* nothing sent on Ethereum: the same address on another network is the same key */
     const o = await all(NETS.map(([n, id, u]) => [n, rpc(io, u, id, p.addr, false)])), used = o.filter((r) => r.ok && !r.v.contract && r.v.nonce > 0).sort((a, b) => b.v.nonce - a.v.nonce), code = o.find((r) => r.ok && r.v.contract), out = { bal, nets: o };
     if (used.length) return done({ k: "net", vis: true, ...out, net: used.map((r) => r.name), n: used[0].v.nonce });
@@ -286,8 +293,8 @@ function initAddress() {
     const nets = r.net || r.okNets || [], v = { keys: r.keys, b: N0(r.at0 || 0), n: N0(r.n || 0), net: and(nets), nets: and(nets), form: u.form[r.twin] || "" };
     const why = fill(u.k[r.k === "spent" && r.wait ? "wait" : r.k === "script" && r.keys > 1 ? "scripts" : r.k === "hidden" ? (btc ? (r.early ? "btcold" : "btcno") : nets.length ? "ethno" : "ethno1") : r.k], v);
     const empty = btc && r.bal === 0, d = u.d, does = r.k === "keynew" || !look || look === "na" ? [] : btc ? (look === "no" ? d.btcno : r.k === "tap" ? [d.btcyes[0], d.btcyes[2]] : empty ? d.btcempty : d.btcyes) : look === "yes" ? d.ethyes : d.ethno;
-    const warn = [...(r.early ? [u.early] : []), ...(r.vis === false && r.src.filter((x) => x.ok && !x.old).length === 1 ? [fill(u.one, { src: r.src.find((x) => x.ok && !x.old).name })] : []), ...(btc ? r.skip.map((s) => u.skip[s]) : r.skip.length ? [fill(u.skip.nets, { nets: and(r.skip) })] : [])];
-    const src = [...r.src, ...(r.nets || [])].map((x) => `<li>${esc(x.name)}${CO()}${esc(u.src[x.ok ? (x.old && r.vis !== true ? "old" : "ok") : x.why])}</li>`).join("");
+    const warn = [...(r.early ? [u.early] : []), ...((r.vis === false || r.only) && r.src.filter((x) => x.ok && !x.old).length === 1 ? [fill(u.one, { src: r.src.find((x) => x.ok && !x.old).name })] : []), ...(btc ? r.skip.map((s) => u.skip[s]) : r.skip.length ? [fill(u.skip.nets, { nets: and(r.skip) })] : [])];
+    const src = [...r.src, ...(r.nets || [])].map((x) => `<li>${esc(x.name)}${CO()}${esc(u.src[x.ok ? (x.alone ? "alone" : x.old && r.vis !== true ? "old" : "ok") : x.why])}</li>`).join("");
     const tx = r.tx ? "https://mempool.space/tx/" + r.tx : r.k === "p2pk" ? "https://mempool.space/tx/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b" : "";
     const now = new Date(r.at), two = (n) => String(n).padStart(2, "0"), time = `${fmtDate(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`)} ${two(now.getHours())}:${two(now.getMinutes())}`;
     const p = (t, c) => (t ? `<p${c ? ` class="${c}"` : ""}>${esc(t)}</p>` : ""), part = r.early || r.k === "p2pk", hold = part && !r.bal ? "" : amount(r); /* part: coins in the earliest outputs are not in the balance, so it is given as what the sources list, and never as zero */

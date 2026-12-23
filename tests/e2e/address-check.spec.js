@@ -16,7 +16,7 @@ const by = (id) => CASES.find((c) => c.id === id);
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
 const M = 'https://mempool.space/api', B = 'https://blockstream.info/api';
 
-// Answers the endpoints from the recording of one case; how(url) may return "down", "busy", "odd" or "hang" for a host. Returns the
+// Answers the endpoints from the recording of one case; how(url) may return "down", "busy", "odd" or "hang" for a host, or {n, code}: an Ethereum account. Returns the
 // addresses asked, for the privacy checks.
 async function answer(page, id, how = () => '') {
   const asked = [], rec = () => { const i = typeof id === 'function' ? id() : id; return i ? REC[i].answers : {}; };
@@ -29,6 +29,7 @@ async function answer(page, id, how = () => '') {
     if (h === 'busy') return route.fulfill({ status: 429, headers: CORS, contentType: 'text/plain', body: 'Too Many Requests' });
     if (h === 'odd') return route.fulfill({ status: 200, headers: CORS, contentType: 'text/html', body: '<!doctype html><title>Welcome</title>' });
     if (h === 'hang') return undefined;
+    if (h && h.n !== undefined) return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(JSON.parse(body).map((x) => ({ jsonrpc: '2.0', id: x.id, result: { eth_chainId: '0x1', eth_getTransactionCount: '0x' + h.n.toString(16), eth_getCode: h.code || '0x', eth_getBalance: '0x1', eth_blockNumber: '0x1973fee' }[x.method] }))) });
     const k = body ? `${url.replace(/\/$/, '')} ${body}` : url, hit = [k, k.replace(M, B), k.replace(B, M)].find((x) => x in rec());
     if (!hit) return route.fulfill({ status: 503, headers: CORS, body: '' });
     return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(rec()[hit]) });
@@ -99,6 +100,25 @@ test.describe('The address check', () => {
       if (early) await expect(page.locator('.adr-r'), id).toContainText(U.m.early[lang]);
       if (early) await expect(page.locator('.adr-f'), id).not.toHaveText(/\b0 BTC/);
       if (early) await expect(page.locator('.adr-w + h3'), 'the note stands with the finding, above everything else').toHaveCount(1);
+    }
+  });
+
+  test('Ethereum: the two sources differ, or only one answers', async ({ page, u, lang }) => {
+    let pn, pk;
+    await answer(page, '', (x) => (x.includes('pocket') ? pk : x.startsWith('https://ethereum-rpc') ? pn : { n: 0 }));
+    await page.goto(u('quantum-address-check/'));
+    const src = page.locator('#adr-out details li'), one = (s) => [U.one[lang].replace('{src}', s)], addr = by('eth-never-sent').input;
+    for (const [a, b, head, warn] of [[{ n: 0 }, { n: 5 }, 'differ', []], [{ n: 5 }, { n: 0 }, 'differ', []], [{ n: 0 }, { n: 1, code: '0x60' }, 'differ', []],
+      ['down', { n: 5 }, 'yes', one('Pocket Network')], ['down', { n: 0 }, 'down', []], ['down', { n: 1, code: '0x60' }, 'down', []], [{ n: 5 }, 'busy', 'yes', []]]) {
+      [pn, pk] = [a, b];
+      await box(page).fill('');
+      await check(page, addr);
+      const n = JSON.stringify([a, b]);
+      await expect(title(page), n).toHaveText(U.v[head][lang]);
+      await expect(page.locator('.adr-w'), n).toHaveText(warn);
+      await expect(page.locator('.adr-go'), n).toHaveCount(head === 'yes' ? 1 : 0);
+      if (head === 'down') await expect(src.nth(1), n).toContainText(U.src.alone[lang]);
+      if (warn.length) await expect(page.locator('.adr-f'), 'no balance on one unnamed operator’s word').not.toContainText('ETH');
     }
   });
 

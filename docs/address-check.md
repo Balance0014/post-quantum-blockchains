@@ -18,17 +18,23 @@ or Ethereum address whether its public key is already visible on chain. The chec
 
 ## How a result is decided
 
-1. **Visible** needs one source that shows it, because what is on chain stays there.
+1. **Visible** needs one Bitcoin source that shows it, because what is on chain stays there. Ethereum: see 3.
 2. **Not visible** needs two sources that agree and are at the same height (two blocks apart at most on Bitcoin, 25 on Ethereum), or one
    source whose newest block is recent (three hours on Bitcoin, 15 minutes on Ethereum). The result says when only one answered.
-3. Anything else is **could not check**. An answer in an unexpected form counts as a failure, never as "nothing found".
-4. For a spent `3…` or long `bc1q…` address the page reads up to three pages of transactions, takes the script from a spend, checks that
+3. On Ethereum, PublicNode leads, because Pocket Network hands each request to an operator nobody can name:
+   - The two say different things (key visible, contract, or neither): **could not check**, the sources disagree. When PublicNode shows a
+     key first, the page waits up to two more seconds for Pocket Network.
+   - Only Pocket Network answers: a visible key is reported, with the line that only one source answered and without a balance. Anything
+     else it says is **could not check**.
+   - Only PublicNode answers: as in 1 and 2. Pocket Network's block number never makes PublicNode's data count as old; its own newest block does.
+4. Anything else is **could not check**. An answer in an unexpected form counts as a failure, never as "nothing found".
+5. For a spent `3…` or long `bc1q…` address the page reads up to three pages of transactions, takes the script from a spend, checks that
    it hashes to the address and reads the keys in it. A script without a key is reported as such.
-5. Early P2PK outputs under a `1…` address: the sources do not list them there, and no source we found both lists them and allows this
+6. Early P2PK outputs under a `1…` address: the sources do not list them there, and no source we found both lists them and allows this
    use. The page knows the one in block 0. Every other `1…` address without a spend gets a note beside the result: an early type of
    payment (mostly 2009–2010) may already show the key, and this page cannot see that type or the coins in it.
-6. For an unspent `1…` or short `bc1q…` address it also asks about the other two addresses the same key can have.
-7. For an Ethereum address that has sent nothing it asks for the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and
+7. For an unspent `1…` or short `bc1q…` address it also asks about the other two addresses the same key can have.
+8. For an Ethereum address that has sent nothing it asks for the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and
    Avalanche. One key has one address on all of them.
 
 Not covered: P2PK outputs under a `1…` address other than block 0's, messages signed off chain, other networks, Bitcoin keys used on
@@ -67,5 +73,5 @@ The page has no analytics script, so its visits are not counted.
   widely published addresses. `node scripts/address_live.js --replay` runs them on recorded answers; `--record` records them again.
 - `python3 -B tests/test_address_check.py`: the cases, the rules when sources fail, and the built page.
 - `node scripts/address_live.js`: the daily check of the live endpoints. One source down is a warning. It fails when an endpoint
-  changes its form or stops allowing browsers, when a result is wrong twice, or when a chain has no source left.
+  changes its form or stops allowing browsers, when a result is wrong or the sources disagree twice in a row, or when a chain has no source left.
 - `tests/e2e/address-check.spec.js`: the page in a browser, on recorded answers.
