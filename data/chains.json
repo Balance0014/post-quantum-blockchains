@@ -13855,24 +13855,8 @@
    ],
    "network": {
     "probe": {
-     "url": "https://rpc.polkadot.io",
-     "height_only": true,
-     "steps": [
-      {
-       "url": "https://rpc.polkadot.io",
-       "method": "POST",
-       "body": {
-        "id": 1,
-        "jsonrpc": "2.0",
-        "method": "chain_getHeader",
-        "params": []
-       },
-       "extract": {
-        "height": "result.number"
-       }
-      }
-     ],
-     "height_fmt": "hex"
+     "preset": "substrate",
+     "url": "https://rpc.polkadot.io"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/polkadot/constants/src/lib.rs",
@@ -34757,24 +34741,8 @@
    ],
    "network": {
     "probe": {
-     "url": "https://kusama-rpc.polkadot.io",
-     "steps": [
-      {
-       "url": "https://kusama-rpc.polkadot.io",
-       "method": "POST",
-       "body": {
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "chain_getHeader",
-        "params": []
-       },
-       "extract": {
-        "height": "result.number"
-       }
-      }
-     ],
-     "height_only": true,
-     "height_fmt": "hex"
+     "preset": "substrate",
+     "url": "https://kusama-rpc.polkadot.io"
     },
     "view_url": "https://kusama.subscan.io/",
     "source_kind": "project",
