@@ -171,6 +171,9 @@ class ScenarioSample(unittest.TestCase):
                 # availability
                 cov = coverage_of(rep)
                 word = (COV_ZH if lang == 'zh' else COV_EN)[cov]
+                own = rep.get('test_network')  # its own experiment, not the public testnet holders know: the page says "test network" (tnSay in app.js)
+                if cov == 'testnet' and own and 'public testnet' not in own['kind']['en']:
+                    word = '仅独立测试网' if lang == 'zh' else 'Test network only'
                 if word not in shown:
                     faults.append(f'{cid} {lang}: availability {word!r} not on the page')
                 # agility

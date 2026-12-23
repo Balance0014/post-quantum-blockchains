@@ -124,6 +124,10 @@
   "nexus": {
    "en": "The home page gives 78,000,000 NXS as the most that is mined; the wiki it links to and the node code keep issuing new coins after that.",
    "zh": "官网首页写最多挖出 78,000,000 NXS；它链到的维基页和节点代码则在那之后仍持续增发。"
+  },
+  "mochimo": {
+   "en": "The maximum of 76,493,180 MCM was set under proof of work. The reward rule used since November 2026 states no end, so we do not repeat that number.",
+   "zh": "76,493,180 MCM 的上限是工作量证明时期定的。2026 年 11 月起的出块奖励规则没有写终点，所以这里不再写这个数。"
   }
  }
 }

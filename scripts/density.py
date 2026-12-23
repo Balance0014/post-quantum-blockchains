@@ -170,6 +170,9 @@ def sentences(text, lang):
 # patrol failed on BNB Chain only because two milestones on the same day shared "于 2026-12-2"; a shared day is not a fact
 # written twice. 0.7.30: "截至 2026-12-22" (as of) under two figures is the same case. A date with any more words around it still counts.
 DATE_ONLY = re.compile(r'(?:(?:[于在]|截至)\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{2}:\d{2}(?:\s*UTC)?)?')
+# 0.7.32 (12-24): two events of one chain on one day are two rows that begin with the same date and name (Conflux, 7 December): a label, not a
+# sentence written twice. Only a short name after the date is let through.
+DATE_NAME = re.compile(r'\d{4}-\d{2}-\d{2}\s*[^\s\d，。；：、,.;:]{1,6}')
 
 
 def repeated_phrases(blocks, n, kinds=None):
@@ -196,7 +199,7 @@ def repeated_phrases(blocks, n, kinds=None):
                 k = e + n
             else:
                 k += 1
-    return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()))
+    return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()) and not DATE_NAME.fullmatch(p.strip()))
 
 
 # 12-23: nor the "Archived" copy beside a source: the daily patrol adds one whenever it finds one (data/source-archive.json), and
@@ -261,7 +264,7 @@ def check_page(path, lang):
     # the "who" line of a post is a label (see the note above), so it is left out here too
     sents = collections.Counter(s for _, t, _, kind in p.out if kind not in LABEL and not is_template_row(t, lang)
                                 for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
-    repeated = [(s, n) for s, n in sents.items() if n > 1]
+    repeated = [(s, n) for s, n in sents.items() if n > 1 and not DATE_NAME.fullmatch(s.strip())]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
     words = JUDGE_ZH if lang == 'zh' else JUDGE_EN
     text = '\n'.join(blocks)

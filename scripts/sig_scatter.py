@@ -153,6 +153,7 @@ RULES = (
     (r'^SPHINCS\+', r'128f', 'sphincs128f'),
     (r'^Dilithium', r'Dilithium3', 'dilithium3'),
     (r'^Dilithium', r'Dilithium5', 'dilithium5'),
+    (r'^Dilithium$', r'^\(4,3,6,4,325,80\)$', 'cellframe-dilithium-m1'),
     (r'^UOV', r'OV-Ip', 'uovip'),
     (r'^UOV$', r'UOV-Is-pkc', 'uovc'),
     (r'^Rainbow$', r'Rainbow\(16,72,8,48\)', 'raq-rb-16-72-8-48'),

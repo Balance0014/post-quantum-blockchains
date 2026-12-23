@@ -1447,7 +1447,7 @@
    "code": {
     "state": "merged",
     "covers": "nodes_validators",
-    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5515"
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5517"
    }
   },
   "decred": {
@@ -1494,9 +1494,18 @@
    }
   },
   "conflux": {
-   "need": {
-    "zh": "一份抗量子 CIP 合并进提案库",
-    "en": "A post-quantum CIP merged"
+   "path": {
+    "1": {
+     "date": "2026-12-07",
+     "url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153",
+     "en": "A Conflux developer published prototype code for post-quantum signatures.",
+     "zh": "Conflux 开发者公开了抗量子签名的原型代码。"
+    }
+   },
+   "now": {
+    "en": "Accounts can sign with ML-DSA-44, only on the development network net8888.",
+    "zh": "账户能用 ML-DSA-44 签名，只限开发网络 net8888。",
+    "date": "2026-12-07"
    },
    "targets": [
     {
@@ -1514,13 +1523,9 @@
     }
    ],
    "code": {
-    "state": "test_branch",
+    "state": "running_testnet",
     "covers": "accounts",
-    "url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
-   },
-   "proposal": {
-    "kind": "plan",
-    "url": "https://forum.conflux.fun/t/24813"
+    "url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
    }
   },
   "iota": {
@@ -1547,6 +1552,23 @@
   },
   "akash": {
    "targets": [
+    {
+     "date": "2027-02-15",
+     "due": "testnet",
+     "zh": "公开测试网上可用、可换密钥",
+     "en": "Account keys and key changes on a public testnet",
+     "set_by": "draft",
+     "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md",
+     "checked": true,
+     "say": {
+      "en": "By 15 Feb 2027",
+      "zh": "2027-02-15 前"
+     },
+     "by": {
+      "en": "from the draft AEP-97",
+      "zh": "草案 AEP-97 里写的"
+     }
+    },
     {
      "date": "2027-03-31",
      "due": "mainnet",

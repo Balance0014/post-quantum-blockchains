@@ -502,6 +502,14 @@
     "en": "Raised from 0 to 1: a 2026-12-07 commit on the pq-signatures-poc branch of conflux-rust adds post-quantum transaction signatures as a prototype. No release, CIP or testnet.",
     "zh": "由 0 升为 1：conflux-rust 的 pq-signatures-poc 分支上 2026-12-07 的一个提交以原型形式加入抗量子交易签名。没有版本、CIP 或测试网。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
+   },
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and two ML-DSA-44 transfers are on it. We had read the prototype branch, not the network's own branch.",
+    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有两笔 ML-DSA-44 转账。此前我们只读了原型分支，没有读这个网络自己的分支。",
+    "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
    }
   ],
   "litecoin": [

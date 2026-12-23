@@ -594,8 +594,8 @@
    "zh": "Mochimo 每笔转账都用 WOTS+ 一次性签名，抗量子签名就是默认。"
   },
   "signal": {
-   "en": "Watch for a node release matching the website's proof-of-stake claim; signing stays WOTS+ for now.",
-   "zh": "关注与官网所称权益证明相匹配的节点发布；目前签名仍为 WOTS+。"
+   "en": "Watch for the code of the proof-of-stake node, which is not public yet; Mochimo says signing stays WOTS+.",
+   "zh": "关注权益证明版节点的代码，目前还没有公开；Mochimo 说签名仍用 WOTS+。"
   },
   "action": {
    "en": "Nothing to move: Mochimo has signed with WOTS+ since the 2018 launch, so there are no classical-key coins.",
@@ -617,8 +617,8 @@
    "zh": "QRL 1.x 主网的所有账户自 2018 年 6 月上线起，就使用基于哈希的 XMSS 签名。"
   },
   "signal": {
-   "en": "Watch for the public release of QRL 2.0 RC1 and then its mainnet, which moves to ML-DSA and proof of stake; the project says launch depends on audits.",
-   "zh": "关注 QRL 2.0 候选版 RC1 的公开发布，以及之后的主网：它将改用 ML-DSA 和权益证明，项目方称上线取决于审计。"
+   "en": "Watch for the announcement of QRL 2.0 RC1 and then its mainnet, which moves to ML-DSA and proof of stake; the project says launch depends on audits.",
+   "zh": "关注 QRL 2.0 候选版 RC1 的正式宣布，以及之后的主网：它将改用 ML-DSA 和权益证明，项目方称上线取决于审计。"
   },
   "action": {
    "en": "Nothing to move, but XMSS is stateful, so use a wallet that tracks the one-time key index and never reuse an index.",
@@ -663,12 +663,12 @@
    "zh": "Abelian 主网每笔转账都用自研的格密码方案 PQRingCT 或 PQRingCTX，不是 ML-DSA。"
   },
   "signal": {
-   "en": "Watch for a date for Blanc, the next hard fork: Abelian says it is designed to support more than one post-quantum signature scheme.",
-   "zh": "关注下一次硬分叉 Blanc 的日期：Abelian 说它会支持不止一种抗量子签名方案。"
+   "en": "Watch for a confirmed date for Blanc, the next hard fork (its roadmap says 2027, to be confirmed), and for Abelian's report on whether the flaw disclosed in October was ever used.",
+   "zh": "关注下一次硬分叉 Blanc 的确定日期（路线图写 2027 年，待定），以及 Abelian 关于 10 月公开的漏洞是否被用过的说明。"
   },
   "action": {
-   "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis.",
-   "zh": "没有需要迁移的币：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。"
+   "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis. If you run a node, use abec v3.3.0 or later, which fixes the flaw disclosed in October 2026.",
+   "zh": "没有需要迁移的币：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。如果你运行节点，要用 abec v3.3.0 或更新的版本，它修复了 2026 年 10 月公开的漏洞。"
   },
   "stage": 5,
   "answer": {
@@ -682,12 +682,12 @@
  },
  "cellframe": {
   "today": {
-   "en": "New Cellframe wallets are Dilithium wallets by default, and the signing options the node offers are Dilithium, Falcon and SPHINCS+; the Dilithium is the project's own variant, not ML-DSA.",
-   "zh": "Cellframe 新钱包默认是 Dilithium 钱包，节点提供的签名选项为 Dilithium、Falcon、SPHINCS+；其中的 Dilithium 是项目自己的变体，不是 ML-DSA。"
+   "en": "New Cellframe wallets are Dilithium wallets by default, and the signing options the node offers are Dilithium, Falcon and SPHINCS+; the Dilithium is the older NIST round-2 version, not ML-DSA.",
+   "zh": "Cellframe 新钱包默认是 Dilithium 钱包，节点提供的签名选项为 Dilithium、Falcon、SPHINCS+；其中的 Dilithium 是 NIST 第二轮的旧版本，不是 ML-DSA。"
   },
   "signal": {
-   "en": "Watch for an independent way to confirm mainnet is running, such as a public block API; the mainnet date rests on the project's own Telegram post.",
-   "zh": "关注能否出现独立核实主网运行的途径，如公开的出块接口；主网日期目前只出自项目自己的 Telegram 帖子。"
+   "en": "Watch node 5.8: the project says coming network rules will keep older nodes out of consensus. It also says it may rework its bridge for the post-quantum era; that is not decided.",
+   "zh": "关注节点 5.8：项目称之后的链上规则会让旧版节点不能参与共识。它还说可能为抗量子时代重做跨链桥，还没有定。"
   },
   "action": {
    "en": "New wallets use it by default and there are no classical-key native coins to move; this rests on the current code, not the code at genesis.",
@@ -695,12 +695,12 @@
   },
   "stage": 5,
   "answer": {
-   "en": "New wallets use Dilithium by default, in the project's own variant, not ML-DSA.",
-   "zh": "新钱包默认用 Dilithium，是项目自己的变体，不是 ML-DSA。"
+   "en": "New wallets use Dilithium by default: an older version (NIST round 2), not ML-DSA.",
+   "zh": "新钱包默认用 Dilithium，是 NIST 第二轮的旧版本，不是 ML-DSA。"
   },
   "signs": {
-   "en": "Dilithium, the project's own variant",
-   "zh": "Dilithium，项目自己的变体"
+   "en": "Dilithium, an older version (NIST round 2)",
+   "zh": "Dilithium，NIST 第二轮的旧版本"
   }
  },
  "quantumcoin": {
@@ -709,8 +709,8 @@
    "zh": "自第 3,426,263 个区块起，QuantumCoin 默认使用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受。"
   },
   "signal": {
-   "en": "Watch the main repository for new releases; the latest is test-v2.0.85, with no newer commits as of 2026-11-27.",
-   "zh": "关注主代码库的新发布；最新是 test-v2.0.85，截至 2026-11-27 没有更新的提交。"
+   "en": "Watch 6 January 2027, 10:00 UTC: nodes switch to a new version of their encrypted connections. It uses the same ML-KEM key exchange and does not change signatures.",
+   "zh": "关注 2027-01-06 10:00（UTC）：节点之间的加密连接换用新版本，仍用同样的 ML-KEM 密钥交换，签名不变。"
   },
   "action": {
    "en": "Nothing to move: QuantumCoin has only ever signed with post-quantum hybrids, and coins under the earlier hybrid are still accepted.",
@@ -732,8 +732,8 @@
    "zh": "Neptune Cash 的花费由 STARK 证明中校验的哈希原像锁授权，不使用椭圆曲线签名。"
   },
   "signal": {
-   "en": "Watch for neptune-core releases that touch the proof system; the latest, v0.21.0 (2026-12-10), has no release notes.",
-   "zh": "关注涉及证明系统的 neptune-core 新版本；最新的 v0.21.0（2026-12-10）没有发布说明。"
+   "en": "Watch for the next hard fork: it is to bring a new version of Triton VM that fixes the soundness flaws reported on 7 December 2026.",
+   "zh": "关注下一次硬分叉：它会换上新版 Triton VM，修复 2026-12-07 通报的可靠性漏洞。"
   },
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; one address type uses an elliptic-curve key only to encrypt payment notifications, which affects privacy, not spending.",
@@ -755,8 +755,8 @@
    "zh": "Quantus 主网的普通转账用 ML-DSA-87 或 ML-DSA-65 签名，自 2026 年 9 月 9 日上线起即为默认。从虫洞地址转出时用的是零知识证明，不是签名。"
   },
   "signal": {
-   "en": "Watch Quantus node releases: SLH-DSA support was merged on 16 Dec 2026 (pull request #746) and is not yet in a release.",
-   "zh": "关注 Quantus 节点新版本：SLH-DSA 支持已于 2026-12-16 合并（PR #746），还没进入正式版本。"
+   "en": "Watch Quantus node releases: SLH-DSA support was merged on 16 Dec 2026 (pull request #746) and is not yet in a release; the roadmap lists hash-based signatures for Q1 2027.",
+   "zh": "关注 Quantus 节点新版本：SLH-DSA 支持已于 2026-12-16 合并（PR #746），还没进入正式版本；路线图把哈希签名列在 2027 年第一季度。"
   },
   "action": {
    "en": "Nothing to move: ML-DSA has been the default since launch; the app SDK creates ML-DSA-87 accounts and the command-line wallet creates ML-DSA-65 accounts.",
@@ -2505,21 +2505,21 @@
  },
  "conflux": {
   "today": {
-   "en": "Transactions use secp256k1 signatures; the post-quantum signatures exist only on a proof-of-concept branch with no public testnet.",
-   "zh": "交易仍用 secp256k1 签名；抗量子签名只存在于概念验证分支上，没有公开测试网。"
+   "en": "Nothing post-quantum on mainnet: accounts sign with secp256k1. ML-DSA-44 accounts work only on net8888, a development network.",
+   "zh": "主网还没有：账户用 secp256k1 签名。ML-DSA-44 账户只在开发网络 net8888 上能用。"
   },
   "signal": {
-   "en": "Watch for the dedicated post-quantum testnet the team says it will announce, and for a CIP.",
-   "zh": "关注团队称将公布的抗量子专用测试网，以及 CIP。"
+   "en": "Watch for the dedicated post-quantum testnet, whose start and way to join Conflux says it will announce, and for a CIP.",
+   "zh": "关注抗量子专用测试网，Conflux 说开放时间和参与方式会另行公布；还有 CIP。"
   },
   "action": {
    "en": "The Conflux team says users do not need to move assets now. Nothing can be switched on mainnet yet.",
    "zh": "Conflux 团队称用户现在不需要转移资产。主网上还没有可切换的选项。"
   },
-  "stage": 1,
+  "stage": 3,
   "answer": {
-   "en": "Transactions use secp256k1; post-quantum signing exists only on a prototype branch.",
-   "zh": "交易用 secp256k1 签名；抗量子签名只在原型分支里。"
+   "en": "Works only on net8888, a development network; mainnet accounts use secp256k1.",
+   "zh": "只在开发网络 net8888 上能用；主网账户用 secp256k1。"
   },
   "signs": {
    "en": "secp256k1",
@@ -2626,8 +2626,8 @@
    "zh": "secp256k1"
   },
   "when": {
-   "en": "Target: 31 March 2027, in AEP-97.",
-   "zh": "目标：2027-03-31（AEP-97）。"
+   "en": "Targets in the draft AEP-97: a public testnet by 15 February 2027, mainnet by 31 March 2027.",
+   "zh": "AEP-97 草案的目标：2027-02-15 前公开测试网，2027-03-31 前主网。"
   }
  },
  "theta": {
