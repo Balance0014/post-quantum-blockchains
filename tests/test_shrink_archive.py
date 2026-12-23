@@ -26,7 +26,7 @@ try:
 except ImportError:
     Image = None
 
-VERSION = ROOT / 'archive' / 'v' / '0.7.30'
+VERSION = ROOT / 'archive' / 'v' / '0.7.29'  # the last one stored in full colour (0.7.30 was redrawn with a palette)
 PICTURES = ('C01.png', 'C04-zh.png', 'cards/bitcoin.png', 'cards/ethereum-zh.png')
 
 

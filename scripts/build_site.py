@@ -55,7 +55,16 @@ CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https:
 ORIGIN = 'https://balance0014.github.io'
 
 
-def csp_meta(page, analytics):
+# 0.7.31: the only page that talks to other sites. When the reader presses Check on /quantum-address-check/, their browser sends the
+# address to these public endpoints (scripts/site/address.js: which, when and why; docs/address-check.md: their terms). Its policy
+# allows exactly them; every other page keeps connect-src 'self'. tests/test_address_check.py: the two lists are the same.
+TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
+                          'https://ethereum-rpc.publicnode.com', 'https://eth.api.pocket.network',
+                          'https://bsc-rpc.publicnode.com', 'https://base-rpc.publicnode.com', 'https://arbitrum-one-rpc.publicnode.com',
+                          'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com')}
+
+
+def csp_meta(page, analytics, connect=()):
     """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
     hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
     event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
@@ -68,13 +77,13 @@ def csp_meta(page, analytics):
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
              ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
-             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", ' '.join(["'self'", *(['https://cloudflareinsights.com'] if analytics else []), *connect])),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
 
 
-def add_csp(page, analytics):
-    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics), 1)
+def add_csp(page, analytics, connect=()):
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics, connect), 1)
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -382,6 +391,16 @@ PARAMS = ((r'ML-DSA-44', 'ML-DSA-44', 2, 'mldsa44'), (r'ML-DSA-65|Dilithium3', '
           (r'ML-DSA-87|Dilithium-5', 'ML-DSA-87', 5, 'mldsa87'), (r'Falcon-512', 'Falcon-512', 1, 'falcon512'),
           (r'Falcon-1024', 'Falcon-1024', 5, 'falcon1024'), (r'SLH-DSA-SHA2-128s', 'SLH-DSA-SHA2-128s', 1, 'slh128s'),
           (r'SLH-DSA-SHAKE-128s', 'SLH-DSA-SHAKE-128s', 1, 'slh128s'))
+
+
+# sig_sets params are ASCII (validate.py); the ones that hold words, in Chinese
+PARAMS_ZH = {'parameter set not stated': '未写明参数集', 'as defined in EIP-8141': '按 EIP-8141 的定义', 'BLAKE3, w=16 bits, 18 chains, 576 B': 'BLAKE3、w=16 位、18 条哈希链、576 B',
+             'BLAKE3, tree height 10 by default, 20 at most': 'BLAKE3、树高默认 10、最多 20', 'SHA-256, n=32, w=16, height 20 (65 B, 2820 B)': 'SHA-256、n=32、w=16、树高 20（65 B、2820 B）'}
+
+
+def sig_sets_view(c):
+    rows = c.get('sig_sets')
+    return [dict(r, params_zh=PARAMS_ZH[r['params']]) if r['params'] in PARAMS_ZH else r for r in rows] if rows else rows
 
 
 def algo_params(c, sizes):
@@ -841,7 +860,7 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks'):
         if h.get(k):
             out[k] = h[k]
     if not (h.get('answer') or LST.is_watch(c)):
@@ -942,7 +961,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': sig_sets_view(c), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1179,6 +1198,7 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
+    'quantum-address-check/': ('Paste an address to see if yours is. No sign-up and no seed phrase.', '粘贴地址就能查，不用注册，也不要助记词。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
@@ -1250,6 +1270,7 @@ def chain_card(app_html, where):
     rows = []
     for h, body in re.findall(r'<section class="hs"[^>]*><h2>(.*?)</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
         body = re.sub(r'<p class="(?:cite-src|since-line)[^"]*">.*?</p>', '', body, flags=re.S)
+        body = re.sub(r'<span class="ask-src">.*?</span>', '', body, flags=re.S)  # a holder question (0.7.31) ends on its source links
         body = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', body, flags=re.S)  # a basis in parts (0.7.4) has a ↗ source link after each part
         # a label ends a line on the page; read as one text it needs its mark: "ECDSA." and "Timing: no date on record"
         stop, colon = ('。', '：') if re.search(r'[\u4e00-\u9fff]', shown_text(h)) else ('.', ': ')
@@ -1359,7 +1380,7 @@ def archives():
 
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
-    optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
+    optional tool: "address" with ui (the tool's words; scripts/site/address.js), optional qa: {q: {en, zh}, ids: []} (the question its lede answers, as structured data), optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
     {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional), ordered: true (optional, a numbered list: write the items without their numbers)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
@@ -1374,10 +1395,16 @@ def text_pages():
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
         if doc.get('foot', '') not in PAGE_FOOT:
             sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
+        if doc.get('tool', 'address') not in TOOL_HOSTS:
+            sys.exit(f'{where}: tool must be one of {", ".join(TOOL_HOSTS)}')
         if doc.get('group') not in PAGE_GROUPS:
             sys.exit(f'{where}: group must be one of {", ".join(PAGE_GROUPS)}')
         out.append(check_text_doc(doc, where))
     return out
+
+
+# a tool's script is asked for together with app.js and runs before it (async = false keeps the order), so the tool is ready when the page says it is
+TOOL_JS = 's.async=false;var t=document.createElement("script");t.async=false;t.src="{src}";t.onerror=function(){pqE("js",t.src)};document.body.appendChild(t);'
 
 
 def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
@@ -2831,17 +2858,28 @@ def list_ld(views, lang, asof, url, origin_path):
 # page and the primary source behind it. They are text pages (rendered by renderProse) made here instead of in data/pages/,
 # because their words carry the counts. Not in the top menu ("menu": False): the home answer, the footer, the chain pages
 # and the questions page link them.
-ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2')
+ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2', 'quantum-resistant-privacy-coins')
+PRIVACY_COINS = 'data/privacy-coins.json'
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
 BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
+def privacy_coins():
+    """The answers of the privacy-coin page (0.7.31), written by hand from primary sources."""
+    return load(PRIVACY_COINS)
+
+
+ADDRESS_CHAINS = ('bitcoin', 'ethereum')  # the chains whose addresses /quantum-address-check/ can check
+
+
 def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
-    on the ML-DSA page; chains with an exposed-key figure on the threat page)."""
-    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + (['ethereum-layer-2'] if v['id'] == 'ethereum' else [])
+    on the ML-DSA page; chains with an exposed-key figure on the threat page; Ethereum on the layer 2 page; privacy coins on theirs)."""
+    return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
+        (['ethereum-layer-2'] if v['id'] == 'ethereum' else []) + \
+        (['quantum-resistant-privacy-coins'] if v['id'] in {c['id'] for c in privacy_coins()['coins']} else [])
 
 
 # /ethereum-layer-2/: what each network has published about post-quantum signatures, read at its own address on LAYER2_CHECKED.
@@ -3035,6 +3073,7 @@ def answer_pages(views, head, asof, gov=None):
                              'zh': '持币人今天能在主网上用抗量子方案签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
+                                 {'href': site + 'quantum-resistant-privacy-coins/', 'text': {'en': 'Privacy coins', 'zh': '隐私币'}},
                                  {'href': site + 'method/#stages', 'text': {'en': 'How stages are set', 'zh': '阶段怎么定'}},
                                  {'href': site + 'data/chains.csv', 'text': {'en': 'Download the data (CSV)', 'zh': '下载数据（CSV）'}}]}]},
         ],
@@ -3082,7 +3121,7 @@ def answer_pages(views, head, asof, gov=None):
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
                 ps = r['scheme']
-            return ' · '.join([ps.replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
+            return ' · '.join([PARAMS_ZH.get(ps, ps).replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
         seen, parts = set(), {'en': [], 'zh': []}
         for r in pick:
             k = piece(r, 0)
@@ -3189,13 +3228,66 @@ def answer_pages(views, head, asof, gov=None):
                                 *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)]}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
-                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
+                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a Bitcoin or Ethereum address', 'zh': '查一个比特币或以太坊地址'}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
                                  {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
         ],
         'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
         'sf': {'n': total, 'u': use},
     })
     pages.append(layer2_page(views))  # 0.7.30: Ethereum layer 2s, which have no chain page each
+    # 4. (0.7.31) which privacy coins are quantum resistant? For each one we track, two answers that must not be mixed: could coins be
+    # stolen, and could past payments be read (data/privacy-coins.json, each from a primary source). Its own question and heading, so
+    # it does not compete with the list page; coins we do not track are named as not checked, never given a stage
+    pc, at = privacy_coins(), {v['id']: v for v in views}
+    moved = [f"{c['id']} (written at stage {c['stage']}, now {at[c['id']]['stage'] if c['id'] in at else 'not listed'})" for c in pc['coins'] if c['id'] not in at or at[c['id']]['stage'] != c['stage']]
+    if moved:
+        sys.exit(f"{PRIVACY_COINS}: rewrite the answers and their stage: {', '.join(moved)}")
+    for x in pc['pending']:
+        if x['id'] in at:  # listed since: the page says it has no answer yet, and the build goes on
+            print(f"WARNING {PRIVACY_COINS}: {x['id']} is listed now: write its two answers and move it to `coins`")
+    P_LABEL = {'theft': {'en': 'Theft: ', 'zh': '被偷：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
+
+    def privacy_item(c, k):
+        text = {lang: f"{P_LABEL[k][lang]}{c[k][lang]}" for lang in ('en', 'zh')}
+        src = ([chain_l(at[c['id']])] if k == 'theft' else []) + c[k].get('src', [])
+        return {'text': text, 'src': src} if src else text
+    privacy_block = lambda c: {'label': {lang: f"{nm(at[c['id']])[lang]}{'（' if lang == 'zh' else ' ('}{at[c['id']]['ticker']}{'）' if lang == 'zh' else ')'}" for lang in ('en', 'zh')},
+                               'list': [privacy_item(c, 'theft'), privacy_item(c, 'past')]}
+    p_old, p_new = [c for c in pc['coins'] if c['group'] == 'classical'], [c for c in pc['coins'] if c['group'] == 'native']
+    names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
+    pages.append({
+        'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
+        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
+                    'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
+        'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
+        'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
+        'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
+                 'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
+        'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
+                       'The large privacy coins do not protect private payments with it yet: Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. '
+                       'Past payments are a separate matter: a later upgrade cannot hide what is already on chain.',
+                 'zh': f"从一开始就用抗量子密码的隐私币有 {names(p_new, 'zh')}，但都是小币。"
+                       '大的隐私币还没有用它保护隐私付款：Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。'
+                       '过去的付款是另一回事：已经在链上的内容，以后再升级也藏不回去。'},
+        'sections': [
+            {'id': 'larger', 'h': {'en': 'Privacy coins that still need an upgrade', 'zh': '还需要升级的隐私币'},
+             'tl': {'en': 'Two questions for each: could a quantum computer steal coins, and could it read past payments?', 'zh': '每个币两个问题：量子计算机会不会偷走币，会不会读出过去的付款。'},
+             'body': [privacy_block(c) for c in p_old]},
+            {'id': 'built-in', 'h': {'en': 'Privacy coins built on post-quantum cryptography', 'zh': '一开始就用抗量子密码的隐私币'}, 'body': [privacy_block(c) for c in p_new]},
+            {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
+             'body': [{'list': [{'text': {'en': f"Among the ten largest privacy coins on CoinGecko, we have not checked {join(pc['not_checked'], 'en')}. That says nothing about them.",
+                                          'zh': f"CoinGecko 市值前十的隐私币里，我们没有查过 {join(pc['not_checked'], 'zh')}。这不代表它们好或不好。"}, 'src': [pc['not_checked_src']]},
+                               *({'text': {'en': f"{x['name']}: we have not answered these two questions yet.", 'zh': f"{x['name']} 的这两个问题，我们还没有写结论。"} if x['id'] in at else
+                                   {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
+                                  'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'its page', 'zh': '它的页面'} if x['id'] in at else {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
+                      {'p': not_rating},
+                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
+                                 {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '隐私币抗量子吗？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
+        'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
+    })
     for p in pages:
         check_text_doc(p, f'answer page {p["slug"]}')
     return pages
@@ -3382,7 +3474,7 @@ def main():
             tok_reasons.append(r)
         tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
 
-    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
+    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
@@ -3497,7 +3589,7 @@ def main():
                                       'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
             if d.get('qa'):  # an answer page (answer_pages): its question answered by its first paragraph, and the chains it lists
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
-                ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
+                ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': d['qa'].get('day') or asof,
                        'mainEntity': [{'@type': 'Question', 'name': d['qa']['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': d['lede'], 'url': url}}]}]
                 if d['qa']['ids']:
                     by = {v['id']: v for v in views}
@@ -3749,6 +3841,7 @@ def main():
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang, rel)
+        tool = (d.get('doc') or {}).get('tool')  # 0.7.31: a page with a tool: its own script, no analytics (a reader types an address there), the tool's hosts in its policy
         if not title:  # 0.7.5 pages: the page's own heading
             h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
             title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
@@ -3787,7 +3880,8 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
-            'analytics': CF_BEACON if args.analytics else '',
+            'analytics': CF_BEACON if args.analytics and not tool else '',
+            'tool': TOOL_JS.replace('{src}', f'{base}assets/{tool}.js?v={version}') if tool else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(r.get('alt') or title),  # what the page's share image says (say.js)
         }
@@ -3803,7 +3897,7 @@ def main():
         page = page.replace('\x00css\x00', css)
         if d.get('wpage') or NOINDEX.match(rel):
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
-        page = add_csp(page, args.analytics)
+        page = add_csp(page, args.analytics and not tool, TOOL_HOSTS.get(tool, ()))
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')

@@ -2770,5 +2770,35 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .hs-b{display:grid;gap:8px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
 .hs-b p,.hs-b ul{margin:0}
 .hs-b b{color:var(--ink)}
+.ask h3{margin:0;font-size:inherit;line-height:inherit;font-weight:600;color:var(--ink)} /* 0.7.31: a holder's question, its answer and source */
+.ask-src{white-space:nowrap}
+.ask-src .bp-src{font-size:inherit;margin-inline-end:.25em}
 @media (min-width:641px){.hs-b{font-size:16px}}
 @media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}
+
+/* 0.7.31: the address check (/quantum-address-check/). Amber, not red: a visible key is a fact, not an alarm; "not visible" is
+   never green, which would read as a clean bill of health */
+.adr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);max-width:76ch}
+.adr-l{font-weight:600}
+.adr-row{display:flex;gap:var(--sp-2)}
+.adr-row input{flex:1;min-width:0;min-height:48px;padding:0 var(--sp-3);font:500 16px/1.4 var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-md)}
+.adr-row input[aria-invalid]{border-color:var(--bad)}
+.adr-row .btn{min-height:48px;padding:0 var(--sp-5)}
+.adr-row .btn[aria-busy]{opacity:.6}
+.adr-m:empty{display:none}
+.adr-m.bad{color:var(--bad)}
+.prose p.adr-key{font-weight:600}
+.adr-r{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-left:4px solid var(--unk);border-radius:var(--r-lg);max-width:76ch}
+.adr-r.is-yes{border-left-color:var(--warn)}
+.adr-r.is-no{border-left-color:var(--accent)}
+.prose .adr-r h2{display:flex;align-items:flex-start;gap:var(--sp-2);margin:0;line-height:1.3;outline:none}
+.adr-r h2 svg{flex:none;margin-top:4px}
+.is-yes h2 svg{color:var(--warn)}
+.is-no h2 svg{color:var(--accent)}
+.prose .adr-r h3{margin:var(--sp-1) 0 0;font-size:var(--t-lg)}
+.adr-f{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);color:var(--ink-2)}
+.prose .adr-r .adr-w{padding:var(--sp-2) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--r-md)}
+.adr-lim{color:var(--ink-2)}
+.adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+#adr-out:empty{display:none}
+.hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}

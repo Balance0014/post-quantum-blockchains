@@ -39,7 +39,7 @@ ROOT = B.ROOT
 DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'chart-algorithm-map.csv', 'stage-history.csv', 'x-posts-daily.csv')
 # data files a version may lack: archived when the build serves them. No version up to 0.7.30 has the daily X counts
 OPTIONAL_DATA = ('x-posts-daily.csv',)
-LAST_TRUECOLOUR = (0, 7, 30)  # up to here the archived PNGs are full colour and lack OPTIONAL_DATA; later ones have a palette
+LAST_TRUECOLOUR = (0, 7, 30)  # up to here the archived PNGs may be full colour (0.7.30 was redrawn with a palette) and lack OPTIONAL_DATA; later ones have both
 
 
 def number(version):

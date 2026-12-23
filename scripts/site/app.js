@@ -206,7 +206,7 @@ const UI = {
     checked_tag: "Site check", np_tag: "Not counted as progress", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", tl_nothing: (d) => `Site check ${d}: nothing public.`, k_supply: "Supply", k_algo_note: "Signing details",
     /* the chain page's opening line and its three short answers (scripts/answer.py; 0.7.30) */
     an_chk: (d) => [", ", `checked ${d}`, ": "], ha_sig: (n) => `Which signature does ${n} use now?`, ha_plan: (n) => `What is ${n}'s post-quantum plan?`, ha_act: (n) => `What can ${n} holders do now?`,
-    ha_nodate: "No date on record.", ha_when: "Timing", ha_next: "What to watch next", ha_noact: "Nothing to switch to yet.", ha_expo: (f) => `${f} have exposed public keys.`,
+    ha_nodate: "No date on record.", ha_when: "Timing", ha_next: "What to watch next", ha_noact: "Nothing to switch to yet.", ha_expo: (f) => `${f} have exposed public keys.`, ha_expo_pct: (f) => `${f} is behind a public key or script already on chain, by the count of a draft's author; we have not repeated it.`, ask: { exposed: "Is my public key already visible?", later: "What will I have to do later?", enough: "Is adding a new key enough?", private: "Is a post-quantum address private?", past: "What about past private payments?" },
     today_lead: (s, tool, wal) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : wal ? "Possible on mainnet." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
     own_src: { project: "Read from the project's own node or explorer, not an independent one.", community: "Read from a community-run explorer." },
@@ -289,6 +289,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
+    ac_go: "Check a Bitcoin or Ethereum address", ac_home: "Is your address exposed?", nf_addr: "This looks like an address, not a coin.",
     fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
@@ -592,7 +593,7 @@ const UI = {
     st_ok: "运行中", st_quiet: "运行中 · 代码 90 天无提交", st_ok_t: "测试网运行中", st_quiet_t: "测试网运行中 · 代码 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查", st_old: "超过 36 小时未查询",
     checked_tag: "本站核查", np_tag: "不计入进展", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, k_supply: "供应说明", k_algo_note: "签名细节",
     an_chk: (d) => ["，", `${d} 核对`, "："], ha_sig: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}现在用什么签名？`, ha_plan: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}的抗量子计划是什么？`, ha_act: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}持币人现在能做什么？`,
-    ha_nodate: "没有查到日期。", ha_when: "时间", ha_next: "接下来看什么", ha_noact: "目前没有可切换的选项。", ha_expo: (f) => `${f}${/[A-Za-z0-9]$/.test(f) ? " " : ""}的公钥已公开在链上。`,
+    ha_nodate: "没有查到日期。", ha_when: "时间", ha_next: "接下来看什么", ha_noact: "目前没有可切换的选项。", ha_expo: (f) => `${f}${/[A-Za-z0-9]$/.test(f) ? " " : ""}的公钥已公开在链上。`, ha_expo_pct: (f) => `${f}，公钥或脚本已在链上公开；这是一份草案作者的统计，我们没有重算。`, ask: { exposed: "我的公钥已经公开了吗？", later: "以后要做什么？", enough: "只加一把新密钥够吗？", private: "抗量子地址隐私吗？", past: "过去的隐私转账会被看到吗？" },
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需自己启用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
@@ -675,6 +676,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
+    ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
@@ -1441,9 +1443,9 @@ const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria
 /* 0.7.28 (老板 12-21: the card was too dense): the home answer ends on one link, the full list with sources; the other answer pages
    and the status list are linked from the footer, the chain pages and the list page itself */
 const ANS_LIST = "quantum-resistant-blockchains";
-const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a></p>` : "";
+const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}\u00a0→</a></p>` : "";
 /* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
-const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)} →</a>`).join("")}</nav>` : ""; };
+const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)}${SEP(x.nav)}→</a>`).join("")}</nav>` : ""; };
 const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu !== false); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
 
 /* ---------- shared chrome ---------- */
@@ -1701,7 +1703,7 @@ function filtered() {
 function stateQS() {
   const p = new URLSearchParams();
   for (const k of KEYS) if (state[k] != null) p.set(k, String(state[k]));
-  if (state.q.trim()) p.set("q", state.q.trim());
+  if (state.q.trim() && !isAddr(state.q)) p.set("q", state.q.trim()); /* an address stays out of our address bar */
   if (state.sort !== "default") p.set("sort", state.sort);
   if (expanded) p.set("all", "1"); /* 0.7.8 §五.1: "Show all" is a step too */
   return p.toString();
@@ -1938,7 +1940,9 @@ function sigSummary(c) {
   p.push(zh ? "。" : "."); /* 0.7.30: the sentence is about the sets in use; an older set has its own row below, with its break and sources */
   return p.join("");
 }
-const sigRowsOf = (c) => sigOrdered(c).map((r) => { const bits = [sigStd(r), sigTrack(r), L("sigs_role")[r.role], r.role === "legacy" ? "" : r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")].filter((x, i, a) => x && a.indexOf(x) === i); return [sigName(r) + " " + r.params, bits.join(" · "), r.source]; });
+/* parameters are kept in one ASCII form in the data; the few that hold words have a Chinese form (PARAMS_ZH in build_site.py) */
+const sigParams = (r) => (lang === "zh" && r.params_zh) || r.params;
+const sigRowsOf = (c) => sigOrdered(c).map((r) => { const bits = [sigStd(r), sigTrack(r), L("sigs_role")[r.role], r.role === "legacy" ? "" : r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")].filter((x, i, a) => x && a.indexOf(x) === i); return [sigName(r) + " " + sigParams(r), bits.join(" · "), r.source]; });
 const tlRowsOf = (c) => (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))).map((m) => [fmtDate(m.date), lead(m), m.url || ""]);
 const sigTable = (c) => {
   if (c.sig_sets && !c.sig_sets.length) return `<div class="sigs"><p class="sigs-sum">${esc(L("sigs_none_impl"))}</p></div>`;
@@ -1951,7 +1955,7 @@ const sigTable = (c) => {
     const trk = !combo && first ? `<br><span class="note-small"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}</span>` : "";
     const since = `${esc(T(r.since))}${r.since_date && !T(r.since).includes(r.since_date.slice(0, 7)) ? `<br><span class="note-small">${esc(r.since_date)}</span>` : ""}${r.since_tag ? ` <span class="chip">${esc(L("sigs_tag")[r.since_tag])}</span>` : ""}`;
     const brk = r.break ? `${r.break.nodate ? "" : `${esc(fmtDate(r.break.date))} · `}${esc(T(r.break.note))}${lang === "zh" ? "" : " "}${srcLink(r.break.url, L("sigs_src")[sigKind(r.break.url)])}${r.break.url2 ? ` ${srcLink(r.break.url2, L("sigs_src")[sigKind(r.break.url2)])}` : ""}` : esc(L("sigs_none"));
-    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(r.params)}</span><br><span class="chip">${esc(sigStd(r))}</span>`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
+    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigParams(r))}</span><br><span class="chip">${esc(sigStd(r))}</span>`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
   }).join("");
   return `<div class="sigs"><p class="sigs-sum">${esc(sigSummary(c))}</p><div class="tscroll"><table class="scale sigtab"><thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 };
@@ -2447,8 +2451,11 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
 const tokenOf = (q) => (D.tokens && q.trim() ? find(q).token : null);
+/* 0.7.31: someone pastes an address (or a key) into a coin search: the search says where it can be checked, never repeats it and never puts it in a link */
+const isAddr = (q) => /^\s*(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{50,})\s*$/i.test(q);
+const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))} →</a></span>`;
 const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(L("nf_token")(lang === "zh" && tk[1] ? tk[1] : tk[0], tk[2], D.tokr[tk[3]]))}</b>${tokHint()}` : notFoundPlain(q, dym); };
-const notFoundPlain = (q, dym) => `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a> · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
+const notFoundPlain = (q, dym) => isAddr(q) ? addrHint() : `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a> · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
 const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
@@ -3736,9 +3743,12 @@ function renderChain() {
   const whySrc = c.basis_src && !(c.basis_parts || []).length ? `<p class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</p>` : "";
   const next = T(hold.signal) ? `<p class="hs-n"><b>${esc(L("ha_next"))}</b></p>\n${lines(hold.signal)}` : "";
   /* a published count of coins whose public key is already on chain (Bitcoin, Ethereum): the figure with its source, beside what a holder can do (0.7.30: it had a cell of its own in the card, on one page) */
-  const xf = c.expo && ((lang === "zh" && c.expo.figure_zh) || c.expo.figure), expoLine = xf ? `\n<p>${esc(L("ha_expo")(xf))}${lang === "zh" ? "" : " "}<a class="bp-src" href="${esc(c.expo.source_url)}" target="_blank" rel="noopener">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher)}${lang === "zh" ? "，" : ", "}${esc(fmtDate(c.expo.date))} ↗</a></p>` : "";
+  const xf = c.expo && ((lang === "zh" && c.expo.figure_zh) || c.expo.figure), expoLine = xf ? `\n<p>${esc(L(/^[\d.]+% of spendable /.test(c.expo.figure) ? "ha_expo_pct" : "ha_expo")(xf))}${lang === "zh" ? "" : " "}<a class="bp-src" href="${esc(c.expo.source_url)}" target="_blank" rel="noopener">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher)}${lang === "zh" ? "，" : ", "}${esc(fmtDate(c.expo.date))} ↗</a></p>` : "";
   /* the question a searcher types ("Is Bitcoin quantum safe?"), answered with facts only (safe_answer in build_site.py) */
-  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("ha_sig")(name(c)), `<p class="hs-k"><b>${esc(T(hold.signs))}</b></p>${hold.again ? "" : `\n${lines(hold.today)}`}`)}${hs("ha-plan", L("ha_plan")(name(c)), `${why}${whySrc}\n${c.stage < 4 ? `<p class="hs-w"><b>${esc(L("ha_when"))}</b> ${esc(hold.when ? T(hold.when) : L("ha_nodate"))}</p>` : sinceLine(c)}\n${next}`)}${hs("ha-act", L("ha_act")(name(c)), (hold.noact ? `<p>${esc(L("ha_noact"))}</p>` : lines(hold.action)) + expoLine)}${D.sq ? hs("ha-sq", D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
+  /* 0.7.31: the questions a holder really asks (is my key visible, what later, is a new key enough, what about past private payments),
+     each a label, an answer of one or two short sentences and its source (data/holders.json asks); only where a primary source answers it */
+  const asks = (hold.asks || []).map((a) => `\n<div class="ask"><h3>${esc(L("ask")[a.k])}</h3>${sents(a).map((t, i, all) => `<p>${esc(t.trim())}${i === all.length - 1 ? `${lang === "zh" ? "" : " "}<span class="ask-src">${a.src.map((s) => `<a class="bp-src" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(T(s))}" aria-label="${esc(L("source") + CO() + T(s))}">↗</a>`).join(lang === "zh" ? "" : " ")}</span>` : ""}</p>`).join("\n")}</div>`).join("");
+  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("ha_sig")(name(c)), `<p class="hs-k"><b>${esc(T(hold.signs))}</b></p>${hold.again ? "" : `\n${lines(hold.today)}`}`)}${hs("ha-plan", L("ha_plan")(name(c)), `${why}${whySrc}\n${c.stage < 4 ? `<p class="hs-w"><b>${esc(L("ha_when"))}</b> ${esc(hold.when ? T(hold.when) : L("ha_nodate"))}</p>` : sinceLine(c)}\n${next}`)}${hs("ha-act", L("ha_act")(name(c)), (hold.noact ? `<p>${esc(L("ha_noact"))}</p>` : lines(hold.action)) + expoLine + asks)}${D.sq ? hs("ha-sq", D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
   const hist = (c.history || []).slice().reverse();
   const stg = (h) => h.from == null ? badge(h.to) : `${badge(h.from)}<span class="arrow" aria-hidden="true">→</span>${badge(h.to)}`;
   const histHTML = `<div class="scalebox"><table class="scale hist"><thead><tr>${L("hist_cols").map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${hist.map((h) => `<tr><td class="mono" data-l="${esc(L("hist_cols")[0])}">${esc(fmtDate(h.date))}</td><td data-l="${esc(L("hist_cols")[1])}"><span class="hstage">${stg(h)}</span></td><td data-l="${esc(L("hist_cols")[2])}">${esc(h.from == null ? L("hist_first")(h.version) : T(h))}</td><td data-l="${esc(L("hist_cols")[3])}">${h.url ? srcLink(h.url) : `<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener">CHANGELOG ↗</a>`}</td></tr>`).join("")}</tbody></table></div><p class="note-small"><a href="${href("method/")}#versions">${esc(L("mv_now")(D.method))}</a></p>`;
@@ -4299,7 +4309,7 @@ const METHOD = {
     cat_h: "Categories",
     cat_p: "Every chain is in one of three categories, decided by two facts and nothing else: is there a mainnet (a mainnet genesis with blocks visible on a block explorer), and did that mainnet start with post-quantum signatures as the default for new wallets? The stage and the market cap play no part.",
     cat_cols: ["Category", "Rule", "Stages", "Chains now"],
-    cat_scope: "Which chains that need upgrading are listed: those with their own network among the CoinGecko top TOP_N by market cap. Outside the top TOP_N we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top TOP_N must pass the same three listing tests.",
+    cat_scope: "Which of them are listed is a separate question, answered below under “Which chains are listed”.",
     cat_rules_h: "Edge cases",
     cat_rules: ["A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.",
       "Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.",
@@ -4382,7 +4392,7 @@ const METHOD = {
     cat_h: "类别",
     cat_p: "每条链都归入三类之一，只按两个事实分：主网上线了没有（有区块浏览器能看到在出块的主网创世），以及这条主网起步时新钱包默认用的是不是抗量子签名。阶段和市值都不参与。",
     cat_cols: ["类别", "判定", "阶段范围", "现在的条数"],
-    cat_scope: "需要升级的链收哪些：市值前 TOP_N 里有自己网络的链都收。前 TOP_N 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 TOP_N 名以外的项目，都要过同样的三项收录检验。",
+    cat_scope: "哪些链会被收录是另一条规则，见下面的「收录范围」。",
     cat_rules_h: "边界规则",
     cat_rules: ["重新创世：从新创世算。旧链换新创世并默认抗量子签名的，算原生抗量子链。",
       "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（阶段 4）。",
@@ -4509,7 +4519,7 @@ function howHTML() {
     ${H("rules", "rules_h")}${ul(M.rules, "rule")}
     ${H("stage-evidence", "ev_h")}<p>${esc(M.ev_p)}</p>${table(M.ev_cols, M.ev_rows.map((r, i) => `<tr><td>${badge(i + 1)}</td>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join(""))}<p>${esc(M.ev_note)}</p>
     ${H("categories", "cat_h")}<p>${esc(M.cat_p)}</p>${table(M.cat_cols, CATS.map((k) => `<tr><td>${esc(L("cat")[k])}</td><td>${esc(DF.cat[k])}</td><td class="mono">${k === "needs_upgrade" ? "0–5" : k === "native" ? "5" : "0–3"}</td><td class="mono">${D.head ? D.head.cats[k] : ""}</td></tr>`).join(""))}
-    <p>${esc(M.cat_scope.replace(/TOP_N/g, D.top_n))}</p>
+    <p>${esc(M.cat_scope)}</p>
     <h3 id="category-edges">${esc(M.cat_rules_h)}</h3>${ul(M.cat_rules.map((x) => x.replace("TOP_N", D.top_n)))}
     ${H("groups", "groups_h")}${table(M.groups_cols, groups)}<p class="note-small">${esc(M.groups_ag)}${lang === "zh" ? "" : " "}<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" target="_blank" rel="noopener">${esc(M.groups_ag_l)} ↗</a></p>
     ${H("network", "net_h")}${table(M.net_cols, net)}<p>${esc(M.net_rule)}</p>
@@ -4594,6 +4604,11 @@ function renderDisclaimer() {
 /* a link to this site, written in the data as its public address, opens relative to wherever this copy is served
    (a preview, an archived version), not on the public site */
 /* a link to this site: a page opens in the reader's language, a file (openapi.json) at its one address */
+/* 0.7.31: the address check's form (/quantum-address-check/), written into the page so it is there before any script; address.js
+   answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
+   can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it */
+const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who"><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+    <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}</p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 function renderProse() {
   const d = D.doc;
@@ -4603,11 +4618,11 @@ function renderProse() {
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
   const li = (x) => typeof x === "string" ? esc(x) : esc(x.text) + x.src.map((a) => `${sp}<span class="nb-w">${bo}${srcA(a)}${bc}</span>`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone) */
   const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
-    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
+    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)}${SEP(a.text)}→</a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 && d.slug !== "questions" ? tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
   put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
+    <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}${d.tool ? toolHTML(d.ui) : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
     ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
@@ -6238,7 +6253,7 @@ function tableShareURL() {
 }
 /* the counts the owner reads in Cloudflare Web Analytics (requirement §5): one hidden visit to a marker page per image made and
    per arrival from X or Telegram. The marker pages carry only the analytics beacon; nothing about the reader is sent */
-function hit(p) { if (PRE) return; const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
+function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counted on a page where an address is typed */ const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
 /* one thing leaving the site (专页 12-10): what it is (a maker style, "flash" for a ready news image, "page" for a page's share
    menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
@@ -6872,6 +6887,7 @@ if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
+if (!PRE && D.doc && D.doc.tool && typeof initAddress === "function") initAddress();
 if (!PRE) initDDSel();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */

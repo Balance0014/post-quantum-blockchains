@@ -3117,8 +3117,8 @@
      "zh": "波场的公共测试网 Nile 已启用 Falcon-512；主网账户仍用 ECDSA 签名。"
     },
     "watch": {
-     "en": "The latest mainnet release has no post-quantum switch, and the code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
-     "zh": "最新主网版本没有抗量子开关，代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
+     "en": "The code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
+     "zh": "代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
     },
     "can": {
      "en": "Falcon-512 accounts are switched on only in the Nile testnet. Mainnet holders have no post-quantum option yet.",
@@ -4704,7 +4704,18 @@
       "https://github.com/dogecoinfoundation/libdogecoin/pull/466"
      ]
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "72.1% of spendable DOGE",
+    "figure_zh": "可花费 DOGE 的 72.1%",
+    "en": "DOGE behind a public key or script already on chain, counted by the author of an unmerged draft proposal at block 6,467,423. The other 27.9% is at addresses never spent from. We have not repeated the count.",
+    "zh": "指公钥或脚本已在链上公开的 DOGE，由一份未合并提案草案的作者在第 6,467,423 个区块统计。其余 27.9% 在从未花过的地址里。我们没有重算。",
+    "publisher": "Unmerged draft proposal #14",
+    "publisher_zh": "提案草案 #14",
+    "date": "2026-12-18",
+    "source_url": "https://github.com/dogecoin/dips/blob/442d8e60cbc7d33705f29fcc161ba4d209c64277/dip-xanimo-pqrescue.mediawiki",
+    "grade": "primary"
+   }
   },
   {
    "id": "monero",
@@ -4881,7 +4892,7 @@
      "date": "2026-12-11",
      "who": "Monero",
      "relation": {
-      "en": "Official Monero project's main X account account",
+      "en": "Official Monero project's main X account",
       "zh": "Monero project's main X account 官方号"
      },
      "role": "community",

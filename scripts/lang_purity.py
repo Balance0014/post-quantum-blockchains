@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
 # libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
+# Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
@@ -59,6 +60,8 @@ OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
 libevm
+Linea Scroll Offchain BoLD Council
+PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
@@ -179,6 +182,12 @@ def data_names():
     # coins the method page lists as left out, by name and symbol
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))
+
+    # privacy coins the privacy-coin page names as not checked (0.7.31)
+    p = ROOT / 'data/privacy-coins.json'
+    if p.exists():
+        for n in json.loads(p.read_text(encoding='utf-8'))['not_checked']:
+            names.update(LATIN.findall(n))
 
     # signature schemes submitted to NIST, by name
     p = ROOT / 'data/nist-signature-people.json'

@@ -136,15 +136,23 @@ VIEW = SAY[SAY.index('const VIEW = {'):SAY.index('const viewOf')]
 for v in views:
     fig = (v.get('expo') or {}).get('figure')
     for lang in ('en', 'zh'):
-        check(not fig or S.expo_of(v, lang), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
-# nothing about today's data is written into the words: no chain's name
+        check(not fig or S.expo_of(v, lang) or S.FIG_PCT.match(fig), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
+# such a share is never put on an image or in a card
 for v in views:
-    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY, flags=re.S)):
+    if S.FIG_PCT.match((v.get('expo') or {}).get('figure') or ''):
+        check(not S.card_of(v, 'en', '2026-12-22')['expo'], f'{v["id"]}: a share with no amount reached the card')
+# nothing about today's data is written into the words: no chain's name
+# (0.7.31: the address check's two entries and the layer 2 page's are left out: Bitcoin and Ethereum are what those pages are about, not a state of theirs)
+TOOL = SAY[SAY.index('"quantum-address-check": () =>'):SAY.index('    listing: () =>')]
+L2 = SAY[SAY.index('"ethereum-layer-2": () =>'):SAY.index('"quantum-resistant-privacy-coins":')]
+check(TOOL.count('\n') < 14 and L2.count('\n') < 6, 'say.js: more than the address check and the layer 2 page is left out of the chain-name rule')
+for v in views:
+    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY.replace(TOOL, '').replace(L2, ''), flags=re.S)):
         check(v['name'] in ('Falcon',), f'say.js names {v["name"]}')
 src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
 site = ROOT / '_site' / 'view'
 for d in sorted(p.name for p in site.iterdir() if p.is_dir()) if site.is_dir() else []:
-    check(f'"{d}":' in VIEW or d == 'top-20', f'/view/{d}/ has no words in say.js VIEW')
+    check(f'"{d}":' in VIEW or d == 'top-20' or f"'view/{d}/':" in src, f'/view/{d}/ has no words in say.js VIEW')
 
 # 0.7.26 (独立验收 #2): a chart's image says what its share text says, with the same two numbers ("7 of 70 support", not "63 of
 # 70 do not yet" beside it); and the chart's link-preview job prints the chart's own address, not the home page

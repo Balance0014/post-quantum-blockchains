@@ -131,14 +131,14 @@
    "zh": "Ed25519"
   },
   "when": {
-   "en": "Expected on mainnet in February 2027, with Solana 3.0.",
-   "zh": "预计 2027 年 2 月随 Solana 3.0 上主网。"
+   "en": "Target: mainnet in February 2027, with Solana 3.0.",
+   "zh": "目标：2027 年 2 月随 Solana 3.0 上主网。"
   }
  },
  "tron": {
   "today": {
-   "en": "Not on mainnet: Falcon-512 signing is switched on only in the Nile testnet, and ML-DSA-44 is built but not switched on.",
-   "zh": "主网暂无：只有 Nile 测试网启用了 Falcon-512 签名；ML-DSA-44 已实现，尚未启用。"
+   "en": "Not on mainnet. ML-DSA-44 is built but not switched on.",
+   "zh": "主网暂无。ML-DSA-44 已写好，还没启用。"
   },
   "signal": {
    "en": "Watch for a mainnet release with a post-quantum parameter, then a governance proposal switching Falcon-512 on.",
@@ -160,7 +160,45 @@
   "when": {
    "en": "Justin Sun's target: the first quarter of 2027. No mainnet proposal yet.",
    "zh": "孙宇晨的目标：2027 年第一季度；主网还没有提案。"
-  }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Once the address has sent anything, yes: the key can be worked out from a signature.",
+    "zh": "地址转出过一次，就公开了：从签名就能算出公钥。",
+    "src": [
+     {
+      "url": "https://github.com/tronprotocol/tips/issues/899",
+      "en": "TIP-899, draft",
+      "zh": "TIP-899（草案）"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "The draft gives two ways: put a new key on the same address, or move to a new account.",
+    "zh": "草案给了两条路：在原地址上换新密钥，或把资产转到新账户。",
+    "src": [
+     {
+      "url": "https://github.com/tronprotocol/tips/issues/899",
+      "en": "TIP-899, draft",
+      "zh": "TIP-899（草案）"
+     }
+    ]
+   },
+   {
+    "k": "enough",
+    "en": "No, says the draft: the old key must also lose the power to sign alone.",
+    "zh": "不够。草案写明，还要让旧密钥不能再单独签名。",
+    "src": [
+     {
+      "url": "https://github.com/tronprotocol/tips/issues/899",
+      "en": "TIP-899, draft",
+      "zh": "TIP-899（草案）"
+     }
+    ]
+   }
+  ]
  },
  "hyperliquid": {
   "today": {
@@ -185,9 +223,35 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "No mainnet date. Proposal expected in Q1 2027, then testnet and mainnet releases.",
-   "zh": "主网没有日期。提案预计 2027 年第一季度，之后是测试网和主网版本。"
-  }
+   "en": "No mainnet date. Target: proposal in Q1 2027, then testnet and mainnet releases.",
+   "zh": "主网没有日期。目标：2027 年第一季度出提案，之后是测试网和主网版本。"
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Once the wallet has signed anything, yes: the signer is worked out from the signature.",
+    "zh": "钱包签过一次名，就公开了：签名人就是从签名里算出来的。",
+    "src": [
+     {
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing",
+      "en": "Hyperliquid docs: signing",
+      "zh": "Hyperliquid 文档：签名"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "The team aims to keep today's wallets working and will post any steps on its own channels. It warns of messages asking you to move funds or share a seed phrase.",
+    "zh": "团队的目标是现有钱包继续能用，要做什么会在官方渠道公布。它提醒：有人让你转走资金或交出助记词，要当心。",
+    "src": [
+     {
+      "url": "https://t.me/hyperliquid_announcements/606",
+      "en": "Hyperliquid announcements, 4 Dec 2026",
+      "zh": "Hyperliquid 公告频道，2026-12-04"
+     }
+    ]
+   }
+  ]
  },
  "zcash": {
   "today": {
@@ -210,7 +274,57 @@
   "signs": {
    "en": "ECDSA or RedDSA; Bonsai (hash-based) on the new addresses",
    "zh": "ECDSA 或 RedDSA；新地址用基于哈希的 Bonsai"
-  }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "On an older transparent address, once you have spent from it, yes.",
+    "zh": "旧的透明地址，花过一次就公开了。",
+    "src": [
+     {
+      "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+      "en": "ZIP 2005",
+      "zh": "ZIP 2005"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "Coins in the older Sapling and Orchard pools must move before those pools are shut off. No date is set.",
+    "zh": "较旧的 Sapling、Orchard 池停用前，里面的币要先转出来。停用日期还没定。",
+    "src": [
+     {
+      "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+      "en": "ZIP 2005",
+      "zh": "ZIP 2005"
+     }
+    ]
+   },
+   {
+    "k": "private",
+    "en": "No. Amounts and addresses there stay public for good.",
+    "zh": "不隐私。上面的金额和地址会一直公开。",
+    "src": [
+     {
+      "url": "https://github.com/zcash/zips/blob/e579a70813331c451cd31e177a5cc3f1fa6c03cc/zips/zip-0273.md",
+      "en": "ZIP 273, draft",
+      "zh": "ZIP 273（草案）"
+     }
+    ]
+   },
+   {
+    "k": "past",
+    "en": "A quantum computer could read them if the attacker knows your address. The new signatures do not change that.",
+    "zh": "攻击者知道你的地址，就可能用量子计算机读出来。新签名改变不了这一点。",
+    "src": [
+     {
+      "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+      "en": "ZIP 2005",
+      "zh": "ZIP 2005"
+     }
+    ]
+   }
+  ]
  },
  "dogecoin": {
   "today": {
@@ -222,8 +336,8 @@
    "zh": "关注 OP_CHECKSIGPQVERIFY 草案合并进 dogecoin/dips，或抗量子代码进入 Dogecoin Core。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
-   "zh": "主网上没有可切换的选项，目前没有需要采取的抗量子步骤。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -233,7 +347,37 @@
   "signs": {
    "en": "ECDSA",
    "zh": "ECDSA"
-  }
+  },
+  "when": {
+   "en": "The drafts set no date.",
+   "zh": "草案没有给出日期。"
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Once you have spent from the address, yes. Until then it shows only a hash of the key.",
+    "zh": "地址花过一次，就公开了；在那之前只露出公钥的哈希。",
+    "src": [
+     {
+      "url": "https://github.com/dogecoin/dips/blob/442d8e60cbc7d33705f29fcc161ba4d209c64277/dip-xanimo-pqrescue.mediawiki",
+      "en": "Draft DIP, pull request #14",
+      "zh": "DIP 草案，合并请求 #14"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "If the drafts are adopted, move coins to a new kind of address. The same recovery words would make its keys.",
+    "zh": "草案若被采纳，要把币转到一种新地址。原来的助记词就能生成它的密钥。",
+    "src": [
+     {
+      "url": "https://github.com/dogecoin/dips/blob/b4f8fb59012fd9eb1925182b729f194a18945ffd/dip-xanimo-pqwallet.mediawiki",
+      "en": "Draft DIP, pull request #15",
+      "zh": "DIP 草案，合并请求 #15"
+     }
+    ]
+   }
+  ]
  },
  "monero": {
   "today": {
@@ -245,8 +389,8 @@
    "zh": "关注门罗研究实验室的讨论（议题 #159、#167）是否产出抗量子转账签名的提案或代码。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the next upgrade, FCMP++ with Carrot, adds some privacy protection but keeps elliptic-curve spend signatures.",
-   "zh": "目前没有需要采取的抗量子步骤；下一次升级 FCMP++ 加 Carrot 增加了一些隐私保护，但转账签名仍基于椭圆曲线。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -260,7 +404,55 @@
   "when": {
    "en": "No date or decision is recorded.",
    "zh": "没有日期，也没有决定。"
-  }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "To anyone who has your address, yes. A quantum computer could work out the wallet seed from it.",
+    "zh": "谁有你的地址，谁就看得到。量子计算机可以从地址算出钱包种子。",
+    "src": [
+     {
+      "url": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
+      "en": "Insight review, September 2020",
+      "zh": "门罗币量子评审，2020 年 9 月"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "Nothing for the next upgrade: today's addresses keep working. A later design would have coins moved over; it is a sketch with no date.",
+    "zh": "下一次升级不用做什么，现在的地址照样能用。更后面的设计才要把币迁过去，目前只是草图，没有日期。",
+    "src": [
+     {
+      "url": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
+      "en": "Carrot specification",
+      "zh": "Carrot 规范"
+     },
+     {
+      "url": "https://github.com/monero-project/research-lab/issues/167",
+      "en": "Research Lab issue #167",
+      "zh": "研究实验室议题 #167"
+     }
+    ]
+   },
+   {
+    "k": "past",
+    "en": "A quantum computer could show who sent past payments. The next upgrade hides new ones, unless the attacker knows your address.",
+    "zh": "量子计算机可能查出过去的付款是谁发的。下次升级能藏住新的付款，前提是攻击者不知道你的地址。",
+    "src": [
+     {
+      "url": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
+      "en": "Insight review, September 2020",
+      "zh": "门罗币量子评审，2020 年 9 月"
+     },
+     {
+      "url": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
+      "en": "Carrot specification",
+      "zh": "Carrot 规范"
+     }
+    ]
+   }
+  ]
  },
  "nexus": {
   "today": {
@@ -690,8 +882,8 @@
    "zh": "计划对应的 LIP 或已发布的代码，以及比特币最终选哪种方案。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; the plan says MWEB holders need do nothing.",
-   "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；计划称 MWEB 持币人无需做任何事。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 1,
   "answer": {
@@ -705,7 +897,45 @@
   "when": {
    "en": "The plan gives no date.",
    "zh": "计划没有给出日期。"
-  }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "On an ordinary address, once you have spent from it, yes. An address starting with ltc1p shows it from the start.",
+    "zh": "普通地址花过一次就公开了。以 ltc1p 开头的地址一开始就公开。",
+    "src": [
+     {
+      "url": "https://github.com/litecoin-project/litecoin/blob/817a1574fa96190d65247cf1d789f89fc96415db/src/script/standard.h",
+      "en": "Litecoin Core: address types",
+      "zh": "Litecoin Core：地址类型"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "Ordinary coins would follow whatever Bitcoin settles on. MWEB coins: nothing unless a threat appears; then they could only move out.",
+    "zh": "普通的币会跟着比特币选定的方案走。MWEB 里的币平时不用动，真出现威胁时只能转出。",
+    "src": [
+     {
+      "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+      "en": "Post-Quantum Plan for Litecoin",
+      "zh": "莱特币抗量子计划"
+     }
+    ]
+   },
+   {
+    "k": "past",
+    "en": "The plan does not say. It does say that leaving MWEB after the switch would make the amount public.",
+    "zh": "计划没有写。它写明的是：开关打开后再转出 MWEB，金额会公开。",
+    "src": [
+     {
+      "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+      "en": "Post-Quantum Plan for Litecoin",
+      "zh": "莱特币抗量子计划"
+     }
+    ]
+   }
+  ]
  },
  "ethereum-classic": {
   "today": {
@@ -727,7 +957,7 @@
   },
   "when": {
    "en": "No fork block is set. A Classix article targets a first fork in Q1 2027.",
-   "zh": "还没定分叉区块。Classix 的文章把第一次分叉定在 2027 年第一季度。"
+   "zh": "还没定分叉区块。Classix 文章的目标是 2027 年第一季度第一次分叉。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -763,16 +993,16 @@
  },
  "kaspa": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level; wallets can already build P2SH addresses that hide the key until spending, but that is not a post-quantum signature.",
-   "zh": "协议层没有；钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
+   "en": "Nothing post-quantum at the protocol level.",
+   "zh": "协议层没有抗量子签名。"
   },
   "signal": {
    "en": "Watch for a KIP that adds a hash-based signature, the pq branch being merged into master, and an activation date for mainnet in the node code.",
    "zh": "关注：加入哈希签名的 KIP、pq 分支合并进 master，以及节点代码里的主网激活日期。"
   },
   "action": {
-   "en": "Nothing is asked of holders today. The contributors' plan is that, after the fork and once a reliable implementation exists, holders move their KAS to a hash-based address; existing addresses would keep working.",
-   "zh": "现在不需要持币人做什么。贡献者的计划是：分叉之后、有了可靠的实现，持币人再把 KAS 转到基于哈希的地址；原有地址照常能用。"
+   "en": "Nothing is asked of holders today.",
+   "zh": "现在不需要持币人做什么。"
   },
   "stage": 1,
   "answer": {
@@ -786,7 +1016,33 @@
   "when": {
    "en": "Contributors' target: end of January 2027. Not decided.",
    "zh": "贡献者的目标：2027 年 1 月底，还没有定。"
-  }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Yes. A standard address is made of the public key itself.",
+    "zh": "已经公开。标准地址就是由公钥本身组成的。",
+    "src": [
+     {
+      "url": "https://github.com/kaspanet/kips/blob/b031344f82f4491b9066ef556163509f93833cd6/kip-0022.md",
+      "en": "KIP-22, draft",
+      "zh": "KIP-22（草案）"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "The contributors' plan: after the fork, you would move your KAS to a hash-based address. That waits for a reliable implementation; existing addresses would keep working. Whether the old signatures are phased out is still to be discussed.",
+    "zh": "按贡献者的计划，分叉后等有了可靠的实现，要把 KAS 转进基于哈希的新地址。原有地址照常能用。旧签名以后停不停用，还没定。",
+    "src": [
+     {
+      "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+      "en": "Ori Newman, Kaspa contributor, 13 Dec 2026",
+      "zh": "Kaspa 贡献者 Ori Newman，2026-12-13"
+     }
+    ]
+   }
+  ]
  },
  "beldex": {
   "today": {
@@ -821,8 +1077,8 @@
    "zh": "CIP-0206 在公开测试网上运行，即到阶段 3。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now: CIP-0206 has no implementation yet. IOG's roadmap is a working draft.",
-   "zh": "现在没有需要采取的抗量子步骤：CIP-0206 尚无实现。IOG 的路线图是工作草案。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 2,
   "answer": {
@@ -834,9 +1090,35 @@
    "zh": "Ed25519"
   },
   "when": {
-   "en": "IOG working draft: a minimum mode in Q4 2027, a conditional deadline in December 2029.",
-   "zh": "IOG 工作草案：2027 年四季度最小模式，附条件期限 2029 年 12 月。"
-  }
+   "en": "Targets in IOG's working draft: a minimum mode in Q4 2027, a conditional migration deadline in December 2029.",
+   "zh": "IOG 工作草案目标：2027 年四季度最小模式；附条件迁移期限 2029 年 12 月。"
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Once you have paid from the address, yes. Until then it shows only a hash of the key.",
+    "zh": "地址花过一次，就公开了；在那之前只露出公钥的哈希。",
+    "src": [
+     {
+      "url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+      "en": "IOG roadmap, working draft (PDF)",
+      "zh": "IOG 路线图工作草案（PDF）"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "Under the draft you would move your funds; only funds that have moved gain the new protection. What happens to the rest is undecided.",
+    "zh": "按草案，要把资金迁过去才有新保护；不迁的怎么处理还没定。",
+    "src": [
+     {
+      "url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+      "en": "IOG roadmap, working draft (PDF)",
+      "zh": "IOG 路线图工作草案（PDF）"
+     }
+    ]
+   }
+  ]
  },
  "near": {
   "today": {
@@ -984,9 +1266,57 @@
    "zh": "Ed25519"
   },
   "when": {
-   "en": "Plan: post-quantum signers for classic accounts in Q1 2027.",
-   "zh": "计划：2027 年第一季度给经典账户加上抗量子签名者。"
-  }
+   "en": "Target: post-quantum keys for ordinary accounts in Q1 2027.",
+   "zh": "目标：2027 年第一季度让普通账户能加抗量子密钥。"
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Yes. An address starting with G is the public key itself.",
+    "zh": "已经公开。G 开头的地址就是公钥本身。",
+    "src": [
+     {
+      "url": "https://github.com/stellar/stellar-protocol/blob/347763fe47c4a23d0904ba502b2faa3ee64d70f9/ecosystem/sep-0023.md",
+      "en": "SEP-23, address format",
+      "zh": "Stellar 地址格式规范"
+     }
+    ]
+   },
+   {
+    "k": "later",
+    "en": "Under the plan you add a post-quantum key to the same address; nothing has to be moved. In a developer's draft of the last stage, accounts that never did so are frozen.",
+    "zh": "按计划，是在原地址上加一把抗量子密钥，不用转走资产。按开发者起草的最后阶段，一直没加的账户会被冻结。",
+    "src": [
+     {
+      "url": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+      "en": "Stellar Development Foundation, 4 Dec 2026",
+      "zh": "Stellar 发展基金会，2026-12-04"
+     },
+     {
+      "url": "https://github.com/orgs/stellar/discussions/2088",
+      "en": "Discussion #2088",
+      "zh": "讨论 #2088"
+     }
+    ]
+   },
+   {
+    "k": "enough",
+    "en": "Not while the old key can still sign alone. The plan is to retire it later.",
+    "zh": "旧密钥还能单独签名时，不够。计划是以后再停用旧密钥。",
+    "src": [
+     {
+      "url": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+      "en": "Stellar Development Foundation, 4 Dec 2026",
+      "zh": "Stellar 发展基金会，2026-12-04"
+     },
+     {
+      "url": "https://developers.stellar.org/docs/learn/fundamentals/transactions/signatures-multisig",
+      "en": "Stellar docs: multisig",
+      "zh": "Stellar 文档：多签"
+     }
+    ]
+   }
+  ]
  },
  "ton": {
   "today": {
@@ -1111,8 +1441,8 @@
    "zh": "默认 Ed25519"
   },
   "when": {
-   "en": "Canton's plan: key changes on existing wallets in Q1 2027, all methods by July 2027.",
-   "zh": "Canton 的计划：2027 年第一季度现有钱包可换密钥，7 月前方法配齐。"
+   "en": "Canton's targets: key changes on existing wallets in Q1 2027, all methods by July 2027.",
+   "zh": "Canton 的目标：2027 年第一季度现有钱包可换密钥，7 月前方法配齐。"
   }
  },
  "bittensor": {
@@ -1234,8 +1564,8 @@
    "zh": "secp256k1"
   },
   "when": {
-   "en": "A roadmap is promised for early 2027.",
-   "zh": "承诺 2027 年初公布路线图。"
+   "en": "Target: a roadmap in early 2027.",
+   "zh": "目标：2027 年初公布路线图。"
   }
  },
  "gate-layer": {
@@ -1683,8 +2013,8 @@
    "zh": "ECDSA（secp256k1）或 BLS"
   },
   "when": {
-   "en": "A roadmap is due in January 2027.",
-   "zh": "路线图定于 2027 年 1 月公布。"
+   "en": "Target: a roadmap in January 2027.",
+   "zh": "目标：2027 年 1 月公布路线图。"
   }
  },
  "flare": {
@@ -1914,8 +2244,8 @@
    "zh": "主网用传统密钥"
   },
   "when": {
-   "en": "If governance adopts Vienna: around 25 February 2027.",
-   "zh": "若治理通过 Vienna：约 2027-02-25。"
+   "en": "If governance adopts the proposed Vienna upgrade: around 25 February 2027.",
+   "zh": "若治理通过 Vienna 升级提议：约 2027-02-25。"
   }
  },
  "sei": {
@@ -2774,8 +3104,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "Planned: validator keys in Q1 2027; accounts later, with no date.",
-   "zh": "计划：2027 年第一季度做验证者密钥；账户在之后，没有日期。"
+   "en": "Targets: validator keys in Q1 2027; accounts later, with no date.",
+   "zh": "目标：2027 年第一季度做验证者密钥；账户在之后，没有日期。"
   }
  },
  "neo": {
@@ -2824,8 +3154,8 @@
   },
   "stage": 1,
   "when": {
-   "en": "Planned: Gateway keys on testnet in the week of 22 December 2026.",
-   "zh": "计划：2026-12-22 这一周 Gateway 密钥上测试网。"
+   "en": "Target: Gateway keys on testnet in the week of 22 December 2026.",
+   "zh": "目标：2026-12-22 这一周 Gateway 密钥上测试网。"
   }
  },
  "mina": {
@@ -2850,8 +3180,8 @@
    "zh": "Pallas 曲线上的 Schnorr 签名"
   },
   "when": {
-   "en": "Hashed keys: February 2027. A post-quantum signature is only under study for mid 2027.",
-   "zh": "公钥哈希：2027 年 2 月。抗量子签名只是在考虑中，时间约 2027 年年中。"
+   "en": "Target for hashed keys: February 2027. A post-quantum signature is only under study for mid 2027.",
+   "zh": "公钥哈希的目标：2027 年 2 月。抗量子签名只是在考虑中，时间约 2027 年年中。"
   },
   "stage": 1
  },

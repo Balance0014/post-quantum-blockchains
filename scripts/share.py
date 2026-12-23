@@ -53,7 +53,7 @@ def card_of(v, lang, asof):
         'today': _one(hold.get('today'), lang) or _one(four.get('today'), lang) or _one(v.get('holder'), lang),
         'next': _one(hold.get('signal'), lang) or _one(four.get('next'), lang),
         'watch': _one(four.get('watch'), lang),
-        'expo': ex and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
+        'expo': ex and expo_of(v, lang) and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
         'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang), **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}),
@@ -150,6 +150,9 @@ def use_of(v):
 
 
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
+# a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
+# source, kept out of the share image and texts, which have no room for that
+FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
 
 
 def expo_of(v, lang):

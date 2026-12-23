@@ -3,7 +3,7 @@
 
 archive/v/<version>/ in the repository is never touched. Versions up to 0.7.30 were stored as full-colour PNGs; this
 saves each of them in <site>/v/<version>/ with a palette of 256 colours: same address, same pixel size, the same credit
-chunks, about 0.4 of the bytes. Pictures already stored with a palette (every version from 0.7.31 on) are left alone.
+chunks, about 0.4 of the bytes. Pictures already stored with a palette (0.7.30 and later) are left alone.
 docs/archive.md says how checksums stay true: SHA256SUMS lists the files as served, SHA256SUMS.original the files as
 first published.
 
