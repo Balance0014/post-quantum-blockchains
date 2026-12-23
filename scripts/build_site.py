@@ -3035,8 +3035,12 @@ def layer2_page(views):
         sys.exit('answer page ethereum-layer-2: its answer says Ethereum mainnet takes no post-quantum signature; rewrite it')
     a = lambda href, en, zh=None: {'href': href, 'text': {'en': en, 'zh': zh or en}}
     item = lambda en, zh, *src: {'text': {'en': en, 'zh': zh}, 'src': list(src)}
-    # a line about one network starts with its mark: ours, or its first letter where the network has no page here
-    of = lambda x, v=None: {**x, 'chain': {'id': v['id'], 'name': v['name'], 'icon': v['icon']} if v else {'id': '', 'name': x['text']['en'], 'icon': None}}
+    # a line about one network starts with its mark; a network without a page here has it under "networks" in data/icons.json
+    def of(x, v=None):
+        nid = v['id'] if v else 'l2-' + re.match(r'[A-Za-z]+', x['text']['en'])[0].lower()
+        if not (ICONS / f'{nid}.png').exists():
+            sys.exit(f'answer page ethereum-layer-2: no mark for {nid}; add it to "networks" in data/icons.json and run scripts/icons.py')
+        return {**x, 'chain': {'id': nid, 'name': v['name'] if v else x['text']['en'], 'icon': True}}
 
     def chain_item(v):
         k, s = ANS.of_view(v), v['stage']

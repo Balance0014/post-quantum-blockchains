@@ -3734,16 +3734,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 84498690,
-    "time_utc": "2026-12-23T08:31:39Z",
-    "queried_at_utc": "2026-12-23T08:31:40Z",
-    "age_minutes": 0.0,
+    "height": 84508445,
+    "time_utc": "2026-12-23T13:11:35Z",
+    "queried_at_utc": "2026-12-23T13:11:39Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.soniclabs.com",
     "reads": 3,
     "heights_seen": [
-     84498686,
-     84498687,
-     84498690
+     84508442,
+     84508444,
+     84508445
     ]
    },
    "code": {
@@ -3763,16 +3763,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 15952630,
-    "time_utc": "2026-12-23T08:31:58Z",
-    "queried_at_utc": "2026-12-23T08:32:00Z",
+    "height": 15957894,
+    "time_utc": "2026-12-23T13:11:48Z",
+    "queried_at_utc": "2026-12-23T13:11:50Z",
     "age_minutes": 0.0,
     "source": "https://mainnet1.neo.coz.io:443",
     "reads": 3,
     "heights_seen": [
-     15952627,
-     15952628,
-     15952630
+     15957891,
+     15957893,
+     15957894
     ]
    },
    "code": {
@@ -3792,14 +3792,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 3958762,
-    "time_utc": "2026-12-23T08:28:12Z",
-    "queried_at_utc": "2026-12-23T08:32:10Z",
-    "age_minutes": 4.0,
+    "height": 3959033,
+    "time_utc": "2026-12-23T13:05:00Z",
+    "queried_at_utc": "2026-12-23T13:11:51Z",
+    "age_minutes": 6.8,
     "source": "https://explorer.zano.org/api/get_info/4294967295",
     "reads": 2,
     "heights_seen": [
-     3958762
+     3959033
     ]
    },
    "code": {
@@ -3819,14 +3819,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 584411,
-    "time_utc": "2026-12-23T08:30:00Z",
-    "queried_at_utc": "2026-12-23T08:32:22Z",
-    "age_minutes": 2.4,
+    "height": 584475,
+    "time_utc": "2026-12-23T13:10:30Z",
+    "queried_at_utc": "2026-12-23T13:11:58Z",
+    "age_minutes": 1.5,
     "source": "https://api.minascan.io/node/mainnet/v1/graphql",
     "reads": 2,
     "heights_seen": [
-     584411
+     584475
     ]
    },
    "code": {
@@ -3846,15 +3846,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 36634454,
-    "time_utc": "2026-12-23T08:33:09Z",
-    "queried_at_utc": "2026-12-23T08:35:10Z",
+    "height": 36637160,
+    "time_utc": "2026-12-23T13:12:04Z",
+    "queried_at_utc": "2026-12-23T13:14:06Z",
     "age_minutes": 2.0,
     "source": "https://kusama-rpc.polkadot.io",
     "reads": 2,
     "heights_seen": [
-     36634434,
-     36634454
+     36637140,
+     36637160
     ],
     "height_only": true
    },
@@ -3875,14 +3875,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 315019,
-    "time_utc": "2026-12-23T08:34:25Z",
-    "queried_at_utc": "2026-12-23T08:35:21Z",
+    "height": 315196,
+    "time_utc": "2026-12-23T13:13:13Z",
+    "queried_at_utc": "2026-12-23T13:14:08Z",
     "age_minutes": 0.9,
     "source": "https://api.btxscan.io",
     "reads": 2,
     "heights_seen": [
-     315019
+     315196
     ]
    },
    "code": {
@@ -3901,18 +3901,10 @@
   "midstate": {
    "threshold_min": 10,
    "block": {
-    "ok": true,
-    "height": 434047,
-    "time_utc": "2026-12-23T08:36:14Z",
-    "queried_at_utc": "2026-12-23T08:38:15Z",
-    "age_minutes": 2.0,
+    "ok": false,
+    "queried_at_utc": "2026-12-23T13:14:14Z",
     "source": "https://rpc.cypherpunk.gold/state",
-    "reads": 2,
-    "heights_seen": [
-     434046,
-     434047
-    ],
-    "height_only": true
+    "error": "block count did not rise in 120 s (434309 then 434309); the endpoint gives no block time"
    },
    "code": {
     "repo": "ciphernom/midstate",
@@ -3925,7 +3917,7 @@
     "queried_at_utc": "2026-12-23T08:38:23Z",
     "last_commit": "2026-12-23"
    },
-   "status": "ok"
+   "status": "unknown"
   },
   "naoris": {
    "threshold_min": 10,

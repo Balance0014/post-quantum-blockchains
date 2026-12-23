@@ -6660,8 +6660,8 @@
     "zh": "社区客户端 Raqcoin v0.1.0 发布，提供各平台版本；共识不变。",
     "pq": "usability",
     "news": {
-     "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to a Rainbow setting with no public quantum analysis.",
-     "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用一组没有公开抗量子分析的 Rainbow 设置。"
+     "en": "Raqcoin released community client v0.1.0; consensus and its quantum-resistant signatures are unchanged.",
+     "zh": "Raqcoin 发布社区客户端 v0.1.0，共识和抗量子签名都没变。"
     }
    },
    "milestones": [
@@ -6689,8 +6689,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "After the original Rainbow set was broken in 2022, the chain added larger Rainbow/UOV sets; it still accepts old keys, and the new default has no public quantum analysis.",
-      "zh": "原 Rainbow 参数 2022 年被攻破后，链上加入更大的 Rainbow/UOV 参数；链上仍接受旧密钥，新默认参数没有公开的抗量子分析。"
+      "en": "After the original Rainbow set was broken in 2022, the chain added larger Rainbow/UOV sets for the quantum-resistant signatures of new keys; it still accepts old keys.",
+      "zh": "原 Rainbow 参数 2022 年被攻破后，链上为新密钥的抗量子签名加入更大的 Rainbow/UOV 参数；仍接受旧密钥。"
      }
     },
     {
@@ -6703,8 +6703,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Raqcoin started a new repository from the ABCMint code; new keys default to Rainbow set 274 (RAINBOW16_72_8_48), with no public quantum analysis.",
-      "zh": "Raqcoin 基于 ABCMint 代码新建代码库；新密钥默认用 Rainbow 配置 274（RAINBOW16_72_8_48），没有公开的抗量子分析。"
+      "en": "Raqcoin started a new repository from the ABCMint code; new keys sign with quantum-resistant Rainbow, set 274 (RAINBOW16_72_8_48), by default.",
+      "zh": "Raqcoin 基于 ABCMint 代码新建代码库；新密钥默认用抗量子签名 Rainbow 的配置 274（RAINBOW16_72_8_48）。"
      }
     },
     {
@@ -6717,8 +6717,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to a Rainbow setting with no public quantum analysis.",
-      "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用一组没有公开抗量子分析的 Rainbow 设置。"
+      "en": "Raqcoin released community client v0.1.0; consensus and its quantum-resistant signatures are unchanged.",
+      "zh": "Raqcoin 发布社区客户端 v0.1.0，共识和抗量子签名都没变。"
      }
     }
    ],

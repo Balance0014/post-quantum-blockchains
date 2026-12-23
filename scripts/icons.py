@@ -22,7 +22,8 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' if sys.p
 
 
 def entries():
-    return json.loads((ROOT / 'data' / 'icons.json').read_text(encoding='utf-8'))['icons']
+    doc = json.loads((ROOT / 'data' / 'icons.json').read_text(encoding='utf-8'))
+    return {**doc['icons'], **doc.get('networks', {})}  # networks: named on a page here, without a page of their own
 
 
 def to_png(src, dest, tmp):

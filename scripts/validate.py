@@ -328,7 +328,9 @@ def validate_chains():
     # chain icons: one PNG per entry and an entry per PNG, each with the exact https file it was copied from; no icon without a record
     icons=read('icons.json')['icons']; idir=ROOT/'scripts'/'site'/'icons'; ids={c['id'] for c in chains}
     require(set(icons)<=ids,f'icons.json names only listed chains: {sorted(set(icons)-ids)}')
-    require({f.stem for f in idir.glob('*.png')}==set(icons),'every icon file has an entry in icons.json and every entry has a file')
+    nets=read('icons.json').get('networks',{})  # layer 2s named on /ethereum-layer-2/, without a page of their own
+    require(all(i.startswith('l2-') for i in nets),'icons.json: the id of an entry under "networks" starts with l2-')
+    require({f.stem for f in idir.glob('*.png')}==set(icons)|set(nets),'every icon file has an entry in icons.json and every entry has a file')
     # 12-22: 48 chains had no icon and no check noticed (listing a chain never asked for one); now each chain has an icon or a
     # recorded reason it has none, so a new listing without either fails here
     none=read('icons.json').get('none',{})

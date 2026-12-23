@@ -1118,7 +1118,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sub-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-3)}.gh{font-size:var(--t-xs);color:var(--ink-3)}
 .subbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);margin-top:var(--sp-4);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:linear-gradient(90deg,var(--accent-soft),var(--surface) 70%)}
 .sub-go{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.subbox p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2);max-width:62ch}.subbox .nogh{flex-basis:100%}
+.subbox p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2);max-width:62ch}.subbox .nogh{flex-basis:100%}.sub-l + .nogh{text-align:center}
 .fixrow{display:grid;gap:var(--sp-3);max-width:820px}
 .fixrow .subbox{margin-top:0}
 .check-x{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-2)}
@@ -2163,7 +2163,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .nat-l{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
 .nat-a{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;min-width:0}@media (hover:hover){.nat-a:hover{background:var(--sunk)}}
 .nat-t{display:flex;flex-direction:column;min-width:0}
-.nb-w{white-space:nowrap}.cmp .nb-w{white-space:normal}.cmp .nb-w svg{vertical-align:-2px;margin-inline-end:4px}
+.nb-w{white-space:nowrap}.hq{display:inline-block}.cmp .nb-w{white-space:normal}.cmp .nb-w svg{vertical-align:-2px;margin-inline-end:4px}
 .nat-n{display:flex;align-items:center;gap:6px;min-width:0}.nat-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-sm)}
 /* on a phone the two columns are narrow: less padding and a name in the small size, so a name such as "Splendor Quantum" stays whole on one line (below 400 px it wraps rather than being cut); below 400 px it wraps
    */
@@ -2180,6 +2180,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 @media (max-width:640px){.en-nat .nat-a{padding-block:4px}.entries .en-nat .nat-l{row-gap:0}.en-nat .nat-w{margin-left:-24px}} /* 0.7.29: eight whole lines in one column on a phone; rows stay at least 44px; each line runs under the logo (20px and its 4px gap), so a line of about 90 characters takes two lines, not three */
 .en-nat .nat-n b{font-size:var(--t-sm)}
 .en-nat .nat-d{margin-left:auto;padding-left:var(--sp-2);flex:none;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+@media (max-width:400px){.en-nat .nat-n .sdot + .nat-d{margin-left:12px}} /* 0.7.31: the date starts after the live dot, not under it */
 .en-nat .nat-w{margin-top:2px;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */
 @media (max-width:600px){.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -2536,7 +2537,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
 /* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (the icon is in the button's markup since 0.7.26, so a phone shows it from the first paint; html.fk, set by initFind, adds the key hint; the home page's size limit is tight, so these are not in the inline style) */
 @media (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
-@media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;font-size:0}.tools .btn.find{background:var(--surface)}} /* 0.7.24 P1-10: an icon like its neighbours, not a pressed-looking grey box */
+@media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;gap:0;font-size:0}.tools .btn.find{background:var(--surface)}} /* 0.7.24 P1-10: an icon like its neighbours, not a pressed-looking grey box */
 @media (max-width:340px){.tools .gh{display:none}}
 @media (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
 /* 12-18: the header's search is a quiet field (outlined, muted, magnifier, "Find a coin…"), not the loudest button on the page; the key hint (⌘ K on a Mac, Ctrl K elsewhere) is hidden where there is no keyboard (touch only) */

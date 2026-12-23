@@ -475,6 +475,32 @@
    "src": "https://www.naox.org/favicon-180.png"
   }
  },
+ "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",
+ "networks": {
+  "l2-arbitrum": {
+   "github": "ArbitrumFoundation",
+   "src": "https://github.com/ArbitrumFoundation.png"
+  },
+  "l2-base": {
+   "github": "base",
+   "src": "https://github.com/base.png"
+  },
+  "l2-optimism": {
+   "github": "ethereum-optimism",
+   "src": "https://github.com/ethereum-optimism.png"
+  },
+  "l2-zksync": {
+   "github": "zksync-association",
+   "src": "https://github.com/zksync-association.png"
+  },
+  "l2-linea": {
+   "src": "https://linea.build/apple-touch-icon.png"
+  },
+  "l2-scroll": {
+   "github": "scroll-tech",
+   "src": "https://github.com/scroll-tech.png"
+  }
+ },
  "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry).",
  "none": {
   "ozone-chain": "The organization avatar is a wordmark that cannot be read at icon size; no logo file published",
