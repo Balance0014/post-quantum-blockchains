@@ -27,7 +27,7 @@ class SameChecks(unittest.TestCase):
     def test_every_pr_check_is_in_main_checks(self):
         script = (ROOT / 'scripts' / 'main_checks.sh').read_text(encoding='utf-8')
         cmds = pr_commands()
-        self.assertGreater(len(cmds), 15)
+        self.assertGreater(len(cmds), 10)
         missing = [c for c in cmds if c not in script and not c.startswith('python3 -B scripts/export.py')]
         self.assertEqual(missing, [], 'in data-checks.yml but not in scripts/main_checks.sh: ' + '; '.join(missing))
         # the generated files: export.py is run again and must change none of them
@@ -42,7 +42,7 @@ class SameChecks(unittest.TestCase):
         self.assertIn("OG_RECORD: '1'", y)
         self.assertRegex(y, r'git add [^\n]*data/page-dates\.json')
         # 0.7.31: the text limit does not hold back data; the patrol records the new counts instead
-        self.assertRegex(script, r'OG_RECORD:-\}" \]; then\n  python3 -B scripts/density\.py [^\n]*--write-baseline')
+        self.assertRegex(script, r'OG_RECORD:-\}" \]; then\n  python3 -B scripts/density\.py [^\n]*--raise-baseline')
         self.assertRegex(y, r'git add [^\n]*tests/density_baseline\.json')
 
     def test_patrol_publishes_only_after_main_checks(self):

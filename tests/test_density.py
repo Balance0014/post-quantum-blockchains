@@ -276,5 +276,22 @@ class StreamEntries(OwnPostLinks):
     test_the_same_post_listed_twice_is_not_free = None  # said of the older list
 
 
+
+class RaiseBaseline(unittest.TestCase):
+    """0.7.31: the daily patrol adds data (a link, a release), so it raises the counts its data raised. The rest of the file,
+    kept by hand (the notes, the chosen pages, lower counts), stays as it is."""
+
+    def test_only_what_rose_changes(self):
+        zero = dict.fromkeys(density.KINDS, 0)
+        base = {'_note': 'why', 'a/ en': dict(zero, ext_links=3, long=2), 'b/ en': {'long': 1}}
+        up = density.raised(base, {'a/ en': dict(zero, ext_links=5, long=1), 'b/ en': dict(zero, long=1, chips_card=9), 'new/ en': dict(zero, long=7)})
+        self.assertEqual(up, ['a/ en: ext_links 3 -> 5'])
+        self.assertEqual(base, {'_note': 'why', 'a/ en': dict(zero, ext_links=5, long=2), 'b/ en': {'long': 1}})
+
+    def test_the_file_is_in_the_form_the_raise_writes(self):
+        t = (Path(__file__).resolve().parent / 'density_baseline.json').read_text(encoding='utf-8')
+        self.assertEqual(json.dumps(json.loads(t), indent=1, ensure_ascii=False) + '\n', t)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
