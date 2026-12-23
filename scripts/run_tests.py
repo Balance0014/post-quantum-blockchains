@@ -24,6 +24,8 @@ def run(path):
 
 
 def main(argv, folder=None):
+    if not os.environ.get('CI') and hasattr(os, 'nice'):
+        os.nice(15)  # on somebody's own computer the tests give way to everything else
     jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else max(2, min(4, (os.cpu_count() or 2) - 1))
     files = sorted((folder or ROOT / 'tests').glob('test_*.py'))
     if not files:
