@@ -353,10 +353,10 @@
   "hyperliquid": {
    "consensus": "PoS",
    "consensus_detail": "HyperBFT, a variant of HotStuff consensus; staking docs call it delegated proof-of-stake with an open validator set (10k HYPE self-delegation)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": 1000000000,
+   "issuance": "capped-emission",
    "burn": true,
-   "issuance_detail": "Staking rewards are paid from a 'future emissions reserve' and trading-fee HYPE in the assistance fund is burned, but no hard cap or emission schedule was found in the official docs.",
+   "issuance_detail": "Staking rewards are released from a reserve inside the maximum of 1 billion HYPE; trading-fee HYPE in the assistance fund is burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -377,11 +377,20 @@
      "field": "burn",
      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees.md",
      "quote": "HYPE in the assistance fund is burned, removing the tokens permanently from the circulating and total supply."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://api.hyperliquid.xyz/info",
+     "quote": "\"name\":\"HYPE\",\"maxSupply\":\"1000000000.0\""
+    },
+    {
+     "field": "issuance",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking.md",
+     "quote": "Staking rewards come from the future emissions reserve."
     }
    ],
-   "disagreement": "CoinGecko lists max supply 1,000,000,000; the official docs fetched state no max supply, so the cap stays unverified.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 949766605.4972668,
    "name": "Hyperliquid"
   },
@@ -496,10 +505,10 @@
   "nexus": {
    "consensus": "Hybrid",
    "consensus_detail": "Three block channels in the ledger code: proof of stake, Prime (proof of work) and Hash (proof of work)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
-   "burn": "unverified",
-   "issuance_detail": "Code releases coinbase reward from decay equations (exponential term plus a positive constant) for miners, ambassadors and developers; no explicit max supply or project statement was found.",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "New coins keep being created: up to 1 NXS a minute from mining, plus staking rewards of up to 3% a year. Transaction fees are destroyed.",
    "evidence": [
     {
      "field": "consensus",
@@ -510,12 +519,28 @@
      "field": "issuance_detail",
      "url": "https://raw.githubusercontent.com/Nexusoft/LLL-TAO/master/src/TAO/Ledger/supply.cpp",
      "quote": "These values reflect the Three Decay Equations for Miners, Ambassadors, and Developers."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://nexus-wiki.org/index.php/Economics",
+     "quote": "After September 2024, both Proof-of-Work channels combined will increase the supply by a maximum of 1 NXS per minute"
+    },
+    {
+     "field": "issuance",
+     "url": "https://nexus-wiki.org/index.php/Economics",
+     "quote": "The growth in supply of NXS from the Proof-of-Stake channel will be capped at a maximum of 3.00% per annum."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/state.cpp#L1290-L1293",
+     "quote": "nMoneySupply = (prev.nMoneySupply + nMint) - nFees;"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
-   "name": "Nexus"
+   "name": "Nexus",
+   "disagreement": "Home page: 78,000,000 NXS max mined emission; wiki and node code: issuance continues"
   },
   "starknet": {
    "consensus": "Rollup",
@@ -557,7 +582,7 @@
    "consensus_detail": "Pure Proof of Stake (PPoS)",
    "supply_cap": 10000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Supply is capped at 10B ALGO; staking rewards are distributed from the existing supply, not minted beyond the cap.",
    "evidence": [
     {
@@ -574,10 +599,15 @@
      "field": "issuance",
      "url": "https://algorand.co/technology/pure-proof-of-stake",
      "quote": "Fixed maximum supply"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/algorandfoundation/specs/blob/e34bd607281ca911cb8646f22aa412c953eef631/src/ledger/ledger-parameters.md?plain=1#L127",
+     "quote": "Percent of fees paid in a block that go to the proposer instead of the FeeSink"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 9084068243.554268,
    "name": "Algorand"
   },
@@ -586,16 +616,22 @@
    "consensus_detail": "NC-Max (Nakamoto-style PoW), Eaglesong hash",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": true,
    "issuance_detail": "Base issuance halves about every 4 years to 33.6B; then fixed secondary issuance of 1.344B CKB per year",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/nervosnetwork/rfcs/blob/0c945451c24194f4d34d81195c0159df0a67581a/rfcs/0015-ckb-cryptoeconomics/0015-ckb-cryptoeconomics.md?plain=1#L136",
+     "quote": "Before the community can reach agreement, this part of the secondary issuance is going to be burned."
+    }
+   ],
    "sources": [
     "https://docs.nervos.org/docs/tech-explanation/economics",
     "https://docs.nervos.org/docs/ckb-features/extreme-decentralization",
     "https://www.coingecko.com/en/coins/nervos-network"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Nervos CKB",
    "total_supply_coingecko": 50864342875.084984
   },
@@ -604,14 +640,20 @@
    "consensus_detail": "PoW (Raqcoin; ABCMint lineage)",
    "supply_cap": 2147483647,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Total output 2,147,483,647 over 90 years; output falls to 75% of the previous year's every four years (not a halving)",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/RAQ-coin/Raqcoin/blob/91946b74e96fde5eb6362a153c7c830446c71bb3/src/miner.cpp#L1347-L1367",
+     "quote": "return nSubsidy + nFees ;"
+    }
+   ],
    "sources": [
     "https://raqcoin.net/info.html"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Raqcoin",
    "total_supply_coingecko": null
   },
@@ -620,7 +662,7 @@
    "consensus_detail": "Proof-of-work mining; official node repo ships a GPU miner (solo mining). A 2026 PoS migration was NOT found in official repo or wiki.",
    "supply_cap": 76493180,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Coins are mined over roughly 22 years in three reward phases up to block 2,097,152, with a stated maximum supply of 76,493,180 MCM (wiki last edited 2022).",
    "evidence": [
     {
@@ -642,10 +684,15 @@
      "field": "issuance",
      "url": "https://github.com/mochimodev/mochimo/wiki",
      "quote": "Block Range 0 - 17,185 17,185 - 373,761 373,761 - 2,097,152"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/bval.c#L316-L317",
+     "quote": "/* sum fees for (additional) miner credit */"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
    "name": "Mochimo"
   },
@@ -654,7 +701,7 @@
    "consensus_detail": "Proof of work mining (QRL 1.x mainnet); QRL 2.0 (Zond) is a Proof-of-Stake network not yet on mainnet",
    "supply_cap": 105000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "65 million QRL existed at genesis and the remainder up to the 105 million cap is emitted over a 200-year span; stated in the official node source (config.py), not on the docs.theqrl.org pages fetched.",
    "evidence": [
     {
@@ -671,10 +718,15 @@
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/theQRL/QRL/master/src/qrl/core/config.py",
      "quote": "return decimal.Decimal(self.pbdata.chain.max_coin_supply - 65000000)"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/Block.py#L141-L148",
+     "quote": "total_reward_amount = BlockHeader.block_reward_calc(block_number, dev_config) + fee_reward"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 78392960.0,
    "name": "QRL"
   },
@@ -683,24 +735,30 @@
    "consensus_detail": "YespowerTIDE (memory-hard PoW); AuxPoW gate disabled in default mainnet params",
    "supply_cap": 21000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "README states ~21M TDC cap; block reward and halving schedule not stated on page read README says about 21,000,000.",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/validation.cpp#L2704",
+     "quote": "CAmount blockReward = nFees + GetBlockSubsidy(pindex->nHeight, params.GetConsensus());"
+    }
+   ],
    "sources": [
     "https://github.com/tidecoin/tidecoin/blob/7d653be5d24e73b49d101578afb33d8d7a889c1d/README.md"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Tidecoin",
    "total_supply_coingecko": null
   },
   "abelian": {
    "consensus": "PoW",
    "consensus_detail": "Hybrid proof of work: ABEL-ETHash (GPU) and ABEL-Nakamoto (ASIC)",
-   "supply_cap": "unverified",
+   "supply_cap": 225179981,
    "issuance": "capped-emission",
-   "burn": "unverified",
-   "issuance_detail": "The project FAQ says supply is hard-capped with block rewards halving on a fixed schedule, but the cap figure was not found on the pages fetched.",
+   "burn": false,
+   "issuance_detail": "About 225.18 million ABEL in all: 20.58 million created at launch and 204.6 million mined, with block rewards halving on a fixed schedule.",
    "evidence": [
     {
      "field": "consensus",
@@ -711,20 +769,31 @@
      "field": "issuance",
      "url": "https://www.pqabelian.io/milestones",
      "quote": "Both are proof-of-work blockchains with a hard-capped supply and block rewards that halve on a fixed schedule"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://community.pqabelian.io/en/learn/abel-tokenomics",
+     "quote": "Total supply: 225.18 million ABEL or 2^51-1 Neutrinos, where 1 ABEL = 10,000,000 Neutrinos."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/blockchain/validate.go#L3040-L3043",
+     "quote": "expectedNeutrinoOut := subsidy + totalFees"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
-   "name": "Abelian"
+   "name": "Abelian",
+   "supply_cap_approx": true
   },
   "cellframe": {
    "consensus": "PoS",
    "consensus_detail": "ESBOCS: validators come from the delegated-stake list (zerochain uses a separate authority chain)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": null,
+   "issuance": "inflationary",
    "burn": "unverified",
-   "issuance_detail": "No primary tokenomics page could be fetched (cellframe.net returned errors; wiki and docs are JavaScript-only).",
+   "issuance_detail": "The project says CELL has no maximum supply: new CELL can be issued each year at a rate holders vote on.",
    "evidence": [
     {
      "field": "consensus",
@@ -748,10 +817,20 @@
      "field": "consensus_detail",
      "url": "https://raw.githubusercontent.com/demlabs-cellframe/cellframe-node/master/dist/etc/network/Backbone/chain-0.cfg",
      "quote": "consensus=dag_poa"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://cellframe.net/blog/ama-april-4-news-major-changes-and-preparations-for-the-mainnet-launch/",
+     "quote": "None of the other ecosystem projects, such as Polkadot, Ethereum, Solana, and Cosmos, have Max supply because it is growing."
+    },
+    {
+     "field": "issuance",
+     "url": "https://cellframe.net/blog/ama-april-4-news-major-changes-and-preparations-for-the-mainnet-launch/",
+     "quote": "If the network grows and we need to continue to emit it, and you vote for this — we continue; if not — we don’t."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
    "name": "Cellframe"
   },
@@ -792,10 +871,10 @@
   "neptune-cash": {
    "consensus": "PoW",
    "consensus_detail": "Guessing (proof-of-work) with composing and upgrading steps (three-step mining)",
-   "supply_cap": "unverified",
+   "supply_cap": 42000000,
    "issuance": "capped-emission",
    "burn": false,
-   "issuance_detail": "Block subsidy starts at 128 coins and halves every 160,815 blocks (half time-locked 3 years); no maximum supply is stated in the docs, a finite total is only implied by the halving series.",
+   "issuance_detail": "Block subsidy starts at 128 coins and halves every 160,815 blocks (half time-locked 3 years), so the total approaches 42 million and never passes it.",
    "evidence": [
     {
      "field": "consensus",
@@ -811,10 +890,15 @@
      "field": "burn",
      "url": "https://docs.neptune.cash/consensus/mining.html",
      "quote": "blocks also redistribute the transaction fees paid by the transactions included in their block"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://neptune.cash/",
+     "quote": "The asymptotic (hard) limit on the coin supply is 42 million coins."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
    "name": "Neptune Cash"
   },
@@ -839,14 +923,20 @@
    "consensus_detail": "MetalDAG PoW (memory-hard, Ethash-family), ASERT difficulty",
    "supply_cap": 100000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Reward ramps to 50 XID, then drops 10% every 110,000 blocks to floor, last subsidy block 35,375,353; no premine",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/consensus/levy.h#L29-L30",
+     "quote": "The levy is paid to the miner as an ordinary fee; nothing is burned."
+    }
+   ],
    "sources": [
     "https://xcoinproject.com/whitepaper"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "xCoin",
    "total_supply_coingecko": null
   },
@@ -855,14 +945,20 @@
    "consensus_detail": "MatMul PoW (n=512 over F2^31-1), ASERT difficulty",
    "supply_cap": 23000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "50 QTC per block, halving every 210,000 blocks",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/qtcchain/qtc/blob/5adbc7d5c2ac252804fd3c61fce3b9bbc3ad9c24/src/validation.cpp#L7839",
+     "quote": "CAmount blockReward = nFees + GetBlockSubsidyForBlock("
+    }
+   ],
    "sources": [
     "https://github.com/qtcchain/qtc/tree/5adbc7d5c2ac252804fd3c61fce3b9bbc3ad9c24"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "qtcchain",
    "total_supply_coingecko": null
   },
@@ -871,24 +967,30 @@
    "consensus_detail": "Scrypt PoW merge-mined (AuxPoW) from block 0",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "100,000 SOQ per block halving every 250,000 blocks; perpetual 2,500 SOQ terminal emission after block 1,000,000",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/soqucoin/soqucoin/blob/1b8eb2ad608e502e779eee8b31e80cd7768ad99a/src/validation.cpp#L4357",
+     "quote": "CAmount blockReward = nFees + nSubsidy;"
+    }
+   ],
    "sources": [
     "https://github.com/soqucoin/soqucoin/tree/0b4d6ab18b687d658a42b8debef1d6db2c7b4aa0"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Soqucoin",
    "total_supply_coingecko": null
   },
   "qanplatform": {
    "consensus": "PoA",
    "consensus_detail": "Public TestNet uses Proof-of-Authority with dedicated validator nodes; MainNet design uses Proof-of-Randomness (PoR) with staked validation tickets (not yet live per docs)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
-   "burn": "unverified",
-   "issuance_detail": "Docs say validators win fees from an 'Issuance Pool' made of transaction and deployment fees; no total supply or emission schedule was found.",
+   "supply_cap": 3333333000,
+   "issuance": "fixed-supply",
+   "burn": false,
+   "issuance_detail": "The token contract created 3,333,333,000 QANX once and has no way to create more; validators are paid from collected fees. The QAN mainnet has not launched.",
    "evidence": [
     {
      "field": "consensus",
@@ -899,10 +1001,25 @@
      "field": "issuance_detail",
      "url": "https://learn.qanplatform.com/developers/validators.md",
      "quote": "That contains the tokens coming from the transaction and deployment fees within the particular block"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://etherscan.io/address/0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA#code",
+     "quote": "// Initially mint total supply to contract itself _mint(address(this), 3_333_333_000 * 1e18);"
+    },
+    {
+     "field": "issuance",
+     "url": "https://etherscan.io/address/0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA#code",
+     "quote": "Initially mint total supply to contract itself"
+    },
+    {
+     "field": "burn",
+     "url": "https://learn.qanplatform.com/qanx-token/what-is-qanx",
+     "quote": "the validator also receives all the coins as rewards from the Issuance Pool."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": null,
    "name": "QANplatform"
   },
@@ -979,7 +1096,7 @@
    "consensus_detail": "Ethash-family Proof of Work (Etchash)",
    "supply_cap": 210700000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "ECIP-1017 reduces rewards 20% every 5,000,000 blocks; even with maximum uncle inclusion total supply will not exceed 210.7M ETC.",
    "evidence": [
     {
@@ -1001,10 +1118,15 @@
      "field": "issuance",
      "url": "https://ecips.ethereumclassic.org/ECIPs/ecip-1017",
      "quote": "Every Era will last for 5,000,000 blocks."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1104.md?plain=1#L28",
+     "quote": "1559 (Fee market change) | #22837 #22896 | Omit"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 159192966.11718234,
    "disagreement": "210.7M is the worst-case bound stated in ECIP-1017 (assumes two uncles per block), not an exact hard-coded cap.",
    "name": "Ethereum Classic"
@@ -1014,7 +1136,7 @@
    "consensus_detail": "X11 Proof of Work with masternode network",
    "supply_cap": "unverified",
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": true,
    "issuance_detail": "Block subsidy falls about 7.14% per year (1/14 yearly reduction), so emission converges; Dash docs project 17.74M to 18.92M total supply.",
    "evidence": [
     {
@@ -1036,10 +1158,15 @@
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/dashpay/dash/master/src/validation.cpp",
      "quote": "nSubsidy -= nSubsidy/14;"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.dash.org/en/stable/docs/user/governance/using.html",
+     "quote": "The proposal fee is irreversibly destroyed on submission."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 12867732.51403579,
    "disagreement": "No hard cap statement found; docs give a projected range of 17.74M-18.92M and code MAX_MONEY (21M) is only a sanity bound, so the 18.92M figure in the old draft is not recorded as a cap.",
    "name": "Dash"
@@ -1047,10 +1174,10 @@
   "kaspa": {
    "consensus": "PoW",
    "consensus_detail": "Proof-of-Work blockDAG (GHOSTDAG)",
-   "supply_cap": "unverified",
+   "supply_cap": 28700000000,
    "issuance": "capped-emission",
    "burn": false,
-   "issuance_detail": "Block subsidy follows a pre-computed 426-entry monthly decay table after a fixed-reward phase; no explicit total-cap statement found on fetched primary pages.",
+   "issuance_detail": "Block rewards shrink every month on a pre-computed table and add up to about 28.7 billion KAS.",
    "evidence": [
     {
      "field": "consensus",
@@ -1066,21 +1193,27 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/kaspanet/rusty-kaspa/master/consensus/src/processes/coinbase.rs",
      "quote": "reward_data.subsidy + reward_data.total_fees"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://wiki.kaspa.org/en/tokenomics",
+     "quote": "Approximately 28.7 billion KAS which is a fixed supply with no plans to increase."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 27838944067.72706,
-   "disagreement": "Old draft cap 28.7B is not stated on any fetched primary page; code MAX_SOMPI (29B KAS) is only a per-transaction amount limit.",
-   "name": "Kaspa"
+   "disagreement": "28.7B is stated on the wiki at kaspa.org; MAX_SOMPI (29B KAS) in the code is a per-transaction limit",
+   "name": "Kaspa",
+   "supply_cap_approx": true
   },
   "beldex": {
    "consensus": "PoS",
    "consensus_detail": "Proof-of-Stake (PoS) with masternodes as block proposers and validators (10000 BDX collateral)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": null,
+   "issuance": "inflationary",
    "burn": true,
-   "issuance_detail": "Whitepaper states a constant block reward of 6.5 BDX in newly emitted coins and burning of Flash transaction fees, but no max supply was found and the code's reward formula differs from the whitepaper figure.",
+   "issuance_detail": "Each 30-second block creates 10 new BDX, shared by masternodes and governance, with no end date; fees of Flash transactions are burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -1098,14 +1231,18 @@
      "quote": "constexpr auto FEE_BURNING = hf::hf15_flash;"
     },
     {
-     "field": "issuance_detail",
+     "field": "supply_cap",
+     "url": "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/cryptonote_core/blockchain.cpp#L4506-L4510",
+     "quote": "In the \"tail\" state when the minimum subsidy (implemented in get_block_reward) is in effect, the number of // coins will eventually exceed beldex::MONEY_SUPPLY"
+    },
+    {
+     "field": "issuance",
      "url": "https://beldex.io/whitepaper.pdf",
-     "quote": "The Beldex block reward is set to a constant value of 6.5 BDX."
+     "quote": "The Beldex block reward is set to a constant value of 10 BDX."
     }
    ],
-   "disagreement": "CoinGecko max_supply null, total ~9.94B; project docs fetched state no max supply.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 9939718245.38,
    "name": "Beldex"
   },
@@ -1468,7 +1605,7 @@
    "consensus_detail": "Hashgraph consensus (aBFT) with proof-of-stake node weighting",
    "supply_cap": 50000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "50B HBAR were minted at launch and released from treasury; changing total supply needs unanimous Hedera Council consent.",
    "evidence": [
     {
@@ -1490,10 +1627,15 @@
      "field": "issuance",
      "url": "https://hedera.com/treasury-management-report",
      "quote": "The Total Supply of HBAR may not be modified without the unanimous consent of the members of the Hedera Council"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.hedera.com/evm/differences/tooling-compatibility",
+     "quote": "The native HBAR token cannot be burned."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 50000000000.0,
    "name": "Hedera"
   },
@@ -1622,10 +1764,10 @@
   "cronos": {
    "consensus": "PoA",
    "consensus_detail": "Proof of Authority (POA), derived from Tendermint POS; validators by invitation (Cosmos SDK / Ethermint)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": 100000000000,
+   "issuance": "capped-emission",
    "burn": "unverified",
-   "issuance_detail": "Cronos docs describe a Cosmos-SDK mint module with min/max annual inflation parameters but state no live rate, maximum supply or burn rule for CRO.",
+   "issuance_detail": "Stakers receive new CRO at a rate that shrinks every month, under a limit of 100 billion CRO. A passed proposal ends new issuance with the v9 upgrade, planned for January 2027.",
    "evidence": [
     {
      "field": "consensus",
@@ -1641,11 +1783,20 @@
      "field": "issuance_detail",
      "url": "https://docs.cronos.com/cronos-chain-protocol/module_overview.md",
      "quote": "The `mint` module is responsible for creating token in a flexible way to reward the validator"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.cronos-pos.org/for-users/tokenomics-and-inflation",
+     "quote": "The chain enforces a hard cap of 100 billion CRO."
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.cronos-pos.org/for-users/tokenomics-and-inflation",
+     "quote": "The emission rate starts at 1% annually and decays by 6.8% each month"
     }
    ],
-   "disagreement": "CoinGecko lists a 100B max supply; the Cronos docs fetched state no maximum supply.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 99067696883.56198,
    "name": "Cronos"
   },
@@ -1654,7 +1805,7 @@
    "consensus_detail": "Ethereum layer 2 built on the OP Stack; a sequencer produces the rollup blocks",
    "supply_cap": null,
    "issuance": "other",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "MNT (an Ethereum ERC-20, also gas on Mantle) was created at launch (6,219,316,768 at the 2023-07-07 snapshot); the upgradeable L1 token contract lets its owner mint up to 2% of supply once a year but mintCapNumerator is 0 (read on-chain 2026-12-02), so no minting is currently enabled; there is no hard cap in code. Shown as 'other': created at launch, but the contract owner can turn on minting of up to 2% a year.",
    "evidence": [
     {
@@ -1681,11 +1832,16 @@
      "field": "issuance",
      "url": "https://docs.mantle.xyz/governance/parameters/tokenomics.md",
      "quote": "6,219,316,768 100.0%"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support",
+     "quote": "`BASEFEE` will no longer burn and will be collected in BaseFeeVault"
     }
    ],
    "disagreement": "Existing draft treated 6.22B as a max_supply (CoinGecko only); the project docs state no hard cap and the token contract allows owner minting of up to 2% per year (currently disabled).",
    "basis": "fetched",
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 6219316794.889999,
    "name": "Mantle"
   },
@@ -1861,22 +2017,12 @@
    "supply_cap": null,
    "issuance": "inflationary",
    "burn": "unverified",
-   "issuance_detail": "STX is minted as block rewards with a tail emission that never ends (62.5 STX per block after the final halving per SIP-029), plus extra endowment emissions for five years under SIP-031.",
+   "issuance_detail": "STX is minted as block rewards with no end date: 1,000 STX per Bitcoin block under SIP-045, with no scheduled reductions, plus extra endowment emissions for five years under SIP-031.",
    "evidence": [
     {
      "field": "consensus",
      "url": "https://github.com/stacksgov/sips/blob/14584fd0f3510d2fba4337f5e8802bd7f9230d97/sips/sip-007/sip-007-stacking-consensus.md#L43",
      "quote": "proof-of-transfer (PoX)"
-    },
-    {
-     "field": "supply_cap",
-     "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-029/sip-029-halving-alignment.md",
-     "quote": "tail emission after the final halving in 2036 would be 62.5 STX."
-    },
-    {
-     "field": "issuance",
-     "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-029/sip-029-halving-alignment.md",
-     "quote": "All STX holders would see a reduced tail inflation (from 125 STX to 62.5 STX) after the final halving"
     },
     {
      "field": "issuance",
@@ -1887,10 +2033,20 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-031/sip-031.md",
      "quote": "there is consideration for introducing a token burn mechanism to burn STX from the supply"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/stacksgov/sips/blob/4dfaa452ee92260530578906965706247d947113/sips/sip-045/sip-045-pox-5-bitcoin-staking.md",
+     "quote": "The 1,000 STX rate carries no scheduled reductions."
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/stacksgov/sips/blob/4dfaa452ee92260530578906965706247d947113/sips/sip-045/sip-045-pox-5-bitcoin-staking.md",
+     "quote": "This SIP restores the coinbase block reward to 1,000 STX per Bitcoin block"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 1887138961.569629,
    "name": "Stacks"
   },
@@ -2007,7 +2163,7 @@
    "consensus_detail": "Cosmos SDK / Tendermint (CometBFT) chain bitway-1 with delegated-stake validator set (staking module, max_validators 100)",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Mainnet genesis enables the Cosmos SDK mint module with annual inflation between 2% and 20% and no supply cap; live node queries agree (not saved as evidence).",
    "evidence": [
     {
@@ -2034,11 +2190,16 @@
      "field": "issuance",
      "url": "https://github.com/bitwaylabs/networks/raw/main/mainnet/bitway-1/genesis.tar.gz",
      "quote": "\"inflation_max\": \"0.200000000000000000\""
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/bitwaylabs/bitway/blob/b754361198fc64fbecd4e7bb461213de5876d8fe/x/btcbridge/ante/fee_sponsorship.go#L93",
+     "quote": "err := authante.DeductFees(fsd.bankKeeper, ctx, sponsorAccount, fee)"
     }
    ],
    "disagreement": "CoinGecko lists 10B total/max supply for BTW; the bitway-1 genesis holds about 1.04B ubtw-denominated coins and a live node reported about 1.12B, with inflation uncapped. docs.bitway.com BTW page states no supply figure and describes BTW as BEP20/ERC20 token, so the relation to the native coin is unclear.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 10000000000.0,
    "name": "Bitway"
   },
@@ -2047,7 +2208,7 @@
    "consensus_detail": "Proof-of-Useful-Work (PoUW): Bitcoin-style UTXO chain (btcd fork) where mining performs matrix multiplications; difficulty via proof-of-work limit parameters",
    "supply_cap": 2100000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Block subsidy follows a smooth decay curve whose cumulative supply approaches a hard-coded total of 2.1 billion PRL.",
    "evidence": [
     {
@@ -2076,10 +2237,15 @@
       "en": "Node code: total supply and emission",
       "zh": "节点代码：总量和发行公式"
      }
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/pearl-research-labs/pearl/blob/b8bd72c3a74e586f3bc14af4e81ef287b2ca55d0/node/blockchain/validate.go#L1115-L1116",
+     "quote": "expectedGrainOut := CalcBlockSubsidy(node.height, b.chainParams) + totalFees"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 2100000000.0,
    "name": "Pearl"
   },
@@ -2088,14 +2254,20 @@
    "consensus_detail": "Native BFT, quorum certificate 2/3+1; single genesis validator today",
    "supply_cap": 26000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "26B SPLD minted once at genesis; no ongoing issuance stated",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/9321102e9f19d480d94adb68a6cdc1eafc00ede9/readme.md#L1354-L1355",
+     "quote": "The code implements transaction fees, and credits those fees to the block producer."
+    }
+   ],
    "sources": [
     "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Splendor Quantum",
    "total_supply_coingecko": null
   },
@@ -2104,7 +2276,7 @@
    "consensus_detail": "SHA-256 PoW with ASERT difficulty and AuxPoW merge mining",
    "supply_cap": 210000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Subsidy starts at 210 coins and is multiplied by 598/625 every 43,200 blocks; the v1.0.0 release notes state a fixed cap of 210,000,000 QBT.",
    "evidence": [
     {
@@ -2121,6 +2293,11 @@
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/Qbit-Org/qbit/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp",
      "quote": "consensus.nSubsidyInitial = 210 * COIN; consensus.nSubsidyStepInterval = 43'200; consensus.nSubsidyStepdownNumerator = 598;"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/validation.cpp#L2942",
+     "quote": "CAmount blockReward = nFees + GetBlockSubsidy(pindex->nHeight, params.GetConsensus());"
     }
    ],
    "basis": "fetched",
@@ -2149,14 +2326,20 @@
    "consensus_detail": "RandomX PoW (VDF phases planned)",
    "supply_cap": 21000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "50 DIL per block, halving every 210,000 blocks",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "burn",
+     "url": "https://github.com/dilithion/dilithion/blob/4deaac41ea98936b073e69017f956a21a77f2530/docs/user/HOW-TO-TRANSFER-DIL.md#L234",
+     "quote": "Fees go to miners!"
+    }
+   ],
    "sources": [
     "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/README.md"
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-01",
+   "checked_at": "2026-12-24",
    "name": "Dilithion",
    "total_supply_coingecko": null
   },
@@ -2350,9 +2533,9 @@
    "consensus": "PoS",
    "consensus_detail": "Validators stake VET in a staking contract and join a 101-validator leader group (Hayabusa, replacing proof of authority)",
    "supply_cap": 86712634466,
-   "issuance": "unverified",
+   "issuance": "fixed-supply",
    "burn": true,
-   "issuance_detail": "The docs list a VET total supply of 86,712,634,466; no statement on further issuance was read. 70% of the VTHO fee is burned per the docs.",
+   "issuance_detail": "The docs list a VET total supply of 86,712,634,466 and say no new VET will be created. 70% of the VTHO fee is burned per the docs.",
    "evidence": [
     {
      "field": "consensus",
@@ -2368,10 +2551,15 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/vechain/docs/master/thor/learn/two-token-design.md",
      "quote": "70% of the transaction fee paid in VTHO in each block is burned"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vechain-vet",
+     "quote": "The total supply of VET is fixed, meaning no new tokens will ever be created."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "VeChain",
    "disagreement": "The vechain/docs repository was last updated in 2022 and still calls the consensus proof of authority; the thor node code and docs describe the newer staking-based validator set. The fee split after Hayabusa was not re-verified."
   },
@@ -2402,20 +2590,25 @@
      "field": "burn",
      "url": "https://aptos.dev/network/blockchain/gas-txn-fee",
      "quote": "This portion of gas is burned permanently upon the execution of a transaction."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://governance.aptosfoundation.org/proposal/183",
+     "quote": "Governance vote to establish a hard supply cap of 2.1B APT. Code implementation will follow upon approval."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Aptos",
-   "disagreement": "No maximum supply is stated on the Aptos pages we read, so supply_cap is left empty rather than confirmed as none."
+   "disagreement": "Proposal 183 (executed 2026-03-09) voted for 2.1B; no limit found in the aptos-core framework code"
   },
   "provenance": {
    "consensus": "PoS",
    "consensus_detail": "Tendermint BFT with validator weight set by bonded HASH",
    "supply_cap": 100000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
-   "issuance_detail": "100,000,000,000 HASH were minted and the docs say no more will exist. The docs do not describe a fee burn.",
+   "burn": true,
+   "issuance_detail": "100,000,000,000 HASH were minted and the docs say no more will exist. Part of the network fees goes to auctions, and the HASH the winners pay is burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -2431,10 +2624,15 @@
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/provenance-io/docs/master/faq/hash-utility-token-faq.md",
      "quote": "The number of Hash utility-tokens that have been minted is 100,000,000,000."
+    },
+    {
+     "field": "burn",
+     "url": "https://provenance.io/whitepaper-tokenomics",
+     "quote": "Winning HASH bids are permanently burned, creating a liquidity event and reducing circulating supply."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Provenance Blockchain"
   },
   "celestia": {
@@ -2442,7 +2640,7 @@
    "consensus_detail": "CometBFT consensus on the Cosmos SDK",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Inflation started at 8% a year and was cut by two upgrades; it is about 2.5% after v6 and falls 6.7% each year until it settles at 1.5%. No maximum supply is stated.",
    "evidence": [
     {
@@ -2459,10 +2657,15 @@
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/celestiaorg/docs/main/app/learn/TIA/staking-governance-supply/page.mdx",
      "quote": "will continue to decrease by 6.7% every year until it stabilizes at 1.5%"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/celestiaorg/celestia-app/blob/b08574da394a8a611aacd83fe0b40d7d0924e0a4/app/ante/ante.go#L57",
+     "quote": "ante.NewDeductFeeDecorator(accountKeeper, bankKeeper, feegrantKeeper, ValidateTxFeeWrapper(minfeeKeeper)),"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Celestia"
   },
   "bittorrent-chain": {
@@ -2470,7 +2673,7 @@
    "consensus_detail": "Proof-of-stake validators (Delivery layer and Bttc block producers) staking BTT",
    "supply_cap": 990000000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "The BTTC whitepaper: BTT has a fixed issuance; after the 1:1,000 redenomination the total supply is 990,000,000,000,000.",
    "evidence": [
     {
@@ -2492,6 +2695,11 @@
      "field": "issuance",
      "url": "https://bt.io/doc/BitTorrent-ChainWhitepaper_EN.pdf",
      "quote": "BTT has a fixed issuance"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/bttcprotocol/bttc-docs/blob/2acf905929f55a267898198035923d9194138704/docs/validator/core-components/transaction-fees.md",
+     "quote": "The remaining transaction fees flow through the same funnel as the rewards which get shared among all validators working at the Delivery layer."
     }
    ],
    "basis": "fetched",
@@ -2536,8 +2744,8 @@
    "consensus_detail": "Tendermint BFT on the Cosmos SDK with bonded LUNC",
    "supply_cap": null,
    "issuance": "other",
-   "burn": "unverified",
-   "issuance_detail": "On 2026-12-02 the mint module's inflation parameters were all 0, so no new LUNC is minted by inflation. A burn-tax mechanism exists in the node code, but its current rate was not verified.",
+   "burn": true,
+   "issuance_detail": "On 2026-12-02 the mint module's inflation parameters were all 0, so no new LUNC is minted by inflation. A 1.5% tax applies to on-chain transfers, and most of it is burned (parameters read 2026-12-24).",
    "evidence": [
     {
      "field": "consensus",
@@ -2553,10 +2761,15 @@
      "field": "issuance",
      "url": "https://terra-classic-lcd.publicnode.com/cosmos/mint/v1beta1/params",
      "quote": "\"inflation_max\":\"0.000000000000000000\""
+    },
+    {
+     "field": "burn",
+     "url": "https://terra-classic-lcd.publicnode.com/terra/tax/v1beta1/params",
+     "quote": "\"burn_tax_rate\":\"0.015000000000000000\""
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Terra Classic",
    "disagreement": "Chain parameters were read from a community node (publicnode), not an official endpoint; parameters can change by governance."
   },
@@ -2565,8 +2778,8 @@
    "consensus_detail": "Tenderbake proof of stake: delegates are chosen in proportion to their stake",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
-   "issuance_detail": "Adaptive issuance sets the yearly issuance rate from the staked ratio, kept between a minimum and a maximum; there is no total cap. Slashed stake is partly burned, but no standing fee burn was verified.",
+   "burn": true,
+   "issuance_detail": "Adaptive issuance sets the yearly issuance rate from the staked ratio, kept between a minimum and a maximum; there is no total cap. Storage and new-account costs are burned; ordinary fees go to bakers.",
    "evidence": [
     {
      "field": "consensus",
@@ -2580,22 +2793,22 @@
     },
     {
      "field": "burn",
-     "url": "https://gitlab.com/tezos/tezos/-/raw/master/docs/alpha/consensus.rst",
-     "quote": "the rest of the slashed amount is burned."
+     "url": "https://octez.tezos.com/docs/active/glossary.html",
+     "quote": "These costs are burnt (i.e., the amount of tez is destroyed). For example, a per-byte storage cost is burnt"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Tezos",
    "disagreement": "The docs read are the development (alpha) protocol pages, which may differ from the protocol live on mainnet."
   },
   "sei": {
    "consensus": "DPoS",
    "consensus_detail": "Delegated proof of stake on Tendermint-based Twin Turbo consensus; 40 validators",
-   "supply_cap": "unverified",
-   "issuance": "other",
+   "supply_cap": 10000000000,
+   "issuance": "capped-emission",
    "burn": false,
-   "issuance_detail": "The mint module releases a fixed schedule of 1.5 billion SEI over ten yearly steps (2023-08 to 2033-08); no maximum supply or post-2033 rule is stated. The EVM base fee is not burned.",
+   "issuance_detail": "Supply is capped at 10 billion SEI; the mint module releases 1.5 billion of it over ten yearly steps (2023-08 to 2033-08). The EVM base fee is not burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -2611,10 +2824,15 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/sei-protocol/sei-docs/main/evm/migrate-from-other-evms.mdx",
      "quote": "Dynamic but never burned"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://blog.sei.io/seis-future-proofed-tokenomics-setting-the-scene-sei-is-an-open-source-permissionless-layer-1-blockchain-specifically-designed-in-response-to-the-fundamental-use-case-of-blockchains-the/",
+     "quote": "The total supply of SEI is capped at 10 billion tokens"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Sei"
   },
   "plasma": {
@@ -2654,10 +2872,10 @@
   "gnosis": {
    "consensus": "PoS",
    "consensus_detail": "Proof of stake with staked GNO; gas is paid in xDAI",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": 10000000,
+   "issuance": "fixed-supply",
    "burn": false,
-   "issuance_detail": "Validators earn GNO, but the docs read give no supply cap or issuance rule. The EIP-1559 base fee is sent to a fee collector, not burned.",
+   "issuance_detail": "The GNO contract on Ethereum created 10 million GNO once and cannot create more; validators are paid from reserved GNO. The EIP-1559 base fee is sent to a fee collector, not burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -2668,10 +2886,20 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/gnosischain/documentation/dev/docs/about/specs/hard-forks/eip-1559.md",
      "quote": "On Gnosis it is not: the chain spec sends the base fee to a fee collector address instead"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://sourcify.dev/server/v2/contract/1/0x6810e776880C02933D47DB1b9fc05908e5386b96?fields=sources",
+     "quote": "totalSupply = 10000000 * 10**18;"
+    },
+    {
+     "field": "issuance",
+     "url": "https://forum.gnosis.io/t/gno-utility-and-value-proposition/2344",
+     "quote": "To pay for the validator rewards on Gnosis Chain, additional GNO has to be reserved."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Gnosis Chain",
    "disagreement": "GNO secures consensus but fees are paid in xDAI; the burn field describes the xDAI base fee."
   },
@@ -2680,8 +2908,8 @@
    "consensus_detail": "MonadBFT with proof-of-stake validators",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
-   "issuance_detail": "Each block mints a fixed reward of 18 MON; no maximum supply is stated in the docs read. Fee burning was not verified.",
+   "burn": true,
+   "issuance_detail": "Each block mints a fixed reward of 18 MON; no maximum supply is stated in the docs read. The base part of every fee is taken from the sender and paid to nobody, so it is destroyed.",
    "evidence": [
     {
      "field": "consensus",
@@ -2692,10 +2920,15 @@
      "field": "issuance",
      "url": "https://docs.monad.xyz/monad-arch/consensus/staking.md",
      "quote": "a fixed `REWARD` of 18 MON per block, minted by the protocol"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/category-labs/monad/blob/fb6e8355ee1549e4c674af66494e0c45dff54eb9/category/execution/ethereum/transaction_gas.cpp#L224",
+     "quote": "return gas_used * priority_fee_per_gas(tx, base_fee_per_gas);"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Monad"
   },
   "ozone-chain": {
@@ -2703,8 +2936,8 @@
    "consensus_detail": "Proof of authority with QBFT (Besu); validators are approved nodes",
    "supply_cap": 1000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
-   "issuance_detail": "The project's tokenomics page gives a maximum and total supply of 1 billion OZO, with 15% set aside for staking rewards. No burn rule was found.",
+   "burn": true,
+   "issuance_detail": "The project's tokenomics page gives a maximum and total supply of 1 billion OZO, with 15% set aside for staking rewards. The base part of each gas fee is destroyed; it was 7 wei per gas when read.",
    "evidence": [
     {
      "field": "consensus",
@@ -2720,19 +2953,24 @@
      "field": "issuance",
      "url": "https://ozonechain.io/tokenomics",
      "quote": "Staking Rewards 15% 150000000"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/Ozone-chain/ozonechain_quantum/blob/587a3785088e4c83c42228311c44648c1bf66bb8/ozonechain/config/genesis.json#L4-L6",
+     "quote": "\"londonBlock\": 305340, \"zeroBaseFee\": false,"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "name": "Ozone Chain"
   },
   "beam": {
    "consensus": "PoS",
    "consensus_detail": "Avalanche L1; validators stake at least 20,000 BEAM and 1 Node Token",
    "supply_cap": 57485935307,
-   "issuance": "unverified",
+   "issuance": "fixed-supply",
    "burn": "unverified",
-   "issuance_detail": "The distribution page gives a fixed maximum supply of 57,485,935,307 BEAM; no official source on issuance or burning was found.",
+   "issuance_detail": "The distribution page gives a fixed maximum supply of 57,485,935,307 BEAM, all of it unlocked. The docs disagree on whether part of the gas fee is burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -2751,12 +2989,17 @@
       "en": "docs.onbeam.com · distribution",
       "zh": "代币分配页（Beam 文档）"
      }
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.onbeam.com/token/distribution",
+     "quote": "Today, all BEAM tokens are unlocked and the full supply is in circulation."
     }
    ],
    "sources": [
     "https://docs.avax.network/explorer/mainnet/beam/details"
    ],
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
    "name": "Beam"
   },
@@ -2827,10 +3070,10 @@
   "decred": {
    "consensus": "Hybrid",
    "consensus_detail": "Proof-of-work mining plus proof-of-stake ticket voting",
-   "supply_cap": "unverified",
-   "issuance": "other",
-   "burn": "unverified",
-   "issuance_detail": "The block subsidy is reduced by a factor of 100/101 every 6144 blocks. No source read states a total cap in words (a code comment says '21m' beside BaseSubsidy) or a burn rule.",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "The block subsidy is reduced by a factor of 100/101 every 6144 blocks, which adds up to just under 21 million DCR.",
    "evidence": [
     {
      "field": "consensus",
@@ -2841,15 +3084,26 @@
      "field": "issuance",
      "url": "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go",
      "quote": "MulSubsidy: 100, DivSubsidy: 101, SubsidyReductionInterval: 6144,"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.decred.org/advanced/issuance/",
+     "quote": "The upper limit on the total supply of Decred is 20,999,999.98387408 coins"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/decred/dcrd/blob/fb1f4b708dc40e67070aef3dcc0008c31491e8a3/internal/blockchain/validate.go#L4213-L4215",
+     "quote": "expAtomOut = subsidyWork + totalFees"
     }
    ],
    "sources": [
     "https://github.com/decred/dcrd/blob/master/README.md",
     "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go"
    ],
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
-   "name": "Decred"
+   "name": "Decred",
+   "supply_cap_approx": true
   },
   "kaia": {
    "consensus": "PoA",
@@ -2893,9 +3147,9 @@
    "consensus": "Hybrid",
    "consensus_detail": "Tree-Graph proof-of-work chain with a proof-of-stake finality chain (CIP-43)",
    "supply_cap": "unverified",
-   "issuance": "unverified",
+   "issuance": "inflationary",
    "burn": true,
-   "issuance_detail": "A proportion of CFX put up as storage collateral is burned (CIP-107, Final). No source read gives a supply cap or the issuance schedule.",
+   "issuance_detail": "5 billion CFX existed at genesis, and miners and stakers keep receiving new CFX at rates set by DAO votes. Part of the CFX put up as storage collateral is burned (CIP-107, Final).",
    "evidence": [
     {
      "field": "consensus",
@@ -2906,13 +3160,18 @@
      "field": "burn",
      "url": "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-107.md",
      "quote": "a proportion of the CFX tokens will be burned"
+    },
+    {
+     "field": "issuance",
+     "url": "https://doc.confluxnetwork.org/docs/general/conflux-basics/economics",
+     "quote": "New CFX tokens are minted and rewarded to miners for each newly mined block."
     }
    ],
    "sources": [
     "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-43.md",
     "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-107.md"
    ],
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
    "name": "Conflux"
   },
@@ -2946,10 +3205,10 @@
   "iota": {
    "consensus": "DPoS",
    "consensus_detail": "Delegated proof-of-stake with a BFT protocol; validators are chosen by delegated stake each epoch",
-   "supply_cap": "unverified",
+   "supply_cap": null,
    "issuance": "inflationary",
    "burn": true,
-   "issuance_detail": "Validators and delegators receive newly minted IOTA, a fixed 767,000 IOTA per epoch; transaction fees are burned. No source read states a supply cap.",
+   "issuance_detail": "Validators and delegators receive newly minted IOTA, a fixed 767,000 IOTA per epoch, with no maximum supply; transaction fees are burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -2965,12 +3224,17 @@
      "field": "burn",
      "url": "https://docs.iota.org/llms-full-about.txt",
      "quote": "Collected fees are burned, reducing the overall token supply."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/iotaledger/iota/blob/34e725db9afd49202b7d7a4b6b74de9c894ed229/docs/content/about-iota/tokenomics/iota-token.mdx#L12",
+     "quote": "IOTA has no fixed maximum supply"
     }
    ],
    "sources": [
     "https://docs.iota.org/llms-full-about.txt"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
    "name": "IOTA"
   },
@@ -2979,7 +3243,7 @@
    "consensus_detail": "Succinct Proofs of Random Access (SPoRA): miners prove access to stored data, with a verifiable delay function",
    "supply_cap": 66000016,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "The node code sets total supply (genesis balances plus total emission) at 66,000,015,859,279,336,957 winston, about 66 million AR, and notes that extra emission may start in the far future if the endowment pool runs empty.",
    "evidence": [
     {
@@ -3001,12 +3265,17 @@
      "field": "issuance",
      "url": "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_pricing.hrl",
      "quote": "Does NOT include the additional emission which may start in the far future if and when the endowment pool runs empty."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/ArweaveTeam/arweave/blob/933a8a99a12f4c1dfaab4a33ad02d002e2be1a0c/apps/arweave/src/ar_pricing.erl#L410",
+     "quote": "EndowmentPoolTotal2 = EndowmentPoolTotal + TXFee - MinerFee,"
     }
    ],
    "sources": [
     "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_pricing.hrl"
    ],
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
    "name": "Arweave"
   },
@@ -3014,9 +3283,9 @@
    "consensus": "PoS",
    "consensus_detail": "Proof of stake; Cosmos SDK nodes running CometBFT",
    "supply_cap": "unverified",
-   "issuance": "unverified",
+   "issuance": "inflationary",
    "burn": true,
-   "issuance_detail": "Under AEP-76 (Final, completed 2026-03-23) AKT is burned to mint the stable settlement unit. No source read gives a supply cap or the issuance rate.",
+   "issuance_detail": "New AKT is minted for stakers at 3% to 4% a year, per the chain parameters read on 2026-12-24; they set no upper limit. Under AEP-76 AKT is also burned to mint the stable settlement unit.",
    "evidence": [
     {
      "field": "consensus",
@@ -3032,22 +3301,28 @@
      "field": "burn",
      "url": "https://github.com/akash-network/AEP/blob/main/spec/aep-76/README.md",
      "quote": "BME creates ongoing demand for the volatile token by requiring it to be burned for minting the stable token"
+    },
+    {
+     "field": "issuance",
+     "url": "https://api.akashnet.net/cosmos/mint/v1beta1/params",
+     "quote": "\"inflation_max\":\"0.040000000000000000\",\"inflation_min\":\"0.030000000000000000\""
     }
    ],
    "sources": [
     "https://github.com/akash-network/AEP/blob/main/spec/aep-76/README.md"
    ],
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
-   "name": "Akash Network"
+   "name": "Akash Network",
+   "disagreement": "Website and AEP-22 give a designed maximum of 388,539,008 AKT; the live mint parameters have no limit"
   },
   "theta": {
    "consensus": "PoS",
    "consensus_detail": "Multi-level BFT; THETA is staked by validator and guardian nodes",
    "supply_cap": 1000000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
-   "issuance_detail": "THETA supply is fixed at 1 billion. Gas on the chain is paid in TFUEL, a second token, which is newly generated for stakers. No burn rule was found for THETA.",
+   "burn": true,
+   "issuance_detail": "THETA supply is fixed at 1 billion. Gas on the chain is paid in TFUEL, a second token, which is newly generated for stakers and partly burned when it is spent.",
    "evidence": [
     {
      "field": "consensus",
@@ -3063,14 +3338,20 @@
      "field": "issuance",
      "url": "https://docs.thetatoken.org/docs/what-is-theta-network.md",
      "quote": "The supply of THETA is fixed at 1 billion and will never increase."
+    },
+    {
+     "field": "burn",
+     "url": "https://s3.us-east-2.amazonaws.com/assets.thetatoken.org/Theta-white-paper-3-0-latest.pdf",
+     "quote": "at least 25% of each TFuel payment to the network will be burned"
     }
    ],
    "sources": [
     "https://docs.thetatoken.org/docs/what-is-theta-network.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
-   "name": "Theta Network"
+   "name": "Theta Network",
+   "disagreement": "burn describes TFUEL, not THETA"
   },
   "stable": {
    "consensus": "PoS",
@@ -3298,19 +3579,34 @@
    "name": "Asentum",
    "consensus": "unverified",
    "consensus_detail": "The website describes a rotating BFT committee of about 100 validators with GRANDPA finality; how validators are chosen is not stated and the node code is not public (testnet)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
-   "burn": "unverified",
-   "issuance_detail": "The website shows a 1b ASE supply figure but does not say it is a maximum.",
+   "supply_cap": 1000000000,
+   "issuance": "fixed-supply",
+   "burn": true,
+   "issuance_detail": "The docs set a maximum of 1 billion ASE, all created at genesis; validators are paid from a set-aside pool. The base fee is designed to be burned; the mainnet has not launched.",
    "evidence": [
     {
      "field": "consensus",
      "url": "https://www.asentum.com",
      "quote": "A rotating ~100-validator BFT committee"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://asentum.com/docs/investors/token-overview",
+     "quote": "The 1B supply cap is enforced at the chain level as a governance hard floor - no proposal of any tier can increase it."
+    },
+    {
+     "field": "issuance",
+     "url": "https://asentum.com/docs/investors/staking-rewards",
+     "quote": "Source Pre-allocated at genesis - not inflationary"
+    },
+    {
+     "field": "burn",
+     "url": "https://asentum.com/docs/investors/staking-rewards",
+     "quote": "Base fees are burned (EIP-1559 style)."
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-03"
+   "checked_at": "2026-12-24"
   },
   "retium": {
    "name": "Retium",
@@ -3435,10 +3731,10 @@
   "adi": {
    "consensus": "Rollup",
    "consensus_detail": "Layer 2 zk rollup that settles on Ethereum; a sequencer orders transactions and validity proofs are checked on Ethereum",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
-   "burn": "unverified",
-   "issuance_detail": "The docs state a genesis supply of 999,999,999 ADI and that ADI is the gas token; the Ethereum token contract's totalSupply reads 999,999,999 (2026-12-16). No statement of a cap, further issuance or a burn rule was found. Sources conflict on minting: the token repository's contract comment says V2 has no mint or burn, while its README says the admin can mint. The contract is upgradeable.",
+   "supply_cap": 999999999,
+   "issuance": "fixed-supply",
+   "burn": false,
+   "issuance_detail": "The white paper fixes the supply at the 999,999,999 ADI created at genesis; staking is paid from a pre-funded pool. Gas fees go to the network operator.",
    "evidence": [
     {
      "field": "consensus",
@@ -3446,9 +3742,19 @@
      "quote": "ADI Chain is a zkRollup that settles to Ethereum."
     },
     {
+     "field": "supply_cap",
+     "url": "https://drive.google.com/file/d/1LQCJA-3mhLGrU5jdB3poOyHGc7uaSeM6/view",
+     "quote": "No monetary inflation. Monetary policy is fixed-supply (genesis 999,999,999 ADI); staking uses the pre-funded pool, not new issuance."
+    },
+    {
      "field": "issuance",
-     "url": "https://docs.adi.foundation/adi-token/adi-tokenomics-overview",
-     "quote": "Genesis supply: 999,999,999"
+     "url": "https://drive.google.com/file/d/1LQCJA-3mhLGrU5jdB3poOyHGc7uaSeM6/view",
+     "quote": "Monetary policy is fixed-supply (genesis 999,999,999 ADI); staking uses the pre-funded pool, not new issuance."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/ADI-Foundation-Labs/ADI-Stack-zkOS/blob/baf1b7cc805656d590d3029575c268a6d554a642/basic_bootloader/src/bootloader/process_transaction.rs#L1080-L1089",
+     "quote": "When burn_base_fee is enabled, only priority fees // go to the operator. Base fees are effectively \"burned\" (not transferred anywhere)."
     }
    ],
    "sources": [
@@ -3457,18 +3763,19 @@
     "https://docs.adi.foundation/core-components/how-adi-chain-is-validated",
     "https://github.com/ADI-Foundation-Labs/ADI-Token"
    ],
-   "checked_at": "2026-12-16",
+   "checked_at": "2026-12-24",
    "basis": "fetched",
-   "name": "ADI Chain"
+   "name": "ADI Chain",
+   "disagreement": "White paper: fixed supply. Token repository README: the admin can mint. The contract is upgradeable."
   },
   "aztec": {
    "name": "Aztec",
    "consensus": "Rollup",
    "consensus_detail": "Layer 2 on Ethereum; staked sequencers and provers",
    "supply_cap": null,
-   "issuance": "unverified",
-   "burn": "unverified",
-   "issuance_detail": "The Foundation's report gives an initial supply of 10,350,000,000 and says supply is intended to be dynamic; no cap is stated in the primary documents we read.",
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "The Foundation's report gives an initial supply of 10,350,000,000; new AZTEC can be minted each year at up to a set rate to pay block producers and provers. Congestion fees are burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -3477,17 +3784,17 @@
     },
     {
      "field": "issuance",
-     "url": "https://aztec.network/token-regulatory-report",
-     "quote": "The Token supply is intended to be dynamic – tokens may be minted every block"
+     "url": "https://docs.aztec.network/participate/token",
+     "quote": "The $AZTEC token has a fixed initial supply with a controlled inflation mechanism to fund network rewards."
     },
     {
      "field": "burn",
-     "url": "https://aztec.network/token-regulatory-report",
-     "quote": "will be automatically burnt to regulate the fee market"
+     "url": "https://docs.aztec.network/developers/docs/foundational-topics/fees",
+     "quote": "Once an epoch is proven, the total collected fees (minus any burnt congestion amount) are distributed to the provers and block proposers"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-17",
+   "checked_at": "2026-12-24",
    "total_supply_coingecko": 10350000000.0
   },
   "quantum-bitcoin": {
@@ -3554,17 +3861,22 @@
    "consensus_detail": "RandomX proof of work, 120 s blocks (testnet)",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "50 RIME a block, halving every 1,051,200 blocks, then a permanent 0.5 RIME; the whitepaper calls the mainnet terms proposed.",
    "evidence": [
     {
      "field": "issuance",
      "url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/whitepaper.md",
      "quote": "tail emission of 0.5 RIME/block"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/rime-network/rime/blob/2a8a98fe473353b1772b3ceeb7b7d9b3a1fbadf5/crates/rime-chain/src/chain.rs#L694",
+     "quote": "paid != Some(miner_subsidy(hd.height) + v.fees)"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-22"
+   "checked_at": "2026-12-24"
   },
   "neural-engine-byte": {
    "name": "Neural Engine Byte",
@@ -3572,17 +3884,22 @@
    "consensus_detail": "Proof of work that trains small neural networks, 60 s block spacing",
    "supply_cap": null,
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "20 NEB a block, halving every 450,000 blocks; 5% of each reward goes to the project output.",
    "evidence": [
     {
      "field": "issuance",
      "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
      "quote": "20 coins per block, halving every 450,000 blocks"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/docs/whitepaper.md?plain=1#L396-L398",
+     "quote": "Of each reward, 5% goes to the project in a second coinbase output that the rules make mandatory (`spec/node.md` section 6.3); the miner gets the"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-22"
+   "checked_at": "2026-12-24"
   },
   "sonic": {
    "name": "Sonic",
@@ -3622,8 +3939,8 @@
    "consensus_detail": "dBFT consensus by a small validator set; the node ships a DBFT plugin and the mainnet configuration sets 7 validators",
    "supply_cap": 100000000,
    "issuance": "fixed-supply",
-   "burn": "unverified",
-   "issuance_detail": "All 100,000,000 NEO exist from genesis; the token contract returns that constant as the total supply.",
+   "burn": true,
+   "issuance_detail": "All 100,000,000 NEO exist from genesis; the token contract returns that constant as the total supply. Fees are paid in GAS, a second token, and the system part of each fee is burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -3634,25 +3951,31 @@
      "field": "supply_cap",
      "url": "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/NeoToken.cs#L76",
      "quote": "TotalAmount = 100000000 * Factor"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/neo-project/neo/blob/475c814673e1067e52bd7e96c085e795c10dfe7c/src/Neo/SmartContract/Native/GasToken.cs#L44",
+     "quote": "await Burn(engine, tx.Sender, tx.SystemFee + tx.NetworkFee);"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "sources": [
     "https://github.com/neo-project/neo-node/blob/master-n3/src/Neo.CLI/config.mainnet.json",
     "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/NeoToken.cs#L76"
-   ]
+   ],
+   "disagreement": "burn describes GAS, not NEO"
   },
   "zano": {
    "name": "Zano",
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "consensus": "Hybrid",
    "consensus_detail": "Hybrid PoW and PoS (Zarcanum)",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": null,
+   "issuance": "inflationary",
    "burn": true,
-   "issuance_detail": "Transaction fees are burned; the issuance rule was not read for this entry.",
+   "issuance_detail": "Every one-minute block creates 1 ZANO, with no maximum supply; transaction fees are burned.",
    "evidence": [
     {
      "field": "consensus",
@@ -3663,6 +3986,16 @@
      "field": "burn",
      "url": "https://zano.org/",
      "quote": "Fees Burned 100%"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.zano.org/docs/learn/emission",
+     "quote": "Maximum Supply Uncapped"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.zano.org/docs/learn/emission",
+     "quote": "Block Reward 1 ZANO (fixed amount) Initial total supply 17517203 ZANO Maximum Supply Uncapped"
     }
    ],
    "sources": [
@@ -3673,18 +4006,23 @@
   "mina": {
    "name": "Mina Protocol",
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "consensus": "PoS",
    "consensus_detail": "Ouroboros proof of stake",
    "supply_cap": "unverified",
-   "issuance": "unverified",
+   "issuance": "inflationary",
    "burn": "unverified",
-   "issuance_detail": "No first-hand statement of the supply rules was read.",
+   "issuance_detail": "1 billion MINA existed at launch; block rewards keep adding new coins every year, at 7% by default unless governance changes it.",
    "evidence": [
     {
      "field": "consensus",
      "url": "https://docs.minaprotocol.com/mina-protocol/proof-of-stake",
      "quote": "is a version of the Ouroboros Praos protocol, extended and modified slightly"
+    },
+    {
+     "field": "issuance",
+     "url": "https://minaprotocol.com/wp-content/uploads/economicsWhitepaper.pdf",
+     "quote": "the inflation rate will fall to 7%, and remain at 7% thereafter by default, subject to changes via the chain’s governance"
     }
    ],
    "sources": [
@@ -3694,18 +4032,23 @@
   "kusama": {
    "name": "Kusama",
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "consensus": "PoS",
    "consensus_detail": "Nominated proof of stake, BABE and GRANDPA",
    "supply_cap": "unverified",
    "issuance": "inflationary",
-   "burn": "unverified",
+   "burn": true,
    "issuance_detail": "Set to 10% annual inflation, per the Polkadot wiki.",
    "evidence": [
     {
      "field": "issuance",
      "url": "https://developers.polkadot.com/wiki/kusama/kusama-inflation/",
      "quote": "KSM is an inflationary token. Inflation is set to be 10% annually."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/polkadot-fellows/runtimes/blob/3d3a336fb5c1b5dde7744afcb7b984db5b4c422b/CHANGELOG.md?plain=1#L171",
+     "quote": "Kusama teleports it to Asset Hub and burns it there, since KSM issuance is tracked on Asset Hub."
     }
    ],
    "sources": [
@@ -3715,12 +4058,12 @@
   "btx": {
    "name": "BTX",
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "consensus": "PoW",
    "consensus_detail": "MatMul proof of work",
    "supply_cap": 21000000,
    "issuance": "capped-emission",
-   "burn": "unverified",
+   "burn": false,
    "issuance_detail": "Money cap set in the consensus code, with halving every 525,000 blocks.",
    "evidence": [
     {
@@ -3737,6 +4080,11 @@
      "field": "issuance",
      "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L718",
      "quote": "nSubsidyHalvingInterval = 525000"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/validation.cpp#L8820",
+     "quote": "CAmount blockReward = nFees + GetBlockSubsidyForBlock("
     }
    ],
    "sources": [
@@ -3748,10 +4096,10 @@
   "midstate": {
    "name": "Midstate",
    "basis": "fetched",
-   "checked_at": "2026-12-23",
+   "checked_at": "2026-12-24",
    "consensus": "PoW",
    "consensus_detail": "Midstate Walk proof of work from block 371,500 (a BLAKE3 hash chain before it)",
-   "supply_cap": "unverified",
+   "supply_cap": null,
    "issuance": "other",
    "burn": true,
    "issuance_detail": "Halvings end at block 15,768,000, then a tail of 1 MDS per block; data burns destroy value. From block 530,000 the subsidy of a block with no registered bond tapers, and 1/64 of each block's subsidy goes to bonds on a fixed list.",
@@ -3770,6 +4118,11 @@
      "field": "issuance_detail",
      "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md",
      "quote": "From 530,000 every block pays 1/64 of its subsidy to one of them"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md#L46",
+     "quote": "After the halvings end at block 15,768,000, a tail of 1 MDS per block continues."
     }
    ],
    "sources": [
@@ -3781,19 +4134,29 @@
    "name": "Naoris Protocol",
    "consensus": "unverified",
    "consensus_detail": "The project site says 16 validator nodes and 12 s blocks on an invite-only pre-mainnet",
-   "supply_cap": "unverified",
-   "issuance": "unverified",
+   "supply_cap": 4000000000,
+   "issuance": "fixed-supply",
    "burn": "unverified",
-   "issuance_detail": "No first-hand statement of the supply rules was read.",
+   "issuance_detail": "All 4 billion NAORIS were created when the token contract on Ethereum was set up, and the contract sets that as its maximum; its admin can upgrade the contract.",
    "evidence": [
     {
      "field": "consensus",
      "url": "https://www.naox.org/build",
      "quote": "Invite-only Pre-Mainnet runs across 16 US & EU validator nodes"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://repo.sourcify.dev/1/0x9658905b1a4106deef53181251bcddae7bcba7cf",
+     "quote": "__ERC20Capped_init(TOTAL_SUPPLY * 10 ** decimals());"
+    },
+    {
+     "field": "issuance",
+     "url": "https://repo.sourcify.dev/1/0x9658905b1a4106deef53181251bcddae7bcba7cf",
+     "quote": "_mint(initialOwner, TOTAL_SUPPLY * 10 ** decimals());"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-24",
    "sources": [
     "https://www.naox.org/build"
    ]

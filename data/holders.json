@@ -51,8 +51,8 @@
    "zh": "关注 Hegotá 升级确定激活日期，先是 Sepolia 和 Hoodi。以太坊基金会倾向于 2027 年 Q1 上主网，Ethlabs 把 2027 年 H1 定为基础层的目标，核心开发者还没有定日期。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired.",
-   "zh": "目前没有需要采取的抗量子步骤。ethereum.org 说，目标是账户保留、只换保护方式，同时原来的密钥也必须停用。"
+   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account do that are scheduled for Hegotá (EIP-7851, EIP-8151).",
+   "zh": "目前没有需要采取的抗量子步骤。ethereum.org 说，目标是账户保留、只换保护方式，同时原来的密钥也必须停用。让账户能停用它的两项改动已排进 Hegotá（EIP-7851、EIP-8151）。"
   },
   "stage": 3,
   "answer": {
@@ -101,8 +101,8 @@
    "zh": "主网暂无。抗量子账户密钥能在 AlphaNet 上用，那是 XRPL 基金会的实验测试网；Testnet 和 Devnet 都没有。"
   },
   "signal": {
-   "en": "Watch for the XRPL Foundation choosing an algorithm, then for an amendment that validators can vote on for Mainnet.",
-   "zh": "关注 XRPL 基金会选定算法，之后出现主网验证者可以投票的修正案。"
+   "en": "Watch for the detailed roadmap due in January, for the choice of an algorithm, then for an amendment that validators can vote on for Mainnet.",
+   "zh": "关注 1 月的详细路线图、算法的选定，之后出现主网验证者可以投票的修正案。"
   },
   "action": {
    "en": "Nothing to do now. The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds.",
@@ -114,8 +114,8 @@
    "zh": "只在公开的实验测试网 AlphaNet 上能用；主网还没有。"
   },
   "when": {
-   "en": "Target: 2028, in Ripple's roadmap.",
-   "zh": "目标：2028 年（Ripple 的路线图）。"
+   "en": "Target: ready for a validator vote by the end of Q1 2027, mainnet transition through 2027.",
+   "zh": "目标：2027 年 Q1 结束前交验证者投票，年内主网过渡。"
   },
   "signs": {
    "en": "ECDSA (secp256k1) or Ed25519",
@@ -1105,8 +1105,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Transactions are signed with Ed25519; the merged proposal has no implementation.",
-   "zh": "交易用 Ed25519 签名；已合并的提案还没有实现。"
+   "en": "Transactions are signed with Ed25519; the merged proposal is not in Cardano's software yet.",
+   "zh": "交易用 Ed25519 签名；已合并的提案还没进 Cardano 的软件。"
   },
   "signs": {
    "en": "Ed25519",
@@ -1307,8 +1307,8 @@
    },
    {
     "k": "later",
-    "en": "Under the plan you add a post-quantum key to the same address; nothing has to be moved. In a developer's draft of the last stage, accounts that never did so are frozen.",
-    "zh": "按计划，是在原地址上加一把抗量子密钥，不用转走资产。按开发者起草的最后阶段，一直没加的账户会被冻结。",
+    "en": "Under the plan you add a post-quantum key to the same address; nothing has to be moved. Accounts without one when Ed25519 is retired are frozen. The foundation says it will prepare a way to recover them.",
+    "zh": "按计划，是在原地址上加一把抗量子密钥，不用转走资产。到停用 Ed25519 时还没加的账户会被冻结；基金会说会准备找回办法。",
     "src": [
      {
       "url": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
