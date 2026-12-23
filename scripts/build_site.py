@@ -946,7 +946,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -3090,7 +3090,7 @@ def answer_pages(views, head, asof, gov=None):
 
         def piece(role, d, sets, i):
             lang, w = ('en', 'zh')[i], ROLE_W.get(role, (role, role))[i]
-            named = [('没有写明参数' if i else x) if x == 'parameter set not stated' else x.replace(', ', '、') if i else x for x in sets]
+            named = [SIG.params_zh(x).replace(', ', '、') if i else x for x in sets]
             when = ({'proposed': '{}', 'experimental': '{}'}.get(role) or ('{}起' if i and d[5] == 'Q' else '{} 起' if i else 'since {}')).format(say_since(d, lang)) if d else ('日期没找到' if i else 'no date found')
             return ' · '.join([('、' if i else ', ').join(named), w, when])
         # the same sets in the same role twice (a second proposal, or a row without a day): the earliest day says it

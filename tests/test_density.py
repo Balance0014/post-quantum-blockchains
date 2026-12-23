@@ -217,5 +217,50 @@ class OwnPostLinks(unittest.TestCase):
         self.assertEqual(density.layout_counts(self.PAGE.format(linked(1) + linked(1), ''))['ext_links'], 2)
 
 
+def entry(i, text, x=False, extra=''):
+    """An entry of the stream on /changes/ and /x/ as updCard in app.js writes it."""
+    url = f'https://x.com/a/status/{2130000000000000000 + i}' if x else f'https://github.com/a/b/pull/{i}'
+    ck = '<div class="upd-ck"><b>We verified</b><span>The mainnet turned on post-quantum account signatures (9 Dec)</span><span class="badge s4"><b>4</b>Mainnet opt-in</span></div>' if x else '<span class="badge s4"><b>4</b>Mainnet opt-in</span>'
+    return (f'<li class="upd {"upd-x" if x else "upd-p"}" id="u-{i}"><div class="upd-h"><a href="/chains/a/" class="upd-c">A chain with a long name</a><span class="upd-k">Post · Official</span></div>'
+            f'<p class="upd-t">{text} <a class="upd-src" href="{url}" target="_blank" rel="noopener">Source ↗</a></p>{extra}{ck}</li>')
+
+
+class StreamEntries(OwnPostLinks):
+    """0.7.31 (P209): the day's new entries pass the same baseline, each held to its own limit; the page's own text is counted as before."""
+    TEXT = 'Says design {} for post-quantum signatures moves every account of this chain to a new key scheme next year.'
+
+    def setUp(self):
+        self.few = ''.join(entry(i, self.TEXT.format(i), i % 2) for i in range(4))
+        self.base = {'long': 0, 'repeated': 0, 'phrases': 0, 'ext_links': 1, 'src_alone': 0, 'chips_card': 0}
+        r = self.run_page(self.PAGE.format(self.few, ''), self.base)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_new_post_with_its_own_link_passes(self):
+        r = self.run_page(self.PAGE.format(self.few + ''.join(entry(i, self.TEXT.format(i), i % 2) for i in range(4, 40)), ''), self.base)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_new_post_with_a_second_external_link_fails(self):
+        r = self.run_page(self.PAGE.format(self.few + entry(9, self.TEXT.format(9), True, '<a href="https://example.com/more">More</a>'), ''), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('ext_links 2 > 1', r.stdout)
+
+    def test_an_overlong_entry_fails_whatever_the_baseline(self):
+        for x, limit in ((True, density.XPOST_LIMIT['en']), (False, density.ENTRY_LIMIT['en'])):
+            self.assertEqual(self.run_page(self.PAGE.format(entry(1, 'y' * limit, x), ''), self.base).returncode, 0)
+            self.assertEqual(self.run_page(self.PAGE.format(entry(1, 'y' * (limit + 1), x), ''), self.base).returncode, 1)
+
+    def test_a_long_block_of_our_own_text_still_fails(self):
+        own = '<p>Our own long explanation of this page, written long enough to pass the limit of ninety characters without trouble.</p>'
+        r = self.run_page(self.PAGE.format(self.few, own), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('long 1 > 0', r.stdout)
+
+    def test_a_new_external_link_elsewhere_fails(self):
+        r = self.run_page(self.PAGE.format(self.few, '<p><a href="https://example.com/new">New</a></p>'), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    test_the_same_post_listed_twice_is_not_free = None  # said of the older list
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

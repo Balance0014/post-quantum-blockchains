@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
 # libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
+# SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
@@ -59,13 +60,14 @@ OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
 libevm
+SVM
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
     r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
-    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
+    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')

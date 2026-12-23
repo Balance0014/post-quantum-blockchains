@@ -173,6 +173,15 @@ def size_ids_of(row):
     return []
 
 
+def params_zh(p):
+    """A parameter set as a Chinese page writes it: the exact technical name as it is, the few English words around it in Chinese.
+    One home for it: the signature table, its share image and the ML-DSA page read this."""
+    if p == 'parameter set not stated':
+        return '没有写明参数'
+    z = re.sub(r'\bheight (\d+)', r'树高 \1', re.sub(r'^as defined in (\S+)$', r'以 \1 的定义为准', p))
+    return p if z == p else z.replace(', ', '，').replace(' (', '（').replace(')', '）')
+
+
 def skip_reason(row):
     if row.get('family') in SKIP_FAMILIES:
         return 'not a signature scheme'

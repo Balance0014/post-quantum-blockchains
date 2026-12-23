@@ -205,6 +205,34 @@ class SameSlots(Built):
                 self.assertEqual(own, set(), f'{lang} {cid}: {cell[:300]}')
 
 
+class RowsReadRight(Built):
+    """0.7.31: with a set for each scheme a chain has chosen, and an introduction for every chain, what the rows say."""
+    def test_parameter_sets_are_in_the_page_s_language_and_an_unnamed_set_is_not_called_standard(self):
+        unnamed = 0
+        for lang, pre in LANGS.items():
+            for c in self.chains:
+                if not c.get('sig_sets'):
+                    continue
+                cells = [re.sub(r'<[^>]+>', '|', x) for x in re.findall(r'<td data-l="(?:Parameters|参数集)"><div class="v">(.*?)</div>', self.html(f"{pre}chains/{c['id']}/index.html"))]
+                self.assertEqual(len(cells), len(c['sig_sets']), f"{lang} {c['id']}")
+                for x in cells:
+                    with self.subTest(lang=lang, chain=c['id'], cell=x):
+                        if lang == 'zh':
+                            self.assertNotRegex(x, r'parameter set|not stated|defined in|height')
+                        if 'not stated' in x or '没有写明' in x:
+                            unnamed += 1
+                            self.assertNotRegex(x, r'(?i)standard|标准')
+        self.assertEqual(unnamed, 2 * sum(r['params'] == 'parameter set not stated' for c in self.chains for r in c.get('sig_sets') or []))
+
+    def test_a_former_name_is_said_once(self):
+        with_former = [c for c in self.chains if c.get('formerly')]
+        self.assertTrue(with_former)
+        for lang, pre in LANGS.items():
+            for c in with_former:
+                m = re.search(r'<span class="k">(?:About the project|项目介绍)</span><span class="v">(.*?)</span>', self.html(f"{pre}chains/{c['id']}/index.html"), re.S)
+                self.assertEqual(re.sub(r'<br>.*', '', m.group(1), flags=re.S).count(c['formerly']), 1, f"{lang} {c['id']}")
+
+
 # a name that means this chain, and the words for the older set; both in one piece of text
 WHO = re.compile(r'Raqcoin|\bRAQ\b|ABCMint')
 OLD = re.compile(r'(?i)\bbroken\b|\bbreaks?\b|攻破|公开攻击|旧密钥|旧参数|old(?:er)? (?:keys?|param)|genesis-era|classical attack|forged|still accepts')

@@ -550,7 +550,8 @@ def sigs_rows(v, lang):
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
-        out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
+        par = r.get('params', '')
+        out.append([f"{r.get('scheme', '')}\n{(v.get('par_zh') or {}).get(par, par) if lang == 'zh' else par}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out
 
 

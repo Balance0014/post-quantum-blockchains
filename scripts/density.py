@@ -76,6 +76,13 @@ XPOST_LISTED = {'2127406241932558499', '2127448554340041174', '21278873392635497
 # with the detail below is its job: it is left out of the phrase and long-block counts and held to its own limit instead, whatever the
 # baseline says. The signature's name (p.hs-k, "ECDSA") is a label under its heading, not a sentence.
 ANSWER_LIMIT = {'en': 125, 'zh': 65}
+# 0.7.31 (P209): the stream on /changes/ and /x/, and the news card on the home page (the stream's newest rows), change with the day's
+# data, so a count of them would turn red the morning after a new entry. An entry is therefore not counted; its sentence is held to a hard
+# limit of its own instead: a post's (p.upd-t in li.upd-x) to XPOST_LIMIT, a progress sentence to ENTRY_LIMIT. Its head (div.upd-h,
+# p.upd-w) and "We checked" (div.upd-ck, the chain's newest step under each of its posts, by design) are labels, and the one link to its
+# own source is not counted either (ENTRY_SRC). Everything else on these pages is counted as before.
+ENTRY_LIMIT = {'en': 170, 'zh': 80}  # as validate.py holds the plain-words sentence (news) of a milestone
+LABEL = ('xh', 'answer', 'entry')  # kinds left out of the repeats: labels, and sentences with a limit of their own
 STATUS_HREF = re.compile(r'/status/(\d+)')
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
@@ -84,7 +91,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.out, self.cur, self.cur_tag, self.hidden, self.wm, self.cur_wm = [], [], [], None, 0, 0, False
-        self.cur_kind, self.posts, self.xb_depth = None, [], []
+        self.cur_kind, self.posts, self.cur_id, self.in_entry = None, [], None, False
 
     def start_block(self, tag, kind=None):
         self.flush()
@@ -93,12 +100,15 @@ class Page(HTMLParser):
 
     def flush(self):
         text = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
+        if self.in_entry and not self.cur_kind:  # an entry's words outside its sentence: the stage badge at its end
+            self.cur_kind = 'xh'
+        self.in_entry = False
         self.cur, wm, self.cur_wm = [], self.cur_wm, False
         if text:
             self.out.append((self.cur_tag, text, wm, self.cur_kind))
             if self.cur_kind == 'post':
-                self.posts.append({'text': text, 'id': None})
-        self.cur_kind = None
+                self.posts.append({'text': text, 'id': self.cur_id})
+        self.cur_kind = self.cur_id = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -114,9 +124,19 @@ class Page(HTMLParser):
         self.stack.append((tag, skip, wm, classes))
         self.hidden += skip
         self.wm += wm
-        if tag == 'a' and self.posts and STATUS_HREF.search(a.get('href') or '') and self.posts[-1]['id'] is None:
-            self.posts[-1]['id'] = STATUS_HREF.search(a['href']).group(1)
+        own = STATUS_HREF.search(a.get('href') or '') if tag == 'a' else None
+        if own and self.cur_kind == 'post':  # in the stream the link stands in the sentence's own paragraph
+            self.cur_id = own.group(1)
+        elif own and self.posts and self.posts[-1]['id'] is None:
+            self.posts[-1]['id'] = own.group(1)
+        if 'upd-src' in classes and not skip:  # its words ("Post", "Source") are not the sentence's
+            self.stack[-1] = (tag, True, wm, classes)
+            self.hidden += 1
         if tag in BLOCK:
+            entry = next((s[3] for s in reversed(self.stack) if s[3] & {'upd', 'news-l'}), None)
+            if entry:
+                self.start_block(tag, 'xh' if 'news-l' in entry or 'upd-t' not in classes else 'post' if 'upd-x' in entry else 'entry')
+                return
             self.start_block(tag, 'post' if tag == 'p' and parent_xb else 'xh' if tag == 'div' and 'xh' in classes else
                              'answer' if tag == 'p' and 'ans' in classes else 'xh' if tag == 'p' and 'hs-k' in classes else None)
 
@@ -134,6 +154,7 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if not self.hidden:
             self.cur.append(data)
+            self.in_entry = self.in_entry or any(s[3] & {'upd', 'news-l'} for s in self.stack)
             self.cur_wm = self.cur_wm or (self.wm > 0 and bool(data.strip()))
 
 
@@ -188,6 +209,7 @@ CHIP = re.compile(r'class="chip[ "]')
 XPOST_BLOCK = '<div class="xb">'
 OWN_POST = re.compile(r'<a [^>]*href="https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/[^"/]+/status/(\d+)[^"]*"')
 DIV = re.compile(r'<(/?)div\b')
+ENTRY_SRC = re.compile(r'<a class="upd-src"')  # an entry of the stream has one, the link to its own post or source (updCard in app.js)
 
 
 def own_post_links(html):
@@ -212,7 +234,7 @@ def layout_counts(html):
     their own line, and the most chips on one card. Only reported per page and held to the baseline (it can only shrink). The link of a
     listed X post to its own original is not counted (own_post_links)."""
     cards = html.split('<div class="card')[1:]
-    return {'ext_links': len(EXT_LINK.findall(html)) - own_post_links(html), 'src_alone': len(SRC_ALONE.findall(html)),
+    return {'ext_links': len(EXT_LINK.findall(html)) - own_post_links(html) - len(ENTRY_SRC.findall(html)), 'src_alone': len(SRC_ALONE.findall(html)),
             'chips_card': max((len(CHIP.findall(c.split('<div class="card')[0])) for c in cards), default=0)}
 
 
@@ -223,15 +245,16 @@ def check_page(path, lang):
     p.feed(raw)
     p.flush()
     blocks = [t for _, t, _, _ in p.out if not is_template_row(t, lang)]
-    explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind not in ('post', 'answer')]
-    ph = [(t, kind) for _, t, wm, kind in p.out if not wm and not is_template_row(t, lang) and kind not in ('xh', 'answer')]
+    explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind not in ('post', *LABEL)]
+    ph = [(t, kind) for _, t, wm, kind in p.out if not wm and not is_template_row(t, lang) and kind not in LABEL]
     phrases = repeated_phrases([t for t, _ in ph], MIN_PHRASE[lang], [k for _, k in ph])
     post_over = [x for x in p.posts if len(x['text']) > XPOST_LIMIT[lang] and x['id'] not in XPOST_LISTED]
     post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'answer' and len(t) > ANSWER_LIMIT[lang]]
+    post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'entry' and len(t) > ENTRY_LIMIT[lang]]
     if lang == 'zh':  # 0.7.9 (12-16): a chain's Latin name in two lists of a Chinese page ("Akash Network") is a label, not a fact written twice
         phrases = [x for x in phrases if re.search(r'[\u4e00-\u9fff]', x)]
     # the "who" line of a post is a label (see the note above), so it is left out here too
-    sents = collections.Counter(s for _, t, _, kind in p.out if kind not in ('xh', 'answer') and not is_template_row(t, lang)
+    sents = collections.Counter(s for _, t, _, kind in p.out if kind not in LABEL and not is_template_row(t, lang)
                                 for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
