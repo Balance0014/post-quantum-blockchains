@@ -207,6 +207,27 @@
      }
     },
     {
+     "date": "2026-12-05",
+     "type": "research",
+     "grade": "primary",
+     "name": "PQSB, by Espresso Systems: hash-based single-use spends that fit today's rules, with no soft fork. The authors report spends mined on mainnet and call the code experimental and unaudited: “Do not trust it with coins you cannot afford to lose.”",
+     "zh": "Espresso Systems 发布 PQSB：不用软分叉，在现有规则里用哈希给单笔花费签名。作者称主网上已打包过这样的交易，也写明代码是未经审计的实验软件，输不起的币不要放进去。",
+     "status": {
+      "en": "Research code; authors report mainnet spends",
+      "zh": "研究代码；作者称已有主网交易"
+     },
+     "source_url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+     "extra_sources": [
+      "https://github.com/EspressoSystems/PQSB/blob/3580b122962cca4089b92ae11cbd0ab1791682c5/README.md"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A team made quantum-resistant Bitcoin payments under today's rules; its code is experimental and unaudited.",
+      "zh": "有团队不改比特币规则就做出抗量子付款；代码是实验性的，未经审计。"
+     }
+    },
+    {
      "date": "2026-12-07",
      "type": "proposal",
      "grade": "primary",
