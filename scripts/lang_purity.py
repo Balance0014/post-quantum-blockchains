@@ -207,7 +207,7 @@ def data_names():
                 zh_words.update(words(o))
             else:
                 en_words.update(LATIN.findall(o))
-    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
+    for f in ('chains.json', 'steps.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
               # the reference pages: NIST's signature submissions, official documents and their Chinese labels
               'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
               'token-economics.json', 'token-economics-labels.json',

@@ -198,7 +198,7 @@ class Pages(unittest.TestCase):
 
     def first_sentence(self, h, lang):
         body = h[h.index('<main'):]
-        m = re.search(r'<h1\b[^>]*>.*?</h1>\s*<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)
+        m = re.search(r'<h1\b[^>]*>.*?</h1>\s*(?:<p class="qls-lead">.*?</nav><div class="qls-r"><details class="dsc qls-txt"><summary>.*?</summary>)?<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)  # 0.7.31: on the list page the picture of the three groups comes first, then the sentence it shows
         self.assertIsNotNone(m, 'the answer is the first thing after the title')
         before = body[:m.end()]
         self.assertNotRegex(before, r'class="[^"]*\b(?:share|share-b|share-pop|pg-share|embx|cite)\b')
