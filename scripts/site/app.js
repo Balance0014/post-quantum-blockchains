@@ -178,7 +178,7 @@ const UI = {
     st_go: (n) => `See ${n === 1 ? "it" : `these ${n}`} in the table`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `Post-quantum signatures have been live on mainnet since ${y0}` : `Post-quantum signatures have been live on mainnet since ${y0}; ${most ? "most chains switched them on" : "more chains switched them on than in any other year"} in ${yb}`,
     yr_scope: (n) => `Stage 4 or 5: ${n} chains. Native ones count from genesis, the others from the upgrade.`,
-    yr_undated: (l) => `Not drawn, no sourced date yet: ${l}.`, yr_hint: "Tap a bar to see that year's chains.",
+    yr_undated: "Not drawn, no sourced date yet:", yr_hint: "Tap a bar to see that year's chains.",
     yr_bar: (y, n) => `${y}: ${plural(n, "chain", "chains")}. Show them`,
     am_title2: (f, most) => most ? `Most chains at stage 2 or higher use ${f.toLowerCase()} signatures` : `${f} signatures are the most used at stage 2 or higher`,
     mo_title: "Post-quantum milestones per month",
@@ -572,7 +572,7 @@ const UI = {
     st_go: (n) => `在表格里看这 ${n} 条`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `${y0} 年起就有链在主网用抗量子签名` : `${y0} 年起就有链在主网用抗量子签名，${most ? `多数是 ${yb} 年上的` : `${yb} 年上的最多`}`,
     yr_scope: (n) => `阶段 4、5 的 ${n} 条链；原生链从创世区块算，其他从升级生效日算。`,
-    yr_undated: (l) => `未画进图（日期暂无出处）：${l}。`, yr_hint: "点柱子看是哪些链。",
+    yr_undated: "未画进图（日期暂无出处）：", yr_hint: "点柱子看是哪些链。",
     yr_bar: (y, n) => `${y} 年：${n} 条。点开看是哪些链`,
     am_title2: (f, most) => most ? `阶段 2 及以上的链，多数用${f}签名` : `阶段 2 及以上的链里，${f}签名用得最多`,
     mo_title: "每月抗量子里程碑",
@@ -1408,6 +1408,12 @@ const infoRef = (ref, title, scope) => `<span class="term i" tabindex="0" role="
 /* a chain's icon: its project's own mark, served from this site (data/icons.json records each file's source); no icon, no placeholder */
 const chainIcon = (c, sz) => c.icon ? `<img class="cic" src="${D.base}assets/icons/${c.id}.png" width="${sz || 20}" height="${sz || 20}" alt="" loading="lazy" decoding="async">`
   : `<span class="cic nic" style="--sz:${sz || 20}px" data-l="${esc((c.name || "?").charAt(0).toUpperCase())}" aria-hidden="true"></span>`;
+/* 0.7.31: a chain is named the same way everywhere: its mark, then its name in the page's language. chainLab: the two together, chainLink: linked to
+   its page, chainList: several side by side. chainById finds a chain by its id among the page's chains, else in its table of names */
+const chainLab = (c, sz = 16) => `<span class="chl" style="--sz:${sz}px">${chainIcon(c, sz)}<span>${esc(name(c))}</span></span>`;
+const chainLink = (c, sz, attrs = "") => `<a href="${chainURL(c.id)}"${attrs}>${chainLab(c, sz)}</a>`;
+const chainList = (cs, sz, cls = "") => `<ul class="chs${cls ? " " + cls : ""}">${cs.map((c) => `<li>${chainLink(c, sz)}</li>`).join("")}</ul>`;
+const chainById = (id) => (D.chains || []).find((c) => c.id === id) || (D.names && D.names[id] ? { id, name: D.names[id].en, zh_name: D.names[id].zh, icon: D.names[id].icon } : null);
 /* a coin icon the host did not deliver (a 503 now and then, 12-16) becomes the letter the chains without an icon already show */
 if (!PRE) {
   const letter = (i) => { if (!i.isConnected || !i.classList.contains("cic")) return; const id = (i.getAttribute("src") || "").replace(/^.*\/icons\//, "").replace(/\.png.*$/, ""), c = D.chains.find((x) => x.id === id);
@@ -1663,7 +1669,7 @@ function suggest(q, cs) {
     .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
 }
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
-const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
+const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
 const matches = (c, over) => [...KEYS, "q"].every((k) => passes(c, k, over && k in over ? over[k] : state[k]));
 const countWith = (k, v) => D.chains.filter((c) => matches(c, { [k]: v })).length;
@@ -2055,7 +2061,7 @@ function tableBody() {
     /* a search that only a project pending listing answers: the table never holds it, so say so and link to its page, not a bare "no results" */
     const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
     const wn = watchRows().length;
-    const body = !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a> ${wTag()}`).join(lang === "zh" ? "、" : ", ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
+    const body = !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button></div></td></tr>`;
   }
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
@@ -2495,7 +2501,7 @@ function stackHTML(top) {
   const rows = [5, 4, 3, 2, 1, 0].filter((s) => by[s]).map((s) => {
     const cs = top.filter((c) => c.stage === s).sort((a, b) => a.rank - b.rank);
     return `<li class="srow s${s}"><button type="button" class="sr-b" aria-expanded="false" aria-controls="sr-p${s}"><span class="sr-l">${badge(s)}</span><span class="sr-bar"><i style="width:${Math.max(2, (by[s] / max) * 100).toFixed(1)}%"></i></span><b class="sr-n">${by[s]}</b>${ICON_CHEV}</button>
-      <div class="sr-p" id="sr-p${s}"${s >= 2 ? " data-shot-open" : ""} hidden><p class="sr-cl">${cs.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a>`).join(lang === "zh" ? "、" : ", ")}</p><a class="sr-go" href="#chains?scope=top&amp;stage=${s}">${esc(L("st_go")(by[s]))} <span aria-hidden="true">→</span></a></div></li>`;
+      <div class="sr-p" id="sr-p${s}"${s >= 2 ? " data-shot-open" : ""} hidden>${chainList(cs, 16, "sr-cl")}<a class="sr-go" href="#chains?scope=top&amp;stage=${s}">${esc(L("st_go")(by[s]))} <span aria-hidden="true">→</span></a></div></li>`;
   }).join("");
   return fig({ id: "fig-stages", say: { k: live, n: top.length }, h: "h2", title: L("st_title")(live, top.length), sub: esc(L("st_scope")()) + (top.some((c) => c.stage >= 4 && c.id === "starknet") ? `${lang === "zh" ? "" : " "}${esc(L("en_up_cav")(live, top.filter((c) => c.stage >= 4).every((c) => c.audit === "none_found")))}` : ""), csv: "chart-top-stages.csv",
     src: `${SRC_CHAINS} · ${esc(L("mcap_src")(fmtDate(D.mcap_date)))}`,
@@ -2510,7 +2516,7 @@ const msUTC = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +(d.slice(8, 1
 const cardAttr = (o) => (cardHTML(o) ? ` data-card='${JSON.stringify(o).replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;")}'` : "");
 const msEv = (c) => ({ t: L("ms_live"), w: L("ms_basis")(L("since_basis")[c.since.basis]) + (c.since.grade === "official" ? " · " + L("since_dagger") : "") });
 function msDotCard(c, i, pts) { const y = c.since.date.slice(0, 4), inY = pts.filter((p) => p.since.date.slice(0, 4) === y), k = inY.indexOf(c) + 1;
-  return { t: name(c), d: fmtDate(c.since.date), rank: L("ms_rank")(i + 1, pts.length), x: inY.length > 1 ? L("ms_yr")(k, inY.length, y) : "", evh: L("ms_evh"), ev: [msEv(c)] }; }
+  return { ci: c.id, t: name(c), d: fmtDate(c.since.date), rank: L("ms_rank")(i + 1, pts.length), x: inY.length > 1 ? L("ms_yr")(k, inY.length, y) : "", evh: L("ms_evh"), ev: [msEv(c)] }; }
 /* chart 2: a step line of chains with post-quantum signatures live on mainnet, one step per chain, from the earliest */
 function cumHTML() {
   const live = D.chains.filter((c) => c.stage >= 4);
@@ -2535,9 +2541,9 @@ function cumHTML() {
   /* steps before the current year are named on the chart; neighbours less than 6% apart share one label */
   const early = pts.map((c, i) => ({ c, i })).filter(({ c }) => +c.since.date.slice(0, 4) < yc);
   const labels = [];
-  for (const p of early) { const last = labels[labels.length - 1]; if (last && X(p.c.since.date) - X(last.at.c.since.date) < 6) { last.names.push(name(p.c)); last.at = p; } else labels.push({ names: [name(p.c)], at: p }); }
+  for (const p of early) { const last = labels[labels.length - 1]; if (last && X(p.c.since.date) - X(last.at.c.since.date) < 6) { last.cs.push(p.c); last.at = p; } else labels.push({ cs: [p.c], at: p }); }
   /* labels near the left edge put one name per line, so they stay inside the card */
-  const lab = labels.map(({ names, at }) => { const r = X(at.c.since.date) < 15; return `<span class="sl${r ? " r" : ""}" style="left:${X(at.c.since.date)}%;bottom:${Y(at.i + 1)}%" aria-hidden="true">${esc(names.join(r ? "\n" : lang === "zh" ? "、" : ", "))}</span>`; }).join("");
+  const lab = labels.map(({ cs, at }) => { const r = X(at.c.since.date) < 15; return `<span class="sl${r ? " r" : ""}" style="left:${X(at.c.since.date)}%;bottom:${Y(at.i + 1)}%" aria-hidden="true">${cs.map((c) => chainLab(c, 12)).join(r ? "\n" : " ")}</span>`; }).join("");
   /* B14: with the current year zoomed in, a year label that would sit against it is left out (the break mark shows the gap) */
   const xl = []; for (let y = y0; y <= yc; y++) if (!(ZOOM && y < yc && X(`${yc}-01-01`) - X(`${y}-01-01`) < 9)) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}${ZOOM && y === yc ? ` <small>${esc(L("cum_zoom"))}</small>` : ""}</span>`);
   if (ZOOM) ["04", "07", "10"].filter((m) => `${yc}-${m}-01` < D.checked).forEach((m) => xl.push(`<span class="mt" style="left:${X(`${yc}-${m}-01`)}%">${lang === "zh" ? `${+m} 月` : MON[+m - 1]}</span>`));
@@ -2610,7 +2616,7 @@ function sinceHTML() {
   const undated = live.filter((c) => !c.since).sort(byName);
   const chip = (c) => {
     const tip = L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis]);
-    return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}"${cardAttr(msDotCard(c, dated.indexOf(c), dated))} aria-label="${esc(tip)}"><b>${c.stage}</b>${esc(name(c))}<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span></a>`;
+    return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}"${cardAttr(msDotCard(c, dated.indexOf(c), dated))} aria-label="${esc(tip)}">${chainLab(c, 20)}<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span></a>`;
   };
   let chart = "", lists = "", title = L("since_title"), say = { y0: "", y: "", k: 0 };
   if (dated.length) {
@@ -2628,7 +2634,7 @@ function sinceHTML() {
     chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars" style="--cols:${years.length}">${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
     lists = years.filter((r) => r.inY.length).map((r) => `<div data-for="${r.y}" hidden><p class="am-lh">${r.y}</p><div class="yl">${r.inY.map(chip).join("")}</div></div>`).join("");
   }
-  const sub = esc(L("yr_scope")(live.length)), und = undated.length ? `<p class="note-small">${esc(L("yr_undated")(undated.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : "";
+  const sub = esc(L("yr_scope")(live.length)), und = undated.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(undated)}</div>` : "";
   return fig({ id: "fig-years", say, h: "h3", title, sub, csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     hint: L("yr_hint"), body: `${chart}${catKeys(live)}${und}<div class="am-list yr-list" id="yr-list" hidden>${lists}</div>` });
 }
@@ -2645,8 +2651,8 @@ function runHTML() {
   const rows = dated.map((c, i) => {
     const days = Math.round((T1 - msUTC(c.since.date)) / 864e5);
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${L("run_len")(days)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
-    const card = cardAttr({ t: name(c), d: fmtDate(c.since.date), v: L("run_len")(days), u: L("run_u"), rank: L("run_rank")(i + 1, dated.length), evh: L("ms_evh"), ev: [msEv(c)] });
-    return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}"${card} aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="width:${W(days)}%"></i></span></a>`;
+    const card = cardAttr({ ci: c.id, t: name(c), d: fmtDate(c.since.date), v: L("run_len")(days), u: L("run_u"), rank: L("run_rank")(i + 1, dated.length), evh: L("ms_evh"), ev: [msEv(c)] });
+    return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}"${card} aria-label="${esc(tip)}"><span class="rn">${chainLab(c)}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="width:${W(days)}%"></i></span></a>`;
   }).join("");
   const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
   const xl = []; for (let y = 0; y <= maxY; y++) xl.push(`<span${y % 2 && y !== maxY ? ' class="d2"' : ""} style="left:${W(y * 365.25)}%">${esc(y ? L("run_ax")(y) : "0")}</span>`);
@@ -2687,7 +2693,7 @@ function algoMapHTML() {
   }).join("");
   /* 12-03: when a chain counts in two rows, the line beside the total says so (not a note under the table) */
   const rowSum = fams.reduce((a, f) => a + new Set(ST.flatMap((s) => cell(f, s).map((c) => c.id))).size, 0);
-  const lists = fams.flatMap((f) => ST.map((s) => { const l = cell(f, s); return l.length ? `<div data-for="${f}-${s}" hidden><p class="am-lh">${esc(L("nfam")[f])} · ${esc(stageTitle(s))}</p><ul class="am-cl">${l.map((c) => `<li><a href="${chainURL(c.id)}">${chainIcon(c, 16)}${esc(name(c))}</a></li>`).join("")}</ul></div>` : ""; })).join("");
+  const lists = fams.flatMap((f) => ST.map((s) => { const l = cell(f, s); return l.length ? `<div data-for="${f}-${s}" hidden><p class="am-lh">${esc(L("nfam")[f])} · ${esc(stageTitle(s))}</p>${chainList(l)}</div>` : ""; })).join("");
   /* 0.7.8: the title answers "which kind of algorithm": the family most chains use, worked out from the rows */
   const famN = (f) => new Set(ST.flatMap((s) => cell(f, s).map((c) => c.id))).size;
   const lead = fams.slice().sort((a, b) => famN(b) - famN(a))[0];
@@ -2698,7 +2704,7 @@ function algoMapHTML() {
 function q5HTML() {
   const by = (v) => D.chains.filter(VIEW[v]);
   const show = (v, n) => `<button type="button" class="btn qcta" data-view="${v}"${n ? "" : " disabled"}>${esc(L("q_show")(n))} <span aria-hidden="true">→</span></button>`;
-  const link = (c, extra) => `<li><a href="${chainURL(c.id)}"><b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>${esc(name(c))}</a>${extra || ""}</li>`;
+  const link = (c, extra) => `<li>${chainLink(c, 18)}${extra || ""}</li>`;
   /* a long list shows its first entries and a button that unfolds the rest in place, and folds them again */
   const more = (n, max) => n > max ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${n - max}">${esc(L("list_more")(n - max))}</button></li>` : "";
   const items = (a, max, f) => a.map((c, i) => i < max ? f(c) : f(c).replace(/^<li/, "<li hidden data-x")).join("");
@@ -2893,6 +2899,7 @@ function menuNav(o) {
   };
   return { mark, key, act: () => act };
 }
+const optMark = (o) => { const c = o && o.dataset.c && chainById(o.dataset.c); return c ? chainIcon(c, 16) : ""; };
 const menuFind = (os, raw, none, hay) => { const t = PQSearch.norm(raw); let n = 0;
   os.forEach((x) => { const on = !t || hay(x).includes(t); x.hidden = !on; n += on; });
   if (none) { none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(raw.trim()); } return n; };
@@ -2921,7 +2928,7 @@ function ddSelect(sel) {
   const btn = dd.querySelector(".dd-btn"), pop = dd.querySelector(".dd-pop"), v = dd.querySelector(".dd-v");
   let sheet = false; /* this opening is a bottom sheet (a phone): the list is moved to the end of the page while open, so no section clips it */
   const cur = () => sel.options[sel.selectedIndex];
-  const sync = () => { const o = cur(), t = o ? o.textContent : ""; v.textContent = t; btn.setAttribute("aria-label", [name(), t].filter(Boolean).join(": ")); if (o && o.hasAttribute("translate")) v.setAttribute("translate", o.getAttribute("translate")); else v.removeAttribute("translate"); };
+  const sync = () => { const o = cur(), t = o ? o.textContent : ""; setHTML(v, optMark(o) + esc(t)); btn.setAttribute("aria-label", [name(), t].filter(Boolean).join(": ")); if (o && o.hasAttribute("translate")) v.setAttribute("translate", o.getAttribute("translate")); else v.removeAttribute("translate"); };
   /* a script that sets the value (sel.value = x) is shown on the button too */
   const dsc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
   Object.defineProperty(sel, "value", { configurable: true, get() { return dsc.get.call(this); }, set(x) { dsc.set.call(this, x); sync(); } });
@@ -2931,7 +2938,7 @@ function ddSelect(sel) {
   const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden);
   const nav = menuNav({ opts, all: () => list.querySelectorAll(".act"), field: () => q || list, find: () => !!q, pick: (o) => pick(o), close: (r) => close(r) }), mark = nav.mark;
   const build = () => {
-    const opt = (o, i) => o.value === "" && i === 0 && !q ? "" : `<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="${o.selected && o.value !== ""}"${o.disabled ? ' aria-disabled="true"' : ""}${o.hasAttribute("translate") ? ` translate="${esc(o.getAttribute("translate"))}"` : ""}>${esc(o.textContent)}</li>`;
+    const opt = (o, i) => o.value === "" && i === 0 && !q ? "" : `<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="${o.selected && o.value !== ""}"${o.disabled ? ' aria-disabled="true"' : ""}${o.hasAttribute("translate") ? ` translate="${esc(o.getAttribute("translate"))}"` : ""}>${optMark(o)}${esc(o.textContent)}</li>`;
     let i = -1, g = 0;
     const body = [...sel.children].map((c) => c.tagName === "OPTGROUP"
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
@@ -3005,7 +3012,7 @@ function ddCombo(inp) {
   /* the options are read when the list opens, so the page's latest list (the chains still to add) is the one shown */
   const open = () => {
     setHTML(list, [...dl.querySelectorAll("option")].map((o, i) => /* not dl.options: Firefox leaves a disabled option out of it */ { const sub = o.label && o.label !== o.value ? o.label : (o.textContent.trim() !== o.value ? o.textContent.trim() : "");
-      return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}" aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}><span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join(""));
+      return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}" aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}>${optMark(o)}<span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join(""));
     pop.hidden = false; inp.setAttribute("aria-expanded", "true"); menuPlace(inp, pop);
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove); };
   const narrow = () => { if (!isOpen()) open(); menuFind([...list.children], inp.value, none, (o) => PQSearch.norm(o.textContent)); menuPlace(inp, pop);
@@ -3159,7 +3166,7 @@ const lpShort = (e, nm) => {
   return rest && rest !== t.slice(nm.length) ? rest.charAt(0).toUpperCase() + rest.slice(1) : t;
 };
 const lpStrip = () => D.recent3 && D.recent3.length ? `<section class="lp-strip" aria-labelledby="lps-h"><h2 id="lps-h"><a href="${href("changes/")}">${esc(L("lp_h"))} <span aria-hidden="true">→</span></a> <small class="lps-k">${esc(L("lp_k"))}</small></h2><ol>${D.recent3.map((e) => {
-  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpShort(e, c ? name(c) : ""))}</span></li>`; }).join("")}</ol></section>` : "";
+  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${c ? chainLab(c) : esc(e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpShort(e, c ? name(c) : ""))}</span></li>`; }).join("")}</ol></section>` : "";
 function entryHTML(top) {
   /* two cards with one structure: title, a big number, one line, eight named chains, "See all" at the foot.
      The upgrade card counts major chains only (the headline's denominator); all listed ones are in its ⓘ */
@@ -3333,7 +3340,7 @@ function renderHome() {
         ${talkCard()}
       </div>
     </section>
-    <section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}${ansFull()}</div></div></section>` : ""}
+    <section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${chainLink(chainById(n.id))}${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}${ansFull()}</div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>
@@ -3842,7 +3849,7 @@ function renderChain() {
 function chainNav() {
   const N = D.nav; if (!N) return "";
   const chip = (c) => `<a class="cn-c" href="${chainURL(c.id)}">${chainIcon(c, 16)}<span>${esc(L("q")(name(c)))}</span></a>`;
-  const step = (c, k, arrow) => c ? `<a class="cn-s ${k}" href="${chainURL(c.id)}" rel="${k}"><span class="note-small">${esc(L(k === "prev" ? "cn_prev" : "cn_next"))}</span><b>${arrow === "l" ? "← " : ""}${esc(L("q")(name(c)))}${arrow === "r" ? `${SEP(L("q")(name(c))).replace(" ", "\u00a0")}→` : ""}</b></a>` : "<span></span>";
+  const step = (c, k, arrow) => c ? `<a class="cn-s ${k}" href="${chainURL(c.id)}" rel="${k}"><span class="note-small">${esc(L(k === "prev" ? "cn_prev" : "cn_next"))}</span><b>${arrow === "l" ? "← " : ""}${chainIcon(c, 18)} ${esc(L("q")(name(c)))}${arrow === "r" ? `${SEP(L("q")(name(c))).replace(" ", "\u00a0")}→` : ""}</b></a>` : "<span></span>";
   return `<nav class="cnav" aria-label="${esc(L("cn_label"))}"><div class="cn-st">${step(N.prev, "prev", "l")}${step(N.next, "next", "r")}</div>${N.rel.length ? `<div class="cn-rel"><span class="note-small">${esc(L("cn_rel"))}</span>${N.rel.map(chip).join("")}</div>` : ""}</nav>`;
 }
 /* a chain's scheme names, each linking to the scheme's card on the designers page */
@@ -3923,13 +3930,13 @@ function xtalkHTML(c) {
 /* A filter with many options (more than PICK_MAX) is a field with a search box and a list, not a row of chips: a button showing the
    choice, and on press a list with a search box on top (the WAI-ARIA 1.2 combobox with a listbox popup: focus stays in the box, the
    highlighted option is aria-activedescendant). opts: [value, text, count, words searched]. Without script the page holds a plain
-   list of links (urlOf) in a <details>. Typing narrows by any of the words (name, ticker, other spellings, a month in each form). */
+   list of links (urlOf) in a <details>. An option may also carry a sixth value, the chain it is (its mark goes before its name). Typing narrows by any of the words (name, ticker, other spellings, a month in each form). */
 const PICK_MAX = 15;
 const pickWords = (a) => a.filter(Boolean).map((w) => PQSearch.norm(String(w))).join(" ");
 function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const id = "pk-" + k;
   /* the list of links shows until script has made the field work (data-app="ready"); the field is hidden until then */
-  const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
+  const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice, c]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${c ? chainLab(c) : esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk-w"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-activedescendant="" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
@@ -3941,7 +3948,7 @@ function pickInit(root, onPick) {
   const b = root.querySelector(".pk-b"), x = root.querySelector(".pk-x"), p = root.querySelector(".pk-p"), inp = root.querySelector(".pk-s"), ul = root.querySelector(".pk-o"),
     none = root.querySelector(".pk-none"), sr = root.querySelector(".pk-sr"), v = root.querySelector(".pk-v");
   /* the options are made from the list of links the page holds for a browser without script (the field's name and counts are said once in the page's text) */
-  const k = root.dataset.pk, id = "pk-" + k, row = (i, val, h, t, n) => `<li role="option" id="${id}-${i}" data-${k}="${esc(val)}" data-h="${esc(h)}" aria-selected="false"><span class="pk-t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`;
+  const k = root.dataset.pk, id = "pk-" + k, row = (i, val, h, t, n) => `<li role="option" id="${id}-${i}" data-${k}="${esc(val)}" data-h="${esc(h)}" aria-selected="false">${k === "xc" && val ? chainIcon(chainById(val), 16) : ""}<span class="pk-t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`;
   ul.innerHTML = row(0, "", "", v.dataset.all, ul.dataset.all) + [...root.previousElementSibling.querySelectorAll("li[data-v]")].map((li, i) => row(i + 1, li.dataset.v, li.dataset.h, li.dataset.t || li.querySelector("a").textContent, li.querySelector(".n").textContent)).join(""); /* html-ok: the field's own options, no page text beyond what the page already holds */
   ul.firstElementChild.setAttribute("aria-selected", "true");
   const os = [...ul.children];
@@ -3983,7 +3990,7 @@ function renderX() {
   /* every post, grouped by month, newest first; the counts above stay on the last 90 days */
   const months = [...new Set(X.map((t) => t.date.slice(0, 7)))];
   const ym = (m) => [+m.slice(0, 4), +m.slice(5, 7)];
-  const who = (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "";
+  const who = (t) => nameOf(t.chain) ? `${chainLink(chainById(t.chain), 18, ' class="xc"')} · ` : "";
   const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m), xl = xList(ts, who); return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3>${xl.head}<ol class="xl">${xl.items.map((h, i) => h.replace(/^<li/, `<li data-t="${ts[i].type}" data-c="${ts[i].chain}"`)).join("")}</ol></section>`; };
   const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
   /* 0.7.4 (12-09, 改单 手机电脑 8): type, chain and month are rows of options like the home table's filters, each with its
@@ -4012,7 +4019,7 @@ function renderX() {
   const chWords = (id) => pickWords([D.names[id].en, D.names[id].zh, id, ...((D.xwords || {})[id] || [])]);
   const moWords = (m) => { const [y, n] = ym(m); return pickWords([m, `${y}${String(n).padStart(2, "0")}`, `${y}`, `${MON[n - 1]} ${y}`, `${MONTHS_EN[n - 1]} ${y}`, MONTHS_EN[n - 1], `${n}月`, `${y}年${n}月`, `${y}年`, `${y} 年 ${n} 月`]); };
   const moLab = (m) => L("x_month")(...ym(m));
-  const chRow = chOpts.length > PICK_MAX ? pickHTML("xc", L("x_clab"), L("x_call"), X.length, chOpts.map(([v, t, n]) => [v, t, n, chWords(v)]), (v) => chainURL(v))
+  const chRow = chOpts.length > PICK_MAX ? pickHTML("xc", L("x_clab"), L("x_call"), X.length, chOpts.map(([v, t, n]) => [v, t, n, chWords(v), "", chainById(v)]), (v) => chainURL(v))
     : xrow("xc", L("x_clab"), L("x_call"), chOpts);
   const moRow = months.length < 2 ? "" : months.length > PICK_MAX ? pickHTML("xm", L("x_mlab"), L("x_mall"), X.length, moOpts.map(([v, , n]) => [v, v, n, moWords(v), moLab(v)]), (v) => "#x-" + v)
     : xrow("xm", L("x_mlab"), L("x_mall"), moOpts);
@@ -4134,10 +4141,11 @@ function renderChanges() {
   if (IDX || C.kind === "corrections") {
     /* a corrections issue: one group per chain (its anchor is the chain id, which the chain page's "Corrected" line links to);
        /changes/ folds the newest corrections issue below the milestones */
+    const nmL = (id) => { const c = chainById(id); return c ? chainLink(c) : esc(id); };
     const CR = IDX ? D.changes.find((o) => o.kind === "corrections") : C;
-    const groups = !CR ? "" : CR.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h3 id="cr-${esc(g.chain)}"><a href="${chainURL(g.chain)}">${esc(nameOf(g.chain) || g.chain)}</a></h3><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");
+    const groups = !CR ? "" : CR.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h3 id="cr-${esc(g.chain)}">${nmL(g.chain)}</h3><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");
     /* first what changed for holders in this release (stage changes and new chains, from the data), then the corrections, folded */
-    const R = D.rel, nmL = (id) => `<a href="${chainURL(id)}">${esc(nameOf(id) || id)}</a>`;
+    const R = D.rel;
     const relHTML = R ? `<section class="card rel" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("rel_h")(R.version))}</h2>${R.stage.length || R.added.length
       ? `<ul>${R.stage.map((s) => `<li>${nmL(s.id)} · ${esc(L("c_stage"))} ${s.url ? `<a class="mono" href="${esc(s.url)}" target="_blank" rel="noopener">${s.from} → ${s.to}</a>` : `<span class="mono">${s.from} → ${s.to}</span>`}${s.date ? ` · ${esc(fmtDate(s.date))}` : ""}</li>`).join("")}${R.added.map((id) => `<li>${esc(L("rel_add"))} · ${nmL(id)}</li>`).join("")}</ul>`
       : `<p>${esc(L("rel_none")(R.prev))}</p>`}</section>` : "";
@@ -4145,7 +4153,7 @@ function renderChanges() {
        of the last 90 days, newest first, one line each; the site's own corrections stay below, folded */
     const RC = D.recent, lpDays = 90;
     const lpC = L("lp_cols"), LP_N = 15; /* the newest 15 show; every row stays in the page (search engines, no script), the rest open with the button */
-    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e, i) => `<tr class="lp-i${e.np ? " np" : ""}${i >= LP_N ? " lp-x" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${e.ids ? esc(L("lp_n")(e.ids.length)) : nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[typeKey(e)] || e.type)}</span></td><td class="lp-t">${e.news && T(e.news) ? `${esc(T(e.news))}${techSame(e) ? "" : `<span class="lp-tech">${esc(T(e))}</span>`}` : esc(T(e))}${e.ids ? `<span class="lp-names">${e.ids.map(nmL).join(" · ")}</span>` : ""}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${techSame(e) ? ` title="${esc(T(e))}" data-th="1"` : addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>${RC.length > LP_N ? `<button type="button" class="link-btn lp-more" data-lp aria-expanded="false">${esc(L("lp_all")(RC.length))}</button>` : ""}` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
+    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e, i) => `<tr class="lp-i${e.np ? " np" : ""}${i >= LP_N ? " lp-x" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${e.ids ? esc(L("lp_n")(e.ids.length)) : nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[typeKey(e)] || e.type)}</span></td><td class="lp-t">${e.news && T(e.news) ? `${esc(T(e.news))}${techSame(e) ? "" : `<span class="lp-tech">${esc(T(e))}</span>`}` : esc(T(e))}${e.ids ? `<span class="lp-names">${e.ids.map(nmL).join(" ")}</span>` : ""}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${techSame(e) ? ` title="${esc(T(e))}" data-th="1"` : addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>${RC.length > LP_N ? `<button type="button" class="link-btn lp-more" data-lp aria-expanded="false">${esc(L("lp_all")(RC.length))}</button>` : ""}` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
     const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
@@ -4172,7 +4180,7 @@ function renderChanges() {
   }
   const items = C.items.map((it) => {
     const nm = nameOf(it.chain);
-    const who = nm ? `<a href="${chainURL(it.chain)}">${esc(nm)}</a>` : esc(L("tracker"));
+    const who = nm ? chainLink(chainById(it.chain)) : esc(L("tracker"));
     const ts = TYPE_STAGE[it.type] ?? 0;
     const stg = it.stage ? `<span class="stg">${esc(L("c_stage"))} <span class="mono">${it.stage[0]} → ${it.stage[1]}</span> ${badge(it.stage[1])}</span>` : "";
     return `<li class="ci"><span class="when">${esc(fmtDate(it.date))}</span><div class="body"><div class="head"><span class="who">${who}</span>${term(`<span class="ttag s${ts}">${esc(L("types")[it.type])}</span>`, DF.types[typeKey(it)], L("types")[it.type], "plain")}${stg}</div><p>${esc(T(it))}</p>${it.url ? `<span class="src">${esc(L("source"))}${CO()}<a href="${esc(it.url)}" target="_blank" rel="noopener"${addrTip(it.url)}>${esc(srcShort(it.url))} ↗</a></span>` : ""}</div></li>`;
@@ -4183,7 +4191,7 @@ function renderChanges() {
     <section class="issue"><h1>${esc(L("c_title")(C.items.length, changed))}</h1><p>${esc(L("c_sub"))}</p><p class="pg-date">${esc(range)}</p></section>
     <div class="stat"><div class="card"><b>${changed}</b><span>${esc(L("c_s1"))}</span></div><div class="card"><b>${C.items.length}</b><span>${esc(L("c_s2"))}</span></div><div class="card"><b>${D.chain_count}</b><span>${esc(L("c_s3"))}</span></div></div>
     <ol class="clist">${items}</ol>
-    ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p>${((xl) => `${xl.head}<ol class="xl">${xl.items.join("")}</ol>`)(xList(D.xnew, (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : ""))}</section>` : ""}
+    ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p>${((xl) => `${xl.head}<ol class="xl">${xl.items.join("")}</ol>`)(xList(D.xnew, (t) => nameOf(t.chain) ? `${chainLink(chainById(t.chain), 18, ' class="xc"')} · ` : ""))}</section>` : ""}
     ${olderHTML}
     ${rss}
     ${fixBox}
@@ -4253,7 +4261,7 @@ function renderData() {
   const urlCell = (u, k) => `<span class="urlbox"><span class="verb mono" translate="no">GET</span><code class="mono url" id="u-${k}">${((m) => (m ? [m[1], ...m[2].split("/")] : u.split("/")))(u.match(/^(https?:\/\/[^/]+)\/(.*)$/)).map((seg, i, a) => `<span class="useg">${esc(seg)}</span>${i < a.length - 1 ? "/<wbr>" : ""}`).join("")}</code><button type="button" class="btn sm" data-copy="u-${k}">${esc(L("copy"))}</button></span>`;
   const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
   const ex = `fetch("${o}data/chains/near.json")\n  .then((r) => r.json())\n  .then((c) => console.log(c.name, c.stage, c.stage_name.en, c.data_checked));`;
-  const opts = pick.map((c) => `<option value="${c.id}"${c === first ? " selected" : ""}>${esc(name(c))} · ${esc(c.ticker)}</option>`).join("");
+  const opts = pick.map((c) => `<option value="${c.id}" data-c="${c.id}"${c === first ? " selected" : ""}>${esc(name(c))} · ${esc(c.ticker)}</option>`).join("");
   const H = (id, t, tag = "h2") => `<${tag} id="${id}">${esc(t)}</${tag}>`;
   const llms = `${o}${lang === "zh" ? "zh/" : ""}llms.txt`;
   const prompt = L("dp_prompt")(llms, `${o}data/openapi.json`, `${o}data/chains/{id}.json`);
@@ -4512,7 +4520,7 @@ function howHTML() {
   /* each cell carries its column name, so on a phone a row can stack as a labelled card */
   const labelled = (cols, rows) => rows.replace(/<tr>([\s\S]*?)<\/tr>/g, (m, inner) => { let i = 0; return "<tr>" + inner.replace(/<td(?=[ >])/g, () => `<td data-l="${esc(cols[i++] || "")}"`) + "</tr>"; });
   const table = (cols, rows, cls) => `<div class="scalebox"><table class="scale${cls ? " " + cls : ""}"><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${labelled(cols, rows)}</tbody></table></div>`;
-  const ex = (s) => { const e = D.examples && D.examples[s]; return e ? `<a href="${chainURL(e.id)}">${esc(lang === "zh" && e.zh_name ? e.zh_name : e.name)}</a>` : esc(L("v_none")); };
+  const ex = (s) => { const e = D.examples && D.examples[s]; return e ? chainLink(e) : esc(L("v_none")); };
   /* on this page the stage 4 definition points to rule 3 below, not to "the method page" */
   const r3 = (t) => esc(t).replace(lang === "zh" ? "见方法页规则 3" : "see rule 3 on the method page", `<a href="#rule-3">${esc(lang === "zh" ? "见下方规则 3" : "see rule 3 below")}</a>`);
   const stages = DF.stage.map((t, s) => `<tr><td>${badge(s)}</td><td>${r3(t)}</td><td>${ex(s)}</td></tr>`).join("");
@@ -4629,7 +4637,7 @@ function renderProse() {
   /* a list item may carry the sources of its one statement: bracketed links after it, as the data writes them */
   const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", ""] : ["[", "]", " "];
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
-  const li = (x) => typeof x === "string" ? esc(x) : esc(x.text) + x.src.map((a) => `${sp}<span class="nb-w">${bo}${srcA(a)}${bc}</span>`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone) */
+  const li = (x) => typeof x === "string" ? esc(x) : (x.chain ? chainIcon(x.chain, 16) + " " : "") + esc(x.text) + x.src.map((a) => `${sp}<span class="nb-w">${bo}${srcA(a)}${bc}</span>`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone) */
   const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
@@ -4647,7 +4655,7 @@ function renderProse() {
    Every chart popup is made here, in the same order: the date, the number, the change on the period before (arrow and percent),
    the rank, one plain line when the value is unusual, one thin bar of the parts, and what happened (with its source). A card
    with none of change, rank, unusual line, parts or event is not made: a popup that only repeats the label says nothing new.
-   o: d title or date; v the number (text), u its unit; chg {p percent (number or null), vs what it is measured against};
+   o: ci the chain it is about (its mark and name head the card), t any other heading; d title or date; v the number (text), u its unit; chg {p percent (number or null), vs what it is measured against};
    rank "7th of 36"; hi the unusual line; x one more plain line; bar [[label, count, colour]]; ev [{t short name, w what, url, href}] */
 const pctTxt = (p) => `${N0(Math.abs(p))}%`;
 const cardArrow = (up) => `<svg class="pqc-ar" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="${up ? "M5 1.5 9 8.5H1z" : "M5 8.5 1 1.5h8z"}"/></svg>`;
@@ -4658,7 +4666,7 @@ function cardHTML(o) {
   const tot = bar ? bar.reduce((n, b) => n + b[1], 0) : 0, pc = bar ? bar.map((b) => Math.round(b[1] / tot * 100)) : [];
   const up = hasChg && o.chg.p >= 0;
   return `<div class="pqc" data-pqc="${kinds}">
-    ${o.t ? `<div class="pqc-t">${esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
+    ${o.t ? `<div class="pqc-t">${o.ci ? chainLab(chainById(o.ci), 18) : esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
     ${o.v != null ? `<div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>` : ""}
     ${hasChg ? `<div class="pqc-c ${up ? "up" : "down"}">${cardArrow(up)}<b>${esc((up ? "+" : "−") + pctTxt(o.chg.p))}</b><span>${esc(o.chg.vs)}</span><span class="vh">${esc(L("at_c_ar")[up ? "up" : "down"])}</span></div>` : ""}
     ${o.rank ? `<div class="pqc-r">${esc(o.rank)}</div>` : ""}
@@ -5450,7 +5458,7 @@ function renderDesigners() {
   const team = (a) => `<ul class="authors">${a.team.map((p, i) => `<li${i >= DZN ? " hidden data-x" : ""}>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}${a.team.length > DZN ? `<li class="more-n"><button type="button" class="link-btn" data-fold data-more="dz_all" aria-expanded="false" data-n="${a.team.length}">${esc(L("dz_all")(a.team.length))}</button></li>` : ""}</ul>`;
   /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
   const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
-    const sep = " ", link = (c) => `<a href="${chainURL(c.id)}" ${NO}>${esc(lang === "zh" ? c.zh_name || c.name : c.name)}</a>${c.var ? `<span class="note-small">${lang === "zh" ? "（" : " ("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span>` : ""}`;
+    const sep = " ", link = (c) => `${chainLink(c, 16, " " + NO)}${c.var ? `<span class="note-small">${lang === "zh" ? "（" : " ("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span>` : ""}`;
     /* the first ten show; the rest sit behind "+n", so a scheme many chains use does not stretch its card */
     const more = u.length > 10 ? `<details class="dsc dz-more"><summary>+${u.length - 10}${ICON_CHEV}</summary>${u.slice(10).map(link).join(sep)}</details>` : "";
     return `<p class="dz-use"><span class="k">${esc(L("dz_use"))}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</p>`; };
@@ -5542,7 +5550,7 @@ function renderDesigner() {
   chrome("designers"); VIEW_NOW = "designer";
   const p = D.person, NO = 'translate="no"', algos = D.algos, used = D.used;
   const zhName = lang === "zh" && p.z; /* a Chinese name only where a page prints it (data/nist-signature-people-zh.json, "source") */
-  const nm = (c) => (lang === "zh" && c.zh_name ? c.zh_name : c.name), pn = lang === "zh" ? p.n.replace(/\(/g, "（").replace(/\)/g, "）") : p.n;
+  const pn = lang === "zh" ? p.n.replace(/\(/g, "（").replace(/\)/g, "）") : p.n;
   const sch = (a) => (a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name);
   const st = (a) => (a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : L("dz_step")[a.step]) + (a.wd ? ` · ${L("dz_wd")[a.wd]}` : "");
   const co = (a) => a.team.filter((n) => n !== p.n);
@@ -5551,7 +5559,7 @@ function renderDesigner() {
     <p class="reach">${esc(st(a))}</p>${a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : ""}
     ${a.team.length > 1 ? `<details class="dsc dzp-co note-small"><summary>${esc(L("dzp_team")(a.team.length))} · ${esc(L("dzp_co")(co(a).length))}${ICON_CHEV}</summary><ul class="authors">${co(a).map((n) => `<li>${who(n)}</li>`).join("")}</ul></details>` : `<p class="note-small">${esc(L("dzp_team")(1))}</p>`}
     <p class="note-small"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a></p></li>`;
-  const chainRow = (c) => `<li><a href="${chainURL(c.id)}" ${NO}>${esc(nm(c))}</a> ${badge(c.stage)} <span class="note-small">${esc(L("dzp_via"))}${CO()}<span ${NO}>${esc(c.via.join(lang === "zh" ? "、" : ", "))}</span></span></li>`;
+  const chainRow = (c) => `<li>${chainLink(c, 16, " " + NO)} ${badge(c.stage)} <span class="note-small">${esc(L("dzp_via"))}${CO()}<span ${NO}>${esc(c.via.join(lang === "zh" ? "、" : ", "))}</span></span></li>`;
   put("app", () => `<div class="page"><section class="how dz dzp"><article class="prose wide">
     <div class="crumb"><a href="${href("designers/")}#who">← ${esc(L("nav_designers"))}</a></div>
     <h1 ${NO}>${esc(p.n)}${zhName ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}</h1>
@@ -6291,10 +6299,9 @@ const ledger = (cs) => `<div class="tablebox"><table class="ledger${cs.length > 
    name. On /changes/ (every fresh item, with the chain's name) and on the chain's own page */
 const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
 function flashCard(items, withNames, fold) {
-  const nmOf = (id) => { const c = (D.chains || []).find((x) => x.id === id); if (c) return name(c); const n = D.names && D.names[id]; return n ? (lang === "zh" && n.zh ? n.zh : n.en) : id; };
   /* a table: the rows are one template (chain, what moved, date, images), read across like the feed below it */
   return `<section class="card flash"${fold ? "" : ' aria-labelledby="fl-h"'}>${fold ? "" : `<h2 id="fl-h">${esc(L("fl_h"))}</h2>`}<p class="note-small">${esc(L("fl_d"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
-    <th scope="row">${withNames ? `<a href="${chainURL(f.id)}">${esc(nmOf(f.id))}</a>${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
+    <th scope="row">${withNames ? `${chainLink(chainById(f.id))}${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
     <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
 }
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
@@ -6346,7 +6353,7 @@ function renderView() {
   const LIST = !V && !pk.length && !state.q && !KEYS.some((kk) => state[kk] != null);
   const at = (s) => cs.filter((c) => c.stage === s);
   const groups = () => L("vw_g").map((h, s) => s).reverse().filter((s) => at(s).length).map((s) => `<section class="vw-g" aria-labelledby="vw-g${s}"><h2 id="vw-g${s}">${esc(L("vw_g")[s])} <span class="vw-n">${at(s).length}</span></h2>
-      <ul class="vw-list">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
+      ${chainList(at(s).sort((a, b) => a.name.localeCompare(b.name, "en")), 18, "vw-list")}</section>`).join("");
   if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
   else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
@@ -6374,7 +6381,7 @@ let CMP_HEAD = null; /* the built /compare/ page's title and descriptions, kept 
 function cmpTry() {
   const r = D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank), u = r.find((c) => c.stage >= 4);
   const ex = [[r[0], r[1]], [r[0], u]].filter(([a, b]) => a && b && a !== b);
-  return ex.length ? `<p class="cmp-ex">${esc(L("cmp_try"))}${lang === "zh" ? "" : " "}${ex.map((p) => `<a href="${href("compare/")}?c=${p.map((c) => c.id).join(",")}">${esc(p.map(name).join(lang === "zh" ? " 对比 " : " vs "))}</a>`).join(" · ")}</p>` : "";
+  return ex.length ? `<p class="cmp-ex">${esc(L("cmp_try"))}${lang === "zh" ? "" : " "}${ex.map((p) => `<a href="${href("compare/")}?c=${p.map((c) => c.id).join(",")}">${p.map((c) => chainLab(c)).join(lang === "zh" ? " 对比 " : " vs ")}</a>`).join(" · ")}</p>` : "";
 }
 /* the largest chains, each with its stage and today's answer, and a link to every pair among them (the comparison pages that are
    linked there, build_site.py COMPARE_TOP): what /compare/ shows before anyone has picked a chain */
@@ -6387,7 +6394,7 @@ function cmpSummary(skip = []) {
   return `<section class="cmp-sum" aria-labelledby="cmp-sum-h"><h2 id="cmp-sum-h">${esc(L("cmp_sum_h")())}</h2>
     <div class="tablebox"><table class="cmp"><thead><tr><th scope="col">${esc(L("th_chain"))}</th><th scope="col">${esc(L("c_stage"))}</th><th scope="col">${esc(L("c_use"))}</th></tr></thead>
     <tbody>${cs.map((c) => `<tr${skip.includes(c.id) ? " hidden" : ""}><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}</td></tr>`).join("")}</tbody></table></div>
-    <details class="dsc cmp-more"><summary>${esc(L("cmp_pairs"))}${ICON_CHEV}</summary><p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${esc(name(a))}${lang === "zh" ? " 对比 " : " vs "}${esc(name(b))}</a>`).join(" · ")}</p></details></section>`;
+    <details class="dsc cmp-more"><summary>${esc(L("cmp_pairs"))}${ICON_CHEV}</summary><p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${chainLab(a)}${lang === "zh" ? " 对比 " : " vs "}${chainLab(b)}</a>`).join(" ")}</p></details></section>`;
 }
 function renderCompare() {
   chrome("compare");
@@ -6410,8 +6417,8 @@ function renderCompare() {
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}"${ids.includes(c.id) ? " disabled" : ""}>`).join("")}</datalist>
-      <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>`).join("")}</datalist>
+      <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
       <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
@@ -6480,7 +6487,7 @@ function renderFix() {
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(L("fx_title"))}</h1>
     <p data-desc>${esc(L("fx_lede"))}</p>
-    ${c ? `<p class="fx-on" id="fx-on">${esc(L("fx_on"))}${CO()}<a href="${chainURL(c.id)}">${esc(name(c))}</a> · ${esc(L("stage_word"))} ${c.stage} · ${esc(stageName(c.stage))}</p>` : ""}
+    ${c ? `<p class="fx-on" id="fx-on">${esc(L("fx_on"))}${CO()}${chainLink(c)} · ${esc(L("stage_word"))} ${c.stage} · ${esc(stageName(c.stage))}</p>` : ""}
     <div class="fx-two">${c ? "" : `<div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn primary" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))} ↗</a></div>`}
     <div class="card"><h2>${esc(L("fx_fix"))}</h2><p>${esc(L("fx_fix_d"))}</p><a class="btn primary" id="fx-fix" href="${c ? fixURL(c) : URL_FIX}" target="_blank" rel="noopener">${esc(L("fx_fix_b"))} ↗</a></div>${c ? `<div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))} ↗</a></div>` : ""}</div>
     ${noGh()}
@@ -6616,20 +6623,20 @@ function renderMake() {
   put("app", () => `<div class="page mkp">
     <header class="dhead"><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     ${st.bad.length ? `<p class="note-small mk-watch" role="note">${esc(L("mk_bad")(st.bad.join(lang === "zh" ? "、" : ", "), st.fb ? name(D.chains.find((c) => c.id === st.c[0])) : ""))}</p>` : ""}
-    ${st.w ? `<p class="note-small mk-watch" role="note"><b>${esc(name(st.w))}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st.w.id)}">${esc(L("mk_watch_go"))} →</a></p>` : ""}
+    ${st.w ? `<p class="note-small mk-watch" role="note"><b>${chainLab(st.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st.w.id)}">${esc(L("mk_watch_go"))} →</a></p>` : ""}
     <div class="mk-wrap">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
         <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${["stage", "event"].map((g) => { const fs = fl.filter((f) => f.kind === g); return fs.length ? `<optgroup label="${esc(L("mk_fl_g")[g])}">${fs.map((f) => { const c = D.chains.find((x) => x.id === f.id), nm = c ? name(c) : f.id, t = T(f);
-          return `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : `${fmtDate(f.date)} · ${clipText(t, 68)}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
+          return `<option value="${esc(f.slug)}" data-c="${f.id}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : `${fmtDate(f.date)} · ${clipText(t, 68)}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
         <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list"></label>
           <datalist id="mk-dz-list" lang="en">${mkDz().map((d) => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist><p class="note-small" id="mk-dz-n" role="status"></p></fieldset>
         <div id="mk-att-f" class="mk-two"><fieldset><legend>${esc(L("mk_range"))}</legend>${seg("range", ATT_RANGES, L("mk_ranges"), st.r)}</fieldset><fieldset><legend>${esc(L("mk_gran"))}</legend>${seg("gran", ATT_GRANS, L("mk_grans"), st.i)}</fieldset></div>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
-          <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}">${esc(c.ticker)}</option>`).join("")}</datalist>
+          <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("")}</datalist>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
         <fieldset><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
         <label class="mk-by"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
@@ -6648,7 +6655,7 @@ function renderMake() {
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
-  if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${esc(name(st2.w))}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
+  if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
   /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
      controls and the image to how they were on arrival and the next Back leaves /make/; loading the page only tidies its address */
   let step = false;
@@ -6672,7 +6679,7 @@ function renderMake() {
     $("mk-dz-f").hidden = st2.k !== "designer"; $("mk-dz-n").textContent = dz ? L("mk_dz_on")(dz[0], dz[1]) : "";
     if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
     $("mk-pick").hidden = !picks;
-    setHTML($("mk-on"), st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join(""));
+    setHTML($("mk-on"), st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`; }).join(""));
     const need = picks && st2.c.length < MK.min[st2.k];
     $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
     mkAddr();

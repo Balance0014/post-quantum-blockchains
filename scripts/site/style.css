@@ -486,7 +486,6 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
 .rc{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;padding:3px 10px 3px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);text-decoration:none;font-size:var(--t-sm);font-weight:600;line-height:1.25;transition:box-shadow var(--ease)}
-.rc b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:var(--r-full);background:color-mix(in srgb,var(--si) 16%,transparent);font:600 11.5px var(--f-mono)}
 .rc .m{font:500 11.5px var(--f-mono);opacity:.85}
 .rc:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none}@media (hover:hover){.rc:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none}}
 .stages6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
@@ -877,7 +876,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .run{display:grid;gap:3px}
 .rr{display:grid;grid-template-columns:150px 76px minmax(0,1fr);gap:var(--sp-3);align-items:center;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);padding:2px 0;transition:background var(--ease)}
 .rr:focus-visible{background:var(--sunk);outline:none}@media (hover:hover){.rr:not(.ax):hover{background:var(--sunk);outline:none}}
-.rn{font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.rn{font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt{position:relative;height:16px}
 .rb{position:absolute;top:3px;bottom:3px;left:0;border-radius:3px;background:var(--sc);transform-origin:left center}
 .rb.s4{box-shadow:inset 0 0 0 1px var(--s5)}
@@ -1044,7 +1043,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 }
 
 /* "How the numbers are counted": the reconciliation and the Bitcoin and Ethereum line, folded under the numbers */
-.dym{display:block} /* "Did you mean: A, B, C" reads as one line of text; commas stay with the names */
+.dym{display:block}.dym a{margin-left:10px} /* "Did you mean:" and the closest chains, each with its mark, on one line of text */
 .tok{display:block}
 /* the government deadline under the answer, and the count in the answer that opens the table on those chains */
 .gov{margin:0;font-size:var(--t-sm);color:var(--ink-2);max-width:72ch}.gov a{color:var(--accent-ink);white-space:nowrap}
@@ -1128,6 +1127,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .kpi{position:relative}
 .kpi > .term.i{position:absolute;top:var(--sp-3);right:var(--sp-3);margin:0}
 /* step labels near the left edge: one name per line, narrow enough to stay inside the card */
+.cum .sl .chl + .chl{margin-left:6px}.cum .sl.r .chl + .chl{margin-left:0}
 .cum .sl.r{transform:translate(calc(-100% - 6px),-1px);white-space:pre;text-align:right}
 /* chain page: the embed code behind one button at the foot */
 .embx-b{display:grid;gap:var(--sp-4);margin-top:var(--sp-4)}
@@ -1320,6 +1320,13 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 :root[data-theme="dark"] .cic{box-shadow:0 0 0 1.5px var(--ink-3)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cic{box-shadow:0 0 0 1.5px var(--ink-3)}}
 .nmr .cic{margin-right:6px}
+/* 0.7.31: a chain wherever it is named: its mark and its name, kept together (chainLab); several side by side (chainList) */
+.chl{display:inline-flex;align-items:center;gap:.4em;max-width:100%;vertical-align:bottom}.chl > span:last-child{min-width:0}
+.chs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--t-sm)}
+.chs a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-decoration:none}@media (hover:hover){.chs a:hover{text-decoration:underline}}
+@media (max-width:640px){.chs a{min-height:44px}}
+.und{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.und a{color:inherit}
+.prose li > .cic{margin-right:2px}
 .dhead h1{display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
 .dhead h1 .cic{width:.85em;height:.85em}
 .xc{display:inline-flex;align-items:center;gap:6px}
@@ -1961,8 +1968,7 @@ main:focus{outline:none}
 .sr-n{font:600 var(--t-md)/1 var(--f-mono);color:var(--ink);text-align:right}
 .sr-hd{grid-column:3/-1;justify-self:end;padding:0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap} /* 0.7.25: whose count the column is */
 .sr-p{grid-column:1/-1;margin:4px 0 var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-sm)}
-.sr-cl{margin:0 0 var(--sp-2);line-height:1.9}
-.sr-cl a{color:var(--ink)}
+.sr-cl{margin:0 0 var(--sp-2)}
 .sr-go{font-weight:500;color:var(--accent-ink)}
 .ychart{grid-template-columns:minmax(0,1fr)}
 .ychart,.cum{padding-top:20px} /* room for the tallest bar's count and the step line's total, clear of the row above */
@@ -1977,9 +1983,7 @@ main:focus{outline:none}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
 .am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
-.am-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--t-sm)}
-.am-cl a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);min-height:32px}
-@media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}.am-cl a{min-height:44px}}
+@media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}}
 /* 12-16: on a phone the 44px stage buttons, the family names and the Chains column cannot share one line (the last column was cut to
    a character, and the table scrolled sideways): each family is a row of its own, its name on top and the five numbers under the
    five column heads. The table keeps its roles (set in the markup), since a grid row is no longer a table row to the browser */
@@ -2308,12 +2312,10 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .hq-n a,.hq-go a{color:var(--accent-ink)}.hq-n a{display:inline-flex;align-items:center;min-height:32px}.hq-go{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.hq-go a{display:inline-flex;align-items:center;min-height:32px}.hq-go-sep{color:var(--ink-3)}
 .vw-g{margin:var(--sp-5) 0 0}.vw-g h2{margin:0;font-size:var(--t-lg)}.vw-g .note-small{margin:2px 0 var(--sp-2)}
 .vw-n{font:600 var(--t-sm)/1 var(--f-mono);color:var(--ink-3);margin-left:6px}
-.vw-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t-sm)}
-.vw-list a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink)}@media (hover:hover){.vw-list a:hover{color:var(--accent-ink)}}
-@media (max-width:640px){.vw-list a{min-height:44px}.hq-n a,.hq-go a{min-height:44px}.hq-go{flex-direction:column;align-items:flex-start;gap:4px 0}.hq-go-sep{display:none}.hq-ans .fig-h,.hq-ans .fig-b{padding-left:var(--sp-4);padding-right:var(--sp-4)}}
+@media (max-width:640px){.hq-n a,.hq-go a{min-height:44px}.hq-go{flex-direction:column;align-items:flex-start;gap:4px 0}.hq-go-sep{display:none}.hq-ans .fig-h,.hq-ans .fig-b{padding-left:var(--sp-4);padding-right:var(--sp-4)}}
 .cmp-sum{margin:var(--sp-5) 0 0}.cmp-sum h2{margin:0 0 var(--sp-2);font-size:var(--t-lg)}
 .cmp-sum th[scope=row] a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.cmp-pairs{margin:var(--sp-3) 0 0;line-height:1.9;font-size:var(--t-sm)}.cmp-pairs a{white-space:nowrap}
+.cmp-pairs{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:var(--t-sm)}.cmp-pairs a,.cmp-ex a{white-space:nowrap;text-decoration:none}@media (hover:hover){.cmp-pairs a:hover,.cmp-ex a:hover{text-decoration:underline}}
 .holder dd p{margin:0}.holder dd p+p{margin-top:2px}
 
 /* a filter with many options: a field with a search box and a list (pickInit in app.js); the list opens under the field, on a phone inside the sheet */

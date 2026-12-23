@@ -131,8 +131,10 @@ return C.map(function(c){return[c,Math.min.apply(null,c.k.map(function(k){return
 .filter(function(x){return x[1]<=lim}).sort(function(a,b){return a[1]-b[1]||(a[0].rank||999)-(b[0].rank||999)}).slice(0,3).map(function(x){return x[0]})}
 var PQ=/抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function dym(r,list){if(!list.length)return;var s=el("span","dym",T.nf_dym);list.forEach(function(c,i){if(i)s.appendChild(document.createTextNode(zh?"、":", "));
-var nm=zh?c.zh_name||c.name:c.name,a=el("a",null,nm);a.href=home+"chains/"+c.id+"/";if(c.ticker&&c.ticker.toUpperCase()!==nm.toUpperCase()){a.appendChild(document.createTextNode(" "));a.appendChild(el("span","mono",c.ticker))}s.appendChild(a)});r.appendChild(s)}
+function dym(r,list){if(!list.length)return;var s=el("span","dym",T.nf_dym);list.forEach(function(c){s.appendChild(document.createTextNode(" "));
+var nm=zh?c.zh_name||c.name:c.name,a=el("a","chl"),m=el(c.icon?"img":"span",c.icon?"cic":"cic nic");a.href=home+"chains/"+c.id+"/";
+if(c.icon){m.src=B+"assets/icons/"+c.id+".png";m.alt="";m.width=m.height=16}else{m.dataset.l=c.name.charAt(0).toUpperCase();m.setAttribute("aria-hidden","true")}m.style.setProperty("--sz","16px");
+a.appendChild(m);a.appendChild(el("span",null,nm));if(c.ticker&&c.ticker.toUpperCase()!==nm.toUpperCase())a.appendChild(el("span","mono",c.ticker));s.appendChild(a)});r.appendChild(s)}
 document.querySelectorAll(".nf-q").forEach(function(f){var i=f.querySelector("input"),r=f.parentNode.querySelector(".nf-r");
 var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";w=w.replace(/\.html?$/,"").replace(/[-_]+/g," ").slice(0,40);
 if(w&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;
@@ -1400,9 +1402,9 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
             link_ok = lambda a: all(str(u or '').startswith('https://') for u in urls(a.get('href'))) and a.get('text', {}).get('en') and a['text'].get('zh')
             if not all(link_ok(a) for a in b.get('links', []) + [a for x in b.get('list', []) for a in x.get('src', [])]):
                 sys.exit(f'{where}: section {sec["id"]}: each link needs an https:// href (or one per language) and text in en and zh')
-            if any(not ((set(x) == {'en', 'zh'} and x['en'] and x['zh']) or (set(x) == {'text', 'src'} and x['text'].get('en') and x['text'].get('zh') and x['src']))
+            if any(not ((set(x) == {'en', 'zh'} and x['en'] and x['zh']) or (set(x) - {'chain'} == {'text', 'src'} and x['text'].get('en') and x['text'].get('zh') and x['src']))
                    for x in b.get('list', [])):
-                sys.exit(f'{where}: section {sec["id"]}: each list item is {{en, zh}} or {{text: {{en, zh}}, src: [links]}}')
+                sys.exit(f'{where}: section {sec["id"]}: each list item is {{en, zh}} or {{text: {{en, zh}}, src: [links]}}, with the chain it is about if it is about one')
     if not doc.get('sections'):
         sys.exit(f'{where}: no sections')
     if banned_words(json.dumps(doc, ensure_ascii=False)):
@@ -2856,6 +2858,8 @@ def answer_pages(views, head, asof, gov=None):
     month = {'en': f'{MONTHS[m - 1]} {y}', 'zh': f'{y} 年 {m} 月'}
     stage_l = lambda s: {'en': f'stage {s}, {STAGE_NAMES["en"][s]}', 'zh': f'阶段 {s}（{STAGE_NAMES["zh"][s]}）'}
     # a link to a chain page says what is behind it: the question that page answers
+    # a list item about one chain starts with that chain's mark (0.7.31)
+    mark = lambda v: {'id': v['id'], 'name': v['name'], 'icon': v['icon']}
     chain_l = lambda v: {'href': chain_u(v), 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}
     src_basis = lambda v: [chain_l(v)] + \
         ([{'href': v['basis_src'], 'text': {'en': 'source', 'zh': '出处'}}] if v.get('basis_src') else [])
@@ -2882,7 +2886,7 @@ def answer_pages(views, head, asof, gov=None):
             src = src_basis(v)
         if v['stage'] == 5 and ANS.of_view(v) != 'yes':  # the default signature, but the chain page's answer is not a plain Yes: its reason goes with it
             text = {'en': f"{text['en']}. {v['hold']['answer']['en']}", 'zh': f"{text['zh']}。{v['hold']['answer']['zh']}"}
-        return {'text': text, 'src': src}
+        return {'text': text, 'src': src, 'chain': mark(v)}
     by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
     # 0.7.30: the opt-in chains (Partly, on their own pages) in two lists: with a wallet or command a holder can use, or on mainnet with none confirmed
@@ -2928,7 +2932,7 @@ def answer_pages(views, head, asof, gov=None):
                 'body': [{'list': [live_item(v) for v in d4_no]}]}] if d4_no else []),
             {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
              'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
-                                 'src': src_basis(v)} for v in top10]}]},
+                                 'src': src_basis(v), 'chain': mark(v)} for v in top10]}]},
             {'id': 'how', 'h': {'en': 'What counts as quantum resistant here', 'zh': '这里怎样才算抗量子'},
              'body': [{'list': [{lang: f"{ANS.WORDS[k][lang]}{'：' if lang == 'zh' else ': '}{ANS.MEANS[k][lang]}" for lang in ('en', 'zh')} for k in ('yes', 'partly', 'no')]},
                       {'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
@@ -3005,7 +3009,7 @@ def answer_pages(views, head, asof, gov=None):
         src = [chain_l(v)]
         if pick and pick[0].get('source'):
             src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
-        return {'text': text, 'src': src}
+        return {'text': text, 'src': src, 'chain': mark(v)}
     pages.append({
         'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
@@ -3050,7 +3054,7 @@ def answer_pages(views, head, asof, gov=None):
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
     exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
                                    'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
-                          'src': [chain_l(v), {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]}
+                          'src': [chain_l(v), {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}], 'chain': mark(v)}
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
@@ -3086,7 +3090,7 @@ def answer_pages(views, head, asof, gov=None):
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
             {'id': 'what-to-do', 'h': {'en': 'What a holder can do today', 'zh': '持币人今天能做什么'},
              'body': [{'list': [{'en': f'On the {use} chains at stage 4 or 5: use the post-quantum signature; each chain page says how.', 'zh': f'阶段 4、5 的 {use} 条链：换用抗量子签名，每条链的页面写着怎么做。'},
-                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)]}] if can else []),
+                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)], 'chain': mark(btc)}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
@@ -3257,7 +3261,7 @@ def main():
     examples = []
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
-        examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
+        examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name', 'icon')} if at else None)
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views + watch}  # a change may name a chain pending listing
     names.update({r['id']: {'en': r['name'], 'zh': r.get('zh_name') or r['name'], 'icon': None} for r in removed if r['id'] not in names})
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
@@ -3422,14 +3426,14 @@ def main():
                 aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
                 for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
-                        uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']}, **({'var': True} if var else {})))
+                        uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}, **({'var': True} if var else {})))
             import sig_scatter
             scatter = sig_scatter.payload()
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, scatter=scatter, names=names), t['dz_title_t'], '', None))
             # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
             # schemes and the chains using them), and its own link-preview card
             stage = {v['id']: (v['stage'], v['rank'] if v['rank'] is not None else 999) for v in views}
-            cmap = {v['id']: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'stage': v['stage']} for v in views}
+            cmap = {v['id']: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon'], 'stage': v['stage']} for v in views}
             mk = next(d for lg, rl, d, *_ in pages if lg == lang and rl == 'make/')
             slug_of = {x['n']: x['slug'] for x in people['people']}
             mk['dz'] = []  # /make/'s Designer style: each person's card data and the spellings its picker accepts
@@ -3815,11 +3819,11 @@ def main():
                 f'<p class="nf-r" role="status" aria-live="polite"></p>'
                 f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a></div></section>')
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
-    nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
+    nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')}, 'icon': bool(v.get('icon')),
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
                                           *[FAM_WORDS.get(f, '') for f in v['fam']], *[SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
-    # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records and the logo flag
-    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon')), 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records
+    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white

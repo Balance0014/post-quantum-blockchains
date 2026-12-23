@@ -1,0 +1,85 @@
+// 0.7.31 (P203): wherever a chain is named, its mark stands with its name: the project's logo, or a circle with its first letter
+// at the same size and place when the site has no file for it. Never a stage digit in place of the mark.
+const { test, expect } = require('./helpers');
+const fs = require('fs'), path = require('path');
+const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/chains.json'), 'utf8'));
+const NAMES = Object.fromEntries((raw.chains || raw).map((c) => [c.id, [c.name, c.zh_name].filter(Boolean)]));
+
+// every link to a chain's page that says the chain's name, in the whole page (folded parts too): the names without a mark
+const bare = (page) => page.evaluate((NAMES) => {
+  const said = (t) => t.replace(/\u00a0/g, ' ').trim(), out = [];
+  let n = 0;
+  for (const a of document.querySelectorAll('main a[href*="/chains/"], #app a[href*="/chains/"]')) {
+    const m = (a.getAttribute('href') || '').match(/\/chains\/([a-z0-9-]+)\/$/), names = m && NAMES[m[1]];
+    if (!names || !names.some((x) => said(a.textContent).includes(x))) continue;
+    n++;
+    /* an answer list's entry starts with the mark and ends with a link that is a question ("Is Zcash quantum resistant?") */
+    const li = a.closest('.prose li'), first = li && li.firstElementChild, prev = a.previousElementSibling;
+    if (a.querySelector('.cic') || [first, prev].some((e) => e && e.matches('.cic'))) continue;
+    out.push(`${m[1]}: "${said(a.textContent).slice(0, 60)}"`);
+  }
+  return { n, out };
+}, NAMES);
+
+for (const [p, least] of [['', 90], ['changes/', 60], ['milestones/', 25], ['designers/', 50], ['method/', 6], ['view/', 97], ['view/stage-4/', 5], ['compare/', 5],
+  ['quantum-resistant-blockchains/', 25], ['ml-dsa/', 20], ['quantum-threat/', 3], ['chains/zcash/', 4], ['x/', 30]]) {
+  test(`/${p}: every chain named carries its mark`, async ({ page, u, phone, lang }) => {
+    test.skip(phone && lang === 'zh', 'the same page as the desktop\'s: the marks do not depend on the width');
+    await page.goto(u(p));
+    const { n, out } = await bare(page);
+    expect(n, 'chains named').toBeGreaterThanOrEqual(least);
+    expect(out).toEqual([]);
+  });
+}
+
+test('A chain without a logo file gets its first letter in a circle of the same size, in the same place', async ({ page, u }) => {
+  await page.goto(u('view/'));
+  const r = await page.evaluate(() => { const at = (e) => { const a = e.closest('a').getBoundingClientRect(), b = e.getBoundingClientRect(); return [Math.round(b.left - a.left), Math.round(b.width), Math.round(b.height)]; };
+    const img = [...document.querySelectorAll('.vw-list img.cic')].map(at), let_ = [...document.querySelectorAll('.vw-list .cic.nic')];
+    return { img, let_: let_.map(at), l: let_.map((e) => [e.dataset.l, e.closest('a').textContent.trim()]) }; });
+  for (const x of [...r.img, ...r.let_]) expect(x).toEqual(r.img[0]);
+  const D = await page.evaluate(() => window.PQ.chains.filter((c) => !c.icon).map((c) => c.name));
+  expect(r.l.length).toBe(D.length); // exactly the chains whose file is missing
+  for (const [l, t] of r.l) expect(l).toBe((D.includes(t) ? t : D.find((x) => x.charAt(0).toUpperCase() === l) || '?').charAt(0).toUpperCase());
+});
+
+test('A bar of the years chart lists its chains with logo, name and month; the undated ones stand under the chart', async ({ page, u, phone }) => {
+  await page.goto(u(''));
+  const want = await page.evaluate(() => { const l = window.PQ.chains.filter((c) => c.stage >= 4), y = l.filter((c) => c.since).map((c) => c.since.date.slice(0, 4)).sort().pop(); return { y, n: l.filter((c) => c.since && c.since.date.startsWith(y)).length, no: l.filter((c) => !c.since).length }; });
+  const b = page.locator(`#fig-years [data-yr="${want.y}"]`);
+  if (phone) await page.locator('#fig-years .mf-b').click(); // a phone opens a chart from its heading
+  await b.click();
+  const chips = page.locator(`#yr-list > [data-for="${want.y}"] .rc`);
+  await expect(chips).toHaveCount(want.n);
+  await expect(page.locator(`#yr-list > [data-for="${want.y}"] .rc .cic`)).toHaveCount(want.n);
+  for (const t of await chips.allTextContents()) expect(t.trim(), 'no stage digit before the name').not.toMatch(/^[0-5]\D/);
+  await expect(page.locator('#fig-years .und .cic')).toHaveCount(want.no);
+});
+
+test('Lists that open: the search suggestions, the chain filter and the card of a chart dot carry the mark', async ({ page, u, phone }) => {
+  await page.goto(u(''));
+  await page.locator('#check-q').fill('co');
+  const li = page.locator('#check-l [role=option][data-id]');
+  await expect(li.first()).toBeVisible();
+  expect(await page.locator('#check-l [role=option][data-id] .cic').count()).toBe(await li.count());
+  await page.goto(u('milestones/'));
+  expect(await page.evaluate(() => [...document.querySelectorAll('#fig-since .pt[data-card], #run-rows .rr[data-card]')].every((e) => !!JSON.parse(e.dataset.card).ci))).toBe(true);
+  if (!phone) {
+    await page.locator('#fig-since').scrollIntoViewIfNeeded();
+    await page.locator('#fig-since .pt').last().hover();
+    await expect(page.locator('#pop .pqc-t .cic')).toBeVisible();
+    await page.goto(u('compare/'));
+    await page.locator('#cmp-q').fill('s');
+    const o = page.locator('.dd-combo [role=option]:visible');
+    await expect(o.first()).toBeVisible();
+    for (let i = 0; i < Math.min(5, await o.count()); i++) await expect(o.nth(i).locator('.cic')).toHaveCount(1);
+  }
+});
+
+test('The 404 page\'s "Did you mean" names chains with their marks', async ({ page, u }) => {
+  await page.goto(u('chains/bitcon-cash/'));
+  const a = page.locator('.nf-r:visible .dym a');
+  await expect(a.first()).toBeVisible();
+  const n = await a.count();
+  await expect(page.locator('.nf-r:visible .dym a .cic')).toHaveCount(n);
+});
