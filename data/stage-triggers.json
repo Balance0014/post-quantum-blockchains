@@ -1172,6 +1172,26 @@
      "next": "read whether holders can join it and sign"
     }
    ]
+  },
+  "iota": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.mainnet.iota.cafe",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "iota_getProtocolConfig",
+      "params": []
+     },
+     "path": "result.featureFlags.enable_smart_accounts",
+     "op": "equals",
+     "value": true,
+     "label": "SmartAccounts are switched on for IOTA mainnet",
+     "next": "no stage change by itself; correct the page's crypto-agility line and look for a post-quantum authenticator (stage 4 when mainnet accounts can use one)"
+    }
+   ]
   }
  }
 }

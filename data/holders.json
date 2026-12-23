@@ -2610,8 +2610,8 @@
  },
  "akash": {
   "today": {
-   "en": "Accounts still use classical secp256k1 signatures; ML-DSA-65 accounts are only a plan in AEP-97.",
-   "zh": "账户仍用传统的 secp256k1 签名；ML-DSA-65 账户目前只是 AEP-97 里的计划。"
+   "en": "Accounts can use secp256k1, secp256r1 or Ed25519 keys, all classical; ML-DSA-65 accounts are only a plan in AEP-97.",
+   "zh": "账户可以用 secp256k1、secp256r1 或 Ed25519 密钥，都是传统签名；ML-DSA-65 账户目前只是 AEP-97 里的计划。"
   },
   "signal": {
    "en": "Watch for AEP-97 leaving Draft, and for ML-DSA code in the node or SDK repositories.",
@@ -2623,8 +2623,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Accounts sign with secp256k1; ML-DSA-65 accounts are only a draft plan.",
-   "zh": "账户用 secp256k1 签名；ML-DSA-65 账户只是草案。"
+   "en": "Akash accepts only classical signatures (secp256k1 and others); ML-DSA-65 is a draft plan.",
+   "zh": "Akash 只接受传统签名（secp256k1 等）；ML-DSA-65 只是草案。"
   },
   "signs": {
    "en": "secp256k1",
