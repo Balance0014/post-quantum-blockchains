@@ -949,7 +949,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'tags': SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
-        'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
+        'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
         'claim': bgrade == 'official' or bool(since and since.get('grade') == 'official'),
@@ -988,7 +988,7 @@ def evidence_flags(c, sch, block, xchk, rank):
         return []
     sts = {st for _, st in sch}
     f = [k for k in ('custom', 'var') if k in sts]
-    if (c.get('audit') or {}).get('value') == 'none_found':
+    if (STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {})) or {}).get('value') == 'none_found':
         f.append('noaudit')
     # only outside the top TOP_N: the largest chains have many independent explorers even where we read the foundation's endpoint
     independent = (block.get('ok') and c['network'].get('source_kind') == 'community') or bool(xchk and xchk.get('ok'))
@@ -3465,6 +3465,8 @@ def main():
         # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
+        stp = STEPS.load()['chains']
+        side = {v['id']: {'lad': STEPS.ladder(v['steps']), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
         cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
@@ -3478,9 +3480,9 @@ def main():
         pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
         # /compare/ lists the largest chains with a link to each pair among them (COMPARE_TOP)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_TOP]
-        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
+        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids, side=side), '', '', None))
         for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
-            pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
+            pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b], side={a: side[a], b: side[b]}), '', '', None))
         early = {v['id']: STEPS.early_of(v, STEPS.load()['chains'].get(v['id'], {}), lang, asof) for v in views if v['stage'] in (1, 2)}
         pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values()), early=early), '', '',
                       dict(list_ld(views, lang, asof, ORIGIN + path_for(lang, 'view/'), path_for(lang, '')), name='', description='')))

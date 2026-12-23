@@ -2153,7 +2153,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .nat-l{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
 .nat-a{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;min-width:0}@media (hover:hover){.nat-a:hover{background:var(--sunk)}}
 .nat-t{display:flex;flex-direction:column;min-width:0}
-.nb-w{white-space:nowrap}
+.nb-w{white-space:nowrap}.cmp .nb-w{white-space:normal}.cmp .nb-w svg{vertical-align:-2px;margin-inline-end:4px}
 .nat-n{display:flex;align-items:center;gap:6px;min-width:0}.nat-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-sm)}
 /* on a phone the two columns are narrow: less padding and a name in the small size, so a name such as "Splendor Quantum" stays whole on one line (below 400 px it wraps rather than being cut); below 400 px it wraps
    */
@@ -2241,8 +2241,11 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .cmp-on{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 .chip-x{font:inherit;font-size:var(--t-sm);padding:5px 12px;min-height:34px;border-radius:var(--r-full);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}@media (hover:hover){.chip-x:hover{border-color:var(--bad);color:var(--bad)}}
 .cmp-pick{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-4);max-width:520px}
-table.cmp{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
+table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
 table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
+table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}table.cmp th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
+.lad{list-style:none;margin:8px 0 0;padding:0;font-size:var(--t-sm)}.lad .wy-s{max-width:260px;display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:4px;font-size:var(--t-sm);line-height:20px}.lad .wy-s:not(:last-child)::before{left:9px;top:20px}
+.lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}.lad .now .lad-d{color:var(--ink)}
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
 table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
 table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
@@ -2263,9 +2266,9 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 @media (max-width:640px){
   /* the comparison as one card per row: each value names its chain */
   table.cmp thead{display:none}
-  table.cmp tr{display:block;border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
-  table.cmp tbody th{display:block;width:auto;padding:var(--sp-2) 0 0;border:0}
-  table.cmp td{display:block;padding:var(--sp-1) 0;border:0}
+  table.cmp tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:4px;border-bottom:1px solid var(--line);padding:8px}table.cmp tr[hidden]{display:none}
+  table.cmp tbody th{display:block;width:auto;padding:4px 8px;border:0;grid-column:1/-1}table.cmp th small{display:inline}.lad .wy-s{font-size:12px;gap:0 4px}
+  table.cmp td{display:block;padding:4px 6px;border:0;border-radius:var(--r-md);min-width:0;overflow-wrap:anywhere}
   table.cmp td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink);font-size:var(--t-xs)}
 }
 /* 0.7.5 news moment and project team (requirement §8) */
@@ -2551,9 +2554,6 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
   .fd-l li[role=option]{min-height:44px;box-sizing:border-box}
 }
 
-/* 0.7.16: the comparison's first row: each chain's six steps, in the stage colours, as wide as the column so one is further than another at a glance */
-.cmp-bar .bar6{display:grid;width:min(100%,180px);height:14px;gap:3px}
-.cmp-bar .bar6 i{border-radius:3px}
 table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .fd-w{font-size:var(--t-xs);color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, and the notice on their pages */

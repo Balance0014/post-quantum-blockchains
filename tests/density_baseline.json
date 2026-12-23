@@ -19,7 +19,7 @@
  "en /attention/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 24,
+  "long": 25,
   "phrases": 3,
   "repeated": 1,
   "src_alone": 0
@@ -578,11 +578,11 @@
  },
  "en /chains/q-bitx/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 22,
   "long": 3,
   "phrases": 1,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/qanplatform/": {
   "chips_card": 0,
@@ -626,11 +626,11 @@
  },
  "en /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 3,
   "phrases": 3,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/quantumcoin/": {
   "chips_card": 0,
@@ -818,11 +818,11 @@
  },
  "en /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 34,
+  "ext_links": 35,
   "long": 3,
   "phrases": 5,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/whitechain/": {
   "chips_card": 0,
@@ -1004,7 +1004,7 @@
   "chips_card": 0,
   "ext_links": 13,
   "long": 23,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1562,11 +1562,11 @@
  },
  "zh /chains/q-bitx/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 22,
   "long": 2,
   "phrases": 5,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/qanplatform/": {
   "chips_card": 0,
@@ -1610,11 +1610,11 @@
  },
  "zh /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 3,
   "phrases": 8,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/quantumcoin/": {
   "chips_card": 0,
@@ -1802,11 +1802,11 @@
  },
  "zh /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 34,
+  "ext_links": 35,
   "long": 6,
   "phrases": 15,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/whitechain/": {
   "chips_card": 0,

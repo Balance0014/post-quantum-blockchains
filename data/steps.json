@@ -1,5 +1,5 @@
 {
- "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence from the same source, when the stage sentence would repeat the answer at the top of the page. need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). proposal: merged into the proposal repository, open for review, under discussion, a research motion adopted, or only a plan published. code: how far the code is and what it covers. planned: which signature is considered. Reviewed 23 December 2026; scripts/validate.py checks the file.",
+ "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence from the same source, when the stage sentence would repeat the answer at the top of the page. need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). proposal: merged into the proposal repository, open for review, under discussion, a research motion adopted, or only a plan published. code: how far the code is and what it covers. planned: which signature is considered. audit: the result of a search for an outside audit, for a chain whose record in data/chains.json has none. Reviewed 23 December 2026; scripts/validate.py checks the file.",
  "checked": "2026-12-23",
  "chains": {
   "bitcoin": {
@@ -1083,6 +1083,16 @@
     "url": "https://aere.network/tools/pqwallet/README.md"
    }
   },
+  "quantaureum": {
+   "audit": {
+    "value": "none_found",
+    "zh": "在代码仓和官网里没有找到独立审计。",
+    "en": "No independent audit was found in the code repository or on the website.",
+    "source_url": "https://github.com/Quantaureum/qau/blob/HEAD/README.md",
+    "grade": "primary",
+    "date": "2026-12-22"
+   }
+  },
   "filecoin": {
    "need": {
     "zh": "一份抗量子 FIP 合并进提案库",
@@ -1565,6 +1575,14 @@
    "old_coins": {
     "value": "new_address",
     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224"
+   },
+   "audit": {
+    "value": "none_found",
+    "zh": "在代码仓、钱包和官网里没有找到独立审计。",
+    "en": "No independent audit was found in the code repositories, the wallet or on the website.",
+    "source_url": "https://github.com/q-bitx/Source-",
+    "grade": "primary",
+    "date": "2026-12-22"
    }
   },
   "verona": {
@@ -1581,6 +1599,14 @@
    "old_coins": {
     "value": "new_address",
     "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0"
+   },
+   "audit": {
+    "value": "none_found",
+    "zh": "在代码仓、Cosmos SDK 的审计目录和官网里，没有找到针对 ML-DSA 代码的独立审计。",
+    "en": "No independent audit of the ML-DSA code was found in the repository, the Cosmos SDK audit folder or on the website.",
+    "source_url": "https://github.com/burnt-labs/xion",
+    "grade": "primary",
+    "date": "2026-12-22"
    }
   },
   "aztec": {

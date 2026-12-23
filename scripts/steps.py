@@ -171,6 +171,8 @@ def errors(doc, chains):
                 out.append(f'{cid}.targets[{i}].date: YYYY, YYYY-H1, YYYY-Q1, YYYY-MM or YYYY-MM-DD')
             if not both(t) or not str(t.get('url')).startswith('https://') or t.get('due') not in DUE or t.get('set_by') not in SET_BY or type(t.get('checked')) is not bool:
                 out.append(f'{cid}.targets[{i}]: en, zh, an https url, due ({", ".join(DUE)}), set_by ({", ".join(SET_BY)}) and checked (true or false)')
+        if 'audit' in r and (c.get('audit') or not both(r['audit']) or not r['audit'].get('value') or not str(r['audit'].get('source_url')).startswith('https://')):
+            out.append(f'{cid}.audit: value, en, zh and an https source_url, and only while data/chains.json has none')
         p, k = r.get('proposal'), r.get('code')
         if p is not None and (p.get('kind') not in PROPOSAL or not str(p.get('url')).startswith('https://')):
             out.append(f'{cid}.proposal: kind ({", ".join(PROPOSAL)}) and an https url')
@@ -224,16 +226,35 @@ COVERS = {'nodes_validators': {'en': 'nodes only', 'zh': '只管节点'}, 'contr
 NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
 
 
+def audit_of(c, rec):
+    """The audit record of a chain: its own in data/chains.json, else what the review of 22 December found."""
+    return c.get('audit') or rec.get('audit')
+
+
+def goal_of(rec, lang, today):
+    """The next date a chain has set (the last one that passed when none is ahead), a plan without a date, or None."""
+    ts = targets_of(rec, today)
+    t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
+    if t:
+        return {'t': t['when'][lang], 's': t[lang], 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
+    return {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
+
+
+def ladder(rows):
+    """The steps of a chain, one per stage from 1 to 5: [what it is, its date]."""
+    out = {}
+    for r in rows:
+        for lv in r['lv']:
+            out[lv] = [('skip' if r.get('native') else 'open' if r.get('open') else r['k']), r.get('date') if r['k'] in ('done', 'now') else None]
+    return [out[lv] for lv in range(1, 6)]
+
+
 def early_of(c, rec, lang, today):
     """One row of the stage 1 and 2 groups: the proposal, how far the code is, the next date. A cell with nothing on record says so (k: 0)."""
     p, k = rec.get('proposal'), rec.get('code') or {'state': 'no_record'}
     none = {'t': NO_RECORD[lang], 'k': 0}
     code = none if k['state'] == 'no_record' else {'t': k.get(lang) or CODE[k['state']][lang], **({'u': k['url']} if k.get('url') else {}), **({'g': COVERS[k['covers']][lang]} if k.get('covers') in COVERS else {})}
-    ts = targets_of(rec, today)
-    t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
-    goal = {'t': t['when'][lang], 's': t[lang], 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})} if t else \
-        {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else none
-    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else none, code, goal]
+    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else none, code, goal_of(rec, lang, today) or none]
 
 
 def way(c, rec):
