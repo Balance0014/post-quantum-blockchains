@@ -212,6 +212,7 @@ const UI = {
     an_chk: (d) => [", ", `checked ${d}`, ": "], ha_sig: (n) => `Which signature does ${n} use now?`, ha_plan: (n) => `What is ${n}'s post-quantum plan?`, ha_act: (n) => `What can ${n} holders do now?`,
     ha_nodate: "No date on record", ha_noact: "Nothing to switch to yet.",
     /* 0.7.31: the steps of a chain page's first card */
+    ql_h: ["Coin", "Turn it on with", "Coins you already hold"], ql_old_l: "Your coins", ql_old: ["Change the key, keep the address", "Move to a new address", "or"], ql_kind: { wallet: "Wallet", wallet3: "Third-party wallet", cli: "Command line", sdk: "Developer kit", none: "None confirmed" },
     st_toc: "Where it stands", st_h: (s, n) => (s === 5 ? "Stage 5 reached, the last step" : s === 0 ? "Stage 0 now, nothing public yet" : `Stage ${s} now, next step: ${n.toLowerCase()}`),
     st_now: "Here now", st_next: "next", st_done: "reached", st_since: (d) => `since ${d}`, st_launch: (d) => `since launch, ${d}`, st_chk: (d) => `checked ${d}`,
     st_miss: "Missing", st_target: "Target", st_none: "No published date found", st_plan: "A plan is published, without a date", st_past: "Target date passed",
@@ -603,6 +604,7 @@ const UI = {
     checked_tag: "本站核查", np_tag: "不计入进展", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, k_supply: "供应说明", k_algo_note: "签名细节",
     an_chk: (d) => ["，", `${d} 核对`, "："], ha_sig: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}现在用什么签名？`, ha_plan: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}的抗量子计划是什么？`, ha_act: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}持币人现在能做什么？`,
     ha_nodate: "没有查到日期", ha_noact: "目前没有可切换的选项。",
+    ql_h: ["币", "用什么打开", "旧币要做什么"], ql_old_l: "旧币", ql_old: ["原地换密钥", "转到新地址", "或"], ql_kind: { wallet: "钱包", wallet3: "第三方钱包", cli: "命令行", sdk: "开发者工具", none: "没核实到" },
     st_toc: "走到哪一步", st_h: (s, n) => (s === 5 ? "已经走到最高的第 5 阶段" : s === 0 ? "现在是第 0 阶段，还没有公开进展" : `现在走到第 ${s} 阶段，下一步是${n}`),
     st_now: "现在在这", st_next: "下一步", st_done: "走到过", st_since: (d) => `${d} 起`, st_launch: (d) => `${d} 上线起`, st_chk: (d) => `${d} 核对`,
     st_miss: "还差", st_target: "目标", st_none: "没查到公布的日期", st_plan: "公布了计划，没给日期", st_past: "目标日已过",
@@ -1541,7 +1543,8 @@ const blkT = (t) => t ? t.slice(0, 16).replace("T", " ") + " UTC" : "";
 for (const c of D.chains || []) if (c.net && (c.net.run || c.net.q) && Date.now() - Date.parse(c.net.run || c.net.q) > NET_MAX_H * 36e5) { c.net.st0 = c.net.status; c.net.status = "old"; }
 /* the prerendered markup was drawn with the build's clock: when the visitor's clock puts the check on the other side of 36
    hours (the site was not rebuilt since), draw the page again instead of keeping a status that no longer holds */
-if (HYD && document.querySelector("#app .sdot") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app .sdot.old")) HYD = false;
+/* (a chain page's status stands in its Basics, .dot) */
+if (HYD && document.querySelector("#app :is(.sdot, [data-live] > .dot)") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app :is(.sdot, [data-live] > .dot).old")) HYD = false;
 /* the home filters (12-18). Signature family: the families a chain has chosen (sig_scatter.py families_of, c.sfam), the same rows and
    counts as the family table; a link made before this used the scheme names, which still open the family they belong to ("own design"
    was the three chains with a proof instead of a signature, and Abelian, which is lattice-based). Standard status: NIST's track for each scheme (c.ssf) */
@@ -4708,6 +4711,10 @@ function renderDisclaimer() {
    (a preview, an archived version), not on the public site */
 /* a link to this site: a page opens in the reader's language, a file (openapi.json) at its one address */
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
+const QL_IC = Object.fromEntries(Object.entries({
+  wallet: '<rect x="2" y="4" width="12" height="9.5" rx="2"/><path d="M4 4V3.2A1.2 1.2 0 0 1 5.2 2H11v2M10.5 8.8h1"/>', cli: '<rect x="1.8" y="2.5" width="12.4" height="11" rx="2"/><path d="m4.5 6 2 2-2 2M8.5 10.2h3"/>',
+  sdk: '<path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/>', none: '<circle cx="8" cy="8" r="6"/><path d="M5.5 8h5"/>', key: '<path d="M13.5 6.5A5.7 5.7 0 0 0 3 5.6M3 2.8v2.9h2.9M2.5 9.5A5.7 5.7 0 0 0 13 10.4m0 2.8v-2.9h-2.9"/>', move: '<path d="M2.5 8h11M9.5 4l4 4-4 4"/>',
+}).flatMap(([k, d]) => (k === "wallet" ? ["wallet", "wallet3"] : [k]).map((n) => [n, `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`])));
 function renderProse() {
   const d = D.doc;
   chrome(d.slug);
@@ -4715,12 +4722,17 @@ function renderProse() {
   const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", ""] : ["[", "]", " "];
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
   const li = (x) => typeof x === "string" ? esc(x) : (x.chain ? chainIcon(x.chain, 16) + " " : "") + esc(x.text) + x.src.map((a) => `${sp}<span class="nb-w">${bo}${srcA(a)}${bc}</span>`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone) */
-  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
+  /* 0.7.31 (P215): the list page's cards (logo, name, signature) and rows (with what to turn it on, what to do with the coins already held) */
+  const coin = (x) => `<a class="ql-c" href="${esc(siteLink(x.href))}">${chainIcon(x.chain, 32)}<span><b>${esc(x.name)}</b><small>${esc(x.sig)}</small></span></a>`;
+  const old = (v) => { const [k, m, or] = L("ql_old"), one = (i, t) => `<span class="nb-w">${QL_IC[i]}${esc(t)}</span>`; return v === "in_place" ? one("key", k) : v === "new_address" ? one("move", m) : `${one("key", k)} <i>${esc(or)}</i> ${one("move", m)}`; };
+  const rows = (b) => `<div class="ql-t"><div class="ql-h" aria-hidden="true">${L("ql_h").map((x) => `<span>${esc(x)}</span>`).join("")}</div><ul>${b.rows.map((x) => `<li>${coin(x)}<div class="ql-w"><span class="vh">${esc(L("ql_h")[1])}${CO()}</span><b class="ql-k k-${x.tool.kind}">${QL_IC[x.tool.kind]}${esc(L("ql_kind")[x.tool.kind])}</b><a href="${esc(x.tool.url)}" target="_blank" rel="noopener">${esc(x.tool.text)} ↗</a></div><div class="ql-o"><span class="ql-ol">${esc(L("ql_old_l"))}</span>${old(x.old)}</div></li>`).join("")}</ul></div>`;
+  const bar = (x) => `<p class="ql-lead">${esc(x.lead)}${CO()}</p><nav class="ql-bar" aria-label="${esc(x.lead)}">${x.parts.map((p, i) => `<a href="#${p.id}" class="p${i}" style="flex-grow:${p.n}"><b>${p.n}</b><span>${esc(p.a)}<small>${esc(p.b)}</small></span></a>`).join("")}</nav>`;
+  const block = (b) => b.cards ? `<ul class="ql-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
-  const toc = heads.length > 2 && d.slug !== "questions" ? tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
-  put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
+  const toc = heads.length > 2 && d.slug !== "questions" && !d.bar ? /* the bar's three parts lead to their lists */ tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
+  put("app", () => `<div class="page"><section class="how"><article class="prose${d.bar ? " ql" : ""}">
+    <h1>${esc(d.title)}</h1>${d.bar ? `${bar(d.bar)}<div class="ql-r"><!--pg-share--><details class="dsc ql-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary><p class="lede" data-desc>${esc(d.lede)}</p></details></div>` : d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
     ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}

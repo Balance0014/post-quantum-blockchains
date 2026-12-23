@@ -29,6 +29,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import answer as ANS  # noqa: E402
 import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
+import sig_scatter as SIG  # noqa: E402
+import steps as STEPS  # noqa: E402
 
 O = B.ORIGIN + B.PUBLIC_BASE
 LANGS = (('en', ''), ('zh', 'zh/'))
@@ -138,7 +140,30 @@ class AnswerPages(unittest.TestCase):
                     self.assertEqual(len(items), len(ids), sec)
                     linked = sorted({m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)})
                     self.assertEqual(linked, ids, f'{sec}: each chain once, with its page')
-                    self.assertTrue(all(li.count('<a ') >= 2 for li in items), 'each item links its chain page and a source')
+                    # 0.7.31: a card is the coin (logo, name, signature: its dates and sources are on its page); one to turn on says with what, with the
+                    # source, and what becomes of the coins already held
+                    for c in (c for c in self.chains if want(c)):
+                        li = next(x for x in items if f'/chains/{c["id"]}/' in x)
+                        self.assertEqual(li.count('<a '), 1 if sec == 'default' else 2, c['id'])
+                        role = 'default' if c['stage'] == 5 else 'selectable'
+                        for nm in SIG.short_names([r for r in c['sig_sets'] if r['role'] == role]):
+                            self.assertIn(nm[lang], text_of(li))
+                        if sec != 'default':
+                            r = STEPS.load()['chains'][c['id']]
+                            self.assertIn(r['tool'][lang], text_of(li))
+                            self.assertIn(f'href="{r["tool"]["url"]}"', li)
+                            old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
+                            for k, w in old.items():
+                                self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
+                # the bar: the same three groups, one number each, together the chains with these signatures on mainnet
+                parts = re.findall(r'<a href="#([a-z-]+)" class="p\d" style="flex-grow:(\d+)"><b>(\d+)</b>', h)
+                self.assertEqual([p[0] for p in parts], ['default', 'opt-in', 'no-wallet'])
+                self.assertEqual(sum(int(p[2]) for p in parts), use)
+                self.assertEqual(int(parts[0][2]), d5)
+                for sec, wide, k in parts:
+                    self.assertEqual((wide, int(k)), (k, len(self.section_items(h, sec))), sec)
+                    self.assertRegex(text_of(re.search(rf'<h2 id="{sec}">(.*?)</h2>', h)[1]), rf'\b{k}(?: 条)?$')
+                self.assertNotRegex(text_of(h[h.index('id="default"'):h.index('id="largest"')]), r'\d+ B\b|n=\d', 'no parameter text in the lists')
 
     def test_ml_dsa_numbers(self):
         """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not

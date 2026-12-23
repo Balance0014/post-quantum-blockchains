@@ -318,8 +318,8 @@
    },
    "tool": {
     "kind": "cli",
-    "zh": "节点命令 profiles/update",
-    "en": "Node command profiles/update",
+    "zh": "节点自带的 profiles/update",
+    "en": "profiles/update, built into the node",
     "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44"
    },
    "old_coins": {
@@ -349,12 +349,12 @@
    ],
    "tool": {
     "kind": "sdk",
-    "zh": "starknet.js",
-    "en": "starknet.js",
+    "zh": "starknet.js；Bramble 钱包写着先别用于主网资金",
+    "en": "starknet.js; the Bramble wallet says not for mainnet funds yet",
     "url": "https://starknet-js.com/docs/guides/account/postQuantum/"
    },
    "old_coins": {
-    "value": "both",
+    "value": "new_address",
     "url": "https://starknet-js.com/docs/guides/account/postQuantum/"
    }
   },
@@ -365,8 +365,8 @@
    },
    "tool": {
     "kind": "wallet",
-    "zh": "Pera 钱包",
-    "en": "Pera Wallet",
+    "zh": "Pera",
+    "en": "Pera",
     "url": "https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/"
    },
    "old_coins": {
@@ -381,8 +381,8 @@
    },
    "tool": {
     "kind": "wallet3",
-    "zh": "Quantum Purse",
-    "en": "Quantum Purse",
+    "zh": "Quantum Purse（桌面）",
+    "en": "Quantum Purse (desktop)",
     "url": "https://github.com/quantumpurse/quantum-purse/blob/HEAD/README.md"
    },
    "old_coins": {
@@ -607,8 +607,8 @@
    },
    "tool": {
     "kind": "cli",
-    "zh": "官方命令行 near-cli-rs",
-    "en": "Official command line, near-cli-rs",
+    "zh": "near-cli-rs；官方称 Meteor 钱包也行",
+    "en": "near-cli-rs; NEAR says Meteor Wallet works too",
     "url": "https://github.com/near/near-cli-rs/pull/605"
    },
    "old_coins": {
@@ -912,8 +912,8 @@
    },
    "tool": {
     "kind": "cli",
-    "zh": "官方命令行 btcli",
-    "en": "Official command line, btcli",
+    "zh": "btcli",
+    "en": "btcli",
     "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
    },
    "old_coins": {
@@ -1061,7 +1061,10 @@
     "en": "New wallets using it by default (there is no full P2MR wallet yet)"
    },
    "tool": {
-    "kind": "none"
+    "kind": "none",
+    "zh": "官方钱包支持还只是一条待办",
+    "en": "Wallet support is still an open request",
+    "url": "https://github.com/pearl-research-labs/pearl/issues/113"
    },
    "old_coins": {
     "value": "new_address",
@@ -1083,8 +1086,8 @@
    },
    "tool": {
     "kind": "wallet",
-    "zh": "Aere Quantum Wallet（网页）",
-    "en": "Aere Quantum Wallet (web)",
+    "zh": "Aere Quantum Wallet（网页），项目说先用小额",
+    "en": "Aere Quantum Wallet (web); the project says to start with small amounts",
     "url": "https://aere.network/tools/pqwallet/README.md"
    },
    "old_coins": {
@@ -1192,8 +1195,8 @@
    },
    "tool": {
     "kind": "sdk",
-    "zh": "TypeScript 开发工具",
-    "en": "TypeScript developer kit",
+    "zh": "官方 TypeScript 开发包",
+    "en": "Official TypeScript kit",
     "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
    },
    "old_coins": {
@@ -1595,8 +1598,8 @@
    },
    "tool": {
     "kind": "wallet",
-    "zh": "Q-BitX 桌面和安卓钱包",
-    "en": "Q-BitX desktop and Android wallets",
+    "zh": "桌面版",
+    "en": "Desktop",
     "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml"
    },
    "old_coins": {
@@ -1611,8 +1614,8 @@
    },
    "tool": {
     "kind": "cli",
-    "zh": "节点命令行 xiond",
-    "en": "Node command line, xiond",
+    "zh": "节点自带的 xiond，没亲手跑过",
+    "en": "xiond, built into the node; not run by us",
     "url": "https://raw.githubusercontent.com/cosmos/cosmos-sdk/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go"
    },
    "old_coins": {

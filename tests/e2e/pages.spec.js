@@ -714,9 +714,13 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('h1 img.cic')).toHaveCount(1);
     await expect.poll(() => page.locator('h1 img.cic').evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
-    await page.goto(u('chains/aere-network/'));
+    // whichever listed chain has no logo file now (0.7.31: read from the data; aere-network got its logo)
+    await page.goto(u(''));
+    const bare = await page.evaluate(() => { const c = window.PQ.chains.find((x) => !x.icon); return c && [c.id, c.name[0].toUpperCase()]; });
+    if (!bare) return;
+    await page.goto(u(`chains/${bare[0]}/`));
     await expect(page.locator('h1 img.cic')).toHaveCount(0);
-    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', 'A');
+    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', bare[1]);
   });
 
   test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {
@@ -1260,10 +1264,10 @@ test.describe('Each thing said once', () => {
   }));
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
-    await page.goto(u('chains/neptune-privacy/'));
+    await page.goto(u('chains/bitcoin/')); // the time of its last block, in Basics
     const t = await page.locator('#app').evaluate((e) => e.textContent); // a phone folds some sections; their text is still the page's
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
-    expect(t).toContain(lang === 'zh' ? '2025-11-28 00:00 UTC' : '28 Nov 2025');
+    expect(t).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   });
   // 12-03: the rules above and below the designers' count line run the full width of the column
   test('The designers count line spans its column', async ({ page, u }) => {

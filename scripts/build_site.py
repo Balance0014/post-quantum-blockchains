@@ -1401,8 +1401,8 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
             kinds = set(b) - {'label', 'faq', 'ordered'}
-            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
-                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note; faq can only be true')
+            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
+                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, cards or rows (the list page); faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page
             urls = lambda h: [h.get('en'), h.get('zh')] if isinstance(h, dict) else [h]
             link_ok = lambda a: all(str(u or '').startswith('https://') for u in urls(a.get('href'))) and a.get('text', {}).get('en') and a['text'].get('zh')
@@ -2998,20 +2998,16 @@ def answer_pages(views, head, asof, gov=None):
     pages = []
 
     # 1. which cryptocurrencies are quantum resistant / quantum resistant blockchain list / 抗量子 区块链 有哪些
-    def live_item(v):  # its signature as the data names it (with the exact parameter sets), and the sourced day its mainnet signatures start (pq_mainnet_since)
-        n, a = nm(v), v['algo']
-        if v['since']:
-            text = {'en': f"{n['en']} ({v['ticker']}), on mainnet since {say_date(v['since']['date'], 'en')}: {a['en']}",
-                    'zh': f"{n['zh']}（{v['ticker']}），{v['since']['date']} 起在主网：{a.get('zh') or a['en']}"}
-            src = [chain_l(v), {'href': v['since']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]
-        else:
-            text = {'en': f"{n['en']} ({v['ticker']}): {a['en']}; mainnet start date not sourced yet", 'zh': f"{n['zh']}（{v['ticker']}）：{a.get('zh') or a['en']}；主网起始日期还没有出处"}
-            src = src_basis(v)
-        return {'text': text, 'src': src, 'chain': mark(v)}
     by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
     # 0.7.30: the opt-in chains (Partly, on their own pages) in two lists: with a wallet or command a holder can use, or on mainnet with none confirmed
     d4_use, d4_no = [v for v in d4 if ANS.has_tool(v.get('tool'))], [v for v in d4 if not ANS.has_tool(v.get('tool'))]
+    # 0.7.31 (P215): a coin is a card (logo, name, signature); one with something to turn on is a row: with what, and what happens to the coins it already holds
+    way_of = STEPS.load()['chains']
+    signs = lambda v: {lang: ('、' if lang == 'zh' else ', ').join(x[lang] for x in SIG.short_names([r for r in v['sig_sets'] if r['role'] == ('default' if v['stage'] == 5 else 'selectable')])) for lang in ('en', 'zh')}
+    card = lambda v: {'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': signs(v)}
+    row = lambda v: dict(card(v), tool=(lambda t: {'kind': t['kind'], 'url': t['url'], 'text': {'en': t['en'], 'zh': t['zh']}})(way_of[v['id']]['tool']), old=way_of[v['id']]['old_coins']['value'])
+    rows = lambda vs: [row(v) for v in sorted(vs, key=lambda v: (STEPS.TOOLS.index(way_of[v['id']]['tool']['kind']), v['rank'] or 9999, v['name'].lower()))]
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
@@ -3041,13 +3037,19 @@ def answer_pages(views, head, asof, gov=None):
                        + f"主网能用抗量子签名的合计 {use} 条。"
                        + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
                           f"还在用传统签名的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
+        # the picture of the three groups; the sentence above, with every name, stays on the page as its text (0.7.31)
+        'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'主网上能用抗量子签名的有 {use} 条'}, 'text': {'en': 'The same list as one sentence', 'zh': '这份名单的文字版'},
+                'parts': [{'id': i, 'n': len(vs), 'a': a, 'b': b} for i, vs, a, b in (
+                    ('default', d5, {'en': 'On by default', 'zh': '默认就是'}, {'en': 'new wallets use it', 'zh': '新钱包就在用'}),
+                    ('opt-in', d4_use, {'en': 'You turn it on', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
+                    ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'no tool confirmed', 'zh': '没核实到工具'})) if vs]},
         'sections': [
-            {'id': 'default', 'h': {'en': f'Post-quantum signatures by default on mainnet: {len(d5)} chains', 'zh': f'主网默认使用抗量子签名：{len(d5)} 条'},
-             'body': [{'list': [live_item(v) for v in d5]}]},
-            *([{'id': 'opt-in', 'h': {'en': f'Opt-in on mainnet, with a wallet or command holders can use: {len(d4_use)} chains', 'zh': f'主网可以自选，持币人有钱包或命令可用：{len(d4_use)} 条'},
-                'body': [{'list': [live_item(v) for v in d4_use]}]}] if d4_use else []),
-            *([{'id': 'no-wallet', 'h': {'en': f'On mainnet, but no wallet or command for holders confirmed: {len(d4_no)} chains', 'zh': f'主网已接受，但还没核实到持币人能用的钱包或命令：{len(d4_no)} 条'},
-                'body': [{'list': [live_item(v) for v in d4_no]}]}] if d4_no else []),
+            {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
+             'body': [{'p': {'en': 'New wallets use post-quantum signatures; there is nothing to turn on.', 'zh': '新钱包默认就用抗量子签名，不用自己打开。'}}, {'cards': [card(v) for v in d5]}]},
+            *([{'id': 'opt-in', 'h': {'en': f'You turn it on · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
+                'body': [{'p': {'en': 'The default is still a classical signature; these tools switch you over.', 'zh': '默认还是传统签名，要用下面的工具换过去。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+            *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
+                'body': [{'p': {'en': 'Mainnet accepts these signatures; this is what we found so far.', 'zh': '主网接受这类签名，目前查到的只有这些。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
              'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
                                  'src': src_basis(v), 'chain': mark(v)} for v in top10]}]},

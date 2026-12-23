@@ -29,6 +29,35 @@ def current_sets(chain):
     return rows if rows is None else [r for r in rows if r['role'] != 'legacy']
 
 
+# 0.7.31 (P215): a signature in a tag or under a name. Its set when a set has a name people know (ML-DSA-65, Falcon-512), else the scheme; a proof,
+# a project's own cut of a standard and a combination are said in words
+SHORT = {'Triton VM': ('STARK proof', 'STARK 证明'), 'FROST-GKR': ('Hash-based proof', '哈希证明'), 'TreeKey': ('Winternitz', 'Winternitz'), 'S2morrow': ('Falcon-512', 'Falcon-512'),
+         'ETHFALCON': ('Falcon-512 variant', 'Falcon-512 变体'), 'SLH-DSA (BLAKE2s)': ('SLH-DSA variant', 'SLH-DSA 变体'), 'SLH-DSA-SHA2-128s-bounded30': ('SLH-DSA variant', 'SLH-DSA 变体'),
+         'ML-DSA (Dilithium2)': ('ML-DSA-44', 'ML-DSA-44'), 'Ed25519 + ML-DSA-44 + SLH-DSA': ('ML-DSA + SLH-DSA hybrid', 'ML-DSA + SLH-DSA 混合'), 'Ed25519 + ML-DSA-87 + SLH-DSA': ('ML-DSA + SLH-DSA hybrid', 'ML-DSA + SLH-DSA 混合')}
+
+
+def short_names(rows):
+    """The names of these signature sets, each once, in the data's order: [{'en', 'zh'}]. Two sets of one scheme (ML-DSA-44 and -65) are the scheme."""
+    named = []
+    for r in rows:
+        if r['scheme'] in SHORT:
+            en, zh = SHORT[r['scheme']]
+            named.append((r['scheme'], en, zh))
+            continue
+        sets = set(re.findall(r'\b(?:ML-DSA|Falcon|FN-DSA)-\d+|\bDilithium\d', r.get('params') or ''))
+        if re.search(r'ML-DSA-\d+, -\d', r.get('params') or ''):
+            sets.add('more')
+        n = sets.pop() if len(sets) == 1 else r['scheme']
+        named.append((r['scheme'], n, n))
+    out = []
+    for scheme, en, zh in named:
+        if scheme not in SHORT and len({e for s, e, _ in named if s == scheme}) > 1:
+            en = zh = scheme
+        if {'en': en, 'zh': zh} not in out:
+            out.append({'en': en, 'zh': zh})
+    return out
+
+
 def families_of(chain):
     """The families a chain has chosen, in the table's order; [] when it has not chosen one. A design of the project's own ('own': Minima's key
     tree) is not a family: it stands beside the family it is built on, which counts (validate.py refuses it alone)."""

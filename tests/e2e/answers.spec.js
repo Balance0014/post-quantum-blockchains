@@ -31,7 +31,7 @@ test.describe('Search answers', () => {
     // 0.7.30: "quantum safe?" is asked in English only; in Chinese the last question is what a holder can do
     const q = lang === 'zh' ? '比特币持币人现在能做什么？' : 'Is Bitcoin quantum safe?';
     if (lang === 'zh') await expect(page.locator('main')).not.toContainText('量子安全');
-    const dt = page.locator('.holder .hs h2', { hasText: q });
+    const dt = page.locator(`.holder .hs[data-q="${q}"] h2`); // 0.7.31: the row's heading is short, the question it answers is on the row
     await expect(dt).toBeVisible();
     // the FAQ has the answer's words; the link to the source of a figure (0.7.30: the count of coins with an exposed key) is the page's
     const dd = (await dt.locator('xpath=following-sibling::div[1]').evaluate((el) => { const src = [...el.querySelectorAll('a.bp-src')]; src.forEach((a) => { a.style.display = 'none'; }); const t = el.innerText; src.forEach((a) => { a.style.display = ''; }); return t; })).replace(/\s+/g, ' ').trim();

@@ -16,6 +16,9 @@ import re
 import sys
 from pathlib import Path
 
+import answer as ANS
+import listing as LST
+
 ROOT = Path(__file__).resolve().parents[1]
 MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
 # what the next stage asks for (docs/stages.md), said for a chain of which nothing more exact is on record; the key is the present stage
@@ -26,6 +29,9 @@ NEED = {0: {'en': 'A roadmap, proposal or code published by the core team; any o
         4: {'en': 'New wallets using a post-quantum signature by default; today it is a choice', 'zh': '新钱包默认就用抗量子签名，现在要自己选'}}
 SET_BY = {'team': {'en': 'set by the team', 'zh': '项目团队定的'}, 'foundation': {'en': 'set by the foundation', 'zh': '基金会定的'},
           'founder': {'en': 'said by the founder on X', 'zh': '项目创始人在 X 上说的'}, 'draft': {'en': 'from a draft, not decided', 'zh': '草案里写的，还没定'}}
+# what a holder turns it on with, in the order the list page shows them; `wallet3` is a wallet from somebody other than the project
+TOOLS = ('wallet', 'cli', 'sdk', 'wallet3', 'none')
+OLD_COINS = ('in_place', 'new_address', 'both')
 DUE = ('roadmap', 'proposal', 'testnet', 'mainnet', 'default')
 DATE = re.compile(r'^(\d{4})(?:-(?:(\d{2})(?:-(\d{2}))?|Q([1-4])|H([12])))?$')
 
@@ -165,6 +171,18 @@ def errors(doc, chains):
                 out.append(f'{cid}.targets[{i}].date: YYYY, YYYY-H1, YYYY-Q1, YYYY-MM or YYYY-MM-DD')
             if not both(t) or not str(t.get('url')).startswith('https://') or t.get('due') not in DUE or t.get('set_by') not in SET_BY or type(t.get('checked')) is not bool:
                 out.append(f'{cid}.targets[{i}]: en, zh, an https url, due ({", ".join(DUE)}), set_by ({", ".join(SET_BY)}) and checked (true or false)')
+    # a chain holders have to turn it on for says with what, and what becomes of the coins they hold (the list page and the comparison)
+    for cid, c in by.items():
+        if c['stage'] != 4 or not LST.is_listed(c):
+            continue
+        r = doc['chains'].get(cid) or {}
+        tool, old = r.get('tool') or {}, r.get('old_coins') or {}
+        if not both(tool) or tool.get('kind') not in TOOLS or not str(tool.get('url')).startswith('https://'):
+            out.append(f'{cid}.tool: at stage 4: kind ({", ".join(TOOLS)}), en, zh and an https url')
+        if ANS.has_tool(c.get('pq_tool')) and tool.get('kind') not in ('wallet', 'cli'):
+            out.append(f'{cid}.tool: data/chains.json names a wallet or command (pq_tool), so its kind is wallet or cli')
+        if old.get('value') not in OLD_COINS or not str(old.get('url')).startswith('https://'):
+            out.append(f'{cid}.old_coins: at stage 4: value ({", ".join(OLD_COINS)}) and an https url')
     return out
 
 
