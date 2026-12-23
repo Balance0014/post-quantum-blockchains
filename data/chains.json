@@ -649,7 +649,16 @@
      }
     }
    ],
-   "pq_code": "unmerged"
+   "pq_code": "unmerged",
+   "intro": {
+    "en": "Bitcoin is a peer-to-peer digital money for sending payments without a central authority. Its first block dates from January 2009, and open-source developers maintain its Bitcoin Core software.",
+    "zh": "比特币是一种点对点数字货币，转账不依赖中央机构。创世区块出现于 2009 年 1 月，其 Bitcoin Core 软件由开源开发者维护。"
+   },
+   "intro_sources": [
+    "https://bitcoin.org/en/how-it-works",
+    "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp",
+    "https://github.com/bitcoin/bitcoin/blob/master/README.md"
+   ]
   },
   {
    "id": "ethereum",
@@ -1576,7 +1585,16 @@
      "en": "leanSPHINCS · non-standard parameters",
      "zh": "leanSPHINCS · 非标准参数"
     }
-   }
+   },
+   "intro": {
+    "en": "Ethereum is a blockchain for running applications and smart contracts, powered by the coin ether (ETH). It launched in July 2015. The non-profit Ethereum Foundation supports it but does not control it.",
+    "zh": "以太坊是运行应用和智能合约的区块链，原生代币为以太币（ETH），2015 年 7 月上线。非营利的以太坊基金会支持其发展，但不控制它。"
+   },
+   "intro_sources": [
+    "https://ethereum.org/en/what-is-ethereum/",
+    "https://ethereum.org/en/history/",
+    "https://ethereum.org/en/foundation/"
+   ]
   },
   {
    "id": "bnb-chain",
@@ -2086,6 +2104,14 @@
      },
      "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
     }
+   ],
+   "intro": {
+    "en": "BNB Chain's main network, BNB Smart Chain, runs smart contracts compatible with Ethereum's. It launched on 1 September 2020, and its software is based on Ethereum's go-ethereum client.",
+    "zh": "BNB Chain 主链 BNB Smart Chain 兼容以太坊智能合约，2020 年 9 月 1 日上线，基于以太坊客户端 go-ethereum 开发。"
+   },
+   "intro_sources": [
+    "https://docs.bnbchain.org/bnb-smart-chain/overview/",
+    "https://github.com/bnb-chain/bsc/blob/master/README.md"
    ]
   },
   {
@@ -2513,6 +2539,14 @@
      },
      "source_url": "https://pages.xrpl.foundation/quantum-migration/"
     }
+   ],
+   "intro": {
+    "en": "XRP Ledger is an open-source blockchain built for payments, with XRP as its native asset. It first launched in June 2012.",
+    "zh": "XRP Ledger 是一条面向支付的开源区块链，原生资产为 XRP，2012 年 6 月首次上线。"
+   },
+   "intro_sources": [
+    "https://xrpl.org/docs/introduction/what-is-xrp",
+    "https://xrpl.org/about/history"
    ]
   },
   {
@@ -3049,6 +3083,14 @@
      },
      "source_url": "https://edgenet.solana.com/"
     }
+   ],
+   "intro": {
+    "en": "Solana is a blockchain for apps such as finance, payments, NFTs and games. The Solana Foundation, a non-profit based in Zug, Switzerland, supports its ecosystem.",
+    "zh": "Solana 是一条通用区块链，用于金融、支付、NFT 和游戏等应用。总部设在瑞士楚格的非营利组织 Solana 基金会支持其生态发展。"
+   },
+   "intro_sources": [
+    "https://docs.anza.xyz/",
+    "https://solana.org/"
    ]
   },
   {
@@ -3469,6 +3511,15 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/tronprotocol/java-tron/blob/7eef75b2bad93c41cf5ffb1df90f376cf29b781a/crypto/src/main/java/org/tron/common/crypto/ECKey.java#L59"
     }
+   ],
+   "intro": {
+    "en": "TRON is a blockchain for stablecoin transfers and decentralised apps, using delegated proof-of-stake. The TRON DAO describes itself as a global community building a decentralised internet.",
+    "zh": "波场（TRON）是一条用于稳定币转账和去中心化应用的区块链，采用委托权益证明。TRON DAO 自称是建设去中心化互联网的全球社区。"
+   },
+   "intro_sources": [
+    "https://tron.network/",
+    "https://github.com/tronprotocol/java-tron/blob/develop/README.md",
+    "https://trondao.org/"
    ]
   },
   {
@@ -3698,7 +3749,15 @@
     "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
     "grade": "primary",
     "date": "2026-12-23"
-   }
+   },
+   "intro": {
+    "en": "Hyperliquid is its own layer-1 blockchain built around onchain trading and finance apps. Hyperliquid Labs is a core contributor to its development.",
+    "zh": "Hyperliquid 是一条独立的一层区块链，围绕链上交易和金融应用而建。Hyperliquid Labs 是其核心开发贡献方之一。"
+   },
+   "intro_sources": [
+    "https://hyperliquid.gitbook.io/hyperliquid-docs",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors.md"
+   ]
   },
   {
    "id": "zcash",
@@ -4365,6 +4424,15 @@
    ],
    "searched": [
     "2026-12-22: Apple's lookup API for Zodl (id 1672392439): 3.23.1 (2026-12-21 20:50 UTC) names the post-quantum options and screens; 3.24.0 (2026-12-22 08:19 UTC) is the current version. The iOS repository's public changelog stops at 3.17.1."
+   ],
+   "intro": {
+    "en": "Zcash is a digital currency designed to keep financial information private. Its network began in October 2016. The protocol's original developers now work as Zcash Open Development Lab.",
+    "zh": "Zcash 是注重交易隐私的数字货币，2016 年 10 月启动。原协议开发团队现以 Zcash Open Development Lab 名义工作。"
+   },
+   "intro_sources": [
+    "https://z.cash/learn/what-is-zcash/",
+    "https://electriccoin.co/blog/zcash-begins/",
+    "https://z.cash/about/"
    ]
   },
   {
@@ -4704,6 +4772,15 @@
       "https://github.com/dogecoinfoundation/libdogecoin/pull/466"
      ]
     }
+   ],
+   "intro": {
+    "en": "Dogecoin is a community-driven peer-to-peer currency inspired by the Shiba Inu meme. Its first block dates from December 2013, and it is maintained in the open-source Dogecoin Core project.",
+    "zh": "狗狗币是社区驱动的点对点数字货币，灵感来自柴犬表情包。创世区块出现于 2013 年 12 月，软件在开源的 Dogecoin Core 项目中维护。"
+   },
+   "intro_sources": [
+    "https://github.com/dogecoin/dogecoin/blob/master/README.md",
+    "https://dogecoin.com/",
+    "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
    ]
   },
   {
@@ -4947,6 +5024,14 @@
      "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
      "url": "https://github.com/monero-project/monero/blob/83d90c7cc73856b56d61be755d81c9b3cc14a875/src/ringct/rctSigs.cpp#L239"
     }
+   ],
+   "intro": {
+    "en": "Monero is a digital currency built for private, hard-to-trace payments. It launched in April 2014 with no premine, and the community-run Monero Project develops it.",
+    "zh": "门罗币是一种注重隐私、难以追踪的数字货币，2014 年 4 月启动，无预挖，由社区运作的 Monero Project 开发维护。"
+   },
+   "intro_sources": [
+    "https://www.getmonero.org/resources/about/",
+    "https://github.com/monero-project/monero/blob/master/README.md"
    ]
   },
   {
@@ -5145,6 +5230,15 @@
       "zh": "按签名链自愿选用；新账户默认仍是传统的 Brainpool P-512 ECDSA，继续有效。"
      }
     }
+   ],
+   "intro": {
+    "en": "Nexus is a peer-to-peer electronic cash system with smart contracts, running its own chain. Its genesis block dates from August 2014, and the Nexus Developers maintain its software.",
+    "zh": "Nexus 是带智能合约功能的点对点电子现金系统，运行自己的区块链。创世区块时间为 2014 年 8 月，软件由 Nexus Developers 维护。"
+   },
+   "intro_sources": [
+    "https://github.com/Nexusoft/LLL-TAO/blob/merging/README.md",
+    "https://github.com/Nexusoft/LLL-TAO/blob/merging/src/TAO/Ledger/genesis_block.cpp",
+    "https://github.com/Nexusoft/LLL-TAO/blob/merging/src/LLP/include/global.h"
    ]
   },
   {
@@ -5670,6 +5764,14 @@
       "zh": "Bramble 账户类的第二种方案；不是 FN-DSA。未经审计。"
      }
     }
+   ],
+   "intro": {
+    "en": "Starknet is a layer-2 network that scales Ethereum, bundling transactions off-chain and proving them to Ethereum for settlement. Its Alpha version went live on mainnet in November 2021.",
+    "zh": "Starknet 是以太坊的二层扩容网络，在链下打包处理交易，再向以太坊提交证明完成结算。其 Alpha 版本于 2021 年 11 月上线主网。"
+   },
+   "intro_sources": [
+    "https://docs.starknet.io/learn/protocol/intro",
+    "https://www.starknet.io/blog/starknet-alpha-now-on-mainnet/"
    ]
   },
   {
@@ -6108,6 +6210,14 @@
      },
      "param_tag": "pre"
     }
+   ],
+   "intro": {
+    "en": "Algorand is an open, pure proof-of-stake blockchain for payments, digital assets and apps. It was founded by cryptographer Silvio Micali, and the Algorand Foundation supports it today.",
+    "zh": "Algorand 是一条开放的纯权益证明区块链，用于支付、数字资产和应用。它由密码学家 Silvio Micali 创立，现由 Algorand 基金会支持。"
+   },
+   "intro_sources": [
+    "https://github.com/algorand/go-algorand/blob/master/README.md",
+    "https://algorand.co/about-algorand"
    ]
   },
   {
@@ -6470,6 +6580,15 @@
    ],
    "searched": [
     "2026-12-22: quantumpurse/quantum-purse README (a third-party desktop wallet for Cryptape's quantum-resistant lock script; latest release v0.3.5, 2026-04-14) and quantum-purse-v2 v2.0.0-rc.8 (pre-release, 2026-12-13) read; not tested"
+   ],
+   "intro": {
+    "en": "Nervos CKB is the proof-of-work base layer of the Nervos network, used to store assets and run scripts. Its genesis block dates from November 2019. The Nervos Foundation initiated the project.",
+    "zh": "Nervos CKB 是 Nervos 网络的工作量证明底层链，用于存放资产、运行脚本。创世区块为 2019 年 11 月，由 Nervos 基金会发起。"
+   },
+   "intro_sources": [
+    "https://www.nervos.org/",
+    "https://docs.nervos.org/docs/getting-started/how-ckb-works",
+    "https://github.com/nervosnetwork/ckb/blob/develop/resource/specs/mainnet.toml"
    ]
   },
   {
@@ -10583,7 +10702,15 @@
    "agility_note": {
     "en": "Needs a CHIP and a network upgrade; the draft has target dates in 2027 and 2028.",
     "zh": "需通过 CHIP 和网络升级启用；草案的目标日期在 2027 年和 2028 年。"
-   }
+   },
+   "intro": {
+    "en": "Bitcoin Cash is electronic cash for everyday payments. It split from Bitcoin in 2017, sharing its history from the 2009 genesis block, and independent node teams such as Bitcoin Cash Node maintain it.",
+    "zh": "比特币现金是用于日常支付的电子现金，2017 年从比特币分叉，与其共享 2009 年以来的历史，由 Bitcoin Cash Node 等独立节点团队维护。"
+   },
+   "intro_sources": [
+    "https://bitcoincash.org/",
+    "https://bitcoincashnode.org/"
+   ]
   },
   {
    "id": "litecoin",
@@ -10861,6 +10988,14 @@
      "url": "https://x.com/litecoin/status/2135020756623110165",
      "checked": "2026-12-22"
     }
+   ],
+   "intro": {
+    "en": "Litecoin is a peer-to-peer digital currency for payments, with no central authority. Its genesis block dates from October 2011, and it is developed as the open-source Litecoin Core software.",
+    "zh": "莱特币是用于支付的点对点数字货币，没有中央机构。创世区块时间为 2011 年 10 月，以开源软件 Litecoin Core 的形式开发维护。"
+   },
+   "intro_sources": [
+    "https://github.com/litecoin-project/litecoin/blob/master/README.md",
+    "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp"
    ]
   },
   {
@@ -11219,7 +11354,16 @@
    "agility_note": {
     "en": "Needs a network upgrade; ECIP-1133 is still a draft.",
     "zh": "需要网络升级；ECIP-1133 还是草案。"
-   }
+   },
+   "intro": {
+    "en": "Ethereum Classic is a smart contract blockchain that continues the original Ethereum chain launched in 2015. It became a separate network in 2016, when Ethereum forked away after the DAO incident.",
+    "zh": "以太经典是一条智能合约区块链，延续 2015 年上线的原版以太坊链。2016 年 DAO 事件后以太坊分叉离开，它由此成为独立网络。"
+   },
+   "intro_sources": [
+    "https://ethereumclassic.org/why-classic",
+    "https://ethereumclassic.org/knowledge/foundation",
+    "https://ethereumclassic.org/"
+   ]
   },
   {
    "id": "dash",
@@ -11537,6 +11681,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/dashpay/dash/blob/ff06aedc8a61ad254a0f6e5e4970c836b90fd895/src/pubkey.cpp#L196"
     }
+   ],
+   "intro": {
+    "en": "Dash is a peer-to-peer digital currency that its project describes as built for instant, private payments. Its first block was mined in January 2014, and its software is Dash Core.",
+    "zh": "达世币是一种点对点数字货币，项目自称支持即时、私密的支付。首个区块于 2014 年 1 月挖出，软件名为 Dash Core。"
+   },
+   "intro_sources": [
+    "https://github.com/dashpay/dash/blob/develop/README.md",
+    "https://docs.dash.org/en/stable/docs/user/introduction/features.html"
    ]
   },
   {
@@ -11822,6 +11974,14 @@
       "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。没有确认公开的 testnet 14。"
      }
     }
+   ],
+   "intro": {
+    "en": "Kaspa is a proof-of-work cryptocurrency that uses a blockDAG, a structure that keeps blocks mined in parallel. Its mainnet launched in November 2021, with open-source community contributors.",
+    "zh": "Kaspa 是采用 blockDAG 结构的工作量证明加密货币，可保留并行挖出的区块。主网于 2021 年 11 月上线，由开源社区贡献者开发。"
+   },
+   "intro_sources": [
+    "https://kaspa.org/",
+    "https://kaspa.org/about-kaspa/"
    ]
   },
   {
@@ -12003,6 +12163,14 @@
      "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
      "url": "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/ringct/rctSigs.cpp#L222"
     }
+   ],
+   "intro": {
+    "en": "Beldex is a privacy coin based on Monero. Its project describes a wider set of privacy apps around it, and the Beldex Project maintains the software.",
+    "zh": "Beldex 是基于门罗币代码的隐私币，项目称还围绕它打造一系列隐私应用。软件由 Beldex Project 维护。"
+   },
+   "intro_sources": [
+    "https://github.com/Beldex-Coin/beldex/blob/master/README.md",
+    "https://beldex.io/"
    ]
   },
   {
@@ -12582,7 +12750,14 @@
     "en": "CIP-0206 builtins would need a hard fork, and transaction witnesses stay Ed25519.",
     "zh": "CIP-0206 的内置验签需要硬分叉，交易见证仍是 Ed25519。"
    },
-   "pq_code": "demo"
+   "pq_code": "demo",
+   "intro": {
+    "en": "Cardano is a proof-of-stake blockchain for money, identity and governance, governed by holders of its coin ada. It launched in September 2017, built by IOHK (now IOG).",
+    "zh": "Cardano 是面向资金、身份和治理应用的权益证明区块链，由持有 ada 币的人参与治理。2017 年 9 月上线，由 IOHK（现名 IOG）开发。"
+   },
+   "intro_sources": [
+    "https://cardano.org/what-is-cardano/"
+   ]
   },
   {
    "id": "near",
@@ -13046,6 +13221,14 @@
       "zh": "验证人密钥：加载和创建，在未合并的 PR 里。"
      }
     }
+   ],
+   "intro": {
+    "en": "NEAR Protocol is a blockchain for smart contracts and applications that aim to give users control of their data and assets. Its mainnet genesis was on 22 April 2020, and the network is community-run.",
+    "zh": "NEAR Protocol 是运行智能合约和应用的区块链，目标是让用户掌控自己的数据和资产。主网创世于 2020 年 4 月 22 日，网络由社区运行。"
+   },
+   "intro_sources": [
+    "https://github.com/near/nearcore/blob/master/README.md",
+    "https://www.near.org/blog/near-mainnet-is-now-community-operated"
    ]
   },
   {
@@ -13454,7 +13637,14 @@
      "zh": "Ava Labs 博客：2026-12-07 的路线图"
     },
     "supports": "Ava Labs blog of 2026-12-07: \"Ava Labs engineers lay out a roadmap for post-quantum security\", its list of proposals, and no dates."
-   }
+   },
+   "intro": {
+    "en": "Avalanche is a blockchain platform for issuing assets, moving money and running apps, including dedicated chains. Its mainnet launched in September 2020, and Ava Labs develops its core software.",
+    "zh": "Avalanche 是用于发行资产、转移资金和运行应用的区块链平台，也支持搭建专用链。主网于 2020 年 9 月上线，核心软件由 Ava Labs 开发。"
+   },
+   "intro_sources": [
+    "https://www.avalanche.com/about"
+   ]
   },
   {
    "id": "polkadot",
@@ -13738,7 +13928,16 @@
    "agility_note": {
     "en": "Needs a runtime upgrade; RFC #165 is still an open draft.",
     "zh": "需要运行时升级；RFC #165 还是未合并的草案。"
-   }
+   },
+   "intro": {
+    "en": "Polkadot is a blockchain network that provides shared computing and lets different applications and chains work together. Its genesis block was produced in May 2020, with early support from the Web3 Foundation.",
+    "zh": "波卡是一个提供共享算力、让不同应用和链互通的区块链网络。创世区块产生于 2020 年 5 月，早期开发得到 Web3 基金会支持。"
+   },
+   "intro_sources": [
+    "https://wiki.polkadot.com/general/getting-started/",
+    "https://wiki.polkadot.com/general/faq/",
+    "https://web3.foundation/about/"
+   ]
   },
   {
    "id": "cosmos",
@@ -14061,7 +14260,15 @@
    "agility_note": {
     "en": "The Hub runs SDK v0.53.9; ML-DSA accounts need an SDK upgrade, and changing an existing account's key is planned, not merged.",
     "zh": "Hub 运行 SDK v0.53.9；用 ML-DSA 账户需要升级 SDK，已有账户换密钥的功能还在计划中，没有合并。"
-   }
+   },
+   "intro": {
+    "en": "Cosmos Hub is a public proof-of-stake blockchain whose staking coin is ATOM. It was the first chain in the Cosmos network of interconnected blockchains and is built with the Cosmos SDK.",
+    "zh": "Cosmos Hub 是一条以 ATOM 质押的公有权益证明区块链，是 Cosmos 跨链网络中最早的一条链，使用 Cosmos SDK 构建。"
+   },
+   "intro_sources": [
+    "https://docs.cosmos.network/hub/latest/getting-started/what-is-gaia",
+    "https://github.com/cosmos/gaia/blob/main/README.md"
+   ]
   },
   {
    "id": "internet-computer",
@@ -14362,7 +14569,17 @@
    "agility_note": {
     "en": "Needs a protocol upgrade; the merged code is not connected yet.",
     "zh": "需要协议升级；已合并的代码还没有接入。"
-   }
+   },
+   "intro": {
+    "en": "Internet Computer is a blockchain network that hosts applications directly on chain, run by independently operated nodes. It launched in 2021, and the DFINITY Foundation develops it.",
+    "zh": "互联网计算机是一个直接在链上托管应用的区块链网络，节点由各方独立运营。2021 年启动，由 DFINITY 基金会开发。"
+   },
+   "intro_sources": [
+    "https://dfinity.org/about",
+    "https://internetcomputer.org/how-it-works/",
+    "https://github.com/dfinity/ic/blob/master/README.adoc",
+    "https://internetcomputer.org/"
+   ]
   },
   {
    "id": "stellar",
@@ -14893,6 +15110,14 @@
      "since_tag": "fork",
      "source": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md#L71-L119"
     }
+   ],
+   "intro": {
+    "en": "Stellar is an open-source blockchain for issuing digital assets and sending payments, running since 2015. The non-profit Stellar Development Foundation supports it.",
+    "zh": "Stellar 是用于发行数字资产和支付转账的开源区块链，2015 年起运行，由非营利的 Stellar 发展基金会支持。"
+   },
+   "intro_sources": [
+    "https://stellar.org/learn/intro-to-stellar",
+    "https://stellar.org/foundation"
    ]
   },
   {
@@ -15242,7 +15467,15 @@
    "agility_note": {
     "en": "Needs TEP-911 to be implemented in a network upgrade; it only registers key hashes.",
     "zh": "需通过网络升级实现 TEP-911；它只登记密钥哈希。"
-   }
+   },
+   "intro": {
+    "en": "TON (The Open Network) is a blockchain for smart contracts, apps and payments, closely tied to Telegram. The Open Network Foundation, a non-profit set up in Switzerland in 2023, supports it.",
+    "zh": "TON（The Open Network）是运行智能合约、应用和支付的区块链，与 Telegram 关系紧密。2023 年在瑞士成立的非营利基金会支持其发展。"
+   },
+   "intro_sources": [
+    "https://docs.ton.org/",
+    "https://ton.foundation/"
+   ]
   },
   {
    "id": "sui",
@@ -15789,6 +16022,14 @@
      "label": "Sui blog: post-quantum signatures on mainnet",
      "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
     }
+   ],
+   "intro": {
+    "en": "Sui is a layer-1 smart contract blockchain that uses delegated proof-of-stake and the Move programming language. The independent Sui Foundation supports its ecosystem.",
+    "zh": "Sui 是一条运行智能合约的一层区块链，采用委托权益证明和 Move 编程语言。独立运作的 Sui 基金会支持其生态发展。"
+   },
+   "intro_sources": [
+    "https://docs.sui.io/concepts/sui-architecture",
+    "https://www.sui.io/about"
    ]
   },
   {
@@ -16122,7 +16363,15 @@
    "agility_note": {
     "en": "Needs a network upgrade; HIP-1594 is still an open draft.",
     "zh": "需要网络升级；HIP-1594 还是未合并的草案。"
-   }
+   },
+   "intro": {
+    "en": "Hedera is a public proof-of-stake distributed ledger that uses hashgraph consensus, on which developers build decentralised applications. The Hedera Council oversees the network.",
+    "zh": "Hedera 是公共权益证明分布式账本，采用 hashgraph 共识，供开发者搭建去中心化应用。网络由 Hedera 理事会管理。"
+   },
+   "intro_sources": [
+    "https://docs.hedera.com/hedera",
+    "https://hedera.com/"
+   ]
   },
   {
    "id": "xdc-network",
@@ -16327,7 +16576,16 @@
    "agility_note": {
     "en": "Needs a network upgrade; the validator code is in a branch that has not been merged.",
     "zh": "需要网络升级；验证者代码还在未合并的分支里。"
-   }
+   },
+   "intro": {
+    "en": "XDC Network is an open-source, Ethereum-compatible blockchain aimed at trade finance and tokenised real-world assets. It uses delegated proof-of-stake and describes itself as community-driven.",
+    "zh": "XDC Network 是兼容以太坊虚拟机的开源区块链，面向贸易融资和现实资产代币化，采用委托权益证明，自称由社区驱动。"
+   },
+   "intro_sources": [
+    "https://xdc.org/",
+    "https://docs.xdc.network/xdcchain/",
+    "https://github.com/XinFinOrg/XDPoSChain/blob/master/README.md"
+   ]
   },
   {
    "id": "canton-network",
@@ -16740,7 +16998,15 @@
    "avail_note": {
     "en": "Not confirmed by us",
     "zh": "我们尚未核实"
-   }
+   },
+   "intro": {
+    "en": "Canton Network is a public blockchain aimed at financial institutions, for putting financial assets and markets on chain. The Canton Foundation governs its shared synchroniser, the Global Synchronizer.",
+    "zh": "Canton Network 是面向金融机构的公链，把金融资产和市场搬到链上。公共同步层 Global Synchronizer 由 Canton 基金会治理。"
+   },
+   "intro_sources": [
+    "https://www.canton.network/",
+    "https://canton.foundation/"
+   ]
   },
   {
    "id": "bittensor",
@@ -17199,7 +17465,16 @@
    "agility_note": {
     "en": "Accounts opt in per key: an ML-DSA-65 or Falcon key can be bound to an existing address, and the default key types stay valid.",
     "zh": "账户按密钥自行选用：ML-DSA-65 或 Falcon 密钥可以绑定到现有地址，默认密钥类型仍然有效。"
-   }
+   },
+   "intro": {
+    "en": "Bittensor is an open network where independent subnets produce digital goods such as compute and predictions, rewarded in its coin TAO. Its chain code is kept by the Rao Foundation.",
+    "zh": "Bittensor 是一个开放网络，各独立子网提供算力、预测等数字产品，以 TAO 代币给予奖励。链的代码由 Rao Foundation 维护。"
+   },
+   "intro_sources": [
+    "https://docs.learnbittensor.org/learn/introduction",
+    "https://www.bittensor.com/about",
+    "https://github.com/RaoFoundation/subtensor/blob/main/README.md"
+   ]
   },
   {
    "id": "cronos",
@@ -17408,7 +17683,14 @@
    "agility_note": {
     "en": "Needs a governance proposal that adds the key type, and relayer support.",
     "zh": "需通过治理提案加入该密钥类型，并等中继器支持。"
-   }
+   },
+   "intro": {
+    "en": "Cronos is an Ethereum-compatible blockchain built with the Cosmos SDK, for financial services and tokenised assets. Its mainnet launched on 8 November 2021.",
+    "zh": "Cronos 是用 Cosmos SDK 构建、兼容以太坊的区块链，面向金融服务和资产代币化，主网于 2021 年 11 月 8 日上线。"
+   },
+   "intro_sources": [
+    "https://docs.cronos.org/"
+   ]
   },
   {
    "id": "mantle",
@@ -17626,6 +17908,13 @@
      "url": "https://x.com/Mantle_Official/status/2128505666126147973",
      "checked": "2026-12-23"
     }
+   ],
+   "intro": {
+    "en": "Mantle is a layer-2 network that scales Ethereum, compatible with Ethereum smart contracts. It is built as a zero-knowledge rollup that relies on Ethereum.",
+    "zh": "Mantle 是兼容以太坊智能合约的二层扩容网络，采用零知识证明 Rollup（ZK rollup）架构，依托以太坊运行。"
+   },
+   "intro_sources": [
+    "https://docs.mantle.xyz/network/introduction/overviews.md"
    ]
   },
   {
@@ -17763,7 +18052,15 @@
    ],
    "nothing_public": {
     "checked": "2026-11-27"
-   }
+   },
+   "intro": {
+    "en": "KuCoin Community Chain (KCC) is an Ethereum-compatible blockchain whose coin, KCS, pays transaction fees. It launched on 16 June 2021, built by developer fans of KuCoin and KCS.",
+    "zh": "KuCoin Community Chain（KCC）是兼容以太坊的区块链，手续费用 KCS。2021 年 6 月 16 日上线，由 KuCoin 社区开发者爱好者构建。"
+   },
+   "intro_sources": [
+    "https://github.com/kcc-community/kcc/blob/master/README.md",
+    "https://docs.kcc.io/overview/introduction.md"
+   ]
   },
   {
    "id": "polygon",
@@ -18000,6 +18297,14 @@
      "url": "https://x.com/0xPolygon/status/2135382030460580260",
      "checked": "2026-12-23"
     }
+   ],
+   "intro": {
+    "en": "Polygon PoS is an Ethereum-compatible proof-of-stake chain that runs transactions off Ethereum at lower cost and submits periodic checkpoints back to Ethereum, which holds its staking contracts.",
+    "zh": "Polygon PoS 是兼容以太坊的权益证明链，在以太坊之外以更低成本处理交易，并定期向以太坊提交检查点，质押合约也部署在以太坊上。"
+   },
+   "intro_sources": [
+    "https://docs.polygon.technology/pos/",
+    "https://docs.polygon.technology/pos/overview.md"
    ]
   },
   {
@@ -18127,7 +18432,15 @@
    ],
    "nothing_public": {
     "checked": "2026-11-27"
-   }
+   },
+   "intro": {
+    "en": "Gate Layer is an Ethereum-compatible layer-2 network built on the OP Stack. It settles on Gate Chain, the Gate brand's own layer-1 blockchain, and uses the GT token.",
+    "zh": "Gate Layer 是基于 OP Stack 构建、兼容以太坊虚拟机的二层网络，在 Gate 旗下的一层链 Gate Chain 上结算，使用 GT 代币。"
+   },
+   "intro_sources": [
+    "https://gatechain.io/docs/GateLayer/Introduction/",
+    "https://www.gatechain.io/"
+   ]
   },
   {
    "id": "injective",
@@ -18333,6 +18646,14 @@
      },
      "source_url": "https://github.com/InjectiveLabs/injective-chain-releases"
     }
+   ],
+   "intro": {
+    "en": "Injective is a layer-1 blockchain built for finance applications, such as trading, stablecoins and tokenised assets. Its native token is INJ.",
+    "zh": "Injective 是面向金融应用的一层区块链，用于交易、稳定币和资产代币化等场景，原生代币为 INJ。"
+   },
+   "intro_sources": [
+    "https://docs.injective.network/about",
+    "https://injective.com/"
    ]
   },
   {
@@ -18459,7 +18780,16 @@
    "nothing_public": {
     "checked": "2026-11-27",
     "url": "https://github.com/PiNetwork/PiRC/issues?q=quantum"
-   }
+   },
+   "intro": {
+    "en": "Pi Network is a cryptocurrency that people can mine on mobile phones, developed by the Pi Core Team. Its enclosed mainnet began in December 2021 and opened to outside connections on 20 February 2025.",
+    "zh": "Pi Network 是一种可在手机上“挖矿”的加密货币，由 Pi 核心团队开发。封闭主网 2021 年 12 月启动，2025 年 2 月 20 日对外开放。"
+   },
+   "intro_sources": [
+    "https://minepi.com/about/",
+    "https://minepi.com/roadmap/",
+    "https://minepi.com/blog/open-network-launch/"
+   ]
   },
   {
    "id": "stacks",
@@ -18845,7 +19175,14 @@
    "agility_note": {
     "en": "Needs a network upgrade; the draft SIP and the signer code are not merged.",
     "zh": "需要网络升级；SIP 草案和签名者代码都没有合并。"
-   }
+   },
+   "intro": {
+    "en": "Stacks is a layer-2 blockchain that uses Bitcoin as its base layer and adds smart contracts and decentralised apps. It anchors to Bitcoin through a mechanism called Proof of Transfer.",
+    "zh": "Stacks 是以比特币为底层的二层区块链，为其增加智能合约和去中心化应用，通过名为“转移证明”（PoX）的机制锚定到比特币。"
+   },
+   "intro_sources": [
+    "https://github.com/stacks-network/stacks-core/blob/master/README.md"
+   ]
   },
   {
    "id": "whitechain",
@@ -18969,7 +19306,15 @@
    ],
    "nothing_public": {
     "checked": "2026-11-27"
-   }
+   },
+   "intro": {
+    "en": "Whitechain is an Ethereum-compatible layer-2 network built on the OP Stack that settles on Ethereum. It uses WBT, tied to the WhiteBIT ecosystem, to pay transaction fees.",
+    "zh": "Whitechain 是基于 OP Stack 构建、在以太坊上结算的二层网络，兼容以太坊，用与 WhiteBIT 生态相关的 WBT 支付手续费。"
+   },
+   "intro_sources": [
+    "https://docs.whitechain.io/learn/general/what-is-whitechain.md",
+    "https://docs.whitechain.io/"
+   ]
   },
   {
    "id": "memecore",
@@ -19090,7 +19435,14 @@
    ],
    "nothing_public": {
     "checked": "2026-11-27"
-   }
+   },
+   "intro": {
+    "en": "MemeCore is a layer-1 blockchain built around meme coins and internet culture. The project describes itself as a creative studio with its own blockchain.",
+    "zh": "MemeCore 是一条围绕迷因币和网络文化打造的一层区块链，项目自称是一家拥有自有区块链的创意工作室。"
+   },
+   "intro_sources": [
+    "https://docs.memecore.com/memecore/what-is-memecore.md"
+   ]
   },
   {
    "id": "x-layer",
@@ -19446,6 +19798,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
      "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
     }
+   ],
+   "intro": {
+    "en": "X Layer is an Ethereum layer-2 network built by the exchange company OKX on an enhanced version of the Optimism Stack. It uses OKB to pay transaction fees.",
+    "zh": "X Layer 是 OKX 基于增强版 Optimism Stack 构建的以太坊二层网络，使用 OKB 支付手续费。"
+   },
+   "intro_sources": [
+    "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer",
+    "https://web3.okx.com/xlayer"
    ]
   },
   {
@@ -19590,7 +19950,15 @@
    "nothing_public": {
     "checked": "2026-12-16",
     "url": "https://github.com/bitwaylabs/bitway"
-   }
+   },
+   "intro": {
+    "en": "Bitway is a blockchain built with the Cosmos SDK. The project describes its wider product as infrastructure that connects on-chain capital with financial markets.",
+    "zh": "Bitway 是使用 Cosmos SDK 构建的区块链。项目自称其整体产品是连接链上资金与金融市场的基础设施。"
+   },
+   "intro_sources": [
+    "https://github.com/bitwaylabs/bitway/blob/main/README.md",
+    "https://docs.bitway.com/"
+   ]
   },
   {
    "id": "pearl",
@@ -19930,6 +20298,15 @@
       "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥最多签 32 次，重复使用编号会失效。只用于 P2MR 输出；默认仍是 P2TR。"
      }
     }
+   ],
+   "intro": {
+    "en": "Pearl is a layer-1 blockchain whose mining is a by-product of matrix multiplication, the kind of computation used in AI. Its genesis block dates from April 2026, and Pearl Research Labs publishes the code.",
+    "zh": "Pearl 是一层区块链，挖矿是 AI 常用的矩阵乘法运算的副产品。创世区块为 2026 年 4 月，代码由 Pearl Research Labs 发布。"
+   },
+   "intro_sources": [
+    "https://github.com/pearl-research-labs/pearl/blob/master/README.md",
+    "https://github.com/pearl-research-labs/pearl/blob/master/node/chaincfg/genesis.go",
+    "https://github.com/pearl-research-labs/pips"
    ]
   },
   {
@@ -21779,7 +22156,15 @@
    "agility_note": {
     "en": "Transaction type 0x50 carries an algorithm id (ML-DSA-44, -65 or -87), so the scheme is chosen per transaction.",
     "zh": "类型 0x50 的交易带算法编号（ML-DSA-44、-65 或 -87），按笔选择方案。"
-   }
+   },
+   "intro": {
+    "en": "Aere Network is an Ethereum-compatible layer-1 blockchain for smart contract applications and digital identity and proof services. Its mainnet has run since 7 May 2026.",
+    "zh": "Aere Network 是兼容以太坊的一层区块链，用于运行智能合约应用以及数字身份、存证类服务，主网自 2026 年 5 月 7 日起运行。"
+   },
+   "intro_sources": [
+    "https://aere.network/llms.txt",
+    "https://aere.network/"
+   ]
   },
   {
    "id": "qorechain",
@@ -22959,6 +23344,14 @@
      "url": "https://x.com/Filecoin/status/2131557195594539170",
      "checked": "2026-12-12"
     }
+   ],
+   "intro": {
+    "en": "Filecoin is an open storage network where independent providers store data for clients and prove on chain that they still hold it. Its mainnet went live on 15 October 2020.",
+    "zh": "Filecoin 是一个开放的存储网络，独立的存储提供方为客户保存数据，并在链上证明数据仍在。主网于 2020 年 10 月 15 日上线。"
+   },
+   "intro_sources": [
+    "https://docs.filecoin.io/basics/what-is-filecoin",
+    "https://filecoin.io/blog/posts/filecoin-mainnet-is-live/"
    ]
   },
   {
@@ -23208,7 +23601,15 @@
    "agility_note": {
     "en": "Needs a network upgrade that adds the precompiles; the roadmap gives no date.",
     "zh": "需要网络升级来加入预编译合约；路线图没有写日期。"
-   }
+   },
+   "intro": {
+    "en": "Flare is an Ethereum-compatible layer-1 blockchain with data protocols built in, so that applications can use outside data. Its native coin is FLR.",
+    "zh": "Flare 是兼容以太坊的一层区块链，协议层内置数据功能，让应用可以使用链外数据，原生代币为 FLR。"
+   },
+   "intro_sources": [
+    "https://flare.network/",
+    "https://dev.flare.network/network/overview"
+   ]
   },
   {
    "id": "vechain",
@@ -23349,6 +23750,13 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/tx/transaction.go#L360"
     }
+   ],
+   "intro": {
+    "en": "VeChain's blockchain, VeChainThor, is a public layer-1 chain aimed at business and everyday use. Its genesis block was mined in June 2018.",
+    "zh": "唯链的区块链 VeChainThor 是一条公有一层链，面向企业和日常应用，创世区块于 2018 年 6 月产生。"
+   },
+   "intro_sources": [
+    "https://docs.vechain.org/introduction-to-vechain/about-the-vechain-blockchain"
    ]
   },
   {
@@ -23912,7 +24320,15 @@
     "name": "Aptos TypeScript SDK 8.0 (SLH-DSA-SHA2-128s)",
     "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0",
     "use": "sdk"
-   }
+   },
+   "intro": {
+    "en": "Aptos is a layer-1 blockchain for smart contracts and applications, programmed in the Move language. Its core software is developed openly in the Aptos Labs repository.",
+    "zh": "Aptos 是一条运行智能合约和应用的一层区块链，使用 Move 语言编程，核心软件在 Aptos Labs 的代码库中公开开发。"
+   },
+   "intro_sources": [
+    "https://github.com/aptos-labs/aptos-core/blob/main/README.md",
+    "https://aptos.dev/network/blockchain/aptos-white-paper"
+   ]
   },
   {
    "id": "provenance",
@@ -24080,7 +24496,15 @@
    "agility_note": {
     "en": "Needs a chain upgrade; there is a plan but no code yet.",
     "zh": "需要链升级；只有计划，还没有代码。"
-   }
+   },
+   "intro": {
+    "en": "Provenance Blockchain is a proof-of-stake chain built for financial services and tokenised real-world assets, using the Cosmos SDK. The Provenance Blockchain Foundation supports it.",
+    "zh": "Provenance Blockchain 是面向金融服务和现实资产代币化的权益证明链，用 Cosmos SDK 构建，有同名基金会支持。"
+   },
+   "intro_sources": [
+    "https://github.com/provenance-io/provenance/blob/main/README.md",
+    "https://provenance.io/"
+   ]
   },
   {
    "id": "celestia",
@@ -24337,7 +24761,15 @@
    "agility_note": {
     "en": "Needs the v13 upgrade, and then a governance vote to switch ML-DSA-65 on.",
     "zh": "需要先升级到 v13，再由治理投票打开 ML-DSA-65。"
-   }
+   },
+   "intro": {
+    "en": "Celestia is a network that other blockchains, such as rollups, use to publish their data and keep it available. Its mainnet beta went live on 31 October 2023.",
+    "zh": "Celestia 是供 Rollup 等区块链发布数据、保证数据可取用的网络，主网测试版（Mainnet Beta）2023 年 10 月 31 日上线。"
+   },
+   "intro_sources": [
+    "https://docs.celestia.org/",
+    "https://blog.celestia.org/celestia-mainnet-is-live/"
+   ]
   },
   {
    "id": "bittorrent-chain",
@@ -24460,6 +24892,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/bttcprotocol/bttc/blob/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/core/types/transaction_signing.go#L497"
     }
+   ],
+   "intro": {
+    "en": "BitTorrent Chain is an Ethereum-compatible proof-of-stake scaling network that works as a second layer for TRON, Ethereum and BNB Smart Chain.",
+    "zh": "BitTorrent Chain 是兼容以太坊的权益证明扩容网络，作为波场、以太坊和 BSC 的二层使用。"
+   },
+   "intro_sources": [
+    "https://doc.bt.io/",
+    "https://github.com/bttcprotocol/bttc/blob/master/README.md"
    ]
   },
   {
@@ -24663,7 +25103,16 @@
    "agility_note": {
     "en": "Locking scripts can check hash-based signatures with no change to the protocol, according to the BSV Association; ordinary addresses still use ECDSA.",
     "zh": "BSV 协会称，锁定脚本不用改协议就能验证基于哈希的签名；普通地址仍用 ECDSA。"
-   }
+   },
+   "intro": {
+    "en": "Bitcoin SV is a proof-of-work blockchain that says it restores the original Bitcoin protocol, for payments and data records. The BSV Association, a Swiss non-profit, advocates for it.",
+    "zh": "比特币 SV 是工作量证明区块链，自称恢复比特币原始协议，用于支付和数据记录。瑞士非营利组织 BSV Association 负责推广。"
+   },
+   "intro_sources": [
+    "https://github.com/bitcoin-sv/bitcoin-sv/blob/master/README.md",
+    "https://bsvblockchain.org/",
+    "https://bsvassociation.org/about/"
+   ]
   },
   {
    "id": "terra-classic",
@@ -24843,6 +25292,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Cosmos SDK v0.53.9",
      "url": "https://github.com/cosmos/cosmos-sdk/blob/76c51770122517186c321ff36d34ce9d71cb6545/x/auth/ante/sigverify.go#L585"
     }
+   ],
+   "intro": {
+    "en": "Terra Classic is a public, open-source blockchain built with the Cosmos SDK, meant as infrastructure for decentralised financial applications. Its node software is kept in the classic-terra repositories.",
+    "zh": "Terra Classic 是用 Cosmos SDK 构建的开源公链，定位为去中心化金融的基础设施，节点软件在 classic-terra 代码库维护。"
+   },
+   "intro_sources": [
+    "https://github.com/classic-terra/core/blob/main/README.md",
+    "https://github.com/classic-terra"
    ]
   },
   {
@@ -25364,7 +25821,15 @@
    "agility_note": {
     "en": "Needs a protocol amendment adopted by governance; the Vienna proposals of 18 December 2026 contain it.",
     "zh": "需要治理通过协议修正案；2026-12-18 的 Vienna 提案里有这项内容。"
-   }
+   },
+   "intro": {
+    "en": "Tezos is an open-source smart contract blockchain that upgrades itself through on-chain governance. It was created by Arthur and Kathleen Breitman and launched in 2018.",
+    "zh": "Tezos 是一条开源的智能合约区块链，通过链上治理完成自身升级。它由 Arthur 和 Kathleen Breitman 创建，2018 年上线。"
+   },
+   "intro_sources": [
+    "https://docs.tezos.com/overview",
+    "https://docs.tezos.com/architecture/governance"
+   ]
   },
   {
    "id": "sei",
@@ -25827,6 +26292,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/sei-protocol/sei-chain/blob/46672aa7856c774bfb936a03a401c7b5a34b5d6d/app/ante/cosmos_checktx.go#L307"
     }
+   ],
+   "intro": {
+    "en": "Sei is an Ethereum-compatible layer-1 blockchain aimed at trading and financial applications. The non-profit Sei Development Foundation supports the protocol's growth.",
+    "zh": "Sei 是兼容以太坊的一层区块链，面向交易和金融应用。非营利的 Sei Development Foundation 支持该协议的发展。"
+   },
+   "intro_sources": [
+    "https://docs.sei.io/learn/general-overview",
+    "https://www.sei.io/"
    ]
   },
   {
@@ -25942,6 +26415,13 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
      "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
     }
+   ],
+   "intro": {
+    "en": "Plasma is an Ethereum-compatible layer-1 blockchain built for stablecoin payments. It is the infrastructure under Plasma's own payment account and card products.",
+    "zh": "Plasma 是为稳定币支付打造、兼容以太坊虚拟机的一层区块链，也是 Plasma 自家支付账户和银行卡产品的底层设施。"
+   },
+   "intro_sources": [
+    "https://docs.plasma.to/"
    ]
   },
   {
@@ -26075,6 +26555,13 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
      "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
     }
+   ],
+   "intro": {
+    "en": "Gnosis Chain is an Ethereum-compatible layer-1 blockchain that uses xDai to pay fees, with validators staking the GNO token. It has been live since 2018 and describes itself as community-owned.",
+    "zh": "Gnosis Chain 是兼容以太坊的一层区块链，用 xDai 支付手续费，验证者质押 GNO 代币。2018 年起运行，自称由社区所有。"
+   },
+   "intro_sources": [
+    "https://docs.gnosischain.com/about/"
    ]
   },
   {
@@ -26435,7 +26922,15 @@
     "en": "Needs a network upgrade that adds the precompiles (MIP-24 and MIP-27).",
     "zh": "需通过网络升级加入这些预编译（MIP-24 和 MIP-27）。"
    },
-   "pq_code": "unmerged"
+   "pq_code": "unmerged",
+   "intro": {
+    "en": "Monad is an Ethereum-compatible layer-1 blockchain for payments, tokenisation and financial applications. Its mainnet has been live since 24 November 2025; MON is its native token.",
+    "zh": "Monad 是兼容以太坊的一层区块链，面向支付、资产代币化和金融应用。主网自 2025 年 11 月 24 日运行，原生代币为 MON。"
+   },
+   "intro_sources": [
+    "https://docs.monad.xyz/introduction/monad-for-users",
+    "https://www.monad.xyz/"
+   ]
   },
   {
    "id": "ozone-chain",
@@ -26580,6 +27075,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/Ozone-chain/Ozonechain/blob/9b598446d714661b8cf1c6eb5d4a18a035351107/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L20"
     }
+   ],
+   "intro": {
+    "en": "Ozone Chain is an Ethereum-compatible blockchain platform for developers to build decentralised applications. Its repository is based on Besu, an open-source Ethereum client.",
+    "zh": "Ozone Chain 是兼容以太坊虚拟机的区块链平台，供开发者搭建去中心化应用，代码库基于开源以太坊客户端 Besu。"
+   },
+   "intro_sources": [
+    "https://ozonechain.io/",
+    "https://github.com/Ozone-chain/Ozonechain/blob/main/README.md"
    ]
   },
   {
@@ -26684,7 +27187,15 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "intro": {
+    "en": "Beam is an independent blockchain network built with Avalanche technology, open to anyone, with BEAM as its gas token. The Beam Foundation backs projects around it.",
+    "zh": "Beam 是采用 Avalanche 技术构建的独立区块链网络，向所有人开放，用 BEAM 支付手续费。Beam 基金会支持其周边项目。"
+   },
+   "intro_sources": [
+    "https://docs.onbeam.com/",
+    "https://onbeam.com/"
+   ]
   },
   {
    "id": "thorchain",
@@ -26965,6 +27476,14 @@
      "date": "2026-12-21",
      "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5445"
     }
+   ],
+   "intro": {
+    "en": "THORChain is a decentralised exchange network for swapping native coins between blockchains without wrapped tokens or bridges. It runs its own chain, built with the Cosmos SDK.",
+    "zh": "THORChain 是一个去中心化交易网络，可在不同区块链的原生币之间直接兑换，无需包装代币或跨链桥。它运行自己的链，用 Cosmos SDK 构建。"
+   },
+   "intro_sources": [
+    "https://docs.thorchain.org/",
+    "https://gitlab.com/thorchain/thornode/-/raw/develop/README.md"
    ]
   },
   {
@@ -27137,7 +27656,14 @@
      "zh": "dcrd 2.0.0 发布说明"
     },
     "supports": "Release notes list mixcphrtxt: quantum resistant blinded key exchange for mixing."
-   }
+   },
+   "intro": {
+    "en": "Decred is a cryptocurrency that combines proof-of-work mining with proof-of-stake voting, so holders take part in governance. It has been in production use since February 2016.",
+    "zh": "Decred 是结合工作量证明挖矿与权益证明投票的加密货币，持币者可参与治理。自 2016 年 2 月起投入实际运行。"
+   },
+   "intro_sources": [
+    "https://github.com/decred/dcrd/blob/master/README.md"
+   ]
   },
   {
    "id": "kaia",
@@ -27316,6 +27842,15 @@
      "url": "https://x.com/KaiaChain/status/2132793059230581100",
      "checked": "2026-12-16"
     }
+   ],
+   "intro": {
+    "en": "Kaia is an Ethereum-compatible layer-1 blockchain aimed at Web3 use and stablecoins in Asia, with links to the Kakao and LINE messaging platforms. Its native token is KAIA.",
+    "zh": "Kaia 是兼容以太坊的一层链，面向亚洲 Web3 应用和稳定币，与 Kakao、LINE 有关联，原生代币为 KAIA。"
+   },
+   "intro_sources": [
+    "https://docs.kaia.io/misc/faq/",
+    "https://kaia.io/",
+    "https://docs.kaia.io/learn/"
    ]
   },
   {
@@ -27563,7 +28098,15 @@
    "agility_note": {
     "en": "Needs a transition height set in the node; there is no CIP yet.",
     "zh": "需通过节点里设定的过渡区块高度启用；还没有 CIP。"
-   }
+   },
+   "intro": {
+    "en": "Conflux is a public blockchain for smart contracts with two sides: Core Space, its own environment, and eSpace, which is compatible with Ethereum tools. Its node software is open source.",
+    "zh": "树图链（Conflux）是运行智能合约的公链，分为两个空间：自有环境 Core Space 和兼容以太坊工具的 eSpace，节点软件开源。"
+   },
+   "intro_sources": [
+    "https://doc.confluxnetwork.org/docs/overview",
+    "https://github.com/Conflux-Chain/conflux-rust/blob/master/README.md"
+   ]
   },
   {
    "id": "soon",
@@ -27667,7 +28210,15 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "intro": {
+    "en": "SOON Mainnet is a layer-2 network that settles on Ethereum and runs applications on the Solana Virtual Machine, separated from Solana itself. The SOON team also offers tools to build similar chains.",
+    "zh": "SOON Mainnet 是在以太坊上结算的二层网络，执行层采用与 Solana 解耦的 Solana 虚拟机（SVM）。SOON 还提供搭建同类链的工具。"
+   },
+   "intro_sources": [
+    "https://docs.soo.network/introduction/soon-mainnet.md",
+    "https://docs.soo.network/"
+   ]
   },
   {
    "id": "adi",
@@ -27805,7 +28356,15 @@
    ],
    "nothing_public": {
     "checked": "2026-12-16"
-   }
+   },
+   "intro": {
+    "en": "ADI Chain is a layer-2 blockchain that relies on Ethereum and is built on zkSync technology, aimed at institutions and governments in emerging markets. The ADI Foundation launched the project.",
+    "zh": "ADI Chain 是依托以太坊、基于 zkSync 技术的二层区块链，面向新兴市场的机构和政府，由 ADI Foundation 推出。"
+   },
+   "intro_sources": [
+    "https://docs.adi.foundation/introduction/readme.md",
+    "https://docs.adi.foundation/llms.txt"
+   ]
   },
   {
    "id": "iota",
@@ -28017,6 +28576,15 @@
      "source_url": "https://github.com/iotaledger/iota/blob/aa8b355da546e3acd3ffce0cbb522ce30c0bd03e/docs/content/developer/account-abstraction/how-tos/authenticator/create-public-key-authentication.mdx",
      "nothing_found": false
     }
+   ],
+   "intro": {
+    "en": "IOTA is a layer-1 blockchain for smart contracts written in Move, with IOTA as its token. It moved to its current design in the Rebased upgrade of May 2025 and is developed by the IOTA Foundation.",
+    "zh": "IOTA 是用 Move 语言编写智能合约的一层区块链，代币名为 IOTA。2025 年 5 月经 Rebased 升级换为现行架构，由 IOTA 基金会开发。"
+   },
+   "intro_sources": [
+    "https://docs.iota.org/about-iota",
+    "https://blog.iota.org/rebased-mainnet-upgrade/",
+    "https://github.com/iotaledger/iota/blob/develop/README.md"
    ]
   },
   {
@@ -28130,7 +28698,14 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "intro": {
+    "en": "Arweave is an open network for storing data permanently, paying the nodes that keep it. It describes itself as a community-driven ecosystem.",
+    "zh": "Arweave 是一个用于永久保存数据的开放网络，向保存数据的节点支付报酬，自称是社区驱动的生态。"
+   },
+   "intro_sources": [
+    "https://arweave.org/"
+   ]
   },
   {
    "id": "akash",
@@ -28325,7 +28900,15 @@
    "agility_note": {
     "en": "Needs AEP-97 and a chain upgrade; the CometBFT fork has the key type switched off.",
     "zh": "需通过 AEP-97 和链升级启用；CometBFT 分支里的密钥类型处于关闭状态。"
-   }
+   },
+   "intro": {
+    "en": "Akash Network is a marketplace for cloud computing, where providers lease spare computing power, including GPUs, to people who need it. Deals are handled on Akash's own blockchain.",
+    "zh": "Akash Network 是一个云算力市场，提供方把包括 GPU 在内的闲置算力出租给需要的人，交易在 Akash 自己的区块链上处理。"
+   },
+   "intro_sources": [
+    "https://github.com/akash-network/node/blob/main/README.md",
+    "https://akash.network/docs/getting-started/what-is-akash/"
+   ]
   },
   {
    "id": "theta",
@@ -28513,6 +29096,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), node code",
      "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/f60ce0c87b92672986ba5dc7e22d3a61066feae6/crypto/signatureutils.go#L31"
     }
+   ],
+   "intro": {
+    "en": "Theta is a proof-of-stake blockchain designed for the video streaming industry, paired with an edge computing network for video and AI work.",
+    "zh": "Theta 是为视频流媒体行业设计的权益证明区块链，配有一个处理视频和 AI 任务的边缘计算网络。"
+   },
+   "intro_sources": [
+    "https://github.com/thetatoken/theta-protocol-ledger/blob/master/README.md",
+    "https://docs.thetatoken.org/docs/what-is-theta-network"
    ]
   },
   {
@@ -29124,7 +29715,14 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "intro": {
+    "en": "Stable is an Ethereum-compatible layer-1 blockchain for stablecoin payments. Fees are paid in USDT0, a token linked to the USDT stablecoin, so no separate gas coin is needed.",
+    "zh": "Stable 是面向稳定币支付、兼容以太坊虚拟机的一层区块链。手续费用 USDT0（与 USDT 相关的代币）支付，无需另持手续费币。"
+   },
+   "intro_sources": [
+    "https://docs.stable.xyz/"
+   ]
   },
   {
    "id": "fetch-ai",
@@ -29271,6 +29869,14 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
      "url": "https://github.com/fetchai/cosmos-sdk/blob/590efd6e64d2ea9ed4bd3914cde1fefab874c50b/x/auth/ante/sigverify.go#L585"
     }
+   ],
+   "intro": {
+    "en": "Fetch.ai's chain, the Fetch ledger, is built with the Cosmos SDK and supports smart contracts and services for software agents. It is now presented as part of the ASI Network, with the FET token.",
+    "zh": "Fetch.ai 的 Fetch 账本用 Cosmos SDK 构建，支持智能合约和软件智能体服务，代币为 FET，现作为 ASI Network 的一部分。"
+   },
+   "intro_sources": [
+    "https://github.com/fetchai/fetchd/blob/master/README.md",
+    "https://network.fetch.ai/docs"
    ]
   },
   {
@@ -29408,6 +30014,15 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), Ethereum's signing code",
      "url": "https://github.com/ethereum/go-ethereum/blob/ac87001b925dbf2d3d190c57087cb91961b58491/core/types/transaction_signing.go#L134"
     }
+   ],
+   "intro": {
+    "en": "Kite is an Ethereum-compatible blockchain built for AI agents to pay one another and settle in stablecoins, with KITE as its token. It is developed by the Kite (GoKite AI) team.",
+    "zh": "Kite 是为 AI 智能体打造、兼容以太坊虚拟机的区块链，用于智能体之间付款和稳定币结算，代币为 KITE，由 Kite（GoKite AI）团队开发。"
+   },
+   "intro_sources": [
+    "https://gokite.ai/",
+    "https://docs.gokite.ai/kite-chain/1-getting-started/network-information.md",
+    "https://docs.gokite.ai/"
    ]
   },
   {
@@ -30596,7 +31211,15 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
-   }
+   },
+   "intro": {
+    "en": "Ritual Chain is a layer-1 blockchain that lets smart contracts use AI models and run autonomous agents. The Ritual Foundation supports its development.",
+    "zh": "Ritual Chain 是一条一层区块链，让智能合约能够调用 AI 模型、运行自主智能体。Ritual Foundation 支持其开发。"
+   },
+   "intro_sources": [
+    "https://docs.ritualfoundation.org/",
+    "https://ritualfoundation.org/"
+   ]
   },
   {
    "id": "q-bitx",
@@ -30854,6 +31477,13 @@
       "zh": "长度和接口兼容，一致性未测试"
      }
     }
+   ],
+   "intro": {
+    "en": "Q-BitX (QBX) is a proof-of-work blockchain with its own coin that keeps Bitcoin-style SHA256d mining, with a 21 million coin limit and no premine. Its code is published in the q-bitx repository.",
+    "zh": "Q-BitX（QBX）是沿用比特币式 SHA256d 挖矿的工作量证明区块链，总量上限 2,100 万枚，无预挖，代码公开。"
+   },
+   "intro_sources": [
+    "https://github.com/q-bitx/Source-/blob/main/README.md"
    ]
   },
   {
@@ -31425,6 +32055,15 @@
       "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
      }
     }
+   ],
+   "intro": {
+    "en": "Verona, formerly XION, is a blockchain built with the Cosmos SDK stack that describes itself as an \"intelligence layer for AI\", letting users own verified data and reuse it.",
+    "zh": "Verona（原名 XION）是基于 Cosmos SDK 体系的区块链，自称“AI 的智能层”，让用户拥有经过验证的数据并重复使用。"
+   },
+   "intro_sources": [
+    "https://docs.burnt.com/llms.txt",
+    "https://github.com/burnt-labs/xion/blob/main/README.md",
+    "https://docs.verona.dev/en/about-verona/overview.md"
    ]
   },
   {
@@ -31704,6 +32343,14 @@
       "zh": "登记了投票密钥的验证者也用它签投票；Ed25519 仍是必需的。"
      }
     }
+   ],
+   "intro": {
+    "en": "ZETAPHY is a Cosmos-based, Ethereum-compatible blockchain from a project in Thailand. Its mainnet genesis was on 13 November 2026.",
+    "zh": "ZETAPHY 是基于 Cosmos、兼容以太坊虚拟机的区块链，出自泰国的一个项目。主网创世于 2026 年 11 月 13 日。"
+   },
+   "intro_sources": [
+    "https://github.com/pospos191-alt/zetaphy/blob/main/README.md",
+    "https://github.com/pospos191-alt/zetaphy/blob/main/docs/ZETAPHY-MAINNET-NOTICE.md"
    ]
   },
   {
@@ -32041,7 +32688,15 @@
      "source_url": "https://github.com/AztecProtocol/governance"
     }
    ],
-   "x_talk": []
+   "x_talk": [],
+   "intro": {
+    "en": "Aztec is a layer-2 network on Ethereum for applications with programmable privacy, where private functions run on the user's own device. Its live mainnet is called Alpha.",
+    "zh": "Aztec 是建在以太坊上的二层网络，用于开发可自定义隐私的应用，私密计算在用户自己的设备上完成。现行主网名为 Alpha。"
+   },
+   "intro_sources": [
+    "https://docs.aztec.network/",
+    "https://docs.aztec.network/networks"
+   ]
   },
   {
    "id": "quantum-bitcoin",
@@ -32506,7 +33161,15 @@
      "source_url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v2.5.0"
     }
    ],
-   "sig_sets": []
+   "sig_sets": [],
+   "intro": {
+    "en": "Nimiq is a payment protocol designed to work on the web, with its own coin, NIM. Its current chain uses proof-of-stake with the Albatross consensus algorithm, developed in the open-source Nimiq repositories.",
+    "zh": "Nimiq 是面向网页使用的支付协议，原生代币为 NIM。现行链采用基于 Albatross 共识算法的权益证明，在 Nimiq 开源代码库中开发。"
+   },
+   "intro_sources": [
+    "https://github.com/nimiq/core-rs-albatross/blob/albatross/README.md",
+    "https://www.nimiq.com/"
+   ]
   },
   {
    "id": "rime-network",
