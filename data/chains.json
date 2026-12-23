@@ -85,13 +85,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "BIP 363 (SHRINCS, a hash-based signature scheme) was proposed as pull request #2407 in the BIPs repository; the number was assigned on 2026-12-15 and it is not merged.",
-    "zh": "BIP 363（SHRINCS 哈希签名方案）以 PR #2407 提交到 BIP 库；编号于 2026-12-15 分配，尚未合并。",
+    "date": "2026-12-17",
+    "text": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
+    "zh": "十位开发者的设计改版并改名 Waystone：P2MR 输出可以用 secp521r1（更大的传统曲线）、基于哈希的 SHRINCS，或两者一起用。能停用该曲线的规则（Tripwire）被拿掉，SHRINCS 分支从必须改为可选。",
     "pq": "core",
     "news": {
-     "en": "Bitcoin's quantum-resistant SHRINCS signature draft received an official number, BIP 363; not merged.",
-     "zh": "比特币抗量子签名草案 SHRINCS 获得正式编号 BIP 363；尚未合并。"
+     "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
+     "zh": "比特币开发者改版升级设计并改名 Waystone：抗量子签名 SHRINCS 从必须改为可选。"
     }
    },
    "milestones": [
@@ -260,6 +260,25 @@
      "news": {
       "en": "Bitcoin's quantum-resistant SHRINCS signature draft received an official number, BIP 363; not merged.",
       "zh": "比特币抗量子签名草案 SHRINCS 获得正式编号 BIP 363；尚未合并。"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
+     "zh": "十位开发者的设计改版并改名 Waystone：P2MR 输出可以用 secp521r1（更大的传统曲线）、基于哈希的 SHRINCS，或两者一起用。能停用该曲线的规则（Tripwire）被拿掉，SHRINCS 分支从必须改为可选。",
+     "status": {
+      "en": "Proposal on a forum; no BIP yet",
+      "zh": "论坛上的提案；还没有 BIP"
+     },
+     "source_url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
+      "zh": "比特币开发者改版升级设计并改名 Waystone：抗量子签名 SHRINCS 从必须改为可选。"
      }
     }
    ],
@@ -17109,11 +17128,12 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level: block and finality signatures use ML-DSA-44, per the project's docs; the block signature is also read by us. Classical Sr25519/Ed25519 stay the default for accounts.",
-    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层：据项目文档，区块与终局投票签名用 ML-DSA-44；其中区块签名我们已读到。账户默认仍是 Sr25519/Ed25519。"
+    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024 for new accounts; ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s on an existing one. Validator level: block and finality signatures use ML-DSA-44, per the project's docs; the block signature is also read by us. Classical Sr25519/Ed25519 stay the default for accounts.",
+    "zh": "账户层（可选）：新账户用 ML-DSA-65 和原版 Falcon-512/1024；现有账户可挂 ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s。验证者层：据项目文档，区块与终局投票签名用 ML-DSA-44；其中区块签名我们已读到。账户默认仍是 Sr25519/Ed25519。"
    },
    "algo_chips": [
     "fips204",
+    "fips205",
     "falcon"
    ],
    "consensus": {
@@ -17121,22 +17141,22 @@
     "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
-    "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. Transactions from that account are authorized by the post-quantum signature.",
-    "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
+    "en": "With btcli, a holder can attach an ML-DSA-44 key to an existing account and keep its address, or create an ML-DSA-65 or Falcon wallet and move TAO into it. Transactions from that account are then authorized by the post-quantum signature.",
+    "zh": "持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变；也可以新建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去。之后这个账户发出的交易由抗量子签名授权。"
    },
    "agility": "yes",
    "note": {
-    "en": "Mainnet’s runtime (v507, read at block 9,735,000 on 2026-12-16) has a call that binds an ML-DSA-65 key to an existing account and keeps its address; no account had used it at that block. A second path, which proves ownership from the old seed, works only after Sudo freezes the old signatures. The project’s docs call the code an unaudited prototype. Falcon here is the original format, not FIPS 206.",
-    "zh": "主网运行时（v507，2026-12-16 在区块 9,735,000 读取）带有给现有账户绑定 ML-DSA-65 密钥、地址不变的功能；到该区块还没有账户用过。另一条用旧助记词证明归属的路，要等 Sudo 冻结旧签名后才能用。项目文档称这部分代码是未经审计的原型。这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "At mainnet block 9,786,124 (2026-12-23) one account had attached an ML-DSA-44 key and one had committed to an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
+    "zh": "到主网第 9,786,124 个区块（2026-12-23），一个账户挂上了 ML-DSA-44 密钥，一个账户登记了 ML-DSA-65 密钥的承诺；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
-     "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. Transactions from that account are authorized by the post-quantum signature.",
-     "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
+     "en": "With btcli, a holder can attach an ML-DSA-44 key to an existing account and keep its address, or create an ML-DSA-65 or Falcon wallet and move TAO into it. Transactions from that account are then authorized by the post-quantum signature.",
+     "zh": "持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变；也可以新建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去。之后这个账户发出的交易由抗量子签名授权。"
     },
     "watch": {
-     "en": "Mainnet’s runtime (v507, read at block 9,735,000 on 2026-12-16) has a call that binds an ML-DSA-65 key to an existing account and keeps its address; no account had used it at that block. A second path, which proves ownership from the old seed, works only after Sudo freezes the old signatures. The project’s docs call the code an unaudited prototype. Falcon here is the original format, not FIPS 206.",
-     "zh": "主网运行时（v507，2026-12-16 在区块 9,735,000 读取）带有给现有账户绑定 ML-DSA-65 密钥、地址不变的功能；到该区块还没有账户用过。另一条用旧助记词证明归属的路，要等 Sudo 冻结旧签名后才能用。项目文档称这部分代码是未经审计的原型。这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "At mainnet block 9,786,124 (2026-12-23) one account had attached an ML-DSA-44 key and one had committed to an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
+     "zh": "到主网第 9,786,124 个区块（2026-12-23），一个账户挂上了 ML-DSA-44 密钥，一个账户登记了 ML-DSA-65 密钥的承诺；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "Per the design docs, a holder can create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it. Not verified here: a live mainnet transaction signed this way.",
@@ -17162,13 +17182,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Per the subtensor docs, block producers and finalizers sign blocks with ML-DSA-44 from this date; wallets stay classical by default.",
-    "zh": "据 subtensor 文档，自此日起出块和最终确认节点用 ML-DSA-44 签名区块；钱包默认仍是传统签名。",
+    "date": "2026-12-18",
+    "text": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673; at block 9,786,124 (23 December) it was still the only one. The project's guide calls this optional and says most holders should wait.",
+    "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块；到第 9,786,124 个区块（12 月 23 日）仍只有它一个。项目指南写明这是可选的，多数持币人应该再等等。",
     "pq": "core",
     "news": {
-     "en": "Bittensor's docs say its blocks are now signed with ML-DSA-44.",
-     "zh": "据 Bittensor 文档，其区块现已用 ML-DSA-44 签名。"
+     "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address; one account has done it.",
+     "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变；已有一个账户这样做。"
     }
    },
    "milestones": [
@@ -17291,6 +17311,28 @@
       "zh": "据 Bittensor 文档，其区块现已用 ML-DSA-44 签名。"
      },
      "pq": "core"
+    },
+    {
+     "date": "2026-12-18",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673; at block 9,786,124 (23 December) it was still the only one. The project's guide calls this optional and says most holders should wait.",
+     "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块；到第 9,786,124 个区块（12 月 23 日）仍只有它一个。项目指南写明这是可选的，多数持币人应该再等等。",
+     "status": {
+      "en": "On mainnet; read from the chain",
+      "zh": "主网已有；从链上读到"
+     },
+     "source_url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
+     "extra_sources": [
+      "https://github.com/RaoFoundation/subtensor/blob/7c3f936864233a2b77f036fe94d1c10383eb3592/pallets/pq-keys/src/lib.rs#L603-L647",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9750673"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address; one account has done it.",
+      "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变；已有一个账户这样做。"
+     }
     }
    ],
    "unverified": [
@@ -17426,11 +17468,11 @@
    "last_reviewed": "2026-12-23",
    "migration": {
     "value": "available",
-    "en": "A holder creates an ML-DSA-65 or Falcon account and transfers TAO to it; a new scheme is a new identity. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
-    "zh": "持币人新建 ML-DSA-65 或 Falcon 账户，再把 TAO 转过去；换签名方案就是换新身份。带密钥轮换的账户要交永久锁定的注册押金，默认 0.2 TAO。",
-    "source_url": "https://github.com/RaoFoundation/subtensor/blob/24e1fc7b12ea7ce9d390925dac602ba961997824/docs/design/ml-dsa-accounts-spec.md#L77-L83",
+    "en": "Two ways: attach an ML-DSA-44 key to an existing account, which keeps its address and cannot be undone; or create an ML-DSA-65 or Falcon account and transfer TAO to it. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
+    "zh": "两条路：给现有账户挂上 ML-DSA-44 密钥，地址不变，不能撤销；或者新建 ML-DSA-65 或 Falcon 账户，再把 TAO 转过去。带密钥轮换的账户要交永久锁定的注册押金，默认 0.2 TAO。",
+    "source_url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
     "grade": "primary",
-    "date": "2026-11-05"
+    "date": "2026-12-18"
    },
    "audit": {
     "value": "none_found",
@@ -17536,6 +17578,41 @@
      "params": "ML-DSA-44 (1312 B, 2420 B)",
      "param_std": true,
      "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "First used at block 9,750,673 (2026-12-18)",
+      "zh": "第 9,750,673 个区块首次使用（2026-12-18）"
+     },
+     "since_date": "2026-12-18",
+     "source": "https://github.com/RaoFoundation/subtensor/blob/7c3f936864233a2b77f036fe94d1c10383eb3592/pallets/pq-keys/src/lib.rs#L603-L647",
+     "note": {
+      "en": "Attached to an existing account; the address stays the same.",
+      "zh": "挂到现有账户上，地址不变。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Read on mainnet 2026-12-23; no account had used it",
+      "zh": "2026-12-23 从主网读到；还没有账户用过"
+     },
+     "source": "https://github.com/RaoFoundation/subtensor/blob/7c3f936864233a2b77f036fe94d1c10383eb3592/pallets/pq-keys/src/lib.rs#L603-L647",
+     "note": {
+      "en": "Attached to an existing account; the address stays the same.",
+      "zh": "挂到现有账户上，地址不变。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
      "role": "validators",
      "since": {
       "en": "Seen live 2026-12-17; start date not found",
@@ -17549,8 +17626,8 @@
     }
    ],
    "agility_note": {
-    "en": "Accounts opt in per key: an ML-DSA-65 or Falcon key can be bound to an existing address, and the default key types stay valid.",
-    "zh": "账户按密钥自行选用：ML-DSA-65 或 Falcon 密钥可以绑定到现有地址，默认密钥类型仍然有效。"
+    "en": "Accounts opt in per key: an ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s key can be bound to an existing address, and the default key types stay valid.",
+    "zh": "账户按密钥自行选用：ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s 密钥可以绑定到现有地址，默认密钥类型仍然有效。"
    },
    "intro": {
     "en": "Bittensor is an open network where independent subnets produce digital goods such as compute and predictions, rewarded in its coin TAO. Its chain code is kept by the Rao Foundation.",

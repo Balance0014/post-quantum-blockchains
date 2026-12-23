@@ -903,8 +903,8 @@
     "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
    },
    "old_coins": {
-    "value": "new_address",
-    "url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
+    "value": "both",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx"
    }
   },
   "cronos": {

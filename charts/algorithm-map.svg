@@ -10,7 +10,7 @@
 <rect x="86.1" y="124" width="12" height="12" fill="#2a78d6" rx="2"/>
 <text x="104.1" y="134" font-size="12.5" fill="#52514e">Lattice-based (51)</text>
 <rect x="230.9" y="124" width="12" height="12" fill="#eb6834" rx="2"/>
-<text x="248.9" y="134" font-size="12.5" fill="#52514e">Hash-based (43)</text>
+<text x="248.9" y="134" font-size="12.5" fill="#52514e">Hash-based (44)</text>
 <rect x="367.6" y="124" width="12" height="12" fill="#1baf7a" rx="2"/>
 <text x="385.6" y="134" font-size="12.5" fill="#52514e">Multivariate (3)</text>
 <rect x="493.2" y="124" width="12" height="12" fill="#8f8d86" rx="2"/>
@@ -31,13 +31,13 @@
 <text x="44" y="312" font-size="11" fill="#52514e">Akash Network, Q-BitX, Verona, Sonic, Neo, BTX</text>
 <rect x="489" y="186" width="439" height="118" fill="#fdf0eb" rx="6"/>
 <rect x="489" y="186" width="4" height="118" fill="#eb6834" rx="2"/>
-<text x="501" y="204" font-size="13" fill="#0b0b0b" font-weight="700">Hash-based · 43</text>
+<text x="501" y="204" font-size="13" fill="#0b0b0b" font-weight="700">Hash-based · 44</text>
 <text x="501" y="222" font-size="11" fill="#52514e">Bitcoin, Ethereum, BNB Chain, XRP Ledger, TRON, Hyperliquid, Zcash,</text>
 <text x="501" y="237" font-size="11" fill="#52514e">Dogecoin, Starknet, Nervos CKB, Mochimo, QRL, Cellframe, Quantus, Bitcoin</text>
 <text x="501" y="252" font-size="11" fill="#52514e">Cash, Ethereum Classic, Dash, Kaspa, Cardano, Polkadot, TON, Sui, XDC</text>
-<text x="501" y="267" font-size="11" fill="#52514e">Network, Polygon PoS, Stacks, X Layer, Pearl, Qbit, Aere Network, Minima,</text>
-<text x="501" y="282" font-size="11" fill="#52514e">Flare, Aptos, Bitcoin SV, Tezos, Sei, Monad, Conflux, Verona, Sonic, Zano,</text>
-<text x="501" y="297" font-size="11" fill="#52514e">Kusama, BTX, Midstate</text>
+<text x="501" y="267" font-size="11" fill="#52514e">Network, Bittensor, Polygon PoS, Stacks, X Layer, Pearl, Qbit, Aere Network,</text>
+<text x="501" y="282" font-size="11" fill="#52514e">Minima, Flare, Aptos, Bitcoin SV, Tezos, Sei, Monad, Conflux, Verona, Sonic,</text>
+<text x="501" y="297" font-size="11" fill="#52514e">Zano, Kusama, BTX, Midstate</text>
 <rect x="489" y="314" width="439" height="43" fill="#e8f7f2" rx="6"/>
 <rect x="489" y="314" width="4" height="43" fill="#1baf7a" rx="2"/>
 <text x="501" y="332" font-size="13" fill="#0b0b0b" font-weight="700">Multivariate · 3</text>
@@ -91,7 +91,7 @@
 <circle cx="107" cy="938.5" r="5.7" fill="#8f8d86" fill-opacity="0.85"><title>Ed25519: public key 32 bytes, signature 64 bytes, 0 chains</title></circle>
 <text x="115.7" y="942.5" font-size="10" fill="#52514e">Ed25519</text>
 <circle cx="107" cy="751.1" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>SLH-DSA-SHA2-128s-bounded30 (Qbit): public key 32 bytes, signature 3,680 bytes, 1 chains</title></circle>
-<circle cx="107" cy="716" r="14.5" fill="#eb6834" fill-opacity="0.85"><title>SLH-DSA-SHA2-128s: public key 32 bytes, signature 7,856 bytes, 25 chains</title></circle>
+<circle cx="107" cy="716" r="14.7" fill="#eb6834" fill-opacity="0.85"><title>SLH-DSA-SHA2-128s: public key 32 bytes, signature 7,856 bytes, 26 chains</title></circle>
 <circle cx="107" cy="680.1" r="6.6" fill="#eb6834" fill-opacity="0.85"><title>SLH-DSA-SHA2-128f: public key 32 bytes, signature 17,088 bytes, 2 chains</title></circle>
 <circle cx="107" cy="680.1" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>SPHINCS+-SHA2-128f: public key 32 bytes, signature 17,088 bytes, 1 chains</title></circle>
 <circle cx="123.9" cy="716.3" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>Bonsai (Zcash): public key 40 bytes, signature 7,812 bytes, 1 chains</title></circle>
