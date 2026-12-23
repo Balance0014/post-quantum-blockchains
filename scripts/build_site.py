@@ -4092,6 +4092,10 @@ def main():
     for name, group in (('sitemap.xml', urls),):
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(group) + '\n</urlset>\n', encoding='utf-8')
+    # beside the sitemap, the signature of each page's words: the next deploy compares it with its own and tells search engines
+    # about the pages that differ, not about all of them (scripts/indexnow.py)
+    if PD.LEDGER.exists():
+        shutil.copyfile(PD.LEDGER, out / 'page-dates.json')
     # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked
     for mk in MARKERS:
         dest = out / '_' / mk / 'index.html'
