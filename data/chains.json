@@ -10889,8 +10889,8 @@
     "zh": "ECIPs PR #592 于 2026-12-19 合并，加入草案 ECIP-1131、1132、1133，作为抗量子账户路径；还没定分叉区块，只有 fukuii 客户端实现。"
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None in use. Draft ECIP-1133 would let accounts opt in to leanSPHINCS.",
+    "zh": "还没有启用。ECIP-1133 草案提出账户可自愿使用 leanSPHINCS。"
    },
    "algo_chips": [
     "none"
@@ -10904,7 +10904,7 @@
     "en": "Nothing post-quantum at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
     "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Pull request #592 was merged on 2026-12-19 as three Draft ECIPs. Outside contributor GravityLabLLC's #557 is a separate open draft. Even if a draft precompile were adopted, ordinary accounts would still use their existing keys.",
     "zh": "PR #592 于 2026-12-19 以三份草案 ECIP 合并。外部贡献者 GravityLabLLC 的 #557 是另一份未合并草稿。即使预编译草案被采纳，普通账户仍用原有密钥。"
@@ -11195,6 +11195,30 @@
      "en": "GitHub · ethereumclassic/ECIPs · ECIP-1133",
      "zh": "GitHub · ethereumclassic/ECIPs · ECIP-1133"
     }
+   },
+   "sig_sets": [
+    {
+     "scheme": "leanSPHINCS",
+     "family": "hash",
+     "params": "as defined in EIP-8141",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "Draft ECIP-1133, 2026-12-19",
+      "zh": "ECIP-1133 草案，2026-12-19"
+     },
+     "since_date": "2026-12-19",
+     "source": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+     "note": {
+      "en": "Opt-in accounts through frame transactions; draft proposal.",
+      "zh": "通过帧交易自愿使用的账户；提案还是草案。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a network upgrade; ECIP-1133 is still a draft.",
+    "zh": "需要网络升级；ECIP-1133 还是草案。"
    }
   },
   {
@@ -13471,7 +13495,7 @@
     "en": "Nothing post-quantum at the protocol level. DOT accounts sign with Sr25519, Ed25519 or ECDSA keys, and none of these is post-quantum.",
     "zh": "协议层面暂无。DOT 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The plans do not agree yet. Parity's post of 9 December names ML-DSA keys for accounts and validators. RFC #165, the only concrete account design, is an open draft that proposes SLH-DSA-SHAKE-128s first and Falcon hybrid accounts only after NIST finalizes FN-DSA.",
     "zh": "几份计划还不一致。Parity 12 月 9 日的文章说账户和验证者都用 ML-DSA 密钥。目前唯一具体的账户方案 RFC #165 仍是未合并的草案，它先提议 SLH-DSA-SHAKE-128s，等 NIST 定稿 FN-DSA 之后才加 Falcon 混合账户。"
@@ -13672,7 +13696,49 @@
      "source_url": "https://github.com/polkadot-fellows/RFCs/tree/main/text",
      "nothing_found": true
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Parity roadmap, 2026-12-09",
+      "zh": "Parity 路线图，2026-12-09"
+     },
+     "since_date": "2026-12-09",
+     "source": "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era",
+     "note": {
+      "en": "Accounts: users will be able to switch to ML-DSA keys. No parameter set is given.",
+      "zh": "账户：用户将可以换用 ML-DSA 密钥。没有写参数。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft RFC #165, last changed 2026-12-08",
+      "zh": "RFC #165 草案，最近改于 2026-12-08"
+     },
+     "since_date": "2026-12-08",
+     "source": "https://github.com/polkadot-fellows/RFCs/pull/165",
+     "note": {
+      "en": "Accounts, in an open draft; hybrid Falcon accounts would follow.",
+      "zh": "账户，写在未合并的草案里；之后再加 Falcon 混合账户。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a runtime upgrade; RFC #165 is still an open draft.",
+    "zh": "需要运行时升级；RFC #165 还是未合并的草案。"
+   }
   },
   {
    "id": "cosmos",
@@ -14033,7 +14099,7 @@
     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum.",
     "zh": "ICP 账户和神经元由椭圆曲线密钥控制，网络用门限 BLS 签名认证状态，两者都不抗量子。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature.",
     "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。"
@@ -14272,7 +14338,31 @@
      "source_url": "https://github.com/dfinity/ic/issues?q=quantum",
      "nothing_found": true
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Merged code, 2026-12-14",
+      "zh": "已合并的代码，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://github.com/dfinity/ic/pull/12490",
+     "note": {
+      "en": "User messages and delegations. The library is merged; nothing uses it yet.",
+      "zh": "用户消息和委托的签名。验签库已合并，还没有地方用它。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a protocol upgrade; the merged code is not connected yet.",
+    "zh": "需要协议升级；已合并的代码还没有接入。"
+   }
   },
   {
    "id": "stellar",
@@ -15730,7 +15820,7 @@
     "en": "Hedera accounts use Ed25519 or ECDSA secp256k1 keys, and Hedera itself says neither is quantum-resistant.",
     "zh": "Hedera 账户用 Ed25519 或 ECDSA secp256k1 密钥，Hedera 官方也说两者都不抗量子。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Claims that Hedera is \"quantum-resistant\" refer to its SHA-384 hashing; account keys and transaction signatures are not post-quantum.",
     "zh": "「Hedera 抗量子」的说法指的是它用 SHA-384 做哈希；账户密钥和交易签名并不抗量子。"
@@ -16008,7 +16098,31 @@
      "date": "2026-06-09",
      "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1437"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft HIP-1594, 2026-12-16",
+      "zh": "HIP-1594 草案，2026-12-16"
+     },
+     "since_date": "2026-12-16",
+     "source": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+     "note": {
+      "en": "Opt-in keys for accounts, tokens and topics; open draft.",
+      "zh": "账户、代币和主题可自愿使用的密钥；草案未合并。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a network upgrade; HIP-1594 is still an open draft.",
+    "zh": "需要网络升级；HIP-1594 还是未合并的草案。"
+   }
   },
   {
    "id": "xdc-network",
@@ -16025,8 +16139,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "None for holders (Falcon prototype for validator signatures)",
-    "zh": "持币人暂无（验证者签名有 Falcon 原型）"
+    "en": "None for holders. An open branch adds XMSS signatures for validators; an earlier prototype used Falcon.",
+    "zh": "持币人暂无。未合并的分支为验证者加入 XMSS 签名；更早的原型用的是 Falcon。"
    },
    "algo_chips": [
     "none"
@@ -16040,7 +16154,7 @@
     "en": "XDC accounts are Ethereum-style secp256k1 accounts, and no post-quantum signing has been merged into the node software. A third-party contract wallet exists on the Apothem testnet only.",
     "zh": "XDC 账户是以太坊式的 secp256k1 账户，节点软件也没有合入任何抗量子签名。Apothem 测试网上有第三方合约钱包，主网没有。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "A developer article of 2026-12-14 describes a smart-contract wallet that needs both an ECDSA and an ML-DSA-65 signature, deployed on the Apothem testnet; it is not a protocol feature. Pages on xdc.network mark post-quantum precompiles as done yet \"Upcoming\"; we found no matching XIP or merged code. Its page reviewed on 15 December 2026 also reports seven signature approaches on eight devnets and says that no activation date is confirmed; we found no devnet that the public can reach.",
     "zh": "2026-12-14 一篇开发者文章介绍了部署在 Apothem 测试网的智能合约钱包，要求同时有 ECDSA 和 ML-DSA-65 签名；它不是协议功能。xdc.network 页面把抗量子预编译打了勾，同时又标为「即将开始」；我们没有找到对应的 XIP 或已合并的代码。它 2026-12-15 复核的页面还称在 8 个开发网上试了 7 种签名做法，并写明没有确定的激活日期；我们没找到公众能连上的开发网。"
@@ -16189,7 +16303,31 @@
      "source_url": "https://github.com/XDC-Community/XIPs.github.io",
      "nothing_found": true
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "XMSS",
+     "family": "hash",
+     "params": "SHA-256, n=32, w=16, height 20 (65 B, 2820 B)",
+     "param_std": true,
+     "track": "hash",
+     "role": "proposed",
+     "since": {
+      "en": "Open code, 2026-12-15",
+      "zh": "未合并的代码，2026-12-15"
+     },
+     "since_date": "2026-12-15",
+     "source": "https://github.com/XinFinOrg/XDPoSChain/commit/a398a1444d8713f86eda6b731bbce38ca71b978a",
+     "note": {
+      "en": "Validators only. RFC 8391 construction with the client's own encoding; the tree height can be changed.",
+      "zh": "只用于验证者。按 RFC 8391 构造，编码是客户端自己的；树高可以调。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a network upgrade; the validator code is in a branch that has not been merged.",
+    "zh": "需要网络升级；验证者代码还在未合并的分支里。"
+   }
   },
   {
    "id": "canton-network",
@@ -18338,8 +18476,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "None in the protocol. ML-DSA-65 for block signers is in an open pull request. A vault contract on testnet checks LMS signatures (NIST SP 800-208); an earlier mainnet demo used Lamport one-time signatures.",
-    "zh": "协议层尚未启用。区块签名者用的 ML-DSA-65 还在未合并的 PR 里。测试网上的保险库合约验 LMS 签名（NIST SP 800-208）；更早的主网演示用的是 Lamport 一次性签名。"
+    "en": "None in the protocol. A draft proposal adds ML-DSA-44 and ML-DSA-65 for accounts, and an open pull request ML-DSA-65 for block signers; the roadmap also plans SLH-DSA. A vault contract on testnet checks LMS signatures (NIST SP 800-208); an earlier mainnet demo used Lamport one-time signatures.",
+    "zh": "协议层尚未启用。提案草案为账户加入 ML-DSA-44 和 ML-DSA-65，未合并的 PR 为区块签名者加入 ML-DSA-65；路线图还计划支持 SLH-DSA。测试网上的保险库合约验 LMS 签名（NIST SP 800-208）；更早的主网演示用的是 Lamport 一次性签名。"
    },
    "algo_chips": [
     "fips204"
@@ -18353,7 +18491,7 @@
     "en": "Nothing at account level. Stacks accounts use secp256k1 signatures.",
     "zh": "账户层面没有。Stacks 账户使用 secp256k1 签名。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The vault on testnet needs two keys to move coins: the usual wallet key and an LMS key. It is a contract, not a change to accounts: the usual key still signs the transaction and pays the fee, so it does not count as stage 3. The upgrade needs a SIP that is not approved yet.",
     "zh": "测试网上的保险库要两把密钥才能动币：平时的钱包密钥和一把 LMS 密钥。它是合约，不是账户本身的改动：交易和手续费仍由平时的密钥签，所以不算阶段 3。升级要靠 SIP，目前还没有通过。"
@@ -18665,6 +18803,48 @@
      "zh": "Stacks Labs：抗量子路线图"
     },
     "supports": "Stacks Labs roadmap, updated 2026-12-21: block authorization, Clarity verification and native transaction signing in one network upgrade targeted for 31 March 2027."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft SIP #287 and roadmap, 2026-12-21",
+      "zh": "SIP #287 草案和路线图，2026-12-21"
+     },
+     "since_date": "2026-12-21",
+     "source": "https://github.com/stacksgov/sips/pull/287",
+     "note": {
+      "en": "Accounts, the default in the draft; ML-DSA-65 is the second option.",
+      "zh": "账户，草案里的默认选择；另一个选项是 ML-DSA-65。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Roadmap, 2026-12-21",
+      "zh": "路线图，2026-12-21"
+     },
+     "since_date": "2026-12-21",
+     "source": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+     "note": {
+      "en": "Transaction signing is planned for SLH-DSA as well.",
+      "zh": "交易签名也计划支持 SLH-DSA。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a network upgrade; the draft SIP and the signer code are not merged.",
+    "zh": "需要网络升级；SIP 草案和签名者代码都没有合并。"
    }
   },
   {
@@ -22510,8 +22690,8 @@
     "zh": "Filecoin 自己的博客（2026-12-11）发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
    },
    "algo": {
-    "en": "ML-DSA-65 or SLH-DSA under evaluation (leanXMSS, leanSPHINCS also considered)",
-    "zh": "评估中：ML-DSA-65 或 SLH-DSA（也在考虑 leanXMSS、leanSPHINCS）"
+    "en": "ML-DSA-65 or SLH-DSA under evaluation; an early draft proposal names leanSPHINCS and leanXMSS.",
+    "zh": "评估中：ML-DSA-65 或 SLH-DSA；另有一份早期提案草稿写的是 leanSPHINCS 和 leanXMSS。"
    },
    "algo_chips": [
     "none"
@@ -22795,8 +22975,8 @@
     "zh": "Flare 自己的博客（2026-12-14）发表抗量子计划，目标 2027 年第二季度，官方文档也列出它 2022 年的混合方案论文；但没有公开的改进提案、客户端代码或测试网。"
    },
    "algo": {
-    "en": "None yet",
-    "zh": "尚无抗量子方案"
+    "en": "None in use. The roadmap plans ML-DSA and SLH-DSA checks for contracts first.",
+    "zh": "还没有启用。路线图计划先让合约能验 ML-DSA 和 SLH-DSA 签名。"
    },
    "algo_chips": [
     "none"
@@ -22809,7 +22989,7 @@
     "en": "Nothing post-quantum at the protocol level; Flare's plan targets Q2 2027.",
     "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and no code was found.",
     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有发现代码。"
@@ -22981,7 +23161,49 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1) on the C-Chain, its EVM library",
      "url": "https://github.com/ava-labs/libevm/blob/728bc61b2cf4bf429e14f93ac97c972e284017e2/core/types/transaction_signing.go#L129"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Roadmap, 2026-12-14",
+      "zh": "路线图，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://flare.network/news/flares-path-to-post-quantum",
+     "note": {
+      "en": "Signature checks for contracts first; no parameter set is given.",
+      "zh": "先给合约验签用；没有写参数。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Roadmap, 2026-12-14",
+      "zh": "路线图，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "source": "https://flare.network/news/flares-path-to-post-quantum",
+     "note": {
+      "en": "Signature checks for contracts first; no parameter set is given.",
+      "zh": "先给合约验签用；没有写参数。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a network upgrade that adds the precompiles; the roadmap gives no date.",
+    "zh": "需要网络升级来加入预编译合约；路线图没有写日期。"
+   }
   },
   {
    "id": "vechain",
@@ -23720,7 +23942,7 @@
     "en": "Nothing post-quantum at the protocol level; the migration plan is published but not yet built.",
     "zh": "协议层没有；迁移计划已发布，但还没有实现。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Three phases: Foundation (Q1 2027), consensus (Q2 2027), accounts (from Q2 2027); targets, not commitments.",
     "zh": "分三阶段，2027 年起，是目标而非承诺。"
@@ -23829,7 +24051,31 @@
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
      "url": "https://github.com/provenance-io/cosmos-sdk/blob/9668a2b74846e06a82135de30ed3994dab002e0d/x/auth/ante/sigverify.go#L585"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Migration plan, 2026-12-09",
+      "zh": "迁移计划，2026-12-09"
+     },
+     "since_date": "2026-12-09",
+     "source": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+     "note": {
+      "en": "Validator and account keys; a plan, no code yet.",
+      "zh": "验证者和账户密钥；目前只是计划，还没有代码。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a chain upgrade; there is a plan but no code yet.",
+    "zh": "需要链升级；只有计划，还没有代码。"
+   }
   },
   {
    "id": "celestia",
@@ -23865,7 +24111,7 @@
     "en": "No. Accounts sign with ECDSA. ML-DSA-65 accounts are merged in celestia-app, but they are switched off and in no release yet.",
     "zh": "不能。账户仍用 ECDSA 签名。ML-DSA-65 账户的代码已合入 celestia-app，但默认关闭，也还没有版本包含它。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Celestia's post of 4 December 2026 plans the roll-out for late Q1 2027, with a governance vote before accounts can use it. From v14, planned for Q3 2027, it wants no new ECDSA accounts and the ability to freeze old ones, and in Q4 2027 a way to recover such accounts with a proof of the recovery phrase. These are plans.",
     "zh": "Celestia 2026-12-04 的文章计划 2027 年第一季度末推出，账户要能用还得先经治理投票。它打算从 v14（计划 2027 年第三季度）起不再允许新建 ECDSA 账户，并能冻结旧账户；第四季度再提供凭助记词证明找回账户的办法。这些都是计划。"
@@ -24062,7 +24308,31 @@
       "https://github.com/celestiaorg/celestia-app/blob/c280590bfbf7f3226d7a69d5d0839e9a7e359c85/docs/architecture/adr-035-post-quantum-user-accounts.md"
      ]
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Merged code, 2026-12-15",
+      "zh": "已合并的代码，2026-12-15"
+     },
+     "since_date": "2026-12-15",
+     "source": "https://github.com/celestiaorg/celestia-app/pull/8941",
+     "note": {
+      "en": "Accounts. Merged, switched off until a governance vote, not in a release yet.",
+      "zh": "账户。代码已合并，要治理投票才打开，还没有进正式版本。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs the v13 upgrade, and then a governance vote to switch ML-DSA-65 on.",
+    "zh": "需要先升级到 v13，再由治理投票打开 ML-DSA-65。"
+   }
   },
   {
    "id": "bittorrent-chain",
@@ -24239,7 +24509,7 @@
     "en": "Nothing to use yet: spending uses ECDSA on secp256k1. The BSV Association says it has spent coins from such scripts on mainnet, and calls that work experimental, not audited and not yet suitable for holding value.",
     "zh": "目前没有可用的：花费用的是 secp256k1 上的 ECDSA 签名。BSV 协会说它已在主网花费过这类脚本，并说明这项工作仍是实验性的、没有审计，还不适合存放资产。"
    },
-   "agility": "unknown",
+   "agility": "yes",
    "note": {
     "en": "The Association says an independent security review is planned in the same period, subject to auditor availability, and that it will not move coins on anyone's behalf. We have not read the mainnet spends it mentions.",
     "zh": "协会称同期计划做独立评审，要看审计方有没有时间；它不会替任何人移动币。它提到的主网花费，我们还没有读到。"
@@ -24346,7 +24616,49 @@
      "source_url": "https://github.com/bitcoin-sv/bitcoin-sv",
      "nothing_found": true
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "WOTS+",
+     "family": "hash",
+     "params": "parameter set not stated",
+     "param_std": false,
+     "track": "custom",
+     "role": "experimental",
+     "since": {
+      "en": "Roadmap, 2026-12-22",
+      "zh": "路线图，2026-12-22"
+     },
+     "since_date": "2026-12-22",
+     "source": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/",
+     "note": {
+      "en": "Holders, through locking scripts. The BSV Association says it has spent such scripts on mainnet as an experiment; not audited, and we have not checked the transactions.",
+      "zh": "持币人通过锁定脚本使用。BSV 协会称已在主网上做过实验性的花费；没有审计，我们也没有核过这些交易。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Roadmap, 2026-12-22",
+      "zh": "路线图，2026-12-22"
+     },
+     "since_date": "2026-12-22",
+     "source": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/",
+     "note": {
+      "en": "Holders, through locking scripts. The BSV Association says it has spent such scripts on mainnet as an experiment; not audited, and we have not checked the transactions.",
+      "zh": "持币人通过锁定脚本使用。BSV 协会称已在主网上做过实验性的花费；没有审计，我们也没有核过这些交易。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Locking scripts can check hash-based signatures with no change to the protocol, according to the BSV Association; ordinary addresses still use ECDSA.",
+    "zh": "BSV 协会称，锁定脚本不用改协议就能验证基于哈希的签名；普通地址仍用 ECDSA。"
+   }
   },
   {
    "id": "terra-classic",
