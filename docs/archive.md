@@ -14,6 +14,10 @@ GitHub Pages stops at 1 GB, unpacked. The archive is the part that grows with ev
   very slightly; text and lines read the same.
 - From 0.7.31 on, `scripts/archive.py` stores the PNGs with a palette, so the deploy serves them as they are. It needs
   Pillow and stops without it. A version is then about 10 MB.
+- The chain cards are more than four fifths of a version. The site serves them for the newest 10 versions
+  (`KEEP_CARDS` in `scripts/shrink_archive.py`). For an older version the deploy leaves them out: its page lists them with
+  links to the repository, which keeps every card, and an ID typed on /verify/ still finds its picture. `SHA256SUMS` then
+  lists the files that are served, and `SHA256SUMS.original` every file of the version. (From 0.7.31.)
 - `scripts/site_size.py <site>` measures the finished site. The preview of every pull request and the deploy fail at
   800 MB or more.
 

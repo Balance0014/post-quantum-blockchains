@@ -444,7 +444,7 @@ const UI = {
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
     arch_orig: (d) => [`This is the original, published on ${d}. `, "See the latest version", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
     arch_lede: (d, v) => `Every chart and share image we published with data version ${v} on ${d}, with its data files. What they show is never changed; newer data gets a new version.`,
-    arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_charts: "Charts",
+    arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_far: "The cards of this older version are kept in our GitHub repository. Each link opens the picture as we published it.", arch_charts: "Charts",
     vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, link preview image and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original from that data version: if a number, stage or sentence differs, the screenshot was changed.",
     vf_label: "ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". An ID looks like v0.7-C03 or v0.7-bitcoin.`, vf_list: "Versions we have published",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
@@ -829,7 +829,7 @@ const UI = {
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
     arch_orig: (d) => [`这是 ${d} 发布的原版；`, "最新版在这里", ""], arch_h: (v) => `数据版本 ${v}：发布时的原版图表`,
     arch_lede: (d, v) => `${d} 随数据版本 ${v} 发布的每张图和分享图，连同当时的数据文件。它们的内容不再改动；数据更新会换新的版本号。`,
-    arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_charts: "图表",
+    arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_far: "这个旧版本的卡片存放在我们的 GitHub 仓库里，每个链接打开当时发布的原图。", arch_charts: "图表",
     vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、链接预览图和链页阶段块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开那个数据版本的原件对照：数字、阶段或句子有不一样，就是截图被改过。",
     vf_label: "编号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。编号的样子是 v0.7-C03 或 v0.7-bitcoin。`, vf_list: "已发布的版本",
     data_llms: "页面、数据文件和每条链的阶段", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
@@ -5932,9 +5932,10 @@ function renderArchive() {
     ${charts.map((n) => `<section class="arch-i" id="${n}"><h3 class="mono">v${esc(v)}-${esc(n)}</h3>
       <img src="${dir}${n}${sfx}.png"${dim(n)} alt="v${esc(v)}-${esc(n)}" loading="lazy"><p class="dli">${ICON_DL}${dl(n)}</p></section>`).join("")}
     ${a.data && a.data.length ? `<h2>${esc(L("arch_data"))}</h2><ul class="arch-d">${a.data.map((f) => `<li><a class="mono" href="${dir}data/${f}" download>${esc(f)}</a></li>`).join("")}</ul>` : ""}
-    ${cards.length ? `<details class="dsc arch-fold"><summary><h2>${esc(L("arch_cards"))}</h2>${ICON_CHEV}</summary><div class="arch-c">${cards.map((n) => { const id = n.slice(6);
+    ${cards.length ? `<details class="dsc arch-fold"><summary><h2>${esc(L("arch_cards"))}</h2>${ICON_CHEV}</summary>${a.cards_at ? `<p>${esc(L("arch_far"))}</p><ul class="arch-d">${cards.map((n) => { const id = n.slice(6);
+      return `<li id="${id}"><a href="${a.cards_at}${n}${sfx}.png">${esc(nm(id))} <span class="mono">v${esc(v)}-${esc(id)}</span></a></li>`; }).join("")}</ul>` : `<div class="arch-c">${cards.map((n) => { const id = n.slice(6);
       return `<figure class="arch-i" id="${id}"><img src="${dir}${n}${sfx}.png" width="600" height="315" alt="${esc(nm(id))} · v${esc(v)}-${esc(id)}" loading="lazy">
-        <figcaption><b class="mono">v${esc(v)}-${esc(id)}</b> · ${esc(nm(id))}<span class="dli">${dl(n)}</span></figcaption></figure>`; }).join("")}</div></details>` : ""}
+        <figcaption><b class="mono">v${esc(v)}-${esc(id)}</b> · ${esc(nm(id))}<span class="dli">${dl(n)}</span></figcaption></figure>`; }).join("")}</div>`}</details>` : ""}
   </article></div>`);
 }
 /* ---------- /verify/: type the chart ID printed on an image, open its original ---------- */
