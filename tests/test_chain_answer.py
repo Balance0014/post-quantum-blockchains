@@ -67,7 +67,7 @@ class Rule(unittest.TestCase):
                 elif use == 'sdk':
                     self.assertRegex(a['en'], r'(?i)only a developer|SDK'); self.assertRegex(a['zh'], r'只核实到.*(?:SDK|开发)')
                 elif not use:
-                    self.assertRegex(a['en'], r'(?i)\bno wallet|does not|unaudited.*not for mainnet'); self.assertRegex(a['zh'], r'没核实到|不支持|不要用于主网')
+                    self.assertRegex(a['en'], r'(?i)\bno (?:official )?wallet|does not|unaudited.*not for mainnet'); self.assertRegex(a['zh'], r'没核实到|没有官方钱包|不支持|不要用于主网')
         self.assertFalse(ANS.limited({'en': 'Accounts can opt in; the old key stays the default.', 'zh': '账户可以自选；默认仍是旧密钥。'}))
 
     def test_each_answer_agrees_with_the_data(self):

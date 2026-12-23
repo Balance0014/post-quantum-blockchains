@@ -2,6 +2,7 @@
  "about": "The page title of each source page that a chain page or /changes/ links to without its own words (0.7.26: link text was built from the address, e.g. \"Solanas post quantum path in the ai era\"). Read from the page itself (og:title or <title>, site name dropped). A source not listed here is named by its site only, never by its address.",
  "titles": {
   "https://github.com/ethereum/EIPs/commit/4f04861db9": "EIP-8141 update in ethereum/EIPs",
+  "https://github.com/lightsail-network/manatee-wallet/commit/a511c3ec08d312da9b2f00de1b8814b085234309": "Manatee Wallet: record the mainnet deployment",
   "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754": "Voyager: Bramble account class",
   "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0048.md": "ZIP 48 in zcash/zips",
   "https://aere.network/audits.html": "AERE Network, Audit Status",

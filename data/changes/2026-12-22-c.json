@@ -461,7 +461,7 @@
     {
      "field": "data",
      "en": "We had said every transfer is signed with ML-DSA. Withdrawals from wormhole addresses carry a zero-knowledge proof instead of a signature, so the page now says ordinary transfers.",
-     "zh": "此前写着每笔转账都用 ML-DSA 签名。从 wormhole 地址转出用的是零知识证明，不是签名，所以改为普通转账。"
+     "zh": "此前写着每笔转账都用 ML-DSA 签名。从虫洞地址转出用的是零知识证明，不是签名，所以改为普通转账。"
     }
    ]
   },

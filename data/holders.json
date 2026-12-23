@@ -547,7 +547,7 @@
  "quantus": {
   "today": {
    "en": "Ordinary Quantus mainnet transfers are signed with ML-DSA-87 or ML-DSA-65, by default since the 9 September 2026 launch. Withdrawals from its wormhole addresses carry a zero-knowledge proof instead of a signature.",
-   "zh": "Quantus 主网的普通转账用 ML-DSA-87 或 ML-DSA-65 签名，自 2026 年 9 月 9 日上线起即为默认。从 wormhole 地址转出时用的是零知识证明，不是签名。"
+   "zh": "Quantus 主网的普通转账用 ML-DSA-87 或 ML-DSA-65 签名，自 2026 年 9 月 9 日上线起即为默认。从虫洞地址转出时用的是零知识证明，不是签名。"
   },
   "signal": {
    "en": "Watch Quantus node releases: SLH-DSA support was merged on 16 Dec 2026 (pull request #746) and is not yet in a release.",
@@ -1673,8 +1673,8 @@
    "zh": "账户用传统签名；抗量子地址类型还只是提议。"
   },
   "signs": {
-   "en": "Classical signatures",
-   "zh": "传统签名"
+   "en": "ECDSA (secp256k1) or BLS",
+   "zh": "ECDSA（secp256k1）或 BLS"
   },
   "when": {
    "en": "A roadmap is due in January 2027.",
@@ -1988,8 +1988,8 @@
    "zh": "提案中的验签只供合约使用；转账仍用传统密钥。"
   },
   "signs": {
-   "en": "Classical keys",
-   "zh": "传统密钥"
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
   }
  },
  "ozone-chain": {
@@ -2057,8 +2057,8 @@
    "zh": "账户和金库用传统签名；ML-DSA-65 账户还没合并。"
   },
   "signs": {
-   "en": "Classical signatures",
-   "zh": "传统签名"
+   "en": "ECDSA (secp256k1); vaults also use Ed25519",
+   "zh": "ECDSA（secp256k1）；金库还用 Ed25519"
   }
  },
  "decred": {

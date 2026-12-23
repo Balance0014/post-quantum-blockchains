@@ -21835,7 +21835,8 @@
     "filecoin-project/lotus (cloned 2026-12-02): same terms — one hit, TimeInMeshQuantum, a libp2p pubsub timing setting, unrelated",
     "filecoin-project org issues/PRs 'quantum' and 'post-quantum': only devgrants applications by outside teams (#2117, #2134, closed); none from core developers",
     "filecoin-project/filecoin-docs (cloned 2026-12-02): grepped post-quantum, quantum-resist, ML-DSA, Dilithium, SPHINCS, SLH-DSA, Falcon — no hits",
-    "2026-12-16: Filecoin blog post on the post-quantum plan read; FIPs discussions #1331 and #1333 read through the GitHub API (both are Discussions, not repository files or pull requests)"
+    "2026-12-16: Filecoin blog post on the post-quantum plan read; FIPs discussions #1331 and #1333 read through the GitHub API (both are Discussions, not repository files or pull requests)",
+    "2026-12-22: filecoin-project/specs @a9500283 content/algorithms/crypto/signatures.md and content/appendix/address.md read: account addresses are secp256k1 (ECDSA) or BLS keys"
    ],
    "sources": [
     "https://github.com/filecoin-project/FIPs",
@@ -24852,7 +24853,8 @@
     "docs.monad.xyz: the consensus, staking and gas pages were read; no post-quantum text found; the site's full text search was not available",
     "arXiv 2610.32803 'Quantum Cadence: Post-Quantum Consensus with Multiple Concurrent Proposers' (authors Jalalzai, Klenze, Komatovic; 2026-10-23) read at abstract level; affiliations are not shown on the pages we could read",
     "2026-12-16: monad-xyz/MIPs read at pinned commits; MIP-24 and MIP-27 are verification precompiles for contracts, not a way for holders to sign transfers",
-    "2026-12-22: category-labs/monad open pull requests #2966 (MIP-24) and #3014 (MIP-27) read; MIP-24 and MIP-27 are both at status Review"
+    "2026-12-22: category-labs/monad open pull requests #2966 (MIP-24) and #3014 (MIP-27) read; MIP-24 and MIP-27 are both at status Review",
+    "2026-12-22: category-labs/monad @a4170d13 category/execution/ethereum/core/ecrecover/impl.cpp read: a transaction's sender is recovered with secp256k1 (ECDSA)"
    ],
    "sources": [
     "https://github.com/category-labs/monad-bft",
@@ -25415,7 +25417,8 @@
     "docs.thorchain.org llms-full.txt (380 KB) searched for 'quantum': 0 hits",
     "GitLab issue and merge request search needs a sign-in, so those were not searched; github.com/thorchain/thornode is a stale mirror (last commit 2022-10-03)",
     "2026-12-16: GitLab API on thorchain/thornode: 521 merge requests by son-of-odin merged into develop (first 2020-09-24, latest 2026-12-15; 152 in 2026), and seven open post-quantum merge requests !5443, !5444, !5445, !5447, !5448, !5449 and !5451 created 2026-12-03",
-    "2026-12-22: GitLab API: !5443 merged 2026-12-21, !5514 and !5515 merged 2026-12-22, !5444 and !5445 closed, !5447, !5448, !5449, !5451 and !5516 to !5520 open"
+    "2026-12-22: GitLab API: !5443 merged 2026-12-21, !5514 and !5515 merged 2026-12-22, !5444 and !5445 closed, !5447, !5448, !5449, !5451 and !5516 to !5520 open",
+    "2026-12-22: thorchain/thornode docs/technical-faq.md @6ca584b6 read: accounts sign with secp256k1 (same as Cosmos); vaults support ECDSA (secp256k1) and EdDSA (Ed25519)"
    ],
    "sources": [
     "https://docs.thorchain.org/llms.txt",
