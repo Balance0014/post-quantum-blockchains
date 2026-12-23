@@ -58,6 +58,7 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - The same words serve the answer at the top of a chain page, the section below it and the download: they had drifted apart on 48 chains.
 - The second reading covered about 7,700 sentences and found 55 that were wrong, out of date or missing a step; all are corrected in this version. Consensus, supply, issuance and burning were then looked up again at the source for all 121 chains. Ten pages are read again every day.
 - The daily check also reports proposals merged in the official repositories that the pages lack, and the decisions of Ethereum's core developer calls. Every chain has at least one official news source that is read daily.
+- The listing rules now say what the rule on referral rewards covers: a share of trading fees paid in the project's own coin counts, also when an exchange run by the same team pays it.
 - Every new issue from a reader gets a first answer at once, also when it was opened without a form.
 - When a network could not be checked because its newest block looked old, the page gives the age of the block and the limit.
 - Titles of existing pages are unchanged.
