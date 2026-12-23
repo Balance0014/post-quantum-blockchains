@@ -27,7 +27,9 @@ test('A chain page: what holders do today is on a phone\'s first screen, over th
 test('The home list on a phone says what † means over the first cards that carry it, in the words of the tip; a finger on the mark opens the tip', async ({ page, u, phone }) => {
   await page.goto(u(''));
   if (!phone) { await expect(page.locator('.dg-key:visible'), 'a computer has the tip').toHaveCount(0); return; }
-  const words = await page.evaluate(() => L('dagger_key'));
+  // the mark stands on stages and on dates: the line says what it means for the ones the list carries
+  const words = await page.evaluate(() => { const tips = [...document.querySelectorAll('#tbody .dg')].map((e) => e.dataset.tip), has = (k) => tips.some((t) => t.includes(L(k).replace(/^† /, '')));
+    return has('since_dagger') && has('dagger_key') ? L('dagger_both') : has('since_dagger') ? '† ' + L('since_dagger') : L('dagger_key'); });
   const look = () => page.evaluate(() => { const seen = (e) => e.getClientRects().length > 0, m = [...document.querySelectorAll('#tbody .dg')].find(seen), k = [...document.querySelectorAll('.dg-key')].filter(seen);
     return { mark: m && m.getBoundingClientRect().top, keys: k.map((e) => [e.textContent.replace(/\u00a0/g, ' '), e.getBoundingClientRect().top]), heads: [...document.querySelectorAll('#tbody tr.grp')].filter(seen).map((e) => e.getBoundingClientRect().top) }; });
   const a = await look();
