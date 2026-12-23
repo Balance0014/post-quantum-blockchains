@@ -1,0 +1,154 @@
+{
+ "date": "2026-12-23",
+ "kind": "corrections",
+ "version": "0.7.31",
+ "about": "Facts added on the evening of 2026-12-23 from the patrol list of that day, each read at its source. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Seven chains: new code and draft proposals of 14 to 23 December; no stage changes",
+  "zh": "7 条链：12 月 14 日到 23 日的新代码和提案草案；阶段都不变"
+ },
+ "chains": [
+  {
+   "chain": "verona",
+   "short": {
+    "en": "quantum-resistant options merged into v36, not on mainnet",
+    "zh": "抗量子功能合并进 v36，主网还没有"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: pull requests #779, #780, #782, #786 and #890 merged into release/v36.",
+     "zh": "补上 2026-12-22 一行：PR #779、#780、#782、#786、#890 合并进 release/v36。"
+    },
+    {
+     "field": "data",
+     "en": "The SLH-DSA entry now also names SLH-DSA-SHAKE-128s, added by #890.",
+     "zh": "SLH-DSA 一项补上 #890 加入的 SLH-DSA-SHAKE-128s。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "two draft EIPs for leanSPHINCS",
+    "zh": "leanSPHINCS 的两份 EIP 草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: draft EIPs #13011 and #13013 for leanSPHINCS are opened.",
+     "zh": "补上 2026-12-22 一行：leanSPHINCS 的 EIP 草案 #13011、#13013 提交。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "avalanche",
+   "short": {
+    "en": "two draft ACPs for ML-DSA in contracts",
+    "zh": "两份让合约验证 ML-DSA 的 ACP 草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: draft ACP-313 and ACP-314 are opened; stage 1 stays while they are not merged.",
+     "zh": "补上 2026-12-23 一行：ACP-313、ACP-314 草案提交；未合并前阶段仍为 1。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "validator block signatures with FN-DSA-512, devnet code",
+    "zh": "验证者用 FN-DSA-512 签区块，开发网代码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: code for validators to sign blocks with FN-DSA-512 is merged.",
+     "zh": "补上 2026-12-22 一行：验证者用 FN-DSA-512 签区块的代码合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "contracts get an ML-DSA-44 check, not released",
+    "zh": "合约可验证 ML-DSA-44，尚未发布"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: pull request #21282 is merged.",
+     "zh": "补上 2026-12-22 一行：PR #21282 合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "validator keys with ML-DSA-65 merged, off by default",
+    "zh": "验证者 ML-DSA-65 密钥已合并，默认关闭"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: ML-DSA-65 consensus keys for validators; our page had named accounts only.",
+     "zh": "补上 2026-12-14 一行：验证者的 ML-DSA-65 共识密钥；此前页面只写了账户。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "QRL 2.0 links between nodes use Falcon-1024 and ML-KEM-1024",
+    "zh": "QRL 2.0 节点通信改用 Falcon-1024 和 ML-KEM-1024"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: go-qrl pull request #155 is merged into the dev branch.",
+     "zh": "补上 2026-12-23 一行：go-qrl 的 PR #155 合并进 dev 分支。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "the newest block's own time",
+    "zh": "最新区块改用它自己的时间"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The time beside the newest block is now the block's own. It had been the time of the first of our two reads, up to two minutes off.",
+     "zh": "最新区块旁边的时间改成区块自己的时间。之前写的是我们两次读取中第一次的时刻，最多差两分钟。"
+    }
+   ]
+  }
+ ]
+}
