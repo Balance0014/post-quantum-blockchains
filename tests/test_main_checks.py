@@ -41,6 +41,9 @@ class SameChecks(unittest.TestCase):
         y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn("OG_RECORD: '1'", y)
         self.assertRegex(y, r'git add [^\n]*data/page-dates\.json')
+        # 0.7.31: the text limit does not hold back data; the patrol records the new counts instead
+        self.assertRegex(script, r'OG_RECORD:-\}" \]; then\n  python3 -B scripts/density\.py [^\n]*--write-baseline')
+        self.assertRegex(y, r'git add [^\n]*tests/density_baseline\.json')
 
     def test_patrol_publishes_only_after_main_checks(self):
         y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
