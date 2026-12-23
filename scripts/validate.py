@@ -617,6 +617,7 @@ def validate_chains():
         sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
         if sets is not None:
             require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')
+            require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
                 require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')

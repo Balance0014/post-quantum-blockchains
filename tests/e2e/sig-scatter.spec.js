@@ -3,6 +3,45 @@
 const { test, expect } = require('./helpers');
 
 test.describe('Signature size scatter', () => {
+  // 0.7.31 (P204): the chart accounts for every chain of the chosen button: in the chart, or named under it with the reason
+  test('the chart and the list under it hold every chain of the button', async ({ page, u, lang }) => {
+    await page.goto(u('designers/'));
+    const box = page.locator('#sig-sizes');
+    for (const mode of ['main', 'all']) {
+      const btn = box.locator(`[data-sigszm="${mode}"]`);
+      await btn.click();
+      const n = +(await btn.textContent()).match(/\d+/)[0];
+      const [drawn, named] = (await page.locator('#sigsz-num').textContent()).match(/\d+/g).map(Number);
+      expect(drawn + named, mode).toBe(n);
+      // the numbers are what the page draws: the chains behind the dots, and the names in the list (the folded ones too)
+      const seen = await page.evaluate((m) => { const dots = [...document.querySelectorAll('.sigsz-pt')].map((g) => D.scatter.points.find((p) => p.id === g.dataset.id));
+        const inChart = new Set(dots.flatMap((p) => m === 'main' ? p.chains.mainnet : Object.values(p.chains).flat()));
+        const ids = [...document.querySelectorAll('#sigsz-out .chs a')].map((a) => a.getAttribute('href').match(/\/chains\/([^/]+)/)[1]);
+        return { chart: inChart.size, list: ids.length, twice: ids.filter((i, k) => inChart.has(i) || ids.indexOf(i) !== k), all: new Set([...inChart, ...ids]).size,
+          noMark: [...document.querySelectorAll('#sigsz-out .chs a')].filter((a) => !a.querySelector('.cic')).length,
+          sums: [...document.querySelectorAll('.sigsz-why')].map((w) => [+w.querySelector('b span').textContent.match(/\d+/)[0], w.querySelectorAll('.chs a').length]) }; }, mode);
+      expect(seen.chart, mode).toBe(drawn);
+      expect(seen.list, mode).toBe(named);
+      expect(seen.all, mode).toBe(n);
+      expect(seen.twice, mode).toEqual([]);
+      expect(seen.noMark, mode).toBe(0);
+      for (const [a, b] of seen.sums) expect(a).toBe(b);
+    }
+    // only checking such a signature is not using it (Stellar, Cosmos)
+    await box.locator('[data-sigszm="main"]').click();
+    expect(await page.evaluate(() => D.scatter.points.filter((p) => p.chains.mainnet.some((i) => i === 'stellar' || i === 'cosmos')).length)).toBe(0);
+    // "Show N more" opens the rest in place
+    await box.locator('[data-sigszm="all"]').click();
+    const none = box.locator('[data-why="none"]'), more = none.locator('[data-fold]');
+    const shut = await none.locator('li:visible a').count();
+    await more.click();
+    expect(await none.locator('li:visible a').count()).toBe(shut + +(await more.getAttribute('data-n')));
+    // a project's own parameters carry a white ring, and the legend says what it means
+    await expect(box.locator('.sigsz-ownk')).toContainText(lang === 'zh' ? '白圈：项目自己定的参数' : "White ring: the project's own parameters");
+    expect(await page.evaluate(() => [...document.querySelectorAll('.sigsz-pt:not(.sigsz-ref)')].filter((g) => !!g.querySelector('.sigsz-own') !== D.scatter.points.find((p) => p.id === g.dataset.id).own).length)).toBe(0);
+    await expect(box.locator('.sigsz-unused')).toHaveText(lang === 'zh' ? /^编码、同源等几类：\d+\s条链里没有一条在用。$/ : /^Code-based, Isogeny-based and other families: none of the \d+ chains uses them\.$/);
+  });
+
   test('the chart sits under the NIST standards and above the designers; Raqcoin is reachable', async ({ page, u, lang }) => {
     await page.goto(u('designers/'));
     const std = page.locator('#standards');
@@ -14,15 +53,14 @@ test.describe('Signature size scatter', () => {
     await expect(chart.locator('.sigsz-foot')).not.toContainText('@balance0014');
     expect(await std.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await chart.evaluate((e) => e.getBoundingClientRect().top));
     expect(await chart.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await who.evaluate((e) => e.getBoundingClientRect().top));
-    await expect(page.locator('#sig-sizes-h')).toHaveText(lang === 'zh' ? '三大类算法：公钥和签名有多大' : /public key and the signature/i);
+    await expect(page.locator('#sig-sizes-h')).toHaveText(lang === 'zh' ? '抗量子签名：公钥和签名有多大' : /public key and the signature/i);
     await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '非整笔交易体积' : 'not full transaction size');
     await expect(page.locator('#sig-sizes')).not.toContainText(lang === 'zh' ? '算法编码大小' : 'Encoding sizes');
     await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '公钥（字节）' : 'Public key (bytes)');
     await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '签名（字节）' : 'Signature (bytes)');
     await expect(page.locator('.sigsz-leg')).toBeVisible();
     const phone = await page.evaluate(() => matchMedia('(max-width:720px)').matches);
-    if (phone) await expect(page.locator('p.sigsz-hint-d')).toBeHidden();
-    else await expect(page.locator('p.sigsz-hint-d')).toBeVisible();
+    await expect(page.locator('.sigsz p.note-small').filter({ visible: true })).toHaveCount(2); // 0.7.31 (P204): one line above the chart (what the numbers mean) and the caveat under it; the hover hint went
     await expect(page.locator('details.sigsz-more')).toBeVisible();
     await page.locator('[data-sigszm="all"]').click();
     const raq = page.locator('.sigsz-pt[data-id="raq-rb-16-72-8-48"]');

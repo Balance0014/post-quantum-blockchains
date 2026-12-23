@@ -18,6 +18,7 @@ import og_published as OGP
 import schema_check
 import listing as LST
 import answer as ANS
+import sig_scatter as SIG
 import page_dates as PD
 from rank import TOP_N
 import csv
@@ -340,14 +341,15 @@ def scheme_labels(c):
 
 # The home page's "Signature family" row, in NIST's own families (IR 8528 tables, FIPS 204/205, SP 800-208). One chain can sit in
 # several (it names two schemes); 'own' is a scheme the project designed and has not published for review; 'none' has no scheme yet.
-SIG_FAMILIES = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'own', 'none')
+SIG_FAMILIES = SIG.FAMILIES + ('own', 'none')
 SIG_FAM_WORDS = {'lattice': 'lattice lattice-based 格 格密码 基于格的签名', 'hash': 'hash-based 哈希 哈希签名 基于哈希的签名',
                  'multivariate': 'multivariate 多变量 多变量签名', 'code': 'code-based 编码 编码密码', 'isogeny': 'isogeny-based 同源 同源密码',
-                 'mpcith': 'mpc-in-the-head', 'symmetric': 'symmetric-based', 'own': '自研 自研方案 own design', 'none': ''}
+                 'mpcith': 'mpc-in-the-head', 'symmetric': 'symmetric-based', 'notsig': 'proof stark 证明 用证明代替签名', 'own': '自研 自研方案 own design', 'none': ''}
 
 
 def sig_families(c):
-    """NIST families of the schemes a chain uses or proposes, from the same map the algorithm map draws (nist_map)."""
+    """The families a chain's own page names: at stage 4 or 5 the ones in use on mainnet, before that the ones it proposes (nist_map).
+    The counts across chains (the family table, the filter) read SIG.families_of instead."""
     f = {n['fam'] for n in nist_map(c) if n['fam'] != 'other'}
     sts = {st for _, st in schemes(c)}
     if 'custom' in sts or (nist_map(c) and not f):
@@ -931,7 +933,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': SIG.families_of(c) or ['none'], 'sfro': SIG.family_roles(c), 'pfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
@@ -1308,7 +1310,7 @@ def shot_fingerprint(views, months, with_top=True):
            'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade'], v['category']) for v in since],
            'undated': sorted(v['id'] for v in views if v['stage'] >= 4 and not v['since']),
            'months': months['months'],
-           'algo': [(v['id'], v['stage'], v['nist']) for v in views if v['stage'] >= 2 and v['nist']]}
+           'algo': [(v['id'], v['stage'], v['sfam']) for v in views]}
     return hashlib.sha256(json.dumps(doc, sort_keys=True, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()[:16]
 
 
@@ -1688,7 +1690,7 @@ def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'nist', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
@@ -1704,6 +1706,8 @@ def home_view(v, lang):
         h['snote'] = v['snote']
     if v['srole']:  # 0.7.30: without it the table named a scheme that is only proposed as if it were in use (Aptos, QRL, Tidecoin)
         h['srole'] = v['srole']
+    if v['sfro']:  # the family table's lists: a family the chain has only proposed or tries on a testnet
+        h['sfro'] = v['sfro']
     if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
         h['alab'] = one_lang(v['alab'], lang)
     if v['flab']:
@@ -2155,7 +2159,7 @@ def write_csv(path, header, rows):
     path.write_text(buf.getvalue(), encoding='utf-8')
 
 
-ALGO_MAP_FAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')  # the order of NFAMS in app.js
+CSV_FAMILY = {'notsig': 'proof_instead_of_signature', 'none': 'not_chosen_yet'}
 
 
 def write_chart_files(out, views, months):
@@ -2170,13 +2174,11 @@ def write_chart_files(out, views, months):
               [(v['since']['date'], v['id'], v['name'], v['stage'], v['since']['basis'], v['since']['grade'], i + 1, v['since']['source_url'], v['category'])
                for i, v in enumerate(dated)])
     write_csv(d / 'chart-milestones-month.csv', ('month',) + tuple(months['types']), months['months'])
-    # the algorithm map (0.7.6, 专页 12-10: every chart offers PNG, SVG and CSV): chains at stage 2 or higher by signature
-    # family and stage, as the chart counts them (a chain using two families counts in both rows)
-    am = [v for v in views if v['stage'] >= 2 and v['nist']]
-    fams = [f for f in ALGO_MAP_FAMS if any(n['fam'] == f for v in am for n in v['nist'])]
+    # the family table (0.7.31): every listed chain by the family it has chosen and its stage, 'none' when it has not chosen one; a chain with
+    # two families counts in both rows, as on the page
     write_csv(d / 'chart-algorithm-map.csv', ('family', 'stage', 'chains', 'chain_ids'),
-              [(f, s, len(ids), ' '.join(ids)) for f in fams for s in range(2, 6)
-               for ids in [sorted({v['id'] for v in am if v['stage'] == s and any(n['fam'] == f for n in v['nist'])})] if ids])
+              [(CSV_FAMILY.get(f, f), s, len(ids), ' '.join(ids)) for f in SIG_FAMILIES for s in range(6)
+               for ids in [sorted(v['id'] for v in views if v['stage'] == s and f in v['sfam'])] if ids])
 
 
 def write_history_file(out, views, methods):
@@ -3298,6 +3300,7 @@ def main():
         return base + ('zh/' if lang == 'zh' else '') + p
 
     order = sorted(views, key=default_key)  # the home table's default order
+    scatter = SIG.payload(rank={v['id']: v['rank'] for v in views}) if people else None
     vindex = None
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
@@ -3313,7 +3316,7 @@ def main():
         hq, ha = home_answer(views, head, asof, lang)
         ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
+        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
@@ -3427,8 +3430,6 @@ def main():
                 for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                         uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}, **({'var': True} if var else {})))
-            import sig_scatter
-            scatter = sig_scatter.payload()
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, scatter=scatter, names=names), t['dz_title_t'], '', None))
             # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
             # schemes and the chains using them), and its own link-preview card
@@ -3736,10 +3737,6 @@ def main():
             zh_errors.extend(f'zh/{rel}: {e}' for e in zh_punctuation_errors(page))
 
     share_jobs = []
-    scatter = None
-    if people:
-        import sig_scatter
-        scatter = sig_scatter.payload()
     for lang in ('en', 'zh'):
         t = TEXT[lang]
         for v in views + watch:
@@ -3787,7 +3784,7 @@ def main():
             return f'需要升级的 {n} 条主流区块链里，{k} 条的主网支持抗量子签名' if zh else f'{k} of the {n} major blockchains that need upgrading support quantum-resistant signatures on mainnet'
         if f['t'] == 'yrs':
             return f'{f["y"]} 年最多：{f["k"]} 条链用上抗量子签名（第一条在 {f["y0"]} 年）' if zh else f'{f["k"]} blockchains got post-quantum signatures in {f["y"]}, the busiest year (the first in {f["y0"]})'
-        return f'有抗量子方案的 {f["n"]} 条链里，{f["k"]} 条选了{f["f"]}签名' if zh else f'{f["k"]} of the {f["n"]} blockchains with a post-quantum plan chose {f["f"].lower()} signatures'
+        return f'已选定抗量子方案的 {f["n"]} 条链里，{f["k"]} 条选了{f["f"]}签名' if zh else f'{f["k"]} of the {f["n"]} blockchains that have chosen a post-quantum scheme chose {f["f"].lower()} signatures'
     for lang in ('en', 'zh'):
         for cid, rel in S.CHART_PAGES:
             f, art = S.chart_facts(cid, views, lang, checked)

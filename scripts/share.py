@@ -561,16 +561,16 @@ def prog_rows(v, lang):
 
 def scatter_pts(scatter):
     return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
-             'ids': [*p['chains']['mainnet'], *p['chains']['proposal'], *p['chains']['testnet']]} for p in scatter['points']]
+             'ids': [i for k in ('mainnet', 'verify', 'proposal', 'testnet') for i in p['chains'][k]]} for p in scatter['points']]
 
 
 # 0.7.26 (A4): each home chart shares an address of its own (charts/<slug>/), whose preview image tells the same numbers as the
 # chart's share text (say.js CHART). The numbers are worked out here as the charts on the home page work them out (app.js).
 NFAM = {'en': {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
-               'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'other': 'Other'},
+               'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based'},
         'zh': {'lattice': '格密码', 'hash': '哈希', 'multivariate': '多变量', 'code': '编码', 'isogeny': '同源', 'mpcith': 'MPC-in-the-Head',
-               'symmetric': '对称', 'other': '其他'}}
-NFAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')
+               'symmetric': '对称'}}
+NFAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric')
 CHART_PAGES = (('fig-stages', 'charts/stages/'), ('fig-years', 'charts/years/'), ('fig-algo', 'charts/algorithms/'))
 
 
@@ -593,13 +593,13 @@ def chart_facts(cid, views, lang, checked):
                 big = r
         return {'t': 'yrs', 'y0': y0, 'y': big[0], 'k': big[1], 'years': years}, {}
     if cid == 'fig-algo':
-        cs = [v for v in views if v['stage'] >= 2 and v.get('nist')]
-        n_of = {f: sum(1 for v in cs if any(x['fam'] == f for x in v['nist'])) for f in NFAMS}
+        cs = [v for v in views if v['sfam'] != ['none']]  # 0.7.31: the chains the family table counts as having chosen (sig_scatter.families_of)
+        n_of = {f: sum(1 for v in cs if f in v['sfam']) for f in NFAMS}
         fams = [f for f in NFAMS if n_of[f]]
         if not fams:
             return None, {}
         lead = sorted(fams, key=lambda f: -n_of[f])[0]
         big = sorted(cs, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name']))[:GRID_MAX]
         return {'t': 'alg', 'n': len(cs), 'f': NFAM[lang][lead], 'k': n_of[lead]}, \
-            {'ids': [v['id'] for v in big], 'on': [v['id'] for v in big if any(x['fam'] == lead for x in v['nist'])]}
+            {'ids': [v['id'] for v in big], 'on': [v['id'] for v in big if lead in v['sfam']]}
     return None, {}

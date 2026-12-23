@@ -1,6 +1,6 @@
 # Reference public-key and signature sizes
 
-Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. 34 rows appear in the [algorithm map](../charts/algorithm-map.svg); the other none are reference rows in the data only.
+Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. 38 rows appear in the [algorithm map](../charts/algorithm-map.svg); the other none are reference rows in the data only.
 
 | Parameter set | Public key | Signature | NIST category | In chart | Source |
 | --- | ---: | ---: | --- | --- | --- |
@@ -38,6 +38,10 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 | WOTS+ (SHA-256, n=32, w=16) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8391.html) |
 | LM-OTS (SHA-256, n=32, w=4) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8554.html) |
 | Raccoon-G-44 | 16,144 | 20,768 | Not assigned here | Yes | [Specification](https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki) |
+| SLH-DSA-SHA2-128s-bounded30 (Qbit) | 32 | 3,680 | Not assigned here | Yes | [Specification](https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/libbitcoinpqc/README.md?plain=1#L56-L58) |
+| Bonsai (Zcash) | 40 | 7,812 | Not assigned here | Yes | [Specification](https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md) |
+| XMSS-SHAKE256_5_256 (Pearl) | 64 | 2,340 | Not assigned here | Yes | [Specification](https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss/xmss.h#L7-L10) |
+| XMSS, tree height 12 (QRL) | 67 | 2,564 | Not assigned here | Yes | [Specification](https://github.com/theQRL/qrllib/blob/2f700910b677354166a9769add4bbd45cddc0b02/src/qrl/xmssBase.cpp#L149-L161) |
 
 ## Encoding and comparison notes
 
@@ -75,6 +79,10 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 - **WOTS+ (SHA-256, n=32, w=16):** WOTS+ public key and signature are both len·n = 67·32 bytes. One-time hash signature used as a chain default; not a NIST category.
 - **LM-OTS (SHA-256, n=32, w=4):** LM-OTS public key and signature sizes as recorded on the test network (2144 bytes). One-time hash signature; RFC 8554 family.
 - **Raccoon-G-44:** Public key and signature bytes named on the Dogecoin commitment specification. Experimental HD variant of Raccoon; not a NIST standard parameter set.
+- **SLH-DSA-SHA2-128s-bounded30 (Qbit):** Qbit's own set: h=30, d=5, k=8, a=16, w=256; sizes stated in the project's README. Not a FIPS 205 parameter set.
+- **Bonsai (Zcash):** ZIP 274: a 40-byte public key and a 7,812-byte signature. Not a FIPS 205 parameter set; ZIP 274 is a draft.
+- **XMSS-SHAKE256_5_256 (Pearl):** Tree height 5; the key carries no parameter identifier. Not an RFC 8391 or SP 800-208 parameter set.
+- **XMSS, tree height 12 (QRL):** 4 + 32 + 67·32 bytes plus 32 for each level of the tree, at the wallet default height of 12; the key is a 3-byte descriptor and 64 bytes. XMSS predating RFC 8391 and SP 800-208; a taller tree has a longer signature.
 
 NIST security categories are not speed rankings. A smaller signature alone does not establish a better scheme. Candidate algorithms use a target category. Falcon sizes are the padded signature encoding. These figures are algorithm encodings, not transaction sizes. The two UOV-Is points show one Round 3 parameter set in two public-key formats. Raqcoin uses its own Rainbow and UOV configurations, listed separately. XMSS-SHA2_10_256 is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.
 

@@ -101,7 +101,7 @@ test.describe('Home', () => {
       expect(r.scroll, `${w}px: sideways scroll`).toBeLessThanOrEqual(1);
       expect(r.cut, `${w}px: cut text`).toEqual([]);
       expect(r.out, `${w}px: outside the table`).toEqual([]);
-      expect(r.head.length, `${w}px: five headings`).toBe(5);
+      expect(r.head.length, `${w}px: six headings`).toBe(6); // 0.7.31: stages 0–1, 2, 3, 4, 5 and the total
       expect(r.small, `${w}px: counts smaller than 44px`).toBe(0);
       expect(+r.total, `${w}px: the total is a number`).toBeGreaterThan(0);
     }
@@ -857,13 +857,13 @@ test.describe('Phone first', () => {
   test('The algorithm map is a family-by-stage matrix of counts; a number lists its chains, each linking to its page (F1)', async ({ page, phone }) => {
     const fig = page.locator('#fig-algo');
     if (phone) await fig.locator('.mf-b').click();
-    await expect(fig.locator('table.amx thead th')).toHaveCount(6);
+    await expect(fig.locator('table.amx thead th')).toHaveCount(7); // 0.7.31: the family, five stage columns (0 and 1 share one) and the total
     await expect(fig.locator('.am, .amd, .ssw')).toHaveCount(0); // no chip cloud, no dot or dash codes
     const b = fig.locator('[data-am]').first();
     const n = +(await b.textContent());
     await b.click();
     await expect(b).toHaveAttribute('aria-expanded', 'true');
-    const list = fig.locator('#am-list [data-for]:visible li a');
+    const list = fig.locator('#am-list li a');
     await expect(list).toHaveCount(n);
     await expect(list.first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
     await b.click();

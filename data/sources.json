@@ -720,6 +720,30 @@
       "url": "https://explorer.minima.global",
       "supports": "Live mainnet blocks.",
       "source_type": "project block explorer"
+    },
+    {
+      "id": "size-qbit-bounded30",
+      "url": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/libbitcoinpqc/README.md?plain=1#L56-L58",
+      "supports": "Public-key and signature byte sizes of SLH-DSA-SHA2-128s-bounded30.",
+      "source_type": "pinned source documentation"
+    },
+    {
+      "id": "size-zcash-bonsai",
+      "url": "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
+      "supports": "Public-key and signature byte sizes of Bonsai.",
+      "source_type": "project specification"
+    },
+    {
+      "id": "size-pearl-xmss",
+      "url": "https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss/xmss.h#L7-L10",
+      "supports": "Public-key and signature byte sizes of XMSS-SHAKE256_5_256.",
+      "source_type": "pinned source code"
+    },
+    {
+      "id": "size-qrl-xmss",
+      "url": "https://github.com/theQRL/qrllib/blob/2f700910b677354166a9769add4bbd45cddc0b02/src/qrl/xmssBase.cpp#L149-L161",
+      "supports": "Signature size of XMSS by tree height; 2,564 bytes at height 12.",
+      "source_type": "pinned source code"
     }
   ]
 }

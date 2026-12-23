@@ -13,9 +13,54 @@ import sys
 if str(ROOT / 'scripts') not in sys.path:
     sys.path.insert(0, str(ROOT / 'scripts'))
 
-# Roles that mean the parameter set is in use on mainnet today.
-MAINNET_ROLES = frozenset({'default', 'selectable', 'validators', 'verify', 'legacy'})
-PROPOSAL_ROLES = frozenset({'proposed', 'experimental'})
+# The signature families a chain has chosen (0.7.31): the family table, the "Signature family" filter and the list under the size chart
+# all read families_of, so "not chosen yet" is one number everywhere. A chain has chosen what its sig_sets name: the project's own code,
+# proposal or roadmap says so (a trial, an evaluation or "we will follow Bitcoin" has no row). 'notsig' is a proof in place of a signature.
+FAMILIES = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'notsig')
+USE_ROLES = frozenset({'default', 'selectable', 'validators', 'legacy'})
+ROLE_NEAR = ('testnet', 'verify', 'proposed', 'experimental')  # what is not in use, the nearest to use first
+
+
+def families_of(chain):
+    """The families a chain has chosen, in the table's order; [] when it has not chosen one. A design of the project's own ('own': Minima's key
+    tree) is not a family: it stands beside the family it is built on, which counts (validate.py refuses it alone)."""
+    got = {r['family'] for r in chain.get('sig_sets') or []}
+    return [f for f in FAMILIES if f in got]
+
+
+def family_roles(chain):
+    """{family: role} for the families a chain at stage 3 or higher has chosen but not reached with: Aptos is at stage 4 with a hash-based
+    signature, its lattice one is only proposed. The table's lists say so beside the name."""
+    out = {}
+    if chain['stage'] < 3:
+        return out
+    for f in families_of(chain):
+        roles = {r['role'] for r in chain['sig_sets'] if r['family'] == f}
+        if not roles & USE_ROLES and not (chain['stage'] == 3 and 'testnet' in roles):
+            out[f] = next(r for r in ROLE_NEAR if r in roles)
+    return out
+
+
+def family_schemes(chains, most=3):
+    """{family: [the scheme names most chains chose, 'more' when there are others]}: the small line under each family. Ties go to the scheme
+    that more chains run on mainnet; a combination or a variant in brackets is not a name of its own."""
+    seen = {}
+    for c in chains:
+        for r in c.get('sig_sets') or []:
+            if r['family'] in FAMILIES and ' + ' not in r['scheme'] and '(' not in r['scheme']:
+                a = seen.setdefault(r['family'], {}).setdefault(r['scheme'], [set(), set()])
+                a[0].add(c['id'])
+                if r['role'] in USE_ROLES:
+                    a[1].add(c['id'])
+    out = {}
+    for f, d in seen.items():
+        names = sorted(d, key=lambda k: (-len(d[k][0]), -len(d[k][1]), k))
+        out[f] = names[:most] + (['more'] if len(names) > most else [])
+    return out
+
+
+# USE_ROLES above are the ones in use on mainnet: holders or validators sign with the set. A chain whose contracts can only check such a
+# signature (Stellar, Cosmos: 'verify') is not among them.
 TESTNET_ROLES = frozenset({'testnet'})
 
 # Signature rows that name more than one parameter set expand to one point each.
@@ -29,6 +74,10 @@ MULTI = (
 
 # (scheme regex or None, params regex) -> size id. First match wins; order is specific first.
 RULES = (
+    (r'^SLH-DSA-SHA2-128s-bounded30$', r'^h=30, d=5, k=8, a=16, w=256$', 'qbit-slh-bounded30'),
+    (r'^Bonsai$', r'^n=20, k=18, a=10, d=3,', 'zcash-bonsai'),
+    (r'^XMSS$', r'^XMSS-SHAKE256_5_256 ', 'pearl-xmss-5-256'),
+    (r'^XMSS$', r'^n=32, w=16, (h=4-30, SHAKE-128|SHA2-256/SHAKE-256)$', 'qrl-xmss-h12'),  # QRL: the height sets the size, not the hash; the wallet default is 12
     (r'^ML-DSA', r'ML-DSA-44', 'mldsa44'),
     (r'^ML-DSA', r'ML-DSA-65', 'mldsa65'),
     (r'^ML-DSA', r'ML-DSA-87', 'mldsa87'),
@@ -65,7 +114,7 @@ RULES = (
 # Rows that are not a single signature encoding, so they are not plotted.
 SKIP_FAMILIES = frozenset({'notsig'})
 SKIP_SCHEMES = frozenset({
-    'Triton VM', 'FROST-GKR', 'zk-STARK', 'TreeKey', 'PQRingCTX', 'Bonsai',
+    'Triton VM', 'FROST-GKR', 'zk-STARK', 'TreeKey', 'PQRingCTX',
     'leanSPHINCS', 'leanXMSS', 'SHRINCS', 'Winternitz',
 })
 
@@ -75,12 +124,12 @@ def read(name):
 
 
 def bucket(role):
-    if role in MAINNET_ROLES:
+    if role in USE_ROLES:
         return 'mainnet'
+    if role == 'verify':
+        return 'verify'
     if role in TESTNET_ROLES:
         return 'testnet'
-    if role in PROPOSAL_ROLES:
-        return 'proposal'
     return 'proposal'
 
 
@@ -127,9 +176,30 @@ def skip_reason(row):
         return 'parameter range, not one encoding'
     if row.get('scheme') == 'Dilithium' and '(5,4,5,275,96)' in (row.get('params') or ''):
         return 'pre-standard Dilithium round 2; sizes not in the round 3 table'
-    if row.get('scheme') == 'SLH-DSA-SHA2-128s-bounded30':
-        return 'bounded variant; not a FIPS 205 parameter set'
     return 'no matching size record'
+
+
+# why a chain is not in the chart, as the list under it groups them (each chain once, by its first row that counts)
+OUT_GROUPS = ('proof', 'varies', 'unstated', 'none')
+OUT_OF = {'not a signature scheme': 'proof', 'the project has not stated a parameter set': 'unstated'}
+
+
+def chart_groups(listed, points, rank=None):
+    """{'main'|'all': {n, drawn, out: [[reason, [chain ids]], ...]}}: the chains of each button of the chart, in the chart or named under it by
+    reason, so drawn + those named is always the whole group. 'main': chains whose holders or validators sign with a post-quantum scheme on
+    mainnet; 'none' is a chain that has not chosen a scheme (families_of), the same chains as the family table's last row."""
+    rank = rank or {}
+    in_chart = {'main': {i for p in points for i in p['chains']['mainnet']}, 'all': {i for p in points for bag in p['chains'].values() for i in bag}}
+    out = {}
+    for mode in ('main', 'all'):
+        rows_of = {c['id']: [r for r in c.get('sig_sets') or [] if mode == 'all' or r['role'] in USE_ROLES] for c in listed}
+        group = [c for c in listed if mode == 'all' or rows_of[c['id']]]
+        by = {k: [] for k in OUT_GROUPS}
+        for c in sorted(group, key=lambda c: (rank.get(c['id']) or 9999, c['name'])):
+            if c['id'] not in in_chart[mode]:
+                by[OUT_OF.get(skip_reason(rows_of[c['id']][0]), 'varies') if families_of(c) else 'none'].append(c['id'])
+        out[mode] = {'n': len(group), 'drawn': len(in_chart[mode]), 'out': [[k, by[k]] for k in OUT_GROUPS if by[k]]}
+    return out
 
 
 def listed_chains(chains):
@@ -137,7 +207,7 @@ def listed_chains(chains):
     return [c for c in chains if not listing.is_watch(c)]
 
 
-def payload(chains=None, sizes=None, sources=None):
+def payload(chains=None, sizes=None, sources=None, rank=None):
     """Scatter data for the designers page and the README chart."""
     chains = chains if chains is not None else read('chains.json')['chains']
     sizes = sizes if sizes is not None else read('signature-sizes.json')
@@ -168,8 +238,8 @@ def payload(chains=None, sizes=None, sources=None):
                         'nist' if p['nist_category'] else 'none'),
                     'note': p.get('status_note') or '', 'encoding': p.get('encoding') or '',
                     'src': sources[p['sources'][0]]['url'] if p.get('sources') else '',
-                    'ref': bool(p.get('reference')),
-                    'chains': {'mainnet': [], 'proposal': [], 'testnet': []},
+                    'ref': bool(p.get('reference')), 'own': bool(p.get('own_parameters')),
+                    'chains': {'mainnet': [], 'verify': [], 'proposal': [], 'testnet': []},
                 })
                 bag = pt['chains'][b]
                 if c['id'] not in bag:
@@ -187,8 +257,8 @@ def payload(chains=None, sizes=None, sources=None):
                     'nist' if p['nist_category'] else 'none'),
                 'note': p.get('status_note') or '', 'encoding': p.get('encoding') or '',
                 'src': sources[p['sources'][0]]['url'] if p.get('sources') else '',
-                'ref': True,
-                'chains': {'mainnet': [], 'proposal': [], 'testnet': []},
+                'ref': True, 'own': False,
+                'chains': {'mainnet': [], 'verify': [], 'proposal': [], 'testnet': []},
             }
     out_pts = []
     for pt in points.values():
@@ -206,6 +276,8 @@ def payload(chains=None, sizes=None, sources=None):
         'n_plotted': len({cid for pt in out_pts for bag in pt['chains'].values() for cid in bag}),
         'asof': sizes.get('snapshot_date'),
         'points': out_pts,
+        'groups': chart_groups(listed, out_pts, rank),
+        'unused': [f for f in FAMILIES if not any(f in families_of(c) for c in listed)],
         'skipped': skipped,
         'chains': chain_mini,
     }

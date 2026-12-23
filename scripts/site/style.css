@@ -856,18 +856,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .qnames a{color:var(--ink)}
 .qcta{justify-self:start}
 @media (max-width:980px){.q5{grid-template-columns:minmax(0,1fr)}.qcard,.qcard.q-quiet,.qcard.q-risk{grid-column:auto}}
-/* algorithm map */
-.amap{display:grid;gap:var(--sp-3)}
-.am-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:start}
-.am-f{display:grid;gap:2px;font-size:var(--t-sm);font-weight:600;padding-top:3px}
-.am-f span{display:flex;justify-content:space-between;gap:var(--sp-2);align-items:center}
-.am-f small{font-weight:400;font-size:var(--t-xs);color:var(--ink-3);line-height:1.4}
-.am .am-s{font-size:12px;color:var(--ink-3);font-weight:400}
-.am-c{display:flex;flex-wrap:wrap;gap:6px}
-.am{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--ssc) 50%,transparent);background:color-mix(in srgb,var(--ssc) 10%,var(--surface));color:var(--ink);text-decoration:none;font-size:var(--t-sm);font-weight:500;transition:box-shadow var(--ease),transform var(--ease)}
-.am b{background:var(--ssc);color:var(--surface)}
-.am:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ssc);outline:none;transform:translateY(-1px)}@media (hover:hover){.am:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ssc);outline:none;transform:translateY(-1px)}}
-@media (max-width:640px){.am-r{grid-template-columns:minmax(0,1fr);gap:6px}}
 /* cumulative step labels */
 /* F4: a step's label sits left of its dot with its baseline at the dot, clear of the lower step line */
 .cum .sl{position:absolute;transform:translate(calc(-100% - 8px),-1px);font-size:11px;line-height:1.2;color:var(--ink-2);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--surface) 80%,transparent);padding:0 2px;border-radius:3px}
@@ -895,8 +883,8 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .anim .fig:not(.in) .grow-x .rb,.anim .fig:not(.in) .stack.grow-x button{transform:scaleX(.02);opacity:0}
 .anim .fig .grow-x .rb{transition:transform 700ms cubic-bezier(.2,.7,.2,1),opacity 400ms ease}
 .anim .fig .stack.grow-x button{transform-origin:left center;transition:transform 600ms cubic-bezier(.2,.7,.2,1),opacity 400ms ease,filter var(--ease),box-shadow var(--ease)}
-.anim .fig:not(.in) .amap .am,.anim .fig:not(.in) .cum .pt,.anim .fig:not(.in) .cum .sl{opacity:0}
-.anim .fig .amap .am,.anim .fig .cum .pt,.anim .fig .cum .sl{transition:opacity 500ms ease 200ms,box-shadow var(--ease),transform var(--ease)}
+.anim .fig:not(.in) .cum .pt,.anim .fig:not(.in) .cum .sl{opacity:0}
+.anim .fig .cum .pt,.anim .fig .cum .sl{transition:opacity 500ms ease 200ms,box-shadow var(--ease),transform var(--ease)}
 tbody.enter tr{animation:rowin 250ms ease both}
 @keyframes rowin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (hover:hover){.card.ct:hover,.file:hover{transform:translateY(-2px)}}
 .card.ct,.file{transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease),background var(--ease)}
@@ -1015,9 +1003,9 @@ footer.site{contain-intrinsic-size:auto 280px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
   #chains .fs-b>.filters>.frow{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
   #chains .fs-b>.filters>.moref{grid-column:1/-1}
-  #charts{contain-intrinsic-size:auto 1400px}
+  #charts{contain-intrinsic-size:auto 1570px}
   .figs{contain-intrinsic-size:auto 880px}
-  #fig-algo{contain-intrinsic-size:auto 400px}
+  #fig-algo{contain-intrinsic-size:auto 640px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
   .layer.below-fold{contain-intrinsic-size:auto 840px} /* 710 to 1050 px from 641 to 900 */
   .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 212 to 236 px from 641 px up */
@@ -1030,9 +1018,9 @@ footer.site{contain-intrinsic-size:auto 280px}
 }
 @media (min-width:901px){
   #chains{contain-intrinsic-size:auto 6760px}
-  #charts{contain-intrinsic-size:auto 1250px}
+  #charts{contain-intrinsic-size:auto 1480px}
   .figs{contain-intrinsic-size:auto 800px}
-  #fig-algo{contain-intrinsic-size:auto 365px}
+  #fig-algo{contain-intrinsic-size:auto 575px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
   .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
   .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
@@ -1150,7 +1138,8 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-tog{display:inline-flex;gap:0;margin:var(--sp-3) 0 var(--sp-2);padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
 .sigsz-tog .btn{border:0;border-radius:999px;background:none;min-height:36px;padding-inline:14px;white-space:nowrap;color:var(--ink-2)}
 .sigsz-tog .btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 0 0 1px var(--line-2)}
-.sigsz-num{margin:0 0 var(--sp-2)}
+.sigsz p.sigsz-num,.sigsz p.sigsz-foot{font-size:var(--t-sm)}.sigsz-num{margin:0 0 var(--sp-2)}
+#sig-sizes-h:lang(zh){word-break:keep-all}
 .sigsz-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
 .sigsz-plot{position:relative;width:100%;overflow:hidden;touch-action:pan-y}
 .sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md);touch-action:pan-y}
@@ -1181,7 +1170,16 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-fam i,.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:0;vertical-align:middle}
 .sigsz-fam[aria-pressed="true"],.sigsz-fam.sigsz-hot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .sigsz-leg:has(.sigsz-fam.sigsz-hot) .sigsz-fam:not(.sigsz-hot){opacity:.45}
-.sigsz-hint-d{display:none;margin:0 0 var(--sp-2);color:var(--ink-3);font-size:var(--t-xs)}
+.sigsz-ownk,.sigsz-unused{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-sm);color:var(--ink-3)}.sigsz-ownk{padding:0 8px;color:var(--ink-2)}.sigsz-unused{flex-basis:100%}
+.sigsz-leg .sigsz-ownk i{width:14px;height:14px;background:#b84d21;box-shadow:inset 0 0 0 1px #b84d21,inset 0 0 0 3px #fff}
+.sigsz-own{fill:none;stroke:#fff;stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke}
+/* the chains that are not in the chart, by reason */
+.sigsz-outb{margin:var(--sp-4) 0 0;padding:var(--sp-3) var(--sp-4) var(--sp-1);border:1px solid var(--line);border-radius:var(--r-md)}
+.sigsz-outb h3{margin:0 0 var(--sp-3);font-size:var(--t-md)}
+.sigsz-why{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:var(--sp-2) var(--sp-4);align-items:start;padding:var(--sp-3) 0;border-top:1px solid var(--line);font-size:var(--t-sm)}
+.sigsz-why b{font-weight:500;line-height:1.6}.sigsz-why b span{color:var(--ink-3)}
+.chs.pill,.prose ul.chs.pill{gap:var(--sp-2)}.sigsz-outb .chs li{font-size:var(--t-sm)}.chs.pill a{display:inline-flex;align-items:center;min-height:32px;padding:3px 12px 3px 6px;border:1px solid var(--line);border-radius:var(--r-full);color:var(--ink);text-decoration:none}@media (hover:hover){.chs.pill a:hover{border-color:var(--accent)}}
+@media (max-width:640px){.sigsz-why{grid-template-columns:minmax(0,1fr)}.chs.pill a{min-height:44px}.sigsz-unused{padding:0 6px}}
 .sigsz-tip{position:absolute;z-index:5;max-width:min(268px,calc(100% - 8px));padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);color:var(--ink);font-size:var(--t-sm);line-height:1.4;pointer-events:none;display:grid;gap:2px}
 .sigsz-tip b{font-size:var(--t-md)}
 .sigsz-tip span{color:var(--ink-2)}
@@ -1194,9 +1192,6 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-chs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .sigsz-ch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r-md);color:inherit;text-decoration:none}
 @media (hover:hover){.sigsz-ch:hover{border-color:var(--accent)}.sigsz-fam:hover{background:var(--sunk)}.sigsz-pt:hover .sigsz-dot{stroke:var(--accent);stroke-opacity:1;stroke-width:2.4}}
-@media (min-width:721px){
-  .sigsz-hint-d{display:block}
-}
 @media (max-width:720px){
   .sigsz-t,.sigsz-ax{font-size:23px}
   .sigsz-n{font-size:19px}
@@ -1322,7 +1317,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .nmr .cic{margin-right:6px}
 /* 0.7.31: a chain wherever it is named: its mark and its name, kept together (chainLab); several side by side (chainList) */
 .chl{display:inline-flex;align-items:center;gap:.4em;max-width:100%;vertical-align:bottom}.chl > span:last-child{min-width:0}
-.chs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--t-sm)}
+.chs,.prose ul.chs{list-style:none;margin:0;padding:0;max-width:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--t-sm)}
 .chs a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-decoration:none}@media (hover:hover){.chs a:hover{text-decoration:underline}}
 @media (max-width:640px){.chs a{min-height:44px}}
 .und{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.und a{color:inherit}
@@ -1352,7 +1347,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
 
 /* ---------- phone first (12-03): short home, sheet filters, swipe rows, 44px targets ---------- */
-.fopen,.fs-h,.fs-f,.am-more,.mf-b,.st-tap{display:none}
+.fopen,.fs-h,.fs-f,.mf-b,.st-tap{display:none}
 .fsheet{display:grid;gap:var(--sp-3)}
 .fs-b{display:grid;gap:var(--sp-3)}
 .fon:empty{display:none}
@@ -1486,11 +1481,6 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .ledger tr.ml{display:none}
   .grp .gs{font-size:var(--t-xs)}
   /* algorithm map: the count per family first, every chain one tap away */
-  .amap:not(.open) .am-c{display:none}
-  .amap:not(.open) .am-r{gap:0}
-  .amap:not(.open) ~ .keys{display:none}
-  .amap:not(.open) .am-f{padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
-  .am-more{display:flex;width:100%;margin-top:var(--sp-3)}
   .sec-h .eyebrow{display:none}
   .subbox{padding:var(--sp-3) var(--sp-4);gap:var(--sp-2)}
   .subbox p{display:none}
@@ -1945,8 +1935,12 @@ main:focus{outline:none}
 .amx thead th:first-child,.amx tbody th{text-align:left}
 .amx tbody th{font-weight:600;color:var(--ink)}
 .amx tbody th small{display:block;font-weight:400;font-size:var(--t-xs);color:var(--ink-3);margin-top:2px}
+.amx tbody th small .chl{margin-right:10px;color:var(--ink-3)}
 .amx .am-t{font:500 var(--t-sm) var(--f-mono);color:var(--ink-2)}
+.amx .am-rest :is(td,.am-fn){color:var(--ink-3);font-weight:400}
+.amx .badge b.w{width:auto;padding:0 5px}
 .am-n{min-width:34px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:var(--sc);color:var(--si);font:600 var(--t-sm) var(--f-mono);cursor:pointer}
+.am-n.all{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
 .am-n[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
 .am-0{color:var(--ink-3)}
 /* 0.7.8 (专页 12-10): the home charts. A line under the title says what can be tapped; the stage chart is one row per
@@ -1983,19 +1977,24 @@ main:focus{outline:none}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
 .am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
-@media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}}
+.am-list li{display:flex;align-items:center;gap:4px}.am-list small{color:var(--ink-3);font-size:var(--t-xs);white-space:nowrap}
+/* under 1100px a head is its number with the stage's name under it (0.7.31): six badges side by side cut the last one, and a phone had numbers only */
+@media (max-width:1100px){.amx thead .badge{flex-direction:column;gap:4px;padding:0;background:none;box-shadow:none;outline:0!important;color:var(--ink-3)}.amx thead .badge b{background:var(--sc);color:var(--si);outline:1px solid var(--se,transparent);outline-offset:-1px}.amx thead .hn{display:block;white-space:normal;font-size:var(--t-xs);font-weight:500;line-height:1.3;text-align:center}.amx thead .hn:lang(zh){word-break:keep-all}.amx thead th{vertical-align:top}.amx tbody th{min-width:180px}}
+@media (max-width:640px){.amx thead .hn{font-size:11px}.amx tbody th{min-width:0}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}}
 /* 12-16: on a phone the 44px stage buttons, the family names and the Chains column cannot share one line (the last column was cut to
    a character, and the table scrolled sideways): each family is a row of its own, its name on top and the five numbers under the
    five column heads. The table keeps its roles (set in the markup), since a grid row is no longer a table row to the browser */
 @media (max-width:640px){
   .amx,.amx thead,.amx tbody{display:block}
-  .amx tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center}
+  .amx tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-items:center}
   .amx thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;border:0}
-  .amx thead th{align-self:stretch;display:flex;align-items:center;justify-content:center;width:100%}
+  .amx thead th{align-self:stretch;display:flex;align-items:flex-start;justify-content:center;width:100%;padding-inline:1px}
   .amx tbody tr{border-bottom:1px solid var(--line);padding-bottom:6px}
   .amx tbody th{grid-column:1/-1;justify-self:start;border-bottom:0;padding:10px 6px 2px}
   .amx tbody th small{display:inline;margin:0 0 0 8px}
+  .amx tbody th small:has(.chl){display:block;margin:4px 0}
   .amx tbody td{border-bottom:0;padding:2px 0}
+  .amx .am-rest td:not(.am-t){grid-column:span 5;justify-self:start;padding-left:6px;font-size:var(--t-xs)}
 }
 .looked{margin-block:var(--sp-4)} /* J3: where we looked and found nothing, folded */
 .looked table{width:100%;border-collapse:collapse;font-size:var(--t-md)}
@@ -2315,7 +2314,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 @media (max-width:640px){.hq-n a,.hq-go a{min-height:44px}.hq-go{flex-direction:column;align-items:flex-start;gap:4px 0}.hq-go-sep{display:none}.hq-ans .fig-h,.hq-ans .fig-b{padding-left:var(--sp-4);padding-right:var(--sp-4)}}
 .cmp-sum{margin:var(--sp-5) 0 0}.cmp-sum h2{margin:0 0 var(--sp-2);font-size:var(--t-lg)}
 .cmp-sum th[scope=row] a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.cmp-pairs{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:var(--t-sm)}.cmp-pairs a,.cmp-ex a{white-space:nowrap;text-decoration:none}@media (hover:hover){.cmp-pairs a:hover,.cmp-ex a:hover{text-decoration:underline}}
+.cmp-pairs{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:var(--t-sm)}.cmp-pairs a,.cmp-ex a{white-space:nowrap;text-decoration:none}@media (max-width:640px){.cmp-pairs{gap:0 20px}.cmp-pairs a{display:inline-flex;align-items:center;min-height:44px}}@media (hover:hover){.cmp-pairs a:hover,.cmp-ex a:hover{text-decoration:underline}}
 .holder dd p{margin:0}.holder dd p+p{margin-top:2px}
 
 /* a filter with many options: a field with a search box and a list (pickInit in app.js); the list opens under the field, on a phone inside the sheet */

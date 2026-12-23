@@ -65,7 +65,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
   });
 
   test('(d) old addresses keep working; RAQ is reachable from the NIST status and the family', async ({ page, u, lang }) => {
-    for (const [hash, k, v] of [['#chains?fam=mldsa', 'fam', 'lattice'], ['#chains?fam=falcon', 'fam', 'lattice'], ['#chains?fam=slhdsa', 'fam', 'hash'], ['#chains?fam=other', 'fam', 'own'], ['#chains?netw=testnet', 'cat', 'pre_mainnet']]) {
+    for (const [hash, k, v] of [['#chains?fam=mldsa', 'fam', 'lattice'], ['#chains?fam=falcon', 'fam', 'lattice'], ['#chains?fam=slhdsa', 'fam', 'hash'], ['#chains?fam=other', 'fam', 'notsig'], ['#chains?fam=own', 'fam', 'notsig'], ['#chains?netw=testnet', 'cat', 'pre_mainnet']]) {
       await page.goto(u('') + hash);
       expect(await page.evaluate(([k, v]) => state[k], [k, v]), hash).toBe(v);
     }

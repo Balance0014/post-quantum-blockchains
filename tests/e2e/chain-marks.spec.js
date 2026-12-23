@@ -49,9 +49,9 @@ test('A bar of the years chart lists its chains with logo, name and month; the u
   const b = page.locator(`#fig-years [data-yr="${want.y}"]`);
   if (phone) await page.locator('#fig-years .mf-b').click(); // a phone opens a chart from its heading
   await b.click();
-  const chips = page.locator(`#yr-list > [data-for="${want.y}"] .rc`);
+  const chips = page.locator('#yr-list .rc');
   await expect(chips).toHaveCount(want.n);
-  await expect(page.locator(`#yr-list > [data-for="${want.y}"] .rc .cic`)).toHaveCount(want.n);
+  await expect(page.locator('#yr-list .rc .cic')).toHaveCount(want.n);
   for (const t of await chips.allTextContents()) expect(t.trim(), 'no stage digit before the name').not.toMatch(/^[0-5]\D/);
   await expect(page.locator('#fig-years .und .cic')).toHaveCount(want.no);
 });

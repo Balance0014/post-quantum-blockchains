@@ -424,7 +424,7 @@ const PQSay = (() => {
       sub: f.n > f.k ? z(`其余 ${f.n - f.k} 条还用不上`, `The other ${f.n - f.k} cannot use them yet`) : "", fig: { k: "grid", ids: f.ids || [], on: f.on || [] }, ...CHART["fig-stages"](f) }),
     yrs: (f) => ({ tone: "yes", h: z(`${f.y} 年最多：\n[${f.k} 条链]用上抗量子签名`, `[${f.k} blockchains] got quantum-resistant signatures in ${f.y}`), sub: z(`第一条在 ${f.y0} 年`, `The first one was in ${f.y0}`),
       fig: { k: "years", v: f.years || [] }, ...CHART["fig-years"](f) }),
-    alg: (f) => ({ tone: "v", h: z(`有抗量子方案的 ${f.n} 条链里，\n[${f.k} 条]选了${f.f}签名`, `[${f.k} of ${f.n}] blockchains with a quantum-resistance plan chose ${f.f.toLowerCase()} signatures`), sub: z("按签名背后的数学分类", "Grouped by the maths behind each signature"),
+    alg: (f) => ({ tone: "v", h: z(`已选定抗量子方案的 ${f.n} 条链里，\n[${f.k} 条]选了${f.f}签名`, `[${f.k} of ${f.n}] blockchains with a chosen quantum-resistant scheme use ${f.f.toLowerCase()} signatures`), sub: z("按签名背后的数学分类", "Grouped by the maths behind each signature"),
       fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, on: f.on || [] } : logo(), ...CHART["fig-algo"](f) }),
     ms: (f) => ({ tone: "yes", h: z(`已有 [${f.n} 条]区块链的主网\n支持抗量子签名`, `[${f.n} blockchains] now support quantum-resistant signatures`), fig: { k: "years", v: f.years || [] },
       t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.first ? `，最早的是 ${f.first[1]} 年的 ${f.first[0]}` : ""}。`, `${f.n} blockchains support quantum-resistant signatures on mainnet${f.first ? `. The first was ${f.first[0]}, in ${f.first[1]}` : ""}.`), q: f.first ? z("后来是谁：", "Who came next:") : z("都有谁：", "Who they are:") }),
@@ -557,7 +557,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       return { t: ns.length > 1 ? z(`抗量子签名在主网上运行最久的是 ${join(ns)}，并列 ${len}。`, `${join(ns)} are tied for the longest run of quantum-resistant signatures on mainnet: ${len}.`)
         : z(`抗量子签名在主网上运行最久的是 ${ns[0]}，已 ${len}。`, `${ns[0]} has run quantum-resistant signatures on mainnet the longest: ${len}.`), q: z("其他链运行了多久：", "How long the others have run:") }; },
     "fig-months": (o) => ({ t: z(`${o.n} 条区块链的抗量子进展，逐月画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains, month by month in one chart.`), q: z("哪几个月动作最多：", "Which months were the busiest:") }),
-    "fig-algo": (o) => ({ t: z(`${o.n} 条区块链有了抗量子方案，${o.k} 条选了${o.f}签名。`, `${o.k} of the ${o.n} blockchains with a quantum-resistance plan chose ${o.f.toLowerCase()} signatures.`), q: z("你的链选了哪一种：", "Which kind yours chose:") }),
+    "fig-algo": (o) => ({ t: z(`${o.n} 条区块链选定了抗量子方案，${o.k} 条选了${o.f}签名。`, `${o.k} of the ${o.n} blockchains that have chosen a quantum-resistant scheme chose ${o.f.toLowerCase()} signatures.`), q: z("你的链选了哪一种：", "Which kind yours chose:") }),
   };
 
   /* ---------- the text to post ---------- */
