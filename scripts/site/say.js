@@ -451,6 +451,10 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       sub: z(`${f.n} 条链里，${f.u} 条今天能换用抗量子签名`, `Holders can switch to post-quantum signatures on ${f.u} of ${f.n} chains today`), fig: logo("?"),
       t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的持币人今天能换用抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. Holders can switch to post-quantum signatures on ${f.u} of the ${f.n} blockchains we track.`),
       q: z("哪些币已经暴露、今天能做什么：", "Which coins are exposed, and what to do today:") }),
+    "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子吗？]", "Are Ethereum layer 2s\n[quantum resistant?]"),
+      sub: z("还不能：普通账户仍用 ECDSA 签名", "Not today: ordinary accounts still sign with ECDSA"), fig: logo("?"),
+      t: z("以太坊 layer 2 还不能抗量子：普通账户仍用 ECDSA 签名。各条链自己说过什么，都附日期和出处。", "Ethereum layer 2s are not quantum resistant today: ordinary accounts still sign with ECDSA. What each network has said, dated and sourced."),
+      q: z("各条链打算怎么做：", "What each network plans:") }),
     listing: () => ({ tone: "v", h: z("[怎样才能]\n被收录", "How a project [gets listed]"), sub: z("规则公开，收录免费", "The rules are public, and listing is free"), fig: logo("?"),
       t: z("收录规则是公开的：要过哪三项检验、哪些直接拒绝、结果在哪里能看到。", "Want a project listed? The rules are public: the three tests it needs to pass, what is declined, and where each result shows up."), q: z("规则在这里：", "The rules are here:") }),
     "edge-cases": (f) => ({ tone: "v", h: z("难判的链\n[我们怎么判]", "How we judge [the hard cases]"), sub: z("用真实的例子讲清楚", "Shown on real blockchains"), fig: logo("?"),
@@ -528,7 +532,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
     fix: ["在这里提交就行。", "Found one? Send it here."], "quantum-resistant-blockchains": ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."],
-    "ml-dsa": ["你的币用的是哪组参数？看看名单和出处。", "Which parameter set does your coin use? See the list and sources."], "quantum-threat": ["你的币暴露了吗？看看今天能做什么。", "Are your coins exposed? See what you can do today."], listing: ["你的项目够格吗？看看要过哪三项检验。", "Does your project qualify? See the three tests."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
+    "ml-dsa": ["你的币用的是哪组参数？看看名单和出处。", "Which parameter set does your coin use? See the list and sources."], "quantum-threat": ["你的币暴露了吗？看看今天能做什么。", "Are your coins exposed? See what you can do today."], "ethereum-layer-2": ["你的币在哪条 layer 2 上？看看它怎么说。", "Which layer 2 do you use? See what it says."], listing: ["你的项目够格吗？看看要过哪三项检验。", "Does your project qualify? See the three tests."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
     scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);

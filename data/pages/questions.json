@@ -50,6 +50,13 @@
         "en": "The chains that offer them",
         "zh": "能用的是哪几条链"
        }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/ethereum-layer-2/",
+       "text": {
+        "en": "Ethereum layer 2s",
+        "zh": "以太坊 layer 2"
+       }
       }
      ]
     }
