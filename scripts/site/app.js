@@ -2181,10 +2181,12 @@ const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
 
-/* the credit printed on what people take away: the X handle and the site address. 0.7.28 (老板 12-21: "@balance0014 这个我认为没有任何
-   价值，可以不用展现"): the page's own charts carry no watermark; the archived images (buildShots), the saved attention chart
-   (attSave), the share cards, the footer, llms.txt and the data files keep it (scripts/credit_check.py) */
-const WM_H = "@balance0014", WM_U = "balance0014.github.io/post-quantum-blockchains";
+/* the watermark, one rule for every large chart with a plot area (0.7.31, P206): the X handle, faint, in the middle of the plot, two fifths
+   of its width, under the data; the images made from a chart carry the same one (cards.js, attSave, buildShots). Tables, lists and
+   number cards have none. wmText is for a chart drawn as an SVG (centre and size of its plot), WM_BOX for one drawn as boxes */
+const WM_H = "@balance0014", WM_EM = 7.1; /* the handle's width in bold, in ems */
+const wmText = (cx, cy, w, h) => { const s = Math.min((w * .4) / WM_EM, h * .5); return `<text class="wm-c-svg" aria-hidden="true" x="${cx.toFixed(1)}" y="${(cy + s * .35).toFixed(1)}" text-anchor="middle" textLength="${(s * WM_EM).toFixed(1)}" lengthAdjust="spacingAndGlyphs" style="font:700 ${s.toFixed(1)}px var(--f-body);fill:var(--ink);opacity:var(--wm-o);pointer-events:none">${WM_H}</text>`; };
+const WM_BOX = `<svg class="wm-c" viewBox="0 0 71 12" aria-hidden="true" focusable="false"><text x="35.5" y="9.5" text-anchor="middle" textLength="71" lengthAdjust="spacingAndGlyphs" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="currentColor">${WM_H}</text></svg>`;
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
 /* 0.7.29: no credit line on the card in the page (the address and @balance0014 stay inside the saved and shared images); the image's verify id stays */
@@ -2567,7 +2569,7 @@ function cumHTML() {
   const yl = [0, top / 2, top].map((v) => `<span style="bottom:${Y(v)}%">${v}</span>`).join("");
   const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length;
   return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_live")(live.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">
+    body: `<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
       <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
       <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${catKeys(live, true)}` });
@@ -2614,7 +2616,7 @@ function monthsBody(range) {
     const m = Math.max(0, ...Object.values(before));
     if (m && L("mo_sparse")(y, m)) note = `<p class="fine-note mo-note">${esc(L("mo_sparse")(y, m))}</p>`;
   }
-  return `<div class="mchart"><div class="yax" aria-hidden="true"><span>${top}</span><span>${top / 2}</span><span>0</span></div><div class="mplot"><div class="mbars grow-y" style="--cols:${rows.length}">${cols}</div><div class="mx" aria-hidden="true" style="--cols:${rows.length}">${xl}</div></div></div>${note}`;
+  return `<div class="mchart"><div class="yax" aria-hidden="true"><span>${top}</span><span>${top / 2}</span><span>0</span></div><div class="mplot"><div class="mbars grow-y" style="--cols:${rows.length}">${WM_BOX}${cols}</div><div class="mx" aria-hidden="true" style="--cols:${rows.length}">${xl}</div></div></div>${note}`;
 }
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
@@ -2646,7 +2648,7 @@ function sinceHTML() {
       return n ? `<button type="button" class="mc yc" data-yr="${r.y}" aria-expanded="false" aria-controls="yr-list" aria-label="${esc(L("yr_bar")(r.y, n))}">${segs}<span class="yv">${n}</span></button>` : `<span class="mc yc" aria-hidden="true"></span>`;
     }).join("");
     const xl = years.map((r) => `<span><b>${r.y}</b></span>`).join("");
-    chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars" style="--cols:${years.length}">${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
+    chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars" style="--cols:${years.length}">${WM_BOX}${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
   }
   const sub = esc(L("yr_scope")(live.length)), und = undated.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(undated)}</div>` : "";
   return fig({ id: "fig-years", say, h: "h3", title, sub, csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
@@ -2674,7 +2676,7 @@ function runHTML() {
   /* B1: the share names every chain tied at the top with the length the chart prints (8.5 years, not a rounded-down 8) */
   const lenOf = (c) => L("run_len")(Math.round((T1 - msUTC(c.since.date)) / 864e5)), tied = dated.filter((c) => lenOf(c) === lenOf(dated[0]));
   return fig({ id: "fig-run", say: { n: name(dated[0]), ns: tied.map(name), len: lenOf(dated[0]) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="run grow-x" id="run-rows">${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}${dg}` });
+    body: `<div class="run grow-x" id="run-rows">${WM_BOX}${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}${dg}` });
 }
 const NFAMS = ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric"]; /* NIST's names, in the filter's order */
 const NSTS = ["fips", "draft", "sp800208", "round3", "dropped", "broken", "notnist"];
@@ -4774,7 +4776,7 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
 const ATT_G = (Wd) => ({ Wd, Ht: 314, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 40 }); /* B8: the unit has a line of its own under the dates */
-function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, wm = false) { /* wm: the credit in the plot, for the saved image only (attSave) */
+function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
   const G = ATT_G(Wd), { ml, mr, mb } = G, Ht = G.Ht + room, mt = G.mt + room, iw = Wd - ml - mr, ih = Ht - mt - mb;
   /* the rolling 7 days is a week-sized number: drawn on the weekly chart only */
   const L7 = gran === "w" && l7on && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
@@ -4820,12 +4822,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, w
   let LB = null; /* the last-7-days label's box, set when it is placed (below) */
   const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
     return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><circle class="att-hit" cx="${C}" cy="${cy.toFixed(1)}" r="23" style="fill:transparent"/><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
-  const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
-    ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1e6 ? N0(v / 1e6) + "M" : v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
-    ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
-    ${xt.map(([d, t], k) => { const X = ml + pos(d) / Math.max(rows.length - 1, 1) * iw, an = X < ml + 22 ? "start" : "middle"; return `<text x="${X.toFixed(1)}" y="${Ht - 22}" text-anchor="${an}" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${esc(t)}</text>`; }).join("")}
-    <text class="att-ax" x="${Wd - mr}" y="${Ht - 4}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--ink-3)">${esc(L("at_ax")[gran])}</text>
-    ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = 13.5; /* the last 7 days: a dot at its count at the right edge, with the number */
+  const l7g = L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = 13.5; /* the last 7 days: a dot at its count at the right edge, with the number */
       /* the two-line label goes left of the dot, at the first height that clears every flag; a halo keeps it readable over the layers */
       const lw = Math.max(N0(L7.all).length * fs * .62, [...L("at_mark")(fmtDate(L7.to))].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .6) * (fs - 1.5), 0)) + 4, lh = fs * 2.6;
       const box = (t) => ({ l: X - 8 - lw, r: X - 8, t, b: t + lh });
@@ -4840,21 +4837,29 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, w
       const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
       const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
       LB = box(T); /* the watermark below steps aside for this box */
-      return `<g class="att-l7">${lead}<circle class="att-pulse" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" aria-hidden="true"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : ""}
+      return `<g class="att-l7">${lead}<circle class="att-pulse" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" aria-hidden="true"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : "";
+  /* the watermark sits in the middle of the plot, under the data. No date of the data may put it under the last-7-days label or a flag: then it moves, to
+     the nearest clear place (6 px steps up or down, 12 px sideways) */
+  const wmAt = (() => {
+    const s = Math.min((iw * .4) / WM_EM, ih * .5), hw = (s * WM_EM) / 2 + 2, wbox = (cx, cy) => ({ l: cx - hw, r: cx + hw, t: cy - s * .62, b: cy + s * .62 }), hit = (p, o) => o.r > p.l && o.l < p.r && o.b > p.t && o.t < p.b;
+    const blocks = [...(LB && LB !== "up" ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
+    const mid = [ml + iw / 2, mt + ih / 2, 0], spots = [];
+    for (let dy = -ih; dy <= ih; dy += 6) for (let dx = -iw; dx <= iw; dx += 12) { const b = wbox(mid[0] + dx, mid[1] + dy); if (b.l >= ml && b.r <= ml + iw && b.t >= mt && b.b <= mt + ih) spots.push([mid[0] + dx, mid[1] + dy, dx * dx + dy * dy]); }
+    spots.push(mid); spots.sort((p, q) => p[2] - q[2]);
+    const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
+    return spots.find((q) => !score(q)) ?? spots.reduce((p, q) => (score(q) < score(p) ? q : p), mid);
+  })();
+  const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
+    ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1e6 ? N0(v / 1e6) + "M" : v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
+    ${wmText(wmAt[0], wmAt[1], iw, ih)}
+    ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
+    ${xt.map(([d, t], k) => { const X = ml + pos(d) / Math.max(rows.length - 1, 1) * iw, an = X < ml + 22 ? "start" : "middle"; return `<text x="${X.toFixed(1)}" y="${Ht - 22}" text-anchor="${an}" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${esc(t)}</text>`; }).join("")}
+    <text class="att-ax" x="${Wd - mr}" y="${Ht - 4}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--ink-3)">${esc(L("at_ax")[gran])}</text>
+    ${l7g}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
-    ${wm ? (() => { /* the watermark (saved image only): faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
-      const big = Wd < 500, s0 = big ? 22 : 32, s1 = big ? 16 : 22, s2 = big ? 9 : 12, hw = Math.max(WM_H.length * s0 * .66, WM_U.length * s2 * .62) / 2 + 4;
-      const wbox = (cx, c) => ({ l: cx - hw, r: cx + hw, t: c - s0, b: c + s1 + s2 * .4 }), hit = (a, o) => o.r > a.l && o.l < a.r && o.b > a.t && o.t < a.b;
-      const blocks = [...(LB && LB !== "up" ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
-      const mx0 = ml + iw / 2, my0 = mt + ih / 2, spots = [];
-      for (let dy = -ih; dy <= ih; dy += 6) for (let dx = -iw; dx <= iw; dx += 12) { const b = wbox(mx0 + dx, my0 + dy); if (b.l >= ml && b.r <= ml + iw && b.t >= mt && b.b <= mt + ih) spots.push([mx0 + dx, my0 + dy, dx * dx + dy * dy]); }
-      spots.sort((a, b) => a[2] - b[2]);
-      const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
-      const q = spots.find((q) => !score(q)) ?? spots.reduce((a, q) => (score(q) < score(a) ? q : a), spots[0] || [mx0, my0]);
-      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })() : ""}
   </svg>`;
-  return LB === "up" ? attChart(rows, eps, log, Wd, gran, l7on, 44, wm) : svgOut;
+  return LB === "up" ? attChart(rows, eps, log, Wd, gran, l7on, 44) : svgOut;
 }
 /* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,
    scripts/wiki_views.py): how much the general public looks the subject up, next to the posts on X */
@@ -4869,6 +4874,7 @@ function wikiChart(W = 720) {
   const yrs = rs.map((r, i) => [r[0], i]).filter(([m]) => m.endsWith("-01") && +m.slice(0, 4) % 2 === 0);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("at_wk_alt")(fmtDate(rs[0][0] + "-01").slice(0, lang === "zh" ? 7 : 99), N0(rs[n - 1][1])))}" style="font-family:var(--f-body)">
     ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1e6 ? N0(v / 1e6) + "M" : v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
+    ${wmText(ml + iw / 2, mt + ih / 2, iw, ih)}
     <path d="${line}" style="fill:none;stroke:${ATT_C.en};stroke-width:2"/>
     <circle class="att-pulse" cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en}" aria-hidden="true"/><circle cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en};stroke:var(--surface);stroke-width:1.5"/>
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
@@ -5129,7 +5135,7 @@ const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
   const foot = (h) => `<text x="48" y="${h + 18}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
-  const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7, 0, true)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
+  const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
   const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 30}" width="1440" height="${(h + 30) * 2}" xmlns="http://www.w3.org/2000/svg"`)
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 30}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
@@ -5272,7 +5278,7 @@ function scatterSVG(mode, compact = false) {
       ${n ? `<text class="sigsz-n" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${n}</text>` : ""}${p.own && n ? `<circle class="sigsz-own" cx="${x}" cy="${y}" r="${r - 2.2}"/>` : ""}</g>`;
   }).join("");
   const cross = `<g class="sigsz-xh" hidden aria-hidden="true"><line class="sigsz-xh-x"/><line class="sigsz-xh-y"/></g>`;
-  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(L("sz_h"))}" data-lx="${Lx}" data-by="${By}" data-h="${H}">${grid}${axes}
+  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(L("sz_h"))}" data-lx="${Lx}" data-by="${By}" data-h="${H}">${grid}${axes}${wmText((Lx + W - Rx) / 2, (Ty + H - By) / 2, W - Lx - Rx, H - Ty - By)}
     <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 12}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
     <text class="sigsz-ax" transform="translate(${compact ? 24 : 18} ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig_ax"))}</text>
     ${cross}<g aria-hidden="true">${leads}</g>${dots}</svg>`;
@@ -5731,7 +5737,7 @@ function renderOfficial() {
     ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked)))}</p>` : ""}
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
-      <div class="ld-grid" style="--tx:${tx}">
+      <div class="ld-grid" style="--tx:${tx}">${WM_BOX}
         <div class="ld-row ld-head" aria-hidden="true"><div class="ld-name"></div><div class="ld-track">${Array.from({ length: span }, (_, k) => `<span style="left:${cx(ya + k)}%">${ya + k}</span>`).join("")}</div></div>
         ${LD.rows.map(rowHTML).join("")}
         <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>

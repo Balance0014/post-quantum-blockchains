@@ -22,7 +22,7 @@
   const chainOf = (id) => byId().get(id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
-  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null; /* ECO: what the ecosystem map showed, for the tests */
+  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, MARKED = false; /* ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
   /* no text under 24 px on a 1200-px wide image, the same share of the width on the square */
   const floorOf = (W) => Math.round(24 * W / 1200);
   const fnt = (x, wt, px, sp = 0) => { MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`; return px; };
@@ -162,6 +162,8 @@
   }
 
   /* ---------- figures: each fills the box B {X, Y, W, H}; its labels are inside the box ---------- */
+  /* 0.7.31 (P206): the maker's handle, faint, in the middle of a chart's plot area, two fifths of its width, drawn before the data (the same as on the page's own charts, app.js wmText) */
+  function handle(x, X, Y, W, H) { const px = Math.min(W * 0.4 / 7.1, H * 0.5); x.save(); fnt(x, 700, px); x.globalAlpha = 0.085; x.fillStyle = C.ink; x.textAlign = "center"; x.fillText("@balance0014", X + W / 2, Y + H / 2 + px * 0.35); x.restore(); MARKED = true; }
   const FIG = {
     /* the six steps: `at` is the step reached (null: none, all lit), the icon stands on it */
     stairs(x, B, f, tone, fl) { return FIG.steps(x, B, { labels: PQSay.STEPS(), at: f.at, id: f.id, all: f.at == null }, tone, fl); },
@@ -318,7 +320,7 @@
     /* a year of weeks, one bar each; the last one is the week of the headline */
     bars(x, B, f, tone) {
       /* 0.7.25: the tallest bar carries its date (f.pk its index, f.pkl the words), set above it inside the box */
-      const v = f.v, g = 5, w = (B.W - g * (v.length - 1)) / v.length, lab = f.pkl && f.pk != null, top = lab ? 40 : 0, m = Math.max(...v, 1);
+      const v = f.v, g = 5, w = (B.W - g * (v.length - 1)) / v.length, lab = f.pkl && f.pk != null, top = lab ? 40 : 0, m = Math.max(...v, 1); handle(x, B.X, B.Y + top, B.W, B.H - top);
       v.forEach((k, i) => { const h = Math.max(5, k / m * (B.H - top)), X = B.X + i * (w + g), Y = B.Y + B.H - h; x.fillStyle = i === v.length - 1 ? grad(x, Y, h, TONE[tone]) : C.idle; rr(x, X, Y, w, h, Math.min(3, h / 2), 0); x.fill(); });
       if (lab) { fnt(x, 700, 26); const tw = x.measureText(f.pkl).width, cx = B.X + f.pk * (w + g) + w / 2, L0 = Math.min(Math.max(cx - tw / 2, B.X), B.X + B.W - tw);
         x.fillStyle = f.pk === v.length - 1 ? TONE[tone][0] : C.label; text(x, f.pkl, L0, B.Y + 26); }
@@ -341,6 +343,7 @@
       const Y0 = B.Y + px * 1.7, Y1 = B.Y + B.H - px * 1.5, X0 = B.X + ml, X1 = B.X + B.W - 4, xs = (i) => X0 + i / (n - 1) * (X1 - X0), ys = (q) => Y1 - q / top * (Y1 - Y0);
       x.lineWidth = 1; x.strokeStyle = "#2a2740"; fnt(x, 500, px); x.fillStyle = C.label;
       ticks.forEach((t) => { x.beginPath(); x.moveTo(X0, ys(t)); x.lineTo(X1, ys(t)); x.stroke(); if (t > 0) { x.textAlign = "right"; text(x, lab(t), X0 - 10, ys(t) + px * 0.34); x.textAlign = "left"; } });
+      handle(x, X0, Y0, X1 - X0, Y1 - Y0);
       const cum = (i, j) => { let q = 0; for (let k = 0; k <= j; k++) q += v[i][k]; return q; };
       for (let j = 0; j < 3; j++) { x.beginPath(); for (let i = 0; i < n; i++) x[i ? "lineTo" : "moveTo"](xs(i), ys(cum(i, j))); for (let i = n - 1; i >= 0; i--) x.lineTo(xs(i), ys(j ? cum(i, j - 1) : 0)); x.closePath(); x.fillStyle = COL[j]; x.fill(); }
       const pk = f.at != null ? f.at : tot.indexOf(mx); x.beginPath(); x.arc(xs(pk), ys(tot[pk]), 7, 0, 7); x.fillStyle = C.bold; x.fill(); x.lineWidth = 3; x.strokeStyle = C.bg; x.stroke();
@@ -352,7 +355,7 @@
     },
     /* how many chains there were at the end of each year */
     years(x, B, f, tone, fl) {
-      const v = f.v, n = v.length, gap = Math.round(B.W * 0.014), w = (B.W - gap * (n - 1)) / n, lp = 28, base = B.Y + B.H - lp * 1.75, H = base - B.Y, m = v[n - 1][1];
+      const v = f.v, n = v.length, gap = Math.round(B.W * 0.014), w = (B.W - gap * (n - 1)) / n, lp = 28, base = B.Y + B.H - lp * 1.75, H = base - B.Y, m = v[n - 1][1]; handle(x, B.X, B.Y, B.W, H);
       v.forEach(([y, k], i) => { const h = Math.max(16, k / m * H), X = B.X + i * (w + gap), on = i === n - 1; step(x, X, base - h, w, h, on ? TONE[tone] : C.lit); label(x, String(y), X + w / 2, base + lp * 1.4, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl); });
       return true;
     },
@@ -395,6 +398,7 @@
       text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 4);
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
+      handle(x, B.X + Lx, B.Y + Ty, PW, PH);
       for (const p of pts) {
         const r = 9 + Math.sqrt(p.n || 0) * 1.4;
         const col = COL[p.fam] || COL.classical;
@@ -669,7 +673,7 @@
     const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
     for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null;
+      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; MARKED = false;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
       await within(document.fonts.ready, Math.max(0, until - Date.now()));
@@ -679,7 +683,7 @@
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
     const empty = band(x, W, H);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO });
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, handle: MARKED });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

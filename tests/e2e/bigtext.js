@@ -30,6 +30,8 @@ const problems = () => {
     if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
     if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) continue;
     if (!(e.textContent || '').trim()) continue;
+    // the news card is a window on a longer list that moves by one entry at a time: each entry has to fit in it
+    if (e.matches('.news-w') && [...e.querySelectorAll('li')].every((li) => li.offsetHeight <= e.clientHeight + 2)) continue;
     if (cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none' || e.title) continue;
     if (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2) out.push(`cut: ${name(e)} (${e.scrollWidth}x${e.scrollHeight} in ${e.clientWidth}x${e.clientHeight})`);
   }

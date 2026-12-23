@@ -50,7 +50,7 @@
   --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
-  --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
+  --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -63,7 +63,7 @@
   --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
-  --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
+  --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light;--sigsz-axis:rgba(20,19,31,.42);--sigsz-grid:rgba(20,19,31,.12);--sigsz-tick:#4b495c}
@@ -373,13 +373,18 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .kpi.xk .xk-go{font-size:var(--t-sm);font-weight:600;width:fit-content}
 .kpi.xk .xk-n{font-size:var(--t-xs);color:var(--ink-3)}
 /* stage bar of the largest chains */
+.figs + #fig-algo{margin-top:var(--sp-4)} /* the gap the charts above it have */
+/* the watermark of a chart drawn as boxes (WM_BOX): behind the bars, dots and lines, above the grid; --wx is the width of a column of names left of the plot */
+.wm-c{position:absolute;z-index:-1;left:calc(var(--wx,0px) + (100% - var(--wx,0px))/2);top:50%;width:calc((100% - var(--wx,0px))*.4);transform:translate(-50%,-50%);color:var(--ink);opacity:var(--wm-o);overflow:visible;pointer-events:none;user-select:none}
+.cum .plot,.mbars,.run{position:relative;isolation:isolate}
+.run{--wx:calc(226px + 2*var(--sp-3))}.ld-grid{--wx:var(--nw)}
 /* cumulative chart: when post-quantum signatures reached mainnet */
 .cum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2)}
 .cum .yax{position:relative;height:240px;min-width:18px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .yax span{position:absolute;right:0;transform:translateY(50%)}
 .cum .plot{position:relative;height:240px;border-left:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
   background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
-.cum svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cum svg:not(.wm-c){position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cum svg path{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .cum svg path.area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
 .cum .pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
@@ -918,7 +923,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .run-more{margin-top:var(--sp-2)}
 .rr.ax .rt{height:18px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .rr.ax .xax span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
-@media (max-width:640px){.rr{grid-template-columns:108px 64px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
+@media (max-width:640px){.run .wm-c{display:none}.rr{grid-template-columns:124px 60px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
 /* figure header tools (range switch) */
 .fig-t{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}
 .mo-note{margin-top:var(--sp-2)}
@@ -1990,7 +1995,7 @@ main:focus{outline:none}
 .am-0{color:var(--ink-3)}
 /* 0.7.8 (专页 12-10): the home charts. A line under the title says what can be tapped; the stage chart is one row per
    stage (its badge, a bar, its count, a chevron) that opens its chains in place; the year chart's bars open theirs the
-   same way; the watermark is a faint line of its own under the chart, over nothing */
+   same way */
 .fig-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3);min-height:18px}
 .fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:none}
 .fig-hint::before{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--accent);flex:none}
@@ -2632,6 +2637,9 @@ html.bt .top .wrap{flex-wrap:wrap}
 html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
 html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
 html.bt .rel-rows .rel-r{white-space:normal}
+html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{width:auto}html.bt .cr-t :is(th,td){overflow-wrap:anywhere}html.bt .news-h{flex-wrap:wrap}
+html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}@media (max-width:999px){html.bt .news-p:not(:focus-visible){min-height:0}}
+@media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}

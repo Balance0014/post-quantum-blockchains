@@ -48,8 +48,8 @@ test.describe('Signature size scatter', () => {
     const chart = page.locator('#sig-sizes');
     const who = page.locator('#who');
     await expect(chart).toBeVisible();
-    // 0.7.28 (老板 12-21): no "@balance0014" under the chart; the note under it is the chart's own caveat
-    await expect(chart.locator('.sigsz-svg .wm-c-svg, .fig-wm')).toHaveCount(0);
+    // the watermark is in the plot (0.7.31, P206), not in the note under the chart, which is the chart's own caveat
+    await expect(chart.locator('.sigsz-svg .wm-c-svg')).toHaveCount(1);
     await expect(chart.locator('.sigsz-foot')).not.toContainText('@balance0014');
     expect(await std.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await chart.evaluate((e) => e.getBoundingClientRect().top));
     expect(await chart.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await who.evaluate((e) => e.getBoundingClientRect().top));

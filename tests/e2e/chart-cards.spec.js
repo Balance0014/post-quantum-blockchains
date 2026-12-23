@@ -66,7 +66,7 @@ test.describe('Chart cards', () => {
     await expect(card).toHaveCount(1);
     await expect(card).toHaveAttribute('data-pqc', KINDS);
     await expect(card.locator('.pqc-c')).toContainText(/%/);
-    expect(await box.locator(':scope > svg .wm-c-svg').count(), 'no signature on the chart in the page (0.7.28)').toBe(0);
+    expect(await box.locator(':scope > svg .wm-c-svg').count(), 'one watermark in the plot (0.7.31)').toBe(1);
   });
 
   test('milestones: every mark with a card has a rank, change, share or event; the card never covers its mark', async ({ page, u, phone }) => {

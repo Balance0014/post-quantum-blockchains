@@ -89,24 +89,67 @@ test.describe('Controls and chart labels', () => {
   }
 });
 
-// 0.7.28 (老板 12-21: "@balance0014 这个我认为没有任何价值，可以不用展现"): no chart, card or answer on the page carries the
-// "@balance0014" signature any more; it took a row of its own on a phone and said nothing to the reader. The credit goes with what
-// leaves the site: the share image, the saved PNG and SVG, the citation text, the footer, llms.txt and the CSV (credit_check.py and
-// the saved-SVG test below). (0.7.14 to 0.7.27 drew it beside or across every chart.)
+// 0.7.31 (P206, 老板 12-23; it replaces 12-21's "no signature on the page"): every large chart with a plot area has one faint "@balance0014"
+// in the middle of the plot, about two fifths of its width, under the data. Tables, lists, answers and number cards have none.
 test.describe('Chart watermark', () => {
-  for (const p of ['', 'milestones/', 'official/', 'attention/', 'designers/', 'chains/qrl/']) {
-    test(`/${p}: no chart or card on the page carries the signature`, async ({ page, u }) => {
+  // the box a chart is drawn in: its grid lines when it is an SVG, else the box less the column of names left of the plot (--wx)
+  const measure = () => [...document.querySelectorAll('main .wm-c, main .wm-c-svg')].filter((w) => w.getClientRects().length).map((w) => {
+    const svg = w.classList.contains('wm-c-svg') ? w.closest('svg') : null, host = svg || w.parentElement, r = w.getBoundingClientRect(), cs = getComputedStyle(w);
+    let l, rt, t, b, under;
+    if (svg) {
+      const ls = [...svg.querySelectorAll('line')].filter((x) => !x.closest('g') && !x.classList.contains('att-cur')).map((x) => x.getBoundingClientRect()).filter((x) => x.width > 100 || x.height > 100);
+      l = Math.min(...ls.map((x) => x.left)); rt = Math.max(...ls.map((x) => x.right)); t = Math.min(...ls.map((x) => x.top)); b = Math.max(...ls.map((x) => x.bottom));
+      const data = svg.querySelector(':scope > path, .sigsz-pt'); under = !!(w.compareDocumentPosition(data) & Node.DOCUMENT_POSITION_FOLLOWING);
+    } else {
+      const h = host.getBoundingClientRect(), first = host.querySelector('.rt, .ld-track'); l = first ? first.getBoundingClientRect().left : h.left; rt = h.right; t = h.top; b = h.bottom;
+      under = cs.zIndex === '-1' && getComputedStyle(host).isolation === 'isolate' && host.firstElementChild === w;
+    }
+    return { on: host.id || (/ld-grid/.test(host.className) ? 'ld-grid' : host.closest('[id]').id), text: w.textContent, wide: r.width / (rt - l), x: ((r.left + r.right) / 2 - (l + rt) / 2) / (rt - l), y: ((r.top + r.bottom) / 2 - (t + b) / 2) / (b - t), o: +cs.opacity, under, off: r.left < l - 1 || r.right > rt + 1, clicks: cs.pointerEvents, hid: w.getAttribute('aria-hidden') };
+  });
+  // page: the charts that have it (on a phone the deadlines are a list, and the "how long on mainnet" bars leave no room for it)
+  const ON = { '': ['fig-years'], 'milestones/': ['fig-since', 'fig-months', 'run-rows'], 'official/': ['ld-grid'], 'attention/': ['att-chart', 'att-wiki'], 'designers/': ['sigsz-plot'], 'chains/qrl/': [], 'compare/': [], 'changes/': [], 'data/': [] };
+  for (const [p, want] of Object.entries(ON)) for (const theme of ['dark', 'light']) {
+    test(`/${p}: the charts with a plot area carry the watermark, nothing else does (${theme})`, async ({ page, u, phone }) => {
+      await page.addInitScript((t) => localStorage.setItem('pq-theme', t), theme);
       await page.goto(u(p));
-      await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
-      await expect(page.locator('.fig-wm, .wm-c, .wm-c-svg, .sc-mark, .wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
-      // (the Share menu inside a card holds the credit line of what is shared: that one stays)
-      const signed = await page.evaluate(() => [...document.querySelectorAll('main figure, main .ld-grid, main .att-chart, main .sigsz, main .answer, main svg')]
-        .filter((e) => { const c = e.cloneNode(true); c.querySelectorAll('.share, .share-pop').forEach((x) => x.remove()); return /@balance0014/.test(c.textContent); })
-        .map((e) => e.id || e.className.baseVal || e.className));
-      expect(signed, 'charts and cards that still print the signature').toEqual([]);
+      await page.evaluate(() => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible!important;transition:none!important;animation:none!important}'; document.head.append(s); document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')); });
+      if (want.length) await expect(page.locator('main .wm-c, main .wm-c-svg').first()).toBeAttached();
+      const got = await page.evaluate(measure);
+      expect(got.map((g) => (g.on === 'mbody' ? 'fig-months' : g.on)).sort()).toEqual(want.filter((x) => !(phone && /ld-grid|run-rows/.test(x))).sort());
+      for (const g of got) {
+        expect(g.text, g.on).toBe('@balance0014');
+        expect(g.wide, `${g.on}: about two fifths of the plot`).toBeGreaterThan(0.36); expect(g.wide, g.on).toBeLessThan(0.44);
+        // the attention chart's steps aside for its label and flags (attention-dates.spec.js); every other one is in the middle
+        const free = g.on === 'att-chart';
+        expect(Math.abs(g.x), `${g.on}: in the middle, sideways`).toBeLessThan(free ? 0.31 : 0.03); expect(Math.abs(g.y), `${g.on}: in the middle, up and down`).toBeLessThan(free ? 0.5 : 0.08);
+        expect(g.o, `${g.on}: faint, but there`).toBeGreaterThanOrEqual(0.07); expect(g.o, g.on).toBeLessThanOrEqual(0.12);
+        expect(g.under, `${g.on}: under the data`).toBe(true); expect(g.off, `${g.on}: inside the plot`).toBe(false);
+        expect([g.clicks, g.hid], `${g.on}: not in the way of a finger or a screen reader`).toEqual(['none', 'true']);
+      }
+      await expect(page.locator('main :is(table, .answer, .card.entry, .kpis, #fig-stages, #fig-algo, .stream) :is(.wm-c, .wm-c-svg)')).toHaveCount(0);
     });
   }
-  test('the saved attention SVG still carries the watermark', async ({ page, u }) => {
+  test('another range of the milestones chart and of the attention chart keeps it', async ({ page, u }) => {
+    await page.goto(u('milestones/'));
+    for (const r of ['all', 'm3']) { await page.evaluate((x) => document.querySelector(`[data-rng="${x}"]`).click(), r); await expect(page.locator('#mbody .wm-c')).toHaveCount(1); }
+    await page.goto(u('attention/'));
+    for (const r of ['3m', '5y', 'all']) { await page.locator(`.att-ctl [data-range="${r}"]`).click(); await expect(page.locator('#att-chart .wm-c-svg')).toHaveCount(1); }
+  });
+  test('an image made from a chart carries it too; an image without a chart does not', async ({ page, u }) => {
+    for (const [p, sel, want] of [['chains/raqcoin/', ':has(> #sh-sec-d-sigs) .share-b', false], ['attention/', '.att-fig-h .share-b', true]]) {
+      await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
+      await page.locator(sel).first().scrollIntoViewIfNeeded();
+      await page.locator(sel).first().click();
+      await expect.poll(() => page.evaluate(() => (window.PQCards && window.PQCards.texts.length ? window.PQCards.handle : null)), { message: `${p}: the share image is drawn` }).toBe(want);
+    }
+    // the images of the size chart and the yearly chart are drawn when the site is built (og_cards.js), with the same code
+    expect(await page.evaluate(async () => { const pt = (id, fam, pk, sig) => ({ id, name: id, fam, pk, sig, n: 1, ids: ['qrl'] }), out = [];
+      for (const job of [{ kind: 'scatter', path: 'designers/share/sizes/', f: { t: 'scatter', n: 2, pts: [pt('ml-dsa-44', 'lattice', 1312, 2420), pt('xmss', 'hash', 64, 2500)] } },
+        { kind: 'page', path: 'charts/years/', f: { t: 'yrs', y0: 2024, y: 2026, k: 17, years: [[2024, 0], [2025, 2], [2026, 17]] } }]) { await PQCards.draw({ size: 'og', ...job }); out.push(PQCards.handle); }
+      return out; })).toEqual([true, true]);
+  });
+  test('the saved attention SVG carries the watermark', async ({ page, u }) => {
     await page.goto(u('attention/'));
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-att-dl="svg"]').click()]);
     const text = require('fs').readFileSync(await dl.path(), 'utf8');
