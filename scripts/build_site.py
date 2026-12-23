@@ -1982,6 +1982,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     # data_checked is the site's one "data checked" date (data_as_of), the date the pages and citations show (0.7.4, B15)
     full = {k: full[k] for k in ('schema_version',)} | {'version': release['version'], 'data_checked': asof} | \
         {k: v for k, v in full.items() if k != 'schema_version'}
+    # 0.7.31: every entry says "listed" or "watch" as the listing rule reads it (our own file keeps the older word on a chain whose missing points no longer hold it back)
+    full['chains'] = [{**c, 'listing': {**(c.get('listing') or {}), **LST.effective(c.get('listing'))}} for c in full['chains']]
     (d / 'chains.json').write_text(json.dumps(full, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     page = lambda v: ORIGIN + base + f"chains/{v['id']}/"
     buf = io.StringIO()
