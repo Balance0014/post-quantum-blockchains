@@ -1260,23 +1260,27 @@ def chain_desc(v, lang, card):
 
 def chain_card(app_html, where):
     """What a rendered chain page says at its top, as the reader sees it: the question (H1), the answer sentence under it, and each
-    short answer of the card as {id: (question, text)}: the plan (the steps: where the chain is now, what is missing, the target), the
-    signature used now, what a holder does. The question is the section's data-q, its text what the page shows (0.7.31). The page's
-    structured data and description are cut from these. A source link is not part of an answer's text."""
+    short answer of the card as {id: (heading, text)}: the plan (the steps: where the chain is now, what is missing, the target), the
+    signature used now, what a holder does, the holder's own questions. The page's structured data and description are cut from
+    these, so they say only what the page shows. A source link is not part of an answer's text."""
     part = lambda rx, x: (lambda m: m.group(1) if m else '')(re.search(rx, x, re.S))
     clean = lambda x: shown_text(re.sub(r'<a class="wy-a"[^>]*>.*?</a>|<b class="wy-here">.*?</b>', '', x, flags=re.S))
     q, ans = part(r'<h1[^>]*>(.*?)</h1>', app_html), part(r'<p class="ans [^"]*">(.*?)</p>', app_html)
     rows, stop = {}, lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if re.search(r'[\u4e00-\u9fff]', shown_text(q)) else '.')
-    steps, asked = part(r'<section class="steps" id="ha-plan"(.*?</ol>)</section>', app_html), part(r'<section class="steps" id="ha-plan" data-q="([^"]*)"', app_html)
+    steps = part(r'<section class="steps" id="ha-plan">(.*?</ol>)</section>', app_html)
     if steps:
-        now = clean(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', steps))
-        ahead = [f"{shown_text(k)}{'：' if stop('') == '。' else ': '}{stop(clean(x))}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', steps, re.S)]
-        rows['ha-plan'] = (html.unescape(asked), '\n'.join([stop(now), *ahead]))
-    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)" data-q="([^"]*)"><h2>.*?</h2><div class="hs-b">(.*?)</div>', app_html, re.S):
-        rows[sid] = (html.unescape(h), '\n'.join(stop(x) for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x))
+        # the day stands before its sentence as a mark of its own; read as one text it needs a colon
+        colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>', lambda m: m[1] + ('：' if stop('') == '。' else ':'),
+                                 re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
+        lines = lambda x: ('' if stop('') == '。' else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
+        now = clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', steps)))
+        ahead = [f"{shown_text(k)}{'：' if stop('') == '。' else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', steps, re.S)]
+        rows['ha-plan'] = (shown_text(part(r'<h2>(.*?)</h2>', steps)), '\n'.join([stop(re.sub(r'：\s+', '：', now)), *ahead]))
+    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)"><h2>(.*?)</h2><div class="hs-b">(.*?)</div>', app_html, re.S):
+        rows[sid] = (shown_text(h), '\n'.join(stop(x) for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x))
     # a holder's questions (asks in data/holders.json), each a question of its own, without the arrows that open its sources
-    for i, (h, body) in enumerate(re.findall(r'<div class="ask" data-q="([^"]*)"><h3>.*?</h3><div class="ask-a">(.*?)</div>', app_html, re.S)):
-        rows[f'ask-{i}'] = (html.unescape(h), '\n'.join(shown_text(re.sub(r'<span class="ask-src">.*?</span>', '', b, flags=re.S)) for b in re.findall(r'<p>(.*?)</p>', body, re.S)))
+    for i, (h, body) in enumerate(re.findall(r'<div class="ask"><h3>(.*?)</h3><div class="ask-a">(.*?)</div>', app_html, re.S)):
+        rows[f'ask-{i}'] = (shown_text(h), '\n'.join(shown_text(re.sub(r'<span class="ask-src">.*?</span>', '', b, flags=re.S)) for b in re.findall(r'<p>(.*?)</p>', body, re.S)))
     if not (q and ans and {'ha-plan', 'ha-sig', 'ha-act'} <= set(rows)):
         sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans), steps (section.steps) and two short answers (section.hs in '
                  'renderChain, scripts/site/app.js); the page description and structured data are cut from them')
@@ -1285,12 +1289,15 @@ def chain_card(app_html, where):
 
 def chain_ld(v, nm, lang, card, url, home):
     """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions it answers (FAQPage),
-    each answer in the page's own words: is the chain quantum resistant (citing the source of its stage), which signature it uses
-    now, its plan, what a holder can do, and in English the "quantum safe?" question."""
+    each in the page's own words: is the chain quantum resistant (the answer sentence and the step it is on, citing the source of
+    its stage), which signature it uses now, what a holder can do, the holder's own questions, and in English "quantum safe?".
+    A heading of the card stands under the chain's name on the page; here the name goes before it."""
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
-    qa = [(card['q'], card['ans'], v['basis_src'])] + [(q, a.replace('\n', '' if lang == 'zh' else ' '), None) for q, a in card['rows'].values()]
+    one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
+    qa = [(card['q'], one(f"{card['ans']}\n{card['rows']['ha-plan'][1]}"), v['basis_src'])]
+    qa += [(q if sid == 'ha-sq' else f"{nm}{'：' if lang == 'zh' else ': '}{q}", one(a), None) for sid, (q, a) in card['rows'].items() if sid != 'ha-plan']
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}

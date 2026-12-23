@@ -138,7 +138,7 @@ class SearchAnswers(unittest.TestCase):
                     if lang == 'zh':  # 0.7.30: not asked in Chinese; the page does not use the word 安全 for it
                         self.assertFalse([q for q in qs if '安全' in q['name'] + q['acceptedAnswer']['text']])
                         continue
-                    q = qs[-1]
+                    q, = [q for q in qs if 'quantum safe?' in q['name']]
                     nm = c['name']
                     # a long name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
                     self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?'))

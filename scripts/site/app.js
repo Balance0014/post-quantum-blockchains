@@ -209,7 +209,7 @@ const UI = {
     st_ok: "Running", st_quiet: "Running · no commits in 90 days", st_ok_t: "Testnet running", st_quiet_t: "Testnet running · no commits in 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable", st_old: "Not checked in the last 36 hours",
     checked_tag: "Site check", np_tag: "Not counted as progress", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", tl_nothing: (d) => `Site check ${d}: nothing public.`, k_supply: "Supply", k_algo_note: "Signing details",
     /* the chain page's opening line and its three short answers (scripts/answer.py; 0.7.30) */
-    an_chk: (d) => [", ", `checked ${d}`, ": "], ha_sig: (n) => `Which signature does ${n} use now?`, ha_plan: (n) => `What is ${n}'s post-quantum plan?`, ha_act: (n) => `What can ${n} holders do now?`,
+    an_chk: (d) => [", ", `checked ${d}`, ": "],
     ha_nodate: "No date on record", ha_noact: "Nothing to switch to yet.", ask: { exposed: "Is my public key already visible?", later: "What will I have to do later?", enough: "Is adding a new key enough?", private: "Is a post-quantum address private?", past: "What about past private payments?" },
     /* 0.7.31: the steps of a chain page's first card */
     ql_h: ["Coin", "Turn it on with", "Coins you already hold"], ql_old_l: "Your coins", ql_old: ["Change the key, keep the address", "Move to a new address", "or"], ql_kind: { wallet: "Wallet", wallet3: "Third-party wallet", cli: "Command line", sdk: "Developer kit", none: "None confirmed" },
@@ -602,7 +602,7 @@ const UI = {
     queried: "查询时间",
     st_ok: "运行中", st_quiet: "运行中 · 代码 90 天无提交", st_ok_t: "测试网运行中", st_quiet_t: "测试网运行中 · 代码 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查", st_old: "超过 36 小时未查询",
     checked_tag: "本站核查", np_tag: "不计入进展", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, k_supply: "供应说明", k_algo_note: "签名细节",
-    an_chk: (d) => ["，", `${d} 核对`, "："], ha_sig: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}现在用什么签名？`, ha_plan: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}的抗量子计划是什么？`, ha_act: (n) => `${n}${/[\x00-\x7f]$/.test(n) ? " " : ""}持币人现在能做什么？`,
+    an_chk: (d) => ["，", `${d} 核对`, "："],
     ha_nodate: "没有查到日期", ha_noact: "目前没有可切换的选项。", ask: { exposed: "我的公钥已经公开了吗？", later: "以后要做什么？", enough: "只加一把新密钥够吗？", private: "抗量子地址隐私吗？", past: "过去的隐私转账会被看到吗？" },
     ql_h: ["币", "用什么打开", "旧币要做什么"], ql_old_l: "旧币", ql_old: ["原地换密钥", "转到新地址", "或"], ql_kind: { wallet: "钱包", wallet3: "第三方钱包", cli: "命令行", sdk: "开发者工具", none: "没核实到" },
     st_toc: "走到哪一步", st_h: (s, n) => (s === 5 ? "已经走到最高的第 5 阶段" : s === 0 ? "现在是第 0 阶段，还没有公开进展" : `现在走到第 ${s} 阶段，下一步是${n}`),
@@ -3724,7 +3724,7 @@ const stepName = (r) => (r.k === "none" ? (r.native ? L("st_native_n") : r.lv.le
 function stepsCard(c) {
   const li = (r) => { const s = r.lv[0], word = r.k === "done" && !r.open ? L("st_done") : r.k === "next" ? L("st_next") : "";
     return `<li class="wy-s ${r.k}${r.open ? " open" : ""} s${s}"><span class="no" aria-hidden="true">${r.k === "done" && !r.open ? "✓" : stepNo(r)}</span><b class="nm"><span class="vh">${esc(stepNo(r))} </span>${esc(stepName(r))}${word ? `<span class="vh">${esc(PAR(word))}</span>` : ""}</b><div class="wy-b">${stepBody(c, r)}</div></li>`; };
-  return `<section class="steps" id="ha-plan" data-q="${esc(L("ha_plan")(name(c)))}"><h2>${esc(L("st_h")(c.stage, stageName(Math.min(5, c.stage + 1))))}</h2><ol class="wys">${c.steps.map(li).join("")}</ol></section>`;
+  return `<section class="steps" id="ha-plan"><h2>${esc(L("st_h")(c.stage, stageName(Math.min(5, c.stage + 1))))}</h2><ol class="wys">${c.steps.map(li).join("")}</ol></section>`;
 }
 function renderChain() {
   const c = D.chains[0];
@@ -3788,16 +3788,16 @@ function renderChain() {
   /* three sentences from data/holders.json, the same on every chain page: today and the signal to watch */
   const hold = c.hold || { today: four.today, signal: four.next, action: four.can };
   /* 0.7.31: under the steps, two short answers (three in English), each from data/holders.json: the signature used now and what a holder
-     does. data-q is the question as people type it: the page's structured data is cut from here (chain_card in build_site.py) */
-  const hs = (id, h, q, body, more = "") => `<section class="hs" id="${id}" data-q="${esc(q)}"><h2>${esc(h)}</h2><div class="hs-b">${body}</div>${more}</section>`;
+     does. The page's structured data is cut from here (chain_card in build_site.py) */
+  const hs = (id, h, body, more = "") => `<section class="hs" id="${id}"><h2>${esc(h)}</h2><div class="hs-b">${body}</div>${more}</section>`;
   const sents = (x) => (T(x) || "").match(lang === "zh" ? /[^。！？]+[。！？]*/g : /.+?(?:[.!?](?= [A-Z0-9])|$)/g) || [];
   /* one sentence a line; the first says what to do, bold when it is short enough to be read at a glance */
   const act = () => sents(hold.action).map((x, i) => { const s = x.trim(); return `<p>${!i && s.length <= (lang === "zh" ? 30 : 75) ? `<b>${esc(s)}</b>` : esc(s)}</p>`; }).join("\n");
   /* the questions a holder really asks (is my key visible, what later, is a new key enough, what about past private payments): each a
      line of its own in the same two columns, with its source (data/holders.json asks); only where a primary source answers it */
   const asks = (hold.asks || []).map((a) => { const q = L("ask")[a.k], ss = sents(a);
-    return `\n<div class="ask" data-q="${esc(name(c) + CO() + q)}"><h3>${esc(q)}</h3><div class="ask-a">${ss.map((x, i) => `<p>${esc(x.trim())}${i === ss.length - 1 ? `${lang === "zh" ? "" : "\u00a0"}<span class="ask-src">${a.src.map((s) => `<a class="bp-src" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(T(s))}" aria-label="${esc(L("source") + CO() + T(s))}">↗</a>`).join(lang === "zh" ? "" : " ")}</span>` : ""}</p>`).join("\n")}</div></div>`; }).join("");
-  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("st_sig"), L("ha_sig")(name(c)), `<p class="hs-k">${esc(T(hold.signs))}</p>`)}${hs("ha-act", L("st_act"), L("ha_act")(name(c)), hold.noact ? `<p><b>${esc(L("ha_noact"))}</b></p>` : act(), asks)}${D.sq ? hs("ha-sq", D.sq.q, D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
+    return `\n<div class="ask"><h3>${esc(q)}</h3><div class="ask-a">${ss.map((x, i) => `<p>${esc(x.trim())}${i === ss.length - 1 ? `${lang === "zh" ? "" : "\u00a0"}<span class="ask-src">${a.src.map((s) => `<a class="bp-src" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(T(s))}" aria-label="${esc(L("source") + CO() + T(s))}">↗</a>`).join(lang === "zh" ? "" : " ")}</span>` : ""}</p>`).join("\n")}</div></div>`; }).join("");
+  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("st_sig"), `<p class="hs-k">${esc(T(hold.signs))}</p>`)}${hs("ha-act", L("st_act"), hold.noact ? `<p><b>${esc(L("ha_noact"))}</b></p>` : act(), asks)}${D.sq ? hs("ha-sq", D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
   const hist = (c.history || []).slice().reverse();
   const stg = (h) => h.from == null ? badge(h.to) : `${badge(h.from)}<span class="arrow" aria-hidden="true">→</span>${badge(h.to)}`;
   const histHTML = `<div class="scalebox"><table class="scale hist"><thead><tr>${L("hist_cols").map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${hist.map((h) => `<tr><td class="mono" data-l="${esc(L("hist_cols")[0])}">${esc(fmtDate(h.date))}</td><td data-l="${esc(L("hist_cols")[1])}"><span class="hstage">${stg(h)}</span></td><td data-l="${esc(L("hist_cols")[2])}">${esc(h.from == null ? L("hist_first")(h.version) : T(h))}</td><td data-l="${esc(L("hist_cols")[3])}">${h.url ? srcLink(h.url) : `<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener">CHANGELOG ↗</a>`}</td></tr>`).join("")}</tbody></table></div><p class="note-small"><a href="${href("method/")}#versions">${esc(L("mv_now")(D.method))}</a></p>`;

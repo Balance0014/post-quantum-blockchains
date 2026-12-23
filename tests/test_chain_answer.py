@@ -170,7 +170,7 @@ class Pages(unittest.TestCase):
         lines = {'en': collections.Counter(), 'zh': collections.Counter()}
         for c, lang, h in self.each():
             # 0.7.31: the plan is the steps (tests/test_chain_steps.py); under them the signature and what a holder does
-            secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)" data-q="[^"]+">(.*?)</section>', h, re.S))
+            secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)">(.*?)</section>', h, re.S))
             self.assertEqual(list(secs), ['ha-sig', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
             self.assertNotRegex(' '.join(re.findall(r'<h[1-3]\b.*?</h[1-3]>|"name": ?"[^"]*"', h, re.S)), r'量子安全吗')  # Chinese pages do not ask it
             self.assertNotRegex(h, r'What can an? ')
@@ -201,8 +201,8 @@ class Pages(unittest.TestCase):
         holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
         n = 0
         for c, lang, h in self.each():
-            act = re.search(r'<section class="hs" id="ha-act" data-q="[^"]*">(.*?)</section>', h, re.S).group(1)
-            blocks = re.findall(r'<div class="ask" data-q="[^"]*"><h3>(.*?)</h3><div class="ask-a">(.*?)</div></div>', act, re.S)
+            act = re.search(r'<section class="hs" id="ha-act">(.*?)</section>', h, re.S).group(1)
+            blocks = re.findall(r'<div class="ask"><h3>(.*?)</h3><div class="ask-a">(.*?)</div></div>', act, re.S)
             asks = holders[c['id']].get('asks') or []
             self.assertEqual(len(blocks), len(asks), c['id'])
             for (q, body), a in zip(blocks, asks):
