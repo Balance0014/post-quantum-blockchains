@@ -54,7 +54,7 @@ class FollowFromRows(unittest.TestCase):
 
     def test_proposals_and_experiments_never_count_as_supported(self):
         for c in self.chains:
-            via_contract = any(w in ((c.get('agility_note') or {}).get('en') or '') for w in ('abstraction', 'is a contract'))  # Ethereum, Starknet: the accounts themselves are replaceable
+            via_contract = any(w in ((c.get('agility_note') or {}).get('en') or '') for w in ('abstraction', 'is a contract', 'with no change to the protocol'))  # Ethereum, Starknet: the accounts themselves are replaceable; Bitcoin SV: a locking script can already check the signature
             if via_contract: continue
             if all(r['role'] in ('proposed', 'experimental', 'testnet', 'verify') for r in c['sig_sets']):
                 self.assertNotEqual(c['agility'], 'yes', f"{c['id']}: only proposals, branches or testnets; not Supported")

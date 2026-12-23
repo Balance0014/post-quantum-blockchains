@@ -119,6 +119,8 @@ def size_ids_of(row):
 def skip_reason(row):
     if row.get('family') in SKIP_FAMILIES:
         return 'not a signature scheme'
+    if row.get('params') == 'parameter set not stated':
+        return 'the project has not stated a parameter set'
     if row.get('scheme') in SKIP_SCHEMES:
         return 'no single published encoding size'
     if row.get('scheme') in ('XMSS', 'LMS') or (row.get('params') or '').startswith('h='):
