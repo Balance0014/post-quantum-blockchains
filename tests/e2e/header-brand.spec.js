@@ -10,11 +10,12 @@ for (const width of [320, 375, 393, 430]) {
       const r = await page.evaluate(() => {
         const b = document.querySelector('.brand .bn');
         const s = getComputedStyle(b);
-        const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.3;
-        return { logoOnly: s.position === 'absolute', h: b.getBoundingClientRect().height, lh, wide: document.documentElement.scrollWidth - innerWidth };
+        const g = document.createRange(); g.selectNodeContents(b); // the rows the words themselves take: the box may be taller than its one line
+        const rows = new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
+        return { logoOnly: s.position === 'absolute', rows, wide: document.documentElement.scrollWidth - innerWidth };
       });
       expect(r.wide, `${path}: the page is wider than the screen`).toBeLessThanOrEqual(1);
-      if (!r.logoOnly) expect(r.h, `${path}: the site name takes more than one line`).toBeLessThanOrEqual(r.lh * 1.2);
+      if (!r.logoOnly) expect(r.rows, `${path}: the site name takes more than one line`).toBe(1);
     }
   });
 }
