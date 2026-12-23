@@ -102,8 +102,8 @@
      "name": "BIP-360 Pay-to-Merkle-Root (P2MR): new output type without Taproot's key path, so the public key is not exposed while coins sit.",
      "zh": "BIP-360 P2MR（支付到默克尔根）：一种不带 Taproot 密钥路径的新输出类型，币在存放期间不暴露公钥。",
      "status": {
-      "en": "Draft (merged into the BIPs repository; latest version 0.12.1); an implementation pull request to Bitcoin Core (#33163) was closed without merge on 18 Aug 2025",
-      "zh": "草案（已合并进 BIPs 库，最新版本 0.12.1）；Bitcoin Core 的实现 PR（#33163）已于 2025-08-18 关闭，未合并"
+      "en": "Draft (merged into the BIPs repository; version 0.13.0 of 4 Dec 2026); an implementation pull request to Bitcoin Core (#33163) was closed without merge on 18 Aug 2025",
+      "zh": "草案（已合并进 BIPs 库，2026-12-04 的版本是 0.13.0）；Bitcoin Core 的实现 PR（#33163）已于 2025-08-18 关闭，未合并"
      },
      "source_url": "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
      "verified": true,
@@ -7298,7 +7298,7 @@
    "latest_step": {
     "date": "2026-12-23",
     "text": "go-qrl pull request #155 is merged into the dev branch of QRL 2.0: nodes identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024, replacing secp256k1.",
-    "zh": "go-qrl 合并 PR #155 到 QRL 2.0 的 dev 分支：节点之间用 Falcon-1024 密钥认证身份、用 ML-KEM-1024 协商密钥，替换 secp256k1。",
+    "zh": "go-qrl PR #155 合并进 QRL 2.0 的 dev 分支：节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024，替换 secp256k1。",
     "pq": "core",
     "news": {
      "en": "QRL's next version now protects the links between its computers against quantum attack; not live yet.",
@@ -7422,7 +7422,7 @@
      "type": "code",
      "grade": "primary",
      "name": "go-qrl pull request #155 is merged into the dev branch of QRL 2.0: nodes identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024, replacing secp256k1.",
-     "zh": "go-qrl 合并 PR #155 到 QRL 2.0 的 dev 分支：节点之间用 Falcon-1024 密钥认证身份、用 ML-KEM-1024 协商密钥，替换 secp256k1。",
+     "zh": "go-qrl PR #155 合并进 QRL 2.0 的 dev 分支：节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024，替换 secp256k1。",
      "status": {
       "en": "Merged into the dev branch; QRL 2.0 is not on mainnet",
       "zh": "已合并进 dev 分支；QRL 2.0 尚未上主网"
@@ -20090,8 +20090,8 @@
      "zh": "官方钱包尚不支持（议题 #113），持币人要自己用工具签名。"
     },
     "watch": {
-     "en": "The XMSS library is stateful: reusing a message uid breaks it. Each key has 32 one-time slots, and until a fix is merged (PR #569) the 32nd gives a signature that nodes reject.",
-     "zh": "XMSS 库是有状态的：重复使用消息编号会使其失效。每把密钥有 32 个一次性签名名额，修复（PR #569）合并前，第 32 个签出的签名会被节点拒绝。"
+     "en": "Each key has 32 one-time slots; never reuse one. The 32nd now gives a signature nodes reject (fix: PR #569).",
+     "zh": "每把密钥有 32 个一次性签名名额，不能重复用；第 32 个签出的签名现在会被节点拒绝（修复：PR #569）。"
     },
     "can": {
      "en": "Send coins to a P2MR address and spend them with an XMSS signature, using your own signing tools.",
@@ -34785,8 +34785,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "A Web3 Foundation research roadmap proposes post-quantum changes for Kusama first; the open draft RFC #165 is about Asset Hub and does not name Kusama.",
-    "zh": "Web3 基金会研究路线图提议抗量子改动先上 Kusama；未合并的 RFC #165 草案针对 Asset Hub，没有提到 Kusama。"
+    "en": "A Web3 Foundation research roadmap proposes post-quantum changes for Kusama first; the open draft RFC #165 is about Asset Hub and says other versions could be tried on Kusama.",
+    "zh": "Web3 基金会研究路线图提议抗量子改动先上 Kusama；未合并的 RFC #165 草案针对 Asset Hub，说其他版本可以先在 Kusama 上试。"
    },
    "algo": {
     "en": "None yet (the RFC #165 draft proposes SLH-DSA, with Falcon hybrids later)",
@@ -34871,8 +34871,8 @@
      "pq": "core",
      "progress": true,
      "news": {
-      "en": "A Polkadot Fellowship draft proposes quantum-resistant accounts on Asset Hub; its text does not name Kusama.",
-      "zh": "Polkadot Fellowship 的一份草案提出在 Asset Hub 上做抗量子账户；草案正文没有提到 Kusama。"
+      "en": "A Polkadot Fellowship draft proposes quantum-resistant accounts on Asset Hub and says experimental versions could go to Kusama.",
+      "zh": "Polkadot Fellowship 的一份草案提出在 Asset Hub 上做抗量子账户，并说实验版本可以先上 Kusama。"
      }
     },
     {
@@ -34932,8 +34932,8 @@
      "type": "proposal",
      "grade": "primary",
      "nothing_found": true,
-     "name": "RFC #165 is still an open draft and its text does not name Kusama; nothing post-quantum is merged for Kusama",
-     "zh": "RFC #165 仍是未合并草案，正文没有提到 Kusama；Kusama 还没有合并任何抗量子内容",
+     "name": "RFC #165 is still an open draft (last changed 27 Nov 2026); nothing post-quantum is merged for Kusama",
+     "zh": "RFC #165 仍是未合并草案（最近改于 2026-11-27）；Kusama 还没有合并任何抗量子内容",
      "status": {
       "en": "Not merged",
       "zh": "未合并"
@@ -34950,14 +34950,14 @@
      "track": "std",
      "role": "proposed",
      "since": {
-      "en": "Draft RFC #165, last changed 2026-12-08",
-      "zh": "RFC #165 草案，最近改于 2026-12-08"
+      "en": "Draft RFC #165, last changed 2026-11-27",
+      "zh": "RFC #165 草案，最近改于 2026-11-27"
      },
      "source": "https://github.com/polkadot-fellows/RFCs/pull/165",
-     "since_date": "2026-12-08",
+     "since_date": "2026-11-27",
      "note": {
-      "en": "Accounts on Asset Hub, in an open draft that does not name Kusama.",
-      "zh": "Asset Hub 上的账户，写在未合并草案里，草案没有提到 Kusama。"
+      "en": "Accounts on Asset Hub, in an open draft; it says other versions could be tried on Kusama.",
+      "zh": "Asset Hub 上的账户，写在未合并草案里；草案说其他版本可以先在 Kusama 上试。"
      }
     }
    ]

@@ -1821,8 +1821,8 @@
    "zh": "关注激活某个预留 P2MR 叶版本、引入另一种签名系统的软分叉。"
   },
   "action": {
-   "en": "New addresses are post-quantum by default and there are no classical-key coins to move; keep each key in one wallet, since the usage limit is tracked per wallet. If you encrypted a wallet with v1.0.0, upgrade, unlock it once and make a new backup: older files can still hold unencrypted keys.",
-   "zh": "新地址默认抗量子，也没有传统密钥下的币需要迁移；每个密钥只放在一个钱包里，因为用量上限按钱包计。如果用 v1.0.0 加密过钱包，请升级后解锁一次并重新备份：旧文件里可能还有未加密的私钥。"
+   "en": "New addresses are post-quantum by default and there are no classical-key coins to move; keep each key in one wallet, since the usage limit is tracked per wallet. Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again: older files can hold unencrypted keys.",
+   "zh": "新地址默认抗量子，也没有传统密钥下的币需要迁移；每个密钥只放在一个钱包里，因为用量上限按钱包计。用 v1.0.0 加密过的钱包：升级，解锁一次，再重新备份。旧文件里可能还有未加密的私钥。"
   },
   "stage": 5,
   "answer": {
@@ -3173,8 +3173,8 @@
    "zh": "关注 2027 年 2 月的升级，以及选定哪种抗量子签名。"
   },
   "action": {
-   "en": "Nothing to do today; o1Labs says it will share migration details before the February 2027 upgrade.",
-   "zh": "现在不需要操作；o1Labs 称会在 2027 年 2 月升级前公布迁移细节。"
+   "en": "Nothing to do today. After the February 2027 upgrade, coins have to be moved to a new hashed address to benefit; o1Labs says it will share details before it.",
+   "zh": "现在不需要操作。2027 年 2 月升级后，要把币转到新的哈希地址才受益；o1Labs 称会在升级前公布细节。"
   },
   "answer": {
    "en": "Accounts use elliptic-curve signatures; the upgrade is a plan.",

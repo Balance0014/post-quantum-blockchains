@@ -136,6 +136,10 @@
   {
    "host": "explorer.adifoundation.ai",
    "reason": "ADI's block explorer answers 403 to automated requests (Cloudflare challenge), also in a built-in browser on 2026-12-16; the address is the main explorer given on ADI's own documentation page (docs.adi.foundation/adi-networks/adi-mainnet)."
+  },
+  {
+   "host": "docs.bitway.com",
+   "reason": "Answered 403 to a request from a GitHub Actions runner on 2026-12-23; the page opened with plain curl (200) when checked by hand the same day."
   }
  ]
 }

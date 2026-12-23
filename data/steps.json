@@ -101,8 +101,8 @@
     }
    },
    "need": {
-    "zh": "测试网上能用抗量子密钥签一笔转账（现在只有合约能验签）",
-    "en": "A transfer on a public testnet signed with a post-quantum key (today only contracts can check one)"
+    "zh": "测试网上能用抗量子密钥签转账（现在只有合约能验签）",
+    "en": "A testnet transfer signed with a post-quantum key (today only contracts check one)"
    },
    "code": {
     "state": "running_testnet",
@@ -1770,8 +1770,8 @@
     "url": "https://forum.polkadot.network/t/13232"
    },
    "need": {
-    "zh": "一份写明用于 Kusama 的抗量子提案合并",
-    "en": "A post-quantum proposal merged that names Kusama"
+    "zh": "RFC #165 草案合并，或 Kusama 的抗量子代码合并",
+    "en": "RFC #165 merged, or post-quantum code merged for Kusama"
    },
    "code": {
     "state": "no_record"

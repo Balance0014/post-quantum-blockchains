@@ -113,7 +113,8 @@ test.describe('Home', () => {
     for (const w of [360, 390, 412]) {
       await page.setViewportSize({ width: w, height: 800 });
       await page.waitForTimeout(150);
-      const cut = await page.evaluate(() => [...document.querySelectorAll('.nat-n b')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      // a name set inline wraps and is never cut; Firefox gives such an element a client width of 0 (0.7.31)
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.nat-n b')].filter((e) => getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
       expect(cut.map((n) => `${w}px ${n}`)).toEqual([]);
     }
   });
