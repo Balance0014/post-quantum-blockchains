@@ -443,10 +443,6 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .chain .sub{font-size:var(--t-xs);color:var(--ink-3)}
 .chain .sub .rk{white-space:nowrap} /* "· #10 by market cap" never splits */
 .go{color:var(--ink-3);transition:transform var(--ease),color var(--ease);display:inline-block;margin-top:2px}@media (hover:hover){.ledger tr.row:hover .go{color:var(--accent-ink);transform:translateX(2px)}}
-.c-since .sd{display:block;font-size:var(--t-sm);white-space:nowrap}
-.c-since .sb{display:block;font-size:var(--t-xs);color:var(--ink-3);margin-top:2px}
-.c-since .na{color:var(--ink-3);font-size:var(--t-xs)}
-.c-since .ml{display:none}
 .algo{display:grid;gap:6px}
 .algo .a{font-size:var(--t-md)}
 .net{display:grid;gap:3px;font-size:var(--t-sm)}
@@ -472,11 +468,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
   .ledger tr.row td.c-chain{grid-column:1}
   .ledger tr.row td.c-stage{grid-column:2;grid-row:1}
   .ledger tr.row td.c-stage .stagecell{justify-items:end}
-  .ledger tr.row td.c-algo,.ledger tr.row td.c-cov,.ledger tr.row td.c-since,.ledger tr.row td.c-latest{grid-column:1 / -1}
-  .ledger tr.row td.c-since.none{display:none}
-  .ledger tr.row td.c-since:not(.none){display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}
-  .c-since .ml{display:inline;font-size:var(--t-xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
-  .c-since .sd,.c-since .sb{display:inline;margin:0}
+  .ledger tr.row td.c-algo,.ledger tr.row td.c-cov,.ledger tr.row td.c-latest{grid-column:1 / -1}
   .ledger tr.row td.c-go{display:none}
   .ledger tr.grp{display:block}
   .ledger tr.grp td{display:block;background:none;border:0;padding:14px 2px 0}
@@ -1461,7 +1453,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   /* one row per chain: name and stage, ticker and rank, the signature on one line; the chain page has the rest */
   .ledger tbody{gap:var(--sp-2)}
   .ledger tr.row{padding:10px 14px;gap:4px var(--sp-3);min-height:44px}
-  .ledger tr.row .c-chain .etags,.ledger tr.row td.c-since:not(.none),.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  .ledger tr.row .c-chain .etags,.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
   /* 0.7.4 (12-09): the card has what the desktop row has: availability when there is some, and the latest milestone
      (date and one line, the same text as the desktop column) */
   .ledger tr.row td.c-cov:has(> .na){display:none}
@@ -2126,7 +2118,6 @@ main:focus{outline:none}
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 .since-s .dg{margin-left:2px}
-.sort-nd{margin:var(--sp-2) 0 0}
 
 /* the reader's place (12-03): while a page is scrolled back to where the reader was, it is not shown, and lazily drawn
    sections are drawn in full so their heights are exact; cross-document view transitions make the swap a fade where supported */
@@ -2620,8 +2611,8 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .hc-st{display:flex;align-items:center;gap:var(--sp-2)}
 .hc-st .bar6{width:64px}
 #pop .hc-st .badge b{display:grid;margin:0}
-.grp i{font-style:normal;font-size:var(--t-sm);color:var(--ink-3);margin-left:10px;white-space:nowrap}.grp i::before{content:"· "}
-@media (max-width:600px){.grp i{display:block;margin:2px 0 0}.grp i::before{content:none}}
+.grp i{font-style:normal;font-size:var(--t-sm);color:var(--ink-3);margin-left:10px;white-space:nowrap}.grp i::before{content:"· "}.grp .gt + i::before{content:none} /* a sorted list's heading has no definition before its order */
+@media (max-width:600px){.grp i{display:block;margin:2px 0 0;white-space:normal}.grp i::before{content:none}}
 /* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
 .att-ctl .btn{min-width:0}
 @media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}

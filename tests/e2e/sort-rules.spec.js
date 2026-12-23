@@ -1,8 +1,9 @@
 // 0.7.16: the list order, from the one table of rules (排序规则_2026-12-17.md; ORDER_KEY and defaultOrder in app.js, default_key in build_site.py).
 // Groups: chains that need upgrading (market cap, biggest first; no rank after the ranked, by name), post-quantum native (oldest genesis first,
 // no date last, same day by name), not on mainnet yet (by name). Under every filter the groups stay and empty ones are not shown; the reader's own
-// sort is one merged list and survives filters, clearing, language, Back and reload; a cut list shows the first few of each group. Every test runs
-// on en/zh, phone and desktop and expects the same order, which is computed here from the page's data, not copied from it.
+// sort survives filters, clearing, language, Back and reload; a cut list shows the first few of each group. Every test runs
+// on en/zh, phone and desktop and expects the same order, which is computed here from the page's data, not copied from it. 0.7.31: a sort by date, stage or milestone has headings of its own (each
+// with its count and the order inside it), and every tie and every list by name goes by the English name in both languages.
 const { test, expect } = require('./helpers');
 
 const CATS = ['needs_upgrade', 'native', 'pre_mainnet'];
@@ -13,14 +14,14 @@ const rowsOf = (page) => page.evaluate(() => [...document.querySelectorAll('#tbo
 // the rule, written out here from the table (not the page's own comparator)
 async function expectedOrder(page, ids) {
   return page.evaluate((ids) => {
-    const cs = D.chains.filter((c) => ids.includes(c.id)), nm = (c) => name(c);
+    const cs = D.chains.filter((c) => ids.includes(c.id)), nm = (c) => c.name;
     const gen = (c) => (c.since && ['genesis', 'relaunch'].includes(c.since.basis) ? c.since.date : null);
     const cmp = (a, b) => {
       const ca = ['needs_upgrade', 'native', 'pre_mainnet'].indexOf(a.category), cb = ['needs_upgrade', 'native', 'pre_mainnet'].indexOf(b.category);
       if (ca !== cb) return ca - cb;
       if (a.category === 'needs_upgrade') { if ((a.rank == null) !== (b.rank == null)) return a.rank == null ? 1 : -1; if (a.rank !== b.rank) return a.rank - b.rank; }
       if (a.category === 'native') { const x = gen(a), y = gen(b); if ((x == null) !== (y == null)) return x == null ? 1 : -1; if (x !== y) return x < y ? -1 : 1; }
-      return nm(a).localeCompare(nm(b));
+      return nm(a).localeCompare(nm(b), 'en');
     };
     return cs.sort(cmp).map((c) => c.id);
   }, ids);
@@ -103,12 +104,13 @@ test.describe('List order: the rules', () => {
     expect(first).toBe(best);
   });
 
-  test('The reader picks a sort: one merged list, no groups, and the choice survives a filter, clearing it, the other language, Back and reload; "default" brings the groups back', async ({ page, u, phone }) => {
+  test('The reader picks a sort: the category groups go, and the choice survives a filter, clearing it, the other language, Back and reload; "default" brings the groups back', async ({ page, u, phone }) => {
     await page.goto(u(''));
     await page.locator('#sortdd .dd-btn').click();
     await page.locator('#sortdd [role=option][data-v="stage_d"]').click();
     await expect.poll(() => page.url()).toContain('sort=stage_d');
-    expect(await page.locator('#tbody tr.grp').count()).toBe(0);
+    const catHeads = () => page.evaluate(() => { const cats = Object.values(L('cat')); return [...document.querySelectorAll('#tbody tr.grp .gt')].filter((g) => cats.includes(g.textContent.trim())).length; });
+    expect(await catHeads()).toBe(0);
     const sortOn = () => page.evaluate(() => state.sort);
     // a filter, then clear: the sort stays
     const openF = async () => { if (phone) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toBeInViewport(); } };
@@ -121,7 +123,7 @@ test.describe('List order: the rules', () => {
     await page.locator('.filters .fbtn[data-k="stage"][data-v=""]').first().click();
     await closeF();
     expect(await sortOn()).toBe('stage_d');
-    expect(await page.locator('#tbody tr.grp').count()).toBe(0);
+    expect(await catHeads()).toBe(0);
     // reload
     await page.reload();
     expect(await sortOn()).toBe('stage_d');
@@ -130,7 +132,7 @@ test.describe('List order: the rules', () => {
     await expect(page).toHaveURL(/chains\//);
     await page.goBack();
     await expect.poll(sortOn).toBe('stage_d');
-    expect(await page.locator('#tbody tr.grp').count()).toBe(0);
+    expect(await catHeads()).toBe(0);
     // the other language keeps the link's sort
     const alt = await page.locator('#lang').getAttribute('href');
     await page.locator('#lang').click();
@@ -140,7 +142,7 @@ test.describe('List order: the rules', () => {
     await page.locator('#sortdd .dd-btn').click();
     await page.locator('#sortdd [role=option][data-v="default"]').click();
     expect(await sortOn()).toBe('default');
-    expect(await page.locator('#tbody tr.grp').count()).toBeGreaterThan(0);
+    expect(await catHeads()).toBeGreaterThan(0);
   });
 
   test('Old links with a sort still work, and a link without one gets the groups', async ({ page, u }) => {
@@ -148,7 +150,9 @@ test.describe('List order: the rules', () => {
       await page.goto(u('') + `#chains?sort=${s}`);
       await page.reload();
       expect(await page.evaluate(() => state.sort), s).toBe(s);
-      expect(await page.locator('#tbody tr.grp').count(), s).toBe(0);
+      // 0.7.31: the sorts by date, stage and milestone have headings of their own; a list by name (and the old "most progress") is one run
+      const heads = await page.locator('#tbody tr.grp').count();
+      if (/^(name|n90)/.test(s)) expect(heads, s).toBe(0); else expect(heads, s).toBeGreaterThan(0);
     }
     await page.goto(u('') + '#chains?stage=4');
     await page.reload();
@@ -165,13 +169,13 @@ test.describe('List order: the rules', () => {
       await showAll(page);
       const r = await page.evaluate((k) => {
         const key = { stage_d: (c) => c.stage, stage_a: (c) => c.stage, since_d: (c) => c.since && c.since.date, since: (c) => c.since && c.since.date,
-          prog: (c) => c.prog.last && c.prog.last.date, prog_a: (c) => c.prog.last && c.prog.last.date, name: (c) => name(c), name_d: (c) => name(c), n90: (c) => c.prog.n90 }[k];
+          prog: (c) => c.prog.last && c.prog.last.date, prog_a: (c) => c.prog.last && c.prog.last.date, name: (c) => c.name, name_d: (c) => c.name, n90: (c) => c.prog.n90 }[k];
         const dir = { stage_d: -1, since_d: -1, prog: -1, name_d: -1, n90: -1 }[k] || 1;
         const vals = [...document.querySelectorAll('#tbody tr.row')].map((r) => ({ id: r.dataset.id, v: key(D.chains.find((c) => c.id === r.dataset.id)) }));
         const bad = [], has = vals.filter((x) => x.v != null && x.v !== '');
         vals.forEach((x, i) => { if ((x.v == null || x.v === '') && i < has.length) bad.push(`${x.id} has no value but comes before ones that do`); });
         for (let i = 1; i < has.length; i++) {
-          const a = has[i - 1].v, b = has[i].v, c = typeof a === 'string' ? a.localeCompare(b) : a - b;
+          const a = has[i - 1].v, b = has[i].v, c = typeof a === 'string' ? a.localeCompare(b, 'en') : a - b;
           if (c * dir > 0) bad.push(`${has[i - 1].id} (${a}) before ${has[i].id} (${b})`);
         }
         return { n: vals.length, distinct: new Set(has.map((x) => x.v)).size, bad: bad.slice(0, 5) };
@@ -180,6 +184,76 @@ test.describe('List order: the rules', () => {
       expect(r.bad, `${k}: the order`).toEqual([]);
       expect(r.distinct, `${k}: the values differ, so the direction is really tested`).toBeGreaterThan(2);
     }
+  });
+
+  // 0.7.31 (P214): the parts of a sorted list. The groups, their counts and the order inside them are worked out here from the data
+  const parts = (page) => page.evaluate(() => { const out = []; for (const r of document.querySelectorAll('#tbody tr')) {
+    if (r.classList.contains('grp')) out.push({ h: r.querySelector('.gt').textContent.trim(), o: r.querySelector('i').textContent.trim(), ids: [] });
+    else if (r.classList.contains('row')) out[out.length - 1].ids.push(r.dataset.id); } return out; });
+  test('Sorted by date, stage or milestone: a heading for each part with its count, the undated ones apart, the counts following a filter', async ({ page, u }) => {
+    for (const s of ['since_d', 'since', 'stage_d', 'stage_a', 'prog', 'prog_a']) {
+      for (const f of ['', '&cons=PoW']) {
+        await page.goto(u('') + `#chains?sort=${s}${f}`);
+        await page.reload();
+        await showAll(page);
+        const got = await parts(page);
+        const want = await page.evaluate(([s, f]) => {
+          const cs = D.chains.filter((c) => !f || consOf(c) === 'PoW'), by = {};
+          const g = /^since/.test(s) ? (c) => (c.since ? 0 : c.stage >= 4 ? 1 : 2) : /^stage/.test(s) ? (c) => c.stage : (c) => (c.prog.last ? 0 : 1);
+          cs.forEach((c) => { (by[g(c)] = by[g(c)] || []).push(c.id); });
+          const ks = Object.keys(by).map(Number).sort((a, b) => (s === 'stage_d' ? b - a : a - b));
+          return ks.map((k) => by[k].sort());
+        }, [s, f]);
+        expect(got.map((g) => g.ids.slice().sort()), `${s}${f}: who is in each part`).toEqual(want);
+        for (const g of got) expect(+g.h.match(/· (\d+)(?!.*\d)/)[1], `${s}${f}: "${g.h}" says how many it holds`).toBe(g.ids.length);
+        for (const g of got) expect(g.o.length, `${s}${f}: "${g.h}" says its order`).toBeGreaterThan(3);
+        // a part without a date of its own: the largest market cap first, chains without a rank last
+        const cap = got.filter((g) => /市值|market cap/.test(g.o));
+        for (const g of cap) {
+          const rk = await page.evaluate((ids) => ids.map((id) => D.chains.find((c) => c.id === id).rank || 1e9), g.ids);
+          expect(rk, `${s}${f}: "${g.h}" by market cap`).toEqual(rk.slice().sort((a, b) => a - b));
+        }
+      }
+    }
+  });
+
+  test('The six orders in the menu read "by what: which end first", and so do the reverse ones from the column headers', async ({ page, u }) => {
+    await page.goto(u(''));
+    const zh = (await page.locator('html').getAttribute('lang')).startsWith('zh');
+    const t = await page.locator('#sortdd [role=option]').allTextContents();
+    expect(t).toEqual(zh ? ['按类别分组（默认）', '阶段：高的在前', '抗量子首次可用：新的在前', '抗量子首次可用：早的在前', '最新里程碑：新的在前', '名称：A 到 Z']
+      : ['By category (default)', 'Stage: highest first', 'First usable: newest first', 'First usable: oldest first', 'Latest milestone: newest first', 'Name: A to Z']);
+    expect(await page.evaluate(() => ['stage_a', 'prog_a', 'name_d'].map((k) => L('sort_' + k)))).toEqual(zh ? ['阶段：低的在前', '最新里程碑：早的在前', '名称：Z 到 A'] : ['Stage: lowest first', 'Latest milestone: oldest first', 'Name: Z to A']);
+  });
+
+  test('By name: the same order in both languages, by the English name, whatever the reader\'s system language', async ({ page, u }) => {
+    const orders = [];
+    for (const p of ['', 'zh/']) {
+      await page.goto(`${p}#chains?sort=name`);
+      await page.reload();
+      await showAll(page);
+      orders.push((await rowsOf(page)).map((r) => r.id));
+    }
+    expect(orders[1]).toEqual(orders[0]);
+    expect(orders[0].length).toBeGreaterThan(50);
+  });
+
+  test('The first usable date stays when a chain moves from stage 4 to 5: the same day, the same words, the same place in the date order', async ({ page, u }) => {
+    await page.goto(u('') + '#chains?sort=since_d');
+    await page.reload();
+    const r = await page.evaluate(() => {
+      const el = (c) => { const d = document.createElement('div'); d.innerHTML = stageTd(c); return d.querySelector('.since-s').textContent; };
+      const at4 = D.chains.filter((c) => c.stage === 4), out = [];
+      for (const c of at4) { const before = el(c), pos = filtered().indexOf(c); c.stage = 5; out.push([c.id, before, el(c), pos, filtered().indexOf(c), c.since && fmtDate(c.since.date)]); c.stage = 4; }
+      const raw = D.chains.filter((c) => c.stage < 4).filter((c) => /since-s/.test(stageTd(c))).map((c) => c.id);
+      return { out, raw, key: L('since_k'), na: L('since_na') };
+    });
+    expect(r.out.length).toBeGreaterThan(5);
+    for (const [id, a, b, p, q, d] of r.out) {
+      expect(b, id).toBe(a); expect(q, `${id}: its place`).toBe(p);
+      expect(a.replace(/†$/, ''), `${id}: what the line says`).toBe(`${r.key} ${d || r.na}`);
+    }
+    expect(r.raw, 'no such line below stage 4').toEqual([]);
   });
 
   test('A cut list shows the first few of each group; "Show all" keeps their order', async ({ page, u, phone }) => {

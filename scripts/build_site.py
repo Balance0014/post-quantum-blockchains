@@ -2544,7 +2544,7 @@ def site_all():
 
 # what a corrected fact is, as the corrections table labels its rows
 CORR_FIELDS = {'timeline': {'en': 'Timeline', 'zh': '时间线'}, 'latest': {'en': 'Latest milestone', 'zh': '最新里程碑'},
-               'since': {'en': 'Post-quantum since', 'zh': '抗量子启用时间'}, 'note': {'en': 'Note', 'zh': '备注'},
+               'since': {'en': 'First usable date', 'zh': '抗量子首次可用日期'}, 'note': {'en': 'Note', 'zh': '备注'},
                'stage': {'en': 'Stage', 'zh': '阶段'}, 'source': {'en': 'Source', 'zh': '出处'}, 'data': {'en': 'Data', 'zh': '数据'}}
 
 

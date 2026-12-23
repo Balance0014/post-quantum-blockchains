@@ -139,12 +139,12 @@
   {
    "term": "On mainnet since",
    "match": "contains",
-   "now": "Post-quantum since"
+   "now": "First usable"
   },
   {
    "term": "Post-quantum on mainnet since",
    "match": "exact",
-   "now": "Post-quantum signatures live on mainnet since"
+   "now": "Post-quantum signatures first usable on mainnet"
   },
   {
    "term": "Not yet sourced",
@@ -434,12 +434,12 @@
   {
    "term": "抗量子主网起始",
    "match": "contains",
-   "now": "抗量子启用时间"
+   "now": "抗量子首次可用"
   },
   {
    "term": "抗量子签名上主网的日期",
    "match": "contains",
-   "now": "主网抗量子签名启用日期"
+   "now": "抗量子签名在主网首次可用"
   },
   {
    "term": "尚未找到出处",
@@ -840,6 +840,31 @@
    "term": "双签",
    "match": "contains",
    "now": "混合签名（经典加抗量子）或复合签名（两个抗量子）"
+  },
+  {
+   "term": "抗量子启用",
+   "match": "contains",
+   "now": "抗量子首次可用"
+  },
+  {
+   "term": "抗量子签名启用日期",
+   "match": "contains",
+   "now": "抗量子签名在主网首次可用"
+  },
+  {
+   "term": "Post-quantum since",
+   "match": "exact",
+   "now": "First usable"
+  },
+  {
+   "term": "post-quantum launch",
+   "match": "contains",
+   "now": "first usable (the day post-quantum signatures were first usable on mainnet)"
+  },
+  {
+   "term": "Post-quantum signatures live on mainnet since",
+   "match": "exact",
+   "now": "Post-quantum signatures first usable on mainnet"
   }
  ]
 }
