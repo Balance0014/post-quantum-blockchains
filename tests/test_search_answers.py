@@ -250,7 +250,7 @@ class SearchAnswers(unittest.TestCase):
                 use, n = self.use, len(self.chains)
                 if lang == 'en':
                     self.assertIn(f'Counting all {n} chains, {use} do', head[0])
-                    self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
+                    self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public test network only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
                     self.assertIn(f'全部 {n} 条链里共 {use} 条', head[0])

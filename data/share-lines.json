@@ -19,8 +19,8 @@
  },
  "avalanche": {
   "stage": 1,
-  "en": "A first proof of concept is not finished yet.",
-  "zh": "第一版概念验证还没做完。",
+  "en": "You can try quantum-resistant signing for shared (multisig) accounts, but only on a separate test network.",
+  "zh": "多签账户的抗量子签名可以试用了，但只在一条单独的测试网上。",
   "src": "hold.today"
  },
  "aztec": {
@@ -88,15 +88,15 @@
   "src": "hold.today"
  },
  "ethereum": {
-  "stage": 2,
+  "stage": 3,
   "en": "{xb} in the {xtop} largest accounts already have public keys exposed on chain.",
   "zh": "余额最大的 {xtop} 个账户里，{xb} 的公钥已经公开在链上。",
   "src": "expo.figure"
  },
  "ethereum-classic": {
   "stage": 2,
-  "en": "Proposals for a quantum-resistant way to hold coins were merged on 19 December. No upgrade date is set yet.",
-  "zh": "抗量子持币方式的提案已于 12 月 19 日合并，还没定升级日期。",
+  "en": "There is no way to hold coins under a quantum-resistant key yet, and no upgrade date.",
+  "zh": "现在还不能用抗量子密钥持币，也没定升级日期。",
   "src": "hold.today"
  },
  "gate-layer": {
@@ -112,10 +112,14 @@
   "src": "hold.today, hold.signal"
  },
  "hyperliquid": {
-  "stage": 1,
-  "en": "",
-  "zh": "",
-  "src": "hold.today"
+  "stage": 2,
+  "en": "No mainnet date has been given.",
+  "zh": "主网日期还没公布。",
+  "src": "hold.today, hold.when",
+  "hook": {
+   "en": "Hyperliquid's documentation describes an extra quantum-resistant key, on its testnet only; nothing works for real coins yet.",
+   "zh": "Hyperliquid 的文档写明可以多加一把抗量子密钥，目前只限测试网，真币还用不上。"
+  }
  },
  "internet-computer": {
   "stage": 1,
@@ -191,10 +195,10 @@
   "src": "hold.today"
  },
  "solana": {
-  "stage": 1,
-  "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
-  "zh": "抗量子签名提案已于 12 月 17 日作为早期构想合并，主网目标是 2027 年 2 月。",
-  "src": "hold.signal"
+  "stage": 3,
+  "en": "The mainnet target is February 2027. Then you'd move your coins to a new address yourself.",
+  "zh": "主网目标是 2027 年 2 月；到时要自己把币转到新地址。",
+  "src": "hold.signal, hold.action"
  },
  "starknet": {
   "stage": 4,
@@ -216,14 +220,14 @@
  },
  "tezos": {
   "stage": 3,
-  "en": "On mainnet the switch is off, and a proposal to turn it on is being prepared.",
-  "zh": "主网上开关还是关的，打开它的提案正在准备。",
-  "src": "hold.today, hold.signal"
+  "en": "Two upgrade proposals would switch it on for mainnet, around 25 February 2027 if one passes.",
+  "zh": "两个升级提案要在主网打开它；若通过，约在 2027-02-25。",
+  "src": "hold.signal, hold.when"
  },
  "ton": {
   "stage": 2,
-  "en": "TON still checks the usual signatures. Some wallets can save backup keys on chain for a recovery plan that does not exist yet.",
-  "zh": "TON 仍然只认普通签名。有的钱包能把备用密钥记在链上，但对应的恢复方案还没有。",
+  "en": "Transfers still use the usual signatures, and there is no recovery plan yet that uses those keys.",
+  "zh": "转账仍用普通签名，用备用密钥恢复的方案还没有。",
   "src": "hold.today"
  },
  "tron": {
@@ -251,10 +255,10 @@
   "src": "hold.today"
  },
  "xrp-ledger": {
-  "stage": 1,
-  "en": "The only working version is on an experimental branch of the software.",
-  "zh": "能跑的版本，目前只在软件的一个实验分支里。",
-  "src": "hold.today"
+  "stage": 3,
+  "en": "No algorithm is chosen yet. The XRPL Foundation says you will keep your address and need do nothing now.",
+  "zh": "还没有选定算法。XRPL 基金会说到时地址不变，现在什么都不用做。",
+  "src": "basis, hold.action"
  },
  "zcash": {
   "stage": 4,

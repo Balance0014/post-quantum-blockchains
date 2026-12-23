@@ -56,7 +56,7 @@ def card_of(v, lang, asof):
         'expo': ex and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
-        'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang),
+        'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang), **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}),
     }
 
 
@@ -173,8 +173,16 @@ def expo_of(v, lang):
 def mini(v, lang):
     """One chain as PQSay reads it: id, shown name, stage, use_of and its exposure figure."""
     c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v)}
+    if test_kind(v, lang):
+        c['tk'] = test_kind(v, lang)
     x = expo_of(v, lang)
     return dict(c, x=x) if x else c
+
+
+def test_kind(v, lang):
+    """What kind of test network a stage 3 rating rests on (data/chains.json test_network, 0.7.30: "a developer network"), so that no
+    share text calls Ethereum's devnet or Solana's separate cluster the chain's testnet; None at any other stage."""
+    return ((v.get('tnet') or {}).get('kind') or {}).get(lang) if v['stage'] == 3 else None
 
 
 FRESH_DAYS = 30
@@ -495,7 +503,7 @@ def _day(d, lang):
 
 
 def chain_mini(v, lang):
-    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category']}
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {})}
     if v.get('ticker'):
         c['k'] = v['ticker']
     return c

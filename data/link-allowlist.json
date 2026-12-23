@@ -10,6 +10,10 @@
    "reason": "Medium-hosted blog; same 403 bot protection as medium.com."
   },
   {
+   "host": "someone235.medium.com",
+   "reason": "Medium-hosted blog of a Kaspa contributor; same 403 bot protection as medium.com. The article was read in a browser on 2026-12-23."
+  },
+  {
    "host": "www.sec.gov",
    "reason": "SEC.gov answers 403 to automated requests that do not declare a contact email in the User-Agent (sec.gov/os/accessing-edgar-data); the PDF opens in a browser."
   },

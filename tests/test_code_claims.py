@@ -140,5 +140,32 @@ class Standing(unittest.TestCase):
         self.assertEqual(check(prs=[done], before=first)[p['html_url']]['why'], 'merged into the main line')
 
 
+class SignatureTableRows(unittest.TestCase):
+    """12-22, second review: Dash's table row said the code was in open pull requests, four days after it was merged."""
+    R = json.loads((ROOT / 'tests/fixtures/code-claims-rows.json').read_text(encoding='utf-8'))
+    PR = {'html_url': 'https://github.com/dashpay/dash/pull/8395', 'number': 8395, 'title': 'feat: add ML-DSA-65 (FIPS 204) from the mldsa-native subtree', 'state': 'closed',
+          'draft': False, 'created_at': '2026-12-11T09:02:34Z', 'pull_request': {'merged_at': '2026-12-18T15:08:31Z'}, 'base': 'develop', 'default_branch': 'develop',
+          'author_association': 'MEMBER'}
+
+    def check(self, chains, pr):
+        return K.check(chains, {}, {(None, 'dashpay/dash'): [pr]}, ())
+
+    def test_the_dash_row_is_named_and_quoted_in_the_issue(self):
+        out = self.check(self.R['chains'], self.PR)
+        self.assertEqual(out[self.PR['html_url']]['why'], 'merged into the main line')
+        self.assertIn('the code is in open pull requests', K.report_text(out, self.R['chains'], {}))
+
+    def test_a_row_speaks_for_its_own_scheme_only(self):
+        dash = copy.deepcopy(self.R['chains'][0])
+        dash['sig_sets'] = [r for r in dash['sig_sets'] if r['scheme'] == 'SLH-DSA']  # "the library is an open pull request"
+        self.assertEqual(self.check([dash], self.PR), {})
+        slh = {**self.PR, 'html_url': 'https://github.com/dashpay/dash/pull/8419', 'title': 'feat: add SLH-DSA-SHA2-128s (FIPS 205) from the slhdsa-c subtree'}
+        self.assertEqual(list(self.check([dash], slh)), [slh['html_url']])
+
+    def test_todays_table_agrees(self):
+        now = [c for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if c['id'] == 'dash']
+        self.assertEqual(self.check(now, self.PR), {})
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

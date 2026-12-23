@@ -76,6 +76,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # exit 1 is something new (listed in the issue); exit 2 is a repository that was not read, which turns this step red and is named in the issue
+        # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md" || [ $? -le 1 ]
       - name: Look for cited pull requests and proposal files whose content was rewritten (head commit / file blob changed; scripts/content_watch.py; state in data/content-state.json)
         continue-on-error: true
@@ -91,11 +92,13 @@ jobs:
         # that fired (one issue each, opened below); exit 2 a failed read with nothing fired (named in the daily issue)
         run: python3 -B scripts/stage_triggers.py --report "$RUNNER_TEMP/triggers.md" || [ $? -le 2 ]
       - name: Look for post-quantum code merged in the listed chains' code repositories (every repository, oldest check first; scripts/code_merged.py), and for chain pages that deny it
+        id: code
         continue-on-error: true
         timeout-minutes: 20
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # exit 1 is something new (listed in the issue); exit 2 is a repository that was not read, which turns this step red and is named in the issue
+        # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/code_merged.py --write --report "$RUNNER_TEMP/codemerged.md" --claims "$RUNNER_TEMP/claims.md" || [ $? -le 1 ]
       - name: Look for new IACR ePrint papers naming a signature scheme we track (public RSS, last 4 days; scripts/eprint_watch.py; NIST is read by official_watch.py)
         continue-on-error: true
@@ -248,6 +251,11 @@ jobs:
           for x in official sources proposals content codemerged eprint; do
             [ -s "$r/$x.md" ] && { cat "$r/$x.md" >> "$stage"; echo "" >> "$stage"; }
           done
+          # 12-23: the check of the chains' code did not finish. That is not "nothing found", so the issue says it in words
+          if [ ! -e "$r/claims.md" ]; then
+            { echo "## The check of the chains' code did not finish"; echo ""
+              echo "Today no chain page was fully compared with its code repository (scripts/code_merged.py; step result: ${{ steps.code.outcome }}). Read the run log, fix the cause and run the patrol again: until then a page can deny code that its repository has."; echo ""; } >> "$stage"
+          fi
           if [ -s "$stage" ]; then judge=1; { echo "## May change a stage"; echo ""; cat "$stage"; echo ""; echo "## Upkeep"; echo ""; } > "$body"; else : > "$body"; fi
           if [ -f "$r/report.md" ]; then
             cat "$r/report.md" >> "$body"
@@ -291,6 +299,12 @@ jobs:
         if: always() && steps.valid.outputs.ok != 'true' && steps.netonly.outputs.published != 'true'
         run: |
           echo "::error::Nothing was published today: the site keeps yesterday's block data. See the issue opened by this run."
+          exit 1
+      - name: Finally, turn the run red when the check of the chains' code did not finish (the failure alert, ops-alert.yml, reads the run's result)
+        if: always()
+        run: |
+          [ -e "$RUNNER_TEMP/claims.md" ] && exit 0
+          echo "::error::scripts/code_merged.py did not finish (step result: ${{ steps.code.outcome }}): no chain page was compared with its code today. See the issue opened by this run."
           exit 1
 
   pr-status:

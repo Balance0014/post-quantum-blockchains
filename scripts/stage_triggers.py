@@ -8,6 +8,12 @@ data/stage-triggers.json gives every chain at stage 2, 3 or 4 one to three probe
 updates one issue per probe, "Stage trigger: <chain>: <label>", for a person to re-read the chain under docs/stages.md;
 nothing on the site changes by itself. When the data is updated, the probe is changed to the next signal.
 
+A stage 3 rating holds only while its test network runs with the feature on (docs/stages.md, 0.7.30), so every stage 3 chain
+also has "holds": the network's name and one or more reads that must stay TRUE, such as the switch read from that network and
+the age of its newest block. When one is false, or the network does not answer three reads, the patrol opens an issue for that
+chain the same day, as a question for a person (test networks are often replaced by a next one): the stage never drops by itself,
+and a network that is gone must not read as "nothing changed".
+
 Probe types:
   aptos_feature  bit `feature` of 0x1::features::Features on the Aptos `network`; fires_when on|off
   json           `url` (GET, or POST with `body`), value at dotted `path`; op equals|not_equals|exists|gte|contains
@@ -15,11 +21,12 @@ Probe types:
   github_release a release of `repo` published after `since` has a name or body matching `pattern`
   github_pr      pull request `number` of `repo` is merged (fires_when merged)
   github_path    `path` exists on the default branch of `repo`
+  block_age      the newest block at `url` (as json, time at `path`, `unit` s|ms|hex|iso|age) is at most `max_h` hours old
 
     python3 scripts/stage_triggers.py                    # print
     python3 scripts/stage_triggers.py --report t.md      # also write the issue text (one "### " block per probe)
 
-Exit status: 0 nothing fired, 1 a probe fired (listed), 2 a read failed and nothing fired.
+Exit status: 0 nothing fired, 1 a probe fired or a test network was lost (listed), 2 a read failed and nothing fired.
 """
 import argparse
 import base64
@@ -29,7 +36,9 @@ import re
 import ssl
 import subprocess
 import sys
+import time
 import urllib.request
+from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = {
@@ -39,7 +48,11 @@ TYPES = {
     'github_release': ('repo', 'pattern', 'since'),
     'github_pr': ('repo', 'number'),
     'github_path': ('repo', 'path'),
+    'block_age': ('url', 'path', 'unit', 'max_h'),
 }
+UNITS = ('s', 'ms', 'hex', 'iso', 'age')
+HOLD_READS = 3   # reads of a test network before it counts as not answering
+HOLD_WAIT = 20   # seconds between them
 OPS = ('equals', 'not_equals', 'exists', 'gte', 'contains')
 
 
@@ -95,22 +108,32 @@ def problems(triggers, chains):
     for cid, e in entries.items():
         if not isinstance(e, dict) or bool(e.get('probes')) == bool(e.get('none')):
             out.append(f'{cid}: give either a non-empty "probes" list or a "none" reason'); continue
-        for i, p in enumerate(e.get('probes') or []):
+        h = e.get('holds')
+        if h is not None and (not isinstance(h, dict) or not h.get('network') or not h.get('probes')):
+            out.append(f'{cid}: "holds" needs the network\'s name and at least one probe'); h = None
+        if ids.get(cid) and ids[cid]['stage'] == 3 and not h:
+            out.append(f'{cid}: stage 3 needs "holds": reads that fail when its test network stops or switches the feature off')
+        if ids.get(cid) and ids[cid]['stage'] != 3 and h:
+            out.append(f"{cid}: \"holds\" is for stage 3 (this chain is at {ids[cid]['stage']})")
+        for i, p in enumerate((e.get('probes') or []) + ((h or {}).get('probes') or [])):
             t = p.get('type')
             if t not in TYPES:
                 out.append(f'{cid} probe {i + 1}: unknown type {t!r}'); continue
-            miss = [k for k in TYPES[t] + ('label', 'next') if k not in p]
+            held = i >= len(e.get('probes') or [])  # a "holds" probe says what must stay true; its issue text is written by lost()
+            miss = [k for k in TYPES[t] + (('label',) if held else ('label', 'next')) if k not in p]
             if miss:
                 out.append(f'{cid} probe {i + 1} ({t}): missing {", ".join(miss)}')
             if t == 'json' and p.get('op') not in OPS:
                 out.append(f'{cid} probe {i + 1}: op must be one of {OPS}')
+            if t == 'block_age' and p.get('unit') not in UNITS:
+                out.append(f'{cid} probe {i + 1}: unit must be one of {UNITS}')
             if t == 'aptos_feature' and p.get('fires_when') not in ('on', 'off'):
                 out.append(f'{cid} probe {i + 1}: fires_when must be on or off')
             if 'pattern' in p:
                 try:
                     re.compile(p['pattern'])
-                except re.error as e:
-                    out.append(f'{cid} probe {i + 1}: pattern does not compile ({e})')
+                except re.error as err:
+                    out.append(f'{cid} probe {i + 1}: pattern does not compile ({err})')
     return out
 
 
@@ -123,6 +146,18 @@ def read(p):
         n = int(p['feature'])
         on = n // 8 < len(b) and bool((b[n // 8] >> (n % 8)) & 1)
         return on == (p['fires_when'] == 'on'), f"feature {n} is {'on' if on else 'off'} on {p['network']}"
+    if t == 'block_age':
+        v = dig(http_json(p['url'], p.get('body')), p['path'])
+        if p['unit'] == 'iso':
+            at = datetime.fromisoformat(str(v).replace('Z', '+00:00')).timestamp()
+        elif p['unit'] == 'hex':
+            at = int(str(v), 16)
+        elif p['unit'] == 'age':
+            at = time.time() - float(v)
+        else:
+            at = float(v) / (1000 if p['unit'] == 'ms' else 1)
+        h = (time.time() - at) / 3600
+        return h <= float(p['max_h']), f'newest block {h:.1f} hours old'
     if t == 'json':
         if p['url'].startswith('https://api.github.com/'):  # through the token: unauthenticated calls get 60 an hour
             d = gh(p['url'][len('https://api.github.com/'):]) or {}
@@ -173,6 +208,24 @@ def read(p):
     raise ValueError(t)
 
 
+def lost(entry, wait=HOLD_WAIT):
+    """(probe, why) for every read a stage 3 rating rests on that is no longer true, or that did not answer HOLD_READS times."""
+    out = []
+    for p in (entry.get('holds') or {}).get('probes') or []:
+        for n in range(HOLD_READS):
+            if n:
+                time.sleep(wait)
+            try:
+                ok, what = read(p)
+            except Exception as ex:  # a refused connection, a bad answer, a missing field: read again, then report it
+                ok, what = False, f'no usable answer in {HOLD_READS} reads ({type(ex).__name__}: {str(ex)[:140]})'
+                continue
+            break
+        if not ok:
+            out.append((p, what))
+    return out
+
+
 def run(triggers, chains):
     names = {c['id']: c['name'] for c in chains}
     stage = {c['id']: c['stage'] for c in chains}
@@ -197,6 +250,8 @@ def source(p):
         return f"https://api.{p['network']}.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
     if t == 'json':
         return p['url']
+    if t == 'block_age':
+        return p['url']
     if t in ('github_file', 'github_path'):
         return f"https://github.com/{p['repo']}/blob/HEAD/{p['path']}"
     if t == 'github_release':
@@ -216,7 +271,20 @@ def main(argv=None):
         print('stage-triggers.json has problems:\n' + '\n'.join('  ' + x for x in bad), file=sys.stderr)
         return 2
     fired, failed, quiet, names, stage = run(triggers, chains)
-    lines = []
+    lines, gone = [], []
+    for cid, e in sorted((triggers.get('chains') or {}).items()):
+        why = lost(e)
+        if why:
+            gone.append((cid, e['holds']['network'], why))
+    for cid, net, why in gone:
+        nxt = triggers['chains'][cid]['holds'].get('successor')
+        lines.append(f"### Stage trigger: {names.get(cid, cid)}: has {net}, the test network its stage {stage.get(cid)} rests on, been replaced?\n\n"
+                     f"- Chain: `{cid}`, stage {stage.get(cid)} today\n" + ''.join(
+                         f"- Expected: {p['label']}. Read today: {what}. Source: {source(p)}\n" for p, what in why) +
+                     f"\nA question for a person; nothing on the site changes by itself, and the stage stays until someone has read the network by hand. "
+                     + (f"{net} is expected to be replaced by {nxt}: is that running with the feature on? " if nxt else "Is a successor running with the feature on? ")
+                     + "If so, point the chain's \"holds\" in data/stage-triggers.json and its page at it. A stage 3 rating stands while the project "
+                     "keeps running such a network (docs/stages.md); if none runs any more, decide the rating and record it in data/stage-history.json.\n")
     for cid, p, what in fired:
         lines.append(f"### Stage trigger: {names.get(cid, cid)}: {p['label']}\n\n"
                      f"- Chain: `{cid}`, stage {stage.get(cid)} today\n- What it would mean: {p['next']}\n"
@@ -225,7 +293,10 @@ def main(argv=None):
                      f"data/stage-triggers.json to the next signal, then comment here and close.\n")
     for cid, p, why in failed:
         print(f'read failed: {cid}: {p["label"]}: {why}', file=sys.stderr)
-    print(f'{len(fired)} fired, {quiet} quiet, {len(failed)} failed to read')
+    held = sum(1 for e in (triggers.get('chains') or {}).values() if e.get('holds'))
+    print(f'{len(fired)} fired, {quiet} quiet, {len(failed)} failed to read; {held} test networks a rating rests on read, {len(gone)} no longer show it')
+    for cid, net, why in gone:
+        print(f'  LOST {cid} ({net}): ' + '; '.join(f"{p['label']}: {what}" for p, what in why))
     for cid, p, what in fired:
         print(f'  FIRED {cid}: {p["label"]}: {what}')
     if a.report:
@@ -234,7 +305,7 @@ def main(argv=None):
             if failed:
                 f.write('\n### Stage trigger reads that failed\n\n' + ''.join(
                     f'- `{cid}` {p["label"]}: {why}\n' for cid, p, why in failed))
-    return 1 if fired else (2 if failed else 0)
+    return 1 if fired or gone else (2 if failed else 0)
 
 
 if __name__ == '__main__':

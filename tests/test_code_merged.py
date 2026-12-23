@@ -2,7 +2,12 @@
 repository, each named once. The cases it was written for: Aptos merged ML-DSA-44 to main behind a flag (12-15..17), quantus
 merged SLH-DSA-SHA2-256s (12-16), and Dash #8419 (12-18), which the search it used until 0.7.30 never showed.
 Offline: the listing is replaced."""
+import contextlib
+import io
 import json
+import os
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -176,6 +181,53 @@ class Workflow(unittest.TestCase):
             self.assertIn(part, step)
         # a run that did not finish writes no file at all: that is not "nothing to say", so it must not close the issue
         self.assertIn('[ -e "$f" ] || exit 0', step)
+
+
+class DidNotFinish(unittest.TestCase):
+    """12-23: a crash ended with exit status 1, which means "something new", so the step was green, the issue said nothing and the alert slept."""
+    wf = Workflow.wf
+
+    def step(self, name):
+        return self.wf.split(f'- name: {name}', 1)[1].split('\n      - ', 1)[0].split('\n\n  ', 1)[0]
+
+    def test_a_crash_is_neither_new_nor_clean_and_writes_no_claims_file(self):
+        with tempfile.TemporaryDirectory() as t:
+            claims = Path(t) / 'claims.md'
+            (Path(t) / 'chains.json').write_text('{"chains": [', encoding='utf-8')
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code = M.run(['--data', str(Path(t) / 'chains.json'), '--claims', str(claims)])
+            self.assertEqual(code, 3)
+            self.assertIn('JSONDecodeError', err.getvalue())
+            self.assertFalse(claims.exists())
+        self.assertIn('sys.exit(run())', (ROOT / 'scripts/code_merged.py').read_text(encoding='utf-8'))
+
+    def shell(self, script, claims):
+        """Runs a piece of the workflow's shell the way the runner does; claims says whether the check wrote its file."""
+        with tempfile.TemporaryDirectory() as t:
+            if claims:
+                (Path(t) / 'claims.md').write_text('', encoding='utf-8')
+            (Path(t) / 'stage.md').write_text('', encoding='utf-8')
+            script = re.sub(r'\$\{\{[^}]*\}\}', 'failure', script)
+            out = subprocess.run(['bash', '-e', '-c', f'r="$RUNNER_TEMP"; stage="$r/stage.md"\n{script}'], env={**os.environ, 'RUNNER_TEMP': t}, capture_output=True, text=True)
+            return out.returncode, out.stdout, (Path(t) / 'stage.md').read_text(encoding='utf-8')
+
+    def test_the_days_issue_says_that_it_did_not_finish(self):
+        step = self.step('Open one issue with what a person must check today')
+        part = re.search(r'^ *if \[ ! -e "\$r/claims\.md" \]; then\n.*?^ {10}fi$', step, re.M | re.S).group(0)
+        self.assertLess(step.index(part), step.index('if [ -s "$stage" ]; then judge=1;'))  # so that it opens the issue by itself
+        self.assertIn("The check of the chains' code did not finish", self.shell(part, False)[2])
+        self.assertEqual(self.shell(part, True)[2], '')
+
+    def test_the_run_ends_red_so_that_the_alert_sees_it(self):
+        step = self.step("Finally, turn the run red when the check of the chains' code did not finish")
+        self.assertIn('if: always()', step)
+        run = step.split('run: |\n', 1)[1]
+        self.assertEqual(self.shell(run, False)[0], 1)
+        self.assertEqual(self.shell(run, True)[0], 0)
+        alert = (ROOT / '.github/workflows/ops-alert.yml').read_text(encoding='utf-8')
+        self.assertIn("'Daily patrol'", alert)
+        self.assertIn('name: Daily patrol', self.wf)
 
 
 if __name__ == '__main__':

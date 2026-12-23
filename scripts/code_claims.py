@@ -9,7 +9,10 @@ a contradiction is a wrong sentence on the site, so it is raised every day until
 What a page claims is read from the data, not from the rendered text:
 - pq_code: none, demo, unmerged, branch or closed (absent on a chain below stage 3 counts as none);
 - a sentence in the current-state fields of data/chains.json or in data/holders.json that says there is no code or that
-  nothing is merged (DENIES). Dated history (milestones, checks) is not a claim about today and is not read.
+  nothing is merged (DENIES). Dated history (milestones, checks) is not a claim about today and is not read;
+- a row of the signature table (sig_sets) whose note says that the scheme's code is only in an open pull request (ROW_DENIES).
+  Only a merge that names the row's own scheme contradicts it (12-23, Dash: the row denied ML-DSA code merged on 12-18, while
+  the rest of the page was right).
 
 A pull request contradicts it when its TITLE names a signature scheme or post-quantum work (SIGNATURE; a key exchange or TLS change does
 not count, and neither does the bare word "quantum" or "lattice", a dependency bump or a design document), it is in a code repository of the chain (not its proposal
@@ -47,6 +50,7 @@ DENIES = re.compile('|'.join((
     r'\bonly (?:in )?(?:unmerged|open) (?:code|merge requests?|pull requests?)\b',
     r'(?:^|[,(] ?)unmerged$',
     r'\bno (?:such )?implementation\b')), re.I)
+ROW_DENIES = re.compile(r'\b(?:code|library|implementation|precompile|syscall|support)\b[^.;]{0,40}\b(?:is|are|exists?|sits?)\b (?:still )?(?:only )?(?:(?:in )?(?:an? )?(?:open|unmerged|draft)|not (?:yet )?merged)\b', re.I)
 FIELDS = ('stage_basis', 'algo', 'holder_can_use_today', 'note', 'migration')
 
 
@@ -73,6 +77,21 @@ def says(chain, holders):
     return level, out
 
 
+def scheme_of(text):
+    """The signature family a text names, in one spelling, or None: a table row is about one scheme only."""
+    for name, rx in (('ML-DSA', r'ML[-_ ]?DSA|MlDsa|Dilithium'), ('SLH-DSA', r'SLH[-_ ]?DSA|SlhDsa|SPHINCS'), ('XMSS', 'XMSS'), ('SHRINCS', 'SHRINCS'),
+                     ('Falcon', r'FN[-_ ]?DSA|Falcon')):
+        if re.search(rx, text, re.I):
+            return name
+    return None
+
+
+def row_denials(chain):
+    """[(scheme, sentence)] of the signature table rows that say the code of their scheme is not merged."""
+    return [(scheme_of(r.get('scheme') or ''), s) for r in chain.get('sig_sets') or []
+            for s in re.split(r'(?<=[.;])\s+', ((r.get('note') or {}).get('en')) or '') if ROW_DENIES.search(s)]
+
+
 def places(chain):
     """[(host or None, repository)] where the chain's code is developed, its proposal repository left out."""
     code = chain.get('code') or {}
@@ -83,7 +102,7 @@ def places(chain):
     return [(h, r) for h, r in out if r.lower() not in PROPOSALS]
 
 
-def contradicts(level, sentences, pr):
+def contradicts(level, sentences, pr, rows=()):
     """Why this pull request contradicts the page, or None."""
     if not is_signature_work(pr['title']):
         return None
@@ -94,6 +113,8 @@ def contradicts(level, sentences, pr):
             # and "accounts are not merged" is contradicted by account work, not by a node key (THORChain, 12-22)
             sentences = [s for s in sentences if re.search(r'code|implement|key|signature', s, re.I)
                          or re.search(r'account', s, re.I) and re.search(r'account|address|transaction|\btx|wallet|\bante\b', pr['title'], re.I)]
+        if main and any(k and k == scheme_of(pr['title']) for k, _ in rows):
+            return 'merged into the main line'
         if main and (level in ('none', 'demo', 'unmerged', 'branch', 'closed') or sentences):
             return 'merged into the main line'
         if not main and level in ('none', 'demo', 'unmerged'):
@@ -122,7 +143,7 @@ def check(chains, holders, prs, reviewed, before=None, day=''):
         if not c or u in reviewed:
             continue
         level, sentences = says(c, holders.get(cid))
-        why = contradicts(level, sentences, p)
+        why = contradicts(level, sentences, p, row_denials(c))
         if why:
             out[u] = {'chain': cid, 'first': p['first'], 'why': why, 'pr': {k: v for k, v in p.items() if k != 'first'}}
     return out
@@ -141,6 +162,7 @@ def report_text(standing, chains, holders):
     for cid in sorted(groups):
         c = by_id[cid]
         level, sentences = says(c, holders.get(cid))
+        sentences = [x for _, x in row_denials(c)] + sentences
         rows = sorted(groups[cid], key=lambda x: (x[1]['pr'].get('pull_request') or {}).get('merged_at') or x[1]['pr'].get('created_at') or '', reverse=True)
         lines += [f"### {c['name']} (standing since {min(e['first'] for _, e in rows)})", '',
                   f"The page says: pq_code is `{level or 'not set'}`" + (f" ({'set' if c.get('pq_code') else 'nothing recorded, so none'})" if level else '')

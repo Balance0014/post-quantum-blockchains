@@ -367,6 +367,14 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        # 0.7.30: a stage 3 rating names the test network it rests on and what kind it is, on the page, in the share texts and in the daily check
+        tn=c.get('test_network')
+        require((tn is not None)==(c['stage']==3),f'test_network goes with stage 3, and only there: {cid}')
+        if tn:
+            bilingual(tn['kind'],f'{cid}.test_network.kind')
+            require(all(tn['name'] in c['stage_basis'][l] for l in ('en','zh')),f'{cid}: the stage basis names the test network it rests on ({tn["name"]}), in both languages')
+            held=((read('stage-triggers.json')['chains'].get(cid) or {}).get('holds') or {}).get('network')
+            require(held==tn['name'],f'{cid}: the daily check (data/stage-triggers.json holds) reads {held}, the page rests on {tn["name"]}')
         if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)
             bilingual(c['algo_label'],f'{cid}.algo_label')
         elif c['stage']==3:  # the page writes "On testnet: <every scheme>", so each one must be on a testnet (12-23: TRON's ML-DSA-44 was only built)

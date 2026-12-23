@@ -1,0 +1,285 @@
+{
+ "about": "What the pages of Dash and THORChain said at d0697df7 (0.7.30, before the second independent review of 2026-12-22): the signature table rows are the fault the watch must name.",
+ "chains": [
+  {
+   "id": "dash",
+   "name": "Dash",
+   "stage": 1,
+   "pq_code": "merged",
+   "code": {
+    "repo": "dashpay/dash",
+    "also": [
+     "dashpay/platform"
+    ]
+   },
+   "stage_basis": {
+    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1. The signature code is merged but unused; the DIPs are open drafts.",
+    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型。签名代码已合入但还没有地方用到，相关 DIP 仍是未合并的草案。"
+   },
+   "algo": {
+    "en": "None in use; ML-DSA-65 and SLH-DSA-SHA2-128s code is merged. Draft plan: ML-DSA-65 masternode keys (Core 25.0 target), then ML-DSA-65 and SLH-DSA-SHA2-128s output scripts (25.1 target); a non-post-quantum BLS24-509 key is added for quorums.",
+    "zh": "尚未启用；ML-DSA-65 和 SLH-DSA-SHA2-128s 代码已合入。草案计划：主节点用 ML-DSA-65 密钥（目标 Core 25.0），之后加入 ML-DSA-65 与 SLH-DSA-SHA2-128s 输出脚本（目标 25.1）；另为仲裁组加入一种并非抗量子的 BLS24-509 密钥。"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform.",
+    "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
+   },
+   "note": {
+    "en": "The plan covers DASH on the Core chain, but nothing is released or active. The earlier Platform pull request covers Dash Platform identities only.",
+    "zh": "计划涵盖 Core 链上的 DASH，但尚无发布或激活的内容。此前的 Platform PR 只涉及 Dash Platform 的身份。"
+   },
+   "latest_step": {
+    "date": "2026-12-18",
+    "text": "Dash Core merged the code for two post-quantum signatures, ML-DSA-65 (pull request #8395) and SLH-DSA-SHA2-128s (#8419). No consensus rule or command uses them yet.",
+    "zh": "Dash Core 合入两种抗量子签名的代码：ML-DSA-65（PR #8395）和 SLH-DSA-SHA2-128s（#8419）。还没有共识规则或命令用到它们。",
+    "pq": "core",
+    "news": {
+     "en": "Dash merged the code for two quantum-resistant signatures, ML-DSA-65 and SLH-DSA; nothing uses them yet.",
+     "zh": "达世币合入两种抗量子签名 ML-DSA-65 和 SLH-DSA 的代码；还没有地方用到。"
+    },
+    "is_check_date": false
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform.",
+     "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
+    },
+    "watch": {
+     "en": "The plan covers DASH on the Core chain, but nothing is released or active. The earlier Platform pull request covers Dash Platform identities only.",
+     "zh": "计划涵盖 Core 链上的 DASH，但尚无发布或激活的内容。此前的 Platform PR 只涉及 Dash Platform 的身份。"
+    },
+    "can": {
+     "en": "No post-quantum option exists on Dash today.",
+     "zh": "目前达世币上没有抗量子选项。"
+    },
+    "next": {
+     "en": "A release of Dash Core with these keys, or one of the open DIPs merged: #200 covers masternode keys, #202 the new outputs.",
+     "zh": "Dash Core 发布带有这些密钥的版本，或合并其中一份未合并的 DIP：#200 是主节点密钥，#202 是新的输出类型。"
+    }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP; target Core 25.0, January 2027",
+      "zh": "DIP 草案；目标 Core 25.0，2027 年 1 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/6036ce58ca0d440f3c681a7b57d02fc9f53b4db5/dip-pq-masternode-keys.md#L55",
+     "note": {
+      "en": "Masternode owner, voting and operator keys. Only the deployment switch is merged (never active); the code is in open pull requests.",
+      "zh": "主节点的所有者、投票和运营者密钥。已合并的只有部署开关（永不激活）；代码还在未合并的 PR 里。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP-202; target Core 25.1, February 2027",
+      "zh": "DIP-202 草案；目标 Core 25.1，2027 年 2 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L99",
+     "note": {
+      "en": "Script check for user outputs, gated on a deployment that is never active.",
+      "zh": "用户输出的脚本验签，由一个永不激活的部署开关控制。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP-202; target Core 25.1, February 2027",
+      "zh": "DIP-202 草案；目标 Core 25.1，2027 年 2 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L100",
+     "note": {
+      "en": "Script check for user outputs; the library is an open pull request.",
+      "zh": "用户输出的脚本验签；库代码是未合并的 PR。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merged into v5.2-dev, 2026-12-02",
+      "zh": "已合并进 v5.2-dev，2026-12-02"
+     },
+     "since_date": "2026-12-02",
+     "source": "https://github.com/dashpay/platform/pull/6354",
+     "note": {
+      "en": "Dash Platform identities only; in the development branch, not in a release.",
+      "zh": "只用于 Dash Platform 的身份；在开发分支里，不在任何发布版本中。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "thorchain",
+   "name": "THORChain",
+   "stage": 1,
+   "pq_code": "merged",
+   "code": {
+    "repo": "thorchain/thornode",
+    "host": "gitlab.com",
+    "host_name": "GitLab",
+    "mirrors": [
+     "https://github.com/thorchain/thornode"
+    ]
+   },
+   "stage_basis": {
+    "en": "THORChain's developers merged the code for a node's ML-DSA-65 key on 22 December 2026; ML-DSA-65 accounts are still an open merge request, and nothing signs with it yet.",
+    "zh": "THORChain 开发者于 2026-12-22 合入节点 ML-DSA-65 密钥的代码；ML-DSA-65 账户仍是未合并的合并请求，还没有地方用它签名。"
+   },
+   "algo": {
+    "en": "ML-DSA-65: node key code merged, accounts not merged; none in use",
+    "zh": "ML-DSA-65：节点密钥代码已合入，账户部分未合并；都还没有启用"
+   },
+   "holder_can_use_today": {
+    "en": "Accounts and vaults still use classical signatures. ML-DSA-65 accounts exist only in an open merge request; what is merged so far concerns the nodes.",
+    "zh": "账户和金库仍用传统签名。ML-DSA-65 账户还在未合并的合并请求里；目前合入的都是节点这一侧的代码。"
+   },
+   "note": {
+    "en": "Merged so far: a node can derive and print an ML-DSA-65 public key from its seed phrase (!5515), and node connections prefer a hybrid ML-KEM key exchange (!5443), which protects traffic and is not a signature. Two of the seven merge requests of 3 December were closed (!5444, !5445). Core-developer status rests on more than 500 merged merge requests over more than six years.",
+    "zh": "已合入的有两项：节点可以从助记词派生并显示 ML-DSA-65 公钥（第 5515 号）；节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里有两个已关闭（第 5444、5445 号）。核心开发者的认定依据是六年多来合入的 500 多个合并请求。"
+   },
+   "latest_step": {
+    "date": "2026-12-22",
+    "text": "thornode merge request !5515 merged: a node derives an ML-DSA-65 key from its seed phrase, and a command prints the public key. Accounts, vaults and block signing do not use it.",
+    "zh": "thornode 第 5515 号合并请求已合并：节点从助记词派生 ML-DSA-65 密钥，并可用命令显示公钥。账户、金库和区块签名都还没有用它。",
+    "pq": "core",
+    "news": {
+     "en": "THORChain merged code that gives its nodes a quantum-resistant ML-DSA-65 key; nothing signs with it yet.",
+     "zh": "THORChain 合入了让节点拥有抗量子 ML-DSA-65 密钥的代码；还没有用它签名。"
+    },
+    "is_check_date": false
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5449, 2026-12-03",
+      "zh": "第 5449 号合并请求，2026-12-03"
+     },
+     "since_date": "2026-12-03",
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+     "note": {
+      "en": "Opt-in user accounts, off by default behind a governance (Mimir) switch. Not merged.",
+      "zh": "可选的用户账户，默认关闭，要靠治理（Mimir）开关。未合并。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5448, 2026-12-03",
+      "zh": "第 5448 号合并请求，2026-12-03"
+     },
+     "since_date": "2026-12-03",
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448",
+     "note": {
+      "en": "Validator consensus keys with rotation; off by default. Not merged.",
+      "zh": "验证者共识密钥及轮换；默认关闭。未合并。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5445, 2026-12",
+      "zh": "第 5445 号合并请求，2026-12"
+     },
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5445",
+     "note": {
+      "en": "Key registry for vaults and a CosmWasm check; how a vault would sign with it is not described. Not merged.",
+      "zh": "金库的密钥登记和 CosmWasm 验签；金库怎样用它签名没有说明。未合并。"
+     }
+    }
+   ]
+  }
+ ],
+ "holders": {
+  "dash": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform.",
+    "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
+   },
+   "signal": {
+    "en": "Dash Core 25.0, planned for January 2027, with ML-DSA masternode keys; the plan's 25.1 would add address types for everyone.",
+    "zh": "计划 2027 年 1 月发布的 Dash Core 25.0（含 ML-DSA 主节点密钥）；计划中的 25.1 才会给所有人加入新地址类型。"
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the plan covers DASH on the Core chain, but nothing is released.",
+    "zh": "现在没有需要采取的抗量子步骤；计划涵盖 Core 链上的 DASH，但尚无发布版本。"
+   },
+   "stage": 1,
+   "answer": {
+    "en": "Nothing is live yet; code for the official plan is merged but not active.",
+    "zh": "还没有任何功能上线；官方计划的代码已合并，但没启用。"
+   },
+   "when": {
+    "en": "Targets: masternode keys in January 2027, new address types in February 2027.",
+    "zh": "目标：2027 年 1 月主节点密钥，2027 年 2 月新地址类型。"
+   },
+   "signs": {
+    "en": "ECDSA (secp256k1)",
+    "zh": "ECDSA（secp256k1）"
+   }
+  },
+  "thorchain": {
+   "today": {
+    "en": "Accounts and vaults still use classical signatures. ML-DSA-65 accounts exist only in an open merge request; what is merged so far concerns the nodes.",
+    "zh": "账户和金库仍用传统签名。ML-DSA-65 账户还在未合并的合并请求里；目前合入的都是节点这一侧的代码。"
+   },
+   "signal": {
+    "en": "Watch for the merge request on ML-DSA-65 accounts (!5449) being merged, and for a specification of the migration.",
+    "zh": "关注 ML-DSA-65 账户的合并请求（第 5449 号）是否合并，以及迁移方案是否有规范。"
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   },
+   "stage": 1,
+   "answer": {
+    "en": "Accounts and vaults use classical signatures; ML-DSA-65 accounts are not merged.",
+    "zh": "账户和金库用传统签名；ML-DSA-65 账户还没合并。"
+   },
+   "signs": {
+    "en": "ECDSA (secp256k1); vaults also use Ed25519",
+    "zh": "ECDSA（secp256k1）；金库还用 Ed25519"
+   }
+  }
+ }
+}

@@ -25,6 +25,17 @@
     "ozone-chain",
     "ton"
    ]
+  },
+  {
+   "version": "1.2",
+   "date": "2026-12-23",
+   "en": "What a public testnet is, written down: a test network of the chain's own protocol that its developers or foundation run and anyone can use counts, also one set up for the post-quantum work, while it keeps running. An account whose own code checks a signature counts only where the protocol defines the verifier and no classical signature is involved.",
+   "zh": "写明什么算公共测试网：由这条链的开发者或基金会运行、任何人都能用、跑这条链自己协议的测试网都算，专为抗量子搭的也算，前提是它还在运行。靠账户自己的代码验签的，只有验签器由协议定义、并且全程不用传统签名时才算。",
+   "rerated": [
+    "ethereum",
+    "solana",
+    "xrp-ledger"
+   ]
   }
  ],
  "first": {
@@ -424,6 +435,14 @@
     "en": "Raised from 0 to 1: Hyperliquid said on its own announcements channel on 2026-12-04 that it is moving to post-quantum cryptography, with a technical proposal expected in Q1 2027. No proposal or code yet.",
     "zh": "由 0 升为 1：Hyperliquid 于 2026-12-04 在自己的公告频道称正在转向抗量子密码学，技术提案预计 2027 年第一季度公布。目前还没有提案或代码。",
     "source_url": "https://t.me/hyperliquid_announcements/606"
+   },
+   {
+    "date": "2026-12-23",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: Hyperliquid's documentation and example code specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. There is no proposal process; the core team published the format. We found no address with such a key, and the node's code is not public.",
+    "zh": "由 1 升为 2：Hyperliquid 的文档和示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。它没有提案流程，格式由核心团队公布。我们没找到已设置这种密钥的地址，节点代码也没有公开。",
+    "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
    }
   ],
   "conflux": [
@@ -482,6 +501,46 @@
     "en": "Corrected from 2 to 5. Our error: it was listed as testnet-only, but its mainnet has run since 2026-09-07 (chain ID 1668) and every transaction it accepts is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
     "zh": "由 2 改为 5。这是我们的错：我们把它记成只有测试网，其实主网 2026-09-07 就在运行（链 ID 1668），节点只接受 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名的交易。证据只来自项目自己的节点和浏览器。",
     "source_url": "https://github.com/Quantaureum/qau"
+   }
+  ],
+  "ethereum": [
+   {
+    "date": "2026-12-23",
+    "from": 2,
+    "to": 3,
+    "en": "Raised from 2 to 3: on hegota-devnet-0, a public developer network for the Hegotá upgrade, a transfer authorized only by a leanSPHINCS signature succeeded; we read it from the network. It is not on Sepolia, Hoodi or mainnet.",
+    "zh": "由 2 升为 3：在为 Hegotá 升级搭的公开开发网络 hegota-devnet-0 上，一笔只靠 leanSPHINCS 签名授权的转账成功；我们从该网络读到。Sepolia、Hoodi 和主网都没有。",
+    "source_url": "https://hegota-devnet-0.ethpandaops.io/"
+   }
+  ],
+  "solana": [
+   {
+    "date": "2026-12-23",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: Edgenet, a public test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included; we read them from the cluster. It is separate from Solana's testnet and devnet.",
+    "zh": "由 1 升为 3：Solana 基金会 12 月 17 日开放的公开测试集群 Edgenet，接受用 ML-DSA-44 签名的交易，手续费也由它付；我们从该集群读到。它和 Solana 的测试网、devnet 分开。",
+    "source_url": "https://edgenet.solana.com/"
+   }
+  ],
+  "xrp-ledger": [
+   {
+    "date": "2026-12-23",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet.",
+    "zh": "由 1 升为 3：XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥；我们读了它的功能列表。之前我们把 AlphaNet 记为未核实。Testnet、Devnet 和 Mainnet 都没有。",
+    "source_url": "https://pages.xrpl.foundation/quantum-migration/"
+   }
+  ],
+  "bitcoin-sv": [
+   {
+    "date": "2026-12-23",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: the BSV Association published a post-quantum roadmap on 22 December. It is a plan; the protocol does not change.",
+    "zh": "由 0 升为 1：BSV 协会 12 月 22 日发布抗量子路线图。这是计划，协议不变。",
+    "source_url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
    }
   ]
  }

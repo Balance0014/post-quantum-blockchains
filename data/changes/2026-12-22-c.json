@@ -142,13 +142,18 @@
     },
     {
      "field": "data",
-     "en": "The page said there was no post-quantum signature code. That was wrong: go-ethereum merged leanSPHINCS on 14 December. It is not active on mainnet or a public testnet, so the stage stays 2.",
-     "zh": "页面此前写着还没有抗量子签名代码。这是错的：go-ethereum 于 12 月 14 日合入 leanSPHINCS。主网和公开测试网都没有启用，阶段仍为 2。"
+     "en": "The page said there was no post-quantum signature code. That was wrong: go-ethereum merged leanSPHINCS on 14 December. It is not active on mainnet, Sepolia or Hoodi.",
+     "zh": "页面此前写着还没有抗量子签名代码。这是错的：go-ethereum 于 12 月 14 日合入 leanSPHINCS。主网、Sepolia 和 Hoodi 都没有启用。"
     },
     {
      "field": "timeline",
      "en": "Added the 14 Dec 2026 row.",
      "zh": "补上 2026-12-14 一行。"
+    },
+    {
+     "field": "data",
+     "en": "The leanSPHINCS code is in go-ethereum release v1.17.12 (23 December); nothing on mainnet, Sepolia or Hoodi uses it. A developer network does.",
+     "zh": "leanSPHINCS 代码已随 go-ethereum v1.17.12（12 月 23 日）发布；主网、Sepolia 和 Hoodi 都没有启用，只有一个开发网络在用。"
     }
    ]
   },
@@ -253,6 +258,11 @@
      "field": "data",
      "en": "The roadmap calls December 2029 a conditional deadline, not a fixed date; the page now says so.",
      "zh": "路线图把 2029 年 12 月写成附条件的期限，不是固定日期；页面已照此改写。"
+    },
+    {
+     "field": "data",
+     "en": "The audit box said there was no post-quantum signature code. IOG has published experiments; they are demo code. The Chinese page now gives the roadmap's deadline as December 2029, as the English one does.",
+     "zh": "审计一栏此前写着没有抗量子签名代码。IOG 公开过实验代码，属于演示代码。中文页面的路线图期限改为 2029 年 12 月，和英文一致。"
     }
    ]
   },
@@ -291,6 +301,11 @@
      "field": "latest",
      "en": "Now the 14 Dec 2026 code row.",
      "zh": "现为 2026-12-14 的代码一行。"
+    },
+    {
+     "field": "data",
+     "en": "The verification code was merged on 14 December. The pull request of 10 December only added the algorithm's name.",
+     "zh": "验签代码是 12 月 14 日合入的；12 月 10 日的 PR 只加了算法名称。"
     }
    ]
   },
@@ -334,6 +349,11 @@
      "field": "latest",
      "en": "Now 17 Dec 2026.",
      "zh": "现为 2026-12-17。"
+    },
+    {
+     "field": "data",
+     "en": "The plan now cites the roadmap itself and names the open pull request with ML-DSA-65 code.",
+     "zh": "计划一栏现在引用路线图原文，并写明带 ML-DSA-65 代码的未合并 PR。"
     }
    ]
   },
@@ -358,6 +378,11 @@
      "field": "latest",
      "en": "Now 22 Dec 2026.",
      "zh": "现为 2026-12-22。"
+    },
+    {
+     "field": "data",
+     "en": "The signature table listed merge request !5445 as a proposal. It was closed on 21 December, so it moved to the closed ones. The merged code is in the development branch and in no release.",
+     "zh": "签名表此前把第 5445 号合并请求列为提案。它已于 12 月 21 日关闭，现在归入已关闭的一栏。已合入的代码在开发分支里，还没有版本包含。"
     }
    ]
   },
@@ -382,6 +407,11 @@
      "field": "latest",
      "en": "Now 18 Dec 2026.",
      "zh": "现为 2026-12-18。"
+    },
+    {
+     "field": "data",
+     "en": "The 8 December row said that Celestia had accepted the design ADR-035. Its status is Proposed.",
+     "zh": "12 月 8 日一行此前写着 Celestia 接受了 ADR-035 设计，它的状态其实是提议（Proposed）。"
     }
    ]
   },
@@ -406,6 +436,11 @@
      "field": "latest",
      "en": "Now 18 Dec 2026.",
      "zh": "现为 2026-12-18。"
+    },
+    {
+     "field": "data",
+     "en": "The signature table still said that the code was in open pull requests; it was merged on 18 December, as the rest of the page says.",
+     "zh": "签名表此前仍写着代码在未合并的 PR 里；代码已于 12 月 18 日合入，和页面其他地方一致。"
     }
    ]
   },
@@ -476,6 +511,11 @@
      "field": "data",
      "en": "The answer now says that the node still accepts the older Dilithium hybrid beside the ML-DSA one.",
      "zh": "回答现在写明：除了 ML-DSA 混合签名，节点仍接受旧的 Dilithium 混合签名。"
+    },
+    {
+     "field": "data",
+     "en": "The older hybrid was called pre-standard Dilithium. The project uses that name, but the code it calls is the ML-DSA-44 package.",
+     "zh": "旧的混合签名此前写成标准发布前的 Dilithium。那是项目自己的叫法，它调用的代码是 ML-DSA-44 软件包。"
     }
    ]
   },
@@ -528,6 +568,82 @@
      "field": "data",
      "en": "We had counted 90 days from 21 Sep 2026, the date the repository gives for the current genesis. The chain's own blocks start on 9 Oct 2026, so we now count from that day. It stays pending listing.",
      "zh": "此前从 2026-09-21 算 90 天，这是仓库写的当前创世日期。链上的区块从 2026-10-09 才开始，所以改从这一天算。它仍为「待收录」。"
+    }
+   ]
+  },
+  {
+   "chain": "avalanche",
+   "short": {
+    "en": "A roadmap, a testnet for Quill, and a draft ACP",
+    "zh": "路线图、Quill 测试网和 ACP 草案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that Avalanche's roadmap was still to come and that no ACP existed. That was wrong: the 7 December post contains the roadmap, Quill has been open to try on a dedicated testnet since 17 December, and ACP-312 is an open draft of 22 December. Nothing is on mainnet and no ACP is merged, so the stage stays 1.",
+     "zh": "此前写着 Avalanche 的路线图还没公布、也没有 ACP。这是错的：12 月 7 日的文章里就有路线图，Quill 从 12 月 17 日起在专用测试网上开放试用，ACP-312 是 12 月 22 日提出的未合并草案。主网上还没有，也没有 ACP 合并，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected the 7 Dec 2026 row and added the 17 and 22 Dec 2026 rows.",
+     "zh": "更正 2026-12-07 一行，补上 2026-12-17 和 2026-12-22 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "Unmerged ML-DSA-44 code in Firedancer",
+    "zh": "Firedancer 里有未合并的 ML-DSA-44 代码"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The answer said ML-DSA-44 signing was only a proposal. Unmerged code for it is now open in solana-sdk and Firedancer.",
+     "zh": "此前写着 ML-DSA-44 签名只是提案。solana-sdk 和 Firedancer 里现在都有未合并的代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row.",
+     "zh": "补上 2026-12-22 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "Draft code for SHRINCS named",
+    "zh": "写明 SHRINCS 有草案代码"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The audit box said there was no post-quantum signature code. The BIP 363 draft carries some, and it is not merged.",
+     "zh": "审计一栏此前写着没有抗量子签名代码。BIP 363 草案里带有代码，尚未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "Three pull requests now in a release candidate",
+    "zh": "三个 PR 进入候选版"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Three pull requests we listed as open (validator keys, a signature check for contracts, smart accounts) were merged on 22 December and are in release candidate v36.0.0-rc2. No final release has them.",
+     "zh": "我们列为未合并的三个 PR（验证者密钥、供合约用的验签、智能账户）已于 12 月 22 日合入，进入候选版 v36.0.0-rc2，还没有正式版包含。"
     }
    ]
   }

@@ -923,7 +923,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'flab': c.get('flag_label') or {}, 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'covn': c.get('avail_note'), 'flab': c.get('flag_label') or {}, 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1681,6 +1681,8 @@ def home_view(v, lang):
         h['slab'] = v['slab']
     if v['snote']:
         h['snote'] = v['snote']
+    if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
+        h['alab'] = one_lang(v['alab'], lang)
     if v['flab']:
         h['flab'] = v['flab']
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
@@ -1830,7 +1832,7 @@ def llms_answers(views, head, asof, base, lang):
                      f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
     else:
         lines.append(f'- Which blockchains can use post-quantum signatures today? Of {len(views)} chains, {use} let holders use them on mainnet today '
-                     f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public testnet only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
+                     f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public test network only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
                      f'Grouped by what a holder can do, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
     a, b = two
     lines.append(f'- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
@@ -2763,6 +2765,8 @@ def safe_answer(v, nm):
              # 0.7.30: contracts on this mainnet already check such signatures (Stellar), so only ordinary transfers have none
              f'Ordinary transfers on {ps} mainnet have no post-quantum signature yet{st}.' if s < 3 and v.get('pqc') == 'running' and v.get('netw') == 'mainnet' else
              f'No post-quantum signature on {ps} mainnet yet{st}.' if s < 3 else
+             # 0.7.30: the test network by name and kind (data/chains.json test_network): a developer network is not the chain's Sepolia
+             f"Post-quantum signatures are on {v['tnet']['name']}, {v['tnet']['kind']['en']}, not mainnet{st}." if s == 3 and v.get('tnet') else
              f'Post-quantum signatures are on {ps} public testnet, not mainnet{st}.' if s == 3 else
              f'Holders can opt in to post-quantum signatures on {ps} mainnet{st}.' if s == 4 else
              f'Post-quantum signatures are the default on {ps} mainnet{st}.')

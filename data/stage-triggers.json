@@ -1,5 +1,5 @@
 {
- "about": "Daily probes of the signal that would move each chain at stage 2, 3 or 4 to its next stage, or switch its post-quantum option off (scripts/stage_triggers.py, run by the patrol). A probe that fires opens one issue for a person to re-read the chain under docs/stages.md; nothing changes on the site by itself. After the data is updated, replace the probe with the next signal. Written 2026-12-22; every probe was read that day and none fired.",
+ "about": "Daily probes of the signal that would move each chain at stage 2, 3 or 4 to its next stage, or switch its post-quantum option off (scripts/stage_triggers.py, run by the patrol). A probe that fires opens one issue for a person to re-read the chain under docs/stages.md; nothing changes on the site by itself. \"holds\" (every stage 3 chain) names the test network the rating rests on, with reads that must stay true; when one is false or the network does not answer three reads, the patrol opens an issue that day. After the data is updated, replace the probe with the next signal. Written 2026-12-22; every probe was read that day and none fired.",
  "chains": {
   "aere-network": {
    "probes": [
@@ -237,11 +237,19 @@
    "probes": [
     {
      "type": "github_file",
+     "repo": "eth-clients/mainnet",
+     "path": "metadata/genesis.json",
+     "pattern": "\"(bogota|hegota)Time\"\\s*:\\s*\\d+",
+     "label": "Hegotá (execution fork Bogotá) time set for Ethereum mainnet",
+     "next": "stage 4 on the activation day, if EIP-8141 ships with a post-quantum verifier; re-read"
+    },
+    {
+     "type": "github_file",
      "repo": "eth-clients/hoodi",
      "path": "metadata/genesis.json",
      "pattern": "\"(bogota|hegota)Time\"\\s*:\\s*\\d+",
      "label": "Hegotá (execution fork Bogotá) time set for the Hoodi testnet",
-     "next": "stage 3 candidate: EIP-8141 frame transactions scheduled on a public testnet; re-read which post-quantum verifiers ship"
+     "next": "still stage 3, on a standing public testnet (Hoodi) and not only on a developer network; re-read which post-quantum verifiers ship and what the page says about Hoodi"
     },
     {
      "type": "github_file",
@@ -249,7 +257,7 @@
      "path": "metadata/genesis.json",
      "pattern": "\"(bogota|hegota)Time\"\\s*:\\s*\\d+",
      "label": "Hegotá (execution fork Bogotá) time set for the Sepolia testnet",
-     "next": "stage 3 candidate: EIP-8141 frame transactions scheduled on a public testnet"
+     "next": "still stage 3, on a standing public testnet (Sepolia) and not only on a developer network; re-read which post-quantum verifiers ship and what the page says about Sepolia"
     },
     {
      "type": "github_file",
@@ -257,9 +265,49 @@
      "path": "EIPS/eip-8081.md",
      "pattern": "Scheduled for Inclusion\\s*\\n(?:\\s*\\n|\\*[^\\n]*\\n)*?\\*\\s*\\[EIP-(8051|8052)\\]",
      "label": "EIP-8051 or EIP-8052 (ML-DSA / Falcon precompile) listed as Scheduled for Inclusion in the Hegotá meta EIP",
-     "next": "still stage 2; the signature precompiles join the next fork"
+     "next": "no stage change; the signature precompiles join the next fork"
     }
-   ]
+   ],
+   "holds": {
+    "network": "hegota-devnet-0",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://rpc.hegota-devnet-0.ethpandaops.io",
+      "method": "POST",
+      "body": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "method": "eth_getTransactionByHash",
+       "params": [
+        "0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec"
+       ]
+      },
+      "path": "result.frames.0.target",
+      "op": "equals",
+      "value": "0x00000000000000000000000000000000000081a3",
+      "label": "the transfer of block 61,218, authorized with a leanSPHINCS signature (verifier 0x81a3), is served by the devnet's public RPC"
+     },
+     {
+      "type": "block_age",
+      "url": "https://rpc.hegota-devnet-0.ethpandaops.io",
+      "body": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "method": "eth_getBlockByNumber",
+       "params": [
+        "latest",
+        false
+       ]
+      },
+      "path": "result.timestamp",
+      "unit": "hex",
+      "max_h": 6,
+      "label": "hegota-devnet-0 produces blocks"
+     }
+    ],
+    "successor": "hegota-devnet-1"
+   }
   },
   "ethereum-classic": {
    "probes": [
@@ -383,6 +431,9 @@
     }
    ]
   },
+  "neural-engine-byte": {
+   "none": "Stage 5 needs ordinary Ed25519 addresses to stop being the default; spec/pq-locks.md section 10 sets no such height, and there is no file or mark yet that a probe could watch for it"
+  },
   "nexus": {
    "probes": [
     {
@@ -457,6 +508,31 @@
     }
    ]
   },
+  "rime-network": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "rime-network/rime",
+     "path": "crates/rime-chain/src/chain.rs",
+     "pattern": "pub const MAINNET\\s*:",
+     "label": "Rime node code gains mainnet parameters",
+     "next": "check whether mainnet produces blocks and accepts ML-DSA or SLH-DSA spends (stage 4; starts the 90-day count)"
+    }
+   ],
+   "holds": {
+    "network": "testnet-t0r1",
+    "probes": [
+     {
+      "type": "block_age",
+      "url": "https://faucet.rime.network/api/blocks?limit=1",
+      "path": "blocks.0.time",
+      "unit": "s",
+      "max_h": 24,
+      "label": "Rime's testnet produces blocks (its signatures are fixed by the node code, there is no switch)"
+     }
+    ]
+   }
+  },
   "sei": {
    "probes": [
     {
@@ -476,6 +552,91 @@
      "next": "stage 3 candidate: node release with SIP-5; check which network it activates on"
     }
    ]
+  },
+  "solana": {
+   "probes": [
+    {
+     "type": "github_file",
+     "repo": "solana-foundation/solana-improvement-documents",
+     "path": "proposals/0759-typed-transaction-signers.md",
+     "pattern": "(?m)^status:\\s*(Draft|Review|Accepted|Implemented|Activated|Living)",
+     "label": "SIMD-0759 (post-quantum transaction signers) leaves the Idea status",
+     "next": "no stage change; the proposal moves on, re-read its status text on the page"
+    },
+    {
+     "type": "json",
+     "url": "https://api.testnet.solana.com",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getAccountInfo",
+      "params": [
+       "TxV2Dev111111111111111111111111111111111111",
+       {
+        "encoding": "base64"
+       }
+      ]
+     },
+     "path": "result.value.owner",
+     "op": "equals",
+     "value": "Feature111111111111111111111111111111111111",
+     "label": "the v2 transaction feature ID that Edgenet uses exists on Solana's standing testnet",
+     "next": "still stage 3, on the standing testnet and not only on Edgenet; re-read the page's sentence \"not on testnet\""
+    },
+    {
+     "type": "github_release",
+     "repo": "anza-xyz/agave",
+     "pattern": "SIMD-0?759|ML-?DSA|typed (transaction )?sign|v2 transaction|post-quantum",
+     "since": "2026-12-22",
+     "label": "Agave release whose notes name the post-quantum transaction format",
+     "next": "a released node carries ML-DSA-44 signers; look for the feature gate on mainnet (stage 4 path)"
+    }
+   ],
+   "holds": {
+    "network": "Edgenet",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://edgenet.solana.com",
+      "method": "POST",
+      "body": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "method": "getAccountInfo",
+       "params": [
+        "TxV2Dev111111111111111111111111111111111111",
+        {
+         "encoding": "base64"
+        }
+       ]
+      },
+      "path": "result.value.data.0",
+      "op": "equals",
+      "value": "AQAAAAAAAAAA",
+      "label": "the feature for transactions signed with ML-DSA-44 is active on Edgenet since its genesis"
+     },
+     {
+      "type": "block_age",
+      "url": "https://edgenet.solana.com",
+      "body": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "method": "getAccountInfo",
+       "params": [
+        "SysvarC1ock11111111111111111111111111111111",
+        {
+         "encoding": "jsonParsed"
+        }
+       ]
+      },
+      "path": "result.value.data.parsed.info.unixTimestamp",
+      "unit": "s",
+      "max_h": 6,
+      "label": "Edgenet produces blocks"
+     }
+    ]
+   }
   },
   "starknet": {
    "none": "Declared account classes cannot be undeclared, so there is no off switch to read, and stage 5 would be the default account class of the main wallets, which no protocol parameter or official repository states."
@@ -551,7 +712,29 @@
      "label": "mainnet governance left the proposal period: a protocol proposal is being voted (exploration, cooldown, promotion or adoption)",
      "next": "a protocol upgrade is on its way; re-read whether it turns tz5_account_enable on (stage 4 path)"
     }
-   ]
+   ],
+   "holds": {
+    "network": "Quantumnet",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://quantumnet.pqpark.dal.nomadic-labs.com/rpc/chains/main/blocks/head/context/constants",
+      "method": "GET",
+      "path": "tz5_account_enable",
+      "op": "equals",
+      "value": true,
+      "label": "tz5 (ML-DSA-44) accounts are enabled in Quantumnet's protocol constants"
+     },
+     {
+      "type": "block_age",
+      "url": "https://quantumnet.pqpark.dal.nomadic-labs.com/rpc/chains/main/blocks/head/header",
+      "path": "timestamp",
+      "unit": "iso",
+      "max_h": 6,
+      "label": "Quantumnet produces blocks"
+     }
+    ]
+   }
   },
   "ton": {
    "probes": [
@@ -596,7 +779,32 @@
      "label": "java-tron mainnet release whose notes name FN-DSA, Falcon, ML-DSA or post-quantum",
      "next": "mainnet release with post-quantum signature support (stage 4 path)"
     }
-   ]
+   ],
+   "holds": {
+    "network": "Nile",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://nile.trongrid.io/wallet/getchainparameters",
+      "method": "GET",
+      "path": "chainParameter",
+      "op": "contains",
+      "value": {
+       "key": "getAllowFnDsa512",
+       "value": 1
+      },
+      "label": "Falcon-512 is switched on in Nile (getAllowFnDsa512 = 1)"
+     },
+     {
+      "type": "block_age",
+      "url": "https://nile.trongrid.io/wallet/getnowblock",
+      "path": "block_header.raw_data.timestamp",
+      "unit": "ms",
+      "max_h": 6,
+      "label": "Nile produces blocks"
+     }
+    ]
+   }
   },
   "verona": {
    "probes": [
@@ -611,14 +819,91 @@
      "next": "regression if gone: ML-DSA-65 account keys may be off; a changed cost needs only a value update"
     },
     {
-     "type": "github_pr",
+     "type": "github_release",
      "repo": "burnt-labs/xion",
-     "number": 782,
-     "fires_when": "merged",
-     "label": "xion pull request #782 (chain-wide classical signature policy) merged into release/v36",
-     "next": "stage 5 path: a switch that can refuse classical signatures is in the next release"
+     "pattern": "(?m)\\Av36\\.\\d+\\.\\d+\\s*$",
+     "since": "2026-12-22",
+     "label": "final v36 release (the release candidate v36.0.0-rc2 has the chain-wide signature policy, pull request #782)",
+     "next": "stage 5 path: a switch that can refuse classical signatures is released; read whether mainnet runs v36 and how the switch is set"
     }
    ]
+  },
+  "xrp-ledger": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://s2.ripple.com:51234",
+     "method": "POST",
+     "body": {
+      "method": "feature",
+      "params": [
+       {}
+      ]
+     },
+     "path": "result.features.8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B.name",
+     "op": "exists",
+     "label": "mainnet servers list the Quantum amendment (ML-DSA-44 keys), so a release contains it and validators can vote",
+     "next": "stage 4 path: the amendment is open for a vote on XRP Ledger Mainnet; stage 4 when it is enabled there"
+    },
+    {
+     "type": "json",
+     "url": "https://s.altnet.rippletest.net:51234",
+     "method": "POST",
+     "body": {
+      "method": "feature",
+      "params": [
+       {}
+      ]
+     },
+     "path": "result.features.8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B.enabled",
+     "op": "equals",
+     "value": true,
+     "label": "the Quantum amendment is enabled on XRP Ledger Testnet",
+     "next": "still stage 3, on the standing Testnet and not only on AlphaNet; re-read the page's sentence \"not on Testnet\""
+    },
+    {
+     "type": "github_release",
+     "repo": "XRPLF/xrpld",
+     "pattern": "ML-?DSA|Dilithium|QuantumUOV|QuantumFalcon|post-quantum|quantum-safe",
+     "since": "2026-12-21",
+     "label": "xrpld release whose notes name a post-quantum key type",
+     "next": "a released node carries the keys; re-read whether an amendment vote follows (stage 4 path)"
+    }
+   ],
+   "holds": {
+    "network": "AlphaNet",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://alphanet.rpc.xrplf.org",
+      "method": "POST",
+      "body": {
+       "method": "feature",
+       "params": [
+        {}
+       ]
+      },
+      "path": "result.features.8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B.enabled",
+      "op": "equals",
+      "value": true,
+      "label": "the Quantum amendment (ML-DSA-44 account keys) is enabled on AlphaNet"
+     },
+     {
+      "type": "block_age",
+      "url": "https://alphanet.rpc.xrplf.org",
+      "body": {
+       "method": "server_info",
+       "params": [
+        {}
+       ]
+      },
+      "path": "result.info.validated_ledger.age",
+      "unit": "age",
+      "max_h": 6,
+      "label": "AlphaNet validates ledgers"
+     }
+    ]
+   }
   },
   "zcash": {
    "none": "NU8 is a consensus rule that cannot be switched off without a new network upgrade, and stage 5 is a wallet default (Zodl/Zashi and others) announced only in app releases with no fixed wording or parameter to read."
@@ -643,18 +928,23 @@
     }
    ]
   },
-  "neural-engine-byte": {
-   "none": "Stage 5 needs ordinary Ed25519 addresses to stop being the default; spec/pq-locks.md section 10 sets no such height, and there is no file or mark yet that a probe could watch for it"
-  },
-  "rime-network": {
+  "hyperliquid": {
    "probes": [
     {
      "type": "github_file",
-     "repo": "rime-network/rime",
-     "path": "crates/rime-chain/src/chain.rs",
-     "pattern": "pub const MAINNET\\s*:",
-     "label": "Rime node code gains mainnet parameters",
-     "next": "check whether mainnet produces blocks and accepts ML-DSA or SLH-DSA spends (stage 4; starts the 90-day count)"
+     "repo": "hyperliquid-dex/slh-auth-example",
+     "path": "README.md",
+     "pattern": "\\bmainnet\\b",
+     "label": "Hyperliquid's SLH-DSA example names mainnet (it says testnet only today)",
+     "next": "the key may be open on mainnet: read the /core page of the documentation and ask the mainnet API for userAuthState (stage 4 path)"
+    },
+    {
+     "type": "github_release",
+     "repo": "hyperliquid-dex/hyperliquid-python-sdk",
+     "pattern": "SLH-?DSA|post-quantum|userAuthState",
+     "since": "2026-12-22",
+     "label": "release of Hyperliquid's Python SDK whose notes name SLH-DSA",
+     "next": "stage 3 path: look for an address on the testnet with such a key set and an action it signed afterwards"
     }
    ]
   }

@@ -21,12 +21,14 @@ repository is read every day, and a window starts one day before the repository'
     python3 scripts/code_merged.py --write --report c.md --claims d.md      # also save the state and write the issue texts
 
 A repository that cannot be read is named on stderr and in the report, it is tried again next run, and the exit status is 2.
-Exit status: 0 nothing new and no contradiction, 1 something, 2 a repository was not read. Nothing on the site changes; a merged
+Exit status: 0 nothing new and no contradiction, 1 something, 2 a repository was not read, 3 the check broke off. The --claims file is
+written last, also when it is empty: without it the check did not finish, and the patrol says so in its issue and ends red. Nothing on the site changes; a merged
 pull request is not a stage by itself (docs/stages.md).
 """
 import argparse
 import json
 import sys
+import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -172,5 +174,14 @@ def main(argv=None, today=None, list_fn=None):
     return 2 if failed else 1 if found or standing else 0
 
 
+def run(argv=None, **kw):
+    """main(), where an unexpected error is exit 3: Python's own exit status for one is 1, which here means "something new"."""
+    try:
+        return main(argv, **kw)
+    except Exception:
+        traceback.print_exc()
+        return 3
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(run())
