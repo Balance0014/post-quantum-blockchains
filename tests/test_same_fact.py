@@ -17,6 +17,15 @@ class SameFact(unittest.TestCase):
             c['pq_mainnet_since'] = {'date': since}
         return V.same_fact_errors([c], {'chains': {'x': {'supply_cap': cap}}})
 
+    def test_a_ceiling_the_chain_does_not_have_is_refused(self):
+        c = lambda t: {'id': 'x', 'stage': 1, 'milestones': [], 'note': {'en': t, 'zh': ''}}
+        for t in ('5% of the 21 million ceiling was set aside.', 'It set aside 5% of the maximum supply.'):
+            self.assertEqual(len(V.same_fact_errors([c(t)], {'chains': {'x': {'supply_cap': None}}})), 1, t)
+
+    def test_a_sentence_standing_twice_is_refused(self):
+        c = {'id': 'x', 'stage': 1, 'milestones': [], 'note': {'en': '', 'zh': '第一个区块给国库预留了一百万枚。第一个区块给国库预留了一百万枚。'}}
+        self.assertEqual(len(V.same_fact_errors([c], {'chains': {'x': {'supply_cap': None}}})), 1)
+
     def test_the_data_holds(self):
         read = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf-8'))
         self.assertEqual(V.same_fact_errors(read('chains.json')['chains'], read('token-economics.json')), [])

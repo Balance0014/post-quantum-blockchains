@@ -171,7 +171,7 @@
  "en /chains/canton-network/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 4,
+  "long": 5,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 1
@@ -819,8 +819,8 @@
  "en /chains/tezos/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 5,
-  "phrases": 7,
+  "long": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1243,7 +1243,7 @@
  "zh /chains/canton-network/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 9,
+  "long": 10,
   "phrases": 9,
   "repeated": 0,
   "src_alone": 1
@@ -1891,7 +1891,7 @@
  "zh /chains/tezos/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 12,
+  "long": 13,
   "phrases": 16,
   "repeated": 0,
   "src_alone": 3
