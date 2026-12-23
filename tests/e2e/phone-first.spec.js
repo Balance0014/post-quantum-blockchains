@@ -79,3 +79,21 @@ test.describe('Enlarged to 150% on a phone', () => {
     });
   }
 });
+
+/* 0.7.32: the list page opens with the 15 largest coins as small cards. In two columns on a phone "Not yet · Proposal" broke after the dot on
+   ten of the fifteen; on a computer the four questions under them took two lines beside half a page of empty room */
+test('The 15 largest coins on the list page: an answer and its step stay on one line, the four questions share one row on a computer', async ({ page, u, lang }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(u('quantum-resistant-blockchains/'));
+  const cards = await page.evaluate(() => [...document.querySelector('#largest ~ .qls-cards').querySelectorAll('small')].map((s) => {
+    const g = document.createRange(); g.selectNodeContents(s);
+    return { t: s.textContent, lines: new Set([...g.getClientRects()].map((r) => Math.round(r.top))).size };
+  }));
+  expect(cards).toHaveLength(15);
+  // the two longest steps, "No public work" and "Mainnet opt-in", take a second line
+  expect(cards.filter((c) => c.t.length <= (lang === 'zh' ? 10 : 18) && c.lines > 1)).toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const tops = await page.evaluate(() => [...document.querySelector('#largest ~ .row-btns').querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().top)));
+  expect(tops).toHaveLength(4);
+  expect(new Set(tops).size).toBe(1);
+});

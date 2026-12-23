@@ -66,6 +66,21 @@ test.describe('The post-quantum progress board', () => {
     expect(sub).toContain(lang === 'zh' ? r.day : `${+r.day.slice(8)} ${new Date(`${r.day}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })} ${r.day.slice(0, 4)}`);
   });
 
+  /* 0.7.32: the texts change with every deploy. On 24 December one longer line of Bitcoin's took the letters to 27 px: the rows close up before the letters shrink */
+  test('With long texts in every row the letters stay as large as a phone needs', async ({ page, u }) => {
+    await page.goto(u('make/?k=board'));
+    await drawn(page);
+    const r = await page.evaluate(async () => {
+      const P = window.PQCards, j = JSON.parse(JSON.stringify(window.PQMK.job('k=board'))), step = (x) => ((x.l || [])[1] || '').length, next = (x) => (x.g ? x.g.t + x.g.s + x.g.b : '').length;
+      const by = (f) => [...j.f.rows].sort((a, b) => f(b) - f(a)), short = by((x) => step(x) + next(x)).pop(); // today's shortest row gets the longest newest step and the longest next date: together as long as the five longest rows of all chains
+      [short.l, short.g] = [by(step)[0].l, by(next)[0].g];
+      await P.draw(j);
+      return { px: P.board && P.board.px, cuts: P.cuts, n: P.board && P.board.rows.length };
+    });
+    expect(r).toEqual({ px: expect.any(Number), cuts: [], n: 5 });
+    expect(r.px).toBeGreaterThanOrEqual(28);
+  });
+
   test('Chosen among the styles, with keys too: the address keeps it, Back returns to the style before, and a screen reader hears every row', async ({ page, u }) => {
     await page.goto(u('make/?k=gov'));
     await drawn(page);

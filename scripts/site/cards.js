@@ -548,19 +548,22 @@
     if (!h || !sb) { CUTS.push(PQSay.plain(o.h)); return; }
     drawLines(x, h.ls, pad, 38 + h.px * 0.9, h.lh); drawLines(x, sb.ls, pad, 38 + h.h + 4 + sb.px, sb.lh);
     if ("letterSpacing" in x) x.letterSpacing = "0px";
-    const top = 38 + h.h + 4 + sb.lh + 14, bottom = H - 98, gap = 10, px0 = 20, pv = 12, IW = CW - px0 * 2, IC1 = 52;
+    const top = 38 + h.h + 4 + sb.lh + 14, bottom = H - 98, px0 = 20, IW = CW - px0 * 2, IC1 = 52, READ = 28;
     const lab = en ? ["Latest", "Next"] : ["最近一步", "下一步"];
     const say = (r) => { const [d, t] = r.l || [], g = r.g;
       return [`[${lab[0]}] ${d ? `{${dayOf(d, now)}} ${t ? clean(t) : en ? "checked, no public work found" : "核对过，没找到公开进展"}` : en ? "nothing on record" : "没有记录"}`,
         `[${lab[1]}] ${g ? `{${clean(g.t)}}${g.p ? (en ? " (this date has passed)" : "（日期已过）") : ""}${g.s ? ` ${clean(g.s)}` : ""}${g.b ? (en ? `, ${clean(g.b)}` : `，${clean(g.b)}`) : ""}` : en ? "no date published" : "还没给出日期"}`]; };
     const sty = (m, px) => ({ wt: m ? 700 : 500, px, sp: 0, fam: RUN, fill: m === "[" ? TONE.v[0] : m === "{" ? C.bold : C.ink2 });
     let L2 = null;
-    for (const px of sizesFrom(38, fl, 1)) { const lh = Math.round(px * (en ? 1.24 : 1.34)), ts = R.map((r) => say(r).map((t) => flow(x, t, IW, (m) => sty(m, px), true))); if (ts.some((a) => a.some((l) => !l))) continue;
-      const hs = ts.map((a) => pv * 2 + IC1 + 6 + (a[0].length + a[1].length) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); if (tot <= bottom - top) { L2 = { px, lh, ts, hs, left: (bottom - top - tot) / R.length }; break; } }
+    /* the texts change every day: where the long ones would push the letters under READ (10 px on a phone), the spacing closes up first */
+    const fit = (px, gap, pv, k) => { const lh = Math.round(px * k), ts = R.map((r) => say(r).map((t) => flow(x, t, IW, (m) => sty(m, px), true))); if (ts.some((a) => a.some((l) => !l))) return null;
+      const hs = ts.map((a) => pv * 2 + IC1 + 6 + (a[0].length + a[1].length) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); return tot <= bottom - top ? { px, lh, ts, hs, gap, pv, left: (bottom - top - tot) / R.length } : null; };
+    for (const px of sizesFrom(38, READ, 1)) if ((L2 = fit(px, 10, 12, en ? 1.24 : 1.34))) break;
+    for (const px of L2 ? [] : sizesFrom(READ + 1, fl, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
     if (!L2) { CUTS.push("board: the rows do not fit"); return; }
     const extra = Math.min(L2.left, 26); let Y = top;
     R.forEach((r, i) => {
-      const col = TONE[r.s >= 4 ? "yes" : "no"][0], RH = L2.hs[i] + extra, X = pad + px0; let y = Y + pv + extra / 2;
+      const col = TONE[r.s >= 4 ? "yes" : "no"][0], RH = L2.hs[i] + extra, X = pad + px0; let y = Y + L2.pv + extra / 2;
       x.fillStyle = C.tile; rr(x, pad, Y, CW, RH, 18); x.fill();
       mark(x, r.id, X, y, IC1, false);
       bars6(x, pad + CW - px0 - 112, y + 4, 112, IC1 - 10, r.s, col);
@@ -569,7 +572,7 @@
       if (x.measureText(r.n).width > room) CUTS.push(r.n); x.fillStyle = C.ink; text(x, r.n, X + IC1 + 18, y + IC1 / 2 + np * 0.35); if ("letterSpacing" in x) x.letterSpacing = "0px";
       y += IC1 + 6;
       L2.ts[i].forEach((ls, k) => { drawLines(x, ls, X, y + (k ? 4 : 0) + L2.px * 0.98, L2.lh); y += ls.length * L2.lh; });
-      Y += RH + gap;
+      Y += RH + L2.gap;
     });
     BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], lines: L2.ts[i].map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
   }
