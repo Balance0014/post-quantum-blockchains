@@ -3812,6 +3812,9 @@ def main():
                 # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
                 # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
                 aids = [(CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None), False) for k in v['chips']]
+                # 0.7.32: a set named ML-DSA whose source does not show it to be FIPS 204 (sig_sets `conformance`: Q-BitX) is marked here too, as /ml-dsa/ lists it apart
+                if any(r.get('conformance') for r in v.get('sig_sets') or []) and not any('ML-DSA' in r['scheme'] and r.get('track') == 'std' and not r.get('conformance') for r in v['sig_sets']):
+                    aids = [(a, a == 'crystals-dilithium') for a, _ in aids]
                 aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
                 for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):

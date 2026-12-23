@@ -525,7 +525,7 @@ const UI = {
     code_off_gh: (h) => `Code is hosted on ${h}, not GitHub, so commits are not counted.`, mirror: "Official mirror",
     commits_tip: (repo, br, q) => `Repository: github.com/${repo}${br ? `, branch ${br}` : ""}. Every commit on that branch in the 90 days before the check, whatever it changed; commits by bot accounts (logins ending in [bot]) are left out. Queried ${q}.`,
     bg_tag: "background",
-    since_dagger: "Date from the project's own statement",
+    since_dagger: "Date from the project's own statement", dagger_both: "† Project statement: on a stage it cannot reach stage 3 on its own; on a date, the day is the project's.",
   },
   zh: {
     nav_chains: "链列表", nav_changes: "动态", nav_x: "X 上的发言", nav_method: "方法说明", gh: "数据在 GitHub",
@@ -915,7 +915,7 @@ const UI = {
     code_off_gh: (h) => `代码托管在 ${h}，不在 GitHub，没有统计提交次数。`, mirror: "官方镜像",
     commits_tip: (repo, br, q) => `代码库：github.com/${repo}${br ? `，${br} 分支` : ""}。核查日之前 90 天该分支上的每次提交，不论改了什么；机器人账户（用户名以 [bot] 结尾）的提交不计。查询时间 ${q}。`,
     bg_tag: "背景",
-    since_dagger: "日期来自项目自述",
+    since_dagger: "日期来自项目自述", dagger_both: "† 项目自述：标在阶段上，单凭它到不了阶段 3；标在日期上，日期是项目自己说的。",
   },
 };
 
@@ -2093,10 +2093,13 @@ function tableBody() {
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
   /* 0.7.32: what a † means, in the words of a computer's tip, on a phone right over the first cards that carry one: under their group's
      heading, or (key) over a list with no groups */
-  const KEY = `<span class="dg-key">${esc(L("dagger_key"))}</span>`, parts = html.split(/(?=<tr class="?grp)/), marked = parts.findIndex((x) => x.split(/(?=<tr class=)/).some((r) => r.includes('class="dg"') && !/^<tr class="row ml"/.test(r)));
+  /* 0.7.32 acceptance: a † on a date ("Usable since 2018-06-25†") had only the line about stages over it: the line says what the marks of this list mean */
+  const onDate = html.includes(`data-tip="${esc(L("since_dagger"))}"`) || html.includes(" · " + esc(L("since_dagger"))), onStage = html.includes(esc(L("dagger_key").replace(/^† /, "")));
+  const keyT = onDate && onStage ? L("dagger_both") : onDate ? "† " + L("since_dagger") : L("dagger_key");
+  const KEY = `<span class="dg-key">${esc(keyT)}</span>`, parts = html.split(/(?=<tr class="?grp)/), marked = parts.findIndex((x) => x.split(/(?=<tr class=)/).some((r) => r.includes('class="dg"') && !/^<tr class="row ml"/.test(r)));
   const key = marked >= 0 && !/^<tr class="?grp/.test(parts[marked]);
   if (marked >= 0 && !key) parts[marked] = parts[marked].replace("</td></tr>", `${KEY}</td></tr>`);
-  return { html: parts.join(""), key, count: countText(rows.length), total: rows.length, capD, capM };
+  return { html: parts.join(""), key, keyT, count: countText(rows.length), total: rows.length, capD, capM };
 }
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
 const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", agility: "agility_label", net: "net_label2", view: "view_label", q: "search_label" };
@@ -2529,7 +2532,7 @@ const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anch
    view under the header, instead of the "On this page" menu, so the reader always sees where they are and the next chapter is one tap away */
 /* a long heading's label is the part before its colon, without its brackets ("Kaspa", "Every metric"): the heading itself has the rest */
 const tocLab = (t) => { const m = /^(.{3,}?)(?:: |：)/.exec(t); return m ? m[1].replace(/\s*[（(][^（()）]*[)）]/g, "") : t; };
-const tocNav = (items) => `<nav class="toc scroll-x" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
+const tocNav = (items, cls = "") => `<nav class="toc scroll-x${cls}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
 const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${hT(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
    and its count, each said once; the title states the answer (worked out from the data) and the line under it the scope.
@@ -2832,7 +2835,7 @@ function renderTable(write, motion) {
   setHTML(tb, t.html);
   if (before) tableGlide(tb, before);
   document.getElementById("count").textContent = t.count;
-  tb.dataset.n = t.total; showCount(t.total); document.getElementById("dgkey").hidden = !t.key;
+  tb.dataset.n = t.total; showCount(t.total); const dk = document.getElementById("dgkey"); dk.hidden = !t.key; dk.textContent = t.keyT;
   if (before) rollCount(t.total, D.chains.length); else { rollId++; const ce = document.getElementById("count"); ce.dataset.shown = t.total; ce.classList.remove("rolling"); ce.removeAttribute("data-roll"); } /* 0.7.25: Back during a roll left its half-way number on screen ("16 of 97" over a full list) */
   const more = document.getElementById("showall"); more.hidden = t.total <= (matchMedia("(max-width:640px)").matches ? t.capM : t.capD); more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const ww = document.getElementById("watchw"); if (ww) setHTML(ww, watchHTML());
@@ -3380,7 +3383,7 @@ function renderHome() {
       </div>
       <div class="fs-bg" id="fsbg" hidden></div>
       <div class="list-h${activeHTML() ? "" : " no-filters"}"><div class="active-f" id="active">${activeHTML()}</div></div>
-      <p class="dg-key" id="dgkey"${tb.key ? "" : " hidden"}>${esc(L("dagger_key"))}</p>
+      <p class="dg-key" id="dgkey"${tb.key ? "" : " hidden"}>${esc(tb.keyT)}</p>
       <div class="tablebox"><table class="ledger">
         <thead><tr>${th("th_chain", "name", "c-chain").replace("</th>", `<span class="net-key"><span class="sdot ok" aria-hidden="true"></span>${esc(L("net_key"))}</span></th>`)}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
         <tbody id="tbody">${tb.html}</tbody></table></div>
@@ -4776,7 +4779,7 @@ function renderProse() {
   const block = (b) => b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}"><span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
-  const toc = heads.length > 2 && d.slug !== "questions" && !d.bar ? /* the bar's three parts lead to their lists */ tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
+  const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
   put("app", () => `<div class="page"><section class="how"><article class="prose${d.bar ? " qlist" : ""}">
     <h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${d.bar ? `${bar(d.bar)}<div class="qls-r"><details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary><p class="lede" data-desc>${esc(d.lede)}</p></details><!--pg-share--></div>` : d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}${d.tool ? toolHTML(d.ui) : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}

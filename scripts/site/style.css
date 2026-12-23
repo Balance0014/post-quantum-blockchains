@@ -746,7 +746,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 @media (hover:hover){.toc a:hover{color:var(--ink)}}
 .toc a:focus-visible{outline-offset:-3px}
 @media (max-width:640px){.toc{--gut:var(--sp-4)}}
-@media (max-width:1099px){.toc ~ * [id],.toc ~ [id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
+@media (max-width:1099px){.toc-w{display:none}.toc:not(.toc-w) ~ * [id],.toc:not(.toc-w) ~ [id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
 /* URLs on the data page: break only after a slash, never inside a hyphenated segment; the text copied is the plain URL */
 .urlbox{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px}
 .urlbox .verb{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);padding:3px 0}
