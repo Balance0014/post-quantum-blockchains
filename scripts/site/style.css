@@ -1848,7 +1848,7 @@ body:has(.fsheet.open) .totop{display:none}
 /* one page width across the site; running text keeps a readable measure inside it */
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
-.prose > :is(p,ul,ol,h1,h2),.about > p,.prose li,.dmain p{max-width:min(76ch,var(--read))}
+.prose > :is(p,ul,ol,h1,h2),.about > p,.prose li,.dmain p{max-width:min(76ch,var(--read))}.prose > .row-btns{max-width:none} /* buttons are not a line to read */
 :is(.dhead .ans,.dsec .kv > .v,.dsec .l1 .txt,.dsec .l2,.dsec .l-tech,.unv .it > *,.dsec .why,.dsec .xc-how > div,.how .dsc p,.how .numbers > p,.dref p,.how .m-tl){max-width:var(--read)}
 .prose > p.dz-counts{max-width:none} /* 12-03: the count line's rules run the full column */
 /* a page with contents on a wide screen: everything in one column, its contents list held in a rail at the right from the top of the page */
@@ -2368,6 +2368,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
+@media (max-width:400px){.prose .qls-cards .qls-c{--sz:24px;padding:10px}} /* "Not yet · Proposal" on one line in two columns (0.7.32) */
 .prose .qa-coin ul{list-style:none;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.qa-coin .qls-c{align-self:start}
 .prose ul.by-coin{list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}.prose .by-coin li{position:relative;padding-left:32px}.prose .by-coin li>.cic{position:absolute;left:0;top:2px;margin:0}
 @media (max-width:760px){.qa-coin{grid-template-columns:minmax(0,1fr);padding:12px}.prose .qa-coin ul{grid-template-columns:minmax(0,1fr);gap:8px}}
