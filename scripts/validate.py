@@ -394,6 +394,9 @@ def validate_chains():
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
             bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
+        # 0.7.32: a chain page shows four.watch; `note` was a second text no reader saw, and it grew its own facts (Zano's rollback stood only there)
+        if (c.get('four') or {}).get('watch'):
+            require(c.get('note')==c['four']['watch'],f'note is a copy of four.watch, the text the page shows (write it there): {cid}')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')

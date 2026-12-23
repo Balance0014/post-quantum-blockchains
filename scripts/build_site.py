@@ -874,7 +874,8 @@ def holder_lines(c, holders):
     if not (h.get('answer') or LST.is_watch(c)):
         sys.exit(f"data/holders.json: {c['id']} is missing answer (the line after Yes / Partly / Not yet at the top of its page)")
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
-    if sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
+    # (not where post-quantum is already the default: "nothing to switch to yet" is wrong there)
+    if c['stage'] < 5 and sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
         out['noact'] = True
     return out
 

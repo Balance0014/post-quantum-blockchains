@@ -774,8 +774,8 @@
  },
  "xcoin": {
   "today": {
-   "en": "Every xCoin mainnet transfer is signed with ML-DSA-65 by default, with an SLH-DSA fallback that has to be set up in advance.",
-   "zh": "xCoin 主网每笔转账默认用 ML-DSA-65 签名，另有需要事先设定的 SLH-DSA 备用路径。"
+   "en": "Every xCoin mainnet transfer is signed with ML-DSA-65 by default. Addresses made by the default wallet also carry an SLH-DSA fallback.",
+   "zh": "xCoin 主网每笔转账默认用 ML-DSA-65 签名。默认钱包生成的地址还自带 SLH-DSA 备用路径。"
   },
   "signal": {
    "en": "It is already at stage 5; watch for node releases that change consensus (the latest, v31.99.1, did not).",
@@ -787,8 +787,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Transfers use ML-DSA-65 by default; the SLH-DSA fallback must be set up in advance.",
-   "zh": "转账默认用 ML-DSA-65；SLH-DSA 后备方案要提前设置。"
+   "en": "Transfers use ML-DSA-65; default-wallet addresses also carry an SLH-DSA fallback.",
+   "zh": "转账默认用 ML-DSA-65；默认钱包的地址自带 SLH-DSA 备用路径。"
   },
   "signs": {
    "en": "ML-DSA-65; SLH-DSA as a fallback",
@@ -1963,8 +1963,8 @@
    "zh": "QoreChain 主网上，Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名；在由抗量子签名消息打开的窗口内，EVM 交易仍只由 secp256k1 授权。"
   },
   "signal": {
-   "en": "Watch for validator consensus keys moving off Ed25519, or a governance change to hybrid_signature_mode.",
-   "zh": "关注验证者共识密钥不再用 Ed25519，或治理改动 hybrid_signature_mode。"
+   "en": "Watch for validators signing with ML-DSA-65 as well, due from block 4,924,700, or a governance change to hybrid_signature_mode.",
+   "zh": "关注验证者从第 4,924,700 个区块起加上 ML-DSA-65 签名，或治理改动 hybrid_signature_mode。"
   },
   "action": {
    "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
@@ -2659,8 +2659,8 @@
    "zh": "按设计，转账由基于哈希函数的 zk-STARK 证明授权，不使用椭圆曲线签名。"
   },
   "signal": {
-   "en": "Watch for an independent audit of the STARK zero-knowledge masking, and for visible shielded spends on chain; recent blocks carried no transactions.",
-   "zh": "关注对 STARK 零知识掩码的独立审计，以及链上出现可见的隐私花费；近期区块没有交易。"
+   "en": "Watch for an independent audit of the STARK zero-knowledge masking.",
+   "zh": "关注对 STARK 零知识掩码的独立审计。"
   },
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; the recovery phrase is the only backup.",
@@ -2682,8 +2682,8 @@
    "zh": "花费币靠哈希锁，并在 STARK 证明中验证；节点源码里没有找到椭圆曲线签名代码。"
   },
   "signal": {
-   "en": "Watch for a readable block API and an independent audit; it is a fork of Neptune Cash and shares its proof-system risk.",
-   "zh": "关注可读取的出块接口和独立审计；它是 Neptune Cash 的分叉，也有相同的证明系统风险。"
+   "en": "Watch for an independent audit; it is a fork of Neptune Cash and shares its proof system.",
+   "zh": "关注独立审计；它是 Neptune Cash 的分叉，用的是同一套证明系统。"
   },
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; keep the wallet file private and backed up.",
@@ -2774,8 +2774,8 @@
    "zh": "钱包默认生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。"
   },
   "signal": {
-   "en": "Watch for an independent audit and a check of whether consensus still accepts classical scripts.",
-   "zh": "关注独立审计，以及共识层是否还接受传统脚本。"
+   "en": "Watch for an independent audit, and for consensus to stop accepting classical scripts inside P2SH.",
+   "zh": "关注独立审计，以及共识是否不再接受 P2SH 里的传统脚本。"
   },
   "action": {
    "en": "Nothing to move: the wallet makes only P2QR addresses.",
@@ -2816,21 +2816,21 @@
  },
  "asentum": {
   "today": {
-   "en": "No mainnet yet; the testnet's signatures could not be checked, and the node code is not public.",
-   "zh": "尚无主网；测试网的签名无法核对，节点代码也不公开。"
+   "en": "No mainnet yet: ASE is an ERC-20 token on Ethereum, held with ECDSA keys. The testnet's signatures could not be checked.",
+   "zh": "尚无主网：ASE 现在是以太坊上的 ERC-20 代币，用 ECDSA 密钥持有。测试网的签名无法核对。"
   },
   "signal": {
-   "en": "Watch for published node code and a mainnet launch.",
-   "zh": "关注节点代码公开和主网上线。"
+   "en": "Watch for published node source code and a mainnet launch.",
+   "zh": "关注节点源码公开和主网上线。"
   },
   "action": {
-   "en": "There is no mainnet, so there is no post-quantum step for holders to take now.",
-   "zh": "尚无主网，目前持币人没有可做的抗量子操作。"
+   "en": "Nothing post-quantum to do yet. ASE on Ethereum is to be bridged 1:1 when the mainnet launches.",
+   "zh": "目前没有可做的抗量子操作。以太坊上的 ASE 计划在主网上线时按 1:1 桥接过去。"
   },
   "stage": 2,
   "answer": {
-   "en": "There is no mainnet yet, and the node code is not public.",
-   "zh": "主网还没上线，节点代码也没有公开。"
+   "en": "There is no mainnet yet; ASE is held on Ethereum with ECDSA keys.",
+   "zh": "主网还没上线；ASE 现在在以太坊上，用 ECDSA 密钥。"
   },
   "signs": {
    "en": "ML-DSA-65 per the project; testnet only, not checked",
@@ -2944,8 +2944,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts ML-DSA-65 keys; we confirmed no wallet, and Ledger does not support them.",
-   "zh": "主网接受 ML-DSA-65 密钥；没核实到钱包支持，Ledger 不支持。"
+   "en": "Possible from the node's command line; no wallet app is confirmed, and Ledger does not support it.",
+   "zh": "可用节点命令行；没确认有钱包应用支持，Ledger 不支持。"
   },
   "signs": {
    "en": "secp256k1 by default; ML-DSA-65 if you opt in",
@@ -3038,7 +3038,7 @@
    "en": "There is no mainnet coin to hold. Test units on the research network have no monetary value.",
    "zh": "没有可持有的主网币。研究网络上的测试单位没有货币价值。"
   },
-  "stage": 1,
+  "stage": 2,
   "answer": {
    "en": "There is no mainnet; on the research network only the operator can submit transactions.",
    "zh": "没有主网；研究网络上只有运营方能提交交易。"
@@ -3071,8 +3071,8 @@
    "zh": "Ed25519；通行密钥用 P-256 ECDSA"
   },
   "when": {
-   "en": "Target: the main pieces in place by 2029.",
-   "zh": "目标：2029 年前主要部分到位。"
+   "en": "Target: hybrid signatures in 2027, the main pieces by 2029.",
+   "zh": "目标：2027 年推出混合签名，2029 年前主要部分到位。"
   }
  },
  "rime-network": {
@@ -3100,8 +3100,8 @@
  },
  "neural-engine-byte": {
   "today": {
-   "en": "Opt-in only. The command-line wallet in the node repository can print a lock type 3 address, or close an old address and attach a post-quantum key. Ordinary addresses still spend with Ed25519 alone.",
-   "zh": "需自己启用。节点代码库里的命令行钱包可以生成 3 型锁地址，或关闭旧地址后绑定抗量子密钥。普通地址仍只用 Ed25519 花费。"
+   "en": "Opt-in only. The project's desktop wallet can show a receiving address that needs an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
+   "zh": "需自己启用。项目的桌面钱包可以显示一个要 ML-DSA-65 和 Ed25519 两个签名的收款地址。普通地址仍只用 Ed25519 花费。"
   },
   "signs": {
    "en": "Ed25519 by default; SLH-DSA or ML-DSA-65 locks by choice",
@@ -3112,13 +3112,13 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "Opting in means moving coins to a lock type 3 address, or closing an address and attaching a post-quantum key; the code is unaudited.",
-   "zh": "启用方式是把币转到 3 型锁地址，或关闭地址后绑定抗量子密钥；代码未经审计。"
+   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited.",
+   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。"
   },
   "stage": 4,
   "answer": {
-   "en": "You can opt in with its command-line wallet; ordinary addresses still use Ed25519.",
-   "zh": "可以用它的命令行钱包启用；普通地址仍用 Ed25519。"
+   "en": "You can opt in with its desktop wallet; ordinary addresses still use Ed25519.",
+   "zh": "可以用它的桌面钱包启用；普通地址仍用 Ed25519。"
   }
  },
  "sonic": {
@@ -3254,12 +3254,12 @@
    "zh": "主网只接受抗量子（P2MR）输出，用 ML-DSA-44 或 SLH-DSA 签名花费；共识拒绝 ECDSA 和 Schnorr。"
   },
   "signal": {
-   "en": "The operator says further consensus work is left to community forks; no outside audit of the signature code found.",
-   "zh": "运营方称今后的共识改动交给社区分叉；没找到签名代码的外部审计。"
+   "en": "The operator says further changes to its monetary rules are left to community forks; no outside audit of the signature code found.",
+   "zh": "运营方称今后的货币规则改动交给社区分叉；没找到签名代码的外部审计。"
   },
   "action": {
-   "en": "There are no classical-key coins to move; keep keys private and backed up.",
-   "zh": "没有传统密钥下的币需要迁移；私钥要保密并备份。"
+   "en": "Nothing to move: every mainnet output is already post-quantum. Keep keys private and backed up.",
+   "zh": "没有需要迁移的币：主网上的输出都已是抗量子的。私钥要保密并备份。"
   },
   "answer": {
    "en": "Consensus rejects ECDSA and Schnorr signatures.",
@@ -3281,8 +3281,8 @@
    "zh": "开发者匿名；没找到外部审计。区块 460,000 将硬分叉（引入保证金工作量证明）。"
   },
   "action": {
-   "en": "There are no classical-key coins to move; keep keys private and backed up.",
-   "zh": "没有传统密钥下的币需要迁移；私钥要保密并备份。"
+   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet gives reusable MSS addresses; a WOTS address from the command line must be used only once.",
+   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包给的 MSS 地址可以多次使用；命令行给的 WOTS 地址只能用一次。"
   },
   "answer": {
    "en": "Spends use hash-based signatures, with the project's own parameters.",
