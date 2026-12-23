@@ -87,11 +87,11 @@
    "latest_step": {
     "date": "2026-12-17",
     "text": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
-    "zh": "十位开发者的设计出了新版，叫 Waystone。P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
+    "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
     "pq": "core",
     "news": {
      "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
-     "zh": "比特币开发者的升级设计更名 Waystone：其中的抗量子签名从必须变成可选。"
+     "zh": "比特币开发者改了升级设计，抗量子签名从必须变成可选；新版叫 Waystone。"
     }
    },
    "milestones": [
@@ -267,7 +267,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
-     "zh": "十位开发者的设计出了新版，叫 Waystone。P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
+     "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
      "status": {
       "en": "Proposal on a forum; no BIP yet",
       "zh": "论坛上的提案；还没有 BIP"
@@ -278,7 +278,7 @@
      "pq": "core",
      "news": {
       "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
-      "zh": "比特币开发者的升级设计更名 Waystone：其中的抗量子签名从必须变成可选。"
+      "zh": "比特币开发者改了升级设计，抗量子签名从必须变成可选；新版叫 Waystone。"
      }
     }
    ],
