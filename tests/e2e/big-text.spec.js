@@ -15,6 +15,7 @@ const KNOWN = [
   [390, /^\/: overlap: /, 'home, phone cards: the stage badge sits over the chain name and its ticker line (the card is a two-column grid with a column that cannot give way)'],
   [1280, /^\/: cut: div\.tablebox /, 'home, desktop table: the table is wider than its box at large text and the box cuts its right side'],
   [390, /^\/: the page is 39\dpx wide/, 'home, English: 3 px sideways at 200% text; a bisect points at the "native chains" card (.en-n), not fixed by min-width: 0 on it'],
+  [390, /^\/: cut: a\.brand /, 'home, not a fault: when the whole site name does not fit beside the buttons, the logo stands alone (header-brand.spec.js counts its lines)'],
 ];
 const MODES = [['text at 200%', { k: 2, min: 0 }], ['no text under 24 px', { k: 1, min: 24 }]];
 

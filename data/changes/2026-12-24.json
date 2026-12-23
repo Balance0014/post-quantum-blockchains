@@ -29,6 +29,11 @@
      "field": "data",
      "en": "The page now says what BIP-361 (draft) would mean for coins on old addresses.",
      "zh": "页面写明 BIP-361（草案）对旧地址上的币意味着什么。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 Dec 2026 row: hash-based single-use spends under today's rules (PQSB), experimental.",
+     "zh": "补上 2026-12-05 一行：不改协议、用哈希签单笔花费的 PQSB，实验性。"
     }
    ]
   },
