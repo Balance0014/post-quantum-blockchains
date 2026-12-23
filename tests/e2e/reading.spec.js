@@ -74,7 +74,8 @@ test.describe('Chapters on a phone', () => {
 
   test('One row that stays under the header whichever way the reader scrolls, the chapter being read marked and in view', async ({ page, u }) => {
     test.setTimeout(120000);
-    for (const p of [...TEXT, ...CHAINS]) {
+    // the questions page opens with its list of questions on a phone, so it has no such row there (it has the rail on a computer)
+    for (const p of [...TEXT.filter((x) => x !== 'questions/'), ...CHAINS]) {
       await page.goto(u(p));
       const place = await page.evaluate(() => { const n = document.querySelector('nav.toc'); return n.getBoundingClientRect().top + scrollY; });
       const end = await page.evaluate(() => document.querySelector('nav.toc').parentElement.getBoundingClientRect().bottom + scrollY - 200);
