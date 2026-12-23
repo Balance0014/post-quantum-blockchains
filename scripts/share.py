@@ -422,10 +422,11 @@ _STAGE_SAID = (re.compile(r'\s*[;,]\s*stage (?:stays|unchanged)[^;,]*', re.I), r
 
 
 def issue_short(t):
-    """An update's own short line for a chain, without our stage numbers."""
+    """An update's own short line for a chain, without our stage numbers; a pull request's number stands without "#", which a post would
+    show as a tag."""
     for pat in _STAGE_SAID:
         t = pat.sub('', t)
-    return t.strip(' ;,，；：:')
+    return re.sub(r'#(?=\d)', '', t).strip(' ;,，；：:')
 
 
 def issue_rows(c, names, by, lang):

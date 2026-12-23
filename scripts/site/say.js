@@ -566,13 +566,13 @@ const PQSay = (() => {
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
-    const r = f.rows || [], e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS(), fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
+    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS(), fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
     if (!r.length) return { h: o.t, m: [], e };
     const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
-    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从「${S[x.m[0]]}」到「${S[x.m[1]]}」。`, `${d} update: ${x.n} went from “${S[x.m[0]]}” to “${S[x.m[1]]}”.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
+    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从“${S[x.m[0]]}”到“${S[x.m[1]]}”。`, `${d} update: ${x.n} went from “${S[x.m[0]]}” to “${S[x.m[1]]}”.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
     if (mv.length) { const g = [...new Set(mv.map((x) => x.m[1]))].sort((a, b) => b - a).map((s) => mv.filter((x) => x.m[1] === s));
       for (let k = g.length; k >= 1; k--) { const on = g.slice(0, k), n = on.flat().length;
-        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到「${S[xs[0].m[1]]}」`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to “${S[xs[0].m[1]]}”`).join(", ")}${more(f.n - n)}.`);
+        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到“${S[xs[0].m[1]]}”`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to “${S[xs[0].m[1]]}”`).join(", ")}${more(f.n - n)}.`);
         if (fit(h, "") || k === 1) return { h, m: [], e }; } }
     for (let k = Math.min(3, r.length); ; k--) { const h = z(`${d}更新了 ${join(r.slice(0, k).map((x) => x.n))}${f.n > k ? `等 ${f.n} 条链` : ""}的记录。`, `${d} update: ${f.n > k ? `${r.slice(0, k).map((x) => x.n).join(", ")} and ${f.n - k} more blockchain${f.n - k === 1 ? "" : "s"}` : join(r.slice(0, k).map((x) => x.n))}.`);
       const m = r.slice(0, k).map((x) => z(`${x.n}：${x.x}。`, `${x.n}: ${x.x}.`)); if (k > 1 && !fit(h, m[0])) continue; return { h, m, e }; }

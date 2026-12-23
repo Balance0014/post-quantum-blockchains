@@ -28,7 +28,7 @@ const setHTML = (el, h) => { el.innerHTML = zhKeep(oneDateStyle(el.closest("tabl
    counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 function tocRows(h) {
-  const at = h.search(/<nav class="toc"/); if (at < 0) return h;
+  const at = h.search(/<nav class="toc[ "]/); if (at < 0) return h;
   const stack = [], tag = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g; let m, parent = null, rows = 0;
   while ((m = tag.exec(h))) {
     const kid = () => { if (stack.length) stack[stack.length - 1].n++; };
@@ -2516,7 +2516,7 @@ const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anch
    view under the header, instead of the "On this page" menu, so the reader always sees where they are and the next chapter is one tap away */
 /* a long heading's label is the part before its colon, without its brackets ("Kaspa", "Every metric"): the heading itself has the rest */
 const tocLab = (t) => { const m = /^(.{3,}?)(?:: |：)/.exec(t); return m ? m[1].replace(/\s*[（(][^（()）]*[)）]/g, "") : t; };
-const tocNav = (items) => `<nav class="toc" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
+const tocNav = (items) => `<nav class="toc scroll-x" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
 const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${hT(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
    and its count, each said once; the title states the answer (worked out from the data) and the line under it the scope.
@@ -6119,12 +6119,13 @@ function initFeel() {
   document.addEventListener("touchstart", () => {}, { passive: true });
   const toc = document.querySelector("nav.toc"); if (!toc) return;
   const links = [...toc.querySelectorAll("a[href^='#']")], secs = links.map((a) => document.getElementById(decHash(a.getAttribute("href").slice(1))));
+  const one = secs[1] || secs.find(Boolean); if (!one) return;
   let was = -1, tick = false;
   const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
     const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
     toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
   const spy = () => { let i = 0; /* the last section whose heading has come up to where a tap on its entry would put it */
-    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), line = parseFloat(getComputedStyle(secs[1] || secs[0]).scrollMarginTop) + 40;
+    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), line = parseFloat(getComputedStyle(one).scrollMarginTop) + 40;
     y.forEach((t, k) => { if (t <= line) i = k; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const h = secs.findIndex((x) => x && x.id === decHash(location.hash.slice(1))); /* the end of the page: the short section asked for, else the last */
       i = h >= i && h >= 0 && y[h] < innerHeight ? h : secs.length - 1; }

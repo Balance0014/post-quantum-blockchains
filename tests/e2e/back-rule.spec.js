@@ -83,8 +83,8 @@ const PAGES = [
     out.push(await add('Sui'));
     return out;
   } },
-  { name: 'make', path: 'make/', pick: async (page) => [await choose(page, '[data-mk="kind"]'), await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]'),
-    await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]'), await choose(page, '[data-mk="size"]')] },
+  { name: 'make', path: 'make/', pick: async (page) => [await choose(page, '[data-mk="kind"]:not([data-v="board"])'), await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]:not([data-v="board"])'),
+    await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"][data-v="board"]') /* one size: no size buttons */, await choose(page, '[data-mk="kind"]')] },
   { name: 'designers', path: 'designers/', pick: async (page) => {
     const out = [];
     for (const q of ['dilithium', 'falcon', 'bernstein', 'ding', 'lyubashevsky', 'sphincs']) { await page.locator('#dzq-i').fill(q); await page.locator('#dzq-i').press('Enter'); await page.waitForTimeout(200); out.push(true); }

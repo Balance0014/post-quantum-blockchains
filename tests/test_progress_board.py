@@ -131,6 +131,8 @@ class Updates(unittest.TestCase):
                     self.assertNotEqual(r['n'], r['id'] if r['id'] in self.by and self.by[r['id']]['name'] != r['id'] else None, who)
                     self.assertFalse(JARGON.search(r.get('x', '')), f'{who}: {r.get("x")}')
                 self.assertFalse(JARGON.search(o['plain'] + o['post']), f'{who}: {o["plain"]} / {o["post"]}')
+                # the marks tests/e2e/share.spec.js keeps out of every post ("PR #1199" would be shown as a tag)
+                self.assertNotRegex(o['post'], r'[「」『』【】→#…]|——|https?:', who)
 
     def test_a_stage_change_is_shown_as_the_two_steps_and_comes_first(self):
         n = 0

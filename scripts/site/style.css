@@ -725,8 +725,8 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .prose ul,.prose ol.ol-n{margin:0;padding-left:var(--sp-5);display:grid;gap:var(--sp-2)}
 /* the contents list (0.7.32): up to 1099 px one row of the chapters under the header, always in view; it goes to the screen's edges, where
    the labels fade, and the chapter being read is underlined and kept in the middle. From 1100 px a rail at the right of the text */
-.toc{--gut:var(--sp-5);position:sticky;top:var(--hh);z-index:5;display:flex;margin-inline:calc(-1*var(--gut));background:var(--bg);box-shadow:inset 0 -1px 0 var(--line);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.toc::-webkit-scrollbar{display:none}
+.toc{--gut:var(--sp-5);position:sticky;top:var(--hh);z-index:5;display:flex;margin-inline:calc(-1*var(--gut));background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+.scroll-x{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scroll-x::-webkit-scrollbar{display:none} /* a strip that slides by itself */
 .toc::before,.toc::after{content:"";position:sticky;z-index:1;flex:none;width:var(--gut);background:linear-gradient(to right,var(--bg) 25%,transparent);pointer-events:none}
 .toc::before{left:0}.toc::after{right:0;transform:scaleX(-1)}
 .toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,80vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
