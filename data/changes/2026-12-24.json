@@ -354,6 +354,11 @@
      "field": "latest",
      "en": "Now 17 Dec 2026.",
      "zh": "现为 2026-12-17。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -724,6 +729,11 @@
      "field": "latest",
      "en": "Now 17 Dec 2026.",
      "zh": "现为 2026-12-17。"
+    },
+    {
+     "field": "data",
+     "en": "The page said this was not stated; the project's own plan states it.",
+     "zh": "页面原来写未说明；项目自己的计划里写了。"
     }
    ]
   },
@@ -878,6 +888,11 @@
      "field": "data",
      "en": "Corrected: AEP-97 lets an existing account change its key by the same date, 31 March 2027, not later. Added its testnet target of 15 February 2027.",
      "zh": "更正：按 AEP-97，现有账户换密钥的日期同样是 2027-03-31，不是之后。补上它的测试网目标 2027-02-15。"
+    },
+    {
+     "field": "note",
+     "en": "Accounts can also use secp256r1 and Ed25519 keys. The draft says no hardware or browser wallet supports ML-DSA yet.",
+     "zh": "账户也可以用 secp256r1 和 Ed25519 密钥。草案写明现在没有硬件钱包或浏览器钱包支持 ML-DSA。"
     }
    ]
   },
@@ -911,6 +926,11 @@
      "field": "data",
      "en": "Added what the draft LIP-0003 says: amounts sent in MWEB before the switch stay hidden.",
      "zh": "补上 LIP-0003 草案的说法：开关打开之前在 MWEB 里转的金额仍然隐藏。"
+    },
+    {
+     "field": "data",
+     "en": "The page said this was not stated; the project's own plan states it.",
+     "zh": "页面原来写未说明；项目自己的计划里写了。"
     }
    ]
   },
@@ -1281,6 +1301,11 @@
      "field": "timeline",
      "en": "The 14 Dec 2026 row now names three discussions: accounts, randomness and leader election. The page had only the first.",
      "zh": "2026-12-14 一行改为三个讨论帖：账户、随机数、出块人选举；页面原来只写了第一个。"
+    },
+    {
+     "field": "data",
+     "en": "The page said this was not stated; the project's own plan states it.",
+     "zh": "页面原来写未说明；项目自己的计划里写了。"
     }
    ]
   },
@@ -1338,6 +1363,11 @@
      "field": "data",
      "en": "Corrected: PQRingCT v0.11.11 is a version of the library, not a parameter set.",
      "zh": "更正：PQRingCT v0.11.11 是库的版本号，不是参数集。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -1423,6 +1453,11 @@
      "field": "timeline",
      "en": "Added 11 December 2026: a developer puts native ML-DSA and SLH-DSA checks on the short-term roadmap.",
      "zh": "补上 2026-12-11：开发者说原生 ML-DSA、SLH-DSA 验签在短期路线上。"
+    },
+    {
+     "field": "data",
+     "en": "SmartAccounts, which let an account change its key scheme, are on for testnet; the page still called them drafts.",
+     "zh": "让账户更换签名方案的 SmartAccounts 已在测试网开启；页面原来还写是草案。"
     }
    ]
   },
@@ -1447,6 +1482,11 @@
      "field": "latest",
      "en": "The newest item is now 7 December.",
      "zh": "最新一条改为 12-07。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -1461,6 +1501,11 @@
      "field": "data",
      "en": "Added: HashCloak audited the ML-DSA-87 library in 2026; the page named only Neodyme.",
      "zh": "补上：HashCloak 在 2026 年审计了 ML-DSA-87 库；页面原来只写了 Neodyme。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -1561,6 +1606,11 @@
      "field": "data",
      "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
      "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -1648,11 +1698,6 @@
      "zh": "2026 年 11 月的升级写上了月份；补上 2026-12-03：终局仍用传统签名。"
     },
     {
-     "field": "latest",
-     "en": "Now 3 December 2026.",
-     "zh": "现为 2026-12-03。"
-    },
-    {
      "field": "data",
      "en": "Audit: the project names Hashlock (2025); no report found.",
      "zh": "审计：项目称由 Hashlock 做过（2025 年）；没有找到报告。"
@@ -1663,9 +1708,14 @@
      "zh": "补上 2026-12-09：从原有助记词生成密钥。"
     },
     {
+     "field": "timeline",
+     "en": "Added the 17 and 22 December 2026 rows: a built-in ML-DSA-87 check for contracts, and SLH-DSA backup keys for validators.",
+     "zh": "补上 2026-12-17 和 12-22 两行：合约可调用的 ML-DSA-87 验签，和验证者的 SLH-DSA 备用密钥。"
+    },
+    {
      "field": "latest",
-     "en": "Now 9 December 2026.",
-     "zh": "现为 2026-12-09。"
+     "en": "Now 22 December 2026.",
+     "zh": "现为 2026-12-22。"
     }
    ]
   },
@@ -1804,6 +1854,11 @@
      "field": "latest",
      "en": "Now 9 December 2026.",
      "zh": "现为 2026-12-09。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -1946,6 +2001,11 @@
      "field": "data",
      "en": "NIST category now also covers the second key, SLH-DSA-SHA2-128s.",
      "zh": "NIST 类别补上第二密钥 SLH-DSA-SHA2-128s。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -2022,6 +2082,11 @@
      "field": "data",
      "en": "Its post-quantum code can be read but is not open source; no audit was found; consensus still accepts classical scripts inside P2SH, from the code.",
      "zh": "抗量子部分的代码可看但不是开源许可；没有找到审计；从代码看，共识仍接受 P2SH 里的传统脚本。"
+    },
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   },
@@ -2093,6 +2158,20 @@
      "field": "timeline",
      "en": "15 June 2026: Groth16 was removed because of a flaw that could let someone forge a proof.",
      "zh": "2026-06-15：去掉 Groth16 是因为发现可伪造证明的漏洞。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "coins created at the start",
+    "zh": "上线时先生成的币"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The page now says how many coins were created for the project or earlier holders at the start.",
+     "zh": "页面写明上线时先给项目方或早期持有人生成了多少币。"
     }
    ]
   }

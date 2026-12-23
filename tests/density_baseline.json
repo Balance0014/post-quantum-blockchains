@@ -26,7 +26,7 @@
  },
  "en /chains/abelian/": {
   "chips_card": 0,
-  "ext_links": 23,
+  "ext_links": 24,
   "long": 4,
   "phrases": 5,
   "repeated": 1,
@@ -362,7 +362,7 @@
  },
  "en /chains/iota/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 18,
   "long": 2,
   "phrases": 3,
   "repeated": 0,
@@ -412,7 +412,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 2,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 3
  },
@@ -522,7 +522,7 @@
  },
  "en /chains/neptune-cash/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 3,
   "phrases": 7,
   "repeated": 1,
@@ -1098,7 +1098,7 @@
  },
  "zh /chains/abelian/": {
   "chips_card": 0,
-  "ext_links": 23,
+  "ext_links": 24,
   "long": 7,
   "phrases": 14,
   "repeated": 0,
@@ -1434,7 +1434,7 @@
  },
  "zh /chains/iota/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 18,
   "long": 4,
   "phrases": 3,
   "repeated": 0,
@@ -1484,7 +1484,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 2,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1572,7 +1572,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 3,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 2,
   "src_alone": 2
  },
@@ -1594,7 +1594,7 @@
  },
  "zh /chains/neptune-cash/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 4,
   "phrases": 9,
   "repeated": 0,
