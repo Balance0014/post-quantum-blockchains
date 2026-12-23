@@ -2694,22 +2694,35 @@ def page_lastmod(v, checked):
 FEATURED_NATIVE = tuple(json.loads(re.search(r'FEATURED_NATIVE = (\[[^\]]*\])', (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')).group(1)))
 
 
+PQ_WORD = re.compile(r'quantum-resistant|post-quantum|ML-DSA|SLH-DSA|Falcon|FN-DSA|Dilithium|SPHINCS|XMSS|WOTS|LMS\b|Rainbow|\bUOV\b|lattice', re.I)
+# the scheme is only mentioned: it stays as it was
+PQ_SAME = re.compile(r'\bstill\b|unchanged|stays? the same|\bstays?\b|\bkeeps?\b', re.I)
+# upkeep and incidents, whatever scheme the sentence names on the way
+UPKEEP = re.compile(r'fork recovery|vulnerabilit|inflation bug|resumed|roll(?:ed|ing) back|relaunch|crash|proof of work|mining|new node software|bug ?fix|security fix|wallet bugs?', re.I)
+
+
+def about_pq(news):
+    """0.7.31 (P218): whether a milestone's plain sentence is about post-quantum work: some part of it names a scheme and does not
+    say that it stays as it was, and the sentence is not about upkeep or an incident."""
+    t = news['en']
+    return not UPKEEP.search(t) and any(PQ_WORD.search(x) and not PQ_SAME.search(x) for x in re.split(r'[;:]\s', t))
+
+
 def native_activity(views, checked, n=8):
-    """0.7.29: the post-quantum fact of each post-quantum native chain, newest first: its newest post-quantum milestone (the plain
-    news sentence of that row, which the build only has for milestones that are about post-quantum work), else the date its
-    post-quantum signatures became the default on mainnet. No commit or release counts, no ordering by them. Only dates up to the check date."""
+    """The newest post-quantum fact of each post-quantum native chain, newest first: its newest milestone that is about post-quantum work
+    (about_pq), else the day it became quantum-resistant by default on mainnet. Upkeep (fixes, wallet and node releases that change
+    nothing in the signatures) is on the chain's own page only (0.7.31, P218). No ordering by commits or releases. Only dates up to the check date."""
     out = []
     for v in views:
         if v['category'] != 'native':
             continue
-        rows = [m for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked and m.get('news')]
-        if v.get('recent') and v['recent']['date'] <= checked:
-            d, fact = v['recent']['date'], {'en': v['recent']['en'], 'zh': v['recent']['zh']}
-        elif rows:
+        rows = [m for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked and m.get('news') and about_pq(m['news'])]
+        if rows:
             m = max(rows, key=lambda x: x['date'])
             d, fact = m['date'], m['news']
         elif v.get('since') and v['since'].get('date') and v['since']['date'] <= checked:
-            d, fact = v['since']['date'], {'en': 'Quantum-resistant signatures on mainnet by default', 'zh': '主网默认使用抗量子签名'}
+            proof = SIG.families_of(v) == ['notsig']
+            d, fact = v['since']['date'], {'en': f"Quantum-resistant {'proofs' if proof else 'signatures'} on mainnet by default", 'zh': f"主网默认使用抗量子{'证明' if proof else '签名'}"}
         else:
             continue
         out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'fact': fact, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
@@ -2765,6 +2778,39 @@ def say_date(d, lang):
     """A day as the pages write it: 16 Dec 2026 in English, 2026-12-16 in Chinese (as "Data checked" does)."""
     y, m, dd = map(int, d.split('-'))
     return d if lang == 'zh' else f'{dd} {MONTHS[m - 1]} {y}'
+
+
+NOT_A_START = re.compile(r'not found|reported|seen live|readme|in the code|scheduled|about \d|target', re.I)
+
+
+def since_day(v, r):
+    """The day a signature set (one row of sig_sets) came into use on the chain, or was proposed: YYYY-MM-DD, YYYY-MM, YYYY-Qn, or None when the
+    record holds none. Read from the set's own `since`, a sentence for the chain's page that also holds block heights and protocol numbers; a
+    day that dates something else (the code, a README, when we saw it, a target) is not a start. A set known by its block only takes the day
+    the chain's timeline gives for that block, and a chain's only default set the day the chain's own first usable date gives (P214)."""
+    text = (r.get('since') or {}).get('en') or ''
+    live = r['role'] not in ('proposed', 'experimental')
+    if not NOT_A_START.search(text) and not (live and re.search(r'\bcommit', text, re.I)):
+        days = re.findall(r'\b(20\d\d-\d\d(?:-\d\d)?)\b', text) or [f'{y}-Q{q}' for y, q in re.findall(r'\b(20\d\d) Q([1-4])\b', text)]
+        if days:
+            return min(days)
+        for n in re.findall(r'\d{1,3}(?:,\d{3})+', text) if live else ():
+            at = [t['date'] for t in v['timeline'] if t.get('date') and re.search(rf'(?<![\d,]){n}(?![\d,])', t['en'])]
+            if at:
+                return min(at)
+    if r['role'] == 'default' and sum(x['role'] in ('default', 'legacy') for x in v.get('sig_sets') or []) == 1 and v.get('since'):
+        return v['since'].get('date')
+    return None
+
+
+def say_since(d, lang):
+    """since_day as a page writes it: 16 Dec 2026, Apr 2026, Q1 2026; 2026-12-16, 2026-04, 2026 年第一季度."""
+    if len(d) == 10:
+        return say_date(d, lang)
+    y, m = d.split('-')
+    if m[0] == 'Q':
+        return f"{y} 年第{'一二三四'[int(m[1]) - 1]}季度" if lang == 'zh' else f'{m} {y}'
+    return d if lang == 'zh' else f'{MONTHS[int(m) - 1]} {y}'
 
 
 def join_names(names, lang):
@@ -3035,32 +3081,34 @@ def answer_pages(views, head, asof, gov=None):
         n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
         pick = ([r for r in rs if is_ml(r) and r['role'] in LIVE] if st == 'live' else [r for r in rs if is_ml(r) and r['role'] == 'testnet'] if st == 'test' else
                 [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
-        def piece(r, i):
-            role = ROLE_W.get(r['role'], (r['role'], r['role']))
-            sn = r.get('since') or {}
+        # 0.7.31 (P218): a row says which parameter set, in what role, since when. Block heights, protocol and version numbers are on the
+        # chain's own page; sets with the same role and day share one entry
+        rows = {}
+        for r in pick:
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
                 ps = r['scheme']
-            return ' · '.join([ps.replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
-        seen, parts = set(), {'en': [], 'zh': []}
-        for r in pick:
-            k = piece(r, 0)
-            if k not in seen:
-                seen.add(k)
-                parts['en'].append(k)
-                parts['zh'].append(piece(r, 1))
-        text = {'en': f"{n['en']}: " + '; '.join(parts['en']), 'zh': f"{n['zh']}：" + '；'.join(parts['zh'])}
+            d = since_day(v, r)
+            rows.setdefault((r['role'], d), [])
+            if ps not in rows[r['role'], d]:
+                rows[r['role'], d].append(ps)
+
+        def piece(role, d, sets, i):
+            lang, w = ('en', 'zh')[i], ROLE_W.get(role, (role, role))[i]
+            named = [('没有写明参数' if i else x) if x == 'parameter set not stated' else x.replace(', ', '、') if i else x for x in sets]
+            when = ({'proposed': '{}', 'experimental': '{}'}.get(role) or ('{}起' if i and d[5] == 'Q' else '{} 起' if i else 'since {}')).format(say_since(d, lang)) if d else ('日期没找到' if i else 'date not found')
+            return ' · '.join([('、' if i else ', ').join(named), w, when])
+        # the same sets in the same role twice (a second proposal, or a row without a day): the earliest day says it
+        rows = {k: s for k, s in rows.items() if not any(o != k and o[0] == k[0] and o[1] and set(s) <= set(t) and (not k[1] or o[1] < k[1]) for o, t in rows.items())}
+        text = {'en': f"{n['en']}: " + '; '.join(piece(*k, s, 0) for k, s in rows.items()), 'zh': f"{n['zh']}：" + '；'.join(piece(*k, s, 1) for k, s in rows.items())}
         others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
         if st == 'pre':
             r0 = pick[0]
             w = r0.get('conformance') or dict(zip(('en', 'zh'), (lambda t: (f"{t[0]} Dilithium, the version before FIPS 204", f"{t[1]}的 Dilithium，FIPS 204 之前的版本"))(PRE_W.get(r0.get('track'), ('pre-standard', '标准之前')))))
-            text = {'en': text['en'] + f"; {w['en']}.", 'zh': text['zh'] + f"；{w['zh']}。"}
+            text = {'en': text['en'] + f". {w['en'][0].upper() + w['en'][1:]}.", 'zh': text['zh'] + f"。{w['zh']}。"}
         elif st != 'live' and v['stage'] >= 4 and others:
             o = ', '.join(others)
-            text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {o}，不是 ML-DSA。"}
-        elif st == 'plan' and any(is_ml(r) and r['role'] == 'verify' for r in rs):
-            text = {'en': text['en'] + '. On mainnet, ML-DSA signatures are only verified (by contracts or for other chains); accounts do not sign with them.',
-                    'zh': text['zh'] + '。主网上只验证 ML-DSA 签名（合约或其他链的签名），账户本身不用它签名。'}
+            text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {'、'.join(others)}，不是 ML-DSA。"}
         src = [chain_l(v)]
         if pick and pick[0].get('source'):
             src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
@@ -3084,7 +3132,9 @@ def answer_pages(views, head, asof, gov=None):
             *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a testnet only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
                 'body': [{'list': [ml_item(v) for v in ml_test]}]}] if ml_test else []),
             {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
-             'body': [{'list': [ml_item(v) for v in ml_plan]}]},
+             'body': [{'list': [ml_item(v) for v in ml_plan]},
+                      *([{'p': {'en': '“Verification only”: mainnet checks ML-DSA signatures, in contracts or from other chains; accounts do not sign with it.',
+                                'zh': '「只做验证」指主网能验证 ML-DSA 签名（合约里的或其他链的），账户本身不用它签名。'}}] if any(is_ml(r) and r['role'] == 'verify' for v in ml_plan for r in v['sig_sets']) else [])]},
             *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
                 'body': [{'list': [ml_item(v) for v in ml_pre]}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
