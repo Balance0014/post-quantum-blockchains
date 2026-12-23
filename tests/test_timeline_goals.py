@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""The first chart of /milestones/ goes on past today (0.7.31, scripts/steps.py ahead): every date a chain that is not usable yet has published, with
+who set it and where. Read from the built page in both languages: all listed chains are accounted for, once; each date of data/steps.json is one
+ring in the chart and one row under it; a date that has passed says so; the page says it is not our forecast.
+
+Run: python3 -B tests/test_timeline_goals.py   (PQ_SITE=<built site folder> reuses a build)"""
+import re
+import unittest
+from html import unescape
+
+from test_chain_slots import Built, LANGS
+import build_site as B
+import listing as LST
+import steps as S
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', h))).replace('\xa0', ' ').strip()
+
+
+class Goals(Built):
+    def test_the_page(self):
+        self.chains = [c for c in self.chains if LST.is_listed(c)]
+        recs = {c['id']: S.load()['chains'].get(c['id'], {}) for c in self.chains}
+        ways = {c['id']: S.way(c, recs[c['id']]) for c in self.chains}
+        ids = lambda k: sorted(i for i, w in ways.items() if w == k)
+        want = sorted((c['id'], t['url']) for c in self.chains if ways[c['id']] == 'target' for t in recs[c['id']]['targets'])
+        for lang, pre in LANGS.items():
+            h = self.html(f'{pre}milestones/index.html')
+            fig = h[h.index('id="fig-since"'):h.index('id="fig-months"')]
+            box = fig[fig.index('id="goals"'):]
+            rows = re.findall(r'<li(?: class="x")?><b class="goal-w">(.*?)</b><a [^>]*href="[^"]*/chains/([a-z0-9-]+)/"[^>]*>.*?</a><span class="goal-k">(.*?)<a class="wy-by" href="([^"]+)"[^>]*>(.*?)</a>', box, re.S)
+            with self.subTest(lang=lang):
+                self.assertEqual(sorted((i, unescape(u)) for _, i, _, u, _ in rows), want, 'one row per date, with its source')
+                self.assertTrue(all(plain(w) and plain(k) and plain(by) for w, _, k, _, by in rows), 'when, what and who')
+                self.assertEqual(len(re.findall(r'<span class="goal-d(?: pre)?"', fig)), len(want), 'one ring per date in the chart')
+                n = [int(x) for x in re.findall(r'\d+', plain(re.search(r'<p class="goal-sum">(.*?)</p>', box, re.S)[1]))]
+                folds = re.findall(r'<details class="dsc goal-f"><summary>(.*?)</summary>(.*?)</details>', box, re.S)
+                named = [sorted(set(re.findall(r'/chains/([a-z0-9-]+)/', b))) for _, b in folds]
+                self.assertEqual(named, [ids('plan'), ids('none')])
+                m = [int(re.search(r'\d+', plain(s))[0]) for s, _ in folds]
+                self.assertEqual(m, [len(x) for x in named])
+                self.assertEqual(n, [len(self.chains), len(ids('usable')), len(ids('target'))])
+                self.assertEqual(n[0], n[1] + n[2] + sum(m), 'every listed chain, once')
+                self.assertIn('not a forecast' if lang == 'en' else '不是本站的预测', plain(box))
+                self.assertIn(str(B.NIST_DEPRECATED), plain(re.search(r'<span class="goal-n".*?</span>', fig, re.S)[0]))
+                self.assertIn('id="fig-run"', box, 'the old address of the chart this replaced still leads here')
+
+    def test_a_date_that_passes_is_marked(self):
+        views = B.site_views()[4]
+        g = S.ahead(views, '2027-04-01')['goals']
+        self.assertTrue([x for x in g if x['past']] and [x for x in g if not x['past']])
+        self.assertTrue(all(x['past'] == (x['to'] < '2027-04-01') for x in g))
+        self.assertEqual([x['to'] for x in g], sorted(x['to'] for x in g))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

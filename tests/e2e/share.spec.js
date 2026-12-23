@@ -147,7 +147,7 @@ test.describe('Share', () => {
     await page.goto(u('milestones/'));
     const f = page.locator('figure#fig-since');
     const t = await f.locator('.share-pop [data-shu]').first().evaluate((x) => x.dataset.t);
-    const scope = (await f.evaluate((x) => x.textContent)).match(lang === 'zh' ? /阶段\s*4、5\s*的\s*(\d+)\s*条/ : /the (\d+) chains at stage 4 or 5/);
+    const scope = (await f.locator('.goal-sum').textContent()).match(lang === 'zh' ? /(\d+)\s*条主网已能用/ : /(\d+) usable on mainnet/);
     expect(scope, 'the scope line').not.toBeNull();
     expect(t.match(/\d+/)[0], t).toBe(scope[1]);
   });
@@ -349,7 +349,7 @@ for (const p of ['', 'milestones/']) {
   test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language, and its data as CSV`, async ({ page, u, request, lang }) => {
     await page.goto(u(p));
     const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
-    expect(figs.length).toBeGreaterThanOrEqual(3);
+    expect(figs.length).toBeGreaterThanOrEqual(2);
     for (const f of figs) {
       // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, its archived
       // image no longer matches and the build leaves its PNG and SVG out until the next data version (scripts/archive.py).

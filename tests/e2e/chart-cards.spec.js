@@ -75,7 +75,7 @@ test.describe('Chart cards', () => {
     expect(bad, 'a card without change, share, rank or event').toBe(0);
     expect(await page.locator('[data-card]').count(), 'marks with cards').toBeGreaterThan(30);
     expect(await page.locator('[data-tip]:not(.dg):not(.sdot)').count(), 'no old text-only tooltip left on a chart mark').toBe(0);
-    for (const sel of ['.cum a.pt', '.run a.rr', '#mbody .mc[data-card]']) {
+    for (const sel of ['.cum a.pt', '.goal-d[data-card]', '#mbody .mc[data-card]']) {
       await page.goto(u('milestones/')); // a fresh page for each kind of mark (Firefox kept the pointer where the last card was)
       const el = page.locator(sel).nth(sel.includes('pt') ? 5 : 2);
       if (phone && !(await el.isVisible())) continue; // the phone shows one milestone chart at a time (a tab); the dots chart is always there

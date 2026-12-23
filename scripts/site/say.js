@@ -537,20 +537,17 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
 
   /* ---------- the charts on the home and milestones pages ---------- */
   const CHART_END = { "fig-stages": ["你的币是哪一条？看看每条链走到哪一步了。", "Which one is your coin? See where each chain stands."], "fig-since": ["谁运行得最久？看看谁最早、谁最新。", "Who has run the longest? See who was first and who is newest."],
-    "fig-years": ["你的链是哪一年来的？看看每一年有谁。", "Which year did your chain arrive? See who came each year."], "fig-run": ["你的币在哪条链上？看看它在主网上运行了多久。", "Which chain is your coin on? See how long it has run."],
+    "fig-years": ["你的链是哪一年来的？看看每一年有谁。", "Which year did your chain arrive? See who came each year."],
     "fig-months": ["最近有动静的是哪几条？看看哪几个月动作最多。", "Which chains moved lately? See which months were busiest."], "fig-algo": ["你的链选了哪一种？看看各家选了什么。", "Which kind did your chain choose? See what each one picked."] };
   /* line 2 of a chart's post: what the number means for the reader, from the chart's own numbers */
   const CHART_MID = { "fig-stages": (o) => o.k && o.n > o.k ? [z(`这 ${o.n} 条里其余 ${o.n - o.k} 条，现在还用不上。`, `On the other ${o.n - o.k} of these, you cannot use them yet.`)] : [],
-    "fig-since": (o) => [z("只有已经在主网上线的才算，没上线的不计入。", "Only chains that are live count here; a plan alone does not.")], "fig-years": () => [], "fig-run": () => [],
+    "fig-since": (o) => [z("只有已经在主网上线的才算，没上线的不计入。", "Only chains that are live count here; a plan alone does not.")], "fig-years": () => [],
     "fig-months": () => [], "fig-algo": () => [] };
   const CHART = {
     /* A3: the count says which chains it counts: the major ones that launched with ordinary signatures (native chains apart) */
     "fig-stages": (o) => ({ t: o.k ? z(`需要升级的 ${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of the ${o.n} major blockchains that need upgrading support${o.k === 1 ? "s" : ""} quantum-resistant signatures on mainnet.`) : z(`需要升级的 ${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of the ${o.n} major blockchains that need upgrading supports quantum-resistant signatures yet.`), q: z("你的币走到哪一步了：", "Where your coin stands:") }),
     "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on mainnet, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
     "fig-years": (o) => ({ t: z(`${o.y0} 年第一条链用上抗量子签名，${o.y} 年最多，一年来了 ${o.k} 条。`, `The first blockchain got quantum-resistant signatures in ${o.y0}. The busiest year was ${o.y}, with ${o.k}.`), q: z("每一年都有谁：", "Who arrived each year:") }),
-    "fig-run": (o) => { const ns = o.ns && o.ns.length ? o.ns : [o.n], len = o.len || `${o.y} ${isZh() ? "年" : o.y === 1 ? "year" : "years"}`;
-      return { t: ns.length > 1 ? z(`抗量子签名在主网上运行最久的是 ${join(ns)}，并列 ${len}。`, `${join(ns)} are tied for the longest run of quantum-resistant signatures on mainnet: ${len}.`)
-        : z(`抗量子签名在主网上运行最久的是 ${ns[0]}，已 ${len}。`, `${ns[0]} has run quantum-resistant signatures on mainnet the longest: ${len}.`), q: z("其他链运行了多久：", "How long the others have run:") }; },
     "fig-months": (o) => ({ t: z(`${o.n} 条区块链的抗量子进展，逐月画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains, month by month in one chart.`), q: z("哪几个月动作最多：", "Which months were the busiest:") }),
     "fig-algo": (o) => ({ t: z(`${o.n} 条区块链选定了抗量子方案，${o.k} 条选了${o.f}签名。`, `${o.k} of the ${o.n} blockchains that have chosen a quantum-resistant scheme chose ${o.f.toLowerCase()} signatures.`), q: z("你的链选了哪一种：", "Which kind yours chose:") }),
   };

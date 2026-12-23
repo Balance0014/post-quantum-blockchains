@@ -930,9 +930,9 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 2,
+  "ext_links": 39,
   "long": 1,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 1,
   "src_alone": 0
  },
@@ -1914,10 +1914,10 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 2,
+  "ext_links": 39,
   "long": 1,
   "phrases": 1,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 0
  },
  "zh /notes/": {

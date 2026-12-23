@@ -1295,7 +1295,7 @@ PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own
 # scripts/archive.py and kept for good in archive/v/<version>/: the site uses the current version's chain cards as link
 # previews (og:image), and /v/<version>/ shows every version as it was published.
 ARCHIVE = ROOT / 'archive' / 'v'
-CHART_IDS = {'fig-stages': 'C01', 'fig-since': 'C02', 'fig-months': 'C03', 'fig-years': 'C04', 'fig-run': 'C05', 'fig-algo': 'C06'}
+CHART_IDS = {'fig-stages': 'C01', 'fig-since': 'C02', 'fig-months': 'C03', 'fig-years': 'C04', 'fig-algo': 'C06'}
 
 
 def data_version(version):
@@ -2961,6 +2961,7 @@ ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
+NIST_DEPRECATED = int(re.search(r'Deprecated after (\d{4})', json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['ir8547']['table2_rows'][0]['rule'])[1])  # the last year NIST recommends ECDSA, EdDSA and RSA
 BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
@@ -3551,7 +3552,7 @@ def main():
                                    for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'), ('chart.svg', 'image/svg+xml'))]}
             pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=page_text(att, lang), origin=ORIGIN),
                           t['att_title'], t['att_desc'], ld))
-        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], '', None))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_DEPRECATED)), t['ms_title_t'], '', None))
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):

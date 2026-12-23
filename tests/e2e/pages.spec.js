@@ -633,16 +633,19 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     expect(await page.locator('.dz-std').innerText()).not.toContain('404');
   });
 
-  test('Milestones (F4): the run chart shows its twelve longest first with the length in its own column; Show all opens the rest', async ({ page, u }) => {
+  // 0.7.31 (P215): the dates the chains set themselves, in place of the bars of how long each has run
+  test('Milestones: the dates ahead stand beside the line on a desktop and under it on a phone; the list shows eight, then all; nothing runs over', async ({ page, u, phone }) => {
     await page.goto(u('milestones/'));
-    await expect(page.locator('#fig-years')).toHaveCount(0);
-    const fold = page.locator('#fig-run .mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.isVisible()) await fold.click(); // phones show the chart folded
-    const rows = page.locator('#run-rows .rr:not(.ax)');
-    const n = await rows.count();
-    await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(Math.min(n, 12));
-    const xs = await page.locator('#run-rows .rr:not(.ax):visible .rl').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().right)));
-    expect(new Set(xs).size, 'the lengths line up in one column').toBe(1);
-    if (n > 12) { await page.locator('[data-run]').click(); await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(n); }
+    await expect(page.locator('#fig-years, #run-rows')).toHaveCount(0);
+    const line = await page.locator('#fig-since .cum .plot').boundingBox(), ahead = await page.locator('#fig-since .goal-p').boundingBox();
+    if (phone) expect(ahead.y).toBeGreaterThan(line.y + line.height);
+    else { expect(ahead.x).toBeGreaterThanOrEqual(line.x + line.width); expect(Math.abs(ahead.y - line.y), 'the same top').toBeLessThanOrEqual(1); }
+    const out = await page.locator('#fig-since .goal-p').evaluate((p) => { const nist = p.querySelector('.goal-n').getBoundingClientRect(); return [...p.querySelectorAll('.goal-c')].flatMap((c) => { const b = c.querySelector('.goal-s').getBoundingClientRect();
+      return [...c.querySelectorAll('.goal-d')].filter((d) => { const r = d.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || (r.right > nist.left && r.left < nist.right && r.top < nist.bottom && r.bottom > nist.top); }).map((d) => c.innerText.trim()); }); });
+    expect(out, 'every ring inside its own quarter or year, none under the NIST line\'s label').toEqual([]);
+    const rows = page.locator('#goal-rows > li'), n = await rows.count();
+    await expect(page.locator('#goal-rows > li:visible')).toHaveCount(Math.min(n, 8));
+    if (n > 8) { await page.locator('[data-run]').click(); await expect(page.locator('#goal-rows > li:visible')).toHaveCount(n); }
   });
 
   test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
@@ -817,8 +820,8 @@ test.describe('Sharing and citing', () => {
 
   test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation, the chart as PNG and SVG, and the data', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
-    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
+    // three charts on the home page and two on the milestones page (0.7.31: the dates ahead are part of its first; the by-year chart is on the home page only since 12-03)
+    for (const [p, n] of [['milestones/', 2], ['', 3]]) {
       await page.goto(u(p));
       // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
       await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);

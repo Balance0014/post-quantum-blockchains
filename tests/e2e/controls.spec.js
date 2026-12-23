@@ -106,8 +106,8 @@ test.describe('Chart watermark', () => {
     }
     return { on: host.id || (/ld-grid/.test(host.className) ? 'ld-grid' : host.closest('[id]').id), text: w.textContent, wide: r.width / (rt - l), x: ((r.left + r.right) / 2 - (l + rt) / 2) / (rt - l), y: ((r.top + r.bottom) / 2 - (t + b) / 2) / (b - t), o: +cs.opacity, under, off: r.left < l - 1 || r.right > rt + 1, clicks: cs.pointerEvents, hid: w.getAttribute('aria-hidden') };
   });
-  // page: the charts that have it (on a phone the deadlines are a list, and the "how long on mainnet" bars leave no room for it)
-  const ON = { '': ['fig-years'], 'milestones/': ['fig-since', 'fig-months', 'run-rows'], 'official/': ['ld-grid'], 'attention/': ['att-chart', 'att-wiki'], 'designers/': ['sigsz-plot'], 'chains/qrl/': [], 'compare/': [], 'changes/': [], 'data/': [] };
+  // page: the charts that have it (on a phone the deadlines are a list)
+  const ON = { '': ['fig-years'], 'milestones/': ['fig-since', 'fig-months'], 'official/': ['ld-grid'], 'attention/': ['att-chart', 'att-wiki'], 'designers/': ['sigsz-plot'], 'chains/qrl/': [], 'compare/': [], 'changes/': [], 'data/': [] };
   for (const [p, want] of Object.entries(ON)) for (const theme of ['dark', 'light']) {
     test(`/${p}: the charts with a plot area carry the watermark, nothing else does (${theme})`, async ({ page, u, phone }) => {
       await page.addInitScript((t) => localStorage.setItem('pq-theme', t), theme);
@@ -115,7 +115,7 @@ test.describe('Chart watermark', () => {
       await page.evaluate(() => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible!important;transition:none!important;animation:none!important}'; document.head.append(s); document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')); });
       if (want.length) await expect(page.locator('main .wm-c, main .wm-c-svg').first()).toBeAttached();
       const got = await page.evaluate(measure);
-      expect(got.map((g) => (g.on === 'mbody' ? 'fig-months' : g.on)).sort()).toEqual(want.filter((x) => !(phone && /ld-grid|run-rows/.test(x))).sort());
+      expect(got.map((g) => (g.on === 'mbody' ? 'fig-months' : g.on)).sort()).toEqual(want.filter((x) => !(phone && /ld-grid/.test(x))).sort());
       for (const g of got) {
         expect(g.text, g.on).toBe('@balance0014');
         expect(g.wide, `${g.on}: about two fifths of the plot`).toBeGreaterThan(0.36); expect(g.wide, g.on).toBeLessThan(0.44);
