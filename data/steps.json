@@ -844,8 +844,8 @@
   },
   "xdc-network": {
    "need": {
-    "zh": "出现抗量子签名的 XIP，或 Falcon 原型合并进主分支",
-    "en": "An XIP for post-quantum signatures, or the Falcon prototype merged into the main branch"
+    "zh": "出现抗量子签名的 XIP，或验证者原型合并进主分支",
+    "en": "An XIP for post-quantum signatures, or a validator prototype merged into the main branch"
    },
    "plan": {},
    "code": {
@@ -1021,7 +1021,7 @@
     {
      "date": "2027-02",
      "due": "mainnet",
-     "zh": "抗量子金库上主网",
+     "zh": "抗量子保险库上主网",
      "en": "Post-quantum vault on mainnet",
      "set_by": "team",
      "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
@@ -1308,11 +1308,19 @@
     }
    ],
    "code": {
-    "state": "no_record"
+    "state": "merged_library_only",
+    "covers": "accounts",
+    "url": "https://github.com/bsv-blockchain/ts-stack/pull/1858",
+    "en": "Script templates in the Association's software kit; the wallet vault is off by default",
+    "zh": "脚本模板在协会的开发包里；钱包保险库默认关闭"
    },
    "proposal": {
     "kind": "plan",
     "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
+   },
+   "need": {
+    "en": "A post-quantum address or key type in the protocol; the Association plans scripts and a wallet, not a protocol change",
+    "zh": "协议里有抗量子的地址或密钥类型；协会只计划做脚本和钱包，不改协议"
    }
   },
   "terra-classic": {
@@ -1356,8 +1364,8 @@
     }
    },
    "now": {
-    "zh": "账户能用 ML-DSA-44 授权转账，只限 Quantumnet，那是 Nomadic Labs 用节点的分支构建版运行的实验测试网。",
-    "en": "Accounts can authorize transfers with ML-DSA-44, only on Quantumnet, an experimental test network that Nomadic Labs runs on a branch build of its node."
+    "zh": "账户能在公开测试网上用 ML-DSA-44 授权转账：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet。主网上关闭。",
+    "en": "Accounts can authorize transfers with ML-DSA-44 on public test networks: Quantumnet, and since 18 December Vnet and Viennanet. Switched off on mainnet."
    },
    "need": {
     "zh": "治理通过 Vienna 的一个版本，并在主网激活",
@@ -1392,9 +1400,9 @@
     "url": "https://github.com/sei-protocol/sips/blob/HEAD/sips/sip-5.md"
    },
    "code": {
-    "state": "unmerged",
-    "covers": "accounts_and_nodes",
-    "url": "https://github.com/sei-protocol/sei-chain/pull/5189"
+    "state": "merged",
+    "covers": "accounts",
+    "url": "https://github.com/sei-protocol/axion/pull/370"
    },
    "proposal": {
     "kind": "merged",
@@ -1422,9 +1430,9 @@
     }
    ],
    "code": {
-    "state": "unmerged",
+    "state": "merged",
     "covers": "contracts_only",
-    "url": "https://github.com/monad-xyz/MIPs/pull/138"
+    "url": "https://github.com/category-labs/monad/pull/2966"
    },
    "proposal": {
     "kind": "merged",
@@ -1870,6 +1878,22 @@
    "proposal": {
     "kind": "plan",
     "url": "https://beldex.io/roadmap"
+   }
+  },
+  "ozone-chain": {
+   "need": {
+    "zh": "公开抗量子账户签名的规范或代码",
+    "en": "A published specification or code for post-quantum account signatures"
+   },
+   "plan": {
+    "url": "https://ozonechain.io/roadmap/"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://ozonechain.io/roadmap/"
    }
   }
  }

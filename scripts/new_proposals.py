@@ -58,6 +58,8 @@ PROPOSAL_REPOS = (
     'stellar/stellar-protocol', 'XRPLF/XRPL-Standards', 'dashpay/dips', 'decred/dcps',
     # added 2026-12-22. Official because the organization is the one that holds the chain's node repository:
     'dogecoin/dips', 'nervosnetwork/rfcs', 'celestiaorg/CIPs', 'kaiachain/kips', 'Conflux-Chain/CIPs', 'sei-protocol/sips',
+    # added 2026-12-24: the organization that holds BSV's node (teranode); its proposals were never read before
+    'bsv-blockchain/BRCs',
     # GitHub has verified that the organization holds the project's domain (avax.com, ton.org, polygon.technology,
     # filecoin.io, vechain.org, iota.org, theqrl.org, akash.network, monad.xyz):
     'avalanche-foundation/ACPs', 'ton-blockchain/TEPs', '0xPolygon/Polygon-Improvement-Proposals', 'filecoin-project/FIPs',

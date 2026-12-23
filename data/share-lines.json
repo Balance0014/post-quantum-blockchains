@@ -196,8 +196,8 @@
  },
  "starknet": {
   "stage": 4,
-  "en": "You can create an account of one of four quantum-resistant types, but none is audited.",
-  "zh": "可以自己建四种抗量子账户之一，但都没有审计。",
+  "en": "You can create an account of one of seven quantum-resistant types, but none is audited.",
+  "zh": "可以自己建七种抗量子账户之一，但都没有审计。",
   "src": "hold.today"
  },
  "stellar": {

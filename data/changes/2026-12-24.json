@@ -2,10 +2,10 @@
  "date": "2026-12-24",
  "kind": "corrections",
  "version": "0.7.32",
- "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, and twenty pages read again sentence by sentence on 2026-12-24 by readers who had not written them; each fact read at its source. Written by hand, not by the patrol.",
+ "about": "Three chain pages completed on the night of 2026-12-23 after comparing them with what other pages answer and with the projects' own documents, and the other pages below read again sentence by sentence on 2026-12-23 and 2026-12-24 by readers who had not written them; each fact read at its source. Written by hand, not by the patrol.",
  "title": {
-  "en": "Cronos moves to stage 3, Injective and Beldex to stage 1",
-  "zh": "Cronos 升到阶段 3，Injective 和 Beldex 升到阶段 1"
+  "en": "Cronos moves to stage 3; Injective, Beldex and Ozone Chain to stage 1",
+  "zh": "Cronos 升到阶段 3，Injective、Beldex 和 Ozone Chain 升到阶段 1"
  },
  "chains": [
   {
@@ -293,14 +293,14 @@
   {
    "chain": "gnosis",
    "short": {
-    "en": "maximum supply not verified",
-    "zh": "最大供应量未核实"
+    "en": "maximum supply is 10 million GNO",
+    "zh": "最大供应量为 1000 万 GNO"
    },
    "items": [
     {
      "field": "data",
-     "en": "Corrected: the page said GNO had no maximum supply; the docs we read state none, so it now says not verified.",
-     "zh": "更正：页面原来写 GNO 无上限；我们读到的文档没有写上限，现在写未核实。"
+     "en": "Corrected: the page said GNO had no maximum supply. The token contract caps it at 10 million GNO. The note on the governance forum's funding request now names everything it covers.",
+     "zh": "更正：页面原来写 GNO 无上限，代币合约里的上限是 1000 万枚。治理论坛那份经费提案涉及的范围也写全了。"
     }
    ]
   },
@@ -702,6 +702,16 @@
      "field": "data",
      "en": "Added the maximum supply, 10 billion SEI.",
      "zh": "补上最大供应量 100 亿 SEI。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said that there is no account code yet. Sei's second client, Axion, merged it on 13 December, off by default; sei-chain still has none.",
+     "zh": "更正：页面原来写账户部分还没有代码。Sei 的第二个客户端 Axion 已在 12 月 13 日合并，默认关闭；sei-chain 仍然没有。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 13 and 23 Dec 2026 rows: account code in Axion, and SIP-8.",
+     "zh": "补上 2026-12-13 和 12-23 两行：Axion 的账户代码，以及 SIP-8。"
     }
    ]
   },
@@ -740,6 +750,11 @@
      "field": "data",
      "en": "Corrected: since SIP-045 the block reward is 1,000 STX per Bitcoin block with no scheduled reductions; the page described the older halving plan.",
      "zh": "更正：SIP-045 起出块奖励为每个比特币区块 1,000 STX，不再按计划减少；页面原来写的是旧的减半安排。"
+    },
+    {
+     "field": "data",
+     "en": "Added: accounts will not switch by themselves; the draft SIP has holders move funds to a new address, first by choice and later as a requirement.",
+     "zh": "补上：账户不会自动切换；按 SIP 草案，持币人要把资产转到新地址，先自愿、以后强制。"
     }
    ]
   },
@@ -754,6 +769,11 @@
      "field": "data",
      "en": "Added the vote of March 2026 for a maximum of 2.1 billion APT; the limit is not in the code yet.",
      "zh": "补上 2026 年 3 月的投票：最多 21 亿枚 APT；代码里还没有这个上限。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: a draft switch to refuse Ed25519 and ECDSA account signatures.",
+     "zh": "补上 2026-12-14 一行：停止接受 Ed25519 和 ECDSA 账户签名的开关草案。"
     }
    ]
   },
@@ -976,6 +996,200 @@
      "field": "data",
      "en": "Corrected: the page said the plan has no date. OKX names 15 to 23 December 2026 for trying account upgrades on testnet; no result was published by 23 December.",
      "zh": "更正：页面原来写计划没给日期。OKX 写明 2026-12-15 至 23 日在测试网试账户升级；到 12 月 23 日还没公布结果。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "merged code and the Q1 2027 target",
+    "zh": "合并的代码和 2027 年第一季度的目标"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said that the code is not merged, that Monad's documentation has no post-quantum text, and dated both proposals 24 November; MIP-27 was merged on 14 December.",
+     "zh": "更正：页面原来写代码还没合并、Monad 文档没有抗量子内容，两份提案都写成 11 月 24 日；MIP-27 是 12 月 14 日合并的。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 and 23 Dec 2026 rows: the Foundation's targets, and the merged SLH-DSA check for contracts.",
+     "zh": "补上 2026-12-09 和 12-23 两行：基金会的目标，以及合约 SLH-DSA 验签代码合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "Platform addresses and a draft freeze",
+    "zh": "Platform 地址和一份冻结草案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the signature table said that the check for user outputs is in the code; only the signature libraries are merged. An outdated line that said no post-quantum DIP exists is gone.",
+     "zh": "更正：签名表原来写持币人输出的验签已在代码里，其实只合入了算法库；一行写「没有抗量子 DIP」的旧内容已删去。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 7 and 17 Dec 2026 rows: post-quantum Platform addresses in the development branch, and a draft that would freeze large ECDSA-only coins.",
+     "zh": "补上 2026-12-07 和 12-17 两行：开发分支里的抗量子 Platform 地址，以及冻结大额 ECDSA 币的草案。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "proposals, scripts and mainnet tests we had missed",
+    "zh": "漏掉的提案、脚本和主网试验"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said that no post-quantum proposal is merged and that the mainnet tests were not checked. The Association's proposals and code are in a second GitHub organization that we had not read; both tests are on the chain.",
+     "zh": "更正：页面原来写没有合并的抗量子提案，也没核过主网试验。协会的提案和代码在另一个 GitHub 组织里，我们之前没有读到；两笔试验都在链上。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 8, 15 and 19 Dec 2026 rows: the mainnet tests, the script templates and four merged standards for applications.",
+     "zh": "补上 2026-12-08、12-15 和 12-19 三行：主网试验、脚本模板，以及四份已合并的应用规范。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "two more testnets, and SLH-DSA",
+    "zh": "又有两个测试网，以及 SLH-DSA"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said that post-quantum accounts work on Quantumnet only. Since 18 December two testnets for the proposed Vienna upgrade accept them as well; SLH-DSA is now in the signature table.",
+     "zh": "更正：页面原来写抗量子账户只在 Quantumnet 可用。12 月 18 日起，Vienna 升级提案的两个测试网也支持；签名表补上 SLH-DSA。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row on the two test networks.",
+     "zh": "补上 2026-12-18 两个测试网那一行。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "devnets with public endpoints",
+    "zh": "有公开接口的开发网"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said that no devnet can be reached by the public; four answer. They are devnets and change no stage. The prototypes are named in full: XMSS and Falcon, for validators only.",
+     "zh": "更正：页面原来写没有公众能连上的开发网，实际有 4 个能连。它们是开发网，不影响阶段。原型的名称写全：XMSS 和 Falcon，都只用于验证者。"
+    }
+   ]
+  },
+  {
+   "chain": "beam",
+   "short": {
+    "en": "what the foundation does",
+    "zh": "基金会做什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the line on the Beam Foundation now follows the foundation's own description.",
+     "zh": "更正：关于 Beam 基金会的那一句，改成按它自己的说明写。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "hybrid accounts and the emergency stop",
+    "zh": "混合账户和应急暂停"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the merged account code also allows accounts that need both ECDSA and ML-DSA-65, and governance can stop transfers if ECDSA is broken.",
+     "zh": "补上：已合并的账户代码也支持同时要 ECDSA 和 ML-DSA-65 签名的账户；万一 ECDSA 被攻破，治理可以暂停转账。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: ML-DSA-65 support for validator keys in celestia-core.",
+     "zh": "补上 2026-12-09 一行：celestia-core 支持验证者的 ML-DSA-65 密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "new pull requests for changing account keys",
+    "zh": "账户换密钥的新 PR"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: the new pull requests for changing an account's key. Corrected the 28 July row: a network has to enable the ML-DSA-65 key type first.",
+     "zh": "补上 2026-12-18 一行：账户换密钥的新 PR。更正 7 月 28 日一行：网络要先启用 ML-DSA-65 密钥类型。"
+    }
+   ]
+  },
+  {
+   "chain": "ozone-chain",
+   "short": {
+    "en": "stage 0 to 1",
+    "zh": "阶段 0 升到 1"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Raised from 0 to 1: its roadmap page, which we had not read, lists post-quantum channels between nodes for Q1 2027.",
+     "zh": "由 0 升为 1：官网路线图页（我们之前没读到）列出 2027 年第一季度在节点之间建抗量子通道。"
+    },
+    {
+     "field": "latest",
+     "en": "The newest item is a roadmap page without a date.",
+     "zh": "最新一条是没写日期的路线图页。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "two more discussions",
+    "zh": "又有两个讨论帖"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 14 Dec 2026 row now names three discussions: accounts, randomness and leader election. The page had only the first.",
+     "zh": "2026-12-14 一行改为三个讨论帖：账户、随机数、出块人选举；页面原来只写了第一个。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "seven account classes, not four",
+    "zh": "7 个账户类，不是 4 个"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: seven post-quantum account classes are declared on mainnet, not four. We read all seven from two nodes.",
+     "zh": "更正：主网上已声明的抗量子账户类是 7 个，不是 4 个；7 个都从两个节点读过。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 row. Corrected the 14 Dec row: Bramble 0.10.13 shipped with the protection switched off.",
+     "zh": "补上 2026-12-10 一行。更正 12-14 一行：Bramble 0.10.13 发布时抗量子保护是关闭的。"
     }
    ]
   }
