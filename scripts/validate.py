@@ -355,6 +355,10 @@ def validate_chains():
         require(c.get('agility') in ('yes','fork','unknown'),f'agility is one of yes, fork, unknown: {cid}')
         require(c.get('agility_note') is None or (c['agility'] != 'unknown' and isinstance(c['agility_note'],dict)),f'agility_note is {{en, zh}} and goes with a stated value: {cid}')
         if c.get('agility_note'): bilingual(c['agility_note'],f'{cid}.agility_note')
+        # 0.7.32: ten pages said "not stated" or "needs an upgrade" over a table that let a holder choose
+        live=[(r['scheme'],r['params']) for r in c.get('sig_sets') or [] if r['role'] in ('default','selectable')]
+        choice=any(r['role']=='selectable' and (r['scheme'],r['params']) not in [(d_['scheme'],d_['params']) for d_ in c['sig_sets'] if d_['role']=='default'] for r in c.get('sig_sets') or [])
+        require(not (live and choice) or c.get('agility')=='yes',f'a holder can choose between schemes, so agility is yes: {cid}')
         rows_ = c.get('sig_sets') or []
         if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
             en_ = ((c.get('agility_note') or {}).get('en') or '')

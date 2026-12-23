@@ -294,6 +294,11 @@
   "https://www.nimiq.com/roadmap/": "Nimiq roadmap",
   "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-3": "Nimiq's Road to Quantum Resistance, part 3",
   "https://soqu.org/security": "Why ML-DSA-44: security FAQ",
-  "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439": "Zodl in the App Store: version history"
+  "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439": "Zodl in the App Store: version history",
+  "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414": "Zcash forum: proposal to pause Sapling withdrawals",
+  "https://forum.zcashcommunity.com/t/the-sapling-pause-poll-where-we-are-what-is-at-stake-and-what-each-choice-stands-for/60477": "Zcash Foundation: the Sapling pause poll",
+  "https://forum.zcashcommunity.com/t/60479": "Zcash Foundation: move funds out of FROST multisigs",
+  "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026": "Cardano Technical Steering Committee: minutes of 9 December 2026",
+  "https://www.naox.org/blog/naox-unveils-otkdp-post-quantum-keys-from-your-12-words": "NaoX: post-quantum keys from your 12 words"
  }
 }

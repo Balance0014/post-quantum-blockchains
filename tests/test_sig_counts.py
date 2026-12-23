@@ -72,5 +72,30 @@ class NothingToSwitchTo(unittest.TestCase):
             self.assertEqual(B.holder_lines({'id': 'a', 'stage': stage}, {'a': h, 'b': h}).get('noact'), want, stage)
 
 
+class CategoryLine(unittest.TestCase):
+    """The NIST category and the reference sizes of a chain page come from its signature table. Four pages said "parameter set not
+    stated" over a table that stated it, and one key size differed by a byte (second reading, 24 December)."""
+    SIZES = {p['id']: p for p in json.loads((ROOT / 'data/signature-sizes.json').read_text(encoding='utf-8'))['parameters']}
+
+    def test_the_line_repeats_the_table(self):
+        for c in (c for c in CHAINS if c.get('sig_sets')):
+            ap = B.algo_params(c, self.SIZES)
+            if ap['level'] in (None, 'unassessed'):
+                continue
+            named = [r for r in c['sig_sets'] if r['params'] != 'parameter set not stated']
+            self.assertFalse(named and ap['level'] == 'not_stated', c['id'])
+            for r in c['sig_sets']:  # bytes the table gives are not given again beside it
+                m = re.match(r'((?:ML-DSA|Falcon|SLH-DSA)-[\w-]+) \(\d+ B, [\d-]+ B', r['params'])
+                if m:
+                    self.assertNotIn(m.group(1), [p['name'] for p in ap['params']], c['id'])
+
+    def test_only_what_accounts_can_use_counts(self):
+        row = lambda role, params: {'scheme': 'ML-DSA', 'family': 'lattice', 'params': params, 'role': role, 'track': 'std'}
+        c = {'id': 'x', 'algo': {'en': 'ML-DSA'}, 'algo_chips': ['fips204'], 'stage': 4}
+        for rows, want in (([row('selectable', 'ML-DSA-44'), row('testnet', 'ML-DSA-87')], [2]), ([row('testnet', 'ML-DSA-87'), row('proposed', 'ML-DSA-65')], [5]),
+                           ([row('proposed', 'ML-DSA-65')], 'no_category'), ([row('validators', 'ML-DSA-44'), row('default', 'ML-DSA-65')], [3])):
+            self.assertEqual(B.algo_params({**c, 'sig_sets': rows}, self.SIZES)['level'], want)
+
+
 if __name__ == '__main__':
     unittest.main()

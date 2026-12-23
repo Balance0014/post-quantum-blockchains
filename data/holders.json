@@ -277,8 +277,8 @@
    "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
   },
   "action": {
-   "en": "The Zodl wallet's maker recommends moving funds from older transparent addresses to a post-quantum transparent address, and leaving the Sapling and Orchard pools for Ironwood or such an address. It also warns that these addresses give no financial privacy: amounts and balances are public.",
-   "zh": "Zodl 钱包的开发方建议：把旧透明地址里的资金转到抗量子透明地址，并从 Sapling 和 Orchard 池转到 Ironwood 或这种地址。它同时提醒：这种地址没有隐私，金额和余额都公开。"
+   "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends Ironwood or a post-quantum transparent address, and warns that amounts and balances at such an address are public.",
+   "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到 Ironwood 或抗量子透明地址，并提醒：这种地址的金额和余额都公开。"
   },
   "stage": 4,
   "answer": {
@@ -304,13 +304,18 @@
    },
    {
     "k": "later",
-    "en": "Coins in the older Sapling and Orchard pools must move before those pools are shut off. No date is set.",
-    "zh": "较旧的 Sapling、Orchard 池停用前，里面的币要先转出来。停用日期还没定。",
+    "en": "Coins in the old Sapling and Orchard pools must move out. A pause of Sapling is now proposed.",
+    "zh": "旧的 Sapling、Orchard 池里的币要转出来。已有提案要先暂停 Sapling。",
     "src": [
      {
       "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
       "en": "ZIP 2005",
       "zh": "ZIP 2005"
+     },
+     {
+      "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+      "en": "the proposal",
+      "zh": "提案原文"
      }
     ]
    },
@@ -1483,8 +1488,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "Optional: with btcli, a holder can attach an ML-DSA-44 key to an existing account and keep the address (this cannot be undone), or create an ML-DSA-65 or Falcon wallet and move TAO into it. The project's guide says most holders should wait. If governance ever switches on its emergency brake, old keys could no longer move funds; a holder could still move the account to a new key with a proof from the recovery phrase and keep the address.",
-   "zh": "可选：持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变，但不能撤销；也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。项目的指南说，多数持币人应该再等等。以后如果治理打开紧急刹车，旧密钥就不能再动用资金；持币人仍可凭助记词生成的证明给账户换新密钥，地址不变。"
+   "en": "Optional, and the project's guide says most holders should wait. With btcli a holder can add an ML-DSA-44 key to an account and keep the address. This cannot be undone, and for now browser extensions and Ledger cannot sign for it. Or create an ML-DSA-65 or Falcon wallet and move TAO into it. If governance ever switches on its emergency brake, old keys could no longer move funds; a holder could still move the account to a new key with a proof from the recovery phrase and keep the address.",
+   "zh": "可选，项目的指南说多数持币人应该再等等。持币人可以用 btcli 给现有账户挂上 ML-DSA-44 密钥，地址不变；但不能撤销，而且挂上之后，浏览器插件和 Ledger 暂时不能再为这个账户签名。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO。以后如果治理打开紧急刹车，旧密钥就不能再动用资金；持币人仍可凭助记词生成的证明给账户换新密钥，地址不变。"
   },
   "stage": 4,
   "answer": {
@@ -1492,8 +1497,8 @@
    "zh": "只核实到命令行工具 btcli 能用；没换的账户仍是传统签名。"
   },
   "signs": {
-   "en": "Sr25519 or Ed25519 by default; ML-DSA or Falcon if you opt in",
-   "zh": "默认 Sr25519 或 Ed25519；可选 ML-DSA 或 Falcon"
+   "en": "Sr25519, Ed25519, or ECDSA for EVM accounts; ML-DSA or Falcon if you opt in",
+   "zh": "默认 Ed25519/Sr25519，EVM 用 ECDSA；可选抗量子密钥"
   }
  },
  "cronos": {
