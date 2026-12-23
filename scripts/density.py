@@ -211,6 +211,9 @@ CHIP = re.compile(r'class="chip[ "]')
 XPOST_BLOCK = '<div class="xb">'
 OWN_POST = re.compile(r'<a [^>]*href="https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/[^"/]+/status/(\d+)[^"]*"')
 DIV = re.compile(r'<(/?)div\b')
+# 0.7.31 (12-23): a dated row of a chain's timeline must cite its source, so the first outside link in each row (li.tl) is not counted:
+# seven chains with one new row each were held back as "denser". A second link in the same row still counts.
+TL_ROW = re.compile(r'<li [^>]*class="tl[ "].*?</li>', re.S)
 ENTRY_SRC = re.compile(r'<a class="upd-src"')  # an entry of the stream has one, the link to its own post or source (updCard in app.js)
 
 
@@ -234,9 +237,9 @@ def own_post_links(html):
 def layout_counts(html):
     """0.7.29 (12-22 breathing-room review): what makes a page busy without making it long. External links, source links that take
     their own line, and the most chips on one card. Only reported per page and held to the baseline (it can only shrink). The link of a
-    listed X post to its own original is not counted (own_post_links)."""
+    listed X post to its own original, and the source of a timeline row, are not counted (own_post_links, TL_ROW)."""
     cards = html.split('<div class="card')[1:]
-    return {'ext_links': len(EXT_LINK.findall(html)) - own_post_links(html) - len(ENTRY_SRC.findall(html)), 'src_alone': len(SRC_ALONE.findall(html)),
+    return {'ext_links': len(EXT_LINK.findall(html)) - own_post_links(html) - len(ENTRY_SRC.findall(html)) - sum(bool(EXT_LINK.search(r)) for r in TL_ROW.findall(html)), 'src_alone': len(SRC_ALONE.findall(html)),
             'chips_card': max((len(CHIP.findall(c.split('<div class="card')[0])) for c in cards), default=0)}
 
 

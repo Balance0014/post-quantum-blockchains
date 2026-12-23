@@ -43,8 +43,9 @@ test.describe('Small faults of the phone check', () => {
     await page.goto(u('attention/'));
     expect(await page.evaluate(() => [...document.querySelectorAll('#att-chart > svg text')].filter((t) => /^\d+ 月$|^[A-Z][a-z]{2}$|^\d{4} 年 \d+ 月$|^[A-Z][a-z]{2} \d{4}$/.test(t.textContent.trim())).length)).toBeGreaterThanOrEqual(3);
     await page.goto(u(''));
-    const b = await page.locator('.brand .bn').evaluate((e) => ({ w: e.getBoundingClientRect().width, cut: e.scrollWidth > e.clientWidth + 1 }));
-    expect(b.w).toBeGreaterThan(80); expect(b.cut).toBe(false);
+    const bn = () => page.locator('.brand .bn').evaluate((e) => ({ w: e.getBoundingClientRect().width, cut: e.scrollWidth > e.clientWidth + 1 }));
+    await expect.poll(async () => (await bn()).cut, { message: 'the name is whole, also in the wider stand-in font' }).toBe(false);
+    expect((await bn()).w).toBeGreaterThan(80);
   });
 
   test('Algorithm table: a note has side padding, a link does not push its sentence apart, no English word is left in a Chinese parameter cell', async ({ page, u, phone, lang }) => {

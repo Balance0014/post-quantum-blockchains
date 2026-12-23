@@ -153,8 +153,8 @@
   {
    "chain": "pearl",
    "short": {
-    "en": "a draft for ML-DSA signatures; the last one-time slot does not work",
-    "zh": "ML-DSA 签名的草案；最后一个一次性名额不能用"
+    "en": "draft ML-DSA signatures; the last one-time slot fails",
+    "zh": "ML-DSA 草案；第 32 个签名无效"
    },
    "items": [
     {
@@ -274,6 +274,20 @@
      "field": "data",
      "en": "The testnet target was met with the Hooke fork of 21 Dec; the page now says what the next stage needs.",
      "zh": "测试网这个目标已随 12 月 21 日的 Hooke 分叉达成，页面改为写下一阶段还需要什么。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "BIP-360 is at version 0.13.0",
+    "zh": "BIP-360 已到 0.13.0 版"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "BIP-360 is at version 0.13.0 since 4 Dec 2026; we still gave 0.12.1 as the latest.",
+     "zh": "BIP-360 自 2026-12-04 起是 0.13.0 版；此前写的最新版是 0.12.1。"
     }
    ]
   }

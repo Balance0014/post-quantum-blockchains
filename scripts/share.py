@@ -514,6 +514,12 @@ def chain_mini(v, lang):
     return c
 
 
+def is_std(r):
+    """A parameter set of a NIST standard (FIPS 204, FIPS 205, SP 800-208). A round 3 candidate or a draft standard used with its own
+    published parameters is not one (isStd in app.js; 0.7.31: Neo's share text counted SQIsign and UOV as NIST-standard)."""
+    return bool(r.get('param_std')) and r.get('track') in ('std', 'hash')
+
+
 def sigs_facts(v, lang):
     rows = v.get('sig_sets') or []
     cur = [r for r in rows if r.get('role') != 'legacy']
@@ -521,7 +527,7 @@ def sigs_facts(v, lang):
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
     # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)
-    f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
+    f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if is_std(r)),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
     pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"

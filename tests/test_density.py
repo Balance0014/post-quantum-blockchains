@@ -83,6 +83,14 @@ class Phrases(unittest.TestCase):
         self.assertEqual(density.layout_counts('<main>' + a * 3)['ext_links'], 0)
         self.assertEqual(density.layout_counts('<main>' + a + '<a href="https://ethereum.org/x">x</a>')['ext_links'], 1)
 
+    # 12-23: a new dated row of a timeline carries its own source and does not make the page "denser"; a second link in the row does
+    def test_the_source_of_a_timeline_row_is_not_counted(self):
+        row = '<li data-d="2026-12-22" class="tl s2"><div class="l2">Status: Open - <a href="https://example.org/1">Source</a>%s</div></li>'
+        self.assertEqual(density.layout_counts(row % '')['ext_links'], 0)
+        self.assertEqual(density.layout_counts((row % '') * 3)['ext_links'], 0)
+        self.assertEqual(density.layout_counts(row % ' <a href="https://example.org/2">More</a>')['ext_links'], 1)
+        self.assertEqual(density.layout_counts('<p><a href="https://example.org/1">Source</a></p>')['ext_links'], 1)
+
     def test_text_with_a_date_repeated_is_reported(self):
         blocks = ['甲：主网于 2026-12-09 启用新签名', '乙：主网于 2026-12-09 启用新签名']
         found = density.repeated_phrases(blocks, 10)
