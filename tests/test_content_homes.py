@@ -2,6 +2,8 @@
 """0.7.31 (P218): each kind of content has one home. A row of the ML-DSA page says who, which parameter set, in what role and since when;
 block heights, epochs, protocol and version numbers stay on the chain's own page. The home block of the native chains shows post-quantum
 work only; upkeep stays on the chain's own page. The download card says in plain words what is in the file; field names are in the notes."""
+import collections
+import csv
 import re
 import sys
 import unittest
@@ -9,7 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'tests'))
 import build_site as B  # noqa: E402
+import built  # noqa: E402
 
 # what belongs on the chain's page only
 DETAIL = re.compile(r'block|height|epoch|protocol|runtime|\bv\d|\bversion \d|mainnet \d|\d{1,3}(?:,\d{3})+|\d{5,}|commit|github|区块|高度|纪元|协议|运行时|版本 ?\d|提交', re.I)
@@ -101,6 +105,16 @@ class DownloadCard(unittest.TestCase):
         for t in cards:
             self.assertNotRegex(t, r'listing ?=|=|\bwatch\b|\.csv|\.json|\\`')
         self.assertRegex(js, r'csv_p:[^\n]*listing', 'the field notes say how the pending chains are marked')
+
+    def test_the_card_counts_the_rows_of_the_file(self):
+        """0.7.32: a reader who opens the file finds the number of rows the card names, and the two kinds they are made of"""
+        site = built.site()
+        with open(site / 'data/chains.csv', encoding='utf-8', newline='') as f:
+            kinds = collections.Counter(r['listing'] for r in csv.DictReader(f))
+        self.assertEqual(set(kinds), {'listed', 'watch'})
+        n, w = kinds['listed'], kinds['watch']
+        for lang, words in (('', f'The CSV has {n + w} rows, one per chain: the {n} listed here and {w} pending listing, marked as such.'), ('zh/', f'CSV 共 {n + w} 行，每条链一行：已收录 {n} 条，待收录 {w} 条（文件里有标注）。')):
+            self.assertIn(words, B.shown_text(re.search(r'<main.*?</main>', (site / lang / 'data/index.html').read_text(encoding='utf-8'), re.S).group(0)))
 
 
 if __name__ == '__main__':
