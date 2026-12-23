@@ -42,6 +42,40 @@ test.describe('Search answers', () => {
     expect(await noSideScroll(page)).toBe(true);
   });
 
+  // 0.7.31: the questions a holder asks, each with its answer and a source to open; and the privacy-coin page
+  for (const id of ['tron', 'monero', 'zcash']) {
+    test(`/chains/${id}/: a holder's questions, each answered with a source`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      const asks = page.locator('.holder .hs .ask');
+      expect(await asks.count()).toBeGreaterThanOrEqual(3);
+      for (const a of await asks.all()) {
+        await expect(a.locator('h3')).toHaveText(lang === 'zh' ? /？$/ : /\?$/);
+        await expect(a.locator('p').first()).toBeVisible();
+        expect(await a.locator('.ask-src a[href^="https://"]').count()).toBeGreaterThan(0);
+        const s = a.locator('.ask-src a').first();
+        expect((await s.getAttribute('aria-label')).length, 'the arrow says which source it opens').toBeGreaterThan(5);
+      }
+      expect(await noSideScroll(page)).toBe(true);
+    });
+  }
+
+  test('Privacy coins: the answer comes first, then theft and past payments for each coin; reached from the coin and the list', async ({ page, u, lang }) => {
+    const slug = 'quantum-resistant-privacy-coins/';
+    await page.goto(u(slug));
+    const at = await page.evaluate(() => document.querySelector('[data-desc]').getBoundingClientRect());
+    expect(at.top).toBeLessThan(page.viewportSize().height);
+    const items = await page.locator('main li').allInnerTexts();
+    const n = (re) => items.filter((x) => re.test(x.trim())).length;
+    expect(n(lang === 'zh' ? /^被偷：/ : /^Theft: /)).toBe(11);
+    expect(n(lang === 'zh' ? /^过去的付款：/ : /^Past payments: /)).toBe(11);
+    expect(await noSideScroll(page)).toBe(true);
+    for (const from of ['chains/monero/', 'quantum-resistant-blockchains/']) {
+      await page.goto(u(from));
+      await page.locator(`main a[href$="${slug}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`${slug}$`));
+    }
+  });
+
   // 0.7.30: whoever comes from a search sees the question and its answer before anything else, Share included
   for (const id of ['bitcoin', 'dogecoin', 'zcash', 'qrl', 'zetaphy']) {
     test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; the steps and short answers under their own headings`, async ({ page, u, lang }) => {

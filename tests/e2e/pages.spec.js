@@ -977,7 +977,10 @@ test.describe('Warning labels', () => {
   test('Raqcoin reads like every other coin: no line, label or colour of its own; the old set in the signature table; the old view address opens its page', async ({ page, u }) => {
     await page.goto(u('chains/raqcoin/'));
     await expect(page.locator('.answer .risk, .answer .facts-note, .answer .lims, .list-notes, .nteam, #watch-note')).toHaveCount(0);
-    expect(await page.locator('.dhead').innerText() + await page.locator('.answer').innerText()).not.toMatch(/broken|caveat|攻破|需要注意/i);
+    // the one exception: why an old address should move, said once, in the slot on what holders can do
+    await expect(page.locator('#ha-act')).toContainText(/broken in 2022|2022\s*年已被攻破/);
+    const top = await page.evaluate(() => { const t = (s) => document.querySelector(s).innerText; return (t('.dhead') + t('.answer')).replace(t('#ha-act'), ''); });
+    expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
     await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
     await openEverything(page);
     await expect(page.locator('#d-bg .ln-independent')).toHaveText(/single source|只有一个来源/);

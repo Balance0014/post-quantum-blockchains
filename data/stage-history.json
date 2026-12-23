@@ -223,6 +223,38 @@
   "neural-engine-byte": {
    "date": "2026-12-22",
    "version": "0.7.30"
+  },
+  "sonic": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "neo": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "zano": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "mina": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "kusama": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "btx": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "midstate": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
+  },
+  "naoris": {
+   "date": "2026-12-23",
+   "version": "0.7.30"
   }
  },
  "changes": {

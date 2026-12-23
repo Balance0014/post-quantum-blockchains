@@ -7,7 +7,8 @@
      on 4 of 113 pages, "No identified team" and a parameter note on one, a fourth card cell on one.
   2. A home row carries the name, the ticker line and the "New" tag, nothing else.
   3. What a record says about an older parameter set stands on that chain's own page: no list, label, card, share text, search text or
-     feed elsewhere says it, and no share text of that page. The method page keeps the rule for "Partly", with no coin named.
+     feed elsewhere says it, and no share text of that page. Above the progress list the page gives the reason to move once, in the
+     slot on what holders can do. The method page keeps the rule for "Partly", with no coin named.
   4. The address of the category page that held one coin leads to that coin's page.
 
 Run: python3 -B tests/test_chain_slots.py   (PQ_SITE=<built site folder> reuses a build)"""
@@ -115,7 +116,8 @@ def top_of(page):
                 if x['a'].get('id') == 'holders':
                     out += ['card ' + name_of(y) for y in kids(x)]
                     cells = [text(kids(y)[0]).strip() for y in kids(x)][:2]
-                    if any([w['tag'] for w in kids(y)] != ['h2', 'div'] for y in kids(x)):
+                    # the holder's questions (asks in data/holders.json, nine chains) follow the holder's row, each a block of its own
+                    if any([w['tag'] for w in kids(y) if 'ask' not in cls(w)] != ['h2', 'div'] or any('ask' in cls(w) for w in kids(y)[:2]) for y in kids(x)):
                         out.append('card holders: a row of another shape')
                     continue
                 out.append('card ' + name_of(x))
@@ -213,7 +215,7 @@ class RowsReadRight(Built):
                     with self.subTest(lang=lang, chain=c['id'], cell=x):
                         if lang == 'zh':
                             self.assertNotRegex(x, r'parameter set|not stated|defined in|height')
-                        if 'not stated' in x or '没有写明' in x:
+                        if 'not stated' in x or '未写明' in x:
                             unnamed += 1
                             self.assertNotRegex(x, r'(?i)standard|标准')
         self.assertEqual(unnamed, 2 * sum(r['params'] == 'parameter set not stated' for c in self.chains for r in c.get('sig_sets') or []))
@@ -287,6 +289,17 @@ class OwnPageOnly(Built):
             if R and R['kind'] == 'sigs':
                 self.assertIsNone(R['brk'], 'no tile about breaks: "None found" would be wrong, a count would be the matter itself')
             self.assertIsNone(OLD.search(json.dumps(job, ensure_ascii=False)), j['file'])
+
+    def test_the_page_says_why_an_old_address_should_move_once_in_the_holder_slot(self):
+        for lang, pre in LANGS.items():
+            h = self.html(pre + 'chains/raqcoin/index.html')
+            top = h[h.index('<header class="dhead'):h.index('id="d-prog"')]
+            top = re.sub(r'<script.*?</script>', '', top, flags=re.S)
+            slot = re.search(r'<section class="hs" id="ha-act"[^>]*>.*?</section>', top, re.S).group(0)
+            said = lambda x: re.findall(r'(?i)\bbroken\b|攻破', re.sub(r'<[^>]+>', '', x))
+            card = top[:top.index(slot)] + top[top.index(slot) + len(slot):top.index('id="d-algo"')]
+            self.assertEqual(len(said(slot)), 1, f'{lang}: the reason, once')
+            self.assertEqual(said(card), [], f'{lang}: and in no other slot of the header or the card')
 
     def test_the_rule_for_partly_is_said_once_on_the_method_page_with_no_coin(self):
         for lang, pre, rx in (('en', '', r'still accepts keys on publicly broken parameters'), ('zh', 'zh/', r'仍接受用已公开攻破的参数生成的密钥')):

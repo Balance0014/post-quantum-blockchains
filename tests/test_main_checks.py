@@ -36,7 +36,7 @@ class SameChecks(unittest.TestCase):
     def test_patrol_records_and_commits_the_page_dates(self):
         """0.7.30: a patrol that changes a page's words records the day; if it did not, the checks would stop every patrol after it."""
         script = (ROOT / 'scripts' / 'main_checks.sh').read_text(encoding='utf-8')
-        rec, test = script.find('scripts/page_dates.py --record _site'), script.find('for t in tests/test_*.py')
+        rec, test = script.find('scripts/page_dates.py --record _site'), script.find('scripts/run_tests.py')
         self.assertTrue(0 < rec < test, 'recorded before the tests read it')
         y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn("OG_RECORD: '1'", y)

@@ -44,14 +44,32 @@ jobs:
           node-version: '22'
       - name: Pages and data answer, with one data version
         run: python3 -B scripts/smoke_live.py "$BASE_URL"
+      # 12-23: the browser steps run whatever the step above found. All 13 red runs of the last 30 days stopped there, so on the days
+      # with an alarm nobody had tried the site in a browser
       - name: Install Playwright and Chromium
+        if: ${{ !cancelled() }}
         working-directory: tests/e2e
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Check a coin, a chain page, the attention page and the citation popover in a browser
+        if: ${{ !cancelled() }}
         working-directory: tests/e2e
         run: npx playwright test --project=en-desktop --retries=2
+  # 0.7.31: the address check asks other people's public endpoints. This job asks them the same way, with widely published addresses only,
+  # and fails when one answers in another form, a result is wrong, or a chain has no source left (scripts/address_live.js). One source
+  # that is down or busy is a warning: the page works with the other.
+  address:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The address check's sources answer as documented, and its results are right
+        run: node scripts/address_live.js
   # Full share-page coverage: pull-request CI samples one page of each type (P105); this daily job walks every
   # sitemap page against the published site, in six parts, in English and Chinese.
   share-full:

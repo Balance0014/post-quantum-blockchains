@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d0c13">
 <!-- dark by default: a visitor who never chose gets the dark theme, whatever the system says; a choice is kept in localStorage pq-theme.
@@ -74,7 +75,7 @@
      no longer shares the first bytes with the page and its stylesheet (Lighthouse, zh home: 93-96 with a defer tag, 100 this
      way; 12-09). Until it runs, <html data-app="wait">: a search form sent with Enter stays on the page instead of
      reloading, and app.js reads what was typed (the end of app.js). data-app="failed" if the file does not load. -->
-<script>(function(){var d=document.documentElement,n=0,go=function(){if(n)return;n=1;var s=document.createElement("script");s.src="{{base}}assets/app.js?v={{v}}";s.onerror=function(){pqE("js",s.src)};s.onload=function(){setTimeout(function(){if(d.getAttribute("data-app")==="wait")pqE("old")},4000)};document.body.appendChild(s)};d.setAttribute("data-app","wait");document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(b&&d.getAttribute("data-app")==="wait")pqC=[b,Date.now(),scrollY]},true);document.addEventListener("change",function(e){if(d.getAttribute("data-app")==="wait")pqC=[e.target,Date.now(),scrollY,1]},true);document.addEventListener("submit",function(e){if(d.getAttribute("data-app")==="wait")e.preventDefault()},true);requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>
+<script>(function(){var d=document.documentElement,n=0,go=function(){if(n)return;n=1;var s=document.createElement("script");s.src="{{base}}assets/app.js?v={{v}}";{{tool}}s.onerror=function(){pqE("js",s.src)};s.onload=function(){setTimeout(function(){if(d.getAttribute("data-app")==="wait")pqE("old")},4000)};document.body.appendChild(s)};d.setAttribute("data-app","wait");document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(b&&d.getAttribute("data-app")==="wait")pqC=[b,Date.now(),scrollY]},true);document.addEventListener("change",function(e){if(d.getAttribute("data-app")==="wait")pqC=[e.target,Date.now(),scrollY,1]},true);document.addEventListener("submit",function(e){if(d.getAttribute("data-app")==="wait")e.preventDefault()},true);requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>
 {{sw}}
 {{analytics}}
 </body>

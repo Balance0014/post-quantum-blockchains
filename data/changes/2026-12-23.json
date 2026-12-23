@@ -2,10 +2,10 @@
  "date": "2026-12-23",
  "kind": "corrections",
  "version": "0.7.30",
- "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol.",
+ "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol. The chains added that day have one row each.",
  "title": {
-  "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish",
-  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，Bitcoin SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正"
+  "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish; 7 chains added (Sonic, NEO, Zano, Mina, Kusama, BTX, Midstate), 97 to 104",
+  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，Bitcoin SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正；新增 Sonic、NEO、Zano、Mina、Kusama、BTX、Midstate 7 条链，链数由 97 变为 104"
  },
  "chains": [
   {
@@ -762,6 +762,118 @@
      "field": "data",
      "en": "The date since when its mainnet has post-quantum signatures is now 9 October 2026, the date of block 1, and no longer 21 September 2026, the day the repository gives for the re-mint of the genesis block.",
      "zh": "主网有抗量子签名的起始日改为第 1 个区块的日期 2026-10-09；此前写的 2026-09-21 是仓库写明的创世块重新铸造日。"
+    }
+   ]
+  },
+  {
+   "chain": "sonic",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Sonic Labs published a post-quantum roadmap on 10 December: validator keys first, user accounts later. Mainnet accounts sign with ECDSA today.",
+     "zh": "2026-12-23 收录。Sonic Labs 12 月 10 日发布抗量子路线图：先换验证者密钥，用户账户随后。主网账户目前用 ECDSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "neo",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Neo merged post-quantum signature checks on 18 December; no network has switched them on. Accounts sign with ECDSA today.",
+     "zh": "2026-12-23 收录。Neo 12 月 18 日合并了抗量子签名验签；还没有任何网络启用。账户目前用 ECDSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Zano published a post-quantum roadmap on 22 December; experimental SLH-DSA code is on a branch, not merged.",
+     "zh": "2026-12-23 收录。Zano 12 月 22 日发布抗量子路线图；实验性 SLH-DSA 代码在分支上，尚未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "mina",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Mina developers published a post-quantum upgrade plan for 2027 on 11 December. Nothing post-quantum is live.",
+     "zh": "2026-12-23 收录。Mina 开发团队 12 月 11 日发布 2027 年抗量子升级计划。目前没有任何抗量子功能上线。"
+    }
+   ]
+  },
+  {
+   "chain": "kusama",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. A research roadmap proposes post-quantum changes for Kusama first; nothing post-quantum is merged for it.",
+     "zh": "2026-12-23 收录。研究路线图提议抗量子改动先在 Kusama 上做；Kusama 还没有合并任何抗量子内容。"
+    }
+   ]
+  },
+  {
+   "chain": "btx",
+   "short": {
+    "en": "added at stage 5",
+    "zh": "新收录，阶段 5"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Its mainnet has used only post-quantum signatures since it started in March 2026. Its page notes that block data was found from a single source and that no responsible party is named.",
+     "zh": "2026-12-23 收录。主网自 2026 年 3 月启动起只用抗量子签名。页面注明：区块数据只找到一个来源，也没有写明负责人。"
+    }
+   ]
+  },
+  {
+   "chain": "midstate",
+   "short": {
+    "en": "added at stage 5",
+    "zh": "新收录，阶段 5"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Its mainnet has used hash-based signatures since it started in April 2026. Its page notes that block data was found from a single source and that no responsible party is named.",
+     "zh": "2026-12-23 收录。主网自 2026 年 4 月启动起使用哈希签名。页面注明：区块数据只找到一个来源，也没有写明负责人。"
+    }
+   ]
+  },
+  {
+   "chain": "naoris",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 23 Dec 2026. Entered as pending listing: there is no public mainnet and the node code is not public.",
+     "zh": "2026-12-23 收录。列入待收录：还没有公开主网，节点代码也没有公开。"
     }
    ]
   }

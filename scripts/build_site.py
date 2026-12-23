@@ -57,7 +57,16 @@ CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https:
 ORIGIN = 'https://balance0014.github.io'
 
 
-def csp_meta(page, analytics):
+# 0.7.31: the only page that talks to other sites. When the reader presses Check on /quantum-address-check/, their browser sends the
+# address to these public endpoints (scripts/site/address.js: which, when and why; docs/address-check.md: their terms). Its policy
+# allows exactly them; every other page keeps connect-src 'self'. tests/test_address_check.py: the two lists are the same.
+TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
+                          'https://ethereum-rpc.publicnode.com', 'https://eth.api.pocket.network',
+                          'https://bsc-rpc.publicnode.com', 'https://base-rpc.publicnode.com', 'https://arbitrum-one-rpc.publicnode.com',
+                          'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com')}
+
+
+def csp_meta(page, analytics, connect=()):
     """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
     hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
     event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
@@ -70,13 +79,13 @@ def csp_meta(page, analytics):
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
              ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
-             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", ' '.join(["'self'", *(['https://cloudflareinsights.com'] if analytics else []), *connect])),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
 
 
-def add_csp(page, analytics):
-    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics), 1)
+def add_csp(page, analytics, connect=()):
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics, connect), 1)
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -846,7 +855,7 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks'):
         if h.get(k):
             out[k] = h[k]
     if not (h.get('answer') or LST.is_watch(c)):
@@ -1186,6 +1195,7 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
+    'quantum-address-check/': ('Paste an address to see if yours is. No sign-up and no seed phrase.', '粘贴地址就能查，不用注册，也不要助记词。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
@@ -1262,8 +1272,11 @@ def chain_card(app_html, where):
         now = clean(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', steps))
         ahead = [f"{shown_text(k)}{'：' if stop('') == '。' else ': '}{stop(clean(x))}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', steps, re.S)]
         rows['ha-plan'] = (html.unescape(asked), '\n'.join([stop(now), *ahead]))
-    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)" data-q="([^"]*)"><h2>.*?</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
+    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)" data-q="([^"]*)"><h2>.*?</h2><div class="hs-b">(.*?)</div>', app_html, re.S):
         rows[sid] = (html.unescape(h), '\n'.join(stop(x) for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x))
+    # a holder's questions (asks in data/holders.json), each a question of its own, without the arrows that open its sources
+    for i, (h, body) in enumerate(re.findall(r'<div class="ask" data-q="([^"]*)"><h3>.*?</h3><div class="ask-a">(.*?)</div>', app_html, re.S)):
+        rows[f'ask-{i}'] = (html.unescape(h), '\n'.join(shown_text(re.sub(r'<span class="ask-src">.*?</span>', '', b, flags=re.S)) for b in re.findall(r'<p>(.*?)</p>', body, re.S)))
     if not (q and ans and {'ha-plan', 'ha-sig', 'ha-act'} <= set(rows)):
         sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans), steps (section.steps) and two short answers (section.hs in '
                  'renderChain, scripts/site/app.js); the page description and structured data are cut from them')
@@ -1367,7 +1380,7 @@ def archives():
 
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
-    optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
+    optional tool: "address" with ui (the tool's words; scripts/site/address.js), optional qa: {q: {en, zh}, ids: []} (the question its lede answers, as structured data), optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
     {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional), ordered: true (optional, a numbered list: write the items without their numbers)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
@@ -1382,10 +1395,16 @@ def text_pages():
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
         if doc.get('foot', '') not in PAGE_FOOT:
             sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
+        if doc.get('tool', 'address') not in TOOL_HOSTS:
+            sys.exit(f'{where}: tool must be one of {", ".join(TOOL_HOSTS)}')
         if doc.get('group') not in PAGE_GROUPS:
             sys.exit(f'{where}: group must be one of {", ".join(PAGE_GROUPS)}')
         out.append(check_text_doc(doc, where))
     return out
+
+
+# a tool's script is asked for together with app.js and runs before it (async = false keeps the order), so the tool is ready when the page says it is
+TOOL_JS = 's.async=false;var t=document.createElement("script");t.async=false;t.src="{src}";t.onerror=function(){pqE("js",t.src)};document.body.appendChild(t);'
 
 
 def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
@@ -1401,8 +1420,8 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
-            kinds = set(b) - {'label', 'faq', 'ordered'}
-            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
+            kinds = set(b) - {'label', 'faq', 'ordered', 'coin'}
+            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, cards or rows (the list page); faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page
             urls = lambda h: [h.get('en'), h.get('zh')] if isinstance(h, dict) else [h]
@@ -1941,6 +1960,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
+             f'需要升级、在自己网络上运行的链，CoinGecko 市值前 {TOP_N} 名的都收录。{LST.RULE["zh"]}收录规则：{oz}listing/', '',
              '## 页面',
              f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
              f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
@@ -2015,9 +2035,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
              f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
-             f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap, or when '
-             f'their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; '
-             'post-quantum native chains and pre-mainnet projects are listed whatever their market cap. '
+             f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
@@ -2959,7 +2977,8 @@ def list_ld(views, lang, asof, url, origin_path):
 # page and the primary source behind it. They are text pages (rendered by renderProse) made here instead of in data/pages/,
 # because their words carry the counts. Not in the top menu ("menu": False): the home answer, the footer, the chain pages
 # and the questions page link them.
-ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
+ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2', 'quantum-resistant-privacy-coins')
+PRIVACY_COINS = 'data/privacy-coins.json'
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
@@ -2967,10 +2986,128 @@ NIST_DEPRECATED = int(re.search(r'Deprecated after (\d{4})', json.loads((ROOT / 
 BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
+def privacy_coins():
+    """The answers of the privacy-coin page (0.7.31), written by hand from primary sources."""
+    return load(PRIVACY_COINS)
+
+
+ADDRESS_CHAINS = ('bitcoin', 'ethereum')  # the chains whose addresses /quantum-address-check/ can check
+
+
 def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
-    on the ML-DSA page; chains with an exposed-key figure on the threat page)."""
-    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else [])
+    on the ML-DSA page; chains with an exposed-key figure on the threat page; Ethereum on the layer 2 page; privacy coins on theirs)."""
+    return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
+        (['ethereum-layer-2'] if v['id'] == 'ethereum' else []) + \
+        (['quantum-resistant-privacy-coins'] if v['id'] in {c['id'] for c in privacy_coins()['coins']} else [])
+
+
+# /ethereum-layer-2/: what each network has published about post-quantum signatures, read at its own address on LAYER2_CHECKED.
+# A line changes only after that page is read again. A network with its own chain page is not typed here: its answer, reason and
+# stage come from the data (LAYER2_CHAINS).
+LAYER2_CHECKED = '2026-12-23'
+LAYER2_CHAINS = ('starknet', 'mantle', 'polygon', 'x-layer', 'aztec')
+ARB_PQ = 'https://blog.arbitrum.io/post-quantum-roadmap-2027/'
+BASE_PQ = 'https://blog.base.org/post-quantum-roadmap'
+OP_PQ = 'https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains'
+OP_PQ_FIRST = 'https://www.optimism.io/blog/a-post-quantum-roadmap-for-the-superchain'
+ZKSYNC_PQ = 'https://www.zksync.io/blog/beyond-bn254-airbender-prime'
+LINEA_PQ = 'https://linea.build/blog/linea-mainnet-pqai-2027-roadmap'
+SCROLL_DOC = 'https://docs.scroll.io/en/technology/chain/accounts/'
+ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
+
+
+def layer2_page(views):
+    """The answer page for Ethereum layer 2s: one answer for all of them, then what each has said itself."""
+    site = ORIGIN + PUBLIC_BASE
+    by = {v['id']: v for v in views}
+    if by['ethereum']['stage'] >= 4:
+        sys.exit('answer page ethereum-layer-2: its answer says Ethereum mainnet takes no post-quantum signature; rewrite it')
+    a = lambda href, en, zh=None: {'href': href, 'text': {'en': en, 'zh': zh or en}}
+    item = lambda en, zh, *src: {'text': {'en': en, 'zh': zh}, 'src': list(src)}
+    # a line about one network starts with its mark: ours, or its first letter where the network has no page here
+    of = lambda x, v=None: {**x, 'chain': {'id': v['id'], 'name': v['name'], 'icon': v['icon']} if v else {'id': '', 'name': x['text']['en'], 'icon': None}}
+
+    def chain_item(v):
+        k, s = ANS.of_view(v), v['stage']
+        r = v['hold']['answer']
+        return of(item(f"{v['name']}: {ANS.WORDS[k]['en']}. {r['en']} Stage {s}, {STAGE_NAMES['en'][s]}.",
+                    f"{v['zh_name'] or v['name']}：{ANS.WORDS[k]['zh']}。{r['zh']}阶段 {s}，{STAGE_NAMES['zh'][s]}。",
+                    {'href': f"{site}chains/{v['id']}/", 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}), v)
+    arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
+    op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
+    lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
+    return {
+        'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
+        'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}: each network's own posts and documents, linked below.",
+                    'zh': f'核对日期 {LAYER2_CHECKED}：下面链接的各项目自己的文章和文档。'},
+        'nav': {'en': 'Are Ethereum layer 2s quantum resistant?', 'zh': '以太坊 layer 2 抗量子吗？'},
+        'title': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?',
+                  'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'},
+        'desc': {'en': 'Not today. What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
+                 'zh': '还不能。Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
+        'lede': {'en': 'Not today: ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
+                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs and Linea tie new account signatures to Ethereum’s upgrades; '
+                       'Base targets the first quarter of 2027.',
+                 'zh': '还不能：Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
+                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+        'sections': [
+            {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
+             'body': [{'list': [of(x) for x in (
+                 item('Arbitrum, 17 December 2026: Offchain Labs proposed a roadmap. An existing account would register a post-quantum key and keep its address. It aims to finish its work in 2027; upgrades need Arbitrum DAO approval.',
+                      'Arbitrum，2026-12-17：Offchain Labs 提出路线图。现有账户登记一把抗量子密钥，地址不变。它的目标是 2027 年完成自己的工作，升级要经 Arbitrum DAO 批准。',
+                      a(ARB_PQ, 'source', '出处')),
+                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments.',
+                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。',
+                      a(BASE_PQ, 'source', '出处')),
+                 item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
+                      'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
+                      a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
+                 item('ZKsync, 8 December 2026: accounts use the same elliptic-curve signatures as Ethereum, and moving them to post-quantum schemes is a separate track. The post gives no date for it.',
+                      'ZKsync，2026-12-08：账户用和以太坊一样的椭圆曲线签名，换成抗量子方案是另一条线。文章没有给日期。',
+                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are final. No date.',
+                      'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
+                      a(LINEA_PQ, 'source', '出处')),
+                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 23 December 2026. Its documents say it has the same account types as Ethereum.',
+                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-23 查）。它的文档写明账户类型和以太坊一样。',
+                      a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'documents', '文档')))]}]},
+            {'id': 'tracked', 'h': {'en': 'Networks with their own page here', 'zh': '本站有单独页面的链'},
+             'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
+            {'id': 'differs', 'h': {'en': 'Where the risk differs from Ethereum', 'zh': '风险和以太坊不同的地方'},
+             'body': [{'list': [
+                 item('ethereum.org: switching your account protects what that account controls; apps, bridges and layer 2 networks have their own security and will update it separately.',
+                      '以太坊官网：换掉账户的签名，只保护这个账户控制的东西；应用、跨链桥和 layer 2 网络各管各的，要另外升级。',
+                      a(ETH_ORG_PQ, 'source', '出处')),
+                 item('Arbitrum: Offchain says work to move the Security Council multisig to post-quantum signing is under way, and that the BoLD fraud proofs are built mostly on hash functions.',
+                      'Arbitrum：Offchain 说，Security Council 多签改用抗量子签名的工作已经开始；欺诈证明 BoLD 主要基于哈希函数。',
+                      a(ARB_PQ, 'source', '出处')),
+                 item('Base: its post lists multisigs, proving and bridges among what must change; signing and bridge verification are targeted for the first half of 2027.',
+                      'Base：它的文章把多签、证明系统和跨链桥列为要改的部分；签名操作和跨链桥验证的目标是 2027 年上半年。',
+                      a(BASE_PQ, 'source', '出处')),
+                 item('OP Stack chains: sequencer block signing and batch submission are to move to hash-based signatures, and the Ethereum contracts they rely on need to migrate too.',
+                      'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
+                      a(OP_PQ, 'source', '出处')),
+                 item('ZKsync: the final check of its proofs on Ethereum uses the BN254 elliptic curve. It aims to propose a second, hash-based proof by the end of 2026.',
+                      'ZKsync：它的证明在以太坊上的最后一步验证用 BN254 椭圆曲线。目标是 2026 年底前提交第二套纯哈希证明的升级提案。',
+                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
+                      'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
+                      a(LINEA_PQ, 'source', '出处'))]}]},
+            {'id': 'what-to-do', 'h': {'en': 'What a holder can do now', 'zh': '持币人现在能做什么'},
+             'body': [{'list': [
+                 item('Arbitrum, Base, OP Labs, ZKsync and Linea each write that users need to do nothing today.',
+                      'Arbitrum、Base、OP Labs、ZKsync、Linea 都写明：用户今天不需要做任何事。', arb, base, op, zks, lin),
+                 item('OP Labs adds, for holders of large wallets, what it calls “bunker mode”.', 'OP Labs 另外向大额钱包持有者提到它所说的 “bunker mode”。', a(OP_PQ, 'source', '出处')),
+                 item('ethereum.org: “Never share your recovery phrase with anyone who says they can make your wallet quantum-safe. That is a scam.”',
+                      '以太坊官网提醒：任何人说能让你的钱包抗量子、向你要助记词，都是骗局。', a(ETH_ORG_PQ, 'source', '出处'))]},
+                      {'p': {'en': 'A record of published statements; not a security rating, not investment advice.', 'zh': '这里只记录公开发表的说法；不是安全评级，也不是投资建议。'}},
+                      {'links': [{'href': site + 'chains/ethereum/', 'text': {lang: ANS.question(dict(by['ethereum'], ticker=''), lang) for lang in ('en', 'zh')}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?', 'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'}, 'ids': []},
+        'sf': {},
+    }
 
 
 def answer_pages(views, head, asof, gov=None):
@@ -3063,6 +3200,7 @@ def answer_pages(views, head, asof, gov=None):
                              'zh': '持币人今天能在主网上用抗量子方案签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
+                                 {'href': site + 'quantum-resistant-privacy-coins/', 'text': {'en': 'Privacy coins', 'zh': '隐私币'}},
                                  {'href': site + 'method/#stages', 'text': {'en': 'How stages are set', 'zh': '阶段怎么定'}},
                                  {'href': site + 'data/chains.csv', 'text': {'en': 'Download the data (CSV)', 'zh': '下载数据（CSV）'}}]}]},
         ],
@@ -3221,11 +3359,65 @@ def answer_pages(views, head, asof, gov=None):
                                 *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)], 'chain': mark(btc)}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
-                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
+                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a Bitcoin or Ethereum address', 'zh': '查一个比特币或以太坊地址'}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
                                  {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
         ],
         'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
         'sf': {'n': total, 'u': use},
+    })
+    pages.append(layer2_page(views))  # 0.7.30: Ethereum layer 2s, which have no chain page each
+    # 4. (0.7.31) which privacy coins are quantum resistant? For each one we track, two answers that must not be mixed: could coins be
+    # stolen, and could past payments be read (data/privacy-coins.json, each from a primary source). Its own question and heading, so
+    # it does not compete with the list page; coins we do not track are named as not checked, never given a stage
+    pc, at = privacy_coins(), {v['id']: v for v in views}
+    moved = [f"{c['id']} (written at stage {c['stage']}, now {at[c['id']]['stage'] if c['id'] in at else 'not listed'})" for c in pc['coins'] if c['id'] not in at or at[c['id']]['stage'] != c['stage']]
+    if moved:
+        sys.exit(f"{PRIVACY_COINS}: rewrite the answers and their stage: {', '.join(moved)}")
+    for x in pc['pending']:
+        if x['id'] in at:  # listed since: the page says it has no answer yet, and the build goes on
+            print(f"WARNING {PRIVACY_COINS}: {x['id']} is listed now: write its two answers and move it to `coins`")
+    P_LABEL = {'theft': {'en': 'Theft: ', 'zh': '被偷：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
+
+    def privacy_item(c, k):
+        text = {lang: f"{P_LABEL[k][lang]}{c[k][lang]}" for lang in ('en', 'zh')}
+        return {'text': text, 'src': c[k]['src']} if c[k].get('src') else text
+    # the coin (its mark, name and page, as on the list page), then its two answers
+    p_coin = lambda v: {'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': v['ticker']}
+    privacy_block = lambda c: {'coin': p_coin(at[c['id']]), 'list': [privacy_item(c, 'theft'), privacy_item(c, 'past')]}
+    p_old, p_new = [c for c in pc['coins'] if c['group'] == 'classical'], [c for c in pc['coins'] if c['group'] == 'native']
+    names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
+    pages.append({
+        'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
+        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
+                    'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
+        'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
+        'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
+        'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
+                 'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
+        'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
+                       'The large privacy coins do not protect private payments with it yet: Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. '
+                       'Past payments are a separate matter: a later upgrade cannot hide what is already on chain.',
+                 'zh': f"从一开始就用抗量子密码的隐私币有 {names(p_new, 'zh')}，但都是小币。"
+                       '大的隐私币还没有用它保护隐私付款：Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。'
+                       '过去的付款是另一回事：已经在链上的内容，以后再升级也藏不回去。'},
+        'sections': [
+            {'id': 'larger', 'h': {'en': 'Privacy coins that still need an upgrade', 'zh': '还需要升级的隐私币'},
+             'tl': {'en': 'Two questions for each: could a quantum computer steal coins, and could it read past payments?', 'zh': '每个币两个问题：量子计算机会不会偷走币，会不会读出过去的付款。'},
+             'body': [privacy_block(c) for c in p_old]},
+            {'id': 'built-in', 'h': {'en': 'Privacy coins built on post-quantum cryptography', 'zh': '一开始就用抗量子密码的隐私币'}, 'body': [privacy_block(c) for c in p_new]},
+            {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
+             'body': [{'list': [{'text': {'en': f"Among the ten largest privacy coins on CoinGecko, we have not checked {join(pc['not_checked'], 'en')}. That says nothing about them.",
+                                          'zh': f"CoinGecko 市值前十的隐私币里，我们没有查过 {join(pc['not_checked'], 'zh')}。这不代表它们好或不好。"}, 'src': [pc['not_checked_src']]},
+                               *({'text': {'en': f"{x['name']}: we have not answered these two questions yet.", 'zh': f"{x['name']} 的这两个问题，我们还没有写结论。"} if x['id'] in at else
+                                   {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
+                                  'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'its page', 'zh': '它的页面'} if x['id'] in at else {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
+                      {'p': not_rating},
+                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
+                                 {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '隐私币抗量子吗？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
+        'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })
     for p in pages:
         check_text_doc(p, f'answer page {p["slug"]}')
@@ -3415,7 +3607,7 @@ def main():
             tok_reasons.append(r)
         tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
 
-    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
+    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
@@ -3539,7 +3731,7 @@ def main():
                                       'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
             if d.get('qa'):  # an answer page (answer_pages): its question answered by its first paragraph, and the chains it lists
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
-                ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
+                ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': d['qa'].get('day') or asof,
                        'mainEntity': [{'@type': 'Question', 'name': d['qa']['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': d['lede'], 'url': url}}]}]
                 if d['qa']['ids']:
                     by = {v['id']: v for v in views}
@@ -3790,6 +3982,7 @@ def main():
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang, rel)
+        tool = (d.get('doc') or {}).get('tool')  # 0.7.31: a page with a tool: its own script, no analytics (a reader types an address there), the tool's hosts in its policy
         if not title:  # 0.7.5 pages: the page's own heading
             h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
             title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
@@ -3828,7 +4021,8 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps')}),  # the stream is in the HTML; nothing in the browser draws it again
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
-            'analytics': CF_BEACON if args.analytics else '',
+            'analytics': CF_BEACON if args.analytics and not tool else '',
+            'tool': TOOL_JS.replace('{src}', f'{base}assets/{tool}.js?v={version}') if tool else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(r.get('alt') or title),  # what the page's share image says (say.js)
         }
@@ -3844,7 +4038,7 @@ def main():
         page = page.replace('\x00css\x00', css)
         if d.get('wpage') or NOINDEX.match(rel):
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
-        page = add_csp(page, args.analytics)
+        page = add_csp(page, args.analytics and not tool, TOOL_HOSTS.get(tool, ()))
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')

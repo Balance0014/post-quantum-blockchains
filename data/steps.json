@@ -1686,6 +1686,124 @@
     "en": "Account scheme not chosen; a hybrid design",
     "url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/"
    }
+  },
+  "sonic": {
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "testnet",
+     "zh": "抗量子的验证者密钥和测试网",
+     "en": "Post-quantum validator keys and a test network",
+     "set_by": "team",
+     "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "unmerged",
+    "covers": "none",
+    "zh": "只做了准备，还没合并",
+    "en": "Groundwork only, not merged",
+    "url": "https://github.com/0xsoniclabs/sonic/pull/1404"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap"
+   }
+  },
+  "neo": {
+   "need": {
+    "zh": "一份抗量子提案（NEP）合并，现在都是草案",
+    "en": "A post-quantum proposal (NEP) merged; today all are drafts"
+   },
+   "code": {
+    "state": "merged",
+    "covers": "contracts_only",
+    "url": "https://github.com/neo-project/neo/pull/4929"
+   },
+   "proposal": {
+    "kind": "open",
+    "url": "https://github.com/neo-project/proposals/pull/251"
+   }
+  },
+  "zano": {
+   "targets": [
+    {
+     "date": "2026-12-28",
+     "due": "testnet",
+     "zh": "Gateway 密钥上测试网",
+     "en": "Gateway keys on testnet",
+     "set_by": "team",
+     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
+     "checked": true,
+     "say": {
+      "zh": "2026-12-22 这一周",
+      "en": "Week of 22 Dec 2026"
+     }
+    }
+   ],
+   "code": {
+    "state": "unmerged",
+    "covers": "accounts",
+    "url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://blog.zano.org/zanos-post-quantum-roadmap/"
+   }
+  },
+  "mina": {
+   "need": {
+    "zh": "一份抗量子提案（MIP）合并，或团队发布协议规范",
+    "en": "A post-quantum proposal (MIP) merged, or a specification from the team"
+   },
+   "targets": [
+    {
+     "date": "2027-02",
+     "due": "mainnet",
+     "zh": "公钥改成哈希，还不是抗量子签名",
+     "en": "Public keys kept behind hashes; not a post-quantum signature yet",
+     "set_by": "team",
+     "url": "https://www.o1labs.org/blog/path-to-post-quantum-security",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://www.o1labs.org/blog/path-to-post-quantum-security"
+   }
+  },
+  "kusama": {
+   "plan": {
+    "url": "https://forum.polkadot.network/t/13232"
+   },
+   "need": {
+    "zh": "一份写明用于 Kusama 的抗量子提案合并",
+    "en": "A post-quantum proposal merged that names Kusama"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://forum.polkadot.network/t/13232"
+   }
+  },
+  "naoris": {
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "公开主网",
+     "en": "Public mainnet",
+     "set_by": "team",
+     "url": "https://www.naox.org/build",
+     "checked": true
+    }
+   ]
   }
  }
 }

@@ -147,6 +147,25 @@ real = json.loads((ROOT / 'data' / 'stage-triggers.json').read_text(encoding='ut
 allc = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
 check(st.problems(real, allc) == [], f'data/stage-triggers.json: {st.problems(real, allc)[:5]}')
 
+# Zano's explorer counts transactions per block; a Gateway address is in gw_addr of an input or output (12-23)
+def zano(gw):
+    def get(url, body=None):
+        if 'get_info' in url:
+            return {'result': {'height': 11}}
+        if 'get_blocks_details' in url:
+            return [{'tr_count': '2' if n == 0 else '1', 'prev_id': f'h{n}'} for n in range(3)]
+        assert url.endswith('/get_main_block_details/h1'), url
+        return {'transactions_details': [{'ins': json.dumps([{'gw_addr': ''}]), 'outs': json.dumps([{'gw_addr': gw}])}]}
+    real, st.http_json = st.http_json, get
+    try:
+        return st.read({'type': 'zano_gateway', 'url': 'x', 'blocks': 3})[0]
+    finally:
+        st.http_json = real
+
+
+check(zano('gwZ') is True, 'planted fault not caught: a Gateway transaction on the Zano testnet')
+check(zano('') is False, 'the Zano probe fires with no Gateway address')
+
 if fails:
     print('FAIL ' + '\nFAIL '.join(fails))
     sys.exit(1)

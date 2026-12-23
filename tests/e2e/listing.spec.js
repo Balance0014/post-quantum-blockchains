@@ -72,7 +72,7 @@ test.describe('watchlist', () => {
     await expect(row.locator('th a img, th a svg, th a .ci, th a [class*=ic]').first()).toBeAttached();
     await expect(row.locator('.wtag')).toHaveCount(0);
     await expect(row.locator('td')).toHaveCount(3);
-    expect(await row.innerText()).not.toMatch(/2026-12-17|Since|起/);
+    expect(await row.innerText()).not.toMatch(/2026-12-17|Since/); // the day it was put on the list is not shown; the day a missing point can first be met is ("from 2026-12-25")
     expect((await row.locator('td').allInnerTexts()).join(' ').length).toBeLessThan(120);
     // the rule: one short line on a desktop wide enough, no stacked cards
     if ((page.viewportSize() || {}).width >= 1000) expect((await row.boundingBox()).height).toBeLessThan(80);

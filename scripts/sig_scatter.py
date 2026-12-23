@@ -154,6 +154,7 @@ RULES = (
     (r'^Dilithium', r'Dilithium3', 'dilithium3'),
     (r'^Dilithium', r'Dilithium5', 'dilithium5'),
     (r'^UOV', r'OV-Ip', 'uovip'),
+    (r'^UOV$', r'UOV-Is-pkc', 'uovc'),
     (r'^Rainbow$', r'Rainbow\(16,72,8,48\)', 'raq-rb-16-72-8-48'),
     (r'^Rainbow$', r'Rainbow\(256,104,8,64\)', 'raq-rb-256-104-8-64'),
     (r'^Rainbow$', r'Rainbow\(256,148,8,96\)', 'raq-rb-256-148-8-96'),
@@ -221,14 +222,18 @@ def size_ids_of(row):
     return []
 
 
+# the parameter sets whose words no rule below turns into Chinese
+PARAMS_ZH = {'parameter set not stated': '未写明参数集', 'as defined in EIP-8141': '按 EIP-8141 的定义', 'BLAKE3, w=16 bits, 18 chains, 576 B': 'BLAKE3、w=16 位、18 条哈希链、576 B',
+             'BLAKE3, tree height 10 by default, 20 at most': 'BLAKE3、树高默认 10、最多 20', 'SHA-256, n=32, w=16, height 20 (65 B, 2820 B)': 'SHA-256、n=32、w=16、树高 20（65 B、2820 B）'}
+
+
 def params_zh(p):
     """A parameter set as a Chinese page writes it: the exact technical name as it is, the few English words around it in Chinese.
     One home for it: the signature table, its share image and the ML-DSA page read this."""
-    if p == 'parameter set not stated':
-        return '没有写明参数'
-    p, src = re.sub(r'(\S+) signatures\b', r'\1 次签名', p).replace('padded', '填充格式'), p
-    z = re.sub(r'\bheight (\d+)', r'树高 \1', re.sub(r'^as defined in (\S+)$', r'以 \1 的定义为准', p))
-    return p if z == p == src else z.replace(', ', '，').replace(' (', '（').replace(')', '）')
+    if p in PARAMS_ZH:
+        return PARAMS_ZH[p]
+    z = re.sub(r'\bheight (\d+)', r'树高 \1', re.sub(r'(\S+) signatures\b', r'\1 次签名', p).replace('padded', '填充格式'))
+    return p if z == p else z.replace(', ', '、').replace(' (', '（').replace(')', '）')
 
 
 def skip_reason(row):
@@ -242,6 +247,10 @@ def skip_reason(row):
         return 'parameter range, not one encoding'
     if row.get('scheme') == 'Dilithium' and '(5,4,5,275,96)' in (row.get('params') or ''):
         return 'pre-standard Dilithium round 2; sizes not in the round 3 table'
+    if row.get('scheme') == 'SQIsign':
+        return 'no size record for this candidate yet'
+    if row.get('track') == 'custom' and (row.get('params') or '').startswith('BLAKE3'):
+        return "hash-based with the project's own parameters"
     return 'no matching size record'
 
 

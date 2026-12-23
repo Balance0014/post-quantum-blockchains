@@ -86,7 +86,7 @@ def undated(text, d, lang):
     if lang == 'zh':
         for a, b in ((f'自 {d} 起，', ''), (f'自 {d} 起', ''), (f'自 {d} ', '自'), (f'已于 {d} ', '已'), (f'于 {d} ', ''), (f'（{d}）', ''), (f'（{d}，', '（'), (f'{d}，', ''), (f' {d} 的', '的'), (f' {d} ', ' ')):
             text = text.replace(a, b)
-        return text.strip()
+        return re.sub(r'(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])', '', text.strip())  # "官网 2026-12-11 发布": no gap where the day was
     y, m, day = d.split('-')
     for D in (d, f'{int(day)} {MON[int(m) - 1]} {y}', f'{calendar.month_name[int(m)]} {int(day)}, {y}', f'{int(day)} {calendar.month_name[int(m)]} {y}'):
         text = re.sub(rf'^(?:Since|On|From) {re.escape(D)},? (\w)', lambda x: x.group(1).upper(), text)
@@ -178,13 +178,13 @@ def errors(doc, chains):
             out.append(f'{cid}.proposal: kind ({", ".join(PROPOSAL)}) and an https url')
         if k is not None and (k.get('state') not in (*CODE, 'no_record') or k.get('state') != 'no_record' and not both(k) and not CODE[k['state']] or 'url' in k and not str(k['url']).startswith('https://')):
             out.append(f'{cid}.code: state (no_record, {", ".join(CODE)}), an https url; en and zh where the state alone does not say it')
-        if c['stage'] in (1, 2) and LST.is_listed(c) and k is None:
-            out.append(f'{cid}.code: at stage 1 and 2 (state no_record when there is none)')
     # a chain holders have to turn it on for says with what, and what becomes of the coins they hold (the list page and the comparison)
     for cid, c in by.items():
+        r = doc['chains'].get(cid) or {}
+        if c['stage'] in (1, 2) and LST.is_listed(c) and not r.get('code'):
+            out.append(f'{cid}.code: at stage 1 and 2 (state no_record when there is none)')
         if c['stage'] != 4 or not LST.is_listed(c):
             continue
-        r = doc['chains'].get(cid) or {}
         tool, old = r.get('tool') or {}, r.get('old_coins') or {}
         if not both(tool) or tool.get('kind') not in TOOLS or not str(tool.get('url')).startswith('https://'):
             out.append(f'{cid}.tool: at stage 4: kind ({", ".join(TOOLS)}), en, zh and an https url')

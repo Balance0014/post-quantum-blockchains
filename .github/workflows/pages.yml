@@ -48,6 +48,19 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py _site
+      # docs/archive.md: the archived pictures are made smaller here, then the site is measured as it will be deployed
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/archive-png
+          key: archive-png-${{ hashFiles('scripts/shrink_archive.py', 'archive/v/*/SHA256SUMS') }}
+          restore-keys: archive-png-
+      - name: Make the archived pictures smaller, then check the size of the whole site
+        run: |
+          # a roll back to a commit from before these scripts builds as it did then
+          [ -f scripts/shrink_archive.py ] || exit 0
+          pip install --quiet Pillow==12.3.0
+          python3 -B scripts/shrink_archive.py _site --cache "$RUNNER_TEMP/archive-png"
+          python3 -B scripts/site_size.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

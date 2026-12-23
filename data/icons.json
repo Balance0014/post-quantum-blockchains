@@ -441,6 +441,38 @@
   "neural-engine-byte": {
    "github": "SilasEigen",
    "src": "https://neuralenginebyte.org/apple-touch-icon.png"
+  },
+  "sonic": {
+   "github": "0xsoniclabs",
+   "src": "https://github.com/0xsoniclabs.png"
+  },
+  "neo": {
+   "github": "neo-project",
+   "src": "https://github.com/neo-project.png"
+  },
+  "zano": {
+   "github": "hyle-team",
+   "src": "https://github.com/hyle-team.png"
+  },
+  "mina": {
+   "github": "MinaProtocol",
+   "src": "https://github.com/MinaProtocol.png"
+  },
+  "kusama": {
+   "github": "polkadot-fellows",
+   "src": "https://kusama.network/apple-icon.png"
+  },
+  "btx": {
+   "github": "btxchain",
+   "src": "https://btx.dev/apple-touch-icon.png"
+  },
+  "midstate": {
+   "github": "ciphernom",
+   "src": "https://raw.githubusercontent.com/ciphernom/midstate/d7dab18d3b33ae3736208b5249b6435483a372a0/wasm-wallet/icon-192.png"
+  },
+  "naoris": {
+   "github": "naorisprotocol",
+   "src": "https://www.naox.org/favicon-180.png"
   }
  },
  "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry).",

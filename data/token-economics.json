@@ -3563,6 +3563,220 @@
    ],
    "basis": "fetched",
    "checked_at": "2026-12-22"
+  },
+  "sonic": {
+   "name": "Sonic",
+   "consensus": "PoS",
+   "consensus_detail": "Validators stake the S token; SonicCS is the DAG-based consensus (Sonic blog)",
+   "supply_cap": "unverified",
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "Staking rewards are newly issued S; 5% of every transaction fee is burned. No maximum supply is stated in the page read.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.soniclabs.com/introduction",
+     "quote": "used for paying transaction fees, staking, running validators"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.soniclabs.com/sonic/s-token",
+     "quote": "Staking rewards are newly issued S tokens."
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.soniclabs.com/sonic/s-token",
+     "quote": "5% of every transaction fee paid on Sonic is burned."
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "sources": [
+    "https://docs.soniclabs.com/introduction",
+    "https://docs.soniclabs.com/sonic/s-token"
+   ]
+  },
+  "neo": {
+   "name": "Neo",
+   "consensus": "BFT",
+   "consensus_detail": "dBFT consensus by a small validator set; the node ships a DBFT plugin and the mainnet configuration sets 7 validators",
+   "supply_cap": 100000000,
+   "issuance": "fixed-supply",
+   "burn": "unverified",
+   "issuance_detail": "All 100,000,000 NEO exist from genesis; the token contract returns that constant as the total supply.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/neo-project/neo-node/blob/master-n3/src/Neo.CLI/config.mainnet.json",
+     "quote": "\"ValidatorsCount\": 7"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/NeoToken.cs#L76",
+     "quote": "TotalAmount = 100000000 * Factor"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "sources": [
+    "https://github.com/neo-project/neo-node/blob/master-n3/src/Neo.CLI/config.mainnet.json",
+    "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/NeoToken.cs#L76"
+   ]
+  },
+  "zano": {
+   "name": "Zano",
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "consensus": "Hybrid",
+   "consensus_detail": "Hybrid PoW and PoS (Zarcanum)",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
+   "burn": true,
+   "issuance_detail": "Transaction fees are burned; the issuance rule was not read for this entry.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
+     "quote": "the network will keep running on the hybrid Zarcanum consensus (mining plus private staking)"
+    },
+    {
+     "field": "burn",
+     "url": "https://zano.org/",
+     "quote": "Fees Burned 100%"
+    }
+   ],
+   "sources": [
+    "https://blog.zano.org/zanos-post-quantum-roadmap/",
+    "https://zano.org/"
+   ]
+  },
+  "mina": {
+   "name": "Mina Protocol",
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "consensus": "PoS",
+   "consensus_detail": "Ouroboros proof of stake",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
+   "burn": "unverified",
+   "issuance_detail": "No first-hand statement of the supply rules was read.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.minaprotocol.com/mina-protocol/proof-of-stake",
+     "quote": "is a version of the Ouroboros Praos protocol, extended and modified slightly"
+    }
+   ],
+   "sources": [
+    "https://docs.minaprotocol.com/mina-protocol/proof-of-stake"
+   ]
+  },
+  "kusama": {
+   "name": "Kusama",
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "consensus": "PoS",
+   "consensus_detail": "Nominated proof of stake, BABE and GRANDPA",
+   "supply_cap": "unverified",
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "Set to 10% annual inflation, per the Polkadot wiki.",
+   "evidence": [
+    {
+     "field": "issuance",
+     "url": "https://developers.polkadot.com/wiki/kusama/kusama-inflation/",
+     "quote": "KSM is an inflationary token. Inflation is set to be 10% annually."
+    }
+   ],
+   "sources": [
+    "https://developers.polkadot.com/wiki/kusama/kusama-inflation/"
+   ]
+  },
+  "btx": {
+   "name": "BTX",
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "consensus": "PoW",
+   "consensus_detail": "MatMul proof of work",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": "unverified",
+   "issuance_detail": "Money cap set in the consensus code, with halving every 525,000 blocks.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/README.md",
+     "quote": "proof of work with **MatMul PoW**"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/consensus/amount.h#L26",
+     "quote": "MAX_MONEY = 21000000 * COIN"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L718",
+     "quote": "nSubsidyHalvingInterval = 525000"
+    }
+   ],
+   "sources": [
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/README.md",
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/consensus/amount.h#L26",
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L718"
+   ]
+  },
+  "midstate": {
+   "name": "Midstate",
+   "basis": "fetched",
+   "checked_at": "2026-12-23",
+   "consensus": "PoW",
+   "consensus_detail": "Midstate Walk proof of work from block 371,500 (a BLAKE3 hash chain before it)",
+   "supply_cap": "unverified",
+   "issuance": "other",
+   "burn": true,
+   "issuance_detail": "Halvings end at block 15,768,000, then a tail of 1 MDS per block; data burns destroy value. From block 530,000 the subsidy of a block with no registered bond tapers, and 1/64 of each block's subsidy goes to bonds on a fixed list.",
+   "evidence": [
+    {
+     "field": "issuance",
+     "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md",
+     "quote": "After the halvings end at block 15,768,000, a tail of 1 MDS per block continues."
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md",
+     "quote": "value destroyed by data burns"
+    },
+    {
+     "field": "issuance_detail",
+     "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md",
+     "quote": "From 530,000 every block pays 1/64 of its subsidy to one of them"
+    }
+   ],
+   "sources": [
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md",
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md"
+   ]
+  },
+  "naoris": {
+   "name": "Naoris Protocol",
+   "consensus": "unverified",
+   "consensus_detail": "The project site says 16 validator nodes and 12 s blocks on an invite-only pre-mainnet",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
+   "burn": "unverified",
+   "issuance_detail": "No first-hand statement of the supply rules was read.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://www.naox.org/build",
+     "quote": "Invite-only Pre-Mainnet runs across 16 US & EU validator nodes"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-22",
+   "sources": [
+    "https://www.naox.org/build"
+   ]
   }
  }
 }

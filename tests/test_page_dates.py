@@ -122,7 +122,9 @@ class Sitemap(unittest.TestCase):
                 elif isinstance(x, dict) and k in ('height', 'h') and isinstance(v, int):
                     x[k] = v + 7000
         higher(doc)
-        net.write_text(json.dumps(doc, ensure_ascii=False, indent=1).replace(day, nxt), encoding='utf-8')
+        # a full patrol reads every chain again and dates its run: a partial run (12-23) left readings of different days, and the site's date is their oldest
+        read_again = re.sub(r'("(?:queried_at|checked_at)_utc": ")\d{4}-\d{2}-\d{2}', lambda m: m.group(1) + nxt, json.dumps(doc, ensure_ascii=False, indent=1))
+        net.write_text(read_again.replace(day, nxt), encoding='utf-8')
         chains = root / 'data/chains.json'
         c = json.loads(chains.read_text(encoding='utf-8'))
         cap = root / 'data/market_cap.json'

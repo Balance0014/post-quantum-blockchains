@@ -2564,8 +2564,8 @@
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
-    "en": "On Edgenet, a separate test cluster run by the Solana Foundation, accounts can sign transactions and pay fees with ML-DSA-44; not on testnet, devnet or mainnet.",
-    "zh": "Edgenet 是 Solana 基金会运行的单独测试集群，账户在上面可以用 ML-DSA-44 签交易、付手续费；测试网、devnet 和主网都没有。"
+    "en": "On Edgenet, a separate test cluster run by the Solana Foundation, accounts can sign transactions and pay fees with ML-DSA-44; not on Solana's standing testnet, devnet or mainnet.",
+    "zh": "Edgenet 是 Solana 基金会运行的单独测试集群，账户在上面可以用 ML-DSA-44 签交易、付手续费；Solana 常设的测试网、devnet 和主网都没有。"
    },
    "test_network": {
     "name": "Edgenet",
@@ -2586,8 +2586,8 @@
     "zh": "单独的测试集群上：ML-DSA-44"
    },
    "avail_note": {
-    "en": "On a separate test cluster only, not testnet, devnet or mainnet",
-    "zh": "只在单独的测试集群上，测试网、devnet 和主网都没有"
+    "en": "On a separate public test network only, not mainnet",
+    "zh": "只在单独的公开测试网上，主网没有"
    },
    "consensus": {
     "en": "Proof of Stake (PoS)",
@@ -3159,8 +3159,8 @@
      "zh": "波场的公共测试网 Nile 已启用 Falcon-512；主网账户仍用 ECDSA 签名。"
     },
     "watch": {
-     "en": "The latest mainnet release has no post-quantum switch, and the code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
-     "zh": "最新主网版本没有抗量子开关，代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
+     "en": "The code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
+     "zh": "代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
     },
     "can": {
      "en": "Falcon-512 accounts are switched on only in the Nile testnet. Mainnet holders have no post-quantum option yet.",
@@ -4781,7 +4781,18 @@
     "https://github.com/dogecoin/dogecoin/blob/master/README.md",
     "https://dogecoin.com/",
     "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
-   ]
+   ],
+   "exposure": {
+    "figure": "72.1% of spendable DOGE",
+    "figure_zh": "可花费 DOGE 的 72.1%",
+    "en": "DOGE behind a public key or script already on chain, counted by the author of an unmerged draft proposal at block 6,467,423. The other 27.9% is at addresses never spent from. We have not repeated the count.",
+    "zh": "指公钥或脚本已在链上公开的 DOGE，由一份未合并提案草案的作者在第 6,467,423 个区块统计。其余 27.9% 在从未花过的地址里。我们没有重算。",
+    "publisher": "Unmerged draft proposal #14",
+    "publisher_zh": "提案草案 #14",
+    "date": "2026-12-18",
+    "source_url": "https://github.com/dogecoin/dips/blob/442d8e60cbc7d33705f29fcc161ba4d209c64277/dip-xanimo-pqrescue.mediawiki",
+    "grade": "primary"
+   }
   },
   {
    "id": "monero",
@@ -4958,7 +4969,7 @@
      "date": "2026-12-11",
      "who": "Monero",
      "relation": {
-      "en": "Official Monero project's main X account account",
+      "en": "Official Monero project's main X account",
       "zh": "Monero project's main X account 官方号"
      },
      "role": "community",
@@ -33722,6 +33733,1706 @@
     "zh": "节点代码库里的命令行钱包 neb-wallet",
     "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-wallet/src/main.rs#L46-L56"
    }
+  },
+  {
+   "id": "sonic",
+   "name": "Sonic",
+   "zh_name": null,
+   "aliases": [
+    "Fantom",
+    "FTM",
+    "S"
+   ],
+   "pinyin": [],
+   "ticker": "S",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "sonic-3",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "Sonic Labs' own roadmap (2026-12-10) plans ML-DSA-65 validator keys and a benchmark testnet for Q1 2027; nothing is live and no proposal is merged.",
+    "zh": "Sonic Labs 自己的路线图（2026-12-10）计划在 2027 年第一季度提供 ML-DSA-65 验证者密钥和基准测试网；目前没有任何功能上线，也没有合并的提案。"
+   },
+   "algo": {
+    "en": "None yet (planned: ML-DSA-65 for validators; ML-DSA-44 and SLH-DSA-SHA2-128s named as options)",
+    "zh": "尚无（计划：验证者用 ML-DSA-65；ML-DSA-44 和 SLH-DSA-SHA2-128s 列为备选）"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · SonicCS (DAG-based)",
+    "zh": "权益证明（PoS）· SonicCS（基于 DAG）"
+   },
+   "holder_can_use_today": {
+    "en": "Accounts use secp256k1 (ECDSA) signatures only.",
+    "zh": "账户只用 secp256k1（ECDSA）签名。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Sonic's roadmap says post-quantum validator signatures arrive with a hard fork; validator public keys carry a one-byte type so further schemes can be added.",
+    "zh": "Sonic 路线图称抗量子验证者签名随硬分叉上线；验证者公钥带 1 字节类型前缀，以便日后加入其他方案。"
+   },
+   "note": {
+    "en": "Everything in the roadmap is a plan: the documentation says designs and dates may change, and that no account migration is required today. A related open pull request (0xsoniclabs/sonic #1404, 2026-12-10) adds only the hook for Sonic-specific precompiles; no post-quantum precompile is registered.",
+    "zh": "路线图里的内容都只是计划：文档写明设计和日期可能调整，并说明现在无需迁移账户。相关的一个未合并 PR（0xsoniclabs/sonic #1404，2026-12-10）只加了 Sonic 专用预编译合约的入口，还没有注册任何抗量子预编译。"
+   },
+   "four": {
+    "today": {
+     "en": "Accounts use secp256k1 (ECDSA) signatures only.",
+     "zh": "账户只用 secp256k1（ECDSA）签名。"
+    },
+    "watch": {
+     "en": "Roadmap: post-quantum validator keys with the next hard fork and a benchmark testnet, both Q1 2027; smart-account upgrade for users in a later fork with no date.",
+     "zh": "路线图：随下一次硬分叉提供抗量子验证者密钥，并上线基准测试网，均为 2027 年第一季度；用户的智能账户升级在之后的分叉，没有日期。"
+    },
+    "can": {
+     "en": "Nothing post-quantum can be used on the network today.",
+     "zh": "目前网络上没有可用的抗量子功能。"
+    },
+    "next": {
+     "en": "A Sonic release or testnet that turns on ML-DSA validator keys, or a merged post-quantum precompile or account feature.",
+     "zh": "Sonic 发布版本或测试网开启 ML-DSA 验证者密钥，或合并抗量子预编译、账户功能。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-10",
+    "text": "Sonic Labs published \"Sonic's Post-Quantum Roadmap: What Changes and When\": validator keys with a Q1 2027 upgrade, a Q1 2027 benchmark testnet, user accounts in a later upgrade with no date.",
+    "zh": "Sonic Labs 发布《Sonic's Post-Quantum Roadmap: What Changes and When》：验证者密钥随 2027 年第一季度的升级，同期有基准测试网，用户账户放在之后的升级，没有日期。",
+    "pq": "core",
+    "news": {
+     "en": "Sonic Labs published a post-quantum roadmap: ML-DSA validator keys in Q1 2027, user accounts later.",
+     "zh": "Sonic Labs 发布抗量子路线图：2027 年第一季度上 ML-DSA 验证者密钥，用户账户随后。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-04-20",
+     "type": "research",
+     "grade": "official",
+     "name": "Sonic blog \"Sonic's Road to Quantum Resistance\": analysis that moving the SonicCS consensus to post-quantum signatures means swapping the signature scheme (Dilithium or Falcon suggested) and the hash output size; says the team will follow the Ethereum Foundation's post-quantum work. No dates or code.",
+     "zh": "Sonic 博客《Sonic's Road to Quantum Resistance》：分析 SonicCS 共识改用抗量子签名只需更换签名方案（建议 Dilithium 或 Falcon）和哈希输出长度，并称会跟进以太坊基金会的抗量子工作。没有日期，也没有代码。",
+     "status": {
+      "en": "Analysis post; no plan or code",
+      "zh": "分析文章；没有计划或代码"
+     },
+     "source_url": "https://www.soniclabs.com/blog/sonics-road-to-quantum-resistance/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sonic published a note saying its consensus could move to post-quantum signatures by swapping the signature scheme.",
+      "zh": "Sonic 发文称其共识只需更换签名方案即可转向抗量子签名。"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "type": "code",
+     "grade": "primary",
+     "name": "0xsoniclabs/sonic pull request #1404 (open): infrastructure for Sonic-specific precompiled contracts; it registers none yet and says ML-DSA-44 verification follows in a separate pull request.",
+     "zh": "0xsoniclabs/sonic 的 PR #1404（未合并）：加入 Sonic 专用预编译合约的基础设施，暂未注册任何预编译，并说明 ML-DSA-44 验证会放在另一个 PR 里。",
+     "status": {
+      "en": "Open pull request; no post-quantum code merged",
+      "zh": "未合并的 PR；没有抗量子代码合并"
+     },
+     "source_url": "https://github.com/0xsoniclabs/sonic/pull/1404",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sonic opened groundwork for a future ML-DSA verification precompile; not merged.",
+      "zh": "Sonic 为日后的 ML-DSA 验证预编译打基础；尚未合并。"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "type": "research",
+     "grade": "official",
+     "name": "Sonic Labs blog and documentation: post-quantum roadmap. Validator keys (ML-DSA-65 default; ML-DSA-44 and SLH-DSA-SHA2-128s named) with the next hard fork and a benchmark testnet in Q1 2027, a grace period for old and new validator signatures, then retirement of secp256k1 for consensus; post-quantum smart accounts and ECDSA key revocation in a later hard fork with no date. Designs and dates may change.",
+     "zh": "Sonic Labs 博客和文档：抗量子路线图。2027 年第一季度随下一次硬分叉提供验证者密钥（默认 ML-DSA-65，ML-DSA-44 和 SLH-DSA-SHA2-128s 为备选）并上线基准测试网，设宽限期同时接受新旧验证者签名，之后在共识层停用 secp256k1；抗量子智能账户和 ECDSA 密钥撤销放在之后的硬分叉，没有日期。设计和日期可能调整。",
+     "status": {
+      "en": "Official roadmap; not activated",
+      "zh": "官方路线图；未上线"
+     },
+     "source_url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sonic Labs published a post-quantum roadmap: ML-DSA validator keys in Q1 2027, user accounts later.",
+      "zh": "Sonic Labs 发布抗量子路线图：2027 年第一季度上 ML-DSA 验证者密钥，用户账户随后。"
+     }
+    }
+   ],
+   "unverified": [
+    {
+     "claim": {
+      "en": "Sonic has a post-quantum upgrade date of Q1 2027 for user accounts.",
+      "zh": "Sonic 用户账户的抗量子升级日期是 2027 年第一季度。"
+     },
+     "reason": {
+      "en": "Some news coverage blurs the two phases. Sonic's own post says the Q1 2027 target is for validator keys and the benchmark testnet; the account upgrade has no date.",
+      "zh": "部分媒体把两个阶段混在一起。Sonic 自己的文章说 2027 年第一季度的目标是验证者密钥和基准测试网；账户升级没有日期。"
+     },
+     "url": "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/"
+    }
+   ],
+   "searched": [
+    "www.soniclabs.com/blog (posts to 2026-12-10), docs.soniclabs.com/technology/post-quantum-roadmap",
+    "github.com/0xsoniclabs organization code search: quantum, post-quantum, dilithium, falcon, sphincs (0 hits); issue/PR search \"ML-DSA\": 1 open pull request (#1404, no scheme registered)",
+    "github.com/Fantom-foundation (the old Opera chain): quantum.md in fantom-research and fantom-documentation, a 2018-10-23 note on the Lachesis-era chain that says XMSS and Dilithium could be plugged in; no plan, not carried into Sonic, so not counted"
+   ],
+   "sources": [
+    "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/",
+    "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+    "https://github.com/0xsoniclabs/sonic"
+   ],
+   "code": {
+    "repo": "0xsoniclabs/sonic"
+   },
+   "basis_cite": {
+    "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+    "label": {
+     "en": "Sonic post-quantum roadmap",
+     "zh": "Sonic 抗量子路线图"
+    },
+    "supports": "Official documentation: planned ML-DSA-65 validator keys with a hard fork and a benchmark testnet in Q1 2027; \"Designs and dates may change\"."
+   },
+   "network": {
+    "probe": {
+     "preset": "evm",
+     "url": "https://rpc.soniclabs.com"
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "view_url": "https://sonicscan.org/",
+    "source_kind": "project"
+   },
+   "last_reviewed": "2026-12-22",
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "0xsoniclabs organization: no post-quantum code merged; one open pull request prepares precompile infrastructure",
+     "zh": "0xsoniclabs 组织：没有合并任何抗量子代码；一个未合并 PR 在为预编译做基础设施",
+     "status": {
+      "en": "Plan only",
+      "zh": "仅有计划"
+     },
+     "source_url": "https://github.com/0xsoniclabs/sonic/pull/1404",
+     "nothing_found": false
+    }
+   ],
+   "intro": {
+    "en": "Sonic (S) is an EVM layer 1 secured by proof of stake; S pays transaction fees and is staked to run validators.",
+    "zh": "Sonic（S）是采用权益证明的 EVM 一层公链；S 用于支付手续费，以及质押运行验证节点。"
+   },
+   "intro_sources": [
+    "https://docs.soniclabs.com/introduction",
+    "https://docs.soniclabs.com/sonic/s-token"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Sonic roadmap, 2026-12-10",
+      "zh": "Sonic 路线图，2026-12-10"
+     },
+     "source": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+     "since_date": "2026-12-10",
+     "note": {
+      "en": "Default for validator keys in the plan.",
+      "zh": "计划中验证者密钥的默认方案。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Sonic roadmap, 2026-12-10",
+      "zh": "Sonic 路线图，2026-12-10"
+     },
+     "source": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+     "since_date": "2026-12-10",
+     "note": {
+      "en": "Named as an option.",
+      "zh": "列为备选。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Sonic roadmap, 2026-12-10",
+      "zh": "Sonic 路线图，2026-12-10"
+     },
+     "source": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+     "since_date": "2026-12-10",
+     "note": {
+      "en": "Named as an option.",
+      "zh": "列为备选。"
+     }
+    }
+   ],
+   "pq_code": "none"
+  },
+  {
+   "id": "neo",
+   "name": "Neo",
+   "zh_name": null,
+   "aliases": [
+    "NEO",
+    "Neo N3"
+   ],
+   "pinyin": [
+    "xiaoyi"
+   ],
+   "zh_aliases": [
+    "小蚁"
+   ],
+   "ticker": "NEO",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "neo",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "Neo's core repository merged post-quantum signature verifiers on 2026-12-18 behind a hardfork with no activation height; the related NEPs are unmerged drafts.",
+    "zh": "Neo 核心代码库于 2026-12-18 合并了抗量子签名验证器，放在一个没有激活高度的硬分叉之后；相关 NEP 是未合并的草案。"
+   },
+   "algo": {
+    "en": "None live (verification code merged, not activated: Falcon-1024 padded, SQIsign-I, UOV-Is-pkc)",
+    "zh": "尚未上线（验证代码已合并但未启用：Falcon-1024 padded、SQIsign-I、UOV-Is-pkc）"
+   },
+   "algo_chips": [
+    "falcon"
+   ],
+   "consensus": {
+    "en": "Byzantine fault tolerance (BFT) · dBFT",
+    "zh": "拜占庭容错（BFT）· dBFT"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum: accounts sign with ECDSA (secp256r1 by default).",
+    "zh": "没有抗量子功能：账户用 ECDSA 签名（默认 secp256r1）。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The new verification methods are gated behind the HF_Iara hardfork, which the committee switches on with a transaction to the Policy contract; no height is set.",
+    "zh": "新的验证方法放在 HF_Iara 硬分叉之后，由委员会向 Policy 合约发交易开启；目前没有设定高度。"
+   },
+   "note": {
+    "en": "The merged code adds three verification methods to the CryptoLib native contract, callable from HF_Iara. After the Huyao hardfork, later hardforks are switched on by a committee transaction recorded in the Policy contract: on testnet, where Huyao is live, the contract returned no height for Iara on 23 December; on mainnet Huyao itself is set for block 15,990,000.",
+    "zh": "合并的代码给 CryptoLib 原生合约加了三个验签方法，自 HF_Iara 起可调用。Huyao 硬分叉之后，后续硬分叉由委员会交易开启并记录在 Policy 合约里：测试网已启用 Huyao，12 月 23 日该合约对 Iara 没有返回高度；主网的 Huyao 定在区块 15,990,000。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum: accounts sign with ECDSA (secp256r1 by default).",
+     "zh": "没有抗量子功能：账户用 ECDSA 签名（默认 secp256r1）。"
+    },
+    "watch": {
+     "en": "A draft NEP series (signature registry, key derivation, wallets, hardware signer) is open by a core developer; the HF_Iara hardfork that gates the merged verifiers has no activation height.",
+     "zh": "核心开发者提交了一组 NEP 草案（签名注册表、密钥派生、钱包、硬件签名器），都未合并；放行已合并验证器的 HF_Iara 硬分叉没有激活高度。"
+    },
+    "can": {
+     "en": "A contract developer cannot call the new verifiers on mainnet or testnet: the hardfork is not scheduled.",
+     "zh": "合约开发者在主网或测试网上还不能调用新的验证器：硬分叉没有排期。"
+    },
+    "next": {
+     "en": "A merged NEP at Draft or later would mean stage 2; a testnet with HF_Iara activated and a post-quantum-signed transfer would mean stage 3.",
+     "zh": "NEP 以草案或更高状态合并，可到阶段 2；测试网激活 HF_Iara 并出现抗量子签名的转账，可到阶段 3。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-18",
+    "text": "neo-project/neo pull request #4929 merged: post-quantum signature verification (Falcon-1024 padded, SQIsign-I, UOV-Is-pkc) in CryptoLib from HF_Iara; released in node v3.11.5 on 2026-12-22 with no activation height.",
+    "zh": "neo-project/neo 的 PR #4929 已合并：CryptoLib 在 HF_Iara 起支持抗量子签名验证（Falcon-1024 padded、SQIsign-I、UOV-Is-pkc）；2026-12-22 随节点 v3.11.5 发布，没有激活高度。",
+    "pq": "core",
+    "news": {
+     "en": "Neo merged post-quantum signature verification into its core code; not yet switched on.",
+     "zh": "Neo 把抗量子签名验证合并进核心代码；尚未启用。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2025-10-22",
+     "type": "research",
+     "grade": "primary",
+     "name": "neo-project/neo issue #4239 opened by a Neo core developer: research and initial integration of post-quantum primitives, with a task list that ends in a NEP draft.",
+     "zh": "Neo 核心开发者在 neo-project/neo 开了议题 #4239：研究并初步集成抗量子原语，任务清单以 NEP 草案收尾。",
+     "status": {
+      "en": "Open research issue",
+      "zh": "研究议题（未关闭）"
+     },
+     "source_url": "https://github.com/neo-project/neo/issues/4239",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Neo opened an issue to research post-quantum cryptography.",
+      "zh": "Neo 开了议题研究抗量子密码学。"
+     }
+    },
+    {
+     "date": "2026-12-12",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "neo-project/proposals pull requests #251, #253, #255, #260 and #261 (open Draft NEPs): post-quantum signature algorithms, private key encryption, hardware signer, NEP-6 wallets and key derivation; discussion issue #246 proposes a launch registry of P-256, secp256k1 and ML-DSA-65 under a future HF_PostQuantum.",
+     "zh": "neo-project/proposals 的 PR #251、#253、#255、#260、#261（未合并的 NEP 草案）：抗量子签名算法、私钥加密、硬件签名器、NEP-6 钱包和密钥派生；讨论议题 #246 提出在未来的 HF_PostQuantum 下以 P-256、secp256k1 和 ML-DSA-65 作为初始注册表。",
+     "status": {
+      "en": "Open drafts; none merged",
+      "zh": "草案未合并"
+     },
+     "source_url": "https://github.com/neo-project/proposals/pull/251",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Neo core developer opened draft proposals for post-quantum signatures; none merged.",
+      "zh": "Neo 核心开发者提交了抗量子签名的提案草案；都未合并。"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "code",
+     "grade": "primary",
+     "name": "neo-project/neo pull request #4929 merged into master-n3 (merge commit dec2749): CryptoLib methods verifyWithFalconPadded1024, verifyWithSQIsignI and verifyWithUovIsPkc from HF_Iara, with test vectors. Present in release v3.11.5 (2026-12-22); No activation height is set for HF_Iara.",
+     "zh": "neo-project/neo 的 PR #4929 合并进 master-n3（合并提交 dec2749）：CryptoLib 自 HF_Iara 起新增 verifyWithFalconPadded1024、verifyWithSQIsignI、verifyWithUovIsPkc 三个方法，并带测试向量。代码在 2026-12-22 的 v3.11.5 发布版中；HF_Iara 没有设定激活高度。",
+     "status": {
+      "en": "Merged code; hardfork not scheduled",
+      "zh": "代码已合并；硬分叉未排期"
+     },
+     "source_url": "https://github.com/neo-project/neo/pull/4929",
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Neo merged post-quantum signature verification into its core code; not yet switched on.",
+      "zh": "Neo 把抗量子签名验证合并进核心代码；尚未启用。"
+     }
+    }
+   ],
+   "unverified": [],
+   "closed_unmerged": [
+    {
+     "name": "neo #4307 (ML-DSA65 support)",
+     "zh": "neo #4307（ML-DSA65 支持）",
+     "date": "2025-11-13",
+     "url": "https://github.com/neo-project/neo/pull/4307"
+    },
+    {
+     "name": "neo #4944 (witnesses carry post-quantum keys)",
+     "zh": "neo #4944（见证携带抗量子密钥）",
+     "date": "2026-12-17",
+     "url": "https://github.com/neo-project/neo/pull/4944"
+    }
+   ],
+   "searched": [
+    "github.com/neo-project (26 repositories): code, issue and pull request search for quantum, dilithium, ML-DSA, falcon, sphincs (2026-12-22)",
+    "neo-project/neo releases: v3.11.5 (2026-12-22) targets commit 9741ec12, which contains the merged CryptoLib.PostQuantum.cs",
+    "testnet1.neo.coz.io PolicyContract getHardforkActivationHeight (2026-12-23): no height for Iara; Huyao 21560000",
+    "mainnet1.neo.coz.io (2026-12-23): not yet at Huyao (block 15,990,000), so the method does not exist; CryptoLib has no post-quantum method on either network"
+   ],
+   "sources": [
+    "https://github.com/neo-project/neo/pull/4929",
+    "https://github.com/neo-project/proposals/pull/251",
+    "https://github.com/neo-project/neo/issues/4239",
+    "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/PolicyContract.cs"
+   ],
+   "code": {
+    "repo": "neo-project/neo"
+   },
+   "basis_cite": {
+    "url": "https://github.com/neo-project/neo/pull/4929",
+    "label": {
+     "en": "Neo pull request #4929",
+     "zh": "Neo PR #4929"
+    },
+    "supports": "Merged 2026-12-18: CryptoLib post-quantum signature verification at HF_Iara; no activation height is set."
+   },
+   "network": {
+    "probe": {
+     "url": "https://mainnet1.neo.coz.io:443",
+     "kind": "other",
+     "steps": [
+      {
+       "url": "https://mainnet1.neo.coz.io:443",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getbestblockhash",
+        "params": []
+       },
+       "extract": {
+        "hash": "result"
+       }
+      },
+      {
+       "url": "https://mainnet1.neo.coz.io:443",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getblockheader",
+        "params": [
+         "{hash}",
+         1
+        ]
+       },
+       "extract": {
+        "height": "result.index",
+        "time": "result.time"
+       }
+      }
+     ],
+     "time_fmt": "ms",
+     "height_fmt": "int"
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "probe_source": "COZ public Neo N3 RPC (mainnet1.neo.coz.io), getbestblockhash then getblockheader",
+    "view_url": "https://neotube.io/",
+    "source_kind": "community"
+   },
+   "last_reviewed": "2026-12-23",
+   "checks": [
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "Testnet Policy contract (getHardforkActivationHeight) returns no height for Iara; mainnet has not reached Huyao (block 15,990,000), so Iara cannot be scheduled there yet; the CryptoLib native contract has no post-quantum method on either network",
+     "zh": "测试网 Policy 合约（getHardforkActivationHeight）对 Iara 没有返回高度；主网尚未到 Huyao（区块 15,990,000），还不能给 Iara 排期；两个网络的 CryptoLib 原生合约里都没有抗量子方法",
+     "status": {
+      "en": "Not activated",
+      "zh": "未启用"
+     },
+     "source_url": "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/PolicyContract.cs",
+     "nothing_found": true
+    }
+   ],
+   "algo_note": {
+    "en": "Neo's own notes say a Falcon-1024 signature (1,280 bytes) is larger than a witness invocation script allows and a UOV public key is larger than a storage value; the pull request that widens those limits (#4950) is open and the one that let witnesses carry post-quantum keys (#4944) was closed unmerged. SQIsign-I is accepted only with direct basis hints (a Neo-specific consensus rule). The code is in node releases 3.11.5 and 3.11.6 (both 22 December 2026).",
+    "zh": "Neo 自己的说明写道：Falcon-1024 签名（1,280 字节）超过见证调用脚本的上限，UOV 公钥超过存储值上限；放宽这些限制的 PR（#4950）未合并，让见证携带抗量子密钥的 PR（#4944）已关闭、未合并。SQIsign-I 只接受直接基点提示（Neo 专属的共识规则）。代码已包含在 3.11.5 和 3.11.6 节点版本中（均为 2026-12-22）。"
+   },
+   "pq_code": "merged",
+   "intro": {
+    "en": "Neo (NEO) is a smart-contract layer 1 with dBFT consensus; its code library calls it a network for the “Smart Economy”.",
+    "zh": "Neo（NEO）是采用 dBFT 共识的智能合约一层公链；项目代码库称它是面向「智能经济」的网络。"
+   },
+   "intro_sources": [
+    "https://github.com/neo-project/neo/blob/v3.11.6/README.md"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-1024 (padded)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "proposed",
+     "since": {
+      "en": "Merged 2026-12-18, not switched on",
+      "zh": "2026-12-18 合并，尚未启用"
+     },
+     "source": "https://github.com/neo-project/neo/pull/4929",
+     "since_date": "2026-12-18",
+     "note": {
+      "en": "A contract verification method, before the final FIPS 206.",
+      "zh": "合约验签方法，早于 FIPS 206 定稿。"
+     },
+     "param_tag": "pre"
+    },
+    {
+     "scheme": "SQIsign",
+     "family": "isogeny",
+     "params": "SQIsign-I",
+     "param_std": true,
+     "track": "round3",
+     "role": "proposed",
+     "since": {
+      "en": "Merged 2026-12-18, not switched on",
+      "zh": "2026-12-18 合并，尚未启用"
+     },
+     "source": "https://github.com/neo-project/neo/pull/4929",
+     "since_date": "2026-12-18",
+     "note": {
+      "en": "Only direct basis hints are accepted, a Neo-specific rule.",
+      "zh": "只接受直接基点提示，是 Neo 专属规则。"
+     }
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV-Is-pkc",
+     "param_std": true,
+     "track": "round3",
+     "role": "proposed",
+     "since": {
+      "en": "Merged 2026-12-18, not switched on",
+      "zh": "2026-12-18 合并，尚未启用"
+     },
+     "source": "https://github.com/neo-project/neo/pull/4929",
+     "since_date": "2026-12-18",
+     "note": {
+      "en": "A contract verification method.",
+      "zh": "合约验签方法。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zano",
+   "name": "Zano",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "ZANO",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "zano",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "Zano published a post-quantum roadmap on 22 December 2026; experimental SLH-DSA code is unmerged, nothing is live on mainnet, and we found no post-quantum testnet transaction on 23 December.",
+    "zh": "Zano 团队 2026-12-22 发布抗量子路线图，并在未合并的分支上有实验性 SLH-DSA 代码；主网尚未启用，12 月 23 日在测试网也没查到抗量子交易。"
+   },
+   "algo": {
+    "en": "None on mainnet (the team branch adds SLH-DSA-SHAKE-128s for Gateway addresses)",
+    "zh": "主网暂无（团队分支为 Gateway 地址加入 SLH-DSA-SHAKE-128s）"
+   },
+   "algo_chips": [
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Hybrid (PoW + PoS) · Zarcanum",
+    "zh": "混合（PoW + PoS）· Zarcanum"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum on mainnet: ordinary Zano spends use elliptic-curve signatures.",
+    "zh": "主网上暂无抗量子方案：普通 Zano 支出用椭圆曲线签名。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The roadmap covers Gateway addresses first; ordinary private addresses move to a stronger elliptic curve, not to a post-quantum scheme. The post-quantum privacy protocol is a long-term goal without a date. Gateway addresses have been disabled on mainnet since 27 September 2026: a flaw in them allowed unauthorised minting, the chain was rolled back to block 3,833,000, and the team says they stay disabled until an independent audit is complete.",
+    "zh": "路线图先做 Gateway 地址；普通隐私地址先换到更强的椭圆曲线，并不是抗量子方案。抗量子隐私协议是长期目标，没有日期。Gateway 地址自 2026-09-27 起在主网停用：其中一个漏洞被用来未经授权增发，链回滚到区块 3,833,000，团队称在独立审计完成前保持停用。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum on mainnet: ordinary Zano spends use elliptic-curve signatures.",
+     "zh": "主网上暂无抗量子方案：普通 Zano 支出用椭圆曲线签名。"
+    },
+    "watch": {
+     "en": "The team says post-quantum Gateway keys reach testnet in the week of 22 December 2026; on 23 December we found no Gateway transaction in the last three days of testnet blocks.",
+     "zh": "团队称抗量子 Gateway 密钥在 2026-12-22 这一周上测试网；12 月 23 日我们查了测试网最近三天的区块，没有任何 Gateway 交易。"
+    },
+    "can": {
+     "en": "Keep the seed phrase: the roadmap plans a seed-phrase proof as an emergency way to spend old coins, still in development.",
+     "zh": "保管好助记词：路线图计划在紧急情况下用助记词证明来花旧币，仍在开发中。"
+    },
+    "next": {
+     "en": "A post-quantum transaction on testnet, and the branch being merged.",
+     "zh": "测试网上出现抗量子交易，以及分支合并。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-22",
+    "text": "Zano publishes its post-quantum roadmap and says SLH-DSA keys for Gateway addresses go to testnet in the week of 22 December 2026.",
+    "zh": "Zano 发布抗量子路线图，称 Gateway 地址的 SLH-DSA 密钥在 2026-12-22 这一周上测试网。",
+    "pq": "core",
+    "news": {
+     "en": "Zano published its quantum-resistant roadmap.",
+     "zh": "Zano 发布了抗量子路线图。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-06",
+     "type": "code",
+     "grade": "primary",
+     "name": "Experimental SLH-DSA-SHAKE-128s code added on the pq_exp branch.",
+     "zh": "pq_exp 分支加入实验性 SLH-DSA-SHAKE-128s 代码。",
+     "status": {
+      "en": "On an unmerged branch",
+      "zh": "在未合并分支上"
+     },
+     "source_url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "Zano developers added experimental quantum-resistant SLH-DSA code on a branch.",
+      "zh": "Zano 开发者在分支上加入实验性抗量子 SLH-DSA 代码。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "official",
+     "name": "Zano's post-quantum roadmap is published.",
+     "zh": "Zano 发布抗量子路线图。",
+     "status": {
+      "en": "Plan",
+      "zh": "计划"
+     },
+     "source_url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "Zano published its quantum-resistant roadmap.",
+      "zh": "Zano 发布了抗量子路线图。"
+     }
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://blog.zano.org/zanos-post-quantum-roadmap/",
+    "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
+    "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/"
+   ],
+   "network": {
+    "probe": {
+     "steps": [
+      {
+       "url": "https://explorer.zano.org/api/get_info/4294967295",
+       "method": "GET",
+       "extract": {
+        "height": "result.height",
+        "time": "result.last_block_timestamp"
+       }
+      }
+     ],
+     "url": "https://explorer.zano.org/api/get_info/4294967295"
+    },
+    "view_url": "https://explorer.zano.org/",
+    "source_kind": "project"
+   },
+   "code": {
+    "repo": "hyle-team/zano"
+   },
+   "last_reviewed": "2026-12-23",
+   "intro": {
+    "en": "Zano (ZANO) is a privacy coin and platform for confidential assets, with hybrid Proof of Work and Proof of Stake.",
+    "zh": "Zano（ZANO）是隐私币及保密资产平台，采用工作量证明与权益证明混合共识。"
+   },
+   "intro_sources": [
+    "https://zano.org/",
+    "https://blog.zano.org/zanos-post-quantum-roadmap/"
+   ],
+   "agility_note": {
+    "en": "The roadmap changes signatures by hard fork.",
+    "zh": "路线图靠硬分叉更换签名。"
+   },
+   "pq_code": "branch",
+   "checks": [
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Testnet blocks of 20 to 23 December: no Gateway transaction; the pq_exp branch is not merged; no release since 16 November",
+     "zh": "测试网 12 月 20 日至 23 日的区块：没有 Gateway 交易；pq_exp 分支未合并；11 月 16 日之后没有新版本",
+     "status": {
+      "en": "Not on testnet yet",
+      "zh": "测试网上还没看到"
+     },
+     "source_url": "https://testnet.explorer.zano.org/"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "pq_exp branch, 2026-12-06",
+      "zh": "pq_exp 分支，2026-12-06"
+     },
+     "source": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
+     "since_date": "2026-12-06",
+     "note": {
+      "en": "For Gateway addresses; not merged.",
+      "zh": "用于 Gateway 地址；未合并。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mina",
+   "name": "Mina Protocol",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "MINA",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "mina-protocol",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "o1Labs, the main client team, and the Mina website published a post-quantum plan on 11 December 2026; no quantum MIP is merged.",
+    "zh": "主要客户端团队 o1Labs 和 Mina 官网 2026-12-11 发布抗量子计划；MIP 仓库里没有合并任何量子相关提案。"
+   },
+   "algo": {
+    "en": "None yet (accounts use Schnorr signatures on the Pallas curve; no scheme chosen)",
+    "zh": "暂无（账户用 Pallas 曲线上的 Schnorr 签名；尚未选定方案）"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · Ouroboros",
+    "zh": "权益证明（PoS）· Ouroboros"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum yet: accounts use Schnorr signatures on the Pallas curve.",
+    "zh": "暂无抗量子方案：账户用 Pallas 曲线上的 Schnorr 签名。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The February 2027 step hashes public keys, which protects funds at rest only; it is not a post-quantum signature.",
+    "zh": "2027 年 2 月那一步是把公钥换成哈希，只保护没动过的资金，不是抗量子签名。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum yet: accounts use Schnorr signatures on the Pallas curve.",
+     "zh": "暂无抗量子方案：账户用 Pallas 曲线上的 Schnorr 签名。"
+    },
+    "watch": {
+     "en": "Planned: hashed public keys in February 2027. Around mid 2027, possibly June or July, an upgrade adds ECDSA signatures; o1Labs says it will consider post-quantum schemes alongside or instead of ECDSA.",
+     "zh": "计划：2027 年 2 月改用公钥哈希。约 2027 年年中（可能到 6 或 7 月）的升级加入 ECDSA 签名；o1Labs 称会考虑同时或改用抗量子签名方案。"
+    },
+    "can": {
+     "en": "Nothing to switch to yet; o1Labs says holders will need to move funds to a new hashed address to benefit from the February upgrade.",
+     "zh": "目前没有可切换的方案；o1Labs 称 2 月升级后，持币人要把资金转到新的哈希地址才能受益。"
+    },
+    "next": {
+     "en": "A merged MIP, and a chosen post-quantum signature scheme.",
+     "zh": "合并一个 MIP，并选定抗量子签名方案。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-11",
+    "text": "o1Labs publishes a reworked plan that puts post-quantum work first, with a protocol upgrade targeted for February 2027.",
+    "zh": "o1Labs 发布调整后的计划，把抗量子工作提到最前，目标 2027 年 2 月做协议升级。",
+    "pq": "core",
+    "news": {
+     "en": "Mina developers published a quantum-resistant upgrade plan for 2027.",
+     "zh": "Mina 开发团队发布 2027 年抗量子升级计划。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-11",
+     "type": "research",
+     "grade": "official",
+     "name": "o1Labs publishes the post-quantum upgrade path for Mina.",
+     "zh": "o1Labs 发布 Mina 的抗量子升级路径。",
+     "status": {
+      "en": "Plan",
+      "zh": "计划"
+     },
+     "source_url": "https://www.o1labs.org/blog/path-to-post-quantum-security",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "Mina developers published a quantum-resistant upgrade plan for 2027.",
+      "zh": "Mina 开发团队发布 2027 年抗量子升级计划。"
+     }
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://www.o1labs.org/blog/path-to-post-quantum-security",
+    "https://minaprotocol.com/blog/mina-post-quantum-security-roadmap",
+    "https://github.com/MinaProtocol/mina/blob/master/docs/specs/signatures/description.md"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://api.minascan.io/node/mainnet/v1/graphql",
+     "steps": [
+      {
+       "url": "https://api.minascan.io/node/mainnet/v1/graphql",
+       "method": "POST",
+       "body": {
+        "query": "{bestChain(maxLength:1){protocolState{consensusState{blockHeight} blockchainState{utcDate}}}}"
+       },
+       "extract": {
+        "height": "data.bestChain.0.protocolState.consensusState.blockHeight",
+        "time": "data.bestChain.0.protocolState.blockchainState.utcDate"
+       }
+      }
+     ],
+     "time_fmt": "ms"
+    },
+    "view_url": "https://minascan.io/mainnet",
+    "source_kind": "community"
+   },
+   "code": {
+    "repo": "MinaProtocol/mina"
+   },
+   "last_reviewed": "2026-12-23",
+   "intro": {
+    "en": "Mina Protocol (MINA) is a layer 1 that keeps its chain small with recursive zero-knowledge proofs and uses proof of stake.",
+    "zh": "Mina Protocol（MINA）是用递归零知识证明保持链很小的一层公链，采用权益证明。"
+   },
+   "intro_sources": [
+    "https://docs.minaprotocol.com/mina-protocol/proof-of-stake",
+    "https://www.o1labs.org/blog/path-to-post-quantum-security"
+   ],
+   "agility_note": {
+    "en": "Changes ship as protocol upgrades.",
+    "zh": "改动通过协议升级发布。"
+   },
+   "checks": [
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Checked the MIPs repository: no quantum proposal merged.",
+     "zh": "已查 MIPs 仓库：没有合并任何量子相关提案。",
+     "source_url": "https://github.com/MinaProtocol/MIPs/tree/main/MIPS",
+     "verified": true,
+     "nothing_found": true
+    }
+   ]
+  },
+  {
+   "id": "kusama",
+   "name": "Kusama",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "KSM",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "kusama",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "A Web3 Foundation research roadmap proposes post-quantum changes for Kusama first; the open draft RFC #165 is about Asset Hub and does not name Kusama.",
+    "zh": "Web3 基金会研究路线图提议抗量子改动先上 Kusama；未合并的 RFC #165 草案针对 Asset Hub，没有提到 Kusama。"
+   },
+   "algo": {
+    "en": "None yet (the RFC #165 draft proposes SLH-DSA, with Falcon hybrids later)",
+    "zh": "暂无（RFC #165 草案先提议 SLH-DSA，之后再加 Falcon 混合账户）"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · BABE + GRANDPA",
+    "zh": "权益证明（PoS）· BABE + GRANDPA"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level: KSM accounts sign with Sr25519, Ed25519 or ECDSA keys.",
+    "zh": "协议层面暂无：KSM 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "Kusama shares its code and plans with Polkadot; no date for Kusama was found.",
+    "zh": "Kusama 与 Polkadot 共用代码和计划；没找到 Kusama 的日期。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level: KSM accounts sign with Sr25519, Ed25519 or ECDSA keys.",
+     "zh": "协议层面暂无：KSM 账户用 Sr25519、Ed25519 或 ECDSA 密钥签名。"
+    },
+    "watch": {
+     "en": "No dates. A 2025 Web3 Foundation research roadmap proposes applying post-quantum changes to Kusama first; a researcher's personal note of December 2026 says testnets, then Kusama.",
+     "zh": "没有日期。Web3 基金会 2025 年的研究路线图提议抗量子改动先上 Kusama；一位研究员 2026 年 12 月的个人意见是先测试网、再 Kusama。"
+    },
+    "can": {
+     "en": "Nothing to switch to yet.",
+     "zh": "目前没有可切换的方案。"
+    },
+    "next": {
+     "en": "RFC #165 being merged, and post-quantum code in polkadot-sdk or the Fellowship runtimes.",
+     "zh": "RFC #165 合并，以及 polkadot-sdk 或 Fellowship runtime 出现抗量子代码。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-04",
+    "text": "A Polkadot researcher writes, in a personal capacity, that consensus key upgrades would be assessed on testnets and then on Kusama.",
+    "zh": "一位 Polkadot 研究员以个人身份写道：共识密钥升级先在测试网评估，再上 Kusama。",
+    "pq": "core",
+    "news": {
+     "en": "A Polkadot researcher, speaking personally, said quantum-resistant consensus upgrades would be tried on testnets, then Kusama.",
+     "zh": "一位 Polkadot 研究员以个人身份称：抗量子共识升级先上测试网，再上 Kusama。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2025-06-05",
+     "type": "research",
+     "grade": "official",
+     "name": "Web3 Foundation research roadmap proposes applying post-quantum changes first to Kusama.",
+     "zh": "Web3 基金会研究路线图提议抗量子改动先上 Kusama。",
+     "status": {
+      "en": "Plan",
+      "zh": "计划"
+     },
+     "source_url": "https://forum.polkadot.network/t/13232",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "A research roadmap proposed applying quantum-resistant changes to Kusama first.",
+      "zh": "研究路线图提议抗量子改动先在 Kusama 上做。"
+     }
+    },
+    {
+     "date": "2026-04-13",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "RFC #165, hash-based and hybrid post-quantum accounts, opened as a draft.",
+     "zh": "RFC #165（基于哈希的抗量子账户和混合抗量子账户）以草案形式提出。",
+     "status": {
+      "en": "Open draft",
+      "zh": "未合并草案"
+     },
+     "source_url": "https://github.com/polkadot-fellows/RFCs/pull/165",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "A Polkadot Fellowship draft proposes quantum-resistant accounts on Asset Hub; its text does not name Kusama.",
+      "zh": "Polkadot Fellowship 的一份草案提出在 Asset Hub 上做抗量子账户；草案正文没有提到 Kusama。"
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "type": "research",
+     "grade": "official",
+     "name": "A Polkadot researcher writes, in a personal capacity, that consensus key upgrades would be assessed on testnets and then on Kusama.",
+     "zh": "一位 Polkadot 研究员以个人身份写道：共识密钥升级先在测试网评估，再上 Kusama。",
+     "status": {
+      "en": "Statement",
+      "zh": "说明"
+     },
+     "source_url": "https://forum.polkadot.network/t/19829",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "A Polkadot researcher, speaking personally, said quantum-resistant consensus upgrades would be tried on testnets, then Kusama.",
+      "zh": "一位 Polkadot 研究员以个人身份称：抗量子共识升级先上测试网，再上 Kusama。"
+     }
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://forum.polkadot.network/t/13232",
+    "https://forum.polkadot.network/t/19829",
+    "https://github.com/polkadot-fellows/RFCs/pull/165"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://kusama-rpc.polkadot.io",
+     "steps": [
+      {
+       "url": "https://kusama-rpc.polkadot.io",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "chain_getHeader",
+        "params": []
+       },
+       "extract": {
+        "height": "result.number"
+       }
+      }
+     ],
+     "height_only": true,
+     "height_fmt": "hex"
+    },
+    "view_url": "https://kusama.subscan.io/",
+    "source_kind": "project",
+    "block_interval_s": 6,
+    "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/kusama/constants/src/lib.rs"
+   },
+   "code": {
+    "repo": "polkadot-fellows/runtimes"
+   },
+   "last_reviewed": "2026-12-23",
+   "intro": {
+    "en": "Kusama (KSM) is the canary network of Polkadot: the same technology, where changes usually go first.",
+    "zh": "Kusama（KSM）是 Polkadot 的先行网络：技术相同，改动通常先在这里上。"
+   },
+   "intro_sources": [
+    "https://wiki.polkadot.network/kusama/kusama-getting-started/"
+   ],
+   "agility_note": {
+    "en": "Changes ship as runtime upgrades.",
+    "zh": "改动通过 runtime 升级发布。"
+   },
+   "checks": [
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "RFC #165 is still an open draft and its text does not name Kusama; nothing post-quantum is merged for Kusama",
+     "zh": "RFC #165 仍是未合并草案，正文没有提到 Kusama；Kusama 还没有合并任何抗量子内容",
+     "status": {
+      "en": "Not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/polkadot-fellows/RFCs/pull/165"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft RFC #165, last changed 2026-12-08",
+      "zh": "RFC #165 草案，最近改于 2026-12-08"
+     },
+     "source": "https://github.com/polkadot-fellows/RFCs/pull/165",
+     "since_date": "2026-12-08",
+     "note": {
+      "en": "Accounts on Asset Hub, in an open draft that does not name Kusama.",
+      "zh": "Asset Hub 上的账户，写在未合并草案里，草案没有提到 Kusama。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "btx",
+   "name": "BTX",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "BTX",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "stage_basis": {
+    "en": "BTX mainnet consensus rejects ECDSA and Schnorr and accepts only post-quantum outputs, signed with ML-DSA-44 or SLH-DSA-SHAKE-128s.",
+    "zh": "BTX 主网共识拒绝 ECDSA 和 Schnorr，只接受抗量子输出，用 ML-DSA-44 或 SLH-DSA-SHAKE-128s 签名。"
+   },
+   "algo": {
+    "en": "ML-DSA-44 (FIPS 204), with SLH-DSA-SHAKE-128s as the backup",
+    "zh": "ML-DSA-44（FIPS 204），备用 SLH-DSA-SHAKE-128s"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · MatMul",
+    "zh": "工作量证明（PoW）· MatMul"
+   },
+   "holder_can_use_today": {
+    "en": "Mainnet accepts only post-quantum (P2MR) outputs, spent with ML-DSA-44 or SLH-DSA signatures; consensus rejects ECDSA and Schnorr.",
+    "zh": "主网只接受抗量子（P2MR）输出，用 ML-DSA-44 或 SLH-DSA 签名花费；共识拒绝 ECDSA 和 Schnorr。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The shielded pool that ran from genesis was closed at height 199300 (24 August 2026); the project's release notes say the balance left in it, about 9,688.79 BTX, is treated as burned. A release from that week (0.34.1) was withdrawn and its branch of the chain from height 199299 was abandoned. The first 50,000 blocks were mined in about six and a half hours on 23 March 2026. Before height 123000, SLH-DSA signatures were checked as the older SPHINCS+ version. Block data was read from a third-party explorer only.",
+    "zh": "从创世起运行的屏蔽池在高度 199300（2026-08-24）关闭；项目发布说明写明池内剩余约 9,688.79 BTX 视为销毁。同一周发布的 0.34.1 版本被撤回，它从高度 199299 起的那条分支被放弃。最初 50,000 个区块在 2026-03-23 约六个半小时内挖出。高度 123000 之前，SLH-DSA 签名按较早的 SPHINCS+ 版本校验。区块数据只读到第三方浏览器。"
+   },
+   "four": {
+    "today": {
+     "en": "Mainnet accepts only post-quantum (P2MR) outputs, spent with ML-DSA-44 or SLH-DSA signatures; consensus rejects ECDSA and Schnorr.",
+     "zh": "主网只接受抗量子（P2MR）输出，用 ML-DSA-44 或 SLH-DSA 签名花费；共识拒绝 ECDSA 和 Schnorr。"
+    },
+    "watch": {
+     "en": "The operator says further consensus work is left to community forks; no outside audit of the signature code found.",
+     "zh": "运营方称今后的共识改动交给社区分叉；没找到签名代码的外部审计。"
+    },
+    "can": {
+     "en": "The project publishes node releases with a wallet.",
+     "zh": "项目发布带钱包的节点版本。"
+    },
+    "next": {
+     "en": "An independent audit and a second block data source.",
+     "zh": "独立审计和第二个区块数据来源。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-03-23",
+    "text": "Mainnet starts with post-quantum-only spending rules.",
+    "zh": "主网启动，花费规则只接受抗量子签名。",
+    "pq": "core",
+    "news": {
+     "en": "BTX mainnet started with quantum-resistant signatures only.",
+     "zh": "BTX 主网启动即只用抗量子签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-03-23",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts with post-quantum-only spending rules.",
+     "zh": "主网启动，花费规则只接受抗量子签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/script/interpreter.cpp",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "BTX mainnet started with quantum-resistant signatures only.",
+      "zh": "BTX 主网启动即只用抗量子签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/script/interpreter.cpp",
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L745-L746",
+    "https://btxscan.io/block/1",
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/doc/btx-validation-and-handover.md"
+   ],
+   "network": {
+    "probe": {
+     "preset": "esplora",
+     "url": "https://api.btxscan.io"
+    },
+    "block_interval_s": 90,
+    "block_interval_source": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L739",
+    "view_url": "https://btxscan.io/",
+    "source_kind": "community"
+   },
+   "code": {
+    "repo": "btxchain/btx"
+   },
+   "last_reviewed": "2026-12-23",
+   "intro": {
+    "en": "BTX (BTX) is a proof-of-work chain derived from Bitcoin Knots code that signs spends with post-quantum schemes.",
+    "zh": "BTX（BTX）是从 Bitcoin Knots 代码衍生的工作量证明链，用抗量子方案签名花费。"
+   },
+   "intro_sources": [
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/README.md"
+   ],
+   "pq_mainnet_since": {
+    "date": "2026-03-23",
+    "basis": "genesis",
+    "event": {
+     "en": "First mainnet block after genesis, dated 2026-03-23.",
+     "zh": "主网创世后第一个区块的日期是 2026-03-23。"
+    },
+    "source_url": "https://btxscan.io/block/1",
+    "grade": "primary"
+   },
+   "migration": {
+    "value": "native",
+    "en": "A new chain that has signed this way since genesis; there are no classical-key coins to move.",
+    "zh": "新链自创世起就这样授权花费，没有传统密钥下的币需要迁移。",
+    "source_url": "https://btxscan.io/block/1",
+    "grade": "primary",
+    "date": "2026-03-23"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No outside audit of the signature code found in btxchain/btx on 2026-12-23.",
+    "zh": "2026-12-23 在 btxchain/btx 没找到对签名代码的外部审计。",
+    "source_url": "https://github.com/btxchain/btx",
+    "grade": "primary"
+   },
+   "basis_cite": {
+    "url": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/script/interpreter.cpp",
+    "label": {
+     "en": "Node code: rejects classical",
+     "zh": "节点代码：拒绝传统签名"
+    },
+    "supports": "Consensus flag rejects ECDSA and Schnorr signatures outright."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet since 2026-03",
+      "zh": "主网自 2026-03 起"
+     },
+     "source": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/pqkey.h",
+     "since_date": "2026-03-23",
+     "since_tag": "genesis"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet since 2026-03",
+      "zh": "主网自 2026-03 起"
+     },
+     "source": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/pqkey.h",
+     "since_date": "2026-03-23",
+     "note": {
+      "en": "The backup key. Checked as round-3 SPHINCS+ before block 123,000.",
+      "zh": "备用密钥。区块 123,000 之前按第三轮 SPHINCS+ 校验。"
+     },
+     "since_tag": "genesis"
+    }
+   ],
+   "algo_note": {
+    "en": "Outputs are P2MR: ML-DSA-44 is the primary key and SLH-DSA-SHAKE-128s the backup; consensus rejects ECDSA and Schnorr.",
+    "zh": "输出为 P2MR：主密钥用 ML-DSA-44，备用 SLH-DSA-SHAKE-128s；共识拒绝 ECDSA 和 Schnorr。"
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-23",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://btxscan.io/",
+    "note": {
+     "en": "Only one third-party block explorer was found, and no responsible person is named.",
+     "zh": "只找到一个第三方区块浏览器，也没有写明负责人。"
+    }
+   }
+  },
+  {
+   "id": "midstate",
+   "name": "Midstate",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "MDS",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "stage_basis": {
+    "en": "Mainnet consensus accepts only hash-based WOTS or MSS signatures to spend coins.",
+    "zh": "主网共识只接受基于哈希的 WOTS 或 MSS 签名来花币。"
+   },
+   "algo": {
+    "en": "WOTS and Merkle (MSS) hash-based signatures with BLAKE3, own parameters",
+    "zh": "基于 BLAKE3 的 WOTS 与默克尔（MSS）哈希签名，参数自定"
+   },
+   "algo_chips": [
+    "custom"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · Midstate Walk (a BLAKE3 hash chain before block 371,500)",
+    "zh": "工作量证明（PoW）· Midstate Walk（区块 371,500 之前是 BLAKE3 哈希链）"
+   },
+   "holder_can_use_today": {
+    "en": "Spends are authorized with hash-based one-time (WOTS) or Merkle (MSS) signatures.",
+    "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The parameters are the project's own, not a NIST or IETF set. A WOTS address must be used once: reuse exposes the key, the README warns; an MSS address signs up to 1,024 times at the default tree height. The developer reset the chain to genesis on 19 April 2026, and wrote in July 2026 that chain splits caused by reused MSS leaves had been fixed. Swaps with EVM chains and with the sister chain Midwimble use elliptic-curve keys on the other chain. Block data was read from the project's own node only.",
+    "zh": "参数是项目自定的，不是 NIST 或 IETF 标准参数。WOTS 地址只能用一次，README 警告重复使用会暴露私钥；MSS 地址在默认树高下最多签 1,024 次。开发者在 2026-04-19 把链重置回创世，并在 2026 年 7 月写道由 MSS 叶子重复使用造成的分叉已修复。与 EVM 链以及姊妹链 Midwimble 的互换，在对方链上用椭圆曲线密钥。区块数据只读到项目自己的节点。"
+   },
+   "four": {
+    "today": {
+     "en": "Spends are authorized with hash-based one-time (WOTS) or Merkle (MSS) signatures.",
+     "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
+    },
+    "watch": {
+     "en": "A pseudonymous developer; no outside audit found. A hard fork (bonded proof of work) is set for block 460,000.",
+     "zh": "开发者匿名；没找到外部审计。区块 460,000 将硬分叉（引入保证金工作量证明）。"
+    },
+    "can": {
+     "en": "The project publishes node and wallet releases.",
+     "zh": "项目发布节点和钱包版本。"
+    },
+    "next": {
+     "en": "An independent audit.",
+     "zh": "独立审计。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-04-20",
+    "text": "First mainnet block; spends use hash-based signatures.",
+    "zh": "主网第一个区块；花费用哈希签名。",
+    "pq": "core",
+    "news": {
+     "en": "Midstate mainnet started with quantum-resistant hash-based signatures.",
+     "zh": "Midstate 主网启动即用抗量子哈希签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-04-20",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "First mainnet block; spends use hash-based signatures.",
+     "zh": "主网第一个区块；花费用哈希签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "Midstate mainnet started with quantum-resistant hash-based signatures.",
+      "zh": "Midstate 主网启动即用抗量子哈希签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs",
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/wots.rs",
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://rpc.cypherpunk.gold/state",
+     "height_only": true,
+     "steps": [
+      {
+       "url": "https://rpc.cypherpunk.gold/state",
+       "method": "GET",
+       "extract": {
+        "height": "height"
+       }
+      }
+     ]
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/types.rs#L1383",
+    "view_url": "https://rpc.cypherpunk.gold/state",
+    "source_kind": "project"
+   },
+   "code": {
+    "repo": "ciphernom/midstate"
+   },
+   "last_reviewed": "2026-12-23",
+   "intro": {
+    "en": "Midstate (MDS) is a proof-of-work coin for peer-to-peer payments that signs with hash-based schemes.",
+    "zh": "Midstate（MDS）是用于点对点支付的工作量证明币，用哈希签名。"
+   },
+   "intro_sources": [
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md"
+   ],
+   "pq_mainnet_since": {
+    "date": "2026-04-20",
+    "basis": "genesis",
+    "event": {
+     "en": "First mainnet block after genesis, dated 2026-04-20.",
+     "zh": "主网创世后第一个区块的日期是 2026-04-20。"
+    },
+    "source_url": "https://rpc.cypherpunk.gold/batch/1",
+    "grade": "primary"
+   },
+   "migration": {
+    "value": "native",
+    "en": "A new chain that has signed this way since genesis; there are no classical-key coins to move.",
+    "zh": "新链自创世起就这样授权花费，没有传统密钥下的币需要迁移。",
+    "source_url": "https://rpc.cypherpunk.gold/batch/1",
+    "grade": "primary",
+    "date": "2026-04-20"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No outside audit of the signature code found in ciphernom/midstate on 2026-12-23.",
+    "zh": "2026-12-23 在 ciphernom/midstate 没找到对签名代码的外部审计。",
+    "source_url": "https://github.com/ciphernom/midstate",
+    "grade": "primary"
+   },
+   "basis_cite": {
+    "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs",
+    "label": {
+     "en": "Node code: signature check",
+     "zh": "节点代码：验签"
+    },
+    "supports": "verify_signature in script.rs accepts only WOTS or MSS signatures."
+   },
+   "sig_sets": [
+    {
+     "scheme": "WOTS",
+     "family": "hash",
+     "params": "BLAKE3, w=16 bits, 18 chains, 576 B",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "Mainnet since 2026-04",
+      "zh": "主网自 2026-04 起"
+     },
+     "source": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/wots.rs",
+     "since_date": "2026-04-20",
+     "note": {
+      "en": "One-time: an address must be used once.",
+      "zh": "一次性：地址只能用一次。"
+     },
+     "since_tag": "genesis"
+    },
+    {
+     "scheme": "MSS (Merkle)",
+     "family": "hash",
+     "params": "BLAKE3, tree height 10 by default, 20 at most",
+     "param_std": false,
+     "track": "custom",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet since 2026-04",
+      "zh": "主网自 2026-04 起"
+     },
+     "source": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/mss.rs",
+     "since_date": "2026-04-20",
+     "note": {
+      "en": "Up to 1,024 signatures at the default height.",
+      "zh": "默认树高下最多签 1,024 次。"
+     },
+     "since_tag": "genesis"
+    }
+   ],
+   "algo_note": {
+    "en": "Hash-based signatures with the project’s own parameters, not a NIST or IETF set.",
+    "zh": "哈希签名，参数为项目自定，不是 NIST 或 IETF 标准参数。"
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-23",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://rpc.cypherpunk.gold/state",
+    "note": {
+     "en": "Block data was found only on the project’s own node; the developer is pseudonymous.",
+     "zh": "区块数据只在项目自己的节点上找到；开发者匿名。"
+    }
+   }
+  },
+  {
+   "id": "naoris",
+   "name": "Naoris Protocol",
+   "zh_name": null,
+   "aliases": [
+    "NAORIS",
+    "NaoX",
+    "NaoX Protocol"
+   ],
+   "pinyin": [],
+   "ticker": "NAORIS",
+   "kind": "native",
+   "network_status": "testnet",
+   "layer": "L1",
+   "coingecko_id": "naoris",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "Naoris's own site describes an invite-only pre-mainnet using ML-DSA-87 with a public mainnet targeted for Q1 2027; no code, RPC or block data is public.",
+    "zh": "Naoris 自己的官网介绍了一个用 ML-DSA-87 的只限邀请预主网，公开主网目标 2027 年第一季度；代码、RPC 和区块数据都没有公开。"
+   },
+   "algo": {
+    "en": "ML-DSA-87 (FIPS 204), per the project's site; unverified",
+    "zh": "ML-DSA-87（FIPS 204），据项目官网；未核实"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Not verified · 16 validators, 12 s blocks (project statement)",
+    "zh": "未核实 · 16 个验证节点，12 秒出块（项目自述）"
+   },
+   "holder_can_use_today": {
+    "en": "No public network yet: the pre-mainnet is invite-only and no RPC address is published.",
+    "zh": "还没有公开网络：预主网只限邀请，也没有公布 RPC 地址。"
+   },
+   "agility": "unknown",
+   "note": {
+    "en": "The site says ML-DSA-87 signatures are verified natively on chain, SLH-DSA backup keys and ML-KEM-768 are pre-registered but not active, and scheduled upgrades need no hard fork. Press coverage of 2026-04-02 reported a \"mainnet launch\"; the project's current site calls the network an invite-only pre-mainnet with the public mainnet still to come, so we follow the site. The old domain naorisprotocol.com now redirects to naorisquantumprotocol.com, a separate enterprise page that names Dilithium-5.",
+    "zh": "官网称 ML-DSA-87 签名在链上原生验证，SLH-DSA 备份密钥和 ML-KEM-768 已预注册但未启用，计划内的升级无需硬分叉。2026-04-02 的媒体报道称「主网上线」；项目现在的官网则称网络是只限邀请的预主网、公开主网还在后面，我们以官网为准。旧域名 naorisprotocol.com 现在跳转到 naorisquantumprotocol.com，那是另一个面向企业的页面，写的是 Dilithium-5。"
+   },
+   "four": {
+    "today": {
+     "en": "No public network: an invite-only pre-mainnet; no RPC, explorer data or node code is public.",
+     "zh": "没有公开网络：只限邀请的预主网；RPC、浏览器数据和节点代码都未公开。"
+    },
+    "watch": {
+     "en": "Public mainnet is targeted for Q1 2027 per the project's site.",
+     "zh": "据项目官网，公开主网目标是 2027 年第一季度。"
+    },
+    "can": {
+     "en": "Nothing can be tried by a holder: the network is not open.",
+     "zh": "持币人现在没有东西可以试：网络没有开放。"
+    },
+    "next": {
+     "en": "A public RPC and explorer with ML-DSA-signed transactions, and public node code; a public testnet or mainnet would change the stage.",
+     "zh": "公开的 RPC 和区块浏览器里出现 ML-DSA 签名的交易，并公开节点代码；公开测试网或主网会改变阶段。"
+    }
+   },
+   "latest_step": {
+    "date": null,
+    "text": "naox.org (read 2026-12-22): invite-only pre-mainnet with ML-DSA-87 signatures after a November 2026 upgrade; public mainnet targeted for Q1 2027.",
+    "zh": "naox.org（2026-12-22 读取）：2026 年 11 月升级后的只限邀请预主网，用 ML-DSA-87 签名；公开主网目标 2027 年第一季度。",
+    "pq": "core"
+   },
+   "milestones": [
+    {
+     "date": null,
+     "type": "research",
+     "grade": "official",
+     "name": "naox.org (the project's site, formerly Naoris Protocol): invite-only pre-mainnet on 16 US and EU validators with ML-DSA-87 (FIPS 204) signatures; public mainnet targeted for Q1 2027. The page gives no repository, RPC or explorer. Project statement; the date is the site's \"November 2026\" upgrade, not a day.",
+     "zh": "naox.org（项目官网，原 Naoris Protocol）：16 个美欧验证节点的只限邀请预主网，用 ML-DSA-87（FIPS 204）签名；公开主网目标 2027 年第一季度。页面没有代码库、RPC 或浏览器。这是项目自述；日期取自官网写的「2026 年 11 月」升级，不是具体某天。",
+     "status": {
+      "en": "Project statement; nothing publicly verifiable",
+      "zh": "项目自述；没有可公开核查的内容"
+     },
+     "source_url": "https://www.naox.org/build",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Naoris (now NaoX) says its invite-only pre-mainnet uses ML-DSA-87 signatures; public mainnet targeted for Q1 2027.",
+      "zh": "Naoris（现称 NaoX）称其只限邀请的预主网用 ML-DSA-87 签名；公开主网目标 2027 年第一季度。"
+     }
+    }
+   ],
+   "unverified": [
+    {
+     "claim": {
+      "en": "Naoris Protocol launched its mainnet on 2026-04-01 or 04-02, with ML-DSA signatures enforced on accounts bound to a post-quantum key.",
+      "zh": "Naoris Protocol 在 2026-04-01 或 04-02 上线主网，并对绑定抗量子密钥的账户强制 ML-DSA 签名。"
+     },
+     "reason": {
+      "en": "Decrypt (2026-04-02) reported it, and says it did not verify the project's figures; it links no Naoris page. The project's current site says the network is an invite-only pre-mainnet.",
+      "zh": "Decrypt（2026-04-02）这样报道，并说明没有核实项目给的数字，也没有链接 Naoris 页面。项目现在的官网说网络是只限邀请的预主网。"
+     },
+     "url": "https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum"
+    },
+    {
+     "claim": {
+      "en": "The network processed over 106 million post-quantum testnet transactions.",
+      "zh": "网络处理了超过 1.06 亿笔抗量子测试网交易。"
+     },
+     "reason": {
+      "en": "A company figure repeated by Decrypt, which did not verify it; no explorer data is public.",
+      "zh": "公司给出的数字，Decrypt 转述并说明未核实；没有公开的浏览器数据。"
+     },
+     "url": "https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum"
+    }
+   ],
+   "searched": [
+    "naox.org home, /build and /knowledge-base (read 2026-12-22): pre-mainnet, Q1 2027, no repository, RPC or explorer link; the knowledge base is an index of titles",
+    "naorisquantumprotocol.com (redirect target of naorisprotocol.com): enterprise page naming Dilithium-5; no mainnet, code or explorer link",
+    "github.com: organization naorisprotocol has 0 public repositories, and there is no organization NaoX-Protocol; Naoris-Protocol is an old organization of Hyperledger, go-ethereum and Algorand forks with one empty naoris-token repository (last push 2025-07-21); other \"naoris\" repositories are airdrop bots by outside people",
+    "explorer.naorisprotocol.network is titled \"Naoris - Mainnet Explorer\" but serves a web app with no readable block API; not counted as public block data",
+    "CoinGecko: id naoris is listed as \"NaoX Protocol\", homepage naox.org, ERC-20 and BEP-20 contracts only"
+   ],
+   "sources": [
+    "https://www.naox.org/build",
+    "https://www.naox.org/"
+   ],
+   "network": {
+    "probe": null,
+    "no_probe_reason": {
+     "en": "No public RPC or machine-readable block data: the site says RPC, chain ID and explorer open at public mainnet.",
+     "zh": "没有公开的 RPC 或机器可读的区块数据：官网称 RPC、链 ID 和浏览器在公开主网时开放。"
+    },
+    "view_url": null,
+    "view_none": {
+     "en": "No public block explorer: the project says one opens at public mainnet (checked 2026-12-23).",
+     "zh": "没有公开的区块浏览器：项目称公开主网时开放（2026-12-23 核对）。"
+    }
+   },
+   "last_reviewed": "2026-12-22",
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "official",
+     "name": "naox.org: invite-only pre-mainnet, public mainnet targeted for Q1 2027; no repository, RPC or explorer",
+     "zh": "naox.org：只限邀请的预主网，公开主网目标 2027 年第一季度；没有代码库、RPC 或浏览器",
+     "status": {
+      "en": "Project statement",
+      "zh": "项目自述"
+     },
+     "source_url": "https://www.naox.org/build",
+     "nothing_found": false
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "GitHub organization naorisprotocol holds no public repository, and no public RPC or readable block data was found",
+     "zh": "GitHub 组织 naorisprotocol 没有任何公开代码库，也没有找到公开的 RPC 或可读的区块数据",
+     "status": {
+      "en": "No public code or block data",
+      "zh": "没有公开代码或区块数据"
+     },
+     "source_url": "https://github.com/naorisprotocol",
+     "nothing_found": true
+    }
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-22",
+    "missing": [
+     "code",
+     "mainnet_90d"
+    ],
+    "source": "https://www.naox.org/build",
+    "note": {
+     "en": "The project's site describes an invite-only pre-mainnet with the public mainnet targeted for Q1 2027; no node code, public RPC or block data was found.",
+     "zh": "项目官网称目前是只限邀请的预主网、公开主网目标 2027 年第一季度；没有找到节点代码、公开 RPC 或区块数据。"
+    }
+   },
+   "intro": {
+    "en": "NaoX, formerly Naoris Protocol, describes itself as an EVM layer 1 signing with ML-DSA-87; public mainnet is targeted for Q1 2027.",
+    "zh": "NaoX（原 Naoris Protocol）自称是用 ML-DSA-87 签名的 EVM 一层公链；公开主网目标是 2027 年第一季度。"
+   },
+   "intro_sources": [
+    "https://www.naox.org/",
+    "https://www.naox.org/build"
+   ]
   }
  ],
  "not_listed_reasons": {

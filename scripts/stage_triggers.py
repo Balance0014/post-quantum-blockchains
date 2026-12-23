@@ -24,6 +24,7 @@ Probe types:
   github_pr      pull request `number` of `repo` is merged (fires_when merged)
   github_path    `path` exists on the default branch of `repo`
   block_age      the newest block at `url` (as json, time at `path`, `unit` s|ms|hex|iso|age) is at most `max_h` hours old
+  zano_gateway   a transaction in the newest `blocks` blocks of the Zano explorer API at `url` spends from or pays a Gateway address
 
     python3 scripts/stage_triggers.py                    # print
     python3 scripts/stage_triggers.py --report t.md      # also write the issue text (one "### " block per probe)
@@ -51,6 +52,7 @@ TYPES = {
     'github_pr': ('repo', 'number'),
     'github_path': ('repo', 'path'),
     'block_age': ('url', 'path', 'unit', 'max_h'),
+    'zano_gateway': ('url', 'blocks'),
 }
 UNITS = ('s', 'ms', 'hex', 'iso', 'age')
 HOLD_READS = 3   # reads of a test network before it counts as not answering
@@ -95,6 +97,24 @@ def dig(doc, path):
         else:
             raise KeyError(path)
     return cur
+
+
+def zano_gateway(url, blocks):
+    """(transactions that name a Gateway address, transactions read) in the newest `blocks` blocks of a Zano explorer. The block
+    list counts transactions; only a block with more than the miner's own is opened, by its hash (the next block's prev_id)."""
+    tip = int(http_json(f'{url}/get_info/4294967295')['result']['height']) - 1
+    rows = []
+    for start in range(tip - blocks + 1, tip + 1, 200):
+        rows += http_json(f'{url}/get_blocks_details/{start}/{min(200, tip - start + 1)}')
+    hits = read_n = 0
+    for b, after in zip(rows, rows[1:]):  # the newest block has no next one yet; the next run reads it
+        if int(b['tr_count']) <= 1:
+            continue
+        for t in http_json(f"{url}/get_main_block_details/{after['prev_id']}")['transactions_details']:
+            read_n += 1
+            ends = [e for k in ('ins', 'outs') for e in (json.loads(t[k]) if isinstance(t.get(k), str) else t.get(k) or [])]
+            hits += any(e.get('gw_addr') for e in ends)
+    return hits, read_n
 
 
 def problems(triggers, chains):
@@ -149,6 +169,9 @@ def read(p):
         n = int(p['feature'])
         on = n // 8 < len(b) and bool((b[n // 8] >> (n % 8)) & 1)
         return on == (p['fires_when'] == 'on'), f"feature {n} is {'on' if on else 'off'} on {p['network']}"
+    if t == 'zano_gateway':
+        hits, seen = zano_gateway(p['url'], int(p['blocks']))
+        return hits > 0, f"{hits} of {seen} transactions in the newest {p['blocks']} blocks name a Gateway address"
     if t == 'block_age':
         v = dig(http_json(p['url'], p.get('body')), p['path'])
         if p['unit'] == 'iso':
@@ -261,7 +284,7 @@ def source(p):
     t = p['type']
     if t == 'aptos_feature':
         return f"https://api.{p['network']}.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
-    if t == 'json':
+    if t in ('json', 'zano_gateway'):
         return p['url']
     if t == 'block_age':
         return p['url']

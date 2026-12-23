@@ -253,6 +253,23 @@
   "https://t.me/toncore/142": "@toncore post 142",
   "https://www.theqrl.org/weekly/2026-december-18/": "QRL Weekly, 2026-December-18",
   "https://x.com/Mantle_Official/status/2128505666126147973": "@Mantle_Official: Mantle's post-quantum roadmap",
-  "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs": "X Layer precompiles in okx/optimism"
+  "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs": "X Layer precompiles in okx/optimism",
+  "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/": "Zano Monthly Project Update #24: September and October 2026",
+  "https://blog.zano.org/zanos-post-quantum-roadmap/": "Zano's Post-Quantum Roadmap",
+  "https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum": "Decrypt: Naoris Launches Post-Quantum Blockchain",
+  "https://docs.minaprotocol.com/mina-protocol/proof-of-stake": "Proof of Stake, Mina documentation",
+  "https://docs.soniclabs.com/introduction": "Introduction, Sonic documentation",
+  "https://docs.soniclabs.com/sonic/s-token": "S Token, Sonic documentation",
+  "https://docs.soniclabs.com/technology/post-quantum-roadmap": "Post-Quantum Roadmap, Sonic documentation",
+  "https://forum.polkadot.network/t/13232": "Post Quantum Cryptography Roadmap for Polkadot and JAM",
+  "https://minaprotocol.com/blog/mina-post-quantum-security-roadmap": "Mina's post-quantum roadmap: what the community needs to know",
+  "https://wiki.polkadot.network/kusama/kusama-getting-started/": "Interact with Kusama, Polkadot wiki",
+  "https://www.naox.org/": "NaoX project home",
+  "https://www.naox.org/build": "NaoX developer hub",
+  "https://www.o1labs.org/blog/path-to-post-quantum-security": "Mina's Path to Post-Quantum (o1Labs blog)",
+  "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/": "Sonic’s Post-Quantum Roadmap: What Changes and When",
+  "https://zano.org/": "Zano project home",
+  "https://rpc.cypherpunk.gold/batch/1": "Midstate block 1, project node",
+  "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69": "Zano commit: experimental SLH-DSA code"
  }
 }
