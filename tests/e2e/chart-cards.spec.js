@@ -39,6 +39,30 @@ test.describe('Chart cards', () => {
     await expect(e.first().locator('a[target="_blank"]')).toHaveAttribute('href', /^https:\/\//);
   });
 
+  test('attention: each peak is one row with its day, what happened, its multiple as a bar and the time back; the quote opens with a tap', async ({ page, u, phone }) => {
+    await page.goto(u('attention/'));
+    const rows = await page.locator('.att-ev').evaluateAll((ls) => ls.map((li) => ({ id: li.id, h: li.getBoundingClientRect().height, open: li.querySelector('details').open, day: !!li.querySelector('.att-day').textContent.trim(),
+      what: li.querySelector('.att-what').textContent.trim(), x: li.querySelector('.att-mult') && parseFloat(li.querySelector('.att-mult b').textContent), w: li.querySelector('.att-mult') && li.querySelector('.att-mult i i').getBoundingClientRect().width / li.querySelector('.att-mult > i').getBoundingClientRect().width,
+      back: li.querySelector('.att-back') && li.querySelector('.att-back').textContent.trim(), q: !!li.querySelector('a[target="_blank"]') })));
+    const peaks = rows.filter((r) => r.id), eps = await page.evaluate(() => D.att.episodes.filter((e) => e.events.length));
+    expect(peaks).toHaveLength(eps.length);
+    const top = Math.max(...eps.map((e) => e.ratio));
+    for (const r of peaks) {
+      const e = eps[+r.id.slice(3) - 1];
+      expect(r.open).toBe(false); expect(r.day && r.what.length > 3 && r.back.length > 2 && r.q, r.id).toBe(true);
+      expect(r.x, r.id).toBeCloseTo(e.ratio, 1); expect(r.w, r.id).toBeCloseTo(e.ratio / top, 1);
+      expect(r.h, `${r.id}: half of what a peak took in 0.7.30`).toBeLessThan(phone ? 126 : 70);
+    }
+    const last = page.locator(`#${peaks[peaks.length - 1].id}`);
+    await expect(last.locator('blockquote')).toBeHidden();
+    await last.locator('summary').click();
+    await expect(last.locator('blockquote')).toBeVisible();
+    await page.goto('about:blank');
+    await page.goto(u('attention/#' + peaks[0].id)); // the address of a peak opens its row
+    await expect(page.locator(`#${peaks[0].id} a[target="_blank"]`).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+
   test('attention: the card does not cover the point (beside the line on a desktop, under the chart on a phone)', async ({ page, u, phone }) => {
     await page.goto(u('attention/'));
     const svg = page.locator('#att-chart > svg'), tip = page.locator('#att-tip');

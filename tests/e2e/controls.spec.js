@@ -220,6 +220,7 @@ test.describe('Tap targets on a phone (12-16)', () => {
     test(`/${p}: ${sel} is a 44px target at 375px`, async ({ page, u }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('.att-ev details').forEach((d) => { d.open = true; })); // 0.7.31: a peak opens with a tap
       const short = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).map((e) => {
         e.scrollIntoView({ block: 'center' });
         const r = e.getBoundingClientRect(), x = r.left + Math.min(r.width / 2, 20), cy = r.top + r.height / 2;

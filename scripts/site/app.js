@@ -271,11 +271,11 @@ const UI = {
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
     at_ch_note: (r, m) => `Numbered flags mark peaks (rule below); tap one to see what happened. Striped weeks are flagged (spam, or a jump with no matching news): drawn as counted, left out of the baseline, rank and peaks.`,
     at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`,
-    at_ev_h: "Peaks and what happened at the time", at_ev_p: "Timing is not proof of cause.",
+    at_ev_h: "Peaks and what happened at the time", at_ev_p: "The bar shows how many times the usual number of posts that week had. Timing is not proof of cause.", at_ev_b: (b) => b == null ? "not back yet" : b > 12 ? "above for months" : b === 1 ? "back in 1 week" : `back in ${b} weeks`,
     at_ev_wait: "Cause not identified", at_ev_none: (l) => `No event with a primary source found for the peaks of ${l}.`, at_ev_now: "now",
     at_ev_q: (n, r, b) => `${n} posts that week (${r}× usual); ${b == null ? "not back to usual yet" : b > 12 ? "above the earlier level for months" : b === 1 ? "back to usual the next week" : `back to usual after ${b} weeks`}.`,
     at_ev_run: (n, d, k) => `${n} posts on ${d}. This week so far (day ${k} of 7): not compared yet.`,
-    at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
+    at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`,
     at_dl_h: "Download, credit and embed", at_ec: "Embed, cite, other formats", at_dl_o: "Other formats", at_dl_w: "Weekly CSV", at_dl_d: "Daily CSV", at_dl_wj: "Weekly JSON", at_dl_dj: "Daily JSON", at_cite_h: "Cite this",
     at_cite_acc: (v, d) => `, data version ${v}, data to ${d}.`,
     at_cite: (n, a, b, up, p, x) => `Quantum attention: ${n} posts on X mentioning quantum and crypto keywords from ${a} to ${b}, ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the weekly average of the 52 weeks before. Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)`,
@@ -662,11 +662,11 @@ const UI = {
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
     at_ch_note: (r, m) => `编号小旗是高峰（规则见下），点开看当时发生了什么。斜纹为标记周（垃圾信息，或查不到对应新闻的突增）：照原数画，不计入基线、排名和高峰。`,
     at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`,
-    at_ev_h: "高峰和同期发生的事", at_ev_p: "时间对得上不等于因果。",
+    at_ev_h: "高峰和同期发生的事", at_ev_p: "横条是这一周的发帖量是平时的几倍。时间对得上不等于因果。", at_ev_b: (b) => b == null ? "还没回落" : b > 12 ? "数月没回落" : `${b} 周回落`,
     at_ev_wait: "原因未查明", at_ev_none: (l) => `${l}的高峰没有找到带原始出处的事件。`, at_ev_now: "本周",
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "此后数月高于原来水平" : `${b} 周后回到平时水平`}。`,
     at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周至今（第 ${k}/7 天），暂不比较。`,
-    at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标记周",
+    at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`,
     at_dl_h: "下载、署名和嵌入", at_ec: "嵌入、引用和其他格式", at_dl_o: "其他格式", at_dl_w: "按周 CSV", at_dl_d: "按天 CSV", at_dl_wj: "按周 JSON", at_dl_dj: "按天 JSON", at_cite_h: "引用这句",
     at_cite_acc: (v, d) => `，数据版本 ${v}，数据截至 ${d}。`,
     at_cite: (n, a, b, up, p, x) => `量子关注度：${a} 至 ${b} 这 7 天，X 上提到量子和加密关键词的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%，是此前 52 周周均的 ${x} 倍。出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）`,
@@ -4965,12 +4965,15 @@ function renderAttention() {
     <div class="nv-yrs" aria-hidden="true">${navYears}</div></div></div>`;
   /* an event: what happened, its primary source and the quoted line */
   const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}${srcRow(x.url)}</p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
-  const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
-  const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, evHTML(x), x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
+  /* 0.7.31 (P215): one line a peak: its day, what happened, how many times the usual level as a bar, how long until it fell back; the full sentence, its source and the quoted
+     line open with a tap */
+  const top = Math.max(...eps2.map((e) => e.ratio), 1);
+  const row = (id, n, d, evs, q, r, b) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><details><summary><span class="att-n mono${typeof n === "number" ? "" : " now"}">${n}</span><span class="att-day mono">${esc(fmtDate(d))}</span><b class="att-what">${evs.map((x) => esc(x.short || x.what)).join(lang === "zh" ? "；" : "; ")}</b>${r ? `<span class="att-mult"><i aria-hidden="true"><i style="width:${(r / top * 100).toFixed(1)}%"></i></i><b class="mono">${r.toFixed(1)}×</b></span><span class="att-back">${esc(L("at_ev_b")(b))}</span>` : ""}${ICON_CHEV}</summary><div class="att-ev-b">${evs.map(evHTML).join("")}<p class="note-small">${esc(q)}</p></div></details></li>`;
+  const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, [x], x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
   /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */
   /* every numbered peak has its row (12-03): one with no sourced event says so instead of being left out */
   /* 0.7.14: a peak with no sourced event has no row; one line under the list names them, each number still an anchor for the chart's flags */
-  const items = eps2.map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day, e.events.map(evHTML).join(""), L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks))])
+  const items = eps2.map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day, e.events, L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks), e.ratio, e.back_weeks)])
     .sort((a, b) => (a[0] < b[0] ? 1 : -1)).map((x) => x[1]);
   /* peaks with no cause found and flagged weeks (spam or a jump with no matching news) are listed in the method note, newest first */
   const hc = L("hist_cols"), xTable = (rs) => `<div class="scalebox"><table class="scale"><thead><tr><th scope="col">${esc(hc[0])}</th><th scope="col">${esc(L("at_posts"))}</th><th scope="col">${esc(hc[2])}</th></tr></thead><tbody>${rs.map(([id, d, n, why]) => `<tr id="${id}"><td class="mono" data-l="${esc(hc[0])}">${esc(fmtDate(d))}</td><td data-l="${esc(L("at_posts"))}">${esc(N0(n))}</td><td data-l="${esc(hc[2])}">${esc(why)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -5066,6 +5069,9 @@ function renderAttention() {
   box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
   document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) hide(true); });
   /* a flag: the first press shows the card with the event's name, a second opens its row below */
+  /* a link to a peak opens its row */
+  const openEv = () => { const d = /^#ev-\d+$/.test(location.hash) && document.querySelector(`${location.hash} details`); if (d) d.open = true; };
+  openEv(); addEventListener("hashchange", openEv);
   box.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#ev-']"); if (!a) return; const n = a.getAttribute("href").slice(4), ep = eps2.find((x) => String(x.n) === n); if (!ep) return;
     const key = cur.g === "m" ? (ep.day || ep.week).slice(0, 7) : cur.g === "d" ? (ep.day || ep.week) : ep.week, k = cur.rs.findIndex((r) => r[0] === key);
     if (k < 0 || box.dataset.ev === n) return; e.preventDefault(); show(k, true); box.dataset.ev = n; });
