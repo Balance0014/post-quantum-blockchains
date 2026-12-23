@@ -2855,7 +2855,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
   .srows{grid-template-columns:minmax(0,1fr) auto 12px;row-gap:8px}.sr-b{row-gap:6px}.sr-hd{grid-column:1/-1}.sr-bar{grid-column:1/-1;grid-row:2}
   /* 0.7.32: a chart's title takes the whole width, its two buttons the line under it; the Chinese answer breaks where a line is full, not only after a comma */
   figure .fig-h .fig-t > :is(h2,h3),figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:100%}figure .fig-h .fig-t > .fig-sh{margin:0 auto 0 0}
-  .hero .hero-lede:lang(zh){word-break:normal}.hero .hero-lede .nw{white-space:nowrap!important}
+  .hero .hero-lede:lang(zh){word-break:normal}.hero .hero-lede .nw,.hero .hero-lede .nw .v-k{white-space:nowrap!important}
   main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.nv-yrs span:nth-child(odd){display:none}
 }
 @media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}

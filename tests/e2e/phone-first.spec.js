@@ -71,6 +71,8 @@ test.describe('Enlarged to 150% on a phone', () => {
       expect(g.hint).toContain('BTC');
       expect(g.heads.length).toBeGreaterThan(0);
       expect(Math.min(...g.heads), 'the narrowest title against its card').toBeGreaterThan(0.95);
+      const split = await page.locator('.hero-lede .nw').evaluateAll((es) => es.filter((e) => new Set([...e.getClientRects()].map((r) => Math.round(r.bottom / 8))).size > 1).map((e) => e.textContent));
+      expect(split, 'a number and its measure word on two lines').toEqual([]);
       // back at a normal width, the whole hint
       await page.setViewportSize({ width: 412, height: 839 });
       await expect(page.locator('#check-q')).toHaveAttribute('placeholder', await page.evaluate(() => L('check_ph')));
