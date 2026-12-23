@@ -736,6 +736,20 @@
      "zh": "现为 2026-11-30。"
     }
    ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "The chain kept running; block 1 was on 2 June",
+    "zh": "链一直在运行；第 1 个区块在 6 月 2 日"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said that the latest block was 215,775, from 11 December, and that no newer one was found. The public API had stood still; it now shows that the chain kept going, with block 225,033 on 23 December 2026. Our start date of 29 May 2026 was the date written in the genesis block; block 1 was mined on 2 June 2026. We are checking the 90 days in a row again, and the project stays on the pending-listing list until then.",
+     "zh": "此前写着最新区块是 12 月 11 日的第 215,775 块，没有更新的区块。那是公开接口当时停住了；现在它显示链一直在出块，2026-12-23 到了第 225,033 块。此前的上线日期 2026-05-29 是创世区块里写的日期，第 1 个区块在 2026-06-02 挖出。连续运行满 90 天这一条正在重新核实，核实完之前仍在待收录名单。"
+    }
+   ]
   }
  ]
 }

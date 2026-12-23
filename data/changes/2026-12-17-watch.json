@@ -185,8 +185,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Pending listing since 17 Dec 2026. Not met on that day: Mainnet running for 90 days in a row. Mainnet started on 29 May 2026, but the latest block on the public API is height 215,775 from 11 December 2026 and no newer block was found on 17 December 2026. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
-     "zh": "2026-12-17 起为「待收录」。当时没达到：主网连续运行满 90 天。主网 2026 年 5 月 29 日上线，但公开接口上最新区块是 2026 年 12 月 11 日的第 215,775 块，2026 年 12 月 17 日查询时没有更新的区块。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+     "en": "Pending listing since 17 Dec 2026. Not met on that day: Mainnet running for 90 days in a row. Mainnet started on 29 May 2026, but the latest block on the public API is height 215,775 from 11 December 2026 and no newer block was found on 17 December 2026. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged. Corrected on 23 Dec 2026: the chain had kept producing blocks, and block 1 was on 2 June.",
+     "zh": "2026-12-17 起为「待收录」。当时没达到：主网连续运行满 90 天。主网 2026 年 5 月 29 日上线，但公开接口上最新区块是 2026 年 12 月 11 日的第 215,775 块，2026 年 12 月 17 日查询时没有更新的区块。它不再计入主表、图表和任何总数。阶段和出处没有变。2026-12-23 更正：链其实一直在出块，第 1 个区块在 6 月 2 日。"
     }
    ]
   },

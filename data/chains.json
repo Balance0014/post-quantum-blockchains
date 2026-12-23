@@ -735,8 +735,8 @@
      "zh": "现在什么都不用做。ethereum.org 说，目标是账户保留、只换保护方式，同时原来的密钥也必须停用。市面上的抗量子钱包都是第三方代码，不计入阶段。"
     },
     "next": {
-     "en": "An activation date for the Hegotá upgrade, first on Sepolia and Hoodi. It lists EIP-8141 (Frame Transaction) and EIP-8483 (post-quantum key registration for validators and builders) as Scheduled for Inclusion; both are still Draft. EIP-8051 and EIP-8052 are in none of Hegotá’s lists as of 23 December 2026.",
-     "zh": "Hegotá 升级确定激活日期，先是 Sepolia 和 Hoodi。该升级已把 EIP-8141（帧交易）和 EIP-8483（验证者与区块构建者的抗量子密钥登记）列为「计划纳入」，两者都还是草案。截至 2026-12-23，EIP-8051 和 EIP-8052 不在 Hegotá 的任何名单里。"
+     "en": "An activation date for the Hegotá upgrade, first on Sepolia and Hoodi. It lists EIP-8141 (Frame Transaction) and EIP-8483 (post-quantum key registration for validators and builders) as Scheduled for Inclusion; both are still Draft. EIP-8051 and EIP-8052 are in none of Hegotá’s lists.",
+     "zh": "Hegotá 升级确定激活日期，先是 Sepolia 和 Hoodi。该升级已把 EIP-8141（帧交易）和 EIP-8483（验证者与区块构建者的抗量子密钥登记）列为「计划纳入」，两者都还是草案。EIP-8051 和 EIP-8052 不在 Hegotá 的任何名单里。"
     }
    },
    "latest_step": {
@@ -29063,26 +29063,26 @@
     "missing": [
      "mainnet_90d"
     ],
-    "source": "https://api.kvanta5.live/block/215775",
+    "source": "https://api.kvanta5.live/block/225033",
     "note": {
-     "en": "Mainnet started on 29 May 2026, but the latest block on the public API is height 215,775 from 11 December 2026 and no newer block was found on 17 December 2026.",
-     "zh": "主网 2026 年 5 月 29 日上线，但公开接口上最新区块是 2026 年 12 月 11 日的第 215,775 块，2026 年 12 月 17 日查询时没有更新的区块。"
+     "en": "Block 1 was mined on 2 June 2026. On 16 and 17 December the public API stood at block 215,775 (11 December); it now shows that the chain kept going, with block 225,033 on 23 December. We are checking the 90 days in a row again.",
+     "zh": "第 1 个区块在 2026 年 6 月 2 日挖出。12 月 16 日和 17 日查询时，公开接口停在 12 月 11 日的第 215,775 块；现在它显示链一直在出块，12 月 23 日到了第 225,033 块。连续运行满 90 天这一条，我们正在重新核实。"
     }
    },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Since release 1.0.3, the wallet creates only post-quantum P2QR addresses, whose ML-DSA-87 signatures the consensus code verifies; the chain's block feed could not be checked on 2026-12-16.",
-    "zh": "自 1.0.3 版起，钱包只生成抗量子 P2QR 地址；这类地址的 ML-DSA-87 签名由共识代码检查；2026-12-16 无法核对这条链的出块情况。"
+    "en": "Since release 1.0.3, the wallet creates only post-quantum P2QR addresses, whose ML-DSA-87 signatures the consensus code verifies; the chain was producing blocks on 2026-12-23.",
+    "zh": "自 1.0.3 版起，钱包只生成抗量子 P2QR 地址；这类地址的 ML-DSA-87 签名由共识代码检查；2026-12-23 查到这条链在出块。"
    },
    "pq_mainnet_since": {
-    "date": "2026-05-29",
+    "date": "2026-06-02",
     "basis": "genesis",
     "event": {
-     "en": "Genesis block time in the node code: 2026-05-29 23:14:54 UTC. Block 1 was mined on 2026-06-02.",
-     "zh": "节点代码里的创世区块时间：2026-05-29 23:14:54 UTC。第 1 个区块在 2026-06-02 挖出。"
+     "en": "Block 1 of the mainnet, mined 2026-06-02 02:39:19 UTC. The genesis block fixed in the node code is dated 2026-05-29.",
+     "zh": "主网第 1 个区块，2026-06-02 02:39:19 UTC 挖出。节点代码里写定的创世区块日期是 2026-05-29。"
     },
-    "source_url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
+    "source_url": "https://api.kvanta5.live/block/1",
     "grade": "primary"
    },
    "algo": {
@@ -29097,8 +29097,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "By default the wallet creates post-quantum P2QR addresses, and the consensus code verifies their ML-DSA-87 signatures. We could not confirm that blocks are being produced.",
-    "zh": "默认即启用：钱包生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。我们无法确认链仍在出块。"
+    "en": "By default the wallet creates post-quantum P2QR addresses, and the consensus code verifies their ML-DSA-87 signatures. The chain was producing blocks on 23 December 2026.",
+    "zh": "默认即启用：钱包生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。2026 年 12 月 23 日查到链在出块。"
    },
    "agility": "unknown",
    "note": {
@@ -29107,8 +29107,8 @@
    },
    "four": {
     "today": {
-     "en": "By default the wallet creates post-quantum P2QR addresses, and the consensus code verifies their ML-DSA-87 signatures. We could not confirm that blocks are being produced.",
-     "zh": "默认即启用：钱包生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。我们无法确认链仍在出块。"
+     "en": "By default the wallet creates post-quantum P2QR addresses, and the consensus code verifies their ML-DSA-87 signatures. The chain was producing blocks on 23 December 2026.",
+     "zh": "默认即启用：钱包生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。2026 年 12 月 23 日查到链在出块。"
     },
     "watch": {
      "en": "Whether consensus still accepts classical scripts was not checked. The project is small: not on CoinGecko, and no audit was found.",
@@ -29201,7 +29201,9 @@
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
-    "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp"
+    "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp",
+    "https://api.kvanta5.live/block/1",
+    "https://api.kvanta5.live/block/225033"
    ],
    "network": {
     "probe": {
@@ -29226,14 +29228,14 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L110",
-    "probe_source": "Checked 2026-12-16: api.kvanta5.live/status still reports tip height 215,775 (block time 2026-12-11 09:24 UTC) and the node answers \"Verifying blocks…\" (RPC error -28). No independent source confirms whether the chain stopped, so the chain is not called stopped.",
+    "probe_source": "Checked 2026-12-23: api.kvanta5.live/rpc answers again and reports block 225,033 (03:32 UTC). On 2026-12-16 it answered \"Verifying blocks…\" (RPC error -28) and api.kvanta5.live/status stood at 215,775; the later blocks show that the chain had not stopped (block 215,776 is dated 2026-12-11 09:31 UTC).",
     "source_kind": "project",
     "view_url": "https://kvanta5.live/"
    },
    "code": {
     "repo": "Kvanta-Organization/Kvanta5-Core"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-23",
    "migration": {
     "value": "native",
     "en": "The wallet makes only P2QR addresses, and coins in earlier wallets were already controlled by ML-DSA-87 keys, so there are no classical-key coins to move.",
