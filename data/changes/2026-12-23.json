@@ -321,14 +321,14 @@
   {
    "chain": "bnb-chain",
    "short": {
-    "en": "New L1 Devnet-3 is open; it is a separate chain",
-    "zh": "New L1 的 Devnet-3 已开放，但那是另一条链"
+    "en": "New L1 Devnet-3 is running; it is a separate chain",
+    "zh": "New L1 的 Devnet-3 在运行，但那是另一条链"
    },
    "items": [
     {
      "field": "data",
-     "en": "We had written that we could not confirm the launch of New L1's Devnet-3. BNB Chain's posts of December say it opened on 14 December and lets existing accounts opt in to post-quantum signing. New L1 is not BSC, so BNB Chain's stage stays 2.",
-     "zh": "此前写着没能确认 New L1 的 Devnet-3 上线。BNB Chain 12 月的文章称它 12 月 14 日开放，已有账户可以自选抗量子签名。New L1 不是 BSC，所以 BNB Chain 的阶段仍为 2。"
+     "en": "We had written that we could not confirm the launch of New L1's Devnet-3. It has been running since 14 December; we read it. It is a developer network for a separate new chain, not BSC, where an account can register a post-quantum key beside its classical one. We have not seen a transaction signed with such a key, so BNB Chain's stage stays 2.",
+     "zh": "此前写着没能确认 New L1 的 Devnet-3 上线。它自 12 月 14 日起在运行，我们读到了。那是另一条新链的开发网络，不是 BSC；账户可以在传统密钥之外登记一把抗量子密钥。我们还没看到用这种密钥签名的交易，所以 BNB Chain 的阶段仍为 2。"
     }
    ]
   },
@@ -511,14 +511,24 @@
   {
    "chain": "mantle",
    "short": {
-    "en": "What was checked is now stated",
-    "zh": "写明查过哪些地方"
+    "en": "Stage 0 → 1: a roadmap on its official account",
+    "zh": "阶段 0 → 1：官方账号发布了路线图"
    },
    "items": [
     {
      "field": "data",
-     "en": "The page now says where we looked on 23 December (site, docs, forum, code) and that the reported roadmap is on X only. The stage stays 0.",
-     "zh": "页面现在写明 12 月 23 日查过哪里（官网、文档、论坛、代码），以及有报道的路线图只在 X 上。阶段仍为 0。"
+     "en": "Mantle's official X account published a post-quantum roadmap on 3 December: four steps for the multisig that controls contract upgrades, and experiments with three signature schemes, without dates. We had said there was no public work, because it is not on Mantle's site, docs, forum or repositories.",
+     "zh": "Mantle 官方 X 账号 12 月 3 日发布抗量子路线图：控制合约升级的多签分四步加固，并试验三种签名方案，没有给出日期。我们此前写着没有公开进展，因为它的官网、文档、论坛和代码库里都没有这份计划。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row.",
+     "zh": "补上 2026-12-03 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
     }
    ]
   },
@@ -623,6 +633,20 @@
      "field": "latest",
      "en": "Now 21 Dec 2026.",
      "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "The founder's target: the first quarter of 2027",
+    "zh": "创始人的目标：2027 年第一季度"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now gives Justin Sun's target of 5 December, the first quarter of 2027, as his. No mainnet proposal switches post-quantum signatures on yet; the stage stays 3.",
+     "zh": "页面现在写明孙宇晨 12 月 5 日说的目标：2027 年第一季度。主网还没有提案开启抗量子签名，阶段仍为 3。"
     }
    ]
   }

@@ -12,7 +12,9 @@ A stage 3 rating holds only while its test network runs with the feature on (doc
 also has "holds": the network's name and one or more reads that must stay TRUE, such as the switch read from that network and
 the age of its newest block. When one is false, or the network does not answer three reads, the patrol opens an issue for that
 chain the same day, as a question for a person (test networks are often replaced by a next one): the stage never drops by itself,
-and a network that is gone must not read as "nothing changed".
+and a network that is gone must not read as "nothing changed". The question names the day the 30 days for a successor run out
+(docs/stages.md rule 6). Once a person has confirmed the end, the chain's page says so and data/chains.json records the day
+(test_network.ended); the patrol then keeps quiet until the 30 days are over, and asks again that day.
 
 Probe types:
   aptos_feature  bit `feature` of 0x1::features::Features on the Aptos `network`; fires_when on|off
@@ -38,7 +40,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = {
@@ -53,6 +55,7 @@ TYPES = {
 UNITS = ('s', 'ms', 'hex', 'iso', 'age')
 HOLD_READS = 3   # reads of a test network before it counts as not answering
 HOLD_WAIT = 20   # seconds between them
+GRACE_DAYS = 30  # after its test network ends, a stage 3 rating waits this long for a successor (docs/stages.md rule 6)
 OPS = ('equals', 'not_equals', 'exists', 'gte', 'contains')
 
 
@@ -244,6 +247,16 @@ def run(triggers, chains):
     return fired, failed, quiet, names, stage
 
 
+def today():
+    return datetime.now(timezone.utc).date()
+
+
+def ended_on(c):
+    """The day a person confirmed that the chain's test network ended (data/chains.json test_network.ended), or None."""
+    d = (c.get('test_network') or {}).get('ended')
+    return date.fromisoformat(d) if d else None
+
+
 def source(p):
     t = p['type']
     if t == 'aptos_feature':
@@ -271,10 +284,26 @@ def main(argv=None):
         print('stage-triggers.json has problems:\n' + '\n'.join('  ' + x for x in bad), file=sys.stderr)
         return 2
     fired, failed, quiet, names, stage = run(triggers, chains)
-    lines, gone = [], []
+    byid = {c['id']: c for c in chains}
+    lines, gone, waiting, back = [], [], [], []
     for cid, e in sorted((triggers.get('chains') or {}).items()):
-        why = lost(e)
-        if why:
+        why, end = lost(e), ended_on(byid.get(cid) or {})
+        if end:
+            net, due = e['holds']['network'], end + timedelta(days=GRACE_DAYS)
+            if not why:
+                lines.append(f"### Stage trigger: {names.get(cid, cid)}: {net} answers again, and its page says it ended\n\n"
+                             f"- Chain: `{cid}`, stage {stage.get(cid)} today. Its page says {net} ended on {end}.\n\nRead the network by hand; if it runs with the "
+                             f"feature on, take test_network.ended out of data/chains.json and correct the page.\n")
+                back.append((cid, net))
+            elif today() > due:
+                lines.append(f"### Stage trigger: {names.get(cid, cid)}: {net} ended on {end} and the {GRACE_DAYS} days for a successor are over\n\n"
+                             f"- Chain: `{cid}`, stage {stage.get(cid)} today\n- The {GRACE_DAYS} days ran out on {due}.\n\nA question for a person; nothing on the site changes by itself. "
+                             f"If the project opened a successor, point the chain's \"holds\" and its page at it. If not, the rating goes back to what the remaining evidence "
+                             f"supports (docs/stages.md rule 6): decide it and record it in data/stage-history.json.\n")
+                back.append((cid, net))
+            else:
+                waiting.append((cid, net, end, due))
+        elif why:
             gone.append((cid, e['holds']['network'], why))
     for cid, net, why in gone:
         nxt = triggers['chains'][cid]['holds'].get('successor')
@@ -284,7 +313,9 @@ def main(argv=None):
                      f"\nA question for a person; nothing on the site changes by itself, and the stage stays until someone has read the network by hand. "
                      + (f"{net} is expected to be replaced by {nxt}: is that running with the feature on? " if nxt else "Is a successor running with the feature on? ")
                      + "If so, point the chain's \"holds\" in data/stage-triggers.json and its page at it. A stage 3 rating stands while the project "
-                     "keeps running such a network (docs/stages.md); if none runs any more, decide the rating and record it in data/stage-history.json.\n")
+                     "keeps running such a network. If it has ended, say so on the page from that day and record the day (data/chains.json test_network.ended). "
+                     f"If the project opens no successor within {GRACE_DAYS} days, the rating goes back to what the remaining evidence supports (docs/stages.md rule 6): "
+                     f"counted from today, the day this was first read, the {GRACE_DAYS} days run out on {today() + timedelta(days=GRACE_DAYS)}.\n")
     for cid, p, what in fired:
         lines.append(f"### Stage trigger: {names.get(cid, cid)}: {p['label']}\n\n"
                      f"- Chain: `{cid}`, stage {stage.get(cid)} today\n- What it would mean: {p['next']}\n"
@@ -297,6 +328,10 @@ def main(argv=None):
     print(f'{len(fired)} fired, {quiet} quiet, {len(failed)} failed to read; {held} test networks a rating rests on read, {len(gone)} no longer show it')
     for cid, net, why in gone:
         print(f'  LOST {cid} ({net}): ' + '; '.join(f"{p['label']}: {what}" for p, what in why))
+    for cid, net, end, due in waiting:
+        print(f'  WAITING {cid} ({net}): ended on {end}; the days for a successor run out on {due}')
+    for cid, net in back:
+        print(f'  ASK {cid} ({net}): see the report')
     for cid, p, what in fired:
         print(f'  FIRED {cid}: {p["label"]}: {what}')
     if a.report:
@@ -305,7 +340,7 @@ def main(argv=None):
             if failed:
                 f.write('\n### Stage trigger reads that failed\n\n' + ''.join(
                     f'- `{cid}` {p["label"]}: {why}\n' for cid, p, why in failed))
-    return 1 if fired or gone else (2 if failed else 0)
+    return 1 if fired or gone or back else (2 if failed else 0)
 
 
 if __name__ == '__main__':

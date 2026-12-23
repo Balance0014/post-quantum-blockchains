@@ -166,6 +166,10 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "when": {
+   "en": "Justin Sun's target: the first quarter of 2027. No mainnet proposal yet.",
+   "zh": "孙宇晨的目标：2027 年第一季度；主网还没有提案。"
   }
  },
  "hyperliquid": {
@@ -1169,25 +1173,29 @@
  },
  "mantle": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; Mantle accounts use secp256k1 (EVM) signatures only.",
-   "zh": "主网上目前无法使用抗量子签名；Mantle 账户只用 secp256k1（EVM）签名。"
+   "en": "Nothing post-quantum to use: Mantle accounts sign with secp256k1 ECDSA. A contract on Mantle can check a post-quantum signature in its own code; the protocol itself does not.",
+   "zh": "没有可用的抗量子功能：Mantle 账户用 secp256k1 上的 ECDSA 签名。Mantle 上的合约可以用自己的代码检查抗量子签名，协议本身不检查。"
   },
   "signal": {
-   "en": "Watch for a post-quantum PR in mantle-v2, or a roadmap on Mantle's own site or docs.",
-   "zh": "关注 mantle-v2 里的抗量子 PR，或 Mantle 官网、文档上的路线图。"
+   "en": "Watch for the hybrid signers of the upgrade multisig, and for the direction Mantle picks for native accounts. The plan names no dates.",
+   "zh": "关注升级多签何时用上混合签名的签名者，以及 Mantle 给原生账户选哪个方向。计划没有给出日期。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   "en": "Mantle says nothing changes for holders today, and that it will publish clear guidance well in advance if accounts ever need to migrate.",
+   "zh": "Mantle 说持币人现在不用做什么；如果账户将来需要迁移，它会提前发布清楚的说明。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Accounts use secp256k1; no post-quantum plan on its site, docs, forum or code.",
-   "zh": "账户用 secp256k1；官网、文档、论坛和代码里没有抗量子计划。"
+   "en": "Accounts sign with ECDSA; the roadmap starts with the upgrade multisig.",
+   "zh": "账户用 ECDSA 签名；路线图先从升级多签做起。"
   },
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
+  },
+  "when": {
+   "en": "The roadmap gives no dates.",
+   "zh": "路线图没有给出日期。"
   }
  },
  "kcc": {

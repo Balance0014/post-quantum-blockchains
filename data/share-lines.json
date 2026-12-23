@@ -265,5 +265,11 @@
   "en": "You must move your coins to a new quantum-resistant address yourself; the Zkool and Zodl wallets support it.",
   "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 和 Zodl 已支持。",
   "src": "four.today"
+ },
+ "mantle": {
+  "stage": 1,
+  "en": "The plan starts with the keys that control upgrades. For holders, Mantle says nothing changes today.",
+  "zh": "计划先从控制升级的密钥做起。Mantle 说持币人现在不用做什么。",
+  "src": "hold.action, basis"
  }
 }

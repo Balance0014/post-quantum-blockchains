@@ -1634,8 +1634,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3. The Chapel activation day is on the timeline; mainnet has no date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC. BNB Chain says that on its Devnet-3, open since 14 December, existing accounts can opt in to post-quantum signing and keep their address. That does not change BSC.",
-    "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC。BNB Chain 称，在 12 月 14 日开放的 New L1 开发网 Devnet-3 上，已有账户可以自选抗量子签名、地址不变。这不改变 BSC。"
+    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3. The Chapel activation day is on the timeline; mainnet has no date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC. Its Devnet-3, a developer network that its own docs call highly unstable, has been running since 14 December (chain ID 1105, read on 23 December). By those docs an account can register an ML-DSA-44 or SLH-DSA key and sign with it, and its classical key stays valid. We have not seen a transaction signed with such a key. The next milestone BNB Chain names is its public testnet, after Devnet-4. None of this changes BSC.",
+    "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC。它的 Devnet-3 自 12 月 14 日运行（链 ID 1105，12 月 23 日读取），官方文档说这个开发网络「极不稳定」。按文档，账户可以登记一把 ML-DSA-44 或 SLH-DSA 密钥并用它签名，传统密钥仍然有效。我们还没看到用这种密钥签名的交易。BNB Chain 写明的下一个里程碑是它的公共测试网，在 Devnet-4 之后。这些都不改变 BSC。"
    },
    "latest_step": {
     "date": "2026-12-21",
@@ -1993,6 +1993,20 @@
       "en": "BNB Chain blog: next steps",
       "zh": "官方博客：BNB Chain 抗量子的下一步"
      }
+    },
+    {
+     "label": {
+      "en": "BNB Chain docs: New L1 devnet",
+      "zh": "BNB Chain 文档：New L1 开发网"
+     },
+     "url": "https://docs.bnbchain.org/newl1/get-started/network-info/"
+    },
+    {
+     "label": {
+      "en": "BNB Chain docs: post-quantum accounts on New L1",
+      "zh": "BNB Chain 文档：New L1 的抗量子账户"
+     },
+     "url": "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/"
     }
    ],
    "basis_cite": {
@@ -3074,8 +3088,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The mainnet API shows no post-quantum parameter on 2026-12-22, and the latest mainnet release (v4.8.3) has none. The code is merged only on the unreleased release_post_quantum branch.",
-    "zh": "2026-12-22 主网接口里没有抗量子参数，最新主网版本（v4.8.3）也没有。代码只合并在未发布的 release_post_quantum 分支上。"
+    "en": "The mainnet API shows no post-quantum parameter on 2026-12-22, and the latest mainnet release (v4.8.3) has none. The code is merged only on the unreleased release_post_quantum branch. On 5 December 2026 founder Justin Sun wrote that the team expects to deliver a post-quantum solution in the first quarter of 2027; in August, TRON DAO had named the end of 2026. None of the 108 mainnet proposals up to 23 December 2026 switches one on.",
+    "zh": "2026-12-22 主网接口里没有抗量子参数，最新主网版本（v4.8.3）也没有。代码只合并在未发布的 release_post_quantum 分支上。2026-12-05，创始人孙宇晨写道，团队预计 2027 年第一季度交付抗量子方案；8 月时 TRON DAO 说的目标是 2026 年底。截至 2026-12-23 的 108 份主网提案里，没有一份开启它。"
    },
    "four": {
     "today": {
@@ -3223,6 +3237,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-05",
+     "who": "Justin Sun",
+     "relation": {
+      "en": "Founder of TRON DAO",
+      "zh": "TRON DAO 创始人"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "zh": "称团队预计 2027 年第一季度为整个波场社区交付完整的抗量子方案。",
+      "en": "Says the team expects to deliver a complete post-quantum solution for the whole TRON community in the first quarter of 2027."
+     },
+     "url": "https://x.com/justinsuntron/status/2129055170843885774",
+     "checked": "2026-12-23"
+    },
+    {
      "date": "2026-11-17",
      "who": "TRON DAO",
      "relation": {
@@ -3329,7 +3359,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-22",
+   "last_reviewed": "2026-12-23",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -10611,8 +10641,8 @@
       "zh": "莱特币官方 X 账号称 MWEB 地址抗量子（2025-11-23）。"
      },
      "reason": {
-      "en": "Seen only through a news summary; the post gave no technical detail. Per LIP-0004, an MWEB address is a pair of elliptic-curve public keys and inputs are signed with Schnorr, so no post-quantum spend authorization is involved.",
-      "zh": "只在新闻摘要中看到，原帖没有技术细节。按 LIP-0004，MWEB 地址是一对椭圆曲线公钥，输入用 Schnorr 签名，不涉及抗量子花费授权。"
+      "en": "Seen only through a news summary; the post gave no technical detail. Per LIP-0004, an MWEB address is a pair of elliptic-curve public keys and inputs are signed with Schnorr, so no post-quantum spend authorization is involved. The original post can no longer be retrieved from X (tried on 2026-12-23).",
+      "zh": "只在新闻摘要中看到，原帖没有技术细节。按 LIP-0004，MWEB 地址是一对椭圆曲线公钥，输入用 Schnorr 签名，不涉及抗量子花费授权。原帖现在已无法从 X 取回（2026-12-23 试过）。"
      },
      "url": "https://blockchain.news/flashnews/litecoin-ltc-says-mweb-addresses-are-quantum-resistant-official-security-update-for-traders"
     }
@@ -17150,58 +17180,92 @@
    "layer": "L2",
    "coingecko_id": "mantle",
    "mcap_rank": 80,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "algo": {
-    "en": "None yet",
-    "zh": "尚无抗量子方案"
+    "en": "None live. Mantle says it has run signing and verification experiments with ML-DSA, SLH-DSA and FN-DSA (the draft standard based on Falcon).",
+    "zh": "主网上没有。Mantle 说它已用 ML-DSA、SLH-DSA 和 FN-DSA（基于 Falcon 的标准草案）做过签名和验签试验。"
    },
    "algo_chips": [
-    "none"
+    "fips204",
+    "fips205",
+    "falcon"
    ],
+   "pq_code": "private",
    "consensus": {
     "en": "Layer 2 rollup · OP Stack",
     "zh": "二层 Rollup · OP Stack"
    },
    "holder_can_use_today": {
-    "en": "Mantle accounts use secp256k1 (EVM) signatures only.",
-    "zh": "Mantle 账户只用 secp256k1（EVM）签名。"
+    "en": "Nothing post-quantum to use: Mantle accounts sign with secp256k1 ECDSA. A contract on Mantle can check a post-quantum signature in its own code; the protocol itself does not.",
+    "zh": "没有可用的抗量子功能：Mantle 账户用 secp256k1 上的 ECDSA 签名。Mantle 上的合约可以用自己的代码检查抗量子签名，协议本身不检查。"
    },
    "agility": "unknown",
    "note": {
-    "en": "Ethereum's post-quantum work alone does not change Mantle's stage.",
-    "zh": "仅凭以太坊的抗量子工作，不改变 Mantle 的阶段。"
+    "en": "The four steps are: key rotation; a delay and an emergency path for upgrades; signers that need both a classical and a post-quantum signature; and post-quantum-only signers, once wallets, hardware and audited verifiers are ready. For native accounts, the article had not chosen between EIP-8141 and the pair EIP-8130 and EIP-8430; on 15 December Mantle said that work now goes into EIP-8141. It says it will change the protocol together with Ethereum. On 23 December we found the plan on its X account, not on its site, docs, forum or repositories.",
+    "zh": "四步是：轮换密钥；给升级加延迟和应急通道；签名者要同时给出传统签名和抗量子签名；等钱包、硬件和经过审计的验证器就绪后，签名者只用抗量子签名。原生账户方面，文章当时还没在 EIP-8141 和 EIP-8130 加 EIP-8430 之间选定；12 月 15 日 Mantle 说这项工作转入 EIP-8141。它说协议层的改动会和以太坊一起做。12 月 23 日我们只在它的 X 账号上找到这份计划，官网、文档、论坛和代码库里都没有。"
    },
    "four": {
     "today": {
-     "en": "Mantle accounts use secp256k1 (EVM) signatures only.",
-     "zh": "Mantle 账户只用 secp256k1（EVM）签名。"
+     "en": "Nothing post-quantum to use: Mantle accounts sign with secp256k1 ECDSA. A contract on Mantle can check a post-quantum signature in its own code; the protocol itself does not.",
+     "zh": "没有可用的抗量子功能：Mantle 账户用 secp256k1 上的 ECDSA 签名。Mantle 上的合约可以用自己的代码检查抗量子签名，协议本身不检查。"
     },
     "watch": {
-     "en": "Ethereum's post-quantum work alone does not change Mantle's stage.",
-     "zh": "仅凭以太坊的抗量子工作，不改变 Mantle 的阶段。"
+     "en": "The four steps are: key rotation; a delay and an emergency path for upgrades; signers that need both a classical and a post-quantum signature; and post-quantum-only signers, once wallets, hardware and audited verifiers are ready. For native accounts, the article had not chosen between EIP-8141 and the pair EIP-8130 and EIP-8430; on 15 December Mantle said that work now goes into EIP-8141. It says it will change the protocol together with Ethereum. On 23 December we found the plan on its X account, not on its site, docs, forum or repositories.",
+     "zh": "四步是：轮换密钥；给升级加延迟和应急通道；签名者要同时给出传统签名和抗量子签名；等钱包、硬件和经过审计的验证器就绪后，签名者只用抗量子签名。原生账户方面，文章当时还没在 EIP-8141 和 EIP-8130 加 EIP-8430 之间选定；12 月 15 日 Mantle 说这项工作转入 EIP-8141。它说协议层的改动会和以太坊一起做。12 月 23 日我们只在它的 X 账号上找到这份计划，官网、文档、论坛和代码库里都没有。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level on the L2.",
      "zh": "在这条二层网络上，协议层面没有任何抗量子功能可用。"
     },
     "next": {
-     "en": "A post-quantum PR or proposal in mantle-xyz/mantle-v2, or a roadmap on Mantle's own site, docs or forum.",
-     "zh": "mantle-xyz/mantle-v2 出现抗量子 PR 或提案，或 Mantle 自己的官网、文档、论坛上出现路线图。"
+     "en": "A post-quantum change merged in mantle-xyz/mantle-v2, or a protocol specification from the team (stage 2).",
+     "zh": "mantle-xyz/mantle-v2 合并抗量子改动，或团队发布协议规范（到阶段 2）。"
     }
    },
    "stage_basis": {
-    "en": "On 23 December 2026 we found no post-quantum roadmap, proposal or code on Mantle's site, docs, forum or repositories. A roadmap is reported from its X account only.",
-    "zh": "2026-12-23，我们在 Mantle 的官网、文档、论坛和代码库里都没有找到抗量子路线图、提案或代码；有报道称的路线图只见于它的 X 账号。"
+    "en": "On 3 December 2026 Mantle's official account published a post-quantum roadmap: four steps for the multisig that controls contract upgrades, and experiments with post-quantum signatures. No dates.",
+    "zh": "2026-12-03，Mantle 官方账号发布抗量子路线图：控制合约升级的多签分四步加固，并试验抗量子签名；没有给出日期。"
+   },
+   "basis_cite": {
+    "url": "https://x.com/Mantle_Official/status/2128505666126147973",
+    "label": {
+     "en": "Mantle on X: Mantle's Road to Post-Quantum Security",
+     "zh": "Mantle 官方账号：Mantle's Road to Post-Quantum Security"
+    },
+    "supports": "The project's own article of 3 December 2026: four stages for the upgrade multisig, from key rotation to post-quantum-only signers; signing and verification experiments with ML-DSA, SLH-DSA and FN-DSA; \"Holders: nothing changes today.\""
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "As of 2026-12-23, no public post-quantum work found on Mantle's site, docs, forum or repositories. A roadmap is reported from its X account only.",
-    "zh": "截至 2026-12-23 未找到公开的抗量子工作：查了 Mantle 的官网、文档、论坛和代码库。有报道称的路线图只见于它的 X 账号。",
-    "is_check_date": true,
-    "pq": "core"
+    "date": "2026-12-03",
+    "text": "Mantle publishes \"Mantle's Road to Post-Quantum Security\". The multisig that controls contract upgrades is to be hardened in four steps, ending in post-quantum-only signers. Mantle says it has tested ML-DSA, SLH-DSA and FN-DSA, including early on-chain verification on Mantle Sepolia, and built internal proofs of concept for native accounts. No dates.",
+    "zh": "Mantle 发布《Mantle's Road to Post-Quantum Security》：控制合约升级的多签分四步加固，最后只用抗量子签名者。它说已试验 ML-DSA、SLH-DSA 和 FN-DSA，包括在 Mantle Sepolia 上做初步的链上验签，并为原生账户做了内部概念验证。没有给出日期。",
+    "pq": "core",
+    "news": {
+     "en": "Mantle published a plan: the signers who control contract upgrades move to quantum-resistant keys in four steps; no dates.",
+     "zh": "Mantle 发布计划：控制合约升级的签名者分四步换成抗量子密钥；没有给出日期。"
+    }
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-12-03",
+     "type": "research",
+     "grade": "official",
+     "name": "Mantle publishes \"Mantle's Road to Post-Quantum Security\". The multisig that controls contract upgrades is to be hardened in four steps, ending in post-quantum-only signers. Mantle says it has tested ML-DSA, SLH-DSA and FN-DSA, including early on-chain verification on Mantle Sepolia, and built internal proofs of concept for native accounts. No dates.",
+     "zh": "Mantle 发布《Mantle's Road to Post-Quantum Security》：控制合约升级的多签分四步加固，最后只用抗量子签名者。它说已试验 ML-DSA、SLH-DSA 和 FN-DSA，包括在 Mantle Sepolia 上做初步的链上验签，并为原生账户做了内部概念验证。没有给出日期。",
+     "status": {
+      "en": "Plan; no dates",
+      "zh": "计划；没有日期"
+     },
+     "source_url": "https://x.com/Mantle_Official/status/2128505666126147973",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Mantle published a plan: the signers who control contract upgrades move to quantum-resistant keys in four steps; no dates.",
+      "zh": "Mantle 发布计划：控制合约升级的签名者分四步换成抗量子密钥；没有给出日期。"
+     }
+    }
+   ],
    "unverified": [],
    "searched": [
     "mantle-xyz/mantle-v2 'quantum' and 'post-quantum' (0)",
@@ -17209,7 +17273,8 @@
     "mantlenetworkio/mantle-v2 redirects to mantle-xyz/mantle-v2",
     "Web search: Mantle post-quantum announcement — no official statement found; Mantle docs/blog not read page by page",
     "Mantle has no separate improvement-proposal repo found",
-    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; what the X account says is a claim, not a source"
+    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; what the X account says is a claim, not a source",
+    "2026-12-23: Mantle's X article of 2026-12-03 read in full (text fetched through the X API); not found on the site, docs, forum or repositories"
    ],
    "sources": [
     "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
@@ -17279,16 +17344,13 @@
      "name": "mantle-xyz repositories (code and issues), Mantle docs index and Mantle forum: no post-quantum page, proposal or code",
      "zh": "mantle-xyz 代码库（代码和议题）、Mantle 文档索引和 Mantle 论坛：没有抗量子页面、提案或代码",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "Nothing found there",
+      "zh": "这些地方没有找到"
      },
      "source_url": "https://forum.mantle.xyz/",
      "nothing_found": true
     }
    ],
-   "nothing_public": {
-    "checked": "2026-12-23"
-   },
    "x_talk": [
     {
      "date": "2026-12-15",
@@ -17305,6 +17367,22 @@
      },
      "url": "https://x.com/Mantle_Official/status/2132815470982210035",
      "checked": "2026-12-16"
+    },
+    {
+     "date": "2026-12-03",
+     "who": "Mantle",
+     "relation": {
+      "en": "Official Mantle account",
+      "zh": "Mantle 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "发布抗量子路线图：控制合约升级的多签分四步加固，最后只用抗量子签名者；已试验 ML-DSA、SLH-DSA 和 FN-DSA；没有给出日期，并说持币人现在不用做什么。",
+      "en": "Publishes a post-quantum roadmap: four steps for the multisig that controls contract upgrades, ending in post-quantum-only signers; experiments with ML-DSA, SLH-DSA and FN-DSA; no dates, and nothing changes for holders today."
+     },
+     "url": "https://x.com/Mantle_Official/status/2128505666126147973",
+     "checked": "2026-12-23"
     }
    ]
   },
@@ -24057,8 +24135,8 @@
      "name": "bitcoin-sv repositories (code and issues): no post-quantum code or proposal in the node",
      "zh": "bitcoin-sv 代码库（代码和议题）：节点里没有抗量子代码或提案",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "Nothing found there",
+      "zh": "这些地方没有找到"
      },
      "source_url": "https://github.com/bitcoin-sv/bitcoin-sv",
      "nothing_found": true

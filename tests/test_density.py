@@ -171,5 +171,51 @@ class XPosts(unittest.TestCase):
         self.assertEqual(self.counts(html2)[2], 0)
 
 
+
+def linked(i, extra=''):
+    """A listed X post as the site writes it, with the link to its own original, and anything else inside the post."""
+    return (f'<li><span class="when mono">1 Dec 2026</span><div class="xb"><div class="xh"><b>Someone</b></div><p>Says post-quantum work number {i} is under way.</p>'
+            f'<span class="note-small"><a href="https://x.com/someone/status/{2130000000000000000 + i}" target="_blank" rel="noopener">Post ↗</a></span>{extra}</div></li>')
+
+
+class OwnPostLinks(unittest.TestCase):
+    """0.7.30 (12-23): a new post carries the link it must have and passes; any other new external link still fails."""
+    PAGE = '<html><body><main><p><a href="https://example.org/a">Source</a></p><ol>{}</ol>{}</main></body></html>'
+
+    def run_page(self, html, base):
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d) / 'site'
+            (site / 'zh').mkdir(parents=True)
+            (site / 'index.html').write_text(html, encoding='utf-8')
+            b = Path(d) / 'base.json'
+            b.write_text(json.dumps({'en /': base}), encoding='utf-8')
+            return subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/density.py'), '--site', str(site), '--pages', 'home', '--baseline', str(b)],
+                                  capture_output=True, text=True)
+
+    def setUp(self):
+        self.base = density.layout_counts(self.PAGE.format(linked(1) + linked(2), ''))
+        self.base = {'long': 0, 'repeated': 0, 'phrases': 0, **self.base}
+        self.assertEqual(self.base['ext_links'], 1, 'two posts and one other link: only the other link counts')
+
+    def test_a_new_post_with_its_own_link_passes(self):
+        r = self.run_page(self.PAGE.format(linked(1) + linked(2) + linked(3), ''), self.base)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_new_post_with_a_second_external_link_fails(self):
+        for extra in ('<a href="https://example.com/more">More</a>', '<a href="https://x.com/other/status/2140000000000000009">Another post</a>'):
+            r = self.run_page(self.PAGE.format(linked(1) + linked(2) + linked(3, extra), ''), self.base)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn('ext_links 2 > 1', r.stdout)
+
+    def test_a_new_external_link_elsewhere_fails(self):
+        for link in ('https://example.com/new', 'https://x.com/someone/status/2130000000000000001'):  # a post's address outside the list of posts counts too
+            r = self.run_page(self.PAGE.format(linked(1) + linked(2), f'<p><a href="{link}">New</a></p>'), self.base)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn('ext_links 2 > 1', r.stdout)
+
+    def test_the_same_post_listed_twice_is_not_free(self):
+        self.assertEqual(density.layout_counts(self.PAGE.format(linked(1) + linked(1), ''))['ext_links'], 2)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -115,12 +115,12 @@ def contradicts(level, sentences, pr, rows=()):
                          or re.search(r'account', s, re.I) and re.search(r'account|address|transaction|\btx|wallet|\bante\b', pr['title'], re.I)]
         if main and any(k and k == scheme_of(pr['title']) for k, _ in rows):
             return 'merged into the main line'
-        if main and (level in ('none', 'demo', 'unmerged', 'branch', 'closed') or sentences):
+        if main and (level in ('none', 'demo', 'private', 'unmerged', 'branch', 'closed') or sentences):
             return 'merged into the main line'
-        if not main and level in ('none', 'demo', 'unmerged'):
+        if not main and level in ('none', 'demo', 'private', 'unmerged'):
             return f"merged into the branch {pr.get('base')}"
         return None
-    if pr.get('state') == 'open' and level in ('none', 'demo') and pr.get('author_association', '') in INSIDERS:
+    if pr.get('state') == 'open' and level in ('none', 'demo', 'private') and pr.get('author_association', '') in INSIDERS:
         return 'open'
     return None
 

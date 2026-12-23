@@ -29,12 +29,13 @@
   {
    "version": "1.2",
    "date": "2026-12-23",
-   "en": "What a public testnet is, written down: a test network of the chain's own protocol that its developers or foundation run and anyone can use counts, also one set up for the post-quantum work, while it keeps running. An account whose own code checks a signature counts only where the protocol defines the verifier and no classical signature is involved.",
-   "zh": "写明什么算公共测试网：由这条链的开发者或基金会运行、任何人都能用、跑这条链自己协议的测试网都算，专为抗量子搭的也算，前提是它还在运行。靠账户自己的代码验签的，只有验签器由协议定义、并且全程不用传统签名时才算。",
+   "en": "What a public testnet is, written down: a test network of the chain's own protocol that its developers or foundation run and anyone can use counts, also one set up for the post-quantum work. When it ends, the page says so, and without a successor within 30 days the rating goes back. An account whose own code checks a signature counts only where the protocol defines the verifier and no classical signature is involved. Where the node code is not public, chain data must carry the whole proof. A roadmap on a project's own official X account counts as published on its own channel (stage 1 at most).",
+   "zh": "写明什么算公共测试网：由这条链的开发者或基金会运行、任何人都能用、跑这条链自己协议的测试网都算，专为抗量子搭的也算。网络结束后页面写明；30 天内没有后继网络，阶段退回。靠账户自己的代码验签的，只有验签器由协议定义、并且全程不用传统签名时才算。节点代码不公开的链，要靠链上数据给出完整证明。项目在自己的官方 X 账号上发布的路线图，算在自己的渠道发布（最多阶段 1）。",
    "rerated": [
     "ethereum",
     "solana",
-    "xrp-ledger"
+    "xrp-ledger",
+    "mantle"
    ]
   }
  ],
@@ -541,6 +542,16 @@
     "en": "Raised from 0 to 1: the BSV Association published a post-quantum roadmap on 22 December. It is a plan; the protocol does not change.",
     "zh": "由 0 升为 1：BSV 协会 12 月 22 日发布抗量子路线图。这是计划，协议不变。",
     "source_url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
+   }
+  ],
+  "mantle": [
+   {
+    "date": "2026-12-23",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. We had looked on its site, docs, forum and repositories, where it is not. It is a plan without dates.",
+    "zh": "由 0 升为 1：Mantle 官方账号 12 月 3 日发布抗量子路线图。此前我们查的是官网、文档、论坛和代码库，那里都没有。这是计划，没有日期。",
+    "source_url": "https://x.com/Mantle_Official/status/2128505666126147973"
    }
   ]
  }

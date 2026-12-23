@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +112,21 @@ with tempfile.TemporaryDirectory() as d:
     check(rep.startswith('### Stage trigger: A: has Net, the test network its stage 3 rests on, been replaced?'), f'no issue block for a lost network: {rep[:120]}')
     check('the stage stays until someone has read the network by hand' in rep and 'lower the stage' not in rep, 'a lost network must be a question, not an order to lower the stage')
     check(rep.count('Expected: ') == 2 and 'no usable answer in 3 reads' in rep, 'the issue does not say what was expected and what was read')
+    check('run out on ' + str(st.today() + timedelta(days=30)) in rep, 'the question does not name the day the 30 days for a successor run out')
+    # a person has recorded the end (test_network.ended): quiet until the 30 days are over, then one more question; and a question if the network answers again
+    def with_end(days_ago):
+        over = json.loads(json.dumps(chains))
+        next(c for c in over if c['id'] == 'a')['test_network'] = {'name': 'Net', 'ended': str(st.today() - timedelta(days=days_ago))}
+        Path(d, 'chains.json').write_text(json.dumps({'chains': over}))
+        out.write_text('')
+        return st.main(['--data', d, '--report', str(out)]), out.read_text()
+    code, rep = with_end(30)
+    check(code == 0 and 'Stage trigger: A' not in rep, f'the patrol asks again inside the 30 days (exit {code}): {rep[:120]}')
+    code, rep = with_end(31)
+    check(code == 1 and 'and the 30 days for a successor are over' in rep and 'goes back to what the remaining evidence supports' in rep, f'nobody is asked when the 30 days are over (exit {code}): {rep[:120]}')
+    st.http_json = net({'u': {'on': True}, 'b': {'t': time.time()}, 'q': {}})
+    code, rep = with_end(5)
+    check(code == 1 and 'Net answers again, and its page says it ended' in rep, f'a network that is back is not reported (exit {code}): {rep[:120]}')
 st.http_json = real_http
 
 # the report splits into one block per fired probe (the patrol's awk)

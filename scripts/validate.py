@@ -359,7 +359,7 @@ def validate_chains():
         require(c['network_status']=='mainnet' or c['stage']<=3,f'Stage 4 and 5 need a mainnet: {cid}')
         # 0.7.30: below stage 3 the "Public audit" box says what post-quantum signature code there is; a chain whose own record names code states it
         pc=c.get('pq_code')
-        require(pc in (None,'none','unmerged','branch','merged','demo','closed','running'),f'pq_code is none, unmerged, branch, merged, demo, closed or running: {cid}')
+        require(pc in (None,'none','unmerged','branch','merged','demo','private','closed','running'),f'pq_code is none, unmerged, branch, merged, demo, private, closed or running: {cid}')
         require(pc is None or c['stage']<3,f'pq_code only below stage 3; from stage 3 record the audit: {cid}')
         named=[m['name'][:70] for m in c['milestones'] if m['type']=='code' and m.get('pq')=='core']+[s['scheme'] for s in c.get('sig_sets') or [] if s.get('role') in ('experimental','testnet','verify')]
         require(c['stage']>2 or pc or not named,f'{cid}: the page would say there is no post-quantum signature code, but its record names some ({named[:2]}); write pq_code')
@@ -373,6 +373,8 @@ def validate_chains():
         if tn:
             bilingual(tn['kind'],f'{cid}.test_network.kind')
             require(all(tn['name'] in c['stage_basis'][l] for l in ('en','zh')),f'{cid}: the stage basis names the test network it rests on ({tn["name"]}), in both languages')
+            if tn.get('ended'):  # the day a person confirmed that the network ended (docs/stages.md rule 6): the page says so
+                require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',tn['ended']) and 'ended' in c['stage_basis']['en'] and '结束' in c['stage_basis']['zh'],f'{cid}: test_network.ended is a date, and the stage basis says that the network ended')
             held=((read('stage-triggers.json')['chains'].get(cid) or {}).get('holds') or {}).get('network')
             require(held==tn['name'],f'{cid}: the daily check (data/stage-triggers.json holds) reads {held}, the page rests on {tn["name"]}')
         if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)

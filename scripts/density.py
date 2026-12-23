@@ -181,13 +181,38 @@ def repeated_phrases(blocks, n, kinds=None):
 EXT_LINK = re.compile(r'<a [^>]*href="https?://(?!(?:balance0014\.github\.io|github\.com/Balance0014)[/"])[^"]*"')
 SRC_ALONE = re.compile(r'<br>\s*<span class="note-small">\s*(?:Source|出处)')  # a fact's source link that takes a line of its own
 CHIP = re.compile(r'class="chip[ "]')
+# 0.7.30 (12-23): every post on X that is listed must carry the link to its own original, so counting that link made each new post
+# "denser" than the baseline and blocked it. One link per post is therefore not counted: the first link to an X status inside the
+# post's block (div.xb), once per status id on the page. A second external link inside a post still counts, and so does every link
+# outside the posts.
+XPOST_BLOCK = '<div class="xb">'
+OWN_POST = re.compile(r'<a [^>]*href="https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/[^"/]+/status/(\d+)[^"]*"')
+DIV = re.compile(r'<(/?)div\b')
+
+
+def own_post_links(html):
+    """How many listed posts carry the link to their own original (at most one per post, each status id once)."""
+    seen, at = set(), html.find(XPOST_BLOCK)
+    while at != -1:
+        depth, end = 0, len(html)
+        for m in DIV.finditer(html, at):
+            depth += -1 if m.group(1) else 1
+            if depth == 0:
+                end = m.end()
+                break
+        own = OWN_POST.search(html, at, end)
+        if own:
+            seen.add(own.group(1))
+        at = html.find(XPOST_BLOCK, end)
+    return len(seen)
 
 
 def layout_counts(html):
     """0.7.29 (12-22 breathing-room review): what makes a page busy without making it long. External links, source links that take
-    their own line, and the most chips on one card. Only reported per page and held to the baseline (it can only shrink)."""
+    their own line, and the most chips on one card. Only reported per page and held to the baseline (it can only shrink). The link of a
+    listed X post to its own original is not counted (own_post_links)."""
     cards = html.split('<div class="card')[1:]
-    return {'ext_links': len(EXT_LINK.findall(html)), 'src_alone': len(SRC_ALONE.findall(html)),
+    return {'ext_links': len(EXT_LINK.findall(html)) - own_post_links(html), 'src_alone': len(SRC_ALONE.findall(html)),
             'chips_card': max((len(CHIP.findall(c.split('<div class="card')[0])) for c in cards), default=0)}
 
 
