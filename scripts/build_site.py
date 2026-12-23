@@ -254,6 +254,7 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
 LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
 
 
+LIVE_STATUS = re.compile(r'(?:Live|Mainnet running)\b')  # how a timeline row's status says that the event has happened
 SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'), ('winternitz', 'wots'),
            ('rainbow', 'rainbow'), ('uov', 'uov'))
 ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'experimental': 5, 'proposed': 6, 'legacy': 7}
@@ -954,8 +955,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
                       'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
                       'grp': m.get('group'),
-                      # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
-                      'plan': m['type'] == 'mainnet' and c['stage'] < 4}
+                      # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned";
+                      # 0.7.30: never one whose own status says it is live (contract-level checks on Stellar and X Layer, a mainnet's launch)
+                      'plan': m['type'] == 'mainnet' and c['stage'] < 4 and not LIVE_STATUS.match((m.get('status') or {}).get('en') or '')}
                      for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
