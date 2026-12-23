@@ -2530,8 +2530,8 @@
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
-    "en": "On Edgenet, a separate test cluster run by the Solana Foundation, accounts can sign transactions and pay fees with ML-DSA-44; not on testnet, devnet or mainnet.",
-    "zh": "Edgenet 是 Solana 基金会运行的单独测试集群，账户在上面可以用 ML-DSA-44 签交易、付手续费；测试网、devnet 和主网都没有。"
+    "en": "On Edgenet, a separate test cluster run by the Solana Foundation, accounts can sign transactions and pay fees with ML-DSA-44; not on Solana's standing testnet, devnet or mainnet.",
+    "zh": "Edgenet 是 Solana 基金会运行的单独测试集群，账户在上面可以用 ML-DSA-44 签交易、付手续费；Solana 常设的测试网、devnet 和主网都没有。"
    },
    "test_network": {
     "name": "Edgenet",
@@ -2552,8 +2552,8 @@
     "zh": "单独的测试集群上：ML-DSA-44"
    },
    "avail_note": {
-    "en": "On a separate test cluster only, not testnet, devnet or mainnet",
-    "zh": "只在单独的测试集群上，测试网、devnet 和主网都没有"
+    "en": "On a separate public test network only, not mainnet",
+    "zh": "只在单独的公开测试网上，主网没有"
    },
    "consensus": {
     "en": "Proof of Stake (PoS)",

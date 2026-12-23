@@ -96,8 +96,8 @@
   },
   "stage": 3,
   "answer": {
-   "en": "Works on AlphaNet, an experimental test network; not on Testnet, Devnet or Mainnet.",
-   "zh": "只在实验测试网 AlphaNet 能用；Testnet、Devnet、主网都没有。"
+   "en": "Works only on AlphaNet, an experimental public test network; not on mainnet.",
+   "zh": "只在公开的实验测试网 AlphaNet 上能用；主网还没有。"
   },
   "when": {
    "en": "Target: 2028, in Ripple's roadmap.",
@@ -123,8 +123,8 @@
   },
   "stage": 3,
   "answer": {
-   "en": "Works only on Edgenet, a separate test cluster; not on testnet, devnet or mainnet.",
-   "zh": "只在单独的测试集群 Edgenet 上能用；测试网、devnet 和主网都没有。"
+   "en": "Works only on Edgenet, a separate public test network; not on mainnet.",
+   "zh": "只在单独的公开测试网 Edgenet 上能用；主网还没有。"
   },
   "signs": {
    "en": "Ed25519",

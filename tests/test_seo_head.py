@@ -108,6 +108,11 @@ def sentences(text):
 class FitText(unittest.TestCase):
     """build_site.fit_text: whole sentences first, then a cut between words that keeps the qualifiers."""
 
+    def test_sizes_are_not_phone_numbers(self):
+        # 12-23, seen on an iPhone: Safari made call links of key sizes ("548-4615 B", "7856 / 16224") on the chain pages
+        page = (ROOT / 'scripts/site/page.html').read_text(encoding='utf-8')
+        self.assertIn('<meta name="format-detection" content="telephone=no">', page)
+
     def test_short_text_is_kept_whole(self):
         self.assertEqual(B.fit_text('Nothing at the protocol level.', 40, 'en'), 'Nothing at the protocol level.')
 
