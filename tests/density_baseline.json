@@ -1,5 +1,5 @@
 {
- "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today. 0.7.29 acceptance rounds 1–3: ext_links raised only for added sources (Sei six pull requests and the Final SIP; Verona v35 plan; Zcash Zodl releases; Soqucoin 2.7.0; launch-date sources of Mochimo, Neptune Cash, Qbit, QRL, Quantus; /changes/). Phrases raised only where the repeated words are the correction asked for: Raqcoin (every Rainbow line carries its caveat), Litecoin (the MWEB condition), BNB Chain (ML-DSA-65 and SLH-DSA rows), Zcash (Zodl, funders), Verona (v35 row), Sei (Final), Soqucoin (2.7.0), Ethereum (latest line now equals its corrected row), Solana and Algorand (corrected news lines). Long and repeated counts not raised. 12-23 daily X update: ext_links of /x/ 220->223 in both languages, one original-post link for each of the three new posts; reviewed, nothing else raised. 0.7.30: chain pages (long, repeated, phrases), reviewed: the three short answers under their own headings are paragraphs now (they were <dd> and list text the count did not read), and the signature line names the scheme the Algorithm section also names. No sentence is new to the page except the one-line answer, which has its own limit (ANSWER_LIMIT in scripts/density.py). External links, and long or repeated text on the home, updates and designers pages: the sources and dated news lines added on 22 Dec.",
+ "_note": "0.7.29: +source links from milestone news and corrections (ext_links, src_alone only), reviewed. Text counts (long, repeated, phrases) are not raised. Phrases and repeats (chain pages, and zh /designers/ 31>30, unexplained, accepted): 0.7.29: plain news line + exact technical name kept on purpose (boss 12-22: translate for users, keep exact terms); reviewed. Long (zh /chains/aptos/ only, 5->8): stage 4 since 12-21 adds the holder answer, the holder share line and the feature-107 evidence; reviewed 12-22, kept because a stage-4 chain must say what holders can do today. 0.7.29 acceptance rounds 1–3: ext_links raised only for added sources (Sei six pull requests and the Final SIP; Verona v35 plan; Zcash Zodl releases; Soqucoin 2.7.0; launch-date sources of Mochimo, Neptune Cash, Qbit, QRL, Quantus; /changes/). Phrases raised only where the repeated words are the correction asked for: Raqcoin (every Rainbow line carries its caveat), Litecoin (the MWEB condition), BNB Chain (ML-DSA-65 and SLH-DSA rows), Zcash (Zodl, funders), Verona (v35 row), Sei (Final), Soqucoin (2.7.0), Ethereum (latest line now equals its corrected row), Solana and Algorand (corrected news lines). Long and repeated counts not raised. 12-23 daily X update: ext_links of /x/ 220->223 in both languages, one original-post link for each of the three new posts; reviewed, nothing else raised. 0.7.30: chain pages (long, repeated, phrases), reviewed: the three short answers under their own headings are paragraphs now (they were <dd> and list text the count did not read), and the signature line names the scheme the Algorithm section also names. No sentence is new to the page except the one-line answer, which has its own limit (ANSWER_LIMIT in scripts/density.py). External links, and long or repeated text on the home, updates and designers pages: the sources and dated news lines added on 22 Dec. 0.7.30, 23 Dec, reviewed: ext_links no longer counts the one link each X post must carry to its own original (own_post_links in scripts/density.py), so /x/ and the chain pages with posts are recorded lower. Raised: the chain pages whose text was corrected against the projects' own sources (new plans, dates, sources and advice; the limit \"not on testnet, devnet or mainnet\" stands both in the answer and in the plan on the stage 3 pages), /changes/ (their correction rows), /method/ (rules 6 to 8) and /edge-cases/ (which test networks count).",
  "en /": {
   "chips_card": 0,
   "ext_links": 3,
@@ -26,15 +26,15 @@
  },
  "en /chains/abelian/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 5,
-  "phrases": 6,
+  "ext_links": 22,
+  "long": 6,
+  "phrases": 7,
   "repeated": 3,
   "src_alone": 3
  },
  "en /chains/aere-network/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 35,
   "long": 7,
   "phrases": 4,
   "repeated": 3,
@@ -50,7 +50,7 @@
  },
  "en /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 27,
   "long": 7,
   "phrases": 11,
   "repeated": 4,
@@ -58,7 +58,7 @@
  },
  "en /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 54,
+  "ext_links": 45,
   "long": 3,
   "phrases": 8,
   "repeated": 4,
@@ -66,7 +66,7 @@
  },
  "en /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -74,7 +74,7 @@
  },
  "en /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 19,
   "long": 4,
   "phrases": 3,
   "repeated": 0,
@@ -82,8 +82,8 @@
  },
  "en /chains/avalanche/": {
   "chips_card": 0,
-  "ext_links": 34,
-  "long": 4,
+  "ext_links": 38,
+  "long": 6,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -106,23 +106,23 @@
  },
  "en /chains/bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 31,
   "long": 7,
   "phrases": 6,
-  "repeated": 0,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 13,
-  "long": 3,
-  "phrases": 0,
+  "ext_links": 15,
+  "long": 5,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/bitcoin/": {
   "chips_card": 0,
-  "ext_links": 60,
+  "ext_links": 45,
   "long": 6,
   "phrases": 5,
   "repeated": 0,
@@ -130,8 +130,8 @@
  },
  "en /chains/bittensor/": {
   "chips_card": 0,
-  "ext_links": 38,
-  "long": 7,
+  "ext_links": 33,
+  "long": 8,
   "phrases": 10,
   "repeated": 3,
   "src_alone": 2
@@ -146,7 +146,7 @@
  },
  "en /chains/bitway/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 12,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -154,7 +154,7 @@
  },
  "en /chains/bnb-chain/": {
   "chips_card": 0,
-  "ext_links": 50,
+  "ext_links": 47,
   "long": 5,
   "phrases": 7,
   "repeated": 0,
@@ -162,15 +162,15 @@
  },
  "en /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 36,
-  "long": 7,
+  "ext_links": 33,
+  "long": 9,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/cardano/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 48,
   "long": 4,
   "phrases": 5,
   "repeated": 0,
@@ -178,9 +178,9 @@
  },
  "en /chains/celestia/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 5,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
@@ -194,23 +194,23 @@
  },
  "en /chains/conflux/": {
   "chips_card": 0,
-  "ext_links": 22,
-  "long": 4,
-  "phrases": 0,
+  "ext_links": 23,
+  "long": 5,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/cosmos/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 35,
   "long": 6,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 22,
   "long": 5,
   "phrases": 1,
   "repeated": 0,
@@ -226,7 +226,7 @@
  },
  "en /chains/decred/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 5,
   "phrases": 2,
   "repeated": 0,
@@ -242,7 +242,7 @@
  },
  "en /chains/discrete/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 19,
   "long": 6,
   "phrases": 2,
   "repeated": 1,
@@ -258,7 +258,7 @@
  },
  "en /chains/ethereum-classic/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 24,
   "long": 4,
   "phrases": 3,
   "repeated": 0,
@@ -266,23 +266,23 @@
  },
  "en /chains/ethereum/": {
   "chips_card": 0,
-  "ext_links": 71,
-  "long": 6,
-  "phrases": 4,
-  "repeated": 1,
-  "src_alone": 1
+  "ext_links": 59,
+  "long": 8,
+  "phrases": 16,
+  "repeated": 3,
+  "src_alone": 2
  },
  "en /chains/fetch-ai/": {
   "chips_card": 0,
-  "ext_links": 14,
-  "long": 3,
+  "ext_links": 16,
+  "long": 5,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/filecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 25,
   "long": 3,
   "phrases": 3,
   "repeated": 0,
@@ -290,7 +290,7 @@
  },
  "en /chains/flare/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 4,
   "phrases": 0,
   "repeated": 0,
@@ -298,7 +298,7 @@
  },
  "en /chains/gate-layer/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 11,
   "long": 4,
   "phrases": 0,
   "repeated": 0,
@@ -314,7 +314,7 @@
  },
  "en /chains/gnosis/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 16,
   "long": 4,
   "phrases": 0,
   "repeated": 0,
@@ -322,7 +322,7 @@
  },
  "en /chains/hedera/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 24,
   "long": 6,
   "phrases": 3,
   "repeated": 0,
@@ -330,15 +330,15 @@
  },
  "en /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 3,
-  "phrases": 0,
-  "repeated": 0,
-  "src_alone": 0
+  "ext_links": 19,
+  "long": 6,
+  "phrases": 2,
+  "repeated": 1,
+  "src_alone": 1
  },
  "en /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 16,
   "long": 6,
   "phrases": 1,
   "repeated": 0,
@@ -346,7 +346,7 @@
  },
  "en /chains/internet-computer/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 22,
   "long": 7,
   "phrases": 4,
   "repeated": 0,
@@ -354,7 +354,7 @@
  },
  "en /chains/iota/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 5,
   "phrases": 1,
   "repeated": 0,
@@ -362,8 +362,8 @@
  },
  "en /chains/kaia/": {
   "chips_card": 0,
-  "ext_links": 20,
-  "long": 3,
+  "ext_links": 19,
+  "long": 5,
   "phrases": 2,
   "repeated": 0,
   "src_alone": 0
@@ -378,7 +378,7 @@
  },
  "en /chains/kcc/": {
   "chips_card": 0,
-  "ext_links": 11,
+  "ext_links": 10,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -394,7 +394,7 @@
  },
  "en /chains/kvanta5/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 27,
   "long": 6,
   "phrases": 3,
   "repeated": 2,
@@ -402,7 +402,7 @@
  },
  "en /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 26,
   "long": 5,
   "phrases": 7,
   "repeated": 0,
@@ -410,15 +410,15 @@
  },
  "en /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 15,
-  "long": 3,
-  "phrases": 0,
+  "ext_links": 16,
+  "long": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/memecore/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -426,7 +426,7 @@
  },
  "en /chains/mercatura/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 21,
   "long": 7,
   "phrases": 3,
   "repeated": 1,
@@ -442,7 +442,7 @@
  },
  "en /chains/mochimo/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 19,
   "long": 6,
   "phrases": 3,
   "repeated": 1,
@@ -450,15 +450,15 @@
  },
  "en /chains/monad/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 30,
   "long": 5,
-  "phrases": 5,
-  "repeated": 0,
+  "phrases": 7,
+  "repeated": 1,
   "src_alone": 1
  },
  "en /chains/monero/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 17,
   "long": 5,
   "phrases": 0,
   "repeated": 0,
@@ -466,10 +466,10 @@
  },
  "en /chains/near/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 36,
   "long": 7,
   "phrases": 6,
-  "repeated": 2,
+  "repeated": 3,
   "src_alone": 2
  },
  "en /chains/neptune-cash/": {
@@ -482,7 +482,7 @@
  },
  "en /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 7,
   "phrases": 3,
   "repeated": 2,
@@ -490,7 +490,7 @@
  },
  "en /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 30,
   "long": 7,
   "phrases": 5,
   "repeated": 3,
@@ -498,7 +498,7 @@
  },
  "en /chains/nexus/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 24,
   "long": 5,
   "phrases": 3,
   "repeated": 2,
@@ -514,7 +514,7 @@
  },
  "en /chains/parano1d/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 23,
   "long": 5,
   "phrases": 4,
   "repeated": 2,
@@ -522,7 +522,7 @@
  },
  "en /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 5,
   "phrases": 1,
   "repeated": 2,
@@ -530,7 +530,7 @@
  },
  "en /chains/pi-network/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 4,
   "phrases": 0,
   "repeated": 0,
@@ -546,15 +546,15 @@
  },
  "en /chains/polkadot/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 21,
   "long": 6,
-  "phrases": 3,
-  "repeated": 0,
+  "phrases": 4,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/polygon/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 4,
   "phrases": 1,
   "repeated": 0,
@@ -594,7 +594,7 @@
  },
  "en /chains/qbit/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 33,
   "long": 7,
   "phrases": 2,
   "repeated": 3,
@@ -602,7 +602,7 @@
  },
  "en /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 28,
   "long": 7,
   "phrases": 4,
   "repeated": 1,
@@ -610,9 +610,9 @@
  },
  "en /chains/qrl/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 30,
   "long": 7,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 2,
   "src_alone": 3
  },
@@ -634,7 +634,7 @@
  },
  "en /chains/quantumcoin/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 24,
   "long": 7,
   "phrases": 5,
   "repeated": 1,
@@ -642,7 +642,7 @@
  },
  "en /chains/quantus/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 31,
   "long": 8,
   "phrases": 5,
   "repeated": 1,
@@ -658,7 +658,7 @@
  },
  "en /chains/retium/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 4,
   "phrases": 4,
   "repeated": 1,
@@ -674,7 +674,7 @@
  },
  "en /chains/sei/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 34,
   "long": 4,
   "phrases": 5,
   "repeated": 0,
@@ -682,11 +682,11 @@
  },
  "en /chains/solana/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 37,
   "long": 7,
-  "phrases": 6,
-  "repeated": 0,
-  "src_alone": 0
+  "phrases": 16,
+  "repeated": 2,
+  "src_alone": 2
  },
  "en /chains/soon/": {
   "chips_card": 0,
@@ -698,7 +698,7 @@
  },
  "en /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 22,
   "long": 5,
   "phrases": 5,
   "repeated": 1,
@@ -706,7 +706,7 @@
  },
  "en /chains/splendor-quantum/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 31,
   "long": 7,
   "phrases": 5,
   "repeated": 1,
@@ -722,23 +722,23 @@
  },
  "en /chains/stacks/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 22,
   "long": 5,
-  "phrases": 3,
-  "repeated": 0,
+  "phrases": 4,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 38,
   "long": 8,
   "phrases": 9,
-  "repeated": 2,
+  "repeated": 3,
   "src_alone": 2
  },
  "en /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 34,
   "long": 6,
   "phrases": 9,
   "repeated": 0,
@@ -746,7 +746,7 @@
  },
  "en /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 55,
+  "ext_links": 48,
   "long": 7,
   "phrases": 5,
   "repeated": 5,
@@ -754,23 +754,23 @@
  },
  "en /chains/terra-classic/": {
   "chips_card": 0,
-  "ext_links": 12,
-  "long": 2,
-  "phrases": 0,
-  "repeated": 0,
+  "ext_links": 16,
+  "long": 4,
+  "phrases": 4,
+  "repeated": 1,
   "src_alone": 0
  },
  "en /chains/tezos/": {
   "chips_card": 0,
-  "ext_links": 37,
-  "long": 6,
-  "phrases": 6,
+  "ext_links": 32,
+  "long": 7,
+  "phrases": 10,
   "repeated": 2,
   "src_alone": 2
  },
  "en /chains/theta/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 13,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -778,7 +778,7 @@
  },
  "en /chains/thorchain/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 5,
   "phrases": 0,
   "repeated": 0,
@@ -786,7 +786,7 @@
  },
  "en /chains/tidecoin/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 22,
   "long": 5,
   "phrases": 4,
   "repeated": 1,
@@ -794,7 +794,7 @@
  },
  "en /chains/ton/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 5,
   "phrases": 1,
   "repeated": 0,
@@ -802,9 +802,9 @@
  },
  "en /chains/tron/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 23,
   "long": 6,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 3,
   "src_alone": 2
  },
@@ -818,7 +818,7 @@
  },
  "en /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 7,
   "phrases": 10,
   "repeated": 3,
@@ -826,7 +826,7 @@
  },
  "en /chains/whitechain/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 12,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -834,11 +834,11 @@
  },
  "en /chains/x-layer/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 25,
   "long": 4,
-  "phrases": 0,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 0
+  "src_alone": 1
  },
  "en /chains/xcoin/": {
   "chips_card": 0,
@@ -852,29 +852,29 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 6,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 0
  },
  "en /chains/xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 6,
-  "phrases": 2,
-  "repeated": 0,
-  "src_alone": 0
+  "ext_links": 31,
+  "long": 7,
+  "phrases": 8,
+  "repeated": 2,
+  "src_alone": 2
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 58,
-  "long": 6,
+  "ext_links": 46,
+  "long": 7,
   "phrases": 5,
   "repeated": 2,
   "src_alone": 2
  },
  "en /changes/": {
   "chips_card": 0,
-  "ext_links": 179,
+  "ext_links": 207,
   "long": 1,
   "phrases": 0,
   "repeated": 0,
@@ -915,7 +915,7 @@
  "en /edge-cases/": {
   "chips_card": 0,
   "ext_links": 9,
-  "long": 31,
+  "long": 35,
   "phrases": 4,
   "repeated": 1,
   "src_alone": 0
@@ -923,8 +923,8 @@
  "en /method/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 51,
-  "phrases": 8,
+  "long": 55,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -978,7 +978,7 @@
  },
  "en /x/": {
   "chips_card": 0,
-  "ext_links": 223,
+  "ext_links": 2,
   "long": 4,
   "phrases": 1,
   "repeated": 2,
@@ -1010,15 +1010,15 @@
  },
  "zh /chains/abelian/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 6,
-  "phrases": 16,
+  "ext_links": 22,
+  "long": 7,
+  "phrases": 17,
   "repeated": 1,
   "src_alone": 3
  },
  "zh /chains/aere-network/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 35,
   "long": 8,
   "phrases": 16,
   "repeated": 0,
@@ -1034,7 +1034,7 @@
  },
  "zh /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 27,
   "long": 9,
   "phrases": 21,
   "repeated": 1,
@@ -1042,7 +1042,7 @@
  },
  "zh /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 54,
+  "ext_links": 45,
   "long": 8,
   "phrases": 19,
   "repeated": 1,
@@ -1050,7 +1050,7 @@
  },
  "zh /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1058,7 +1058,7 @@
  },
  "zh /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 19,
   "long": 3,
   "phrases": 3,
   "repeated": 0,
@@ -1066,9 +1066,9 @@
  },
  "zh /chains/avalanche/": {
   "chips_card": 0,
-  "ext_links": 34,
-  "long": 5,
-  "phrases": 3,
+  "ext_links": 38,
+  "long": 6,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1090,23 +1090,23 @@
  },
  "zh /chains/bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 31,
   "long": 12,
   "phrases": 7,
-  "repeated": 0,
+  "repeated": 1,
   "src_alone": 0
  },
  "zh /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 13,
-  "long": 2,
-  "phrases": 0,
+  "ext_links": 15,
+  "long": 4,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/bitcoin/": {
   "chips_card": 0,
-  "ext_links": 60,
+  "ext_links": 45,
   "long": 9,
   "phrases": 5,
   "repeated": 0,
@@ -1114,8 +1114,8 @@
  },
  "zh /chains/bittensor/": {
   "chips_card": 0,
-  "ext_links": 38,
-  "long": 8,
+  "ext_links": 33,
+  "long": 9,
   "phrases": 21,
   "repeated": 1,
   "src_alone": 2
@@ -1130,7 +1130,7 @@
  },
  "zh /chains/bitway/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 12,
   "long": 2,
   "phrases": 1,
   "repeated": 0,
@@ -1138,23 +1138,23 @@
  },
  "zh /chains/bnb-chain/": {
   "chips_card": 0,
-  "ext_links": 50,
+  "ext_links": 47,
   "long": 5,
-  "phrases": 11,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/canton-network/": {
   "chips_card": 0,
-  "ext_links": 36,
-  "long": 11,
+  "ext_links": 33,
+  "long": 12,
   "phrases": 13,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/cardano/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 48,
   "long": 3,
   "phrases": 11,
   "repeated": 0,
@@ -1162,9 +1162,9 @@
  },
  "zh /chains/celestia/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 7,
-  "phrases": 2,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1178,23 +1178,23 @@
  },
  "zh /chains/conflux/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 23,
   "long": 4,
-  "phrases": 2,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/cosmos/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 35,
   "long": 6,
-  "phrases": 11,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 22,
   "long": 5,
   "phrases": 3,
   "repeated": 0,
@@ -1210,7 +1210,7 @@
  },
  "zh /chains/decred/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 3,
   "phrases": 1,
   "repeated": 0,
@@ -1226,7 +1226,7 @@
  },
  "zh /chains/discrete/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 19,
   "long": 6,
   "phrases": 7,
   "repeated": 0,
@@ -1242,7 +1242,7 @@
  },
  "zh /chains/ethereum-classic/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 24,
   "long": 5,
   "phrases": 7,
   "repeated": 0,
@@ -1250,23 +1250,23 @@
  },
  "zh /chains/ethereum/": {
   "chips_card": 0,
-  "ext_links": 71,
-  "long": 9,
+  "ext_links": 59,
+  "long": 10,
   "phrases": 19,
-  "repeated": 0,
-  "src_alone": 1
+  "repeated": 2,
+  "src_alone": 2
  },
  "zh /chains/fetch-ai/": {
   "chips_card": 0,
-  "ext_links": 14,
-  "long": 3,
+  "ext_links": 16,
+  "long": 5,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/filecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 25,
   "long": 4,
   "phrases": 4,
   "repeated": 0,
@@ -1274,7 +1274,7 @@
  },
  "zh /chains/flare/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 5,
   "phrases": 4,
   "repeated": 0,
@@ -1282,7 +1282,7 @@
  },
  "zh /chains/gate-layer/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 11,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -1298,15 +1298,15 @@
  },
  "zh /chains/gnosis/": {
   "chips_card": 0,
-  "ext_links": 13,
-  "long": 2,
-  "phrases": 0,
+  "ext_links": 16,
+  "long": 3,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/hedera/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 24,
   "long": 9,
   "phrases": 11,
   "repeated": 0,
@@ -1314,15 +1314,15 @@
  },
  "zh /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 3,
-  "phrases": 2,
-  "repeated": 0,
-  "src_alone": 0
+  "ext_links": 19,
+  "long": 5,
+  "phrases": 10,
+  "repeated": 1,
+  "src_alone": 1
  },
  "zh /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 16,
   "long": 4,
   "phrases": 4,
   "repeated": 0,
@@ -1330,15 +1330,15 @@
  },
  "zh /chains/internet-computer/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 22,
   "long": 6,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/iota/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 6,
   "phrases": 2,
   "repeated": 0,
@@ -1346,9 +1346,9 @@
  },
  "zh /chains/kaia/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 19,
   "long": 3,
-  "phrases": 2,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1356,13 +1356,13 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 5,
-  "phrases": 6,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/kcc/": {
   "chips_card": 0,
-  "ext_links": 11,
+  "ext_links": 10,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -1378,7 +1378,7 @@
  },
  "zh /chains/kvanta5/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 27,
   "long": 5,
   "phrases": 4,
   "repeated": 0,
@@ -1386,7 +1386,7 @@
  },
  "zh /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 26,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1394,15 +1394,15 @@
  },
  "zh /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 15,
-  "long": 4,
-  "phrases": 0,
+  "ext_links": 16,
+  "long": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /chains/memecore/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1410,7 +1410,7 @@
  },
  "zh /chains/mercatura/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 21,
   "long": 5,
   "phrases": 6,
   "repeated": 0,
@@ -1426,7 +1426,7 @@
  },
  "zh /chains/mochimo/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 19,
   "long": 4,
   "phrases": 6,
   "repeated": 0,
@@ -1434,15 +1434,15 @@
  },
  "zh /chains/monad/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 30,
   "long": 6,
-  "phrases": 7,
-  "repeated": 0,
+  "phrases": 10,
+  "repeated": 1,
   "src_alone": 1
  },
  "zh /chains/monero/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 17,
   "long": 5,
   "phrases": 4,
   "repeated": 0,
@@ -1450,9 +1450,9 @@
  },
  "zh /chains/near/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 36,
   "long": 7,
-  "phrases": 13,
+  "phrases": 15,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1466,7 +1466,7 @@
  },
  "zh /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 6,
   "phrases": 8,
   "repeated": 0,
@@ -1474,7 +1474,7 @@
  },
  "zh /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 30,
   "long": 8,
   "phrases": 11,
   "repeated": 1,
@@ -1482,7 +1482,7 @@
  },
  "zh /chains/nexus/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 24,
   "long": 5,
   "phrases": 9,
   "repeated": 0,
@@ -1498,7 +1498,7 @@
  },
  "zh /chains/parano1d/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 23,
   "long": 4,
   "phrases": 8,
   "repeated": 0,
@@ -1506,7 +1506,7 @@
  },
  "zh /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 3,
   "phrases": 4,
   "repeated": 0,
@@ -1514,7 +1514,7 @@
  },
  "zh /chains/pi-network/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 3,
   "phrases": 0,
   "repeated": 0,
@@ -1530,15 +1530,15 @@
  },
  "zh /chains/polkadot/": {
   "chips_card": 0,
-  "ext_links": 17,
+  "ext_links": 21,
   "long": 7,
-  "phrases": 8,
-  "repeated": 0,
+  "phrases": 12,
+  "repeated": 1,
   "src_alone": 0
  },
  "zh /chains/polygon/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 4,
   "phrases": 2,
   "repeated": 0,
@@ -1578,7 +1578,7 @@
  },
  "zh /chains/qbit/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 33,
   "long": 6,
   "phrases": 9,
   "repeated": 1,
@@ -1586,7 +1586,7 @@
  },
  "zh /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 28,
   "long": 7,
   "phrases": 13,
   "repeated": 0,
@@ -1594,9 +1594,9 @@
  },
  "zh /chains/qrl/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 30,
   "long": 10,
-  "phrases": 10,
+  "phrases": 11,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1618,7 +1618,7 @@
  },
  "zh /chains/quantumcoin/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 24,
   "long": 10,
   "phrases": 17,
   "repeated": 0,
@@ -1626,7 +1626,7 @@
  },
  "zh /chains/quantus/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 31,
   "long": 7,
   "phrases": 13,
   "repeated": 0,
@@ -1642,7 +1642,7 @@
  },
  "zh /chains/retium/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 4,
   "phrases": 5,
   "repeated": 0,
@@ -1658,7 +1658,7 @@
  },
  "zh /chains/sei/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 34,
   "long": 4,
   "phrases": 12,
   "repeated": 0,
@@ -1666,11 +1666,11 @@
  },
  "zh /chains/solana/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 37,
   "long": 11,
-  "phrases": 14,
-  "repeated": 0,
-  "src_alone": 0
+  "phrases": 22,
+  "repeated": 2,
+  "src_alone": 2
  },
  "zh /chains/soon/": {
   "chips_card": 0,
@@ -1682,7 +1682,7 @@
  },
  "zh /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 22,
   "long": 5,
   "phrases": 13,
   "repeated": 0,
@@ -1690,7 +1690,7 @@
  },
  "zh /chains/splendor-quantum/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 31,
   "long": 10,
   "phrases": 12,
   "repeated": 0,
@@ -1706,23 +1706,23 @@
  },
  "zh /chains/stacks/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 22,
   "long": 6,
-  "phrases": 10,
-  "repeated": 0,
+  "phrases": 12,
+  "repeated": 1,
   "src_alone": 0
  },
  "zh /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 38,
   "long": 11,
-  "phrases": 18,
-  "repeated": 0,
+  "phrases": 21,
+  "repeated": 1,
   "src_alone": 2
  },
  "zh /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 34,
   "long": 9,
   "phrases": 18,
   "repeated": 0,
@@ -1730,31 +1730,31 @@
  },
  "zh /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 55,
+  "ext_links": 48,
   "long": 7,
-  "phrases": 9,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 2
  },
  "zh /chains/terra-classic/": {
   "chips_card": 0,
-  "ext_links": 12,
-  "long": 1,
-  "phrases": 1,
-  "repeated": 0,
+  "ext_links": 16,
+  "long": 5,
+  "phrases": 3,
+  "repeated": 1,
   "src_alone": 0
  },
  "zh /chains/tezos/": {
   "chips_card": 0,
-  "ext_links": 37,
+  "ext_links": 32,
   "long": 14,
-  "phrases": 13,
+  "phrases": 15,
   "repeated": 0,
   "src_alone": 2
  },
  "zh /chains/theta/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 13,
   "long": 2,
   "phrases": 1,
   "repeated": 0,
@@ -1762,15 +1762,15 @@
  },
  "zh /chains/thorchain/": {
   "chips_card": 0,
-  "ext_links": 25,
-  "long": 5,
-  "phrases": 4,
+  "ext_links": 26,
+  "long": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 3
  },
  "zh /chains/tidecoin/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 22,
   "long": 4,
   "phrases": 15,
   "repeated": 0,
@@ -1778,15 +1778,15 @@
  },
  "zh /chains/ton/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 5,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/tron/": {
   "chips_card": 0,
-  "ext_links": 28,
+  "ext_links": 23,
   "long": 5,
   "phrases": 17,
   "repeated": 1,
@@ -1802,7 +1802,7 @@
  },
  "zh /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 10,
   "phrases": 18,
   "repeated": 1,
@@ -1810,7 +1810,7 @@
  },
  "zh /chains/whitechain/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 12,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1818,11 +1818,11 @@
  },
  "zh /chains/x-layer/": {
   "chips_card": 0,
-  "ext_links": 21,
-  "long": 3,
-  "phrases": 3,
-  "repeated": 0,
-  "src_alone": 0
+  "ext_links": 25,
+  "long": 5,
+  "phrases": 9,
+  "repeated": 1,
+  "src_alone": 1
  },
  "zh /chains/xcoin/": {
   "chips_card": 0,
@@ -1842,23 +1842,23 @@
  },
  "zh /chains/xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 7,
-  "phrases": 11,
-  "repeated": 0,
-  "src_alone": 0
+  "ext_links": 31,
+  "long": 8,
+  "phrases": 15,
+  "repeated": 2,
+  "src_alone": 2
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 58,
-  "long": 6,
+  "ext_links": 46,
+  "long": 7,
   "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
  "zh /changes/": {
   "chips_card": 0,
-  "ext_links": 179,
+  "ext_links": 207,
   "long": 1,
   "phrases": 1,
   "repeated": 0,
@@ -1899,7 +1899,7 @@
  "zh /edge-cases/": {
   "chips_card": 0,
   "ext_links": 9,
-  "long": 23,
+  "long": 27,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 0
@@ -1907,8 +1907,8 @@
  "zh /method/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 41,
-  "phrases": 7,
+  "long": 44,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 0
  },
@@ -1962,8 +1962,8 @@
  },
  "zh /x/": {
   "chips_card": 0,
-  "ext_links": 223,
-  "long": 3,
+  "ext_links": 2,
+  "long": 4,
   "phrases": 6,
   "repeated": 2,
   "src_alone": 0
