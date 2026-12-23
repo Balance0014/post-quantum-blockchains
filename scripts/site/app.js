@@ -357,7 +357,7 @@ const UI = {
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
     wl_h: "Pending listing", wl_p: "Not listed, counted nowhere. Listing is not a recommendation or rating.", wl_rules: "How a project gets listed", wl_rules2: "What moves a project off this list", wl_tag: "Pending listing", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Pending listing, not listed yet:", mk_watch: "is pending listing and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
-    wl_eta: (d) => ` (day 90 is ${d})`, wl_more: (n) => `Show ${n} more`, wl_short: { code: "public code", mainnet_90d: "90 days on mainnet", independent: "outside proof", represents: "who speaks for it", disclosure: "who is responsible" }, wl_eta_s: (d, past) => past ? ` (reached ${d})` : ` by ${d}`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Mainnet running for 90 days in a row", independent: "One proof from outside the project that anyone can check", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
+    wl_eta: (d) => ` (possible from ${d})`, wl_more: (n) => `Show ${n} more`, wl_short: { code: "public code", mainnet_90d: "90-day check", independent: "outside proof", represents: "who speaks for it", disclosure: "who is responsible" }, wl_eta_s: (d) => ` (from ${d})`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Our check that mainnet has run for 90 days in a row", independent: "One proof from outside the project that anyone can check", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
     wc_h: "Pending listing, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is our reading of the public record. It is not counted in the table, the charts or any total on this site.`, wc_status: "Status", wc_found: "What we found", wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
@@ -744,7 +744,7 @@ const UI = {
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
     wl_h: "待收录名单", wl_p: "未收录，不计入任何数字。收录不是推荐或评级。", wl_rules: "怎样才能被收录", wl_rules2: "怎样才能离开这个名单", wl_tag: "待收录", nf_watch_h: (q) => `主表里没有“${q}”。`, nf_watch_p: "在待收录名单里，还没正式收录：", mk_watch: "在待收录名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
-    wl_eta: (d) => `（第 90 天是 ${d}）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "主网运行 90 天", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d, past) => past ? `（${d} 已满）` : `（${d} 满）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wl_eta: (d) => `（${d} 起可以核实）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "90 天核实", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d) => `（${d} 起）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "由我们核实主网已连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
     wc_h: "待收录，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_status: "状态", wc_found: "我们查到的", wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
@@ -3855,8 +3855,9 @@ function xList(ts, who, nock) {
 }
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, never in it. Nothing is drawn when the list is empty. */
 /* the 90-day point may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
+/* 0.7.30: nothing about the 90 days depends on the day it is read: what is missing is our check, and the date is the first day it can be made */
 const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")).join(lang === "zh" ? "；" : "; ");
-const WCS = (c) => (c.listing.missing || []).map((k) => L("wl_short")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta_s")(fmtDate(c.listing.eligible_on), c.listing.eligible_on <= D.asof) : "")).join(" · "); /* the row: short, one line where it fits */
+const WCS = (c) => (c.listing.missing || []).map((k) => L("wl_short")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta_s")(fmtDate(c.listing.eligible_on)) : "")).join(" · "); /* the row: short, one line where it fits */
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
 const WL_SHOW = 4; /* the watchlist can hold twenty rows: four show, the rest open with one button */
 const watchHTML = () => { const W = isDefault() ? (D.watch || []) : watchRows(); if (!W.length) return "";

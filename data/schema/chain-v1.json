@@ -425,7 +425,7 @@
   },
   "listing": {
    "type": "object",
-   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Pending listing'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Pending listing'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only pending listing. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
+   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Pending listing'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Pending listing'. since, missing (which of code, mainnet_90d, independent, represents, disclosure we have not confirmed; mainnet_90d means our check that mainnet has run for 90 days in a row is still to be made, from eligible_on when that is given) and note (en, zh) are given only pending listing. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
    "required": [
     "status"
    ],
@@ -443,7 +443,7 @@
     "eligible_on": {
      "type": "string",
      "format": "date",
-     "description": "Only with a missing mainnet_90d: the day the 90 days of mainnet are reached. It does not mean the project will be listed that day."
+     "description": "Only with a missing mainnet_90d: the first day the 90 days of mainnet can be confirmed. It does not mean the project will be listed that day."
     },
     "source": {
      "type": "string",

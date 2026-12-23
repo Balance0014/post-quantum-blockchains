@@ -579,8 +579,8 @@
  "en /chains/q-bitx/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 6,
-  "phrases": 3,
+  "long": 7,
+  "phrases": 4,
   "repeated": 2,
   "src_alone": 1
  },
@@ -1564,7 +1564,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },

@@ -9093,8 +9093,8 @@
     "eligible_on": "2026-12-25",
     "source": "https://github.com/SystemThreat/xCoin",
     "note": {
-     "en": "Mainnet started on 26 September 2026, less than 90 days ago; only the project's own explorer was listed.",
-     "zh": "主网 2026 年 9 月 26 日上线，不满 90 天；只列出项目方自己的区块浏览器。"
+     "en": "Mainnet started on 26 September 2026; only the project's own explorer was listed.",
+     "zh": "主网 2026 年 9 月 26 日上线；只列出项目方自己的区块浏览器。"
     }
    },
    "sig_sets": [
@@ -9326,8 +9326,8 @@
     "eligible_on": "2027-01-03",
     "source": "https://github.com/qtcchain/qtc",
     "note": {
-     "en": "The current chain started on 5 October 2026, less than 90 days ago; only the project's own explorer was listed and no responsible party is named.",
-     "zh": "当前链 2026 年 10 月 5 日启动，不满 90 天；只列出项目方自己的区块浏览器，也没有写明负责人。"
+     "en": "The current chain started on 5 October 2026; only the project's own explorer was listed and no responsible party is named.",
+     "zh": "当前链 2026 年 10 月 5 日启动；只列出项目方自己的区块浏览器，也没有写明负责人。"
     }
    },
    "sig_sets": [
@@ -9609,8 +9609,8 @@
     "eligible_on": "2027-01-11",
     "source": "https://github.com/soqucoin/soqucoin",
     "note": {
-     "en": "Mainnet started on 13 October 2026, less than 90 days ago.",
-     "zh": "主网 2026 年 10 月 13 日上线，不满 90 天。"
+     "en": "Mainnet started on 13 October 2026.",
+     "zh": "主网 2026 年 10 月 13 日上线。"
     }
    },
    "sig_sets": [
@@ -18937,11 +18937,11 @@
      "mainnet_90d",
      "independent"
     ],
-    "eligible_on": "2026-12-20",
+    "eligible_on": "2027-01-07",
     "source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain",
     "note": {
-     "en": "The repository states the chain was re-minted on 21 September 2026, less than 90 days ago; it also states there is no third-party audit.",
-     "zh": "仓库说明该链于 2026 年 9 月 21 日重新铸造，不满 90 天；仓库也写明没有第三方审计。"
+     "en": "The repository says the chain was re-minted on 21 September 2026, and the network still runs on that genesis (checked 23 December 2026). Its first block after the genesis is dated 9 October 2026, so we count the days from there. The repository also states there is no third-party audit.",
+     "zh": "仓库说明该链于 2026 年 9 月 21 日重新铸造，网络仍在用这个创世块运行（2026 年 12 月 23 日核对）。创世块之后的第一个区块时间是 2026 年 10 月 9 日，所以我们从这一天算起。仓库也写明没有第三方审计。"
     }
    },
    "stage": 5,
@@ -19145,7 +19145,8 @@
     "Splendor-Protocol/splendor-quantum-blockchain readme: 'What Is and Is Not Post-Quantum' section, live tiers table, consensus section",
     "quantum-rpc.splendor.org/status: chain_id, height, consensus_mode, head_qc_votes",
     "splendor.org/news: introduction (2026-11-07), migration (2026-11-13), wallet extension (2026-11-16)",
-    "GitHub releases of splendor-quantum-blockchain (latest v1.3.2, 2026-11-10)"
+    "GitHub releases of splendor-quantum-blockchain (latest v1.3.2, 2026-11-10)",
+    "2026-12-23: quantum-rpc.splendor.org: /status genesis_hash d865193d…a257 equals the readme's 21 September 2026 genesis; /block/0 is dated 2026-08-13 10:51 UTC, /block/1 2026-10-09 07:46:18 UTC, /block/1000000 2026-10-20, /block/6457000 2026-12-23 01:40 UTC, about one block a second since block 1. No public account of the 9 October start was found"
    ],
    "sources": [
     "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L11-L14",
@@ -27125,8 +27126,8 @@
     "eligible_on": "2027-02-01",
     "source": "https://github.com/genoryn/genoryn",
     "note": {
-     "en": "Mainnet started on 3 November 2026, less than 90 days ago; the repository states no exchange trading and no full independent audit yet.",
-     "zh": "主网 2026 年 11 月 3 日上线，不满 90 天；仓库写明未在交易所交易，也还没有完整的独立审计。"
+     "en": "Mainnet started on 3 November 2026; the repository states no exchange trading and no full independent audit yet.",
+     "zh": "主网 2026 年 11 月 3 日上线；仓库写明未在交易所交易，也还没有完整的独立审计。"
     }
    },
    "stage": 5,
@@ -28298,8 +28299,8 @@
     "eligible_on": "2027-03-01",
     "source": "https://explorer.mercaturacore.com/block/1",
     "note": {
-     "en": "Mainnet started on 1 December 2026, less than 90 days ago; only the project's own explorer was found.",
-     "zh": "主网 2026 年 12 月 1 日上线，不满 90 天；只找到项目方自己的区块浏览器。"
+     "en": "Mainnet started on 1 December 2026; only the project's own explorer was found.",
+     "zh": "主网 2026 年 12 月 1 日上线；只找到项目方自己的区块浏览器。"
     }
    },
    "stage": 5,
@@ -29198,8 +29199,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since block 230,000, consensus verifies Dilithium signatures on post-quantum addresses the wallets can make, but the node makes classical ones by default and they still work, so holders opt in.",
-    "zh": "自第 230,000 个区块起，共识层检查抗量子地址上的 Dilithium 签名，钱包可生成这类地址，但节点默认仍生成传统地址，传统地址也继续有效，所以持币人可自选。"
+    "en": "Since block 230,000, consensus verifies Dilithium signatures. The desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default, so holders opt in.",
+    "zh": "自第 230,000 个区块起，共识层检查 Dilithium 签名。桌面钱包和安卓钱包生成抗量子地址，但节点自带钱包默认仍生成传统地址，所以持币人可自选。"
    },
    "pq_mainnet_since": {
     "date": "2026-09-24",
@@ -29223,8 +29224,8 @@
     "zh": "工作量证明（PoW）· SHA256d"
    },
    "holder_can_use_today": {
-    "en": "A holder can make a post-quantum address and move coins to it: the official desktop and Android wallets make Dilithium addresses, and on the command line it is getnewaddress \"\" pq. The command line's own default, a bech32 address, stays classical.",
-    "zh": "持币人可以生成抗量子地址并把币转过去：官方桌面钱包和安卓钱包生成的就是 Dilithium 地址，命令行用 getnewaddress \"\" pq。命令行自己的默认仍是传统的 bech32 地址。"
+    "en": "A holder can make a post-quantum address and move coins to it: the desktop and Android wallets make Dilithium addresses. The node's own wallet still makes classical ones by default; there it takes getnewaddress \"\" pq.",
+    "zh": "持币人可以生成抗量子地址并把币转过去：桌面钱包和安卓钱包生成的就是 Dilithium 地址。节点自带钱包默认仍生成传统地址，要用 getnewaddress \"\" pq 才生成抗量子地址。"
    },
    "agility": "yes",
    "agility_note": {
@@ -29232,25 +29233,25 @@
     "zh": "公钥的长度决定用 Dilithium 还是 ECDSA 验证。"
    },
    "note": {
-    "en": "Opt-in, not the default. Not listed on CoinGecko, and the explorer and the exchanges that list QBX are run by the team. Activity outside the team comes from a third-party mining pool program (artschekoff/qbitx-pool) and a third-party wallet (L2b2n).",
-    "zh": "可选，不是默认。未被 CoinGecko 收录；区块浏览器和上架 QBX 的交易所都由团队自己运营。团队以外的活跃迹象来自第三方矿池程序（artschekoff/qbitx-pool）和第三方钱包（L2b2n）。"
+    "en": "Post-quantum addresses are not yet the default in the node's own wallet. Not listed on CoinGecko, and the explorer and the exchanges that list QBX are run by the team. Activity outside the team comes from a third-party mining pool program (artschekoff/qbitx-pool) and a third-party wallet (L2b2n).",
+    "zh": "节点自带钱包还没有默认用抗量子地址。未被 CoinGecko 收录；区块浏览器和上架 QBX 的交易所都由团队自己运营。团队以外的活跃迹象来自第三方矿池程序（artschekoff/qbitx-pool）和第三方钱包（L2b2n）。"
    },
    "four": {
     "today": {
-     "en": "A holder can make a post-quantum address with getnewaddress \"\" pq and move coins to it; the default bech32 addresses stay classical.",
-     "zh": "持币人可以用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；默认的 bech32 地址仍是传统签名。"
+     "en": "A holder can make a post-quantum address and move coins to it: the desktop and Android wallets make Dilithium addresses. The node's own wallet still makes classical ones by default; there it takes getnewaddress \"\" pq.",
+     "zh": "持币人可以生成抗量子地址并把币转过去：桌面钱包和安卓钱包生成的就是 Dilithium 地址。节点自带钱包默认仍生成传统地址，要用 getnewaddress \"\" pq 才生成抗量子地址。"
     },
     "watch": {
-     "en": "Opt-in only, no audit was found, and the explorer and exchanges are run by the team.",
-     "zh": "只是可选；未找到审计；区块浏览器和交易所由团队自己运营。"
+     "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and exchanges are run by the team.",
+     "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和交易所由团队自己运营。"
     },
     "can": {
      "en": "In the official desktop or Android wallet, make a receiving address and move coins to it; on the command line, use getnewaddress \"\" pq.",
      "zh": "在官方桌面钱包或安卓钱包里生成收款地址，把币转过去；命令行用 getnewaddress \"\" pq。"
     },
     "next": {
-     "en": "Post-quantum addresses as the default everywhere, the node software included (stage 5), and an independent audit.",
-     "zh": "所有软件（包括节点）都默认用抗量子地址（阶段 5），以及独立审计。"
+     "en": "The node's own wallet making post-quantum addresses by default too (stage 5), and an independent audit.",
+     "zh": "节点自带钱包也默认生成抗量子地址（阶段 5），以及独立审计。"
     }
    },
    "latest_step": {
@@ -29450,8 +29451,8 @@
     "eligible_on": "2027-02-25",
     "source": "https://pqch.org/",
     "note": {
-     "en": "Mainnet started on 27 November 2026, less than 90 days ago; only the project's own explorer was listed and the site names no responsible party or allocation.",
-     "zh": "主网 2026 年 11 月 27 日上线，不满 90 天；只列出项目方自己的区块浏览器，官网也没有写明负责人和币的分配。"
+     "en": "Mainnet started on 27 November 2026; only the project's own explorer was listed and the site names no responsible party or allocation.",
+     "zh": "主网 2026 年 11 月 27 日上线；只列出项目方自己的区块浏览器，官网也没有写明负责人和币的分配。"
     }
    },
    "stage": 5,
@@ -30021,8 +30022,8 @@
     "eligible_on": "2027-02-11",
     "source": "https://github.com/Balance0014/post-quantum-blockchains/issues/29",
     "note": {
-     "en": "Mainnet started on 13 November 2026, less than 90 days ago; the running node could not be matched to the published code, there is one project-run validator and no external audit, and the submitter has not placed the verification line.",
-     "zh": "主网 2026 年 11 月 13 日上线，不满 90 天；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计，提交人也还没有放置验证语。"
+     "en": "Mainnet started on 13 November 2026; the running node could not be matched to the published code, there is one project-run validator and no external audit, and the submitter has not placed the verification line.",
+     "zh": "主网 2026 年 11 月 13 日上线；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计，提交人也还没有放置验证语。"
     }
    },
    "stage": 4,
@@ -31333,8 +31334,8 @@
     "eligible_on": "2027-02-16",
     "source": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/docs/mainnet.md",
     "note": {
-     "en": "Mainnet started on 18 November 2026, less than 90 days ago; block data comes only from the project's own node and explorer.",
-     "zh": "主网 2026 年 11 月 18 日启动，不满 90 天；区块数据只来自项目自己的节点和浏览器。"
+     "en": "Mainnet started on 18 November 2026; block data comes only from the project's own node and explorer.",
+     "zh": "主网 2026 年 11 月 18 日启动；区块数据只来自项目自己的节点和浏览器。"
     }
    },
    "stage": 4,

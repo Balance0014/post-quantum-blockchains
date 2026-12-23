@@ -2489,25 +2489,25 @@
  },
  "q-bitx": {
   "today": {
-   "en": "Post-quantum signing is opt-in on mainnet. The official desktop and Android wallets make Dilithium addresses; on the command line it is getnewaddress \"\" pq, and bech32 addresses remain the default there.",
-   "zh": "主网上抗量子签名需自行选用。官方桌面钱包和安卓钱包生成 Dilithium 地址；命令行用 getnewaddress \"\" pq，那里默认仍是 bech32 地址。"
+   "en": "On mainnet, the desktop and Android wallets make post-quantum (Dilithium) addresses. The node's own wallet still makes classical ones by default; there it takes getnewaddress \"\" pq.",
+   "zh": "主网上，桌面钱包和安卓钱包生成抗量子（Dilithium）地址。节点自带钱包默认仍生成传统地址，要用 getnewaddress \"\" pq 才生成抗量子地址。"
   },
   "signal": {
-   "en": "Watch for post-quantum addresses becoming the default in the node software too, and for an independent audit.",
-   "zh": "关注节点软件是否也默认使用抗量子地址，以及独立审计。"
+   "en": "Watch for the node's own wallet to make post-quantum addresses by default too, and for an independent audit.",
+   "zh": "关注节点自带钱包是否也默认生成抗量子地址，以及独立审计。"
   },
   "action": {
-   "en": "Opting in means making a post-quantum address in the official wallet, or with getnewaddress \"\" pq, and sending coins to it; coins under classical addresses stay exposed until moved.",
-   "zh": "选用方式是在官方钱包里，或用 getnewaddress \"\" pq，生成抗量子地址并把币转过去；传统地址里的币在转移前仍暴露。"
+   "en": "Opting in means making a post-quantum address in the desktop or Android wallet, or with getnewaddress \"\" pq, and sending coins to it; coins under classical addresses stay exposed until moved.",
+   "zh": "选用方式是在桌面钱包或安卓钱包里，或用 getnewaddress \"\" pq，生成抗量子地址并把币转过去；传统地址里的币在转移前仍暴露。"
   },
   "stage": 4,
   "answer": {
-   "en": "The official wallets make Dilithium addresses; the command line's default stays classical.",
-   "zh": "官方钱包能生成 Dilithium 地址；命令行默认仍是传统地址。"
+   "en": "The desktop and Android wallets make Dilithium addresses; the node defaults to classical.",
+   "zh": "桌面和安卓钱包生成 Dilithium 地址；节点自带钱包默认仍是传统地址。"
   },
   "signs": {
-   "en": "ECDSA by default; Dilithium3 if you opt in",
-   "zh": "默认 ECDSA；可选 Dilithium3"
+   "en": "Dilithium3 in the desktop and Android wallets; ECDSA by default in the node's own wallet",
+   "zh": "桌面和安卓钱包用 Dilithium3；节点自带钱包默认 ECDSA"
   }
  },
  "pqch": {

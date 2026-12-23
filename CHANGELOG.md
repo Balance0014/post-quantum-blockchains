@@ -29,6 +29,8 @@ Each release opens with a short summary; the details follow.
 - Corrected: Stellar's page said that only a contract somebody writes can require ML-DSA. Third-party wallets and account contracts already do it on mainnet (Manatee Wallet, in beta and not audited; Crossmint, with a transfer we read on 15 December). It needs a new contract address; ordinary accounts still have no option, so the stage stays 2.
 - Corrected: Sui's three different sentences about its Slush wallet are one, and address aliases are dated March 2026.
 - Corrected, smaller: NEAR (Meteor Wallet), Nervos CKB (a third-party wallet, Quantum Purse), Quantus (ordinary transfers, not every transfer), QuantumCoin (the older Dilithium hybrid is still accepted), Q-BitX (the official wallets make post-quantum addresses), Dogecoin (ML-DSA-87 joined the draft on 12 December), Monad (MIP-24 and MIP-27 are both in Review) and Cardano (a conditional deadline).
+- Pending listing: no text states an age against today any more. The page says that our check of the 90 days is still to be made and the first day it is possible, and the daily patrol names each chain from that day. Splendor Quantum's 90 days are now counted from 9 October 2026, the date of its first block after the genesis, so the day is 7 January 2027, not 20 December 2026.
+- Q-BitX: one statement everywhere. The desktop and Android wallets make post-quantum addresses; the node's own wallet still makes classical ones by default, so it stays at stage 4.
 - Below stage 4, the top of a chain page says a fact once or twice instead of four or five times.
 - Share texts name no start date when the page has none.
 - On touch screens the image buttons under "Ready to post" no longer cover their date line.

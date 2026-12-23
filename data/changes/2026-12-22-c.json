@@ -31,8 +31,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Added: holders can opt in to post-quantum locks on mainnet since 17 Dec 2026. The mainnet is younger than 90 days, so it is pending listing until 16 Feb 2027 at the earliest.",
-     "zh": "新增：2026-12-17 起持币人可在主网自选抗量子锁。主网不满 90 天，最早 2027-02-16 才能收录。"
+     "en": "Added: holders can opt in to post-quantum locks on mainnet since 17 Dec 2026. The mainnet started on 18 Nov 2026, so it can be listed from 16 Feb 2027 at the earliest.",
+     "zh": "新增：2026-12-17 起持币人可在主网自选抗量子锁。主网 2026-11-18 启动，最早 2027-02-16 才能收录。"
     }
    ]
   },
@@ -482,14 +482,14 @@
   {
    "chain": "q-bitx",
    "short": {
-    "en": "The official wallets make post-quantum addresses",
-    "zh": "官方钱包能生成抗量子地址"
+    "en": "The desktop and Android wallets make post-quantum addresses",
+    "zh": "桌面和安卓钱包生成抗量子地址"
    },
    "items": [
     {
      "field": "data",
-     "en": "We had said it was confirmed only on the command line. The desktop wallet's source makes post-quantum addresses on its Receive page, and the Android wallet's README says a new wallet starts with two. We read the code and the README; we did not run the wallets.",
-     "zh": "此前写着只核实到命令行。桌面钱包源码的收款页生成的就是抗量子地址；安卓钱包的 README 写明新钱包自带两个抗量子账户。我们读的是代码和 README，没有运行钱包。"
+     "en": "We had said it was confirmed only on the command line. The desktop wallet's source makes post-quantum addresses on its Receive page, and the Android wallet's README says a new wallet starts with two. The node's own wallet still makes classical ones by default, so the stage stays 4. We read the code and the README; we did not run the wallets.",
+     "zh": "此前写着只核实到命令行。桌面钱包源码的收款页生成的就是抗量子地址；安卓钱包的 README 写明新钱包自带两个抗量子账户。节点自带钱包默认仍生成传统地址，所以阶段仍是 4。我们读的是代码和 README，没有运行钱包。"
     }
    ]
   },
@@ -514,6 +514,20 @@
      "field": "latest",
      "en": "Now 15 Dec 2026.",
      "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "Day 90 of its mainnet is 7 Jan 2027, not 20 Dec 2026",
+    "zh": "主网第 90 天是 2027-01-07，不是 2026-12-20"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had counted 90 days from 21 Sep 2026, the date the repository gives for the current genesis. The chain's own blocks start on 9 Oct 2026, so we now count from that day. It stays pending listing.",
+     "zh": "此前从 2026-09-21 算 90 天，这是仓库写的当前创世日期。链上的区块从 2026-10-09 才开始，所以改从这一天算。它仍为「待收录」。"
     }
    ]
   }

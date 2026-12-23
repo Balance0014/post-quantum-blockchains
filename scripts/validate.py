@@ -1179,6 +1179,8 @@ def validate():
     import listing
     bad=listing.listing_errors(read('chains.json')['chains'])+listing.listing_errors(read('projects.json')['projects'])
     require(not bad,'Listing bar (data/chains.json "listing"):\n'+'\n'.join('  '+x for x in bad))
+    bad=listing.age_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'A chain pending listing states an age that goes false by itself (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
     require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
     require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')

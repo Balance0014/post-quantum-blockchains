@@ -675,7 +675,7 @@ def daily(api, today=None, fetcher=fetch, report=None):
     issues = api.pages('/issues?state=open&labels=' + urllib.parse.quote('project submission'))
     if issues is None:
         print('could not read the open submissions; nothing was changed')
-        return 0
+        return write_report(report, review_lines(today))  # these come from the data, so they never wait for GitHub
     alerts = api.pages('/issues?state=all&labels=' + ALERT_LABEL) or []
     seen_keys = set()
     for a in alerts:
@@ -733,7 +733,10 @@ def daily(api, today=None, fetcher=fetch, report=None):
             api.call('PATCH', f"/issues/{a['number']}", {'state': 'closed', 'state_reason': 'completed'})
             api.call('POST', f"/issues/{a['number']}/comments", {'body': f'Answered or closed: #{n}.'})
             print(f'alert for #{n} closed')
-    lines += review_lines(today)
+    return write_report(report, lines + review_lines(today))
+
+
+def write_report(report, lines):
     if report:
         Path(report).write_text('\n'.join(['## Listing: for a person to review', ''] + lines) + '\n' if lines else '', encoding='utf-8')
     return 0
@@ -766,12 +769,15 @@ def verify_report(issue, c, fetcher=fetch):
 
 
 def review_lines(today=None):
-    """Reminders for a person from the data: a watch of 90 days, a chain pending listing now in the top 200."""
+    """Reminders for a person from the data: a chain whose 90 days of mainnet can now be confirmed, a watch of 90 days, a chain
+    pending listing now in the top 200."""
     sys.path.insert(0, str(ROOT / 'scripts'))
     import listing
     today = today or datetime.now(timezone.utc).date()
     chains = load('chains.json').get('chains', [])
     out = []
+    for c in listing.due(chains, today.isoformat()):  # every morning until a person has decided
+        out.append(f"- {c['name']} ({c['id']}): its mainnet could reach 90 days on {c['listing']['eligible_on']}. Check at the source that it has run without a restart since it started, then list it, or move `eligible_on` in data/chains.json. Its page needs no edit until then.")
     for c in listing.watching(chains):
         since = date.fromisoformat(c['listing']['since'])  # listing.watching() = the chains still pending (a blocking test missing)
         if (today - since).days >= BAR_DAYS:

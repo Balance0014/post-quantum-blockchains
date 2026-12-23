@@ -49,7 +49,7 @@ Node code means the software that validates blocks and transactions on the offic
 | 4 Mainnet opt-in | The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class | Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction | Testnet only; wallets, vaults or contracts by third parties (rule 3) |
 | 5 Mainnet default | Stage 4, plus: transfers require post-quantum signatures, or the official wallet creates post-quantum addresses for new wallets by default | The consensus rule, or the official wallet's code | A README or website that says "default" |
 
-"Default" means what the protocol or the official wallet does for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4 (Q-BitX). To ask for a higher stage, open a correction with the links above.
+"Default" means what the protocol or the official wallet does for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4. So is a chain whose official wallets differ, because stage 5 needs all of them: Q-BitX's desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default. To ask for a higher stage, open a correction with the links above.
 
 ## Evidence grades
 

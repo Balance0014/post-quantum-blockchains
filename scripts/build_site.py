@@ -1997,7 +1997,8 @@ def watch_lines(watch, lang, o, level='##'):
     out = ['', f'{level} 待收录名单（待收录，尚未正式收录，不计入以上任何数字）' if zh else f'{level} Pending listing (pending listing: not listed yet, not counted in any number above)']
     for v in watch:
         L = v['listing']
-        miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] for k in L['missing'])
+        eta = L.get('eligible_on')
+        miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] + ((f'（{eta} 起可以核实）' if zh else f' (possible from {eta})') if k == 'mainnet_90d' and eta else '') for k in L['missing'])
         url = f"{o}{'zh/' if zh else ''}chains/{v['id']}/"
         if zh:
             out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：待收录，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
