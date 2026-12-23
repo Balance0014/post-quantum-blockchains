@@ -1671,8 +1671,11 @@ def x_stats(views, checked):
 
 
 def x_history(views):
-    """Every post on X in the data, newest first: the list on the x/ page (its numbers stay on the last X_DAYS)."""
-    return sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk']), key=lambda t: (t['date'], t['chain']), reverse=True)
+    """Every post on X in the data, newest first: the list on the x/ page (its numbers stay on the last X_DAYS). Inside a day the projects'
+    own accounts come first, then the bigger chains; the stream on /changes/ has the same order."""
+    rank = {v['id']: v['rank'] or 999 for v in views}
+    rows = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk']), key=lambda t: (t['role'] != 'official', rank[t['chain']], t['chain'], t['url']))
+    return sorted(rows, key=lambda t: t['date'], reverse=True)
 
 
 # Updates (/changes/, 0.7.31 P216): one stream of what happened (the chains' dated timeline rows) and what the projects say on X, in
@@ -1701,7 +1704,7 @@ def stream(views, upto, lang):
     prog, posts = {}, {}
     for e in sorted(recent_events(views, upto, STREAM_DAYS), key=lambda e: (kinds.get(e['type'], 99), rank[e['id']], e['id'], e['url'] or '')):
         prog.setdefault(e['date'], []).append({**({'ids': e['ids']} if e.get('ids') else {'id': e['id']}), 'd': e['date'], 't': say(e.get('news') or e), 'url': e['url']})
-    for t in sorted(x_history(views), key=lambda t: (t['role'] != 'official', rank[t['chain']], t['chain'], t['url'])):
+    for t in x_history(views):
         if lo < t['date'] <= upto:
             posts.setdefault(t['date'], []).append({'id': t['chain'], 'd': t['date'], 't': say(t['summary']), 'url': t['url'], 'x': 1, 'role': t['role'],
                                                     'who': t['who'], 'rel': say(t['relation'])})

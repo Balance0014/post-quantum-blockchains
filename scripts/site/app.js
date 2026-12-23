@@ -4011,12 +4011,12 @@ const again = (a, i) => i > 0 && !!a[i].x && !!a[i - 1].x && a[i - 1].who === a[
 const noStop = (t) => t.replace(/[。.]\s*$/, "");
 /* one entry: the chain, what kind of entry it is, the sentence, its source; a post also carries what we verified of that chain, side by side */
 const updCard = (e, o = {}) => {
-  const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official";
+  const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))} ↗</a>` : "";
   return `<li class="upd ${e.x ? "upd-x" : "upd-p"}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}<span class="upd-k">${e.x ? `${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}` : esc(L("upd_prog"))}</span>${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
-    <p class="upd-t">${esc(e.x || !c ? e.t : offName(e.t, c))}${src && lang !== "zh" ? " " : ""}${src}</p>${e.ids ? `<div class="upd-n">${chainList(e.ids.map(chainById).filter(Boolean), 16)}</div>` : ""}
+    <p class="upd-t">${src ? esc(txt).replace(/([。！？；])$|$/, (m, p) => p ? `<span class="upd-e">${p}</span>` : " ") : esc(txt)}${src}</p>${e.ids ? `<div class="upd-n">${chainList(e.ids.map(chainById).filter(Boolean), 16)}</div>` : ""}
     ${e.x ? `<div class="upd-ck">${S.t ? `<b>${esc(L("upd_ck"))}</b><span>${esc(noStop(offName(S.t, c)))}${lang === "zh" ? `（${esc(dayShort(S.d))}）` : ` (${esc(dayShort(S.d))})`}</span>` : `<span>${esc(L("upd_none"))}</span>`}${S.s == null ? "" : badge(S.s)}</div>` : S.s == null ? "" : badge(S.s)}</li>`;
 };
 /* the three views of the stream: all of it, the progress alone (both on /changes/), the posts alone with their whole history and filters (/x/) */

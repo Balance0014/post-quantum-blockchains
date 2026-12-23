@@ -32,6 +32,10 @@ class Stream(unittest.TestCase):
             self.assertEqual([e['d'] for e in rows], sorted((e['d'] for e in rows), reverse=True), 'newest first')
         self.assertEqual([e['k'] for e in self.rows['en']], [e['k'] for e in self.rows['zh']], 'both languages show the same entries in the same order')
 
+    def test_the_posts_stand_in_the_same_order_on_both_pages(self):
+        urls = [e['url'] for e in self.rows['en'] if e.get('x')]
+        self.assertEqual(urls, [t['url'] for t in B.x_history(self.views)][:len(urls)])
+
     def test_posts_do_not_push_progress_out_of_a_day(self):
         # while a day still has both kinds to show, they take turns
         rows = self.rows['en']

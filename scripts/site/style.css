@@ -234,11 +234,11 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .upd:target{border-color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent-ink)}
 .upd-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:26px}
 .upd-c{position:relative;z-index:1;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;min-width:0;overflow-wrap:anywhere}@media (hover:hover){a.upd-c:hover{color:var(--accent-ink)}}
-.upd-c .cic{position:absolute;left:-48px;top:50%;margin-top:-13px}
+.upd-c .cic{position:absolute;left:-48px;top:50%;margin-top:-13px;max-width:none} /* a short name (Sui) does not narrow its mark */
 .upd-k{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border:1px solid var(--line-2);border-radius:var(--r-full);font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.ic-x{flex:none}
 .upd p{margin:0;max-width:none}.upd-w{font-size:var(--t-sm);color:var(--ink-3)}.upd-w b{font-weight:500;color:var(--ink-2)}
 .upd-t{margin-top:4px!important;font-size:var(--t-base);line-height:1.6;color:var(--ink)}
-.upd-src{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}:lang(zh)>.upd-src{margin-left:.35em}
+.upd-src{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}.upd-e{padding-right:.35em}
 .upd-n{margin-top:6px}
 .upd-ck{display:flex;align-items:center;gap:4px 12px;margin-top:10px;padding:8px 14px;border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-md);line-height:1.55;color:var(--ink-2)}
 .upd-ck b{flex:none;font-weight:600;color:var(--accent-ink)}.upd-ck .badge{flex:none;margin-left:auto}.upd-ck .badge b{color:inherit}

@@ -77,6 +77,14 @@ test.describe('The stream', () => {
     expect(rows.filter((r) => r.k.includes(tag))).toEqual([]);
   });
 
+  test('a mark is as wide as it is high, also beside a short name (Sui)', async ({ page, u }) => {
+    for (const path of ['changes/', 'x/']) {
+      await page.goto(u(path));
+      const odd = await page.locator('.upd-c .cic').evaluateAll((a) => a.filter((e) => e.checkVisibility()).filter((e) => Math.abs(e.offsetWidth - e.offsetHeight) > 0.5).map((e) => `${e.parentElement.textContent.trim()} ${e.offsetWidth}×${e.offsetHeight}`));
+      expect([...new Set(odd)], path).toEqual([]);
+    }
+  });
+
   test('an entry has an address: it opens the stream at that entry, also when it is past the first days', async ({ page, u }) => {
     await page.goto(u('changes/'));
     const id = await page.locator('#stream .upd').last().getAttribute('id');
