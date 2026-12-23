@@ -40,8 +40,8 @@ class SigTags(Built):
         for lang, pre in LANGS.items():
             h = self.html(f'{pre}index.html')
             cells = dict(re.findall(r'<tr class="row[^"]*" data-id="([a-z0-9-]+)">.*?<td class="c-algo">(.*?)</td>', h, re.S))
-            # the home page carries its first rows; every group page carries all of its own
-            for v in sorted((self.site / pre / 'view').glob('stage-*/index.html')):
+            # the home page carries its first rows; the group pages with a list carry all of theirs
+            for v in sorted((self.site / pre / 'view').glob('*/index.html')):
                 cells.update(re.findall(r'<tr class="row[^"]*" data-id="([a-z0-9-]+)">.*?<td class="c-algo">(.*?)</td>', v.read_text(encoding='utf-8'), re.S))
             self.assertEqual(set(cells), set(self.tags), lang)
             for i, cell in cells.items():
