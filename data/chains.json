@@ -12097,15 +12097,15 @@
    "layer": "L1",
    "coingecko_id": "beldex",
    "mcap_rank": 91,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "Beldex's 2026-12-07 article says it is exploring SLH-DSA; exploring is not a roadmap.",
-    "zh": "Beldex 2026-12-07 文章称在探索 SLH-DSA，不算路线图。"
+    "en": "Beldex's roadmap page plans a post-quantum hard fork for Q1 2027; its 2026-12-07 article says it is exploring SLH-DSA. No code or proposal was found.",
+    "zh": "Beldex 路线图页计划 2027 年第一季度做抗量子硬分叉；2026-12-07 的文章称在探索 SLH-DSA。没有找到代码或提案。"
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None yet (exploring SLH-DSA)",
+    "zh": "尚无（在探索 SLH-DSA）"
    },
    "algo_chips": [
     "none"
@@ -12118,10 +12118,10 @@
     "en": "Nothing post-quantum at the protocol level.",
     "zh": "协议层没有。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
-    "en": "The article also mentions exploring ML-KEM for BChat and a coming update.",
-    "zh": "文章还提到 BChat 在探索 ML-KEM，并将发布更新。"
+    "en": "The roadmap still marks its 2026 steps as planned and does not say how existing coins would move.",
+    "zh": "路线图上 2026 年的两步仍标为计划中，也没有写现有的币怎么迁移。"
    },
    "four": {
     "today": {
@@ -12129,59 +12129,92 @@
      "zh": "协议层没有。"
     },
     "watch": {
-     "en": "The article also mentions exploring ML-KEM for BChat and a coming update.",
-     "zh": "文章还提到 BChat 在探索 ML-KEM，并将发布更新。"
+     "en": "The roadmap still marks its 2026 steps as planned and does not say how existing coins would move.",
+     "zh": "路线图上 2026 年的两步仍标为计划中，也没有写现有的币怎么迁移。"
     },
     "can": {
      "en": "No post-quantum option exists on Beldex today.",
      "zh": "目前 Beldex 上没有抗量子选项。"
     },
     "next": {
-     "en": "Any published post-quantum design, code or roadmap item from the Beldex team.",
-     "zh": "Beldex 团队发布任何抗量子设计、代码或路线图条目。"
+     "en": "A specification or code for the post-quantum hard fork from the Beldex team.",
+     "zh": "Beldex 团队发布抗量子硬分叉的规范或代码。"
     }
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "As of 2026-12-16, Beldex says it is exploring SLH-DSA; no roadmap, code or proposal found.",
-    "zh": "截至 2026-12-16，Beldex 称在探索 SLH-DSA；暂无路线图、代码或提案。",
-    "is_check_date": true,
-    "pq": "core"
+    "date": "2026-12-07",
+    "text": "Beldex article: the network is exploring SLH-DSA (SPHINCS+) and intends to move to post-quantum signatures as soon as possible; holders need do nothing now. It gives no date.",
+    "zh": "Beldex 文章：网络在探索 SLH-DSA（SPHINCS+），打算尽快换成抗量子签名；持币人现在什么都不用做。文章没有给日期。",
+    "is_check_date": false,
+    "pq": "core",
+    "news": {
+     "en": "Beldex said it is exploring quantum-resistant SLH-DSA signatures and intends to move to them; no date given.",
+     "zh": "Beldex 称在探索抗量子的 SLH-DSA 签名，并打算换用；没有给日期。"
+    }
    },
-   "milestones": [],
-   "unverified": [
+   "milestones": [
     {
-     "claim": {
-      "en": "Beldex article (2026-12-07): \"Beldex network: we are exploring SLH-DSA (SPHINCS+)\"; \"BChat: we are exploring a hybrid design\" with ML-KEM.",
-      "zh": "Beldex 文章（2026-12-07）：网络方面在探索 SLH-DSA（SPHINCS+）；BChat 方面在探索与 ML-KEM 的混合方案。"
+     "date": "2026-05-07",
+     "type": "research",
+     "grade": "official",
+     "name": "Beldex's roadmap page, last changed on 7 May 2026, lists post-quantum research (Q2 2026), a lattice-based prototype (Q3 2026) and a post-quantum hard fork (Q1 2027), all marked as planned.",
+     "zh": "Beldex 官网路线图页（最后改动于 2026-05-07）列出：抗量子研究（2026 年第二季度）、格密码原型（2026 年第三季度）、抗量子硬分叉（2027 年第一季度），都标为计划中。",
+     "status": {
+      "en": "Roadmap; nothing live",
+      "zh": "路线图；没有功能上线"
      },
-     "reason": {
-      "en": "Exploring is not a roadmap (rule 4); the article gives no schedule, code or proposal.",
-      "zh": "探索不算路线图（规则 4）；文章没有给出时间表、代码或提案。"
-     },
-     "url": "https://beldex.io/blog/can-quantum-computers-break-beldex"
+     "source_url": "https://beldex.io/roadmap",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Beldex's roadmap plans a quantum-resistant hard fork for the first quarter of 2027.",
+      "zh": "Beldex 的路线图计划 2027 年第一季度做抗量子硬分叉。"
+     }
     },
+    {
+     "date": "2026-12-07",
+     "type": "research",
+     "grade": "official",
+     "name": "Beldex article: the network is exploring SLH-DSA (SPHINCS+) and intends to move to post-quantum signatures as soon as possible; holders need do nothing now. It gives no date.",
+     "zh": "Beldex 文章：网络在探索 SLH-DSA（SPHINCS+），打算尽快换成抗量子签名；持币人现在什么都不用做。文章没有给日期。",
+     "status": {
+      "en": "Exploring; no code",
+      "zh": "在探索；没有代码"
+     },
+     "source_url": "https://beldex.io/blog/can-quantum-computers-break-beldex",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Beldex said it is exploring quantum-resistant SLH-DSA signatures and intends to move to them; no date given.",
+      "zh": "Beldex 称在探索抗量子的 SLH-DSA 签名，并打算换用；没有给日期。"
+     }
+    }
+   ],
+   "unverified": [
     {
      "claim": {
       "en": "Press release (2026-04-16): Beldex Research Labs lists \"quantum-safe cryptography\" among its research areas, alongside zero-knowledge identity verification and fully homomorphic encryption.",
       "zh": "新闻稿（2026-04-16）称 Beldex Research Labs 在研究抗量子密码，同时研究零知识身份验证和全同态加密。"
      },
      "reason": {
-      "en": "Press-release wording only; no paper, code or roadmap item found, and nothing about BDX signatures.",
-      "zh": "只有新闻稿措辞，没有找到论文、代码或路线图条目，也没有涉及 BDX 签名。"
+      "en": "Press-release wording only; no paper or code found, and nothing about BDX signatures.",
+      "zh": "只有新闻稿措辞，没有找到论文或代码，也没有涉及 BDX 签名。"
      },
      "url": "https://www.tradingview.com/news/chainwire:8e885a9bd094b:0-beldex-research-labs-advances-zero-knowledge-age-verification-for-digital-identity-systems/"
     }
    ],
    "searched": [
     "GitHub issue/PR search 'quantum' across owner Beldex-Coin (beldex, bchat, belnet, wallets) — none",
-    "beldex.io home page and the article of 2026-12-07 read",
     "No public improvement-proposal repository found for Beldex",
-    "Web search 'Beldex BDX quantum resistant post-quantum' — only sponsored articles and the press release above"
+    "Web search 'Beldex BDX quantum resistant post-quantum' — only sponsored articles and the press release above",
+    "2026-12-24: beldex.io/roadmap (not linked from the home page; missed in our earlier checks) and the article of 2026-12-07 read in full"
    ],
    "sources": [
-    "https://github.com/Beldex-Coin",
-    "https://www.beldex.io/"
+    "https://beldex.io/roadmap",
+    "https://beldex.io/blog/can-quantum-computers-break-beldex",
+    "https://github.com/Beldex-Coin"
    ],
    "network": {
     "probe": {
@@ -12213,7 +12246,7 @@
    "code": {
     "repo": "Beldex-Coin/beldex"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-11-27",
@@ -12229,36 +12262,19 @@
      "nothing_found": true
     },
     {
-     "date": "2026-11-27",
-     "type": "research",
-     "grade": "official",
-     "name": "beldex.io: no mention of post-quantum cryptography and no roadmap item for it.",
-     "zh": "beldex.io：没有提到抗量子密码，也没有相关路线图条目。",
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Beldex-Coin GitHub organization: no post-quantum code, issue or pull request",
+     "zh": "Beldex-Coin GitHub 组织：没有抗量子代码、议题或 PR",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "No code yet",
+      "zh": "暂无代码"
      },
-     "source_url": "https://www.beldex.io/",
-     "nothing_found": true
-    },
-    {
-     "date": "2026-12-16",
-     "type": "research",
-     "grade": "official",
-     "name": "beldex.io article of 2026-12-07: SLH-DSA is being explored; no roadmap item, code or proposal",
-     "zh": "beldex.io 2026-12-07 的文章：在探索 SLH-DSA；没有路线图条目、代码或提案",
-     "status": {
-      "en": "Exploring only",
-      "zh": "仅在探索"
-     },
-     "source_url": "https://beldex.io/blog/can-quantum-computers-break-beldex",
-     "nothing_found": true
+     "source_url": "https://github.com/Beldex-Coin"
     }
    ],
-   "nothing_public": {
-    "checked": "2026-12-16",
-    "url": "https://github.com/Beldex-Coin"
-   },
    "extra_sources": [
     {
      "label": "Signature of ordinary accounts today: CLSAG ring signatures (ed25519), node code",
@@ -12272,7 +12288,19 @@
    "intro_sources": [
     "https://github.com/Beldex-Coin/beldex/blob/master/README.md",
     "https://beldex.io/"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://beldex.io/roadmap",
+    "label": {
+     "en": "Beldex roadmap",
+     "zh": "Beldex 路线图"
+    },
+    "supports": "Roadmap page, read on 2026-12-24 (last changed 2026-05-07 by its server date): \"Research on post-quantum cryptography begins\" (2026 Q2), \"First POC on lattice-based cryptography\" (2026 Q3), \"Quantum-safe hardfork release\" (2027 Q1), all marked Planned."
+   },
+   "agility_note": {
+    "en": "The roadmap plans a hard fork; no migration design is published.",
+    "zh": "路线图计划硬分叉；还没有公布迁移设计。"
+   }
   },
   {
    "id": "cardano",
@@ -17679,59 +17707,59 @@
    "layer": "L1",
    "coingecko_id": "crypto-com-chain",
    "mcap_rank": 45,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 3,
+   "stage_label": "Testnet",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204) validator consensus key type: merged to main on 2026-12-09, in no release, and not allowed on the chain until a governance proposal adds it; none for user accounts",
-    "zh": "ML-DSA-65（FIPS 204）验证者共识密钥类型：2026-12-09 已合并进 main，未进入任何版本，要等治理提案加入后链上才允许使用；用户账户没有"
+    "en": "On the public testnet of Cronos POS Chain: ML-DSA-65 (FIPS 204) account keys. Not on mainnet; validator keys of the same scheme are in the code of both Cronos chains, switched off.",
+    "zh": "Cronos POS 链的公开测试网：账户可用 ML-DSA-65（FIPS 204）密钥。主网还没有；两条 Cronos 链的代码里有同方案的验证者密钥，没有打开。"
    },
    "algo_chips": [
     "fips204"
    ],
-   "pq_code": "merged",
    "consensus": {
     "en": "Proof of Authority (PoA) · CometBFT",
     "zh": "权威证明（PoA）· CometBFT"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum at the protocol level. Accounts use secp256k1 (EVM) signatures only, and the merged code is not in a release.",
-    "zh": "协议层没有。账户只用 secp256k1（EVM）签名，已合并的代码也还没有进入任何版本。"
+    "en": "Nothing post-quantum on mainnet: accounts on Cronos (EVM) and on Cronos POS Chain sign with secp256k1.",
+    "zh": "主网还没有：Cronos（EVM）和 Cronos POS 链的账户都用 secp256k1 签名。"
    },
    "agility": "fork",
    "note": {
-    "en": "The code targets validators' consensus signatures, not user accounts. Cronos' own migration notes say ML-DSA-65 needs a later governance vote and relayer support before it can be switched on.",
-    "zh": "这些代码针对验证者的共识签名，不是用户账户。Cronos 自己的迁移文档说明，ML-DSA-65 要等之后的治理投票和中继器支持才能开启。"
+    "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, and they stay off.",
+    "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开。"
    },
    "four": {
     "today": {
-     "en": "Nothing post-quantum at the protocol level. Accounts use secp256k1 (EVM) signatures only, and the merged code is not in a release.",
-     "zh": "协议层没有。账户只用 secp256k1（EVM）签名，已合并的代码也还没有进入任何版本。"
+     "en": "Nothing post-quantum on mainnet: accounts on Cronos (EVM) and on Cronos POS Chain sign with secp256k1.",
+     "zh": "主网还没有：Cronos（EVM）和 Cronos POS 链的账户都用 secp256k1 签名。"
     },
     "watch": {
-     "en": "The code targets validators' consensus signatures, not user accounts. Cronos' own migration notes say ML-DSA-65 needs a later governance vote and relayer support before it can be switched on.",
-     "zh": "这些代码针对验证者的共识签名，不是用户账户。Cronos 自己的迁移文档说明，ML-DSA-65 要等之后的治理投票和中继器支持才能开启。"
+     "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, and they stay off.",
+     "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开。"
     },
     "can": {
-     "en": "Nothing post-quantum for accounts. The ML-DSA-65 validator key code is merged to main but not released.",
-     "zh": "账户层面没有任何抗量子功能。ML-DSA-65 验证者密钥代码已合并到 main，但尚未发布。"
+     "en": "On the Croeseid testnet of Cronos POS Chain, an account can be created with an ML-DSA-65 key from the command line. Nothing on mainnet yet.",
+     "zh": "在 Cronos POS 链的测试网 Croeseid 上，可以用命令行创建 ML-DSA-65 密钥的账户。主网还没有。"
     },
     "next": {
-     "en": "A v1.9 release containing it, then a governance vote that adds ML-DSA-65 to the allowed validator key types. A post-quantum option for accounts would be a separate step.",
-     "zh": "发布包含它的 v1.9，之后治理投票把 ML-DSA-65 加入允许的验证者密钥类型。账户的抗量子选项会是另一步。"
+     "en": "Version 9 live on Cronos POS Chain mainnet.",
+     "zh": "Cronos POS 链主网升级到第 9 版。"
     }
    },
    "stage_basis": {
-    "en": "Cronos merged code for ML-DSA-65 validator consensus keys into main on 2026-12-09; it is unreleased (latest v1.8.2), ML-DSA-65 stays switched off, and enabling it needs a later governance proposal.",
-    "zh": "Cronos 于 2026-12-09 把 ML-DSA-65 验证者共识密钥的代码合并进 main；尚未发布（最新为 v1.8.2），ML-DSA-65 保持关闭，开启还需要之后的治理提案。"
+    "en": "On Croeseid, the public testnet of Cronos POS Chain (also on CRO), accounts can use ML-DSA-65 keys since 2026-12-21; mainnet is targeted for 12 Jan 2027. Cronos (EVM) has none.",
+    "zh": "同样使用 CRO 的 Cronos POS 链，公开测试网 Croeseid 自 2026-12-21 起账户可用 ML-DSA-65 密钥；主网目标 2027-01-12。Cronos（EVM）没有。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Pull request #2263 was merged into main: Cosmos SDK v0.55.1, CometBFT v0.40 and ML-DSA-65 validator key rotation. It is not in a release, and ML-DSA-65 stays off.",
-    "zh": "PR #2263 已合并进 main：Cosmos SDK v0.55.1、CometBFT v0.40 以及 ML-DSA-65 验证者密钥轮换。尚未进入任何版本，ML-DSA-65 仍保持关闭。",
+    "date": "2026-12-21",
+    "text": "The public testnet of Cronos POS Chain (testnet-croeseid-4) upgraded to version 9 at block 31,227,300, 05:00 UTC. Its settings now include the cost of checking an ML-DSA-65 account signature, and the released code accepts such keys. We read the setting; we have not seen a transaction signed with one yet.",
+    "zh": "Cronos POS 链的公开测试网（testnet-croeseid-4）于 05:00 UTC 在第 31,227,300 个区块升级到第 9 版。链上参数里已有验证 ML-DSA-65 账户签名的费用，发布的代码接受这种密钥。我们读到了这项参数，还没有看到用它签名的交易。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Cronos merged quantum-resistant validator key code, switched off.",
-     "zh": "Cronos 合并了抗量子验证者密钥代码，暂时关闭。"
+     "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys; mainnet follows, targeted for 12 January 2027.",
+     "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥；主网随后，目标是 2027 年 1 月 12 日。"
     }
    },
    "milestones": [
@@ -17772,6 +17800,52 @@
      "verified": true,
      "progress": true,
      "pq": "core"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "Cronos POS Chain v9.0.0 published as a pre-release: accounts can use ML-DSA-65 keys; ML-DSA-65 validator keys are built in and stay off until a governance vote. The same day the mainnet upgrade that carries it was approved by proposal 38, whose text is about ending new CRO issuance and does not mention the new keys.",
+     "zh": "Cronos POS 链 v9.0.0 作为预发布版公布：账户可以用 ML-DSA-65 密钥；ML-DSA-65 验证者密钥已内置，要等治理投票才打开。同一天，带上它的主网升级由第 38 号提案通过；提案正文讲的是停止增发 CRO，没有提到新密钥。",
+     "status": {
+      "en": "Released; not on mainnet yet",
+      "zh": "已发布；主网还没有"
+     },
+     "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
+     "extra_sources": [
+      "https://cronos-pos.org/explorer/proposal/38",
+      "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Cronos POS Chain released version 9, which lets accounts use quantum-resistant ML-DSA-65 keys; mainnet upgrade targeted for 12 January 2027.",
+      "zh": "Cronos POS 链发布第 9 版，账户可以用抗量子的 ML-DSA-65 密钥；主网升级目标是 2027 年 1 月 12 日。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "The public testnet of Cronos POS Chain (testnet-croeseid-4) upgraded to version 9 at block 31,227,300, 05:00 UTC. Its settings now include the cost of checking an ML-DSA-65 account signature, and the released code accepts such keys. We read the setting; we have not seen a transaction signed with one yet.",
+     "zh": "Cronos POS 链的公开测试网（testnet-croeseid-4）于 05:00 UTC 在第 31,227,300 个区块升级到第 9 版。链上参数里已有验证 ML-DSA-65 账户签名的费用，发布的代码接受这种密钥。我们读到了这项参数，还没有看到用它签名的交易。",
+     "status": {
+      "en": "On the public testnet; not on mainnet",
+      "zh": "在公开测试网上；主网还没有"
+     },
+     "source_url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
+     "extra_sources": [
+      "https://testnet-croeseid-4.crypto.org:1317/cosmos/upgrade/v1beta1/applied_plan/v9",
+      "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys; mainnet follows, targeted for 12 January 2027.",
+      "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥；主网随后，目标是 2027 年 1 月 12 日。"
+     }
     }
    ],
    "unverified": [],
@@ -17795,10 +17869,10 @@
    ],
    "searched": [
     "crypto-org-chain/cronos PRs: #2263 (opened 2026-11-13, merged 2026-12-09) upgrades to Cosmos SDK v0.55.1 / CometBFT v0.40 and tests ML-DSA-65 validator key rotation; latest release v1.8.2 (2026-11-09)",
-    "crypto-org-chain/chain-main 'quantum' (0)",
     "crypto-org-chain/cronos-docs 'quantum' (0)",
     "Official article 'What's coming on Cronos Network: v1.9' (X, 2026-11-25), opened 2026-11-28",
-    "Cronos has no separate improvement-proposal repo found"
+    "Cronos has no separate improvement-proposal repo found",
+    "2026-12-24: crypto-org-chain/chain-main (Cronos POS Chain): v9.0.0 (pre-release, 2026-12-17), pull requests #1328 and #1329, release notes; testnet-croeseid-4 read through its public node; mainnet still on 8.0.0 with upgrade plan v9 at block 33,820,000"
    ],
    "sources": [
     "https://github.com/crypto-org-chain/cronos/pull/2263",
@@ -17806,7 +17880,9 @@
     "https://github.com/crypto-org-chain/cronos/releases",
     "https://github.com/crypto-org-chain/chain-main",
     "https://github.com/crypto-org-chain/cronos",
-    "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8"
+    "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8",
+    "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
+    "https://cronos-pos.org/explorer/proposal/38"
    ],
    "network": {
     "probe": {
@@ -17823,7 +17899,7 @@
      "crypto-org-chain/chain-main"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-11-28",
@@ -17846,39 +17922,83 @@
      },
      "source_url": "https://github.com/crypto-org-chain/cronos/releases",
      "nothing_found": false
+    },
+    {
+     "date": "2026-12-24",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Cronos POS Chain read through public nodes: the testnet runs v9.0.0 with an ML-DSA-65 account signature in its settings; mainnet still runs 8.0.0 and has the version 9 upgrade scheduled for block 33,820,000.",
+     "zh": "通过公共节点读 Cronos POS 链：测试网运行 v9.0.0，参数里有 ML-DSA-65 账户签名；主网仍是 8.0.0，第 9 版升级已排在第 33,820,000 个区块。",
+     "status": {
+      "en": "Testnet yes, mainnet not yet",
+      "zh": "测试网有，主网还没有"
+     },
+     "source_url": "https://cro-chain-rest.publicnode.com/cosmos/upgrade/v1beta1/current_plan"
     }
    ],
    "sig_sets": [
     {
      "scheme": "ML-DSA",
      "family": "lattice",
-     "params": "ML-DSA-65",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "proposed",
+     "role": "testnet",
      "since": {
-      "en": "PR #2263 merged, 2026-12-09",
-      "zh": "PR #2263 已合并，2026-12-09"
+      "en": "Public testnet of Cronos POS Chain, 2026-12-21",
+      "zh": "Cronos POS 链公开测试网，2026-12-21"
      },
-     "since_date": "2026-12-09",
-     "source": "https://github.com/crypto-org-chain/cronos/blob/63f2d11859c67885920df88259f56e06f274d546/docs/migrations/v1.8-to-v1.9.md#L164-L165",
+     "since_date": "2026-12-21",
+     "source": "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md",
      "note": {
-      "en": "Validator consensus keys only. Off by default; the upgrade is not final: dependencies are pinned forks and no upgrade height is set.",
-      "zh": "只用于验证者共识密钥。默认关闭；该升级尚未定稿：依赖是指定版本的分支，也没有设置升级高度。"
+      "en": "Account keys on Cronos POS Chain. Validator keys of the same scheme are built into both Cronos chains and stay off until a governance vote.",
+      "zh": "Cronos POS 链的账户密钥。两条 Cronos 链都内置了同方案的验证者密钥，要等治理投票才打开。"
      }
     }
    ],
    "agility_note": {
-    "en": "Needs a governance proposal that adds the key type, and relayer support.",
-    "zh": "需通过治理提案加入该密钥类型，并等中继器支持。"
+    "en": "Needs a chain upgrade. Cronos POS Chain has scheduled one; Cronos (EVM) has no plan for account keys.",
+    "zh": "需要链升级。Cronos POS 链已经排期；Cronos（EVM）没有账户密钥的计划。"
    },
    "intro": {
-    "en": "Cronos is an Ethereum-compatible blockchain built with the Cosmos SDK, for financial services and tokenised assets. Its mainnet launched on 8 November 2021.",
-    "zh": "Cronos 是用 Cosmos SDK 构建、兼容以太坊的区块链，面向金融服务和资产代币化，主网于 2021 年 11 月 8 日上线。"
+    "en": "Cronos is an Ethereum-compatible blockchain built with the Cosmos SDK, for financial services and tokenised assets. Its mainnet launched on 8 November 2021. Its coin, CRO, is also the coin of Cronos POS Chain.",
+    "zh": "Cronos 是用 Cosmos SDK 构建、兼容以太坊的区块链，面向金融服务和资产代币化，主网于 2021 年 11 月 8 日上线。它的代币 CRO 也是 Cronos POS 链的代币。"
    },
    "intro_sources": [
-    "https://docs.cronos.org/"
-   ]
+    "https://docs.cronos.org/",
+    "https://docs.cronos-pos.org/"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
+    "label": {
+     "en": "Cronos POS Chain v9.0.0 release",
+     "zh": "Cronos POS 链 v9.0.0 发布页"
+    },
+    "supports": "Release text: \"accounts can now use ML-DSA-65 quantum-resistant keys. Support for validator keys is built in, to be switched on by governance once partner chains are ready.\" Read on 2026-12-24 from the public node of testnet-croeseid-4: it runs v9.0.0, upgrade plan v9 applied at height 31,227,300 (2026-12-21 05:00 UTC), and the auth parameters carry sig_verify_cost_mldsa65 = 750."
+   },
+   "test_network": {
+    "name": "Croeseid",
+    "kind": {
+     "en": "the public testnet of Cronos POS Chain",
+     "zh": "Cronos POS 链的公开测试网"
+    }
+   },
+   "migration": {
+    "value": "testnet",
+    "en": "On the Croeseid testnet an account created with an ML-DSA-65 key can hold and send test coins. The release notes say existing accounts are not affected and describe no way to change the key of one.",
+    "zh": "在 Croeseid 测试网上，用 ML-DSA-65 密钥创建的账户可以持有和转出测试币。发布说明写明现有账户不受影响，没有写怎么给现有账户换密钥。",
+    "source_url": "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md",
+    "grade": "primary",
+    "date": "2026-12-21"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No independent audit of the ML-DSA-65 account code was found in the release, its notes or the repository.",
+    "zh": "在发布页、发布说明和代码库里，没有找到对 ML-DSA-65 账户代码的独立审计。",
+    "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
+    "grade": "primary"
+   }
   },
   {
    "id": "mantle",
@@ -18294,8 +18414,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans.",
-    "zh": "这个 PR 只是给合约提供签名验证预编译，尚未合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。"
+    "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
+    "zh": "这个 PR 只是给合约提供签名验证预编译，尚未合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
    },
    "four": {
     "today": {
@@ -18303,16 +18423,16 @@
      "zh": "Polygon PoS 账户只用 secp256k1（EVM）签名。"
     },
     "watch": {
-     "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans.",
-     "zh": "这个 PR 只是给合约提供签名验证预编译，尚未合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。"
+     "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
+     "zh": "这个 PR 只是给合约提供签名验证预编译，尚未合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level.",
      "zh": "协议层面没有任何抗量子功能可用。"
     },
     "next": {
-     "en": "Verification enabled on the public Amoy testnet, or PR #2516 merged and scheduled into a hard fork, would mean stage 3 or a stage 2 specification respectively.",
-     "zh": "验证功能在公开的 Amoy 测试网启用，或 PR #2516 合并并排入硬分叉，即分别到阶段 3 或具备阶段 2 的规范。"
+     "en": "PR #2516 merged and scheduled into a hard fork would mean stage 2; stage 3 needs accounts on the public Amoy testnet that can sign with a post-quantum key.",
+     "zh": "PR #2516 合并并排入硬分叉，即到阶段 2；阶段 3 要等公开测试网 Amoy 上的账户能用抗量子密钥签名。"
     }
    },
    "stage_basis": {
@@ -18369,24 +18489,12 @@
      }
     }
    ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "PR #2516 reflects an official Polygon Labs plan.",
-      "zh": "PR #2516 代表 Polygon Labs 的官方计划。"
-     },
-     "reason": {
-      "en": "GitHub marks the author only as CONTRIBUTOR and no Polygon announcement was found. We treated the author as core team because of 259 commits in the repository.",
-      "zh": "GitHub 只把作者标为 CONTRIBUTOR，也未找到 Polygon 的官方说明；我们因其在该仓库有 259 次提交，按核心团队成员处理。"
-     },
-     "url": "https://github.com/0xPolygon/bor/pull/2516"
-    }
-   ],
+   "unverified": [],
    "searched": [
     "0xPolygon/Polygon-Improvement-Proposals: 'quantum','post-quantum','dilithium','ML-DSA','falcon' (0 each)",
     "0xPolygon/bor issues+PRs 'quantum' -> PR #2516",
     "0xPolygon/heimdall-v2 'quantum' (0)",
-    "Web search: Polygon post-quantum roadmap — no official announcement found"
+    "2026-12-24: the Polygon Labs blog of 2026-12-03 links bor pull request #2516 as its own code; the pull request is still an open draft"
    ],
    "sources": [
     "https://github.com/0xPolygon/bor/pull/2516",
@@ -18409,7 +18517,7 @@
      "0xPolygon/Polygon-Improvement-Proposals"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-11-27",
@@ -18552,13 +18660,13 @@
     }
    },
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in Gate Layer's node code or docs.",
-    "zh": "Gate 为 Gate Layer 和 GateChain 发布节点的代码库及其文档中，都没有抗量子研究、路线图或提案。"
+    "en": "Gate's repository for node releases and its public docs show no post-quantum research, roadmap or proposal; the node's source code is not published.",
+    "zh": "Gate 发布节点程序的仓库和公开文档里，没有抗量子研究、路线图或提案；节点源代码没有公开。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-24",
+    "text": "As of 2026-12-24, no public post-quantum work found.",
+    "zh": "截至 2026-12-24 未找到公开的抗量子工作。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -18589,7 +18697,7 @@
      "gatechain/gatechain-docs"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-11-27",
@@ -18616,10 +18724,23 @@
      },
      "source_url": "https://github.com/gatechain/gatechain-docs",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "gatechain.io/docs (71 pages) and Gate's two GitHub repositories searched: no mention of post-quantum work",
+     "zh": "搜索了 gatechain.io/docs（71 页）和 Gate 的两个 GitHub 仓库：没有提到抗量子工作",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://www.gatechain.io/docs/GateLayer/Introduction/"
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27"
+    "checked": "2026-12-24"
    },
    "intro": {
     "en": "Gate Layer is an Ethereum-compatible layer-2 network built on the OP Stack. It settles on Gate Chain, the Gate brand's own layer-1 blockchain, and uses the GT token.",
@@ -18642,11 +18763,11 @@
    "layer": "L1",
    "coingecko_id": "injective-protocol",
    "mcap_rank": 96,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "algo": {
-    "en": "None yet",
-    "zh": "尚无抗量子方案"
+    "en": "None yet (planned testnet: ML-DSA-65)",
+    "zh": "尚无（计划中的测试网用 ML-DSA-65）"
    },
    "algo_chips": [
     "none"
@@ -18659,10 +18780,10 @@
     "en": "Accounts use secp256k1 (and Ethereum-style) signatures only.",
     "zh": "账户只用 secp256k1（及以太坊风格）签名。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
-    "en": "Upstream cosmos/cosmos-sdk has open ML-DSA-65 issues (e.g. #26872, 2026-10-13); they are upstream dependency work, not an Injective plan.",
-    "zh": "上游 cosmos/cosmos-sdk 有 ML-DSA-65 相关议题（如 #26872，2026-10-13）；那是上游依赖的工作，不是 Injective 的计划。"
+    "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow.",
+    "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。"
    },
    "four": {
     "today": {
@@ -18670,31 +18791,31 @@
      "zh": "账户只用 secp256k1（及以太坊风格）签名。"
     },
     "watch": {
-     "en": "Upstream cosmos/cosmos-sdk has open ML-DSA-65 issues (e.g. #26872, 2026-10-13); they are upstream dependency work, not an Injective plan.",
-     "zh": "上游 cosmos/cosmos-sdk 有 ML-DSA-65 相关议题（如 #26872，2026-10-13）；那是上游依赖的工作，不是 Injective 的计划。"
+     "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow.",
+     "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level.",
      "zh": "协议层面没有任何抗量子功能可用。"
     },
     "next": {
-     "en": "An Injective improvement proposal (IIP) or release adopting post-quantum signatures.",
-     "zh": "Injective 提出（IIP）或发布采用抗量子签名的改动。"
+     "en": "Frontier opening to the public, or a technical specification from the Injective team.",
+     "zh": "Frontier 向公众开放，或 Injective 团队发布技术规范。"
     }
    },
    "stage_basis": {
-    "en": "Injective's X account said on 2026-12-04 it is engineering a post-quantum transition, and Injective Labs signed a pledge to publish a roadmap; no roadmap, proposal or code was found.",
-    "zh": "Injective 的 X 账号 2026-12-04 称正在研发抗量子过渡，Injective Labs 签署了公开路线图的承诺；未发现路线图文档、提案或代码。"
+    "en": "An Injective Labs team member put Frontier, a public ML-DSA-65 testnet, to an on-chain vote on 2026-12-23; nothing is live and the node code is not public.",
+    "zh": "Injective Labs 的团队成员 2026-12-23 把公开的 ML-DSA-65 测试网 Frontier 提交链上投票；目前没有上线，节点代码也不公开。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Injective Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps. As of 2026-12-16 no roadmap document, proposal or code was found.",
-    "zh": "Injective Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图。截至 2026-12-16，未发现路线图文档、提案或代码。",
+    "date": "2026-12-23",
+    "text": "Proposal 729 put to an on-chain vote by a member of the Injective Labs team: launch Frontier, a public post-quantum testnet with ML-DSA-65 accounts, trading and validator signatures. A text proposal; voting ends on 27 December 2026, and a technical roadmap is promised.",
+    "zh": "Injective Labs 的一名团队成员把第 729 号提案提交链上投票：上线公开抗量子测试网 Frontier，账户、交易和验证者签名都用 ML-DSA-65。这是文字提案；投票到 2026 年 12 月 27 日结束，并承诺公布技术路线图。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Injective Labs pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
-     "zh": "Injective Labs 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
+     "en": "Injective put a public quantum-resistant testnet, Frontier, to an on-chain vote that ends on 27 December.",
+     "zh": "Injective 把公开抗量子测试网 Frontier 提交链上投票，12 月 27 日结束。"
     }
    },
    "milestones": [
@@ -18724,32 +18845,31 @@
       "en": "Injective Labs pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
       "zh": "Injective Labs 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
      }
-    }
-   ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "Injective's planned Veyra upgrade (IIP-717) is related to post-quantum work.",
-      "zh": "Injective 计划中的 Veyra 升级（IIP-717）与抗量子有关。"
-     },
-     "reason": {
-      "en": "A single media article mentions Veyra; it says nothing about post-quantum. Not confirmed.",
-      "zh": "只有一篇媒体文章提到 Veyra，并没有说和抗量子有关，未获证实。"
-     },
-     "url": "https://techflowpost.com/en-US/article/35357"
     },
     {
-     "claim": {
-      "en": "Upstream cosmos/cosmos-sdk issue/PR #26872 \"derive ML-DSA-65 account keys with PQHD\". Upstream work, not Injective's.",
-      "zh": "上游 cosmos/cosmos-sdk 的议题/PR #26872「用 PQHD 派生 ML-DSA-65 账户密钥」。属上游工作，不是 Injective 的。"
+     "date": "2026-12-23",
+     "type": "research",
+     "grade": "primary",
+     "name": "Proposal 729 put to an on-chain vote by a member of the Injective Labs team: launch Frontier, a public post-quantum testnet with ML-DSA-65 accounts, trading and validator signatures. A text proposal; voting ends on 27 December 2026, and a technical roadmap is promised.",
+     "zh": "Injective Labs 的一名团队成员把第 729 号提案提交链上投票：上线公开抗量子测试网 Frontier，账户、交易和验证者签名都用 ML-DSA-65。这是文字提案；投票到 2026 年 12 月 27 日结束，并承诺公布技术路线图。",
+     "status": {
+      "en": "In voting; nothing live",
+      "zh": "投票中；没有功能上线"
      },
-     "reason": {
-      "en": "Only a secondary source was found.",
-      "zh": "只找到二手来源。"
-     },
-     "url": "https://github.com/cosmos/cosmos-sdk/pull/26872"
+     "source_url": "https://injhub.com/proposal/729/",
+     "extra_sources": [
+      "https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Injective put a public quantum-resistant testnet, Frontier, to an on-chain vote that ends on 27 December.",
+      "zh": "Injective 把公开抗量子测试网 Frontier 提交链上投票，12 月 27 日结束。"
+     }
     }
    ],
+   "unverified": [],
    "x_talk": [
     {
      "date": "2026-12-04",
@@ -18785,14 +18905,14 @@
     }
    ],
    "searched": [
-    "InjectiveLabs/injective-chain-releases 'quantum' / 'post-quantum' (0)",
-    "InjectiveLabs org repo list (injective-core is not public; no proposal repo found)",
-    "cosmos/cosmos-sdk 'post-quantum' (9 hits, upstream)",
-    "Web search: Injective post-quantum — no official statement found",
-    "2026-12-16: InjectiveLabs/injective-chain-releases searched again for quantum (0 hits); the X post of 2026-12-04 was read through X's official API by our research tool, not by opening X"
+    "InjectiveLabs org repo list",
+    "cosmos/cosmos-sdk #26872 (ML-DSA-65 account keys, open): upstream work, not Injective's",
+    "2026-12-24: on-chain proposals of the last six months searched for quantum: only 729; InjectiveFoundation/injective-core release notes up to v1.21.1 (2026-12-08): no quantum text; its source code is private since 2026-09-09",
+    "2026-12-16: the X post of 2026-12-04 was read through X's official API by our research tool, not by opening X"
    ],
    "sources": [
-    "https://github.com/InjectiveLabs/injective-chain-releases"
+    "https://injhub.com/proposal/729/",
+    "https://github.com/InjectiveFoundation/injective-core/releases"
    ],
    "network": {
     "probe": {
@@ -18804,35 +18924,25 @@
     "view_url": "https://explorer.injective.network/"
    },
    "code": {
-    "repo": "InjectiveLabs/injective-chain-releases"
+    "note": {
+     "en": "Node source code has not been public since 9 September 2026",
+     "zh": "节点源代码自 2026 年 9 月 9 日起不公开"
+    }
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
-     "date": "2026-11-27",
-     "type": "research",
-     "grade": "primary",
-     "name": "InjectiveLabs/injective-chain-releases: no quantum-related issue or PR.",
-     "zh": "InjectiveLabs/injective-chain-releases：没有与抗量子相关的议题或 PR。",
-     "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
-     },
-     "source_url": "https://github.com/InjectiveLabs/injective-chain-releases",
-     "nothing_found": true
-    },
-    {
-     "date": "2026-12-16",
-     "type": "research",
+     "date": "2026-12-24",
+     "type": "code",
      "grade": "primary",
      "nothing_found": true,
-     "name": "InjectiveLabs/injective-chain-releases: no quantum-related issue, pull request or release note",
-     "zh": "InjectiveLabs/injective-chain-releases：没有与抗量子相关的议题、PR 或发布说明",
+     "name": "InjectiveFoundation/injective-core: release notes up to v1.21.1 (8 December 2026) name nothing post-quantum; the source code has been private since 9 September 2026",
+     "zh": "InjectiveFoundation/injective-core：到 v1.21.1（2026-12-08）的发布说明没有任何抗量子内容；源代码自 2026-09-09 起不公开",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "No code to read",
+      "zh": "没有可读的代码"
      },
-     "source_url": "https://github.com/InjectiveLabs/injective-chain-releases"
+     "source_url": "https://github.com/InjectiveFoundation/injective-core/releases"
     }
    ],
    "intro": {
@@ -18842,7 +18952,39 @@
    "intro_sources": [
     "https://docs.injective.network/about",
     "https://injective.com/"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://injhub.com/proposal/729/",
+    "label": {
+     "en": "Injective proposal 729",
+     "zh": "Injective 第 729 号提案"
+    },
+    "supports": "Proposal text: \"launch of Frontier, Injective's first public post-quantum testnet\"; \"Injective has been actively developing post-quantum security using ML-DSA-65\"; \"Disclosure: I am a member of the Injective Labs team.\" Read on 2026-12-24 from the chain; the same address submitted the v1.21.0 mainnet upgrade (proposal 717, passed)."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Proposal 729, 2026-12-23",
+      "zh": "第 729 号提案，2026-12-23"
+     },
+     "since_date": "2026-12-23",
+     "source": "https://injhub.com/proposal/729/",
+     "note": {
+      "en": "Accounts and validators on the planned Frontier testnet; not live.",
+      "zh": "计划中的 Frontier 测试网上的账户和验证者；还没有上线。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a chain upgrade; the proposal aims to keep existing addresses when account keys change.",
+    "zh": "需要链升级；提案的目标是换账户密钥时地址不变。"
+   }
   },
   {
    "id": "pi-network",
@@ -18884,8 +19026,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged. Its consensus is the Stellar Consensus Protocol, from a fork of Stellar Core.",
-    "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。其共识是 Stellar 共识协议（SCP），来自 Stellar Core 的分叉。"
+    "en": "Pi's testnet moved to Stellar protocol 30 on 18 November 2026, which lets contracts check ML-DSA signatures. It came with the upstream Stellar software; the Pi team has not announced it, ordinary accounts still use Ed25519, and mainnet is on protocol 28.",
+    "zh": "Pi 的测试网 2026 年 11 月 18 日升级到 Stellar 协议 30，合约可以验证 ML-DSA 签名。这是随上游 Stellar 软件来的；Pi 团队没有为此发过公告，普通账户仍用 Ed25519，主网还是协议 28。"
    },
    "four": {
     "today": {
@@ -18893,8 +19035,8 @@
      "zh": "账户只用 Ed25519 签名。"
     },
     "watch": {
-     "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged.",
-     "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。"
+     "en": "Pi's testnet moved to Stellar protocol 30 on 18 November 2026, which lets contracts check ML-DSA signatures. It came with the upstream Stellar software; the Pi team has not announced it, ordinary accounts still use Ed25519, and mainnet is on protocol 28.",
+     "zh": "Pi 的测试网 2026 年 11 月 18 日升级到 Stellar 协议 30，合约可以验证 ML-DSA 签名。这是随上游 Stellar 软件来的；Pi 团队没有为此发过公告，普通账户仍用 Ed25519，主网还是协议 28。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level.",
@@ -18910,9 +19052,9 @@
     "zh": "Pi 核心团队没有抗量子提案；其提案库里提到量子的内容都来自外部账户。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-24",
+    "text": "As of 2026-12-24, no public post-quantum work found.",
+    "zh": "截至 2026-12-24 未找到公开的抗量子工作。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -18921,12 +19063,14 @@
    "searched": [
     "PiNetwork/PiRC 'quantum' (8) and 'post-quantum' (5): all author_association NONE",
     "PiNetwork/SmartContracts 'quantum' (0)",
-    "Pi node source: no public client repo found (PiNetwork org lists PiRC and SmartContracts only)"
+    "Pi node source: no public client repo found (PiNetwork org lists PiRC and SmartContracts only)",
+    "2026-12-24: api.testnet.minepi.com (protocol 30 from ledger 27,773,184) and api.mainnet.minepi.com (protocol 28); CAP-0087 of Stellar"
    ],
    "sources": [
     "https://github.com/PiNetwork/PiRC/issues/283",
     "https://github.com/PiNetwork/PiRC/issues?q=quantum",
-    "https://github.com/PiNetwork/PiRC"
+    "https://github.com/PiNetwork/PiRC",
+    "https://api.testnet.minepi.com/"
    ],
    "network": {
     "probe": {
@@ -18943,7 +19087,7 @@
      "PiNetwork/SmartContracts"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "extra_sources": [
     {
      "label": "PiRC submissions from outside contributors mentioning post-quantum (e.g. #283, #372); none from the core team, none merged",
@@ -18963,10 +19107,23 @@
      },
      "source_url": "https://github.com/PiNetwork/PiRC/issues?q=quantum",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Pi Testnet read through its public API: protocol 30 with stellar-core v30.0.0 since 18 November 2026, so contracts can check ML-DSA; no post-quantum proposal or statement from the Pi Core Team",
+     "zh": "通过公开接口读 Pi 测试网：2026-11-18 起为协议 30、stellar-core v30.0.0，合约可以验证 ML-DSA；没有找到 Pi 核心团队的抗量子提案或说明",
+     "status": {
+      "en": "No work of Pi's own",
+      "zh": "没有 Pi 自己的工作"
+     },
+     "source_url": "https://api.testnet.minepi.com/"
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27",
+    "checked": "2026-12-24",
     "url": "https://github.com/PiNetwork/PiRC/issues?q=quantum"
    },
    "intro": {
@@ -20022,8 +20179,8 @@
     "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
-    "en": "Holders sign with the chain's classical Cosmos SDK account keys; no post-quantum option is public.",
-    "zh": "持币人使用该链 Cosmos SDK 账户的传统签名密钥；没有公开的抗量子选项。"
+    "en": "Bitway's docs list BTW as a token on BNB Chain and Ethereum, which use those chains' signatures; its own chain uses classical Cosmos SDK account keys. No post-quantum option is public.",
+    "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，用那两条链的签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
    },
    "agility": "unknown",
    "note": {
@@ -20032,8 +20189,8 @@
    },
    "four": {
     "today": {
-     "en": "Holders sign with the chain's classical Cosmos SDK account keys; no post-quantum option is public.",
-     "zh": "持币人使用该链 Cosmos SDK 账户的传统签名密钥；没有公开的抗量子选项。"
+     "en": "Bitway's docs list BTW as a token on BNB Chain and Ethereum, which use those chains' signatures; its own chain uses classical Cosmos SDK account keys. No post-quantum option is public.",
+     "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，用那两条链的签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
     },
     "watch": {
      "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
@@ -20053,9 +20210,9 @@
     "zh": "Bitway 的 GitHub 代码库中，没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "As of 2026-12-16, no public post-quantum work found.",
-    "zh": "截至 2026-12-16 未找到公开的抗量子工作。",
+    "date": "2026-12-24",
+    "text": "As of 2026-12-24, no public post-quantum work found.",
+    "zh": "截至 2026-12-24 未找到公开的抗量子工作。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -20106,7 +20263,7 @@
      "bitwaylabs/networks"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-11-27",
@@ -20133,10 +20290,23 @@
      },
      "source_url": "https://github.com/bitwaylabs/bitway",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "bitwaylabs (13 repositories) and docs.bitway.com searched again: nothing post-quantum; the one node that answers still reports the block of 16 August 2026",
+     "zh": "再次搜索 bitwaylabs（13 个仓库）和 docs.bitway.com：没有抗量子内容；唯一响应的节点仍停在 2026-08-16 的区块",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/bitwaylabs/bitway"
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-16",
+    "checked": "2026-12-24",
     "url": "https://github.com/bitwaylabs/bitway"
    },
    "intro": {
@@ -23895,7 +24065,7 @@
    "code": {
     "repo": "vechain/thor"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-12-02",
@@ -23935,10 +24105,23 @@
      },
      "source_url": "https://docs.vechain.org/",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "vechain/VIPs (last commit 7 Aug 2026), vechain/thor (v2.5.1, 5 Nov 2026) and the live docs at docs.vechain.org (196 pages): no quantum or post-quantum text",
+     "zh": "vechain/VIPs（最后提交 2026-08-07）、vechain/thor（v2.5.1，2026-11-05）和在线文档 docs.vechain.org（196 页）：都没有量子或抗量子相关文字",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://docs.vechain.org/",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-16"
+    "checked": "2026-12-24"
    },
    "extra_sources": [
     {
@@ -24560,8 +24743,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Provenance published a post-quantum migration plan on 2026-12-09: ML-DSA-65 for validator and account keys, from Q1 2027. Its timelines are targets; no code or release exists.",
-    "zh": "Provenance 2026-12-09 发布迁移计划：2027 年起改用 ML-DSA-65；时间只是目标，还没有代码。"
+    "en": "Provenance's migration plan of 2026-12-09 moves validator and account keys to ML-DSA-65: groundwork in Q1 2027, keys from Q2. Timelines are targets; nothing is usable yet.",
+    "zh": "Provenance 团队 2026-12-09 的迁移计划：验证者和账户密钥改用 ML-DSA-65，2027 年第一季度打基础，第二季度起换密钥。时间只是目标，现在还不能用。"
    },
    "algo": {
     "en": "None yet (plan: ML-DSA-65)",
@@ -24640,7 +24823,7 @@
    "code": {
     "repo": "provenance-io/provenance"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-12-02",
@@ -24679,6 +24862,19 @@
       "zh": "暂无代码"
      },
      "source_url": "https://github.com/provenance-io/provenance",
+     "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "provenance-io/provenance v1.32.1 (14 December 2026) moves to CometBFT v0.38.26, which can check ML-DSA signatures from other chains; no ML-DSA key type for its own accounts or validators",
+     "zh": "provenance-io/provenance v1.32.1（2026-12-14）升级到 CometBFT v0.38.26，能验证其他链的 ML-DSA 签名；自己的账户和验证者还没有 ML-DSA 密钥类型",
+     "status": {
+      "en": "No code yet",
+      "zh": "暂无代码"
+     },
+     "source_url": "https://github.com/provenance-io/provenance/pull/2919",
      "nothing_found": true
     }
    ],
@@ -25093,7 +25289,7 @@
      "bttcprotocol/delivery"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-24",
    "checks": [
     {
      "date": "2026-12-02",
@@ -25120,10 +25316,23 @@
      },
      "source_url": "https://github.com/bttcprotocol/bttc-docs",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "official",
+     "name": "bttc-docs: no post-quantum text",
+     "zh": "bttc-docs：没有抗量子相关内容",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/bttcprotocol/bttc-docs",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-02"
+    "checked": "2026-12-24"
    },
    "extra_sources": [
     {

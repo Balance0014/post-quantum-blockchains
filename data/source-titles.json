@@ -270,6 +270,9 @@
   "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/": "Sonic’s Post-Quantum Roadmap: What Changes and When",
   "https://zano.org/": "Zano project home",
   "https://rpc.cypherpunk.gold/batch/1": "Midstate block 1, project node",
-  "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69": "Zano commit: experimental SLH-DSA code"
+  "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69": "Zano commit: experimental SLH-DSA code",
+  "https://beldex.io/roadmap": "Beldex roadmap",
+  "https://beldex.io/blog/can-quantum-computers-break-beldex": "Beldex article on quantum computers",
+  "https://injhub.com/proposal/729/": "Injective proposal 729"
  }
 }

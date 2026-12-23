@@ -276,6 +276,14 @@
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
     "zh": "Cronos 官方代码库里一个未合并的草稿 PR 测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+   },
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: Cronos POS Chain, which also runs on CRO, switched ML-DSA-65 account keys on in its public testnet on 21 December. We had read only the repository of Cronos (EVM) for releases, not the one of the POS chain.",
+    "zh": "由 1 升为 3：同样使用 CRO 的 Cronos POS 链，12 月 21 日在公开测试网启用了 ML-DSA-65 账户密钥。此前我们只看 Cronos（EVM）代码库的发布，没有看 POS 链的。",
+    "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
    }
   ],
   "bnb-chain": [
@@ -602,6 +610,26 @@
     "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. We had searched only the code repository, not the forum. There is no vote, no date and no code.",
     "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。此前我们只查了代码库，没有查论坛。没有投票、日期和代码。",
     "source_url": "https://discourse.luncgoblins.com/t/486"
+   }
+  ],
+  "injective": [
+   {
+    "date": "2026-12-24",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: a member of the Injective Labs team put a public post-quantum testnet, Frontier, to an on-chain vote on 23 December. Nothing is live.",
+    "zh": "由 0 升为 1：Injective Labs 的一名团队成员 12 月 23 日把公开抗量子测试网 Frontier 提交链上投票。目前没有任何功能上线。",
+    "source_url": "https://injhub.com/proposal/729/"
+   }
+  ],
+  "beldex": [
+   {
+    "date": "2026-12-24",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Beldex's roadmap page plans a post-quantum hard fork for the first quarter of 2027. The page is not linked from the home page, and our earlier checks missed it. It is a plan; no code was found.",
+    "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这一页没有从首页链接，我们之前漏掉了。这是计划，没有找到代码。",
+    "source_url": "https://beldex.io/roadmap"
    }
   ]
  }

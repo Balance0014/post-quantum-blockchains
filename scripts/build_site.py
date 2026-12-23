@@ -894,6 +894,8 @@ def x_community_doc():
 
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
     n = net.get('chains', {}).get(c['id'], {})
+    if (n.get('code') or {}).get('repo') and n['code']['repo'] != (c.get('code') or {}).get('repo'):  # 12-24: the last check read a repository the record no longer names (Injective): its counts say nothing about the chain
+        n = {k: v for k, v in n.items() if k != 'code'} | {'status': 'ok' if n.get('status') == 'quiet' else n.get('status', 'unknown')}
     b = n.get('block', {})
     cn = c.get('network') or {}
     # the page links to a page a person can read (network.view_url), never to the API the patrol reads; None = name only

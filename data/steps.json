@@ -908,17 +908,34 @@
    }
   },
   "cronos": {
+   "path": {
+    "1": {
+     "date": "2026-12-09",
+     "url": "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8",
+     "zh": "Cronos 合并了抗量子验证者密钥的代码，保持关闭。",
+     "en": "Cronos merged code for post-quantum validator keys, switched off."
+    }
+   },
    "now": {
-    "date": "2026-12-09"
+    "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain.",
+    "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网。",
+    "date": "2026-12-21"
    },
-   "need": {
-    "zh": "账户用的抗量子提案（v1.9 只管验证者密钥）",
-    "en": "A post-quantum proposal for accounts (v1.9 covers validator keys only)"
-   },
+   "targets": [
+    {
+     "date": "2027-01-12",
+     "due": "mainnet",
+     "zh": "Cronos POS 链主网升级到第 9 版",
+     "en": "Version 9 on Cronos POS Chain mainnet",
+     "set_by": "team",
+     "url": "https://cronos-pos.org/explorer/proposal/38",
+     "checked": true
+    }
+   ],
    "code": {
-    "state": "merged",
-    "covers": "nodes_validators",
-    "url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+    "state": "running_testnet",
+    "covers": "accounts",
+    "url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
    }
   },
   "mantle": {
@@ -1194,7 +1211,7 @@
      "due": "mainnet",
      "zh": "账户迁移开始",
      "en": "Account migration begins",
-     "set_by": "draft",
+     "set_by": "team",
      "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
      "checked": true
     }
@@ -1793,6 +1810,39 @@
      "checked": true
     }
    ]
+  },
+  "injective": {
+   "need": {
+    "en": "A technical specification from the team, or Frontier open to the public",
+    "zh": "团队发布技术规范，或测试网 Frontier 向公众开放"
+   },
+   "code": {
+    "state": "not_public"
+   },
+   "proposal": {
+    "kind": "discussion",
+    "url": "https://injhub.com/proposal/729/"
+   }
+  },
+  "beldex": {
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "抗量子硬分叉",
+     "en": "Post-quantum hard fork",
+     "set_by": "team",
+     "url": "https://beldex.io/roadmap",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://beldex.io/roadmap"
+   }
   }
  }
 }

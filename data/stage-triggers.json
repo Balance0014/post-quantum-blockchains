@@ -1073,6 +1073,42 @@
      "next": "the code is merged; re-read pq_code and the stage"
     }
    ]
+  },
+  "cronos": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://cro-chain-rest.publicnode.com/cosmos/auth/v1beta1/params",
+     "method": "GET",
+     "path": "params.sig_verify_cost_mldsa65",
+     "op": "exists",
+     "label": "Cronos POS Chain mainnet settings carry an ML-DSA-65 account signature cost (version 9 is live)",
+     "next": "stage 4: ML-DSA-65 account keys on in Cronos POS Chain mainnet; re-read which wallets can make one"
+    },
+    {
+     "type": "json",
+     "url": "https://cro-chain-rest.publicnode.com/cosmos/upgrade/v1beta1/current_plan",
+     "method": "GET",
+     "path": "plan.height",
+     "op": "not_equals",
+     "value": "33820000",
+     "label": "the version 9 upgrade of Cronos POS Chain mainnet is no longer scheduled for block 33,820,000",
+     "next": "the upgrade happened, moved or was cancelled; re-read and correct the target date"
+    }
+   ],
+   "holds": {
+    "network": "Croeseid",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
+      "method": "GET",
+      "path": "params.sig_verify_cost_mldsa65",
+      "op": "exists",
+      "label": "Croeseid settings carry an ML-DSA-65 account signature cost"
+     }
+    ]
+   }
   }
  }
 }

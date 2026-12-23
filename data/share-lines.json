@@ -76,10 +76,10 @@
   "src": "hold.today, four.watch"
  },
  "cronos": {
-  "stage": 1,
-  "en": "Accounts use ordinary signatures only. Some quantum-resistant code is merged, but it is not in any release.",
-  "zh": "账户只用普通签名。有些抗量子代码已合并，但还没进任何正式版本。",
-  "src": "hold.today"
+  "stage": 3,
+  "en": "Existing accounts are not affected; the new keys need a new account.",
+  "zh": "现有账户不受影响；要用新密钥，得开新账户。",
+  "src": "hold.action"
  },
  "dogecoin": {
   "stage": 1,
