@@ -1083,7 +1083,8 @@ def sel_needs(sel):
 
 def critical_css(css, first_html):
     """The rules the first screen can use: every selector whose classes, ids and elements all occur in first_html.
-    The full stylesheet still loads (without blocking the first paint) and covers everything else."""
+    The full stylesheet still loads (without blocking the first paint) and covers everything else, the looks under a pointer among it
+    (0.7.31: :hover and :active are 2.5 KB that nothing on the first paint can show)."""
     have = {('.', c) for v in re.findall(r'class="([^"]*)"', first_html) for c in v.split()}
     have |= {('.', c) for c in RUNTIME_CLASSES}
     have |= {('#', i) for i in re.findall(r'id="([^"]*)"', first_html)}
@@ -1099,7 +1100,7 @@ def critical_css(css, first_html):
             elif pre.startswith('@'):
                 out.append(f'{pre}{{{body}}}')
             else:
-                keep = [x for x in split_top(pre) if sel_needs(x) <= have]
+                keep = [x for x in split_top(pre) if not re.search(r':(?:hover|active)\b', x) and sel_needs(x) <= have]
                 if keep:
                     out.append(f'{",".join(keep)}{{{body}}}')
         return ''.join(out)
@@ -1282,7 +1283,7 @@ def chain_ld(v, nm, lang, card, url, home):
 
 OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
 PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
-PAGE_GROUPS = ('updates', 'research', 'about')
+PAGE_GROUPS = ('research', 'about')
 PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
 
 
@@ -1671,14 +1672,66 @@ def x_history(views):
     return sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk']), key=lambda t: (t['date'], t['chain']), reverse=True)
 
 
-def one_per_chain(rows):
-    """The home page's "latest progress" strip shows the newest rows, one per chain, three at most (0.7.9: two same-day rows of one chain filled it)."""
+# Updates (/changes/, 0.7.31 P216): one stream of what happened (the chains' dated timeline rows) and what the projects say on X, in
+# the last STREAM_DAYS days, newest first. The home page's news card is its newest rows, NEWS_N of them, one per chain.
+STREAM_DAYS = 90
+NEWS_N = 8
+# within one day: a step on mainnet before a testnet, code, a proposal, someone else's work, then plans and statements
+STREAM_TYPES = ('mainnet', 'testnet', 'wallet', 'code', 'proposal', 'thirdparty', 'research')
+
+
+def checked_step(v):
+    """"We verified", shown beside a post on X: the chain's newest step on record, something that exists (code, a proposal, a testnet,
+    mainnet), not a plan or a statement; where the chain has only those, the newest of them. None when nothing is on record."""
+    rows = [t for t in v['timeline'] if DATED.match(t.get('date') or '') and not t.get('checked')]
+    t = max([t for t in rows if t['type'] != 'research'] or rows, key=lambda t: day_of(t['date']), default=None)
+    return {'d': t['date'], 't': t.get('news') or {'en': t['en'], 'zh': t.get('zh') or t['en']}} if t else None
+
+
+def stream(views, upto, lang):
+    """The rows of the stream for one language: {k: its address on the page, id or ids: the chain(s), d: day, t: text, url} and, for a
+    post, {x: 1, role, who, rel}. Inside a day the two kinds take turns, so neither hides the other; each kind keeps a fixed order."""
+    say = lambda x: x.get(lang) or x['en']
+    rank = {v['id']: v['rank'] or 999 for v in views}
+    kinds = {t: i for i, t in enumerate(STREAM_TYPES)}
+    lo = (date.fromisoformat(upto) - timedelta(days=STREAM_DAYS)).isoformat()
+    prog, posts = {}, {}
+    for e in sorted(recent_events(views, upto, STREAM_DAYS), key=lambda e: (kinds.get(e['type'], 99), rank[e['id']], e['id'], e['url'] or '')):
+        prog.setdefault(e['date'], []).append({**({'ids': e['ids']} if e.get('ids') else {'id': e['id']}), 'd': e['date'], 't': say(e.get('news') or e), 'url': e['url']})
+    for t in sorted(x_history(views), key=lambda t: (t['role'] != 'official', rank[t['chain']], t['chain'], t['url'])):
+        if lo < t['date'] <= upto:
+            posts.setdefault(t['date'], []).append({'id': t['chain'], 'd': t['date'], 't': say(t['summary']), 'url': t['url'], 'x': 1, 'role': t['role'],
+                                                    'who': t['who'], 'rel': say(t['relation'])})
+    out, seen = [], {}
+    for d in sorted({*prog, *posts}, reverse=True):
+        for pair in itertools.zip_longest(prog.get(d, []), posts.get(d, [])):
+            for e in filter(None, pair):
+                k = f"{e.get('id') or 'chains'}-{d}{'-x' if e.get('x') else ''}"
+                seen[k] = seen.get(k, 0) + 1
+                out.append({'k': k if seen[k] == 1 else f'{k}-{seen[k]}', **e})
+    return out
+
+
+def stream_chains(views, rows, lang):
+    """What a card of the stream says of its chain: its stage now and, for a chain with a post, the newest step we verified."""
+    posts = {e['id'] for e in rows if e.get('x')}
+    ids = {i for e in rows for i in e.get('ids') or [e['id']]}
+    out = {}
+    for v in views:
+        if v['id'] in ids:
+            s = checked_step(v) if v['id'] in posts else None
+            out[v['id']] = {'s': v['stage'], **({'d': s['d'], 't': s['t'].get(lang) or s['t']['en']} if s else {})}
+    return out
+
+
+def one_per_chain(rows, n):
+    """The newest rows, one per chain (0.7.9: two same-day rows of one chain filled the home page's box)."""
     out, seen = [], set()
     for e in rows:
-        if e['id'] not in seen:
+        if e.get('id') and e['id'] not in seen:
             seen.add(e['id'])
             out.append(e)
-    return out[:3]
+    return out[:n]
 
 
 # what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
@@ -1885,7 +1938,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              '## 页面',
              f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
              f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
-             f'- [动态]({oz}changes/)：每日巡查发现的变化和更正过的事实',
+             f'- [动态]({oz}changes/)：最近 {STREAM_DAYS} 天项目做了什么、在 X 上说了什么，新的在前，每条发言旁附我们核到的最新一步；另有阶段变化和本站更正过的事实',
              f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
              *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
              '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
@@ -1966,7 +2019,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    lines.append(f'- [Changes]({ORIGIN + base}changes/): changes found by the daily patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
+    lines.append(f'- [Updates]({ORIGIN + base}changes/): what projects did and what they said on X in the last {STREAM_DAYS} days, newest first, each post beside the newest step we verified; then stage changes and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
@@ -3255,6 +3308,8 @@ def main():
                       for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
                      key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
+    streams = {lang: stream(views, hi90, lang) for lang in ('en', 'zh')}
+    newest = streams['en'][0]['d'] if streams['en'] else ''  # for the green dot beside Updates in the menu (app.js hasNew)
     # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
     # each with ready images at deploy and an entry on /changes/, the chain page and the image maker
     flash = S.flash_items(views, release['date'], recent)
@@ -3307,7 +3362,7 @@ def main():
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'att_x': ((att or {}).get('last7') or {}).get('vs_52w_avg_x'),
-                  'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
+                  'has_changes': bool(changes), 'newest': newest, 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
@@ -3316,8 +3371,12 @@ def main():
         hq, ha = home_answer(views, head, asof, lang)
         ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
-        home['recent3'] = one_per_chain(home['recent3'])
+        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
+        home['news'] = [{k: e[k] for k in ('k', 'id', 'd', 't', 'x', 'role') if k in e} for e in one_per_chain(streams[lang], NEWS_N)]
+        steps = stream_chains(views, streams[lang], lang)
+        for e in home['news']:
+            if e.get('x') and steps[e['id']].get('t'):
+                e['ck'] = steps[e['id']]['t']
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
         # dated by the data date the home page shows ("Data as of"), as its sitemap entry is
@@ -3465,12 +3524,12 @@ def main():
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, watch_n=len(watch), origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
         # the words the chain picker on /x/ searches besides the name: ticker, other spellings, pinyin (only for chains with posts)
         xwords = {v['id']: [w for w in [v.get('ticker'), *(v.get('aliases') or []), *(v.get('pinyin') or [])] if w] for v in views if any(t['chain'] == v['id'] for t in xposts)}
-        pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords,
+        pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords, steps=stream_chains(views, [{'id': t['chain'], 'x': 1} for t in xposts], lang),
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], '', None))
-        # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
-        # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
+        # /changes/ always exists (with its RSS feed) and always holds the stream; each issue, a patrol's or a
+        # release's corrections, is listed below with its own page, so a new patrol issue never replaces the stream
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=streams[lang], steps=stream_chains(views, streams[lang], lang), stage90=stage90, flash=[f for f in flash if f['fresh']],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
@@ -3676,7 +3735,7 @@ def main():
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
-            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
+            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps')}),  # the stream is in the HTML; nothing in the browser draws it again
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,

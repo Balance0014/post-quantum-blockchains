@@ -9,14 +9,12 @@ const { scale, problems } = require('./bigtext');
 
 const PAGES = ['', 'chains/bitcoin/', 'changes/', 'milestones/', 'official/', 'make/'];
 const WIDTHS = [390, 1280];
-// Faults found by this test and not yet fixed (fixing them means laying out the home list, its phone cards or the /changes/ table again, which is a design
+// Faults found by this test and not yet fixed (fixing them means laying out the home list, its phone cards again, which is a design
 // change, not a patch): [width, what the line says, why]. Anything else that appears fails the test.
 const KNOWN = [
   [390, /^\/: overlap: /, 'home, phone cards: the stage badge sits over the chain name and its ticker line (the card is a two-column grid with a column that cannot give way)'],
   [1280, /^\/: cut: div\.tablebox /, 'home, desktop table: the table is wider than its box at large text and the box cuts its right side'],
   [390, /^\/: the page is 39\dpx wide/, 'home, English: 3 px sideways at 200% text; a bisect points at the "native chains" card (.en-n), not fixed by min-width: 0 on it'],
-  [1280, /^\/changes\/: the page is \d+px wide/, '/changes/: the table runs a few pixels past the screen at large text'],
-  [390, /^\/changes\/: overlap: /, '/changes/, phone: the chain name and the kind tag overlap in one row at large text'],
 ];
 const MODES = [['text at 200%', { k: 2, min: 0 }], ['no text under 24 px', { k: 1, min: 24 }]];
 

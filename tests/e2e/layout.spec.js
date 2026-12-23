@@ -73,15 +73,6 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     await expect(page.locator('#count')).toBeVisible();
   });
 
-  test('the home "Updates" lines are never cut inside brackets', async ({ page, u }) => {
-    await page.goto(u(''));
-    const lines = await page.locator('.lp-strip .lps-t').allTextContents();
-    expect(lines.length).toBeGreaterThan(0);
-    for (const t of lines) {
-      expect((t.match(/[(（]/g) || []).length, `"${t}"`).toBe((t.match(/[)）]/g) || []).length);
-    }
-  });
-
   test('a long text page: the contents column spans exactly the blocks beside it', async ({ page, u }) => {
     await page.goto(u('data/'));
     const n = await page.evaluate(() => { const t = document.querySelector('nav.toc:not(.dtoc)'); return [t.parentElement.children.length - 1, t.style.getPropertyValue('--toc-rows')]; });

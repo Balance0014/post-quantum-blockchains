@@ -85,8 +85,8 @@ test.describe('/x/: the counts follow the other choices; an empty combination sa
       await expect(page.locator('#xnone')).toBeHidden();
       await expect(page.locator('#xcount')).toHaveText(String(await page.evaluate(() => D.xposts.length)));
     }
-    // an official account's row names it once (the role chip), not again in brackets
-    const dup = await page.evaluate(() => [...document.querySelectorAll('#xlist .xh')].filter((h) => /Official|官方/.test((h.querySelector('.xrole') || {}).textContent || '') && /Official|官方/.test((h.querySelector('.xr') || {}).textContent || '')).length);
+    // an official account's post says so once (the tag), without a second line for who that is; anyone else's post names the person
+    const dup = await page.evaluate(() => [...document.querySelectorAll('#xlist .upd-x')].filter((h) => /Official|官方/.test(h.querySelector('.upd-k').textContent) === !!h.querySelector('.upd-w')).length);
     expect(dup).toBe(0);
     if (phone) return;
     // the picker's clear button stays clear of the next row's label

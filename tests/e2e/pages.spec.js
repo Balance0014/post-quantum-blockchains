@@ -450,8 +450,7 @@ test.describe('Discussion on X', () => {
     await expect(page.locator('[data-x="accounts"]')).toHaveText(String(new Set(w.posts.map((t) => t.who)).size));
     const items = page.locator('#xlist li[data-t]');
     await expect(items).toHaveCount(w.every.length);
-    // shown as "25 Nov 2026" or "2026-11-25": compare as days, not as text
-    const days = (await items.locator('.when').allTextContents()).map((d) => Date.parse(d));
+    const days = await page.evaluate(() => [...document.querySelectorAll('#xlist li[data-t]')].map((l) => Date.parse(l.closest('.upd-day').querySelector('time').dateTime))); // 0.7.31: the day is the heading over its posts
     expect(days.every((d) => !Number.isNaN(d)), 'every date reads').toBe(true);
     expect(days, 'newest first').toEqual([...days].sort((a, b) => b - a));
     const links = await page.locator('#xlist a[href*="/status/"]').evaluateAll((as) => as.map((x) => x.href));
@@ -529,7 +528,7 @@ test.describe('Discussion on X', () => {
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {
     await page.goto(u('x/'));
     await expect(page.locator('.xrule a[href$="method/#xtalk"]')).toHaveCount(1);
-    await expect(page.locator(`nav.main a[href$="/${u('x/')}"]`)).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator(`.upd-tabs a[href$="/${u('x/')}"]`)).toHaveAttribute('aria-current', 'page'); // 0.7.31 (P205): one of the three views of Updates, not a menu entry
     await ownLinks(page, request);
     await outsideLinks(page);
   });
@@ -557,7 +556,7 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
     }
     await page.goto(B + 'changes/');
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
+    await expect(page.locator('#stream .upd').first()).toBeVisible();
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
     const patrol = hrefs.find((h) => /\/changes\/\d{4}-\d{2}-\d{2}-patrol\/$/.test(h));
@@ -748,11 +747,13 @@ test.describe('Lists of X posts say each thing once', () => {
     test(`/${path}: "X post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
       const word = lang === 'zh' ? 'X 帖核对' : 'X post checked'; // 12-03: each kind of date has its own name
-      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
-        const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
-        const li = [...ol.children].filter((x) => x.querySelector('.xh'));
+      // 0.7.31 (P216): /x/ lists the posts as cards under a heading per day; the check date stands once per month, a run is within a day
+      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl, .xmon ol.upds')].map((ol) => {
+        const box = ol.closest('.xmon') || ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
+        const li = [...ol.children].filter((x) => x.querySelector('.xh, .upd-w')).map((x) => ({ who: (x.querySelector('.xh b, .upd-w b') || {}).textContent, c: x.dataset.c,
+          rel: x.querySelector('.xr') ? x.querySelector('.xr').textContent : x.querySelector('.upd-w') ? x.querySelector('.upd-w').textContent.split(' · ').slice(1).join() : '', at: [...ol.children].indexOf(x) }));
         let rep = 0;
-        li.forEach((x, i) => { if (i && x.querySelector('.xr') && li[i - 1].querySelector('.xr') && x.querySelector('.xh b').textContent === li[i - 1].querySelector('.xh b').textContent && x.querySelector('.xr').textContent === li[i - 1].querySelector('.xr').textContent) rep++; });
+        li.forEach((x, i) => { const y = li[i - 1]; if (y && x.at === y.at + 1 && x.c === y.c && x.rel && x.who === y.who && x.rel === y.rel) rep++; });
         return { n, rep };
       }), word);
       expect(r.length).toBeGreaterThan(0);
@@ -1195,7 +1196,7 @@ test.describe('Each thing said once', () => {
   const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'changes/', 'data/'];
   const repeated = (main) => {
     /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
+    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
     const zh = document.documentElement.lang.startsWith('zh');
     const seen = new Map();
     const BLOCK = 'p, dd, blockquote, li, .txt, .claim, .basis';

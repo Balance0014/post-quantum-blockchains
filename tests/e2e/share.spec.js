@@ -171,25 +171,20 @@ test.describe('Share', () => {
 });
 
 test.describe('Updates (/changes/)', () => {
-  test('Stage changes first, then the last 90 days of timeline events newest first, then the site corrections folded', async ({ page, u, lang }) => {
+  test('The stream of the last 90 days newest first, then the stage changes, then the site corrections folded', async ({ page, u, lang }) => {
     await page.goto(u('changes/'));
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    const rows = page.locator('.lp-tab tbody tr');
-    expect(await rows.count()).toBeGreaterThan(0);
-    const d = await rows.evaluateAll((r) => r.map((x) => x.dataset.d));
-    expect(d, 'newest first').toEqual([...d].sort().reverse());
+    const d = await page.locator('#stream .upd-d time').evaluateAll((r) => r.map((x) => x.dateTime));
+    expect(d.length).toBeGreaterThan(0);
+    expect(d, 'newest first, one heading per day').toEqual([...new Set(d)].sort().reverse());
     const asof = new Date(d[0]); expect(Math.round((asof - new Date(d[d.length - 1])) / 864e5)).toBeLessThanOrEqual(90);
-    // every row: date, chain link, type tag, one line of text, and its source
-    // (a row that stands for several chains, e.g. one joint letter, says how many and links each of them under its text)
-    for (const r of await rows.all()) {
-      const names = r.locator('.lp-names a');
-      if (await names.count()) await expect(r.locator('.lp-c')).toHaveText(new RegExp(`^${await names.count()}\\s?(chains|条链)$`));
-      else await expect(r.locator('.lp-c a')).toHaveCount(1);
-      await expect(r.locator('.ttag')).toHaveCount(1);
-    }
-    const pos = await page.evaluate(() => ['.rel, .rel-none', '.lp-tab', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
+    // an entry names its chain; one that stands for several chains (e.g. one joint letter) says how many and links each of them under its text
+    const odd = await page.locator('#stream .upd').evaluateAll((ls) => ls.filter((l) => { const n = l.querySelectorAll('.upd-n a').length;
+      return !l.querySelector('.upd-t').textContent.trim() || (n ? !new RegExp(`^\\s*${n}\\s?(chains|条链)$`).test(l.querySelector('.upd-c').lastChild.textContent) : !l.matches(':has(a.upd-c)')); }).map((l) => l.textContent.slice(0, 60)));
+    expect(odd).toEqual([]);
+    const pos = await page.evaluate(() => ['#stream', '.rel, .rel-none', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos.every((x) => x >= 0)).toBe(true);
-    expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
+    expect(pos, 'the stream, then the stage changes, then the corrections').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
     await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
     await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
     // the menus call it by the new name too

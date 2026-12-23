@@ -1,0 +1,164 @@
+// 0.7.31 (P205, P216, P208): "Updates" in the menu with its green dot, the one stream of progress and posts (/changes/, /x/), and the news
+// card on the home page's first screen. What is shown is compared with data/chains.json and with the other places, never with fixed numbers
+const { test, expect } = require('./helpers');
+
+const HOUR = 36e5;
+const newestDay = (page) => page.locator('#stream .upd-d time').first().getAttribute('datetime');
+
+test.describe('Updates in the menu', () => {
+  test('one tap from every page; the green dot only while the newest entry is from today or yesterday', async ({ page, u, lang, phone }) => {
+    await page.goto(u('changes/'));
+    const d = await newestDay(page);
+    for (const [hours, on] of [[20, true], [80, false]]) {
+      await page.clock.setFixedTime(new Date(Date.parse(d + 'T00:00:00Z') + hours * HOUR));
+      await page.goto(u('about/'));
+      if (phone) await page.locator('details.menu summary').click();
+      const link = page.locator(phone ? '#mnav a[href$="/changes/"]' : '#nav > .ng > a[href$="/changes/"]');
+      await expect(link).toBeVisible();
+      await expect(link).toContainText(lang === 'zh' ? '动态' : 'Updates');
+      const dot = link.locator('.q-dot');
+      if (on) await expect(dot).toBeVisible(); else await expect(dot).toBeHidden();
+      await expect(dot, 'the dot has words for a screen reader').toHaveAttribute('aria-label', /\S/);
+    }
+  });
+
+  test('the attention page has no second tab, and /x/ opens on the posts', async ({ page, u }) => {
+    await page.goto(u('attention/'));
+    await expect(page.locator('main .upd-tabs, main [role="tab"]')).toHaveCount(0);
+    await page.goto(u('x/'));
+    await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 'x');
+    await expect(page.locator('#xlist .upd-x').first()).toBeVisible();
+    await expect(page.locator('#xlist .upd-p')).toHaveCount(0);
+  });
+});
+
+test.describe('The stream', () => {
+  test('All, Project progress, Posts on X: three views, each with an address; Back returns', async ({ page, u }) => {
+    await page.goto(u('changes/'));
+    const tabs = page.locator('.upd-tabs a'), on = page.locator('.upd-tabs a[aria-current="page"]');
+    await expect(tabs).toHaveCount(3);
+    await expect(on).toHaveAttribute('data-v', '');
+    const kinds = () => page.locator('#stream .upd:visible').evaluateAll((l) => [...new Set(l.map((x) => (x.classList.contains('upd-x') ? 'x' : 'p')))].sort());
+    expect(await kinds(), 'both kinds on the first days').toEqual(['p', 'x']);
+    await tabs.nth(1).click();
+    await expect(page).toHaveURL(/#progress$/);
+    await expect(on).toHaveAttribute('data-v', 'p');
+    expect(await kinds()).toEqual(['p']);
+    // no heading stands over an empty day
+    const empty = await page.locator('#stream .upd-day:visible').evaluateAll((s) => s.filter((x) => ![...x.querySelectorAll('.upd')].some((e) => e.offsetParent)).length);
+    expect(empty).toBe(0);
+    const n = await page.locator('#stream .upd-p').count();
+    await expect(page.locator('#st-more')).toContainText(String(n));
+    await page.goBack();
+    await expect(on).toHaveAttribute('data-v', '');
+    await page.goto(u('changes/#progress'));
+    expect(await kinds()).toEqual(['p']);
+    await tabs.nth(2).click();
+    await page.waitForURL(`**/${u('x/')}`);
+  });
+
+  test('every post stands beside what we verified of its chain, with the stage it has everywhere else', async ({ page, u, lang, request }) => {
+    const data = await (await request.get('data/chains.json')).json();
+    const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
+    await page.goto(u('changes/'));
+    const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: x.querySelector('.upd-ck').textContent.trim(),
+      st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
+    expect(rows.length).toBeGreaterThan(0);
+    const label = lang === 'zh' ? '我们核到' : 'We verified', none = lang === 'zh' ? '还没有核到进展' : /./;
+    for (const r of rows) {
+      expect(+r.st[0], r.id).toBe(stage[r.id]);
+      expect(r.src).toMatch(/^https:\/\/(x|twitter)\.com\//);
+      if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
+    }
+    // the progress entries carry the same stage, and no post is tagged as progress
+    const prog = await page.locator('#stream .upd-p:has(a.upd-c)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .badge').textContent.match(/\d/)[0]]));
+    expect(prog.filter(([id, s]) => stage[id] !== s)).toEqual([]);
+    const tag = lang === 'zh' ? '项目进展' : 'Project progress';
+    expect(rows.filter((r) => r.k.includes(tag))).toEqual([]);
+  });
+
+  test('an entry has an address: it opens the stream at that entry, also when it is past the first days', async ({ page, u }) => {
+    await page.goto(u('changes/'));
+    const id = await page.locator('#stream .upd').last().getAttribute('id');
+    await page.goto(u(`method/`));
+    await page.goto(u(`changes/#${id}`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  });
+
+  test('without script every entry and both kinds are there', async ({ browser, baseURL, u }) => {
+    const cx = await browser.newContext({ javaScriptEnabled: false, baseURL }), p = await cx.newPage();
+    await p.goto(u('changes/'));
+    const n = await p.locator('#stream .upd').count();
+    await expect(p.locator('#stream .upd:visible')).toHaveCount(n);
+    await expect(p.locator('#st-more')).toBeHidden();
+    await cx.close();
+  });
+});
+
+test.describe('The news card on the first screen', () => {
+  test('it is the top of the stream, one entry per chain, and an entry opens itself in the stream', async ({ page, u, phone }) => {
+    await page.goto(u('changes/'));
+    const want = []; const seen = new Set();
+    for (const e of await page.locator('#stream .upd').evaluateAll((l) => l.map((x) => ({ k: x.id, id: (x.querySelector('a.upd-c') || { getAttribute: () => '' }).getAttribute('href').split('/chains/')[1], x: x.classList.contains('upd-x') })))) if (e.id && !seen.has(e.id)) { seen.add(e.id); want.push(e); }
+    await page.goto(u(''));
+    const got = await page.locator('.news-l .news-a').evaluateAll((l) => l.map((a) => ({ k: a.hash.slice(1), x: !!a.querySelector('.upd-k') })));
+    expect(got.length).toBeGreaterThan(3);
+    expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
+    expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
+    // on the first screen, beside the question on a computer, one line under it on a phone
+    const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
+    expect(q.y + q.height).toBeLessThan(vh);
+    if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height).toBeLessThan(50); }
+    else { expect(q.x).toBeGreaterThanOrEqual(h.x + h.width); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/); }
+    // one news block on the page
+    await expect(page.locator('.lp-strip')).toHaveCount(0);
+    await page.locator('.news-a').first().click();
+    await expect(page).toHaveURL(new RegExp(`/changes/#${got[0].k}$`));
+    await expect(page.locator(`#${got[0].k}`)).toBeInViewport();
+  });
+
+  test('it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it', async ({ page, u, phone }) => {
+    await page.clock.install();
+    await page.goto(u(''));
+    const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
+    const tick = async () => { await page.clock.runFor(5000); return at(); };
+    expect(await at()).toBe(0);
+    expect(await tick()).toBe(1);
+    if (!phone) {
+      await page.locator('.news').hover();
+      expect(await tick(), 'under the pointer').toBe(1);
+      await page.mouse.move(2, 700);
+    }
+    await page.locator('.news-a').nth(1).focus();
+    expect(await tick(), 'while the keyboard is on an entry').toBe(1);
+    const b = page.locator('.news-p');
+    await b.focus();
+    await page.keyboard.press('Enter');
+    await expect(b).toHaveAttribute('aria-pressed', 'true');
+    await b.evaluate((e) => e.blur());
+    expect(await tick(), 'paused').toBe(1);
+    await b.focus(); await page.keyboard.press('Enter'); await b.evaluate((e) => e.blur());
+    expect(await tick()).toBe(2);
+  });
+
+  test('with less motion asked for it stands still; on a computer it can be scrolled by hand', async ({ page, u, phone }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.install();
+    await page.goto(u(''));
+    await page.clock.runFor(20000);
+    expect(await page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')))).toBe(0);
+    if (!phone) expect(await page.locator('.news-w').evaluate((e) => getComputedStyle(e).overflowY)).toBe('auto');
+  });
+
+  test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u }) => {
+    await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
+    await page.goto(u(''));
+    const box = () => page.evaluate(() => ['.hero', '.hero .shb, .hero [data-share]', '.news', '#chains'].map((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
+    const a = await box();
+    await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);
+    await page.waitForTimeout(700);
+    expect(await box()).toEqual(a);
+    expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);
+    if (a[1]) expect(a[1][3], 'the Share button is a button, not a bar').toBeLessThan(50);
+  });
+});

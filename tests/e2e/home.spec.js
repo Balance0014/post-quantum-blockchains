@@ -141,32 +141,6 @@ test.describe('Home', () => {
     expect(bad).toEqual([]);
   });
 
-  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
-    const li = page.locator('.lp-strip li');
-    await expect(li).toHaveCount(3);
-    // on a phone each one is a single line, 44 px high since 0.7.26 (a finger's target; 28 px before), and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(43.5); expect(h).toBeLessThan(56); }
-    // 0.7.29: the strip sits below the table, in a lazily drawn section: scroll to it and let it paint before testing the tap
-    if (phone) { await li.first().scrollIntoViewIfNeeded(); await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))); }
-    if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
-    const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
-    expect(ev).toEqual([...ev].sort().reverse());
-    await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
-    await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    // the line is the milestone's plain-words sentence (its news, without the chain's name in English, which stands just before it), or,
-    // for an entry with no news, the start of its name; the title holds the whole record either way (0.7.29, tests/test_updates_line.py)
-    const ev3 = await page.evaluate(() => window.PQ.recent3.map((e) => ({ news: e.news ? e.news[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'] : '' })));
-    const sp = (x) => x.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); // a no-break space (zhKeep) reads as a space
-    const ts = await page.locator('.lp-strip .lps-t').all();
-    for (const [i, t] of ts.entries()) {
-      const line = sp(await t.textContent()), title = sp(await t.getAttribute('title'));
-      expect(line.length, 'a line').toBeGreaterThan(5);
-      expect(title.length, 'the whole record in the title').toBeGreaterThanOrEqual(line.length * 0.5);
-      if (ev3[i].news) expect(sp(ev3[i].news).toLowerCase(), 'the line is the news sentence').toContain(line.toLowerCase().replace(/[。.]$/, ''));
-      else expect(title.startsWith(line), 'an entry with no news shows the start of its name').toBe(true);
-    }
-  });
-
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
   test('The "milestone in the last 90 days" card lists its chains newest first, by the date each row shows', async ({ page }) => {
     const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
@@ -928,14 +902,14 @@ test.describe('All pages', () => {
 
   test('Home: the header menu opens and closes', async ({ page, u }) => {
     await page.goto(u(''));
-    // up to 960 px wide the four menu groups fold behind the menu button as grouped lists; wider, each group is a dropdown in the bar
+    // up to 960 px wide the three menu groups fold behind the menu button as grouped lists; wider, each group is a dropdown in the bar
     const menu = page.locator('details.menu'), summary = menu.locator('summary');
     const folded = await summary.isVisible();
     if (folded) {
       const link = menu.locator('#mnav a[data-sec="chains"]');
       await expect(link).toBeHidden();
       await summary.click();
-      await expect(menu.locator('.mg-h')).toHaveCount(4);
+      await expect(menu.locator('.mg-h')).toHaveCount(3);
       await expect(link).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(menu).not.toHaveAttribute('open', '');
@@ -944,7 +918,7 @@ test.describe('All pages', () => {
       await expect(menu).not.toHaveAttribute('open', '');
     } else {
       const btn = page.locator('nav.main .ng-b[aria-controls="ng-tracker"]'), pop = page.locator('#ng-tracker');
-      await expect(page.locator('nav.main .ng-b')).toHaveCount(4);
+      await expect(page.locator('nav.main .ng-b')).toHaveCount(3);
       await expect(pop).toBeHidden();
       await btn.click();
       await expect(btn).toHaveAttribute('aria-expanded', 'true');
@@ -974,15 +948,20 @@ test.describe('All pages', () => {
     await page.goto(u(''));
     // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
     await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
-    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
+    for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
       expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
     }
-    // quantum attention is a top-level entry: no dropdown to open, and first in the phone menu
-    await expect(page.locator(`#nav > .ng > a[href$="/${u('attention/')}"]`)).toHaveCount(1);
-    await expect(page.locator('#mnav > .mg').first().locator(`a[href$="/${u('attention/')}"]`)).toHaveCount(1);
+    // Updates (0.7.31, P205) and quantum attention are top-level entries: no dropdown to open, and first in the phone menu
+    for (const p of ['changes/', 'attention/']) {
+      await expect(page.locator(`#nav > .ng > a[href$="/${u(p)}"]`)).toHaveCount(1);
+      await expect(page.locator('#mnav > .mg').first().locator(`a[href$="/${u(p)}"]`)).toHaveCount(1);
+    }
+    // the posts on X are one of the three views of Updates: not in the menus, one tap from Updates and in the footer
+    await expect(page.locator(`#nav a[href$="/${u('x/')}"], #mnav a[href$="/${u('x/')}"]`)).toHaveCount(0);
+    expect(await page.locator(`#foot a[href$="/${u('x/')}"]`).count(), 'footer links to x/').toBeGreaterThan(0);
   });
 
   test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, u, lang, phone }) => {

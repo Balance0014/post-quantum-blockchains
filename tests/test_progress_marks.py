@@ -1,6 +1,6 @@
 """Milestones marked progress: false are treated the same in all four places (欠账总表 §6.6, 12-09): left out of every
 count (the chain's progress, the milestone chart, the home page) and shown in every list (chain timeline, latest
-milestones, latest-milestone column) as the same grey row (0.7.14: the per-row tag "Not counted as progress" is gone, since
+milestones until 0.7.31, latest-milestone column) as the same grey row (0.7.14: the per-row tag "Not counted as progress" is gone, since
 it sat on most rows; the rule is in the latest-milestone column's definition)."""
 import re
 import sys
@@ -40,11 +40,11 @@ class ProgressMarks(unittest.TestCase):
         js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
         self.assertIn('np_tag: "Not counted as progress"', js)
         self.assertIn('np_tag: "不计入进展"', js)
-        # the home page's three latest leave them out; every other place that reads .np shows the tag
-        self.assertIn("recent3=[e for e in recent if not e['np']]", (ROOT / 'scripts' / 'build_site.py').read_text(encoding='utf-8'))
-        for name, pat in (('chain timeline', r'm\.np \? " np"'), ('latest milestones', r'e\.np \? " np"'),
-                          ('latest-milestone column', r'l\.np \? " np"')):
+        for name, pat in (('chain timeline', r'm\.np \? " np"'), ('latest-milestone column', r'l\.np \? " np"')):
             self.assertRegex(js, pat, name)
+        # 0.7.31 (P216): Updates lists everything that happened, on /changes/ and in the home page's news card; the rule stands once, under the stream
+        self.assertIn('plans, drafts and outside contributors’ code, which do not change a chain’s stage', js)
+        self.assertIn('计划、草案和外部贡献者的代码，这些不改变阶段', js)
         self.assertNotIn('<span class="nptag">', js, 'a per-row tag on most rows says nothing; the column header holds the rule')
         self.assertIn('Grey rows are not counted as progress', js)
         self.assertIn('灰色的行不计入进展', js)

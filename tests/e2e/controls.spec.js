@@ -153,7 +153,6 @@ test.describe('Tap targets on a phone: every page type', () => {
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;
         if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b); }
-        const li = e.closest('li'); if (a.content !== 'none' && li && e.matches('.lps-c')) h = Math.max(h, li.getBoundingClientRect().height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0));
         return h < 43.5 ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}" ${Math.round(q.width)}x${Math.round(h)} in ${par.className.slice(0, 24)}` : null;
       }).filter(Boolean));
       expect(small).toEqual([]);
@@ -167,14 +166,14 @@ test.describe('Tap targets on a phone: every page type', () => {
   }
 });
 
-// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Updates" lines on the home page were
+// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the news line on the home page were
 // tap targets under 44px. What a finger meets is measured at the point: the centre of the control and the points 21px above and
 // below it must still be the control (its own box or its transparent ::after hit area). Where neighbours lie closer than 44px
-// (the timeline dots, the 28px lines of the latest-progress strip) the hit area itself is measured.
+// (the timeline dots) the hit area itself is measured.
 test.describe('Tap targets on a phone (12-16)', () => {
   test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
   // 0.7.26 (独立验收 #4): the attention page's "Source" links and its peak markers (an SVG link: measured by its client rects)
-  for (const [p, sel] of [['x/', 'main a.xc'], ['attention/', '.att-ev-b p>a'], ['attention/', 'main a[href^="#ev-"]']]) {
+  for (const [p, sel] of [['x/', 'main a.upd-c'], ['changes/', 'main a.upd-c'], ['attention/', '.att-ev-b p>a'], ['attention/', 'main a[href^="#ev-"]']]) {
     test(`/${p}: ${sel} is a 44px target at 375px`, async ({ page, u }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(u(p));
@@ -189,15 +188,13 @@ test.describe('Tap targets on a phone (12-16)', () => {
       expect(short).toEqual([]);
     });
   }
-  test('/: a line of the latest-progress strip has a 44px hit area on its chain name', async ({ page, u }) => {
+  test('/: the news line of the first screen is a 44px target across its whole width', async ({ page, u }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(u(''));
-    const areas = await page.evaluate(() => [...document.querySelectorAll('.lp-strip .lps-c')].filter((e) => e.offsetParent).map((e) => {
-      const li = e.closest('li').getBoundingClientRect(), a = getComputedStyle(e, '::after');
-      return Math.round(li.height - parseFloat(a.top) - parseFloat(a.bottom));
-    }));
-    expect(areas.length).toBe(3);
-    expect(areas.filter((h) => h < 44)).toEqual([]);
+    const r = await page.locator('.news-w').boundingBox();
+    expect(r.height).toBeGreaterThanOrEqual(43.5);
+    const hit = await page.evaluate((b) => [b.x + 4, b.x + b.width / 2, b.x + b.width - 4].map((x) => [b.y + 2, b.y + b.height - 2].every((y) => !!document.elementFromPoint(x, y).closest('a.news-a'))), r);
+    expect(hit).toEqual([true, true, true]);
   });
   // 12-16: on a desktop the timeline dots and the chain names on /x/ have a hit area of at least 24 by 24 px (the dots keep their look);
   // where the dots lie close, a click on a dot's centre goes to that dot, not to the one drawn over it.
@@ -288,7 +285,7 @@ const zhLines = () => {
       return a > 0 && Math.max(0, Math.min(q.right, r.right) - Math.max(q.left, r.left)) * Math.max(0, Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top)) < a / 2; });
     if (!cut.length) continue;
     const sec = e.closest('section, figure, details, .card, [id]') || e.parentElement;
-    if (sec.querySelector('[aria-expanded], summary, [data-more]')) continue;
+    if (sec.querySelector('[aria-expanded], summary, [data-more]') || e.closest('.news')) continue; // the news card shows its entries one after another, and each opens the page that holds them all (updates.spec.js)
     out.push(`a list is cut off: ${e.tagName.toLowerCase()}.${[...e.classList].join('.')} hides ${cut.length} of ${items.length} items, and nothing opens it`);
   }
   const se = document.scrollingElement;
