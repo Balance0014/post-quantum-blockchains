@@ -29,8 +29,8 @@
   "asks": [
    {
     "k": "later",
-    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361 (draft) would later stop payments to old addresses, then restrict spending from them.",
-    "zh": "等有了抗量子地址，要把币转过去。BIP-361（草案）提议之后先禁止再打到旧地址，再限制从旧地址转出。",
+    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit payments to and from old addresses.",
+    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址收款和转出。",
     "src": [
      {
       "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",

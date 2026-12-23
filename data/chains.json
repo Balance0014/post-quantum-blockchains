@@ -87,11 +87,11 @@
    "latest_step": {
     "date": "2026-12-17",
     "text": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
-    "zh": "十位开发者的设计改版并改名 Waystone：P2MR 输出可以用 secp521r1（更大的传统曲线）、基于哈希的 SHRINCS，或两者一起用。能停用该曲线的规则（Tripwire）被拿掉，SHRINCS 分支从必须改为可选。",
+    "zh": "十位开发者的设计出了新版，叫 Waystone。P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
     "pq": "core",
     "news": {
      "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
-     "zh": "比特币开发者改版升级设计并改名 Waystone：抗量子签名 SHRINCS 从必须改为可选。"
+     "zh": "比特币开发者的升级设计更名 Waystone：其中的抗量子签名从必须变成可选。"
     }
    },
    "milestones": [
@@ -267,7 +267,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
-     "zh": "十位开发者的设计改版并改名 Waystone：P2MR 输出可以用 secp521r1（更大的传统曲线）、基于哈希的 SHRINCS，或两者一起用。能停用该曲线的规则（Tripwire）被拿掉，SHRINCS 分支从必须改为可选。",
+     "zh": "十位开发者的设计出了新版，叫 Waystone。P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
      "status": {
       "en": "Proposal on a forum; no BIP yet",
       "zh": "论坛上的提案；还没有 BIP"
@@ -278,7 +278,7 @@
      "pq": "core",
      "news": {
       "en": "Bitcoin developers revised their upgrade design, now called Waystone: quantum-resistant SHRINCS signatures become optional.",
-      "zh": "比特币开发者改版升级设计并改名 Waystone：抗量子签名 SHRINCS 从必须改为可选。"
+      "zh": "比特币开发者的升级设计更名 Waystone：其中的抗量子签名从必须变成可选。"
      }
     }
    ],
@@ -11820,8 +11820,8 @@
      "zh": "这个日期来自贡献者 Ori Newman 的文章，他写明共识改动要经社区讨论和采纳。按这篇文章，分叉后原有的 Schnorr 和 ECDSA 地址照常能用，持币人之后再把 KAS 转到基于哈希的地址；旧签名要不要逐步停用，还要讨论。"
     },
     "can": {
-     "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardize; the key is still revealed when coins move.",
-     "zh": "没有抗量子选项。钱包可以用 P2SH 地址把公钥藏到花费时，也就是 KIP-22（#48）要标准化的做法；动币时公钥仍会暴露。"
+     "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardize; the key is still revealed when coins move. A vault prototype with one-time signatures (kaspa-ots-chain) says of itself: “Do not use with real funds.”",
+     "zh": "没有抗量子选项。钱包可以用 P2SH 地址把公钥藏到花费时，也就是 KIP-22（#48）要标准化的做法；动币时公钥仍会暴露。一个用一次性签名的保险库原型（kaspa-ots-chain）自己写明：不要放真钱。"
     },
     "next": {
      "en": "A KIP that adds a post-quantum signature, in the KIP repository (stage 2). On 23 December 2026 there was none.",
@@ -12029,6 +12029,10 @@
     {
      "label": "rusty-kaspa pull request #1199, merged into the pq branch on 2026-12-17",
      "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199"
+    },
+    {
+     "label": "kaspa-ots-chain by Michael Sutton: a vault prototype with one-time signatures",
+     "url": "https://github.com/michaelsutton/kaspa-ots-chain"
     }
    ],
    "sig_sets": [
@@ -12046,8 +12050,8 @@
      "since_date": "2026-12-17",
      "source": "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/crypto/txscript/src/opcodes/sphincs_plus.rs#L8-L25",
      "note": {
-      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. No public testnet 14 was confirmed.",
-      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。没有确认公开的 testnet 14。"
+      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. No public testnet 14 was confirmed. An SLH-DSA-128s signature is 7,856 bytes; the one-time WOTS+C in open pull request #1201 is 1,728 bytes.",
+      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。没有确认公开的 testnet 14。SLH-DSA-128s 签名 7,856 字节；还没合并的 PR #1201 里，一次性签名 WOTS+C 是 1,728 字节。"
      }
     }
    ],
