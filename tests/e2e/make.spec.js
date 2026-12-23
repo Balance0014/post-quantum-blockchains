@@ -81,6 +81,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         const o = PQSay.of({ t: 'chain', c: mini(c) }), h = PQSay.plain(o.h), u = c.card.u;
         if (u === 'nowallet' && !/official wallet|官方钱包/.test(h)) bad.push(`${c.id}: the headline leaves out the wallet: ${h}`);
         if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
+        if (u === 'sdk' && !/developers|开发/.test(h)) bad.push(`${c.id}: the headline leaves out who the tool is for: ${h}`);
         if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
         if (c.stage >= 4 && o.tone !== 'yes') bad.push(`${c.id}: not green`);
         if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);
@@ -426,9 +427,9 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.goto(u('compare/avalanche-vs-sui/'));
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
-    // a pair among the six largest chains is for search engines: no noindex, and its own title
+    // 0.7.30: so is a pair among the six largest chains, which has its own title
     await page.goto(u('compare/bitcoin-vs-ethereum/'));
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
     await page.goto(u('compare/?c=bitcoin,ethereum,solana'));
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(3);

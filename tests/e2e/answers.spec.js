@@ -11,7 +11,7 @@ test.describe('Search answers', () => {
     await page.goto(u(''));
     const block = page.locator('.hq-ans');
     await expect(block).toHaveCount(1);
-    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '哪些区块链抗量子？' : 'Which blockchains are quantum-resistant?');
+    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '今天有多少条链能用抗量子签名？' : 'How many blockchains use post-quantum signatures today?');
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(1);
     expect((await block.evaluate((el, zh) => [...el.querySelectorAll('.fig-b > p:not(.hq-go), .fig-b > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), lang === 'zh')).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
@@ -28,16 +28,38 @@ test.describe('Search answers', () => {
 
   test('Chain page: the searcher\'s question is answered with facts, in the page and in its FAQ', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/'));
-    const q = lang === 'zh' ? '比特币量子安全吗？' : 'Is Bitcoin quantum safe?';
-    const dt = page.locator('.holder dt', { hasText: q });
+    // 0.7.30: "quantum safe?" is asked in English only; in Chinese the last question is what a holder can do
+    const q = lang === 'zh' ? '比特币持币人现在能做什么？' : 'Is Bitcoin quantum safe?';
+    if (lang === 'zh') await expect(page.locator('main')).not.toContainText('量子安全');
+    const dt = page.locator('.holder .hs h2', { hasText: q });
     await expect(dt).toBeVisible();
-    const dd = (await dt.locator('xpath=following-sibling::dd[1]').innerText()).replace(/\s+/g, ' ').trim();
+    // the FAQ has the answer's words; the link to the source of a figure (0.7.30: the count of coins with an exposed key) is the page's
+    const dd = (await dt.locator('xpath=following-sibling::div[1]').evaluate((el) => { const src = [...el.querySelectorAll('a.bp-src')]; src.forEach((a) => { a.style.display = 'none'; }); const t = el.innerText; src.forEach((a) => { a.style.display = ''; }); return t; })).replace(/\s+/g, ' ').trim();
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     const item = faq.mainEntity.find((x) => x.name === q);
-    expect(item.acceptedAnswer.text).toBe(dd);
+    expect(item.acceptedAnswer.text.replace(/\s+/g, '')).toBe(dd.replace(/\s+/g, ''));
     expect(dd).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|(?<!不)是安全/i); // "不是安全评级" (not a safety rating) is the allowed disclaimer (0.7.25 wording)
     expect(await noSideScroll(page)).toBe(true);
   });
+
+  // 0.7.30: whoever comes from a search sees the question and its answer before anything else, Share included
+  for (const id of ['bitcoin', 'dogecoin', 'zcash', 'qrl', 'zetaphy']) {
+    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; three short answers under their own headings`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      await expect(page.locator('h1')).toContainText(lang === 'zh' ? '能抗量子吗？' : 'quantum resistant?');
+      const ans = page.locator('.dhead .ans');
+      await expect(ans).toHaveText(lang === 'zh' ? /^(能|部分能|还不能|尚未确认)，\d{4}-\d{2}-\d{2}\s核对：.+/ : /^(Yes|Partly|Not yet|Not confirmed yet), checked \d{1,2} \w{3} \d{4}: .+/);
+      const at = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { h1: r('h1').bottom, top: r('.dhead .ans').top, bottom: r('.dhead .ans').bottom, share: r('.dhead .share-b').top, h: innerHeight }; });
+      expect(at.top).toBeGreaterThanOrEqual(at.h1 - 1);
+      expect(at.bottom, 'the whole answer is on the first screen').toBeLessThan(at.h);
+      expect(at.share, 'Share comes after the answer').toBeGreaterThanOrEqual(at.bottom - 1);
+      if (id !== 'zetaphy') { // a chain pending listing shows what is missing instead
+        await expect(page.locator('.holder .hs')).toHaveCount(lang === 'zh' ? 3 : 4);
+        for (const b of await page.locator('.holder .hs .hs-b').all()) expect((await b.innerText()).trim().length).toBeGreaterThan(4);
+      }
+      expect(await noSideScroll(page)).toBe(true);
+    });
+  }
 
   test('Status list: every chain once, by what a holder can do, dated in its intro; filters still give the table', async ({ page, u, lang }) => {
     await page.goto(u('view/'));
@@ -71,7 +93,7 @@ test.describe('Search answers', () => {
     await sum.locator('.cmp-more summary').click(); // the pair links sit behind one line
     await sum.locator('.cmp-pairs a').first().click();
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/); // 0.7.30: a page to share, out of search
     // picking a chain still works as before
     await page.goto(u('compare/?c=bitcoin,ethereum'));
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);

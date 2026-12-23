@@ -52,5 +52,36 @@ class Read(unittest.TestCase):
             self.assertEqual(P.stored_state(mm), ('open', False), mm['date'])
 
 
+class SignatureTableRows(unittest.TestCase):
+    """12-22, second review: THORChain's table still listed merge request !5445 as a proposal, a day after it was closed."""
+    OLD = json.loads((ROOT / 'tests/fixtures/code-claims-rows.json').read_text(encoding='utf-8'))['chains']
+    CLOSED, MERGED, OPEN = ('closed', False), ('merged', False), ('open', False)
+
+    def test_the_rows_are_read_and_gitlab_too(self):
+        rows = [(repo, n) for _, mm, repo, n in P.linked_prs(self.OLD) if mm.get('row')]
+        self.assertIn(('gitlab.com/thorchain/thornode', 5445), rows)
+        self.assertIn(('dashpay/platform', 6354), rows)
+
+    def test_a_closed_request_listed_as_proposed_is_drift(self):
+        row = next(mm for _, mm, _, n in P.linked_prs(self.OLD) if n == 5445)
+        self.assertIn('closed without merging', P.row_drift(row, self.CLOSED))
+        self.assertIn('was merged', P.row_drift(row, self.MERGED))
+        self.assertIsNone(P.row_drift(row, self.OPEN))
+
+    def test_a_row_that_says_merged_is_right_about_a_merge(self):
+        row = {'row': 'proposed', 'name': '', 'status': {'en': 'Merged into v5.2-dev, 2026-12-02 In the development branch, not in a release.'}}
+        self.assertIsNone(P.row_drift(row, self.MERGED))
+        self.assertIsNone(P.row_drift({**row, 'row': 'default'}, self.CLOSED))
+
+    def test_a_gitlab_merge_request_is_looked_up_in_githubs_shape(self):
+        real, asked = P.patrol.http, []
+        P.patrol.http = lambda url, *a, **k: (asked.append(url) or json.dumps({'state': 'closed', 'merged_at': None, 'draft': False}), {})
+        try:
+            self.assertEqual(P.github_state(P.look_up('gitlab.com/thorchain/thornode', 5445)), self.CLOSED)
+        finally:
+            P.patrol.http = real
+        self.assertEqual(asked, ['https://gitlab.com/api/v4/projects/thorchain%2Fthornode/merge_requests/5445'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

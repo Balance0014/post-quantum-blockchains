@@ -9,8 +9,7 @@ each answered by one page in its title and first paragraph, on a site built from
   exactly the chains counted, each linking its chain page and a source; a "Checked on" line follows the answer;
 - their structured data parses: a FAQPage whose answer is the first paragraph word for word, and an ItemList of the chains listed;
 - the home page, the questions page and the chain pages link them; llms.txt lists them;
-- Bitcoin, Ethereum and Solana answer their own searched question in one dated line in the answer card (and its FAQ), and
-  Ethereum and Solana have titles in the searched words;
+- the chain pages link them (how a chain page answers its own question: tests/test_chain_answer.py);
 - /changes/ holds every stage change of the last 90 days in its own HTML (0.7.26 acceptance #2: it showed one only after the script ran).
 
   python3 -B tests/test_answer_pages.py
@@ -27,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
+import answer as ANS  # noqa: E402
 import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
 
@@ -123,19 +123,21 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-resistant-blockchains')
                 lede = self.lede(h)
-                first = (f'As of {say(self.asof, "en")}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: '
-                         f'{d5} by default and {d4} as an opt-in.') if lang == 'en' else \
-                    f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{d5} 条默认使用，{d4} 条由持币人自选。'
-                self.assertTrue(lede.startswith(first), lede)
+                # the names in it: tests/test_chain_answer.py, test_the_12_questions
+                for part in ((f': {d5} of the {total} blockchains we track, as of {say(self.asof, "en")}.', f'That makes {use} with post-quantum signatures on mainnet.') if lang == 'en' else
+                             (f'，在本站跟踪的 {total} 条区块链里共 {d5} 条（截至 {self.asof}）。', f'主网能用抗量子签名的合计 {use} 条。')):
+                    self.assertIn(part, lede)
                 title = text_of(re.search(r'<h1>(.*?)</h1>', h, re.S).group(1))
-                self.assertIn(str(use), title)
+                # 0.7.30: the question this page owns; no count in it ("29 blockchains" read as 29 plain Yes answers, and seven are Partly)
+                self.assertTrue(title.startswith('Which cryptocurrencies are quantum resistant?' if lang == 'en' else '抗量子币和区块链有哪些？'), title)
                 self.assertEqual(text_of(re.search(r'<title>(.*?)</title>', h).group(1)), title)
-                for sec, st in (('default', 5), ('opt-in', 4)):
+                for sec, want in (('default', lambda c: c['stage'] == 5), ('opt-in', lambda c: c['stage'] == 4 and ANS.has_tool(c.get('pq_tool'))),
+                                  ('no-wallet', lambda c: c['stage'] == 4 and not ANS.has_tool(c.get('pq_tool')))):
                     items = self.section_items(h, sec)
-                    ids = sorted(c['id'] for c in self.chains if c['stage'] == st)
+                    ids = sorted(c['id'] for c in self.chains if want(c))
                     self.assertEqual(len(items), len(ids), sec)
                     linked = sorted({m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)})
-                    self.assertEqual(linked, ids, f'{sec}: each chain at stage {st} once, with its page')
+                    self.assertEqual(linked, ids, f'{sec}: each chain once, with its page')
                     self.assertTrue(all(li.count('<a ') >= 2 for li in items), 'each item links its chain page and a source')
 
     def test_ml_dsa_numbers(self):
@@ -220,31 +222,20 @@ class AnswerPages(unittest.TestCase):
                 h = self.page(pre, 'quantum-threat')
                 lede = self.lede(h)
                 if lang == 'en':
-                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, holders can switch to post-quantum signatures on mainnet on only {use} of the {total} blockchains we track.'), lede)
+                    self.assertIn(f'holders cannot use post-quantum signatures today: {total - use} do not accept them on mainnet', lede)
+                    self.assertIn(f'(as of {say(self.asof, "en")})', lede)
                     self.assertIn(btc['exposure']['figure'], lede)
                 else:
-                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。'), lede)
+                    self.assertIn(f'持币人今天还用不上抗量子签名：{total - use} 条主网不接受', lede)
+                    self.assertIn(f'（截至 {self.asof}）', lede)
                     self.assertIn(btc['exposure']['figure_zh'], lede)
                 self.assertIn(btc['exposure']['source_url'], h)
                 self.assertIn('nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', h)
 
     def test_chain_pages(self):
-        for cid, en_title in (('bitcoin', 'Is Bitcoin quantum-resistant?'), ('ethereum', 'Ethereum post-quantum roadmap:'), ('solana', 'Solana quantum resistance:')):
-            c = next(x for x in self.chains if x['id'] == cid)
+        for c in self.chains:
             for lang, pre in LANGS:
-                with self.subTest(chain=cid, lang=lang):
-                    h = self.page(pre, f'chains/{cid}')
-                    lead = re.search(r'<p class="basis qlead">(.*?)</p>', h, re.S)
-                    self.assertIsNotNone(lead, 'a dated line in the answer card')
-                    lead = text_of(lead.group(1))
-                    self.assertIn(c['last_reviewed'] if lang == 'zh' else say(c['last_reviewed'], 'en'), lead)
-                    self.assertIn(f"阶段 {c['stage']}" if lang == 'zh' else f"stage {c['stage']}, ", lead)
-                    self.assertLessEqual(len(lead), B.LINE_MAX[lang])
-                    faq = next(x for x in self.lds(h) if x['@type'] == 'FAQPage')
-                    self.assertTrue(faq['mainEntity'][0]['acceptedAnswer']['text'].startswith(lead))
-                    if lang == 'en':
-                        self.assertTrue(text_of(re.search(r'<title>(.*?)</title>', h).group(1)).startswith(en_title))
-                    self.assertIn(f'href="{B.PUBLIC_BASE}{pre}quantum-resistant-blockchains/"', h)
+                self.assertIn(f'href="{B.PUBLIC_BASE}{pre}quantum-resistant-blockchains/"', self.page(pre, f"chains/{c['id']}"), c['id'])
         def more(cid):
             h = self.page('', f'chains/{cid}')
             m = re.search(r'<nav class="row-btns" aria-label="Related answers">(.*?)</nav>', h, re.S)

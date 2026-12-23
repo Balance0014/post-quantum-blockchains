@@ -18,7 +18,7 @@ import build_site as B  # noqa: E402
 import share as S  # noqa: E402
 
 BANNED = re.compile(r'\b(?:pool|ZIPs?|BIPs?|EIPs?|BEPs?|SIMD|TIPs?|CIPs?|NEPs?|HIPs?|ACPs?|LIPs?|XLS|TEP|CHIP|RFC|specification|drafts?|hash-based|ML-DSA|SLH-DSA|Falcon|Dilithium|SPHINCS|Rainbow|UOV|LM-OTS|Winternitz|Ed25519|secp256k1|ECDSA|Sr25519|precompiles?|EVM|OP_RETURN|protocol level|opt-in|mainnet default)\b|stage \d|池|规范|草案|协议层|哈希|预编译|阶段|配置 ?\d', re.I)
-SRC = {'hold.today', 'hold.action', 'hold.signal', 'four.today', 'four.next', 'four.watch', 'holder', 'expo.figure'}
+SRC = {'hold.today', 'hold.action', 'hold.signal', 'four.today', 'four.next', 'four.watch', 'holder', 'expo.figure', 'hold.when', 'basis'}
 
 
 def has(v, field):
@@ -41,7 +41,11 @@ class ShareLines(unittest.TestCase):
             with self.subTest(chain=i):
                 self.assertIn(i, self.views)
                 self.assertIn(e['stage'], range(6))
-                self.assertEqual(set(e), {'stage', 'en', 'zh', 'src'})
+                self.assertEqual(set(e) - {'hook', 'news'}, {'stage', 'en', 'zh', 'src'})
+                self.assertIs(e.get('news', False), False, 'news is only ever false: leave this chain\'s news out of its share text')
+                for lang in ('en', 'zh'):  # hook: where the stage's own first line would mislead (scripts/share.py hook_of); it names the limit: not confirmed by us, testnet only, or switched off
+                    h = (e.get('hook') or {}).get(lang)
+                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|testnet only|switched off|没有核实|只限测试网|没打开', h) and not BANNED.search(h), h)
 
     def test_plain_words_one_or_two_sentences_in_each_language(self):
         for i, e in self.lines.items():
@@ -81,7 +85,7 @@ class ShareLines(unittest.TestCase):
     def test_a_line_is_used_only_while_the_stage_matches_otherwise_the_generic_line_and_a_warning(self):
         v = copy.deepcopy(self.views['solana'])
         self.assertIsNotNone(S.line_of(v, 'en'))
-        v['stage'] = 3
+        v['stage'] = v['stage'] + 1  # any stage the line was not written for
         S.STALE.clear()
         self.assertIsNone(S.line_of(v, 'en'))
         self.assertIn('solana', S.STALE)

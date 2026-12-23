@@ -70,6 +70,18 @@ class ShareText(unittest.TestCase):
                     raise RuntimeError(run.stderr)
                 out = json.loads(run.stdout)
             cls.texts[lang] = {rel: dict(o, page=pg) for (rel, (_, pg)), o in zip(facts.items(), out)}
+        # every item of the news style (/make/), with the facts its image is drawn from
+        by = {v['id']: v for v in cls.views}
+        cls.news = []
+        for lang in ('en', 'zh'):
+            html = (cls.site / ('zh' if lang == 'zh' else '') / 'make/index.html').read_text(encoding='utf-8')
+            D = json.JSONDecoder().raw_decode(html[re.search(r'window\.PQ\s*=\s*', html).end():])[0]
+            fs = [B.S.news_facts(f, by[f['id']], lang, D.get('up')) for f in D['flash'] if f['id'] in by]
+            src = f'const lang = {json.dumps(lang)};\n{SAY}\nprocess.stdout.write(JSON.stringify({json.dumps(fs, ensure_ascii=False)}.map((f) => PQSay.of(f).post)));'
+            with tempfile.TemporaryDirectory() as t:
+                Path(t, 's.js').write_text(src, encoding='utf-8')
+                run = subprocess.run(['node', str(Path(t, 's.js'))], capture_output=True, text=True, check=True)
+            cls.news += [(lang, f, p) for f, p in zip(fs, json.loads(run.stdout))]
 
     @classmethod
     def tearDownClass(cls):
@@ -85,6 +97,23 @@ class ShareText(unittest.TestCase):
             with self.subTest(lang=lang, page=rel):
                 self.assertLessEqual(xlen(o['post']) + 1 + 23, 280, o['post'])
                 self.assertEqual(o['faults'], [], o['post'])
+
+    def test_every_news_text_fits_x_and_keeps_its_news(self):
+        """12-23: two news texts stood at exactly 280. One word more and say.js leaves the news out of its own post, which no length
+        count of the finished text shows; so the sentence must be there, and the text must fit."""
+        self.assertGreater(len(self.news), 20)
+        for lang, f, p in self.news:
+            with self.subTest(lang=lang, chain=f['c']['id'], day=f['d']):
+                self.assertLessEqual(xlen(p) + 1 + 23, 280, p)
+                if f.get('nw'):
+                    self.assertIn(f['nw'][lang], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
+
+    def test_a_line_on_who_had_them_first_names_what_they_had(self):
+        """12-23, Quantaureum: "Only 16 of the chains we track have had them from the start" after a news line, with nothing "them" could mean."""
+        for lang, rel, o in self.each():
+            if lang == 'en' and 'have had them from the start' in o['post']:
+                with self.subTest(page=rel):
+                    self.assertRegex(o['post'].split('have had them')[0], r'quantum-resistant keys since')
 
     def test_each_text_is_in_its_own_language_without_banned_or_stage_words(self):
         for lang, rel, o in self.each():

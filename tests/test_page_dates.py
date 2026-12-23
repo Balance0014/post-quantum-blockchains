@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""The sitemap's dates (0.7.30, scripts/page_dates.py): a page's lastmod is the day its own words last changed.
+
+- data/page-dates.json holds every sitemap page with the signature its words have now, so each lastmod is the recorded day;
+- a rebuild with no data change gives the same sitemap, and so does the next day's: the same data with new block heights, times,
+  check dates, a new version and swapped market-cap ranks moves no date (the home page may: its lists cover the last 90 days);
+- a change of one chain's words moves that chain's pages and leaves the other chains' dates as they were;
+- a day in the future, or before the site existed, is an error.
+
+When this fails after an edit, record the day of the pages you changed, and commit data/page-dates.json:
+
+  python3 -B scripts/build_site.py --out <site> && python3 -B scripts/page_dates.py --record <site>
+
+  python3 -B tests/test_page_dates.py
+"""
+import datetime
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import page_dates as PD  # noqa: E402
+
+NEEDED = ('scripts', 'data', 'archive', 'charts', 'docs', 'research')
+
+
+def build(root, out):
+    subprocess.run([sys.executable, '-B', str(root / 'scripts/build_site.py'), '--out', str(out)], check=True, cwd=root, stdout=subprocess.DEVNULL)
+    return out
+
+
+def dates(site):
+    return dict(re.findall(r'<loc>https?://[^/]+/post-quantum-blockchains/([^<]*)</loc><lastmod>([^<]+)</lastmod>', (site / 'sitemap.xml').read_text(encoding='utf-8')))
+
+
+class Signature(unittest.TestCase):
+    PAGE = '<main><h1>Is X (X) quantum resistant?</h1><p class="ans">Not yet, checked 1 Dec 2026: {why}</p>{rest}</main>'
+
+    def sig(self, why='no proposal.', rest=''):
+        return PD.signature(self.PAGE.format(why=why, rest=rest))
+
+    def test_a_line_break_rule_moves_no_date(self):
+        """12-23: 0.7.29 began to keep a number and its word on one line; no word changed, but 89 Chinese pages were about to say so."""
+        sig = lambda x: PD.signature('<main><p>' + x + '</p></main>')
+        plain = sig('97 条链中，274，没有一条')
+        self.assertEqual(plain, sig('97\u00a0条链中，<span class="nb-w">274，没</span>有一条'))
+        self.assertEqual(plain, sig('<span class="nb-w">97 条</span>链中\u2060，<span class="nb-w">274，没</span>有一条'))
+        self.assertNotEqual(plain, sig('97 条链中，<span class="nb-w">275，没</span>有一条'))
+
+    def test_the_words_count(self):
+        self.assertNotEqual(self.sig(), self.sig(why='a draft.'))
+        self.assertNotEqual(self.sig(), self.sig(rest='<p>One more fact.</p>'))
+
+    def test_what_moves_without_a_change_does_not(self):
+        for rest in ('<div class="pg-share">v0.7.31</div>', '<pre class="cite">data checked 2 Dec 2026</pre>', '<span data-ref="bg_rank">#9</span>',
+                     '<div data-live>#900,123 · 04:00 UTC</div>', '<nav class="cnav"><a>Is Y quantum resistant?</a></nav>', '<p class="pg-date">Checked on 2 Dec 2026</p>', '<script>1</script>'):
+            self.assertEqual(self.sig(), self.sig(rest=rest), rest)
+        self.assertEqual(self.sig(rest='<p>As of 1 Dec 2026, 3 chains.</p>'), self.sig(rest='<p>As of 2 Dec 2026, 3 chains.</p>'))
+        self.assertEqual(self.sig(rest='<p>截至 <span class="nb-w">2026-12-01</span>，3 条</p>'), self.sig(rest='<p>截至 <span class="nb-w">2026-12-02</span>，3 条</p>'))
+        self.assertEqual(self.sig(rest='<p>a</p><p>b</p>'), self.sig(rest='<p>b</p><p>a</p>'), 'a table sorted another way is the same table')
+
+    def test_lastmod(self):
+        h = self.PAGE.format(why='x.', rest='')
+        self.assertEqual(PD.lastmod('p/', h, {'p/': ['2026-11-01', PD.signature(h)]}, '2026-12-22'), '2026-11-01')
+        self.assertEqual(PD.lastmod('p/', h, {'p/': ['2026-11-01', 'other']}, '2026-12-22'), '2026-12-22')
+        self.assertEqual(PD.lastmod('p/', h, {}, '2026-12-22'), '2026-12-22')
+
+
+class Sitemap(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.t = Path(cls.tmp.name)
+        cls.site = build(ROOT, cls.t / 'a' / 'post-quantum-blockchains')
+        cls.ledger = PD.load()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_page_has_its_day_recorded(self):
+        now, changed = PD.compare(self.site, self.ledger)
+        self.assertEqual(changed, [], 'their words changed and the day is not recorded: run python3 -B scripts/page_dates.py --record <built site> and commit data/page-dates.json')
+        self.assertEqual(sorted(now), sorted(self.ledger), 'a page left the sitemap: record again')
+        self.assertEqual(dates(self.site), {p: v[0] for p, v in self.ledger.items()})
+
+    def test_the_days_are_real_days(self):
+        latest = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).date().isoformat()
+        for p, (day, _) in self.ledger.items():
+            datetime.date.fromisoformat(day)
+            self.assertTrue('2026-10-23' <= day <= latest, f'{p}: {day}')
+        self.assertGreater(len({v[0] for v in self.ledger.values()}), 2, 'one day for every page is what 0.7.30 replaced')
+
+    def test_the_next_day_moves_no_date(self):
+        root = self.t / 'repo'
+        root.mkdir()
+        for d in NEEDED:
+            if (ROOT / d).is_dir():
+                shutil.copytree(ROOT / d, root / d, ignore=shutil.ignore_patterns('node_modules', '__pycache__'))
+        for f in ROOT.iterdir():
+            if f.is_file():
+                shutil.copy2(f, root / f.name)
+        # the next patrol: every block 7,000 higher, read a day later; two coins next to each other swap ranks; a new version
+        net = root / 'data/network.json'
+        s = net.read_text(encoding='utf-8')
+        doc = json.loads(s)
+        day = max(re.findall(r'(\d{4}-\d{2}-\d{2})T', s))
+        recorded = max(v[0] for v in json.loads((root / 'data/page-dates.json').read_text(encoding='utf-8'))['pages'].values())
+        # after both the last reading and the last recorded day: words recorded on a release day later than the last patrol moved no date on that same day
+        nxt = (datetime.date.fromisoformat(max(day, recorded)) + datetime.timedelta(days=1)).isoformat()
+
+        def higher(x):
+            for k, v in (x.items() if isinstance(x, dict) else enumerate(x)):
+                if isinstance(v, (dict, list)):
+                    higher(v)
+                elif isinstance(x, dict) and k in ('height', 'h') and isinstance(v, int):
+                    x[k] = v + 7000
+        higher(doc)
+        net.write_text(json.dumps(doc, ensure_ascii=False, indent=1).replace(day, nxt), encoding='utf-8')
+        chains = root / 'data/chains.json'
+        c = json.loads(chains.read_text(encoding='utf-8'))
+        cap = root / 'data/market_cap.json'
+        cap.write_text(cap.read_text(encoding='utf-8').replace(day, nxt), encoding='utf-8')
+        rel = root / 'data/release.json'
+        r = json.loads(rel.read_text(encoding='utf-8'))
+        old = r['version']
+        b = build(root, self.t / 'b' / 'post-quantum-blockchains')
+        a, moved = dates(self.site), dates(b)
+        self.assertNotEqual((self.site / 'chains/bitcoin/index.html').read_bytes(), (b / 'chains/bitcoin/index.html').read_bytes(), 'the simulated day changed nothing')
+        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in ('', 'zh/')}, {})
+        # one chain's sentence changes: only pages that show it move
+        h = root / 'data/holders.json'
+        d = json.loads(h.read_text(encoding='utf-8'))
+        d['dogecoin']['answer']['en'] = 'Coins are spent with ECDSA alone; this line is a test.'
+        h.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+        b2 = dates(build(root, self.t / 'c' / 'post-quantum-blockchains'))
+        self.assertEqual({p for p in b2 if b2[p] != moved[p]} - {'', 'zh/'}, {'chains/dogecoin/'})
+        self.assertTrue(old and c)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

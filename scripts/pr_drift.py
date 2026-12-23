@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Daily: does the status text of each chain milestone that links a GitHub pull request still match GitHub?
 
-For every milestone in data/chains.json whose source_url is a GitHub pull request, this reads the state the site's
+For every milestone in data/chains.json whose source_url is a GitHub pull request or a GitLab merge request, and (12-23) for
+every row of a signature table (sig_sets) whose source is one, this reads the state the site's
 status text gives (merged, closed or open, and draft when the text says so) and the state GitHub reports
 (GET /repos/{owner}/{repo}/pulls/{n}). A difference is drift: the site says "not merged" about a merged pull request,
-"closed" about one that was merged, "draft" about one that is ready for review, and so on. Nothing is changed here;
+"closed" about one that was merged, "draft" about one that is ready for review, and so on. A table row that lists a scheme as proposed is also out of date when the pull
+request behind it was closed without merging, whatever its note says (THORChain's !5445, closed on 12-21, was still listed as
+a proposal on 12-22). Nothing is changed here;
 the patrol workflow opens (or updates) one issue that lists the drifted pull requests, and a person fixes the text.
 
     python3 scripts/pr_drift.py                        # print the comparison
@@ -16,12 +19,14 @@ import argparse
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 import patrol
 
 ROOT = Path(__file__).resolve().parents[1]
 PR_URL = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/pull/(\d+)(?:[/#?].*)?$')
+MR_URL = re.compile(r'https://(gitlab\.[A-Za-z0-9.-]+)/([A-Za-z0-9_./-]+?)/-/merge_requests/(\d+)(?:[/#?].*)?$')
 # "not merged", "not yet merged", "unmerged", "without merge", "without merging", "none merged", "none of them is merged",
 # "no pull request merged" say a pull request is not merged
 NOT_MERGED = re.compile(r'\bnot (?:yet )?merged\b|\bunmerged\b|\bwithout merg|\bnone (?:of them )?(?:(?:is|are|was|were|has been|have been) )?(?:yet )?merged\b'
@@ -67,12 +72,39 @@ def drift(stored, actual):
 
 
 def linked_prs(chains):
-    """(chain, milestone, repo, number) for every milestone whose source is a GitHub pull request."""
+    """(chain, entry, repo, number) for every milestone and every signature table row whose source is a GitHub pull request or a
+    GitLab merge request (repo is then host/owner/name). A row is given in a milestone's shape, with 'row' set."""
     for c in chains:
-        for m in c.get('milestones') or []:
-            hit = PR_URL.match(m.get('source_url') or '')
+        rows = [{'row': r.get('role'), 'date': r.get('since_date'), 'name': f"{r.get('scheme')} row of the signature table", 'source_url': r.get('source'),
+                 'status': {'en': ' '.join(x for x in ((r.get('since') or {}).get('en'), (r.get('note') or {}).get('en')) if x)}} for r in c.get('sig_sets') or []]
+        for m in (c.get('milestones') or []) + rows:
+            hit, lab = PR_URL.match(m.get('source_url') or ''), MR_URL.match(m.get('source_url') or '')
             if hit:
                 yield c, m, hit.group(1), int(hit.group(2))
+            elif lab:
+                yield c, m, f'{lab.group(1)}/{lab.group(2)}', int(lab.group(3))
+
+
+def row_drift(m, actual):
+    """Why a signature table row is out of date, or None: it lists as proposed what was closed, or says "not merged" of what was merged."""
+    if m['row'] != 'proposed':
+        return None
+    note = (m['status'] or {}).get('en') or ''
+    if actual[0] == 'closed':
+        return 'the table lists it as proposed, and it was closed without merging'
+    if actual[0] == 'merged' and (NOT_MERGED.search(note) or re.search(r'\bopen\b|\bdraft (?:PR|pull request)\b', note, re.I)) and not re.search(r'(?<!not )(?<!un)\bmerged\b', note, re.I):
+        return 'the table says it is not merged, and it was merged'
+    return None
+
+
+def look_up(repo, num):
+    """The pull request in GitHub's shape; a repo that starts with a host is on GitLab."""
+    if not repo.startswith('gitlab.'):
+        return patrol.gh(f'repos/{repo}/pulls/{num}')[0]
+    host, path = repo.split('/', 1)
+    raw, _ = patrol.http(f'https://{host}/api/v4/projects/{urllib.parse.quote(path, safe="")}/merge_requests/{num}')
+    mr = json.loads(raw)
+    return {'merged_at': mr.get('merged_at'), 'state': 'open' if mr['state'] == 'opened' else 'closed', 'draft': bool(mr.get('draft'))}
 
 
 def describe(actual):
@@ -92,19 +124,19 @@ def main():
     for c, m, repo, num in linked_prs(chains):
         n += 1
         stored = stored_state(m)
-        if stored[0] is None:
+        if stored[0] is None and not m.get('row'):
             unread.append((c, m, repo, num))
             continue
         key = (repo, num)
         try:
             if key not in cache:
-                cache[key], _ = patrol.gh(f'repos/{repo}/pulls/{num}')
+                cache[key] = look_up(repo, num)
             actual = github_state(cache[key])
         except Exception as e:  # report and keep going: one failed lookup must not hide the others
             failed.append((c, repo, num, str(e)[:120]))
             continue
-        why = drift(stored, actual)
-        print(f"{c['id']:<20} {repo}#{num:<7} site: {stored[0]}{' (draft)' if stored[1] else '':<8} github: {describe(actual):<13} {'DRIFT: ' + why if why else 'ok'}")
+        why = row_drift(m, actual) if m.get('row') else drift(stored, actual)
+        print(f"{c['id']:<20} {repo}#{num:<7} site: {stored[0] or 'no state'}{' (draft)' if stored[1] else '':<8} github: {describe(actual):<13} {'DRIFT: ' + why if why else 'ok'}")
         if why:
             rows.append((c, m, repo, num, actual, why))
     print(f'{n} linked pull requests, {len(rows)} drifted, {len(failed)} lookups failed, {len(unread)} status texts without a state')
@@ -114,7 +146,7 @@ def main():
                  'A merged or closed pull request does not change a stage by itself: docs/stages.md decides.', '',
                  '| Chain | Pull request | Milestone date | Status text on the site | Difference |', '|---|---|---|---|---|']
         for c, m, repo, num, actual, why in rows:
-            lines.append(f"| {c['name']} | [{repo}#{num}](https://github.com/{repo}/pull/{num}) | {m.get('date') or '—'} "
+            lines.append(f"| {c['name']} | [{repo}#{num}]({m['source_url']}) | {m.get('date') or '—'} "
                          f"| {m['status']['en']} | {why} |")
         if failed:
             lines += ['', 'Lookups that failed this run: ' + ', '.join(f'{repo}#{num} ({err})' for _, repo, num, err in failed)]

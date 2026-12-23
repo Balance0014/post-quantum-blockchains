@@ -11,7 +11,7 @@ Data as of December 22, 2026:
 
 - Of the 69 chains in the CoinGecko top 200 that need upgrading (each with a network of its own), **8** let holders sign with post-quantum keys on mainnet today: Zcash, NEAR Protocol, Sui, Bittensor, Algorand, Pearl, Starknet and Aptos; **16** post-quantum native chains have done so by default since genesis.
 - Of all **97** chains listed, **29** offer post-quantum signatures on mainnet (16 by default, 13 opt-in).
-- **180** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 50 of the 97 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
+- **182** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 50 of the 97 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
 <!-- /summary -->
 
 ## What's in the map
@@ -76,7 +76,7 @@ The images below reproduce the original English edition, including r8's market s
 - **Mochimo** is recorded as PoW, which is what the public node code shows. Its website says the network has moved to PoS, without a date or block height, and that statement is kept as a claim.
 - **QANplatform:** the QANX token trades, but QAN's post-quantum chain is still a testnet.
 - **Starknet:** the 2021 milestone is L2 Mainnet Alpha. The vote on becoming an independent L1 backed research; it didn't approve leaving Ethereum.
-- **Raqcoin:** 2018 is when its predecessor ABCMint launched, not when UOV was added. Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, which has no public break; this repo hasn't analyzed that configuration. Keys made before the upgrade use ABCMint's original Rainbow(16,32,32,32) parameters, publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move, so coins left on them are at risk and should move to new keys.
+- **Raqcoin:** 2018 is when its predecessor ABCMint launched, not when UOV was added. Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274; this repo hasn't analyzed that configuration.
 - **Quantus and qtcchain** both use the ticker QTC. They're different chains, so go by the project ID and the sources.
 
 ## What the data covers

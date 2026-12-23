@@ -6,10 +6,15 @@ from here: `listed()` for the counted set, `watching()` for the watchlist. A pag
 
     "listing": {"status": "watch", "since": "YYYY-MM-DD", "missing": ["independent", ...], "note": {"en": ..., "zh": ...}}
 
+`missing: mainnet_90d` means that we have not confirmed the 90 days, not that they have not passed; `eligible_on` is the first day they
+can be confirmed. So the data and the pages stay true on that day without an edit: no text of a pending chain may state an age that
+changes by itself ("less than 90 days ago", see AGE), and the daily patrol names each chain whose day has come (`due()`).
+
 The rules are public: the page /listing/ and docs/methodology.md. A chain in the CoinGecko top 200 is collected by us. If one under
 watch climbs into the top 200, nothing fails and nothing changes by itself: `top_review()` lists it for a person. When a chain is moved out for good, it is recorded in data/removed.json (see `removed()`).
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +31,7 @@ CRITERIA = ('code', 'mainnet_90d', 'independent', 'represents', 'disclosure')
 BLOCKING = ('code', 'mainnet_90d')
 LABELS = {
     'code': {'en': 'Public node code that anyone can run', 'zh': '节点代码公开，任何人能自己跑节点'},
-    'mainnet_90d': {'en': 'Mainnet running for 90 days in a row', 'zh': '主网连续运行满 90 天'},
+    'mainnet_90d': {'en': 'Our check that mainnet has run for 90 days in a row', 'zh': '由我们核实主网已连续运行满 90 天'},
     'independent': {'en': 'Block data from more than one source', 'zh': '区块数据不止一个来源'},
     'represents': {'en': 'The submitter speaks for the project', 'zh': '提交人能代表项目'},
     'disclosure': {'en': 'Who is responsible, presale and team coins', 'zh': '谁负责、有没有预售、团队留币'},
@@ -81,6 +86,37 @@ def watching(chains):
     return sorted((c for c in chains if is_watch(c)), key=watch_key)
 
 
+# a sentence whose truth depends on the day it is read: an age in days against today
+AGE = re.compile(r'(?:less|fewer|more|under|over|younger|older|short) (?:than|of)? ?(?:\d+|ninety) days\b(?! (?:of|in) )|\b(?:under|over) \d+ days|\b\d+ days (?:ago|old)\b'
+                 r'|not (?:yet )?(?:\d+|ninety) days|(?:不满|未满|不足|不到|没满|还没满|已满|超过)\s*(?:\d+|九十)\s*天|\d+\s*天(?:前|以前|之前)', re.I)
+
+
+def age_errors(chains, holders=None):
+    """Texts of the chains pending listing that state an age in days against today: they go false without anyone touching them."""
+    bad = []
+
+    def walk(o, at):
+        if isinstance(o, dict):
+            for k, x in o.items():
+                if k not in ('searched', 'x_talk', 'supports'):  # our own dated search notes and dated posts
+                    walk(x, f'{at}.{k}')
+        elif isinstance(o, list):
+            for i, x in enumerate(o):
+                walk(x, f'{at}[{i}]')
+        elif isinstance(o, str) and not o.startswith('http') and AGE.search(o):
+            bad.append(f'{at}: "{AGE.search(o).group(0)}" goes false by itself; give the start date instead')
+    for c in chains:
+        if is_watch(c):
+            walk(c, c['id'])
+            walk((holders or {}).get(c['id']) or {}, f"holders.{c['id']}")
+    return bad
+
+
+def due(chains, today):
+    """The chains pending listing whose 90 days can be confirmed by `today` (YYYY-MM-DD), soonest first: a person reviews them."""
+    return [c for c in watching(chains) if 'mainnet_90d' in missing(c) and (c['listing'].get('eligible_on') or '9999') <= today]
+
+
 def missing(chain):
     return list(effective(chain.get('listing')).get('missing') or [])
 
@@ -117,7 +153,7 @@ def listing_errors(chains):
             elif set(m) - set(CRITERIA) or len(set(m)) != len(m):
                 bad.append(f'{cid}: listing.missing takes each of {", ".join(CRITERIA)} at most once')
             if L.get('eligible_on') is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(L.get('eligible_on'))):
-                bad.append(f'{cid}: listing.eligible_on is the day the 90 days of mainnet are reached (YYYY-MM-DD), or absent')
+                bad.append(f'{cid}: listing.eligible_on is the first day the 90 days of mainnet can be confirmed (YYYY-MM-DD), or absent')
             if L.get('eligible_on') and 'mainnet_90d' not in (m or []):
                 bad.append(f'{cid}: listing.eligible_on only goes with a missing mainnet_90d')
             if L.get('source') is not None and not str(L.get('source')).startswith('https://'):

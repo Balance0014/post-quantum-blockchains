@@ -71,7 +71,8 @@ test.describe('watchlist', () => {
     await expect(row.locator('th a img, th a svg, th a .ci, th a [class*=ic]').first()).toBeAttached();
     await expect(row.locator('.wtag')).toHaveCount(0);
     await expect(row.locator('td')).toHaveCount(1);
-    expect(await row.innerText()).not.toMatch(/2026-12-17|Since|起/);
+    // the day it was put on the watchlist is not shown; the day a missing point can first be met is ("from 2026-12-25", "2026-12-25 起")
+    expect(await row.innerText()).not.toMatch(/2026-12-17|Since/);
     expect((await row.locator('td').innerText()).length).toBeLessThan(120);
     // the rule: one short line on a desktop wide enough, no stacked cards
     if ((page.viewportSize() || {}).width >= 1000) expect((await row.boundingBox()).height).toBeLessThan(80);
@@ -84,7 +85,7 @@ test.describe('watchlist', () => {
     const b = await first.locator('th').evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.paddingTop]; });
     expect(b[0]).toBe('0px');
     expect(b[1]).toBe('0px');
-    await expect(page.locator('h1 .wtag')).toBeVisible();
+    await expect(page.locator('.dhead .wtag')).toBeVisible();
   });
 
   test('rules page: the three tests are one numbered list, no bullet on top of the number', async ({ page, u }) => {
@@ -112,7 +113,7 @@ test.describe('watchlist', () => {
     await page.locator('#check-q').fill('zetaphy');
     await page.locator('#check-q').press('Enter');
     await expect(page).toHaveURL(/chains\/zetaphy\/$/);
-    await expect(page.locator('h1 .wtag')).toBeVisible();
+    await expect(page.locator('.dhead .wtag')).toBeVisible();
   });
 
   test('an old make address for a watch chain says it is pending listing and links to the page', async ({ page, u }) => {

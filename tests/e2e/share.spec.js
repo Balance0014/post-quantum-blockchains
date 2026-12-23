@@ -39,9 +39,9 @@ test.describe('Share', () => {
     test(`/${p}: one "Share" button by the title; the image, then the platforms, then the canonical link`, async ({ page, u, lang }) => {
       await page.goto(u(p));
       const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
-      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share under the h1, or
-      // under the lede where one follows the h1 (0.7.6, 专页 12-10: one placement rule; the sitemap test checks every page)
-      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b, h1 + :is(p.lede, p.vw-d, p[data-desc]) + .pg-share .share-b');
+      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share under the lede, or
+      // after the first block where no lede follows the h1 (专页 12-10, 0.7.30: one placement rule; the test of every page checks it)
+      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : '#app .pg-share .share-b[aria-controls="sh-page"]');
       await expect(b).toHaveCount(1);
       await expect(b).toHaveText(lang === 'zh' ? '分享' : 'Share');
       // 0.7.24: no hint written for technical readers in the panel
@@ -181,12 +181,13 @@ test.describe('Updates (/changes/)', () => {
     const asof = new Date(d[0]); expect(Math.round((asof - new Date(d[d.length - 1])) / 864e5)).toBeLessThanOrEqual(90);
     // every row: date, chain link, type tag, one line of text, and its source
     // (a row that stands for several chains, e.g. one joint letter, says how many and links each of them under its text)
-    for (const r of await rows.all()) {
-      const names = r.locator('.lp-names a');
-      if (await names.count()) await expect(r.locator('.lp-c')).toHaveText(new RegExp(`^${await names.count()}\\s?(chains|条链)$`));
-      else await expect(r.locator('.lp-c a')).toHaveCount(1);
-      await expect(r.locator('.ttag')).toHaveCount(1);
-    }
+    // read in one go: about 170 rows, row by row took WebKit over 90 seconds (12-23)
+    const wrong = await rows.evaluateAll((rs) => rs.map((r, i) => {
+      const names = r.querySelectorAll('.lp-names a').length, c = r.querySelector('.lp-c');
+      const chain = names ? new RegExp(`^${names}\\s?(chains|条链)$`).test(c ? c.textContent.trim() : '') : r.querySelectorAll('.lp-c a').length === 1;
+      return chain && r.querySelectorAll('.ttag').length === 1 ? null : `row ${i}: ${r.textContent.trim().slice(0, 80)}`;
+    }).filter(Boolean));
+    expect(wrong).toEqual([]);
     const pos = await page.evaluate(() => ['.rel, .rel-none', '.lp-tab', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos.every((x) => x >= 0)).toBe(true);
     expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
@@ -246,11 +247,11 @@ test.describe('No meta labels in the chrome', () => {
     }
     /* every chain whose signatures have no official wallet or tool: the first line says so */
     await page.goto(u('make/'));
-    const half = await page.evaluate(() => D.chains.filter((c) => c.card.u === 'nowallet' || c.card.u === 'notool').map((c) => c.id));
+    const half = await page.evaluate(() => D.chains.filter((c) => c.card.u === 'nowallet' || c.card.u === 'notool' || c.card.u === 'sdk').map((c) => c.id));
     for (const id of half) {
       await page.goto(u(`chains/${id}/`));
       const t = await page.locator('.dhead [data-shu]').getAttribute('data-t');
-      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*official/);
+      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*(official|only a developer tool)/);
     }
   });
 });
@@ -290,12 +291,21 @@ const sitemapPaths = async (request, lang) => {
 };
 
 for (let part = 0; part < SHARE_PARTS; part++) {
-test(`Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
+test(`Every page people can share has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
   test.setTimeout(180000);
   let paths = await sitemapPaths(request, lang);
   expect(paths.length).toBeGreaterThan(100);
-  paths.push(`${lang === 'zh' ? 'zh/' : ''}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
+  const pre = lang === 'zh' ? 'zh/' : '';
+  // 0.7.30: /view/, the pages about one designer and those about one pair of chains left the sitemap; people still share them
+  paths.push(`${pre}view/`);
+  for (const kind of ['designers', 'compare']) {
+    const html = await (await request.get(`${pre}${kind}/`)).text();
+    const subs = [...new Set([...html.matchAll(new RegExp(`href="[^"]*/${pre}${kind}/([a-z0-9-]+)/"`, 'g'))].map((m) => `${pre}${kind}/${m[1]}/`))];
+    expect(subs.length, `${kind}: the index page links its pages`).toBeGreaterThan(10);
+    paths.push(...subs);
+  }
+  paths.push(`${pre}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
   if (!fullShare()) {
     test.skip(part > 0, 'PR CI samples one page of each type in the first part; FULL_SHARE=1 walks every page');
     paths = sampleByType(paths);
@@ -319,7 +329,10 @@ test(`Every page in the sitemap has "Share" after its title and lede, in one but
       if (r(sh).top < r(h1).bottom - 1) out.push('share above the end of the title');
       if (lede && r(sh).top < r(lede).bottom - 1) out.push('share above the end of the lede');
       const h2 = document.querySelector('#app h2');
-      if (h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
+      if (lede && h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
+      // 0.7.30: something that answers the title comes before Share, in the page's text order too
+      const gap = document.createRange(); gap.setStartAfter(h1); gap.setEndBefore(sh);
+      if (gap.toString().trim().length < 4) out.push('share before the answer');
       const bs = [...sh.querySelectorAll('.share-b, .mk-b')].filter((e) => e.closest('.pg-share, .share') && !e.closest('[role="menu"], .pop')).map((e) => { const c = getComputedStyle(e); return `${Math.round(r(e).height)}px/${c.borderTopLeftRadius}/${c.fontSize}`; });
       if (new Set(bs).size > 1) out.push(`buttons differ: ${bs.join(' vs ')}`);
       return out;
@@ -702,17 +715,19 @@ test(`The facts behind a page's image and behind its text are identical on every
   }
   if (fullShare()) expect(hitsChecked).toBeGreaterThan(100 / SHARE_PARTS);
   await page.goto(pre);
-  const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
+  // a network status no chain has today keeps its page (0.7.30), but the home has no list to share then
+  const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top' && v.ids.length).map((v) => [v.k, v.v, v.slug]));
   expect(views.length).toBeGreaterThan(30);
   for (const [k, v, slug] of mine(views, 6)) {
     await page.goto('about:blank');
     await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
-    const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
+    const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, n: filtered().length, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
     // a retired filter (0.7.25: availability, native and testnet-only paths, "n/a" audits, no scheme) still has its /view/ page so
     // old links do not break, but the home reads it as today's filter or drops it: that page is not the list's Share any more
     if (o.on.join('&') !== `${k}=${v}`) continue;
     const sf = await factsOn(request, `${pre}view/${slug}/`, bad);
     if (!sf) continue;
+    if (k === 'net' && sf.n !== +(o.n || 0)) sf.n = o.n; // the page counts on the reader's clock too, and says the same (pages.spec.js, the 36-hour rule)
     const said = await page.evaluate((sf) => PQSay.of(sf).post, sf);
     viewsChecked++;
     if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);

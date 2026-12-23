@@ -46,6 +46,10 @@ class Query(unittest.TestCase):
         self.assertIn('is:merged merged:>=2026-12-15', q)
         self.assertIn('XMSS', q)
 
+    def test_dogecoin_proposals_and_the_bramble_wallet_are_watched(self):
+        for repo in ('dogecoin/dips', 'starknet-innovation/bramble'):
+            self.assertIn(repo, N.SCOPES)
+
     def test_search_runs_every_group_pauses_between_requests_and_drops_duplicates(self):
         real, calls, pauses = patrol.gh, [], []
         try:

@@ -22,6 +22,7 @@ import concurrent.futures
 import gzip
 import html
 import json
+import random
 import re
 import sys
 import time
@@ -102,7 +103,7 @@ PAGE_INTERVAL = 0.1
 
 
 def og_image_problems(base, seed=None):
-    """Every sitemap page, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 as images; and
+    """Every sitemap page and a sample of the pages that left it, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 as images; and
     every card address the site has ever published (data/og-published.json) still answers (12-10: until then each deploy
     moved every card and the addresses X had cached answered 404)."""
     locs = []
@@ -111,6 +112,18 @@ def og_image_problems(base, seed=None):
         if code != 200:
             return [f'{name} answered {code}']
         locs += [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
+
+    # 0.7.30: pages about one designer or one pair of chains left the sitemap and are still shared: a random sample of each, from the
+    # index pages that link them, and the grouped list /view/
+    rnd = random.Random(seed)
+    for pre in ('', 'zh/'):
+        locs.append(f'{base}{pre}view/')
+        for kind in ('designers', 'compare'):
+            code, page = get(f'{base}{pre}{kind}/', TWITTERBOT)
+            subs = sorted(set(re.findall(rf'href="[^"]*/{pre}{kind}/([a-z0-9-]+)/"', page))) if code == 200 else []
+            if code == 200 and not subs:
+                return [f'{base}{pre}{kind}/ links none of its pages']
+            locs += [f'{base}{pre}{kind}/{s}/' for s in rnd.sample(subs, min(6, len(subs)))]
 
     limited = []  # 12-22: a 429 here is "not checked", as for the cards below (the 12-22 run failed on 3 change pages that answered 429)
     pacer, images = OGP.Pacer(PAGE_INTERVAL), {}
@@ -151,7 +164,7 @@ def og_image_problems(base, seed=None):
         asked = len(locs) + len(images)
         bad.append(f'only {asked - len(limited)} of {asked} page and image addresses could be checked '
                    f'({len(limited)} answered 429): too few to say the link previews work')
-    print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)"
+    print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} pages: the sitemap's and a sample of the others (as Twitterbot): {len(bad)} problem(s)"
           + (f'; {len(limited)} address(es) answered 429, not judged' if limited else ''))
     # 12-15: not all 6,290 at once (GitHub Pages answered 629 of them with 429, and issues #57 and #62 called that "stopped
     # answering"): every address of the current version and a random sample of the older ones, paced; a 429 is "not checked"

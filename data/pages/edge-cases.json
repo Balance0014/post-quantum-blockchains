@@ -2,7 +2,7 @@
  "slug": "edge-cases",
  "group": "research",
  "foot": "about",
- "updated": "2026-12-09",
+ "updated": "2026-12-23",
  "nav": {
   "en": "Edge cases",
   "zh": "边界案例"
@@ -98,7 +98,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A merged proposal (still a draft) gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the public testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
+      "en": "A merged proposal (still a draft) gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on a public testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
       "zh": "有已合并的提案（仍是草案），所以是阶段 2。阶段 3 要求持币人能在公共测试网上用抗量子签名授权转账；隐藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
      }
     }
@@ -150,8 +150,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Three Falcon-512 account classes are declared on mainnet: two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, and S2morrow, published by an individual developer. None has a published audit.",
-      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 3 个 Falcon-512 账户类：两个来自 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版），一个是个人开发者发布的 S2morrow。三个都没有公开的审计报告。"
+      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Four post-quantum account classes are declared on mainnet: two Falcon-512 classes from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, S2morrow, published by an individual developer, and the class of the Bramble wallet. None has a published audit.",
+      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 4 个抗量子账户类：两个是 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版）的 Falcon-512 账户类，一个是个人开发者发布的 S2morrow，一个是 Bramble 钱包的账户类。4 个都没有公开的审计报告。"
      }
     },
     {
@@ -175,6 +175,46 @@
      }
     }
    ]
+  },
+  {
+   "id": "test-networks",
+   "h": {
+    "en": "Ethereum, Solana and Hyperliquid: which test network counts for stage 3",
+    "zh": "以太坊、Solana 和 Hyperliquid：哪种测试网能算到阶段 3"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "list": [
+      {
+       "en": "Ethereum: hegota-devnet-0, a developer network for the next upgrade, accepts transfers signed only with leanSPHINCS. Sepolia and Hoodi do not.",
+       "zh": "以太坊：为下次升级搭的开发网络 hegota-devnet-0，接受只用 leanSPHINCS 签名的转账；Sepolia 和 Hoodi 都不行。"
+      },
+      {
+       "en": "Solana: Edgenet, a separate cluster that may be short-lived, accepts transactions signed with ML-DSA-44.",
+       "zh": "Solana：单独的测试集群 Edgenet 接受用 ML-DSA-44 签名的交易，它可能只开一段时间。"
+      },
+      {
+       "en": "Hyperliquid: its testnet accepts the setting for a second, SLH-DSA key. We found no address that uses it, and the node code is not public.",
+       "zh": "Hyperliquid：测试网接受登记第二把 SLH-DSA 密钥的操作；我们没找到用上它的地址，节点代码也没有公开。"
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "A test network counts when the project runs it on the chain's own protocol and anyone can use it, for as long as it runs (rule 6). So Ethereum and Solana are at stage 3. Hyperliquid stays at stage 2 until the chain itself shows such a key in use (rule 8).",
+      "zh": "测试网由项目方运行、跑这条链自己的协议、任何人都能用，就算数，前提是它还在运行（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥真的在用（规则 8）。"
+     }
+    }
+   ],
+   "faq": false
   },
   {
    "id": "categories",

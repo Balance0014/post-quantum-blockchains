@@ -32,6 +32,8 @@ LINE_ANCHOR = re.compile(r'https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/b
 EVENT_DATED = {
     # genesis time 2026-09-30 23:00 UTC is stated in the release notes; the release itself was published on 2026-10-03 (issue 17)
     ('qtcchain', '2026-09-30', 'https://github.com/qtcchain/qtc/releases/tag/v0.1.0'): 'the release notes give the genesis time, 2026-09-30 23:00 UTC; the release was published 2026-10-03',
+    # Hooke's testnet time is in the release notes; the release itself was published on 2026-12-17 and has its own entry (issue 151)
+    ('bnb-chain', '2026-12-21', 'https://github.com/bnb-chain/bsc/releases/tag/v1.8.3'): 'the release notes set Hooke on the Chapel testnet for 2026-12-21 06:30 UTC; the release was published 2026-12-17',
 }
 
 

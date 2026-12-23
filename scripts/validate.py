@@ -12,6 +12,7 @@ from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
+import answer as ANS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -186,6 +187,9 @@ def timeline_errors(c):
             out.append(f'{cid}: pq_tool is recorded for stage 4 chains only')
         if not ((t.get('name') or '').strip() and urlsplit(t.get('url') or '').scheme=='https'):
             out.append(f'{cid}: pq_tool needs a name and the https url of the source that shows it')
+        # 0.7.30: who can use it decides whether the page may say "Partly" (scripts/answer.py): a wallet, a command, or a developer library only
+        if t.get('use') not in ANS.TOOL_USES:
+            out.append(f"{cid}: pq_tool.use must say who can use it, one of {', '.join(ANS.TOOL_USES)}")
     elif c.get('stage')==4:
         for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
             if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
@@ -353,12 +357,32 @@ def validate_chains():
         require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
         require(av is None or c['stage']==4,f'avail only on a stage 4 chain: {cid}')
         require(c['network_status']=='mainnet' or c['stage']<=3,f'Stage 4 and 5 need a mainnet: {cid}')
+        # 0.7.30: below stage 3 the "Public audit" box says what post-quantum signature code there is; a chain whose own record names code states it
+        pc=c.get('pq_code')
+        require(pc in (None,'none','unmerged','branch','merged','demo','private','closed','running'),f'pq_code is none, unmerged, branch, merged, demo, private, closed or running: {cid}')
+        require(pc is None or c['stage']<3,f'pq_code only below stage 3; from stage 3 record the audit: {cid}')
+        named=[m['name'][:70] for m in c['milestones'] if m['type']=='code' and m.get('pq')=='core']+[s['scheme'] for s in c.get('sig_sets') or [] if s.get('role') in ('experimental','testnet','verify')]
+        require(c['stage']>2 or pc or not named,f'{cid}: the page would say there is no post-quantum signature code, but its record names some ({named[:2]}); write pq_code')
         for f in ['algo','holder_can_use_today','consensus','stage_basis']:
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        # 0.7.30: a stage 3 rating names the test network it rests on and what kind it is, on the page, in the share texts and in the daily check
+        tn=c.get('test_network')
+        require((tn is not None)==(c['stage']==3),f'test_network goes with stage 3, and only there: {cid}')
+        if tn:
+            bilingual(tn['kind'],f'{cid}.test_network.kind')
+            require(all(tn['name'] in c['stage_basis'][l] for l in ('en','zh')),f'{cid}: the stage basis names the test network it rests on ({tn["name"]}), in both languages')
+            if tn.get('ended'):  # the day a person confirmed that the network ended (docs/stages.md rule 6): the page says so
+                require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',tn['ended']) and 'ended' in c['stage_basis']['en'] and '结束' in c['stage_basis']['zh'],f'{cid}: test_network.ended is a date, and the stage basis says that the network ended')
+            held=((read('stage-triggers.json')['chains'].get(cid) or {}).get('holds') or {}).get('network')
+            require(held==tn['name'],f'{cid}: the daily check (data/stage-triggers.json holds) reads {held}, the page rests on {tn["name"]}')
         if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)
             bilingual(c['algo_label'],f'{cid}.algo_label')
+        elif c['stage']==3:  # the page writes "On testnet: <every scheme>", so each one must be on a testnet (12-23: TRON's ML-DSA-44 was only built)
+            for chip,words in (('fips204',('ml-dsa','dilithium')),('falcon',('falcon','fn-dsa')),('fips205',('slh-dsa','sphincs'))):
+                roles={s['role'] for s in c.get('sig_sets') or [] if any(w in s['scheme'].lower() for w in words)}
+                require(chip not in c['algo_chips'] or not roles or roles&{'testnet','default','selectable'},f'{cid}: the page would say "On testnet" for {chip}, but its signature table says {sorted(roles)}; write algo_label')
         # an optional link from the stage text to a section of the method page
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
@@ -627,6 +651,9 @@ def validate_chains():
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')
+        if c.get('avail_note') is not None:  # a deployment the project reports and we have not confirmed: the page may not say "none yet"
+            bilingual(c['avail_note'],f'{cid}.avail_note')
+            require(c.get('algo_label') is not None and c['stage']<4,f'avail_note goes with an algo_label, below stage 4: {cid}')
         if (c.get('exposure') or {}).get('explain') is not None:
             bilingual(c['exposure']['explain'],f'{cid}.exposure.explain')
         w7=c.get('x_community_7d_window')
@@ -814,7 +841,46 @@ def restage_errors(chains,history):
             newest=max(x['date'] for x in c['checks'] if x.get('date'))
             if newest<last[cid]:
                 out.append(f'{cid}: newest check {newest} is older than the last stage change {last[cid]} (re-check the other fields)')
+        # 0.7.30: the updates page dates a stage change by the timeline row with the same source; a raise without one showed the day we rated it
+        for h in (history.get('changes') or {}).get(cid) or []:
+            if h['date']>='2026-12-23' and h.get('from') is not None and h['to']>h['from'] and h.get('source_url') not in {m.get('source_url') for m in c.get('milestones') or []}:
+                out.append(f"{cid}: the stage change of {h['date']} cites {h.get('source_url')}, which no timeline row has: the updates page cannot say when it happened")
     return out
+
+# 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
+# recorded tool; the reason after it (`answer`), the signature used now (`signs`) and the plan's timing (`when`) are the chain's own
+# data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
+ANSWER_MAX={'en':115,'zh':46}
+SCHEMES=re.compile(r'ML-DSA(?:-\d+)?|SLH-DSA|ML-KEM|FN-DSA|Falcon(?:-\d+)?|SPHINCS\+|XMSS|WOTS\+|Dilithium\d?|HAWK|UOV|Rainbow|Lamport|Winternitz|ECDSA|Schnorr|[Ee]d25519|[Ss]r25519|secp256k1|BLS')
+OPENS_YES=re.compile(r'(?i)^(?:yes|no|partly|not yet)\b|^(?:能|不能|还不能|部分能)[，。：]')
+def answer_errors(chains,holders):
+    out=[]
+    for c in chains:
+        cid,h=c['id'],holders.get(c['id']) or {}
+        own=json.dumps(c,ensure_ascii=False)+json.dumps({k:v for k,v in h.items() if k not in ('answer','signs','when')},ensure_ascii=False)
+        for k in ('answer','signs','when'):
+            x=h.get(k)
+            if x is None:
+                if k=='answer':
+                    out.append(f'{cid}.answer: missing: the reason that follows Yes, Partly or Not yet at the top of its page')
+                if k=='signs':  # 0.7.30: found in the node code or official documentation for every chain, with its source
+                    out.append(f'{cid}.signs: missing: the signature ordinary accounts use today, from the node code or official documentation')
+                continue
+            for lang in ('en','zh'):
+                t=(x.get(lang) or '').strip()
+                if not t:
+                    out.append(f'{cid}.{k}.{lang}: empty'); continue
+                if len(t)>ANSWER_MAX[lang]:
+                    out.append(f'{cid}.{k}.{lang}: {len(t)} characters, at most {ANSWER_MAX[lang]}: {t}')
+                if k=='answer' and (OPENS_YES.search(t) or not t.endswith('。' if lang=='zh' else '.')):
+                    out.append(f'{cid}.answer.{lang}: give the reason as a sentence, without the word that comes before it: {t}')
+                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # "Partly" with a vague reason says nothing
+                    out.append(f'{cid}.answer: stage 4 answers "Partly", so the reason names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
+                new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()}|{y for y in re.findall(r'20\d\d',t) if y not in own})
+                if new:
+                    out.append(f"{cid}.{k}.{lang}: names {', '.join(new)}, which the chain's own record does not: add the sourced fact there first")
+    return out
+
 
 def stage_text_errors(chains,holders,edge):
     """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
@@ -856,7 +922,7 @@ def now_texts(c,holders,lines):
     rw=c.get('recent_work') or {}
     add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
     h=holders.get(cid) or {}
-    for f in ('today','signal','action','signal_items'): add(f'holders.json {cid}.{f}',h.get(f))
+    for f in ('today','signal','action','signal_items','answer','signs','when'): add(f'holders.json {cid}.{f}',h.get(f))
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
     return out
@@ -890,6 +956,31 @@ def done_step_errors(chains,holders,lines,today):
                     for n in PRNUM.findall(clause):
                         mer=[m for m in rows if ((m.get('status') or {}).get('en') or '').lower().startswith('merged') and re.search(r'(?:pull request|PR) #'+n+r'\b|/pull/'+n+r'\b',row_text(m),re.I)]
                         if mer: out.append(f'{where}: says pull request #{n} is not merged, but the {mer[-1]["date"]} row records the merge: {t[:110]}')
+    return out
+
+# 0.7.30: a scheme or parameter set that only milestones we have not read or confirmed name (Bittensor's ML-DSA-44 block signatures:
+# the project's docs) is attributed wherever a sentence about now names it, never stated flatly
+UNREAD=re.compile(r'not (?:yet )?(?:read|confirmed|verified) by us|could not (?:confirm|read|verify)|^Announced; not confirmed',re.I)
+SAID={'en':re.compile(r"\b(?:docs?|documentation|document(?:s|ed)|says?|states?|stated|reports?|reported|per|according|announced|scheduled|approved|confirm(?:ed)?|voted?|ships)\b",re.I),
+      'zh':re.compile(r'文档|称|据|声明|宣布|排期|排在|投票|核实|确认|提供')}
+PARAM=re.compile(r'(?:ML-DSA|SLH-DSA|Falcon|FN-DSA|ML-KEM)-[A-Z0-9]+(?:-[0-9a-z]+)*')
+def unread_claim_errors(chains,holders,today):
+    """A sentence about now that states flatly what only an unread or unconfirmed milestone says."""
+    out=[]
+    for c in chains:
+        read_,unread=set(),set()
+        for m in past_rows(c,today):
+            t=' '.join(str(m.get(k) or '') for k in ('name','zh'))
+            (unread if UNREAD.search((m.get('status') or {}).get('en') or '') else read_).update(PARAM.findall(t))
+        only=unread-read_
+        if not only: continue
+        h=holders.get(c['id']) or {}; four=c.get('four') or {}
+        for where,x in [('chains.json '+k,c.get(k)) for k in ('stage_basis','algo','holder_can_use_today')]+[('chains.json four.'+k,four.get(k)) for k in ('today','can')]+[('holders.json '+k,h.get(k)) for k in ('answer','signs','today','action')]:
+            for lang in ('en','zh'):
+                for clause in re.split(r'[;；。]|\.\s',((x or {}).get(lang) or '') if isinstance(x,dict) else ''):
+                    hit=[p for p in PARAM.findall(clause) if p in only]
+                    if hit and not SAID[lang].search(clause):
+                        out.append(f"{where} {c['id']}.{lang}: states {hit[0]} flatly, but its milestone says we have not read or confirmed it; name who says so: {clause.strip()[:110]}")
     return out
 
 PROP=re.compile(r'\b(SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?(\d+)\b')
@@ -1082,11 +1173,15 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
     bad=done_step_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
     require(not bad,'A sentence about now promises a step the timeline records as done (0.7.29):\n'+'\n'.join('  '+x for x in bad))
+    bad=unread_claim_errors(read('chains.json')['chains'],read('holders.json'),today)
+    require(not bad,'A flat statement about something its own milestone says we have not read or confirmed (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=proposal_status_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
     require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
@@ -1098,6 +1193,8 @@ def validate():
     import listing
     bad=listing.listing_errors(read('chains.json')['chains'])+listing.listing_errors(read('projects.json')['projects'])
     require(not bad,'Listing bar (data/chains.json "listing"):\n'+'\n'.join('  '+x for x in bad))
+    bad=listing.age_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'A chain pending listing states an age that goes false by itself (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
     require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
     require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')

@@ -35,12 +35,22 @@ class Walk(unittest.TestCase):
         S.OGP.live, S.OGP.judge = lambda base, seed=None: {'limited': []}, lambda res: ('cards ok', [])
         self.asked, self.pages = [], {f'{BASE}p{i}/': PAGE.format(f'{BASE}p{i}/card.png') for i in range(30)}
         S.PAGE_INTERVAL = 0
+        # 0.7.30: the grouped list and two pages behind each index left the sitemap and are walked too: 30 + 2 + 8 pages, each with its image
+        self.index = {}
+        for pre in ('', 'zh/'):
+            behind = [f'{pre}view/']
+            for kind in ('designers', 'compare'):
+                behind += [f'{pre}{kind}/one/', f'{pre}{kind}/two/']
+                self.index[f'{BASE}{pre}{kind}/'] = ''.join(f'<a href="/b/{pre}{kind}/{s}/">' for s in ('one', 'two'))
+            self.behind = {**getattr(self, 'behind', {}), **{BASE + u: PAGE.format(BASE + u + 'card.png') for u in behind}}
 
         def get(url, ua=None):
             if url.endswith('sitemap.xml'):
                 return 200, ''.join(f'<loc>{u}</loc>' for u in self.pages)
+            if url in self.index:
+                return 200, self.index[url]
             self.asked.append(url)
-            return 200, self.pages[url]
+            return 200, {**self.pages, **self.behind}[url]
 
         def head(url, ua=None):
             self.asked.append(url)
@@ -52,8 +62,8 @@ class Walk(unittest.TestCase):
 
     def test_each_page_and_each_image_is_asked_once(self):
         self.assertEqual(S.og_image_problems(BASE), [])
-        self.assertEqual(len(self.asked), 60)
-        self.assertEqual(len(set(self.asked)), 60)
+        self.assertEqual(len(self.asked), 80)
+        self.assertEqual(len(set(self.asked)), 80)
 
     def test_every_request_waits_its_turn(self):
         made = []
@@ -67,7 +77,7 @@ class Walk(unittest.TestCase):
                 self.waits += 1
         S.OGP.Pacer, S.PAGE_INTERVAL = Pacer, 0.1
         S.og_image_problems(BASE)
-        self.assertEqual([(p.interval, p.waits) for p in made], [(0.1, 60)])
+        self.assertEqual([(p.interval, p.waits) for p in made], [(0.1, 80)])
 
     def test_a_page_without_its_image_fails_and_says_what_came_back(self):
         self.pages[BASE + 'p3/'] = '<html><title>Unicorn!</title>'

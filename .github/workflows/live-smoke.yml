@@ -1,5 +1,5 @@
 name: Live site check
-# Every day at 06:30 UTC, and on demand: opens the PUBLISHED site in a real browser (tests/e2e/live.spec.js, English, desktop)
+# After every completed Website deployment, twice a day, and on demand: opens the PUBLISHED site in a real browser (tests/e2e/live.spec.js, English, desktop)
 # and does what a visitor does: check a coin, open its page, open the attention page, open the citation popover. Then
 # scripts/smoke_live.py checks that the pages and the data file answer and carry one data version.
 # When it fails, .github/workflows/ops-alert.yml opens (or updates) an issue labelled "ops"; the next green run closes it.
@@ -9,6 +9,12 @@ on:
     # 12-22: GitHub drops or delays scheduled runs (12-14 and 12-22 06:37Z never started; others ran 6 to 17 hours late). A second start
     # twelve hours later means one dropped run leaves a gap of about a day, not two. Same job, same concurrency group.
     - cron: '47 18 * * *'
+  # 12-22: and by itself after each deployment. GitHub sometimes drops a scheduled run, and a deployment is when the site
+  # changes; the daily patrol deploys, so a day with no scheduled run still has a check. A failed deployment changed
+  # nothing, so its jobs are skipped (ops-alert.yml ignores a skipped run and already reports the failed Website run).
+  workflow_run:
+    workflows: ['Website']
+    types: [completed]
   workflow_dispatch:
     inputs:
       base_url:
@@ -18,10 +24,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: live-smoke
+  # a run that will be skipped waits in a group of its own, so it can't push a real one out of the queue
+  group: live-smoke-${{ github.event.workflow_run.conclusion || 'success' }}
   cancel-in-progress: false
 jobs:
   live:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -51,6 +59,7 @@ jobs:
   # Full share-page coverage: pull-request CI samples one page of each type (P105); this daily job walks every
   # sitemap page against the published site, in six parts, in English and Chinese.
   share-full:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:

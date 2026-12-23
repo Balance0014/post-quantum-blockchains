@@ -29,10 +29,41 @@ class FamilyInUse(unittest.TestCase):
 
     def test_aptos_chips_say_ml_dsa_is_only_proposed(self):
         self.assertEqual(B.scheme_roles(chain(4, SETS)), {'mldsa': 'proposed'})
-        self.assertEqual(B.scheme_roles(chain(3, SETS)), {})
+        self.assertEqual([k for k, _ in B.schemes(chain(4, SETS))], ['slhdsa', 'mldsa'])
         src = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
-        self.assertIn('(sr[a[0]] ? 1 : 0) - (sr[b[0]] ? 1 : 0)', src)  # the chips put what is in use first
+        self.assertEqual(src.count('ssTag(c, '), 3)  # the table's and the page's tags, the Algorithm section and the comparison page
+        self.assertNotIn('ssText(c, k, st, true)', src)  # no place names a scheme without its role
         self.assertEqual(src.count('role_not_live: {'), 2)
+
+    def test_below_stage_3_all_proposals_share_one_tag(self):
+        both = [dict(s, role='proposed') for s in SETS]
+        self.assertEqual(B.scheme_roles(chain(2, both)), {})  # the page's one "Proposed" tag says it
+        self.assertEqual(B.scheme_roles(chain(2, [both[0], dict(both[1], role='testnet')])), {'slhdsa': 'proposed', 'mldsa': 'testnet'})
+
+    def test_first_scheme_is_one_the_chain_uses(self):
+        """0.7.30: the home table led Aptos, QRL, Tidecoin and TRON with ML-DSA, which none of them uses. Stage 4 and 5: on mainnet; stage 3: on its
+        public testnet. A scheme that is not in use on mainnet carries its role, so its tag says so."""
+        data = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
+        key = lambda s: next((k for w, k in B.SET_KEY if w in s['scheme'].lower()), None)
+        seen = 0
+        for c in data:
+            if c['stage'] < 3:
+                continue
+            use = B.LIVE_ROLES if c['stage'] >= 4 else ('testnet',)
+            sets = c.get('sig_sets') or []
+            live, first, roles = {key(s) for s in sets if s['role'] in use}, B.schemes(c)[0][0], B.scheme_roles(c)
+            self.assertTrue(live, f"{c['id']}: stage {c['stage']} but no signature set is in use")
+            self.assertTrue(first in live or None in live, f"{c['id']}: its first tag is {first}, in use are {live}")
+            for k, _ in B.schemes(c):
+                on_mainnet = any(key(s) == k and s['role'] in B.LIVE_ROLES for s in sets) or not any(key(s) == k for s in sets)
+                self.assertEqual(k in roles, not on_mainnet or c['stage'] == 3, f"{c['id']}: the tag of {k} says {roles.get(k)}")
+            seen += 1
+        self.assertGreater(seen, 40)
+
+    def test_the_home_table_gets_the_same_roles_as_the_chain_page(self):
+        src = (ROOT / 'scripts' / 'build_site.py').read_text(encoding='utf-8')
+        body = src[src.index('def home_view(v, lang):'):]
+        self.assertIn("h['srole'] = v['srole']", body[:body.index('\ndef ')])
 
     def test_below_stage_4_nothing_is_filtered(self):
         self.assertIsNone(B.live_families(chain(3, SETS)))

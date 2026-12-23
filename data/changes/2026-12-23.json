@@ -1,0 +1,769 @@
+{
+ "date": "2026-12-23",
+ "kind": "corrections",
+ "version": "0.7.30",
+ "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish",
+  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，Bitcoin SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正"
+ },
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "Stage 2 → 3: a developer network accepts it",
+    "zh": "阶段 2 → 3：开发网络已能用"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "hegota-devnet-0, a public developer network for the Hegotá upgrade, accepts transfers authorized only by a leanSPHINCS signature; we read one from the network. It is not on Sepolia, Hoodi or mainnet, and holders have nothing to do.",
+     "zh": "为 Hegotá 升级搭的公开开发网络 hegota-devnet-0，已接受只靠 leanSPHINCS 签名授权的转账；我们从该网络读到一笔。Sepolia、Hoodi 和主网都没有，持币人现在不用做什么。"
+    },
+    {
+     "field": "data",
+     "en": "The page now gives all three dates side by side: Ethlabs' target of H1 2027, the Foundation's preference for Hegotá on mainnet in Q1 2027, and that core developers have set no date.",
+     "zh": "页面现在把三种说法并列：Ethlabs 的目标是 2027 年上半年，以太坊基金会倾向 2027 年第一季度让 Hegotá 上主网，核心开发者还没有定日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Rewrote the 14 Dec 2026 row for the developer network.",
+     "zh": "按开发网络的情况改写 2026-12-14 一行。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "Stage 1 → 3: a separate test cluster is open",
+    "zh": "阶段 1 → 3：单独的测试集群已开放"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Edgenet, a separate test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included. It may be short-lived, and it is not Solana's regular testnet, devnet or mainnet. We had written that no public test network was confirmed.",
+     "zh": "Solana 基金会 12 月 17 日开放的单独测试集群 Edgenet，接受用 ML-DSA-44 签名的交易，手续费也由它付。它可能只运行一段时间，也不是 Solana 平时的测试网、devnet 或主网。此前页面写着没有核实到公开测试网。"
+    },
+    {
+     "field": "data",
+     "en": "The target for signatures on mainnet is now February 2027, not 31 March 2027.",
+     "zh": "主网签名的目标改为 2027 年 2 月，不再是 2027-03-31。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row and marked the older target date in the 3 and 14 Dec rows.",
+     "zh": "补上 2026-12-17 一行，并在 12 月 3 日和 14 日两行注明旧目标已被替换。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "Stage 1 → 3: AlphaNet has it switched on",
+    "zh": "阶段 1 → 3：AlphaNet 已启用"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet, and no scheme has been chosen.",
+     "zh": "XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥；我们读了它的功能列表。此前把 AlphaNet 记为未核实。Testnet、Devnet 和主网都没有，也还没有选定用哪种方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Reworded the 3 and 16 Dec 2026 rows.",
+     "zh": "改写 2026-12-03 和 2026-12-16 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "Stage 1 → 2: a testnet-only key, documented",
+    "zh": "阶段 1 → 2：文档写明的测试网密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that no proposal or code exists. That is out of date: the documentation and an example of 17 December specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. We found no address with such a key, and the node's code is not public.",
+     "zh": "此前写着还没有提案或代码，已经过时：官方文档和 12 月 17 日的示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。我们没找到已设置这种密钥的地址，节点代码也没有公开。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row.",
+     "zh": "补上 2026-12-17 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "Stage 1 → 2: a node release specifies signature checks for contracts",
+    "zh": "阶段 1 → 2：节点版本写明了合约验签"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. On 23 December mainnet switched both signature checks on. They are for contracts; holders cannot sign a transfer with them.",
+     "zh": "此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。主网 12 月 23 日打开了两项验签功能。它们是给合约用的，持币人不能用它们给转账签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec and 23 Dec 2026 rows; the 12 Dec row now says the checks are on in the testnet.",
+     "zh": "补上 2026-12-18 和 2026-12-23 两行；12 月 12 日那行改为测试网已启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "Stage 0 → 1: a roadmap was published",
+    "zh": "阶段 0 → 1：公布了路线图"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The BSV Association published a post-quantum roadmap on 22 December: hash-based scripts and an opt-in wallet by 31 March 2027, with no change to the protocol. The scripts are experimental and not audited.",
+     "zh": "BSV 协会 12 月 22 日公布抗量子路线图：到 2027-03-31 做好哈希签名脚本和可自选的钱包，协议不变。这些脚本是实验性的，没有审计。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row.",
+     "zh": "补上 2026-12-22 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "terra-classic",
+   "short": {
+    "en": "Stage 0 → 1: a roadmap opened for discussion",
+    "zh": "阶段 0 → 1：路线图在讨论"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said there was no research, roadmap or proposal. That was wrong: a core developer opened an informal post-quantum roadmap on the forum on 5 May 2026. It has no vote, no date and no code. We had searched only the code repository.",
+     "zh": "此前写着没有研究、路线图或提案，这不对：一名核心开发者 2026-05-05 在论坛发起了非正式的抗量子路线图讨论，没有投票、日期和代码。我们此前只查了代码库。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 May and 8 Dec 2026 rows.",
+     "zh": "补上 2026-05-05 和 2026-12-08 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "Two upgrade proposals for mainnet",
+    "zh": "两个主网升级提案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Vienna A and Vienna B, submitted to governance on 18 December, would switch ML-DSA-44 keys on for mainnet around 25 February 2027 if one passes. The page also says now that Quantumnet, the network its stage rests on, is experimental and runs a branch build of the node.",
+     "zh": "12 月 18 日提交治理的 Vienna A 和 Vienna B，若通过其中一个，约 2027-02-25 在主网打开 ML-DSA-44 密钥。页面同时写明：评级依据的 Quantumnet 是实验网络，运行的是节点的分支构建版。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row.",
+     "zh": "补上 2026-12-18 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "The contributors' January 2027 target",
+    "zh": "贡献者的 2027 年 1 月目标"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page gave no date. A contributor's roadmap of 13 December targets the end of January 2027 for a hard fork with hash-based signatures. It is a target, not a decision: the code branch still sets mainnet activation to never, and no KIP covers it, so the stage stays 1.",
+     "zh": "页面此前没写时间。一位贡献者 12 月 13 日的路线图把带哈希签名的硬分叉目标定在 2027 年 1 月底。这是目标，不是决定：代码分支仍把主网激活设为「从不」，也没有对应的 KIP，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 13 Dec 2026 roadmap row.",
+     "zh": "补上 2026-12-13 的路线图一行。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "Draft roadmap: accounts would keep their address",
+    "zh": "路线图草案：账户保留地址换密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said there is no in-place migration and that a timeline was still due. Cosmos Labs' draft roadmap of 21 December plans exactly that: an account changes its key and keeps its address, with a Hub target of the end of H1 2027. It is open for feedback until 5 January 2027, and the code is not merged, so the stage stays 1.",
+     "zh": "页面此前写着不能原地迁移、时间表还没公布。Cosmos Labs 12 月 21 日的路线图草案计划的正是原地换密钥、保留地址，Hub 目标是 2027 年上半年底。草案征求意见到 2027-01-05，代码还没合并，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "Two ways to switch: a new address or an added key",
+    "zh": "两种办法：新地址，或给原地址加密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that funds must be moved to a new ML-DSA-65 address. There is a second way: add an ML-DSA-65 key to the existing address as an alias, without moving anything. The old key keeps working until it is taken off the list.",
+     "zh": "此前写着必须把资金转到新的 ML-DSA-65 地址。其实还有第二种办法：给现有地址加一把 ML-DSA-65 密钥作别名，不用转币。旧密钥在移出名单之前仍然有效。"
+    },
+    {
+     "field": "data",
+     "en": "The page now says that Sui plans post-quantum addresses by default for new Slush wallets of the supported types, in January 2027.",
+     "zh": "页面现在写明：Sui 计划从 2027 年 1 月起，受支持类型的新 Slush 钱包默认用抗量子地址。"
+    }
+   ]
+  },
+  {
+   "chain": "stacks",
+   "short": {
+    "en": "One upgrade targeted for 31 March 2027",
+    "zh": "目标改为 2027-03-31 一次升级"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page gave April 2027 and H2 2027. Stacks Labs replaced those targets on 21 December: one network upgrade by 31 March 2027, including signing for ordinary accounts, and an audited vault on mainnet in February 2027.",
+     "zh": "页面写的是 2027 年 4 月和下半年。Stacks Labs 已在 12 月 21 日替换：2027-03-31 前一次网络升级，包含普通账户的签名；2027 年 2 月主网推出经过审计的保险库。"
+    },
+    {
+     "field": "data",
+     "en": "We had missed the vault contract on the testnet since 16 December. It is a contract, and the usual key still signs and pays the fee, so the stage stays 1.",
+     "zh": "此前漏了 12 月 16 日起测试网上的保险库合约。它是合约，交易和手续费仍由平时的密钥签，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 16 and 21 Dec 2026 rows.",
+     "zh": "补上 2026-12-16 和 2026-12-21 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "The plan has dates",
+    "zh": "计划写明了时间"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page gave no dates. Celestia's post of 4 December plans the roll-out for late Q1 2027 after a governance vote, no new ECDSA accounts from Q3 2027, and a recovery path in Q4 2027.",
+     "zh": "页面此前没写时间。Celestia 12 月 4 日的文章计划：2027 年第一季度末推出（先经治理投票），第三季度起不再新建 ECDSA 账户，第四季度提供找回办法。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 4 Dec 2026 row.",
+     "zh": "补上 2026-12-04 一行。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "Dash's own advice to holders",
+    "zh": "Dash 官方给持币人的建议"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that there is no step to take. Dash's post of 5 December gives holders advice for today: do not reuse addresses, and move coins off any address already spent from. The page now says so, as Dash's advice.",
+     "zh": "此前写着没有需要采取的步骤。Dash 12 月 5 日的文章给了持币人现在就能照做的建议：不要重复使用地址，已花过币的地址把币转走。页面现在写明，并注明是 Dash 的建议。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "StarkWare's 2027 target",
+    "zh": "StarkWare 的 2027 年目标"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now names StarkWare's target of full post-quantum security in 2027. It also says that a base layer of Starknet's own is only being researched: early, unaudited code is public since 9 December, a poll on its design opened on 22 December, and no decision has been made.",
+     "zh": "页面补上 StarkWare 的目标：2027 年全部改为抗量子。并写明 Starknet 自己的底层链只在研究：12 月 9 日公开了早期、未经审计的代码，12 月 22 日开始就设计投票，还没有决定。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row.",
+     "zh": "补上 2026-12-22 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "The Zodl wallet's advice, with its privacy warning",
+    "zh": "Zodl 钱包的建议和隐私提醒"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now gives what the maker of the Zodl wallet recommends to holders (19 December), and its warning that post-quantum transparent addresses give no financial privacy.",
+     "zh": "页面补上 Zodl 钱包开发方 12 月 19 日给持币人的建议，以及它的提醒：抗量子透明地址没有隐私，金额和余额公开。"
+    }
+   ]
+  },
+  {
+   "chain": "fetch-ai",
+   "short": {
+    "en": "A plan exists, for another chain",
+    "zh": "有计划，但针对另一条链"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said no plan is public. On 21 December the ASI Alliance published one for ASI Chain, a separate chain that has not launched. The page now names it and says that it does not cover today's Fetch.ai network, so the stage stays 0.",
+     "zh": "页面此前写着没有公开计划。12 月 21 日 ASI 联盟公布了 ASI Chain 的计划，那是另一条还没上线的链。页面现在写明这一点，并说明它不涉及现在的 Fetch.ai 网络，阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "New L1 Devnet-3 is running; it is a separate chain",
+    "zh": "New L1 的 Devnet-3 在运行，但那是另一条链"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that we could not confirm the launch of New L1's Devnet-3. It has been running since 14 December; we read it. It is a developer network for a separate new chain, not BSC, where an account can register a post-quantum key beside its classical one. We have not seen a transaction signed with such a key, so BNB Chain's stage stays 2.",
+     "zh": "此前写着没能确认 New L1 的 Devnet-3 上线。它自 12 月 14 日起在运行，我们读到了。那是另一条新链的开发网络，不是 BSC；账户可以在传统密钥之外登记一把抗量子密钥。我们还没看到用这种密钥签名的交易，所以 BNB Chain 的阶段仍为 2。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "TON Core's own advice on backup keys",
+    "zh": "TON Core 自己对备用密钥的建议"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page called registering backup keys optional and left out TON Core's advice of 16 December: active wallets should register them for each account, while wallets never activated and Telegram's own wallet need nothing. It now says so, as TON Core's advice.",
+     "zh": "页面只写登记备用密钥是可选的，漏了 TON Core 12 月 16 日的建议：在用的钱包给每个账户登记；还没激活的钱包和 Telegram 自带钱包不用做什么。现已写明，并注明是 TON Core 的建议。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: key generation for validators.",
+     "zh": "补上 2026-12-21 一行：验证者可生成密钥。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "Target dates for validators",
+    "zh": "验证者一侧有了目标时间"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said nothing about dates for validators. NEAR's post of 18 December targets ML-DSA checkpoints on mainnet in early February 2027, enforced from March.",
+     "zh": "页面没写验证者一侧的时间。NEAR 12 月 18 日的文章：目标 2027 年 2 月初在主网加入 ML-DSA 检查点，3 月起强制。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row.",
+     "zh": "补上 2026-12-18 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "Account target: the end of Q1 2027",
+    "zh": "账户目标：2027 年第一季度末前"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had no date for accounts. Parity's post of 9 December targets support on parachains by the end of Q1 2027, and names mid 2027 for JAM; on the call of 15 December a developer called late 2027 comfortable. The page gives both.",
+     "zh": "此前写着账户没有日期。Parity 12 月 9 日的文章把目标定在 2027 年第一季度末前让平行链能用上，并说 JAM 在 2027 年年中上线；12 月 15 日的会议上，一名开发者说 2027 年底比较从容。两个说法都写上了。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec and 15 Dec 2026 rows.",
+     "zh": "补上 2026-12-09 和 2026-12-15 两行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "A readiness roadmap for discussion",
+    "zh": "讨论中的准备路线图"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row: a readiness roadmap that sets no activation date. It is not adopted, so the stage stays 1.",
+     "zh": "补上 2026-12-16 一行：准备路线图，没有激活日期。它没有被采纳，阶段仍为 1。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "Canton's own plan, step by step",
+    "zh": "Canton 自己的分步计划"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said node operators rotate their own keys. By Canton's release, that is planned for Q1 2027; today a participant opts in by moving assets to a compatible wallet. The later steps, up to July 2027, are now on the page as its plan.",
+     "zh": "页面此前写着节点运营者自行轮换密钥。按 Canton 的新闻稿，这要到 2027 年第一季度；现在要把资产转到兼容的钱包才算选用。到 2027 年 7 月的后续步骤也写上了，注明是它的计划。"
+    }
+   ]
+  },
+  {
+   "chain": "aztec",
+   "short": {
+    "en": "Target moved to the end of 2027",
+    "zh": "目标提前到 2027 年底"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page still gave the end of 2030. Aztec moved its target to the end of 2027 on 3 December, and said on 7 December that a post-quantum version runs on an internal testnet. That testnet is not public, so the stage stays 2.",
+     "zh": "页面还写着 2030 年底。Aztec 已在 12 月 3 日把目标提前到 2027 年底，12 月 7 日称抗量子版本在内部测试网运行。那个测试网不公开，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 and 7 Dec 2026 rows.",
+     "zh": "补上 2026-12-03 和 2026-12-07 两行。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "We had missed the roadmap for accounts",
+    "zh": "此前漏了账户的路线图"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said there is no migration path and gave no dates. Monad's roadmap targets post-quantum keys for existing accounts, at the same address, in Q1 2027. These are targets, and the stage stays 2.",
+     "zh": "页面此前写着没有迁移路径，也没写时间。Monad 的路线图目标是 2027 年第一季度让现有账户换上抗量子密钥、地址不变。这只是目标，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 28 Sep 2026 roadmap row.",
+     "zh": "补上 2026-09-28 的路线图一行。"
+    }
+   ]
+  },
+  {
+   "chain": "kaia",
+   "short": {
+    "en": "The plan keeps the address",
+    "zh": "计划写明地址不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Kaia's post of 10 December says how: a new kind of account key, set through AccountUpdate, with the address unchanged and nothing to do today. The partnership with BTQ is now cited from Kaia itself, not from press reports.",
+     "zh": "Kaia 12 月 10 日的文章写明了做法：通过 AccountUpdate 换上新的账户密钥，地址不变，现在不用做什么。与 BTQ 的合作现在引用 Kaia 自己的说法，不再只引媒体。"
+    },
+    {
+     "field": "timeline",
+     "en": "Rewrote the 10 Dec 2026 row from that post.",
+     "zh": "按该文章改写 2026-12-10 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Still 10 Dec 2026, reworded.",
+     "zh": "仍为 2026-12-10，文字已改。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "What the project's guide tells holders",
+    "zh": "项目指南对持币人的说法"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now gives the guide's own words to holders: most do not need a post-quantum wallet right now, and what would happen if governance switched on the emergency brake. We removed the note that no repository text gives 17 December for block signatures; the guide does.",
+     "zh": "页面补上项目指南对持币人的说法：多数人现在不需要抗量子钱包，以及治理打开紧急刹车后会怎样。原来写着「仓库文字里没有 12 月 17 日这个日期」，已删掉：指南里有。"
+    }
+   ]
+  },
+  {
+   "chain": "mantle",
+   "short": {
+    "en": "Stage 0 → 1: a roadmap on its official account",
+    "zh": "阶段 0 → 1：官方账号发布了路线图"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Mantle's official X account published a post-quantum roadmap on 3 December: four steps for the multisig that controls contract upgrades, and experiments with three signature schemes, without dates. We had said there was no public work, because it is not on Mantle's site, docs, forum or repositories.",
+     "zh": "Mantle 官方 X 账号 12 月 3 日发布抗量子路线图：控制合约升级的多签分四步加固，并试验三种签名方案，没有给出日期。我们此前写着没有公开进展，因为它的官网、文档、论坛和代码库里都没有这份计划。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row.",
+     "zh": "补上 2026-12-03 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "conflux",
+   "short": {
+    "en": "A roadmap to 2029",
+    "zh": "到 2029 年的路线图"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had missed the team's roadmap of 10 December: contract wallets around mid-2027, hard forks within 2028, full migration by 2029. No CIP exists yet, so the stage stays 1.",
+     "zh": "此前漏了团队 12 月 10 日的路线图：2027 年年中合约钱包，2028 年内硬分叉，2029 年完成整体迁移。还没有 CIP，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 row.",
+     "zh": "补上 2026-12-10 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 10 Dec 2026.",
+     "zh": "现为 2026-12-10。"
+    }
+   ]
+  },
+  {
+   "chain": "gnosis",
+   "short": {
+    "en": "A demo about Ethereum, not about this chain",
+    "zh": "有个演示，但讲的是以太坊"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now names the Falcon demo of 4 November and says that it concerns applications on Ethereum, not Gnosis Chain's own signatures. The stage stays 0.",
+     "zh": "页面补上 11 月 4 日的 Falcon 演示，并写明它讲的是以太坊上的应用，不是 Gnosis Chain 自己的签名。阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "Devnet tests reported, no date",
+    "zh": "称在开发网测试，没有日期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now gives XDC Network's report of seven signature approaches on eight devnets, and its statement that no activation date is confirmed. We found no devnet the public can reach, so the stage stays 1.",
+     "zh": "页面补上 XDC Network 的说法：在 8 个开发网上试了 7 种签名做法，还没有确定的激活日期。我们没找到公众能连上的开发网，阶段仍为 1。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "Why the vaults are the hard part",
+    "zh": "为什么金库最难"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added from THORChain's post of 10 December: its vaults are signed by about 19 nodes together, and the largest post-quantum version of that that the security firm Soda Labs has seen handles about six.",
+     "zh": "补上 THORChain 12 月 10 日文章的说法：金库由约 19 个节点共同签名，而它的合作方 Soda Labs 见过的抗量子版本最多约 6 方。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "QRL 2.0 release candidate on a private network",
+    "zh": "QRL 2.0 候选版在私有网络测试"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row.",
+     "zh": "补上 2026-12-18 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "An outside audit announced",
+    "zh": "宣布开始外部审计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: the project says Hacken is starting an audit of its mainnet code.",
+     "zh": "补上 2026-12-21 一行：项目方称 Hacken 开始审计主网代码。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "The founder's target: the first quarter of 2027",
+    "zh": "创始人的目标：2027 年第一季度"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now gives Justin Sun's target of 5 December, the first quarter of 2027, as his. No mainnet proposal switches post-quantum signatures on yet; the stage stays 3.",
+     "zh": "页面现在写明孙宇晨 12 月 5 日说的目标：2027 年第一季度。主网还没有提案开启抗量子签名，阶段仍为 3。"
+    }
+   ]
+  },
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "The next hard fork: more than one scheme",
+    "zh": "下次硬分叉：不止一种方案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added what Abelian says about its next hard fork, Blanc: designed to support more than one post-quantum signature scheme, with no manual migration and no date.",
+     "zh": "补上 Abelian 对下一次硬分叉 Blanc 的说法：支持不止一种抗量子签名方案，不用手动迁移，没有日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 30 Nov 2026 row.",
+     "zh": "补上 2026-11-30 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Nov 2026.",
+     "zh": "现为 2026-11-30。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "The chain kept running; block 1 was on 2 June",
+    "zh": "链一直在运行；第 1 个区块在 6 月 2 日"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Our page said that the latest block was 215,775, from 11 December, and that no newer one was found. The public API had stood still; it now shows that the chain kept going, with block 225,033 on 23 December 2026. Our start date of 29 May 2026 was the date written in the genesis block; block 1 was mined on 2 June 2026. We are checking the 90 days in a row again, and the project stays on the pending-listing list until then.",
+     "zh": "此前写着最新区块是 12 月 11 日的第 215,775 块，没有更新的区块。那是公开接口当时停住了；现在它显示链一直在出块，2026-12-23 到了第 225,033 块。此前的上线日期 2026-05-29 是创世区块里写的日期，第 1 个区块在 2026-06-02 挖出。连续运行满 90 天这一条正在重新核实，核实完之前仍在待收录名单。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "Post-quantum since 9 October, when block 1 was made",
+    "zh": "抗量子起始日改为 10 月 9 日，第 1 个区块的日期"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The date since when its mainnet has post-quantum signatures is now 9 October 2026, the date of block 1, and no longer 21 September 2026, the day the repository gives for the re-mint of the genesis block.",
+     "zh": "主网有抗量子签名的起始日改为第 1 个区块的日期 2026-10-09；此前写的 2026-09-21 是仓库写明的创世块重新铸造日。"
+    }
+   ]
+  }
+ ]
+}

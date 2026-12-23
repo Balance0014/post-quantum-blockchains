@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """What people search for and AI assistants quote (12-16), on a site built from the real data, in both languages:
 
-- the home page answers "Which blockchains are quantum-resistant?" in one visible block, one sentence and the names (0.7.28; the
+- the home page answers "How many blockchains use post-quantum signatures today?" in one visible block (0.7.30: which ones is the
+  list page's question, /quantum-resistant-blockchains/; three pages competed for it), one sentence and the names (0.7.28; the
   full answer with the all-chains count, Bitcoin, Ethereum and the date is in llms.txt), and its FAQPage says exactly what that
   block says; every number equals the count of the data;
-- every chain page answers the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？) in its FAQ with facts,
+- every chain page answers the question a searcher types ("Is Bitcoin quantum safe?") in its English FAQ with facts,
   word for word as the page shows it, and never calls the chain safe or secure;
-- /view/ is the status list: indexable, its intro opens with the date, every chain once in the group of what a holder can do, no ranking;
+- /view/ is the status list, canonical to the list page and out of the sitemap: its intro opens with the date, every chain once in the group of what a holder can do, no ranking;
 - llms.txt and zh/llms.txt open with short answers whose numbers equal the data, and keep the licence and the citation lines;
 - the sitemap lists only pages the build has, that are indexable, whose canonical is the listed address; each with a unique title
-  and description, a lastmod day and its language alternates; the indexed comparison pages are the pairs among the largest chains
-  and each has a table; /compare/ itself carries a static summary.
+  and description, a lastmod day and its language alternates; no page about one designer or one pair of chains is in it; /compare/ itself carries a static summary.
 
   python3 -B tests/test_search_answers.py
 """
@@ -93,7 +93,7 @@ class SearchAnswers(unittest.TestCase):
                 self.assertEqual(text_of(re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S).group(1)), q['name'])
                 self.assertEqual(shown_lines(block.split('</h2>')[1].split('<p class="hq-go">')[0], lang, tight=True), q['acceptedAnswer']['text'])
                 self.assertEqual(faqs[0]['dateModified'], self.asof)
-                self.assertEqual(q['name'], 'Which blockchains are quantum-resistant?' if lang == 'en' else '哪些区块链抗量子？')
+                self.assertEqual(q['name'], 'How many blockchains use post-quantum signatures today?' if lang == 'en' else '今天有多少条链能用抗量子签名？')
                 self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
 
     def test_home_answer_numbers_equal_the_data(self):
@@ -115,7 +115,7 @@ class SearchAnswers(unittest.TestCase):
                 else:
                     self.assertTrue(card.startswith(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
                     continue  # llms.txt is English
-                a = next(x for x in llms.split('\n') if x.startswith('- Which blockchains are quantum-resistant? '))
+                a = next(x for x in llms.split('\n') if x.startswith('- How many blockchains use post-quantum signatures today? '))
                 self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
                 self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
                 self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
@@ -135,29 +135,37 @@ class SearchAnswers(unittest.TestCase):
                 with self.subTest(chain=c['id'], lang=lang):
                     page = read(self.site, f"{pre}chains/{c['id']}")
                     qs = next(b for b in blocks(page) if b['@type'] == 'FAQPage')['mainEntity']
+                    if lang == 'zh':  # 0.7.30: not asked in Chinese; the page does not use the word 安全 for it
+                        self.assertFalse([q for q in qs if '安全' in q['name'] + q['acceptedAnswer']['text']])
+                        continue
                     q = qs[-1]
-                    nm = (c.get('zh_name') if lang == 'zh' and c.get('zh_name') else c['name'])
-                    sp = ' ' if nm[-1].isascii() else ''
-                    # a long English name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
-                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?') if lang == 'en' else (f'{nm}{sp}量子安全吗？',))
+                    nm = c['name']
+                    # a long name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
+                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?'))
                     a = q['acceptedAnswer']['text']
-                    self.assertIn(a, shown_lines(re.search(r'<dt>' + re.escape(q['name']) + r'</dt>\s*<dd>(.*?)</dd>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang))
+                    self.assertIn(a, shown_lines(re.search(r'<h2>' + re.escape(q['name']) + r'</h2>\s*<div class="hs-b">(.*?)</div>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang, tight=True))
                     if c['stage']:  # stage 0 says that no public plan has been found instead
-                        self.assertIn(f"stage {c['stage']}" if lang == 'en' else f"阶段 {c['stage']}", a)
+                        self.assertIn(f"stage {c['stage']}", a)
                     else:
-                        self.assertIn('no public plan found' if lang == 'en' else '没有查到公开计划', a)
+                        self.assertIn('no public plan found', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
                     self.assertEqual(B.banned_words(a), [], a)
                     self.assertNotRegex(a.replace("not a security rating", '').replace('不是安全评级', ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
 
+    def test_a_chain_whose_contracts_check_such_signatures_speaks_of_ordinary_transfers(self):
+        # Stellar, 12-22: a contract account's transfer on mainnet already carries an ML-DSA-87 signature
+        page = shown(read(self.site, 'chains/stellar'))
+        self.assertIn("Ordinary transfers on Stellar's mainnet have no post-quantum signature yet", page)
+        self.assertNotIn("No post-quantum signature on Stellar's mainnet", page)
+
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
-        self.assertIn("No post-quantum signature on Bitcoin's mainnet yet (stage 2, Proposal). A record of what is live, not a security rating.", shown_lines(re.search(r'<dt>Is Bitcoin quantum safe\?</dt>\s*<dd>(.*?)</dd>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
+        self.assertIn("No post-quantum signature on Bitcoin's mainnet yet (stage 2, Proposal). A record of what is live, not a security rating.", shown_lines(re.search(r'<h2>Is Bitcoin quantum safe\?</h2>\s*<div class="hs-b">(.*?)</div>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
         self.assertIn('Coins with exposed public keys', en)
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
-        self.assertIn('比特币主网还没有抗量子签名，处于阶段 2（提案）。', zh)
-        self.assertIn('只记录已上线的内容，不是安全评级。', zh)
+        self.assertIn('还不能', zh)
+        self.assertNotIn('量子安全吗', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:
@@ -166,34 +174,32 @@ class SearchAnswers(unittest.TestCase):
             self.assertEqual(len(re.findall(r'name="description"', page)), 1)
 
     def test_chain_snippets_answer_the_query_with_the_fact_and_its_date(self):
-        """0.7.16 (Google 28-day data: Solana 16.8, BNB Chain 16.0, XRP Ledger 25.9): the title is the question people type with the stage
-        and the check date; the description opens with the page's own first sentence (its answer), then the stage and the date; both
-        say the same things the page says, in the page's language."""
+        """0.7.30: the title is the question people type, in one pattern for every chain, with the answer and the month
+        (tests/test_chain_answer.py); the description opens with the page's own answer and the day it was checked."""
         for cid in ('solana', 'bnb-chain', 'xrp-ledger', 'zcash'):
             for lang, pre in LANGS:
                 page = read(self.site, f'{pre}chains/{cid}')
                 title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
                 desc = meta(page, 'description')
                 text = shown(page)
-                claim = re.search(r'<p class="claim">(.*?)</p>', page, re.S)
-                claim = shown(claim.group(1)).strip()
-                self.assertTrue(desc.startswith(claim), f'{cid} {lang}: the description opens with the page\'s first sentence: {desc}')
+                claim = re.split(r'(?<=\d) ?: |核对 ?：', text_of(re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)), maxsplit=1)[1].strip()
+                self.assertIn(claim, desc, f'{cid} {lang}: the description gives the page\'s first sentence: {desc}')
                 self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
-                # 0.7.27: Ethereum and Solana are searched as "ethereum post-quantum roadmap" and "solana quantum resistance" (B.CHAIN_TITLES)
-                self.assertRegex(title, (r'^Ethereum post-quantum roadmap: stage \d, .+ · \d{1,2} \w{3} \d{4}$' if cid == 'ethereum' else r'^Solana quantum resistance: stage \d, .+ · \d{1,2} \w{3} \d{4}$' if cid == 'solana' else r'^Is .+ quantum-resistant\? Stage \d, .+ · \d{1,2} \w{3} \d{4}$') if lang == 'en' else r'^.+能抗量子吗？阶段 \d：.+ · \d{4}-\d{2}-\d{2} 核对$')
                 self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')
                 self.assertIn(claim, text)
                 if lang == 'zh':
                     self.assertFalse(re.search(r'[A-Za-z]{4,} (?:is|of) ', desc.replace('BNB Chain', '').replace('XRP Ledger', '')), desc)
 
     # --- the status list ---
-    def test_view_is_the_indexable_status_list(self):
+    def test_view_is_the_status_list(self):
         groups_of = {}
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 page = read(self.site, f'{pre}view')
-                self.assertNotIn('noindex', page)
-                self.assertIn(O + pre + 'view/', self.urls)
+                self.assertNotIn('noindex', page)  # its canonical says where the question is answered
+                self.assertNotIn(O + pre + 'view/', self.urls)
+                self.assertEqual(re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1), f'{O}{pre}quantum-resistant-blockchains/')
+                self.assertEqual(meta(page, 'og:url'), f'{O}{pre}view/', 'shared, it is still its own page')
                 h1 = text_of(re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1))
                 self.assertNotRegex(h1, r'20\d\d', 'the heading is the plain question; the date opens the intro')
                 intro = text_of(re.search(r'<p class="vw-d" data-desc>(.*?)</p>', page, re.S).group(1)) if 'vw-d' in page else ''
@@ -244,7 +250,7 @@ class SearchAnswers(unittest.TestCase):
                 use, n = self.use, len(self.chains)
                 if lang == 'en':
                     self.assertIn(f'Counting all {n} chains, {use} do', head[0])
-                    self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
+                    self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public test network only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
                     self.assertIn(f'全部 {n} 条链里共 {use} 条', head[0])
@@ -320,7 +326,7 @@ class SearchAnswers(unittest.TestCase):
             noindex = re.search(r'<meta name="robots" content="[^"]*noindex', page)
             u = O + ('' if rel == '.' else rel + '/')
             self.assertTrue(not noindex or u not in first, f'{u} is noindex but in a sitemap')
-            if not noindex:
+            if not noindex and re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1) == u:  # /view/ points to the list page
                 indexable.add(u)
         self.assertEqual(indexable, first)
 
@@ -340,25 +346,37 @@ class SearchAnswers(unittest.TestCase):
             seen[desc] = u
         self.assertTrue(set(keep) <= set(self.urls), 'an exception for a page that is not in the sitemap')
 
-    def test_comparison_pages_in_the_sitemap_are_real_pages(self):
-        views = B.site_views()[4]
-        ids = [v['id'] for v in B.S.top20(views)][:B.COMPARE_INDEXED]
-        want = {f'compare/{a}-vs-{b}/' for a, b in itertools.combinations(ids, 2)}
+    def test_designer_and_pair_pages_are_out_of_search_and_still_there(self):
+        """0.7.30: 726 pages about one designer and 30 about one pair of chains took the crawl from the chain pages. Told by what a
+        page is, not by a count: every folder under /designers/ and /compare/ with a page in it, in both languages."""
         for lang, pre in LANGS:
-            listed = {u[len(O + pre):] for u in self.urls if u.startswith(O + pre + 'compare/') and u != O + pre + 'compare/'}
-            self.assertEqual(listed, want, lang)
-            for rel in want:
-                page = read(self.site, pre + rel)
-                self.assertEqual(len(re.findall(r'<th scope="col"><a href="[^"]*chains/', page)), 2, rel)
-                self.assertGreaterEqual(len(re.findall(r'<tr><th scope="row">', page)), 5, f'{rel}: a table of rows')
-        # the other pairs among the 20 largest are for sharing, not for search
-        other = sorted(set(f'compare/{a}-vs-{b}/' for a, b in itertools.combinations([v['id'] for v in B.S.top20(views)], 2)) - want)
-        self.assertTrue(other)
-        self.assertIn('noindex', read(self.site, other[0]))
+            for kind in ('designers', 'compare'):
+                self.assertIn(f'{O}{pre}{kind}/', self.urls, 'the index page stays in search')
+                index = read(self.site, pre + kind)
+                self.assertNotIn('noindex', index)
+                subs = [f.parent for f in sorted((self.site / pre / kind).glob('*/index.html'))]
+                self.assertGreater(len(subs), 10, kind)
+                for d in subs:
+                    page = (d / 'index.html').read_text(encoding='utf-8')
+                    if 'http-equiv="refresh"' in page[:600]:
+                        continue
+                    u = f'{O}{pre}{kind}/{d.name}/'
+                    self.assertNotIn(u, self.urls)
+                    self.assertRegex(page, r'<meta name="robots" content="[^"]*noindex', u)
+                    self.assertEqual(re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1), u)
+                    self.assertRegex(page, r'<h1', u)
+                linked = set(re.findall(rf'href="{B.PUBLIC_BASE}{pre}{kind}/([a-z0-9-]+)/"', index))
+                self.assertGreater(len(linked), 10, f'{kind}: the index page still links its pages')
+                self.assertLessEqual(linked, {d.name for d in subs})
+        # a pair page is a table of both chains
+        for rel in (f'{pre}compare/bitcoin-vs-ethereum' for _, pre in LANGS):
+            page = read(self.site, rel)
+            self.assertEqual(len(re.findall(r'<th scope="col"><a href="[^"]*chains/', page)), 2, rel)
+            self.assertGreaterEqual(len(re.findall(r'<tr><th scope="row">', page)), 5, f'{rel}: a table of rows')
 
     def test_compare_has_a_static_summary(self):
         views = B.site_views()[4]
-        ids = [v['id'] for v in B.S.top20(views)][:B.COMPARE_INDEXED]
+        ids = [v['id'] for v in B.S.top20(views)][:B.COMPARE_TOP]
         for lang, pre in LANGS:
             page = read(self.site, pre + 'compare')
             sec = re.search(r'<section class="cmp-sum".*?</section>', page, re.S).group(0)
@@ -367,11 +385,21 @@ class SearchAnswers(unittest.TestCase):
             for a, b in itertools.combinations(ids, 2):
                 self.assertIn(f'href="{B.PUBLIC_BASE}{pre}compare/{a}-vs-{b}/"', sec)
 
-    def test_titles_say_the_searchers_words(self):
-        en, zh = read(self.site, ''), read(self.site, 'zh')
-        self.assertIn('Which Blockchains Are Quantum-Resistant?', unescape(re.search(r'<title>(.*?)</title>', en).group(1)))
-        self.assertIn('哪些区块链抗量子？', unescape(re.search(r'<title>(.*?)</title>', zh).group(1)))
-        self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'view')).group(1)), r'^Which blockchains can use post-quantum signatures today')
+    def test_one_page_owns_each_question(self):
+        """0.7.30: the home page, the list page and /view/ had the same question as their title and none ranked. The list page owns
+        "which cryptocurrencies are quantum resistant"; no other page in the sitemap has it as its title or heading."""
+        own = {'en': re.compile(r'(?i)^which (?:crypto\w*|coins?|blockchains?|chains?)\b.*\b(?:quantum|post-quantum)'), 'zh': re.compile(r'^(?:今天)?(?:哪些|有哪些)[^：]*抗量子|^抗量子(?:币|链|区块链)[^：]*(?:哪些|有哪些)')}
+        for lang, pre in LANGS:
+            owners = []
+            for u in [*self.urls, f'{O}{pre}view/']:
+                if (u.startswith(O + 'zh/')) != (lang == 'zh'):
+                    continue
+                page = read(self.site, u[len(O):])
+                title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
+                h1 = text_of(re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1))
+                if own[lang].search(title) or own[lang].search(h1):
+                    owners.append(u[len(O + pre):])
+            self.assertEqual(owners, ['quantum-resistant-blockchains/'], lang)
         self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'compare/bitcoin-vs-ethereum')).group(1)), r'^Bitcoin vs Ethereum')
 
 

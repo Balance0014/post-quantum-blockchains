@@ -19,8 +19,8 @@
  },
  "avalanche": {
   "stage": 1,
-  "en": "A first proof of concept is not finished yet.",
-  "zh": "第一版概念验证还没做完。",
+  "en": "You can try quantum-resistant signing for shared (multisig) accounts, but only on a separate test network.",
+  "zh": "多签账户的抗量子签名可以试用了，但只在一条单独的测试网上。",
   "src": "hold.today"
  },
  "aztec": {
@@ -61,14 +61,18 @@
  },
  "canton-network": {
   "stage": 1,
-  "en": "Parties still sign with ordinary keys by default. Outside parties can use a quantum-resistant key since version 3.7.7.",
-  "zh": "持有 CC 的各方默认仍用普通密钥签名。外部方从 3.7.7 版软件起可以用抗量子密钥，公共网络上还没核实。",
-  "src": "hold.today"
+  "en": "Ordinary keys stay the default.",
+  "zh": "默认仍用普通密钥。",
+  "src": "hold.today",
+  "hook": {
+   "en": "Canton Network says quantum-resistant signing is live on its mainnet; we have not confirmed it.",
+   "zh": "Canton Network 称主网已能用抗量子签名，我们还没有核实。"
+  }
  },
  "cardano": {
   "stage": 2,
-  "en": "Transactions still use ordinary signatures. A proposal exists, but its team gives no dates.",
-  "zh": "交易仍用普通签名。已有提案，但团队没给时间表。",
+  "en": "Transactions still use ordinary signatures. A roadmap that is not final yet targets a minimum quantum-resistant mode in Q4 2027.",
+  "zh": "交易仍用普通签名。尚未定稿的路线图以 2027 年第四季度启用最小抗量子模式为目标。",
   "src": "hold.today, four.watch"
  },
  "cronos": {
@@ -84,15 +88,15 @@
   "src": "hold.today"
  },
  "ethereum": {
-  "stage": 2,
+  "stage": 3,
   "en": "{xb} in the {xtop} largest accounts already have public keys exposed on chain.",
   "zh": "余额最大的 {xtop} 个账户里，{xb} 的公钥已经公开在链上。",
   "src": "expo.figure"
  },
  "ethereum-classic": {
   "stage": 2,
-  "en": "Proposals for a quantum-resistant way to hold coins were merged on 19 December. No upgrade date is set yet.",
-  "zh": "抗量子持币方式的提案已于 12 月 19 日合并，还没定升级日期。",
+  "en": "There is no way to hold coins under a quantum-resistant key yet, and no upgrade date.",
+  "zh": "现在还不能用抗量子密钥持币，也没定升级日期。",
   "src": "hold.today"
  },
  "gate-layer": {
@@ -108,10 +112,14 @@
   "src": "hold.today, hold.signal"
  },
  "hyperliquid": {
-  "stage": 1,
-  "en": "",
-  "zh": "",
-  "src": "hold.today"
+  "stage": 2,
+  "en": "No mainnet date has been given.",
+  "zh": "主网日期还没公布。",
+  "src": "hold.today, hold.when",
+  "hook": {
+   "en": "Hyperliquid's documentation describes an extra quantum-resistant key, on its testnet only; nothing works for real coins yet.",
+   "zh": "Hyperliquid 的文档写明可以多加一把抗量子密钥，目前只限测试网，真币还用不上。"
+  }
  },
  "internet-computer": {
   "stage": 1,
@@ -163,9 +171,9 @@
  },
  "polkadot": {
   "stage": 1,
-  "en": "Account keys are not quantum-resistant yet. A proposal is waiting for the US standards body to finalize its signature standard.",
-  "zh": "账户密钥还不抗量子。有一份提案在等美国标准局定稿相关签名标准。",
-  "src": "hold.today, hold.signal"
+  "en": "Account keys are not quantum-resistant yet. Parity's target for parachains is the end of Q1 2027.",
+  "zh": "账户密钥还不抗量子。Parity 的目标是 2027 年第一季度末前让平行链能用上。",
+  "src": "hold.today, hold.when"
  },
  "q-bitx": {
   "stage": 4,
@@ -173,46 +181,47 @@
   "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
   "src": "hold.today"
  },
- "raqcoin": {
+ "quantaureum": {
   "stage": 5,
-  "en": "New keys default to settings that have no public analysis yet.",
-  "zh": "新密钥默认用的设置还没有公开分析。",
+  "en": "",
+  "zh": "",
+  "news": false,
   "src": "hold.today"
  },
  "solana": {
-  "stage": 1,
-  "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
-  "zh": "抗量子签名提案已于 12 月 17 日作为早期构想合并，主网目标是 2027 年 2 月。",
-  "src": "hold.signal"
+  "stage": 3,
+  "en": "The mainnet target is February 2027. Then you'd move your coins to a new address yourself.",
+  "zh": "主网目标是 2027 年 2 月；到时要自己把币转到新地址。",
+  "src": "hold.signal, hold.action"
  },
  "starknet": {
   "stage": 4,
-  "en": "You can create an account of one of three quantum-resistant types, but none is audited.",
-  "zh": "可以自己建三种抗量子账户之一。这三种都是预发布版或个人开发者做的，都没有审计。",
+  "en": "You can create an account of one of four quantum-resistant types, but none is audited.",
+  "zh": "可以自己建四种抗量子账户之一，但都没有审计。",
   "src": "hold.today"
  },
  "stellar": {
   "stage": 2,
-  "en": "Ordinary accounts have no quantum-resistant option. Only a custom contract account that someone writes can require one.",
-  "zh": "普通账户还没有抗量子选项，只有别人另写的合约账户可以要求用。",
+  "en": "Ordinary accounts have no quantum-resistant option. A separate contract account can require one, through third-party wallets.",
+  "zh": "普通账户还没有抗量子选项；另开的合约账户可以要求用，由第三方钱包提供。",
   "src": "hold.today"
  },
  "sui": {
   "stage": 4,
-  "en": "The official developer kit creates quantum-resistant addresses. Wallet support is not checked yet.",
-  "zh": "用官方开发工具包或命令行就能生成抗量子地址。钱包是否支持还没核实。",
+  "en": "The official developer kit creates quantum-resistant addresses. Sui plans wallet support for January 2027.",
+  "zh": "用官方开发工具包或命令行就能生成抗量子地址。钱包支持计划在 2027 年 1 月。",
   "src": "hold.today"
  },
  "tezos": {
   "stage": 3,
-  "en": "On mainnet the switch is off, and a proposal to turn it on is being prepared.",
-  "zh": "主网上开关还是关的，打开它的提案正在准备。",
-  "src": "hold.today, hold.signal"
+  "en": "Two upgrade proposals would switch it on for mainnet, around 25 February 2027 if one passes.",
+  "zh": "两个升级提案要在主网打开它；若通过，约在 2027-02-25。",
+  "src": "hold.signal, hold.when"
  },
  "ton": {
   "stage": 2,
-  "en": "TON still checks the usual signatures. Some wallets can save backup keys on chain for a recovery plan that does not exist yet.",
-  "zh": "TON 仍然只认普通签名。有的钱包能把备用密钥记在链上，但对应的恢复方案还没有。",
+  "en": "Transfers still use the usual signatures, and there is no recovery plan yet that uses those keys.",
+  "zh": "转账仍用普通签名，用备用密钥恢复的方案还没有。",
   "src": "hold.today"
  },
  "tron": {
@@ -234,21 +243,33 @@
   "src": "hold.today"
  },
  "x-layer": {
-  "stage": 1,
-  "en": "What is planned lets contracts check such signatures. Holders still could not sign transfers with it.",
-  "zh": "计划中的功能只让合约能验证这类签名，持币人还不能用它转账。",
+  "stage": 2,
+  "en": "The new checks are for contracts. Holders still cannot sign transfers with these keys.",
+  "zh": "新功能只供合约使用，持币人还不能用这类密钥给转账签名。",
   "src": "hold.today"
  },
  "xrp-ledger": {
-  "stage": 1,
-  "en": "The only working version is on an experimental branch of the software.",
-  "zh": "能跑的版本，目前只在软件的一个实验分支里。",
-  "src": "hold.today"
+  "stage": 3,
+  "en": "No algorithm is chosen yet. The XRPL Foundation says you will keep your address.",
+  "zh": "还没有选定算法。XRPL 基金会说到时地址不变。",
+  "src": "basis, hold.action"
  },
  "zcash": {
   "stage": 4,
-  "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool does.",
-  "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 已支持。",
+  "en": "You must move your coins to a new quantum-resistant address yourself; the Zkool and Zodl wallets support it.",
+  "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 和 Zodl 已支持。",
   "src": "four.today"
+ },
+ "mantle": {
+  "stage": 1,
+  "en": "The plan starts with the keys that control upgrades. For holders, Mantle says nothing changes now.",
+  "zh": "计划先从控制升级的密钥做起。Mantle 说持币人现在不用做什么。",
+  "src": "hold.action, basis"
+ },
+ "terra-classic": {
+  "stage": 1,
+  "en": "A developer has opened a roadmap for discussion. There is no vote, date or code yet.",
+  "zh": "一名开发者发起了路线图讨论，还没有投票、日期和代码。",
+  "src": "basis, hold.when"
  }
 }

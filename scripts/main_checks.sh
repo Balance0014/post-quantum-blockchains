@@ -16,11 +16,14 @@ python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scr
 python3 -B scripts/rank.py --check
 rm -rf _site
 python3 -B scripts/build_site.py --out _site
+# 0.7.30: the day each page's own words last changed (the sitemap's lastmod); the patrol's data may change some pages, so it
+# records them before tests/test_page_dates.py checks that every page has its day
+if [ -n "${OG_RECORD:-}" ]; then python3 -B scripts/page_dates.py --record _site; fi
 python3 -B scripts/validate.py --site _site
 python3 -B tests/test_notes_withdrawn.py
 python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
 python3 -B tests/test_density.py
-for t in tests/test_*.py; do python3 -B "$t" > /dev/null 2>&1 || { python3 -B "$t"; exit 1; }; done
+python3 -B scripts/run_tests.py
 python3 -B tests/test_release_dates.py
 python3 -B tests/test_timeline_rules.py
 python3 -B tests/test_changes_page.py

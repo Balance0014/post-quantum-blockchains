@@ -33,6 +33,15 @@ class SameChecks(unittest.TestCase):
         # the generated files: export.py is run again and must change none of them
         self.assertIn("'scripts/export.py'], check=True", script)
 
+    def test_patrol_records_and_commits_the_page_dates(self):
+        """0.7.30: a patrol that changes a page's words records the day; if it did not, the checks would stop every patrol after it."""
+        script = (ROOT / 'scripts' / 'main_checks.sh').read_text(encoding='utf-8')
+        rec, test = script.find('scripts/page_dates.py --record _site'), script.find('scripts/run_tests.py')
+        self.assertTrue(0 < rec < test, 'recorded before the tests read it')
+        y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
+        self.assertIn("OG_RECORD: '1'", y)
+        self.assertRegex(y, r'git add [^\n]*data/page-dates\.json')
+
     def test_patrol_publishes_only_after_main_checks(self):
         y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         checks, publish = y.find('bash scripts/main_checks.sh'), y.find('git push -q origin HEAD:main')

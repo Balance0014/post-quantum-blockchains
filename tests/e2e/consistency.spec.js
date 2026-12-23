@@ -3,6 +3,7 @@
 // cards on a phone, the filters in a "Filter" sheet on a phone). Each page is read at 390 px and at 1280 px, English and
 // Chinese (the en-desktop and zh-desktop projects), and the two readings must match.
 const { test, expect } = require('./helpers');
+const DATA = require('../../data/chains.json').chains;
 
 const PAGES = ['', 'chains/bitcoin/', 'milestones/', 'x/', 'attention/', 'method/'];
 
@@ -76,4 +77,43 @@ test.describe('Phone and desktop: same content, order and filters', () => {
     expect(await page.locator('.en-n > b').first().textContent()).toBe(first);
     await expect(page.locator('.cu')).toHaveCount(0);
   });
+});
+
+// 0.7.30: the tag beside a chain named ML-DSA for Aptos, QRL, Tidecoin and TRON, which none of them uses. The first tag is a scheme the chain
+// uses (stage 4 and 5: on mainnet; stage 3: on its public testnet), and a scheme not in use on mainnet says so in its own tag.
+const NAMES = [[/ML-DSA|Dilithium/i, 'mldsa'], [/Falcon|FN-DSA/i, 'falcon'], [/SLH-DSA|SPHINCS/i, 'slhdsa'], [/XMSS/i, 'xmss'], [/WOTS|Winternitz/i, 'wots'], [/Rainbow/i, 'rainbow'], [/UOV/i, 'uov']];
+const keyOf = (t) => (NAMES.find(([re]) => re.test(t)) || [])[1];
+const NOT_LIVE = /testnet only|proposed|experimental|verification only|仅测试网|提案|实验版本|只做验证/;
+const badTags = (c, tags) => {
+  const sets = c.sig_sets || [], live = ['default', 'selectable', 'validators'], use = c.stage >= 4 ? live : ['testnet'];
+  const inUse = sets.filter((s) => use.includes(s.role)).map((s) => keyOf(s.scheme)), k0 = keyOf(tags[0] || ''), bad = [];
+  if (!tags.length) return [`${c.id}: no tag`];
+  const ks = tags.map(keyOf).filter(Boolean); if (new Set(ks).size < ks.length) bad.push(`${c.id}: one scheme named twice: ${tags.join(' | ')}`);
+  if (k0 && !inUse.includes(k0) && !inUse.includes(undefined)) bad.push(`${c.id}: the first tag is "${tags[0]}", in use: ${inUse}`);
+  for (const t of tags) { const k = keyOf(t), mine = sets.filter((s) => keyOf(s.scheme) === k); if (!k || !mine.length) { if (c.stage === 3 && !NOT_LIVE.test(t)) bad.push(`${c.id}: "${t}" does not say it is on a testnet only`); continue; }
+    const on = mine.some((s) => live.includes(s.role)); if (on === NOT_LIVE.test(t)) bad.push(`${c.id}: "${t}" (${mine.map((s) => s.role)})`); }
+  return bad;
+};
+const RATED = DATA.filter((c) => c.stage >= 3);
+
+test('The first algorithm tag is a scheme the chain uses, on the home table', async ({ page, u }) => {
+  await page.goto(u(''));
+  const all = page.locator('#showall button');
+  if (await all.isVisible() && (await all.getAttribute('aria-expanded')) === 'false') await all.click();
+  const rows = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tbody tr.row[data-id]')].map((r) => [r.dataset.id, [...r.querySelectorAll('.c-algo .chip.ss')].map((e) => e.textContent.trim())])));
+  const here = RATED.filter((c) => rows[c.id]);
+  expect(here.length, 'rated chains in the table').toBeGreaterThan(25);
+  expect(here.flatMap((c) => badTags(c, rows[c.id]))).toEqual([]);
+});
+
+test('The first algorithm tag is a scheme the chain uses, on every chain page at stage 3 and up', async ({ page, u }) => {
+  test.setTimeout(180_000);
+  const bad = [];
+  for (const c of RATED) {
+    await page.goto(u(`chains/${c.id}/`), { waitUntil: 'domcontentloaded' });
+    const tags = await page.locator('dl.facts .chip.ss').allTextContents();
+    if (!tags.length) { expect(await page.locator('dl.facts .algo-pre').count(), `${c.id}: the page states what runs in its own words`).toBeGreaterThan(0); continue; }
+    bad.push(...badTags(c, tags.map((t) => t.trim())));
+  }
+  expect(bad).toEqual([]);
 });

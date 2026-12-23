@@ -15,6 +15,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import answer as ANS
 import attention
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,7 +56,7 @@ def card_of(v, lang, asof):
         'expo': ex and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
-        'tool': (v.get('tool') or {}).get('url'), 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang),
+        'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang), **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}),
     }
 
 
@@ -132,15 +133,17 @@ def og_rel(rel):
 
 def use_of(v):
     """What holders can do, in one word, for the share images (PQSay, CHAIN): default (new accounts use it), switch (an
-    official wallet or tool is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
-    notool (on mainnet, no official tool known), test, pre (no mainnet yet), low (stages 0 to 2)."""
+    official wallet or command for holders is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
+    notool (on mainnet, no official tool known), sdk (on mainnet, the only official tool known is for developers), test, pre (no mainnet yet), low (stages 0 to 2)."""
     if v['category'] == 'pre_mainnet':
         return 'pre'
     if v['stage'] == 5:
         return 'default'
     if v['stage'] == 4:
-        if v.get('tool'):
+        if ANS.has_tool(v.get('tool')):
             return 'switch'
+        if v.get('tool'):
+            return 'sdk'
         today = _one((v.get('hold') or {}).get('today') or (v.get('four') or {}).get('today') or v.get('holder'), 'en')
         return 'nowallet' if re.search(r"\bofficial wallet (?:does not|doesn't|cannot|can't) ", today) else 'notool'
     return 'test' if v['stage'] == 3 else 'low'
@@ -170,8 +173,16 @@ def expo_of(v, lang):
 def mini(v, lang):
     """One chain as PQSay reads it: id, shown name, stage, use_of and its exposure figure."""
     c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v)}
+    if test_kind(v, lang):
+        c['tk'] = test_kind(v, lang)
     x = expo_of(v, lang)
     return dict(c, x=x) if x else c
+
+
+def test_kind(v, lang):
+    """What kind of test network a stage 3 rating rests on (data/chains.json test_network, 0.7.30: "a developer network"), so that no
+    share text calls Ethereum's devnet or Solana's separate cluster the chain's testnet; None at any other stage."""
+    return ((v.get('tnet') or {}).get('kind') or {}).get(lang) if v['stage'] == 3 else None
 
 
 FRESH_DAYS = 30
@@ -183,6 +194,8 @@ def fresh_of(v, asof, days=FRESH_DAYS):
     `news` field in data/chains.json, both languages; a dated, sourced event that is progress), or None. {'d': date, 'en', 'zh'}.
     The share text leads with it only while it is this fresh: it never calls an old event new. A stage change by us, a revision or a
     correction is not news, and an event without a plain sentence of its own gives no news line (0.7.17)."""
+    if _lines().get(v['id'], {}).get('news') is False:  # its newest event only shows what its first line already says (0.7.30, Quantaureum)
+        return None
     lo = (date.fromisoformat(asof) - timedelta(days=days)).isoformat()
     best = None
     for t in v.get('timeline') or []:
@@ -265,6 +278,20 @@ def broken_genesis_year(v):
     return int(r['break']['date'][:4]) if r else None
 
 
+def no_start(v):
+    """A native chain that is not said to have signed so "since its first block": its start date is not sourced ("Date not yet sourced" on
+    its page), or its genesis signature set has a published break (0.7.30: the text says what new accounts use, as for every other coin)."""
+    return not v.get('since') or broken_genesis_year(v) is not None
+
+
+def hook_of(v, lang):
+    """The first line where the stage's own one would mislead (data/share-lines.json hook, 0.7.30), while the stage is the line's: Canton
+    Network says it is live and we have not confirmed it; Hyperliquid's key exists on its testnet only; X Layer's check is in the node
+    software and switched off on mainnet. The hook names that limit (tests/test_share_lines.py)."""
+    e = _lines().get(v['id']) or {}
+    return (e.get('hook') or {}).get(lang) if e.get('stage') == v['stage'] else None
+
+
 def post_of(v, lang, asof):
     """A chain's facts for its share text: mini() plus the group, the ticker, whether its network restarted and its plain line
     (data/share-lines.json). Nothing of the entry's own sentences goes into a post."""
@@ -273,10 +300,10 @@ def post_of(v, lang, asof):
         c['k'] = v['ticker']
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
-    # 0.7.29: a chain whose genesis signature set has a published break (Raqcoin) is never called quantum-resistant "since its first
-    # block"; bk is the year of the break, and the share text says the old keys still work
-    if broken_genesis_year(v):
-        c['bk'] = broken_genesis_year(v)
+    if no_start(v):
+        c['ns'] = 1
+    if hook_of(v, lang):
+        c['hk'] = hook_of(v, lang)
     ln = line_of(v, lang)
     if ln:
         c['v'] = ln
@@ -388,7 +415,7 @@ def _facts(lang, rel, d, ctx):
         w = d['view']
         if w['k'] == 'top':
             return dict(home, top=1), ids20
-        cs = _cap([by[c['id']] for c in d['chains']])
+        cs = _cap([by[i] for i in w['ids']] if 'ids' in w else [by[c['id']] for c in d['chains']])  # ids: a network status, whose page carries every chain
         f = {'t': 'view', 'slug': w['slug'], 'n': len(cs), 'N': n}
         return (dict(f, c=m(cs[0])) if len(cs) == 1 else f), {'ids': [v['id'] for v in cs][:GRID_MAX]}
     if page == 'view':
@@ -478,7 +505,7 @@ def _day(d, lang):
 
 
 def chain_mini(v, lang):
-    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category']}
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {})}
     if v.get('ticker'):
         c['k'] = v['ticker']
     return c
@@ -490,8 +517,7 @@ def sigs_facts(v, lang):
     use = cur or rows
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
-    # proposals), on every set in use is a default or selectable one, old the broken legacy set still accepted [params, year, genesis]
-    old = next((r for r in rows if r.get('role') == 'legacy' and r.get('break')), None)
+    # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)
     f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
@@ -502,10 +528,12 @@ def sigs_facts(v, lang):
         f['nl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):
             f['pr'] = 1
+    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'experimental', 'testnet', 'verify') for r in rows):
+        f['vf'] = 1  # mainnet only checks such signatures (Stellar, Cosmos Hub): "signs with ML-DSA" would be wrong
     if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
         f['on'] = 1
-    if old:
-        f['old'] = [old['params'], int(old['break']['date'][:4]), 1 if any(r.get('since_tag') == 'genesis' for r in rows if r.get('role') == 'legacy') else 0]
+    if any(r.get('role') == 'legacy' and r.get('break') for r in rows):
+        f['nb'] = 1
     return f
 
 
@@ -520,7 +548,7 @@ def sigs_rows(v, lang):
     out = []
     for r in rows:
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
-        if r.get('break'):
+        if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
         out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out

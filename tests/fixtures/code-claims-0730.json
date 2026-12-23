@@ -1,0 +1,1076 @@
+{
+ "about": "What seven chain pages said in 0.7.30 before the review of 2026-12-22 (data/chains.json and data/holders.json at f7eb1a7a, the fields scripts/code_claims.py reads), eight other chains whose sentences were right, and the pull requests the review cited, as GitHub and GitLab listed them that day.",
+ "chains": [
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "stage": 2,
+   "pq_code": "none",
+   "code": {
+    "repo": "ethereum/go-ethereum"
+   },
+   "stage_basis": {
+    "en": "EIP-8051, a precompile that verifies ML-DSA signatures, is merged into the EIPs repository as Draft; EIP-8052 does the same for Falcon-512 and is also merged as Draft."
+   },
+   "algo": {
+    "en": "Proposals only: precompiles for ML-DSA-65/87 (EIP-8051) and Falcon-512 (EIP-8052, original Falcon), and a built-in leanSPHINCS verifier (non-standard parameters) in the Frame Transaction (EIP-8141). All Draft."
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level."
+   },
+   "note": {
+    "en": "Validator and builder keys use leanXMSS, a stateful hash-based scheme with non-standard parameters (EIP-8483 registers the key; EIP-8530 proposes replacing BLS). About ten client teams build post-quantum consensus clients from the EF's leanSpec (pq.ethereum.org). That work covers validators, not holder accounts, so it does not count toward stage 3."
+   },
+   "migration": {
+    "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set."
+   },
+   "latest_step": {
+    "text": "EIP-8141 (draft) changes its built-in leanSPHINCS parameters: 40-byte keys, 6,772-byte signatures."
+   },
+   "four": {
+    "today": {
+     "en": "Ethereum accounts still sign with secp256k1 on mainnet. Its stage 2 comes from Draft EIPs for ML-DSA and Falcon verification."
+    },
+    "watch": {
+     "en": "Post-quantum work on consensus clients covers validator signatures, not your account. The Foundation's December 2029 target is a plan and is not rated."
+    },
+    "can": {
+     "en": "There is nothing to switch on at the protocol level yet. Post-quantum wallets offered today are third-party code and are not counted here."
+    },
+    "next": {
+     "en": "An activation date for the Hegotá upgrade, which lists EIP-8141 (Frame Transaction) and EIP-8483 (post-quantum key registration for validators and builders) as Scheduled for Inclusion. All of these are still Draft. EIP-8051 and EIP-8052 are in none of Hegotá’s lists as of 17 December 2026."
+    }
+   }
+  },
+  {
+   "id": "ton",
+   "name": "TON",
+   "stage": 2,
+   "pq_code": "demo",
+   "code": {
+    "repo": "ton-blockchain/ton",
+    "also": [
+     "ton-blockchain/TEPs"
+    ]
+   },
+   "stage_basis": {
+    "en": "TEP-911, accepted (status: Active), lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519."
+   },
+   "algo": {
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911, accepted; not used to sign transfers)"
+   },
+   "holder_can_use_today": {
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins."
+   },
+   "note": {
+    "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol."
+   },
+   "migration": {
+    "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes."
+   },
+   "latest_step": {
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged and accepted (status: Active) on 2026-12-16."
+   },
+   "four": {
+    "today": {
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins."
+    },
+    "can": {
+     "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet."
+    },
+    "next": {
+     "en": "Transfers authorized by a post-quantum signature on the public testnet would mean stage 3."
+    }
+   }
+  },
+  {
+   "id": "stacks",
+   "name": "Stacks",
+   "stage": 1,
+   "pq_code": "demo",
+   "code": {
+    "repo": "stacks-network/stacks-core",
+    "also": [
+     "stacksgov/sips",
+     "stx-labs/stacks-quantum"
+    ]
+   },
+   "stage_basis": {
+    "en": "Stacks Labs' roadmap of 2026-12-04 and an open draft SIP (#287) plan protocol-level signatures; only a demo contract has run on mainnet, and no SIP is merged."
+   },
+   "algo": {
+    "en": "None at protocol level (Lamport one-time signatures in one demo contract)"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing at account level. Stacks accounts use secp256k1 signatures."
+   },
+   "note": {
+    "en": "The mainnet demo is one proof-of-concept vault contract moving 1,000 sats of sBTC; it is a contract, not a protocol feature, and the repository says production use would need more key management and review."
+   },
+   "latest_step": {
+    "text": "Stacks Labs opened draft SIP pull request #287 for post-quantum keys on new accounts; it is not merged, and only the demo contract has run on mainnet."
+   },
+   "four": {
+    "today": {
+     "en": "Nothing at account level. Stacks accounts use secp256k1 signatures."
+    },
+    "watch": {
+     "en": "The mainnet demo is one proof-of-concept vault contract moving 1,000 sats of sBTC; it is a contract, not a protocol feature, and the repository says production use would need more key management and review."
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level. A demo vault contract exists."
+    },
+    "next": {
+     "en": "SIP #287 or a later post-quantum SIP merged in stacksgov/sips (stage 2); the roadmap targets April 2027 for block authorization."
+    }
+   }
+  },
+  {
+   "id": "thorchain",
+   "name": "THORChain",
+   "stage": 1,
+   "pq_code": "unmerged",
+   "code": {
+    "repo": "thorchain/thornode",
+    "host": "gitlab.com",
+    "host_name": "GitLab",
+    "mirrors": [
+     "https://github.com/thorchain/thornode"
+    ]
+   },
+   "stage_basis": {
+    "en": "Seven open merge requests on thornode form a post-quantum stack; five add ML-DSA-65 accounts and keys, and none is merged."
+   },
+   "algo": {
+    "en": "ML-DSA-65, unmerged"
+   },
+   "holder_can_use_today": {
+    "en": "Accounts and vaults still use classical signatures; the ML-DSA-65 accounts exist only in open merge requests."
+   },
+   "note": {
+    "en": "Only !5443 targets develop; the other six are stacked on one another. Five touch ML-DSA-65, two harden node transport and key storage. Core-developer status rests on more than 500 merged merge requests over more than six years."
+   },
+   "latest_step": {
+    "text": "Seven merge requests (!5443 to !5451) opened on thornode add ML-DSA-65 accounts, validator keys and a post-quantum migration path; all are open."
+   }
+  },
+  {
+   "id": "celestia",
+   "name": "Celestia",
+   "stage": 1,
+   "pq_code": "merged",
+   "code": {
+    "repo": "celestiaorg/celestia-app",
+    "also": [
+     "celestiaorg/celestia-core"
+    ]
+   },
+   "stage_basis": {
+    "en": "Celestia's core team merged ADR-035, post-quantum user accounts (status Proposed), into celestia-app; no CIP covers it and nothing is implemented in celestia-app yet."
+   },
+   "algo": {
+    "en": "None yet"
+   },
+   "holder_can_use_today": {
+    "en": "No. Accounts sign with ECDSA; the ADR proposes ML-DSA-65 and hybrid account types for a later app version."
+   },
+   "note": {
+    "en": "An ADR is a design document in the core team's repository, not a CIP. Earlier celestia-core pull request #3340 (an ML-DSA-65 key type for verifying other chains) was closed without merging."
+   },
+   "latest_step": {
+    "text": "Celestia's cosmos-sdk fork merged pull request #317, the SDK part of ADR-035, which adds ML-DSA-65 keys and hybrid accounts; celestia-app itself implements none of it yet."
+   },
+   "four": {
+    "today": {
+     "en": "No. Accounts sign with ECDSA; the ADR proposes ML-DSA-65 and hybrid account types for a later app version."
+    },
+    "watch": {
+     "en": "An ADR is a design document in the core team's repository, not a CIP. Earlier celestia-core pull request #3340 (an ML-DSA-65 key type for verifying other chains) was closed without merging."
+    },
+    "can": {
+     "en": "No post-quantum option exists on Celestia today."
+    },
+    "next": {
+     "en": "A Celestia improvement proposal (CIP) for post-quantum signatures being merged would mean stage 2."
+    }
+   }
+  },
+  {
+   "id": "internet-computer",
+   "name": "Internet Computer",
+   "stage": 1,
+   "pq_code": "none",
+   "code": {
+    "repo": "dfinity/ic",
+    "also": [
+     "dfinity/internet-identity"
+    ]
+   },
+   "stage_basis": {
+    "en": "NNS motion 35660 set post-quantum security as a research goal in 2021; as of 2026-12-20 dfinity/ic has no post-quantum signature code or proposal."
+   },
+   "algo": {
+    "en": "None yet"
+   },
+   "holder_can_use_today": {
+    "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum."
+   },
+   "note": {
+    "en": "Besides a 2021 NNS research motion, the one shipped step is hybrid ML-KEM key exchange between nodes on a mainnet subnet (December 2026). It encrypts traffic; it is not a post-quantum signature."
+   },
+   "latest_step": {
+    "text": "NNS proposal 145697 executed: subnet io67a moved to replica 7a4b215, a build that turns on the rustls prefer-post-quantum feature, so node-to-node TLS prefers the hybrid X25519MLKEM768 (ML-KEM) key exchange. Node certificates stay Ed25519; no signature changes."
+   },
+   "four": {
+    "today": {
+     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum."
+    },
+    "watch": {
+     "en": "Besides a 2021 NNS research motion, the one shipped step is hybrid ML-KEM key exchange between nodes on a mainnet subnet (December 2026). It encrypts traffic; it is not a post-quantum signature."
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level."
+    },
+    "next": {
+     "en": "A DFINITY design or NNS proposal for post-quantum user signatures or a replacement for threshold BLS, or post-quantum signature code landing in dfinity/ic."
+    }
+   }
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "stage": 1,
+   "pq_code": "merged",
+   "code": {
+    "repo": "dashpay/dash",
+    "also": [
+     "dashpay/platform"
+    ]
+   },
+   "stage_basis": {
+    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1; the code is merged only as not active."
+   },
+   "algo": {
+    "en": "None yet. Draft plan: ML-DSA-65 masternode keys (Core 25.0 target), then ML-DSA-65 and SLH-DSA-SHA2-128s output scripts (25.1 target); a non-post-quantum BLS24-509 key is added for quorums."
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform."
+   },
+   "note": {
+    "en": "The plan covers DASH on the Core chain, but nothing is released or active. The earlier Platform pull request covers Dash Platform identities only."
+   },
+   "latest_step": {
+    "text": "Dash Core merged the pqai deployment as not active (pull request #8317); the 2026-12-05 plan puts ML-DSA masternode keys in Core 25.0. Nothing is released."
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform."
+    },
+    "watch": {
+     "en": "The plan covers DASH on the Core chain, but nothing is released or active. The earlier Platform pull request covers Dash Platform identities only."
+    },
+    "can": {
+     "en": "No post-quantum option exists on Dash today."
+    },
+    "next": {
+     "en": "Protocol version 16 reaching the Dash Platform testnet; the Core chain would need a separate DIP."
+    }
+   }
+  },
+  {
+   "id": "monad",
+   "name": "Monad",
+   "stage": 2,
+   "code": {
+    "repo": "category-labs/monad-bft",
+    "also": [
+     "category-labs/monad"
+    ]
+   },
+   "stage_basis": {
+    "en": "Monad's MIP repository merged MIP-24 (SLH-DSA) and MIP-27 (ML-DSA), both now in Review: precompiles that contracts call to verify signatures. Holders cannot sign transfers with them."
+   },
+   "algo": {
+    "en": "SLH-DSA and ML-DSA verification precompiles, proposed"
+   },
+   "holder_can_use_today": {
+    "en": "The proposed precompiles let a contract check an SLH-DSA or ML-DSA signature, but a holder cannot sign a transfer with them; transfers still use classical keys."
+   },
+   "note": {
+    "en": "Same treatment as other contract-level verification: it supports stage 2 and does not change how holders sign. The earlier Quantum Cadence paper covers validators only."
+   },
+   "migration": {
+    "en": "No migration path yet: MIP-24 and MIP-27 add verification precompiles for contracts and do not move existing accounts to post-quantum keys."
+   },
+   "latest_step": {
+    "text": "MIP-27 (ML-DSA verification precompiles) moved from Draft to Review."
+   }
+  },
+  {
+   "id": "polygon",
+   "name": "Polygon PoS",
+   "stage": 1,
+   "pq_code": "unmerged",
+   "code": {
+    "repo": "0xPolygon/bor",
+    "also": [
+     "0xPolygon/heimdall-v2",
+     "0xPolygon/Polygon-Improvement-Proposals"
+    ]
+   },
+   "stage_basis": {
+    "en": "A core contributor's open draft pull request to bor adds ML-DSA-65 and SLH-DSA verification precompiles; Polygon Labs says verification is live on a devnet, with the Amoy testnet next."
+   },
+   "algo": {
+    "en": "None yet (ML-DSA-65 / SLH-DSA verify precompiles proposed in an open PR)"
+   },
+   "holder_can_use_today": {
+    "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only."
+   },
+   "note": {
+    "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans."
+   },
+   "latest_step": {
+    "text": "Polygon Labs said native post-quantum signature verification is live on a devnet, with the Amoy testnet next; bor pull request #2516 is still an open draft."
+   },
+   "four": {
+    "today": {
+     "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only."
+    },
+    "watch": {
+     "en": "The pull request only adds signature-verification precompiles for contracts and is not merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans."
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level."
+    },
+    "next": {
+     "en": "Verification enabled on the public Amoy testnet, or PR #2516 merged and scheduled into a hard fork, would mean stage 3 or a stage 2 specification respectively."
+    }
+   }
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "stage": 1,
+   "pq_code": "unmerged",
+   "code": {
+    "repo": "ava-labs/avalanchego"
+   },
+   "stage_basis": {
+    "en": "Ava Labs's blog of 2026-12-07 presents a working proof of concept for post-quantum signature verification and says a roadmap will follow; draft pull requests in libevm and avalanchego carry code."
+   },
+   "algo": {
+    "en": "ML-DSA-44/65/87 (FIPS 204) verification precompile for smart-contract wallets, in a draft pull request and a dedicated testnet L1; ML-DSA staking/TLS certificates and a pre-standard Dilithium5 transaction type in separate draft PRs. Nothing on mainnet."
+   },
+   "holder_can_use_today": {
+    "en": "There is nothing post-quantum on the Avalanche networks; the precompile is a proof of concept in an open draft pull request."
+   },
+   "note": {
+    "en": "The pull request's author says a different design will probably replace it. The blog's roadmap is a plan we have not seen yet; the earlier community ACP #278 was closed."
+   },
+   "latest_step": {
+    "text": "Ava Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap."
+   },
+   "four": {
+    "today": {
+     "en": "There is nothing post-quantum on the Avalanche networks; the precompile is a proof of concept in an open draft pull request."
+    },
+    "can": {
+     "en": "No post-quantum option exists on Avalanche today."
+    },
+    "next": {
+     "en": "A post-quantum ACP merged as a proposal would mean stage 2."
+    }
+   }
+  },
+  {
+   "id": "decred",
+   "name": "Decred",
+   "stage": 1,
+   "pq_code": "none",
+   "code": {
+    "repo": "decred/dcrd",
+    "also": [
+     "decred/dcrwallet"
+    ]
+   },
+   "stage_basis": {
+    "en": "Decred's core team ships post-quantum key exchange inside its coin-mixing protocol, but no post-quantum signature work or proposal exists."
+   },
+   "algo": {
+    "en": "None yet (post-quantum key exchange in coin mixing only)"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level: spending uses secp256k1 signatures."
+   },
+   "note": {
+    "en": "The post-quantum part protects the key exchange used when mixing coins. It does not protect holders' spending signatures."
+   },
+   "latest_step": {
+    "text": "A pull request to vspd adds hybrid post-quantum key exchange for its RPC transport; it is open and does not touch signatures."
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level: spending uses secp256k1 signatures."
+    },
+    "watch": {
+     "en": "The post-quantum part protects the key exchange used when mixing coins. It does not protect holders' spending signatures."
+    },
+    "can": {
+     "en": "No post-quantum option exists on Decred today."
+    },
+    "next": {
+     "en": "A post-quantum signature proposal merged into decred/dcps would mean stage 2."
+    }
+   }
+  },
+  {
+   "id": "aztec",
+   "name": "Aztec",
+   "stage": 2,
+   "pq_code": "none",
+   "code": {
+    "repo": "aztec-labs-eng/aztec-node",
+    "also": [
+     "AztecProtocol/aztec-packages",
+     "AztecProtocol/governance"
+    ]
+   },
+   "stage_basis": {
+    "en": "AZIP-8, a Core proposal to store public-key hashes against harvest-now attacks, is merged as Accepted; account signatures are still Schnorr or ECDSA, with no post-quantum option."
+   },
+   "algo": {
+    "en": "None post-quantum; Schnorr or ECDSA accounts"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided. We found no post-quantum signature account in the official repositories."
+   },
+   "note": {
+    "en": "Every Aztec account is a contract, so an app could in principle write a post-quantum signature account; we found none in the official repositories. Hashing most public keys (AZIP-8) is not a post-quantum scheme, and the incoming viewing key is still a curve point. The Foundation's post of 15 October 2026 says account addresses, validator attestations and proofs still rely on elliptic curves, and sets a full migration target of end of 2030. Code for hybrid ECDH and ML-KEM-768 message encryption is on the main branch of the node repository, not in release 6.2.0 or earlier; it protects message privacy and signs nothing."
+   },
+   "migration": {
+    "en": "The Foundation's post of 15 October 2026 targets a full post-quantum migration by the end of 2030 and proposes moving keys into a registry; no migration path for existing accounts exists today."
+   },
+   "latest_step": {
+    "text": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository; they encrypt messages and sign nothing."
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided."
+    },
+    "watch": {
+     "en": "The ML-KEM-768 message code is on the main branch only; check whether a release carries it."
+    },
+    "can": {
+     "en": "No post-quantum option exists on Aztec today."
+    },
+    "next": {
+     "en": "A post-quantum signature account running on the public testnet would mean stage 3."
+    }
+   }
+  },
+  {
+   "id": "kaspa",
+   "name": "Kaspa",
+   "stage": 1,
+   "pq_code": "branch",
+   "code": {
+    "repo": "kaspanet/rusty-kaspa"
+   },
+   "stage_basis": {
+    "en": "Pull request #1199 merged into the pq branch on 2026-12-17; master, mainnet and the KIP repository do not have the opcode."
+   },
+   "algo": {
+    "en": "None on mainnet or master. The pq branch adds OpSphincs for all 12 FIPS 205 parameter sets; mainnet activation is set to never."
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level. A standard Kaspa address carries the 32-byte Schnorr public key itself, so the key is public wherever the address is. A wallet can already build P2SH addresses that hide the key until spending, but this is not a post-quantum signature."
+   },
+   "note": {
+    "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key, from which a quantum computer could still derive the private key. An older, different \"KIP22\" P2MR pull request (#37, outside contributor) is also open."
+   },
+   "latest_step": {
+    "text": "rusty-kaspa pull request #1199 merged into the pq branch: OpSphincs verifies the 12 FIPS 205 parameter sets. master is unchanged, and no public testnet 14 was confirmed."
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level. A standard Kaspa address carries the 32-byte Schnorr public key itself, so the key is public wherever the address is. A wallet can already build P2SH addresses that hide the key until spending, but this is not a post-quantum signature."
+    },
+    "watch": {
+     "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key, from which a quantum computer could still derive the private key. An older, different \"KIP22\" P2MR pull request (#37, outside contributor) is also open."
+    },
+    "can": {
+     "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardize; the key is still revealed when coins move."
+    },
+    "next": {
+     "en": "KIP-22 (#48) being merged (stage 2 at most, since it only hides keys), or a KIP that adds a post-quantum signature."
+    }
+   }
+  },
+  {
+   "id": "xrp-ledger",
+   "name": "XRP Ledger",
+   "stage": 1,
+   "pq_code": "branch",
+   "code": {
+    "repo": "XRPLF/xrpld"
+   },
+   "stage_basis": {
+    "en": "Ripple has published a post-quantum roadmap, and a Dilithium key type is merged only into xrpld's experimental alphanet branch, not into a release. Unmerged draft PRs add Dilithium and UOV."
+   },
+   "algo": {
+    "en": "Experimental alphanet branch only (not in any xrpld release; xrpld, formerly rippled): ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, original Falcon-512 (padded), UOV (round 3) and SHRINCS (draft). Not on XRPL mainnet."
+   },
+   "holder_can_use_today": {
+    "en": "There is no post-quantum option on mainnet."
+   },
+   "note": {
+    "en": "No post-quantum XLS proposal from the core developers exists in XRPLF/XRPL-Standards as of the check date."
+   },
+   "latest_step": {
+    "text": "Ripple signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap."
+   }
+  },
+  {
+   "id": "litecoin",
+   "name": "Litecoin",
+   "stage": 1,
+   "pq_code": "unmerged",
+   "code": {
+    "repo": "litecoin-project/litecoin"
+   },
+   "stage_basis": {
+    "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it; there is no LIP, date or released code."
+   },
+   "algo": {
+    "en": "None yet (plan: follow the scheme Bitcoin settles on; MWEB switch commitments)"
+   },
+   "holder_can_use_today": {
+    "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004). The plan's exit-only mode, to be switched on only if a threat is credible, is aimed at counterfeit coins inside MWEB, not at holder keys."
+   },
+   "note": {
+    "en": "The plan is a gist by one developer, shared by the official Litecoin account as the developers' plan. Non-MWEB transactions would follow the scheme Bitcoin settles on; MWEB would get an exit-only mode, which miners would activate only on credible evidence of a threat. It says the exit-only code \"will be released soon but left inactive\". Stage 1 is the most a plan can earn (rule 4). An open pull request by an outside contributor (#1179, regtest tests of Schnorr hybrids with Falcon-512, ML-DSA-44 or SHRINCS, arguing against SHRINCS as the default) is on the timeline but does not set the stage."
+   },
+   "latest_step": {
+    "text": "David Burkett published \"Post-Quantum Plan for Litecoin\" as a gist, and the official Litecoin account shared it as the developers' plan."
+   },
+   "four": {
+    "today": {
+     "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004)."
+    },
+    "watch": {
+     "en": "Whether the plan becomes a LIP with code, and which scheme Bitcoin settles on, since the plan follows it for non-MWEB transactions."
+    },
+    "can": {
+     "en": "Nothing yet. The plan says holders need do nothing; MWEB keeps working as it does today."
+    },
+    "next": {
+     "en": "A LIP or released code that gives holders a post-quantum signature, or Litecoin code for the exit-only mode."
+    }
+   }
+  }
+ ],
+ "holders": {
+  "ethereum": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level: Ethereum accounts still sign with secp256k1 on mainnet, and the ML-DSA and Falcon-512 precompiles are only Draft EIPs."
+   },
+   "signal": {
+    "en": "Watch for an activation date for the Hegotá upgrade. It lists EIP-8483, which registers post-quantum keys of validators and builders, as Scheduled for Inclusion; both are still Draft. EIP-8051 and EIP-8052 are in none of its lists as of 17 December 2026."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the post-quantum work on consensus clients covers validator signatures, not holder accounts."
+   },
+   "answer": {
+    "en": "Accounts sign with secp256k1; the ML-DSA and Falcon-512 proposals are drafts."
+   },
+   "signs": {
+    "en": "secp256k1"
+   },
+   "when": {
+    "en": "The Ethereum Foundation's target is December 2029."
+   }
+  },
+  "ton": {
+   "today": {
+    "en": "TON still checks Ed25519 signatures. A wallet with TEP-911 support can record hashes of post-quantum backup keys on chain, for a recovery protocol that does not exist yet."
+   },
+   "signal": {
+    "en": "Watch for the roadmap TON Core says it will publish for wallet contracts and consensus, and for a TVM instruction that checks post-quantum signatures."
+   },
+   "action": {
+    "en": "Registering backup keys is optional and done per account; the keys come from the same recovery phrase, so that phrase still has to be kept private."
+   },
+   "answer": {
+    "en": "Transfers are signed with Ed25519; only hashes of backup keys can be recorded."
+   },
+   "signs": {
+    "en": "Ed25519"
+   }
+  },
+  "stacks": {
+   "today": {
+    "en": "No post-quantum signing is available at protocol level on mainnet; accounts use secp256k1, and the Lamport-signature demo contract Stacks Labs published is a proof of concept, not a protocol feature."
+   },
+   "signal": {
+    "en": "Watch for SIP #287 or a later post-quantum SIP to merge in stacksgov/sips."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the demo vault is a proof-of-concept contract, and its repository says production use needs more review."
+   },
+   "answer": {
+    "en": "Accounts sign with secp256k1; the Lamport demo contract is a proof of concept."
+   },
+   "signs": {
+    "en": "secp256k1"
+   },
+   "when": {
+    "en": "Targets: block authorization in April 2027, native transaction signing in H2 2027."
+   }
+  },
+  "thorchain": {
+   "today": {
+    "en": "Accounts and vaults still use classical signatures; the ML-DSA-65 accounts exist only in open merge requests."
+   },
+   "signal": {
+    "en": "Watch for the post-quantum merge requests being merged, and for a specification of the migration."
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now."
+   },
+   "answer": {
+    "en": "Accounts and vaults use classical signatures; ML-DSA-65 accounts are not merged."
+   },
+   "signs": {
+    "en": "Classical signatures"
+   }
+  },
+  "celestia": {
+   "today": {
+    "en": "No. Accounts sign with ECDSA; the ADR proposes ML-DSA-65 and hybrid account types for a later app version."
+   },
+   "signal": {
+    "en": "Watch for a CIP on post-quantum signatures and for celestia-app implementing ADR-035."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the prototype was validator-side work and would not change what holders sign with."
+   },
+   "answer": {
+    "en": "Accounts sign with ECDSA; ML-DSA-65 accounts are only proposed."
+   },
+   "signs": {
+    "en": "ECDSA"
+   }
+  },
+  "internet-computer": {
+   "today": {
+    "en": "ICP accounts and neurons use elliptic-curve keys, and the network's threshold BLS signatures are not post-quantum either. The ML-KEM key exchange on one subnet protects traffic between nodes, not holders' keys."
+   },
+   "signal": {
+    "en": "A DFINITY design or NNS proposal for post-quantum user signatures or a threshold BLS replacement, or such code landing in dfinity/ic."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the only related step we found is a 2021 NNS motion that set a research goal."
+   },
+   "answer": {
+    "en": "Accounts use elliptic-curve keys, and no post-quantum signature is proposed."
+   },
+   "signs": {
+    "en": "Elliptic-curve keys"
+   }
+  },
+  "dash": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform."
+   },
+   "signal": {
+    "en": "Dash Core 25.0, planned for January 2027, with ML-DSA masternode keys; the plan's 25.1 would add address types for everyone."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the plan covers DASH on the Core chain, but nothing is released."
+   },
+   "answer": {
+    "en": "Nothing is live yet; code for the official plan is merged but not active."
+   },
+   "when": {
+    "en": "Targets: masternode keys in January 2027, new address types in February 2027."
+   },
+   "signs": {
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "monad": {
+   "today": {
+    "en": "The proposed precompiles let a contract check an SLH-DSA or ML-DSA signature, but a holder cannot sign a transfer with them; transfers still use classical keys."
+   },
+   "signal": {
+    "en": "Watch for MIP-24 and MIP-27 moving past Review and Draft, and for a proposal that lets holders sign transfers with these schemes."
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now."
+   },
+   "answer": {
+    "en": "The proposed checks are for contracts; transfers still use classical keys."
+   },
+   "signs": {
+    "en": "Classical keys"
+   }
+  },
+  "polygon": {
+   "today": {
+    "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only."
+   },
+   "signal": {
+    "en": "Watch for the Amoy testnet step the blog describes, and for PR #2516 being merged."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; the open PR only adds verification precompiles for contracts and does not change normal accounts."
+   },
+   "answer": {
+    "en": "Accounts sign with secp256k1; the open draft only adds checks for contracts."
+   },
+   "signs": {
+    "en": "secp256k1"
+   },
+   "when": {
+    "en": "A roadmap is promised for early 2027."
+   }
+  },
+  "avalanche": {
+   "today": {
+    "en": "There is nothing post-quantum on the Avalanche networks; the precompile is a proof of concept in an open draft pull request."
+   },
+   "signal": {
+    "en": "Watch for the roadmap the blog announces and for a post-quantum ACP."
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now."
+   },
+   "answer": {
+    "en": "Nothing is live; the code is a proof of concept in open draft pull requests."
+   },
+   "signs": {
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "decred": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level: spending uses secp256k1 signatures."
+   },
+   "signal": {
+    "en": "Watch for a post-quantum signature proposal in decred/dcps; the post-quantum part of dcrd 2.0.0 protects only the mixing key exchange."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take for spending now; the mixing key exchange does not protect holders' signatures."
+   },
+   "answer": {
+    "en": "Spending uses secp256k1; only coin mixing has a post-quantum key exchange."
+   },
+   "signs": {
+    "en": "secp256k1"
+   }
+  },
+  "aztec": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided."
+   },
+   "signal": {
+    "en": "Watch for a release that carries the ML-KEM-768 message code, and for the signature scheme the Foundation plans to choose in March 2027."
+   },
+   "action": {
+    "en": "There is no post-quantum signature to move to yet. Most public keys are kept as hashes (AZIP-8); this is not a forecast of when keys could be broken."
+   },
+   "answer": {
+    "en": "Accounts sign with Schnorr or ECDSA, and no post-quantum option exists."
+   },
+   "signs": {
+    "en": "Schnorr or ECDSA"
+   },
+   "when": {
+    "en": "Targets: a signature scheme chosen in March 2027, full migration by the end of 2030."
+   }
+  },
+  "kaspa": {
+   "today": {
+    "en": "Nothing post-quantum at the protocol level; wallets can already build P2SH addresses that hide the key until spending, but that is not a post-quantum signature."
+   },
+   "signal": {
+    "en": "A public testnet 14 running the pq branch, a merge of that branch to master, or KIP-22 (#48) being merged."
+   },
+   "action": {
+    "en": "There is no post-quantum step to take now; a standard Kaspa address carries the Schnorr public key itself, so the key is public wherever the address is."
+   },
+   "answer": {
+    "en": "Addresses carry Schnorr keys; the post-quantum code sits on a separate branch."
+   },
+   "signs": {
+    "en": "Schnorr"
+   },
+   "when": {
+    "en": "In the branch, mainnet activation is set to never."
+   }
+  },
+  "xrp-ledger": {
+   "today": {
+    "en": "XRP Ledger mainnet has no post-quantum option; an ML-DSA key type exists only on xrpld's experimental alphanet branch (xrpld, formerly rippled)."
+   },
+   "signal": {
+    "en": "Watch for the ML-DSA key type reaching xrpld's main development branch, or an XLS standard for it."
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now."
+   },
+   "answer": {
+    "en": "Mainnet has no post-quantum option; ML-DSA keys exist only on an experimental branch."
+   },
+   "when": {
+    "en": "Target: 2028, in Ripple's roadmap."
+   },
+   "signs": {
+    "en": "ECDSA (secp256k1) or Ed25519"
+   }
+  },
+  "litecoin": {
+   "today": {
+    "en": "Litecoin has no post-quantum signature or migration tool yet; its developers published a plan on 21 Dec 2026. MWEB still uses elliptic-curve keys and Schnorr signatures."
+   },
+   "signal": {
+    "en": "A LIP or released code for the plan, and which scheme Bitcoin settles on."
+   },
+   "action": {
+    "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; the plan says MWEB holders need do nothing."
+   },
+   "answer": {
+    "en": "There is no post-quantum signature yet; a plan was published on 21 Dec 2026."
+   },
+   "signs": {
+    "en": "ECDSA or Schnorr (secp256k1)"
+   },
+   "when": {
+    "en": "The plan gives no date."
+   }
+  }
+ },
+ "prs": [
+  {
+   "host": null,
+   "repo": "ethereum/go-ethereum",
+   "html_url": "https://github.com/ethereum/go-ethereum/pull/36137",
+   "number": 36137,
+   "title": "crypto/leansphincs: add leanSPHINCS key generation, signing and verification",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T20:24:59Z",
+   "updated_at": "2026-12-14T04:45:39Z",
+   "closed_at": "2026-12-14T04:45:39Z",
+   "user": {
+    "login": "VanshSahay"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-14T04:45:39Z"
+   },
+   "base": "master",
+   "default_branch": "master",
+   "author_association": "CONTRIBUTOR",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "ton-blockchain/ton",
+   "html_url": "https://github.com/ton-blockchain/ton/pull/2671",
+   "number": 2671,
+   "title": "TVM: add MLDSA44_CHKSIGNU",
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-12-13T19:52:13Z",
+   "updated_at": "2026-12-15T04:46:56Z",
+   "closed_at": null,
+   "user": {
+    "login": "1IxI1"
+   },
+   "pull_request": {
+    "merged_at": null
+   },
+   "base": "testnet",
+   "default_branch": "master",
+   "author_association": "CONTRIBUTOR",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "stacks-network/stacks-core",
+   "html_url": "https://github.com/stacks-network/stacks-core/pull/7988",
+   "number": 7988,
+   "title": "feat: add ML-DSA-65 keys, signatures, and signed-message digest to stacks-common",
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-12-17T23:35:29Z",
+   "updated_at": "2026-12-18T19:10:28Z",
+   "closed_at": null,
+   "user": {
+    "login": "brice-stacks"
+   },
+   "pull_request": {
+    "merged_at": null
+   },
+   "base": "main",
+   "default_branch": "main",
+   "author_association": "CONTRIBUTOR",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "celestiaorg/celestia-app",
+   "html_url": "https://github.com/celestiaorg/celestia-app/pull/8941",
+   "number": 8941,
+   "title": "feat!: [high] gate ML-DSA-65 user keys behind x/pqaccount",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-11T21:48:04Z",
+   "updated_at": "2026-12-18T11:43:24Z",
+   "closed_at": "2026-12-15T17:22:37Z",
+   "user": {
+    "login": "rootulp"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-15T17:22:37Z"
+   },
+   "base": "main",
+   "default_branch": "main",
+   "author_association": "COLLABORATOR",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "dfinity/ic",
+   "html_url": "https://github.com/dfinity/ic/pull/12490",
+   "number": 12490,
+   "title": "feat(crypto): ML-DSA-65 basic signature wrapper crate",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-10T21:48:40Z",
+   "updated_at": "2026-12-14T10:37:31Z",
+   "closed_at": "2026-12-14T10:37:28Z",
+   "user": {
+    "login": "Dfinity-Bjoern"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-14T10:37:28Z"
+   },
+   "base": "master",
+   "default_branch": "master",
+   "author_association": "COLLABORATOR",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "dashpay/dash",
+   "html_url": "https://github.com/dashpay/dash/pull/8419",
+   "number": 8419,
+   "title": "feat: add SLH-DSA-SHA2-128s (FIPS 205) from the slhdsa-c subtree",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-13T10:41:50Z",
+   "updated_at": "2026-12-18T10:12:35Z",
+   "closed_at": "2026-12-18T10:03:31Z",
+   "user": {
+    "login": "PastaPastaPasta"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-18T10:03:31Z"
+   },
+   "base": "develop",
+   "default_branch": "develop",
+   "author_association": "MEMBER",
+   "body": ""
+  },
+  {
+   "host": null,
+   "repo": "category-labs/monad",
+   "html_url": "https://github.com/category-labs/monad/pull/2966",
+   "number": 2966,
+   "title": "[execution] Add the MIP-24 SLH-DSA-SHA2-128s verification precompile",
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-12-07T17:37:56Z",
+   "updated_at": "2026-12-22T15:20:56Z",
+   "closed_at": null,
+   "user": {
+    "login": "jack-category"
+   },
+   "pull_request": {
+    "merged_at": null
+   },
+   "base": "main",
+   "default_branch": "main",
+   "author_association": "CONTRIBUTOR",
+   "body": ""
+  },
+  {
+   "host": "gitlab.com",
+   "repo": "thorchain/thornode",
+   "html_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+   "number": 5449,
+   "title": "feat(app,thorchain): opt-in ML-DSA-65 accounts and atomic PQ migration for RUNE, bonds, LPs, and THORNames",
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-12-03T10:46:50.685Z",
+   "updated_at": "2026-12-22T18:06:18.368Z",
+   "closed_at": null,
+   "user": {
+    "login": "son-of-odin"
+   },
+   "pull_request": {
+    "merged_at": null
+   },
+   "base": "pq-5-validator-pq-rotation",
+   "default_branch": "develop",
+   "author_association": "",
+   "body": ""
+  },
+  {
+   "host": "gitlab.com",
+   "repo": "thorchain/thornode",
+   "html_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5515",
+   "number": 5515,
+   "title": "feat(common): derive the node's ML-DSA-65 key from the seed phrase",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-21T16:23:00.403Z",
+   "updated_at": "2026-12-22T14:52:30.128Z",
+   "closed_at": "2026-12-22T11:30:59.987Z",
+   "user": {
+    "login": "asaf45"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-22T11:30:59.987Z"
+   },
+   "base": "develop",
+   "default_branch": "develop",
+   "author_association": "",
+   "body": ""
+  },
+  {
+   "host": "gitlab.com",
+   "repo": "thorchain/thornode",
+   "html_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443",
+   "number": 5443,
+   "title": "feat(bifrost/p2p): upgrade go-libp2p to v0.52 and prefer TLS 1.3 (X25519MLKEM768)",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-03T08:00:07.092Z",
+   "updated_at": "2026-12-22T14:52:17.877Z",
+   "closed_at": "2026-12-21T18:48:55.632Z",
+   "user": {
+    "login": "son-of-odin"
+   },
+   "pull_request": {
+    "merged_at": "2026-12-21T18:48:55.632Z"
+   },
+   "base": "develop",
+   "default_branch": "develop",
+   "author_association": "",
+   "body": ""
+  }
+ ]
+}
