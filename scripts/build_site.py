@@ -957,7 +957,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # run: when the patrol run that wrote these statuses started; the 36-hour rule counts from it for every chain (12-10)
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
-        'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
+        'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'].replace('`', ''), 'zh': (m.get('zh') or '').replace('`', '') or None,
                       'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned";
@@ -1787,7 +1787,7 @@ def home_view(v, lang):
         # 0.7.29: the home column reads the plain news sentence of the row (its technical name is on the chain page and /changes/), which keeps the rows inside the page budget
         lt = {k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}
         if lt.get('news'):
-            lt['en'], lt['zh'] = lt['news']['en'], lt['news']['zh']
+            lt['en'], lt['zh'] = lt['news']['en'][:1].upper() + lt['news']['en'][1:] if re.match(r'[a-z]+ ', lt['news']['en']) else lt['news']['en'], lt['news']['zh']
         lt.pop('news', None)
         h['prog'] = dict(h['prog'], last=one_lang(lt, lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None

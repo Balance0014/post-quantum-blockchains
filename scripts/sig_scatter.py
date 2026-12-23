@@ -226,8 +226,9 @@ def params_zh(p):
     One home for it: the signature table, its share image and the ML-DSA page read this."""
     if p == 'parameter set not stated':
         return '没有写明参数'
+    p, src = re.sub(r'(\S+) signatures\b', r'\1 次签名', p).replace('padded', '填充格式'), p
     z = re.sub(r'\bheight (\d+)', r'树高 \1', re.sub(r'^as defined in (\S+)$', r'以 \1 的定义为准', p))
-    return p if z == p else z.replace(', ', '，').replace(' (', '（').replace(')', '）')
+    return p if z == p == src else z.replace(', ', '，').replace(' (', '（').replace(')', '）')
 
 
 def skip_reason(row):

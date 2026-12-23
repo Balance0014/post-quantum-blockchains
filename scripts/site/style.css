@@ -1799,8 +1799,8 @@ body:has(.fsheet.open) .totop{display:none}
 }
 /* chain page foot: previous and next chain in the table, and related chains */
 .cnav{display:grid;gap:var(--sp-3);margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid var(--line);max-width:960px}
-.cn-st{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
-.cn-s{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;min-height:44px}
+.cn-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.cn-s{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;min-height:44px;min-width:0;overflow-wrap:anywhere}
 .cn-s.next{text-align:right;grid-column:2}.cn-s.prev{grid-column:1}@media (hover:hover){.cn-s:hover{border-color:var(--line-2)}}
 .cn-rel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .cn-rel > .note-small{margin-right:var(--sp-1)}
@@ -2806,3 +2806,22 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .hs-b p{margin:0;max-width:75ch}
 .hs-b b{color:var(--ink)}
 @media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}
+/* 0.7.31: text at 150% on a phone (a page 268px wide) and the narrowest phones: one rule for the whole site. Nothing holds its line any more, nothing in a row or a grid keeps
+   more room than the page has; a box that scrolls sideways by itself (a wide table, code) goes on doing so. tests/e2e/large-text.spec.js looks at every page type */
+@media (max-width:340px){
+  main :is(a,b,span,small,strong,em,li,p,dt,dd,td,th,summary,figcaption,label,code,h1,h2,h3,h4):not(.sr,.vh,.news *,.badge,.badge *,.btn,.btn *){white-space:normal!important;overflow-wrap:break-word}
+  main :is(div,ul,ol,li,section,article,figure,p,button,summary,details,nav,form,header,dl,dt,dd,img,h1,h2,h3){min-width:0}
+  main .btn{max-width:100%}
+  .ledger tr.row{grid-template-columns:minmax(0,1fr)}.ledger tr.row td.c-stage{grid-column:1;grid-row:auto}.ledger tr.row td.c-stage .stagecell{justify-items:start}
+  .toolbar{grid-template-areas:"q q" "acts f" "sort sort"}.xbar .toolbar .search{flex:1 0 100%}.qls-cards{grid-template-columns:minmax(0,1fr)!important}.urlbox code.url{overflow-wrap:anywhere;min-width:0;flex-basis:100%}.sigsz-tog{max-width:100%}.sigsz-tog .btn{white-space:normal;min-width:0;padding-inline:8px}.dd-k{display:none}
+  .srows{grid-template-columns:minmax(0,1fr) auto 12px}.sr-hd{grid-column:1/-1}.sr-bar{grid-column:1/-1;grid-row:2}
+  main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.att-ctl,.att-g{flex-wrap:wrap}.nv-yrs span:nth-child(odd){display:none}
+}
+/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button */
+@media (min-width:390px) and (max-width:440px){:lang(en) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
+@media (min-width:360px) and (max-width:440px){:lang(zh) body:has(#overview) .brand .bn{position:static;width:auto;height:auto;margin:0;clip:auto;font-size:12px}}
+@media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.4rem 1fr}}
+@media (max-width:640px){
+  table.sigtab td .v a:not([href^="#"]){display:inline;min-height:0;position:relative}table.sigtab td .v a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
+  .dcard-b .dcode{flex-basis:100%;order:-1}
+}

@@ -1,5 +1,5 @@
 // The header's site name never wraps onto two lines: on a chain page at 375px (the search button takes room the home page does not need),
-// and at 320 to 430px on every kind of page, in both languages. Up to 440px the logo alone is drawn and the name stays for screen readers.
+// and at 320 to 430px on every kind of page, in both languages. Up to 440px the logo stands alone beside the search button; the home page, which has no such button, names the site (0.7.31).
 const { test, expect } = require('./helpers');
 
 for (const width of [320, 375, 393, 430]) {

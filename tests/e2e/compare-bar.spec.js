@@ -76,7 +76,7 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     await expect(page.locator('table.cmp thead th[data-c]')).toHaveCount(2);
     expect(await page.evaluate(() => window.__out), 'it fades').toContainEqual(['ethereum', 3]);
     await page.waitForTimeout(400);
-    expect(await page.evaluate(() => document.querySelectorAll('table.cmp [data-c][style]').length)).toBe(0);
+    expect(await page.evaluate(() => document.querySelectorAll('table.cmp [data-c][style]:not([style=""])').length)).toBe(0); // Chromium may leave an empty style attribute behind: it styles nothing
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => { window.__n = 0; new MutationObserver((ms) => ms.forEach((m) => { if (m.target.closest && m.target.closest('table.cmp') && m.attributeName === 'style') window.__n++; if (m.target.classList && m.target.classList.contains('cmp-out')) window.__n++; })).observe(document.body, { subtree: true, attributes: true }); });
     await page.locator('[data-rm="near"]').click();
