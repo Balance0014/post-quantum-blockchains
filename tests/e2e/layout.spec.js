@@ -78,6 +78,14 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     const n = await page.evaluate(() => { const t = document.querySelector('nav.toc:not(.dtoc)'); return [t.parentElement.children.length - 1, t.style.getPropertyValue('--toc-rows')]; });
     expect(Number(n[1]), 'the --toc-rows the page carries').toBe(n[0]);
   });
+
+  test('the files on the data page: a longer description does not pull the text of the cards beside it apart', async ({ page, u }) => {
+    await page.goto(u('data/'));
+    await page.locator('#reference').evaluate((d) => { d.open = true; });
+    const gaps = await page.locator('.file').evaluateAll((els) => els.map((e) => { const [n, s] = [...e.children].map((x) => x.getBoundingClientRect()); return s.top - n.bottom; }));
+    expect(gaps.length).toBeGreaterThan(4);
+    expect(Math.max(...gaps) - Math.min(...gaps), 'the same space between name and description on every card').toBeLessThanOrEqual(1);
+  });
 });
 
 // 0.7.31 (老板 12-23, the Aere Network page): with two or three schemes the tags stood in a tall column and the other values floated in the middle

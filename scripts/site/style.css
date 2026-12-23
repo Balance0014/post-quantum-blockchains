@@ -548,7 +548,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 /* F8: the download list in two columns on wide screens */
 .files{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
-.file{display:grid;gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;color:var(--ink);transition:border-color var(--ease),background var(--ease)}@media (hover:hover){.file:hover{border-color:var(--ink-3);background:var(--sunk)}}
+.file{display:grid;align-content:start;gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;color:var(--ink);transition:border-color var(--ease),background var(--ease)}@media (hover:hover){.file:hover{border-color:var(--ink-3);background:var(--sunk)}}
 .file .fn{font-size:var(--t-sm);font-weight:600;color:var(--accent-ink)}
 .file .fs{font-size:var(--t-xs);color:var(--ink-3)}
 code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);background:var(--sunk);border:1px solid var(--line);font:var(--t-xs)/1.6 var(--f-mono);white-space:normal;overflow-wrap:anywhere}

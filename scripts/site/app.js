@@ -390,7 +390,7 @@ const UI = {
     tl_changes: "Every change, week by week",
     how_more: "Read the full method", st_tap: "Tap a stage to read what it means.",
     data_h: "Open data for people and AI", data_lede: "Every number on this site comes from public files. Download them, reuse them and cite them.",
-    data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources" },
+    data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources", "x-posts-daily.csv": "Posts on X per chain and day, and those that also mention quantum; counts only" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
     /* 0.7.5 sharing */
     sf_none: "No post-quantum scheme yet", sf_main_none: "None on mainnet", sf_rule: "stage rule", sf_basis: (s) => s === 3 ? "post-quantum signatures work only on a testnet (stage 3)" : s === 4 ? "post-quantum signatures are opt-in (stage 4)" : s === 5 ? "post-quantum by default (stage 5)" : `no post-quantum signature on mainnet (stage ${s})`, sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
@@ -778,7 +778,7 @@ const UI = {
     tl_changes: "变化记录",
     how_more: "阅读完整的方法说明", st_tap: "点一个阶段，看它的定义。",
     data_h: "开放数据，人和 AI 都能直接用", data_lede: "本站每个数字都来自公开文件，可以下载、复用和引用。",
-    data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处" },
+    data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处", "x-posts-daily.csv": "每条链每天在 X 上的帖数，以及其中提到量子的帖数；只有计数" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
     sf_none: "暂无抗量子签名方案", sf_main_none: "主网暂无", sf_rule: "阶段规则", sf_basis: (s) => s === 3 ? "抗量子签名只在测试网上可用（阶段 3）" : s === 4 ? "可以选用抗量子签名（阶段 4）" : s === 5 ? "默认抗量子（阶段 5）" : `主网没有抗量子签名（阶段 ${s}）`, sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",

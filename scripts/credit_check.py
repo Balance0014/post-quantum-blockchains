@@ -58,6 +58,9 @@ def main():
     with open(site / 'data' / 'chains.csv', encoding='utf-8') as f:
         for row in csv.DictReader(f):
             need(f"data/chains.csv row {row['id']}", row.get('credit') or '')
+    with open(site / 'data' / 'x-posts-daily.csv', encoding='utf-8') as f:
+        for k, row in enumerate(csv.DictReader(f), 2):
+            need(f'data/x-posts-daily.csv line {k}', row.get('credit') or '')
     for p in sorted((site / 'data' / 'chains').glob('*.json')):
         d = json.loads(p.read_text(encoding='utf-8'))
         a = d['attribution']

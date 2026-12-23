@@ -2050,6 +2050,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [network.json]({ORIGIN + base}data/network.json): the latest daily network check (newest block, code activity)',
              f'- [stage-history.csv]({ORIGIN + base}data/stage-history.csv): every chain\'s first published stage and each change since, with reason and source; '
              f'[method-versions.csv]({ORIGIN + base}data/method-versions.csv): each version of the rating rules and the day it took effect',
+             f'- [x-posts-daily.csv]({ORIGIN + base}data/x-posts-daily.csv): posts on X per chain and day, and those that also mention quantum; counts only, a day without a count is empty',
              f'- [projects.json]({ORIGIN + base}data/projects.json) and [sources.json]({ORIGIN + base}data/sources.json): '
              f'projects that already use post-quantum signatures, with pinned primary sources',
              f'- API: [data/chains/index.json]({ORIGIN + base}data/chains/index.json) lists every chain; data/chains/{{id}}.json is one chain '
@@ -2248,6 +2249,22 @@ def write_history_file(out, views, methods):
     write_csv(out / 'data' / 'stage-history.csv', ('chain_id', 'chain', 'date', 'from_stage', 'to_stage', 'kind', 'reason', 'source_url'), rows)
     write_csv(out / 'data' / 'method-versions.csv', ('version', 'effective', 'change', 'rerated_chains'),
               [(m['version'], m['date'], m['en'], ' '.join(m['rerated'])) for m in methods])
+
+
+def write_x_posts_file(out, views, watch, doc):
+    """data/x-posts-daily.csv: posts on X per chain and day (counts only), every listed chain on every day of the file. A day without a count is
+    an empty cell, never 0; a 0 is a day that was counted and had no post."""
+    series = {cid: [{x['date']: x['count'] for x in c.get(k, [])} for k in ('days', 'quantum_days')] for cid, c in doc.get('chains', {}).items()}
+    dates = [d for pair in series.values() for s in pair for d in s]
+    span = []
+    if dates:
+        first, last = date.fromisoformat(min(dates)), date.fromisoformat(max(dates))
+        span = [(first + timedelta(days=i)).isoformat() for i in range((last - first).days + 1)]
+    rows = []
+    for v in sorted([*views, *(w for w in watch if w['id'] in series)], key=lambda v: v['id']):
+        posts, quantum = series.get(v['id'], ({}, {}))
+        rows += [(v['id'], v['name'], d, posts.get(d, ''), quantum.get(d, ''), embeds.CREDIT_EN) for d in span]
+    write_csv(out / 'data' / 'x-posts-daily.csv', ('chain_id', 'chain', 'date', 'posts', 'posts_quantum', 'credit'), rows)
 
 
 def script_json(obj):
@@ -3671,6 +3688,7 @@ def main():
     check_ranks(out)
     write_chart_files(out, views, months)
     write_history_file(out, views, method_versions)
+    write_x_posts_file(out, views, watch, x_community_doc())
     # /badges/ and /badges/zh/ hold only the image files; their index sends readers to the embed section of the data page
     for sub, l in (('badges', 'en'), ('badges/zh', 'zh')):
         to = path_for(l, 'data/') + '#embed'
