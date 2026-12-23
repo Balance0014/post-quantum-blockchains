@@ -742,7 +742,7 @@ def issuance_errors(te):
     return out
 
 
-CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d',re.I)
+CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d|[\d.,]*\d(?: (?:thousand|million|billion|trillion))? (?:ceiling|maximum|limit|cap)\b|\d% of the (?:maximum supply|ceiling|limit|cap)\b',re.I)
 
 def same_fact_errors(chains,te):
     """12-24: one page, one fact, one answer. Qbit's introduction said "capped at 210 million" while its Basics said the
@@ -754,6 +754,11 @@ def same_fact_errors(chains,te):
         hit=next((m[0] for x in said for m in [CAP_SAID.search(x.get('en') or '')] if m),None)
         if hit and not isinstance(e.get('supply_cap'),(int,float)):
             out.append(f"{c['id']}: the text says {hit!r}, but data/token-economics.json has supply_cap {e.get('supply_cap')!r}")
+        for x in said:
+            for t in (x.get('en') or '',x.get('zh') or ''):
+                parts=[p for p in re.split(r'(?<=[.。])\s*',t) if len(p)>12]
+                twice=next((p for p in parts if parts.count(p)>1),None)
+                if twice: out.append(f"{c['id']}: the same sentence stands twice in one text: {twice[:80]!r}")
         day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and m.get('pq')=='usability' and m.get('date')),None)
         if c['stage']>=4 and day and not c.get('pq_mainnet_since'):
             out.append(f"{c['id']}: a mainnet milestone is dated {day}, but pq_mainnet_since is missing, so the page says no date is on record")

@@ -594,6 +594,11 @@
      "field": "latest",
      "en": "Now 23 December 2026.",
      "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "note",
+     "en": "Added Zodl's plan for post-quantum encryption and a new shielded pool, which has no dates.",
+     "zh": "补上 Zodl 的后续计划：抗量子加密和新的屏蔽池，没有给日期。"
     }
    ]
   },
@@ -628,6 +633,11 @@
      "field": "timeline",
      "en": "Added the 24 Oct 2026 row: EIP-8425, a draft for retiring secp256k1 signatures and recovering accounts from the wallet seed.",
      "zh": "补上 2026-10-24 一行：EIP-8425 草案，停用 secp256k1 签名，并用钱包种子找回账户。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 November 2026: Ethereum Foundation researchers recommend Keccak-256 for hash-based signatures and proofs.",
+     "zh": "补上 2026-11-24：以太坊基金会的研究者建议，基于哈希的签名和证明统一用 Keccak-256。"
     }
    ]
   },
@@ -945,6 +955,11 @@
      "field": "data",
      "en": "Corrected: the page said that no free public interface shows the network at all. An open one does: it is running and all 13 Super Validators list the new synchronizer. It does not name the version in use, so the upgrade stays unconfirmed.",
      "zh": "更正：页面原来说没有任何免费的公开接口能看到网络状态。其实有一个：网络在运行，13 个超级验证者都登记了新的同步器。它没有写明在用哪个版本，所以升级仍算未核实。"
+    },
+    {
+     "field": "note",
+     "en": "Added the plan for the first half of 2027: ML-DSA-87, SLH-DSA and post-quantum encryption.",
+     "zh": "补上 2027 年上半年的计划：ML-DSA-87、SLH-DSA 和抗量子加密。"
     }
    ]
   },
@@ -1045,6 +1060,16 @@
      "field": "data",
      "en": "Added from Algorand's documentation: about half of application and multisig addresses stay open to a forged Ed25519 signature.",
      "zh": "按 Algorand 官方文档补上：约一半的应用地址和多签地址仍可能被伪造 Ed25519 签名。"
+    },
+    {
+     "field": "note",
+     "en": "Added the plan to protect existing application and LogicSig accounts later in Q1 2027.",
+     "zh": "补上计划：2027 年第一季度晚些时候给现有的应用账户和 LogicSig 账户加上保护。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 3 December 2026: post-quantum wallets for institutions, in private sandboxes only.",
+     "zh": "补上 2026-12-03：给机构用的抗量子钱包，只在私有沙盒里。"
     }
    ]
   },
@@ -1183,6 +1208,11 @@
      "field": "timeline",
      "en": "Added the 8, 15 and 19 Dec 2026 rows: the mainnet tests, the script templates and four merged standards for applications.",
      "zh": "补上 2026-12-08、12-15 和 12-19 三行：主网试验、脚本模板，以及四份已合并的应用规范。"
+    },
+    {
+     "field": "data",
+     "en": "The newer locking script is merged in the Association's wallet code, off by default; the page said only that it was in an open pull request.",
+     "zh": "新的锁定脚本已合入协会的钱包代码，默认关闭；页面原来只写还在未合并的 PR 里。"
     }
    ]
   },
@@ -1202,6 +1232,11 @@
      "field": "timeline",
      "en": "Added the 18 Dec 2026 row on the two test networks.",
      "zh": "补上 2026-12-18 两个测试网那一行。"
+    },
+    {
+     "field": "note",
+     "en": "Added: post-quantum consensus is planned for the upgrade after Vienna.",
+     "zh": "补上：抗量子共识计划放进 Vienna 之后的下一次升级。"
     }
    ]
   },
@@ -1325,6 +1360,11 @@
      "field": "timeline",
      "en": "Added the 10 Dec 2026 row. Corrected the 14 Dec row: Bramble 0.10.13 shipped with the protection switched off.",
      "zh": "补上 2026-12-10 一行。更正 12-14 一行：Bramble 0.10.13 发布时抗量子保护是关闭的。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 5 October 2026: a testnet transaction signed with an ML-DSA key in a phone's hardware.",
+     "zh": "补上 2026-10-05：用手机硬件里的 ML-DSA 密钥签的一笔测试网交易。"
     }
    ]
   },
@@ -1977,6 +2017,11 @@
      "field": "data",
      "en": "The project says a soft fork can raise the signature level; we had written \"not stated\".",
      "zh": "项目称可以用软分叉提高签名级别；此前写的是「未说明」。"
+    },
+    {
+     "field": "note",
+     "en": "The note now warns that coins sent to script or multisig outputs before block 131,000 can be spent by anyone.",
+     "zh": "写明在第 131,000 个区块之前，发到脚本或多签输出的币任何人都能花走。"
     }
    ]
   },
@@ -2158,6 +2203,16 @@
      "field": "timeline",
      "en": "15 June 2026: Groth16 was removed because of a flaw that could let someone forge a proof.",
      "zh": "2026-06-15：去掉 Groth16 是因为发现可伪造证明的漏洞。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: research into post-quantum cryptography gets a higher priority.",
+     "zh": "补上 2026-12-23：抗量子密码的研究提高优先级。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 December 2026.",
+     "zh": "现为 2026-12-23。"
     }
    ]
   },
