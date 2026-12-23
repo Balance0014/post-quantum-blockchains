@@ -3994,6 +3994,8 @@ def main():
     for name, group in (('sitemap.xml', urls),):
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(group) + '\n</urlset>\n', encoding='utf-8')
+    # the ledger those dates come from, for the next deploy to tell which pages changed (scripts/indexnow.py)
+    shutil.copyfile(PD.LEDGER, out / 'data' / 'page-dates.json')
     # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked
     for mk in MARKERS:
         dest = out / '_' / mk / 'index.html'
