@@ -39,7 +39,12 @@ def release_problems(text):
 def patrol_problems(text):
     # 12-22: two publish steps, the full one and the block-data-only one (when the full checks fail); each starts the site build
     n = len(re.findall(r'gh workflow run pages\.yml --ref main', text))
-    return [] if n >= 2 else [f'patrol.yml starts pages.yml from {n} of its 2 publish steps (the full data, the block data alone)']
+    bad = [] if n >= 2 else [f'patrol.yml starts pages.yml from {n} of its 2 publish steps (the full data, the block data alone)']
+    # 12-23 (issue #152): the block-data-only step must make the generated files again before validate.py compares them
+    alone = text[text.find('cp data/network.json'):]
+    if not 0 <= alone.find('scripts/export.py') < alone.find('scripts/validate.py'):
+        bad.append('patrol.yml publishes the block data alone without running scripts/export.py before scripts/validate.py')
+    return bad
 
 
 def main():
@@ -50,6 +55,7 @@ def main():
         ('a push to main deploys again', pages_problems(pages.replace('on:\n', 'on:\n  push:\n    branches: [main]\n', 1))),
         ('the release runs on main instead of a tag', release_problems(release.replace("tags: ['v*']", 'branches: [main]', 1))),
         ('the release no longer passes the tag', release_problems(release.replace('-f ref="$GITHUB_REF_NAME"', '', 1))),
+        ('the block data alone goes out with stale generated files', patrol_problems(patrol.replace('python3 -B scripts/export.py > /dev/null', 'true'))),
         ('the patrol no longer deploys its data', patrol_problems(patrol.replace('gh workflow run pages.yml --ref main', 'true', 1))),
     ]
     bad += [f'planted fault not caught: {what}' for what, found in planted if not found]

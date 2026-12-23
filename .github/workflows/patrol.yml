@@ -160,10 +160,13 @@ jobs:
           cp data/network.json "$w/data/network.json"
           cd "$w"
           if git diff --quiet; then echo "published=false" >> "$GITHUB_OUTPUT"; echo "The block data did not change."; exit 0; fi
+          # 12-23: the README's figures are made from the block data too; without this step validate.py called them stale and
+          # nothing was published (issue #152)
+          python3 -B scripts/export.py > /dev/null
           if ! python3 -B scripts/validate.py; then echo "published=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Daily patrol $(date -u +%F): block data only (the full checks failed; see the issue)" data/network.json
+          git commit -q -m "Daily patrol $(date -u +%F): block data only (the full checks failed; see the issue)" -a
           for i in 1 2 3; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then
               echo "published=true" >> "$GITHUB_OUTPUT"
