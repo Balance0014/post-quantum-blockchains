@@ -513,7 +513,7 @@ const UI = {
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
     sigs_h: "Signature algorithms", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
-    sigs_std: { true: "Standard parameters", spec: "Parameters as published", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed, not enabled", experimental: "Experimental branch (off by default)", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found",
+    sigs_std: { true: "Standard parameters", spec: "Parameters as published", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed, not enabled", experimental: "Experimental, not enabled", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", recent_l: "Recently", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
     d_bg_note: "",
     k_status: "Standard status", k_level: "NIST security category", k_sizes: "Reference sizes", k_hybrid: "Hybrid signature", k_audit: "Audit of the post-quantum code", k_ag: "Crypto-agility", k_family: "Signature family", k_detail: "Algorithm details", k_audit_short: "Public audit",
@@ -903,7 +903,7 @@ const UI = {
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
     sigs_h: "签名算法明细", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
-    sigs_std: { true: "标准参数", spec: "方案公布的参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提出，未启用", experimental: "实验分支（默认关闭）", validators: "仅验证者", verify: "仅验证" }, sigs_none: "未发现公开攻击",
+    sigs_std: { true: "标准参数", spec: "方案公布的参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提出，未启用", experimental: "实验版本，未启用", validators: "仅验证者", verify: "仅验证" }, sigs_none: "未发现公开攻击",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", recent_l: "最近在做什么", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
     d_bg_note: "",
     k_status: "标准状态", k_level: "NIST 安全类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计", k_ag: "密码敏捷性", k_family: "签名类别", k_detail: "算法细节", k_audit_short: "公开审计",
@@ -1919,7 +1919,9 @@ const slabShort = (t) => t.split(/ \(|（|，|, /)[0];
 const ssKey = (k, st) => st === "std" && k === "mldsa" ? "std204" : st === "std" && k === "slhdsa" ? "std205" : st; /* a standard status names its own standard: ML-DSA is FIPS 204, SLH-DSA FIPS 205 */
 const ssText = (c, k, st) => c.slab && c.slab[k] ? T(c.slab[k]) : SCHEME[k] ? `${SCHEME[k]} · ${L("ss")[ssKey(k, st)]}` : L("ss")[st];
 /* what a scheme that is not in use on mainnet is ("testnet only", "proposed", ...), said in its tag wherever the scheme is named */
-const roleSfx = (c, k) => { const r = (c.srole || {})[k]; return r ? ` · ${L("role_not_live")[r] || L("role_not_live").proposed}` : ""; };
+/* a stage 3 chain whose test network is its own experiment (AlphaNet, Edgenet, a developer network) and not the public testnet holders know: "test network", never "testnet" */
+const tnSay = (c, t) => !c.tnet || /public testnet/.test(c.tnet.kind.en) ? t : t.replace(/testnet/gi, (m) => (m[0] === "T" ? "Test network" : "test network")).replace("测试网", "独立测试网");
+const roleSfx = (c, k) => { const r = (c.srole || {})[k]; return r ? ` · ${tnSay(c, L("role_not_live")[r] || L("role_not_live").proposed)}` : ""; };
 /* the schemes a page names for a chain: one whose sets are the chain's own (QRL's XMSS) is not named a second time as the standard's; the filter still finds it */
 const namedSchemes = (c) => (c.schemes || []).filter(([k, st]) => k !== "none" && !(st === "hash" && c.schemes.some(([k2, s2]) => k2 === k && s2 === "var")));
 const withRole = (t, c, k) => { const i = t.indexOf(" · "); return i < 0 ? t + roleSfx(c, k) : t.slice(0, i) + roleSfx(c, k) + t.slice(i); };
@@ -1969,8 +1971,8 @@ function sigSummary(c) {
   const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), def = rows.find((r) => r.role === "default"), n = cur.length, std = cur.filter(isStd).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
   const NL = ["proposed", "experimental", "testnet"];
   if (rows.length && rows.every((r) => NL.includes(r.role))) { const cnt = (x) => rows.filter((r) => r.role === x).length,
-      part = zh ? { testnet: (n) => `${n} 个在测试网`, experimental: (n) => `${n} 个在实验分支（默认关闭）`, proposed: (n) => `${n} 个已提出` } : { testnet: (n) => `${n} on testnet`, experimental: (n) => `${n} in a default-off branch`, proposed: (n) => `${n} proposed` };
-    return (zh ? "主网尚未启用；" : "Not enabled on mainnet; ") + ["testnet", "experimental", "proposed"].filter(cnt).map((x) => part[x](cnt(x))).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
+      part = zh ? { testnet: (n) => `${n} 个在测试网`, experimental: (n) => `${n} 个是实验版本`, proposed: (n) => `${n} 个已提出` } : { testnet: (n) => `${n} on testnet`, experimental: (n) => `${n} experimental`, proposed: (n) => `${n} proposed` };
+    return (zh ? "主网尚未启用；" : "Not enabled on mainnet; ") + ["testnet", "experimental", "proposed"].filter(cnt).map((x) => tnSay(c, part[x](cnt(x)))).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
   if (rows.length === 1) return zh ? `只有 1 个参数集：${rows[0].param_tag === "pre" ? "标准前版本" : std ? "标准参数" : "非标准参数"}，${brk ? "已有公开攻击" : "未发现公开攻击"}。` : `One parameter set: ${rows[0].param_tag === "pre" ? "pre-standard version" : std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
   if (n > 1 && cur.every((r) => r.param_tag === "pre")) return `${L("sigs_pre_sum")(n)}${zh ? "；" : "; "}${brk === 0 ? (zh ? "都没有公开攻击。" : "none has a published break.") : (zh ? `其中 ${brk} 个已有公开攻击。` : `${brk} have a published break.`)}`;
   const only = cur.every((r) => ["default", "selectable"].includes(r.role)), p = [];
@@ -3790,8 +3792,8 @@ function renderChain() {
   const expoDef = c.expo ? [T(c.expo.explain), T(c.expo)].filter(Boolean).join("\n") : c.category === "native" ? "" : L("expo_how");
   const expo = c.expo ? `<b>${esc((lang === "zh" && c.expo.figure_zh) || c.expo.figure || "")}</b><br><span class="note-small">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher || "")}${c.expo.date ? " · " + esc(fmtDate(c.expo.date)) : ""} · ${srcLink(c.expo.source_url)}</span>` : esc(L(c.category === "native" ? "expo_native" : "expo_none"));
   const cov = `<div class="card dcard kvgrid">
-    ${kv(L("k_new"), `<b>${esc(L("cov_new")[c.cov] || L("cov")[c.cov])}</b>`, DF.cov[c.cov])}
-    ${c.stage >= 2 ? kv(L("k_mig"), c.mig ? rfield(c.mig, L("mig")) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"]) : ""}
+    ${kv(L("k_new"), `<b>${esc(tnSay(c, L("cov_new")[c.cov] || L("cov")[c.cov]))}</b>`, DF.cov[c.cov])}
+    ${c.stage >= 2 ? kv(L("k_mig"), c.mig ? rfield(c.mig, { ...L("mig"), testnet: tnSay(c, L("mig").testnet) }) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"]) : ""}
     ${kv(L("k_expo"), expo, expoDef)}
 </div>`;
   /* "Yes, if you opt in" only where an official wallet or tool for post-quantum keys is sourced (rule E) */

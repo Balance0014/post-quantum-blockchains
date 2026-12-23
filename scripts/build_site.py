@@ -352,6 +352,10 @@ def scheme_labels(c):
     out = {}
     if 'sphincs' in c['algo_chips'] and 'fips205' not in c['algo_chips']:
         out['slhdsa'] = {'en': CHIPS['sphincs']['en'], 'zh': CHIPS['sphincs']['zh']}
+    for k, st in _schemes(c):  # every set of a scheme is a version from before the standard: the signature table says "pre-standard", so does the line above it
+        sets = [s for s in c.get('sig_sets') or [] if next((key for w, key in SET_KEY if w in s['scheme'].lower()), None) == k]
+        if st == 'var' and sets and all(s.get('param_tag') == 'pre' for s in sets):
+            out[k] = {'en': sets[0]['scheme'] + ' · pre-standard version', 'zh': sets[0]['scheme'] + ' · 标准前版本'}
     out.update(c.get('scheme_label') or {})
     return out
 

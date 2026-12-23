@@ -176,6 +176,38 @@ class Find(unittest.TestCase):
         self.assertIn('data/proposals-reviewed.json', text)
 
 
+class Merged(unittest.TestCase):
+    """12-24: SIMD-0772 and EIP-8530 were opened weeks before they were merged, and nobody was told the day they became official drafts."""
+    PR = {**EIP, 'number': 12801, 'html_url': 'https://github.com/ethereum/EIPs/pull/12801', 'title': 'Add EIP: Post-Quantum Consensus Signatures', 'pull_request': {'merged_at': '2026-12-15T10:00:00Z'}}
+
+    def find(self, item, known=(), reviewed=None):
+        found, failed = N.find_merged(['ethereum/EIPs'], '2026-12-13', set(known), reviewed or {}, lambda repo: [item])
+        self.assertEqual(failed, [])
+        return [it['number'] for _, it, _ in found]
+
+    def test_a_merge_in_the_window_is_reported_until_the_data_has_it(self):
+        self.assertEqual(self.find(self.PR), [12801])
+        self.assertEqual(self.find(self.PR, known=[('ethereum/eips', 12801)]), [])
+        self.assertEqual(self.find({**self.PR, 'pull_request': {'merged_at': '2026-12-12T10:00:00Z'}}), [])  # before the window
+        self.assertEqual(self.find({**self.PR, 'pull_request': {'merged_at': None}}), [])  # open
+
+    def test_a_note_written_while_it_was_open_does_not_hide_the_merge(self):
+        u = self.PR['html_url']
+        self.assertEqual(self.find(self.PR, reviewed={u: '2026-12-14: open, not listed yet'}), [12801])
+        self.assertEqual(self.find(self.PR, reviewed={u: '2026-12-15: merged; changes a hash function only'}), [])
+
+    def test_a_repository_that_fails_is_named(self):
+        def boom(repo):
+            raise RuntimeError('timed out')
+        self.assertEqual(N.find_merged(['zcash/zips'], '2026-12-13', set(), {}, boom), ([], [('zcash/zips', 'timed out')]))
+
+    def test_the_report_has_its_own_table(self):
+        text = N.report_text([], [], '2026-12-13', [('ethereum/EIPs', self.PR, ['XMSS'])])
+        self.assertIn('Post-quantum proposals merged since 2026-12-13 that the data does not have', text)
+        self.assertIn('[#12801](https://github.com/ethereum/EIPs/pull/12801)', text)
+        self.assertIn('| 2026-12-15 |', text)
+
+
 class Run(unittest.TestCase):
     def main(self, per_repo, data, reviewed=None):
         with tempfile.TemporaryDirectory() as t:
