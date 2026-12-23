@@ -17,6 +17,7 @@ beldex,Beldex,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 bitcoin,Bitcoin,2026-11-27,,2,first_rating,First published stage (version 0.5.0),
 bitcoin-cash,Bitcoin Cash,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 bitcoin-sv,Bitcoin SV,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
+bitcoin-sv,Bitcoin SV,2026-12-23,0,1,change,Raised from 0 to 1: the BSV Association published a post-quantum roadmap on 22 December. It is a plan; the protocol does not change.,https://bsvassociation.org/news-and-insights/post-quantum-roadmap/
 bittensor,Bittensor,2026-11-27,,4,first_rating,First published stage (version 0.5.0),
 bittorrent-chain,BitTorrent Chain,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 bitway,Bitway,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
@@ -38,6 +39,7 @@ dilithion,Dilithion,2026-11-27,,5,first_rating,First published stage (version 0.
 discrete,Discrete,2026-11-27,,5,first_rating,First published stage (version 0.5.0),
 dogecoin,Dogecoin,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 ethereum,Ethereum,2026-11-27,,2,first_rating,First published stage (version 0.5.0),
+ethereum,Ethereum,2026-12-23,2,3,change,"Raised from 2 to 3: on hegota-devnet-0, a public developer network for the Hegotá upgrade, a transfer authorized only by a leanSPHINCS signature succeeded; we read it from the network. It is not on Sepolia, Hoodi or mainnet.",https://hegota-devnet-0.ethpandaops.io/
 ethereum-classic,Ethereum Classic,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 ethereum-classic,Ethereum Classic,2026-12-16,0,1,change,"Raised from 0 to 1: ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open post-quantum pull request #592. No ECIP is merged.",https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md
 ethereum-classic,Ethereum Classic,2026-12-21,1,2,change,"Raised from 1 to 2: ECIPs pull request #592 was merged on 2026-12-19, adding Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path. No fork block is scheduled.",https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md
@@ -50,6 +52,7 @@ gnosis,Gnosis Chain,2026-12-02,,0,first_rating,First published stage (version 0.
 hedera,Hedera,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 hyperliquid,Hyperliquid,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 hyperliquid,Hyperliquid,2026-12-16,0,1,change,"Raised from 0 to 1: Hyperliquid said on its own announcements channel on 2026-12-04 that it is moving to post-quantum cryptography, with a technical proposal expected in Q1 2027. No proposal or code yet.",https://t.me/hyperliquid_announcements/606
+hyperliquid,Hyperliquid,2026-12-23,1,2,change,"Raised from 1 to 2: Hyperliquid's documentation and example code specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. There is no proposal process; the core team published the format. We found no address with such a key, and the node's code is not public.",https://github.com/hyperliquid-dex/slh-auth-example
 injective,Injective,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 internet-computer,Internet Computer,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 iota,IOTA,2026-12-02,,1,first_rating,First published stage (version 0.6.0),
@@ -63,6 +66,7 @@ litecoin,Litecoin,2026-11-27,,1,first_rating,First published stage (version 0.5.
 litecoin,Litecoin,2026-12-16,1,0,change,"Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",https://github.com/litecoin-project/litecoin/issues/1104
 litecoin,Litecoin,2026-12-22,0,1,change,"Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. There is no LIP, date or released code.",https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de
 mantle,Mantle,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
+mantle,Mantle,2026-12-23,0,1,change,"Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. We had looked on its site, docs, forum and repositories, where it is not. It is a plan without dates.",https://x.com/Mantle_Official/status/2128505666126147973
 memecore,MemeCore,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 minima,Minima,2026-11-27,,5,first_rating,First published stage (version 0.5.0),
 mochimo,Mochimo,2026-11-27,,5,first_rating,First published stage (version 0.5.0),
@@ -97,6 +101,7 @@ raqcoin,Raqcoin,2026-11-27,,5,first_rating,First published stage (version 0.5.0)
 ritual,Ritual,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 sei,Sei,2026-12-02,,2,first_rating,First published stage (version 0.6.0),
 solana,Solana,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
+solana,Solana,2026-12-23,1,3,change,"Raised from 1 to 3: Edgenet, a public test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included; we read them from the cluster. It is separate from Solana's testnet and devnet.",https://edgenet.solana.com/
 soon,SOON,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 stable,Stable,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 stacks,Stacks,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
@@ -105,6 +110,7 @@ stellar,Stellar,2026-11-27,,2,first_rating,First published stage (version 0.5.0)
 sui,Sui,2026-11-27,,3,first_rating,First published stage (version 0.5.0),
 sui,Sui,2026-12-09,3,4,change,"Mainnet protocol 145, from epoch 1336, turns on ML-DSA-65 account signatures, which holders can choose for their addresses.",https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218
 terra-classic,Terra Classic,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
+terra-classic,Terra Classic,2026-12-23,0,1,change,"Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. We had searched only the code repository, not the forum. There is no vote, no date and no code.",https://discourse.luncgoblins.com/t/486
 tezos,Tezos,2026-12-02,,3,first_rating,First published stage (version 0.6.0),
 theta,Theta Network,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 thorchain,THORChain,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
@@ -119,8 +125,10 @@ verona,Verona,2026-12-02,,4,first_rating,First published stage (version 0.6.0),
 whitechain,Whitechain,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 x-layer,X Layer,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 x-layer,X Layer,2026-12-16,0,1,change,Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. No node release or proposal confirms them.,https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md
+x-layer,X Layer,2026-12-23,1,2,change,"Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. X Layer has no proposal process, so its core team's published specification counts. On 23 December mainnet switched the checks on; accounts still sign with ECDSA.",https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2
 xdc-network,XDC Network,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 xrp-ledger,XRP Ledger,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
+xrp-ledger,XRP Ledger,2026-12-23,1,3,change,"Raised from 1 to 3: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet.",https://pages.xrpl.foundation/quantum-migration/
 zcash,Zcash,2026-11-27,,2,first_rating,First published stage (version 0.5.0),
 zcash,Zcash,2026-12-16,2,3,change,"Raised from 2 to 3: a testnet we read ourselves runs the NU8 branch, whose notes list post-quantum transparent payments (ZIPs 273 and 274, Draft). Mainnet is planned, not live.",https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0
 zcash,Zcash,2026-12-17,3,4,change,"Raised from 3 to 4: NU8 activated on mainnet at block 3,685,000 (2026-12-17 03:33:10 UTC), so holders can choose outputs that need a post-quantum Bonsai signature to spend.",https://zecblock.com/block/3685000

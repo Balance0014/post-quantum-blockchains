@@ -1,9 +1,11 @@
 family,stage,chains,chain_ids
-lattice,2,8,akash bnb-chain cardano ethereum monad sei stellar ton
-lattice,3,2,tezos tron
+lattice,2,8,akash bnb-chain cardano monad sei stellar ton x-layer
+lattice,3,5,ethereum solana tezos tron xrp-ledger
 lattice,4,9,aere-network algorand bittensor near nexus q-bitx starknet sui verona
 lattice,5,8,abelian cellframe dilithion discrete quantaureum quantumcoin quantus tidecoin
-hash,2,4,bnb-chain cardano monad ton
+hash,2,6,bnb-chain cardano hyperliquid monad ton x-layer
+hash,3,2,ethereum xrp-ledger
 hash,4,6,aere-network aptos nervos-ckb pearl starknet zcash
 hash,5,5,cellframe minima mochimo qbit qrl
+multivariate,3,1,xrp-ledger
 multivariate,5,1,raqcoin
