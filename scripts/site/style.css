@@ -2906,6 +2906,31 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (min-width:641px) and (max-width:800px){.watch-t.watch-t:not(.wnote-t),.watch-t:not(.wnote-t) :is(a,span,b){font-size:13px}.watch-t:not(.wnote-t) :is(th,td){padding-inline:4px}.watch-t:not(.wnote-t) td:not(.w-90){white-space:nowrap}.watch-t:not(.wnote-t) .watch-n{width:auto;min-width:180px}.watch-t:not(.wnote-t) .watch-n a{margin-right:0}.watch-t:not(.wnote-t) thead th{white-space:normal}.watch-t:not(.wnote-t) .w-bar{display:none}}
 @media (max-width:640px){.scale.dims td{white-space:normal}}
 
+/* ---------- 0.7.33: the header bar, measured against twenty top products (24 December) ----------
+   Two layouts: the menu 24 to 49 px beside a short mark (Stripe, Vercel, GitHub, Ethereum, Supabase, Solana), or well away from it, toward the middle (Raycast, Resend,
+   Cloudflare, TradingView: 110 to 300 px). The two with a long name, Cloudflare and TradingView, both do the second. Ours is longer still, so: name left, menu in the middle, tools right.
+   The menu stands on the page's middle line whatever the tools are, so it does not move from page to page. One box at most (the search), the rest are plain icons. */
+.top .tools{gap:4px}
+.top .tools :is(.btn,summary){border-color:transparent;background:none;color:var(--ink-2)}
+@media (hover:hover){.top .tools :is(.btn,summary):hover{background:var(--sunk);color:var(--ink)}}
+.top .menu[open] summary{background:var(--sunk);color:var(--ink)}
+.top .btn.hd-star span{display:none}
+@media (max-width:960px){.top .find.find{font-size:0;gap:0;width:44px}}
+@media (min-width:961px){
+  .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--sp-4)}
+  .top .brand{margin:0;justify-self:start;font-size:16px}.top .tools{justify-self:end}
+  .top nav.main{gap:4px}.top :is(.ng-a,.ng-b){padding-inline:12px}
+  .top .tools :is(.btn:not(.find),.find){min-width:36px;height:36px;min-height:36px;padding-inline:8px;justify-content:center}
+  /* news of today or yesterday: a small dot at the word's shoulder, which takes no room of its own; the flame is as tall as the letters */
+  .top .ng-a{position:relative}.top .ng-a .q-dot{position:absolute;right:5px;top:8px;width:6px;height:6px;margin:0;box-shadow:none;animation:none}
+  .top .ng-a .flame{width:14px;height:14px;margin-inline:0 2px}
+}
+@media (min-width:961px) and (max-width:1199px){
+  .top :is(.ng-a,.ng-b){padding-inline:10px}.top nav.main{gap:0}
+  .top .find.find{font-size:0;gap:0;width:36px}html.fk .top .find.find::after{content:none}
+  html[lang="en"] .top .brand .bn{width:min-content;font-size:14px;line-height:1.15;white-space:normal;overflow:visible}.top .bn .nw{white-space:nowrap}
+}
+@media (min-width:1200px){.top .tools .find.find{justify-content:flex-start;margin-right:4px;padding-inline:10px 14px;border-color:var(--line-2);background:var(--sunk);gap:8px}html.fk .top .find.find::after{content:none}.top .brand.brand .bn{white-space:nowrap}} /* the shortcut is named in the button's tip: beside the words it took the room the menu needs */
 /* ---------- 0.7.33: the first screen, the list and the updates page, measured against the top data sites ---------- */
 /* the bar of stages under the answer: the bar is true to the counts, the keys under it are one width and at least 44 px tall */
 .sst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 2px;max-width:680px}

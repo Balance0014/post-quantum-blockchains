@@ -7095,7 +7095,7 @@ function fdClose(refocus, then) {
 }
 function initFind() {
   const rt = document.documentElement; rt.setAttribute("data-k", /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "m" : "p"); rt.classList.add("fk"); /* the header's icon and key hint (style.css .gh::before and ::after) */
-  const hb = document.getElementById("hd-check"); if (hb) hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+  const hb = document.getElementById("hd-check"); if (hb) { hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K"); hb.title = hb.textContent.trim() + " · " + (rt.getAttribute("data-k") === "m" ? "⌘ K" : "Ctrl K"); }
   const btn = document.getElementById("hd-check");
   const warm = () => { fdChains(); };
   if (btn) {
