@@ -5,19 +5,20 @@ const { test, expect } = require('./helpers');
 const PAGES = ['', 'chains/bitcoin/', 'changes/', 'view/', 'compare/', 'method/', 'milestones/', 'official/', 'x/', 'attention/'];
 
 test.describe('Feel: one class, one check', () => {
-  test('A1: the header "Check a coin" waits on the home page until both search boxes have scrolled away, and is not on the 404 page', async ({ page, u, phone }) => {
-    test.skip(phone, 'the header button is not drawn on a phone');
-    await page.goto(u(''));
-    const b = page.locator('#hd-check');
-    await expect(b).toBeHidden();
-    await page.locator('#chains').scrollIntoViewIfNeeded();
-    await page.evaluate(() => scrollBy(0, 900));
-    await expect(page.locator('#q')).not.toBeInViewport();
-    await expect(b).toBeVisible();
-    await page.goto(u('chains/bitcoin/'));
-    await expect(page.locator('#hd-check')).toBeVisible(); // other pages: their only way to the coin lookup
+  // 0.7.33: the header search was on every page but the home page, where it came in on scrolling: from the home page to any other, every item beside it moved
+  test('A1: the header is the same on every page: the same items on the same spots, the home page included', async ({ page, u }) => {
+    const look = () => page.evaluate(() => [...document.querySelectorAll('.top a, .top button')].filter((e) => e.getClientRects().length && !e.closest('.ng-pop, .menu-pop')).map((e) => { const r = e.getBoundingClientRect(); return [e.id || e.className.split(' ')[0] + ':' + e.textContent.trim(), Math.round(r.left), Math.round(r.right)]; }));
+    await page.goto(u('')); await page.evaluate(() => document.fonts.ready);
+    const home = await look();
+    expect(home.map((x) => x[0])).toContain('hd-check');
+    for (const p of ['compare/', 'chains/bitcoin/', 'changes/', 'method/', 'quantum-resistant-blockchains/']) {
+      await page.goto(u(p)); await page.evaluate(() => document.fonts.ready);
+      const at = await look();
+      expect(at.map((x) => x[0]), `/${p}: the same items`).toEqual(home.map((x) => x[0]));
+      at.forEach((x, i) => { expect(Math.abs(x[1] - home[i][1]), `/${p}: ${x[0]} moved`).toBeLessThanOrEqual(1); expect(Math.abs(x[2] - home[i][2]), `/${p}: ${x[0]} is another width`).toBeLessThanOrEqual(1); });
+    }
     await page.goto(u('no-such-page/'));
-    await expect(page.locator('#nf-check, #hd-check')).toHaveCount(0);
+    await expect(page.locator('#nf-check, #hd-check')).toHaveCount(0); // the 404 page is itself a search
   });
 
   test('A1: one name per page: the menu entry, the heading and the title of /changes/ share one word', async ({ page, u, lang }) => {

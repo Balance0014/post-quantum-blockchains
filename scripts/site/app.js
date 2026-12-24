@@ -500,7 +500,7 @@ const UI = {
     q5_h: "Five questions for holders", q5_note: "",
     q_risk_h: "What should holders watch for?", q_risk_r: "",
     risk: { custom: (n) => `${n} ${n === 1 ? "chain uses" : "chains use"} an own design, a variant or non-standard parameters, with no outside review`, claim: (n) => `${n} ${n === 1 ? "chain rests" : "chains rest"} a key date or its stage on the project's own statement` },
-    q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
+    use_tip: "chains whose mainnet accepts a post-quantum signature today, whether it is the default or you turn it on.", q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
     t_default: "Used by default", t_optin: "Can be chosen",
     q_close_h: "On a public test network", q_close_r: "Stage 3, and what comes next",
     q_move_h: "Milestone in the last 90 days", q_move_r: () => "Primary sources, last 90 days; newest first",
@@ -895,7 +895,7 @@ const UI = {
     q5_h: "持币人关心的五个问题", q5_note: "",
     q_risk_h: "要留意什么？", q_risk_r: "",
     risk: { custom: (n) => `${n} 条链使用未经公开评估的自有构造、标准前版本或非标准参数`, claim: (n) => `${n} 条链的关键日期或阶段只以项目自述为依据` },
-    q_use_h: "主网已可用", q_use_r: "阶段 4–5：主网可选或默认",
+    use_tip: "主网今天就接受抗量子签名的链，默认就用的和要自己开启的都算。", q_use_h: "主网已可用", q_use_r: "阶段 4–5：主网可选或默认",
     t_default: "已默认使用", t_optin: "可选使用",
     q_close_h: "仅公共测试网", q_close_r: "阶段 3，以及接下来要等什么",
     q_move_h: "近 90 天有里程碑", q_move_r: () => "附出处，近 90 天；最近的在前",
@@ -1511,9 +1511,9 @@ function chrome(view) {
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
   const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M12 23c-4 0-7-3-7-7 0-3 2-5 3-7 1-2 2-3 2-6 3 1 5 4 5 7 1-1 2-2 2-3 2 2 3 4 3 7 0 5-4 9-8 9z"/></g><g class="fl-i"><path d="M12 23c-3 0-4-2-4-4 0-2 2-3 2-5 0-1 1-2 1-3 2 1 3 3 3 5 1-1 1-1 2-2 1 1 2 3 2 5 0 3-3 4-6 4z"/></g></svg>` : "";
-  const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
+  const att = ex.attention ? `<a class="ng-a"${D.att_x >= HOT_X ? ` title="${esc(L("flame_t")(D.att_x))}"` : ""} href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   /* what the posts on X say is one view of Updates, so both addresses light this entry */
-  const upd = D.has_changes ? `<a class="ng-a" href="${href("changes/")}"${view === "x" ? ' aria-current="true"' : here("changes/") ? ' aria-current="page"' : ""}><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span>${esc(L("nav_changes"))}</a>` : "";
+  const upd = D.has_changes ? `<a class="ng-a"${hasNew() ? ` title="${esc(L("new_dot"))}"` : ""} href="${href("changes/")}"${view === "x" ? ' aria-current="true"' : here("changes/") ? ' aria-current="page"' : ""}><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span>${esc(L("nav_changes"))}</a>` : "";
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   const top = [upd, att].filter(Boolean);
   put("nav", navG[0] + top.map((x) => `<div class="ng">${x}</div>`).join("") + navG.slice(1).join(""));
@@ -2036,7 +2036,7 @@ const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k
    qualifies (never alone on a line): after the date when the date or the stage rests on the project's own statement, else after the badge */
 function stageTd(c) {
   const sinceOn = c.stage >= 4 && c.since, gs = sinceOn && c.since.grade === "official", gb = c.basis_grade === "official";
-  const tip = [gb ? L("dagger_key").replace(/^† /, "") : "", gs ? L("since_dagger") : ""].filter(Boolean).join(" · ");
+  const tip = [gb && c.stage < 3 ? L("dagger_key").replace(/^† /, "") : "", gs ? L("since_dagger") : ""].filter(Boolean).join(" · ") || L("dagger_key").replace(/^† /, "");
   const dg = gb || gs ? dagger("official", tip) : "";
   return `<div class="stagecell"><span class="sbw">${badge(c.stage)}${sinceOn ? "" : dg}</span></div>${c.stage >= 4 ? `<span class="since-s${sinceOn ? "" : " since-na"}">${esc(L("since_k"))} ${sinceOn ? `<span class="mono">${esc(fmtDate(c.since.date))}</span>${dg}` : esc(L("since_na"))}</span>` : ""}`;
 }
@@ -2145,7 +2145,7 @@ function frow(k) {
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
   const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`, `${F.view.lab("use")}${CO()}${DF.pqsig}`) : ""}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`, `${F.view.lab("use")}${CO()}${L("use_tip")}`) : ""}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_CMP = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3v11h3M10 2.5h3v11h-3M8 1v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -3432,15 +3432,6 @@ function renderHome() {
   } else { clampOn = true; clampCheck(); }
   const app = document.getElementById("app");
   const q = document.getElementById("q");
-  /* 0.7.14 (A1): the header's "Check a coin" shows only while neither search box (the hero's, the table's) is on screen */
-  const hdCheck = document.getElementById("hd-check");
-  if (hdCheck && "IntersectionObserver" in window) {
-    const on = {}, upd = () => hdCheck.classList.toggle("show", !on.hero && !on.table);
-    const io = new IntersectionObserver((es) => { es.forEach((e) => { on[e.target.dataset.box] = e.isIntersecting; }); upd(); });
-    const hb = document.getElementById("check"), tbx = q.closest(".search");
-    if (hb) { hb.dataset.box = "hero"; io.observe(hb); }
-    if (tbx) { tbx.dataset.box = "table"; io.observe(tbx); }
-  }
   if (state.q) q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table; text typed before this script came stays (the end of the file acts on it) */
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
   let stopFix = () => {};
@@ -3491,7 +3482,7 @@ function renderHome() {
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true, k !== "q"); q.focus(); return; }
     if (e.target.closest("[data-gowatch]")) { e.preventDefault(); const w = document.getElementById("watchlist"); if (w) w.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); return; }
-    if (e.target.closest("[data-clear]")) { reset(); renderTable(true, true); if (!e.target.closest("#fsheet")) q.focus(); return; }
+    if (e.target.closest("[data-clear]")) { reset(); renderTable(true, true); if (!e.target.closest("#fsheet")) { const to = matchMedia("(hover:hover)").matches ? q : document.getElementById("chains-h") || q; if (to !== q) to.tabIndex = -1; to.focus({ preventScroll: true }); } return; } /* 0.7.33: on a touch screen the search box would open the keyboard */
     const an = e.target.closest("[data-am]");
     if (an) { const bx = document.getElementById("am-list"); pickList(an, "[data-am]", bx, () => amList(...an.dataset.am.split("-")));
       if (!bx.hidden && bx.getBoundingClientRect().bottom > innerHeight) bx.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); /* 0.7.31: the table grew a row, and the list under it opened below the screen */
@@ -4088,7 +4079,7 @@ const noStop = (t) => t.replace(/[。.]\s*$/, "");
 const updCard = (e, o = {}) => {
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))} ↗</a>` : "";
-  return `<li class="upd ${e.x ? "upd-x" : "upd-p"}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
+  return `<li class="upd ${e.x ? "upd-x" : "upd-p"}${o.cls || ""}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
     <p class="upd-t">${src ? esc(txt).replace(/([。！？；])$|$/, (m, p) => p ? `<span class="upd-e">${p}</span>` : " ") : esc(txt)}${src}</p>${e.ids ? `<div class="upd-n">${chainList(e.ids.map(chainById).filter(Boolean), 16)}</div>` : ""}
@@ -4096,8 +4087,9 @@ const updCard = (e, o = {}) => {
 };
 /* the three views of the stream: all of it, the progress alone (both on /changes/), the posts alone with their whole history and filters (/x/) */
 const updTabs = (now) => `<nav class="upd-tabs"${now === "x" ? "" : ' id="progress"'} aria-label="${esc(L("upd_tabs"))}">${[["", href("changes/"), "upd_all"], ["s", href("changes/") + "#stages", "upd_s"], ["p", href("changes/") + "#progress", "upd_prog"], ["x", href("x/"), "upd_x"]].map(([v, u, k]) => `<a href="${u}" data-v="${v}"${v === now ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`).join("")}</nav>`;
-/* cards under a heading per day. Before "Show all", whole days show until ST_N entries of the chosen view are out: st-x marks the days after that for
-   the whole stream, st-xp for the progress alone, st-np a day with no progress in it. Without script every day shows */
+/* cards under a heading per day. Before "Show all", the first ST_N entries of the chosen view are out: st-x marks what comes after that in
+   the whole stream, st-xp in the progress alone (an entry, or a day none of whose entries is out), st-np a day with no progress in it. A day is
+   cut where the count ends: one busy day (45 entries on 23 December 2026) made a phone page of 16,000 px. Without script every entry shows */
 const ST_N = 12;
 /* the stage change an entry brought, on one entry each: the one with the same source, else the chain's first on the day of the change */
 let MV = null;
@@ -4112,8 +4104,10 @@ function weekHTML() {
 function updDays(rows) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;
   return days.map((d) => { const es = rows.filter((e) => e.d === d), np = es.filter((e) => !e.x).length;
-    const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" "); n += es.length; p += np;
-    return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${es.map((e, i) => updCard(e, { again: again(es, i), mv: !e.x && mvOf(e) })).join("")}</ol></section>`; }).join("");
+    const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" ");
+    const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter(Boolean).join(" "); return c && !cls ? " " + c : ""; };
+    const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
+    return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${li.join("")}</ol></section>`; }).join("");
 }
 function streamHTML() {
   const R = D.stream, np = R.filter((e) => !e.x).length;
@@ -6629,8 +6623,9 @@ function renderCompare() {
       <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
+  /* a page of its own menu entry has no back link, as its neighbours in the menu have none: the title stands where theirs does */
   put("app", () => `<div class="page cmpp">
-    <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
+    ${D.pick ? `<div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>` : ""}
     <header class="dhead"><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
       <div class="pg-share">${shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: "compare/", f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
     ${picker}${table}

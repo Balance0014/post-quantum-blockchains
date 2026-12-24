@@ -68,8 +68,9 @@ test.describe('Search answers', () => {
     expect(at.top).toBeLessThan(page.viewportSize().height);
     const items = await page.locator('main li').allInnerTexts();
     const n = (re) => items.filter((x) => re.test(x.trim())).length;
-    expect(n(lang === 'zh' ? /^被偷：/ : /^Theft: /)).toBe(11);
-    expect(n(lang === 'zh' ? /^过去的付款：/ : /^Past payments: /)).toBe(11);
+    const coins = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/privacy-coins.json'), 'utf8')).coins.length; // every coin on the page, however many the data has
+    expect(n(lang === 'zh' ? /^被偷：/ : /^Theft: /)).toBe(coins);
+    expect(n(lang === 'zh' ? /^过去的付款：/ : /^Past payments: /)).toBe(coins);
     expect(await noSideScroll(page)).toBe(true);
     for (const from of ['chains/monero/', 'quantum-resistant-blockchains/']) {
       await page.goto(u(from));

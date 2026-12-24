@@ -45,7 +45,7 @@ test.describe('Small faults of the phone check', () => {
     await page.goto(u(''));
     const bn = () => page.locator('.brand .bn').evaluate((e) => ({ w: e.getBoundingClientRect().width, cut: e.scrollWidth > e.clientWidth + 1 }));
     await expect.poll(async () => (await bn()).cut, { message: 'the name is whole, also in the wider stand-in font' }).toBe(false);
-    expect((await bn()).w).toBeGreaterThan(80);
+    expect((await bn()).w).toBeGreaterThan(60); // two short lines since 0.7.33
   });
 
   test('Algorithm table: a note has side padding, a link does not push its sentence apart, no English word is left in a Chinese parameter cell', async ({ page, u, phone, lang }) => {

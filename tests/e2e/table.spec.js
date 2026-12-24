@@ -134,7 +134,8 @@ async function checkGroup(page, group, bad) {
   const chips = await page.locator(`#fsheet .fbtn[data-k="${group}"]`).evaluateAll((b) => b.filter((x) => x.dataset.v !== '' && !x.hidden).map((x) => [x.dataset.k, x.dataset.v]));
   /* a desktop's "More filters" panel closes when a chip outside it is pressed (0.7.25): open it again before pressing one inside */
   const chip = (k, v) => { const l = page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`); return { locator: (s) => l.locator(s), getAttribute: (a) => l.getAttribute(a),
-    click: async () => { await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); await l.click(); } }; };
+    click: async () => { const inside = await l.evaluate((b) => !!b.closest('details.moref > *:not(summary)')); // 0.7.33: the panel lies over the second row of the stage chips: a reader closes it to press one of those
+      await page.locator('#fsheet details.moref').evaluate((d, o) => { d.open = o || matchMedia('(max-width:640px)').matches; }, inside); await l.click(); } }; };
   for (const [k, v] of chips) {
     const n = +(await chip(k, v).locator('.n').textContent());
     if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }

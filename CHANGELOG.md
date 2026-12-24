@@ -14,7 +14,11 @@ The list of chains starts on the first screen and fits many more chains on it, t
 - The Updates page opens with the stage changes of the past week and has a tab for stage changes alone.
 - Comparing takes one tap: the compare page offers ready pairs, and a chain page has a Compare button.
 - On a chain page the stage stands beside the name, on phones too.
-- The header: the menu stands in the middle with open space on both sides, on the same spot of every page; the tools at the right are plain icons, and only the search has a frame.
+- The header: the menu stands in the middle with open space on both sides; the tools at the right are plain icons, and only the search has a frame. Every page now has the same items on the same spots. Before, the home page had no search button, so the whole row moved on the way from home to any other page. On a phone the name of the site is on every page, not on the home page alone.
+- Page titles stand at one height, and the sentence under them has one size and one distance.
+- On a tablet the list of quantum-resistant coins, the milestones page and the stage changes fit the width; before, they had to be moved sideways.
+- The Updates page on a phone shows the first 12 entries and opens the rest on a tap; a busy day had made it 16,000 pixels long.
+- On a touch screen "Clear all" no longer opens the keyboard, and the † beside a date says that the date is the project's own.
 
 **New on the chain pages**
 

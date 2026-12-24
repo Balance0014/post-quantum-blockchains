@@ -1,9 +1,9 @@
-// The header's site name never wraps onto two lines: on a chain page at 375px (the search button takes room the home page does not need),
-// and at 320 to 430px on every kind of page, in both languages. Up to 440px the logo stands alone beside the search button; the home page, which has no such button, names the site (0.7.31).
+// The header's site name on a phone: from 360 px two short lines beside the logo, inside the bar, the same on every page (0.7.33; before, the home page had the name
+// and the others the logo alone, so a reader who came from a search saw no name of the site). At 320 px the logo stands alone.
 const { test, expect } = require('./helpers');
 
 for (const width of [320, 375, 393, 430]) {
-  test(`At ${width} px the site name is one line (or the logo alone) on the home page, a chain page and the attention page`, async ({ page, u }) => {
+  test(`At ${width} px the site name is two short lines (at 320 the logo alone) on the home page, a chain page and the attention page`, async ({ page, u }) => {
     await page.setViewportSize({ width, height: 800 });
     for (const path of ['', 'chains/bitcoin/', 'chains/aptos/', 'attention/']) {
       await page.goto(u(path));
@@ -12,10 +12,15 @@ for (const width of [320, 375, 393, 430]) {
         const s = getComputedStyle(b);
         const g = document.createRange(); g.selectNodeContents(b); // the rows the words themselves take: the box may be taller than its one line
         const rows = new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
-        return { logoOnly: s.position === 'absolute', rows, wide: document.documentElement.scrollWidth - innerWidth };
+        const br = b.getBoundingClientRect(), hd = document.querySelector('.top').getBoundingClientRect(), nx = [...document.querySelectorAll('.top .tools > *')].find((e) => e.getClientRects().length).getBoundingClientRect();
+        return { logoOnly: s.position === 'absolute', rows, inside: br.top >= hd.top && br.bottom <= hd.bottom, free: nx.left - g.getBoundingClientRect().right, cut: b.scrollWidth - b.clientWidth, wide: document.documentElement.scrollWidth - innerWidth };
       });
       expect(r.wide, `${path}: the page is wider than the screen`).toBeLessThanOrEqual(1);
-      if (!r.logoOnly) expect(r.rows, `${path}: the site name takes more than one line`).toBe(1);
+      expect(r.logoOnly, path).toBe(width < 360);
+      if (r.logoOnly) continue;
+      expect(r.rows, `${path}: the site name is two lines`).toBe(2);
+      expect(r.inside, `${path}: the name is inside the bar`).toBe(true);
+      expect(r.free, `${path}: the name stops before the buttons`).toBeGreaterThanOrEqual(0);
     }
   });
 }

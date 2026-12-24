@@ -589,7 +589,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 
 /* ---------- chain page ---------- */
 .crumb{font-size:var(--t-sm);color:var(--ink-3)} .crumb a{color:var(--ink-2);text-decoration:none}@media (hover:hover){.crumb a:hover{text-decoration:underline}}
-.dhead{display:grid;gap:var(--sp-4)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
 .dzp h1 .alt{font-size:.6em;color:var(--ink-3);font-weight:500;white-space:nowrap}.dz-hn .alt{color:var(--ink-3);font-size:var(--t-sm)}
 .dhead .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
@@ -1069,11 +1069,8 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .fls{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .fl{display:inline-block;font-size:var(--t-xs);line-height:1.3;padding:1px 7px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--ink-2);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
 .cap .fls{margin:0 0 0 auto}
-/* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
+/* narrow phones (up to 440px): the logo alone; from 360 px the name stands beside it in two short lines (0.7.33, at the end of this file) */
 @media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand{min-width:44px}} /* the logo alone is still a 44px tap target */
-/* the site is named at the top of the home page on a phone too, on one line; the pages behind it keep the logo alone beside the search button. Where the whole name has no
-   room (English below 390px, or a wider stand-in font), it moves to a second row the box does not show: the logo alone, never two lines or a cut name */
-@media (min-width:360px) and (max-width:440px){body:has(#overview) .brand{flex-wrap:wrap;height:44px;overflow:hidden}.brand .logo{margin:11px 0}body:has(#overview) .bn{position:static;width:auto;height:44px;margin:0;min-width:0;overflow:visible;font-size:12px;line-height:44px}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and
@@ -2466,8 +2463,6 @@ html:not([data-app="ready"]) .rel-more{display:none}
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
-.tools .gh-home{display:none}.tools .gh-home.show{display:inline-flex}
-@media(max-width:440px){.tools .gh-home.show{display:none}}
 /* the flame beside "Attention" (0.7.16): two filled layers in colours of their own, the same in both themes, swaying out of step; transform only; the reduced-motion rule stops it */
 .flame{flex:none;margin-right:4px;vertical-align:-3px;overflow:visible}
 .flame g{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.3s ease-in-out infinite}
@@ -2546,16 +2541,12 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 
 /* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
-/* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (the icon is in the button's markup since 0.7.26, so a phone shows it from the first paint; html.fk, set by initFind, adds the key hint; the home page's size limit is tight, so these are not in the inline style) */
-@media (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
+/* the header's search button: the box is sized here from the first paint (a 44 px square on a phone), so nothing moves when the script takes over; the shortcut is named in the button's tip (0.7.33) */
 @media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;gap:0;font-size:0}.tools .btn.find{background:var(--surface)}} /* 0.7.24 P1-10: an icon like its neighbours, not a pressed-looking grey box */
 @media (max-width:340px){.tools .gh{display:none}}
-@media (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
-/* 12-18: the header's search is a quiet field (outlined, muted, magnifier, "Find a coin…"), not the loudest button on the page; the key hint (⌘ K on a Mac, Ctrl K elsewhere) is hidden where there is no keyboard (touch only) */
+/* 12-18: the header's search is a quiet field (outlined, muted, magnifier, "Find a coin…"), not the loudest button on the page */
 .btn.find{background:var(--sunk);color:var(--ink-2);border-color:var(--line-2);font-weight:400}@media (hover:hover){.btn.find:hover{background:var(--surface);color:var(--ink)}}
 .gh .fi{flex:none}@media (min-width:441px){.gh .fi{width:14px;height:14px;margin-right:6px}}
-@media (hover:none) and (pointer:coarse){html.fk .gh::after{border-color:transparent;color:transparent}}
-/* the hint is for any screen 961 px wide or more (a keyboard can be attached to a tablet too); it does not ask what pointer the browser reports, because Firefox on Linux and headless browsers report none or a coarse one while a mouse is in use */
 #fd{position:fixed;inset:0;z-index:70}
 #fd[hidden]{display:none}
 .fd-bg{position:absolute;inset:0;background:rgba(10,10,20,.45);opacity:0;touch-action:none}
@@ -2680,6 +2671,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .hc-st{display:flex;align-items:center;gap:var(--sp-2)}
 .hc-st .bar6{width:64px}
 #pop .hc-st .badge b{display:grid;margin:0}
+@media (min-width:601px) and (max-width:999px){.grp .gs{display:inline;margin:0 0 0 10px}} /* one line on a tablet: the order began a line with its dot */
 .grp i{font-style:normal;font-size:var(--t-sm);color:var(--ink-3);margin-left:10px;white-space:nowrap}.grp i::before{content:"· "}.grp .gt + i::before{content:none} /* a sorted list's heading has no definition before its order */
 @media (max-width:600px){.grp i{display:block;margin:2px 0 0;white-space:normal}.grp i::before{content:none}}
 /* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
@@ -2834,7 +2826,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 /* compare and answer pages: a source link follows its text instead of taking a line */
 .below-fold{margin-top:32px}
 /* 0.7.30: a chain page opens with the question people type (h1) and its answer in one sentence; Share comes after the answer */
-.dhead h1 > .dh-n{flex:1;min-width:0}
+.dhead h1 > .dh-n{flex:1;min-width:0;overflow-wrap:anywhere}
 .dhead .ans{margin:0;max-width:75ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);text-wrap:pretty}
 .dhead .ans b{font-weight:700}
 .holder .hs{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:4px var(--sp-4);align-items:baseline}
@@ -2927,10 +2919,10 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 }
 @media (min-width:961px) and (max-width:1199px){
   .top :is(.ng-a,.ng-b){padding-inline:10px}.top nav.main{gap:0}
-  .top .find.find{font-size:0;gap:0;width:36px}html.fk .top .find.find::after{content:none}
+  .top .find.find{font-size:0;gap:0;width:36px}
   /* fit: the name beside the logo, a mark */html[lang="en"] .top .brand .bn{width:min-content;font-size:14px;line-height:1.15;white-space:normal;overflow:visible}/* end fit */.top .bn .nw{white-space:nowrap}
 }
-@media (min-width:1200px){.top .tools .find.find{justify-content:flex-start;margin-right:4px;padding-inline:10px 14px;border-color:var(--line-2);background:var(--sunk);gap:8px}html.fk .top .find.find::after{content:none}.top .brand.brand .bn{white-space:nowrap}} /* the shortcut is named in the button's tip: beside the words it took the room the menu needs */
+@media (min-width:1200px){.top .tools .find.find{justify-content:flex-start;margin-right:4px;padding-inline:10px 14px;border-color:var(--line-2);background:var(--sunk);gap:8px}.top .brand.brand .bn{white-space:nowrap}} /* the shortcut is named in the button's tip: beside the words it took the room the menu needs */
 /* ---------- 0.7.33: the first screen, the list and the updates page, measured against the top data sites ---------- */
 /* the bar of stages under the answer: the bar is true to the counts, the keys under it are one width and at least 44 px tall */
 .sst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:680px}
@@ -2957,7 +2949,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   /* fit: rows of a dense table */
   #tbody .chain{gap:1px}#tbody .chain .nmr,#tbody .chain .nm{line-height:1.35}#tbody .chain .sub{line-height:1.35}
   #tbody .stagecell .badge{min-height:24px}#tbody .since-s{margin-top:2px;line-height:1.3}#tbody .chip{padding-block:1px} /* end fit */
-  .ledger .c-chain{width:256px}.ledger .c-stage{width:178px}.ledger .c-algo{width:26%}#tbody .c-algo .chip{padding-inline:6px}.ledger .c-cov{width:11%}
+  .ledger .c-chain{width:256px}.ledger .c-stage{width:178px}.ledger .c-algo{width:26%}#tbody .c-algo .chip{padding-inline:6px}.ledger .c-cov{width:142px}
   .ledger tr.grp td{padding-block:10px 7px}
   @media (max-width:1180px){.ledger .c-chain{width:218px}.ledger .c-stage{width:150px}.ledger .c-algo{width:22%}}
   .page>.layer#overview{margin-bottom:calc(-1 * var(--sp-4))}#chains{margin-top:0!important;padding-top:var(--sp-4)!important}
@@ -2972,6 +2964,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   #chains .fs-b>.filters>.frow>.lab{min-height:32px}
   #chains .fs-b>.filters>.moref{grid-column:3;border:0;padding:0}
   .moref.mf-pop>.filters{left:auto;right:0}
+  #chains:has(.moref[open]){content-visibility:visible} /* a section drawn only when near clips what hangs out of it: with three rows left the panel lost its last ones */
 }
 @media (max-width:980px){
   #chains .ledger:not(.full) tbody{gap:0}
@@ -3005,12 +2998,28 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 .week-c li{position:relative}.week-c li a::after{content:"";position:absolute;inset:-10px 0;left:0;right:0}html.bt .week-c li{grid-template-columns:minmax(0,1fr)}html.bt :is(.wk-s,.wk-c .cl){flex-wrap:wrap;white-space:normal}html.bt .wk-d{white-space:normal}
 .wk-a{margin:0}.wk-a a{display:inline-flex;align-items:center;min-height:44px}
 .week-c p{margin:0}
+@media (max-width:359px){#chains .h2row .anchor{display:none}#chains .h2row h2{flex:none}} /* the narrowest phones: the heading keeps its word whole beside Filter and Share */
+@media (max-width:640px){.week-c li:nth-child(n+6){display:none}} /* a phone shows five and the way to all of them: the stream below starts on the first screen */
 @media (min-width:981px){.week-c{max-width:none}.week-c ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}}
 .vf-all{display:inline-flex;align-items:center;min-height:44px}
-#stages{scroll-margin-top:140px} /* the views of the page stay in sight above it */
+#stages{scroll-margin-top:164px} /* the views of the page stay in sight above it */
 .upd-mv{border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 html[data-app="ready"] .page[data-v="s"] :is(.stream,.st-f),html[data-app="ready"] .page[data-v]:not([data-v="s"]) .rel-rows{display:none}
 html[data-app="ready"] .page[data-v="s"] .rel-days>.rel-d-x{display:list-item}
 html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
 .cmp-b{border-radius:var(--r-full);font-weight:500;color:var(--ink-2);background:none;min-height:32px;padding:4px 12px}@media (max-width:640px){.cmp-b{min-height:44px;padding-inline:14px}}
 .cmp-one{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0}
+/* from page to page the head stays put: a back link only above a page that lies under another, then the title, the sentence under it and Share, one step (16 px) apart, the sentence in one size */
+@media (min-width:641px){.page>.crumb+.dhead{margin-top:calc(-1 * var(--sp-4))}}
+.prose,.issue{row-gap:var(--sp-4)}
+.dhead>.vw-d{margin:0}.dhead>.ans{overflow-wrap:anywhere} /* at doubled text the first line was wider than a phone */
+:is(.dhead>.vw-d,.issue>h1+p,.prose>h1+p:not(.pg-date,.note-small),.qls-lead){font-size:var(--t-lg);line-height:1.6}
+/* the header on a phone, the same on every page: the logo, the name in two short lines, the search, the language, the theme, the menu. (The home page had the name and no search, the others the
+   search and no name: a reader who came from a search saw no name of the site at all) */
+@media (min-width:360px) and (max-width:440px){.top .brand{gap:var(--sp-2)}.top .brand .bn{position:static;width:min-content;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;/* fit: two lines in the bar's height */font-size:12.5px;line-height:1.2/* end fit */}.top .brand .bn .nw{white-space:nowrap}.top .bn:lang(zh){width:6em}}
+/* tablets (641 to 1180 px): three pages were wider than the screen */
+@media (min-width:761px) and (max-width:1180px){.cum-2{grid-template-columns:minmax(0,1fr)}.goal{margin-top:var(--sp-8)}}
+@media (max-width:900px){.qls-o .nb-w{white-space:normal}}
+@media (min-width:641px) and (max-width:900px){.rel-rows .rel-ch li{grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,1.6fr) 8em}}
+.top .find .fi path{stroke-width:1.6}@media (max-width:440px){.top .find .fi{width:16px;height:16px}} /* as heavy as its neighbours */
+@media (max-width:760px){.toc{--gut:var(--sp-4)}}
