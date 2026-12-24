@@ -43,8 +43,9 @@ SLOTS = [
     ('card corr-line', 'some'), ('card wy-foot', None),
     ('stale', 'some'), ('flash', 'some'), ('d-algo', None), ('d-cov', 'some'),
 ]
-# the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing
-LABELS = {'newb', 'wtag'}
+# the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing,
+# and since 0.7.33 the stage badge beside the name (its number is the chain's stage)
+LABELS = {'newb', 'wtag', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
 PLAIN = {'catm', 'mono', 'nb', 'nb-w', 'term', 'vh'}
 
 
@@ -170,6 +171,14 @@ class SameSlots(Built):
                     _, _, labels = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
                     own = labels - LABELS - PLAIN
                     self.assertEqual(own, set(), 'a label no rule of the page gives')
+
+    def test_the_badge_beside_the_name_is_the_stage(self):
+        for lang, pre in LANGS.items():
+            for c in self.chains:
+                with self.subTest(lang=lang, chain=c['id']):
+                    head = re.search(r'<header class="dhead.*?</header>', self.html(f"{pre}chains/{c['id']}/index.html"), re.S)
+                    got = re.findall(r'class="badge[^"]*\bs([0-5])\b', head[0]) if head else None
+                    self.assertEqual(set(got or []), {str(c['stage'])})
 
     def test_the_question_headings_are_the_same_words(self):
         for lang, pre in LANGS.items():
