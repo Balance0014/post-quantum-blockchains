@@ -6961,7 +6961,9 @@ function renderMake() {
     if (!ok) { blob = null; $("mk-wait").hidden = true; $("mk-text").value = ""; $("mk-none-d").textContent = st2.k === "flash" ? L("mk_flash_none") : L("mk_empty_d")(MK.min[st2.k]); $("mk-none-go").hidden = st2.k === "flash"; return; }
     /* the text, the page and the links are those of this choice before the picture is: while it was drawn they were the last chain's (12-24) */
     const land = mkLanding(st2), text = mkText(st2, land);
-    $("mk-text").value = text; $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, "");
+    /* written only when they differ: another size has the same words, and writing them again made Safari move the page by a line under the finger */
+    if ($("mk-text").value !== text) $("mk-text").value = text;
+    if ($("mk-land").getAttribute("href") !== land) { $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, ""); }
     $("mk-x").href = `https://x.com/intent/post?text=${encodeURIComponent(text.replace(land, "").trim())}&url=${encodeURIComponent(land)}`; /* the address once, in its own url value */
     $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(land)}&text=${encodeURIComponent(text.replace(land, "").trim())}`;
     $("mk-wait").hidden = false; $("mk-wait").textContent = L("mk_wait");
