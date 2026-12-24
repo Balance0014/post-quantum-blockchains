@@ -3722,6 +3722,7 @@ def main():
     css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
     page_tpl = (SITE_SRC / 'page.html').read_text(encoding='utf-8')
+    page_tpl = re.sub(r'[ \t]*<!--.*?-->\n?', '', page_tpl, flags=re.S)  # our own notes stay in the source (0.7.32)
     page_tpl = re.sub(r'\n[ \t]+(?=<)', '\n', page_tpl)  # the template's indentation is not sent (the home page's size limit is tight)
 
     def path_for(lang, p):
