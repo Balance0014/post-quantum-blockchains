@@ -38447,6 +38447,24 @@
      "date": "2026-11-18",
      "type": "research",
      "grade": "primary",
+     "name": "MPS-0051, the problem statement on post-quantum signatures for spending unshielded outputs, merged into the proposals repository. An outside contributor wrote it.",
+     "zh": "问题陈述 MPS-0051（花费未屏蔽的币需要抗量子签名）合并进提案库，由外部贡献者撰写。",
+     "status": {
+      "en": "Problem statement, merged; no signature is chosen",
+      "zh": "问题陈述，已合并；还没选定签名"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/401",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Midnight accepted a problem statement: spending unshielded coins needs a quantum-resistant signature.",
+      "zh": "Midnight 收录问题陈述：花费未屏蔽的币需要抗量子签名。"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "type": "research",
+     "grade": "primary",
      "name": "MPS-0050, the problem statement on post-quantum confidentiality for Zswap, merged into the proposals repository.",
      "zh": "问题陈述 MPS-0050（Zswap 的抗量子保密性）合并进提案库。",
      "status": {
@@ -38597,7 +38615,7 @@
    "stage": 2,
    "stage_basis": {
     "en": "Arc's node code and documentation specify an SLH-DSA-SHA2-128s check for contracts, live on mainnet; Arc has no proposal process. Accounts still sign with ECDSA.",
-    "zh": "Arc 的节点代码和文档写明了供合约使用的 SLH-DSA-SHA2-128s 验签，主网已可调用；Arc 没有提案流程。账户仍用 ECDSA 签名。"
+    "zh": "Arc 的节点代码和文档写明了供合约使用的 SLH-DSA-SHA2-128s 验签，主网已可调用；Arc 没有提案流程。转账还在用 ECDSA。"
    },
    "algo": {
     "en": "Verification precompile that contracts can call: SLH-DSA-SHA2-128s (FIPS 205), on mainnet",
@@ -39152,7 +39170,6 @@
     "missing": [
      "mainnet_90d"
     ],
-    "eligible_on": "2027-05-06",
     "source": "https://docs.iceroot.com/network/status/",
     "note": {
      "en": "No mainnet yet; the project plans it for 5 February 2027. Only the public testnet is running.",
