@@ -3026,3 +3026,4 @@ html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
 @media (max-width:760px){.toc{--gut:var(--sp-4)}}
 /* 0.7.34: Chinese headings whose words are marked (words.html) break only between them */
 :lang(zh) .wb.wb{word-break:keep-all;overflow-wrap:break-word}:lang(zh) .wb .mono{word-break:normal;overflow-wrap:normal} /* a number and its sign (9.1×) stay on one line */
+/* at twice the text size a phrase kept whole (.nw) is wider than a phone: it may break inside again, or it widens the page */html.bt:lang(zh) .wb .nw,html.bt:lang(zh) .wb .nb-w{word-break:normal;overflow-wrap:anywhere}

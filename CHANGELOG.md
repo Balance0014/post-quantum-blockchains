@@ -9,6 +9,7 @@ A new page answers the question of the month, whether AI broke Bitcoin's signatu
 **Fixed**
 
 - Back and reload: every page opens again as you left it, with the tab you were on, the lists and sections you had opened and your place on the page. The Updates page used to go back to its first tab, and lists opened with "Show all" closed again; a month picked on the posts page was lost too.
+- The language switch: at the very top of a page you stay at the top in the other language. If the address still named a section, such as the chain list you had visited before, the switch used to jump there. A reload and Back follow the same rule, on every page.
 - Finding a chain: every search box now follows the same rules as the one on the home page. In "Compare chains" a ticker such as BTC, ADA or DOGE finds its chain, and KAS lists Kaspa first. A name we do not have stays in the box and the page says so.
 - The home page's search: the "not found" note goes away with the next letter you type and is no longer shown twice.
 - Chinese headings break only between words, on every phone.
@@ -21,7 +22,7 @@ A new page answers the question of the month, whether AI broke Bitcoin's signatu
 **Corrected**
 
 - Bitcoin: only addresses starting with 1, 3 or bc1q hide their public key until the first spend; the page said so of every address.
-- BNB Chain: both post-quantum schemes are on the Chapel testnet since 21 December, and stage 2 dates from 3 December.
+- BNB Chain: both post-quantum schemes are on the Chapel testnet since 21 December, and stage 2 dates from 3 December. The mainnet target from its documentation is added: mid to late January 2027 (the page said there was no date).
 - XRP Ledger: the days on which UOV, Falcon-512 and SHRINCS were enabled on AlphaNet, and the day accounts could first use a post-quantum key.
 - Ethereum: the leanSPHINCS row gives the parameters the developer network runs, not those of a later draft.
 

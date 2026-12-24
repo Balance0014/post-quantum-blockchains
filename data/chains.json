@@ -1897,13 +1897,13 @@
     "zh": "权益证明（PoS）· PoSA"
    },
    "holder_can_use_today": {
-    "en": "BNB Chain mainnet has no post-quantum option. BEP-736, rewritten on 2026-12-17, adds ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles for smart contracts; they went live on the Chapel testnet with the Hooke fork on 2026-12-21, and mainnet is not scheduled. BEP-713 is still an open pull request.",
-    "zh": "BNB Chain 主网上没有抗量子选项。BEP-736 于 2026-12-17 改写，为智能合约加入 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译；这些预编译已随 Hooke 分叉于 2026-12-21 在 Chapel 测试网生效，主网未排期。BEP-713 仍是未合并的 PR。"
+    "en": "BNB Chain mainnet has no post-quantum option. BEP-736, rewritten on 2026-12-17, adds ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles for smart contracts; they went live on the Chapel testnet with the Hooke fork on 2026-12-21, and BNB Chain targets mainnet for mid to late January 2027. BEP-713 is still an open pull request.",
+    "zh": "BNB Chain 主网上没有抗量子选项。BEP-736 于 2026-12-17 改写，为智能合约加入 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译；这些预编译已随 Hooke 分叉于 2026-12-21 在 Chapel 测试网生效，BNB Chain 的主网目标是 2027 年 1 月中下旬。BEP-713 仍是未合并的 PR。"
    },
    "agility": "fork",
    "note": {
-    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3. The Chapel activation day is on the timeline; mainnet has no date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC. Its Devnet-3, a developer network that its own docs call highly unstable, has been running since 14 December (chain ID 1105, read on 23 December). By those docs an account can register an ML-DSA-44 or SLH-DSA key and sign with it, and its classical key stays valid. We have not seen a transaction signed with such a key. The next milestone BNB Chain names is its public testnet, after Devnet-4. None of this changes BSC.",
-    "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC。它的 Devnet-3 自 12 月 14 日运行（链 ID 1105，12 月 23 日读取），官方文档说这个开发网络「极不稳定」。按文档，账户可以登记一把 ML-DSA-44 或 SLH-DSA 密钥并用它签名，传统密钥仍然有效。我们还没看到用这种密钥签名的交易。BNB Chain 写明的下一个里程碑是它的公共测试网，在 Devnet-4 之后。这些都不改变 BSC。"
+    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3. The Chapel activation day is on the timeline. The documentation targets mainnet for mid to late January 2027, exact time to be announced. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC. Its Devnet-3, a developer network that its own docs call highly unstable, has been running since 14 December (chain ID 1105, read on 23 December). By those docs an account can register an ML-DSA-44 or SLH-DSA key and sign with it, and its classical key stays valid. We have not seen a transaction signed with such a key. The next milestone BNB Chain names is its public testnet, after Devnet-4. None of this changes BSC.",
+    "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线。官方文档写的主网目标是 2027 年 1 月中下旬，具体时间另行公布。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC。它的 Devnet-3 自 12 月 14 日运行（链 ID 1105，12 月 23 日读取），官方文档说这个开发网络「极不稳定」。按文档，账户可以登记一把 ML-DSA-44 或 SLH-DSA 密钥并用它签名，传统密钥仍然有效。我们还没看到用这种密钥签名的交易。BNB Chain 写明的下一个里程碑是它的公共测试网，在 Devnet-4 之后。这些都不改变 BSC。"
    },
    "latest_step": {
     "date": "2026-12-21",
@@ -2081,8 +2081,8 @@
      "date": "2026-12-17",
      "type": "code",
      "grade": "primary",
-     "name": "bsc v1.8.3 ships the Hooke precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72). Hooke is set for the Chapel testnet on 21 Dec 2026 at 06:30 UTC; mainnet activation is not scheduled. The precompiles let contracts verify these signatures; they do not change how accounts sign.",
-     "zh": "bsc v1.8.3 发布 Hooke 预编译：合约可验 ML-DSA-65（地址 0x71）与 SLH-DSA-SHA2-128s（地址 0x72）。Chapel 测试网计划在 2026-12-21 06:30 UTC 启用；主网启用时间未定。预编译不改变账户本身的签名方式。",
+     "name": "bsc v1.8.3 ships the Hooke precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72). Hooke is set for the Chapel testnet on 21 Dec 2026 at 06:30 UTC; this release sets no mainnet time. The precompiles let contracts verify these signatures; they do not change how accounts sign.",
+     "zh": "bsc v1.8.3 发布 Hooke 预编译：合约可验 ML-DSA-65（地址 0x71）与 SLH-DSA-SHA2-128s（地址 0x72）。Chapel 测试网计划在 2026-12-21 06:30 UTC 启用；这个版本没有定主网时间。预编译不改变账户本身的签名方式。",
      "status": {
       "en": "Released; testnet on 21 Dec 2026",
       "zh": "已发布；测试网 2026-12-21 启用"
@@ -2092,8 +2092,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "BNB Chain released software with quantum-resistant signature checks for testnet on 21 December; mainnet not scheduled.",
-      "zh": "BNB Chain 发布了带抗量子签名验证的软件，12 月 21 日上测试网；主网未排期。"
+      "en": "BNB Chain released software with quantum-resistant signature checks for testnet on 21 December.",
+      "zh": "BNB Chain 发布了带抗量子签名验证的软件，12 月 21 日上测试网。"
      }
     },
     {
@@ -2103,12 +2103,13 @@
      "name": "Hooke is live on the BSC Chapel testnet: our call to the ML-DSA-65 precompile at 0x71 returns a 32-byte result there and nothing on mainnet (read 2026-12-22). Contracts can verify these signatures on the testnet; accounts still sign classically.",
      "zh": "Hooke 已在 BSC Chapel 测试网生效：我们调用 0x71 的 ML-DSA-65 预编译，测试网返回 32 字节结果，主网没有返回（2026-12-22 读取）。测试网上合约可以验证这类签名；账户仍用传统签名。",
      "status": {
-      "en": "On the testnet; mainnet not scheduled",
-      "zh": "测试网已生效；主网未排期"
+      "en": "On the testnet; mainnet targeted for mid to late January 2027",
+      "zh": "测试网已生效；主网目标 2027 年 1 月中下旬"
      },
      "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
      "extra_sources": [
-      "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/"
+      "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/",
+      "https://docs.bnbchain.org/announce/hooke-bsc/"
      ],
      "verified": true,
      "news": {
@@ -4300,8 +4301,8 @@
     "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。"
    },
    "note": {
-    "en": "Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates.",
-    "zh": "提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。"
+    "en": "Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade.",
+    "zh": "提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。"
    },
    "latest_step": {
     "date": "2026-12-23",
@@ -4366,6 +4367,24 @@
      "news": {
       "en": "Zcash's NU6.3 upgrade went live, sending new shielded funds into the quantum-recoverable Ironwood pool.",
       "zh": "Zcash 的 NU6.3 升级上线，新的隐私资金进入可抗量子恢复的 Ironwood 池。"
+     }
+    },
+    {
+     "date": "2026-10-01",
+     "type": "research",
+     "grade": "official",
+     "name": "Shielded Labs, a Zcash development team, starts Epoch: post-quantum cryptography for Zcash's shielded transactions. It targets a production-ready implementation by the end of 2027, which could serve as the basis for a future upgrade.",
+     "zh": "Zcash 开发团队 Shielded Labs 启动 Epoch：为 Zcash 的屏蔽交易研发抗量子密码。目标是 2027 年底前做出可用于生产的实现，作为将来升级的基础。",
+     "status": {
+      "en": "Research; target: end of 2027",
+      "zh": "研究中；目标 2027 年底"
+     },
+     "source_url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Shielded Labs began work on quantum-resistant cryptography for Zcash's shielded transactions; target: end of 2027.",
+      "zh": "Shielded Labs 开始为 Zcash 的屏蔽交易研发抗量子密码，目标 2027 年底。"
      }
     },
     {
@@ -4959,8 +4978,8 @@
      "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
     },
     "watch": {
-     "en": "Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates.",
-     "zh": "提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。"
+     "en": "Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade.",
+     "zh": "提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。"
     },
     "can": {
      "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends Ironwood or a post-quantum transparent address, and warns that amounts and balances at such an address are public.",

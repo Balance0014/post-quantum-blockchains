@@ -3616,10 +3616,6 @@ function renderHome() {
   /* coming back (Back, Forward or a reload) or arriving from the language switch puts the reader where they were: same
      filters from the address, same "show all" state, and the same row or section at the same place on screen (PLACE,
      run once the page has been drawn) */
-  /* A8 (0.7.26): a reload of a filtered address whose saved place is above the table (the filter was typed into the address at
-     the top of the page) opens at the table, as the same link does for anyone else */
-  const tbl = document.getElementById("chains");
-  if (PLACE.pending && fromHash && tbl && (PLACE.pending.y || 0) + innerHeight / 2 < tbl.offsetTop) { PLACE.pending = null; document.documentElement.classList.remove("pq-hold", "pq-cv"); }
   const back = PLACE.pending;
   PLACE.extra = () => ({ exp: expanded });
   if (back && back.exp) expanded = true;
@@ -6337,6 +6333,9 @@ const PLACE = (() => {
   /* rec.x: from the other language, whose text has other heights: a box across the top edge keeps its fraction, not its pixels */
   /* true once the place is reached (the page may still be too short to scroll there: fonts and lazy sections pending) */
   const apply = (rec) => {
+    /* the very top is a place too (the owner, 12-24: the language switch at the top of the home page landed on the chain list,
+       because the address still said #chains): it is the top in the other language as well, whatever the heights */
+    if (!(rec.y > 0)) { window.scrollTo(0, 0); return window.scrollY < 2; }
     for (const a of rec.a || []) {
       const el = find(a);
       if (!el || !el.getClientRects().length) continue;

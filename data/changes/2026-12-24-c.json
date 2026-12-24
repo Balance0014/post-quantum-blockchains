@@ -54,8 +54,8 @@
   {
    "chain": "bnb-chain",
    "short": {
-    "en": "both schemes marked as on the testnet",
-    "zh": "两种方案改标为测试网"
+    "en": "mainnet target added: January 2027",
+    "zh": "补上主网目标：2027 年 1 月"
    },
    "items": [
     {
@@ -67,6 +67,11 @@
      "field": "data",
      "en": "Corrected: stage 2 was reached on 3 December, when BEP-736 was first merged; the page gave 14 December.",
      "zh": "更正：到阶段 2 的日期是 2026-12-03（BEP-736 首次合并），页面原来写 2026-12-14。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said mainnet had no date. BNB Chain's documentation has given a target since 17 December: mid to late January 2027, exact time to be announced.",
+     "zh": "更正：页面原来写主网没有日期。BNB Chain 的官方文档自 2026-12-17 起写着目标：2027 年 1 月中下旬，具体时间另行公布。"
     }
    ]
   },
@@ -177,6 +182,20 @@
      "field": "latest",
      "en": "Now 24 Dec 2026.",
      "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "the Epoch project and its target added",
+    "zh": "补上 Epoch 项目和它的目标"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 1 Oct 2026 row: Shielded Labs starts Epoch and targets an implementation by the end of 2027.",
+     "zh": "补上 2026-10-01 一行：Shielded Labs 启动 Epoch，目标 2027 年底前做出实现。"
     }
    ]
   }

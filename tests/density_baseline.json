@@ -155,7 +155,7 @@
  "en /chains/bnb-chain/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 4,
+  "long": 5,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 2
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 58,
+  "ext_links": 59,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 58,
+  "ext_links": 59,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

@@ -35,7 +35,7 @@ const scrollDown = async (page) => { for (let i = 0; i < 3; i++) { await page.ev
 const top = (page) => page.evaluate(() => { const c = [...document.querySelectorAll('#app h2, #app h3, #app li, #app summary, #app tr')].map((e) => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.height && r.top >= 0 && r.top < innerHeight).slice(0, 3); return c.map(([e]) => e.textContent.trim().slice(0, 60)); });
 
 for (const path of PAGES) {
-  test(`Back and reload bring the page back as it was left: /${path}`, async ({ page, u }) => {
+  test(`Back, a reload and the language switch bring the page back as it was left: /${path}`, async ({ page, u }) => {
     test.slow();
     await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
     await open(page); await scrollDown(page);
@@ -48,6 +48,12 @@ for (const path of PAGES) {
     const again = await look(page);
     expect([again.b, again.d], 'opened lists and sections after a reload').toEqual([was.b, was.d]);
     if (seen.length) expect((await top(page)).some((t) => seen.includes(t)), `after a reload the screen still shows ${JSON.stringify(seen)}`).toBe(true);
+    // the language switch is the same page too: what was open is open in the other language, where the page has the same lists
+    const from = page.url().split('#')[0]; await page.locator('#lang').evaluate((a) => a.click()); await page.waitForURL((x) => String(x).split('#')[0] !== from);
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); await settled(page);
+    const other = await look(page);
+    if (other.b.length === was.b.length && other.d.length === was.d.length) expect([other.b, other.d], 'opened lists and sections after the language switch').toEqual([was.b, was.d]);
+    else test.info().annotations.push({ type: 'other lists in the other language', description: `${was.b.length}+${was.d.length} and ${other.b.length}+${other.d.length}` });
   });
 }
 
