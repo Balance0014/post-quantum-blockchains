@@ -25,6 +25,28 @@ for (const width of [320, 375, 393, 430]) {
   });
 }
 
+// An iPhone draws Chinese characters a hair wider than a computer's browser: a name cut by its width broke inside 区块链 there and nowhere else. The letters are
+// drawn wider here, and each line of the name must still end with a whole word.
+test('The two lines of the name end with whole words, also where the letters are drawn wider', async ({ page, u }) => {
+  await page.setViewportSize({ width: 393, height: 800 });
+  await page.goto(u(''));
+  for (const wider of ['0px', '0.4px', '1px']) {
+    const lines = await page.evaluate((w) => {
+      const b = document.querySelector('.brand .bn'), g = document.createRange(), out = [];
+      b.style.letterSpacing = w;
+      const tw = document.createTreeWalker(b, 4); let top = null;
+      for (let x = tw.nextNode(); x; x = tw.nextNode()) for (let i = 0; i < x.length; i++) {
+        g.setStart(x, i); g.setEnd(x, i + 1);
+        const q = g.getClientRects()[0]; if (!q || !x.data[i].trim()) continue;
+        if (top === null || Math.abs(q.top - top) > 4) { out.push(''); top = q.top; }
+        out[out.length - 1] += x.data[i];
+      }
+      return out;
+    }, wider);
+    expect(lines, `letters ${wider} wider`).toEqual((await page.locator('html').getAttribute('lang')).startsWith('zh') ? ['抗量子区块链', '进度表'] : ['Post-Quantum', 'Blockchains']);
+  }
+});
+
 // 0.7.33 (24 December): the bar was 88% full at 1000 px, with four boxed buttons and nowhere more than 21 px of open space. Of twenty top products, the two
 // with a long name beside the mark (Cloudflare, TradingView) keep the menu 110 px or more away from it. Ours stands in the middle, on the same spot of every page.
 for (const width of [961, 1000, 1100, 1199, 1200, 1280, 1440]) {
