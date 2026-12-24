@@ -477,6 +477,22 @@
   "blazar-bot-chain": {
    "github": "cannergtfo-commits",
    "src": "https://raw.githubusercontent.com/cannergtfo-commits/blazar-bot-chain/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-miner-ui/assets/favicon.svg"
+  },
+  "midnight": {
+   "github": "midnightntwrk",
+   "src": "https://github.com/midnightntwrk.png"
+  },
+  "arc": {
+   "github": "circlefin",
+   "src": "https://cdn.prod.website-files.com/685311a976e7c248b5dfde95/68926aad995d4eae931403a4_arc-favicon-256x256.png"
+  },
+  "tempo": {
+   "github": "tempoxyz",
+   "src": "https://github.com/tempoxyz.png"
+  },
+  "iceroot": {
+   "github": "iceroot-network",
+   "src": "https://docs.iceroot.com/brand/iceroot-mark-current.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

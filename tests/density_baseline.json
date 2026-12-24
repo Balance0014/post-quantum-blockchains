@@ -964,7 +964,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 58,
-  "phrases": 27,
+  "phrases": 28,
   "repeated": 9,
   "src_alone": 0
  },
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 50,
+  "ext_links": 52,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 50,
+  "ext_links": 52,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

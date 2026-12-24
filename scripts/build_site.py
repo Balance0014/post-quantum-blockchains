@@ -2069,7 +2069,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     lines += ['', '## 收录的链']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"；主网使用抗量子签名始于 {v['since']['date']}" if v['since'] else ''
-        lines.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
+        lines.append(f"- [{name_tk(v, 1)}]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
     (out / 'zh').mkdir(exist_ok=True)
     (out / 'zh' / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -2180,8 +2180,14 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
         extra = ''.join(f'; {k} {x["value"].replace("_", " ")}' for k, x in (('migration', v['mig']), ('audit', v['audit'])) if x)
-        lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{extra}")
+        lines.append(f"- [{name_tk(v)}]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{extra}")
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def name_tk(v, zh=0):
+    """A chain's name with its ticker in brackets; a network without a coin of its own (Tempo) has only its name."""
+    n = (v['zh_name'] or v['name']) if zh else v['name']
+    return n + ((f"（{v['ticker']}）" if zh else f" ({v['ticker']})") if v['ticker'] else '')
 
 
 def watch_lines(watch, lang, o, level='##'):
@@ -2198,9 +2204,9 @@ def watch_lines(watch, lang, o, level='##'):
         miss = '、'.join(miss) if zh else '; '.join(x if i == 0 else x[0].lower() + x[1:] for i, x in enumerate(miss))
         url = f"{o}{'zh/' if zh else ''}chains/{v['id']}/"
         if zh:
-            out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：待收录，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
+            out.append(f"- [{name_tk(v, 1)}]({url})：待收录，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
         else:
-            out.append(f"- [{v['name']} ({v['ticker']})]({url}): pending listing since {L['since']}; missing: {miss}. Listing is not a recommendation or a rating.")
+            out.append(f"- [{name_tk(v)}]({url}): pending listing since {L['since']}; missing: {miss}. Listing is not a recommendation or a rating.")
     return out
 
 
@@ -2218,7 +2224,7 @@ def write_llms_full(out, views, asof, release, base, watch=()):
              f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)', '']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         src = [f"- {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}"] if v['basis_src'] else []
-        lines += [f"## {v['name']} ({v['ticker']})", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
+        lines += [f"## {name_tk(v)}", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
                   f"- Basis: {' '.join(v['basis']['en'].split())}", *src, f'- Last checked: {chain_date(v)}',
                   f"- Page: {o}chains/{v['id']}/ (Chinese: {o}zh/chains/{v['id']}/)", '']
     lines += watch_lines(watch, 'en', o, '#')  # a top-level heading: every `## ` section of this file is one listed chain
@@ -2677,7 +2683,7 @@ def econ_views(E, ids, notes):
         v = {'cons': {'v': e['consensus'], 'src': src('consensus', 'consensus_detail')},
              'issue': {'v': e['issuance'], 'src': src('issuance', 'issuance_detail')},
              'burn': {'v': burn, 'src': src('burn')},
-             'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx'))}, 'checked': e['checked_at'], 'note': None}
+             'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx')), **({'nocoin': 1} if e.get('no_coin') else {})}, 'checked': e['checked_at'], 'note': None}
         if det and det != v['cons']['src']:
             v['cons']['src2'] = det
         # an evidence row may name its source ("label", both languages) where two sources on one page would read the same
@@ -2753,7 +2759,9 @@ def corrections(changes, ids):
                          f"each with a field ({', '.join(CORR_FIELDS)})")
             if g['chain'] in [x['chain'] for x in c['chains']][:c['chains'].index(g)]:
                 sys.exit(f"{where}: {g['chain']} is listed twice; one group per chain")
-            out.setdefault(g['chain'], {'date': c['date'], 'slug': c.get('slug', c['date']), 'short': g['short']})
+            # "Corrected" only when a row says our page had it wrong; a new step of the project or a new page reads "Updated" (0.7.32)
+            fix = any(re.search(r'\b(?:corrected|(?:our|the) (?:home )?page (?:said|had|named|called|still said))\b', i['en'], re.I) for i in g['items'])
+            out.setdefault(g['chain'], {'date': c['date'], 'slug': c.get('slug', c['date']), 'short': g['short'], **({'fix': 1} if fix else {})})
         if banned_words(json.dumps(c, ensure_ascii=False)):
             sys.exit(f'{where}: banned word: {banned_words(json.dumps(c, ensure_ascii=False))}')
     return out

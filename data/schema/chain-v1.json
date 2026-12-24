@@ -73,7 +73,7 @@
   },
   "ticker": {
    "type": "string",
-   "minLength": 1
+   "description": "Empty when the network has no coin of its own."
   },
   "stage": {
    "type": "integer",

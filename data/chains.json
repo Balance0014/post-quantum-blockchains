@@ -38385,6 +38385,840 @@
      "zh": "主网 2026 年 12 月 14 日启动；只找到项目方自己的区块浏览器。没有写明负责人或公司；项目称没有预售、没有预挖、没有团队份额。"
     }
    }
+  },
+  {
+   "id": "midnight",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": 83,
+   "unverified": [],
+   "last_reviewed": "2026-12-24",
+   "name": "Midnight",
+   "aliases": [
+    "NIGHT",
+    "Midnight Network"
+   ],
+   "ticker": "NIGHT",
+   "kind": "upgrading",
+   "coingecko_id": "midnight-3",
+   "stage": 2,
+   "stage_basis": {
+    "en": "MIP-0036, post-quantum note encryption for shielded coins, was merged into the Midnight proposals repository as a Draft on 16 December 2026. It adds no post-quantum signature.",
+    "zh": "MIP-0036（屏蔽币的抗量子票据加密）于 2026-12-16 以草案状态合并进 Midnight 提案库。它不含抗量子签名。"
+   },
+   "algo": {
+    "en": "None yet (drafted: X-Wing, ML-KEM-768 with X25519, for note encryption only)",
+    "zh": "尚无（草案：X-Wing，即 ML-KEM-768 加 X25519，只用于票据加密）"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Proof of Authority (PoA) · Aura + GRANDPA",
+    "zh": "权威证明（PoA）· Aura + GRANDPA"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The draft says the change needs a network upgrade.",
+    "zh": "草案写明这项改动需要网络升级。"
+   },
+   "four": {
+    "today": {
+     "en": "No post-quantum signature or encryption is available on Midnight mainnet. The merged proposal is a draft and is not yet implemented.",
+     "zh": "Midnight 主网上还不能使用抗量子签名或抗量子加密。已合并的提案是草案，尚未实现。"
+    },
+    "watch": {
+     "en": "The draft covers only how a shielded coin is encrypted to its recipient, not who can spend it. Even after an upgrade, ciphertexts already on chain stay exposed.",
+     "zh": "草案只涉及屏蔽币发给收款人时的加密，不涉及谁能花费。即使升级之后，链上已有的密文仍然暴露。"
+    },
+    "can": {
+     "en": "There is no post-quantum step to take now.",
+     "zh": "目前没有可做的抗量子操作。"
+    },
+    "next": {
+     "en": "Code for the new encryption merged into the ledger, then a test network running it. No date is given.",
+     "zh": "新加密方式的代码合并进账本，然后有运行它的测试网。没有给出日期。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-11-18",
+     "type": "research",
+     "grade": "primary",
+     "name": "MPS-0050, the problem statement on post-quantum confidentiality for Zswap, merged into the proposals repository.",
+     "zh": "问题陈述 MPS-0050（Zswap 的抗量子保密性）合并进提案库。",
+     "status": {
+      "en": "Problem statement, merged",
+      "zh": "问题陈述，已合并"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/362",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Midnight accepted a problem statement: shielded payment data needs quantum-resistant encryption.",
+      "zh": "Midnight 收录问题陈述：屏蔽支付数据需要抗量子加密。"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "MIP-0036 \"Post-Quantum Note Encryption for Zswap\" merged as a Draft.",
+     "zh": "MIP-0036《Post-Quantum Note Encryption for Zswap》以草案状态合并。",
+     "status": {
+      "en": "Draft; not implemented",
+      "zh": "草案；未实现"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/447",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Midnight merged a draft for quantum-resistant encryption of shielded coin notes.",
+      "zh": "Midnight 合并了屏蔽币票据抗量子加密的草案。"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "MIP-0036 amended: X-Wing (ML-KEM-768 with X25519) key establishment and ChaCha20-Poly1305 encryption.",
+     "zh": "MIP-0036 修订：密钥建立用 X-Wing（ML-KEM-768 加 X25519），加密用 ChaCha20-Poly1305。",
+     "status": {
+      "en": "Draft; not implemented",
+      "zh": "草案；未实现"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/494",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Midnight set the quantum-resistant scheme in its draft: ML-KEM-768 combined with X25519.",
+      "zh": "Midnight 在草案中定下抗量子方案：ML-KEM-768 与 X25519 组合。"
+     }
+    }
+   ],
+   "searched": [
+    "midnightntwrk/midnight-improvement-proposals at c944299: MIP-0036; PRs #362, #447, #494 merged; #431 (ML-DSA-65 signatures, by quantova-inc, an outside contributor) and #433, #434, #448-#450, #464 open",
+    "midnightntwrk/midnight-node and midnight-ledger: code search for ml-kem, x-wing, ml-dsa, slh-dsa returned no file; midnight-node issue #2262 (consensus signatures, research)",
+    "midnight.subscan.io/block/1 on 2026-12-23: 2026-03-18 14:19:42 UTC; midnight.network and midnight.foundation pages answered 429 and midnightexplorer.com a security checkpoint, so they were not read"
+   ],
+   "sources": [
+    "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+    "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/447",
+    "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/494",
+    "https://github.com/midnightntwrk/midnight-docs/blob/acd75f505474d50ff76d10dbc0116219f01b9d58/docs/concepts/network-architecture/consensus.mdx",
+    "https://github.com/midnightntwrk/midnight-ledger/blob/80cdb4c8ef8fd392e805aacd6c8c8e1e61e907cd/ledger/src/structure.rs#L3608"
+   ],
+   "extra_sources": [
+    {
+     "label": "Subscan: block 1, 18 March 2026",
+     "url": "https://midnight.subscan.io/block/1"
+    },
+    {
+     "label": "midnight-ledger specification: signing keys are Schnorr or ECDSA over secp256k1",
+     "url": "https://github.com/midnightntwrk/midnight-ledger/blob/80cdb4c8ef8fd392e805aacd6c8c8e1e61e907cd/spec/preliminaries.md#L61-L68"
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+    "label": {
+     "en": "MIP-0036, Status: Draft",
+     "zh": "MIP-0036，状态：草案"
+    },
+    "supports": "The merged draft that replaces the Jubjub key exchange of note delivery with X-Wing."
+   },
+   "code": {
+    "repo": "midnightntwrk/midnight-node"
+   },
+   "intro": {
+    "en": "Midnight is a privacy-focused partner chain of Cardano with zero-knowledge smart contracts. Its NIGHT token pays no fees itself: it generates DUST, which pays them. Block 1 is dated 18 March 2026. Today only permissioned validators chosen by governance produce blocks.",
+    "zh": "Midnight 是 Cardano 的伙伴链，主打隐私和零知识智能合约。NIGHT 代币本身不付手续费：它产生 DUST，手续费用 DUST 支付。第 1 个区块的日期是 2026-03-18。目前只由治理选定的许可验证者出块。"
+   },
+   "intro_sources": [
+    "https://github.com/midnightntwrk/midnight-docs/blob/acd75f505474d50ff76d10dbc0116219f01b9d58/docs/concepts/network-architecture/consensus.mdx",
+    "https://midnight.subscan.io/block/1"
+   ],
+   "note": {
+    "en": "The draft covers only how a shielded coin is encrypted to its recipient, not who can spend it. Even after an upgrade, ciphertexts already on chain stay exposed.",
+    "zh": "草案只涉及屏蔽币发给收款人时的加密，不涉及谁能花费。即使升级之后，链上已有的密文仍然暴露。"
+   },
+   "holder_can_use_today": {
+    "en": "No post-quantum signature or encryption is available on Midnight mainnet. The merged proposal is a draft and is not yet implemented.",
+    "zh": "Midnight 主网上还不能使用抗量子签名或抗量子加密。已合并的提案是草案，尚未实现。"
+   },
+   "stage_label": "Proposal",
+   "latest_step": {
+    "date": "2026-12-20",
+    "text": "MIP-0036 amended: X-Wing (ML-KEM-768 with X25519) key establishment and ChaCha20-Poly1305 encryption.",
+    "zh": "MIP-0036 修订：密钥建立用 X-Wing（ML-KEM-768 加 X25519），加密用 ChaCha20-Poly1305。",
+    "pq": "core",
+    "news": {
+     "en": "Midnight set the quantum-resistant scheme in its draft: ML-KEM-768 combined with X25519.",
+     "zh": "Midnight 在草案中定下抗量子方案：ML-KEM-768 与 X25519 组合。"
+    }
+   },
+   "network": {
+    "probe": null,
+    "no_probe_reason": {
+     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read by hand on 24 December 2026: block 4,004,406.",
+     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 人工读到第 4,004,406 个区块。"
+    },
+    "block_interval_s": 6,
+    "block_interval_source": "https://midnight.subscan.io/block",
+    "view_url": "https://midnight.subscan.io/"
+   },
+   "migration": {
+    "value": "planned",
+    "en": "The draft plans an upgrade with a period in which both formats are accepted. Encrypted notes already on chain cannot be changed.",
+    "zh": "草案计划做一次升级，并有一段两种格式都接受的过渡期。已经上链的加密票据无法改变。",
+    "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+    "grade": "primary",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "arc",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-24",
+   "name": "Arc",
+   "aliases": [
+    "Circle Arc",
+    "Arc Network"
+   ],
+   "ticker": "ARC",
+   "kind": "upgrading",
+   "coingecko_id": null,
+   "stage": 2,
+   "stage_basis": {
+    "en": "Arc's node code and documentation specify an SLH-DSA-SHA2-128s check for contracts, live on mainnet; Arc has no proposal process. Accounts still sign with ECDSA.",
+    "zh": "Arc 的节点代码和文档写明了供合约使用的 SLH-DSA-SHA2-128s 验签，主网已可调用；Arc 没有提案流程。账户仍用 ECDSA 签名。"
+   },
+   "algo": {
+    "en": "Verification precompile that contracts can call: SLH-DSA-SHA2-128s (FIPS 205), on mainnet",
+    "zh": "供合约调用的验证预编译：SLH-DSA-SHA2-128s（FIPS 205），主网可用"
+   },
+   "algo_chips": [
+    "fips205"
+   ],
+   "algo_label": {
+    "en": "For contracts only: SLH-DSA check, on mainnet",
+    "zh": "只供合约使用：SLH-DSA 验签，主网可用"
+   },
+   "consensus": {
+    "en": "Proof of Authority (PoA) · Malachite",
+    "zh": "权威证明（PoA）· Malachite"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The interface says more algorithms may be added in future hard forks.",
+    "zh": "接口说明称以后的硬分叉可能加入更多算法。"
+   },
+   "four": {
+    "today": {
+     "en": "Accounts still sign with ECDSA. Contracts on mainnet can check an SLH-DSA-SHA2-128s signature; a holder cannot sign a transaction with it.",
+     "zh": "账户仍用 ECDSA 签名。主网合约能验证 SLH-DSA-SHA2-128s 签名；持币人不能用它给交易签名。"
+    },
+    "watch": {
+     "en": "The check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
+     "zh": "这项验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
+    },
+    "can": {
+     "en": "There is no post-quantum step to take for an ordinary account. Developers can call the check from their contracts.",
+     "zh": "普通账户目前没有可做的抗量子操作。开发者可以在合约里调用这项验签。"
+    },
+    "next": {
+     "en": "Post-quantum transaction signing, which Arc expects to build on EIP-8141 once that proposal is final; validator signatures later. No dates.",
+     "zh": "抗量子交易签名，Arc 预计在 EIP-8141 定稿后基于它实现；验证者签名更靠后。没有日期。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-05-27",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "The Zero6 upgrade, which switches on the SLH-DSA-SHA2-128s verification precompile, is activated on the Arc testnet.",
+     "zh": "开启 SLH-DSA-SHA2-128s 验证预编译的 Zero6 升级在 Arc 测试网生效。",
+     "status": {
+      "en": "Live on testnet",
+      "zh": "测试网已启用"
+     },
+     "source_url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/crates/execution-config/src/hardforks.rs",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Arc testnet switched on a quantum-resistant SLH-DSA check for contracts.",
+      "zh": "Arc 测试网开启供合约使用的抗量子 SLH-DSA 验签。"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Arc public mainnet launches; the SLH-DSA-SHA2-128s verification precompile is active from block 0.",
+     "zh": "Arc 公开主网上线；SLH-DSA-SHA2-128s 验证预编译从第 0 个区块起启用。",
+     "status": {
+      "en": "Live, contracts only",
+      "zh": "运行中，仅供合约"
+     },
+     "source_url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/crates/execution-config/src/hardforks.rs#L295-L303",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Arc mainnet launched with a quantum-resistant signature check that contracts can call.",
+      "zh": "Arc 主网上线，合约可以调用抗量子验签。"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "type": "research",
+     "grade": "official",
+     "name": "Circle publishes its post-quantum readiness targets: Arc to add ML-DSA-65; post-quantum transaction signing and accounts being built and explored.",
+     "zh": "Circle 发布抗量子准备目标：Arc 计划增加 ML-DSA-65；抗量子交易签名和账户正在建设和研究中。",
+     "status": {
+      "en": "Plan; subject to change",
+      "zh": "计划；可能调整"
+     },
+     "source_url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Circle set out further quantum-resistant plans for Arc, including ML-DSA-65.",
+      "zh": "Circle 公布 Arc 后续抗量子计划，包括 ML-DSA-65。"
+     }
+    }
+   ],
+   "searched": [
+    "circlefin/arc-node at a7fb163: contracts/src/pq/IPQ.sol, crates/pq-precompile, crates/execution-config/src/hardforks.rs (Zero6 at mainnet block 0, testnet time 1779894517)",
+    "rpc.mainnet.arc.io on 2026-12-24 UTC: chain id 5042; block 0 dated 2026-05-12 00:00, block 1 2026-05-15 13:58:51 UTC, height above 37,900,000",
+    "eth_call to 0x1800000000000000000000000000000000000004 on mainnet with the public test vector in tests/helpers/pq_test_vectors.json: true for the vector, false with one byte added to the message",
+    "explorer.arc.io answered with a browser check and was not read"
+   ],
+   "sources": [
+    "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/contracts/src/pq/IPQ.sol",
+    "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/crates/execution-config/src/hardforks.rs#L295-L303",
+    "https://docs.arc.io/arc/concepts/post-quantum-security",
+    "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+    "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+    "https://docs.arc.io/arc/concepts/consensus-layer"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/contracts/src/pq/IPQ.sol",
+    "label": {
+     "en": "Interface of the post-quantum verification precompile",
+     "zh": "抗量子验证预编译的接口"
+    },
+    "supports": "The SLH-DSA-SHA2-128s verification function that contracts can call."
+   },
+   "code": {
+    "repo": "circlefin/arc-node"
+   },
+   "network": {
+    "probe": {
+     "preset": "evm",
+     "url": "https://rpc.mainnet.arc.io"
+    },
+    "block_interval_s": 0.5,
+    "block_interval_source": "https://docs.arc.io/arc/concepts/consensus-layer",
+    "source_kind": "project",
+    "probe_source": "The project's own public RPC.",
+    "view_url": "https://explorer.arc.io/"
+   },
+   "intro": {
+    "en": "Arc is Circle's layer 1 for stablecoin finance, compatible with Ethereum tools. Its public mainnet started on 16 September 2026 with a permissioned validator set. Fees are paid in USDC. The ARC token was minted but has not been publicly launched.",
+    "zh": "Arc 是 Circle 面向稳定币金融的一层链，兼容以太坊工具。公开主网 2026 年 9 月 16 日启动，验证者需经许可。手续费用 USDC 支付。ARC 代币已铸造，但没有公开发行。"
+   },
+   "intro_sources": [
+    "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+    "https://docs.arc.io/arc/concepts/consensus-layer"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "verify",
+     "since": {
+      "en": "Mainnet, public since 2026-09-16",
+      "zh": "主网，2026-09-16 公开"
+     },
+     "since_date": "2026-09-16",
+     "source": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/contracts/src/pq/IPQ.sol",
+     "note": {
+      "en": "A check that contracts can call. Accounts still sign with ECDSA.",
+      "zh": "供合约调用的验签。账户仍用 ECDSA 签名。"
+     }
+    }
+   ],
+   "note": {
+    "en": "The check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
+    "zh": "这项验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
+   },
+   "holder_can_use_today": {
+    "en": "Accounts still sign with ECDSA. Contracts on mainnet can check an SLH-DSA-SHA2-128s signature; a holder cannot sign a transaction with it.",
+    "zh": "账户仍用 ECDSA 签名。主网合约能验证 SLH-DSA-SHA2-128s 签名；持币人不能用它给交易签名。"
+   },
+   "stage_label": "Proposal",
+   "latest_step": {
+    "date": "2026-12-14",
+    "text": "Circle publishes its post-quantum readiness targets: Arc to add ML-DSA-65; post-quantum transaction signing and accounts being built and explored.",
+    "zh": "Circle 发布抗量子准备目标：Arc 计划增加 ML-DSA-65；抗量子交易签名和账户正在建设和研究中。",
+    "pq": "core",
+    "news": {
+     "en": "Circle set out further quantum-resistant plans for Arc, including ML-DSA-65.",
+     "zh": "Circle 公布 Arc 后续抗量子计划，包括 ML-DSA-65。"
+    }
+   },
+   "migration": {
+    "value": "unknown",
+    "en": "No method is settled. Circle says it is exploring post-quantum accounts that would not make users move to smart contract accounts.",
+    "zh": "还没有定下做法。Circle 称在研究抗量子账户，让用户不必改用智能合约账户。",
+    "source_url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+    "grade": "official",
+    "date": "2026-12-14"
+   },
+   "pq_code": "running"
+  },
+  {
+   "id": "tempo",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-24",
+   "name": "Tempo",
+   "aliases": [
+    "Tempo Network"
+   ],
+   "ticker": "",
+   "kind": "upgrading",
+   "coingecko_id": null,
+   "stage": 2,
+   "stage_basis": {
+    "en": "TIP-1190 (SLH-DSA-SHAKE-128s) and TIP-1193 (ML-DSA-65) are merged into Tempo's proposal repository as Scheduled for the T15 upgrade, which is not yet on any network.",
+    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）和 TIP-1193（ML-DSA-65）已以 Scheduled 状态合并进 Tempo 提案库，排在 T15 升级；该升级尚未在任何网络启用。"
+   },
+   "algo": {
+    "en": "Merged, not yet switched on: ML-DSA-65 (FIPS 204) and SLH-DSA-SHAKE-128s (FIPS 205) account keys",
+    "zh": "已合并、尚未启用：账户密钥 ML-DSA-65（FIPS 204）和 SLH-DSA-SHAKE-128s（FIPS 205）"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Authority (PoA) · Simplex BFT",
+    "zh": "权威证明（PoA）· Simplex BFT"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Each new signature type needs a network upgrade; configurable accounts can then switch keys without changing address.",
+    "zh": "每种新签名类型都要网络升级；之后可配置账户能换密钥而不换地址。"
+   },
+   "four": {
+    "today": {
+     "en": "No post-quantum signature can authorize a transaction on Tempo mainnet or testnet yet. Both run the T14 upgrade; the post-quantum keys come with T15.",
+     "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
+    },
+    "watch": {
+     "en": "The specifications and code are merged, but T15 is in neither network's upgrade schedule. Tempo says January for the new signers, with no day.",
+     "zh": "规范和代码已合并，但两个网络的升级时间表里都还没有 T15。Tempo 说新签名方式在 1 月，没有给日期。"
+    },
+    "can": {
+     "en": "Configurable accounts are live, so an owner can later be changed to a post-quantum key at the same address. There is no post-quantum key to add yet.",
+     "zh": "可配置账户已上线，以后可以在同一地址把所有者换成抗量子密钥。目前还没有可添加的抗量子密钥。"
+    },
+    "next": {
+     "en": "T15 switched on in the Moderato testnet, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
+     "zh": "Moderato 测试网启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-03",
+     "type": "research",
+     "grade": "official",
+     "name": "Tempo publishes its post-quantum plan: accounts, private deposits and consensus, by the end of the first quarter of 2027.",
+     "zh": "Tempo 公布抗量子计划：账户、私密存入和共识，2027 年第一季度末前完成。",
+     "status": {
+      "en": "Plan",
+      "zh": "计划"
+     },
+     "source_url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Tempo plans to make quantum-resistant signatures its default by the end of March 2027.",
+      "zh": "Tempo 计划在 2027 年 3 月底前默认用抗量子签名。"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "type": "code",
+     "grade": "primary",
+     "name": "ML-DSA-65 and SLH-DSA-SHAKE-128s signatures merged into the Tempo node code (pull requests #9781 and #9866).",
+     "zh": "ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名合并进 Tempo 节点代码（PR #9781、#9866）。",
+     "status": {
+      "en": "Merged; not activated",
+      "zh": "已合并；未启用"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/9866",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Tempo merged code for two quantum-resistant account signatures; not switched on.",
+      "zh": "Tempo 合并两种抗量子账户签名的代码；尚未启用。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TIP-1190 and TIP-1193, the post-quantum key types, merged as Scheduled for T15.",
+     "zh": "抗量子密钥类型 TIP-1190 和 TIP-1193 合并，状态为 Scheduled（排在 T15）。",
+     "status": {
+      "en": "Scheduled; not on any network",
+      "zh": "已排期；未在任何网络启用"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/9795",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Tempo merged the specifications for quantum-resistant account keys, scheduled for its next upgrade.",
+      "zh": "Tempo 合并抗量子账户密钥规范，排在下一次升级。"
+     }
+    }
+   ],
+   "searched": [
+    "tempoxyz/tempo at a1c1678: tips/tip-1190.md, tips/tip-1193.md, crates/primitives/src/crypto/slh_dsa.rs; open TIP-1199 (#9857, consensus keys)",
+    "rpc.tempo.xyz and rpc.moderato.tempo.xyz on 2026-12-24 UTC, tempo_forkSchedule: T14 is active on both, no T15 entry; mainnet block 1 is dated 2026-01-16",
+    "tempo.com/post-quantum and /blog/post-quantum-readiness-group"
+   ],
+   "sources": [
+    "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md",
+    "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1193.md",
+    "https://github.com/tempoxyz/tempo/pull/9866",
+    "https://tempo.com/blog/tempo-is-going-post-quantum/",
+    "https://tempo.com/post-quantum/",
+    "https://docs.tempo.xyz/docs/concepts/fees",
+    "https://tempo.xyz/developers/docs/protocol/blockspace/consensus"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md",
+    "label": {
+     "en": "TIP-1190, status: Scheduled, protocol version T15",
+     "zh": "TIP-1190，状态 Scheduled，协议版本 T15"
+    },
+    "supports": "The merged specification of post-quantum key types on Tempo."
+   },
+   "code": {
+    "repo": "tempoxyz/tempo"
+   },
+   "network": {
+    "probe": {
+     "preset": "evm",
+     "url": "https://rpc.tempo.xyz"
+    },
+    "block_interval_s": 0.5,
+    "block_interval_source": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus",
+    "source_kind": "project",
+    "probe_source": "The project's own public RPC.",
+    "view_url": "https://explore.tempo.xyz/"
+   },
+   "intro": {
+    "en": "Tempo is a layer 1 for stablecoin payments, built with Ethereum tools and run by a permissioned set of validators. It has no coin of its own; fees are paid in USD stablecoins.",
+    "zh": "Tempo 是面向稳定币支付的一层链，兼容以太坊工具，由许可验证者运行。它没有自己的币，手续费用美元稳定币支付。"
+   },
+   "intro_sources": [
+    "https://docs.tempo.xyz/docs/concepts/fees",
+    "https://tempo.xyz/developers/docs/protocol/blockspace/consensus"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "TIP-1193, scheduled for T15",
+      "zh": "TIP-1193，排在 T15"
+     },
+     "source": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1193.md",
+     "note": {
+      "en": "Merged code and specification; not switched on.",
+      "zh": "代码和规范已合并；尚未启用。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "TIP-1190, scheduled for T15",
+      "zh": "TIP-1190，排在 T15"
+     },
+     "source": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md",
+     "note": {
+      "en": "Merged code and specification; not switched on.",
+      "zh": "代码和规范已合并；尚未启用。"
+     }
+    }
+   ],
+   "note": {
+    "en": "The specifications and code are merged, but T15 is in neither network's upgrade schedule. Tempo says January for the new signers, with no day.",
+    "zh": "规范和代码已合并，但两个网络的升级时间表里都还没有 T15。Tempo 说新签名方式在 1 月，没有给日期。"
+   },
+   "holder_can_use_today": {
+    "en": "No post-quantum signature can authorize a transaction on Tempo mainnet or testnet yet. Both run the T14 upgrade; the post-quantum keys come with T15.",
+    "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
+   },
+   "stage_label": "Proposal",
+   "latest_step": {
+    "date": "2026-12-21",
+    "text": "TIP-1190 and TIP-1193, the post-quantum key types, merged as Scheduled for T15.",
+    "zh": "抗量子密钥类型 TIP-1190 和 TIP-1193 合并，状态为 Scheduled（排在 T15）。",
+    "pq": "core",
+    "news": {
+     "en": "Tempo merged the specifications for quantum-resistant account keys, scheduled for its next upgrade.",
+     "zh": "Tempo 合并抗量子账户密钥规范，排在下一次升级。"
+    }
+   },
+   "migration": {
+    "value": "planned",
+    "en": "Once the T15 upgrade is on, an existing account can require a post-quantum signature without changing its address.",
+    "zh": "T15 升级启用后，现有账户可以改为要求抗量子签名，地址不变。",
+    "source_url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md",
+    "grade": "primary",
+    "date": "2026-12-21"
+   },
+   "pq_code": "merged",
+   "extra_sources": [
+    {
+     "label": "TIP-1190: today's key types are secp256k1, P-256 and WebAuthn (passkeys)",
+     "url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md"
+    }
+   ]
+  },
+  {
+   "id": "iceroot",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "testnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-24",
+   "name": "IceRoot",
+   "aliases": [
+    "IceRoot Network",
+    "ROOT"
+   ],
+   "ticker": "ROOT",
+   "kind": "native",
+   "coingecko_id": null,
+   "stage": 3,
+   "stage_basis": {
+    "en": "On IceRoot Testnet, public since 11 December 2026 and run by the IceRoot team, the node code accepts only ML-DSA-65 signatures for transactions. There is no mainnet yet.",
+    "zh": "公开测试网 IceRoot Testnet 自 2026-12-11 起由 IceRoot 团队运行，节点代码对交易只接受 ML-DSA-65 签名。主网还没有上线。"
+   },
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204, standard parameters): accounts, blocks, validator attestations and peer identity, on the testnet",
+    "zh": "ML-DSA-65（FIPS 204，标准参数）：测试网上的账户、区块、验证者证明和节点身份"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "Delegated Proof of Stake (DPoS) · QDPoS",
+    "zh": "委托权益证明（DPoS）· QDPoS"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The protocol verifies one signature scheme; changing it would need a protocol upgrade.",
+    "zh": "协议只验证一种签名方案；更换需要协议升级。"
+   },
+   "four": {
+    "today": {
+     "en": "On the public testnet every account signs with ML-DSA-65. There is no mainnet yet, and testnet tokens have no value.",
+     "zh": "公开测试网上所有账户都用 ML-DSA-65 签名。主网还没有上线，测试币没有价值。"
+    },
+    "watch": {
+     "en": "The project says the mainnet date depends on testnet results and independent security audits, whose auditors and reports are not yet named.",
+     "zh": "项目称主网日期取决于测试网结果和独立安全审计，审计方和报告还没有公布。"
+    },
+    "can": {
+     "en": "There is nothing to move. A wallet can be tried on the testnet with free test tokens.",
+     "zh": "没有需要迁移的币。可以用免费测试币在测试网上试用钱包。"
+    },
+    "next": {
+     "en": "Mainnet, which the project plans for 5 February 2027.",
+     "zh": "主网，项目计划在 2027 年 2 月 5 日启动。"
+    }
+   },
+   "test_network": {
+    "name": "IceRoot Testnet",
+    "kind": {
+     "en": "its public testnet",
+     "zh": "公开测试网"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-11",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "IceRoot opens its public testnet; native account transactions require ML-DSA-65 from genesis.",
+     "zh": "IceRoot 开放公开测试网；从创世起账户交易必须用 ML-DSA-65。",
+     "status": {
+      "en": "Running testnet",
+      "zh": "测试网运行中"
+     },
+     "source_url": "https://docs.iceroot.com/network/status/",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "IceRoot opened a public testnet where transactions need quantum-resistant ML-DSA-65 signatures.",
+      "zh": "IceRoot 开放公开测试网，交易必须用抗量子的 ML-DSA-65 签名。"
+     }
+    }
+   ],
+   "searched": [
+    "iceroot-network/heartwood-core at 7852c20 (AGPL-3.0): packages/primitives/src/mldsa",
+    "api-testnet.iceroot.com on 2026-12-24 UTC: chain id 17668, height 131756, release v0.2.1-testnet.1; block 2 dated 2026-12-11",
+    "docs.iceroot.com/network/status, /reference/whitepaper; iceroot.com/community-programs: no referral reward found"
+   ],
+   "sources": [
+    "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/primitives/src/mldsa/mod.rs",
+    "https://docs.iceroot.com/network/status/",
+    "https://docs.iceroot.com/reference/whitepaper/",
+    "https://github.com/iceroot-network/heartwood-core/releases/tag/v0.2.1-testnet.1"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/primitives/src/mldsa/mod.rs",
+    "label": {
+     "en": "Node code: the ML-DSA-65 verifier",
+     "zh": "节点代码：ML-DSA-65 验证器"
+    },
+    "supports": "The node code of the one signature scheme the protocol verifies."
+   },
+   "code": {
+    "repo": "iceroot-network/heartwood-core"
+   },
+   "intro": {
+    "en": "IceRoot (ROOT) is a new layer 1 without smart contracts, built to use ML-DSA-65 from its first block. The team at Mono Labs R&D LLC states no presale and no genesis tokens for founders or team; two funds take 10% of block rewards for development and ecosystem costs. Its public testnet opened on 11 December 2026.",
+    "zh": "IceRoot（ROOT）是一条不支持智能合约的新一层链，从第一个区块起就用 ML-DSA-65。Mono Labs R&D LLC 的团队称没有预售，创世时不给创始人和团队分配代币；两个基金拿 10% 的区块奖励，用于开发和生态支出。公开测试网 2026 年 12 月 11 日开放。"
+   },
+   "intro_sources": [
+    "https://docs.iceroot.com/reference/whitepaper/",
+    "https://docs.iceroot.com/network/status/"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet genesis, 2026-12-11",
+      "zh": "测试网创世，2026-12-11"
+     },
+     "since_date": "2026-12-11",
+     "source": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/primitives/src/mldsa/mod.rs",
+     "note": {
+      "en": "The only signature the protocol accepts.",
+      "zh": "协议唯一接受的签名。"
+     }
+    }
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-24",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "eligible_on": "2027-05-06",
+    "source": "https://docs.iceroot.com/network/status/",
+    "note": {
+     "en": "No mainnet yet; the project plans it for 5 February 2027. Only the public testnet is running.",
+     "zh": "主网还没有上线；项目计划在 2027 年 2 月 5 日启动。目前只有公开测试网在运行。"
+    }
+   },
+   "note": {
+    "en": "The project says the mainnet date depends on testnet results and independent security audits, whose auditors and reports are not yet named.",
+    "zh": "项目称主网日期取决于测试网结果和独立安全审计，审计方和报告还没有公布。"
+   },
+   "holder_can_use_today": {
+    "en": "On the public testnet every account signs with ML-DSA-65. There is no mainnet yet, and testnet tokens have no value.",
+    "zh": "公开测试网上所有账户都用 ML-DSA-65 签名。主网还没有上线，测试币没有价值。"
+   },
+   "stage_label": "Testnet",
+   "latest_step": {
+    "date": "2026-12-11",
+    "text": "IceRoot opens its public testnet; native account transactions require ML-DSA-65 from genesis.",
+    "zh": "IceRoot 开放公开测试网；从创世起账户交易必须用 ML-DSA-65。",
+    "pq": "core",
+    "news": {
+     "en": "IceRoot opened a public testnet where transactions need quantum-resistant ML-DSA-65 signatures.",
+     "zh": "IceRoot 开放公开测试网，交易必须用抗量子的 ML-DSA-65 签名。"
+    }
+   },
+   "network": {
+    "probe": {
+     "url": "https://api-testnet.iceroot.com/api/network/status",
+     "steps": [
+      {
+       "url": "https://api-testnet.iceroot.com/api/network/status",
+       "method": "POST",
+       "body": {
+        "network_identifier": {
+         "blockchain": "iceroot",
+         "network": "testnet"
+        }
+       },
+       "extract": {
+        "height": "current_block_identifier.index",
+        "time": "current_block_timestamp"
+       }
+      }
+     ],
+     "time_fmt": "ms"
+    },
+    "block_interval_s": 8,
+    "block_interval_source": "https://docs.iceroot.com/reference/whitepaper/",
+    "source_kind": "project",
+    "probe_source": "The project's own testnet interface.",
+    "view_url": "https://docs.iceroot.com/network/explorer/"
+   },
+   "migration": {
+    "value": "native",
+    "en": "The node code verifies no classical signature, so there are no classical-key coins to move; testnet only so far.",
+    "zh": "节点代码不验证传统签名，因此没有传统密钥下的币需要迁移；目前只有测试网。",
+    "source_url": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/primitives/src/mldsa/mod.rs",
+    "grade": "primary"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says independent audits come before mainnet; it names no auditor and links no report.",
+    "zh": "项目称主网前会做独立审计；还没有写明审计方，也没有报告链接。",
+    "source_url": "https://docs.iceroot.com/network/status/",
+    "grade": "official"
+   }
   }
  ],
  "not_listed_reasons": {
@@ -38793,17 +39627,6 @@
     "zh": "PIEVERSE 是运行在 BNB Chain 上的支付项目的 BEP-20/ERC-20 代币，不是自有网络的燃料币或质押币。"
    },
    "source": "https://www.pieverse.io/whitepaper"
-  },
-  {
-   "coingecko_id": "midnight-3",
-   "name": "Midnight",
-   "symbol": "NIGHT",
-   "reason": "governance",
-   "note": {
-    "en": "Midnight pays fees in DUST, a resource that NIGHT generates, not in NIGHT itself, and block production is still run by federated node operators, so NIGHT neither pays fees nor secures consensus today.",
-    "zh": "Midnight 用 NIGHT 生成的 DUST 付手续费，而不是 NIGHT 本身，且目前出块仍由联盟节点运营方负责，所以 NIGHT 现在既不付手续费，也不保护共识。"
-   },
-   "source": "https://docs.midnight.network/what-is-midnight.md"
   },
   {
    "coingecko_id": "lighter",

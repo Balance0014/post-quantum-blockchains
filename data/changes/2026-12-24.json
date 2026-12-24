@@ -2477,6 +2477,62 @@
      "zh": "2026-12-24 收录。列入待收录：测试版主网 12 月 14 日才启动，还没有满 90 天。"
     }
    ]
+  },
+  {
+   "chain": "midnight",
+   "short": {
+    "en": "added at stage 2",
+    "zh": "新收录，阶段 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Midnight merged a draft on 16 December for post-quantum encryption of shielded coin notes. Spending still uses classical signatures.",
+     "zh": "2026-12-24 收录。Midnight 12 月 16 日合并了屏蔽币票据抗量子加密的草案。花费仍用传统签名。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "added at stage 2",
+    "zh": "新收录，阶段 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Contracts on Arc mainnet can check SLH-DSA-SHA2-128s signatures. Accounts still sign with ECDSA.",
+     "zh": "2026-12-24 收录。Arc 主网上的合约可以验证 SLH-DSA-SHA2-128s 签名。账户仍用 ECDSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "added at stage 2",
+    "zh": "新收录，阶段 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Tempo merged account keys with ML-DSA-65 and SLH-DSA-SHAKE-128s, scheduled for its next upgrade. No network has switched them on.",
+     "zh": "2026-12-24 收录。Tempo 合并了 ML-DSA-65 和 SLH-DSA-SHAKE-128s 账户密钥，排在下一次升级。还没有任何网络启用。"
+    }
+   ]
+  },
+  {
+   "chain": "iceroot",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Entered as pending listing: only its public testnet is running; the project plans mainnet for 5 February 2027.",
+     "zh": "2026-12-24 收录。列入待收录：目前只有公开测试网在运行；项目计划 2027 年 2 月 5 日启动主网。"
+    }
+   ]
   }
  ]
 }

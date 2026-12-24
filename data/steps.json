@@ -2003,6 +2003,119 @@
     "date": "2026-12-24",
     "auditor": "Hacken"
    }
+  },
+  "midnight": {
+   "path": {
+    "1": {
+     "date": "2026-11-18",
+     "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/362",
+     "zh": "问题陈述 MPS-0050 合并进提案库，写明屏蔽支付需要抗量子加密。",
+     "en": "The problem statement MPS-0050 was merged: shielded payments need post-quantum encryption."
+    }
+   },
+   "now": {
+    "date": "2026-12-16"
+   },
+   "need": {
+    "en": "A post-quantum signature that can authorize spending; the draft covers encryption only",
+    "zh": "能授权花费的抗量子签名；现有草案只管加密"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md"
+   }
+  },
+  "arc": {
+   "now": {
+    "date": "2026-09-16"
+   },
+   "need": {
+    "en": "Public testnet accounts that sign a transfer and its fee with a post-quantum signature",
+    "zh": "公开测试网的账户能用抗量子签名授权转账，含手续费"
+   },
+   "code": {
+    "state": "running_mainnet",
+    "covers": "contracts_only",
+    "url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/contracts/src/pq/IPQ.sol"
+   },
+   "plan": {
+    "url": "https://docs.arc.io/arc/concepts/post-quantum-security"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No audit report of the SLH-DSA check was found in the Arc node repository or documentation.",
+    "zh": "在 Arc 节点仓库和文档里没有找到这项 SLH-DSA 验签的审计报告。",
+    "source_url": "https://github.com/circlefin/arc-node"
+   }
+  },
+  "tempo": {
+   "path": {
+    "1": {
+     "date": "2026-12-03",
+     "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+     "zh": "公布抗量子计划：账户、私密存入和共识。",
+     "en": "Published its post-quantum plan: accounts, private deposits and consensus."
+    }
+   },
+   "now": {
+    "date": "2026-12-21"
+   },
+   "need": {
+    "en": "The T15 upgrade switched on in the public testnet, with post-quantum account keys",
+    "zh": "公开测试网启用带抗量子账户密钥的 T15 升级"
+   },
+   "targets": [
+    {
+     "date": "2027-01",
+     "due": "mainnet",
+     "zh": "抗量子账户密钥",
+     "en": "Post-quantum account keys",
+     "set_by": "team",
+     "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+     "checked": true
+    },
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "验证者也换成抗量子签名",
+     "en": "Validators on post-quantum signatures too",
+     "set_by": "team",
+     "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "merged",
+    "covers": "accounts",
+    "url": "https://github.com/tempoxyz/tempo/pull/9866"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md"
+   }
+  },
+  "iceroot": {
+   "now": {
+    "date": "2026-12-11"
+   },
+   "need": {
+    "en": "The mainnet started, with the same signatures",
+    "zh": "主网上线，用同样的签名"
+   },
+   "targets": [
+    {
+     "date": "2027-02-05",
+     "due": "mainnet",
+     "zh": "主网启动",
+     "en": "Mainnet start",
+     "set_by": "team",
+     "url": "https://docs.iceroot.com/network/status/",
+     "checked": true
+    }
+   ]
   }
  }
 }

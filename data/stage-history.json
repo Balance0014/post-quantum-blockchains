@@ -259,6 +259,22 @@
   "blazar-bot-chain": {
    "date": "2026-12-24",
    "version": "0.7.32"
+  },
+  "midnight": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "arc": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "tempo": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "iceroot": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
   }
  },
  "changes": {

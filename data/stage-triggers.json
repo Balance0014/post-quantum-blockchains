@@ -1192,6 +1192,105 @@
      "next": "no stage change by itself; correct the page's crypto-agility line and look for a post-quantum authenticator (stage 4 when mainnet accounts can use one)"
     }
    ]
+  },
+  "midnight": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "midnightntwrk/midnight-node",
+     "pattern": "(?i)X-?Wing|ML-?KEM|post-quantum|MIP-?0?036",
+     "since": "2026-12-24",
+     "label": "a Midnight node release whose notes name MIP-0036, X-Wing, ML-KEM or post-quantum",
+     "next": "the draft is in code; a scheme that only encrypts stays at stage 2 (rule 2); correct the text"
+    },
+    {
+     "type": "github_file",
+     "repo": "midnightntwrk/midnight-improvement-proposals",
+     "path": "mips/mip-0036-post-quantum-note-encryption-zswap.md",
+     "pattern": "^Status:\\s*(?!Draft)\\S+",
+     "label": "MIP-0036 status leaves Draft",
+     "next": "still stage 2; the proposal is accepted or withdrawn; correct the status on the page"
+    }
+   ]
+  },
+  "arc": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "circlefin/arc-node",
+     "pattern": "(?i)EIP-?8141|frame transaction|ML-?DSA|post-quantum (?:account|transaction)",
+     "since": "2026-12-24",
+     "label": "an Arc node release whose notes name frame transactions, ML-DSA or post-quantum accounts",
+     "next": "stage 3 path: read on the testnet whether an account can authorize a transfer with a post-quantum signature"
+    }
+   ]
+  },
+  "tempo": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://rpc.moderato.tempo.xyz",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tempo_forkSchedule",
+      "params": []
+     },
+     "path": "result.active",
+     "op": "not_equals",
+     "value": "T14",
+     "label": "the active upgrade of Tempo testnet (Moderato) is no longer T14",
+     "next": "if T15 is on: stage 3 candidate; find a transfer signed with ML-DSA-65 or SLH-DSA-SHAKE-128s on Moderato"
+    },
+    {
+     "type": "json",
+     "url": "https://rpc.tempo.xyz",
+     "method": "POST",
+     "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tempo_forkSchedule",
+      "params": []
+     },
+     "path": "result.active",
+     "op": "not_equals",
+     "value": "T14",
+     "label": "the active upgrade of Tempo mainnet is no longer T14",
+     "next": "if T15 is on: stage 4 candidate; find a transfer signed with a post-quantum key on mainnet and a wallet or command that makes one"
+    }
+   ]
+  },
+  "iceroot": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "iceroot-network/heartwood-core",
+     "pattern": "(?i)\\bmainnet\\b",
+     "since": "2026-12-24",
+     "label": "an IceRoot node release whose notes name mainnet",
+     "next": "mainnet may have started: read its first block and start the 90 days"
+    }
+   ],
+   "holds": {
+    "network": "IceRoot Testnet",
+    "probes": [
+     {
+      "type": "block_age",
+      "url": "https://api-testnet.iceroot.com/api/network/status",
+      "body": {
+       "network_identifier": {
+        "blockchain": "iceroot",
+        "network": "testnet"
+       }
+      },
+      "path": "current_block_timestamp",
+      "unit": "ms",
+      "max_h": 6,
+      "label": "IceRoot's testnet produces blocks (its one signature scheme is fixed by the node code)"
+     }
+    ]
+   }
   }
  }
 }

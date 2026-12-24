@@ -3348,5 +3348,101 @@
    "en": "ML-DSA-65",
    "zh": "ML-DSA-65"
   }
+ },
+ "midnight": {
+  "today": {
+   "en": "No post-quantum signature or encryption is available on Midnight mainnet. The merged proposal is a draft and is not yet implemented.",
+   "zh": "Midnight 主网上还不能使用抗量子签名或抗量子加密。已合并的提案是草案，尚未实现。"
+  },
+  "signal": {
+   "en": "Code for the new encryption merged into the ledger, then a test network running it. No date is given.",
+   "zh": "新加密方式的代码合并进账本，然后有运行它的测试网。没有给出日期。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take now.",
+   "zh": "目前没有可做的抗量子操作。"
+  },
+  "stage": 2,
+  "answer": {
+   "en": "Spending uses classical signatures; the merged draft is about encryption only.",
+   "zh": "花费仍用传统签名；已合并的草案只涉及加密。"
+  },
+  "signs": {
+   "en": "Schnorr and ECDSA",
+   "zh": "Schnorr 和 ECDSA"
+  }
+ },
+ "arc": {
+  "today": {
+   "en": "Accounts still sign with ECDSA. Contracts on mainnet can check an SLH-DSA-SHA2-128s signature; a holder cannot sign a transaction with it.",
+   "zh": "账户仍用 ECDSA 签名。主网合约能验证 SLH-DSA-SHA2-128s 签名；持币人不能用它给交易签名。"
+  },
+  "signal": {
+   "en": "Post-quantum transaction signing, which Arc expects to build on EIP-8141 once that proposal is final; validator signatures later. No dates.",
+   "zh": "抗量子交易签名，Arc 预计在 EIP-8141 定稿后基于它实现；验证者签名更靠后。没有日期。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take for an ordinary account. Developers can call the check from their contracts.",
+   "zh": "普通账户目前没有可做的抗量子操作。开发者可以在合约里调用这项验签。"
+  },
+  "stage": 2,
+  "answer": {
+   "en": "Contracts can check such signatures; accounts still sign with ECDSA.",
+   "zh": "合约能验证这类签名，账户仍用 ECDSA 签名。"
+  },
+  "signs": {
+   "en": "ECDSA",
+   "zh": "ECDSA"
+  }
+ },
+ "tempo": {
+  "today": {
+   "en": "No post-quantum signature can authorize a transaction on Tempo mainnet or testnet yet. Both run the T14 upgrade; the post-quantum keys come with T15.",
+   "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
+  },
+  "signal": {
+   "en": "T15 switched on in the Moderato testnet, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
+   "zh": "Moderato 测试网启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
+  },
+  "action": {
+   "en": "Configurable accounts are live, so an owner can later be changed to a post-quantum key at the same address. There is no post-quantum key to add yet.",
+   "zh": "可配置账户已上线，以后可以在同一地址把所有者换成抗量子密钥。目前还没有可添加的抗量子密钥。"
+  },
+  "stage": 2,
+  "answer": {
+   "en": "Accounts sign with classical keys; post-quantum keys are merged but not switched on.",
+   "zh": "账户用传统密钥签名；抗量子密钥已合并但未启用。"
+  },
+  "signs": {
+   "en": "secp256k1, P-256 and passkeys",
+   "zh": "secp256k1、P-256 和通行密钥"
+  },
+  "when": {
+   "en": "Target: January 2027 for post-quantum signers; post-quantum security by the end of Q1 2027.",
+   "zh": "目标：2027 年 1 月上抗量子签名；2027 年第一季度末完成抗量子升级。"
+  }
+ },
+ "iceroot": {
+  "today": {
+   "en": "On the public testnet every account signs with ML-DSA-65. There is no mainnet yet, and testnet tokens have no value.",
+   "zh": "公开测试网上所有账户都用 ML-DSA-65 签名。主网还没有上线，测试币没有价值。"
+  },
+  "signal": {
+   "en": "Mainnet, which the project plans for 5 February 2027.",
+   "zh": "主网，项目计划在 2027 年 2 月 5 日启动。"
+  },
+  "action": {
+   "en": "There is nothing to move. A wallet can be tried on the testnet with free test tokens.",
+   "zh": "没有需要迁移的币。可以用免费测试币在测试网上试用钱包。"
+  },
+  "stage": 3,
+  "answer": {
+   "en": "The network is a testnet; its mainnet has not started.",
+   "zh": "目前只是测试网，主网还没有启动。"
+  },
+  "signs": {
+   "en": "ML-DSA-65 (testnet)",
+   "zh": "ML-DSA-65（测试网）"
+  }
  }
 }

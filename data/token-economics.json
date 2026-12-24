@@ -4226,6 +4226,124 @@
    ],
    "basis": "fetched",
    "checked_at": "2026-12-24"
+  },
+  "midnight": {
+   "name": "Midnight",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoA",
+   "consensus_detail": "AURA block production with GRANDPA finality; on mainnet only permissioned validators (federated node operators) produce blocks today",
+   "supply_cap": 24000000000,
+   "issuance": "fixed-supply",
+   "burn": false,
+   "issuance_detail": "Maximum supply 24 billion NIGHT (ledger constant). Fees are paid in DUST, which NIGHT generates and which is consumed by each transaction; NIGHT itself is not spent or burned.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/midnightntwrk/midnight-docs/blob/acd75f505474d50ff76d10dbc0116219f01b9d58/docs/concepts/network-architecture/consensus.mdx",
+     "quote": "only permissioned validators produce blocks"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/midnightntwrk/midnight-ledger/blob/80cdb4c8ef8fd392e805aacd6c8c8e1e61e907cd/ledger/src/structure.rs#L3608",
+     "quote": "MAX_SUPPLY: u128 = 24_000_000_000 * STARS_PER_NIGHT"
+    },
+    {
+     "field": "burn",
+     "url": "https://midnight.network/blog/everything-to-know-about-night-and-dust-one-year-after-launch",
+     "quote": "NIGHT itself is never spent on executing transactions."
+    }
+   ]
+  },
+  "arc": {
+   "name": "Arc",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoA",
+   "consensus_detail": "Tendermint-based Proof of Authority (Malachite) with a permissioned validator set",
+   "supply_cap": "unverified",
+   "issuance": "other",
+   "burn": false,
+   "issuance_detail": "10 billion ARC were minted at genesis; the token is not publicly launched, and its whitepaper leaves inflation and burn to future governance. Fees are paid in USDC and the base fee is not burned.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.arc.io/arc/concepts/consensus-layer",
+     "quote": "Tendermint-based Proof-of-Authority model"
+    },
+    {
+     "field": "issuance",
+     "url": "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+     "quote": "creating the full initial supply of 10 billion tokens"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.arc.io/arc/concepts/stable-fee-design",
+     "quote": "Arc doesn't burn the base fee."
+    }
+   ]
+  },
+  "tempo": {
+   "name": "Tempo",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoA",
+   "consensus_detail": "Simplex BFT (Commonware) with a permissioned validator set",
+   "supply_cap": null,
+   "issuance": "other",
+   "burn": false,
+   "issuance_detail": "Tempo has no coin of its own, so there is no supply or issuance. Fees are paid in USD stablecoins and go to the block's validator.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus",
+     "quote": "Simplex BFT"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.tempo.xyz/docs/concepts/fees",
+     "quote": "Tempo has no gas token."
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.tempo.xyz/docs/concepts/fees",
+     "quote": "Tempo has no gas token."
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.tempo.xyz/docs/concepts/fees",
+     "quote": "every transaction fee in a USD stablecoin with no gas token"
+    }
+   ],
+   "no_coin": true
+  },
+  "iceroot": {
+   "name": "IceRoot",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "DPoS",
+   "consensus_detail": "QDPoS: ROOT holders elect 53 validators; blocks every 8 seconds",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "Designed genesis supply of 100 million ROOT with block rewards added after it and no coded maximum; 90% of each fee is burned. These are draft mainnet values and may change.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.iceroot.com/reference/whitepaper/",
+     "quote": "ROOT holders elect 53 validators"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.iceroot.com/reference/whitepaper/",
+     "quote": "no maximum supply is coded"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.iceroot.com/network/fees-and-rewards/",
+     "quote": "The network burns 90% of each fee"
+    }
+   ]
   }
  }
 }
