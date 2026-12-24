@@ -12,6 +12,7 @@ A new page answers the question of the month, whether AI broke Bitcoin's signatu
 - Finding a chain: every search box now follows the same rules as the one on the home page. In "Compare chains" a ticker such as BTC, ADA or DOGE finds its chain, and KAS lists Kaspa first. A name we do not have stays in the box and the page says so.
 - The home page's search: the "not found" note goes away with the next letter you type and is no longer shown twice.
 - Chinese headings break only between words, on every phone.
+- Posts on X: the list of chains stays inside the page; opened near the right edge it used to slide the whole page sideways.
 
 **New page**
 

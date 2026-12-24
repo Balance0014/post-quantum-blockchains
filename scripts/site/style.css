@@ -2401,6 +2401,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .pk-o{list-style:none;margin:6px 0 0;padding:0;max-height:min(320px,48vh);overflow-y:auto;overscroll-behavior:contain}
 .pk-o li{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:36px;padding:6px 10px;border-radius:var(--r-md);cursor:pointer;font-size:var(--t-sm);color:var(--ink-2)}
 .pk-o li[hidden]{display:none}
+.pk-o .pk-t{flex:1;min-width:0}
 .pk-o li.act{background:var(--sunk);color:var(--ink)}
 .pk-o li[aria-selected="true"]{color:var(--accent-ink);font-weight:600}
 .pk-o li[aria-selected="true"] .pk-t::before{content:"✓ ";font-weight:600}
@@ -2895,7 +2896,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 /* fit: 0.7.32, the larger words of buttons and narrow tables stay on one line on machines whose letters are a little wider than ours */
 @media (max-width:400px){.row-btns .btn{font-size:13px;padding-inline:10px}}
 @media (min-width:1200px){#largest ~ .row-btns{gap:4px}#largest ~ .row-btns .btn{padding-inline:6px;font-size:13.5px}}
-@media (min-width:641px) and (max-width:800px){.watch-t.watch-t:not(.wnote-t),.watch-t:not(.wnote-t) :is(a,span,b){font-size:13px}.watch-t:not(.wnote-t) :is(th,td){padding-inline:4px}.watch-t:not(.wnote-t) td:not(.w-90){white-space:nowrap}.watch-t:not(.wnote-t) .watch-n{width:auto;min-width:180px}.watch-t:not(.wnote-t) .watch-n a{margin-right:0}.watch-t:not(.wnote-t) thead th{white-space:normal}.watch-t:not(.wnote-t) .w-bar{display:none}}
+@media (min-width:641px) and (max-width:900px){.watch-t.watch-t:not(.wnote-t),.watch-t:not(.wnote-t) :is(a,span,b){font-size:13px}.watch-t:not(.wnote-t) :is(th,td){padding-inline:4px}.watch-t:not(.wnote-t) td:not(.w-90){white-space:nowrap}.watch-t:not(.wnote-t) .watch-n{width:auto;min-width:180px}.watch-t:not(.wnote-t) .watch-n a{margin-right:0}.watch-t:not(.wnote-t) thead th{white-space:normal}.watch-t:not(.wnote-t) .w-bar{display:none}}
 @media (max-width:640px){.scale.dims td{white-space:normal}} /* end fit */
 
 /* ---------- 0.7.33: the header bar, measured against twenty top products (24 December) ----------

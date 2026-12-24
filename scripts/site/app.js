@@ -126,6 +126,9 @@ const URL_BUG = tplZh(REPO + "/issues/new?template=site-problem.yml");
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
 const TIP = { pos: () => location.hash, copy: () => {} };
+/* the button the reader pressed before this script came, read now: while the page is drawn the script presses buttons itself (what was open on Back,
+   the choices in the address), and the script in the page's head noted those as well, so the last one was pressed twice and closed again */
+const EARLY = globalThis.pqC;
 /* the # part of the page's address. On Back, Forward and a reload the script in the page's head takes a plain "#name" off the address for
    up to 1.6 s (so the browser does not jump to it) and keeps it in PQ_HASH. A page that reads its view from the address asks here, never
    location.hash: read directly, the view came back as if nothing had been chosen (0.7.34: the Updates page's tab, the posts page's month) */
@@ -4053,7 +4056,8 @@ function pickInit(root, onPick) {
     sr.textContent = n ? L("pk_n")(n) : "";
     mark(0); };
   const isOpen = () => !p.hidden;
-  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); };
+  /* the list stays inside the page: near the right edge it moves left (0.7.34: opening it slid the whole page sideways) */
+  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
   const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; if (k === "xc") os.forEach((o) => ul.appendChild(o)); };
   const open = () => { if (isOpen()) return; if (PK.skip) { setTimeout(open, 80); return; } show(); PK.open(() => hide()); narrow();
     const sel = os.findIndex((o) => o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] === cur); mark(Math.max(0, sel)); inp.focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" }); };
@@ -7158,5 +7162,5 @@ if (!PRE) initDDSel();
 if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
   /* the last button pressed (or select changed) before the script came, kept by page.html: done now, once, unless it is over 5 s old, the
      reader has scrolled away or it is gone; links are never held (they work without the script) */
-  const c = window.pqC; delete window.pqC;
+  const c = EARLY; delete window.pqC;
   if (c && c[0].isConnected && Date.now() - c[1] < 5000 && Math.abs(scrollY - c[2]) < 150) { if (c[3]) c[0].dispatchEvent(new Event("change", { bubbles: true })); else c[0].click(); } }
