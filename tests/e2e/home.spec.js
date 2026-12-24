@@ -329,38 +329,7 @@ test.describe('Home', () => {
     expect(await h()).toBeLessThan(80);
   });
 
-  /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
-     takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
-     options again since 12-03 (boss: the same as Category and Stage) */
-  const FILTER_GROUPS = ['stage', 'view', 'cat', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row (it repeated the stage)
-  test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
-    const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
-    expect(ks).toEqual([...FILTER_GROUPS].sort());
-  });
-  for (const g of FILTER_GROUPS) {
-    test(`Filters (${g}): every button turns on and off, and the address follows`, async ({ page, phone }) => {
-      await openFilters(page, phone);
-      await openMore(page);
-      const bs = page.locator(`.fbtn[data-k="${g}"]`);
-      const n = await bs.count();
-      let tried = 0;
-      for (let i = 0; i < n; i++) {
-        const b = bs.nth(i);
-        if (await b.isDisabled() || await b.isHidden() || (await b.getAttribute('data-v')) === '') continue; // hidden: no rated chain has it today (0.7.25)
-        if (!(await b.isVisible())) await openMore(page); // a desktop's panel closes after a choice
-        const v = await b.getAttribute('data-v');
-        await b.click();
-        await expect(b).toHaveAttribute('aria-pressed', 'true');
-        expect(hash(page)).toContain(`${g}=${v}`);
-        if (!(await b.isVisible())) await openMore(page);
-        await b.click();
-        await expect(b).toHaveAttribute('aria-pressed', 'false');
-        expect(hash(page)).not.toContain(`${g}=${v}`);
-        tried++;
-      }
-      expect(tried, `buttons tried in ${g}`).toBeGreaterThan(0);
-    });
-  }
+  // every filter button on and off, with its number, the rows and the address: table.spec.js (one place since 0.7.35)
 
   /* Speed budget: each filter click redraws the table within 300 ms. Locally (before a commit) the CPU is slowed 4x, about a
      low-end phone. In CI this test runs alone in its own step (workers 1) with no slowdown (SPEED_CPU_SLOWDOWN=1): the test
@@ -1198,7 +1167,7 @@ test('Back on /x/ (T2): type, chain and month picks are one step; then Back leav
 });
 
 // 0.7.8 §五.5 (专页 12-10): the number on a filter button is the number of rows its press shows, from any starting view
-for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=top&view=use', '#chains?q=coin']) {
+for (const start of ['#chains?cat=needs_upgrade&scope=top&view=use', '#chains?q=coin']) { // from the whole list: table.spec.js
   test(`Filter counts (§5.5): every button's number is the rows it shows, starting from "${start || 'all'}"`, async ({ page, u }) => {
     await page.goto(u('') + start);
     const shown = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
@@ -1266,6 +1235,14 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await page.goBack();
   await expect.poll(() => new URL(page.url()).hash).toBe('');
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
+  await expect(page.locator('main .share-pop:visible'), 'Back closes the panel around it too').toHaveCount(0); // 0.7.35: on a phone it stayed over the page
+  // 0.7.35: closed with Escape, the page goes back to the button it was opened from (it stayed at the top)
+  if (!(await team.evaluate((d) => d.open))) { await team.locator('summary').scrollIntoViewIfNeeded(); await team.locator('summary').click(); }
+  await tm.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+  const at = await page.evaluate(() => scrollY); expect(at).toBeGreaterThan(300);
+  await tm.click(); await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true); await page.waitForTimeout(500);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(700);
+  expect(Math.abs((await page.evaluate(() => scrollY)) - at)).toBeLessThan(60);
 });
 
 // 0.7.8 §五.1 (专页 12-10), as the one Back rule has it since 12-16: the first choice on a page is a step; Back undoes it and

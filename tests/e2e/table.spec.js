@@ -56,6 +56,19 @@ const matchIds = async (page, f) => (await page.evaluate(() => window.PQ.chains)
   .filter((c) => Object.entries(f).every(([k, v]) => !PRED[k] || PRED[k](c, v))).map((c) => c.id).sort();
 
 test.describe('Chains table: sorting', () => {
+  // 0.7.35: pressing "8 chains" on a phone opened a list of six and a button for the rest
+  test('a choice of 15 chains or fewer is shown whole, without "Show all"', async ({ page, u }) => {
+    let short = 0;
+    for (const s of [0, 1, 2, 3, 4, 5]) {
+      const n = RAW.filter((c) => c.stage === s).length; if (!n) continue;
+      await page.goto('about:blank'); await go(page, u, 'stage=' + s);
+      const seen = await page.locator('#tbody tr.row').evaluateAll((r) => r.filter((x) => x.getClientRects().length).length);
+      const more = await page.locator('#showall button').isVisible();
+      if (n <= 15) { short++; expect([s, seen, more]).toEqual([s, n, false]); } else expect([s, more]).toEqual([s, true]);
+    }
+    expect(short, 'at least one stage has 15 chains or fewer').toBeGreaterThan(0);
+  });
+
   test('The page data is the data file: every chain in data/chains.json is in the table', async ({ page, u }) => {
     await go(page, u); await allRows(page);
     expect(await shown(page)).toBe(TOTAL);
@@ -124,6 +137,7 @@ test.describe('Chains table: sorting', () => {
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
 const FILTER_GROUPS = ['cat', 'stage', 'view', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
+const addr = (page) => decodeURIComponent(new URL(page.url()).hash);
 async function openFilters(page, u) {
   await go(page, u);
   if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
@@ -141,6 +155,8 @@ async function checkGroup(page, group, bad) {
     if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
     await chip(k, v).click();
     if (await shown(page) !== n) bad.push(`${k}=${v}: chip says ${n}, table shows ${await shown(page)}`);
+    if (await chip(k, v).getAttribute('aria-pressed') !== 'true') bad.push(`${k}=${v}: pressed, the chip does not look pressed`);
+    if (!addr(page).includes(`${k}=${v}`)) bad.push(`${k}=${v}: pressed, the address does not say it`);
     if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
     if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
     // one other filter: the first option of another group that still has chains
@@ -153,6 +169,7 @@ async function checkGroup(page, group, bad) {
     }
     await chip(k, v).click(); // off again
     if (await shown(page) !== TOTAL) bad.push(`${k}=${v}: switching it off left ${await shown(page)}`);
+    if (await chip(k, v).getAttribute('aria-pressed') !== 'false' || addr(page).includes(`${k}=${v}`)) bad.push(`${k}=${v}: switched off, the chip or the address still says it`);
   }
   return chips.length;
 }
@@ -166,7 +183,7 @@ test.describe('Chains table: filters', () => {
   });
 
   for (const group of FILTER_GROUPS) {
-    test(`Filter "${group}": every option alone and with one other: chip counts, the shown count and the rows agree with the data`, async ({ page, u, browserName }) => {
+    test(`Filter "${group}": every option on, with one other, and off: the chip, its count, the shown count, the rows and the address agree with the data`, async ({ page, u, browserName }) => {
       await openFilters(page, u);
       const n = await page.locator(`#fsheet .fbtn[data-k="${group}"]:not([data-v=""])`).count();
       expect(n, `options in "${group}"`).toBeGreaterThan(0);
@@ -299,5 +316,20 @@ test.describe('Chains table: filters', () => {
     expect(await shown(page)).toBe(TOTAL);
     await expect(page.locator('#active [data-unset]')).toHaveCount(0);
     if (!phone) await expect(page.locator('.fbtn[aria-pressed="true"]:not([data-v=""])')).toHaveCount(0);
+  });
+
+  test('A chain another filter hides is not "not found": the answer names it and one press shows it', async ({ page, u, lang }) => {
+    await page.goto(u('#chains?stage=3')); // Bitcoin is at stage 2: with stage 3 on, a search for it said "No chain found" and offered Bitcoin
+    await page.locator('#q').fill('btc');
+    const empty = page.locator('#tbody .empty');
+    await expect(empty).toContainText(lang === 'zh' ? '表里有这条链' : 'This chain is listed');
+    await expect(empty.locator('a[href$="/chains/bitcoin/"]')).toHaveCount(1);
+    await empty.locator('[data-unfilter]').click();
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#q')).toHaveValue('btc');
+    // one chain left: its share picture names the chain and speaks of one, not "None of these 1 blockchains has"
+    const f = await page.evaluate(() => { const c = D.chains.find((x) => x.id === 'bitcoin'), s = PQSay.of ? PQSay.of(listFacts([c])) : PQSay.list(listFacts([c])); return [s.h, s.t, s.who]; });
+    expect(f.join(' ')).not.toMatch(/these 1 |这 1 条/);
+    expect(f[1]).toContain(lang === 'zh' ? '比特币还用不上' : 'Bitcoin has no');
   });
 });

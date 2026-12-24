@@ -260,9 +260,11 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     const fl = page.locator('.card.flash');
     if (!(await fl.count())) return; // no stage change or milestone in the last 7 days of the data
     const img = await fl.locator('a.fl-dl').first().getAttribute('href');
-    const r = await request.get(new URL(img, page.url()).href);
-    expect(r.status(), img).toBe(200);
-    expect(r.headers()['content-type']).toContain('image/png');
+    if (!process.env.E2E_NO_IMAGES) { // a local build has no pictures: only the cloud draws them
+      const r = await request.get(new URL(img, page.url()).href);
+      expect(r.status(), img).toBe(200);
+      expect(r.headers()['content-type']).toContain('image/png');
+    }
     // the same item on its chain's page
     const chain = await fl.locator('th a[href*="/chains/"]').first().getAttribute('href');
     await page.goto(new URL(chain, page.url()).href);
@@ -519,7 +521,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       expect(text, `${f.slug}: no stage moved`).not.toMatch(/took a step|往前走了一步/);
       expect(await page.evaluate(() => window.PQCards.cuts.length), f.slug).toBe(0);
       // its ready images are drawn at deploy at their fixed address
-      for (const z of ['x', 'tg']) expect((await page.request.get(new URL(`${D.base}flash/${lang}/${f.slug}-${z}.png`, page.url()).href)).status(), `${f.slug} ${z}`).toBe(200);
+      if (!process.env.E2E_NO_IMAGES) for (const z of ['x', 'tg']) expect((await page.request.get(new URL(`${D.base}flash/${lang}/${f.slug}-${z}.png`, page.url()).href)).status(), `${f.slug} ${z}`).toBe(200);
     }
   });
 

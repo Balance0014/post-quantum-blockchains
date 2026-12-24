@@ -13,11 +13,13 @@ Usage: python3 -B scripts/og_cards.py <built site folder>
 Needs Node 22 or newer and Chrome (CHROME=path, else the usual install). The cards are never committed."""
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import og_published as OGP
@@ -53,9 +55,10 @@ def main():
     files = [site / j['file'] for j in jobs]
     raw = sum(f.stat().st_size for f in files)
     if shutil.which('pngquant'):  # 256-colour PNG: the cards are flat colour and text, so they look the same at a third of the size
-        for i in range(0, len(files), 200):
-            subprocess.run(['pngquant', '--quality=80-98', '--speed=3', '--strip', '--skip-if-larger', '--force', '--ext', '.png',
-                            *map(str, files[i:i + 200])], check=False)
+        # one process per core, 40 cards each (0.7.35: one after another they took 230 of this step's 277 seconds on GitHub's machine)
+        with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+            list(pool.map(lambda part: subprocess.run(['pngquant', '--quality=80-98', '--speed=3', '--strip', '--skip-if-larger', '--force', '--ext', '.png',
+                                                       *map(str, part)], check=False), [files[i:i + 40] for i in range(0, len(files), 40)]))
     errs = []
     for j, f in zip(jobs, files):
         if not f.is_file():

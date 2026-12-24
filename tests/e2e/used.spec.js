@@ -38,7 +38,7 @@ for (const [path, steps, same] of USED) {
       /* the end of the way, not only the panel: its picture is drawn, and the link opens the same comparison */
       if (same && i === steps.length - 1) {
         await expect(pop.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 15000 }); await expect(pop.locator('.sp-img img')).toHaveJSProperty('naturalWidth', 1200); await expect(pop.locator('.sp-wait')).toBeHidden();
-        [link, h1] = [new URL(await pop.getAttribute('data-u')).search, await page.locator('h1').innerText()];
+        [link, h1] = [new URL(await pop.getAttribute('data-u')).search, await page.locator('h1').textContent()]; // (Firefox's innerText puts a line break at every <wbr>; what a reader copies has none)
       }
       await page.keyboard.press('Escape'); await expect(share).toHaveAttribute('aria-expanded', 'false'); await page.waitForTimeout(600);
     }
@@ -46,6 +46,24 @@ for (const [path, steps, same] of USED) {
     const twice = Object.entries(after).filter(([k, n]) => n > 1 && n > (before[k] || 0)).map(([k, n]) => `${n}× ${k.slice(0, 160)}`);
     expect(twice, 'listeners on the whole page set up again').toEqual([]);
     if (link) { await page.goto(u(path.split('?')[0]) + link); await ready(page); await expect(page.locator('h1')).toHaveText(h1); }
+  });
+}
+
+// 0.7.35 (the owner, 12-24: "I added chains, pressed Share, and the menus at the top no longer open"). The check above asked only about Share;
+// the header bar was drawn again with each chain and its menus' listeners were lost. Every control of the header still answers after the page was used.
+for (const [path, steps] of [...USED, ['make/?k=chain&c=bitcoin', [async (page) => { await page.locator('[data-mk][data-v="compare"]').first().click(); }]], ['fix/?c=btc', []], ['view/?stage=4', []]]) {
+  test(`After the page was used, every menu and button at the top still answers: /${path}`, async ({ page, u }) => {
+    await page.goto(u(path)); await ready(page);
+    for (const step of steps) { await step(page); await page.waitForTimeout(400); }
+    const share = page.locator('main .share-b:visible').first(); if (await share.count()) { await share.click(); await page.waitForTimeout(300); await page.keyboard.press('Escape'); await page.waitForTimeout(700); }
+    const bs = page.locator('header.top button:visible, header.top summary:visible'), n = await bs.count(); expect(n).toBeGreaterThan(1);
+    const dead = [];
+    for (let i = 0; i < n; i++) {
+      const b = bs.nth(i), say = () => page.evaluate(() => [document.documentElement.dataset.theme, document.querySelectorAll('header.top [aria-expanded="true"], header.top details[open], dialog[open], [role="dialog"]:not([hidden])').length, [...document.querySelectorAll('.ng-pop, .menu-pop, dialog, [role="dialog"]')].filter((e) => e.checkVisibility()).length].join());
+      const x = await say(); await b.click({ timeout: 4000 }); await page.waitForTimeout(350); if ((await say()) === x) dead.push(((await b.getAttribute('aria-label')) || (await b.textContent())).trim().slice(0, 30));
+      await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+    }
+    expect(dead, 'pressed, and nothing happened').toEqual([]);
   });
 }
 
@@ -58,7 +76,9 @@ for (const path of ['', 'x/', 'attention/', 'designers/', 'milestones/', 'compar
     const stuck = [];
     for (let i = 0; i < n; i++) {
       const b = page.locator(`[data-op="${i}"]`); if (!(await b.isVisible().catch(() => false))) continue;
-      await b.click(); await page.waitForTimeout(350);
+      // on a slow machine the row inside a sheet that is still sliding away counts as visible, and is gone a moment later: only a button that stays and cannot be pressed is a fault
+      try { await b.click({ timeout: 8000 }); } catch (e) { if (!(await b.isVisible().catch(() => false))) continue; throw e; }
+      await page.waitForTimeout(350);
       const isOpen = () => b.evaluate((e) => (e.tagName === 'SUMMARY' ? e.parentElement.open : e.getAttribute('aria-expanded') === 'true'));
       if (!(await isOpen())) continue;
       const at = await b.evaluate((e) => { const w = document.getElementById(e.getAttribute('aria-controls')) || (e.tagName === 'SUMMARY' ? e.nextElementSibling : null) || e.parentElement.querySelector('[role=listbox], [role=dialog]'); if (!w || !w.getClientRects().length) return null; const q = w.getBoundingClientRect();
@@ -83,4 +103,38 @@ test('/compare/: two quick presses on × take both chains away', async ({ page, 
   await page.goto(u('compare/?c=bitcoin,ethereum,solana,qrl')); await ready(page);
   await page.evaluate(() => { const x = (id) => document.querySelector(`[data-rm="${id}"]`).click(); x('bitcoin'); setTimeout(() => x('ethereum'), 50); });
   await expect.poll(() => new URL(page.url()).searchParams.get('c')).toBe('solana,qrl');
+});
+
+/* 12-24: Enter over unfinished pinyin added a chain. One listener keeps every box from seeing the input method's keys, so every box is tried */
+for (const [path, box] of [['compare/?c=ethereum,solana', '#cmp-q'], ['make/?k=chain&c=solana', '#mk-q'], ['', '#check-q'], ['changes/', '#fd-q']]) {
+  test(`Enter over a Chinese word that is not finished chooses nothing: ${box}`, async ({ page, u }) => {
+    await page.goto(u(path));
+    if (box === '#fd-q') await page.locator('#hd-check').click();
+    const q = page.locator(box), at = page.url();
+    await q.fill('bitcoin');
+    await page.waitForTimeout(300);
+    const press = (init) => q.evaluate((e, i) => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...i })), init);
+    await press({ isComposing: true, keyCode: 229 }); await press({ keyCode: 229 }); // the second is Safari's
+    await page.waitForTimeout(300);
+    expect(page.url()).toBe(at);
+    await expect(q).toHaveValue('bitcoin');
+    await q.press('Enter'); // the word is finished: the same key now chooses
+    await expect(page).toHaveURL(/bitcoin/);
+  });
+}
+
+test('/compare/ on a phone: the names above the table lead to the chains\' pages', async ({ page, u, phone }) => {
+  test.skip(!phone, 'phone only');
+  await page.goto(u('compare/?c=ethereum,solana'));
+  const a = page.locator('table.cmp thead a').nth(1);
+  expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await a.click();
+  await expect(page).toHaveURL(/chains\/solana\/$/);
+});
+
+test('A title the page writes itself has its Chinese words marked too, so 抗量子 is never split', async ({ page, u, lang }) => {
+  test.skip(lang !== 'zh', 'Chinese only');
+  await page.goto(u('compare/?c=ethereum,solana'));
+  const h = await page.locator('h1').innerHTML();
+  expect(h).toMatch(/抗量子<wbr>/);
 });

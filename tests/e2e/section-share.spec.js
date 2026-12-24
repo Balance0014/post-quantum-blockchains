@@ -46,8 +46,15 @@ test('a chain page without a table has no signature-table button', async ({ page
 
 test('Phones: the image buttons under "Ready to post" stand clear of their date line and of each other', async ({ page, u, phone }) => {
   test.skip(!phone, 'the rule is for touch screens');
-  for (const path of ['chains/tron/', 'chains/litecoin/']) {
+  // the card is there for seven days after a step: take the chains that have it today, newest step first (25 December: TRON's had gone)
+  const newest = [...require('../../data/chains.json').chains].filter((c) => c.latest_step).sort((x, y) => (x.latest_step.date < y.latest_step.date ? 1 : -1)).slice(0, 8);
+  let seen = 0;
+  for (const c of newest) {
+    if (seen === 2) break;
+    const path = `chains/${c.id}/`;
     await page.goto(u(path));
+    if (!(await page.locator('.fl-t').count())) continue;
+    seen++;
     const card = page.locator('.fl-t').first();
     await card.evaluate((x) => { for (let d = x.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
     const hits = await card.evaluate((t) => {
@@ -61,4 +68,5 @@ test('Phones: the image buttons under "Ready to post" stand clear of their date 
     });
     expect(hits, path).toEqual([]);
   }
+  expect(seen, 'chains with a card').toBe(2);
 });

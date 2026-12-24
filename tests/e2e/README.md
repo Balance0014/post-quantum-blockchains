@@ -4,14 +4,19 @@
 SERVE_DIR=<folder with the built site> npx playwright test
 ```
 
-runs every test in all eight projects: Chromium (desktop and Pixel 7, English and Chinese), WebKit (iPhone, English and
+runs the tests in eight projects: Chromium (desktop and Pixel 7, English and Chinese), WebKit (iPhone, English and
 Chinese) and Firefox (desktop, English and Chinese). CI runs the same projects on Ubuntu.
+
+A file whose result cannot differ by language (a press, a sort, Back, a download) is named in `ONE_LANGUAGE` in
+`playwright.config.js` and runs in four of the eight, which between them hold both languages, both screens and all three
+engines. `E2E_ALL=1` runs it in any project you name.
 
 ## Before a push: the touched pages, on all three engines
 
 A page is touched when it loads a changed file, not only when the change was meant for it. Every page loads
 `scripts/site/app.js`, `style.css` and `cards.js`, so a change to any of them touches every page. The touched pages are
-tested in all eight projects, because Firefox and WebKit lay text out differently from Chromium.
+tested on a desktop, an Android phone and an iPhone screen, because Firefox and WebKit lay text out differently from
+Chromium; CI then runs the whole set once for the version.
 
 In 0.7.5, a local run passed on the pages a change was meant for, on two of the three engines. CI then found a comparison
 image that no longer fit 16:9 on Firefox and WebKit, and the home page's coin list pushed below two phone screens.

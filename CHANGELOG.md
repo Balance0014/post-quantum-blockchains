@@ -2,6 +2,30 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.35 — December 25, 2026
+
+Small faults found by pressing every kind of control on a computer, an Android phone and an iPhone, and a shorter test round.
+
+**Fixed**
+
+- Compare chains on a phone: each chain's logo and name stay at the top of its column and lead to its page.
+- Compare chains on a tablet: a step's date stands under the step, not at the far edge of the column.
+- Typing Chinese: Enter, used to pick a word in the keyboard's own list, no longer adds a chain or runs the search.
+- Chinese headings that change with your choices, such as the title of a comparison, also break only between words.
+- Compare chains: the menus at the top of the page open after you add or remove a chain; they no longer answered.
+- The saved attention chart says the interval it draws, a day, a week or a month, and its last line fits in the picture; under a chart of months it said "per week".
+- Attention page: a shared link keeps the log scale.
+- Home page: a choice of 15 chains or fewer is shown whole; "8 chains" opened a list of six on a phone.
+- Chain pages: closing the badge code brings you back to the button; the page stayed at the top, and on a phone Back left the panel over the page.
+- Home page: a search for a chain that another filter hides says the chain is listed and shows it in one press; it said "No chain found" and offered the same name again.
+- Sharing a list with one chain left: the picture and the text name the chain.
+- QRL: what a holder should do is said in plain words.
+
+**For developers**
+
+- Browser tests: a test whose result cannot differ by language runs in four of the eight projects, which still hold both languages, both screens and all three engines; four tests that pressed the same filter buttons are one.
+- The build for the tests makes its two copies at once and shrinks the pictures on every core.
+
 ## 0.7.34 — December 24, 2026
 
 A new page answers the question of the month, whether AI broke Bitcoin's signatures, and eight chain pages are corrected or completed after readers who had not written them compared every sentence with its source.

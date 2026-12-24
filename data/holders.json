@@ -626,8 +626,8 @@
    "zh": "关注 QRL 2.0 候选版 RC1 的正式宣布，以及之后的主网：它将改用 ML-DSA 和权益证明，项目方称上线取决于审计。"
   },
   "action": {
-   "en": "Nothing to move, but XMSS is stateful, so use a wallet that tracks the one-time key index and never reuse an index.",
-   "zh": "没有需要迁移的币；XMSS 是有状态签名，需使用能记录一次性密钥序号的钱包，序号绝不能重复使用。"
+   "en": "Nothing to move. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
+   "zh": "币不用动。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
   },
   "stage": 5,
   "answer": {

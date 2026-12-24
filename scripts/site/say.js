@@ -268,6 +268,9 @@ const PQSay = (() => {
   /* a list a reader put together (/view/?…, the maker's own pick) */
   function list(f) {
     const { n, k } = f, no = n - k;
+    /* 0.7.35: one chain left in the list: named, not "None of these 1 blockchains has" */
+    if (n === 1 && f.c) { const m = nm(f.c); return { tone: k ? "yes" : "no", who: f.c.id, h: k ? z("主网[支持]\n抗量子签名", "[Supports]\nquantum-resistant\nsignatures") : z("[还用不上]\n抗量子签名", "[Has no]\nquantum-resistant\nsignatures yet"), fig: stairs(f.c),
+      t: k ? z(`${m}主网支持抗量子签名。`, `${m} supports quantum-resistant signatures on mainnet.`) : z(`${m}还用不上抗量子签名。`, `${m} has no quantum-resistant signatures yet.`), q: z("走到了哪一步：", "How far it has got:") }; }
     return { tone: k === n ? "yes" : "no", h: k === n ? z(`这 ${n} 条链的主网\n[都支持]抗量子签名`, `[All ${n}] support quantum-resistant signatures`) : k ? z(`这 ${n} 条链里，[${no} 条]\n还用不上抗量子签名`, `[${no} of these ${n}] blockchains have no quantum-resistant signatures yet`) : z(`这 ${n} 条链\n[都还用不上]\n抗量子签名`, `[None of these ${n}] blockchains has quantum-resistant signatures yet`),
       fig: f.fig || { k: "grid", ids: f.ids || [], on: f.on || [] },
       t: k === n ? z(`这 ${n} 条链的主网都支持抗量子签名。`, `All ${n} of these blockchains support quantum-resistant signatures on mainnet.`) : k ? z(`这 ${n} 条区块链里，${no} 条还用不上抗量子签名。`, `${no} of these ${n} blockchains have no quantum-resistant signatures yet.`) : z(`这 ${n} 条区块链都还用不上抗量子签名。`, `None of these ${n} blockchains has quantum-resistant signatures yet.`),
