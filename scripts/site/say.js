@@ -574,7 +574,7 @@ const PQSay = (() => {
     scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
-  for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
+  for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: f.n === 1 && k === "list" && f.c ? z("看看它走到哪一步、还差什么。", "See how far it has got and what is left.") : f.n === 1 && /^(view|list|group)$/.test(k) ? z("看看是哪一条。", "See which one.") : endOf(k) }; }); /* 0.7.36: one chain is not "which ones" */
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
