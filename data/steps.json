@@ -2125,6 +2125,136 @@
      "checked": true
     }
    ]
+  },
+  "iotex": {
+   "path": {
+    "1": {
+     "date": "2026-05-18",
+     "url": "https://github.com/iotexproject/iips/pull/72",
+     "zh": "抗量子账户提案 IIP-64 提交。",
+     "en": "The post-quantum account proposal IIP-64 was opened."
+    }
+   },
+   "now": {
+    "date": "2026-12-16"
+   },
+   "need": {
+    "en": "The upgrade running on a public testnet, where an account signs with a post-quantum key",
+    "zh": "公开测试网运行这次升级，账户能用抗量子密钥签名"
+   },
+   "targets": [
+    {
+     "date": "2027-03",
+     "due": "mainnet",
+     "zh": "抗量子升级上主网",
+     "en": "Post-quantum upgrade on mainnet",
+     "set_by": "team",
+     "url": "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "merged",
+    "covers": "accounts_and_nodes",
+    "url": "https://github.com/iotexproject/iotex-core/pull/5108"
+   },
+   "proposal": {
+    "kind": "merged",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md"
+   }
+  },
+  "casper": {
+   "need": {
+    "en": "Public node code or a public testnet with ML-DSA-65 accounts",
+    "zh": "公开节点代码，或开放带 ML-DSA-65 账户的公开测试网"
+   },
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "抗量子账户",
+     "en": "Post-quantum accounts",
+     "set_by": "team",
+     "url": "https://www.casper.network/quantum",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "not_public"
+   }
+  },
+  "syscoin": {
+   "need": {
+    "en": "Pull request #654 merged, or the design accepted as a Syscoin proposal",
+    "zh": "PR #654 合并，或设计成为 Syscoin 的正式提案"
+   },
+   "code": {
+    "state": "unmerged",
+    "covers": "accounts_and_nodes",
+    "url": "https://github.com/syscoin/syscoin/pull/654"
+   },
+   "plan": {
+    "url": "https://docs.syscoin.org/docs/architecture/post-quantum"
+   }
+  },
+  "firo": {
+   "need": {
+    "en": "A published design or code for a quantum-resistant Spark",
+    "zh": "抗量子版 Spark 的公开设计或代码"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "plan": {
+    "url": "https://firo.org/about/roadmap/"
+   }
+  },
+  "nexa": {
+   "need": {
+    "en": "Falcon verification in the node code, or a public testnet running it",
+    "zh": "节点代码加入 Falcon 验签，或公开测试网运行它"
+   },
+   "targets": [
+    {
+     "date": "2027",
+     "due": "mainnet",
+     "zh": "Falcon 签名随硬分叉上主网",
+     "en": "Falcon signatures on mainnet with a hard fork",
+     "set_by": "team",
+     "url": "https://nexa.org/roadmap",
+     "checked": true
+    }
+   ],
+   "code": {
+    "state": "merged_library_only",
+    "url": "https://gitlab.com/nexa/nexa/-/merge_requests/172",
+    "en": "Library merged, not connected",
+    "zh": "代码库已合并，还没接入"
+   }
+  },
+  "core-dao": {
+   "need": {
+    "en": "A written proposal that names the algorithm, or public code",
+    "zh": "写明算法的提案，或公开代码"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "plan": {
+    "url": "https://x.com/Coredao_Org/status/2034624024677073216"
+   }
+  },
+  "qubic": {
+   "need": {
+    "en": "Migration instructions that name the algorithm, or public code",
+    "zh": "写明算法的迁移说明，或公开代码"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "plan": {
+    "url": "https://x.com/_Qubic_/status/2129583464261341536"
+   }
   }
  }
 }

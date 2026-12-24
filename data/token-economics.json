@@ -4345,6 +4345,197 @@
      "quote": "The network burns 90% of each fee"
     }
    ]
+  },
+  "iotex": {
+   "name": "IoTeX",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "DPoS",
+   "consensus_detail": "Roll-DPoS: 36 consensus delegates, 24 active block producers per epoch",
+   "supply_cap": 10000000000,
+   "issuance": "other",
+   "burn": true,
+   "issuance_detail": "The docs give a maximum of 10 billion IOTX and a total of 9.44 billion after burns. The IoTeX 2.0 tokenomics page describes new issuance to stakers at a rate set by governance.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/",
+     "quote": "36-delegate Roll-DPoS EVM design"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/iotexproject/iotex2-docs-gitbook/blob/4dba38befec7989f1caf6ba8abfa1b528defec2e/depin-infra-modules-dim/iotex-l1-depin-blockchain/the-iotx-token/README.md",
+     "quote": "10 Billions IOTX"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/iotexproject/iotex2-docs-gitbook/blob/4dba38befec7989f1caf6ba8abfa1b528defec2e/depin-infra-modules-dim/iotex-l1-depin-blockchain/the-iotx-token/README.md",
+     "quote": "a specified number of tokens are burned"
+    }
+   ]
+  },
+  "casper": {
+   "name": "Casper",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoS",
+   "consensus_detail": "Zug consensus",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "CSPR is issued at a set rate to validators and delegators; no maximum supply is stated. The production chainspec burns fees after a partial refund.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/casper-network/casper-node/blob/821c2f065f2550df1a94ef34879d6b7ba6872316/resources/production/chainspec.toml",
+     "quote": "consensus_protocol = 'Zug'"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/casper-network/docs-redux/blob/HEAD/docs/concepts/economics/consensus.md",
+     "quote": "CSPR is issued at a fixed rate"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/casper-network/casper-node/blob/821c2f065f2550df1a94ef34879d6b7ba6872316/resources/production/chainspec.toml",
+     "quote": "fee_handling = { type = 'burn' }"
+    }
+   ]
+  },
+  "syscoin": {
+   "name": "Syscoin",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoW",
+   "consensus_detail": "Auxiliary proof of work with Bitcoin, with Sentry ChainLocks for finality",
+   "supply_cap": "unverified",
+   "issuance": "capped-emission",
+   "burn": "unverified",
+   "issuance_detail": "The block subsidy falls 5% a year and stops after 50 reductions. A total cap figure was not verified.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/syscoin/sys-docs/blob/bfb264e191b3deb0369b4757d542f56099963501/docs/architecture/core.mdx",
+     "quote": "the proof of work that orders them"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/syscoin/syscoin/blob/de30f6155497c33010697a61bc6f8797789a5491/src/validation.cpp",
+     "quote": "// Subsidy reduced every year by 5%"
+    }
+   ]
+  },
+  "firo": {
+   "name": "Firo",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoW",
+   "consensus_detail": "FiroPoW mining with masternode ChainLocks",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "The code and site describe a tail emission after the halvings.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/firoorg/firo-site/blob/31741b0459ea6b3df27b5f136d8f7c9f3abfb7a5/_i18n/en.yml",
+     "quote": "Our hybrid PoW and LLMQ Chainlocks system"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/firoorg/firo/blob/001f74e4feb1e1f48da2975ce5b1da38a4949bc3/src/validation.cpp",
+     "quote": "1 coin tail emission"
+    }
+   ]
+  },
+  "nexa": {
+   "name": "Nexa",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "PoW",
+   "consensus_detail": "NexaPoW mining",
+   "supply_cap": 21000000000000,
+   "issuance": "capped-emission",
+   "burn": "unverified",
+   "issuance_detail": "Maximum supply 21 trillion NEXA (node constant); block subsidies halve on a schedule.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://gitlab.com/nexa/nexa/-/blob/da0262d4297a7c10595e985b4e7c4f7ba0178f3e/src/chainparams.cpp",
+     "quote": "consensus.nPowTargetSpacing = 2 * 60;"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://gitlab.com/nexa/nexa/-/blob/da0262d4297a7c10595e985b4e7c4f7ba0178f3e/src/amount.h",
+     "quote": "MAX_MONEY = 21000000000000 * COIN"
+    }
+   ]
+  },
+  "core-dao": {
+   "name": "Core",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "Hybrid",
+   "consensus_detail": "Satoshi Plus: delegated hash power, delegated CORE stake and time-locked bitcoin elect validators",
+   "supply_cap": 2100000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "Hard cap of 2.1 billion CORE; block rewards are released over 81 years and fall 3.61% a year. Part of rewards and fees can be burned, up to a limit set in the burn contract.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.coredao.org/docs/Learn/introduction/core-101",
+     "quote": "This tripartite system for the election of Core validators"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.coredao.org/docs/Learn/core-token/tokenomics",
+     "quote": "CORE has a fixed supply of 2.1 billion tokens"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.coredao.org/docs/Learn/core-token/tokenomics",
+     "quote": "3.61% decrease in block rewards"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/coredao-org/core-genesis-contract/blob/fb35c941b321a2f6d221cbb551e15ca5597421e5/contracts/Burn.sol",
+     "quote": "This contract burns CORE tokens up to pre defined CAP"
+    }
+   ]
+  },
+  "qubic": {
+   "name": "Qubic",
+   "basis": "fetched",
+   "checked_at": "2026-12-24",
+   "consensus": "BFT",
+   "consensus_detail": "Quorum of 451 of 676 Computors; Computors are ranked each epoch by useful proof-of-work mining",
+   "supply_cap": 200000000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "Maximum supply 200 trillion QUBIC (node constant). Each weekly epoch creates 1 trillion, part of which is burned; the documentation describes net issuance falling by about half at each halving. Smart contract fees are burned.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.qubic.org/overview/consensus",
+     "quote": "of the 676 Computors to validate the outcome"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/qubic/core/blob/9078b911e31e4d98c433a81fa54a0eb87ee13e24/src/network_messages/common_def.h",
+     "quote": "#define MAX_SUPPLY (ISSUANCE_RATE * 200ULL)"
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.qubic.org/learn/tokenomics",
+     "quote": "spans seven days and produces 1 trillion"
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.qubic.org/learn/tokenomics",
+     "quote": "is burned when used"
+    }
+   ]
   }
  }
 }

@@ -3444,5 +3444,166 @@
    "en": "ML-DSA-65 (testnet)",
    "zh": "ML-DSA-65（测试网）"
   }
+ },
+ "iotex": {
+  "today": {
+   "en": "No post-quantum signature is available on IoTeX mainnet. The five proposals are drafts, and the merged code is not switched on. Transactions use ECDSA (secp256k1).",
+   "zh": "IoTeX 主网上还不能使用抗量子签名。五份提案是草案，已合并的代码尚未启用。交易用 ECDSA（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "A release that includes the new code, then a test network with it switched on.",
+   "zh": "包含新代码的正式版本，然后是启用它的测试网。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take now.",
+   "zh": "目前没有可做的抗量子操作。"
+  },
+  "stage": 2,
+  "answer": {
+   "en": "Proposals are drafts; transactions still use ECDSA.",
+   "zh": "提案还是草案，交易仍用 ECDSA 签名。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  }
+ },
+ "casper": {
+  "today": {
+   "en": "No post-quantum signature is available on Casper mainnet or a public testnet. Accounts sign with Ed25519 or ECDSA (secp256k1).",
+   "zh": "Casper 主网和公开测试网都还不能使用抗量子签名。账户用 Ed25519 或 ECDSA（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "A public test network and the node code, then mainnet, targeted for Q1 2027.",
+   "zh": "公开测试网和节点代码，然后上主网，目标 2027 年第一季度。"
+  },
+  "action": {
+   "en": "No action is needed now. Do not enter your recovery phrase on a website to upgrade an account.",
+   "zh": "目前无需操作。不要为了升级账户在网站上输入助记词。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "A devnet demo exists; mainnet still uses classical signatures.",
+   "zh": "有开发网演示，主网仍用传统签名。"
+  },
+  "signs": {
+   "en": "Ed25519 or ECDSA (secp256k1)",
+   "zh": "Ed25519 或 ECDSA（secp256k1）"
+  }
+ },
+ "syscoin": {
+  "today": {
+   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1).",
+   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "Merge of the 6.0.0 pull request, a public testnet release and an activation height.",
+   "zh": "6.0.0 的 PR 合并、公开测试网版本和启用高度。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take on mainnet now.",
+   "zh": "主网上目前没有可做的抗量子操作。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "The code is not merged or activated.",
+   "zh": "代码尚未合并或启用。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  }
+ },
+ "firo": {
+  "today": {
+   "en": "No post-quantum signature is available on Firo. Transparent coins use ECDSA (secp256k1), and Spark relies on elliptic curves.",
+   "zh": "Firo 上还不能使用抗量子签名。透明币用 ECDSA（secp256k1），Spark 依赖椭圆曲线。"
+  },
+  "signal": {
+   "en": "A proof of concept with benchmarks for the new proofs. No date is given.",
+   "zh": "新证明方式的概念验证和性能数据。没有给出日期。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses.",
+   "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "This is research and planning only.",
+   "zh": "目前只是研究和规划。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1) and Spark proofs",
+   "zh": "ECDSA（secp256k1）和 Spark 证明"
+  }
+ },
+ "nexa": {
+  "today": {
+   "en": "No post-quantum signature is available on Nexa mainnet. Transactions use Schnorr (secp256k1) signatures.",
+   "zh": "Nexa 主网上还不能使用抗量子签名。交易用 Schnorr（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "Falcon verification in the node code and a public testnet running it, then the 2027 hard fork.",
+   "zh": "节点代码加入 Falcon 验签、公开测试网运行，然后是 2027 年硬分叉。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take now.",
+   "zh": "目前没有可做的抗量子操作。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "Falcon is planned; no transaction can use it yet.",
+   "zh": "Falcon 还在计划中，交易尚不能使用。"
+  },
+  "signs": {
+   "en": "Schnorr (secp256k1)",
+   "zh": "Schnorr（secp256k1）"
+  }
+ },
+ "core-dao": {
+  "today": {
+   "en": "No post-quantum signature is available on Core mainnet. Transactions use ECDSA (secp256k1) signatures.",
+   "zh": "Core 主网上还不能使用抗量子签名。交易用 ECDSA（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "A named algorithm, a written proposal or code, then a public test network.",
+   "zh": "写明具体算法，出提案或代码，然后上公开测试网。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take now.",
+   "zh": "目前没有可做的抗量子操作。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "A post-quantum upgrade is planned; holders cannot use it yet.",
+   "zh": "抗量子升级在计划中，持币人还不能使用。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  }
+ },
+ "qubic": {
+  "today": {
+   "en": "No post-quantum signature is available on Qubic mainnet. Transactions use SchnorrQ (FourQ) signatures.",
+   "zh": "Qubic 主网上还不能使用抗量子签名。交易用 SchnorrQ（FourQ）签名。"
+  },
+  "signal": {
+   "en": "Full migration instructions, a named algorithm, code and a public test network.",
+   "zh": "完整的迁移说明、写明的算法、代码和公开测试网。"
+  },
+  "action": {
+   "en": "Nothing to do yet: the team says there is no deadline. Follow the official channels and never give your seed to anyone.",
+   "zh": "现在不需要操作：团队表示还没有截止时间。关注官方渠道，不要把种子（seed）给任何人。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "A migration is announced; holders cannot use post-quantum signatures yet.",
+   "zh": "已宣布迁移，持币人还不能使用抗量子签名。"
+  },
+  "signs": {
+   "en": "SchnorrQ (FourQ)",
+   "zh": "SchnorrQ（FourQ）"
+  }
  }
 }

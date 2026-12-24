@@ -493,6 +493,34 @@
   "iceroot": {
    "github": "iceroot-network",
    "src": "https://docs.iceroot.com/brand/iceroot-mark-current.png"
+  },
+  "iotex": {
+   "github": "iotexproject",
+   "src": "https://github.com/iotexproject.png"
+  },
+  "casper": {
+   "github": "casper-network",
+   "src": "https://github.com/casper-network.png"
+  },
+  "syscoin": {
+   "github": "syscoin",
+   "src": "https://github.com/syscoin.png"
+  },
+  "firo": {
+   "github": "firoorg",
+   "src": "https://github.com/firoorg.png"
+  },
+  "nexa": {
+   "gitlab": "nexa",
+   "src": "https://gitlab.com/uploads/-/system/group/avatar/12660452/Nexa-logo.png"
+  },
+  "core-dao": {
+   "github": "coredao-org",
+   "src": "https://github.com/coredao-org.png"
+  },
+  "qubic": {
+   "github": "qubic",
+   "src": "https://github.com/qubic.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

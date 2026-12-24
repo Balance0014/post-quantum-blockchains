@@ -1291,6 +1291,89 @@
      }
     ]
    }
+  },
+  "iotex": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "iotexproject/iotex-core",
+     "pattern": "(?i)PQVerifier|post-quantum|IIP-?6[3-7]|ML-?DSA",
+     "since": "2026-12-24",
+     "label": "an iotex-core release whose notes name the post-quantum code",
+     "next": "read whether the testnet has a height for it: stage 3 candidate"
+    },
+    {
+     "type": "github_pr",
+     "repo": "iotexproject/iips",
+     "number": 98,
+     "fires_when": "merged",
+     "label": "IIP-64 revision 14 (aligned with Ethereum Hegotá) merged",
+     "next": "still stage 2; the account design changed: read it and correct the page"
+    }
+   ]
+  },
+  "casper": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "casper-network/casper-node",
+     "pattern": "(?i)post-quantum|ML-?DSA|quantum",
+     "since": "2026-12-24",
+     "label": "a casper-node release whose notes name post-quantum keys",
+     "next": "the code is public: read which network runs it; stage 2 or 3 candidate"
+    }
+   ]
+  },
+  "syscoin": {
+   "probes": [
+    {
+     "type": "github_pr",
+     "repo": "syscoin/syscoin",
+     "number": 654,
+     "fires_when": "merged",
+     "label": "Syscoin pull request #654 (6.0.0 with post-quantum payments and ChainLocks) merged",
+     "next": "stage 2 candidate; then watch for a public testnet release"
+    }
+   ]
+  },
+  "firo": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "firoorg/firo",
+     "pattern": "(?i)quantum|lattice|ML-?DSA|SLH-?DSA",
+     "since": "2026-12-24",
+     "label": "a Firo release whose notes name post-quantum work",
+     "next": "read what it changes: stage 2 candidate if the design is published"
+    }
+   ]
+  },
+  "nexa": {
+   "none": "The node code is on GitLab, which the patrol cannot read; the roadmap page carries no field that marks the testnet item as done. Read by hand with the official news."
+  },
+  "core-dao": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "coredao-org/core-chain",
+     "pattern": "(?i)post-quantum|quantum|ML-?DSA|SLH-?DSA|Falcon",
+     "since": "2026-12-24",
+     "label": "a core-chain release whose notes name post-quantum work",
+     "next": "read what it changes: stage 2 candidate if it is a proposal or code by the project"
+    }
+   ]
+  },
+  "qubic": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "qubic/core",
+     "pattern": "(?i)post-quantum|quantum|ML-?DSA|SLH-?DSA|Falcon",
+     "since": "2026-12-24",
+     "label": "a Qubic core release whose notes name post-quantum work",
+     "next": "read what it changes: stage 2 candidate if it is code by the project"
+    }
+   ]
   }
  }
 }
