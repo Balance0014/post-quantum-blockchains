@@ -3025,4 +3025,4 @@ html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
 .top .find .fi path{stroke-width:1.6}@media (max-width:440px){.top .find .fi{width:16px;height:16px}} /* as heavy as its neighbours */
 @media (max-width:760px){.toc{--gut:var(--sp-4)}}
 /* 0.7.34: Chinese headings whose words are marked (words.html) break only between them */
-:lang(zh) .wb.wb{word-break:keep-all;overflow-wrap:anywhere}
+:lang(zh) .wb.wb{word-break:keep-all;overflow-wrap:break-word}:lang(zh) .wb .mono{word-break:normal;overflow-wrap:normal} /* a number and its sign (9.1×) stay on one line */

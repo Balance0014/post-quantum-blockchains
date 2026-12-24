@@ -253,7 +253,7 @@ test.describe('The address check', () => {
     await page.goto(u(''));
     await page.locator('#check-q').fill(a);
     await page.locator('#check-q').press('Enter');
-    await expect(page.locator(`#check ${link}`).first()).toBeVisible();
+    await expect(page.locator(`#check-x ${link}`)).toBeVisible(); // the list under the box is closed: what it said is written below it
     expect(page.url()).not.toContain('0x');
     await page.locator('#check-q').fill('');
     await page.locator('#q').fill(a);
