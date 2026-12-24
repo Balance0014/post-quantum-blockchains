@@ -115,8 +115,8 @@
    },
    "now": {
     "date": "2026-12-03",
-    "en": "BEP-736 (Draft) is merged: contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures, on the Chapel testnet since 21 December; accounts still sign with ECDSA.",
-    "zh": "BEP-736（草案）已合并：合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名，2026-12-21 起在 Chapel 测试网可用；账户仍用 ECDSA 签名。"
+    "en": "BEP-736 (Draft) is merged: contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures, on the Chapel testnet since 21 December.",
+    "zh": "BEP-736（草案）已合并：合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名，2026-12-21 起在 Chapel 测试网可用。"
    }
   },
   "xrp-ledger": {

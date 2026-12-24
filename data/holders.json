@@ -10,8 +10,8 @@
    "zh": "关注 BIP 363（PR #2407）是否合并，以及 SHRINCS 输出类型的代码。"
   },
   "action": {
-   "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. Addresses starting with 1, 3 or bc1q that have never spent keep their public key hidden until they spend. This is not a forecast of when keys could be broken.",
-   "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。1、3、bc1q 开头、从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
+   "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. Addresses starting with 1, 3 or bc1q keep it hidden until their first spend. This is not a forecast of when keys could be broken.",
+   "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。1、3、bc1q 开头的地址，第一次转出时才公开公钥。这不是对密钥何时会被破解的预测。"
   },
   "stage": 2,
   "answer": {

@@ -76,8 +76,8 @@
      "zh": "早期 P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）输出里的币，公钥已暴露在链上。"
     },
     "can": {
-     "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. Addresses starting with 1, 3 or bc1q that have never spent keep their public key hidden until they spend. This is not a forecast of when keys could be broken.",
-     "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。1、3、bc1q 开头、从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
+     "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. Addresses starting with 1, 3 or bc1q keep it hidden until their first spend. This is not a forecast of when keys could be broken.",
+     "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。1、3、bc1q 开头的地址，第一次转出时才公开公钥。这不是对密钥何时会被破解的预测。"
     },
     "next": {
      "en": "BIP 363 merged as a Draft, with code and a test network running it, would mean stage 3.",
@@ -1166,8 +1166,8 @@
      "date": "2026-12-18",
      "type": "thirdparty",
      "grade": "official",
-     "name": "Circle's PQ Registry opened on Ethereum and 26 other networks: an address records a post-quantum public key, as possible evidence of ownership later. Circle says it does not protect funds and promises no way to recover them. It is not part of the protocol and does not change the stage.",
-     "zh": "Circle 的 PQ Registry 在以太坊和另外 26 个网络开放：地址可以登记一个抗量子公钥，以后也许能当作持有证明。Circle 写明它不保护资金，也没有承诺任何找回办法。它不属于协议，不改变阶段。",
+     "name": "Circle's PQ Registry opened on Ethereum and 26 other networks: an address records a post-quantum public key, as possible evidence of ownership later. Circle says it does not protect funds and promises no way to recover them. It sits outside the protocol, so the stage stays.",
+     "zh": "Circle 的 PQ Registry 在以太坊和另外 26 个网络开放：地址可以登记一个抗量子公钥，以后也许能当作持有证明。Circle 写明它不保护资金，也没有承诺任何找回办法。这在协议之外，阶段不变。",
      "status": {
       "en": "Mainnet; third party",
       "zh": "主网；第三方"
@@ -16139,13 +16139,14 @@
     "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但普通账户仍用 Ed25519 签名。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "Draft CAP-0091 opened by a Stellar Development Foundation engineer (pull request #2098): a transaction signature would name the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
-    "zh": "Stellar 发展基金会的工程师提交草案 CAP-0091（PR #2098）：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
+    "date": "2026-12-24",
+    "is_check_date": false,
+    "text": "CAP-0091, by a Stellar Development Foundation engineer, merged as a Draft: a transaction signature names the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
+    "zh": "Stellar 发展基金会工程师的 CAP-0091 以草案状态合并：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
     "pq": "core",
     "news": {
-     "en": "Stellar's foundation drafted a new signature format, a step it needs before accounts can use quantum-resistant keys.",
-     "zh": "Stellar 基金会提交新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
+     "en": "Stellar merged a draft for a new signature format, a step it needs before accounts can use quantum-resistant keys.",
+     "zh": "Stellar 合并新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
     }
    },
    "milestones": [
@@ -16418,22 +16419,23 @@
      }
     },
     {
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "type": "proposal",
      "grade": "primary",
-     "name": "Draft CAP-0091 opened by a Stellar Development Foundation engineer (pull request #2098): a transaction signature would name the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
-     "zh": "Stellar 发展基金会的工程师提交草案 CAP-0091（PR #2098）：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
+     "name": "CAP-0091, by a Stellar Development Foundation engineer, merged as a Draft: a transaction signature names the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
+     "zh": "Stellar 发展基金会工程师的 CAP-0091 以草案状态合并：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
      "status": {
-      "en": "Open draft; not merged",
-      "zh": "草案；未合并"
+      "en": "Draft; not on any network",
+      "zh": "草案；未在任何网络启用"
      },
      "source_url": "https://github.com/stellar/stellar-protocol/pull/2098",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Stellar's foundation drafted a new signature format, a step it needs before accounts can use quantum-resistant keys.",
-      "zh": "Stellar 基金会提交新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
-     }
+      "en": "Stellar merged a draft for a new signature format, a step it needs before accounts can use quantum-resistant keys.",
+      "zh": "Stellar 合并新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -39659,7 +39661,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "TIP-1196 merged as Scheduled for T15: deposits into a private zone hide the recipient and memo with AES-256 and keccak256 instead of an elliptic-curve scheme, which it calls not post-quantum.",
-     "zh": "TIP-1196 合并，状态为 Scheduled（排在 T15）：存入私密区（Zone）时，用 AES-256 和 keccak256 隐藏收款人和备注，替换提案称为「不抗量子」的椭圆曲线加密。",
+     "zh": "TIP-1196 合并，状态为 Scheduled（排在 T15）：存入私密区时，用 AES-256 和 keccak256 隐藏收款人和备注，替换提案称为「不抗量子」的椭圆曲线加密。",
      "status": {
       "en": "Scheduled; not on any network",
       "zh": "已排期；未在任何网络启用"

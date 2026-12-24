@@ -51,6 +51,7 @@ EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/a
                 'econ': 'data/token-economics-labels.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 # Cloudflare Web Analytics (no cookies, no personal identifiers; the token is public by design and sits in every page).
+WORDS = (Path(__file__).parent / 'site' / 'words.html').read_text(encoding='utf-8').strip()  # Chinese pages only
 # Added only with --analytics, which .github/workflows/pages.yml passes. A future Content-Security-Policy must allow
 # static.cloudflareinsights.com (script) and cloudflareinsights.com (beacon requests).
 CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -4272,7 +4273,7 @@ def main():
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
-            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
+            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),

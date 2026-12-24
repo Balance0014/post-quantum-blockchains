@@ -4,8 +4,8 @@
  "version": "0.7.34",
  "about": "What readers who had not written the pages found on 2026-12-24 in ten chain pages, each point read at its source before it was changed. Written by hand, not by the patrol.",
  "title": {
-  "en": "Seven chain pages corrected and completed after a second reading",
-  "zh": "复读之后更正、补全 7 条链的页面"
+  "en": "Eight chain pages corrected and completed after a second reading",
+  "zh": "复读之后更正、补全 8 条链的页面"
  },
  "chains": [
   {
@@ -158,6 +158,25 @@
      "field": "data",
      "en": "The two target dates now say which is the testnet and which is mainnet.",
      "zh": "两个目标日期现在写明哪个是测试网、哪个是主网。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "new signature format merged as a draft",
+    "zh": "新的签名格式以草案合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The CAP-0091 row now says the draft is merged (24 Dec 2026).",
+     "zh": "CAP-0091 一行改为已合并（2026-12-24），状态仍是草案。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 Dec 2026.",
+     "zh": "现为 2026-12-24。"
     }
    ]
   }
