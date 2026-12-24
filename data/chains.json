@@ -76,8 +76,8 @@
      "zh": "早期 P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）输出里的币，公钥已暴露在链上。"
     },
     "can": {
-     "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",
-     "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
+     "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. Addresses starting with 1, 3 or bc1q that have never spent keep their public key hidden until they spend. This is not a forecast of when keys could be broken.",
+     "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。1、3、bc1q 开头、从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
     },
     "next": {
      "en": "BIP 363 merged as a Draft, with code and a test network running it, would mean stage 3.",
@@ -837,13 +837,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "Core developers chose EIP-8558, a first post-quantum design for consensus, as the main change of Izar, the upgrade after Hegotá (call ACDC #194). They call it an interim solution; it covers validators, not holder accounts.",
-    "zh": "核心开发者在 ACDC 第 194 次会议上选定 EIP-8558 为 Izar 升级（Hegotá 之后的一次）的主要改动，这是第一版抗量子共识设计。他们称它是过渡方案；只涉及验证者，不涉及持币人账户。",
+    "date": "2026-12-23",
+    "text": "EIP-8571, Minimal Ethereum Keystore, merged as a Draft: a shared contract that holds each account's keys, so that an account can change its kind of key and keep its address. Its stated purpose is an orderly move to post-quantum keys. Not scheduled for an upgrade.",
+    "zh": "EIP-8571《Minimal Ethereum Keystore》以草案状态合并：一个共用合约存放各账户的密钥，账户可以换密钥种类而地址不变。提案写明的目的是有序换到抗量子密钥。还没有排进任何升级。",
     "pq": "core",
     "news": {
-     "en": "Ethereum picked quantum-resistant consensus as the main change of Izar, the upgrade after the next one; no date.",
-     "zh": "以太坊把抗量子共识定为再下一次升级 Izar 的主要改动；日期未定。"
+     "en": "Ethereum merged a draft key store that would let an account move to a quantum-resistant key and keep its address.",
+     "zh": "以太坊合并密钥库草案：账户可以换成抗量子密钥，地址不变。"
     }
    },
    "milestones": [
@@ -1163,6 +1163,25 @@
      }
     },
     {
+     "date": "2026-12-18",
+     "type": "thirdparty",
+     "grade": "official",
+     "name": "Circle's PQ Registry opened on Ethereum and 26 other networks: an address records a post-quantum public key, as possible evidence of ownership later. Circle says it does not protect funds and promises no way to recover them. It is not part of the protocol and does not change the stage.",
+     "zh": "Circle 的 PQ Registry 在以太坊和另外 26 个网络开放：地址可以登记一个抗量子公钥，以后也许能当作持有证明。Circle 写明它不保护资金，也没有承诺任何找回办法。它不属于协议，不改变阶段。",
+     "status": {
+      "en": "Mainnet; third party",
+      "zh": "主网；第三方"
+     },
+     "source_url": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Circle opened a registry where Ethereum addresses can record a quantum-resistant public key; it does not protect funds.",
+      "zh": "Circle 开放登记处，以太坊地址可以登记抗量子公钥；它不保护资金。"
+     }
+    },
+    {
      "date": "2026-12-21",
      "type": "proposal",
      "grade": "primary",
@@ -1242,6 +1261,24 @@
      "news": {
       "en": "Ethereum picked quantum-resistant consensus as the main change of Izar, the upgrade after the next one; no date.",
       "zh": "以太坊把抗量子共识定为再下一次升级 Izar 的主要改动；日期未定。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8571, Minimal Ethereum Keystore, merged as a Draft: a shared contract that holds each account's keys, so that an account can change its kind of key and keep its address. Its stated purpose is an orderly move to post-quantum keys. Not scheduled for an upgrade.",
+     "zh": "EIP-8571《Minimal Ethereum Keystore》以草案状态合并：一个共用合约存放各账户的密钥，账户可以换密钥种类而地址不变。提案写明的目的是有序换到抗量子密钥。还没有排进任何升级。",
+     "status": {
+      "en": "Draft; not scheduled",
+      "zh": "草案；未排期"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/pull/13015",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum merged a draft key store that would let an account move to a quantum-resistant key and keep its address.",
+      "zh": "以太坊合并密钥库草案：账户可以换成抗量子密钥，地址不变。"
      }
     }
    ],
@@ -1756,7 +1793,7 @@
     {
      "scheme": "leanSPHINCS",
      "family": "hash",
-     "params": "k=17, a=10, h=20+5+5, w=16",
+     "params": "k=16, a=10, h=18+5+5, w=16",
      "param_std": false,
      "track": "var",
      "role": "testnet",
@@ -1764,10 +1801,10 @@
       "en": "hegota-devnet-0, a developer network, 2026-12-14",
       "zh": "开发网络 hegota-devnet-0，2026-12-14"
      },
-     "source": "https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md?plain=1#L305",
+     "source": "https://github.com/ethereum/lean-sphincs/blob/a6d1db60a25539857124079b45ddc0c08d9fca65/README.md",
      "note": {
-      "en": "A built-in verifier in the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. It runs on hegota-devnet-0 with the parameters from before the change of 21 December (36-byte keys, 5,646-byte signatures). The repository warns it is under audit and may change. At most 130,687 signing requests per standard key or 33,981,680 per automated key; not enforced by the protocol.",
-      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”。它在 hegota-devnet-0 上运行，用的是 12 月 21 日改动之前的参数（公钥 36 字节，签名 5,646 字节）。代码仓警告它仍在审计，可能修改。标准密钥最多 130,687 次签名请求，自动化密钥最多 33,981,680 次；协议不强制。"
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. These are the parameters hegota-devnet-0 runs: 36-byte keys, 5,646-byte signatures, at most 340,000 signing requests per standard key or 32,610,000 per automated key; not enforced by the protocol. The draft of 21 December moved to k=17, h=20+5+5 (40-byte keys, 6,772-byte signatures); no network runs it yet. The repository warns it is under audit and may change.",
+      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”。这里写的是 hegota-devnet-0 在跑的参数：公钥 36 字节，签名 5,646 字节，标准密钥最多 340,000 次签名请求，自动化密钥最多 32,610,000 次；协议不强制。12 月 21 日的草案改为 k=17、h=20+5+5（公钥 40 字节，签名 6,772 字节），还没有网络在跑。代码仓警告它仍在审计，可能修改。"
      },
      "since_date": "2026-12-14"
     },
@@ -2354,16 +2391,17 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "proposed",
+     "role": "testnet",
      "since": {
-      "en": "BEP-736 since 2026-12-17; the text merged on 2026-12-03 named ML-DSA-44",
-      "zh": "BEP-736 自 2026-12-17 起；2026-12-03 合并的版本写的是 ML-DSA-44"
+      "en": "Chapel testnet, 2026-12-21 (Hooke)",
+      "zh": "Chapel 测试网，2026-12-21（Hooke）"
      },
      "source": "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md#L32",
      "note": {
-      "en": "Precompile 0x71. Ordinary transactions stay ECDSA.",
-      "zh": "预编译 0x71。普通交易仍用 ECDSA。"
-     }
+      "en": "Precompile 0x71, for contracts only; ordinary transactions stay ECDSA. BEP-736 named ML-DSA-44 when it was first merged on 2026-12-03 and ML-DSA-65 since 2026-12-17. Not on mainnet.",
+      "zh": "预编译 0x71，只供合约验签；普通交易仍用 ECDSA。BEP-736 在 2026-12-03 首次合并时写的是 ML-DSA-44，2026-12-17 起改为 ML-DSA-65。主网还没有。"
+     },
+     "since_date": "2026-12-21"
     },
     {
      "scheme": "SLH-DSA",
@@ -2371,16 +2409,17 @@
      "params": "SHA2-128s (7856 B)",
      "param_std": true,
      "track": "std",
-     "role": "proposed",
+     "role": "testnet",
      "since": {
-      "en": "BEP-736 rewritten 2026-12-17 (first merged 2026-12-03)",
-      "zh": "BEP-736 于 2026-12-17 改写（2026-12-03 首次合并）"
+      "en": "Chapel testnet, 2026-12-21 (Hooke)",
+      "zh": "Chapel 测试网，2026-12-21（Hooke）"
      },
      "source": "https://github.com/bnb-chain/bsc/blob/51bc0a1158d93e30c02113d188dab676c4dd1c7f/core/vm/contracts_pq.go#L47-L60",
      "note": {
-      "en": "Precompile 0x72.",
-      "zh": "预编译 0x72。"
-     }
+      "en": "Precompile 0x72, for contracts only. Not on mainnet.",
+      "zh": "预编译 0x72，只供合约验签。主网还没有。"
+     },
+     "since_date": "2026-12-21"
     }
    ],
    "agility_note": {
@@ -2747,14 +2786,15 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "Added to the alphanet branch 2026-12-13",
-      "zh": "2026-12-13 加入 alphanet 分支"
+      "en": "Enabled on AlphaNet 2026-12-13 (ledger 1,083,649)",
+      "zh": "2026-12-13 在 AlphaNet 启用（账本 1,083,649）"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/PublicKey.h#L83",
      "note": {
       "en": "Account keys only; no validator or peer accepts it. Enabled on AlphaNet; the amendment is off by default in the code.",
       "zh": "只用于账户密钥，验证者和节点都不接受。已在 AlphaNet 启用；代码里修正案默认关闭。"
-     }
+     },
+     "since_date": "2026-12-13"
     },
     {
      "scheme": "Falcon",
@@ -2764,15 +2804,16 @@
      "track": "pre3",
      "role": "testnet",
      "since": {
-      "en": "Added to the alphanet branch 2026-12-13",
-      "zh": "2026-12-13 加入 alphanet 分支"
+      "en": "Enabled on AlphaNet 2026-12-07 (ledger 905,985)",
+      "zh": "2026-12-07 在 AlphaNet 启用（账本 905,985）"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/cmake/deps/liboqs.cmake#L3-L5",
      "param_tag": "pre",
      "note": {
       "en": "Original Falcon from liboqs 0.16.0, not FN-DSA. Enabled on AlphaNet; the amendment is off by default in the code.",
       "zh": "来自 liboqs 0.16.0 的原版 Falcon，不是 FN-DSA。已在 AlphaNet 启用；代码里修正案默认关闭。"
-     }
+     },
+     "since_date": "2026-12-07"
     },
     {
      "scheme": "SLH-DSA",
@@ -2782,14 +2823,15 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "Added to the alphanet branch 2026-12-13",
-      "zh": "2026-12-13 加入 alphanet 分支"
+      "en": "Enabled on AlphaNet 2026-12-13 (ledger 1,083,649)",
+      "zh": "2026-12-13 在 AlphaNet 启用（账本 1,083,649）"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/detail/sphincs.h#L4-L5",
      "note": {
       "en": "Enabled on AlphaNet; the amendment is off by default in the code.",
       "zh": "已在 AlphaNet 启用；代码里修正案默认关闭。"
-     }
+     },
+     "since_date": "2026-12-13"
     },
     {
      "scheme": "UOV",
@@ -2799,14 +2841,15 @@
      "track": "round3",
      "role": "testnet",
      "since": {
-      "en": "Added to the alphanet branch 2026-12-13",
-      "zh": "2026-12-13 加入 alphanet 分支"
+      "en": "Enabled on AlphaNet 2026-12-04 (ledger 834,561)",
+      "zh": "2026-12-04 在 AlphaNet 启用（账本 834,561）"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/cmake/deps/pqov.cmake#L5",
      "note": {
       "en": "Round 3 code of the NIST additional-signature process; not a standard. Enabled on AlphaNet; the amendment is off by default in the code.",
       "zh": "NIST 附加签名征集第 3 轮的代码；还不是标准。已在 AlphaNet 启用；代码里修正案默认关闭。"
-     }
+     },
+     "since_date": "2026-12-04"
     },
     {
      "scheme": "SHRINCS",
@@ -2816,14 +2859,15 @@
      "track": "var",
      "role": "testnet",
      "since": {
-      "en": "Added to the alphanet branch 2026-12-13",
-      "zh": "2026-12-13 加入 alphanet 分支"
+      "en": "Enabled on AlphaNet 2026-12-11 (ledger 1,029,889)",
+      "zh": "2026-12-11 在 AlphaNet 启用（账本 1,029,889）"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/detail/shrincs.h#L4",
      "note": {
       "en": "Per a draft BIP, never submitted to NIST; 32 stateful signatures per account. Enabled on AlphaNet; the amendment is off by default in the code.",
       "zh": "依据一份 BIP 草案，没有提交过 NIST；每个账户 32 次有状态签名。已在 AlphaNet 启用；代码里修正案默认关闭。"
-     }
+     },
+     "since_date": "2026-12-11"
     }
    ],
    "agility_note": {
@@ -2940,17 +2984,17 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Edgenet runs a development build of Agave v5.0, not a release, and was restarted on 23 December 2026 with a stated lifetime of 14 days, so it may end or restart again. Anza also tests Falcon-512 and a hash-based scheme on a private prototype cluster. Outside the protocol, Blueshift has published a hash-based vault program and Squads reports Falcon-512 signing on mainnet; we have tried neither.",
-    "zh": "Edgenet 运行的是 Agave v5.0 的开发版本，不是正式版；2026-12-23 重新启动过，写明有效期 14 天，所以可能关闭或再次重启。Anza 另在私有原型集群上测试 Falcon-512 和一种哈希签名方案。协议之外，Blueshift 公开了哈希签名保险库程序，Squads 称在主网上完成过 Falcon-512 签名；这两样我们都没有试过。"
+    "en": "Edgenet runs a development build of Agave v5.0, not a release, and was restarted on 23 December 2026 with a stated lifetime of 14 days, so it may end or restart again. Anza also tests Falcon-512 and a hash-based scheme on a private prototype cluster. Outside the protocol, Blueshift has published a hash-based vault program, and the Solana Foundation lists a post-quantum multisig by Squads as live on mainnet with ML-DSA-44 and Falcon-512; we have tried neither.",
+    "zh": "Edgenet 运行的是 Agave v5.0 的开发版本，不是正式版；2026-12-23 重新启动过，写明有效期 14 天，所以可能关闭或再次重启。Anza 另在私有原型集群上测试 Falcon-512 和一种哈希签名方案。协议之外，Blueshift 公开了哈希签名保险库程序，Solana 基金会写明 Squads 的抗量子多签已在主网上线，支持 ML-DSA-44 和 Falcon-512；这两样我们都没有试过。"
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "SIMD-0772 merged as a Draft: validators would register ML-DSA-44 keys and sign finalized blocks a second time, so a forged consensus certificate alone cannot fake finality. It protects finality only and is not live.",
-    "zh": "SIMD-0772 作为草案合并：验证者登记 ML-DSA-44 公钥，对已终局的区块再签一次，单靠伪造共识证书就骗不了终局。它只管终局，尚未上线。",
+    "text": "solana-sdk merged pull request #1142: instructions for a validator to register and remove an ML-DSA-44 key, as SIMD-0772 describes. They concern validators only and are not active on any network.",
+    "zh": "solana-sdk 合并 PR #1142：验证者登记和注销 ML-DSA-44 密钥的指令，按 SIMD-0772 编写。只涉及验证者，还没有在任何网络启用。",
     "pq": "core",
     "news": {
-     "en": "Solana merged a draft for quantum-resistant finality: validators would also sign blocks with ML-DSA-44 (SIMD-0772); not live.",
-     "zh": "Solana 合并了共识抗量子终局的草案：验证者再用 ML-DSA-44 给区块签一次（SIMD-0772）；尚未上线。"
+     "en": "Solana's SDK merged instructions for validators to register a quantum-resistant ML-DSA-44 key; not active yet.",
+     "zh": "Solana 开发包合入验证者登记抗量子 ML-DSA-44 密钥的指令；还没有启用。"
     }
    },
    "milestones": [
@@ -3009,6 +3053,24 @@
      "news": {
       "en": "Anza reported a private test network where every signature is quantum-resistant, with transactions signed with Falcon-512.",
       "zh": "Anza 报告了一个所有签名都抗量子的私有测试网络，交易用 Falcon-512 签名。"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "The Solana Foundation formed a Post-Quantum Working Group that brings together core developers, wallet teams, infrastructure providers and institutions.",
+     "zh": "Solana 基金会成立抗量子工作组，成员包括核心开发者、钱包团队、基础设施服务商和机构。",
+     "status": {
+      "en": "Announcement",
+      "zh": "公告"
+     },
+     "source_url": "https://solana.com/news/announcing-solanas-post-quantum-working-group",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "The Solana Foundation formed a post-quantum working group with core developers and wallet teams.",
+      "zh": "Solana 基金会成立抗量子工作组，成员有核心开发者和钱包团队。"
      }
     },
     {
@@ -3128,6 +3190,24 @@
      "news": {
       "en": "Solana merged a draft for quantum-resistant finality: validators would also sign blocks with ML-DSA-44 (SIMD-0772); not live.",
       "zh": "Solana 合并了共识抗量子终局的草案：验证者再用 ML-DSA-44 给区块签一次（SIMD-0772）；尚未上线。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "solana-sdk merged pull request #1142: instructions for a validator to register and remove an ML-DSA-44 key, as SIMD-0772 describes. They concern validators only and are not active on any network.",
+     "zh": "solana-sdk 合并 PR #1142：验证者登记和注销 ML-DSA-44 密钥的指令，按 SIMD-0772 编写。只涉及验证者，还没有在任何网络启用。",
+     "status": {
+      "en": "Merged; not active",
+      "zh": "已合并；未启用"
+     },
+     "source_url": "https://github.com/anza-xyz/solana-sdk/pull/1142",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Solana's SDK merged instructions for validators to register a quantum-resistant ML-DSA-44 key; not active yet.",
+      "zh": "Solana 开发包合入验证者登记抗量子 ML-DSA-44 密钥的指令；还没有启用。"
      }
     }
    ],
@@ -39287,8 +39367,8 @@
      "zh": "这项验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
     },
     "can": {
-     "en": "There is no post-quantum step to take for an ordinary account. Developers can call the check from their contracts.",
-     "zh": "普通账户目前没有可做的抗量子操作。开发者可以在合约里调用这项验签。"
+     "en": "There is no post-quantum signature to move to yet. An account can record a post-quantum public key in Circle's PQ Registry; Circle says that does not protect funds and promises no way to recover them.",
+     "zh": "还没有可以换过去的抗量子签名。账户可以在 Circle 的 PQ Registry 登记一个抗量子公钥；Circle 写明这不保护资金，也没有承诺任何找回办法。"
     },
     "next": {
      "en": "Post-quantum transaction signing, which Arc expects to build on EIP-8141 once that proposal is final; validator signatures later. No dates.",
@@ -39348,6 +39428,25 @@
      "news": {
       "en": "Circle set out further quantum-resistant plans for Arc, including ML-DSA-65.",
       "zh": "Circle 公布 Arc 后续抗量子计划，包括 ML-DSA-65。"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Circle's PQ Registry went live on Arc mainnet: an account can record a post-quantum public key (we read the contract's code on mainnet on 2026-12-24). It does not change how a transaction is signed, and Circle says it does not protect funds.",
+     "zh": "Circle 的 PQ Registry 在 Arc 主网上线：账户可以登记一个抗量子公钥（2026-12-24 我们在主网上读到了合约代码）。它不改变交易的签名方式；Circle 写明它不保护资金。",
+     "status": {
+      "en": "Mainnet; a record only",
+      "zh": "主网；只作登记"
+     },
+     "source_url": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Arc accounts can record a quantum-resistant public key in Circle's registry; signing is unchanged.",
+      "zh": "Arc 账户可以在 Circle 的登记处登记抗量子公钥；签名方式不变。"
      }
     }
    ],
@@ -39425,13 +39524,13 @@
    },
    "stage_label": "Proposal",
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Circle publishes its post-quantum readiness targets: Arc to add ML-DSA-65; post-quantum transaction signing and accounts being built and explored.",
-    "zh": "Circle 发布抗量子准备目标：Arc 计划增加 ML-DSA-65；抗量子交易签名和账户正在建设和研究中。",
+    "date": "2026-12-18",
+    "text": "Circle's PQ Registry went live on Arc mainnet: an account can record a post-quantum public key (we read the contract's code on mainnet on 2026-12-24). It does not change how a transaction is signed, and Circle says it does not protect funds.",
+    "zh": "Circle 的 PQ Registry 在 Arc 主网上线：账户可以登记一个抗量子公钥（2026-12-24 我们在主网上读到了合约代码）。它不改变交易的签名方式；Circle 写明它不保护资金。",
     "pq": "core",
     "news": {
-     "en": "Circle set out further quantum-resistant plans for Arc, including ML-DSA-65.",
-     "zh": "Circle 公布 Arc 后续抗量子计划，包括 ML-DSA-65。"
+     "en": "Arc accounts can record a quantum-resistant public key in Circle's registry; signing is unchanged.",
+     "zh": "Arc 账户可以在 Circle 的登记处登记抗量子公钥；签名方式不变。"
     }
    },
    "migration": {
@@ -39553,6 +39652,24 @@
      "news": {
       "en": "Tempo merged the specification for quantum-resistant ML-DSA-65 account keys, scheduled for its next upgrade.",
       "zh": "Tempo 合并抗量子的 ML-DSA-65 账户密钥规范，排在下一次升级。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TIP-1196 merged as Scheduled for T15: deposits into a private zone hide the recipient and memo with AES-256 and keccak256 instead of an elliptic-curve scheme, which it calls not post-quantum.",
+     "zh": "TIP-1196 合并，状态为 Scheduled（排在 T15）：存入私密区（Zone）时，用 AES-256 和 keccak256 隐藏收款人和备注，替换提案称为「不抗量子」的椭圆曲线加密。",
+     "status": {
+      "en": "Scheduled; not on any network",
+      "zh": "已排期；未在任何网络启用"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/9817",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Tempo merged quantum-resistant encryption for deposits into private zones, scheduled for its next upgrade.",
+      "zh": "Tempo 合并私密区存入的抗量子加密规范，排在下一次升级。"
      }
     },
     {

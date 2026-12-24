@@ -7,7 +7,7 @@
 const { test, expect } = require('./helpers');
 const { scale, problems } = require('./bigtext');
 
-const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listing/', 'questions/', 'quantum-threat/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/', 'quantum-address-check/'];
+const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listing/', 'questions/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/', 'quantum-address-check/'];
 const CHAINS = ['chains/bitcoin/', 'chains/ethereum/', 'chains/solana/', 'chains/whitechain/'];
 const READ = 680;
 

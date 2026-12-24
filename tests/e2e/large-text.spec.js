@@ -3,7 +3,7 @@
 const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'changes/', 'x/', 'attention/', 'milestones/', 'designers/', 'data/', 'method/', 'listing/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'view/', 'view/stage-1/',
-  'quantum-resistant-blockchains/', 'quantum-threat/', 'ml-dsa/', 'about/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'quantum-address-check/', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'chains/bittensor/', 'chains/qbit/', 'chains/solana/'];
+  'quantum-resistant-blockchains/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'about/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'quantum-address-check/', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'chains/bittensor/', 'chains/qbit/', 'chains/solana/'];
 
 test.describe('Text at 150% on a phone', () => {
   test.use({ viewport: { width: 268, height: 560 } });
