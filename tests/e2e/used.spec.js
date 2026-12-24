@@ -76,7 +76,9 @@ for (const path of ['', 'x/', 'attention/', 'designers/', 'milestones/', 'compar
     const stuck = [];
     for (let i = 0; i < n; i++) {
       const b = page.locator(`[data-op="${i}"]`); if (!(await b.isVisible().catch(() => false))) continue;
-      await b.click(); await page.waitForTimeout(350);
+      // on a slow machine the row inside a sheet that is still sliding away counts as visible, and is gone a moment later: only a button that stays and cannot be pressed is a fault
+      try { await b.click({ timeout: 8000 }); } catch (e) { if (!(await b.isVisible().catch(() => false))) continue; throw e; }
+      await page.waitForTimeout(350);
       const isOpen = () => b.evaluate((e) => (e.tagName === 'SUMMARY' ? e.parentElement.open : e.getAttribute('aria-expanded') === 'true'));
       if (!(await isOpen())) continue;
       const at = await b.evaluate((e) => { const w = document.getElementById(e.getAttribute('aria-controls')) || (e.tagName === 'SUMMARY' ? e.nextElementSibling : null) || e.parentElement.querySelector('[role=listbox], [role=dialog]'); if (!w || !w.getClientRects().length) return null; const q = w.getBoundingClientRect();

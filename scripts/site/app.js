@@ -479,7 +479,7 @@ const UI = {
     any: "Any", group_label: "Group", stage_label: "Stage", fam_label: "Signature family", search_label: "Search",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "Other hash-based", other: "Custom / other", none: "None yet" },
     remove: (x) => `Remove filter: ${x}`, clear_all: "Clear all", clear_filters: "Clear all filters",
-    empty_h: "No chains match these filters.", empty_p: "Remove a filter or try a different search.",
+    empty_h: "No chains match these filters.", nf_hid: (n) => (n > 1 ? "These chains are listed, but not under the filters you chose:" : "This chain is listed, but not under the filters you chose:"), nf_unf: "Show it without the filters", empty_p: "Remove a filter or try a different search.",
     nf_q: (q) => `No chain found for “${q}”.`, nf_hint: "Try the English name or the ticker (such as BTC or ETH).",
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
@@ -875,7 +875,7 @@ const UI = {
     any: "全部", group_label: "分组", stage_label: "阶段", fam_label: "签名类别", search_label: "搜索",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "其他哈希签名", other: "自研 / 其他", none: "尚无" },
     remove: (x) => `移除筛选：${x}`, clear_all: "全部清除", clear_filters: "清除全部筛选",
-    empty_h: "没有符合这些条件的链。", empty_p: "去掉一个筛选条件，或换个搜索词试试。",
+    empty_h: "没有符合这些条件的链。", nf_hid: () => "表里有这条链，只是不符合你选的筛选：", nf_unf: "去掉筛选再看", empty_p: "去掉一个筛选条件，或换个搜索词试试。",
     nf_q: (q) => `没找到这条链：「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。",
     keys_h: "图例",
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
@@ -2120,8 +2120,10 @@ function tableBody() {
     /* a search that only a project pending listing answers: the table never holds it, so say so and link to its page, not a bare "no results" */
     const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
     const wn = watchRows().length;
-    const body = !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
-    html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button></div></td></tr>`;
+    /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing */
+    const hid = state.q.trim() && !wh.length ? find(state.q).hits.filter((h) => h.tier < 5 && listed(h.c)).map((h) => h.c) : [];
+    const body = hid.length ? `<b>${esc(L("nf_hid")(hid.length))}</b><span class="hid">${hid.slice(0, 3).map((c) => chainLink(c)).join(" ")}</span>` : !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
+    html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}${hid.length ? `<button type="button" class="btn" data-unfilter>${esc(L("nf_unf"))}</button>` : `<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button>`}</div></td></tr>`;
   }
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
   /* 0.7.32: what a † means, in the words of a computer's tip, on a phone right over the first cards that carry one: under their group's
@@ -3511,6 +3513,7 @@ function renderHome() {
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true, k !== "q"); q.focus(); return; }
     if (e.target.closest("[data-gowatch]")) { e.preventDefault(); const w = document.getElementById("watchlist"); if (w) w.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); return; }
+    if (e.target.closest("[data-unfilter]")) { reset({ q: state.q }); renderTable(true, true); const to = document.getElementById("chains-h"); if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); } return; }
     if (e.target.closest("[data-clear]")) { reset(); renderTable(true, true); if (!e.target.closest("#fsheet")) { const to = matchMedia("(hover:hover)").matches ? q : document.getElementById("chains-h") || q; if (to !== q) to.tabIndex = -1; to.focus({ preventScroll: true }); } return; } /* 0.7.33: on a touch screen the search box would open the keyboard */
     const an = e.target.closest("[data-am]");
     if (an) { const bx = document.getElementById("am-list"); pickList(an, "[data-am]", bx, () => amList(...an.dataset.am.split("-")));
@@ -5263,10 +5266,10 @@ const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs
 /* a saved chart: the colors resolved (a file has no page styles), a background, and two bottom lines: what is counted, for the interval drawn (day, week or month), and whose it is */
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
-  const foot = (h) => L("at_save_foot")(fmtDate(D.att.end), gran).map((t, i) => `<text x="48" y="${h + 18 + i * 16}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(t)}</text>`).join("");
+  const foot = (h) => L("at_save_foot")(fmtDate(D.att.end), gran).map((t, i) => `<text x="48" y="${h + 18 + i * 20}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(t)}</text>`).join("");
   const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
-  const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 46}" width="1440" height="${(h + 46) * 2}" xmlns="http://www.w3.org/2000/svg"`)
-    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 46}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
+  const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 50}" width="1440" height="${(h + 50) * 2}" xmlns="http://www.w3.org/2000/svg"`)
+    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 50}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   /* an app's own browser (X, Telegram, WeChat, Instagram) cannot download: the picture is shown under the buttons, with the line to press and hold it (as on /make/) */
   const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
@@ -5275,7 +5278,7 @@ function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hold(blob); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
-  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = (h + 46) * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => save(b, "png"), "image/png"); };
+  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = (h + 50) * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => save(b, "png"), "image/png"); };
   img.src = URL.createObjectURL(blob);
 }
 
@@ -6785,7 +6788,7 @@ const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, .
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
 /* 0.7.25: a list (a /view/ page or the table shared with filters) carries no "newest news" line: that line goes only where the page is
    about it (the home page, the milestones, the updates), as scripts/share.py has it; the image maker's own pick of chains keeps it */
-const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
+const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id), ...(cs.length === 1 ? { c: { id: cs[0].id, n: name(cs[0]), s: cs[0].stage } } : {}) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
    chain ids, other spellings]; the default is the one whose schemes the most tracked chains use */
 const mkDz = () => D.dz || [];

@@ -317,4 +317,19 @@ test.describe('Chains table: filters', () => {
     await expect(page.locator('#active [data-unset]')).toHaveCount(0);
     if (!phone) await expect(page.locator('.fbtn[aria-pressed="true"]:not([data-v=""])')).toHaveCount(0);
   });
+
+  test('A chain another filter hides is not "not found": the answer names it and one press shows it', async ({ page, u, lang }) => {
+    await page.goto(u('#chains?stage=3')); // Bitcoin is at stage 2: with stage 3 on, a search for it said "No chain found" and offered Bitcoin
+    await page.locator('#q').fill('btc');
+    const empty = page.locator('#tbody .empty');
+    await expect(empty).toContainText(lang === 'zh' ? '表里有这条链' : 'This chain is listed');
+    await expect(empty.locator('a[href$="/chains/bitcoin/"]')).toHaveCount(1);
+    await empty.locator('[data-unfilter]').click();
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#q')).toHaveValue('btc');
+    // one chain left: its share picture names the chain and speaks of one, not "None of these 1 blockchains has"
+    const f = await page.evaluate(() => { const c = D.chains.find((x) => x.id === 'bitcoin'), s = PQSay.of ? PQSay.of(listFacts([c])) : PQSay.list(listFacts([c])); return [s.h, s.t, s.who]; });
+    expect(f.join(' ')).not.toMatch(/these 1 |这 1 条/);
+    expect(f[1]).toContain(lang === 'zh' ? '比特币还用不上' : 'Bitcoin has no');
+  });
 });

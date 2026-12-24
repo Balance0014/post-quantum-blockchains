@@ -17,6 +17,8 @@ Small faults found by pressing every kind of control on a computer, an Android p
 - Attention page: a shared link keeps the log scale.
 - Home page: a choice of 15 chains or fewer is shown whole; "8 chains" opened a list of six on a phone.
 - Chain pages: closing the badge code brings you back to the button; the page stayed at the top, and on a phone Back left the panel over the page.
+- Home page: a search for a chain that another filter hides says the chain is listed and shows it in one press; it said "No chain found" and offered the same name again.
+- Sharing a list with one chain left: the picture and the text name the chain.
 - QRL: what a holder should do is said in plain words.
 
 **For developers**
