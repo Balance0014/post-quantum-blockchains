@@ -1,0 +1,19 @@
+family,stage,chains,chain_ids
+lattice,1,19,avalanche canton-network celestia cosmos dash dogecoin flare hedera injective internet-computer kaia mantle neo polkadot polygon provenance sonic stacks thorchain
+lattice,2,9,akash bnb-chain cardano monad sei stellar tempo ton x-layer
+lattice,3,7,conflux cronos ethereum solana tezos tron xrp-ledger
+lattice,4,10,aere-network algorand aptos bittensor near nexus q-bitx starknet sui verona
+lattice,5,10,abelian btx cellframe dilithion discrete qrl quantaureum quantumcoin quantus tidecoin
+hash,1,15,bitcoin-cash bitcoin-sv dash dogecoin flare kaia kaspa kusama mantle polkadot polygon sonic stacks xdc-network zano
+hash,2,11,arc bitcoin bnb-chain cardano ethereum-classic hyperliquid monad sei tempo ton x-layer
+hash,3,5,conflux ethereum tezos tron xrp-ledger
+hash,4,9,aere-network aptos bittensor nervos-ckb pearl starknet sui verona zcash
+hash,5,8,btx cellframe midstate minima mochimo qbit qrl quantus
+multivariate,1,1,neo
+multivariate,3,1,xrp-ledger
+multivariate,5,1,raqcoin
+isogeny,1,1,neo
+proof_instead_of_signature,5,3,neptune-cash neptune-privacy parano1d
+not_chosen_yet,0,19,adi arweave beam bittorrent-chain bitway fetch-ai gate-layer gnosis kcc kite-2 memecore pi-network plasma ritual soon stable theta vechain whitechain
+not_chosen_yet,1,10,beldex decred filecoin iota litecoin mina monero nimiq ozone-chain terra-classic
+not_chosen_yet,2,2,aztec midnight

@@ -277,5 +277,15 @@
   "en": "Works only on a development network; mainnet accounts have not changed.",
   "zh": "只在开发网络上能用，主网账户没有变。",
   "src": "hold.today"
+ },
+ "arc": {
+  "stage": 2,
+  "en": "Its own documentation calls the feature experimental.",
+  "zh": "它自己的文档把这项功能标为实验性。",
+  "src": "four.watch, hold.today",
+  "hook": {
+   "en": "Contracts on Arc's mainnet can check a quantum-resistant signature, but accounts cannot sign with one yet.",
+   "zh": "Arc 主网上的合约已能验证抗量子签名，但账户还不能用它签名。"
+  }
  }
 }

@@ -2683,7 +2683,7 @@ def econ_views(E, ids, notes):
         v = {'cons': {'v': e['consensus'], 'src': src('consensus', 'consensus_detail')},
              'issue': {'v': e['issuance'], 'src': src('issuance', 'issuance_detail')},
              'burn': {'v': burn, 'src': src('burn')},
-             'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx')), **({'nocoin': 1} if e.get('no_coin') else {})}, 'checked': e['checked_at'], 'note': None}
+             'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx')), **({'nocoin': 1} if e.get('no_coin') else {})}, **({'nc': 1} if S.nobody_holds({'id': cid}) else {}), 'checked': e['checked_at'], 'note': None}
         if det and det != v['cons']['src']:
             v['cons']['src2'] = det
         # an evidence row may name its source ("label", both languages) where two sources on one page would read the same

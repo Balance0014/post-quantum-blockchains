@@ -4281,7 +4281,8 @@
      "url": "https://docs.arc.io/arc/concepts/stable-fee-design",
      "quote": "Arc doesn't burn the base fee."
     }
-   ]
+   ],
+   "coin_public": false
   },
   "tempo": {
    "name": "Tempo",

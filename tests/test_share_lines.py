@@ -45,7 +45,7 @@ class ShareLines(unittest.TestCase):
                 self.assertIs(e.get('news', False), False, 'news is only ever false: leave this chain\'s news out of its share text')
                 for lang in ('en', 'zh'):  # hook: where the stage's own first line would mislead (scripts/share.py hook_of); it names the limit: not confirmed by us, testnet only, or switched off
                     h = (e.get('hook') or {}).get(lang)
-                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|testnet only|switched off|没有核实|只限测试网|没打开', h) and not BANNED.search(h), h)
+                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|testnet only|switched off|cannot sign with one|没有核实|只限测试网|没打开|不能用它签名', h) and not BANNED.search(h), h)
 
     def test_plain_words_one_or_two_sentences_in_each_language(self):
         for i, e in self.lines.items():

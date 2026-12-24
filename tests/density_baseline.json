@@ -891,7 +891,7 @@
  "en /chains/x-layer/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 2,
+  "long": 3,
   "phrases": 2,
   "repeated": 0,
   "src_alone": 2
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 52,
+  "ext_links": 53,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1963,7 +1963,7 @@
  "zh /chains/x-layer/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 3,
+  "long": 4,
   "phrases": 8,
   "repeated": 0,
   "src_alone": 2
@@ -2036,7 +2036,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 78,
-  "phrases": 31,
+  "phrases": 33,
   "repeated": 8,
   "src_alone": 0
  },
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 52,
+  "ext_links": 53,
   "long": 1,
   "phrases": 1,
   "repeated": 1,

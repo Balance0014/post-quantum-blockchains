@@ -2530,8 +2530,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Added on 24 Dec 2026. Tempo merged account keys with ML-DSA-65 and SLH-DSA-SHAKE-128s, scheduled for its next upgrade. No network has switched them on.",
-     "zh": "2026-12-24 收录。Tempo 合并了 ML-DSA-65 和 SLH-DSA-SHAKE-128s 账户密钥，排在下一次升级。还没有任何网络启用。"
+     "en": "Added on 24 Dec 2026. Tempo merged account keys with ML-DSA-65 and SLH-DSA-SHAKE-128s and set them for 7 January 2027 on testnet and 12 January on mainnet. No network has switched them on.",
+     "zh": "2026-12-24 收录。Tempo 合并了 ML-DSA-65 和 SLH-DSA-SHAKE-128s 账户密钥，排定测试网 2027-01-07、主网 2027-01-12 启用。目前还没有任何网络启用。"
     }
    ]
   },

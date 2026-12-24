@@ -2061,7 +2061,7 @@
     }
    },
    "now": {
-    "date": "2026-12-21"
+    "date": "2026-12-11"
    },
    "need": {
     "en": "The T15 upgrade switched on in the public testnet, with post-quantum account keys",
@@ -2069,12 +2069,21 @@
    },
    "targets": [
     {
-     "date": "2027-01",
+     "date": "2027-01-07",
+     "due": "testnet",
+     "zh": "公开测试网启用抗量子账户密钥",
+     "en": "Post-quantum account keys on the public testnet",
+     "set_by": "team",
+     "url": "https://github.com/tempoxyz/tempo/pull/10081",
+     "checked": true
+    },
+    {
+     "date": "2027-01-12",
      "due": "mainnet",
      "zh": "抗量子账户密钥",
      "en": "Post-quantum account keys",
      "set_by": "team",
-     "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+     "url": "https://github.com/tempoxyz/tempo/pull/10081",
      "checked": true
     },
     {

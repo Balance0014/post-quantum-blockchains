@@ -174,11 +174,23 @@ def expo_of(v, lang):
     return dict(out, a=f'{num}{unit[0].upper()} {tk}', b=f'{num} {unit} {tk}')
 
 
+def nobody_holds(v):
+    """A chain whose own coin nobody can hold: it has none (Tempo), or the coin is minted and not public (Arc): data/token-economics.json
+    no_coin, or coin_public false. Its share text speaks to its users, not to holders."""
+    global _ECON
+    if _ECON is None:
+        _ECON = json.loads((ROOT / 'data' / 'token-economics.json').read_text(encoding='utf-8'))
+    e = _ECON['chains'].get(v['id']) or {}
+    return bool(e.get('no_coin')) or e.get('coin_public') is False
+
+
 def mini(v, lang):
     """One chain as PQSay reads it: id, shown name, stage, use_of and its exposure figure."""
     c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v)}
     if test_kind(v, lang):
         c['tk'] = test_kind(v, lang)
+    if nobody_holds(v):
+        c['nc'] = 1
     x = expo_of(v, lang)
     return dict(c, x=x) if x else c
 
@@ -223,6 +235,7 @@ def latest_of(vs, asof, lang):
 
 
 _LINES = None
+_ECON = None
 STALE = set()  # ids whose line in data/share-lines.json no longer fits the entry (printed by the build)
 
 
@@ -583,7 +596,7 @@ def _day(d, lang):
 
 
 def chain_mini(v, lang):
-    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {})}
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}), **({'nc': 1} if nobody_holds(v) else {})}
     if v.get('ticker'):
         c['k'] = v['ticker']
     return c

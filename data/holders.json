@@ -3401,8 +3401,8 @@
    "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
   },
   "signal": {
-   "en": "T15 switched on in the Moderato testnet, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
-   "zh": "Moderato 测试网启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
+   "en": "T15 switched on in the Moderato testnet, set for 7 January 2027, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
+   "zh": "Moderato 测试网按计划在 2027-01-07 启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
   },
   "action": {
    "en": "Configurable accounts are live, so an owner can later be changed to a post-quantum key at the same address. There is no post-quantum key to add yet.",
@@ -3418,8 +3418,8 @@
    "zh": "secp256k1、P-256 和通行密钥"
   },
   "when": {
-   "en": "Target: January 2027 for post-quantum signers; post-quantum security by the end of Q1 2027.",
-   "zh": "目标：2027 年 1 月上抗量子签名；2027 年第一季度末完成抗量子升级。"
+   "en": "Target: 12 January 2027 on mainnet for post-quantum account keys; the whole upgrade by the end of Q1 2027.",
+   "zh": "目标：2027-01-12 主网启用抗量子账户密钥；2027 年第一季度末完成整个升级。"
   }
  },
  "iceroot": {

@@ -38247,8 +38247,8 @@
     "zh": "账户可以换密钥，地址不变。第二种方案 SLH-DSA 预留了编号，要做网络升级才能启用。"
    },
    "note": {
-    "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. Its two wallet apps are closed source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
-    "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。两个钱包应用不公开源码。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+    "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
+    "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
    },
    "four": {
     "today": {
@@ -38256,8 +38256,8 @@
      "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
     },
     "watch": {
-     "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. Its two wallet apps are closed source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
-     "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。两个钱包应用不公开源码。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+     "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
+     "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
     },
     "can": {
      "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose.",
@@ -38320,6 +38320,10 @@
     {
      "label": "SPEC.md: key rotation with the address unchanged",
      "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/SPEC.md#L157"
+    },
+    {
+     "label": "Blazar Wallet downloads: binaries only, no source",
+     "url": "https://github.com/cannergtfo-commits/blazar-wallet-downloads"
     }
    ],
    "network": {
@@ -38653,7 +38657,7 @@
    "stage": 2,
    "stage_basis": {
     "en": "Arc's node code and documentation specify an SLH-DSA-SHA2-128s check for contracts, live on mainnet; Arc has no proposal process. Accounts still sign with ECDSA.",
-    "zh": "Arc 的节点代码和文档写明了供合约使用的 SLH-DSA-SHA2-128s 验签，主网已可调用；Arc 没有提案流程。转账还在用 ECDSA。"
+    "zh": "Arc 的节点代码和文档写明了供合约使用的 SLH-DSA-SHA2-128s 验签，主网已可调用；Arc 没有提案流程。账户签名用的还是 ECDSA。"
    },
    "algo": {
     "en": "Verification precompile that contracts can call: SLH-DSA-SHA2-128s (FIPS 205), on mainnet",
@@ -38860,8 +38864,8 @@
    "coingecko_id": null,
    "stage": 2,
    "stage_basis": {
-    "en": "TIP-1190 (SLH-DSA-SHAKE-128s) and TIP-1193 (ML-DSA-65) are merged into Tempo's proposal repository as Scheduled for the T15 upgrade, which is not yet on any network.",
-    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）和 TIP-1193（ML-DSA-65）已以 Scheduled 状态合并进 Tempo 提案库，排在 T15 升级；该升级尚未在任何网络启用。"
+    "en": "TIP-1190 (SLH-DSA-SHAKE-128s) was merged into Tempo's proposal repository on 11 December, TIP-1193 (ML-DSA-65) on 21 December; both wait for the T15 upgrade, on no network yet.",
+    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）12 月 11 日合并进 Tempo 提案库，TIP-1193（ML-DSA-65）12 月 21 日合并；两份都排在 T15 升级，目前没有任何网络启用。"
    },
    "algo": {
     "en": "Merged, not yet switched on: ML-DSA-65 (FIPS 204) and SLH-DSA-SHAKE-128s (FIPS 205) account keys",
@@ -38886,16 +38890,16 @@
      "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
     },
     "watch": {
-     "en": "The specifications and code are merged, but T15 is in neither network's upgrade schedule. Tempo says January for the new signers, with no day.",
-     "zh": "规范和代码已合并，但两个网络的升级时间表里都还没有 T15。Tempo 说新签名方式在 1 月，没有给日期。"
+     "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 24 December both networks still reported T14 as the last upgrade in their schedules.",
+     "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 24 日两个网络自己报出的升级时间表都还只到 T14。"
     },
     "can": {
      "en": "Configurable accounts are live, so an owner can later be changed to a post-quantum key at the same address. There is no post-quantum key to add yet.",
      "zh": "可配置账户已上线，以后可以在同一地址把所有者换成抗量子密钥。目前还没有可添加的抗量子密钥。"
     },
     "next": {
-     "en": "T15 switched on in the Moderato testnet, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
-     "zh": "Moderato 测试网启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
+     "en": "T15 switched on in the Moderato testnet, set for 7 January 2027, with ML-DSA-65 and SLH-DSA-SHAKE-128s signatures, would mean stage 3.",
+     "zh": "Moderato 测试网按计划在 2027-01-07 启用带 ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名的 T15，即到阶段 3。"
     }
    },
    "milestones": [
@@ -38913,21 +38917,21 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Tempo plans to make quantum-resistant signatures its default by the end of March 2027.",
-      "zh": "Tempo 计划在 2027 年 3 月底前默认用抗量子签名。"
+      "en": "Tempo plans to finish its quantum-resistant upgrade of accounts, private deposits and consensus by the end of March 2027.",
+      "zh": "Tempo 计划在 2027 年 3 月底前完成账户、私密存入和共识的抗量子升级。"
      }
     },
     {
      "date": "2026-12-11",
      "type": "code",
      "grade": "primary",
-     "name": "ML-DSA-65 and SLH-DSA-SHAKE-128s signatures merged into the Tempo node code (pull requests #9781 and #9866).",
-     "zh": "ML-DSA-65 和 SLH-DSA-SHAKE-128s 签名合并进 Tempo 节点代码（PR #9781、#9866）。",
+     "name": "TIP-1190 (SLH-DSA-SHAKE-128s) merged as a Draft together with its node code (pull request #9781); the ML-DSA-65 code merged the same day (#9866).",
+     "zh": "TIP-1190（SLH-DSA-SHAKE-128s）以草案状态随节点代码合并（PR #9781）；ML-DSA-65 的代码同日合并（#9866）。",
      "status": {
       "en": "Merged; not activated",
       "zh": "已合并；未启用"
      },
-     "source_url": "https://github.com/tempoxyz/tempo/pull/9866",
+     "source_url": "https://github.com/tempoxyz/tempo/pull/9781",
      "verified": true,
      "pq": "core",
      "news": {
@@ -38939,8 +38943,8 @@
      "date": "2026-12-21",
      "type": "proposal",
      "grade": "primary",
-     "name": "TIP-1190 and TIP-1193, the post-quantum key types, merged as Scheduled for T15.",
-     "zh": "抗量子密钥类型 TIP-1190 和 TIP-1193 合并，状态为 Scheduled（排在 T15）。",
+     "name": "TIP-1193 (ML-DSA-65) merged as Scheduled for T15; TIP-1190 was rewritten the same day.",
+     "zh": "TIP-1193（ML-DSA-65）合并，状态为 Scheduled（排在 T15）；TIP-1190 同日改写。",
      "status": {
       "en": "Scheduled; not on any network",
       "zh": "已排期；未在任何网络启用"
@@ -38949,8 +38953,26 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Tempo merged the specifications for quantum-resistant account keys, scheduled for its next upgrade.",
-      "zh": "Tempo 合并抗量子账户密钥规范，排在下一次升级。"
+      "en": "Tempo merged the specification for quantum-resistant ML-DSA-65 account keys, scheduled for its next upgrade.",
+      "zh": "Tempo 合并抗量子的 ML-DSA-65 账户密钥规范，排在下一次升级。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "The node code sets the T15 upgrade for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet (pull request #10081).",
+     "zh": "节点代码把 T15 升级排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）（PR #10081）。",
+     "status": {
+      "en": "Scheduled; not on any network",
+      "zh": "已排期；未在任何网络启用"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/10081",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Tempo set dates for quantum-resistant account keys: 7 January 2027 on testnet, 12 January on mainnet.",
+      "zh": "Tempo 排定抗量子账户密钥的启用日：测试网 2027-01-07，主网 2027-01-12。"
      }
     }
    ],
@@ -38966,7 +38988,9 @@
     "https://tempo.com/blog/tempo-is-going-post-quantum/",
     "https://tempo.com/post-quantum/",
     "https://docs.tempo.xyz/docs/concepts/fees",
-    "https://tempo.xyz/developers/docs/protocol/blockspace/consensus"
+    "https://tempo.xyz/developers/docs/protocol/blockspace/consensus",
+    "https://github.com/tempoxyz/tempo/pull/10081",
+    "https://github.com/tempoxyz/tempo/pull/9781"
    ],
    "basis_cite": {
     "url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md",
@@ -39035,8 +39059,8 @@
     }
    ],
    "note": {
-    "en": "The specifications and code are merged, but T15 is in neither network's upgrade schedule. Tempo says January for the new signers, with no day.",
-    "zh": "规范和代码已合并，但两个网络的升级时间表里都还没有 T15。Tempo 说新签名方式在 1 月，没有给日期。"
+    "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 24 December both networks still reported T14 as the last upgrade in their schedules.",
+    "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 24 日两个网络自己报出的升级时间表都还只到 T14。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature can authorize a transaction on Tempo mainnet or testnet yet. Both run the T14 upgrade; the post-quantum keys come with T15.",
@@ -39044,13 +39068,13 @@
    },
    "stage_label": "Proposal",
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "TIP-1190 and TIP-1193, the post-quantum key types, merged as Scheduled for T15.",
-    "zh": "抗量子密钥类型 TIP-1190 和 TIP-1193 合并，状态为 Scheduled（排在 T15）。",
+    "date": "2026-12-23",
+    "text": "The node code sets the T15 upgrade for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet (pull request #10081).",
+    "zh": "节点代码把 T15 升级排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）（PR #10081）。",
     "pq": "core",
     "news": {
-     "en": "Tempo merged the specifications for quantum-resistant account keys, scheduled for its next upgrade.",
-     "zh": "Tempo 合并抗量子账户密钥规范，排在下一次升级。"
+     "en": "Tempo set dates for quantum-resistant account keys: 7 January 2027 on testnet, 12 January on mainnet.",
+     "zh": "Tempo 排定抗量子账户密钥的启用日：测试网 2027-01-07，主网 2027-01-12。"
     }
    },
    "migration": {
