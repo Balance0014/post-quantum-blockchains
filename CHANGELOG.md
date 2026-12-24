@@ -21,8 +21,9 @@ The list of chains starts on the first screen and fits many more chains on it, t
 - New: IoTeX at stage 2 (five draft proposals merged on 16 December, part of the code merged, nothing switched on). At stage 1: Casper, Syscoin, Firo, Nexa, Core and Qubic, which have published plans or first code.
 - Aragon, a third party, says its post-quantum multisig for teams is live on Ethereum, Polygon and Monad (22 December). It does not change a stage.
 - Sei Labs reported its own benchmark with ML-DSA-44 and 40 validators (23 December); it is not a public testnet. ML-DSA-44 is switched on in Aptos's devnet, and still off on its testnet and mainnet.
+- Corrected: the Cronos page said Cronos (EVM) had no plan for account keys. Its team said on 25 November that accounts will follow Ethereum's scheme once that is final.
 - Aztec's roadmap gives two dates for full post-quantum security, the first quarter of 2027 and the end of 2027; the page now says so.
-- "On X" has 26 more posts by official accounts and core developers, with the first ones for Hyperliquid, Neo, Dash and Aztec.
+- "On X" has 31 more posts by official accounts and core developers, with the first ones for Hyperliquid, Neo, Dash and Aztec.
 - The page on government deadlines has NIST's statement of 3 December 2026: a revised, more aggressive timeline for retiring quantum-vulnerable cryptography will come soon. Our daily watch had not read that page of NIST's; now it does.
 
 **Under the hood**

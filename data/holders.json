@@ -1511,8 +1511,8 @@
    "zh": "主网还没有：Cronos（EVM）和 Cronos POS 链的账户都用 secp256k1 签名。"
   },
   "signal": {
-   "en": "Watch for the version 9 upgrade of Cronos POS Chain, targeted for 12 January 2027. For Cronos (EVM), watch for any plan for account keys; none is published.",
-   "zh": "关注 Cronos POS 链的第 9 版升级，目标是 2027 年 1 月 12 日。Cronos（EVM）关注有没有账户密钥的计划，目前没有公布。"
+   "en": "Watch for the version 9 upgrade of Cronos POS Chain, targeted for 12 January 2027. Accounts on Cronos (EVM) are to follow Ethereum's EIP-8141 once it is final.",
+   "zh": "关注 Cronos POS 链的第 9 版升级，目标是 2027 年 1 月 12 日。Cronos（EVM）的账户要等以太坊的 EIP-8141 定稿后跟进。"
   },
   "action": {
    "en": "Nothing to do now. Existing accounts are not affected; the new keys need a new account.",
@@ -1528,8 +1528,8 @@
    "zh": "secp256k1"
   },
   "when": {
-   "en": "Target: Cronos POS Chain mainnet on 12 January 2027; none for Cronos (EVM).",
-   "zh": "目标：Cronos POS 链主网 2027-01-12；Cronos（EVM）没有。"
+   "en": "Target: Cronos POS Chain mainnet on 12 January 2027; no date for Cronos (EVM).",
+   "zh": "目标：Cronos POS 链主网 2027-01-12；Cronos（EVM）没有日期。"
   }
  },
  "mantle": {

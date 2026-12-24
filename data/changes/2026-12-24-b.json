@@ -2,12 +2,31 @@
  "date": "2026-12-24",
  "kind": "corrections",
  "version": "0.7.33",
- "about": "Seven chains added on 2026-12-24, each read at its source, and facts from that morning's news on six chains. Written by hand, not by the patrol.",
+ "about": "Seven chains added on 2026-12-24, each read at its source, and facts from that morning's news on seven chains. Written by hand, not by the patrol.",
  "title": {
   "en": "Seven chains added: IoTeX at stage 2; Casper, Syscoin, Firo, Nexa, Core and Qubic at stage 1",
   "zh": "新增 7 条链：IoTeX 在阶段 2，Casper、Syscoin、Firo、Nexa、Core、Qubic 在阶段 1"
  },
  "chains": [
+  {
+   "short": {
+    "en": "Plan for accounts on Cronos (EVM) corrected",
+    "zh": "更正 Cronos（EVM）账户的计划"
+   },
+   "chain": "cronos",
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 25 Nov 2026 row: Cronos's own order for version 1.9 of Cronos (EVM).",
+     "zh": "补上 2026-11-25 一行：Cronos 自己公布的 Cronos（EVM）v1.9 推进顺序。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said Cronos (EVM) had no plan for account keys. Its team says accounts will follow Ethereum's scheme once that is final.",
+     "zh": "更正：页面原来写 Cronos（EVM）没有账户密钥的计划。官方说账户会等以太坊的方案定稿后跟进。"
+    }
+   ]
+  },
   {
    "chain": "polygon",
    "short": {
