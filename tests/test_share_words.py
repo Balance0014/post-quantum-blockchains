@@ -142,7 +142,7 @@ for v in views:
         check(not fig or S.FIG_PCT.match(fig) or S.expo_of(v, lang), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
 # nothing about today's data is written into the words: no chain's name (0.7.31: but for the two pages whose subject is Bitcoin or Ethereum)
 OWN = r'\n    (?:"ethereum-layer-2"|"did-ai-break-bitcoin"|"quantum-address-check"|addr): \(f?\) => .*?(?=\n    (?:"[\w-]+"|\w+): |\n    /\*)'
-check(len(re.findall(OWN, SAY, flags=re.S)) == 3, 'say.js: the words of the layer 2 page, the address check and its result were not found')
+check(len(re.findall(OWN, SAY, flags=re.S)) == 4, 'say.js: the words of the layer 2 page, the page on AI and Bitcoin, the address check and its result were not found')
 for v in views:
     if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', re.sub(OWN, '', SAY, flags=re.S), flags=re.S)):
         check(v['name'] in ('Falcon',), f'say.js names {v["name"]}')
