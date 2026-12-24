@@ -1778,8 +1778,8 @@
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX target: account tests on testnet 15 to 23 Dec 2026, no result published yet. Mainnet: to be confirmed.",
-   "zh": "OKX 目标：12 月 15 至 23 日在测试网试账户，还没公布结果；主网待定。"
+   "en": "OKX's target for testnet account tests, 15 to 23 Dec 2026, passed with no public result. Mainnet: to be confirmed.",
+   "zh": "OKX 目标是 12 月 15 至 23 日在测试网试账户，时间已过，没公布结果；主网待定。"
   }
  },
  "bitway": {
@@ -3520,12 +3520,12 @@
    "zh": "Firo 上还不能使用抗量子签名。透明币用 ECDSA（secp256k1），Spark 依赖椭圆曲线。"
   },
   "signal": {
-   "en": "A proof of concept with benchmarks for the new proofs. No date is given.",
-   "zh": "新证明方式的概念验证和性能数据。没有给出日期。"
+   "en": "Post-quantum transparent addresses, which the team expects by about April 2027.",
+   "zh": "抗量子透明地址，团队预计 2027 年 4 月前后做好。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses.",
-   "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。"
+   "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade will need Spark coins moved to a new pool.",
+   "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，会需要把 Spark 里的币转到新池子。"
   },
   "stage": 1,
   "answer": {

@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 56,
+  "ext_links": 58,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1026,9 +1026,9 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 56,
-  "long": 74,
-  "phrases": 47,
+  "ext_links": 58,
+  "long": 77,
+  "phrases": 49,
   "repeated": 4,
   "src_alone": 0
  },
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 56,
+  "ext_links": 58,
   "long": 1,
   "phrases": 1,
   "repeated": 1,
@@ -2098,8 +2098,8 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 56,
-  "long": 91,
+  "ext_links": 58,
+  "long": 95,
   "phrases": 39,
   "repeated": 2,
   "src_alone": 0

@@ -2,10 +2,11 @@
 
   python3 scripts/official_watch.py [--report report.md]
 
-Reads three public sources (tested 2026-12-02; data/authority-timeline.json lists the endpoints it tried under 'feeds'):
+Reads four public sources (tested 2026-12-02; data/authority-timeline.json lists the endpoints it tried under 'feeds'):
   - the Federal Register JSON API (presidential documents, FIPS approval notices)
   - the CSRC publication search page (NIST reports and standards, final and draft; CSRC has no feed, so the page is read)
   - the NIST news RSS feed (NIST announcements), titles about post-quantum cryptography
+  - the pages under nist.gov/pqc (statements that appear in neither of the two above)
 Anything dated on or after the day the timeline was last researched (its checked_at; earlier documents were
 already weighed then) that is not on the timeline, not already a candidate and not dismissed is added to
 data/authority-candidates.json for a person to review. Nothing here changes the page: a person checks each candidate
@@ -79,7 +80,18 @@ def nist_news():
     return out
 
 
-SOURCES = (('Federal Register API', federal_register), ('CSRC publication search', csrc), ('NIST news RSS', nist_news))
+def nist_pqc():
+    """Statements NIST puts under nist.gov/pqc: neither the news feed nor the CSRC search has them (the statement of 3 December 2026 was found three weeks late)."""
+    page, _ = http('https://www.nist.gov/pqc', headers={'Accept': 'text/html'})
+    out = {}
+    for path, title in re.findall(r'<a [^>]*href="(?:https://www\.nist\.gov)?(/pqc/[^"#?]+)"[^>]*>(.*?)</a>', page, re.S):
+        title = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', title)).split())
+        if title and len(title) > len(out.get(path, '')):
+            out[path] = title
+    return [{'date': None, 'title': t, 'url': 'https://www.nist.gov' + p, 'agency': 'NIST', 'kind': 'statement'} for p, t in sorted(out.items())]
+
+
+SOURCES = (('Federal Register API', federal_register), ('CSRC publication search', csrc), ('NIST news RSS', nist_news), ('NIST post-quantum page', nist_pqc))
 
 
 def norm_url(u):

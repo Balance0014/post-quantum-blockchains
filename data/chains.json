@@ -39843,8 +39843,8 @@
      "zh": "IoTeX 主网上还不能使用抗量子签名。五份提案是草案，已合并的代码尚未启用。交易用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "IoTeX's blog targets March 2027. IIP-63 says such dates are planning goals, not binding.",
-     "zh": "IoTeX 博客的目标是 2027 年 3 月。IIP-63 说明这类日期只是规划目标，不具约束力。"
+     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. An open change to IIP-64 (pull request #98) would move the account design to Ethereum's EIP-8141.",
+     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。IIP-64 有一处未合并的改动（PR #98），要把账户设计换成以太坊的 EIP-8141。"
     },
     "can": {
      "en": "There is no post-quantum step to take now.",
@@ -39966,8 +39966,8 @@
     "view_url": "https://iotexscan.io/"
    },
    "intro": {
-    "en": "IoTeX is an Ethereum-compatible layer 1 whose 36 delegates produce blocks in turn (Roll-DPoS). Its mainnet has run since April 2019.",
-    "zh": "IoTeX 是兼容以太坊的一层链，由 36 个代表轮流出块（Roll-DPoS）。主网自 2019 年 4 月运行。"
+    "en": "IoTeX is an Ethereum-compatible layer 1 with 36 consensus delegates, of which 24 produce blocks in each epoch (Roll-DPoS). Its mainnet has run since April 2019.",
+    "zh": "IoTeX 是兼容以太坊的一层链，有 36 个共识代表，每个周期由其中 24 个出块（Roll-DPoS）。主网自 2019 年 4 月运行。"
    },
    "intro_sources": [
     "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/"
@@ -40015,7 +40015,6 @@
      "params": "XMSS-SHA2_16_192",
      "param_std": true,
      "track": "hash",
-     "basis": "SP 800-208",
      "role": "proposed",
      "since": {
       "en": "Draft merged 2026-12-16",
@@ -40024,14 +40023,14 @@
      "since_date": "2026-12-16",
      "source": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-66.md",
      "note": {
-      "en": "For block and vote signing by validators only.",
-      "zh": "仅用于验证者的出块和投票签名。"
+      "en": "For block and vote signing by validators only. Keys stay in software, so the proposal itself claims no full SP 800-208 compliance.",
+      "zh": "仅用于验证者的出块和投票签名。密钥放在软件里，提案自己写明不算完整符合 SP 800-208。"
      }
     }
    ],
    "note": {
-    "en": "IoTeX's blog targets March 2027. IIP-63 says such dates are planning goals, not binding.",
-    "zh": "IoTeX 博客的目标是 2027 年 3 月。IIP-63 说明这类日期只是规划目标，不具约束力。"
+    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. An open change to IIP-64 (pull request #98) would move the account design to Ethereum's EIP-8141.",
+    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。IIP-64 有一处未合并的改动（PR #98），要把账户设计换成以太坊的 EIP-8141。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on IoTeX mainnet. The five proposals are drafts, and the merged code is not switched on. Transactions use ECDSA (secp256k1).",
@@ -40076,7 +40075,7 @@
    "coingecko_id": "casper-network",
    "stage": 1,
    "stage_basis": {
-    "en": "Casper's own roadmap targets post-quantum accounts on mainnet in Q1 2027, shown on a Quantum DevNet. No public proposal or public test network was found.",
+    "en": "Casper's own roadmap targets post-quantum accounts on mainnet in Q1 2027, and it has shown them on a Quantum DevNet. No public proposal or public test network was found.",
     "zh": "Casper 官方路线图计划 2027 年第一季度在主网支持抗量子账户，并在 Quantum DevNet 上做了演示。没查到公开提案或公开测试网。"
    },
    "algo": {
@@ -40325,8 +40324,8 @@
      "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "SHRINCS is not a NIST standard. It keeps signing state, so wallets must track which slots are used.",
-     "zh": "SHRINCS 不是 NIST 标准。它有签名状态，钱包必须记录已用过的槽位。"
+     "en": "SHRINCS is not a NIST standard. Its compact signature keeps state, so a wallet must track the slots it has used; the larger stateless form does not need that.",
+     "zh": "SHRINCS 不是 NIST 标准。它的紧凑签名有状态，钱包必须记录已用过的槽位；较大的无状态签名不需要。"
     },
     "can": {
      "en": "There is no post-quantum step to take on mainnet now.",
@@ -40448,8 +40447,8 @@
     }
    ],
    "note": {
-    "en": "SHRINCS is not a NIST standard. It keeps signing state, so wallets must track which slots are used.",
-    "zh": "SHRINCS 不是 NIST 标准。它有签名状态，钱包必须记录已用过的槽位。"
+    "en": "SHRINCS is not a NIST standard. Its compact signature keeps state, so a wallet must track the slots it has used; the larger stateless form does not need that.",
+    "zh": "SHRINCS 不是 NIST 标准。它的紧凑签名有状态，钱包必须记录已用过的槽位；较大的无状态签名不需要。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1).",
@@ -40486,12 +40485,12 @@
    "coingecko_id": "zcoin",
    "stage": 1,
    "stage_basis": {
-    "en": "Firo's official roadmap lists a quantum-resistant Spark, and its team is researching a successor protocol. No post-quantum code or proposal is merged.",
-    "zh": "Firo 官方路线图列有抗量子版 Spark，团队正在研究后继协议。没有合并任何抗量子代码或提案。"
+    "en": "Firo's team plans post-quantum transparent addresses first, then a post-quantum successor to Spark, its private payment protocol. No post-quantum code or proposal is merged.",
+    "zh": "Firo 团队计划先做抗量子透明地址，再做隐私支付协议 Spark 的抗量子后继版本。没有合并任何抗量子代码或提案。"
    },
    "algo": {
-    "en": "None yet (research on lattice-based membership proofs for a Spark successor)",
-    "zh": "尚无（在研究用于 Spark 后继协议的格基成员证明）"
+    "en": "None yet (transparent addresses: SHRINCS or Zcash's design, undecided; a lattice-based Spark successor in research)",
+    "zh": "尚无（透明地址在 SHRINCS 和 Zcash 的方案之间选；Spark 后继协议研究格基证明）"
    },
    "algo_chips": [
     "none"
@@ -40512,16 +40511,16 @@
      "zh": "Firo 上还不能使用抗量子签名。透明币用 ECDSA（secp256k1），Spark 依赖椭圆曲线。"
     },
     "watch": {
-     "en": "The team's plan says the successor comes first; its interim document is marked work in progress. Masternode signatures (BLS) have no efficient replacement yet.",
-     "zh": "团队的方案是先做后继协议；相关文档标注为进行中。主节点签名（BLS）还没有高效的替代方案。"
+     "en": "The signature for transparent addresses is not chosen yet: SHRINCS, which is hash-based, or Zcash's design. Masternode signatures (BLS) have no ready replacement; one option is to return to pure proof of work.",
+     "zh": "透明地址用哪种签名还没定：基于哈希的 SHRINCS，或 Zcash 的方案。主节点签名（BLS）没有现成的替代，一个选项是退回纯工作量证明。"
     },
     "can": {
-     "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses.",
-     "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。"
+     "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade will need Spark coins moved to a new pool.",
+     "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，会需要把 Spark 里的币转到新池子。"
     },
     "next": {
-     "en": "A proof of concept with benchmarks for the new proofs. No date is given.",
-     "zh": "新证明方式的概念验证和性能数据。没有给出日期。"
+     "en": "Post-quantum transparent addresses, which the team expects by about April 2027.",
+     "zh": "抗量子透明地址，团队预计 2027 年 4 月前后做好。"
     }
    },
    "milestones": [
@@ -40577,6 +40576,24 @@
      "news": {
       "en": "The Firo team reported lattice research toward a quantum-resistant Spark.",
       "zh": "Firo 团队公布面向抗量子版 Spark 的格密码研究。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "Firo's team lists its next steps: a move to the P-384 curve by the end of the first quarter of 2027 (not post-quantum), post-quantum transparent addresses within 3 to 4 months or sooner, and a lattice-based successor to Spark by the end of 2027. The dates are its estimates.",
+     "zh": "Firo 团队列出下一步：2027 年第一季度末前换到 P-384 曲线（不抗量子），3 至 4 个月内或更早做出抗量子透明地址，2027 年底前迁到格基的 Spark 后继协议。日期都是它的估计。",
+     "status": {
+      "en": "Plan with estimated dates",
+      "zh": "计划，日期为估计"
+     },
+     "source_url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Firo's team estimates quantum-resistant transparent addresses in 3 to 4 months and a quantum-resistant Spark by the end of 2027.",
+      "zh": "Firo 团队估计 3 至 4 个月内做出抗量子透明地址，2027 年底前换上抗量子版 Spark。"
      }
     }
    ],
@@ -40646,8 +40663,8 @@
    ],
    "sig_sets": [],
    "note": {
-    "en": "The team's plan says the successor comes first; its interim document is marked work in progress. Masternode signatures (BLS) have no efficient replacement yet.",
-    "zh": "团队的方案是先做后继协议；相关文档标注为进行中。主节点签名（BLS）还没有高效的替代方案。"
+    "en": "The signature for transparent addresses is not chosen yet: SHRINCS, which is hash-based, or Zcash's design. Masternode signatures (BLS) have no ready replacement; one option is to return to pure proof of work.",
+    "zh": "透明地址用哪种签名还没定：基于哈希的 SHRINCS，或 Zcash 的方案。主节点签名（BLS）没有现成的替代，一个选项是退回纯工作量证明。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on Firo. Transparent coins use ECDSA (secp256k1), and Spark relies on elliptic curves.",
@@ -40655,13 +40672,13 @@
    },
    "stage_label": "Research",
    "latest_step": {
-    "date": "2026-11-29",
-    "text": "The team reports a co-authored paper on lattice one-out-of-many proofs, a building block for a Spark successor.",
-    "zh": "团队公布合著论文：格基“多选一”证明，是 Spark 后继协议的组件之一。",
+    "date": "2026-12-21",
+    "text": "Firo's team lists its next steps: a move to the P-384 curve by the end of the first quarter of 2027 (not post-quantum), post-quantum transparent addresses within 3 to 4 months or sooner, and a lattice-based successor to Spark by the end of 2027. The dates are its estimates.",
+    "zh": "Firo 团队列出下一步：2027 年第一季度末前换到 P-384 曲线（不抗量子），3 至 4 个月内或更早做出抗量子透明地址，2027 年底前迁到格基的 Spark 后继协议。日期都是它的估计。",
     "pq": "core",
     "news": {
-     "en": "The Firo team reported lattice research toward a quantum-resistant Spark.",
-     "zh": "Firo 团队公布面向抗量子版 Spark 的格密码研究。"
+     "en": "Firo's team estimates quantum-resistant transparent addresses in 3 to 4 months and a quantum-resistant Spark by the end of 2027.",
+     "zh": "Firo 团队估计 3 至 4 个月内做出抗量子透明地址，2027 年底前换上抗量子版 Spark。"
     }
    }
   },
@@ -40709,8 +40726,8 @@
      "zh": "Nexa 主网上还不能使用抗量子签名。交易用 Schnorr（secp256k1）签名。"
     },
     "watch": {
-     "en": "The wallet merge request for Falcon has been a draft since 2023. No testnet support was found in the node's main branch.",
-     "zh": "Falcon 钱包的合并请求自 2023 年起仍是草稿。节点主分支里没查到测试网支持。"
+     "en": "The Falcon wallet code, a draft since 2023, was worked on again in December 2026; the node's main branch has no testnet support. A March 2026 post named \"likely Dilithium\"; the roadmap page says Falcon.",
+     "zh": "Falcon 钱包代码自 2023 年起是草稿，2026 年 12 月又有改动；节点主分支里没有测试网支持。2026 年 3 月的帖子写「可能用 Dilithium」，路线图页写的是 Falcon。"
     },
     "can": {
      "en": "There is no post-quantum step to take now.",
@@ -40840,8 +40857,8 @@
     }
    ],
    "note": {
-    "en": "The wallet merge request for Falcon has been a draft since 2023. No testnet support was found in the node's main branch.",
-    "zh": "Falcon 钱包的合并请求自 2023 年起仍是草稿。节点主分支里没查到测试网支持。"
+    "en": "The Falcon wallet code, a draft since 2023, was worked on again in December 2026; the node's main branch has no testnet support. A March 2026 post named \"likely Dilithium\"; the roadmap page says Falcon.",
+    "zh": "Falcon 钱包代码自 2023 年起是草稿，2026 年 12 月又有改动；节点主分支里没有测试网支持。2026 年 3 月的帖子写「可能用 Dilithium」，路线图页写的是 Falcon。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on Nexa mainnet. Transactions use Schnorr (secp256k1) signatures.",
@@ -41037,7 +41054,7 @@
    "coingecko_id": "qubic-network",
    "stage": 1,
    "stage_basis": {
-    "en": "Qubic's official X account said on 6 Dec 2026 it is preparing to move to post-quantum cryptography. No algorithm, code or test network was found.",
+    "en": "Qubic's official X account said on 6 Dec 2026 it is preparing a post-quantum move that every holder must make. No algorithm, code or test network was found.",
     "zh": "Qubic 官方 X 账号于 2026-12-06 表示正准备转向抗量子密码，每位持币人都需要迁移。没查到算法名称、代码或测试网。"
    },
    "algo": {

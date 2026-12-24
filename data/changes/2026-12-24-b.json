@@ -148,8 +148,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Added on 24 Dec 2026. Firo lists a quantum-resistant Spark on its roadmap and is researching it.",
-     "zh": "2026-12-24 收录。Firo 把抗量子版 Spark 列入路线图，正在研究。"
+     "en": "Added on 24 Dec 2026. Firo's team plans post-quantum transparent addresses within 3 to 4 months and a post-quantum successor to Spark by the end of 2027; both dates are estimates.",
+     "zh": "2026-12-24 收录。Firo 团队计划 3 至 4 个月内做出抗量子透明地址，2027 年底前换上 Spark 的抗量子后继协议；两个日期都是估计。"
     }
    ]
   },

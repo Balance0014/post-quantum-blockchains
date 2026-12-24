@@ -2165,8 +2165,8 @@
   },
   "casper": {
    "need": {
-    "en": "Public node code or a public testnet with ML-DSA-65 accounts",
-    "zh": "公开节点代码，或开放带 ML-DSA-65 账户的公开测试网"
+    "en": "A post-quantum proposal merged into Casper's proposal repository (CEPs)",
+    "zh": "抗量子提案合并进 Casper 的提案库（CEP）"
    },
    "targets": [
     {
@@ -2199,20 +2199,37 @@
   },
   "firo": {
    "need": {
-    "en": "A published design or code for a quantum-resistant Spark",
-    "zh": "抗量子版 Spark 的公开设计或代码"
+    "en": "A merged proposal or a published specification for post-quantum addresses",
+    "zh": "抗量子地址的提案合并，或规范发布"
    },
+   "targets": [
+    {
+     "date": "2027-04",
+     "due": "mainnet",
+     "zh": "抗量子透明地址（估计）",
+     "en": "Post-quantum transparent addresses (estimate)",
+     "set_by": "team",
+     "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+     "checked": true
+    },
+    {
+     "date": "2027",
+     "due": "mainnet",
+     "zh": "迁到抗量子的 Spark 后继协议（估计）",
+     "en": "Move to a post-quantum successor to Spark (estimate)",
+     "set_by": "team",
+     "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+     "checked": true
+    }
+   ],
    "code": {
     "state": "no_record"
-   },
-   "plan": {
-    "url": "https://firo.org/about/roadmap/"
    }
   },
   "nexa": {
    "need": {
-    "en": "Falcon verification in the node code, or a public testnet running it",
-    "zh": "节点代码加入 Falcon 验签，或公开测试网运行它"
+    "en": "A published specification for transactions signed with Falcon",
+    "zh": "发布用 Falcon 签名交易的协议规范"
    },
    "targets": [
     {

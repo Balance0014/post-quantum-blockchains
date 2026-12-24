@@ -222,7 +222,7 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
 @media (max-width:999px){.news{display:flex;align-items:center;height:46px;border-radius:var(--r-lg)}.news-h{flex:none;padding:0 0 0 10px;border:0}.news-go{display:none}.news-h h2,.news-p:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .news-w{flex:1;min-width:0;height:44px;overflow:hidden;-webkit-mask:none;mask:none}.news-l li + li{border:0}.news-l .on{background:none}
-  .news-a{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px}.news-n{flex:none;max-width:45%;flex-wrap:nowrap}.news-n .cic{margin:0}.news-n .chl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.news-n .upd-k,.news-ck{display:none}
+  .news-a{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px}.news-n{flex:none;max-width:45%;flex-wrap:nowrap}.news-n .cic{margin:0}.news-n .chl>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.news-n .upd-k,.news-ck{display:none}
   .news-t{display:block;flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis}.news-a time{order:1;min-width:0}}
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .upd-tabs{display:inline-flex;justify-self:start;max-width:100%;gap:2px;margin:var(--sp-1) 0 var(--sp-2);padding:4px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--surface)}
@@ -2479,7 +2479,7 @@ html:not([data-app="ready"]) .rel-more{display:none}
 .entries .nat-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3)}
 @media (min-width:641px){.entries .nat-l{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 /* 0.7.14 (A4): the count sits beside its heading and reads "x of y" only while a filter is on */
-.h2row .h-n{font-size:var(--t-md,16px);font-weight:500;color:var(--ink-3);align-self:baseline;margin-left:var(--sp-1)}
+.h2row .h-n{white-space:nowrap;font-size:var(--t-md,16px);font-weight:500;color:var(--ink-3);align-self:baseline;margin-left:var(--sp-1)}
 /* 0.7.14 (A7): feel. Every interactive element answers a press; list links
    have a 44 px hit area on touch screens (the hit area, not the visual size) */
 a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,[role=tab]:active,select:active,.term[tabindex]:active{opacity:.7;transition-duration:.05s}
@@ -2966,7 +2966,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   #tbody tr.row .latest .d{margin-right:8px;font-family:var(--f-body)}
 }
 @media (min-width:641px){
-  #chains .fs-b>.filters{grid-template-columns:auto minmax(0,1fr) auto;align-items:end}
+  #chains .fs-b>.filters{grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
   #chains .fs-b>.filters>.frow{grid-column:1/3}
   #chains .fs-b>.filters>.moref{grid-column:3;border:0;padding:0}
   .moref.mf-pop>.filters{left:auto;right:0}

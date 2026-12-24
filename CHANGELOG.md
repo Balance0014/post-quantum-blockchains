@@ -10,7 +10,7 @@ The list of chains starts on the first screen and fits many more chains on it, t
 
 - The list starts on the first screen. On a phone a chain takes one short row instead of a card, so all chains fit in about 9 screens instead of 24; on a computer the rows are lower too. "Details" brings the longer rows back, and the choice is remembered.
 - A strip at the top of the home page shows how many rated chains stand at each stage; a tap on a stage filters the list.
-- One row of filters, the stages, stands over the list, with a choice for stages 4 and 5 together; the rest is under "More filters".
+- Only the stage filter stands over the list, with a choice for stages 4 and 5 together; the other filters are under "More filters".
 - The Updates page opens with the stage changes of the past week and has a tab for stage changes alone.
 - Comparing takes one tap: the compare page offers ready pairs, and a chain page has a Compare button.
 - On a chain page the stage stands beside the name, on phones too.
