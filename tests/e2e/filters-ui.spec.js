@@ -20,7 +20,7 @@ test.describe('Home filters: look, place and behaviour', () => {
 
   test('a chip pressed and let go with the mouse looks like the chips beside it; every row\'s chips start at one place', async ({ page, phone }) => {
     test.skip(phone, 'a mouse and a desktop row of filters');
-    const chip = page.locator('#fsheet .fbtn[data-k="cat"][data-v="native"]'), other = page.locator('#fsheet .fbtn[data-k="cat"][data-v="needs_upgrade"]');
+    const chip = page.locator('#fsheet .fbtn[data-k="stage"][data-v="2"]'), other = page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]');
     await chip.scrollIntoViewIfNeeded();
     await chip.click();
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
@@ -32,7 +32,8 @@ test.describe('Home filters: look, place and behaviour', () => {
     expect(await look(chip)).toEqual(await look(other));
     // the ring is the keyboard's alone (:focus-visible): a mouse press leaves none
     expect(await chip.evaluate((b) => b.matches(':focus-visible'))).toBe(false);
-    const xs = await page.evaluate(() => [...document.querySelectorAll('#fsheet .fs-b > .filters > .frow')].map((r) => Math.round(r.querySelector('.fopts').getBoundingClientRect().left)));
+    await page.locator('#chains .moref summary').click();
+    const xs = await page.evaluate(() => [...document.querySelectorAll('#fsheet .moref > .filters > .frow')].map((r) => Math.round(r.querySelector('.fopts').getBoundingClientRect().left)));
     expect(xs.length).toBeGreaterThan(2);
     expect(new Set(xs).size, `chips start at ${xs}`).toBe(1);
   });
@@ -50,8 +51,12 @@ test.describe('Home filters: look, place and behaviour', () => {
     const opt = panel.locator('.fbtn[data-k="audit"][data-v="none_found"]');
     await opt.click();
     await expect(opt).toHaveAttribute('aria-pressed', 'true');
-    await expect(d, 'a choice keeps the panel open').toHaveAttribute('open', '');
+    // 0.7.33: a choice closes the panel, so the list it made is in view; the choice stands over the list as a chip
+    await expect(d, 'a choice closes the panel').not.toHaveAttribute('open', '');
+    await expect(sum).toBeFocused();
+    await expect(page.locator('#active [data-unset="audit"]')).toBeVisible();
     await expect(page.locator('#moresum')).toHaveText(await page.evaluate(() => L('audit').none_found));
+    await sum.click();
     await opt.focus();
     await page.keyboard.press('Escape');
     await expect(d).not.toHaveAttribute('open', '');

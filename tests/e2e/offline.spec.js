@@ -29,7 +29,7 @@ test.describe('Offline', () => {
 
     // a filter: the table changes and says how many
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // on a phone the filters are in a drawer
-    await page.locator('button.fbtn[aria-pressed="false"]:visible').first().evaluate((e) => e.setAttribute('data-e2e-chip', '1'));
+    await page.locator('button.fbtn[data-k="stage"][data-v="3"]').first().evaluate((e) => e.setAttribute('data-e2e-chip', '1'));
     const chip = page.locator('[data-e2e-chip]');
     await chip.scrollIntoViewIfNeeded();
     await chip.click();

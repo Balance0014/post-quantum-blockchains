@@ -46,3 +46,19 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await expect(page.locator('.cmp-eg')).toHaveCount(0);
   });
 });
+
+// 0.7.33: from a chain's page to a table of two chains took nine taps and typing; now "Compare" and one press on the other chain
+test('From a chain page: "Compare", then one of the largest others, gives the table of two', async ({ page, u }) => {
+  await page.goto(u('chains/zcash/'));
+  await expect(page.locator('main header .badge, main .chead .badge').first(), 'the stage stands in the head').toBeInViewport();
+  await page.locator('.cmp-b').click();
+  await expect(page).toHaveURL(/compare\/\?c=zcash$/);
+  const picks = page.locator('.cmp-one a');
+  await expect(picks).toHaveCount(8);
+  expect(await picks.evaluateAll((l) => l.some((a) => /[?&]c=zcash,zcash/.test(a.href))), 'never with itself').toBe(false);
+  const other = new URL(await picks.first().getAttribute('href'), page.url()).searchParams.get('c').split(',')[1];
+  await picks.first().click();
+  await expect(page).toHaveURL(new RegExp(`c=zcash(,|%2C)${other}$`));
+  await expect(page.locator('main')).toContainText('Zcash');
+  await expect(page.locator('.cmp-one')).toHaveCount(0);
+});

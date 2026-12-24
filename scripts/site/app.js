@@ -6163,7 +6163,7 @@ function renderVerify() {
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <div class="prose arch" id="vf-a" hidden></div>
-    <h2 id="vf-l">${esc(L("vf_list"))}</h2><p>${esc(L("vf_rule")(D.last_all))}</p><p><a href="${D.repo}/tree/main/archive/v">${esc(L("vf_all"))}</a></p><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.filter((x) => x.f == null).reverse().reduce((g, x) => g.set(x.d, [...(g.get(x.d) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
+    <h2 id="vf-l">${esc(L("vf_list"))}</h2><p>${esc(L("vf_rule")(D.last_all))}</p><p><a class="vf-all" href="${D.repo}/tree/main/archive/v">${esc(L("vf_all"))}</a></p><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.filter((x) => x.f == null).reverse().reduce((g, x) => g.set(x.d, [...(g.get(x.d) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
   const box = document.getElementById("vf-q"), msg = document.getElementById("vf-m"), ans = document.getElementById("vf-a");

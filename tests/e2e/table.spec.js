@@ -123,7 +123,7 @@ test.describe('Chains table: sorting', () => {
 // the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
-const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
+const FILTER_GROUPS = ['cat', 'stage', 'view', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
 async function openFilters(page, u) {
   await go(page, u);
   if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
@@ -143,7 +143,7 @@ async function checkGroup(page, group, bad) {
     if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
     if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
     // one other filter: the first option of another group that still has chains
-    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"]):not([hidden])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"]):not([hidden])`).evaluateAll((b, k0) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0 && !(k0 === 'stage' && x[0] === 'view') && !(k0 === 'view' && x[0] === 'stage')), k); // a stage and "On mainnet" are one choice (0.7.33)
     if (other) {
       await chip(other[0], other[1]).click();
       if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
@@ -207,6 +207,7 @@ test.describe('Chains table: filters', () => {
     expect(all.stages.map(Number).reduce((a, b) => a + b, 0)).toBe(top);
     await expect(page.locator('#chf')).toHaveCount(0); // no "the charts follow the filters" line
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
     if (await page.locator('.fs-done').isVisible()) await page.locator('.fs-done').click();
     expect(await shown(page)).toBeLessThan(await page.evaluate(() => window.PQ.chains.length));
@@ -262,6 +263,7 @@ test.describe('Chains table: filters', () => {
     expect(ot).toMatch(/Hybrid|混合/);
     expect(ot.split('\n')[1]).toMatch(/rollup|Rollup/);
     for (const [v, , n] of opts) {
+      await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); // a computer's panel closes after a choice
       await page.locator(`#fsheet .fbtn[data-k="cons"][data-v="${v}"]`).click();
       expect(await shown(page), `cons=${v || 'all'}`).toBe(n);
       expect(await page.locator('#tbody tr.row').count() <= n).toBe(true);

@@ -61,6 +61,7 @@ test.describe('The reader keeps their place', () => {
   test('Back from a chain page lands on the same row, with the filter still on', async ({ page, u, phone }) => {
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     if (phone) await page.locator('#fsheet .fs-done').click();
     // the table checks its own scroll 0.9 s and 1.8 s after a filter (app.js toTable) and is only stopped by a reader's input, which a script's

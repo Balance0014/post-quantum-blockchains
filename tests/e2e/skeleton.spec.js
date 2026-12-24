@@ -130,7 +130,7 @@ test('phone: short links answer a tap 44 px around them', async ({ page, u, phon
     const ok = await el.evaluate((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return [[x - 20, y], [x + 20, y], [x, y - 20], [x, y + 20]].every(([a, b]) => { const t = document.elementFromPoint(a, b); return t && (t === e || e.contains(t) || !!(t.closest('a[href],button'))); }); });
     expect(ok, `${p} ${sel}`).toBe(true);
   };
-  await check('changes/', '.rel-rows .rel-c a');
+  await check('changes/#stages', '.rel-rows .rel-c a'); // their own view since 0.7.33
   await check('data/', '.dcard .more-l');
   await check('method/', 'td > a');
 });

@@ -258,7 +258,7 @@ test.describe('List order: the rules', () => {
 
   test('A cut list shows the first few of each group; "Show all" keeps their order', async ({ page, u, phone }) => {
     await page.goto(u(''));
-    const q = phone ? 3 : 8;
+    const q = phone ? 6 : 8;
     await expect(page.locator('#tbody tr.row').first()).toBeAttached();
     const shown = await page.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].filter((r) => r.getClientRects().length).map((r) => D.chains.find((c) => c.id === r.dataset.id).category));
     for (const c of CATS) {

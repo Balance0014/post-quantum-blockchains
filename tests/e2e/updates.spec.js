@@ -33,16 +33,23 @@ test.describe('Updates in the menu', () => {
 });
 
 test.describe('The stream', () => {
-  test('All, Project progress, Posts on X: three views, each with an address; Back returns', async ({ page, u }) => {
+  test('All, Stage changes, Progress, Posts on X: four views, each with an address; Back returns', async ({ page, u }) => {
     await page.goto(u('changes/'));
     const tabs = page.locator('.upd-tabs a'), on = page.locator('.upd-tabs a[aria-current="page"]');
-    await expect(tabs).toHaveCount(3);
+    await expect(tabs).toHaveCount(4);
     await expect(on).toHaveAttribute('data-v', '');
     const kinds = () => page.locator('#stream .upd:visible').evaluateAll((l) => [...new Set(l.map((x) => (x.classList.contains('upd-x') ? 'x' : 'p')))].sort());
     // the first days show what they have: a day can pass without a post; the whole stream has both kinds
     expect(await kinds()).toContain('p');
     expect(await page.locator('#stream .upd-x').count()).toBeGreaterThan(0);
+    // 0.7.33: the stage changes have a view of their own: every one of the last 90 days, and nothing else
+    await expect(page.locator('.rel-rows')).toBeHidden();
     await tabs.nth(1).click();
+    await expect(page).toHaveURL(/#stages$/);
+    await expect(on).toHaveAttribute('data-v', 's');
+    await expect(page.locator('#stream')).toBeHidden();
+    await expect(page.locator('.rel-rows .rel-ch > li:visible')).toHaveCount(await page.evaluate(() => window.PQ.stage90.length));
+    await tabs.nth(2).click();
     await expect(page).toHaveURL(/#progress$/);
     await expect(on).toHaveAttribute('data-v', 'p');
     expect(await kinds()).toEqual(['p']);
@@ -51,12 +58,28 @@ test.describe('The stream', () => {
     expect(empty).toBe(0);
     const n = await page.locator('#stream .upd-p').count();
     await expect(page.locator('#st-more')).toContainText(String(n));
-    await page.goBack();
+    await page.goBack(); // the choices on one page are one step back
     await expect(on).toHaveAttribute('data-v', '');
     await page.goto(u('changes/#progress'));
     expect(await kinds()).toEqual(['p']);
-    await tabs.nth(2).click();
+    await tabs.nth(3).click();
     await page.waitForURL(`**/${u('x/')}`);
+  });
+
+  // 0.7.33: a reader who comes for "did anything move" gets it first: the changes of the last seven days of the data, each marked once in the stream
+  test('The week\'s stage changes stand first, are those in the data, and mark one entry each', async ({ page, u }) => {
+    await page.goto(u('changes/'));
+    const want = await page.evaluate(() => { const D = window.PQ, lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10); return D.stage90.filter((s) => (s.event || s.date) > lo).map((s) => [s.id, s.from, s.to]); });
+    const got = await page.locator('.wk li').evaluateAll((l) => l.map((x) => [x.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), +x.querySelector('.wk-s b').textContent, +x.querySelector('.wk-s .badge').textContent.match(/\d/)[0]]));
+    expect(got).toEqual(want.slice(0, 8));
+    if (want.length) expect(+(await page.locator('.wk h2').textContent()).match(/\d+/)[0] || 0).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.querySelector('.wk').getBoundingClientRect().top < document.querySelector('.upd-tabs').getBoundingClientRect().top)).toBe(true);
+    const marks = await page.locator('#stream .upd-mv').evaluateAll((l) => l.map((x) => x.closest('.upd').id));
+    expect(new Set(marks).size).toBe(marks.length);
+    expect(marks.length).toBeLessThanOrEqual(await page.evaluate(() => window.PQ.stage90.length));
+    await page.locator('[data-tos]').click();
+    await expect(page).toHaveURL(/#stages$/);
+    await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 's');
   });
 
   test('every post stands beside what we verified of its chain, with the stage it has everywhere else', async ({ page, u, lang, request }) => {
