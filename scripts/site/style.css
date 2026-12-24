@@ -741,7 +741,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .scroll-x{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent} /* a strip that slides by itself; the thin bar is for a mouse */
 @media (hover:none){.scroll-x{scrollbar-width:none}} /* 0.7.32: on an Android phone the bar stayed and covered the line under the current chapter; the faded edges show there is more */
 .toc::before,.toc::after{content:"";position:sticky;z-index:1;flex:none;width:var(--gut);background:linear-gradient(to right,var(--bg) 25%,transparent);pointer-events:none}
-.toc::before{left:0}.toc::after{right:0;transform:scaleX(-1)}
+.toc::before{left:0}.toc::after{right:0;margin-inline-start:auto;transform:scaleX(-1)}
 .toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,80vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
 .toc a[aria-current]{color:var(--accent-ink);background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 @media (hover:hover){.toc a:hover{color:var(--ink)}}
