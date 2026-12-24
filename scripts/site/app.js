@@ -2786,15 +2786,6 @@ function chartsHTML() {
   const top = D.chains.filter((c) => c.rank != null && c.category === "needs_upgrade");
   return `<div class="figs">${stackHTML(top)}${sinceHTML()}</div>${algoMapHTML()}`;
 }
-/* the rows on screen right now (a phone hides the rows past FIRST_M until "Show all") */
-function showCount(n) {
-  const el = document.getElementById("count"), tb = document.getElementById("tbody");
-  if (!el || !tb) return;
-  const s = [...tb.querySelectorAll("tr.row")].filter((r) => r.getClientRects().length).length;
-  el.textContent = countText(n);
-}
-let countT = 0;
-if (!PRE) window.addEventListener("resize", () => { clearTimeout(countT); countT = setTimeout(() => { const tb = document.getElementById("tbody"); if (tb) showCount(+tb.dataset.n || tb.querySelectorAll("tr.row").length); }, 150); });
 /* 0.7.15: a filter or a sort glides the rows that stay to their new place and fades in the ones that arrive (FLIP: transform and opacity, 200 ms);
    typing in the search box stays instant, and a new change snaps the one before to its end at once. With more than 40 rows only those in the
    viewport move. The count beside the heading rolls to its new value in the same 200 ms. */
@@ -2839,7 +2830,7 @@ function renderTable(write, motion) {
   setHTML(tb, t.html);
   if (before) tableGlide(tb, before);
   document.getElementById("count").textContent = t.count;
-  tb.dataset.n = t.total; showCount(t.total); const dk = document.getElementById("dgkey"); dk.hidden = !t.key; dk.textContent = t.keyT;
+  const dk = document.getElementById("dgkey"); dk.hidden = !t.key; dk.textContent = t.keyT;
   if (before) rollCount(t.total, D.chains.length); else { rollId++; const ce = document.getElementById("count"); ce.dataset.shown = t.total; ce.classList.remove("rolling"); ce.removeAttribute("data-roll"); } /* 0.7.25: Back during a roll left its half-way number on screen ("16 of 97" over a full list) */
   const more = document.getElementById("showall"); more.hidden = t.total <= (matchMedia("(max-width:640px)").matches ? t.capM : t.capD); more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const ww = document.getElementById("watchw"); if (ww) setHTML(ww, watchHTML());
@@ -3956,7 +3947,7 @@ function xList(ts, who, nock) {
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, never in it. Nothing is drawn when the list is empty. */
 /* the 90-day point may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
 /* 0.7.30: nothing about the 90 days depends on the day it is read: what is missing is our check, and the date is the first day it can be made */
-const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")).join(lang === "zh" ? "；" : "; ");
+const WCR = (c) => { const p = (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")); return lang === "zh" ? p.join("；") : p.map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join("; "); };
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
 /* one row a chain, its three tests side by side (0.7.31, P207; worked out in scripts/listing.py, gates()). How many of the 90 days have passed is
    counted on the reader's day; the day they are complete is a date, not a promise: a person still checks. A phone shows each row as a card, with

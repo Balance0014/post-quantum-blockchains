@@ -2194,7 +2194,8 @@ def watch_lines(watch, lang, o, level='##'):
     for v in watch:
         L = v['listing']
         eta = L.get('eligible_on')
-        miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] + ((f'（{eta} 起可以核实）' if zh else f' (possible from {eta})') if k == 'mainnet_90d' and eta else '') for k in L['missing'])
+        miss = [LST.LABELS[k][lang] + ((f'（{eta} 起可以核实）' if zh else f' (possible from {eta})') if k == 'mainnet_90d' and eta else '') for k in L['missing']]
+        miss = '、'.join(miss) if zh else '; '.join(x if i == 0 else x[0].lower() + x[1:] for i, x in enumerate(miss))
         url = f"{o}{'zh/' if zh else ''}chains/{v['id']}/"
         if zh:
             out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：待收录，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")

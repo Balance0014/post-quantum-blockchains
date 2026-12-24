@@ -1362,3 +1362,14 @@ test('Attention dates follow the data (第 12 条)', async ({ page, u }) => {
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/accessed|取用于|every day|每天并入/);
 });
+
+// 0.7.32 (phone check, 12-24): when a phone's address bar folded, the number beside "Chains" became the count of rows drawn so far ("16 of 104")
+test('The number of chains stays when the screen changes height', async ({ page, u }) => {
+  await page.goto(u(''));
+  const n = await page.evaluate(() => String(D.chains.length));
+  await expect(page.locator('#count')).toHaveText(n);
+  const s = page.viewportSize();
+  await page.setViewportSize({ width: s.width, height: s.height - 56 });
+  await page.waitForTimeout(400);
+  await expect(page.locator('#count')).toHaveText(n);
+});

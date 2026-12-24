@@ -51,7 +51,7 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - The light theme has its own colours instead of a brightened copy of the dark one: clearer edges between cards, rows and the page, darker text, and stage and status colours checked for contrast in both languages.
 - Long pages read in a narrower column with their chapters beside it, and a row of chapters on phones. On a phone a chain page puts what holders have to do right after the answer.
 - The list of quantum-resistant blockchains opens with the 15 largest coins, each with a one-word answer and its stage. The menu also opens the comparison page, that list, the privacy coins and the layer 2s.
-- The dagger beside a stage is explained where it stands, and the data page says how its chains split into rated and pending ones. "No commits in 90 days" says that it counts the main branch. Text at 150% no longer pushes a table or a button off a phone's screen.
+- The dagger beside a stage is explained where it stands, and the data page says how its chains split into rated and pending ones. "No commits in 90 days" says that it counts the main branch. Text at 150% no longer pushes a table or a button off a phone's screen. The number beside "Chains" on the home page no longer turns into "16 of 104" when a phone's address bar folds.
 
 **Checks**
 

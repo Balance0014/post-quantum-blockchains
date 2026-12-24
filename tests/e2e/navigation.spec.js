@@ -201,7 +201,7 @@ test.describe('Fits the screen', () => {
           const out = [], W = document.documentElement.clientWidth;
           const shown = (e) => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getClientRects().length > 0 && !e.closest('[hidden], [inert], dialog:not([open]), details:not([open]) > :not(summary)'); };
           const name = (e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} "${(e.textContent || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`;
-          const hiddenBar = (e) => getComputedStyle(e).scrollbarWidth === 'none' && !e.matches('.kpis');
+          const hiddenBar = (e) => getComputedStyle(e).scrollbarWidth === 'none' && !e.matches('.kpis, .toc'); // both fade or cut at the edge, so a reader sees there is more
           // boxes that scroll sideways with no scrollbar: whatever does not fit is out of sight
           for (const e of document.querySelectorAll('body *')) {
             if (!shown(e) || !/(auto|scroll)/.test(getComputedStyle(e).overflowX)) continue;
@@ -216,7 +216,7 @@ test.describe('Fits the screen', () => {
             while (a && a !== document.body) {
               const as = getComputedStyle(a);
               if (as.overflowX !== 'visible') {
-                const scroller = /(auto|scroll)/.test(as.overflowX) && !hiddenBar(a) || a.matches('.kpis');
+                const scroller = /(auto|scroll)/.test(as.overflowX) && !hiddenBar(a) || a.matches('.kpis, .toc');
                 inScroller = scroller; // a row that scrolls with its scrollbar showing: an item past the screen edge is one swipe away
                 if (!scroller) { const ar = a.getBoundingClientRect(); if (r.left < ar.left - 1 || r.right > ar.right + 1) { inside = false; out.push(`${name(e)} runs past the edge of ${name(a).split(' "')[0]}`); } }
                 break;
