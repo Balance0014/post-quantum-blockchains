@@ -14,6 +14,11 @@ Small improvements from the walk through the site by someone who had not built i
 - Image of chains by signature family: a line says that a chain looking at several signatures appears under each.
 - Chinese texts to share have a space between Chinese and Latin letters throughout.
 
+**Data**
+
+- Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). The stage stays 1.
+- Mercatura: release v1.0.5 (24 December).
+
 **For developers**
 
 - Browser tests: the built site travels to the test machines compressed, without a second copy of the old versions.

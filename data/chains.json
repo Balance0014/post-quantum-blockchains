@@ -12831,8 +12831,8 @@
      "name": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). Nothing calls this code yet.",
      "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。目前还没有地方调用。",
      "status": {
-      "en": "Merged into develop; not used, not released",
-      "zh": "已合并进 develop；还没有用上，也没有发布"
+      "en": "Groundwork only; not in a release",
+      "zh": "只是基础代码；没有进入发布版"
      },
      "source_url": "https://github.com/dashpay/dash/pull/8420",
      "verified": true,
