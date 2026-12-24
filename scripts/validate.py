@@ -341,7 +341,7 @@ def validate_chains():
     tbad=stage_triggers.problems(json.loads(tp.read_text(encoding='utf-8')),chains) if tp.exists() else ['data/stage-triggers.json is missing']
     require(not tbad,'Stage triggers (data/stage-triggers.json):\n'+'\n'.join('  '+x for x in tbad[:40]))
     for cid,i in icons.items():
-        require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
+        require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or i.get('gitlab') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization (or a GitLab group) and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
     source_type={s['id']:s['source_type'] for s in read('sources.json')['sources']}
     holders=read('holders.json')

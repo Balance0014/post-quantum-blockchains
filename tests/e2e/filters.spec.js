@@ -19,7 +19,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
 
   test('(a) every row: each chain in at least one option; single rows add up to the total; multi rows say so', async ({ page, lang }) => {
     const r = await page.evaluate(() => {
-      const keys = [...new Set([...document.querySelectorAll('.fbtn[data-k]')].map((b) => b.dataset.k))];
+      const keys = [...new Set([...document.querySelectorAll('.fbtn[data-k]')].map((b) => b.dataset.k))].filter((k) => k !== 'view'); // "4-5 · On mainnet" is a shortcut inside the stage row, not a row that splits the chains
       const all = D.chains.concat(D.watch || []), out = [];
       for (const k of keys) {
         const f = F[k], multi = MULTI.includes(k);

@@ -2,6 +2,38 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.33 — December 24, 2026
+
+The list of chains starts on the first screen and fits many more chains on it, the header has room to breathe, and seven chains are new. The changes to the pages come from measuring ours against large data and developer sites, side by side.
+
+**The site**
+
+- The list starts on the first screen. On a phone a chain takes one short row instead of a card, so all chains fit in about 9 screens instead of 24; on a computer the rows are lower too. "Details" brings the longer rows back, and the choice is remembered.
+- A strip at the top of the home page shows how many rated chains stand at each stage; a tap on a stage filters the list.
+- Only the stage filter stands over the list, with a choice for stages 4 and 5 together; the other filters are under "More filters".
+- The Updates page opens with the stage changes of the past week and has a tab for stage changes alone.
+- Comparing takes one tap: the compare page offers ready pairs, and a chain page has a Compare button.
+- On a chain page the stage stands beside the name, on phones too.
+- The header: the menu stands in the middle with open space on both sides; the tools at the right are plain icons, and only the search has a frame. Every page now has the same items on the same spots. Before, the home page had no search button, so the whole row moved on the way from home to any other page. On a phone the name of the site is on every page, not on the home page alone.
+- Page titles stand at one height, and the sentence under them has one size and one distance.
+- On a tablet the list of quantum-resistant coins, the milestones page and the stage changes fit the width; before, they had to be moved sideways.
+- The Updates page on a phone shows the first 12 entries and opens the rest on a tap; a busy day had made it 16,000 pixels long.
+- On a touch screen "Clear all" no longer opens the keyboard, and the † beside a date says that the date is the project's own.
+
+**New on the chain pages**
+
+- New: IoTeX at stage 2 (five draft proposals merged on 16 December, part of the code merged, nothing switched on). At stage 1: Casper, Syscoin, Firo, Nexa, Core and Qubic, which have published plans or first code.
+- Aragon, a third party, says its post-quantum multisig for teams is live on Ethereum, Polygon and Monad (22 December). It does not change a stage.
+- Sei Labs reported its own benchmark with ML-DSA-44 and 40 validators (23 December); it is not a public testnet. ML-DSA-44 is switched on in Aptos's devnet, and still off on its testnet and mainnet.
+- Corrected: the Cronos page said Cronos (EVM) had no plan for account keys. Its team said on 25 November that accounts will follow Ethereum's scheme once that is final.
+- Aztec's roadmap gives two dates for full post-quantum security, the first quarter of 2027 and the end of 2027; the page now says so.
+- "On X" has 31 more posts by official accounts and core developers, with the first ones for Hyperliquid, Neo, Dash and Aztec.
+- The page on government deadlines has NIST's statement of 3 December 2026: a revised, more aggressive timeline for retiring quantum-vulnerable cryptography will come soon. Our daily watch had not read that page of NIST's; now it does.
+
+**Under the hood**
+
+- Older data versions keep their files, and pictures only for the first version of a month, so the site grows much more slowly.
+
 ## 0.7.32 — December 24, 2026
 
 Every one of the 121 chain pages has now been read sentence by sentence against its sources, twice, by people who did not write it. Six chains change stage, all upward, and many dates, figures and missed steps are corrected. Three chains are new: Midnight, Arc and Tempo. The light theme is redesigned, long pages are easier to read, and one picture shows the progress of all rated chains.

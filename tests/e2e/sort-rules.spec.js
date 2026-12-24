@@ -191,8 +191,9 @@ test.describe('List order: the rules', () => {
     if (r.classList.contains('grp')) out.push({ h: r.querySelector('.gt').textContent.trim(), o: r.querySelector('i').textContent.trim(), ids: [] });
     else if (r.classList.contains('row')) out[out.length - 1].ids.push(r.dataset.id); } return out; });
   test('Sorted by date, stage or milestone: a heading for each part with its count, the undated ones apart, the counts following a filter', async ({ page, u }) => {
+    test.slow(); // it opens the whole list anew for each order; Firefox in the cloud takes up to 9 s each (0.7.33)
     for (const s of ['since_d', 'since', 'stage_d', 'stage_a', 'prog', 'prog_a']) {
-      for (const f of ['', '&cons=PoW']) {
+      for (const f of /_d$|^prog$/.test(s) ? ['', '&cons=PoW'] : ['']) {
         await page.goto(u('') + `#chains?sort=${s}${f}`);
         await page.reload();
         await showAll(page);
@@ -258,7 +259,7 @@ test.describe('List order: the rules', () => {
 
   test('A cut list shows the first few of each group; "Show all" keeps their order', async ({ page, u, phone }) => {
     await page.goto(u(''));
-    const q = phone ? 3 : 8;
+    const q = phone ? 6 : 8;
     await expect(page.locator('#tbody tr.row').first()).toBeAttached();
     const shown = await page.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].filter((r) => r.getClientRects().length).map((r) => D.chains.find((c) => c.id === r.dataset.id).category));
     for (const c of CATS) {

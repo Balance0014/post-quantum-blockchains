@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-24",
+ "kind": "corrections",
+ "version": "0.7.33",
+ "about": "Seven chains added on 2026-12-24, each read at its source, and facts from that morning's news on seven chains. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Seven chains added: IoTeX at stage 2; Casper, Syscoin, Firo, Nexa, Core and Qubic at stage 1",
+  "zh": "新增 7 条链：IoTeX 在阶段 2，Casper、Syscoin、Firo、Nexa、Core、Qubic 在阶段 1"
+ },
+ "chains": [
+  {
+   "short": {
+    "en": "Plan for accounts on Cronos (EVM) corrected",
+    "zh": "更正 Cronos（EVM）账户的计划"
+   },
+   "chain": "cronos",
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 25 Nov 2026 row: Cronos's own order for version 1.9 of Cronos (EVM).",
+     "zh": "补上 2026-11-25 一行：Cronos 自己公布的 Cronos（EVM）v1.9 推进顺序。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said Cronos (EVM) had no plan for account keys. Its team says accounts will follow Ethereum's scheme once that is final.",
+     "zh": "更正：页面原来写 Cronos（EVM）没有账户密钥的计划。官方说账户会等以太坊的方案定稿后跟进。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "Aragon's third-party multisig added",
+    "zh": "补上第三方 Aragon 的抗量子多签"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: Aragon, a third party, puts a post-quantum multisig for teams on mainnet; no effect on the stage.",
+     "zh": "补上 2026-12-22 一行：第三方 Aragon 在主网推出供团队使用的抗量子多签，不影响阶段。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 22 Dec 2026.",
+     "zh": "现为 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "Aragon's third-party multisig added",
+    "zh": "补上第三方 Aragon 的抗量子多签"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: Aragon, a third party, puts a post-quantum multisig for teams on mainnet; no effect on the stage.",
+     "zh": "补上 2026-12-22 一行：第三方 Aragon 在主网推出供团队使用的抗量子多签，不影响阶段。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "Sei Labs' benchmark added",
+    "zh": "补上 Sei Labs 的自测"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: Sei Labs' own benchmark of ML-DSA-44 with 40 validators.",
+     "zh": "补上 2026-12-23 一行：Sei Labs 用 ML-DSA-44 自测 40 个验证者。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 is on in devnet",
+    "zh": "ML-DSA-44 已在开发网打开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The algorithm line now says ML-DSA-44 is switched on in devnet, and still off on testnet and mainnet.",
+     "zh": "算法一行写明 ML-DSA-44 已在开发网打开，测试网和主网仍未打开。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "Aragon's third-party multisig added",
+    "zh": "补上第三方 Aragon 的抗量子多签"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: Aragon, a third party, puts a post-quantum multisig for teams on mainnet; no effect on the stage.",
+     "zh": "补上 2026-12-22 一行：第三方 Aragon 在主网推出供团队使用的抗量子多签，不影响阶段。"
+    }
+   ]
+  },
+  {
+   "chain": "aztec",
+   "short": {
+    "en": "the two dates of its roadmap",
+    "zh": "路线图的两个日期"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The note now says Aztec's roadmap itself gives two dates, Q1 2027 and the end of 2027.",
+     "zh": "说明写清 Aztec 的路线图自己给了两个日期：2027 年第一季度和 2027 年底。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "added at stage 2",
+    "zh": "新收录，阶段 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. IoTeX merged five proposals for post-quantum accounts, staking and consensus as drafts. Part of the code is merged; nothing is switched on.",
+     "zh": "2026-12-24 收录。IoTeX 以草案状态合并了五份抗量子提案，管账户、质押和共识。部分代码已合并，都没有启用。"
+    }
+   ]
+  },
+  {
+   "chain": "casper",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Casper plans ML-DSA-65 accounts on mainnet in the first quarter of 2027 and has shown them on a devnet.",
+     "zh": "2026-12-24 收录。Casper 计划 2027 年第一季度在主网支持 ML-DSA-65 账户，已在开发网演示。"
+    }
+   ]
+  },
+  {
+   "chain": "syscoin",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Syscoin has open pull requests for SHRINCS payments and post-quantum ChainLocks.",
+     "zh": "2026-12-24 收录。Syscoin 有两个未合并的 PR，内容是 SHRINCS 支付和抗量子 ChainLocks。"
+    }
+   ]
+  },
+  {
+   "chain": "firo",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Firo's team plans post-quantum transparent addresses within 3 to 4 months and a post-quantum successor to Spark by the end of 2027; both dates are estimates.",
+     "zh": "2026-12-24 收录。Firo 团队计划 3 至 4 个月内做出抗量子透明地址，2027 年底前换上 Spark 的抗量子后继协议；两个日期都是估计。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Nexa plans Falcon signatures on testnet, then on mainnet with a 2027 hard fork.",
+     "zh": "2026-12-24 收录。Nexa 计划 Falcon 签名先上测试网，再随 2027 年的硬分叉上主网。"
+    }
+   ]
+  },
+  {
+   "chain": "core-dao",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Core announced a plan for a quantum-resistant upgrade in March 2026: NIST algorithms, with both signatures in use during the change. No algorithm is named and no code was found.",
+     "zh": "2026-12-24 收录。Core 2026 年 3 月公布抗量子升级计划：采用 NIST 算法，过渡期两种签名并用。没写明是哪种算法，也没查到代码。"
+    }
+   ]
+  },
+  {
+   "chain": "qubic",
+   "short": {
+    "en": "added at stage 1",
+    "zh": "新收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Qubic said on 6 December that it is preparing to move to quantum-resistant cryptography and that every holder will have to migrate. No date is set.",
+     "zh": "2026-12-24 收录。Qubic 12 月 6 日表示正准备转向抗量子密码，每位持币人都需要迁移，时间未定。"
+    }
+   ]
+  }
+ ]
+}

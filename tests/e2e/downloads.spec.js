@@ -58,10 +58,13 @@ test.describe('Downloads and copies', () => {
       const ctl = page.locator('a[download], button[data-att-dl]');
       const n = await ctl.count();
       if (p === 'attention/') expect(n, 'the chart offers SVG and PNG').toBeGreaterThanOrEqual(2);
-      // the updates page gains a download with each news item (over 60 by 0.7.30): the time follows their number; each one still has 15 s
-      test.setTimeout(Math.max(90_000, 30_000 + n * 3_000));
+      // the updates page gains a download with each news item (over 100 by 0.7.33; 3 to 6 minutes when each was pressed): the same code serves
+      // them all, so the first eight and the last four are pressed and of the others the file itself is asked for
+      const press = (i) => n <= 24 || i < 8 || i >= n - 4;
+      test.setTimeout(Math.max(90_000, 30_000 + Math.min(n, 24) * 3_000 + n * 500));
       for (let i = 0; i < n; i++) {
-        const el = ctl.nth(i);
+        const el = ctl.nth(i), href = press(i) ? '' : await el.evaluate((a) => (a.tagName === 'A' && /^http/.test(a.href) ? a.href : ''));
+        if (href) { const r = await page.request.get(href); expect(r.ok(), `${href}: ${r.status()}`).toBe(true); expect((await r.body()).length, href).toBeGreaterThan(200); continue; }
         await reveal(page, el);
         const wait = page.waitForEvent('download', { timeout: 15_000 });
         if (await el.isVisible()) await el.click(); else await el.evaluate((a) => a.click());
@@ -77,8 +80,8 @@ test.describe('Downloads and copies', () => {
     const v = await page.locator('.page a.mono[href*="/v/"]').first().getAttribute('href');
     await page.goto(v);
     const links = page.locator('a[download]');
-    expect(await links.count()).toBeGreaterThan(10);
-    for (const i of [0, 1, 2, 3]) { // the first chart in PNG and SVG, and the next one: the same code serves all of them
+    expect(await links.count()).toBeGreaterThan(4); // a version after 0.7.32 has its five charts here as PNG; the rest opens in the repository (docs/archive.md)
+    for (const i of [0, 1, 2, 3]) { // the first charts: the same code serves all of them
       const el = links.nth(i);
       const wait = page.waitForEvent('download', { timeout: 15_000 });
       await el.evaluate((a) => a.click());

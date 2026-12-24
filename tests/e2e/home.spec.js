@@ -5,6 +5,8 @@ const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
 // on a phone the filters live in a sheet behind the "Filter" button, and some blocks fold to their header row
 const openFilters = async (page, phone) => { if (phone) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toBeInViewport(); } };
+// 0.7.33: over the list stands one row, the stages; every other filter is under "More filters" (a phone's sheet shows them all at once)
+const openMore = async (page) => { const d = page.locator('details.moref'); if (!(await d.evaluate((x) => x.open))) await d.locator('summary').click(); };
 const closeFilters = async (page, phone) => { if (phone) { await page.locator('#fsheet .fs-done').click(); await expect(page.locator('#fsheet')).not.toHaveClass(/open/); } };
 const unfold = async (page, phone, scope) => {
   if (!phone) return;
@@ -25,7 +27,19 @@ test.describe('Home', () => {
     // the head (12-03, 0.7.14): h1 (a question) → the search → the lede with the answer → Share, nothing else (no scope lines, no folded list)
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
     expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
-      .toEqual(['h1', 'form', 'lede', 'share']);
+      .toEqual(['h1', 'form', 'lede', 'sst', 'share']);
+    // 0.7.33: under the answer, how all listed chains stand by stage: six links whose numbers add up to every chain, over a bar true to them
+    const strip = await page.locator('.hero .sst-k').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), Number(a.querySelector('b').textContent), Math.round(a.getBoundingClientRect().height), a.querySelector('.sst-l').textContent]));
+    const byStage = await page.evaluate(() => [0, 1, 2, 3, 4, 5].map((s) => window.PQ.chains.filter((c) => c.stage === s).length));
+    expect(strip.map((x) => x[0])).toEqual([0, 1, 2, 3, 4, 5].map((s) => `#chains?stage=${s}`));
+    expect(strip.map((x) => x[1])).toEqual(byStage);
+    for (const x of strip) { expect(x[2], 'a finger can press it').toBeGreaterThanOrEqual(44); expect(x[3]).toMatch(/\S/); }
+    const seg = await page.locator('.hero .sst-b i').evaluateAll((is) => is.map((i) => i.getBoundingClientRect().width)), sum = seg.reduce((a, x) => a + x, 0), all = byStage.reduce((a, x) => a + x, 0);
+    byStage.filter((n) => n).forEach((n, i) => expect(Math.abs(seg[i] / sum - n / all), 'the bar is true to the counts').toBeLessThan(0.02));
+    await page.locator('.hero .sst-k').nth(3).click();
+    await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(byStage[3]);
+    await expectAtTable(page);
+    await page.goto(page.url().split('#')[0]);
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
     const lede = page.locator('.hero .hero-lede');
@@ -262,23 +276,63 @@ test.describe('Home', () => {
     else await expect(page.locator('#tbody tr.row[data-id="solana"]')).toBeVisible();
   });
 
-  test('Filters: two rows shown, the rest under "More filters"', async ({ page, phone }) => {
+  test('Filters: the stages shown, the rest under "More filters"; a phone\'s sheet shows them all at once', async ({ page, phone }) => {
     await openFilters(page, phone);
     const more = page.locator('details.moref');
-    await expect(more).not.toHaveAttribute('open', '');
-    await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeVisible();
     await expect(page.locator('.fbtn[data-k="stage"]').first()).toBeVisible();
-    await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeHidden();
+    if (phone) { await expect(more).toHaveAttribute('open', ''); await page.locator('.fbtn[data-k="ss"]').first().scrollIntoViewIfNeeded(); await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeVisible(); return; }
+    await expect(more).not.toHaveAttribute('open', '');
+    await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await more.locator('summary').click();
-    await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeVisible();
+    for (const k of ['cat', 'cons', 'ss']) await expect(page.locator(`.fbtn[data-k="${k}"]`).first()).toBeVisible();
     await more.locator('summary').click();
     await expect(more).not.toHaveAttribute('open', '');
+  });
+
+  // 0.7.33: "4-5 · On mainnet" stands in the stage row; it and the six stages are one choice, in the words and in the address
+  test('Filters: "On mainnet" and the stages are one choice; its number is stages 4 and 5 together', async ({ page, phone }) => {
+    await openFilters(page, phone);
+    const hash = () => decodeURIComponent(new URL(page.url()).hash), use = page.locator('.fbtn[data-k="view"][data-v="use"]'), s2 = page.locator('.fbtn[data-k="stage"][data-v="2"]'), any = page.locator('.fbtn[data-k="stage"][data-v=""]');
+    const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4).length), n = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
+    expect(+(await use.locator('.n').textContent())).toBe(want);
+    await use.click();
+    await expect(use).toHaveAttribute('aria-pressed', 'true');
+    await expect(any).toHaveAttribute('aria-pressed', 'false');
+    expect(await n()).toBe(want);
+    await s2.click();
+    await expect(use).toHaveAttribute('aria-pressed', 'false');
+    await expect(s2).toHaveAttribute('aria-pressed', 'true');
+    expect(hash()).not.toContain('view=');
+    expect(await n()).toBe(+(await s2.locator('.n').textContent()));
+    await use.click();
+    expect(hash()).not.toContain('stage=');
+    await any.click();
+    await expect(any).toHaveAttribute('aria-pressed', 'true');
+    expect(await n()).toBe(await page.evaluate(() => window.PQ.chains.length));
+  });
+
+  // 0.7.33: a phone's rows are two lines each (name, stage, day of the latest step); "Details" brings the scheme and the sentence, and is remembered
+  test('Phone list: compact rows by default; "Details" shows the rest and stays chosen', async ({ page, phone, u }) => {
+    if (!phone) { await expect(page.locator('.dens')).toBeHidden(); return; }
+    const row = page.locator('#tbody tr.row:visible').first(), h = async () => (await row.boundingBox()).height;
+    await expect(row.locator('.c-latest .d')).toBeVisible();
+    await expect(row.locator('.c-algo')).toBeHidden();
+    expect(await h()).toBeLessThan(80);
+    await page.locator('[data-dens="f"]').click();
+    await expect(row.locator('.c-algo')).toBeVisible();
+    await expect(row.locator('.c-latest .x')).toBeVisible();
+    expect(await h()).toBeGreaterThan(100);
+    await page.goto(u('about/')); await page.goto(u(''));
+    await expect(page.locator('[data-dens="f"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(row.locator('.c-algo')).toBeVisible();
+    await page.locator('[data-dens="c"]').click();
+    expect(await h()).toBeLessThan(80);
   });
 
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
      takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
      options again since 12-03 (boss: the same as Category and Stage) */
-  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row (it repeated the stage)
+  const FILTER_GROUPS = ['stage', 'view', 'cat', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row (it repeated the stage)
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -286,18 +340,19 @@ test.describe('Home', () => {
   for (const g of FILTER_GROUPS) {
     test(`Filters (${g}): every button turns on and off, and the address follows`, async ({ page, phone }) => {
       await openFilters(page, phone);
-      await page.locator('details.moref summary').click();
+      await openMore(page);
       const bs = page.locator(`.fbtn[data-k="${g}"]`);
       const n = await bs.count();
       let tried = 0;
       for (let i = 0; i < n; i++) {
         const b = bs.nth(i);
         if (await b.isDisabled() || await b.isHidden() || (await b.getAttribute('data-v')) === '') continue; // hidden: no rated chain has it today (0.7.25)
-        if (!(await b.isVisible())) await page.locator('details.moref summary').click(); // a desktop's panel closes when a chip outside it is pressed
+        if (!(await b.isVisible())) await openMore(page); // a desktop's panel closes after a choice
         const v = await b.getAttribute('data-v');
         await b.click();
         await expect(b).toHaveAttribute('aria-pressed', 'true');
         expect(hash(page)).toContain(`${g}=${v}`);
+        if (!(await b.isVisible())) await openMore(page);
         await b.click();
         await expect(b).toHaveAttribute('aria-pressed', 'false');
         expect(hash(page)).not.toContain(`${g}=${v}`);
@@ -368,7 +423,7 @@ test.describe('Home', () => {
 
   test('Filters: active filter chips remove one filter or all', async ({ page, phone, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit scrolls the chip under the sticky section header and the click lands on the header; the chips are tested in Chromium and Firefox');
-    await openFilters(page, phone);
+    await openFilters(page, phone); await openMore(page);
     await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     await closeFilters(page, phone);
     await page.fill('#q', 'a');
@@ -429,7 +484,7 @@ test.describe('Home', () => {
     // 1. a filter (PoW)
     await page.locator('#chains').scrollIntoViewIfNeeded();
 
-    await openFilters(page, phone);
+    await openFilters(page, phone); await openMore(page);
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     const y0 = await pos(); // where the first choice is made
@@ -635,7 +690,7 @@ test.describe('Home', () => {
     await page.locator('#tbody').scrollIntoViewIfNeeded();
     const x = page.locator('#tbody .latest .x:not(.na)').first();
     await expect(x).toHaveAttribute('title', /\S/);
-    const lines = await x.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+    const lines = await x.evaluate((e) => { const l = e.closest('.latest'); return Math.round(l.getBoundingClientRect().height / parseFloat(getComputedStyle(l).lineHeight)); }); // the date and the sentence share the two lines
     expect(lines).toBeLessThanOrEqual(2);
     await expect(page.locator('#tbody .more')).toHaveCount(0);
   });
@@ -783,13 +838,13 @@ test.describe('Phone first', () => {
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
   });
 
-  test('The coin list starts within two screens, eight before "Show all", each card with its latest milestone as on a desktop', async ({ page, browserName }) => {
+  test('The coin list starts within two screens, the first six of each group before "Show all", each row with the day of its latest milestone', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', "WebKit's text metrics put the list 1 px past two screens (1689 against 1688 on the iPhone project); to be looked at with the layout, not hidden by a looser limit");
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
-    // 0.7.16: each group shows its own first three (the rule's "first few of each group"), so three groups are nine rows, not the first eight of the table
-    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(await page.evaluate(() => ['needs_upgrade', 'native', 'pre_mainnet'].reduce((t, c) => t + Math.min(3, D.chains.filter((x) => x.category === c).length), 0)));
+    // 0.7.16: each group shows its own first few, not the first of the table; 0.7.33: six, as the rows are half as tall
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(await page.evaluate(() => ['needs_upgrade', 'native', 'pre_mainnet'].reduce((t, c) => t + Math.min(6, D.chains.filter((x) => x.category === c).length), 0)));
     // 改单 0.7.4 手机电脑 2: the card shows the latest milestone, one line, the same text as the desktop column
     const latest = page.locator('#tbody tr.row .c-latest').first();
     await expect(latest).toBeVisible();
@@ -1081,7 +1136,7 @@ test.describe('All pages', () => {
 // Rule L (boss 12-03): token economics are visible in the table, not only as a filter
 test.describe('Consensus in the table', () => {
   for (const w of [375, 1440]) {
-    test(`At ${w}px the Bitcoin row shows PoW next to its ticker, with its definition; the consensus menu sits with the first filters`, async ({ page, u, isMobile, browserName }) => {
+    test(`At ${w}px the Bitcoin row shows PoW next to its ticker, with its definition; the consensus options sit with the other filters`, async ({ page, u, isMobile, browserName }) => {
       test.skip(isMobile || browserName !== 'chromium', 'the width is set by the test');
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto(u(''));
@@ -1089,12 +1144,13 @@ test.describe('Consensus in the table', () => {
       await expect(sub).toBeVisible();
       await expect(sub).toContainText(/BTC\s·\sPoW\s·\s/);
       await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
-      // the consensus options are in the first filter rows, not under "More filters" (a row of options since 12-03)
+      // the consensus options are a row under "More filters", beside the category (0.7.33)
       const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');
       await expect(sel).toHaveCount(1);
-      expect(await sel.evaluate((s) => !!s.closest('.moref'))).toBe(false);
+      expect(await sel.evaluate((s) => !!s.closest('.moref'))).toBe(true);
       if (w >= 1000) {
         const n = await page.locator('tr.row').count();
+        await openMore(page);
         await sel.click();
         await expect(page).toHaveURL(/cons=PoW|PoW/);
         expect(await page.locator('tr.row').count()).toBeLessThanOrEqual(n);
@@ -1275,7 +1331,7 @@ test('No silent controls (§5.6): a filter that is on shows ×, a greyed option 
   await expect(on).toHaveAttribute('aria-pressed', 'true');
   expect(await on.evaluate((b) => getComputedStyle(b, '::after').content)).toContain('×');
   // a greyed option (no chain left with the filters on) says why when pressed
-  await openFilters(page, phone);
+  await openFilters(page, phone); await openMore(page);
   const off = page.locator('.fbtn[data-k="cat"][aria-disabled="true"]').first(); /* at stage 4: no post-quantum native chain */
   await expect(off).toHaveCount(1);
   await off.scrollIntoViewIfNeeded();

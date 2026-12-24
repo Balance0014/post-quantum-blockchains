@@ -29,9 +29,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PER_LISTED = 1700   # window.PQ rows of a listed chain: measured 1,560 (en) when the budgets were set, 1,628 after the exact scheme wording and the agility notes of the 66 checked chains (+68, owner-requested precision); limit = measured + 4%
 DATA_PER_PENDING = 690   # window.PQ rows of a pending-listing row (measured 647 en, 635 zh)
 MARKUP_PER_ROW = 2100    # everything else on the page (prerendered table rows, header, footer), per row drawn (measured 1,969 en, 1,988 zh)
-STYLE_FLAT = 45500       # the inline style (measured 40,715 en, 41,595 zh; 0.7.29: 43,913 en, 43,794 zh after the first-screen style was
+STYLE_FLAT = 53300       # the inline style (measured 40,715 en, 41,595 zh; 0.7.29: 43,913 en, 43,794 zh after the first-screen style was
                          # extended through the chain table's first 8 rows, which removed the layout shift: CLS 0.163 -> 0.002 en, 0.197 -> 0.005 zh,
-                         # Lighthouse mobile home 92 -> 100. Raised for that measured gain only; limit = measured + about 4%)
+                         # Lighthouse mobile home 92 -> 100. Raised for that measured gain only; limit = measured + about 4%;
+                         # 0.7.33: 51,637 en, 51,805 zh: the first screen now holds the stage strip and the first rows of the list, whose looks must be
+                         # there before the full style sheet or they jump; limit = measured + about 3%)
 
 
 def parts(html):

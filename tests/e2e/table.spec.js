@@ -123,7 +123,7 @@ test.describe('Chains table: sorting', () => {
 // the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
-const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
+const FILTER_GROUPS = ['cat', 'stage', 'view', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
 async function openFilters(page, u) {
   await go(page, u);
   if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
@@ -134,7 +134,8 @@ async function checkGroup(page, group, bad) {
   const chips = await page.locator(`#fsheet .fbtn[data-k="${group}"]`).evaluateAll((b) => b.filter((x) => x.dataset.v !== '' && !x.hidden).map((x) => [x.dataset.k, x.dataset.v]));
   /* a desktop's "More filters" panel closes when a chip outside it is pressed (0.7.25): open it again before pressing one inside */
   const chip = (k, v) => { const l = page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`); return { locator: (s) => l.locator(s), getAttribute: (a) => l.getAttribute(a),
-    click: async () => { await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); await l.click(); } }; };
+    click: async () => { const inside = await l.evaluate((b) => !!b.closest('details.moref > *:not(summary)')); // 0.7.33: the panel lies over the second row of the stage chips: a reader closes it to press one of those
+      await page.locator('#fsheet details.moref').evaluate((d, o) => { d.open = o || matchMedia('(max-width:640px)').matches; }, inside); await l.click(); } }; };
   for (const [k, v] of chips) {
     const n = +(await chip(k, v).locator('.n').textContent());
     if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
@@ -143,7 +144,7 @@ async function checkGroup(page, group, bad) {
     if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
     if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
     // one other filter: the first option of another group that still has chains
-    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"]):not([hidden])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"]):not([hidden])`).evaluateAll((b, k0) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0 && !(k0 === 'stage' && x[0] === 'view') && !(k0 === 'view' && x[0] === 'stage')), k); // a stage and "On mainnet" are one choice (0.7.33)
     if (other) {
       await chip(other[0], other[1]).click();
       if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
@@ -207,6 +208,7 @@ test.describe('Chains table: filters', () => {
     expect(all.stages.map(Number).reduce((a, b) => a + b, 0)).toBe(top);
     await expect(page.locator('#chf')).toHaveCount(0); // no "the charts follow the filters" line
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
     if (await page.locator('.fs-done').isVisible()) await page.locator('.fs-done').click();
     expect(await shown(page)).toBeLessThan(await page.evaluate(() => window.PQ.chains.length));
@@ -249,7 +251,7 @@ test.describe('Chains table: filters', () => {
     // checks the rule, not one day's order
     // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out and is back at 5 with the three-test listing rule (12-18):
     // the rule is "5 or more chains", and the kinds that have that are there
-    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW']);
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'Hybrid', 'PoA', 'PoS', 'PoW']);
     for (const o of main) expect(o[2], `${o[0]}: an option of its own needs 5 or more chains`).toBeGreaterThanOrEqual(5);
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
@@ -259,9 +261,10 @@ test.describe('Chains table: filters', () => {
     const ot = await page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]').getAttribute('data-tip');
     // 0.7.25: two lines, one per group: the rarer mechanisms by name, then the layer 2s with what a rollup is
     expect(ot.split('\n').length, 'Other / L2 names its two groups').toBe(2);
-    expect(ot).toMatch(/Hybrid|混合/);
+    expect(ot, 'the kinds under 5 chains, by name (Hybrid has an option of its own since 0.7.33)').toMatch(/Proof of (Storage|Transfer)|存储证明|转移证明/);
     expect(ot.split('\n')[1]).toMatch(/rollup|Rollup/);
     for (const [v, , n] of opts) {
+      await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); // a computer's panel closes after a choice
       await page.locator(`#fsheet .fbtn[data-k="cons"][data-v="${v}"]`).click();
       expect(await shown(page), `cons=${v || 'all'}`).toBe(n);
       expect(await page.locator('#tbody tr.row').count() <= n).toBe(true);

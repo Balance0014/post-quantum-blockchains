@@ -7,8 +7,9 @@ chunks, about 0.4 of the bytes. Pictures already stored with a palette (0.7.30 a
 docs/archive.md says how checksums stay true: SHA256SUMS lists the files as served, SHA256SUMS.original the files as
 first published.
 
-The chain cards (two pictures and two drawings per chain) are more than four fifths of a version. The site serves them for
-the newest KEEP_CARDS versions; an older version's page links to its cards in the repository, where all of them stay.
+Which files the site itself serves (docs/archive.md): every file of the versions up to LAST_ON_SITE, but their chain cards
+only from CARDS_FROM on. The files of later versions are in the repository, and the site links to them there; this script
+does not touch those versions. An older version's page links to its cards in the repository, where all of them stay.
 
 Usage: python3 -B scripts/shrink_archive.py <built site folder> [--cache DIR]
 Needs Pillow, in the version below: the same version on the same kind of machine gives the same bytes, so the checksums
@@ -25,8 +26,19 @@ from pathlib import Path
 
 PILLOW = '12.3.0'  # the workflows install this one; a change moves the checksum of every shrunk picture (docs/archive.md)
 SETTINGS = 'maxcoverage-kmeans2-256'
-KEEP_CARDS = 10  # versions whose chain cards the site itself serves
+LAST_ON_SITE = '0.7.32'  # the last version whose files the site itself serves; the files of later ones are read in the repository
+CARDS_FROM = '0.7.22'  # the first of them whose chain cards (four fifths of a version) are on the site too
 SIG = b'\x89PNG\r\n\x1a\n'
+
+
+def number(version):
+    """'0.7.30' as (0, 7, 30), to compare versions."""
+    return tuple(int(x) for x in version.split('.'))
+
+
+def on_site(version):
+    """Whether the site itself serves this version's files (a later one's are read in the repository)."""
+    return number(version) <= number(LAST_ON_SITE)
 
 
 def chunks(data):
@@ -86,16 +98,16 @@ def listed(sums_file):
 
 
 def without_cards(versions):
-    """The versions, of those given, whose chain cards are only in the repository."""
-    return set(sorted(versions, key=lambda v: [int(x) for x in v.split('.')])[:-KEEP_CARDS])
+    """The versions, of those given, whose page links to the chain cards in the repository."""
+    return {v for v in versions if not on_site(v) or number(v) < number(CARDS_FROM)}
 
 
 def shrink_site(site, cache=None, jobs=None):
-    """Shrink every version under site/v/ and write its checksums. Returns (pictures made smaller, taken from the cache)."""
+    """Shrink every version up to LAST_ON_SITE under site/v/ and write its checksums. Returns (pictures made smaller, taken from the cache)."""
     if cache:
         Path(cache).mkdir(parents=True, exist_ok=True)
     work, changed = [], []
-    folders = sorted(p.parent for p in Path(site).glob('v/*/SHA256SUMS'))
+    folders = sorted(p.parent for p in Path(site).glob('v/*/SHA256SUMS') if on_site(p.parent.name))
     old = without_cards([d.name for d in folders])
     for d in folders:
         if (d / 'SHA256SUMS.original').exists():

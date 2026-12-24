@@ -108,7 +108,7 @@ test.describe('Lists in motion', () => {
 
   test('M3: /changes/ stage rows read 0 name to 1 name; the bar ends on the new stage, also with reduced motion; the row is no taller', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(u('changes/'));
+    await page.goto(u('changes/#stages')); // a view of their own since 0.7.33
     const bar = page.locator('.stbar').first();
     await expect(bar).toHaveAttribute('aria-hidden', 'true');
     const row = bar.locator('xpath=ancestor::li[1]');
@@ -122,7 +122,7 @@ test.describe('Lists in motion', () => {
   });
   test('M3: with motion the lit step starts on the old stage and ends on the new one', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(u('changes/'));
+    await page.goto(u('changes/#stages')); // a view of their own since 0.7.33
     const bar = page.locator('.stbar').first();
     await bar.scrollIntoViewIfNeeded();
     await page.waitForTimeout(900);

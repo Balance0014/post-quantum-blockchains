@@ -40,22 +40,15 @@ test.describe('/changes/: the stream first, the rest folded', () => {
     expect(h, 'page height in px on a phone').toBeLessThan(9000);
   });
 
-  test('on a phone the stream starts on the first screen; stage changes show eight, the rest behind Show all', async ({ page, u, phone }) => {
+  // 0.7.33: the stage changes have a view of their own (updates.spec.js), all of them open. One busy day (45 entries on 23 December) had made
+  // the phone page 16,000 px long: a day is cut where the count ends, and no heading stands over a day with nothing out
+  test('on a phone the stream starts on the first screen; twelve entries are out in each view, however busy a day was', async ({ page, u, phone }) => {
     await page.goto(u('changes/'));
     const vh = page.viewportSize().height;
     if (phone) expect(await page.locator('#stream').evaluate((t) => t.getBoundingClientRect().top + scrollY), 'where the stream starts').toBeLessThan(vh);
-    // 0.7.14 (A8): the list is by the day the event happened; whole days are folded after the first eight chains (all stay in the page)
-    const days = page.locator('.rel-days');
-    const total = await days.locator('.rel-ch li').count();
-    test.skip(total <= 8, 'eight or fewer stage changes: nothing to fold');
-    const shown = () => days.locator('.rel-ch li:visible').count();
-    expect(await shown()).toBeLessThan(total);
-    expect(await shown()).toBeGreaterThanOrEqual(8);
-    const btn = page.locator('.rel button[data-rel]');
-    if (phone) expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
-    await btn.click();
-    await expect(days.locator('.rel-ch li:visible')).toHaveCount(total);
-    await btn.click();
-    expect(await shown()).toBeLessThan(total);
+    const look = () => page.evaluate(() => { const on = (e) => e.getClientRects().length > 0; return { n: [...document.querySelectorAll('#stream .upd')].filter(on).length, empty: [...document.querySelectorAll('#stream .upd-day')].filter((d) => on(d) && ![...d.querySelectorAll('.upd')].some(on)).length }; });
+    expect(await look()).toEqual({ n: 12, empty: 0 });
+    await page.locator('.upd-tabs a[data-v="p"]').click();
+    expect(await look(), 'the progress alone').toEqual({ n: 12, empty: 0 });
   });
 });

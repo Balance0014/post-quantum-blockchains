@@ -1,8 +1,8 @@
 {
  "about": "Labels the official timeline page needs beside data/authority-timeline.json (which stays as researched): the page's headline and scope note, the Chinese name of each agency, short labels for the documents named on the line, the Chinese text of the CNSA 2.0 schedule, two summaries reworded where the site's word check needs it, and of each announced milestone. scripts/build_site.py stops if an agency, schedule row or milestone has no Chinese text here.",
  "headline": {
-  "en": "Official deadlines that name signatures: US national security systems sign software and firmware only with the new algorithms by 2030 (CNSA 2.0); US federal high-value and high-impact systems move to post-quantum signatures by 31 December 2031 (Executive Order 14412); under NIST standards, quantum-vulnerable signatures are no longer allowed after 2035 (NIST IR 8547).",
-  "zh": "写明了签名的官方期限：美国国家安全系统的软件和固件签名到 2030 年只用新算法（「商用国家安全算法套件 2.0」，即 CNSA 2.0）；美国联邦高价值和高影响系统 2031 年 12 月 31 日前换成抗量子签名（第 14412 号行政令）；NIST 的标准 2035 年后不再允许易受量子攻击的签名（NIST IR 8547）。"
+  "en": "Official deadlines that name signatures: US national security systems sign software and firmware only with the new algorithms by 2030 (CNSA 2.0); US federal high-value and high-impact systems move to post-quantum signatures by 31 December 2031 (Executive Order 14412); under NIST standards, quantum-vulnerable signatures are no longer allowed after 2035 (NIST IR 8547). NIST said on 3 December 2026 that a revised, more aggressive timeline will come soon.",
+  "zh": "写明了签名的官方期限：美国国家安全系统的软件和固件签名到 2030 年只用新算法（「商用国家安全算法套件 2.0」，即 CNSA 2.0）；美国联邦高价值和高影响系统 2031 年 12 月 31 日前换成抗量子签名（第 14412 号行政令）；NIST 的标准 2035 年后不再允许易受量子攻击的签名（NIST IR 8547）。NIST 于 2026 年 12 月 3 日表示，很快会发布更紧的时间表。"
  },
  "scope": {
   "en": "CNSA 2.0 and the US federal deadlines bind government systems, not blockchains. They are shown here as the clearest official signal of how fast signatures are expected to move.",
@@ -141,6 +141,11 @@
    "zh": "欧盟：所有成员国开始迁移",
    "timing_zh": "2026 年底前",
    "src_zh": "欧盟委员会新闻稿（2025-06-23）"
+  },
+  "NIST: a revised, more aggressive timeline for retiring quantum-vulnerable cryptography": {
+   "zh": "NIST：修订后更紧的停用时间表（针对易受量子攻击的密码）",
+   "timing_zh": "很快；没有给出日期",
+   "src_zh": "NIST 声明（2026-12-03）"
   }
  },
  "summary_override": {

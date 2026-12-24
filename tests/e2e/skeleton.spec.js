@@ -31,6 +31,41 @@ test('every expand/collapse is the one component: its chevron, no browser triang
   expect([...new Set(peaks)]).toEqual(['true,none,true']);
 });
 
+// 0.7.33 (24 December, a reader who went from the home page to Compare saw the whole head move): from page to page the head stays put
+test('from page to page the head stays put: the title on one line across the menu\'s pages, the sentence under it one step below and in one size', async ({ page, u }) => {
+  const at = {};
+  for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'milestones/', 'changes/', 'attention/', 'x/', 'official/', 'quantum-threat/', 'questions/', 'method/', 'data/', 'verify/', 'make/', 'fix/', 'about/', 'listing/']) {
+    await page.goto(u(p));
+    at[p] = await page.evaluate(() => { const h = [...document.querySelectorAll('#app h1')].find((e) => e.getClientRects().length), r = h.getBoundingClientRect(), n = h.nextElementSibling, lede = n && n.matches('p:not(.pg-date, .note-small)') && n.getClientRects().length ? [Math.round(n.getBoundingClientRect().top - r.bottom), getComputedStyle(n).fontSize].join() : ''; return { x: Math.round(r.left), y: Math.round(r.top + scrollY), lede }; });
+  }
+  const odd = (k) => { const v = Object.values(at).map((o) => o[k]).filter((x) => x !== ''), most = v.sort((a, b) => v.filter((x) => x === b).length - v.filter((x) => x === a).length)[0]; return Object.entries(at).filter(([, o]) => o[k] !== '' && o[k] !== most).map(([p, o]) => `${p} ${k}=${o[k]}, the others ${most}`); };
+  expect([...odd('x'), ...odd('y'), ...odd('lede')]).toEqual([]);
+});
+
+// the header is drawn before the script runs: when it takes over, nothing in it may move (24 December: the search box was 58 px wider for the first moment of every page)
+test('the header stands still when the script takes over', async ({ page, u }) => {
+  const look = () => page.evaluate(() => [...document.querySelectorAll('.top .brand, #nav > *, .top .tools > *')].filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); return { k: e.id || e.className || e.textContent.trim().slice(0, 12), l: r.left, w: r.width }; }));
+  for (const p of ['', 'chains/bitcoin/', 'compare/']) {
+    await page.route(/\.js(\?|$)/, (r) => r.abort());
+    await page.goto(u(p)); const before = await look();
+    await page.unroute(/\.js(\?|$)/);
+    await page.goto(u(p)); await page.waitForFunction(() => document.documentElement.dataset.app === 'ready'); const after = await look();
+    expect(before.length, p).toBeGreaterThan(3);
+    expect(after.map((a, i) => [a.k, Math.abs(a.l - (before[i] || {}).l) > 2 || Math.abs(a.w - (before[i] || {}).w) > 2]).filter((x) => x[1]).map((x) => x[0]), `/${p}`).toEqual([]);
+  }
+});
+
+test('no page is wider than the screen on a tablet either (641 to 1180 px)', async ({ page, u, isMobile }) => {
+  test.skip(isMobile, 'the widths are set by the test');
+  test.setTimeout(120000);
+  const wide = [];
+  for (const p of ['', 'milestones/', 'quantum-resistant-blockchains/', 'changes/#stages', 'compare/', 'official/', 'attention/', 'designers/', 'method/', 'chains/bitcoin/', 'data/', 'make/']) {
+    await page.goto(u(p));
+    for (const w of [641, 700, 768, 820, 900, 1024, 1180]) { await page.setViewportSize({ width: w, height: 800 }); const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (d > 0) wide.push(`/${p} at ${w}: ${d} px`); }
+  }
+  expect(wide).toEqual([]);
+});
+
 test('one page-title size, no eyebrow above a title, one back link', async ({ page, u }) => {
   const sizes = new Set();
   for (const p of ['', 'method/', 'about/', 'changes/', 'compare/', 'chains/bitcoin/', 'view/stage-4/', 'designers/', 'attention/', 'x/', 'data/', 'questions/']) {
@@ -40,7 +75,7 @@ test('one page-title size, no eyebrow above a title, one back link', async ({ pa
   }
   expect([...sizes], 'one H1 size').toHaveLength(1);
   const backs = new Set();
-  for (const p of ['compare/', 'chains/bitcoin/', 'view/stage-4/']) {
+  for (const p of ['compare/bitcoin-vs-ethereum/', 'chains/bitcoin/', 'view/stage-4/']) {
     await page.goto(u(p));
     backs.add(await page.locator('#app .crumb a').first().evaluate((a) => { const c = getComputedStyle(a); return [c.fontSize, c.textDecorationLine, c.color].join(); }));
   }
@@ -130,7 +165,7 @@ test('phone: short links answer a tap 44 px around them', async ({ page, u, phon
     const ok = await el.evaluate((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return [[x - 20, y], [x + 20, y], [x, y - 20], [x, y + 20]].every(([a, b]) => { const t = document.elementFromPoint(a, b); return t && (t === e || e.contains(t) || !!(t.closest('a[href],button'))); }); });
     expect(ok, `${p} ${sel}`).toBe(true);
   };
-  await check('changes/', '.rel-rows .rel-c a');
+  await check('changes/#stages', '.rel-rows .rel-c a'); // their own view since 0.7.33
   await check('data/', '.dcard .more-l');
   await check('method/', 'td > a');
 });

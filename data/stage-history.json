@@ -275,6 +275,34 @@
   "iceroot": {
    "date": "2026-12-24",
    "version": "0.7.32"
+  },
+  "iotex": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "casper": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "syscoin": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "firo": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "nexa": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "core-dao": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
+  },
+  "qubic": {
+   "date": "2026-12-24",
+   "version": "0.7.33"
   }
  },
  "changes": {

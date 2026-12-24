@@ -6,7 +6,8 @@ it is installed, checks that every page's card is there and within X's and Teleg
 Then (12-10) it adds ?v=<hash of the drawn card> to each page's og:image and twitter:image, so the address changes only
 when the card's own pixels do, and serves every card address published before (data/og-published.json, scripts/og_published.py).
 The same run draws the news moment's ready images (flash/<lang>/<chain>-<date>-x.png and -tg.png, requirement §8) and the
-post-quantum progress board (board/en.png and board/zh.png, 0.7.32).
+post-quantum progress board (board/en.png and board/zh.png, 0.7.32), and the charts the share menus offer (charts/C01.png, ...)
+when the current data version keeps no pictures in the repository (docs/archive.md).
 
 Usage: python3 -B scripts/og_cards.py <built site folder>
 Needs Node 22 or newer and Chrome (CHROME=path, else the usual install). The cards are never committed."""
@@ -41,10 +42,14 @@ def main():
     spec = site / 'og' / 'jobs.json'
     if not spec.is_file():
         sys.exit(f'{spec} is missing: build the site first (scripts/build_site.py)')
-    jobs = json.loads(spec.read_text(encoding='utf-8'))['jobs']
+    doc = json.loads(spec.read_text(encoding='utf-8'))
+    jobs = doc['jobs']
     t0 = time.time()
     subprocess.run(['node', str(ROOT / 'scripts/site/og_cards.js'), str(site)], check=True)
     drawn = time.time() - t0
+    if doc.get('charts'):
+        import archive
+        archive.draw_charts(site, doc['charts']['version'], doc['charts']['files'])
     files = [site / j['file'] for j in jobs]
     raw = sum(f.stat().st_size for f in files)
     if shutil.which('pngquant'):  # 256-colour PNG: the cards are flat colour and text, so they look the same at a third of the size

@@ -320,8 +320,9 @@ test(`Every page people can share has "Share" after its title and lede, in one b
       const h1 = document.querySelector('#app h1'), out = [], r = (e) => e.getBoundingClientRect();
       if (!h1) return ['no h1'];
       const nx = h1.nextElementSibling, lede = document.querySelector('#app .hero-lede') || (nx && nx.matches('p.lede, p.vw-d, p[data-desc]') ? nx : null);
-      if (r(sh).top < r(h1).bottom - 1) out.push('share above the end of the title');
-      if (lede && r(sh).top < r(lede).bottom - 1) out.push('share above the end of the lede');
+      const beside = r(sh).left >= r(h1).right - 1; // 0.7.33: on a wide home page Share stands at the end of the title's own row, so the answer and the list move up by a row
+      if (!beside && r(sh).top < r(h1).bottom - 1) out.push('share above the end of the title');
+      if (!beside && lede && r(sh).top < r(lede).bottom - 1) out.push('share above the end of the lede');
       const h2 = document.querySelector('#app h2');
       if (lede && h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
       // 0.7.30: something that answers the title comes before Share, in the page's text order too

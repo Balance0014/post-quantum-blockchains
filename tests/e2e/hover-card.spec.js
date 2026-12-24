@@ -90,7 +90,7 @@ test.describe('Chain hover card', () => {
     await page.mouse.move(5, 5);
     // changes
     await page.goto(u('changes/'));
-    const link = page.locator('main#main a[href*="/chains/"]:not([href*="#"])').first();
+    const link = page.locator('main#main #stream a[href*="/chains/"]:not([href*="#"])').first();
     await link.scrollIntoViewIfNeeded();
     expect(reqs, 'nothing on load').toEqual([]);
     await link.hover();

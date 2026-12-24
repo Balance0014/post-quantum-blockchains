@@ -19,6 +19,7 @@ test.describe('Navigation', () => {
   test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone }) => {
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     if (phone) await page.locator('#fsheet .fs-done').click();
     await page.locator('#showall button').click();

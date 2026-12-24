@@ -884,12 +884,13 @@ test.describe('Sharing and citing', () => {
     // 0.7.29 (老板 12-21, "@balance0014 … 可以不用展现"): no address, @balance0014, version or date on the page; the credit rides on what
     // leaves (shared text, cards, the citation panel). The foot keeps the ID, which opens the original
     await expect(crd).toHaveText(lang === 'zh' ? /^编号\s+v[\d.]+-bitcoin$/ : /^ID\s+v[\d.]+-bitcoin$/);
-    // the ID opens the original on /verify/
+    // the ID opens the original on /verify/, or the data of its version when the pictures were not kept (docs/archive.md)
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
     await page.locator('#vf-q').fill(id);
     await page.locator('#vf-f button[type=submit]').click();
-    await expect(page).toHaveURL(/\/v\/[\d.]+\/#bitcoin$/);
+    await expect(page).toHaveURL(/(\/v\/[\d.]+\/#bitcoin|\/verify\/\?id=v[\d.]+-bitcoin)$/);
+    if (page.url().includes('?id=')) await expect(page.locator('#vf-a li a').first()).toHaveAttribute('href', new RegExp(`/archive/v/${id.replace(/^v|-bitcoin$/g, '')}/data/chains\\.csv$`));
   });
 
   test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
@@ -936,6 +937,27 @@ test.describe('Sharing and citing', () => {
     // the page says once that these are the original files; the items do not repeat it
     await expect(page.locator('.arch > .note-small a')).toHaveCount(1);
     await expect(page.locator('#C03 .note-small')).toHaveCount(0);
+  });
+
+  test('An ID of a version without pictures leads to its data files, the ones it was drawn from first; so does the version\'s own address', async ({ page, u }) => {
+    await page.goto(u('verify/'));
+    const only = await page.evaluate(() => window.PQ.archs.filter((x) => x.f != null).map((x) => x.v));
+    test.skip(!only.length, 'every version so far keeps its pictures');
+    const v = only[0], data = `/raw/main/archive/v/${v}/data/`;
+    for (const [id, file] of [['C03', 'chart-milestones-month.csv'], ['bitcoin', 'chains.csv']]) {
+      await page.locator('#vf-q').fill(`v${v}-${id}`);
+      await page.locator('#vf-f button[type=submit]').click();
+      await expect(page).toHaveURL(new RegExp(`/verify/\\?id=v${v.replace(/\./g, '\\.')}-${id}$`));
+      await expect(page.locator('#vf-a h2')).toHaveText(`v${v}-${id}`);
+      await expect(page.locator('#vf-a li a').first()).toHaveAttribute('href', new RegExp(`${data}${file}$`));
+    }
+    await page.locator('#vf-q').fill(`v${v}-not-a-chart`);
+    await page.locator('#vf-f button[type=submit]').click();
+    await expect(page.locator('#vf-m')).toBeVisible();
+    await expect(page.locator('#vf-a')).toBeHidden();
+    await page.goto(u(`v/${v}/`));
+    await expect(page).toHaveURL(/\/verify\/\?id=v[\d.]+$/);
+    await expect(page.locator('#vf-a li a')).not.toHaveCount(0);
   });
 });
 
