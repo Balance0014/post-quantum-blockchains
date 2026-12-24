@@ -23,6 +23,7 @@ The list of chains starts on the first screen and fits many more chains on it, t
 - Sei Labs reported its own benchmark with ML-DSA-44 and 40 validators (23 December); it is not a public testnet. ML-DSA-44 is switched on in Aptos's devnet, and still off on its testnet and mainnet.
 - Aztec's roadmap gives two dates for full post-quantum security, the first quarter of 2027 and the end of 2027; the page now says so.
 - "On X" has 26 more posts by official accounts and core developers, with the first ones for Hyperliquid, Neo, Dash and Aztec.
+- The page on government deadlines has NIST's statement of 3 December 2026: a revised, more aggressive timeline for retiring quantum-vulnerable cryptography will come soon. Our daily watch had not read that page of NIST's; now it does.
 
 **Under the hood**
 
