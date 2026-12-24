@@ -250,7 +250,7 @@ test.describe('Chains table: filters', () => {
     // checks the rule, not one day's order
     // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out and is back at 5 with the three-test listing rule (12-18):
     // the rule is "5 or more chains", and the kinds that have that are there
-    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW']);
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'Hybrid', 'PoA', 'PoS', 'PoW']);
     for (const o of main) expect(o[2], `${o[0]}: an option of its own needs 5 or more chains`).toBeGreaterThanOrEqual(5);
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
@@ -260,7 +260,7 @@ test.describe('Chains table: filters', () => {
     const ot = await page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]').getAttribute('data-tip');
     // 0.7.25: two lines, one per group: the rarer mechanisms by name, then the layer 2s with what a rollup is
     expect(ot.split('\n').length, 'Other / L2 names its two groups').toBe(2);
-    expect(ot).toMatch(/Hybrid|混合/);
+    expect(ot, 'the kinds under 5 chains, by name (Hybrid has an option of its own since 0.7.33)').toMatch(/Proof of (Storage|Transfer)|存储证明|转移证明/);
     expect(ot.split('\n')[1]).toMatch(/rollup|Rollup/);
     for (const [v, , n] of opts) {
       await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); // a computer's panel closes after a choice

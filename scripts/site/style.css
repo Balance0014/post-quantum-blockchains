@@ -2700,7 +2700,7 @@ html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
-html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .prose .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
 .sigs-h{font-size:var(--t-md)}
 .sigs{margin-top:var(--sp-2)}
@@ -2959,6 +2959,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   #tbody .stagecell .badge{min-height:24px}#tbody .since-s{margin-top:2px;line-height:1.3}#tbody .chip{padding-block:1px} /* end fit */
   .ledger .c-chain{width:256px}.ledger .c-stage{width:178px}.ledger .c-algo{width:26%}#tbody .c-algo .chip{padding-inline:6px}.ledger .c-cov{width:11%}
   .ledger tr.grp td{padding-block:10px 7px}
+  @media (max-width:1180px){.ledger .c-chain{width:218px}.ledger .c-stage{width:150px}.ledger .c-algo{width:22%}}
   .page>.layer#overview{margin-bottom:calc(-1 * var(--sp-4))}#chains{margin-top:0!important;padding-top:var(--sp-4)!important}
   .hero{grid-template-columns:minmax(0,1fr) auto}.hero>*{grid-column:1/-1}.hero>h1{grid-column:1}.hero>.pg-share{grid-column:2;grid-row:1;align-self:start;margin-top:4px}
   #tbody tr.row .latest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:none;line-height:1.45}
@@ -2967,7 +2968,8 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 }
 @media (min-width:641px){
   #chains .fs-b>.filters{grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
-  #chains .fs-b>.filters>.frow{grid-column:1/3}
+  #chains .fs-b>.filters>.frow{grid-column:1/3;align-items:start}
+  #chains .fs-b>.filters>.frow>.lab{min-height:32px}
   #chains .fs-b>.filters>.moref{grid-column:3;border:0;padding:0}
   .moref.mf-pop>.filters{left:auto;right:0}
 }
