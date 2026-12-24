@@ -3225,7 +3225,7 @@ def answer_pages(views, head, asof, gov=None):
     # a link to a chain page says what is behind it: the question that page answers
     # a list item about one chain starts with that chain's mark (0.7.31)
     mark = lambda v: {'id': v['id'], 'name': v['name'], 'icon': v['icon']}
-    chain_l = lambda v: {'href': chain_u(v), 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}
+    chain_l = lambda v: {'href': chain_u(v), 'mark': mark(v), 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}
     src_basis = lambda v: [chain_l(v)] + \
         ([{'href': v['basis_src'], 'text': {'en': 'source', 'zh': '出处'}}] if v.get('basis_src') else [])
     total, use, dflt, optin = len(views), head['use'], head['default'], head['optin']
@@ -3778,7 +3778,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, board=S.board_facts(views, lang, asof, stp), **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), nc=[v['id'] for v in views if S.nobody_holds({'id': v['id']})], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, board=S.board_facts(views, lang, asof, stp), **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
         # /compare/ lists the largest chains with a link to each pair among them (COMPARE_TOP)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_TOP]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids, side=side), '', '', None))

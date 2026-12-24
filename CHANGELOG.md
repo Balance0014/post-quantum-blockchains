@@ -49,6 +49,8 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 **The site**
 
 - One picture with every rated chain by stage, in English and Chinese, renewed with each version, at a fixed address (`/board/en.png`, `/board/zh.png`). The home page's Share button gives it, and there is a second picture with the day's changes.
+- Text is easier to read at a normal screen brightness. In the dark theme the grey text, the lines and the field borders are brighter; type is one step larger on every page; and the greys of the light theme are darker. Measured against the pages of seven widely used sites, words with weak contrast went from about a third of a page to one in a hundred.
+- On the milestones page, the dates the chains set themselves are drawn in columns of at most six, so none stands under the NIST line's label.
 - The light theme has its own colours instead of a brightened copy of the dark one: clearer edges between cards, rows and the page, darker text, and stage and status colours checked for contrast in both languages.
 - Long pages read in a narrower column with their chapters beside it, and a row of chapters on phones. On a phone a chain page puts what holders have to do right after the answer.
 - The list of quantum-resistant blockchains opens with the 15 largest coins, each with a one-word answer and its stage. The menu also opens the comparison page, that list, the privacy coins and the layer 2s.

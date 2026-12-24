@@ -6109,7 +6109,7 @@
      "role": "selectable",
      "since": {
       "en": "Declared on mainnet 2026-02-26 and 2026-12-09 (blocks 7,185,368 and 19,230,961)",
-      "zh": "2026-02-26 和 12-09 在主网声明（第 7,185,368 和 19,230,961 个区块）"
+      "zh": "2026-02-26 和 12-09 在主网声明（区块 7,185,368、19,230,961）"
      },
      "source": "https://github.com/feltroidprime/s2morrow/tree/4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b",
      "note": {
@@ -6163,7 +6163,7 @@
      "role": "selectable",
      "since": {
       "en": "Declared on mainnet 2026-12-09 and 2026-12-10 (blocks 19,231,687 and 19,283,048)",
-      "zh": "2026-12-09 和 12-10 在主网声明（第 19,231,687 和 19,283,048 个区块）"
+      "zh": "2026-12-09 和 12-10 在主网声明（区块 19,231,687、19,283,048）"
      },
      "since_date": "2026-12-09",
      "source": "https://starknet-js.com/docs/guides/account/postQuantum/",

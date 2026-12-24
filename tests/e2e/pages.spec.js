@@ -720,7 +720,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
     await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
     // a row with no value ('not verified') is not shown (G4), except the supply cap, which always has its row (O3, 12-03)
-    await page.goto(u('chains/hyperliquid/'));
+    await page.goto(u('chains/kaia/')); // Hyperliquid's cap was found on 2026-12-24
     const unv = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) });
     await expect(unv).toHaveCount(1);
     await expect(unv.locator('.k')).toHaveText(/Supply cap|总量上限|Max supply|最大供应量/);
@@ -854,7 +854,7 @@ test.describe('Sharing and citing', () => {
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
-      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），数据核对 \S+，数据版本 v[\d.]+。$/
+      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），数据核对日期：\S+，数据版本 v[\d.]+。$/
       : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), data checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('.sp-cite [data-shc]').nth(2).click();
@@ -967,7 +967,7 @@ test.describe('Warning labels', () => {
     await expect(page.locator('.answer .risk, .answer .facts-note, .answer .lims, .list-notes, .nteam, #watch-note')).toHaveCount(0);
     // the one exception: why an old address should move, said once, in the slot on what holders can do
     await expect(page.locator('#ha-act')).toContainText(/broken in 2022|2022\s*年已被攻破/);
-    const top = await page.evaluate(() => { const t = (s) => document.querySelector(s).innerText; return (t('.dhead') + t('.answer')).replace(t('#ha-act'), ''); });
+    const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-act').remove(); return document.querySelector('.dhead').textContent + a.textContent; }); // the slot stands first on a phone, so it is taken out, not cut from the text
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
     await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
     await openEverything(page);
@@ -990,13 +990,14 @@ test.describe('Warning labels', () => {
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
-  test('The native-chain card on the home page shows every chain it names: one per row on a phone, side by side from 641px', async ({ page, u }) => {
+  test('The native-chain card on the home page: four chains on a phone, one per row, with a link to all; from 641px every chain it names, side by side', async ({ page, u }) => {
     await page.goto(u(''));
     const li = page.locator('.en-nat .en-l li');
     const n = await li.count();
     expect(n).toBeGreaterThanOrEqual(8);
-    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'none hidden').toBe(n);
-    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].map((e) => e.getBoundingClientRect().width) }));
+    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'shown').toBe(await page.evaluate(() => innerWidth <= 640) ? 4 : n);
+    await expect(page.locator('.en-nat .en-go')).toBeVisible();
+    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].filter((e) => e.offsetHeight).map((e) => e.getBoundingClientRect().width) }));
     // 0.7.29 (12-22 review B2): each chain's recent line is shown whole, so a phone gives each chain the full row; a wider screen sets them side by side
     const narrow = await page.evaluate(() => innerWidth <= 640);
     for (const x of w.li) if (narrow) expect(x, 'each chain takes the row').toBeGreaterThan(w.ul * 0.95); else expect(x, 'chains side by side').toBeLessThan(w.ul * 0.6);

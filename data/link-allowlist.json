@@ -140,6 +140,14 @@
   {
    "host": "docs.bitway.com",
    "reason": "Answered 403 to a request from a GitHub Actions runner on 2026-12-23; the page opened with plain curl (200) when checked by hand the same day."
+  },
+  {
+   "host": "whatsonchain.com",
+   "reason": "WhatsOnChain, the BSV block explorer, answers 403 to automated requests (bot protection). The cited transaction was read through its public API, api.whatsonchain.com, on 2026-12-24."
+  },
+  {
+   "host": "nexus-wiki.org",
+   "reason": "Answered 403 to GitHub Actions runners on 2026-12-24 (bot protection) and 200 to a plain request from another network the same day."
   }
  ]
 }

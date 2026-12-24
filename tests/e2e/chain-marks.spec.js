@@ -35,9 +35,10 @@ for (const [p, least] of [['', 90], ['changes/', 60], ['milestones/', 25], ['des
 test('A chain without a logo file gets its first letter in a circle of the same size, in the same place', async ({ page, u }) => {
   await page.goto(u('view/'));
   const r = await page.evaluate(() => { const at = (e) => { const a = e.closest('a').getBoundingClientRect(), b = e.getBoundingClientRect(); return [Math.round(b.left - a.left), Math.round(b.width), Math.round(b.height)]; };
-    const img = [...document.querySelectorAll('.vw-list img.cic')].map(at), let_ = [...document.querySelectorAll('.vw-list .cic.nic')];
+    const let_ = [...document.querySelectorAll('.vw-list .cic.nic, table.early .cic.nic')]; /* the list by stage, and the table of early stages under it */
+    const img = let_.map((e) => at(e.closest('.vw-list, table.early').querySelector('img.cic')));
     return { img, let_: let_.map(at), l: let_.map((e) => [e.dataset.l, e.closest('a').textContent.trim()]) }; });
-  for (const x of [...r.img, ...r.let_]) expect(x).toEqual(r.img[0]);
+  expect(r.let_, 'as the logos of the same list').toEqual(r.img);
   const D = await page.evaluate(() => window.PQ.chains.filter((c) => !c.icon).map((c) => c.name));
   expect(r.l.length).toBe(D.length); // exactly the chains whose file is missing
   for (const [l, t] of r.l) expect(l).toBe((D.includes(t) ? t : D.find((x) => x.charAt(0).toUpperCase() === l) || '?').charAt(0).toUpperCase());

@@ -11,24 +11,24 @@
   --wm-o:.1; /* the big faint watermark behind a chart: the light page needs a little more of it to be as visible as on the dark one */
   --sigsz-axis:rgba(20,19,31,.55); --sigsz-grid:rgba(20,19,31,.14); --sigsz-tick:#413f55;
   --att-en:#2f58cf; --att-zh:#14917f; --att-o:#8e7ff0; /* the attention chart's three layers on the light page: 3:1 or more on a card, and apart by lightness for colour-blind readers */
-  /* colour: surfaces and text. The light theme was drawn again on its own in 0.7.32 (the dark one is unchanged): the page, a card and a sunk part
+  /* colour: surfaces and text. The light theme was drawn again on its own in 0.7.32 (the dark one got brighter text and lines, tests/test_dark_theme.py): the page, a card and a sunk part
      are three steps the eye can tell apart. Lines: --line only divides, --line-2 is the edge of what can be pressed, --line-3 of what can be typed in (3:1) */
   --bg:#f2f2f7; --surface:#ffffff; --sunk:#e9e9f1; --line:#d2d2de; --line-2:#b8b8c8; --line-3:#858497;
-  --ink:#14131f; --ink-2:#413f55; --ink-3:#5a596c;
+  --ink:#14131f; --ink-2:#363448; --ink-3:#4d4c5f;
   --accent:#643fd1; --accent-ink:#5935be; --accent-soft:#e9e5ff;
   /* stage scale 0-5 and the text colour that reads on each (every pair at least 4.5:1) */
   --s0:#dbdee4; --s1:#bcb3e9; --s2:#9789df; --s3:#7561d1; --s4:#5530be; --s5:#330e7d;
   --s0-ink:#14131f; --s1-ink:#14131f; --s2-ink:#14131f; --s3-ink:#ffffff; --s4-ink:#ffffff; --s5-ink:#ffffff;
   --s0-edge:#757b86; --s1-edge:#7d6fd0; --s2-edge:#6a57cc; /* the three light stages get an edge of 3:1 or more against the page (WCAG 1.4.11) */
   /* network status */
-  --ok:#146c40; --warn:#80500a; --warn-bg:#f8ead0; --bad:#a82f29; --bad-bg:#f9dedb; --unk:#5a596c;
+  --ok:#146c40; --warn:#80500a; --warn-bg:#f8ead0; --bad:#a82f29; --bad-bg:#f9dedb; --unk:#4d4c5f;
   /* standard status: NIST standard, NIST-selected, stateful hash, own construction, broken, none */
   --ss-std:#0b6a5f; --ss-sel:#2459c9; --nist-r3:#b02d7a; --ss-hash:#566310; --ss-custom:var(--warn); --ss-var:#7e42ba; --ss-broken:var(--bad); --nist-dropped:#556479; --ss-none:var(--unk);
   /* type */
   --f-display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --f-body:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --t-xs:12.5px; --t-sm:13px; --t-md:14px; --t-base:15px; --t-lg:17px; --t-xl:20px; --t-2xl:24px; --t-3xl:30px;
+  --t-xs:13px; --t-sm:14px; --t-md:15px; --t-base:16px; --t-lg:18px; --t-xl:20px; --t-2xl:24px; --t-3xl:30px;
   /* spacing: a 4px grid */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
   /* radii, elevation, motion */
@@ -43,26 +43,26 @@
   --page:1200px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946; --line-3:#3a3946;
-  --ink:#eeeef5; --ink-2:#bdbccc; --ink-3:#9a99a9;
+  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#34333f; --line-2:#4b4a59; --line-3:#6f6e80;
+  --ink:#f2f2f8; --ink-2:#d2d1dd; --ink-3:#b6b5c3;
   --accent:#b0a8fc; --accent-ink:#c3bdff; --accent-soft:#252142;
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
   --s0-ink:#eeecf6; --s1-ink:#eeecf6; --s2-ink:#eeecf6; --s3-ink:#0f0e18; --s4-ink:#0f0e18; --s5-ink:#0f0e18;
   --s0-edge:#6e727b; --s1-edge:#7d73c2; --s2-edge:#8a80d0;
-  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
+  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#b6b5c3;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946; --line-3:#3a3946;
-  --ink:#eeeef5; --ink-2:#bdbccc; --ink-3:#9a99a9;
+  --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#34333f; --line-2:#4b4a59; --line-3:#6f6e80;
+  --ink:#f2f2f8; --ink-2:#d2d1dd; --ink-3:#b6b5c3;
   --accent:#b0a8fc; --accent-ink:#c3bdff; --accent-soft:#252142;
   --s0:#3d4045; --s1:#535075; --s2:#6b61a9; --s3:#8f84dd; --s4:#b4adf4; --s5:#dcd9fe;
   --s0-ink:#eeecf6; --s1-ink:#eeecf6; --s2-ink:#eeecf6; --s3-ink:#0f0e18; --s4-ink:#0f0e18; --s5-ink:#0f0e18;
   --s0-edge:#6e727b; --s1-edge:#7d73c2; --s2-edge:#8a80d0;
-  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
+  --ok:#4cc68a; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#b6b5c3;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.085; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
@@ -128,7 +128,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .stagecell{display:grid;gap:var(--sp-2);justify-items:start}
 /* algorithm label */
 .chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
-.chip{font-size:12px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;background:var(--surface);display:inline-block;vertical-align:middle;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:13px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;background:var(--surface);display:inline-block;vertical-align:middle;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* rule 12-03: a control's words stay on one line (buttons, pills, labels); too long, they end in an ellipsis and the full text is its title */
 .btn,.ttag,.nptag,.att-n,[role=tab]{white-space:nowrap;text-overflow:ellipsis;max-width:100%}
 .chip.warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn);background:var(--warn-bg)}
@@ -336,7 +336,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede:lang(zh){word-break:keep-all;overflow-wrap:anywhere} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split; Safari keeps a whole clause together under keep-all, so a clause wider than the screen may still break, or the page would scroll sideways */
 .hero .hero-lede .term,.hero .hero-lede .nw,.hero h1 .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
-.hero p{color:var(--ink-2);font-size:var(--t-lg);max-width:68ch}
+.hero p{color:var(--ink-2);font-size:17px;max-width:68ch}
 /* the two kinds of chain, side by side under the answer (stacked on a phone) */
 .entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
 .entry{padding:var(--sp-4) var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -395,6 +395,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}@media (hover:hover){.cum .pt:hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}}
 .cum .ann{position:absolute;font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;pointer-events:none}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
+@media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:80px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2}}
 /* the dates ahead, beside the line on a desktop and under it on a phone: a ringed logo per date, in its quarter or year */
 .cum-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 var(--sp-3)}
 .goal{padding-top:20px;min-width:0;position:relative}.goal-h{position:absolute;top:0;left:0;font-size:var(--t-xs);color:var(--ink-2)}
@@ -677,7 +678,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .tl.s0 .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
 .tl .body{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0 0 22px var(--sp-2)}
 .tl .tags{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
-.ttag{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--si);background:var(--sc);border-radius:5px;padding:2px 7px}
+.ttag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--si);background:var(--sc);border-radius:5px;padding:2px 7px}
 .ttag.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
 .grade{font-size:var(--t-xs);color:var(--ink-3)}
 .grade.official{color:var(--warn)}
@@ -742,7 +743,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 @media (hover:none){.scroll-x{scrollbar-width:none}} /* 0.7.32: on an Android phone the bar stayed and covered the line under the current chapter; the faded edges show there is more */
 .toc::before,.toc::after{content:"";position:sticky;z-index:1;flex:none;width:var(--gut);background:linear-gradient(to right,var(--bg) 25%,transparent);pointer-events:none}
 .toc::before{left:0}.toc::after{right:0;margin-inline-start:auto;transform:scaleX(-1)}
-.toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,80vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
+.toc a{flex:none;box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:min(22em,92vw);padding:4px 10px;font-size:var(--t-sm);line-height:1.25;color:var(--ink-2);text-decoration:none;border-radius:0;box-shadow:inset 0 -2px 0 transparent;transition:color var(--ease),box-shadow var(--ease)}
 .toc a[aria-current]{color:var(--accent-ink);background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 @media (hover:hover){.toc a:hover{color:var(--ink)}}
 .toc a:focus-visible{outline-offset:-3px}
@@ -885,7 +886,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .nmr{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0}
 /* the dot belongs to the name's last word: out of the flow, it stands where the text ends, so it can neither drop to a line by itself nor
    stand at the end of the widest line when the name takes two (0.7.31). 1lh = the line's height; .45em for browsers without it */
-.nmt{min-width:0;padding-right:18px}.nmt.one{white-space:nowrap}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}
+.nmt{min-width:0;padding-right:18px}.nmt.one{white-space:nowrap}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}@media (max-width:350px){.nmt .nm{font-size:var(--t-sm)}}
 @media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt{white-space:nowrap}} /* on a computer every name stands on one line, its dot with it even before the web font is there; the milestone column gives the room */.nmt .newb{vertical-align:middle;margin-left:6px}
 .sdot{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:var(--unk);cursor:help}
 .sdot.ok{background:var(--ok)}.sdot.quiet{background:var(--warn)}.sdot.stalled{background:var(--bad)}.sdot.old{background:transparent;box-shadow:inset 0 0 0 1.5px var(--unk)}
@@ -965,15 +966,15 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .ql .gs,.am b{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
 .ql .gs.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
 .ql .more-n{color:var(--ink-3);font-size:var(--t-xs)}
-.qt{font-size:12px;line-height:1.3;padding:1px 6px;border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2)}
+.qt{font-size:13px;line-height:1.3;padding:1px 6px;border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2)}
 .qt.def{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent-ink)}
 .qt.ss{border-color:color-mix(in srgb,var(--ssc) 45%,transparent);color:var(--ssc)}
 .qt.au.audited{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
-.qx{flex-basis:100%;font-size:var(--t-xs);color:var(--ink-3);padding-left:24px}
+.qx{flex-basis:100%;font-size:var(--t-sm);color:var(--ink-2);padding-left:24px}
 .qd{font-size:var(--t-xs);color:var(--ink-3)}
 .qnames{font-size:var(--t-sm);line-height:1.6;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px var(--sp-3)}
 .qnames a{color:var(--ink)}
-.qcta{justify-self:start}
+.qcta{justify-self:start;white-space:normal;max-width:100%}
 @media (max-width:980px){.q5{grid-template-columns:minmax(0,1fr)}.qcard,.qcard.q-quiet,.qcard.q-risk{grid-column:auto}}
 /* cumulative step labels */
 /* F4: a step's label sits left of its dot with its baseline at the dot, clear of the lower step line */
@@ -1085,17 +1086,17 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1380px}
-@media (max-width:640px){#chains{contain-intrinsic-size:auto 1900px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
+@media (max-width:640px){#chains{contain-intrinsic-size:auto 2300px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
 #fig-algo{contain-intrinsic-size:auto 70px}
 #contact{contain-intrinsic-size:auto 510px}
-.figs{contain-intrinsic-size:auto 530px}
+.figs{contain-intrinsic-size:auto 570px}
 footer.site{contain-intrinsic-size:auto 280px}
-.layer + .layer{contain-intrinsic-size:auto 560px}
-.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 300px} /* the home answer card: 280 to 330 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
-.layer.below-fold{contain-intrinsic-size:auto 1020px} /* 0.7.29: the progress strip, the native-chains card with each recent-work line whole, the X card: 850 to 1200 px on a phone */
+.layer + .layer{contain-intrinsic-size:auto 660px}
+.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 380px} /* the home answer card: 330 to 455 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
+.layer.below-fold{contain-intrinsic-size:auto 730px} /* the progress strip, the native-chains card with each recent-work line whole, the X card: 620 to 920 px on a phone (0.7.32: four chains there) */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
@@ -1103,10 +1104,10 @@ footer.site{contain-intrinsic-size:auto 280px}
   #chains .fs-b>.filters>.moref{grid-column:1/-1}
   #charts{contain-intrinsic-size:auto 1570px}
   .figs{contain-intrinsic-size:auto 880px}
-  #fig-algo{contain-intrinsic-size:auto 640px}
+  #fig-algo{contain-intrinsic-size:auto 750px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
-  .layer.below-fold{contain-intrinsic-size:auto 840px} /* 710 to 1050 px from 641 to 900 */
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 212 to 236 px from 641 px up */
+  .layer.below-fold{contain-intrinsic-size:auto 880px} /* 710 to 1060 px from 641 to 900 */
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 255px} /* 245 to 295 px from 641 to 900 */
   footer.site{contain-intrinsic-size:auto 126px}
 }
 @media (min-width:900px){
@@ -1117,14 +1118,14 @@ footer.site{contain-intrinsic-size:auto 280px}
 @media (min-width:901px){
   #chains{contain-intrinsic-size:auto 6760px}
   #charts{contain-intrinsic-size:auto 1480px}
-  .figs{contain-intrinsic-size:auto 800px}
-  #fig-algo{contain-intrinsic-size:auto 575px}
+  .figs{contain-intrinsic-size:auto 840px}
+  #fig-algo{contain-intrinsic-size:auto 655px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
   .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
   .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
 }
 @media (min-width:1000px){
-  #chains{contain-intrinsic-size:auto 2550px}
+  #chains{contain-intrinsic-size:auto 2850px}
 }
 }
 
@@ -1200,7 +1201,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 /* who is speaking, and a project with no company: neutral labels, never a judgement */
 .xroles{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px var(--sp-4)}
 .xroles li{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-sm)}.xroles .n{color:var(--ink-3)}
-.xrole{font-size:12px;line-height:1.3;padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);white-space:nowrap}
+.xrole{font-size:13px;line-height:1.3;padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);white-space:nowrap}
 .xnone p{margin:0;font-size:var(--t-sm);color:var(--ink-2)}
 @media (max-width:640px){.stat.xs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* long labels (such as the NIST family label) wrap on a phone instead of widening the page */
@@ -1219,7 +1220,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 /* token economics: short tags under a chain's name; a click filters, hover or focus shows the definition and source */
 #pop{white-space:pre-line}
 .etags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.etag{font:inherit;font-size:12px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-sm);border:1px dashed var(--line-2);background:transparent;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.etag{font:inherit;font-size:13px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-sm);border:1px dashed var(--line-2);background:transparent;color:var(--ink-3);cursor:pointer;white-space:nowrap}
 .etag:focus-visible{border-style:solid;border-color:var(--ink-3);color:var(--ink)}@media (hover:hover){.etag:hover{border-style:solid;border-color:var(--ink-3);color:var(--ink)}}
 .etag.static{cursor:help}
 
@@ -1619,7 +1620,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .dhead .cite-b{margin:var(--sp-2) 0 0;justify-self:start;align-self:flex-start;width:auto}
 .citepop{position:absolute;z-index:60;display:grid;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg,12px);box-shadow:0 12px 32px rgba(0,0,0,.18)}
 .cp-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);font-size:var(--t-sm)}
-.citepop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:break-word;font-size:12px;line-height:1.6;background:var(--bg);border-radius:8px;color:var(--ink-2);user-select:all} /* web addresses break after a slash, not mid-word */
+.citepop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;line-height:1.6;background:var(--bg);border-radius:8px;color:var(--ink-2);user-select:all} /* web addresses break after a slash, not mid-word */
 .citepop .nw{white-space:nowrap} /* "post-quantum-blockchains", dates: no break at a hyphen */
 .dli{display:inline-flex;align-items:center;gap:6px}
 .dli a{padding:0 2px}
@@ -1675,7 +1676,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-mult{display:grid;grid-template-columns:minmax(0,1fr) 4ch;align-items:center;gap:8px;font-size:var(--t-sm);font-variant-numeric:tabular-nums}.att-mult>i{height:8px;border-radius:4px;background:var(--sunk)}.att-mult i i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .att-ev-b{display:grid;gap:4px;min-width:0;padding:0 0 16px 40px}.att-ev-b p{margin:0}
 @media (max-width:640px){.att-ev summary{grid-template-columns:28px auto minmax(0,1fr) 16px;gap:4px 8px}.att-ev summary .chev{grid-area:1/4}.att-what{grid-area:2/2/auto/5}.att-back{grid-area:3/2/auto/5}.att-n.now{justify-self:start}.att-ev-b{padding-left:36px}}
-.att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}
+.att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}
 .att-key .att-k-flag,.att-n .att-k-flag{background:repeating-linear-gradient(45deg,var(--ink-2) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px var(--line-2)}
 .att-key .att-k-run{border:1.5px dashed var(--ink-2)}
 .att-key .att-k-dot{width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 1px}
@@ -1762,7 +1763,7 @@ body:has(.fsheet.open) .totop{display:none}
 .fig-f{align-items:center}
 .wm{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1.3 var(--f-body);color:var(--ink-3);letter-spacing:.01em;text-align:right;pointer-events:none;user-select:none}
 .wm-l svg{width:14px;height:14px;display:block;border-radius:3px}
-.fig-t .scope-l{order:0;display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line-2);border-radius:var(--r-full);font-size:11px;letter-spacing:.02em;font-weight:500;white-space:nowrap}
+.fig-t .scope-l{order:0;display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line-2);border-radius:var(--r-full);font-size:12px;letter-spacing:.02em;font-weight:500;white-space:nowrap}
 .fig-t > h2,.fig-t > h3{margin-right:auto}
 .fig-t > h2 + .scope-l,.fig-t > h3 + .scope-l{margin-left:calc(-1 * var(--sp-2))}
 .share{position:relative;display:inline-flex}
@@ -1792,10 +1793,10 @@ body:has(.fsheet.open) .totop{display:none}
 .sp-dl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.sp-div{border:0;border-top:1px solid var(--line);margin:0;width:100%}.sp-dl > a{display:inline-flex;align-items:center;gap:6px}
 :is(.sp-cite,.sp-txt) .cp-r{display:grid;gap:4px;margin-top:var(--sp-2)}
 :is(.sp-cite,.sp-txt) .cp-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);font-size:var(--t-xs)}
-.share-pop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:break-word;font-size:12px;line-height:1.6;background:var(--bg);border-radius:8px;color:var(--ink-2)}
+.share-pop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;line-height:1.6;background:var(--bg);border-radius:8px;color:var(--ink-2)}
 /* a chain block's footer: Share, then page, author, data version, date and ID */
 .crd-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);margin-top:var(--sp-3)}
-.crd{margin:0 0 0 auto;font-size:10.5px;line-height:1.5;color:var(--ink-3);opacity:.85;text-align:right;overflow-wrap:anywhere}
+.crd{margin:0 0 0 auto;font-size:11.5px;line-height:1.5;color:var(--ink-3);opacity:1;text-align:right;overflow-wrap:anywhere}
 .crd a{color:inherit}
 .holder .crd{margin-top:var(--sp-3)}
 @media (max-width:640px){
@@ -1864,7 +1865,7 @@ body:has(.fsheet.open) .totop{display:none}
 }
 
 /* ---------- highlights: one accent, one style each (NEW badge, rolling-window pulse, change block) ---------- */
-.newb{display:inline-block;flex:none;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:var(--r-sm);color:var(--accent-ink);background:var(--accent-soft);vertical-align:middle;white-space:nowrap;cursor:help}
+.newb{display:inline-block;flex:none;font-size:11.5px;font-weight:600;line-height:1;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:var(--r-sm);color:var(--accent-ink);background:var(--accent-soft);vertical-align:middle;white-space:nowrap;cursor:help}
 .dhead h1 .newb{margin-left:var(--sp-2);font-size:var(--t-xs)}
 .pulse{display:inline-flex;align-items:center;gap:6px;margin-left:var(--sp-3);font-size:var(--t-xs);font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--accent-ink);cursor:help}
 .pulse i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -1946,7 +1947,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .ttag.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
 .ttag.s0::before{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .xtalk .ttag::before{display:none}
-.nptag{font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);border:1px dashed var(--line-2);border-radius:5px;padding:1px 6px}
+.nptag{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);border:1px dashed var(--line-2);border-radius:5px;padding:1px 6px}
 .tl.np .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
 .tl .txt sup.dg{font-size:.75em;vertical-align:super;line-height:0}
 .tl .when.nd{font-style:italic}
@@ -2060,9 +2061,9 @@ main:focus{outline:none}
 }
 .looked{margin-block:var(--sp-4)} /* J3: where we looked and found nothing, folded */
 .looked table{width:100%;border-collapse:collapse;font-size:var(--t-md)}
-.looked th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
+.looked th{text-align:left;font-weight:600;color:var(--ink-3);font-size:13px;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
 .looked td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-.looked td.mono{color:var(--ink-3);font-size:12px;white-space:nowrap}
+.looked td.mono{color:var(--ink-3);font-size:13px;white-space:nowrap}
 /* O5 (12-03): on a phone every tap target on /official/ and /designers/ is at least 44px tall; the axis markers keep their
    28px look and get a transparent 44px hit area */
 @media (max-width:760px){
@@ -2073,7 +2074,7 @@ main:focus{outline:none}
   .dz-more a{min-height:44px;display:inline-flex;align-items:center}
   .dzq .search input{min-height:44px;height:44px}
 }
-.src .sk{display:block;font-size:12px;color:var(--ink-3)} /* F12: the source type on its own line, so no "·" hangs at a line start */
+.src .sk{display:block;font-size:13px;color:var(--ink-3)} /* F12: the source type on its own line, so no "·" hangs at a line start */
 
 /* 12-03 visual review */
 .kpis:has(> .kpi:only-child){grid-template-columns:minmax(0,1fr);max-width:none} /* one card fills the row */
@@ -2100,7 +2101,7 @@ main:focus{outline:none}
   .en-nat .en-l .hot-c{flex-wrap:nowrap;min-width:0}.en-nat .en-l .hot-c > b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.en-nat .en-l .hot-c .badge{flex:none}
 }
 @media (max-width:480px){.legend6{grid-template-columns:minmax(0,1fr)}}
-.att-quote .q-src{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:12px;font-style:normal;color:var(--ink-3);vertical-align:1px}
+.att-quote .q-src{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:13px;font-style:normal;color:var(--ink-3);vertical-align:1px}
 .xks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:860px}
 .xk{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4)}.xk b{font:600 var(--t-2xl)/1.1 var(--f-mono);color:var(--ink)}.xk .l{font-size:var(--t-sm);color:var(--ink-2)}.xk small{font-size:var(--t-xs);color:var(--ink-3)}
 .xsh-row{max-width:860px;margin-top:var(--sp-2)}.xsh-row .xsh{margin:0}
@@ -2330,7 +2331,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 
 /* 0.7.8 §五.4: on phones, what the numbers count is a caption under the lede, and the hero sits a little tighter, so the
    coin list still starts within two screens */
-@media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:12px;line-height:1.35}}
+@media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:13px;line-height:1.35}}
 
 /* 12-16: the home page's one-block answer to the question people type, the status list at /view/ and the largest chains on /compare/ */
 .hq-ans .fig-b{display:grid;gap:var(--sp-2);padding-top:var(--sp-3)}
@@ -2369,7 +2370,9 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
-@media (max-width:400px){.prose .qls-cards .qls-c{--sz:24px;padding:10px}} /* "Not yet · Proposal" on one line in two columns (0.7.32) */
+/* 0.7.32: with the larger type the phone home page keeps to eight screens: four native chains there, all of them one tap away ("See all"); figures and set names in the scheme table stay whole */
+@media (max-width:640px){.nat-l>li:nth-child(n+5){display:none}}@media (max-width:760px){table.sigtab .v{font-size:var(--t-sm)}}html:not(.bt) .more-n .link-btn[data-fold]{white-space:nowrap}
+@media (max-width:400px){.prose .qls-cards .qls-c{--sz:24px;padding:10px 8px}.qls-cards .qls-c small{font-size:var(--t-xs)}} /* "Not yet · Proposal" on one line in two columns (0.7.32) */
 .prose .qa-coin ul{list-style:none;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.qa-coin .qls-c{align-self:start}
 .prose ul.by-coin{list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}.prose .by-coin li{position:relative;padding-left:32px}.prose .by-coin li>.cic{position:absolute;left:0;top:2px;margin:0}
 @media (max-width:760px){.qa-coin{grid-template-columns:minmax(0,1fr);padding:12px}.prose .qa-coin ul{grid-template-columns:minmax(0,1fr);gap:8px}}
@@ -2581,7 +2584,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .fd-w{font-size:var(--t-xs);color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, and the notice on their pages */
-.wtag{display:inline-block;flex:none;font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:var(--r-sm);color:var(--ink);background:var(--sunk);border:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
+.wtag{display:inline-block;flex:none;font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:var(--r-sm);color:var(--ink);background:var(--sunk);border:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
 .dhead h1 .wtag{margin-left:var(--sp-2);font-size:var(--t-xs)}
 .watchbox{margin-top:var(--sp-6);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
 .watch-h{display:flex;align-items:baseline;gap:var(--sp-2);margin:0 0 var(--sp-1);font-size:var(--t-md)}
@@ -2693,6 +2696,7 @@ html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{widt
 html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}@media (max-width:999px){html.bt .news-p:not(:focus-visible){min-height:0}}
 @media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
+.goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal{padding-top:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-h{position:static}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
@@ -2733,7 +2737,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 /* 0.7.24 (流量策略 12-20): the way back to the project on GitHub, in the header on a wide screen; on a phone it is in the menu */
 .btn.hd-star{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn.hd-star svg{flex:none}
-@media (max-width:1100px){.btn.hd-star span{display:none}}
+@media (max-width:1100px){.btn.hd-star span{display:none}.top{--t-xs:12.5px;--t-sm:13px;--t-md:14px;--t-base:15px;--t-lg:17px}}
 @media (max-width:640px){.btn.hd-star{display:none}}
 
 /* ---------- 0.7.24 design pass (设计走查_0.7.24) ---------- */
@@ -2803,7 +2807,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 :lang(zh) .check-l li.cl-h,:lang(zh) .sp-r > b,:lang(zh) .newb,:lang(zh) .nptag,:lang(zh) .tl-nd h3,:lang(zh) .dsec .card.watch h3,
 :lang(zh) .mk-f legend,:lang(zh) .mk-by>span,:lang(zh) .mk-t>span,:lang(zh) table.cmp tbody th,:lang(zh) .dcb-l,:lang(zh) .wnote-t th,:lang(zh) table.sigtab .sig-r td::before{letter-spacing:0}
 :lang(zh) :is(.page,.prose):has(> .toc) > .toc::before{letter-spacing:0} /* on its own: a browser without :has() drops the whole rule */
-:lang(zh) .ttag{font-size:12px} /* bold Han strokes run together at 11px */
+:lang(zh) .ttag{font-size:13px} /* bold Han strokes run together at 11px */
 
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
@@ -2853,6 +2857,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
   main :is(a,b,span,small,strong,em,li,p,dt,dd,td,th,summary,figcaption,label,code,h1,h2,h3,h4):not(.sr,.vh,.news *,.badge,.badge *,.btn,.btn *){white-space:normal!important;overflow-wrap:break-word}
   main :is(div,ul,ol,li,section,article,figure,p,button,summary,details,nav,form,header,dl,dt,dd,img,h1,h2,h3){min-width:0}
   main .btn{max-width:100%}
+  .cr-t th{width:5em;padding-right:8px}.cr-t td,.xks .xk *,main .ct *{overflow-wrap:anywhere!important}.xks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ledger tr.row{grid-template-columns:minmax(0,1fr)}.ledger tr.row td.c-stage{grid-column:1;grid-row:auto}.ledger tr.row td.c-stage .stagecell{justify-items:start}
   .toolbar{grid-template-areas:"q q" "acts f" "sort sort"}.xbar .toolbar .search{flex:1 0 100%}.qls-cards{grid-template-columns:minmax(0,1fr)!important}.urlbox code.url{overflow-wrap:anywhere;min-width:0;flex-basis:100%}.sigsz-tog{max-width:100%}.sigsz-tog .btn{white-space:normal;min-width:0;padding-inline:8px}.dd-k{display:none}
   .srows{grid-template-columns:minmax(0,1fr) auto 12px;row-gap:8px}.sr-b{row-gap:6px}.sr-hd{grid-column:1/-1}.sr-bar{grid-column:1/-1;grid-row:2}
@@ -2889,7 +2894,9 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .prose .adr-r h3{margin:var(--sp-1) 0 0;font-size:var(--t-lg)}
 .adr-f{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);color:var(--ink-2)}
 .prose .adr-r .adr-w{padding:var(--sp-2) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--r-md)}
-.adr-lim{color:var(--ink-2)}
+.adr-lim{color:var(--ink-2)}.prose :is(#adr-key,#adr-who){max-width:var(--read)}
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 #adr-out:empty{display:none}
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
+/* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */
+::placeholder{color:var(--ink-3);opacity:1}
