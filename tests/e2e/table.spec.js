@@ -56,6 +56,19 @@ const matchIds = async (page, f) => (await page.evaluate(() => window.PQ.chains)
   .filter((c) => Object.entries(f).every(([k, v]) => !PRED[k] || PRED[k](c, v))).map((c) => c.id).sort();
 
 test.describe('Chains table: sorting', () => {
+  // 0.7.35: pressing "8 chains" on a phone opened a list of six and a button for the rest
+  test('a choice of 15 chains or fewer is shown whole, without "Show all"', async ({ page, u }) => {
+    let short = 0;
+    for (const s of [0, 1, 2, 3, 4, 5]) {
+      const n = RAW.filter((c) => c.stage === s).length; if (!n) continue;
+      await page.goto('about:blank'); await go(page, u, 'stage=' + s);
+      const seen = await page.locator('#tbody tr.row').evaluateAll((r) => r.filter((x) => x.getClientRects().length).length);
+      const more = await page.locator('#showall button').isVisible();
+      if (n <= 15) { short++; expect([s, seen, more]).toEqual([s, n, false]); } else expect([s, more]).toEqual([s, true]);
+    }
+    expect(short, 'at least one stage has 15 chains or fewer').toBeGreaterThan(0);
+  });
+
   test('The page data is the data file: every chain in data/chains.json is in the table', async ({ page, u }) => {
     await go(page, u); await allRows(page);
     expect(await shown(page)).toBe(TOTAL);

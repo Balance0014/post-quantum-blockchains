@@ -12,6 +12,12 @@ Small faults found by pressing every kind of control on a computer, an Android p
 - Compare chains on a tablet: a step's date stands under the step, not at the far edge of the column.
 - Typing Chinese: Enter, used to pick a word in the keyboard's own list, no longer adds a chain or runs the search.
 - Chinese headings that change with your choices, such as the title of a comparison, also break only between words.
+- Compare chains: the menus at the top of the page open after you add or remove a chain; they no longer answered.
+- The saved attention chart says the interval it draws, a day, a week or a month, and its last line fits in the picture; under a chart of months it said "per week".
+- Attention page: a shared link keeps the log scale.
+- Home page: a choice of 15 chains or fewer is shown whole; "8 chains" opened a list of six on a phone.
+- Chain pages: closing the badge code brings you back to the button; the page stayed at the top, and on a phone Back left the panel over the page.
+- QRL: what a holder should do is said in plain words.
 
 **For developers**
 

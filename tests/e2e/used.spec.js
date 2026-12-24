@@ -49,6 +49,24 @@ for (const [path, steps, same] of USED) {
   });
 }
 
+// 0.7.35 (the owner, 12-24: "I added chains, pressed Share, and the menus at the top no longer open"). The check above asked only about Share;
+// the header bar was drawn again with each chain and its menus' listeners were lost. Every control of the header still answers after the page was used.
+for (const [path, steps] of [...USED, ['make/?k=chain&c=bitcoin', [async (page) => { await page.locator('[data-mk][data-v="compare"]').first().click(); }]], ['fix/?c=btc', []], ['view/?stage=4', []]]) {
+  test(`After the page was used, every menu and button at the top still answers: /${path}`, async ({ page, u }) => {
+    await page.goto(u(path)); await ready(page);
+    for (const step of steps) { await step(page); await page.waitForTimeout(400); }
+    const share = page.locator('main .share-b:visible').first(); if (await share.count()) { await share.click(); await page.waitForTimeout(300); await page.keyboard.press('Escape'); await page.waitForTimeout(700); }
+    const bs = page.locator('header.top button:visible, header.top summary:visible'), n = await bs.count(); expect(n).toBeGreaterThan(1);
+    const dead = [];
+    for (let i = 0; i < n; i++) {
+      const b = bs.nth(i), say = () => page.evaluate(() => [document.documentElement.dataset.theme, document.querySelectorAll('header.top [aria-expanded="true"], header.top details[open], dialog[open], [role="dialog"]:not([hidden])').length, [...document.querySelectorAll('.ng-pop, .menu-pop, dialog, [role="dialog"]')].filter((e) => e.checkVisibility()).length].join());
+      const x = await say(); await b.click({ timeout: 4000 }); await page.waitForTimeout(350); if ((await say()) === x) dead.push(((await b.getAttribute('aria-label')) || (await b.textContent())).trim().slice(0, 30));
+      await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+    }
+    expect(dead, 'pressed, and nothing happened').toEqual([]);
+  });
+}
+
 // Every window that opens over a page: opened, a blank part of it pressed (nothing in it has the focus any more), then Escape closes it.
 const OPENERS = 'header button[aria-haspopup], header button[aria-expanded][aria-controls], #app button[aria-haspopup], #app details.moref > summary, #app details.att-menu > summary';
 for (const path of ['', 'x/', 'attention/', 'designers/', 'milestones/', 'compare/', 'make/', 'chains/solana/']) {

@@ -1235,6 +1235,14 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await page.goBack();
   await expect.poll(() => new URL(page.url()).hash).toBe('');
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
+  await expect(page.locator('main .share-pop:visible'), 'Back closes the panel around it too').toHaveCount(0); // 0.7.35: on a phone it stayed over the page
+  // 0.7.35: closed with Escape, the page goes back to the button it was opened from (it stayed at the top)
+  if (!(await team.evaluate((d) => d.open))) { await team.locator('summary').scrollIntoViewIfNeeded(); await team.locator('summary').click(); }
+  await tm.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+  const at = await page.evaluate(() => scrollY); expect(at).toBeGreaterThan(300);
+  await tm.click(); await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true); await page.waitForTimeout(500);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(700);
+  expect(Math.abs((await page.evaluate(() => scrollY)) - at)).toBeLessThan(60);
 });
 
 // 0.7.8 §五.1 (专页 12-10), as the one Back rule has it since 12-16: the first choice on a page is a step; Back undoes it and

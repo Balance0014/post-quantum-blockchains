@@ -188,7 +188,7 @@ const UI = {
     st_go: (n) => `See ${n === 1 ? "it" : `these ${n}`} in the table`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `Post-quantum signatures have been live on mainnet since ${y0}` : `Post-quantum signatures have been live on mainnet since ${y0}; ${most ? "most chains switched them on" : "more chains switched them on than in any other year"} in ${yb}`,
     yr_scope: (n) => `Stage 4 or 5: ${n} chains. Native ones count from genesis, the others from the upgrade.`,
-    yr_undated: "Not drawn, no sourced date yet:", yr_hint: "Tap a bar to see that year's chains.",
+    yr_undated: "Not drawn, no sourced date yet:", yr_hint: "Select a bar to see that year's chains.",
     yr_bar: (y, n) => `${y}: ${plural(n, "chain", "chains")}. Show them`,
    
     mo_title: "Post-quantum milestones per month",
@@ -295,7 +295,7 @@ const UI = {
     at_lic: "",
     at_emb_h: "Embed the chart", at_emb_p: "",
     at_emb_code: "HTML", at_emb_alt: "Quantum attention: posts on X per week mentioning quantum and crypto keywords (Post-Quantum Blockchains by @balance0014)",
-    at_save_foot: (a) => `Posts on X per week (X official counts), data to ${a} · Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014`,
+    at_save_foot: (a, g) => [`Posts on X per ${{ d: "day", w: "week", m: "month" }[g]} (X official counts), data to ${a}`, "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014"],
     at_m_h: "Method", at_m1h: "What is counted",
     at_m1: (a, z, b, o) => `Posts on X that match the query below, reposts left out, replies counted. From ${a} to ${z}: X’s official full-archive counts. From ${b}: X’s recent counts, fetched in batches by our search assistant with the same query; on the ${o[0]} days both cover, the two differ by under ${o[1]}%. The chart marks the last day in the data. Weeks start on Monday.`,
     at_m2h: "Languages", at_m2: "English is X’s `lang:en` and Chinese is `lang:zh`; other languages are all posts minus English minus Chinese.",
@@ -693,7 +693,7 @@ const UI = {
     at_lic: "",
     at_emb_h: "嵌入图表", at_emb_p: "",
     at_emb_code: "HTML 代码", at_emb_alt: "量子关注度：X 上每周提到量子和加密关键词的帖子数（抗量子区块链进度表，作者 @balance0014）",
-    at_save_foot: (a) => `X 上每周帖子数（X 官方计数），数据截至 ${a} · 抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014`,
+    at_save_foot: (a, g) => [`X 上每${{ d: "天", w: "周", m: "月" }[g]}帖子数（X 官方计数），数据截至 ${a}`, "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014"],
     at_m_h: "方法", at_m1h: "统计什么",
     at_m1: (a, z, b, o) => `X 上符合下面查询条件的帖子，不含转帖，含回复。${a} 至 ${z}：X 官方全量历史计数；${b} 起：X 官方近期计数，由我们的检索助手分批取回，查询条件相同；两段重叠的 ${o[0]} 天相差不到 ${o[1]}%。图上标出数据的最后一天。每周从周一算起。`,
     at_m2h: "语言划分", at_m2: "英文是 X 的 `lang:en`，中文是 `lang:zh`；其他语言 = 全部 − 英文 − 中文。",
@@ -2068,6 +2068,7 @@ function progCell(c) {
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
 const GROUP_FIRST = 8, GROUP_FIRST_M = 6; /* rows each group shows before "Show all" (desktop, phone) */
 const FIRST = 20, FIRST_M = 12; /* phones show twelve compact rows before "Show all", so the home page stays under eight screens */
+const WHOLE = 15; /* a list this short is shown whole: pressed "8 chains", the reader sees all eight (0.7.35) */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 /* 0.7.31 (P215): the signature column names at most two, each with how far it is; two that are equally far share the word. The whole sentence is on the chain's page */
 function sigTags({ t, m }) {
@@ -2094,7 +2095,7 @@ function tableBody() {
   const sg = SGRP_OF[state.sort], grouped = state.sort === "default" && !norm(state.q) && state.view !== "move"; /* the group headings carry their order, also when a filter leaves one group */
   let html = "", last = null;
   /* a cut list shows the first few of each group (its own top), not the first few rows of the whole table; a list the reader sorted is one list */
-  const QD = grouped ? GROUP_FIRST : FIRST, QM = grouped ? GROUP_FIRST_M : FIRST_M, nth = {}, tot = {};
+  const whole = rows.length <= WHOLE, QD = whole ? WHOLE : grouped ? GROUP_FIRST : FIRST, QM = whole ? WHOLE : grouped ? GROUP_FIRST_M : FIRST_M, nth = {}, tot = {};
   const gk = (c) => (grouped ? c.category : "_"), sn = {};
   if (sg) rows.forEach((c) => { const g = SGRP[sg[0]].of(c); sn[g] = (sn[g] || 0) + 1; });
   rows.forEach((c) => { tot[gk(c)] = (tot[gk(c)] || 0) + 1; });
@@ -2342,7 +2343,7 @@ function shareRows(o, say0) {
 /* 0.7.8 §五.3 (专页 12-10): what a #link opened (a fold, the Share menu's embed section) closes again when the address
    leaves that #section, so Back undoes the opening as well as the jump */
 const HOPEN = [];
-const hashOpened = (el, close) => { if (!HOPEN.some((h) => h.el === el)) HOPEN.push({ el, close }); };
+const hashOpened = (el, close) => { const h = HOPEN.find((x) => x.el === el); if (h) h.close = close; else HOPEN.push({ el, close }); }; /* the later one knows more: the badge code's own close also shuts the Share panel around it (0.7.35: on a phone Back left the panel over the page) */
 /* the browser opens a closed fold around a link's #target by itself (Chromium): the folds closed at the tap are noted then */
 /* the address is read from the attribute: a link inside a chart's SVG (the flags on /attention/) has no .hash */
 if (!PRE) document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'), h = a ? a.getAttribute("href") : ""; if (h.length < 2) return;
@@ -2388,8 +2389,10 @@ function shareFill(p, o) {
   Object.entries(shData(o, say)).forEach(([k, v]) => { p.dataset[k] = v; });
   p._job = o.job || null; setHTML(p, shareRows(o, say));
 }
+let tmFrom = null; /* the badge button near the end of a chain page and where the page stood: the panel opens at the top, and × or Escape brings the reader back (0.7.35) */
 function shareClose(focus) {
-  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = true; p._me = (p._me || 0) + 1; if (focus) b.focus(); });
+  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = true; p._me = (p._me || 0) + 1; if (focus) { if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus(); } });
+  if (focus) tmFrom = null;
   OVL.end("share");
 }
 /* keep the panel on screen (a desktop): above its button when there is room, else below, else on the side with more room, and to the
@@ -5130,7 +5133,7 @@ function renderAttention() {
   { const m = ctl && ctl.querySelector(".att-menu"); if (m) document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } }); } /* wherever the last press was (12-24) */
   let cur = { g: g0, rs: rs0 }, pinned = false;
   const same = (a, b) => a[0] === b[0] && a[1] === b[1], presetOf = () => Object.keys(PRESET).find((k) => same(PRESET[k], win)) || "";
-  SHARE_LIVE["sh-att"] = () => attShareOpts({ rs: cur.rs, g: cur.g, range: presetOf(), win }); /* the panel is made again each time it opens: the window then on the chart */
+  SHARE_LIVE["sh-att"] = () => attShareOpts({ rs: cur.rs, g: cur.g, range: presetOf(), win, log: st.log }); /* the panel is made again each time it opens: the window then on the chart */
   /* the day by day counts, fetched the first time a reader reaches for the strip (a narrow window draws days) */
   let dailyP = null;
   const loadDaily = () => dailyP || (dailyP = fetch(D.base + "data/attention/x_daily.json").then((r) => r.json()).then((j) => { const f = A.flags;
@@ -5253,17 +5256,17 @@ function attFactsOf(done, run, range, gran, win) {
     v: rs.map((r) => [r[1], r[2], r[3]]), yr: rs.reduce((o, r, i) => { const y = r[0].slice(0, 4); if (!o.length || o[o.length - 1][1] !== y) o.push([i, y]); return o; }, []) };
 }
 /* the address of a chart window: a preset by name, a window by its two days */
-const attLink = (range, win) => { const q = range === "1y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
+const attLink = (range, win, log) => { const q = range === "1y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; if (log) q.push("log=true"); return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
 /* o: rs the rows drawn, g their interval (d, w, m), range the preset's name or "" for a window of the reader's own, win its two days */
 const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs[o.rs.length - 1], run = last && !last[5] ? last : null, f = attFactsOf(done, run, o.range || "win", o.g, o.win);
-  return { id: "att", date: D.asof, url: attLink(o.range, o.win), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
-/* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
+  return { id: "att", date: D.asof, url: attLink(o.range, o.win, o.log), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
+/* a saved chart: the colors resolved (a file has no page styles), a background, and two bottom lines: what is counted, for the interval drawn (day, week or month), and whose it is */
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
-  const foot = (h) => `<text x="48" y="${h + 18}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
+  const foot = (h) => L("at_save_foot")(fmtDate(D.att.end), gran).map((t, i) => `<text x="48" y="${h + 18 + i * 16}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(t)}</text>`).join("");
   const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
-  const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 30}" width="1440" height="${(h + 30) * 2}" xmlns="http://www.w3.org/2000/svg"`)
-    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 30}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
+  const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 46}" width="1440" height="${(h + 46) * 2}" xmlns="http://www.w3.org/2000/svg"`)
+    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 46}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   /* an app's own browser (X, Telegram, WeChat, Instagram) cannot download: the picture is shown under the buttons, with the line to press and hold it (as on /make/) */
   const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
@@ -5272,7 +5275,7 @@ function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hold(blob); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
-  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = 660; c.getContext("2d").drawImage(img, 0, 0, 1440, 660); c.toBlob((b) => save(b, "png"), "image/png"); };
+  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = (h + 46) * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => save(b, "png"), "image/png"); };
   img.src = URL.createObjectURL(blob);
 }
 
@@ -6093,18 +6096,15 @@ document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b");
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
 const ngClose = (except) => document.querySelectorAll(".ng-b[aria-expanded='true']").forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
 const ngOpen = (b, focusFirst) => { ngClose(b); b.setAttribute("aria-expanded", "true"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = false; if (focusFirst) p.querySelector("a").focus(); };
-document.querySelectorAll(".ng-b").forEach((b) => {
-  b.addEventListener("click", () => { if (b.getAttribute("aria-expanded") === "true") ngClose(); else ngOpen(b); });
-  b.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); ngOpen(b, true); } });
-});
-document.querySelectorAll(".ng-pop").forEach((p) => p.addEventListener("keydown", (e) => {
-  const as = [...p.querySelectorAll("a")], i = as.indexOf(document.activeElement);
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); as[(i + (e.key === "ArrowDown" ? 1 : as.length - 1)) % as.length].focus(); }
-  else if (e.key === "Escape") { e.stopPropagation(); ngClose(); p.previousElementSibling.focus(); }
-}));
-document.addEventListener("click", (e) => { if (!e.target.closest(".ng") || e.target.closest(".ng-pop a")) ngClose(); });
+/* heard on the page, not on the buttons: adding a chain to a comparison draws the header bar again, and listeners on the old buttons went with them (the owner, 12-24: the three menus no longer opened) */
+document.addEventListener("click", (e) => { const b = e.target.closest(".ng-b"); if (b) { if (b.getAttribute("aria-expanded") === "true") ngClose(); else ngOpen(b); } else if (!e.target.closest(".ng") || e.target.closest(".ng-pop a")) ngClose(); });
 document.addEventListener("focusin", (e) => { if (!e.target.closest(".ng")) ngClose(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".ng-b[aria-expanded='true']")) { const b = document.querySelector(".ng-b[aria-expanded='true']"); ngClose(); b.focus(); } });
+document.addEventListener("keydown", (e) => {
+  const b = e.target.closest && e.target.closest(".ng-b"), p = e.target.closest && e.target.closest(".ng-pop"), on = document.querySelector(".ng-b[aria-expanded='true']");
+  if (b && e.key === "ArrowDown") { e.preventDefault(); ngOpen(b, true); }
+  else if (p && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const as = [...p.querySelectorAll("a")], i = as.indexOf(document.activeElement); e.preventDefault(); as[(i + (e.key === "ArrowDown" ? 1 : as.length - 1)) % as.length].focus(); }
+  else if (e.key === "Escape" && on) { ngClose(); on.focus(); }
+});
 /* back to top: shows once the reader is a screen down, on every page */
 const toTop = document.createElement("button");
 toTop.type = "button"; toTop.className = "totop"; toTop.hidden = true; toTop.setAttribute("aria-label", L("totop")); toTop.title = L("totop");
@@ -6555,6 +6555,7 @@ function teamHTML(c) {
 }
 /* the team section's code button opens the Share menu's embed section, also when the address already ends in #d-embed */
 const initTeam = () => document.querySelectorAll(".tm-code").forEach((a) => a.addEventListener("click", (e) => {
+  tmFrom = [a, scrollY];
   if (location.hash !== "#d-embed") return;
   e.preventDefault(); history.replaceState(history.state, "", location.pathname + location.search); location.hash = "d-embed"; }));
 /* the chain page says where each line of its share card comes from (requirement §3): stage, exposure, deadline */

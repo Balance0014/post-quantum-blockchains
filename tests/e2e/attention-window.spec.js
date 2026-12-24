@@ -4,6 +4,25 @@
 const { test, expect } = require('./helpers');
 
 test.describe('/attention/ time navigator', () => {
+  // 0.7.35: the saved chart said "per week" under a chart of months, and its last line ran out of the picture; a shared link left the log scale behind
+  test('the saved chart says the interval it draws, whole inside the picture; Share keeps the scale', async ({ page, u }) => {
+    const fs = require('fs');
+    for (const [q, unit, axis] of [['', /per week|每周/, /week|周/], ['range=all', /per month|每月/, /month|月/], ['win=2026-09-01_2026-10-15', /per day|每天/, /day|天/]]) {
+      await page.goto('about:blank'); await page.goto(u('attention/' + (q ? '#v?' + q : '')));
+      await expect(page.locator('#att-chart .att-ax')).toHaveText(axis);
+      const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-att-dl="svg"]').click()]);
+      const svg = fs.readFileSync(await dl.path(), 'utf8');
+      const out = await page.evaluate((s) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:720px'; d.append(document.importNode(new DOMParser().parseFromString(s, 'image/svg+xml').documentElement, true)); document.body.append(d); const v = d.firstElementChild, vb = v.viewBox.baseVal; const r = [...v.querySelectorAll(':scope > text')].slice(-2).map((e) => { const b = e.getBBox(); return [e.textContent, b.x + b.width <= vb.width, b.y + b.height <= vb.height]; }); d.remove(); return r; }, svg);
+      expect(out[0][0], q || 'default').toMatch(unit);
+      expect(out[1][0]).toMatch(/@balance0014$/);
+      for (const [x, w, h] of out) expect([x, w, h]).toEqual([x, true, true]);
+    }
+    await page.goto(u('attention/#v?range=5y&log=true'));
+    await page.locator('.att-sh .share-b').click();
+    await expect(page.locator('#sh-att')).toBeVisible();
+    expect(await page.locator('#sh-att').evaluate((e) => decodeURIComponent(e.innerHTML))).toMatch(/range=5y(&amp;|&)log=true/);
+  });
+
   test('a window in the address is drawn, as days when it is narrow; the strip says where it is', async ({ page, u }) => {
     await page.goto(u('attention/#v?win=2026-09-01_2026-12-15'));
     const box = page.locator('#att-chart');

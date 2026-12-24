@@ -8152,8 +8152,8 @@
      "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。"
     },
     "can": {
-     "en": "Nothing to move, but XMSS is stateful, so use a wallet that tracks the one-time key index and never reuse an index.",
-     "zh": "没有需要迁移的币；XMSS 是有状态签名，需使用能记录一次性密钥序号的钱包，序号绝不能重复使用。"
+     "en": "Nothing to move. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
+     "zh": "币不用动。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
     },
     "next": {
      "en": "QRL 2.0, which moves to NIST's ML-DSA and proof of stake. Its documentation now lets anyone join the Release Candidate 1 test network, though the project has not announced it. It gives no mainnet date and says that depends on audits.",
