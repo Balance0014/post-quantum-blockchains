@@ -15723,8 +15723,8 @@
      "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换新地址、把余额转过去，有些服务还不支持 C 开头的地址；用哪个钱包都先看它有没有经过审计。"
     },
     "next": {
-     "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027), and the signature-format discussion #2057 that prepares for it.",
-     "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP（SDF 量子准备计划第二阶段，计划 2027 年第一季度），以及为此铺路的签名格式讨论 #2057。"
+     "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027), and draft CAP-0091, the signature format that prepares for it.",
+     "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP（SDF 量子准备计划第二阶段，计划 2027 年第一季度），以及为此铺路的签名格式草案 CAP-0091。"
     }
    },
    "stage_basis": {
@@ -15732,13 +15732,13 @@
     "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但普通账户仍用 Ed25519 签名。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Between 15 and 17 December a Stellar Development Foundation engineer opened four discussions: how a post-quantum key is written as text (#2083), post-quantum signing for validators (#2084), and two ways to recover accounts that did not add such a key in time (#2088, #2089). Nothing is decided.",
-    "zh": "12 月 15 日至 17 日，Stellar 发展基金会的一位工程师发起四项讨论：抗量子密钥怎么写成文本（#2083）、验证者的抗量子签名（#2084），以及没及时加密钥的账户的两种找回办法（#2088、#2089）。都还没有定案。",
+    "date": "2026-12-23",
+    "text": "Draft CAP-0091 opened by a Stellar Development Foundation engineer (pull request #2098): a transaction signature would name the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
+    "zh": "Stellar 发展基金会的工程师提交草案 CAP-0091（PR #2098）：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
     "pq": "core",
     "news": {
-     "en": "Stellar's foundation opened discussions on recovering accounts that never added a quantum-resistant key, and on validators' keys.",
-     "zh": "Stellar 基金会发起讨论：没加抗量子密钥的账户如何找回，以及验证者的密钥。"
+     "en": "Stellar's foundation drafted a new signature format, a step it needs before accounts can use quantum-resistant keys.",
+     "zh": "Stellar 基金会提交新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
     }
    },
    "milestones": [
@@ -16008,6 +16008,24 @@
      "news": {
       "en": "Stellar's foundation opened discussions on recovering accounts that never added a quantum-resistant key, and on validators' keys.",
       "zh": "Stellar 基金会发起讨论：没加抗量子密钥的账户如何找回，以及验证者的密钥。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Draft CAP-0091 opened by a Stellar Development Foundation engineer (pull request #2098): a transaction signature would name the signer's full public key instead of a 4-byte hint. The draft calls it a prerequisite for post-quantum account signers. It has no protocol version yet.",
+     "zh": "Stellar 发展基金会的工程师提交草案 CAP-0091（PR #2098）：交易签名写明签名者的完整公钥，不再只写 4 字节的提示。草案称它是账户用上抗量子签名者的前提。还没有定协议版本。",
+     "status": {
+      "en": "Open draft; not merged",
+      "zh": "草案；未合并"
+     },
+     "source_url": "https://github.com/stellar/stellar-protocol/pull/2098",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Stellar's foundation drafted a new signature format, a step it needs before accounts can use quantum-resistant keys.",
+      "zh": "Stellar 基金会提交新的签名格式草案，这是账户用上抗量子密钥之前要做的一步。"
      }
     }
    ],
@@ -25559,13 +25577,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "aptos-core pull request #21282 is merged: Move contracts get a function to verify ML-DSA-44 signatures, behind feature flag 134. It is in the main branch, in no release.",
-    "zh": "aptos-core 合并 PR #21282：Move 合约可调用函数验证 ML-DSA-44 签名，由功能开关 134 控制。代码在主分支，还没有版本发布。",
+    "date": "2026-12-23",
+    "text": "aptos-core pull request #21279 is merged: the official command-line tool can create accounts with an SLH-DSA-SHA2-128s or ML-DSA-44 key, sign with them, and rotate an existing account to one. Until flag 133 is on, it refuses ML-DSA-44 keys.",
+    "zh": "aptos-core 合并 PR #21279：官方命令行工具可以用 SLH-DSA-SHA2-128s 或 ML-DSA-44 密钥新建账户、签名，也可以把现有账户的密钥换过去。133 号开关打开之前，它拒绝 ML-DSA-44 密钥。",
     "pq": "core",
     "news": {
-     "en": "Aptos merged code that lets apps check quantum-resistant ML-DSA signatures; it is not released.",
-     "zh": "Aptos 合并了让应用验证抗量子 ML-DSA 签名的代码，尚未发布。"
+     "en": "Aptos merged quantum-resistant accounts into its command-line tool; it is not released.",
+     "zh": "Aptos 把抗量子账户合并进官方命令行工具，尚未发布。"
     }
    },
    "milestones": [
@@ -25752,6 +25770,24 @@
       "zh": "Aptos 合并了让应用验证抗量子 ML-DSA 签名的代码，尚未发布。"
      },
      "checked": false
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "aptos-core pull request #21279 is merged: the official command-line tool can create accounts with an SLH-DSA-SHA2-128s or ML-DSA-44 key, sign with them, and rotate an existing account to one. Until flag 133 is on, it refuses ML-DSA-44 keys.",
+     "zh": "aptos-core 合并 PR #21279：官方命令行工具可以用 SLH-DSA-SHA2-128s 或 ML-DSA-44 密钥新建账户、签名，也可以把现有账户的密钥换过去。133 号开关打开之前，它拒绝 ML-DSA-44 密钥。",
+     "status": {
+      "en": "Merged into main; in no release",
+      "zh": "已合并进主分支；尚未发布"
+     },
+     "source_url": "https://github.com/aptos-labs/aptos-core/pull/21279",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Aptos merged quantum-resistant accounts into its command-line tool; it is not released.",
+      "zh": "Aptos 把抗量子账户合并进官方命令行工具，尚未发布。"
+     }
     }
    ],
    "unverified": [

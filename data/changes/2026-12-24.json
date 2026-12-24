@@ -761,9 +761,14 @@
      "zh": "补上 2026-12-09 和 12-17 两行：示例代码，以及关于找回和验证者的讨论。"
     },
     {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: draft CAP-0091, a signature format that post-quantum signers need first.",
+     "zh": "补上 2026-12-23 一行：草案 CAP-0091，抗量子签名者要先有的签名格式。"
+    },
+    {
      "field": "latest",
-     "en": "Now 17 Dec 2026.",
-     "zh": "现为 2026-12-17。"
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
     },
     {
      "field": "data",
@@ -909,6 +914,16 @@
      "field": "data",
      "en": "Whether an account can change its signature scheme is now stated by one rule for every chain.",
      "zh": "「账户能不能换签名方案」现在全站按同一条规则写。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: post-quantum accounts in the official command-line tool.",
+     "zh": "补上 2026-12-23 一行：官方命令行工具支持抗量子账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
     }
    ]
   },
