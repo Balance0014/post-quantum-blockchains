@@ -1051,7 +1051,7 @@ Object.assign(UI.zh, {
   dp_dl_h: "下载", dp_dl_p: (n, w) => `CSV 共 ${n + w} 行：已收录 ${n} 条链，待收录 ${w} 条（有标注）。`, dp_dl_more: "全部文件",
   dp_code_h: "用代码调用", dp_code_p: "一条链，一行命令。",
   dp_cr_h: "署名", dp_cr_p: "署名是唯一的条件。在用到数据的地方放上这一行：", dp_cr_ask: "也请标出核对日期并及时更新副本：这是请求，不是条件。",
-  dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 ${d}`,
+  dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至\u00a0${d}`,
   dp_cite_h: "论文里引用", dp_ref_h: "参考：文件、接口、字段、校验、授权", emb_fmt: "格式",
   dp_sums: "每个文件的 SHA-256 在 data/SHA256SUMS；用「sha256sum -c SHA256SUMS」核对（macOS：「shasum -a 256 -c」）。",
   data_ai: "给 AI 用：llms.txt", dp_toc: [["license", "署名"], ["embed", "嵌入"], ["reference", "参考"]],

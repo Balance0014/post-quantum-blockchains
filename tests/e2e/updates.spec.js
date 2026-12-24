@@ -131,7 +131,7 @@ test.describe('The news card on the first screen', () => {
     await page.clock.install();
     await page.goto(u(''));
     const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
-    const tick = async () => { await page.clock.runFor(5000); return at(); };
+    const tick = async () => { await page.clock.runFor(4500); return at(); }; // one step of the card (NEWS_MS): a longer run holds two steps when a slow machine has let real time pass in between
     expect(await at()).toBe(0);
     expect(await tick()).toBe(1);
     if (!phone) {
