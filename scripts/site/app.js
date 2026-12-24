@@ -228,6 +228,8 @@ const UI = {
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
     lead: "lead",
     stage_names: ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"],
+    sst_l: (n) => `The ${n} chains by stage. Press a stage to list its chains.`, on_main: "On mainnet", dens: "Rows in the list", dens_c: "Compact", dens_f: "Details", lat_k: "Latest", cmp_with: "Compare", cmp_pick: (n) => `Compare ${n} with:`,
+    wk_h: (n) => `${n} ${n === 1 ? "chain" : "chains"} changed stage in the last 7 days`, wk_0: "No chain changed stage in the last 7 days", wk_last: (d) => `Last change: ${d}`, wk_all: "All stage changes", upd_s: "Stage changes", upd_mv: (a, b) => `Stage ${a} → ${b}`,
     stage_word: "Stage",
     cn_prev: "Previous chain", cn_next: "Next chain", cn_rel: "Related chains", cn_label: "More chains", cn_dz: "Designers",
     d_back: "All chains", d_today: "Where it stands today", d_watch: "Keep in mind", d_can: "What you can do now", d_next: "What to watch next",
@@ -620,6 +622,8 @@ const UI = {
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
+    sst_l: (n) => `${n} 条链按阶段分布，点一个阶段看有哪些链。`, on_main: "主网可用", dens: "列表显示方式", dens_c: "紧凑", dens_f: "详细", lat_k: "最新", cmp_with: "对比", cmp_pick: (n) => `和${/^[A-Za-z0-9]/.test(n) ? " " : ""}${n}${/[A-Za-z0-9]$/.test(n) ? " " : ""}对比：`,
+    wk_h: (n) => `近 7 天有 ${n} 条链的阶段变了`, wk_0: "近 7 天没有链的阶段变化", wk_last: (d) => `最近一次：${d}`, wk_all: "全部阶段变化", upd_s: "阶段变化", upd_mv: (a, b) => `阶段 ${a} → ${b}`,
     stage_word: "阶段",
     cn_prev: "上一条链", cn_next: "下一条链", cn_rel: "相关的链", cn_label: "更多链", cn_dz: "设计者",
     d_back: "全部链", d_today: "目前状况", d_watch: "需要注意", d_can: "现在能做什么", d_next: "接下来关注什么",
@@ -934,7 +938,7 @@ Object.assign(UI.en, {
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
   x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_k_share: (p) => `${p}% of all posts`, x_k_share2: (p, a, ch) => `${p}% of all posts · ${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
-  x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  x_list_h: (d) => `Every post since ${d.replace(/ /g, "\u00a0")}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
@@ -944,9 +948,9 @@ Object.assign(UI.en, {
   x_says: { official: "Project says", founder_core: "Core figure says", proposal_author: "Proposal author says", researcher: "Researcher says", kol: "Commentator says", community: "Contributor says" },
   x_rule_link: "How we collect posts on X", x_h1: "Updates: posts on X",
   upd_lede: "How far each project has come, and what it says on X. Every post is shown with the progress we have verified.",
-  upd_tabs: "Which updates to show", upd_all: "All", upd_prog: "Project progress", upd_x: "Posts on X", upd_post: "Post", upd_ck: "We verified", upd_none: "No progress verified yet",
+  upd_tabs: "Which updates to show", upd_all: "All", upd_prog: "Progress", upd_x: "Posts on X", upd_post: "Post", upd_ck: "We verified", upd_none: "No progress verified yet",
   upd_more: (n) => `Show all ${n} updates`,
-  upd_note: (x) => `Updates of the last 90 days. Older progress is on each chain’s page, older posts under ${x}. Project progress also lists plans, drafts and outside contributors’ code, which do not change a chain’s stage. “We verified” is the chain’s newest step on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more.`,
+  upd_note: (x) => `Updates of the last 90 days. Older progress is on each chain’s page, older posts under ${x}. Progress also lists plans, drafts and outside contributors’ code, which do not change a chain’s stage. “We verified” is the chain’s newest step on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more.`,
   xt_new_h: "New on X", xt_new_p: "Posts by people with a public identity about a chain's quantum plans, checked against the original post. Claims only: a project's own roadmap can support stage 1, and no post more than that.",
 });
 Object.assign(UI.zh, {
@@ -1697,13 +1701,15 @@ function suggest(q, cs) {
 const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
 const matches = (c, over) => [...KEYS, "q"].every((k) => passes(c, k, over && k in over ? over[k] : state[k]));
-const countWith = (k, v) => D.chains.filter((c) => matches(c, { [k]: v })).length;
+/* 0.7.33: "4–5 · On mainnet" (view=use) sits in the stage row, so it and a stage are one choice: pressing one lets go of the other, and each count is made without the other */
+const ONE = (k, v) => (k === "stage" ? (state.view === "use" ? { view: null } : {}) : k === "view" && v === "use" ? { stage: null } : {});
+const countWith = (k, v) => D.chains.filter((c) => matches(c, { ...ONE(k, v), [k]: v })).length;
 /* A chain pending listing takes part in the filters on the fields it carries (build_site.py WATCH_KEYS): category, stage, standard status,
    family, migration and audit. A filter on a field it does not carry (consensus, network status, ...) leaves it out. */
 const W_KEYS = ["cat", "stage", "ss", "fam", "mig", "audit"];
 const passesW = (c, k, v) => v == null || (k === "q" ? hitQ(c, v) : W_KEYS.includes(k) && F[k].test(c, v));
 const matchesW = (c, over) => [...KEYS, "q"].every((k) => passesW(c, k, over && k in over ? over[k] : state[k]));
-const watchWith = (k, v) => (D.watch || []).filter((c) => matchesW(c, { [k]: v })).length;
+const watchWith = (k, v) => (D.watch || []).filter((c) => matchesW(c, { ...ONE(k, v), [k]: v })).length;
 const watchRows = () => (D.watch || []).filter((c) => matchesW(c));
 /* "12 of 88": the listed chains only (0.7.25: the chains pending listing are counted in their own block under the table, not on this line) */
 const countText = (n) => L("shown")(n, D.chains.length);
@@ -2035,13 +2041,13 @@ function covCell(c) {
 function progCell(c) {
   const p = c.prog, l = p.last;
   if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span></div>`;
-  const x = lead(l), tech = T(l);
+  const x = offName(lead(l), c), tech = T(l); /* 0.7.33: the row names the chain already */
   /* the newest timeline row (our own checks excepted); one that is not counted as progress turns the whole cell grey and says so */
-  return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(tech)}">${esc(x)}</span></div>`;
+  return `<div class="latest${l.np ? " np" : ""}"><span class="d"><span class="lk">${esc(L("lat_k"))} </span>${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(tech)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
-const GROUP_FIRST = 8, GROUP_FIRST_M = 3; /* rows each group shows before "Show all" (desktop, phone) */
-const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
+const GROUP_FIRST = 8, GROUP_FIRST_M = 6; /* rows each group shows before "Show all" (desktop, phone) */
+const FIRST = 20, FIRST_M = 12; /* phones show twelve compact rows before "Show all", so the home page stays under eight screens */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 /* 0.7.31 (P215): the signature column names at most two, each with how far it is; two that are equally far share the word. The whole sentence is on the chain's page */
 function sigTags({ t, m }) {
@@ -2114,8 +2120,9 @@ const fLabel = (k, v) => k === "q" ? `“${v}”` : F[k].lab(v);
 const zTip = (tip, zero) => [tip, zero ? L(nOn() ? "f_zero_f" : "f_zero") : ""].filter(Boolean).join("\n");
 /* the number is the listed chains; the chains pending listing that the same press would show are counted under the table (countText), not on the chip */
 const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; };
+const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
 function fbtn(k, v, inner, tip) {
-  const n = countWith(k, v), on = state[k] === v, off = !on && !n;
+  const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
   return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}${tip ? ` data-tip0="${esc(tip)}"` : ""}${tip || off ? ` data-tip="${esc(zTip(tip, off))}"` : ""}>${inner}<span class="n">${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
@@ -2132,9 +2139,10 @@ function frow(k) {
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
   const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`, `${F.view.lab("use")}${CO()}${DF.pqsig}`) : ""}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
+const ICON_CMP = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3v11h3M10 2.5h3v11h-3M8 1v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_FILTER = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const HAS_ECON = () => D.chains.some((c) => c.econ);
 /* rule L (boss 12-03): the consensus filter sits with the first filters, as one menu; each option names how many chains it keeps */
@@ -2153,12 +2161,13 @@ function consSel() {
 }
 /* 0.7.25: "More filters" is a panel over the table on a desktop (it never pushes the results down; its summary line names the
    filters set in it) and a section of the filter sheet on a phone, open there while one of its filters is set */
-const moreSum = () => MORE_F.filter((k) => state[k] != null).map((k) => fLabel(k, state[k])).join(" · ");
+const moreSum = () => ["cat", "cons", ...MORE_F].filter((k) => state[k] != null).map((k) => fLabel(k, state[k])).join(" · ");
 function filtersHTML() {
-  const nMore = MORE_F.filter((k) => state[k] != null).length, phone = typeof matchMedia !== "undefined" && matchMedia("(max-width:640px)").matches;
+  const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width:640px)").matches;
   const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
-  return `<div class="filters">${MAIN_F.map(frow).join("")}${HAS_ECON() ? consSel() : ""}
-    <details class="dsc moref"${nMore && phone ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${more.map(frow).join("")}</div></details></div>`;
+  /* 0.7.33: on a computer one row (the stages) stands over the list, the rest is one press away, so the list starts on the first screen; on a phone the sheet shows every row at once */
+  return `<div class="filters">${frow("stage")}
+    <details class="dsc moref"${phone ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${frow("cat")}${HAS_ECON() ? consSel() : ""}${more.map(frow).join("")}</div></details></div>`;
 }
 function activeHTML() {
   const chips = [];
@@ -2829,7 +2838,7 @@ function renderTable(write, motion) {
   const t = tableBody();
   const tb = document.getElementById("tbody");
   const before = motion && !reduced() ? tableTops(tb) : null;
-  setHTML(tb, t.html);
+  setHTML(tb, t.html); tb.dataset.sort = state.sort;
   if (before) tableGlide(tb, before);
   document.getElementById("count").textContent = t.count;
   const dk = document.getElementById("dgkey"); dk.hidden = !t.key; dk.textContent = t.keyT;
@@ -2847,7 +2856,7 @@ function renderTable(write, motion) {
   const ms = document.getElementById("moresum"); if (ms) ms.textContent = moreSum();
   document.querySelectorAll(".fbtn[data-k]").forEach((b) => {
     const k = b.dataset.k, v = b.dataset.v === "" ? null : (k === "stage" ? +b.dataset.v : b.dataset.v);
-    const n = countWith(k, v), on = state[k] === v, off = !on && n === 0; /* A8: every option with no listed chain is greyed alike (a chain pending listing is counted under the table) */
+    const n = countWith(k, v), on = fOn(k, v), off = !on && n === 0; /* A8: every option with no listed chain is greyed alike (a chain pending listing is counted under the table) */
     b.querySelector(".n").textContent = n;
     b.setAttribute("aria-pressed", String(on)); b.hidden = !on && ratedNone(k, v);
     /* 欠账总表 §6.8: an option with no chain stays tappable (greyed); a tap says why instead of doing nothing */
@@ -3303,6 +3312,9 @@ function initMoreF() {
   document.addEventListener("pointerdown", (e) => { if (d.open && moreDesk() && !d.contains(e.target) && !e.target.closest("#pop")) d.open = false; }, true);
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk()) { e.stopPropagation(); d.open = false; d.querySelector("summary").focus(); } });
 }
+/* 0.7.33: how the listed chains stand, in one bar under the answer. The bar is true to the counts; the six keys under it are all one width, so the smallest stage can be pressed too, and each opens the list at its stage */
+const stageStrip = () => { const n = [0, 1, 2, 3, 4, 5].map((s) => D.chains.filter((c) => c.stage === s).length);
+  return `<div class="sst" role="group" aria-label="${esc(L("sst_l")(D.chains.length))}"><div class="sst-b" aria-hidden="true">${n.map((x, s) => (x ? `<i class="s${s}" style="flex-grow:${x}"></i>` : "")).join("")}</div>${n.map((x, s) => `<a class="sst-k" href="#chains?stage=${s}"><span class="sst-n"><i class="s${s}">${s}</i><b>${x}</b></span><span class="sst-l">${esc(stageName(s))}</span></a>`).join("")}</div>`; };
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
 function initSheet() {
   const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
@@ -3317,7 +3329,7 @@ function initSheet() {
     OVL.end("sheet");
   };
   btn.addEventListener("click", () => {
-    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); const mf = sh.querySelector(".moref"); if (mf) mf.open = true; /* the built page has it closed */
     sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
     OVL.open("sheet", () => close(false));
     sh.querySelector(".fs-x").focus({ preventScroll: true });
@@ -3362,17 +3374,18 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       ${"" /* the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share */}
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div><!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div>${stageStrip()}<!--pg-share--></div>
       ${newsHTML()}
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
-      ${secH("chains", "", L("nav_chains"), "", `<span class="count h-n mono" id="count" role="status">${esc(tb.count)}</span>`)}
+      <div class="ch-top">${secH("chains", "", L("nav_chains"), "", `<span class="count h-n mono" id="count" role="status">${esc(tb.count)}</span>`)}
+      <div class="seg dens" role="group" aria-label="${esc(L("dens"))}">${["c", "f"].map((v) => `<button type="button" data-dens="${v}" aria-pressed="${v === "c"}">${esc(L("dens_" + v))}</button>`).join("")}</div>
       <div class="toolbar">
         <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
         <div class="tb-acts">${shareMenu({ ...tableShareOpts(), label: L("sh_page"), live: true })}</div>
-      </div>
+      </div></div>
       <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
         <div class="fs-b">${filtersHTML()}</div>
@@ -3447,6 +3460,10 @@ function renderHome() {
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true, true); });
   initSheet(); initMoreF();
+  /* 0.7.33: compact rows (name, stage, day) or rows with everything, where the list is not a table (up to 980 px); the choice stays in this browser */
+  const dens = (v) => { document.querySelector("#chains .ledger").classList.toggle("full", v === "f"); document.querySelectorAll("[data-dens]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dens === v))); };
+  try { if (localStorage.getItem("pq-rows") === "f") dens("f"); } catch (e) { /* storage blocked: compact */ }
+  document.querySelector(".dens").addEventListener("click", (e) => { const b = e.target.closest("[data-dens]"); if (!b) return; dens(b.dataset.dens); try { localStorage.setItem("pq-rows", b.dataset.dens); } catch (x) { /* for this page only */ } });
   q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable(true); });
   /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
      otherwise, with "Did you mean" above it) */
@@ -3461,7 +3478,10 @@ function renderHome() {
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f && f.getAttribute("aria-disabled") === "true") { pin(f, true); return; }
-    if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true, true); return; }
+    if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); if (k === "stage" && state.view === "use") state.view = null; if (k === "view" && v === "use") state.stage = null; state[k] = state[k] === v ? null : v; renderTable(true, true);
+      /* 0.7.33: on a computer the panel closes after a choice, so the list it made is in view; the choice stands over the list as a chip */
+      const mf = f.closest(".moref"); if (mf && moreDesk()) { mf.open = false; mf.querySelector("summary").focus({ preventScroll: true }); }
+      return; }
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true, k !== "q"); q.focus(); return; }
     if (e.target.closest("[data-gowatch]")) { e.preventDefault(); const w = document.getElementById("watchlist"); if (w) w.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); return; }
@@ -3868,7 +3888,7 @@ function renderChain() {
     ${/* data-live: read by a machine every day; it moves without the page's content changing (scripts/page_dates.py) */ kv(L("d_net"), `<span class="kv-stack" data-live><span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}<br><span class="note-small">${esc(L("net_why"))}</span>${listNote(c, "independent")}</span>`, DF.th_net)}
     ${recentRow}
 </div>`;
-  const meta = [[newTag(c), D.wpage ? wTag() : ""].filter(Boolean).join(" "), lang === "zh" && c.zh_name ? `<span>${esc(c.name)}</span>` : "", c.ticker ? `<span class="mono">${esc(c.ticker)}</span>` : "", c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,].filter(Boolean).join('<span aria-hidden="true">·</span>');
+  const meta = [badgeTerm(c.stage), [newTag(c), D.wpage ? wTag() : ""].filter(Boolean).join(" "), lang === "zh" && c.zh_name ? `<span>${esc(c.name)}</span>` : "", c.ticker ? `<span class="mono">${esc(c.ticker)}</span>` : "", c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* 0.7.30: the check date is said once, in the answer; its definition lists each part's own date */
   const chk = (([a, b, z]) => esc(a) + term(esc(b), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed")) + esc(z))(L("an_chk")(fmtDate(D.ans.d)));
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
@@ -3878,7 +3898,7 @@ function renderChain() {
   put("app", () => dgKey(`<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(D.ans.q)}</span></h1>
-    <p class="ans a-${D.ans.k}"><b>${D.ans.m ? term(esc(D.ans.w), D.ans.m, D.ans.w) : esc(D.ans.w)}</b>${chk}${esc(D.ans.r)}</p><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
+    <p class="ans a-${D.ans.k}"><b>${D.ans.m ? term(esc(D.ans.w), D.ans.m, D.ans.w) : esc(D.ans.w)}</b>${chk}${esc(D.ans.r)}</p><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}${D.wpage ? "" : `<a class="btn cmp-b" href="${href("compare/")}?c=${c.id}">${ICON_CMP}${esc(L("cmp_with"))}</a>`}</div></header>
     ${D.wpage ? watchNote(c) : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     ${"" /* 0.7.30 (P217): this card and everything above the progress list are the same slots, in the same order, on every chain page; a fact only one coin has goes into the slot it belongs to, never into a line, label or block of its own (tests/test_chain_slots.py) */}
@@ -4063,21 +4083,31 @@ const updCard = (e, o = {}) => {
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))} ↗</a>` : "";
   return `<li class="upd ${e.x ? "upd-x" : "upd-p"}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
-    <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}<span class="upd-k">${e.x ? `${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}` : esc(L("upd_prog"))}</span>${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
+    <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
     <p class="upd-t">${src ? esc(txt).replace(/([。！？；])$|$/, (m, p) => p ? `<span class="upd-e">${p}</span>` : " ") : esc(txt)}${src}</p>${e.ids ? `<div class="upd-n">${chainList(e.ids.map(chainById).filter(Boolean), 16)}</div>` : ""}
     ${e.x ? `<div class="upd-ck">${S.t ? `<b>${esc(L("upd_ck"))}</b><span>${esc(noStop(offName(S.t, c)))}${lang === "zh" ? `（${esc(dayShort(S.d))}）` : ` (${esc(dayShort(S.d))})`}</span>` : `<span>${esc(L("upd_none"))}</span>`}${S.s == null ? "" : badge(S.s)}</div>` : S.s == null ? "" : badge(S.s)}</li>`;
 };
 /* the three views of the stream: all of it, the progress alone (both on /changes/), the posts alone with their whole history and filters (/x/) */
-const updTabs = (now) => `<nav class="upd-tabs"${now === "x" ? "" : ' id="progress"'} aria-label="${esc(L("upd_tabs"))}">${[["", href("changes/"), "upd_all"], ["p", href("changes/") + "#progress", "upd_prog"], ["x", href("x/"), "upd_x"]].map(([v, u, k]) => `<a href="${u}" data-v="${v}"${v === now ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`).join("")}</nav>`;
+const updTabs = (now) => `<nav class="upd-tabs"${now === "x" ? "" : ' id="progress"'} aria-label="${esc(L("upd_tabs"))}">${[["", href("changes/"), "upd_all"], ["s", href("changes/") + "#stages", "upd_s"], ["p", href("changes/") + "#progress", "upd_prog"], ["x", href("x/"), "upd_x"]].map(([v, u, k]) => `<a href="${u}" data-v="${v}"${v === now ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`).join("")}</nav>`;
 /* cards under a heading per day. Before "Show all", whole days show until ST_N entries of the chosen view are out: st-x marks the days after that for
    the whole stream, st-xp for the progress alone, st-np a day with no progress in it. Without script every day shows */
 const ST_N = 12;
+/* the stage change an entry brought, on one entry each: the one with the same source, else the chain's first on the day of the change */
+let MV = null;
+const mvOf = (e) => { if (!MV) { MV = new Map(); const P = D.stream.filter((x) => !x.x); (D.stage90 || []).forEach((s) => { const of = P.filter((x) => x.id === s.id && !MV.has(x.k)), at = of.find((x) => s.url && x.url === s.url) || of.find((x) => x.d === (s.event || s.date)); if (at) MV.set(at.k, s); }); } return MV.get(e.k); };
+/* the last seven days in the data's own calendar, newest first: what a reader comes to this page for */
+const WK_N = 8;
+function weekHTML() {
+  const S9 = D.stage90 || [], lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10), day = (s) => s.event || s.date, W = S9.filter((s) => day(s) > lo);
+  if (!S9.length) return "";
+  return `<section class="card wk" aria-labelledby="wk-h"><h2 id="wk-h">${esc(W.length ? L("wk_h")(new Set(W.map((s) => s.id)).size) : L("wk_0"))}</h2>${W.length ? `<ul>${W.slice(0, WK_N).map((s) => `<li><span class="wk-c">${chainLink(chainById(s.id), 24)}<span class="wk-d">${esc(dayShort(day(s)))}</span></span><span class="wk-s"><b class="mono">${s.from}</b><i aria-hidden="true">→</i>${badge(s.to)}</span></li>`).join("")}</ul>` : `<p class="note-small">${esc(L("wk_last")(fmtDate(day(S9[0]))))}</p>`}<p class="wk-a"><a href="${href("changes/")}#stages" data-tos>${esc(L("wk_all"))}${lang === "zh" ? `（${S9.length}）` : ` (${S9.length})`} →</a></p></section>`;
+}
 function updDays(rows) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;
   return days.map((d) => { const es = rows.filter((e) => e.d === d), np = es.filter((e) => !e.x).length;
     const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" "); n += es.length; p += np;
-    return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${es.map((e, i) => updCard(e, { again: again(es, i) })).join("")}</ol></section>`; }).join("");
+    return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${es.map((e, i) => updCard(e, { again: again(es, i), mv: !e.x && mvOf(e) })).join("")}</ol></section>`; }).join("");
 }
 function streamHTML() {
   const R = D.stream, np = R.filter((e) => !e.x).length;
@@ -4088,9 +4118,11 @@ function streamHTML() {
 function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
   const lab = () => { if (!more) return; const n = +(st.dataset.v ? more.dataset.np : more.dataset.n), open = st.classList.contains("all"); more.hidden = n <= ST_N; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? L("show_less") : L("upd_more")(n); };
-  const show = () => { st.dataset.v = location.hash === "#progress" ? "p" : ""; tabs.forEach((a) => { if (a.dataset.v === st.dataset.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); lab(); };
+  const page = st.closest(".page"), hv = { "": "", s: "#stages", p: "#progress" };
+  const show = () => { st.dataset.v = location.hash === "#progress" ? "p" : location.hash === "#stages" ? "s" : ""; page.dataset.v = st.dataset.v; tabs.forEach((a) => { if (a.dataset.v === st.dataset.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); lab(); };
   /* All and Project progress are the same page: no reload, one step in the history each, the address says which */
-  tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = a.dataset.v ? "#progress" : ""; if (location.hash !== h) setURL(h || location.pathname + location.search, true); show(); }));
+  tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = hv[a.dataset.v]; if (location.hash !== h) setURL(h || location.pathname + location.search, true); show(); }));
+  const tos = document.querySelector("[data-tos]"); if (tos) tos.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); setURL("#stages", true); show(); document.querySelector(".upd-tabs").scrollIntoView({ block: "start" }); });
   if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); });
   /* an entry's own address (the home page's card links to it) opens the stream as far as that entry */
   const at = () => { show(); const li = /^#u-/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); } li.scrollIntoView({ block: "center" }); };
@@ -4273,11 +4305,11 @@ function renderChanges() {
        previous release; the site's own corrections stay below, folded */
     const S9 = D.stage90, added = R ? R.added : [];
     const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
-    const relTop = S9 && IDX ? (S9.length || added.length ? `<section class="rel rel-rows" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = fmtDate, dlS = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); /* 0.7.25: the day column as the rest of the page writes dates; the "(rated …)" note beside it stays short */ return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span>${(s.event || s.date) !== s.date ? `<${lang === "zh" ? "div" : "span"} class="rel-r">${esc(L("rated_on")(dlS(s.date)))}</${lang === "zh" ? "div" : "span"}>` : ""}<span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> <b class="mono">${s.to}</b> ${esc(stageName(s.to))}${s.from !== s.to ? stBar(s.from, s.to) : ""}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
+    const relTop = S9 && IDX ? (S9.length || added.length ? `<section class="rel rel-rows" id="stages" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = fmtDate, dlS = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); /* 0.7.25: the day column as the rest of the page writes dates; the "(rated …)" note beside it stays short */ return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span>${(s.event || s.date) !== s.date ? `<${lang === "zh" ? "div" : "span"} class="rel-r">${esc(L("rated_on")(dlS(s.date)))}</${lang === "zh" ? "div" : "span"}>` : ""}<span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> <b class="mono">${s.to}</b> ${esc(stageName(s.to))}${s.from !== s.to ? stBar(s.from, s.to) : ""}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue"><h1>${esc(IDX ? L("nav_changes") : T(C.title))}</h1>${IDX ? `<p data-desc>${esc(L("upd_lede"))}</p>` : ""}</section>
-    ${IDX ? updTabs("") + streamHTML() : ""}${relTop}${!IDX && relTop ? "<!--pg-share-->" : ""}
+    ${IDX ? weekHTML() + updTabs("") + streamHTML() : ""}${relTop}${!IDX && relTop ? "<!--pg-share-->" : ""}
     ${IDX && D.flash && D.flash.length ? `<details class="dsc fl-fold"><summary>${esc(L("fl_fold")(D.flash.length))}${ICON_CHEV}</summary>${flashCard(D.flash, true, true)}</details>` : ""}
     ${CR ? `<details class="dsc cr-all"><summary>${esc(L("cr_all")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.date), CR.version))}</p><div class="cr-list">${groups}</div></details>` : ""}${!IDX && !relTop ? "<!--pg-share-->" : ""}
     ${olderHTML}
@@ -6564,7 +6596,7 @@ function renderCompare() {
   ].map(([k, f, by]) => { const h = cs.map((c) => (c && S[c.id] ? f(c) : "")), v = by ? cs.map(by) : h, n = v.map((x) => v.filter((y) => y === x).length), most = Math.max(...n), free = k === "c_exp", all = !free && most === cs.length;
     const tie = new Set(v.filter((x, i) => n[i] === most)).size > 1; return { k, h, all, odd: n.map((x) => !free && !all && (tie || x < most)) }; });
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary()}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
