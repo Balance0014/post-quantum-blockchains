@@ -306,6 +306,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "Blockstream",
+     "relation": {
+      "en": "Blockstream company account; its research team works on post-quantum signatures",
+      "zh": "Blockstream 公司账号，其研究团队研究抗量子签名"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Blockstream says SHRINCS, a proposal against quantum and AI threats, works best when the wallet keeps count, and shows how a hardware wallet can.",
+      "zh": "Blockstream 称应对量子和 AI 威胁的 SHRINCS 提案在钱包能计数时效果最好，并介绍硬件钱包怎么做到。"
+     },
+     "url": "https://x.com/Blockstream/status/2135762842217304073",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-17",
      "who": "Michael Ford (fanquake)",
      "relation": {
@@ -1156,6 +1172,25 @@
      "news": {
       "en": "Ethereum got two draft proposals that write down its quantum-resistant leanSPHINCS signature; neither is accepted yet.",
       "zh": "以太坊有两份草案写明抗量子 leanSPHINCS 签名的规则，尚未被收录。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "thirdparty",
+     "grade": "official",
+     "name": "Aragon, a third party, says its post-quantum multisig is live on Ethereum: a team adds a contract that checks a post-quantum signature beside its present ECDSA multisig, and both must approve. Zama is the first user. It is not part of the protocol and does not change the stage.",
+     "zh": "第三方 Aragon 称它的抗量子多签已在以太坊上线：团队在现有的 ECDSA 多签旁加一个验证抗量子签名的合约，两边都批准才能动用。Zama 是第一个使用者。它不属于协议，不改变阶段。",
+     "status": {
+      "en": "Mainnet; third party",
+      "zh": "主网；第三方"
+     },
+     "source_url": "https://blog.aragon.org/post-quantum-multisig/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Aragon, a third party, put a quantum-resistant multisig for teams on Ethereum.",
+      "zh": "第三方 Aragon 在以太坊上线供团队使用的抗量子多签。"
      }
     },
     {
@@ -2075,6 +2110,22 @@
    "last_reviewed": "2026-12-24",
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "BNB Chain",
+     "relation": {
+      "zh": "BNB Chain 官方账号",
+      "en": "Official BNB Chain account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "BNB Chain says developers can now test post-quantum wallet transfers on BSC Testnet with two NIST-standardized signature schemes.",
+      "zh": "BNB Chain 称开发者现在可以在 BSC 测试网上用两种 NIST 标准签名测试抗量子钱包转账。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2135616438677193073",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-21",
      "who": "BNB Chain",
      "relation": {
@@ -2525,6 +2576,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "XRP Ledger Foundation",
+     "relation": {
+      "zh": "XRP Ledger 基金会官方号",
+      "en": "Official XRP Ledger Foundation account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "The XRP Ledger Foundation says the post-quantum signature proposal goes to developers and validators in Q1 2027, with voting targeted to start by the end of the quarter and the transition through 2027.",
+      "zh": "XRP Ledger 基金会称 2027 年第一季度把抗量子签名提案交开发者和验证者审议，目标季度末开始投票，2027 年内过渡。"
+     },
+     "url": "https://x.com/XRPLF/status/2135769821178413474",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-10-29",
      "who": "XRP Ledger Foundation",
@@ -3014,6 +3081,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Solana",
+     "relation": {
+      "en": "Official Solana account",
+      "zh": "Solana 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Solana says it will be post-quantum in February 2027.",
+      "zh": "Solana 称将在 2027 年 2 月实现抗量子。"
+     },
+     "url": "https://x.com/solana/status/2135564675127591303",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-22",
      "who": "Solana Developers",
@@ -3987,6 +4070,24 @@
    "intro_sources": [
     "https://hyperliquid.gitbook.io/hyperliquid-docs",
     "https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors.md"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-04",
+     "who": "Hyperliquid",
+     "relation": {
+      "zh": "Hyperliquid 官方号",
+      "en": "Official Hyperliquid account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Hyperliquid says moving to post-quantum cryptography is a top priority, with a technical proposal expected in Q1 2027, then testnet and mainnet releases.",
+      "zh": "Hyperliquid 称向抗量子密码过渡是头等大事，预计 2027 年第一季度给出技术方案，之后发布测试网和主网版本。"
+     },
+     "url": "https://x.com/HyperliquidX/status/2128757622732197970",
+     "checked": "2026-12-24"
+    }
    ]
   },
   {
@@ -4339,6 +4440,38 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Zcash",
+     "relation": {
+      "zh": "Zcash 官方账号",
+      "en": "Official Zcash account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Zcash says its next major milestone is post-quantum soundness and privacy for Ironwood.",
+      "zh": "Zcash 称下一个重要里程碑是 Ironwood 的抗量子可靠性和隐私。"
+     },
+     "url": "https://x.com/Zcash/status/2135792362400202950",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "ZODL",
+     "relation": {
+      "en": "Account of Zcash Open Development Lab (ZODL), which builds Zcash software",
+      "zh": "Zcash Open Development Lab（ZODL）账号，开发 Zcash 软件"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "ZODL's Jack Grigg discusses the plan for shielded-pool post-quantum soundness early in the new year.",
+      "zh": "ZODL 的 Jack Grigg 谈新年初实现屏蔽池抗量子可靠性的计划。"
+     },
+     "url": "https://x.com/zodl_co/status/2135800877122289958",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-21",
      "who": "Zcash",
@@ -5852,6 +5985,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "StarkWare",
+     "relation": {
+      "en": "Official account of StarkWare, which develops Starknet",
+      "zh": "StarkWare 官方账号，Starknet 的开发公司"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "StarkWare describes a planned Starknet L1 for Q1 2027 whose cryptography is entirely hash-based, a post-quantum family.",
+      "zh": "StarkWare 介绍计划在 2027 年第一季度推出的 Starknet L1：密码学完全基于哈希，属于抗量子的一类。"
+     },
+     "url": "https://x.com/StarkWareLtd/status/2135838432962515189",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-22",
      "who": "StarkWare",
      "relation": {
@@ -6383,6 +6532,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Algorand says Q-Day has no fixed deadline and that it has been deploying post-quantum cryptography since 2022.",
+      "zh": "Algorand 称 Q-Day 没有固定期限，自己从 2022 年起部署抗量子密码。"
+     },
+     "url": "https://x.com/Algorand/status/2135794572089504073",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-19",
      "who": "Algorand",
@@ -8838,6 +9003,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "Abelian",
+     "relation": {
+      "zh": "Abelian 官方号",
+      "en": "Official Abelian account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Abelian says its mainnet has used lattice-based signatures since April 2022 and plans to add hash-based ones in Q1 2027.",
+      "zh": "Abelian 称主网自 2022 年 4 月起使用格签名，计划 2027 年第一季度加入哈希签名。"
+     },
+     "url": "https://x.com/PQabelian/status/2135620720734687445",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-01",
      "who": "Abelian",
      "relation": {
@@ -9940,6 +10121,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Quantus",
+     "relation": {
+      "zh": "Quantus 官方号",
+      "en": "Official Quantus account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Quantus points to a proof Anthropic published for an ML-DSA implementation and says it has formally verified its own ZK circuits.",
+      "zh": "Quantus 提到 Anthropic 发布的 ML-DSA 实现证明，并称已对自己的 ZK 电路做了形式化验证。"
+     },
+     "url": "https://x.com/QuantusNetwork/status/2135713868143882575",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-11-30",
      "who": "Quantus",
@@ -11985,6 +12182,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-24",
+     "who": "Ethereum Classic",
+     "relation": {
+      "zh": "Ethereum Classic 官方号",
+      "en": "Official Ethereum Classic account"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Ethereum Classic invites builders to community call #65 to review three draft post-quantum ECIPs.",
+      "zh": "Ethereum Classic 邀请参加第 65 次社区电话会，讨论三份抗量子 ECIP 草案。"
+     },
+     "url": "https://x.com/eth_classic/status/2135933770133827732",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-11",
      "who": "Classix",
      "relation": {
@@ -12581,6 +12794,24 @@
    "intro_sources": [
     "https://github.com/dashpay/dash/blob/develop/README.md",
     "https://docs.dash.org/en/stable/docs/user/introduction/features.html"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Dash",
+     "relation": {
+      "zh": "Dash 官方号",
+      "en": "Official Dash account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Dash says the ML-DSA-65 and SLH-DSA (post-quantum signature) libraries are in Core and more work is moving through its SDKs.",
+      "zh": "Dash 称 ML-DSA-65 和 SLH-DSA（抗量子签名）代码库已进入 Core，SDK 的工作也在推进。"
+     },
+     "url": "https://x.com/Dashpay/status/2135831893878927756",
+     "checked": "2026-12-24"
+    }
    ]
   },
   {
@@ -13492,6 +13723,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Cardano",
+     "relation": {
+      "en": "Official Cardano account",
+      "zh": "Cardano 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Cardano's community digest says its post-quantum plan is public: committee minutes, three draft CIPs and a January workshop.",
+      "zh": "Cardano 社区周报称抗量子计划已公开：委员会纪要、三份 CIP 草案和一月的研讨会。"
+     },
+     "url": "https://x.com/Cardano/status/2135747719897440516",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-15",
      "who": "Input Output (IOG)",
@@ -16922,6 +17169,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "Sui",
+     "relation": {
+      "zh": "Sui 官方账号",
+      "en": "Official Sui account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Sui says mainnet has accepted post-quantum signatures since 9 December and lists apps adding support.",
+      "zh": "Sui 称主网自 12 月 9 日起接受抗量子签名，并列出正在支持的应用。"
+     },
+     "url": "https://x.com/SuiNetwork/status/2135887428649164817",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-22",
      "who": "Sui",
      "relation": {
@@ -19622,13 +19885,13 @@
     "zh": "一位核心贡献者向 bor 提交的未合并草稿 PR 加入 ML-DSA-65 和 SLH-DSA 验签预编译；Polygon Labs 称验证已在开发网上线，接下来是 Amoy 测试网。"
    },
    "latest_step": {
-    "date": "2026-12-03",
-    "text": "Polygon Labs said native post-quantum signature verification is live on a devnet, with the Amoy testnet next; bor pull request #2516 is still an open draft.",
-    "zh": "Polygon Labs 称原生抗量子签名验证已在开发网上线，接下来是 Amoy 测试网；bor 的 PR #2516 仍是未合并的草稿。",
+    "date": "2026-12-22",
+    "text": "Aragon, a third party, says its post-quantum multisig is live on Polygon: a team adds a contract that checks a post-quantum signature beside its present ECDSA multisig, and both must approve. Zama is the first user. It is not part of the protocol and does not change the stage.",
+    "zh": "第三方 Aragon 称它的抗量子多签已在 Polygon 上线：团队在现有的 ECDSA 多签旁加一个验证抗量子签名的合约，两边都批准才能动用。Zama 是第一个使用者。它不属于协议，不改变阶段。",
     "pq": "core",
     "news": {
-     "en": "Polygon said quantum-resistant signature checks are live on a development network; a roadmap is promised.",
-     "zh": "Polygon 称抗量子签名验证已在开发网上线；并承诺发布路线图。"
+     "en": "Aragon, a third party, put a quantum-resistant multisig for teams on Polygon.",
+     "zh": "第三方 Aragon 在 Polygon 上线供团队使用的抗量子多签。"
     }
    },
    "milestones": [
@@ -19668,6 +19931,25 @@
      "news": {
       "en": "Polygon said quantum-resistant signature checks are live on a development network; a roadmap is promised.",
       "zh": "Polygon 称抗量子签名验证已在开发网上线；并承诺发布路线图。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "thirdparty",
+     "grade": "official",
+     "name": "Aragon, a third party, says its post-quantum multisig is live on Polygon: a team adds a contract that checks a post-quantum signature beside its present ECDSA multisig, and both must approve. Zama is the first user. It is not part of the protocol and does not change the stage.",
+     "zh": "第三方 Aragon 称它的抗量子多签已在 Polygon 上线：团队在现有的 ECDSA 多签旁加一个验证抗量子签名的合约，两边都批准才能动用。Zama 是第一个使用者。它不属于协议，不改变阶段。",
+     "status": {
+      "en": "Mainnet; third party",
+      "zh": "主网；第三方"
+     },
+     "source_url": "https://blog.aragon.org/post-quantum-multisig/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Aragon, a third party, put a quantum-resistant multisig for teams on Polygon.",
+      "zh": "第三方 Aragon 在 Polygon 上线供团队使用的抗量子多签。"
      }
     }
    ],
@@ -20539,6 +20821,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "Stacks",
+     "relation": {
+      "en": "Official Stacks account",
+      "zh": "Stacks 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Stacks says its post-quantum vault is live on testnet and the full upgrade is now targeted for 31 March 2027.",
+      "zh": "Stacks 称抗量子金库已在测试网上线，完整升级目标定在 2027 年 3 月 31 日。"
+     },
+     "url": "https://x.com/Stacks/status/2135812376469610573",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-14",
      "who": "Stacks",
      "relation": {
@@ -21239,6 +21537,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "X Layer",
+     "relation": {
+      "en": "Official X Layer account",
+      "zh": "X Layer 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "X Layer says its mainnet now verifies ML-DSA-65 and SLH-DSA signatures.",
+      "zh": "X Layer 称主网现在可以验证 ML-DSA-65 和 SLH-DSA 签名。"
+     },
+     "url": "https://x.com/XLayerOfficial/status/2135683767448858902",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-12",
      "who": "X Layer",
@@ -25538,8 +25852,8 @@
     "zh": "自 2026-12-21 起主网账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）。"
    },
    "algo": {
-    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
-    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在主网和测试网打开。ML-DSA-44（FIPS 204）验证器已合并进主代码分支，由另一个开关（133 号）控制，测试网和主网均未打开。"
+    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133): on in devnet since 24 Dec 2026 at the latest, off on testnet and mainnet.",
+    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在主网和测试网打开。ML-DSA-44（FIPS 204）验证器已合并进主代码分支，由另一个开关（133 号）控制：开发网最晚 2026-12-24 已打开，测试网和主网均未打开。"
    },
    "algo_chips": [
     "fips205",
@@ -25873,6 +26187,54 @@
     "date": "2026-12-21"
    },
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Avery Ching",
+     "relation": {
+      "zh": "Aptos Labs 联合创始人兼 CEO",
+      "en": "Co-founder and CEO of Aptos Labs"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Aptos Labs CEO Avery Ching says SLH-DSA is live on Aptos mainnet and ML-DSA is on the way.",
+      "zh": "Aptos Labs CEO Avery Ching 称 SLH-DSA 已在 Aptos 主网上线，ML-DSA 在路上。"
+     },
+     "url": "https://x.com/AveryChing/status/2135656194052436441",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "Sherry Xiao",
+     "relation": {
+      "zh": "Aptos Labs 工程师",
+      "en": "Engineer at Aptos Labs"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "An Aptos Labs engineer says ML-DSA-44 is live on Aptos devnet.",
+      "zh": "Aptos Labs 工程师称 ML-DSA-44 已在 Aptos 开发网上线。"
+     },
+     "url": "https://x.com/sherryxiao/status/2135824300729049442",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "Aptos",
+     "relation": {
+      "zh": "Aptos 官方账号",
+      "en": "Official Aptos account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Aptos says the vote passed and accounts can now opt in to post-quantum signatures on mainnet.",
+      "zh": "Aptos 称投票通过，主网账户现在可以选用抗量子签名。"
+     },
+     "url": "https://x.com/Aptos/status/2135873111212077489",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-21",
      "who": "Aptos",
@@ -27618,6 +27980,22 @@
    },
    "x_talk": [
     {
+     "date": "2026-12-23",
+     "who": "Tezos",
+     "relation": {
+      "en": "Official Tezos account",
+      "zh": "Tezos 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Tezos says the Vienna upgrade proposals are submitted and opens a page on its post-quantum work.",
+      "zh": "Tezos 称 Vienna 升级提案已提交，并上线了抗量子工作页面。"
+     },
+     "url": "https://x.com/tezos/status/2135737488740372740",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-18",
      "who": "Nomadic Labs",
      "relation": {
@@ -28108,6 +28486,24 @@
     },
     {
      "date": "2026-12-23",
+     "type": "research",
+     "grade": "official",
+     "name": "Sei Labs reports its own benchmark of Axion, the second Sei client, with ML-DSA-44 for accounts and consensus: 40 validators in 5 regions, about 80,000 transfers per second one by one and about 265,000 with 16 transfers under one signature. It is not a public testnet.",
+     "zh": "Sei Labs 公布第二客户端 Axion 的自测：账户和共识都用 ML-DSA-44，5 个地区 40 个验证者，逐笔约每秒 80,000 笔转账，16 笔共用一个签名时约 265,000 笔。这不是公开测试网。",
+     "status": {
+      "en": "Own benchmark; not a public testnet",
+      "zh": "自测；不是公开测试网"
+     },
+     "source_url": "https://github.com/sei-protocol/axion",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Sei Labs tested quantum-resistant ML-DSA-44 signatures with 40 validators at about 80,000 transfers per second; not a public testnet.",
+      "zh": "Sei Labs 用抗量子签名 ML-DSA-44 自测 40 个验证者，约每秒 80,000 笔转账；不是公开测试网。"
+     }
+    },
+    {
+     "date": "2026-12-23",
      "type": "proposal",
      "grade": "primary",
      "name": "SIP-8, by the Sei team, merged as a Draft: one post-quantum signature would cover 2 to 16 transactions from the same account, so the larger signatures take less room.",
@@ -28181,6 +28577,22 @@
     "date": "2026-07-27"
    },
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Sei",
+     "relation": {
+      "zh": "Sei 官方账号",
+      "en": "Official Sei account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Sei says Sei Labs ran the post-quantum signature ML-DSA-44 on its new Axion client with 40 validators in 5 regions, at about 80,000 transactions per second unbatched and 265,000 batched.",
+      "zh": "Sei 称 Sei Labs 在新客户端 Axion 上用抗量子签名 ML-DSA-44 跑了 5 个地区 40 个验证者，不打包约每秒 80,000 笔，打包约 265,000 笔。"
+     },
+     "url": "https://x.com/SeiNetwork/status/2135800240603300011",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-21",
      "who": "Sei",
@@ -28837,6 +29249,25 @@
      "pq": "core"
     },
     {
+     "date": "2026-12-22",
+     "type": "thirdparty",
+     "grade": "official",
+     "name": "Aragon, a third party, says its post-quantum multisig is live on Monad: a team adds a contract that checks a post-quantum signature beside its present ECDSA multisig, and both must approve. Zama is the first user. It is not part of the protocol and does not change the stage.",
+     "zh": "第三方 Aragon 称它的抗量子多签已在 Monad 上线：团队在现有的 ECDSA 多签旁加一个验证抗量子签名的合约，两边都批准才能动用。Zama 是第一个使用者。它不属于协议，不改变阶段。",
+     "status": {
+      "en": "Mainnet; third party",
+      "zh": "主网；第三方"
+     },
+     "source_url": "https://blog.aragon.org/post-quantum-multisig/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Aragon, a third party, put a quantum-resistant multisig for teams on Monad.",
+      "zh": "第三方 Aragon 在 Monad 上线供团队使用的抗量子多签。"
+     }
+    },
+    {
      "date": "2026-12-23",
      "type": "code",
      "grade": "primary",
@@ -28896,6 +29327,22 @@
    },
    "last_reviewed": "2026-12-24",
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Monad Eco",
+     "relation": {
+      "zh": "Monad 生态官方号",
+      "en": "Official Monad ecosystem account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Monad's ecosystem account says Aragon's post-quantum multisig is live on Monad.",
+      "zh": "Monad 生态账号称 Aragon 的抗量子多签已在 Monad 上线。"
+     },
+     "url": "https://x.com/monad_eco/status/2135693567620534390",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-10-27",
      "who": "Monad",
@@ -29593,6 +30040,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "THORChain",
+     "relation": {
+      "en": "Official THORChain account",
+      "zh": "THORChain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "THORChain discusses why it is working on post-quantum now and says the team leans toward a plain multisig over MPC.",
+      "zh": "THORChain 谈为什么现在做抗量子，并称团队倾向用普通多签代替 MPC。"
+     },
+     "url": "https://x.com/THORChain/status/2135859286441967808",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-16",
      "who": "THORChain",
@@ -34976,8 +35439,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Aztec targets full post-quantum security by the end of 2027. A version with post-quantum account signatures runs on an internal testnet only; the ML-KEM-768 message code is on the main branch, in no release we checked.",
-    "zh": "Aztec 的目标是 2027 年底前全面抗量子。带抗量子账户签名的版本只在内部测试网运行；ML-KEM-768 消息加密代码只在主分支上，我们查过的发布版里没有。"
+    "en": "Aztec's roadmap gives two dates: Alpha V7, with full post-quantum security, in Q1 2027, and full post-quantum security by the end of 2027. Post-quantum account signatures run on an internal testnet only; the ML-KEM-768 message code is on the main branch, in no release we checked.",
+    "zh": "Aztec 的路线图写了两个日期：带全面抗量子的 Alpha V7 在 2027 年第一季度，全面抗量子在 2027 年底前。带抗量子账户签名的版本只在内部测试网运行；ML-KEM-768 消息加密代码只在主分支上，我们查过的发布版里没有。"
    },
    "four": {
     "today": {
@@ -34985,8 +35448,8 @@
      "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。"
     },
     "watch": {
-     "en": "Aztec targets full post-quantum security by the end of 2027. A version with post-quantum account signatures runs on an internal testnet only; the ML-KEM-768 message code is on the main branch, in no release we checked.",
-     "zh": "Aztec 的目标是 2027 年底前全面抗量子。带抗量子账户签名的版本只在内部测试网运行；ML-KEM-768 消息加密代码只在主分支上，我们查过的发布版里没有。"
+     "en": "Aztec's roadmap gives two dates: Alpha V7, with full post-quantum security, in Q1 2027, and full post-quantum security by the end of 2027. Post-quantum account signatures run on an internal testnet only; the ML-KEM-768 message code is on the main branch, in no release we checked.",
+     "zh": "Aztec 的路线图写了两个日期：带全面抗量子的 Alpha V7 在 2027 年第一季度，全面抗量子在 2027 年底前。带抗量子账户签名的版本只在内部测试网运行；ML-KEM-768 消息加密代码只在主分支上，我们查过的发布版里没有。"
     },
     "can": {
      "en": "There is no post-quantum signature to move to yet. Most public keys are kept as hashes (AZIP-8); this is not a forecast of when keys could be broken.",
@@ -35283,7 +35746,24 @@
      "source_url": "https://github.com/AztecProtocol/governance"
     }
    ],
-   "x_talk": [],
+   "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Aztec",
+     "relation": {
+      "zh": "Aztec 官方号",
+      "en": "Official Aztec account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Aztec says it is moving to a newly developed zkVM for post-quantum, programmable privacy.",
+      "zh": "Aztec 称将转向新开发的 zkVM，实现抗量子的可编程隐私。"
+     },
+     "url": "https://x.com/aztecnetwork/status/2135848358065668455",
+     "checked": "2026-12-24"
+    }
+   ],
    "intro": {
     "en": "Aztec is a layer-2 network on Ethereum for applications with programmable privacy, where private functions run on the user's own device. Its live mainnet is called Alpha.",
     "zh": "Aztec 是建在以太坊上的二层网络，用于开发可自定义隐私的应用，私密计算在用户自己的设备上完成。现行主网名为 Alpha。"
@@ -36952,6 +37432,24 @@
       "en": "A contract verification method.",
       "zh": "合约验签方法。"
      }
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Erik Zhang",
+     "relation": {
+      "zh": "Neo 创始人",
+      "en": "Founder of Neo"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Erik Zhang says Neo-CLI v3.11.6 ships verification for Falcon-padded-1024, SQIsign-I and UOV-Is-pkc, to go live with the Iara hard fork pending a committee vote.",
+      "zh": "Erik Zhang 称 Neo-CLI v3.11.6 带有 Falcon-padded-1024、SQIsign-I、UOV-Is-pkc 验证功能，随 Iara 硬分叉启用，还需委员会投票。"
+     },
+     "url": "https://x.com/erikzhang/status/2135619188559614019",
+     "checked": "2026-12-24"
     }
    ]
   },

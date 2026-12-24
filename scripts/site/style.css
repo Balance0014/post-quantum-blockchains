@@ -2959,7 +2959,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   #tbody .stagecell .badge{min-height:24px}#tbody .since-s{margin-top:2px;line-height:1.3}#tbody .chip{padding-block:1px} /* end fit */
   .ledger .c-chain{width:256px}.ledger .c-stage{width:178px}.ledger .c-algo{width:26%}#tbody .c-algo .chip{padding-inline:6px}.ledger .c-cov{width:11%}
   .ledger tr.grp td{padding-block:10px 7px}
-  .page>.layer#overview{margin-bottom:-16px}#chains{margin-top:0!important;padding-top:16px!important}
+  .page>.layer#overview{margin-bottom:calc(-1 * var(--sp-4))}#chains{margin-top:0!important;padding-top:var(--sp-4)!important}
   .hero{grid-template-columns:minmax(0,1fr) auto}.hero>*{grid-column:1/-1}.hero>h1{grid-column:1}.hero>.pg-share{grid-column:2;grid-row:1;align-self:start;margin-top:4px}
   #tbody tr.row .latest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:none;line-height:1.45}
   #tbody tr.row .latest .d,#tbody tr.row .latest .x{display:inline}
