@@ -36,6 +36,7 @@ import json
 import re
 import sys
 from html.parser import HTMLParser
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
-A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
+A Z AI API CSV LogicSig Balance Zhao ChenxingLi Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
 ETHFALCON PRNG OV NIST FIPS SP CSWP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS CLSAG RedDSA
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic
@@ -55,22 +56,27 @@ ePrint Beullens Hess q Gitea SIDH SIKE Shor LICENSE APA BibTeX PNG SVG
 ECDSA EdDSA Ed25519 Ed448 Schnorr BLS secp256k1 secp256r1 P256 Curve25519 RSA ElGamal ZK STARK SNARK zk
 PoW PoS DPoS PoX BFT KES VRF Rollup OP Stack L1 L2 EVM WASM VM SDK CLI RPC P2P UTXO DeFi NFT
 BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD MIP FLIP PR
-CoinGecko
+CoinGecko App Store
 DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
-libevm
+libevm ZKsync abewalletmlp
 SVM
 Linea Scroll Offchain BoLD Council
 PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
 '''.split())
+# Words no name on a Chinese page needs: an English sentence in the data's Chinese text let its own words through as names,
+# since each also stands in the data's English text (0.7.32; found by planting one).
+NOT_NAMES = set('''and or but with without from into if is are was were be been has have had not its it their they which when
+while than then there'''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
     r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
-    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
+    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b',
+    r'\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b')]  # a short commit id (53536cf)
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')
@@ -412,10 +418,30 @@ def review_locks(rel, zh, page):
     return list(dict.fromkeys(out))
 
 
+def without(text, names):
+    for n in names:
+        text = text.replace(n, ' ')
+    return text
+
+
 def check(site):
-    allowed = ALLOWED | data_names()
+    """Every page, in page order. The 2,100 pages are read by four processes (5 seconds instead of 14)."""
+    pages = sorted(site.rglob('*.html'))
+    if len(pages) < 200:
+        return check_pages(site, pages)
+    n = len(pages) // 16 + 1
+    with ProcessPoolExecutor(4) as ex:
+        return [e for part in ex.map(check_pages, [site] * 16, [pages[i:i + n] for i in range(0, 16 * n, n)]) for e in part]
+
+
+def check_pages(site, pages):
+    allowed = (ALLOWED | data_names()) - NOT_NAMES
+    # a coin's or a NIST submission's whole name may hold such a word ("Ape and Pepe", "EHTv3 and EHTv4")
+    whole = [c['name'] for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']]
+    whole += [a['name'] for a in json.loads((ROOT / 'data/nist-signature-people.json').read_text(encoding='utf-8'))['algorithms']]
+    whole = [n for n in whole if NOT_NAMES & set(LATIN.findall(n))]
     errors = []
-    for p in sorted(site.rglob('*.html')):
+    for p in pages:
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')
@@ -432,7 +458,7 @@ def check(site):
             if zh:
                 if where == 'a' and not CJK.search(text):
                     continue  # a link whose whole text is a name, a path or a title in its own language
-                bad = sorted({w for w in words(text) if w not in allowed and not any(ch.isdigit() for ch in w)})
+                bad = sorted({w for w in words(without(text, whole)) if w not in allowed and not any(ch.isdigit() for ch in w)})
                 for w in bad:
                     if (w, text) not in seen:
                         seen.add((w, text))

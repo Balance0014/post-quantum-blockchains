@@ -355,6 +355,10 @@ def validate_chains():
         require(c.get('agility') in ('yes','fork','unknown'),f'agility is one of yes, fork, unknown: {cid}')
         require(c.get('agility_note') is None or (c['agility'] != 'unknown' and isinstance(c['agility_note'],dict)),f'agility_note is {{en, zh}} and goes with a stated value: {cid}')
         if c.get('agility_note'): bilingual(c['agility_note'],f'{cid}.agility_note')
+        # 0.7.32: ten pages said "not stated" or "needs an upgrade" over a table that let a holder choose
+        live=[(r['scheme'],r['params']) for r in c.get('sig_sets') or [] if r['role'] in ('default','selectable')]
+        choice=any(r['role']=='selectable' and (r['scheme'],r['params']) not in [(d_['scheme'],d_['params']) for d_ in c['sig_sets'] if d_['role']=='default'] for r in c.get('sig_sets') or [])
+        require(not (live and choice) or c.get('agility')=='yes',f'a holder can choose between schemes, so agility is yes: {cid}')
         rows_ = c.get('sig_sets') or []
         if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
             en_ = ((c.get('agility_note') or {}).get('en') or '')
@@ -394,10 +398,21 @@ def validate_chains():
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
             bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
+        # 0.7.32: a chain page shows four.watch; `note` was a second text no reader saw, and it grew its own facts (Zano's rollback stood only there)
+        if (c.get('four') or {}).get('watch'):
+            require(c.get('note')==c['four']['watch'],f'note is a copy of four.watch, the text the page shows (write it there): {cid}')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')
         require(c['algo_chips'] and set(c['algo_chips'])<=set(CHIPS),f'Unknown algorithm label: {cid}')
+        # 12-24: the tags (home table, filters, designers page) and the signature table (chain page, /ml-dsa/) are one fact: ten chains had a
+        # proposed scheme in the table and the tag "none", so two pages counted 40 and 44 chains for ML-DSA. 'family' covers pre-standard
+        # versions, and 'nonstd' already stands for a hash-based scheme of the SLH-DSA family (Ethereum: leanSPHINCS)
+        if 'family' not in c['algo_chips']:
+            for chip,name,tracks in (('fips204','ML-DSA',('std',)),('fips205','SLH-DSA',('std',)),('falcon','Falcon',('pre3','sel'))):
+                named=[s for s in rows_ if (name in s['scheme'] or name=='Falcon' and ('FN-DSA' in s['scheme'] or 'Falcon' in (s.get('params') or ''))) and s['role']!='legacy']
+                own=[s for s in named if name in s['scheme'] and s.get('track') in tracks and not s.get('conformance')]
+                require((not own or chip in c['algo_chips'] or chip=='fips205' and 'nonstd' in c['algo_chips']) and (named or chip not in c['algo_chips']),f'{cid}: the tag {chip} and the signature table (sig_sets) disagree on {name}')
         ls=c['latest_step']
         require(ls.get('date') is None or DATE_RE.match(ls['date']),f'Latest step date: {cid}')
         bilingual({'en':ls.get('text'),'zh':ls.get('zh')},f'{cid}.latest_step')
@@ -619,7 +634,7 @@ def validate_chains():
         n7=c.get('x_community_7d')
         require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
         for k,lab in (c.get('scheme_label') or {}).items():
-            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, other): {cid}')
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','sqisign','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, sqisign, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
         sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
         if sets is not None:
@@ -727,6 +742,29 @@ def issuance_errors(te):
     return out
 
 
+CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d|[\d.,]*\d(?: (?:thousand|million|billion|trillion))? (?:ceiling|maximum|limit|cap)\b|\d% of the (?:maximum supply|ceiling|limit|cap)\b',re.I)
+
+def same_fact_errors(chains,te):
+    """12-24: one page, one fact, one answer. Qbit's introduction said "capped at 210 million" while its Basics said the
+    maximum supply was not verified; Minima's page said no date was on record while a correction on it named one."""
+    out=[]
+    for c in chains:
+        e=te['chains'].get(c['id']) or {}
+        said=[c.get('intro') or {},c.get('note') or {},*((c.get('four') or {}).values()),{'en':e.get('issuance_detail') or ''}]
+        hit=next((m[0] for x in said for m in [CAP_SAID.search(x.get('en') or '')] if m),None)
+        if hit and not isinstance(e.get('supply_cap'),(int,float)):
+            out.append(f"{c['id']}: the text says {hit!r}, but data/token-economics.json has supply_cap {e.get('supply_cap')!r}")
+        for x in said:
+            for t in (x.get('en') or '',x.get('zh') or ''):
+                parts=[p for p in re.split(r'(?<=[.。])\s*',t) if len(p)>12]
+                twice=next((p for p in parts if parts.count(p)>1),None)
+                if twice: out.append(f"{c['id']}: the same sentence stands twice in one text: {twice[:80]!r}")
+        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and m.get('pq')=='usability' and m.get('date')),None)
+        if c['stage']>=4 and day and not c.get('pq_mainnet_since'):
+            out.append(f"{c['id']}: a mainnet milestone is dated {day}, but pq_mainnet_since is missing, so the page says no date is on record")
+    return out
+
+
 def consensus_errors(chains,econ):
     """N (0.7.3): a chain's consensus as shown starts with the standard name of its category in data/token-economics.json,
     optionally followed by " · " and an engine name (Proof of Stake (PoS) · CometBFT)."""
@@ -783,6 +821,8 @@ def corrections_errors(chains,root=ROOT):
                 m=re.fullmatch(r'现为 (\S+)。',x.get('zh','')) if x.get('field')=='latest' else None
                 if m:
                     now[g['chain']]=(f.name,m.group(1))
+                elif x.get('field')=='latest':
+                    now.pop(g['chain'],None)  # a newer row says that the newest item has no date (12-24: a roadmap page without one)
     for cid,(name,d) in sorted(now.items()):
         if d!=latest.get(cid):
             out.append(f"{name}: {cid} says the latest milestone is now {d}; data/chains.json has {latest.get(cid)} (add a newer corrections row)")
@@ -1028,6 +1068,15 @@ UNREAD=re.compile(r'not (?:yet )?(?:read|confirmed|verified) by us|could not (?:
 SAID={'en':re.compile(r"\b(?:docs?|documentation|document(?:s|ed)|says?|states?|stated|reports?|reported|per|according|announced|scheduled|approved|confirm(?:ed)?|voted?|ships)\b",re.I),
       'zh':re.compile(r'文档|称|据|声明|宣布|排期|排在|投票|核实|确认|提供')}
 PARAM=re.compile(r'(?:ML-DSA|SLH-DSA|Falcon|FN-DSA|ML-KEM)-[A-Z0-9]+(?:-[0-9a-z]+)*')
+def holder_copy_errors(chains,holders):
+    """0.7.32: the page shows holders.json `today` and `action`. chains.json repeats them for people who download it; those copies had aged on 48 chains."""
+    out=[]
+    for c in chains:
+        h=holders.get(c['id']) or {}; four=c.get('four') or {}
+        for key,where,x in (('today','holder_can_use_today',c.get('holder_can_use_today')),('today','four.today',four.get('today')),('action','four.can',four.get('can'))):
+            if h.get(key) and x and x!=h[key]: out.append(f"{c['id']} {where} differs from holders.json {key}, the text the page shows: write it there and copy it")
+    return out
+
 def unread_claim_errors(chains,holders,today):
     """A sentence about now that states flatly what only an unread or unconfirmed milestone says."""
     out=[]
@@ -1228,6 +1277,8 @@ def validate():
     errs=x_community_errors()
     require(not errs,'x_community.json:\n  '+'\n  '.join(errs))
     errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
+    bad=same_fact_errors(read('chains.json')['chains'],read('token-economics.json'))
+    require(not bad,'One fact, two answers on a page:\n'+'\n'.join('  '+x for x in bad))
     bad=issuance_errors(read('token-economics.json'))
     require(not bad,'Issuance category contradicts the note:\n'+'\n'.join('  '+x for x in bad))
     require(not errs,'Consensus names (0.7.3 N):\n  '+'\n  '.join(errs))
@@ -1239,6 +1290,8 @@ def validate():
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
     require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
+    bad=holder_copy_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'One text, two versions (0.7.32):\n'+'\n'.join('  data/chains.json '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=asks_errors(read('chains.json')['chains'],read('holders.json'))

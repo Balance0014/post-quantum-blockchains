@@ -12,7 +12,7 @@ const read = (page) => page.evaluate(() => {
   const shown = (e) => !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
   // a section counts when its heading is on the page (a folded block still shows its heading); the sticky contents menu,
   // the filter sheet and the header are layout
-  const heads = [...document.querySelectorAll('main h2, main h3.xmh')].filter((h) => !h.closest('.fsheet, .dtoc, .toc, header, .menu') && shown(h)).map((h) => h.textContent.replace(/\s+/g, ' ').trim());
+  const heads = [...document.querySelectorAll('main h2, main h3.xmh')].filter((h) => !h.closest('.fsheet, .toc, header, .menu') && shown(h)).map((h) => h.textContent.replace(/\s+/g, ' ').trim());
   const rows = [...document.querySelectorAll('#tbody tr.row[data-id]')].slice(0, 20).map((r) => r.dataset.id);
   const posts = [...document.querySelectorAll('#xlist li[data-t]')].slice(0, 20).map((l) => `${l.dataset.c}:${l.dataset.t}`);
   const filters = [...document.querySelectorAll('.fbtn')].map((b) => Object.entries(b.dataset).filter(([k]) => /^(k|v|xt|xc|xm)$/.test(k)).map(([k, v]) => `${k}=${v}`).join('&')).filter(Boolean);
@@ -81,9 +81,9 @@ test.describe('Phone and desktop: same content, order and filters', () => {
 
 // 0.7.30: the tag beside a chain named ML-DSA for Aptos, QRL, Tidecoin and TRON, which none of them uses. The first tag is a scheme the chain
 // uses (stage 4 and 5: on mainnet; stage 3: on its public testnet), and a scheme not in use on mainnet says so in its own tag.
-const NAMES = [[/ML-DSA|Dilithium/i, 'mldsa'], [/Falcon|FN-DSA/i, 'falcon'], [/SLH-DSA|SPHINCS/i, 'slhdsa'], [/XMSS/i, 'xmss'], [/WOTS|Winternitz/i, 'wots'], [/Rainbow/i, 'rainbow'], [/UOV/i, 'uov']];
+const NAMES = [[/ML-DSA|Dilithium/i, 'mldsa'], [/Falcon|FN-DSA/i, 'falcon'], [/SLH-DSA|SPHINCS/i, 'slhdsa'], [/XMSS/i, 'xmss'], [/WOTS|Winternitz/i, 'wots'], [/Rainbow/i, 'rainbow'], [/UOV/i, 'uov'], [/SQIsign/i, 'sqisign']];
 const keyOf = (t) => (NAMES.find(([re]) => re.test(t)) || [])[1];
-const NOT_LIVE = /testnet|proposed|experimental|verification only|测试网|提案|实验版本|只做验证/;
+const NOT_LIVE = /testnet|test network|proposed|experimental|verification only|测试网|提案|实验版本|只做验证/;
 const badTags = (c, tags) => {
   const sets = c.sig_sets || [], live = ['default', 'selectable', 'validators'], use = c.stage >= 4 ? live : ['testnet'];
   const inUse = sets.filter((s) => use.includes(s.role)).map((s) => keyOf(s.scheme)), k0 = keyOf(tags[0] || ''), bad = [];

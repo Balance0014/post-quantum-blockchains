@@ -85,8 +85,8 @@
     },
     {
      "p": {
-      "en": "An outside proof, a statement of who is responsible, presale and team coins, and an audit are not requirements. When one is missing, the chain's page says so in a note: \"Block data from a single source\" or \"Responsible party, presale or team coins not stated\". Whoever submits for the project puts one line we give them on its website or in its official code repository; that decides only who may submit, never whether a project is listed.",
-      "zh": "外部证明、写明谁负责以及预售和团队留币、审计都不是必须。缺的会在这条链的页面上写成一句说明：「区块数据只有一个来源」或「未写明负责人、预售或团队留币」。代表项目提交的人，把我们给的一句话放在官网或官方代码仓库；它只决定谁能提交，不影响是否收录。"
+      "en": "An outside proof, a statement of who is responsible, presale and team coins, and an audit are not requirements. When one is missing, the chain's page says so in a note: \"Block data from a single source\" or \"Responsible party, presale or team coins not all stated\". Whoever submits for the project puts one line we give them on its website or in its official code repository; that decides only who may submit, never whether a project is listed.",
+      "zh": "外部证明、写明谁负责以及预售和团队留币、审计都不是必须。缺的会在这条链的页面上写成一句说明：「区块数据只有一个来源」或「负责人、预售、团队留币没有都写明」。代表项目提交的人，把我们给的一句话放在官网或官方代码仓库；它只决定谁能提交，不影响是否收录。"
      }
     },
     {
@@ -117,8 +117,8 @@
        "zh": "承诺收益。"
       },
       {
-       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. (Airdrop points for referrals are not that, but the page says so.)",
-       "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）"
+       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. (Airdrop points for referrals are not that, but the page says so.) A share of trading fees paid in the project's own coin counts, also when an exchange or app run by the same team pays it; credit that only pays for a service does not.",
+       "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）按被邀请人的交易手续费返项目自己的币也算，由同一团队的交易所或应用来发也一样；只能抵服务费的额度不算。"
       },
       {
        "en": "It pretends to be another project.",

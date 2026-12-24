@@ -36,11 +36,12 @@ CELLS = {'en': ['Signature in use now', 'What holders do'], 'zh': ['现在用的
 SLOTS = [
     ('header h1', None), ('header ans', None), ('header meta', None), ('header pg-share', None),
     ('watch-note', lambda c, lang: LST.is_watch(c)),
+    ('toc', None), # 0.7.32: the contents lead the page, so a phone's row of chapters is there from the first screen
     ('card ha-plan', None), ('card ha-sig', None), ('card ha-act', None),
     ('card ha-sq', lambda c, lang: lang == 'en' and not LST.is_watch(c)),
     ('card row-btns', lambda c, lang: not LST.is_watch(c)),
     ('card corr-line', 'some'), ('card wy-foot', None),
-    ('stale', 'some'), ('flash', 'some'), ('toc', None), ('d-algo', None), ('d-cov', 'some'),
+    ('stale', 'some'), ('flash', 'some'), ('d-algo', None), ('d-cov', 'some'),
 ]
 # the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing
 LABELS = {'newb', 'wtag'}
@@ -128,7 +129,7 @@ def top_of(page):
         elif 'crumb' in cls(n) or 'cnav' in cls(n):
             continue
         else:
-            out.append('toc' if 'dtoc' in cls(n) or 'toc' in cls(n) else name_of(n))
+            out.append('toc' if 'toc' in cls(n) else name_of(n))
     return out, cells, labels
 
 
@@ -302,6 +303,12 @@ class OwnPageOnly(Built):
             self.assertIn('<meta name="robots" content="noindex">', h)
             self.assertIn(f'<a href="{to}">', h)
         self.assertNotIn('view-broken', self.html('sitemap.xml'))
+
+    def test_our_own_notes_do_not_reach_the_page(self):
+        """0.7.32: notes written for ourselves (versions, reasons, names of tests) were sent with every chain page."""
+        for p in ('index.html', 'zh/index.html', 'chains/bitcoin/index.html', 'zh/chains/bitcoin/index.html', 'compare/index.html', 'designers/index.html'):
+            with self.subTest(page=p):
+                self.assertEqual([x[:80] for x in re.findall(r'<!--.*?-->', self.html(p), re.S) if 'Cloudflare' not in x and len(x) > 24], [])
 
     def test_a_chain_has_one_name(self):
         """0.7.31: "Gate Layer / GateChain" was the one record with two names, and the one row of two lines on a computer. The other name

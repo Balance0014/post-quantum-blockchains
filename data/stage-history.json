@@ -255,6 +255,26 @@
   "naoris": {
    "date": "2026-12-23",
    "version": "0.7.30"
+  },
+  "blazar-bot-chain": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "midnight": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "arc": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "tempo": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
+  },
+  "iceroot": {
+   "date": "2026-12-24",
+   "version": "0.7.32"
   }
  },
  "changes": {
@@ -276,6 +296,14 @@
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
     "zh": "Cronos 官方代码库里一个未合并的草稿 PR 测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+   },
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: Cronos POS Chain, which also runs on CRO, switched ML-DSA-65 account keys on in its public testnet on 21 December. We had read only the repository of Cronos (EVM) for releases, not the one of the POS chain.",
+    "zh": "由 1 升为 3：同样使用 CRO 的 Cronos POS 链，12 月 21 日在公开测试网启用了 ML-DSA-65 账户密钥。此前我们只看 Cronos（EVM）代码库的发布，没有看 POS 链的。",
+    "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
    }
   ],
   "bnb-chain": [
@@ -407,8 +435,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification on 2026-12-07 and says a roadmap will follow. No ACP or release yet.",
-    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，并称随后会给出路线图。目前还没有 ACP 或版本。",
+    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
+    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，以及一份没有日期的路线图。当时还没有 ACP 或版本。",
     "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
    }
   ],
@@ -494,6 +522,14 @@
     "en": "Raised from 0 to 1: a 2026-12-07 commit on the pq-signatures-poc branch of conflux-rust adds post-quantum transaction signatures as a prototype. No release, CIP or testnet.",
     "zh": "由 0 升为 1：conflux-rust 的 pq-signatures-poc 分支上 2026-12-07 的一个提交以原型形式加入抗量子交易签名。没有版本、CIP 或测试网。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
+   },
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and two ML-DSA-44 transfers are on it. We had read the prototype branch, not the network's own branch.",
+    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有两笔 ML-DSA-44 转账。此前我们只读了原型分支，没有读这个网络自己的分支。",
+    "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
    }
   ],
   "litecoin": [
@@ -522,6 +558,14 @@
     "en": "Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",
     "zh": "按方法 1.1 由 1 降为 0：项目自己网站上的说法，没有公开代码、算法或计划，不算研究或路线图。",
     "source_url": "https://ozonechain.io/ozone-chain-post-quantum-cryptography/"
+   },
+   {
+    "date": "2026-12-24",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: the project's roadmap page lists post-quantum channels between nodes and new signature schemes to explore. We had read four other pages of the site, not this one. It is a plan; no code or algorithm was found.",
+    "zh": "由 0 升为 1：项目官网的路线图页列有节点之间的抗量子通道，以及要探索的新签名方案。我们之前读过官网的另外四页，漏了这一页。这是计划，没有找到代码或算法。",
+    "source_url": "https://ozonechain.io/roadmap/"
    }
   ],
   "provenance": [
@@ -602,6 +646,36 @@
     "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. We had searched only the code repository, not the forum. There is no vote, no date and no code.",
     "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。此前我们只查了代码库，没有查论坛。没有投票、日期和代码。",
     "source_url": "https://discourse.luncgoblins.com/t/486"
+   }
+  ],
+  "injective": [
+   {
+    "date": "2026-12-24",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: a member of the Injective Labs team put a public post-quantum testnet, Frontier, to an on-chain vote on 23 December. Nothing is live.",
+    "zh": "由 0 升为 1：Injective Labs 的一名团队成员 12 月 23 日把公开抗量子测试网 Frontier 提交链上投票。目前没有任何功能上线。",
+    "source_url": "https://injhub.com/proposal/729/"
+   }
+  ],
+  "beldex": [
+   {
+    "date": "2026-12-24",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Beldex's roadmap page plans a post-quantum hard fork for the first quarter of 2027. The page is not linked from the home page, and our earlier checks missed it. It is a plan; no code was found.",
+    "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这一页没有从首页链接，我们之前漏掉了。这是计划，没有找到代码。",
+    "source_url": "https://beldex.io/roadmap"
+   }
+  ],
+  "quantum-bitcoin": [
+   {
+    "date": "2026-12-24",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: a chain without a proposal process reaches stage 2 with its core team's specification. Its network rules, public since 16 December, name ML-DSA-87. We had not applied that rule here.",
+    "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 16 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
+    "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
    }
   ]
  }

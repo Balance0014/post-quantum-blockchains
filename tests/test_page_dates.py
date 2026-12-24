@@ -3,7 +3,7 @@
 
 - data/page-dates.json holds every sitemap page with the signature its words have now, so each lastmod is the recorded day;
 - a rebuild with no data change gives the same sitemap, and so does the next day's: the same data with new block heights, times,
-  check dates, a new version and swapped market-cap ranks moves no date (the home page may: its lists cover the last 90 days);
+  check dates, a new version and swapped market-cap ranks moves no date (the home page and the updates page may: their lists cover the last 90 days, so the oldest row leaves by itself);
 - a change of one chain's words moves that chain's pages and leaves the other chains' dates as they were;
 - a day in the future, or before the site existed, is an error.
 
@@ -135,7 +135,7 @@ class Sitemap(unittest.TestCase):
         b = build(root, self.t / 'b' / 'post-quantum-blockchains')
         a, moved = dates(self.site), dates(b)
         self.assertNotEqual((self.site / 'chains/bitcoin/index.html').read_bytes(), (b / 'chains/bitcoin/index.html').read_bytes(), 'the simulated day changed nothing')
-        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in ('', 'zh/')}, {})
+        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in ('', 'zh/', 'changes/', 'zh/changes/')}, {})
         # one chain's sentence changes: only pages that show it move
         h = root / 'data/holders.json'
         d = json.loads(h.read_text(encoding='utf-8'))

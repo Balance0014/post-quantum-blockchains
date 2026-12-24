@@ -2,7 +2,8 @@ name: Triage submissions
 # A new issue gets the automatic first check. For a project submission the check runs again, and its one reply is edited (never
 # repeated), when the submitter edits the issue or comments on it with new links. Nothing else starts it: a comment by anyone
 # else, a bot or the maintainer is skipped by the condition below, and the reply itself is written with GITHUB_TOKEN, which
-# never starts another run. An issue opened without the form (by the API) has no label: its title prefix, which the form sets, stands in.
+# never starts another run. An issue opened without the form (by the API) has no label: its title prefix, which the form sets, stands in,
+# and any other new issue from a reader gets a short first answer too (#100 and #163 had waited without one).
 on:
   issues:
     types: [opened, edited]
@@ -20,7 +21,8 @@ jobs:
       github.event.sender.type != 'Bot' &&
       (github.event_name != 'issue_comment' || (github.event.comment.user.login == github.event.issue.user.login && github.event.issue.pull_request == null)) &&
       (github.event.action == 'opened' || contains(github.event.issue.labels.*.name, 'project submission') || startsWith(github.event.issue.title, 'Project:')) &&
-      (contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction') || startsWith(github.event.issue.title, 'Project:') || startsWith(github.event.issue.title, 'Correction:') || contains(github.event.issue.labels.*.name, 'integration') || startsWith(github.event.issue.title, 'Integration help:'))
+      (contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction') || startsWith(github.event.issue.title, 'Project:') || startsWith(github.event.issue.title, 'Correction:') || contains(github.event.issue.labels.*.name, 'integration') || startsWith(github.event.issue.title, 'Integration help:') ||
+      (github.event.action == 'opened' && github.event.issue.user.login != github.repository_owner))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

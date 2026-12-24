@@ -2,6 +2,72 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.32 — December 24, 2026
+
+Every one of the 121 chain pages has now been read sentence by sentence against its sources, twice, by people who did not write it. Six chains change stage, all upward, and many dates, figures and missed steps are corrected. Three chains are new: Midnight, Arc and Tempo. The light theme is redesigned, long pages are easier to read, and one picture shows the progress of all rated chains.
+
+**Stage changes**
+
+- Cronos, 1 to 3. CRO is also used on Cronos POS Chain, whose public testnet, Croeseid, has accepted ML-DSA-65 account keys since 21 December 2026; the mainnet upgrade is targeted for 12 January 2027. Accounts on Cronos (EVM) are unchanged.
+- Conflux, 1 to 3. Its developers have run net8888, a development network with open access, with post-quantum signatures since 7 December 2026, and we read two transfers there signed with ML-DSA-44 only. It has no faucet, and the dedicated testnet Conflux announced has not opened.
+- Quantum Bitcoin, 1 to 2 (pending listing). Its core team has published a specification with ML-DSA-87 signatures; the network is run by one operator.
+- Injective, 0 to 1. A member of the Injective Labs team put Frontier, a public post-quantum testnet, to an on-chain vote that ends on 27 December.
+- Beldex and Ozone Chain, 0 to 1. Their roadmap pages plan a post-quantum hard fork (Beldex) and post-quantum channels between nodes (Ozone Chain), both for the first quarter of 2027. Our earlier checks had missed those pages.
+
+**New on the chain pages**
+
+- Bitcoin: the December proposals, among them Waystone (17 December) and PQSB (5 December, hash-based single-use spends under today's rules; its authors call the code experimental and unaudited), and what the draft BIP-361 would do to coins that do not move. The questions page answers when a quantum computer could break Bitcoin's signatures, and whether it threatens mining.
+- XRP Ledger's own blog moved the target from 2028 to 2027 (23 December). Ethereum's core developers scheduled two account changes for Hegotá (17 December) and made quantum-resistant consensus the headline of Izar (22 December). Solana merged a draft for quantum-resistant finality (SIMD-0772, 23 December). BNB Chain's demo wallet made testnet transfers from smart accounts (21 December).
+- Bittensor: on 18 December an existing account attached an ML-DSA-44 key without changing its address, the first on mainnet (block 9,750,673). The old key keeps working, and the stage stays 4.
+- QoreChain's mainnet runs v3.3.0, and all eight validators have registered ML-DSA-65 keys (22 December). Splendor Quantum's mainnet changed its validator key (16 December), and its phone wallet has offered post-quantum accounts since 2 November. Quantaureum offers its own wallet with Dilithium accounts for Android and browsers (25 November); we have not tried it.
+- Zcash: ten organizations propose pausing transfers out of the old Sapling pool on 12 January 2027 until a post-quantum recovery circuit exists; two non-binding polls run to 5 January. The Zcash Foundation asks holders in FROST multisigs to move their coins out (23 December). Zodl 3.23.0 lets iPhone and Android users hold ZEC at a post-quantum address (18 December).
+- Cardano: researchers at Input Output presented a three-step post-quantum plan to the Technical Steering Committee on 9 December, reaching to December 2029; no decision was taken. Pull request #1341 has the candidate number CIP-0213.
+- Naoris says a wallet can derive an ML-DSA-87 key from the 12-word phrase a holder already has; it runs only on its invite-only network (9 December). It also says each validator registers an SLH-DSA backup key (22 December). NEAR's command-line tool can open an account with an ML-DSA-65 key (22 December), and Canton's Wallet SDK 1.9.0 supports ML-DSA-65 keys (21 December).
+- Plans the pages had passed over: Canton adds ML-DSA-87, SLH-DSA and post-quantum encryption in the first half of 2027; Algorand protects existing application and LogicSig accounts later in the first quarter of 2027; Tezos plans post-quantum consensus for the upgrade after Vienna; Zodl plans post-quantum encryption and a new shielded pool for Zcash, with no dates. Ethereum Foundation researchers recommend Keccak-256 for hash-based signatures (24 November), and Nimiq gives post-quantum research a higher priority (23 December).
+- Targets taken from the projects' own roadmap pages: Avalanche's Quill and Aztec's Alpha V7 in the first quarter of 2027, a Monad testnet in January 2027. Verona published a roadmap on 16 December. Aztec said on 23 December that it moves to a zkVM.
+- New, all at stage 2. Midnight merged a draft for post-quantum encryption of shielded coin notes (16 December); spending keeps classical signatures. On Arc, Circle's chain, contracts can check SLH-DSA-SHA2-128s signatures on mainnet; we called the check ourselves. Tempo merged ML-DSA-65 and SLH-DSA-SHAKE-128s account keys (11 and 21 December) and set them for 7 January 2027 on testnet and 12 January on mainnet; no network has switched them on. Tempo has no coin of its own, and its page says so.
+- Entered as pending listing: IceRoot, whose public testnet accepts only ML-DSA-65 signatures and whose mainnet is planned for 5 February 2027; and Blazar Bot Chain, a proof-of-work chain whose beta mainnet has accepted only ML-DSA-65 signatures since 14 December. Blazar Bot Chain can be listed once it has run for 90 days, on 14 March 2027 at the earliest.
+- In all, 63 chains have new rows, each read at its source.
+- Eighteen pages now show a fact that stood only in the data files, where readers never saw it: Zano switched off its Gateway addresses in September after a flaw let someone mint coins and the chain was rolled back; Midstate's developer reset the chain in April; BTX closed its shielded pool in August; the time OKX had set for account tests on X Layer has passed without a release.
+
+**Corrected**
+
+- Supply: maximum supply, issuance and burning were looked up at the source for 69 chains where one of them read "not verified". Qbit's maximum is 210,000,000, KCC's coin has a cap of 200,000,000, BitTorrent Chain's is 990 trillion, Neural Engine Byte's about 18.03 million. Beldex creates 10 BDX a block, not 6.5. THETA, NEO and VET are not burned: the separate token that pays the fees is. Where a project's own pages disagree (Akash, Aptos, ADI, Nexus), the page says so.
+- Basic facts, read again for all 121 chains: QoreChain has a maximum, about 5.01 billion QOR, and Zetaphy a fixed supply of 1 billion; both pages said there was none. XDC, Polkadot and Nimiq do not burn coins by rule, and Verona does. Midstate keeps issuing new coins. Cronos, Mina and Stacks burn some coins, and Kusama has no maximum; these four had read "not verified". The definition now says that coins destroyed only as a penalty do not count as burning.
+- Dates and versions: Minima's running chain starts on 13 January 2023; Mochimo has run on proof of stake since 1 November; Decred's mixing has used a post-quantum key exchange since January 2022, not May 2024; Nimiq's roadmap plans hybrid signatures for 2027, not 2029.
+- Signatures: Cellframe's mainnet signatures are 2,044 bytes, not 2,701. TRON's TIP-899 has included SLH-DSA since 18 December. Neo's experiments include SQIsign, an isogeny scheme. QoreChain's table lacked the ML-DSA-65 keys its validators use on the testnet and have registered on mainnet, where signing with them starts at block 4,924,700, about 25 December. Starknet's mainnet holds seven post-quantum account classes, not four, and "Hybrid signature" there reads "On some accounts" instead of "No".
+- Neptune Privacy: coins sent to the old short addresses (made before v0.3) are recognised only if they were confirmed before block 97,000, so holders have to replace old addresses and move the coins at them; the page had said there was nothing to move.
+- Holders: Asentum's token is an ERC-20 on Ethereum today, held with ECDSA keys. xCoin's default addresses already carry the SLH-DSA fallback. Only one of Ethereum Classic's three merged drafts, ECIP-1133, covers post-quantum accounts. 132.0 million ETC (83.3%) sit at addresses with a public key on chain.
+- Bittensor: after an ML-DSA-44 key is attached to an account, browser extensions and Ledger cannot sign for it for now; the page said only that the step cannot be undone. Accounts made with a Google or Apple login on Sui have no post-quantum way yet, and the page now says so. IOTA's SmartAccounts, which let an account change its key scheme, are on for testnet; the page still called them drafts.
+- Nine native chains (KVANTA5, Neptune Cash, Discrete, Quantus, Parano1d, Abelian, Splendor Quantum, QRL and QuantumCoin) now say which coins were created for the project or earlier holders at the start. KVANTA5's website calls its code audited but names no auditor; the page says that too.
+- Soqucoin: coins sent to script or multisig outputs before block 131,000 can be spent by anyone, and the page now warns holders.
+- Audits and flaws: Neptune Cash has an audit from 2024 and QANplatform's post-quantum component one from 2025. Abelian disclosed a critical flaw in October (a coin could be spent more than once; fixed).
+- Counts: ten chains had a scheme in their signature table and no tag for it, so two pages counted a different number of ML-DSA chains. The line under a signature table, and its share text, count parameter sets instead of table rows (16 chains). Text copied from Cellframe's signature section called pre-standard versions "non-standard".
+- Whether an account can change its signature scheme follows one rule for every chain. Ten chains whose holders can already choose between schemes, NEAR, Sui and Aptos among them, said "not stated" or "needs an upgrade"; Stellar, Filecoin and Litecoin say in their own plans how a scheme would change, and the pages now say it too.
+- The NIST security category and the reference sizes of a chain page come from its signature table. On Ethereum, TRON, Sui, Bittensor and QRL the line disagreed with the table under it.
+
+**The site**
+
+- One picture with every rated chain by stage, in English and Chinese, renewed with each version, at a fixed address (`/board/en.png`, `/board/zh.png`). The home page's Share button gives it, and there is a second picture with the day's changes.
+- Text is easier to read at a normal screen brightness. In the dark theme the grey text, the lines and the field borders are brighter; type is one step larger on every page; and the greys of the light theme are darker. Measured against the pages of seven widely used sites, words with weak contrast went from about a third of a page to one in a hundred.
+- On the milestones page, the dates the chains set themselves are drawn in columns of at most six, so none stands under the NIST line's label.
+- The light theme has its own colours instead of a brightened copy of the dark one: clearer edges between cards, rows and the page, darker text, and stage and status colours checked for contrast in both languages.
+- Long pages read in a narrower column with their chapters beside it, and a row of chapters on phones. On a phone a chain page puts what holders have to do right after the answer.
+- The list of quantum-resistant blockchains opens with the 15 largest coins, each with a one-word answer and its stage. The menu also opens the comparison page, that list, the privacy coins and the layer 2s.
+- The dagger beside a stage is explained where it stands, and the data page says how its chains split into rated and pending ones. "No commits in 90 days" says that it counts the main branch. Text at 150% no longer pushes a table or a button off a phone's screen. The number beside "Chains" on the home page no longer turns into "16 of 104" when a phone's address bar folds. The line under a chain's answer says "Updated" for a new step or a new page and "Corrected" only where our page had it wrong.
+
+**Checks**
+
+- A page stops before release when its text names a maximum supply or a launch date that its own boxes call unknown; when its "Keep in mind" text differs from the `note` of the download; when an English sentence stands in a Chinese text; or when the page and its share text count signature sets differently.
+- The same words serve the answer at the top of a chain page, the section below it and the download: they had drifted apart on 48 chains.
+- The second reading covered about 7,700 sentences and found 55 that were wrong, out of date or missing a step; all are corrected in this version. Consensus, supply, issuance and burning were then looked up again at the source for all 121 chains. Ten pages are read again every day.
+- The daily check also reports proposals merged in the official repositories that the pages lack, and the decisions of Ethereum's core developer calls. Every chain has at least one official news source that is read daily.
+- The listing rules now say what the rule on referral rewards covers: a share of trading fees paid in the project's own coin counts, also when an exchange run by the same team pays it.
+- The daily comparison of linked pull requests with GitHub read "no post-quantum code merged" as merged; it now reads it as open.
+- Every new issue from a reader gets a first answer at once, also when it was opened without a form.
+- When a network could not be checked because its newest block looked old, the page gives the age of the block and the limit.
+- Titles of existing pages are unchanged.
+
 ## 0.7.31 — December 24, 2026
 
 - Seven chains are added, and one is entered as pending listing. At stage 1: Sonic, NEO, Zano, Mina and Kusama, each with a plan, a proposal or code of its own and nothing post-quantum live for holders. At stage 5: BTX and Midstate, whose mainnets have used post-quantum signatures since they started in March and April 2026; for both, block data was found from a single source and no responsible party is named. Naoris is pending listing: it has no public mainnet and its node code is not public. The list goes from 97 to 104 chains.

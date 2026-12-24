@@ -154,6 +154,13 @@ class AnswerPages(unittest.TestCase):
                             old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
                             for k, w in old.items():
                                 self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
+                # 0.7.32: the coins most readers hold open the page, by market cap, each with the word its own page answers with
+                top = sorted((c for c in self.chains if c.get('mcap_rank')), key=lambda c: c['mcap_rank'])[:B.LARGEST]
+                items = self.section_items(h, 'largest')
+                self.assertEqual([re.search(r'/chains/([a-z0-9-]+)/', li)[1] for li in items], [c['id'] for c in top])
+                for c, li in zip(top, items):
+                    self.assertIn(ANS.WORDS[ANS.verdict(c['stage'], 'broken' in c['algo_chips'])][lang], text_of(li), c['id'])
+                self.assertLess(h.index('id="largest"'), h.index('id="default"'))
                 # the bar: the same three groups, one number each, together the chains with these signatures on mainnet
                 parts = re.findall(r'<a href="#([a-z-]+)" class="p\d" style="flex-grow:(\d+)"><b>(\d+)</b>', h)
                 self.assertEqual([p[0] for p in parts], ['default', 'opt-in', 'no-wallet'])
@@ -162,7 +169,7 @@ class AnswerPages(unittest.TestCase):
                 for sec, wide, k in parts:
                     self.assertEqual((wide, int(k)), (k, len(self.section_items(h, sec))), sec)
                     self.assertRegex(text_of(re.search(rf'<h2 id="{sec}">(.*?)</h2>', h)[1]), rf'\b{k}(?: 条)?$')
-                self.assertNotRegex(text_of(h[h.index('id="default"'):h.index('id="largest"')]), r'\d+ B\b|n=\d', 'no parameter text in the lists')
+                self.assertNotRegex(text_of(h[h.index('id="default"'):h.index('id="how"')]), r'\d+ B\b|n=\d', 'no parameter text in the lists')
 
     def test_ml_dsa_numbers(self):
         """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
@@ -189,6 +196,10 @@ class AnswerPages(unittest.TestCase):
         L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'dilithium-family'))
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
+                # 0.7.32 acceptance: this page said 44 chains and the ML-DSA card of the designers page 40, from two sources; one list now
+                card = self.page(pre, 'designers').split('id="a-crystals-dilithium"')[1].split('<details class="dsc dz-who"')[0]
+                named = {m[1]: bool(m[2]) for m in re.finditer(r'/chains/([a-z0-9-]+)/" translate="no">.*?</a>(<span class="note-small">)?', card, re.S)}
+                self.assertEqual({k for k, var in named.items() if not var}, want['mainnet'] | want['testnet'] | want['proposals'])
                 h = self.page(pre, 'ml-dsa')
                 lede = self.lede(h)
                 if lang == 'en':
@@ -309,11 +320,15 @@ class AnswerPages(unittest.TestCase):
         self.assertIn(f'href="{B.PUBLIC_BASE}quantum-resistant-blockchains/"', q)
         self.assertIn(f'href="{B.PUBLIC_BASE}quantum-threat/"', q)
 
-    def test_not_in_top_menu(self):
-        h = self.page('', '')
-        top = h[h.index('<header'):h.index('</header>')]
-        for slug in SLUGS:
-            self.assertNotIn(f'{slug}/"', top, 'the answer pages are linked from the content and the footer, not the top menu')
+    def test_the_lists_are_in_the_top_menu_the_two_explainers_are_not(self):
+        """0.7.32: the pages that list chains stand under Tracker by a short name (until then only a link inside a page led to them)"""
+        for lang, names in (('', ('Quantum-resistant blockchains', 'Privacy coins', 'Ethereum layer 2s')), ('zh/', ('抗量子区块链名单', '隐私币', '以太坊 layer 2'))):
+            h = self.page(lang, '')
+            top = h[h.index('<header'):h.index('</header>')]
+            for slug, name in zip(('quantum-resistant-blockchains', 'quantum-resistant-privacy-coins', 'ethereum-layer-2'), names):
+                self.assertIn(f'{slug}/">{name}</a>', top, f'{lang or "en"}: the menu names the list')
+            for slug in ('ml-dsa', 'quantum-threat'):
+                self.assertNotIn(f'{slug}/"', top, 'an explainer is linked from the content and the footer, not the top menu')
 
     def test_changes_static_stage_table(self):
         hist = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']

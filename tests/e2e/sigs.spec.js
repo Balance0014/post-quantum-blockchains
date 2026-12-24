@@ -105,7 +105,7 @@ test('no rendered chain page says "204/205": each standard is named on its own',
   for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
 });
 
-test('Mochimo shows its algorithm summary and a compact progress list', async ({ page, u }) => {
+test('Mochimo shows its algorithm summary and its progress list', async ({ page, u }) => {
   await page.goto(u('chains/mochimo/'));
   await expect(page.locator('#d-algo .algo-fact')).toHaveCount(4);
   await expect(page.locator('#d-algo table.sigtab')).toBeVisible();
@@ -113,7 +113,7 @@ test('Mochimo shows its algorithm summary and a compact progress list', async ({
   await expect(details.locator('.algo-field-list')).toBeHidden();
   await details.locator('summary').click();
   await expect(details.locator('.algo-field-list')).toBeVisible();
-  const progress = page.locator('#d-prog .progress-body.compact');
+  const progress = page.locator('#d-prog .progress-body');
   await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
   await expect(progress.locator('.timeline .body a').first()).toBeVisible();
   await expect(progress.locator('.prog-watch .progress-context')).toBeHidden();

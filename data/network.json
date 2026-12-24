@@ -3956,6 +3956,141 @@
     }
    },
    "status": "unknown"
+  },
+  "blazar-bot-chain": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 25495,
+    "time_utc": "2026-12-24T00:23:17Z",
+    "queried_at_utc": "2026-12-24T00:24:48Z",
+    "age_minutes": 1.5,
+    "source": "https://explorer.blazarforce.net/api/status",
+    "reads": 2,
+    "heights_seen": [
+     25495
+    ]
+   },
+   "code": {
+    "repo": "cannergtfo-commits/blazar-bot-chain",
+    "release": "v0.1.0-beta.2",
+    "release_date": "2026-12-21",
+    "tag_only": true,
+    "branch": "main",
+    "commits_90d": 373,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-24T00:25:15Z",
+    "last_commit": "2026-12-21"
+   },
+   "status": "ok"
+  },
+  "midnight": {
+   "threshold_min": 10,
+   "block": {
+    "ok": false,
+    "source": null,
+    "error": {
+     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read by hand on 24 December 2026: block 4,004,406.",
+     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 人工读到第 4,004,406 个区块。"
+    }
+   },
+   "code": {
+    "repo": "midnightntwrk/midnight-node",
+    "release": "node-2.1.300",
+    "release_date": "2026-12-15",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 517,
+    "bot_commits_90d": 40,
+    "queried_at_utc": "2026-12-24T01:10:36Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "unknown"
+  },
+  "arc": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 37962985,
+    "time_utc": "2026-12-24T01:10:47Z",
+    "queried_at_utc": "2026-12-24T01:10:46Z",
+    "age_minutes": 0.0,
+    "source": "https://rpc.mainnet.arc.io",
+    "reads": 3,
+    "heights_seen": [
+     37962970,
+     37962977,
+     37962985
+    ]
+   },
+   "code": {
+    "repo": "circlefin/arc-node",
+    "release": "v0.9.0",
+    "release_date": "2026-12-03",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 4,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-24T01:10:51Z",
+    "last_commit": "2026-12-14"
+   },
+   "status": "ok"
+  },
+  "tempo": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 55340762,
+    "time_utc": "2026-12-24T01:11:02Z",
+    "queried_at_utc": "2026-12-24T01:11:01Z",
+    "age_minutes": 0.0,
+    "source": "https://rpc.tempo.xyz",
+    "reads": 3,
+    "heights_seen": [
+     55340747,
+     55340754,
+     55340762
+    ]
+   },
+   "code": {
+    "repo": "tempoxyz/tempo",
+    "release": "tempo-primitives@1.18.0",
+    "release_date": "2026-12-21",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 1068,
+    "bot_commits_90d": 18,
+    "queried_at_utc": "2026-12-24T01:11:28Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "iceroot": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 131808,
+    "time_utc": "2026-12-24T01:11:28Z",
+    "queried_at_utc": "2026-12-24T01:11:31Z",
+    "age_minutes": 0.1,
+    "source": "https://api-testnet.iceroot.com/api/network/status",
+    "reads": 2,
+    "heights_seen": [
+     131808
+    ]
+   },
+   "code": {
+    "repo": "iceroot-network/heartwood-core",
+    "release": "v0.2.1-testnet.1",
+    "release_date": "2026-12-23",
+    "prerelease": false,
+    "branch": "prod",
+    "commits_90d": 633,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-24T01:11:53Z",
+    "last_commit": "2026-12-23"
+   },
+   "status": "ok"
   }
  }
 }

@@ -1,5 +1,5 @@
 // 0.7.25 (走查C): one site skeleton. One expand/collapse (details.dsc) everywhere, one page-title size, no eyebrow above a title,
-// one "← back" link, every page with contents gets the phone's "On this page" menu, the 404 page in the site's own header and footer,
+// one "← back" link, every page with contents marks the section being read, the 404 page in the site's own header and footer,
 // the Star link in the phone menu, the page behind the phone menu and the search held still, a footer "More" that does not repeat
 // the main links, /compare/ naming the chains picked in its title, /changes/ corrections under h3, page words the search knows,
 // and 44 px tap areas on the short links a phone reader taps.
@@ -47,15 +47,13 @@ test('one page-title size, no eyebrow above a title, one back link', async ({ pa
   expect([...backs], 'one back link style').toHaveLength(1);
 });
 
-test('a page with contents has the phone menu "On this page"; the side list marks the section read', async ({ page, u, phone }) => {
+test('a page with contents marks the section being read, on a phone and a computer', async ({ page, u }) => {
   for (const p of ['about/', 'listing/', 'method/', 'data/']) {
     await page.goto(u(p));
-    if (phone) await expect(page.locator('nav.toc .ddsel .dd-btn').first(), p).toBeVisible(); // 0.7.28: the site's own menu for the select
-    else {
-      await page.locator('#app h2').nth(2).scrollIntoViewIfNeeded();
-      await page.mouse.wheel(0, 300);
-      await expect(page.locator('nav.toc a[aria-current="location"]'), p).toHaveCount(1);
-    }
+    await expect(page.locator('nav.toc'), p).toBeVisible();
+    await page.locator('#app h2').nth(2).scrollIntoViewIfNeeded();
+    await page.evaluate(() => scrollBy(0, 300));
+    await expect(page.locator('nav.toc a[aria-current="location"]'), p).toHaveCount(1);
   }
 });
 

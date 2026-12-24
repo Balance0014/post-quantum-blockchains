@@ -72,6 +72,12 @@ class Phrases(unittest.TestCase):
         blocks = ['网络数据截至 2026-12-09', '数据核对 2026-12-09', '最近一次在 2026-12-07 上线']
         self.assertEqual(density.repeated_phrases(blocks, 10), [])
 
+    # 12-24: a date and a chain's short name head two rows when one chain did two things on one day; a fact after a date still counts
+    def test_a_date_with_a_short_name_is_a_label(self):
+        self.assertTrue(density.DATE_NAME.fullmatch('2026-12-07树图链'))
+        for t in ('2026-12-07 把上限改成两百亿枚', '2026-12-07，树图链', '2026-12-07树图链上线测试网'):
+            self.assertFalse(density.DATE_NAME.fullmatch(t), t)
+
     # 12-22: a date led by 于/在, with an optional time, is still only a date
     def test_date_with_a_preposition_or_time_is_not_counted(self):
         blocks = ['提案于 2026-12-21 改写', '测试网于 2026-12-21 上线', '主网在 2026-12-21 06:30 UTC 升级', '钱包在 2026-12-21 06:30 UTC 更新', '帖数截至 2026-12-21', '市值截至 2026-12-21']

@@ -101,7 +101,7 @@ def comment_for(issue):
     elif is_integration(issue):
         return integration_reply(body)
     else:
-        return None
+        return other_reply(issue)
     lines = []
     if kind == 'submission':
         lines.append(f"Thanks for the submission. It's in the review queue, and a maintainer will reply within {REPLY_DAYS} days; a review decision usually comes within {DECISION_DAYS} days. "
@@ -134,6 +134,17 @@ def comment_for(issue):
         else:
             lines.append('- Already listed: no match by name or ticker.')
     return '\n'.join(lines)
+
+
+def other_reply(issue):
+    """The first answer to a reader's issue that came without the form, a label or a title we know; None for our own and for bots."""
+    user = issue.get('user') or {}
+    if user.get('type') == 'Bot' or user.get('login') in (None, '', REPO_URL.split('/')[3]):
+        return None
+    new = f'{REPO_URL}/issues/new?template='
+    return (f'Thanks for writing. A maintainer reads this and replies within {REPLY_DAYS} days. If it proposes a project for the list, no second issue is needed: '
+            f'we check it as it stands ([what gets listed]({REPO_URL}#submit-a-project)). The forms for [a project]({new}new-project.yml) and '
+            f'[a correction]({new}correction.yml) show which sources we look for.')
 
 
 TITLE_LABELS = {'project:': 'project submission', 'correction:': 'correction'}

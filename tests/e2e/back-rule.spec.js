@@ -7,7 +7,7 @@
 //    closed another way;
 //  - the language switch keeps the choices and adds no entry.
 // Each page is entered from /method/, so "leaving" is a change of path.
-const { test, expect, pathOf, tocPick, tocMenu } = require('./helpers');
+const { test, expect, pathOf } = require('./helpers');
 
 /* everything on the page that folds, except the phone's menu (a reader does not open that to read the page) */
 const openContent = (page) => page.evaluate(() => {
@@ -83,8 +83,8 @@ const PAGES = [
     out.push(await add('Sui'));
     return out;
   } },
-  { name: 'make', path: 'make/', pick: async (page) => [await choose(page, '[data-mk="kind"]'), await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]'),
-    await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]'), await choose(page, '[data-mk="size"]')] },
+  { name: 'make', path: 'make/', pick: async (page) => [await choose(page, '[data-mk="kind"]:not([data-v="board"])'), await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"]:not([data-v="board"])'),
+    await choose(page, '[data-mk="size"]'), await choose(page, '[data-mk="kind"][data-v="board"]') /* one size: no size buttons */, await choose(page, '[data-mk="kind"]')] },
   { name: 'designers', path: 'designers/', pick: async (page) => {
     const out = [];
     for (const q of ['dilithium', 'falcon', 'bernstein', 'ding', 'lyubashevsky', 'sphincs']) { await page.locator('#dzq-i').fill(q); await page.locator('#dzq-i').press('Enter'); await page.waitForTimeout(200); out.push(true); }
@@ -141,14 +141,12 @@ for (const pg of PAGES) {
 test('Back rule: a link to another section is an ordinary step and returns to where it was tapped', async ({ page, u }) => {
   await page.goto(u('method/'));
   await page.goto(u('about/'));
-  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
-  const toc = page.locator('a[href="#review"]').first();
-  const pick = !(await toc.isVisible());
-  const ctl = pick ? tocMenu(page) : toc;
-  await ctl.scrollIntoViewIfNeeded();
+  // the contents: a rail beside the text on a wide screen, a row of chapters under the header on a phone (0.7.32)
+  const toc = page.locator('nav.toc a[href="#review"]');
+  await toc.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await page.evaluate(() => scrollY);
-  if (pick) await tocPick(page, 'review'); else await toc.click();
+  await toc.click();
   await expect.poll(() => hash(page)).toBe('#review');
   await page.goBack();
   await expect.poll(() => hash(page)).toBe('');

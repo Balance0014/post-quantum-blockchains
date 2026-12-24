@@ -2,7 +2,7 @@
  "slug": "questions",
  "group": "about",
  "faq": true,
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "nav": {
   "en": "Questions and glossary",
   "zh": "常见问题和术语表"
@@ -151,8 +151,8 @@
    "body": [
     {
      "p": {
-      "en": "We do not forecast that. Dated government deadlines, each with a source:",
-      "zh": "本站不做这种预测，只列有出处、有日期的政府期限："
+      "en": "We do not forecast that. BIP-360, the draft that would hide public keys on Bitcoin, says it is unclear when or if such machines will arrive. Dated government deadlines, each with a source:",
+      "zh": "本站不做这种预测。BIP-360（提议在比特币上隐藏公钥的草案）写明：这种机器什么时候出现、会不会出现，都还不清楚。下面只列有出处、有日期的政府期限："
      }
     },
     {
@@ -176,6 +176,39 @@
        "text": {
         "en": "Privacy coins",
         "zh": "隐私币"
+       }
+      },
+      {
+       "href": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+       "text": {
+        "en": "BIP-360, draft",
+        "zh": "BIP-360（草案）"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mining",
+   "h": {
+    "en": "Does a quantum computer threaten Bitcoin mining?",
+    "zh": "量子计算机会威胁比特币挖矿吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "A March 2026 paper by Google researchers and others says such machines pose “no direct threat to Bitcoin mining”. What they could break is the signatures that protect coins.",
+      "zh": "谷歌研究人员等 2026 年 3 月的论文写明，这种机器对比特币挖矿“没有直接威胁”。它们能破解的是保护币的签名。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://arxiv.org/abs/2603.28846",
+       "text": {
+        "en": "The paper (arXiv 2603.28846)",
+        "zh": "论文（arXiv 2603.28846）"
        }
       }
      ]

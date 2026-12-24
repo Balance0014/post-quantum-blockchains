@@ -5,7 +5,8 @@ Chrome with the same code as the image maker (scripts/site/og_cards.js, cards.js
 it is installed, checks that every page's card is there and within X's and Telegram's limits, and reports time and size.
 Then (12-10) it adds ?v=<hash of the drawn card> to each page's og:image and twitter:image, so the address changes only
 when the card's own pixels do, and serves every card address published before (data/og-published.json, scripts/og_published.py).
-The same run draws the news moment's ready images (flash/<lang>/<chain>-<date>-x.png and -tg.png, requirement §8).
+The same run draws the news moment's ready images (flash/<lang>/<chain>-<date>-x.png and -tg.png, requirement §8) and the
+post-quantum progress board (board/en.png and board/zh.png, 0.7.32).
 
 Usage: python3 -B scripts/og_cards.py <built site folder>
 Needs Node 22 or newer and Chrome (CHROME=path, else the usual install). The cards are never committed."""
@@ -24,8 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_BYTES = 5 * 1024 * 1024  # X: a summary_large_image card under 5 MB (Telegram takes the same image)
 
 
-# link-preview cards (og) and the news moment's ready images (x: X landscape 16:9, tg: Telegram square), as scripts/site/cards.js draws them
-SIZES = {'og': (1200, 630), 'x': (1200, 675), 'tg': (1080, 1080)}
+# link-preview cards (og) and the news moment's ready images (x: X landscape 16:9, tg: Telegram square) and the progress board (3:4), as scripts/site/cards.js draws them
+SIZES = {'og': (1200, 630), 'x': (1200, 675), 'tg': (1080, 1080), 'board': (1080, 1440)}
 
 
 def png_size(p):

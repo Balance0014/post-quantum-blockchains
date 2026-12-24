@@ -17,6 +17,7 @@ from pathlib import Path
 
 import answer as ANS
 import attention
+import steps as STEPS
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -152,7 +153,7 @@ def use_of(v):
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
 # a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
 # source, kept out of the share image and texts, which have no room for that
-FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
+FIG_PCT = re.compile(r'^[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts)$')
 
 
 def expo_of(v, lang):
@@ -173,11 +174,23 @@ def expo_of(v, lang):
     return dict(out, a=f'{num}{unit[0].upper()} {tk}', b=f'{num} {unit} {tk}')
 
 
+def nobody_holds(v):
+    """A chain whose own coin nobody can hold: it has none (Tempo), or the coin is minted and not public (Arc): data/token-economics.json
+    no_coin, or coin_public false. Its share text speaks to its users, not to holders."""
+    global _ECON
+    if _ECON is None:
+        _ECON = json.loads((ROOT / 'data' / 'token-economics.json').read_text(encoding='utf-8'))
+    e = _ECON['chains'].get(v['id']) or {}
+    return bool(e.get('no_coin')) or e.get('coin_public') is False
+
+
 def mini(v, lang):
     """One chain as PQSay reads it: id, shown name, stage, use_of and its exposure figure."""
     c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v)}
     if test_kind(v, lang):
         c['tk'] = test_kind(v, lang)
+    if nobody_holds(v):
+        c['nc'] = 1
     x = expo_of(v, lang)
     return dict(c, x=x) if x else c
 
@@ -222,6 +235,7 @@ def latest_of(vs, asof, lang):
 
 
 _LINES = None
+_ECON = None
 STALE = set()  # ids whose line in data/share-lines.json no longer fits the entry (printed by the build)
 
 
@@ -376,6 +390,80 @@ def peak_reason(att, lang):
     return out
 
 
+BOARD_N = 5  # chains on the progress board: the largest by market cap the site lists, no other choice
+
+
+def after_name(t, v, lang):
+    """A chain's news sentence as it reads beside the chain's name: "Bitcoin's … draft received a number" loses the name it starts with
+    (English only the possessive, which leaves a whole clause; Chinese the name and 的). Any other sentence stays as it is."""
+    for nm in filter(None, (v.get('zh_name') if lang == 'zh' else None, v['name'])):
+        m = re.match(re.escape(nm) + (r'\s*的?\s*' if lang == 'zh' else "['’]s "), t)
+        if m and len(t) - m.end() > 8:
+            return t[m.end():m.end() + 1].upper() + t[m.end() + 1:]
+    return t
+
+
+def plain_word(t):
+    """The one term of ours that chains' own sentences also use, in everyday words (a picture carries none of ours: say.js JARGON)."""
+    return re.sub(r'\bopt-in\b', 'optional', t)
+
+
+def board_facts(views, lang, asof, steps=None):
+    """The post-quantum progress board (0.7.32): one picture that compares the largest chains, drawn at every deploy and in the image maker.
+    Each row has the same cells for every chain: the step it has reached, its newest step on record in the plain words its page shows (or
+    the day we looked and found nothing), and the next date set for it with who set it (scripts/steps.py goal_of, as the comparison has
+    it), or None. Nothing is chosen or written by hand: the chains are the first BOARD_N by market cap, the words are the data's own."""
+    steps = STEPS.load()['chains'] if steps is None else steps
+    rows = []
+    for v in top20(views)[:BOARD_N]:
+        r, lt, g = {k: x for k, x in mini(v, lang).items() if k in ('id', 'n', 's')}, v.get('latest') or {}, STEPS.goal_of(steps.get(v['id'], {}), lang, asof)
+        if lt.get('date'):
+            r['l'] = [lt['date'], '' if lt.get('checked') else plain_word(after_name(_one(lt.get('news') or lt, lang), v, lang))]  # '': the day of a check that found nothing new
+        if g:
+            r['g'] = {k: x for k, x in g.items() if k != 'u'}
+        rows.append(r)
+    return {'t': 'board', 'd': asof, 'rows': rows}
+
+
+ISSUE_MAX = 8  # rows an update's picture can hold; the rest are counted under them
+_STAGE_MOVE = re.compile(r'\bstage (\d)\s*(?:to|→|->)\s*(\d)|阶段\s*(\d)\s*(?:→|升为|升到|降为|改为|到)\s*(\d)|\b(?:raised|lowered|moved) from (\d) to (\d)', re.I)
+# "; stage stays 2", "Stage 1 → 2: …", "stage 2 to 3, …": the picture shows the names of the steps, never our numbers
+_STAGE_SAID = (re.compile(r'\s*[;,]\s*stage (?:stays|unchanged)[^;,]*', re.I), re.compile(r'\s*[；，,;]\s*阶段(?:仍为|不变)[^；，]*'),
+               re.compile(r'^stage stays \d\s*[,;:]\s*', re.I), re.compile(r'^阶段仍为\s*\d\s*[，；：]\s*'),
+               re.compile(r'\s*[;,]?\s*\bstage \d\s*(?:to|→|->)\s*\d\s*[:,]?\s*', re.I), re.compile(r'\s*[；，,;]?\s*阶段\s*\d\s*(?:→|升为|升到|降为|改为|到)\s*\d\s*[：，,:]?\s*'),
+               re.compile(r'\s*,?\s*(?:at )?\bstage \d\b', re.I), re.compile(r'\s*[，,]?\s*(?:在)?阶段\s*\d'))
+
+
+def issue_short(t):
+    """An update's own short line for a chain, without our stage numbers; a pull request's number stands without "#", which a post would
+    show as a tag."""
+    for pat in _STAGE_SAID:
+        t = pat.sub('', t)
+    return re.sub(r'#(?=\d)', '', t).strip(' ;,，；：:')
+
+
+def issue_rows(c, names, by, lang):
+    """What one dated update changed, a row per chain: a stage change as the two steps ('m': [from, to]), checked against the chain's own
+    stage history of that day, else the update's own short line ('x'). Stage changes come first, the rest in the update's order."""
+    rows = []
+    for g in c.get('chains') or []:
+        if not isinstance(g, dict):
+            continue
+        cid = g.get('chain') or g.get('id')
+        nm = names.get(cid) or {}
+        r = {'id': cid, 'n': (nm.get('zh') if lang == 'zh' else None) or nm.get('en') or cid}
+        said = ' '.join([_one(g.get('short'), 'en')] + [i.get('en') or '' for i in g.get('items') or []])
+        pairs = {(int(a or e), int(b or f)) for a, b, _, _, e, f in _STAGE_MOVE.findall(said) if (a or e)}
+        mv = next(((h['from'], h['to']) for h in (by.get(cid) or {}).get('history') or [] if h.get('from') is not None and (h['from'], h['to']) in pairs and h['date'] <= c['date']), None)
+        if mv and mv[0] != mv[1]:
+            r['m'] = list(mv)
+        x = issue_short(_one(g.get('short'), lang))
+        if x:
+            r['x'] = x
+        rows.append(r)
+    return sorted(rows, key=lambda r: 'm' not in r)
+
+
 def facts(lang, rel, d, ctx):
     f, art = _facts(lang, rel, d, ctx)
     views = ctx['views']
@@ -439,9 +527,9 @@ def _facts(lang, rel, d, ctx):
     if page == 'changes' and d.get('issue'):
         c = next(x for x in d['changes'] if x['slug'] == d['issue'])
         ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain pending listing has no card icon
-        # 0.7.25: an issue with no stage change is a log of corrections, not news: the plain page card, no "N chains changed" picture
-        news = any(i.get('field') == 'stage' for x in c.get('chains') or [] if isinstance(x, dict) for i in x.get('items') or [])
-        return dict({'t': 'iss', 'd': c['date'], 'n': len(ids), 'v': c.get('version', '')}, **({} if news else {'plain': 1})), {'ids': ids[:GRID_MAX] if news else []}  # v: two issues on one day can count the same chains; the data version tells their texts apart
+        # 0.7.32: the picture and the text say what changed, chain by chain (issue_rows), never only how many chains did
+        rows = issue_rows(c, d.get('names') or {}, by, lang)
+        return {'t': 'iss', 'd': c['date'], 'v': c.get('version', ''), 'n': len(rows), 'rows': rows[:ISSUE_MAX]}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day; the data version tells their texts apart
     if page == 'changes':
         ids = list(dict.fromkeys(x['id'] for x in ctx['stage90'] if x['to'] > x['from']))
         return {'t': 'ch', 'n': len(ids)}, {'ids': ids[:GRID_MAX]}
@@ -487,9 +575,9 @@ GRID_MAX = 20  # icons on a card's grid (say.js and cards.js draw no more than f
 
 ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
-           'proposed': 'Proposal', 'experimental': 'Experimental branch (off by default)', 'validators': 'Validators only', 'verify': 'Verification only'},
+           'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验分支（默认关闭）', 'validators': '仅验证者', 'verify': '仅验证'},
+           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '仅验证'},
 }
 
 
@@ -508,7 +596,7 @@ def _day(d, lang):
 
 
 def chain_mini(v, lang):
-    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {})}
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}), **({'nc': 1} if nobody_holds(v) else {})}
     if v.get('ticker'):
         c['k'] = v['ticker']
     return c
@@ -520,10 +608,31 @@ def is_std(r):
     return bool(r.get('param_std')) and r.get('track') in ('std', 'hash')
 
 
+def sig_ids(r):
+    """The parameter sets one row names (sigIds in app.js): "ML-DSA-44, -65, -87" is three."""
+    p, half, out = re.sub(r' \([^)]*\)', '', r.get('params') or ''), '', []
+    if r.get('scheme') in ('ML-DSA', 'SLH-DSA'):
+        for h, n in re.findall(r'(SHA2|SHAKE)?-?\b(44|65|87|(?:128|192|256)[sf])\b', p):
+            half = h or half
+            out.append((r['scheme'], half, n))
+    return out or [(r.get('scheme'), p)]
+
+
+def sig_uniq(rows):
+    """One row per parameter set: a set in two rows (accounts and blocks) counts once (sigUniq in app.js)."""
+    seen, out = set(), []
+    for r in rows:
+        for k in sig_ids(r):
+            if k not in seen:
+                seen.add(k)
+                out.append(r)
+    return out
+
+
 def sigs_facts(v, lang):
     rows = v.get('sig_sets') or []
     cur = [r for r in rows if r.get('role') != 'legacy']
-    use = cur or rows
+    use = sig_uniq(cur or rows)
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
     # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)

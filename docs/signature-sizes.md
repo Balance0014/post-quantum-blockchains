@@ -1,6 +1,6 @@
 # Reference public-key and signature sizes
 
-Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. 38 rows appear in the [algorithm map](../charts/algorithm-map.svg); the other none are reference rows in the data only.
+Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. 39 rows appear in the [algorithm map](../charts/algorithm-map.svg); the other none are reference rows in the data only.
 
 | Parameter set | Public key | Signature | NIST category | In chart | Source |
 | --- | ---: | ---: | --- | --- | --- |
@@ -42,6 +42,7 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 | Bonsai (Zcash) | 40 | 7,812 | Not assigned here | Yes | [Specification](https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md) |
 | XMSS-SHAKE256_5_256 (Pearl) | 64 | 2,340 | Not assigned here | Yes | [Specification](https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss/xmss.h#L7-L10) |
 | XMSS, tree height 12 (QRL) | 67 | 2,564 | Not assigned here | Yes | [Specification](https://github.com/theQRL/qrllib/blob/2f700910b677354166a9769add4bbd45cddc0b02/src/qrl/xmssBase.cpp#L149-L161) |
+| Dilithium (4,3,6,4,325,80) (Cellframe) | 1,184 | 2,044 | Not assigned here | Yes | [Specification](https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/sig_dilithium/dilithium_params.h) |
 
 ## Encoding and comparison notes
 
@@ -83,6 +84,7 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 - **Bonsai (Zcash):** ZIP 274: a 40-byte public key and a 7,812-byte signature. Not a FIPS 205 parameter set; ZIP 274 is a draft.
 - **XMSS-SHAKE256_5_256 (Pearl):** Tree height 5; the key carries no parameter identifier. Not an RFC 8391 or SP 800-208 parameter set.
 - **XMSS, tree height 12 (QRL):** 4 + 32 + 67·32 bytes plus 32 for each level of the tree, at the wallet default height of 12; the key is a 3-byte descriptor and 64 bytes. XMSS predating RFC 8391 and SP 800-208; a taller tree has a longer signature.
+- **Dilithium (4,3,6,4,325,80) (Cellframe):** Bare key and signature; on chain each carries a header (1196 and 2096 bytes). NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204.
 
 NIST security categories are not speed rankings. A smaller signature alone does not establish a better scheme. Candidate algorithms use a target category. Falcon sizes are the padded signature encoding. These figures are algorithm encodings, not transaction sizes. The two UOV-Is points show one Round 3 parameter set in two public-key formats. Raqcoin uses its own Rainbow and UOV configurations, listed separately. XMSS-SHA2_10_256 is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.
 

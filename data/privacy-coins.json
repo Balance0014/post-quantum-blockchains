@@ -203,13 +203,13 @@
   {
    "id": "beldex",
    "group": "classical",
-   "stage": 0,
+   "stage": 1,
    "theft": {
-    "en": "Possible. No post-quantum signature exists yet; the team says it is exploring one.",
-    "zh": "有可能。目前还没有抗量子签名，团队说正在探索。",
+    "en": "Possible. The roadmap plans a post-quantum hard fork for Q1 2027.",
+    "zh": "有可能。路线图计划 2027 年第一季度做抗量子硬分叉。",
     "src": [
      {
-      "href": "https://beldex.io/blog/can-quantum-computers-break-beldex",
+      "href": "https://beldex.io/roadmap",
       "text": {
        "en": "source",
        "zh": "出处"

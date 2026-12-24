@@ -63,7 +63,7 @@ const tag = () => {
 
 for (const path of PAGES) {
   test(`Every kind of button answers on screen: /${path}`, async ({ page, u }) => {
-    test.setTimeout(150000);
+    test.setTimeout(path === 'changes/' ? 300000 : 150000); // the longest page: Safari's engine needed 2.6 minutes for it on the test machine (0.7.32)
     await page.addInitScript(hooks);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const panels = () => document.querySelectorAll('dialog[open], [role=dialog]:not([hidden]), #pop:not([hidden]), [aria-modal=true]:not([hidden]), details[open]').length;

@@ -463,6 +463,26 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('iframe[src*="/_/from/"]')).toHaveCount(0);
   });
+
+  // 0.7.32: a letter to a project or an author links with ?via=mail, on any page and beside what the address already says; the visit counts
+  // once under from/mail, nothing about the reader goes along, and the address left in the bar is the plain one
+  test('A link from a letter (?via=mail) counts one visit to its own marker page and leaves the plain address', async ({ page, u, request, baseURL }) => {
+    const sent = [];
+    page.on('request', (r) => { if (/\/_\//.test(r.url())) sent.push([r.method(), new URL(r.url()).pathname + new URL(r.url()).search]); });
+    for (const [link, left] of [['?via=mail', ''], ['chains/bitcoin/?via=mail', 'chains/bitcoin/'], ['compare/?c=bitcoin,ethereum&via=mail#cmp', 'compare/?c=bitcoin%2Cethereum#cmp']]) {
+      sent.length = 0;
+      await page.goto(u(link));
+      await expect.poll(() => sent.length, { message: link }).toBe(1);
+      expect(sent[0][0]).toBe('GET');
+      expect(sent[0][1], 'the marker page, with nothing added').toMatch(/\/_\/from\/mail\/$/);
+      expect(decodeURIComponent(page.url())).toBe(decodeURIComponent(new URL(u(left), baseURL).href));
+    }
+    const marker = await request.get('_/from/mail/');
+    expect(marker.status(), 'the marker page is on the site').toBe(200);
+    expect(await marker.text()).toContain('noindex');
+    await page.goto(u('chains/bitcoin/?via=letter')); // a word that is not one of the three counts nothing
+    await expect(page.locator('iframe[src*="/_/from/"]')).toHaveCount(0);
+  });
 });
 
 // 0.7.8 item 13 (专页 12-10): News gives something to post every day; Back undoes one choice at a time; the other language
@@ -492,7 +512,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       const text = await page.locator('#mk-text').inputValue();
       const nm = await page.evaluate((id) => { const c = window.PQ.chains.find((x) => x.id === id); return document.documentElement.lang.startsWith('zh') && c.zh_name ? c.zh_name : c.name; }, f.id);
       // it opens with the chain and, in one plain sentence, what is new and when; the link carries the item and its source
-      const short = nm.replace(/ Protocol$/, ''), first = text.split('\n')[0], [, m, d] = f.date.split('-').map(Number);
+      const short = nm.replace(/ (Protocol|Network)$/, ''), first = text.split('\n')[0], [, m, d] = f.date.split('-').map(Number);
       expect(first.includes(short), first).toBe(true); // 0.7.16: the line opens with who it is for ("Holding ZEC?"), the chain's name follows in the same line
       expect(first, f.slug).toContain(zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`);
       expect(text, `${f.slug}: no stage moved`).not.toMatch(/took a step|往前走了一步/);

@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, tocPick, tocMenu } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -949,12 +949,20 @@ test.describe('All pages', () => {
     await page.goto(u(''));
     // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
     await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
-    for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
+    for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/',
+      'compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/' /* 0.7.32: until then only a link inside a page led to these four */]) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
       expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
     }
+    // the header bar did not get longer for it: the lists stand under Tracker, and Tracker is marked while one of them is open
+    await expect(page.locator('#nav > .ng')).toHaveCount(5);
+    for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/']) await expect(page.locator(`#ng-tracker a[href$="/${u(p)}"]`)).toHaveCount(1);
+    await page.goto(u('quantum-resistant-privacy-coins/'));
+    await expect(page.locator('[aria-controls="ng-tracker"]')).toHaveAttribute('data-cur', '');
+    await expect(page.locator('#ng-tracker [aria-current="page"]')).toHaveCount(1);
+    await page.goto(u(''));
     // Updates (0.7.31, P205) and quantum attention are top-level entries: no dropdown to open, and first in the phone menu
     for (const p of ['changes/', 'attention/']) {
       await expect(page.locator(`#nav > .ng > a[href$="/${u(p)}"]`)).toHaveCount(1);
@@ -1169,14 +1177,12 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   const y = () => page.evaluate(() => scrollY);
   // the about page's contents: a section further down
   await page.goto(u('about/'));
-  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
-  const toc = page.locator('a[href="#review"]').first();
-  const pick = !(await toc.isVisible());
-  const ctl = pick ? tocMenu(page) : toc;
-  await ctl.scrollIntoViewIfNeeded();
+  // the contents: a rail beside the text on a wide screen, a row of chapters under the header on a phone (0.7.32)
+  const toc = page.locator('nav.toc a[href="#review"]');
+  await toc.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await y();
-  if (pick) await tocPick(page, 'review'); else await toc.click();
+  await toc.click();
   await expect.poll(() => new URL(page.url()).hash).toBe('#review');
   await expect.poll(y).not.toBe(y0);
   await page.goBack();
@@ -1355,4 +1361,15 @@ test('Attention dates follow the data (第 12 条)', async ({ page, u }) => {
   expect(h1).toMatch(/7 days to|截至/);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/accessed|取用于|every day|每天并入/);
+});
+
+// 0.7.32 (phone check, 12-24): when a phone's address bar folded, the number beside "Chains" became the count of rows drawn so far ("16 of 104")
+test('The number of chains stays when the screen changes height', async ({ page, u }) => {
+  await page.goto(u(''));
+  const n = await page.evaluate(() => String(D.chains.length));
+  await expect(page.locator('#count')).toHaveText(n);
+  const s = page.viewportSize();
+  await page.setViewportSize({ width: s.width, height: s.height - 56 });
+  await page.waitForTimeout(400);
+  await expect(page.locator('#count')).toHaveText(n);
 });
