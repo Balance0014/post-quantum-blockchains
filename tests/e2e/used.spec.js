@@ -1,0 +1,86 @@
+// 0.7.34 (the owner, 12-24: "I added two chains and pressed Share: nothing happened"). Share had been tested on a page just opened and
+// adding a chain had been tested by its table; nobody pressed Share after adding a chain. The rule, on every kind of page: a page that
+// has been used works as one just opened. (1) after the page's own controls were used, Share opens and stays open and its link is the
+// address the reader is at; (2) no listener on the whole page is set up twice (a second one undoes the first: open, then close).
+const { test, expect } = require('./helpers');
+
+// counts the listeners on window, document, <html> and <body>, by event and by the text of the function
+const HOOK = () => {
+  const L = new Map(), add = EventTarget.prototype.addEventListener, rem = EventTarget.prototype.removeEventListener;
+  const whole = (t) => t === window || t === document || t === document.body || t === document.documentElement;
+  const key = (t, ev, f, o) => [t === window ? 'window' : t === document ? 'document' : 'root', ev, typeof o === 'object' && o ? !!o.capture : !!o, String((f && f.handleEvent) || f)].join('|');
+  EventTarget.prototype.addEventListener = function (ev, f, o) { const t = this || window; if (whole(t) && f && !(o && o.once)) { const k = key(t, ev, f, o); if (!L.has(k)) L.set(k, new Set()); L.get(k).add(f); } return add.call(t, ev, f, o); };
+  EventTarget.prototype.removeEventListener = function (ev, f, o) { const t = this || window; if (whole(t) && f) { const s = L.get(key(t, ev, f, o)); if (s) s.delete(f); } return rem.call(t, ev, f, o); };
+  window.__on = () => Object.fromEntries([...L].map(([k, s]) => [k, s.size]));
+};
+const ready = (page) => expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+const add = (id) => async (page) => { await page.locator('#cmp-q').fill(id); await page.locator('#cmp-q').press('Enter'); await expect.poll(() => new URL(page.url()).searchParams.get('c')).toContain(id); };
+const press = (sel) => async (page) => { await page.locator(sel).first().click(); };
+// path, what the reader does there (one step after another), whether the shared link is then the address itself
+const USED = [
+  ['compare/', [add('raqcoin'), press('[data-rm="bitcoin"]'), add('qrl')], true],
+  ['compare/?c=ethereum,solana', [add('raqcoin'), add('qrl'), async (page) => { await page.goBack(); }], true],
+  ['changes/', [press('.upd-tabs a[data-v="p"]'), press('.upd-tabs a[data-v="s"]')], false],
+  ['x/', [async (page) => { await page.evaluate(() => { location.hash = 'm-2026-11'; }); }, async (page) => { await page.evaluate(() => { location.hash = 'x?c=solana'; }); }], false],
+  ['attention/', [async (page) => { for (const i of [1, 2]) await page.locator('main [data-r]:visible, main [data-range]:visible, main .att-r button:visible').nth(i).click({ timeout: 3000 }).catch(() => {}); }], false],
+];
+for (const [path, steps, same] of USED) {
+  test(`After its own controls were used, Share still opens and nothing on the page is set up twice: /${path}`, async ({ page, u }) => {
+    await page.addInitScript(HOOK); await page.goto(u(path)); await ready(page);
+    const share = page.locator('main .share-b:visible').first(), before = await page.evaluate(() => window.__on());
+    let link = null, h1 = '';
+    for (const [i, step] of steps.entries()) {
+      await step(page); await page.waitForTimeout(500);
+      await share.scrollIntoViewIfNeeded(); await share.click(); await page.waitForTimeout(400);
+      await expect(share, `step ${i + 1}: Share is open`).toHaveAttribute('aria-expanded', 'true');
+      const pop = page.locator('main .share-pop:visible').first(); await expect(pop, `step ${i + 1}: its panel shows`).toBeVisible();
+      if (same) { const c = new URL(page.url()).searchParams.get('c'), link = new URL(await pop.getAttribute('data-u')); expect(link.searchParams.get('c'), `step ${i + 1}: the link is this comparison`).toBe(c); }
+      /* the end of the way, not only the panel: its picture is drawn, and the link opens the same comparison */
+      if (same && i === steps.length - 1) {
+        await expect(pop.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 15000 }); await expect(pop.locator('.sp-img img')).toHaveJSProperty('naturalWidth', 1200); await expect(pop.locator('.sp-wait')).toBeHidden();
+        [link, h1] = [new URL(await pop.getAttribute('data-u')).search, await page.locator('h1').innerText()];
+      }
+      await page.keyboard.press('Escape'); await expect(share).toHaveAttribute('aria-expanded', 'false'); await page.waitForTimeout(600);
+    }
+    const after = await page.evaluate(() => window.__on());
+    const twice = Object.entries(after).filter(([k, n]) => n > 1 && n > (before[k] || 0)).map(([k, n]) => `${n}× ${k.slice(0, 160)}`);
+    expect(twice, 'listeners on the whole page set up again').toEqual([]);
+    if (link) { await page.goto(u(path.split('?')[0]) + link); await ready(page); await expect(page.locator('h1')).toHaveText(h1); }
+  });
+}
+
+// Every window that opens over a page: opened, a blank part of it pressed (nothing in it has the focus any more), then Escape closes it.
+const OPENERS = 'header button[aria-haspopup], header button[aria-expanded][aria-controls], #app button[aria-haspopup], #app details.moref > summary, #app details.att-menu > summary';
+for (const path of ['', 'x/', 'attention/', 'designers/', 'milestones/', 'compare/', 'make/', 'chains/solana/']) {
+  test(`A window opened over the page closes with Escape after its blank part was pressed: /${path}`, async ({ page, u }) => {
+    test.slow(); await page.goto(u(path)); await ready(page);
+    const n = await page.evaluate((sel) => { const seen = {}; let k = 0; document.querySelectorAll(sel).forEach((e) => { const c = e.tagName + e.className; if (!e.checkVisibility() || (seen[c] = (seen[c] || 0) + 1) > 1) return; e.dataset.op = k++; }); return k; }, OPENERS);
+    const stuck = [];
+    for (let i = 0; i < n; i++) {
+      const b = page.locator(`[data-op="${i}"]`); if (!(await b.isVisible().catch(() => false))) continue;
+      await b.click(); await page.waitForTimeout(350);
+      const isOpen = () => b.evaluate((e) => (e.tagName === 'SUMMARY' ? e.parentElement.open : e.getAttribute('aria-expanded') === 'true'));
+      if (!(await isOpen())) continue;
+      const at = await b.evaluate((e) => { const w = document.getElementById(e.getAttribute('aria-controls')) || (e.tagName === 'SUMMARY' ? e.nextElementSibling : null) || e.parentElement.querySelector('[role=listbox], [role=dialog]'); if (!w || !w.getClientRects().length) return null; const q = w.getBoundingClientRect();
+        for (const fy of [0.01, 0.03, 0.5, 0.97, 0.99]) for (const fx of [0.5, 0.02, 0.98, 0.3]) { const x = q.left + q.width * fx, y = Math.max(3, Math.min(innerHeight - 3, q.top + q.height * fy)), h = document.elementFromPoint(x, y); if (h && w.contains(h) && !h.closest('button, a, input, summary, li, label, [role=option]')) return [x, y]; } return null; });
+      if (at) { await page.mouse.click(at[0], at[1]); await page.waitForTimeout(150); }
+      if (await isOpen()) { await page.keyboard.press('Escape'); await page.waitForTimeout(600); }
+      if (await isOpen()) { stuck.push(await b.evaluate((e) => (e.id || e.className) + ' ' + (e.innerText || e.getAttribute('aria-label') || '').slice(0, 20))); await page.goto(u(path)); await ready(page); break; }
+    }
+    expect(stuck).toEqual([]);
+  });
+}
+
+// Situations no test had (the table of 150, 12-24), each one walked to its end.
+test('/make/: another chain picked: its text and links are there at once, never the last chain\'s while the picture is drawn; Enter picks in both boxes', async ({ page, u, lang }) => {
+  await page.goto(u('make/?k=chain&c=bitcoin')); await ready(page); await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 15000 });
+  await page.evaluate(() => { const d = window.PQCards.draw; window.PQCards.draw = async (...a) => { await new Promise((r) => { setTimeout(r, 1500); }); return d(...a); }; }); // a slow drawing
+  await page.locator('#mk-q').fill('Solana'); await page.locator('#mk-q').press('Enter'); await expect.poll(() => page.url()).toContain('c=solana');
+  await expect(page.locator('#mk-dl')).toBeDisabled(); expect(await page.locator('#mk-text').inputValue()).toMatch(/\$SOL|Solana/); expect(decodeURIComponent(await page.locator('#mk-x').getAttribute('href'))).toContain('chains/solana/'); await expect(page.locator('#mk-land')).toHaveAttribute('href', /chains\/solana\//);
+  await page.goto(u('make/?k=designer&p=vadim-lyubashevsky')); await ready(page); await page.locator('#mk-dz').fill('Rivain'); await page.locator('#mk-dz').press('Enter'); await expect.poll(() => page.url()).toContain('matthieu-rivain');
+});
+test('/compare/: two quick presses on × take both chains away', async ({ page, u }) => {
+  await page.goto(u('compare/?c=bitcoin,ethereum,solana,qrl')); await ready(page);
+  await page.evaluate(() => { const x = (id) => document.querySelector(`[data-rm="${id}"]`).click(); x('bitcoin'); setTimeout(() => x('ethereum'), 50); });
+  await expect.poll(() => new URL(page.url()).searchParams.get('c')).toBe('solana,qrl');
+});

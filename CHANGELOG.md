@@ -10,6 +10,10 @@ A new page answers the question of the month, whether AI broke Bitcoin's signatu
 
 - Back and reload: every page opens again as you left it, with the tab you were on, the lists and sections you had opened and your place on the page. The Updates page used to go back to its first tab, and lists opened with "Show all" closed again; a month picked on the posts page was lost too.
 - The language switch: at the very top of a page you stay at the top in the other language. If the address still named a section, such as the chain list you had visited before, the switch used to jump there. A reload and Back follow the same rule, on every page.
+- Compare chains: "Share" works after you add or remove a chain; one press used to open the panel and close it at once. Its picture is drawn, here and on a list you filtered yourself; the box used to say "Drawing the image…" and never finish. Two quick presses on × take both chains away.
+- Compare chains: where a later step came first, such as a public test cluster that opened before the proposal became a draft (Solana), the table says that the dates are right.
+- Share images: when you pick another chain, its text and links are there at once; while the picture was being drawn they were still those of the last chain. On an iPhone, Enter picks the name you typed.
+- Escape closes the filters and the chart's scale menu wherever you pressed last.
 - Finding a chain: every search box now follows the same rules as the one on the home page. In "Compare chains" a ticker such as BTC, ADA or DOGE finds its chain, and KAS lists Kaspa first. A name we do not have stays in the box and the page says so.
 - The home page's search: the "not found" note goes away with the next letter you type and is no longer shown twice.
 - Chinese headings break only between words, on every phone.

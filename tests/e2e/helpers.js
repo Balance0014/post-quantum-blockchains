@@ -44,6 +44,7 @@ const test = base.test.extend({
     page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
+      if (process.env.E2E_NO_IMAGES && /\/(og|charts)\/.*\.(png|svg)$/.test(r.url())) return; // a local build without the images that only the cloud draws
       if (r.url().startsWith(ORIGIN) && r.status() >= 400 && t !== 'document') errors.push(`${r.status()} ${t} ${r.url()}`);
     });
     // app.js is asked for after the first paint (page.html); here the fonts answer at once, so "load" can come before it has

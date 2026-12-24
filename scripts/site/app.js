@@ -449,6 +449,7 @@ const UI = {
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
+    lad_turned: "The dates are right: here a later step came first.",
     cmp_note: "The chain pages say the same, with a source for each line.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "the same", lad: { now: "here now", next: "next", none: "no record", skip: "not needed", open: "" },
     fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -844,6 +845,7 @@ const UI = {
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
+    lad_turned: "日期没有写反：这条链是后一步先做到的。",
     cmp_note: "内容和各链页一致，每条的出处在链页。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥暴露数据", c_goal: "目标日期", c_goal_on: "主网现在就能用", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", c_same: "都一样", lad: { now: "现在在这", next: "下一步", none: "没有记录", skip: "不用走", open: "" },
     fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
@@ -2307,6 +2309,9 @@ const shAttrs = (d) => Object.entries(d).map(([k, v]) => `data-${k}="${esc(v)}"`
 const shareNets = (u, say) => SHARE_NETS.map(([k, n]) => `<a class="shm shm-${k}" data-net="${k}" href="${esc(shareURL(k, u, say))}" target="_blank" rel="noopener" ${rnd(n, netIcon(k))}</a>`).join("");
 function shareMenu(o) {
   const pop = `sh-${o.id}`, say = o.say || pageSay();
+  /* 0.7.34 (the owner, 12-24): a panel whose image is drawn here hands its drawing over for the moment it opens, whichever page made it. Only
+     the panels made again at each opening did: on a comparison and a reader's own list the box said "Drawing the image…" for good (since 0.7.13) */
+  if (!PRE && !o.live) { if (o.job) SHARE_LIVE[pop] = () => o; else delete SHARE_LIVE[pop]; }
   return `<div class="share"><button type="button" class="share-b${o.ico ? " ico" : ""}"${o.ico ? ` aria-label="${esc(o.ico)}"` : ""} aria-expanded="false" aria-controls="${pop}" aria-haspopup="dialog">${ICON_SHARE}<span>${esc(o.label || L("share"))}</span></button><div class="share-pop" id="${pop}" role="dialog" aria-label="${esc(L("share"))}" tabindex="-1" ${shAttrs(shData(o, say))} hidden>${o.live ? "" : shareRows(o, say)}</div></div>`; /* live: made as it opens (SHARE_LIVE), so the page carries no copy of it */
 }
 function shareRows(o, say0) {
@@ -3331,7 +3336,8 @@ function initMoreF() {
   const d = document.querySelector("#chains .moref"); if (!d) return;
   d.classList.add("mf-pop"); /* its panel look (style.css) is not in the page's first-paint style: it only shows after a press */
   document.addEventListener("pointerdown", (e) => { if (d.open && moreDesk() && !d.contains(e.target) && !e.target.closest("#pop")) d.open = false; }, true);
-  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk()) { e.stopPropagation(); d.open = false; d.querySelector("summary").focus(); } });
+  /* heard on the page: after a press on a blank part of the panel the page has the focus, not the panel, and Escape did nothing (12-24) */
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk() && !e.target.closest("[role=dialog]")) { d.open = false; d.querySelector("summary").focus(); } });
 }
 /* 0.7.33: how the listed chains stand, in one bar under the answer. The bar is true to the counts; the six keys under it are all one width, so the smallest stage can be pressed too, and each opens the list at its stage */
 const stageStrip = () => { const n = [0, 1, 2, 3, 4, 5].map((s) => D.chains.filter((c) => c.stage === s).length);
@@ -3358,6 +3364,9 @@ function initSheet() {
   bg.addEventListener("click", () => close(true));
   sh.querySelector(".fs-x").addEventListener("click", () => close(true));
   sh.querySelector(".fs-done").addEventListener("click", () => { close(false); document.getElementById(sh.dataset.to || "chains").scrollIntoView({ block: "start" }); btn.focus({ preventScroll: true }); });
+  /* the sheet's keys also when a press on its blank part has left nothing focused (12-24): Escape closes it, Tab goes back into it */
+  document.addEventListener("keydown", (e) => { if (sh.contains(e.target) || PK.cur || !sh.classList.contains("open")) return;
+    if (e.key === "Escape") close(true); else if (e.key === "Tab") { e.preventDefault(); sh.querySelector(".fs-x").focus(); } });
   sh.addEventListener("keydown", (e) => {
     if (!sh.classList.contains("open")) return;
     if (e.key === "Escape") { e.stopPropagation(); close(true); return; }
@@ -5116,6 +5125,7 @@ function renderAttention() {
   initCopy();
   const box = document.getElementById("att-chart"), tip = document.getElementById("att-tip"), nav = document.getElementById("att-nav"), winEl = nav.querySelector(".nv-win"), hl = nav.querySelector(".nv-l"), hr = nav.querySelector(".nv-r"), ctl = document.querySelector(".att-ctl");
   const width = () => box.clientWidth < 520 ? Math.max(300, Math.round(box.clientWidth)) : 720, /* 0.7.24: a phone draws at its own width so chart text stays at 12px, not shrunk from 380 */ docked = () => matchMedia("(max-width: 640px)").matches;
+  { const m = ctl && ctl.querySelector(".att-menu"); if (m) document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } }); } /* wherever the last press was (12-24) */
   let cur = { g: g0, rs: rs0 }, pinned = false;
   const same = (a, b) => a[0] === b[0] && a[1] === b[1], presetOf = () => Object.keys(PRESET).find((k) => same(PRESET[k], win)) || "";
   SHARE_LIVE["sh-att"] = () => attShareOpts({ rs: cur.rs, g: cur.g, range: presetOf(), win }); /* the panel is made again each time it opens: the window then on the chart */
@@ -6325,8 +6335,8 @@ const PLACE = (() => {
   const save = (k, rec) => {
     const all = get(KEY) || {};
     delete all[k]; all[k] = rec || now(); /* the newest last; the oldest addresses are dropped past MAX */
-    /* the # of a page just opened is put back into its address only after 1.6 s (PQ_HASH): leaving before that, Back finds the address without it */
-    if (window.PQ_HASH && !location.hash && k === location.pathname + window.PQ_HASH) { delete all[location.pathname]; all[location.pathname] = all[k]; }
+    /* the # of a page just opened is put back into its address only after 1.6 s (PQ_HASH): leaving before that, Back finds the address without it, so the record says which it was (h) and the page head takes it from there: the tab or the month is on again */
+    if (window.PQ_HASH && !location.hash && k === location.pathname + window.PQ_HASH) { delete all[location.pathname]; all[location.pathname] = { ...all[k], h: window.PQ_HASH }; }
     const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]);
     set(KEY, all); last = k;
   };
@@ -6370,7 +6380,8 @@ const PLACE = (() => {
     /* the early script took a plain #section off the address so the browser would not jump to it; it goes back now */
     setTimeout(() => { go(true); stop(); root.classList.remove("pq-cv"); P.back(); }, 1600);
   };
-  P.back = () => { if (window.PQ_HASH && !location.hash) try { history.replaceState(history.state, "", window.PQ_HASH); } catch (e) { return; /* refused: kept for the next try */ } window.PQ_HASH = ""; };
+  P.back = () => { if (window.PQ_HASH && !location.hash) try { history.replaceState(history.state, "", window.PQ_HASH); } catch (e) { return; /* refused: kept for the next try */ } window.PQ_HASH = "";
+    const all = get(KEY); if (all && all[location.pathname] && all[location.pathname].h) { delete all[location.pathname]; set(KEY, all); } }; /* used: the address says it again */
   /* where this page should open: the language switch's hand-over (used once, within a minute), else the saved place when
      the reader comes back with Back or Forward or reloads */
   const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
@@ -6639,7 +6650,9 @@ function renderCompare() {
   /* 0.7.31 (P215): the steps of each chain side by side, one line a step, then what differs: a row that says the same for all is dimmed, and a cell that is not what most
      of the chains have is marked */
   const S = D.side || {};
-  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
+  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said */
+  const ladTurned = (l) => l.some(([, d], i) => d && l.slice(0, i).some(([, e]) => e && e > d));
+  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad) ? `<span class="cmp-s">${esc(L("lad_turned"))}</span>` : ""}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
   const rows = [
     ["c_stage", lad, (c) => c.stage],
     ["c_goal", cmpGoal],
@@ -6677,17 +6690,19 @@ function renderCompare() {
   document.documentElement.classList.remove("cmp-wait");
   const mainT = cs.length >= 2 && document.querySelector("table.cmp"); /* the first table is the comparison; the summary comes after it */
   if (mainT) mainT.querySelectorAll("thead th[scope=col]").forEach((th, i) => { if (ids[i]) th.dataset.c = ids[i]; }); /* names each column for the glide (the static pages keep their markup) */
-  /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back */
-  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; cmpFlip(() => { renderCompare(); initShare(); }); };
-  if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
-  /* Enter adds too: WebKit fires no change event for Enter in a search box */
-  document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
+  /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back.
+     Only the table is drawn again. What listens on the whole page (initShare) is set up once, as the page opens: set up again with each
+     chain, one press on Share opened the panel and closed it at once (the owner, 12-24; tests/e2e/used.spec.js, every kind of page) */
+  cmpIds = ids;
+  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; cmpFlip(renderCompare); };
+  if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); }); }
+  enterCommits(document.getElementById("cmp-q"));
   document.getElementById("cmp-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = document.getElementById("cmp-full"), more = c && !ids.includes(c.id);
-    if (more && ids.length < 4) { cmpNext = ddFine(); go([...ids, c.id]); return; }
+    if (more && ids.length < 4) { cmpNext = ddFine(); go([...cmpIds, c.id]); return; }
     say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : L("mk_bad")(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
   document.getElementById("cmp-q").addEventListener("input", () => { document.getElementById("cmp-full").hidden = true; });
   if (cmpNext) { cmpNext = false; document.getElementById("cmp-q").focus({ preventScroll: true }); } /* the next name can be typed at once */
-  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { const next = ids.filter((x) => x !== b.dataset.rm); cmpOut(b.dataset.rm, () => go(next)); }));
+  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => cmpOut(b.dataset.rm, () => go(cmpIds.filter((x) => x !== b.dataset.rm)))));
 }
 /* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
    others glide from where they were to where they are (transform, 180 ms) and the one that comes fades in (opacity, 180 ms).
@@ -6718,6 +6733,9 @@ function cmpFlip(draw) {
   setTimeout(() => moved.forEach(([e]) => e.removeAttribute("style")), 230); /* nothing is left on the cells */
 }
 
+/* Enter commits a box: WebKit fires no change event for Enter in a search box; leaving the box does. Every box that acts on "change" takes it */
+function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); }
+let cmpIds = []; /* the chains on the comparison now: two quick presses on × both count (the second reads this, not the list it was drawn with) */
 let cmpPop = false, cmpNext = false; /* cmpNext: a chain was just added from the box, which keeps the focus */
 /* /fix/: the address printed on every image. Two ways in, both the existing issue forms */
 function renderFix() {
@@ -6941,6 +6959,11 @@ function renderMake() {
     $("mk-none").hidden = ok; cv.hidden = !ok; $("mk-copy-t").disabled = !ok; $("mk-land-p").hidden = !ok;
     ["mk-x", "mk-tg"].forEach((id) => { if (ok) $(id).removeAttribute("aria-disabled"); else { $(id).removeAttribute("href"); $(id).setAttribute("aria-disabled", "true"); } });
     if (!ok) { blob = null; $("mk-wait").hidden = true; $("mk-text").value = ""; $("mk-none-d").textContent = st2.k === "flash" ? L("mk_flash_none") : L("mk_empty_d")(MK.min[st2.k]); $("mk-none-go").hidden = st2.k === "flash"; return; }
+    /* the text, the page and the links are those of this choice before the picture is: while it was drawn they were the last chain's (12-24) */
+    const land = mkLanding(st2), text = mkText(st2, land);
+    $("mk-text").value = text; $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, "");
+    $("mk-x").href = `https://x.com/intent/post?text=${encodeURIComponent(text.replace(land, "").trim())}&url=${encodeURIComponent(land)}`; /* the address once, in its own url value */
+    $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(land)}&text=${encodeURIComponent(text.replace(land, "").trim())}`;
     $("mk-wait").hidden = false; $("mk-wait").textContent = L("mk_wait");
     await loadCards();
     if (me !== drawing) return;
@@ -6953,10 +6976,6 @@ function renderMake() {
     cv.setAttribute("aria-label", st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
     $("mk-wait").hidden = true;
     blob = await new Promise((r) => tmp.toBlob(r, "image/png"));
-    const land = mkLanding(st2), text = mkText(st2, land);
-    $("mk-text").value = text; $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, "");
-    $("mk-x").href = `https://x.com/intent/post?text=${encodeURIComponent(text.replace(land, "").trim())}&url=${encodeURIComponent(land)}`; /* the address once, in its own url value */
-    $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(land)}&text=${encodeURIComponent(text.replace(land, "").trim())}`;
     $("mk-dl").disabled = false;
     const file = new File([blob], `${mkFile()}.png`, { type: "image/png" });
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;
@@ -6986,6 +7005,7 @@ function renderMake() {
     if (d) { st2.p = d[0][2]; e.target.value = ""; choose(); draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
   /* C17: the empty image says where to pick the chains, and takes the reader there (on a phone it is below the image and the text) */
   $("mk-none-go").addEventListener("click", () => { $("mk-scope").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); const q = $("mk-q"); if (q && q.offsetParent) q.focus({ preventScroll: true }); });
+  enterCommits($("mk-q")); enterCommits($("mk-dz"));
   $("mk-q").addEventListener("input", () => { $("mk-q-n").textContent = ""; });
   $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : ""; if (!c) return;
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });

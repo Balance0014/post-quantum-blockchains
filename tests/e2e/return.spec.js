@@ -83,6 +83,17 @@ test('A month picked on the posts page is still on after Back and after a reload
   await page.goto(u('disclaimer/')); await page.goBack(); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); await settled(page);
   expect(await on()).toEqual([m]); await reload(page); await settled(page); expect(await on()).toEqual([m]);
 });
+// the head of the page takes the "#name" off the address for 1.6 s; a reader who leaves in that time comes back to an address without it
+for (const [path, name, sel, attr] of [['x/', '#m-2026-11', '.xmon', 'data-m'], ['changes/', '#stages', '.upd-tabs a[aria-current]', 'data-v']]) {
+  test(`Reloaded and left at once, then Back: ${name} of /${path} is still on and the address says so`, async ({ page, u }) => {
+    await page.goto(u(path) + name); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); await page.evaluate(() => scrollTo(0, 700)); await page.waitForTimeout(400);
+    const on = () => page.evaluate(([s, a]) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).map((e) => e.getAttribute(a)), [sel, attr]);
+    const was = await on(); expect(was.length).toBe(1);
+    await reload(page); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    for (const round of ['once', 'twice']) { await page.goto(u('disclaimer/')); await page.goBack(); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); await expect.poll(on, round).toEqual(was); }
+    await settled(page); expect(new URL(page.url()).hash).toBe(name);
+  });
+}
 
 // one search for every box: the same words, the same chain first
 test('Every box that finds a chain finds the same one first', async ({ page, u, phone, lang }) => {
