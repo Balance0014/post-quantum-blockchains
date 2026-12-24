@@ -218,9 +218,9 @@
  },
  "en /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 3,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1290,7 +1290,7 @@
  },
  "zh /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 3,
   "phrases": 12,
   "repeated": 0,

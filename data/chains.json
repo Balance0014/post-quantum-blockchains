@@ -19301,8 +19301,7 @@
      "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
      "extra_sources": [
       "https://cronos-pos.org/explorer/proposal/38",
-      "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md",
-      "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19"
+      "https://github.com/crypto-org-chain/chain-main/blob/7658d5fd4440d9343c28a749dc764b12a13b1e3d/doc/release-notes/v9.md"
      ],
      "verified": true,
      "progress": true,

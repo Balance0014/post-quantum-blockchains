@@ -309,6 +309,38 @@
    "x_talk": [
     {
      "date": "2026-12-23",
+     "who": "Adam Back",
+     "relation": {
+      "zh": "Blockstream 联合创始人兼 CEO",
+      "en": "Co-founder and CEO of Blockstream"
+     },
+     "role": "researcher",
+     "type": "proposal",
+     "summary": {
+      "en": "Says Blockstream Research began work on a post-quantum solution for Bitcoin 18 months ago and settled on hash-based SHRINCS, which went live on Liquid nine months ago and is now a draft BIP for Bitcoin, as a backstop against quantum and AI risk.",
+      "zh": "称 Blockstream Research 18 个月前开始研发比特币抗量子方案，选定基于哈希的 SHRINCS；9 个月前已在 Liquid 上线，现在是一份 BIP 草案，防范量子和 AI 风险。"
+     },
+     "url": "https://x.com/adam3us/status/2135660808403390574",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "Adam Back",
+     "relation": {
+      "zh": "Blockstream 联合创始人兼 CEO",
+      "en": "Co-founder and CEO of Blockstream"
+     },
+     "role": "researcher",
+     "type": "statement",
+     "summary": {
+      "en": "Says what brought the post-quantum upgrade timeline forward was AI mathematics risk, not the expected arrival of a cryptographically relevant quantum computer: none may come soon, but a planned upgrade in good time also helps against classical attacks.",
+      "zh": "称抗量子升级时间表提前，原因是 AI 在数学上带来的风险，而不是能破解密码的量子计算机快要出现：这种量子计算机近期可能不会有，但按计划及时升级，对防范传统攻击也有好处。"
+     },
+     "url": "https://x.com/adam3us/status/2135606525221613886",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
      "who": "Blockstream",
      "relation": {
       "en": "Blockstream company account; its research team works on post-quantum signatures",
@@ -2118,6 +2150,38 @@
    "last_reviewed": "2026-12-24",
    "x_talk": [
     {
+     "date": "2026-12-24",
+     "who": "BNB Chain",
+     "relation": {
+      "zh": "BNB Chain 官方号",
+      "en": "Official BNB Chain account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Lists its post-quantum work in December: a proposed four-phase migration roadmap, an open-source wallet demo, the Hooke hard fork on BSC Testnet with native checks of two NIST-standardized signature schemes, and a public tracker.",
+      "zh": "列出 12 月的抗量子进展：提出四阶段迁移路线图，发布开源钱包演示，在 BSC 测试网启用 Hooke 硬分叉（原生验证两种 NIST 标准签名），上线公开的进度追踪页。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2135888224601972980",
+     "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "BNB Chain",
+     "relation": {
+      "zh": "BNB Chain 官方号",
+      "en": "Official BNB Chain account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says United Stables made a successful transfer using post-quantum signatures on BSC Testnet.",
+      "zh": "称 United Stables 在 BSC 测试网上用抗量子签名成功完成了一笔转账。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2135777893376831649",
+     "checked": "2026-12-24"
+    },
+    {
      "date": "2026-12-23",
      "who": "BNB Chain",
      "relation": {
@@ -3095,6 +3159,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "brimigs",
+     "relation": {
+      "en": "Developer at the Solana Foundation",
+      "zh": "Solana 基金会开发者"
+     },
+     "role": "community",
+     "type": "statement",
+     "summary": {
+      "en": "Says that less than 48 hours after Solana's public post-quantum testnet went live, it had seen more than 430,000 post-quantum transactions, with 8 KB transactions confirming in 120 to 150 ms, plus post-quantum swaps, browser wallets and 2-of-3 multisigs.",
+      "zh": "称 Solana 公开的抗量子测试网上线不到 48 小时，已有超过 430,000 笔抗量子交易，8KB 交易在 120–150 毫秒内确认，还出现了抗量子兑换、浏览器钱包和 2/3 多签。"
+     },
+     "url": "https://x.com/brimigs/status/2135874647790878912",
+     "checked": "2026-12-24"
+    },
     {
      "date": "2026-12-23",
      "who": "Solana",
@@ -19248,8 +19328,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, and they stay off.",
-    "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开。"
+    "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, switched off; accounts wait for Ethereum's EIP-8141, with no date.",
+    "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开；账户要等以太坊的 EIP-8141，没有日期。"
    },
    "four": {
     "today": {
@@ -19257,8 +19337,8 @@
      "zh": "主网还没有：Cronos（EVM）和 Cronos POS 链的账户都用 secp256k1 签名。"
     },
     "watch": {
-     "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, and they stay off.",
-     "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开。"
+     "en": "CRO runs on two chains. Cronos POS Chain plans ML-DSA-65 accounts for mainnet at block 33,820,000. On Cronos (EVM), only validator keys are in the code, switched off; accounts wait for Ethereum's EIP-8141, with no date.",
+     "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开；账户要等以太坊的 EIP-8141，没有日期。"
     },
     "can": {
      "en": "Nothing to do now. Existing accounts are not affected; the new keys need a new account.",
@@ -19302,6 +19382,25 @@
      "news": {
       "en": "Cronos opened code testing quantum-resistant ML-DSA-65 validator key rotation; merged on 9 December.",
       "zh": "Cronos 提交了测试抗量子 ML-DSA-65 验证者密钥轮换的代码；12 月 9 日已合并。"
+     }
+    },
+    {
+     "date": "2026-11-25",
+     "type": "research",
+     "grade": "official",
+     "name": "Cronos sets out its order for version 1.9 of Cronos (EVM): ML-DSA-65 validator keys go to the testnet first; mainnet validators keep Ed25519 at the upgrade, and any later change depends on the testnet results. User accounts will follow Ethereum's work on letting an account choose its signature scheme (EIP-8141), once it is final. No dates are given.",
+     "zh": "Cronos 公布 Cronos（EVM）v1.9 的推进顺序：ML-DSA-65 验证者密钥先上测试网；主网升级时验证者仍用 Ed25519，之后换不换看测试网结果。用户账户跟随以太坊「账户自选签名方案」的工作（EIP-8141），等它定稿后采用。没有给日期。",
+     "status": {
+      "en": "Plan published",
+      "zh": "计划已公布"
+     },
+     "source_url": "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Cronos said validator keys move to quantum-resistant ones on its testnet first, and user accounts will follow Ethereum's work.",
+      "zh": "Cronos 说验证者会先在测试网换用抗量子密钥，用户账户跟随以太坊的方案。"
      }
     },
     {
@@ -19404,7 +19503,8 @@
     "https://github.com/crypto-org-chain/cronos",
     "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8",
     "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0",
-    "https://cronos-pos.org/explorer/proposal/38"
+    "https://cronos-pos.org/explorer/proposal/38",
+    "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19"
    ],
    "network": {
     "probe": {
@@ -19480,8 +19580,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs a chain upgrade. Cronos POS Chain has scheduled one; Cronos (EVM) has no plan for account keys.",
-    "zh": "需要链升级。Cronos POS 链已经排期；Cronos（EVM）没有账户密钥的计划。"
+    "en": "Needs a chain upgrade. Cronos POS Chain has scheduled one; Cronos (EVM) plans to adopt Ethereum's scheme for accounts once it is final, with no date.",
+    "zh": "需要链升级。Cronos POS 链已经排期；Cronos（EVM）账户打算等以太坊的方案定稿后采用，没有日期。"
    },
    "intro": {
     "en": "Cronos is an Ethereum-compatible blockchain built with the Cosmos SDK, for financial services and tokenised assets. Its mainnet launched on 8 November 2021. Its coin, CRO, is also the coin of Cronos POS Chain.",
