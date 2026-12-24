@@ -4188,7 +4188,7 @@ def main():
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
-            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
+            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),

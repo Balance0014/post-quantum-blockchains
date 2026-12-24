@@ -2328,7 +2328,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 
 /* 0.7.8 §五.4: on phones, what the numbers count is a caption under the lede, and the hero sits a little tighter, so the
    coin list still starts within two screens */
-@media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:13px;line-height:1.35}}
+@media (max-width:640px){.hero{gap:5px}.hero>h1{margin-bottom:6px}.hero>.hero-lede{margin-top:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:13px;line-height:1.35}}
 
 /* 12-16: the home page's one-block answer to the question people type, the status list at /view/ and the largest chains on /compare/ */
 .hq-ans .fig-b{display:grid;gap:var(--sp-2);padding-top:var(--sp-3)}
@@ -3016,7 +3016,7 @@ html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
 :is(.dhead>.vw-d,.issue>h1+p,.prose>h1+p:not(.pg-date,.note-small),.qls-lead){font-size:var(--t-lg);line-height:1.6}
 /* the header on a phone, the same on every page: the logo, the name in two short lines, the search, the language, the theme, the menu. (The home page had the name and no search, the others the
    search and no name: a reader who came from a search saw no name of the site at all) */
-@media (min-width:360px) and (max-width:440px){.top .brand{gap:var(--sp-2)}.top .brand .bn{position:static;width:min-content;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;/* fit: two lines in the bar's height */font-size:12.5px;line-height:1.2/* end fit */}.top .brand .bn .nw{white-space:nowrap}.top .bn:lang(zh){width:6em}}
+@media (min-width:360px) and (max-width:440px){.top .brand{gap:var(--sp-2)}.top .brand .bn{position:static;width:min-content;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;/* fit: two lines in the bar's height */font-size:12.5px;line-height:1.2/* end fit */}.top .brand .bn .nw{white-space:nowrap}} /* the Chinese name too breaks only between its two words: a width of six characters split 区块链 on iPhones, whose characters are a hair wider */
 /* tablets (641 to 1180 px): three pages were wider than the screen */
 @media (min-width:761px) and (max-width:1180px){.cum-2{grid-template-columns:minmax(0,1fr)}.goal{margin-top:var(--sp-8)}}
 @media (max-width:900px){.qls-o .nb-w{white-space:normal}}
