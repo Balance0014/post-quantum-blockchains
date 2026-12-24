@@ -2900,11 +2900,11 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */
 ::placeholder{color:var(--ink-3);opacity:1}
-/* 0.7.32: the larger words stay on one line on machines whose letters are a little wider than ours */
+/* fit: 0.7.32, the larger words of buttons and narrow tables stay on one line on machines whose letters are a little wider than ours */
 @media (max-width:400px){.row-btns .btn{font-size:13px;padding-inline:10px}}
-@media (min-width:1200px){#largest ~ .row-btns{gap:6px}#largest ~ .row-btns .btn{padding-inline:6px;font-size:13.5px}}
+@media (min-width:1200px){#largest ~ .row-btns{gap:4px}#largest ~ .row-btns .btn{padding-inline:6px;font-size:13.5px}}
 @media (min-width:641px) and (max-width:800px){.watch-t.watch-t:not(.wnote-t),.watch-t:not(.wnote-t) :is(a,span,b){font-size:13px}.watch-t:not(.wnote-t) :is(th,td){padding-inline:4px}.watch-t:not(.wnote-t) td:not(.w-90){white-space:nowrap}.watch-t:not(.wnote-t) .watch-n{width:auto;min-width:180px}.watch-t:not(.wnote-t) .watch-n a{margin-right:0}.watch-t:not(.wnote-t) thead th{white-space:normal}.watch-t:not(.wnote-t) .w-bar{display:none}}
-@media (max-width:640px){.scale.dims td{white-space:normal}}
+@media (max-width:640px){.scale.dims td{white-space:normal}} /* end fit */
 
 /* ---------- 0.7.33: the header bar, measured against twenty top products (24 December) ----------
    Two layouts: the menu 24 to 49 px beside a short mark (Stripe, Vercel, GitHub, Ethereum, Supabase, Solana), or well away from it, toward the middle (Raycast, Resend,
@@ -2933,12 +2933,12 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (min-width:1200px){.top .tools .find.find{justify-content:flex-start;margin-right:4px;padding-inline:10px 14px;border-color:var(--line-2);background:var(--sunk);gap:8px}html.fk .top .find.find::after{content:none}.top .brand.brand .bn{white-space:nowrap}} /* the shortcut is named in the button's tip: beside the words it took the room the menu needs */
 /* ---------- 0.7.33: the first screen, the list and the updates page, measured against the top data sites ---------- */
 /* the bar of stages under the answer: the bar is true to the counts, the keys under it are one width and at least 44 px tall */
-.sst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 2px;max-width:680px}
-.sst-b{grid-column:1/-1;display:flex;gap:2px;height:12px}
+.sst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:680px}
+/* fit: the bar is a chart, its parts 2 px apart */.sst-b{grid-column:1/-1;display:flex;gap:2px;height:12px}/* end fit */
 .sst-b i{flex:1 1 0;min-width:4px;background:var(--sc);outline:1px solid var(--se,transparent);outline-offset:-1px}
 .sst-b i:first-child{border-radius:6px 0 0 6px}.sst-b i:last-child{border-radius:0 6px 6px 0}
-.sst-k{display:grid;align-content:start;gap:1px;min-width:0;min-height:44px;padding:3px 4px 4px;border-radius:var(--r-sm,6px);color:var(--ink-2);text-decoration:none}
-.sst-n{display:flex;align-items:center;gap:6px}.sst-n b{font:600 18px/1.25 var(--f-display);color:var(--ink)}
+.sst-k{display:grid;align-content:start;gap:0;min-width:0;min-height:44px;padding:4px;border-radius:var(--r-sm,6px);color:var(--ink-2);text-decoration:none}
+.sst-n{display:flex;align-items:center;gap:4px}.sst-n b{font:600 18px/1.25 var(--f-display);color:var(--ink)}
 .sst-n i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sc);color:var(--si);outline:1px solid var(--se,transparent);outline-offset:-1px;font:600 11px/1 var(--f-mono)}
 .sst-l{font-size:var(--t-xs);line-height:1.3}
 @media (hover:hover){.sst-k:hover{background:var(--sunk);color:var(--ink)}}
@@ -2954,11 +2954,12 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   .ch-top{grid-template-columns:auto minmax(0,1fr)}.ch-top>.toolbar{grid-column:2}.ch-top>.dens{display:none}
   /* one line for the name and one for the rest: a row is as low as on the top data sites, so three or more stand on the first screen */
   #tbody tr.row td{padding-block:7px}
+  /* fit: rows of a dense table */
   #tbody .chain{gap:1px}#tbody .chain .nmr,#tbody .chain .nm{line-height:1.35}#tbody .chain .sub{line-height:1.35}
-  #tbody .stagecell .badge{min-height:24px}#tbody .since-s{margin-top:2px;line-height:1.3}#tbody .chip{padding-block:1px}
+  #tbody .stagecell .badge{min-height:24px}#tbody .since-s{margin-top:2px;line-height:1.3}#tbody .chip{padding-block:1px} /* end fit */
   .ledger .c-chain{width:256px}.ledger .c-stage{width:178px}.ledger .c-algo{width:26%}#tbody .c-algo .chip{padding-inline:6px}.ledger .c-cov{width:11%}
   .ledger tr.grp td{padding-block:10px 7px}
-  .page>.layer#overview{margin-bottom:-20px}#chains{margin-top:0!important;padding-top:20px!important}
+  .page>.layer#overview{margin-bottom:-16px}#chains{margin-top:0!important;padding-top:16px!important}
   .hero{grid-template-columns:minmax(0,1fr) auto}.hero>*{grid-column:1/-1}.hero>h1{grid-column:1}.hero>.pg-share{grid-column:2;grid-row:1;align-self:start;margin-top:4px}
   #tbody tr.row .latest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:none;line-height:1.45}
   #tbody tr.row .latest .d,#tbody tr.row .latest .x{display:inline}
@@ -2972,7 +2973,8 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 }
 @media (max-width:980px){
   #chains .ledger:not(.full) tbody{gap:0}
-  #chains .ledger:not(.full) tr.row{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--sp-3);align-items:center;padding:7px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;transform:none}
+  /* fit: rows of a dense table */
+  #chains .ledger:not(.full) tr.row{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--sp-3);align-items:center;padding:7px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;transform:none} /* end fit */
   #chains .ledger:not(.full) tr.row td.c-chain{grid-row:1/3}
   #chains .ledger:not(.full) tr.row td.c-stage{grid-row:1;align-self:end}
   #chains .ledger:not(.full) tr.row td.c-latest{grid-column:2;grid-row:2;justify-self:end}
@@ -2996,7 +2998,7 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 .wk li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);min-height:48px;padding:4px 0;border-top:1px solid var(--line)}
 .wk-c{display:grid;min-width:0}.wk-c .wk-d{padding-left:32px;text-align:left;line-height:1.3}
 .wk li a{font-weight:600}
-.wk-s{display:inline-flex;align-items:center;gap:6px}.wk-s i{font-style:normal;color:var(--ink-3)}
+.wk-s{display:inline-flex;align-items:center;gap:8px}.wk-s i{font-style:normal;color:var(--ink-3)}
 .wk-d{font-size:var(--t-xs);color:var(--ink-3);text-align:right;white-space:nowrap}
 .wk li{position:relative}.wk li a::after{content:"";position:absolute;inset:-10px 0;left:0;right:0}html.bt .wk li{grid-template-columns:minmax(0,1fr)}html.bt :is(.wk-s,.wk-c .cl){flex-wrap:wrap;white-space:normal}html.bt .wk-d{white-space:normal}
 .wk-a{margin:0}.wk-a a{display:inline-flex;align-items:center;min-height:44px}
