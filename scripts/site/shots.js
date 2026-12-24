@@ -3,14 +3,14 @@
    share card (1200 x 630 PNG, and SVG), in English and Chinese, each with the credit lines, the chart ID and the logo that
    the home page lays out under ?shot=1 (scripts/site/app.js, buildShots).
 
-   Usage: node scripts/site/shots.js <built site folder> <output folder> [base path]
+   Usage: node scripts/site/shots.js <built site folder> <output folder> [base path] [charts]   (charts: no share cards)
    Called by scripts/archive.py. Needs Chrome (CHROME=path, else the usual install) and Node 22 or newer (WebSocket). */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
-const [site, outDir, base = "/post-quantum-blockchains/"] = process.argv.slice(2);
-if (!site || !outDir) { console.error("usage: shots.js <site> <out> [base]"); process.exit(2); }
+const [site, outDir, base = "/post-quantum-blockchains/", only] = process.argv.slice(2);
+if (!site || !outDir) { console.error("usage: shots.js <site> <out> [base] [charts]"); process.exit(2); }
 const { serve, chrome, cdp, stop } = require("./cdp.js");
 
 /* DOM to SVG, run inside the page: boxes, borders, rings, inline SVG, images and text lines, positioned as laid out.
@@ -134,6 +134,8 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
       return r.result.value;
     });
     await c.send("Page.enable", {}, S);
+    await c.send("Network.enable", {}, S);
+    await c.send("Network.setBlockedURLs", { urls: ["*cloudflareinsights.com*"] }, S).catch(() => {}); /* a drawing is not a visit */
     await c.send("Emulation.setDeviceMetricsOverride", { width: 1100, height: 1000, deviceScaleFactor: 2, mobile: false }, S);
     /* the home page holds most charts and every share card; the milestones page holds the charts shown only there */
     for (const lang of ["en", "zh"]) for (const pg of ["", "milestones/"]) {
@@ -156,6 +158,7 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
       await ev(`window.__toSVG = ${toSVG.toString()}; true`);
       for (const { name, theme } of JSON.parse(shots)) {
         const card = name.startsWith("cards/");
+        if (card && only === "charts") continue;
         const box = await ev(`(async () => { document.documentElement.setAttribute("data-theme", ${JSON.stringify(theme)});
           await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
           const e = document.querySelector('[data-shot="${name}"]'); const r = e.getBoundingClientRect();
@@ -169,7 +172,7 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
         dims[name + sfx] = pngSize(png);
         files.add(name);
       }
-      console.log(`${lang} ${pg || "home"}: ${JSON.parse(shots).length} images`);
+      console.log(`${lang} ${pg || "home"}: done, ${Object.keys(dims).length} images so far`);
     }
     fs.writeFileSync(path.join(outDir, "shots.json"), JSON.stringify({ files: [...files], dims }, null, 1));
   } finally {

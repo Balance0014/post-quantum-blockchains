@@ -1392,9 +1392,10 @@ PAGE_GROUPS = ('research', 'about')
 PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
 
 
-# Images with our credit printed on them (charts and chain share cards), rendered once per data version by
-# scripts/archive.py and kept for good in archive/v/<version>/: the site uses the current version's chain cards as link
-# previews (og:image), and /v/<version>/ shows every version as it was published.
+# Every data version keeps its data files for good in archive/v/<version>/ (scripts/archive.py); the first version of each month,
+# and every version up to SA.LAST_ON_SITE, also keeps its pictures: the charts and chain cards with our credit and an ID printed on
+# them. A version with pictures has its page at /v/<version>/; the address of any other leads to /verify/, which names its data
+# files (version_stub). docs/archive.md has the rule and the sizes.
 ARCHIVE = ROOT / 'archive' / 'v'
 CHART_IDS = {'fig-stages': 'C01', 'fig-since': 'C02', 'fig-months': 'C03', 'fig-years': 'C04', 'fig-algo': 'C06'}
 
@@ -1464,6 +1465,52 @@ def archives():
     for m in ARCHIVE.glob('*/manifest.json') if ARCHIVE.exists() else []:
         out.append(json.loads(m.read_text(encoding='utf-8')))
     return sorted(out, key=lambda a: [int(x) for x in a['version'].split('.')])
+
+
+def has_pictures(a):
+    """Whether an archived version (its manifest) keeps its pictures; every version up to 0.7.32 does."""
+    return a.get('pictures', True)
+
+
+def chart_files(names):
+    """The files the share menus offer for these charts, for a version read in the repository: always the newest, at one address."""
+    return [f'charts/{n}{s}.{x}' for n in names if not n.startswith('cards/') for s in ('', '-zh') for x in ('png', 'svg')]
+
+
+def version_stub(lang, version, verify):
+    """/v/<version>/ of a version without pictures: it leads to /verify/ (`verify`: its path), which names the version's data files."""
+    to = f'{verify}?id=v{version}'
+    line = f'数据版本 v{version} 的数据文件' if lang == 'zh' else f'The data files of data version v{version}'
+    return (f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + verify}"><title>v{version}</title></head>'
+            f'<body><p><a href="{to}">{line}</a></p></body></html>\n')
+
+
+def verify_rows(archs):
+    """What /verify/ knows of each version: its date (d), its picture names (p) and, when it keeps only data, its data files (f).
+    p and f are places in one list of name lists: most versions share theirs, and there can be a version a day."""
+    lists, rows = [], []
+
+    def at(names):
+        if names not in lists:
+            lists.append(names)
+        return lists.index(names)
+    for a in archs:
+        rows.append({'v': a['version'], 'd': a['date'], 'p': at(a['files']), **({} if has_pictures(a) else {'f': at(a['data'])})})
+    return {'archs': rows, 'lists': lists, 'last_all': SA.LAST_ON_SITE}
+
+
+def copy_archive(out, archs):
+    """Put into out/v/ what the site itself serves of each archived version, as published: every file up to SA.LAST_ON_SITE; of a
+    later one its checksums and, with pictures, the PNG of each chart. The rest is read in the repository."""
+    for a in archs:
+        src, dst = ARCHIVE / a['version'], out / 'v' / a['version']
+        if SA.on_site(a['version']):
+            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns('manifest.json'))
+            continue
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in ['SHA256SUMS'] + ([p.name for p in src.glob('C*.png')] if has_pictures(a) else []):
+            shutil.copyfile(src / f, dst / f)
 
 
 def text_pages():
@@ -3659,9 +3706,13 @@ def main():
     cur = next((a for a in archs if a['version'] == release['data_version']), None)
     shots = matching_shots(cur, fp, cfp, shot_fingerprint(views, months, with_top=False))
     if not shots:
-        print(f"note: no images for data version {release['data_version']} match the data yet (python3 scripts/archive.py renders them); "
+        print(f"note: no archive of data version {release['data_version']} matches the data yet (python3 scripts/archive.py makes it); "
               'chart downloads and chain share cards are left out', file=sys.stderr)
-    arch_list = [{'v': a['version'], 'date': a['date']} for a in archs]
+    chart_dl = []  # the files at charts/, when the current version is read in the repository
+    if shots:
+        shots['at'] = f"v/{shots['v']}/"
+        if not SA.on_site(shots['v']):
+            shots['at'], chart_dl = 'charts/', chart_files(shots['files'])
     hist = load('data/stage-history.json')
     method_versions = hist['method']
     rel = release_diff(views, release, hist)
@@ -3891,12 +3942,13 @@ def main():
                               checked=people['checked']), t['dzp_title_t'](dz_title(pp, people)), '', None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
-        for a in archs:
-            pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=dict(a, cards_at=f"{REPO}/blob/main/archive/v/{a['version']}/") if a['version'] in far else a, latest=release['data_version'],
+        for a in [a for a in archs if has_pictures(a)]:
+            at = f"{REPO}/blob/main/archive/v/{a['version']}/"
+            pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=dict(a, **({'cards_at': at} if a['version'] in far else {}), **({} if SA.on_site(a['version']) else {'files_at': at})), latest=release['data_version'],
                                                          names=names, figs={n: f for f, n in CHART_IDS.items()}),
                           t['arch_title'].format(v='v' + a['version']) + t['title_tail'], '', None))
         if archs:
-            pages.append((lang, 'verify/', dict(common, page='verify', chains=[], archs=[dict(x, files=a['files']) for x, a in zip(arch_list, archs)]),
+            pages.append((lang, 'verify/', dict(common, page='verify', chains=[], **verify_rows(archs)),
                           t['vf_title'] + t['title_tail'], '', None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
@@ -3969,8 +4021,16 @@ def main():
     for og in OG_IMAGE.values():  # the share card, one per language
         shutil.copyfile(SITE_SRC / og, out / 'assets' / og)
     shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
-    if ARCHIVE.exists():  # every archived version, as it was published
-        shutil.copytree(ARCHIVE, out / 'v', dirs_exist_ok=True, ignore=shutil.ignore_patterns('manifest.json'))
+    copy_archive(out, archs)
+    for a in [a for a in archs if not has_pictures(a)]:
+        for lang in ('en', 'zh'):
+            dest = out / ('zh' if lang == 'zh' else '') / 'v' / a['version'] / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(version_stub(lang, a['version'], path_for(lang, 'verify/')), encoding='utf-8')
+    if chart_dl and has_pictures(cur):
+        (out / 'charts').mkdir(exist_ok=True)
+        for f in chart_dl:
+            shutil.copyfile(ARCHIVE / cur['version'] / Path(f).name, out / f)
     # Google Search Console: its site verification file, copied as it is to the site root (a public token, not a secret; not in the sitemap)
     for f in SITE_SRC.glob('google*.html'):
         shutil.copyfile(f, out / f.name)
@@ -4260,7 +4320,10 @@ def main():
     og_files = {j['file'] for j in og_jobs}
     og_copies = OGP.copies(OGP.load(), {f for f in og_files if f.startswith('og/')})
     og_files |= {dst for dst, _ in og_copies}
-    (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
+    # a data version that keeps no pictures: the charts its share menus offer are drawn in the same run
+    charts = {'charts': {'version': cur['version'], 'files': chart_dl}} if chart_dl and not has_pictures(cur) else {}
+    og_files |= set(chart_dl)
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies, **charts}, ensure_ascii=False), encoding='utf-8')
 
     # 404 page (GitHub Pages serves /404.html for any missing path): the site header, a search that opens the table
     # filtered by the missing path's last word, and links back. Absolute links: it is served at any depth. It holds both
