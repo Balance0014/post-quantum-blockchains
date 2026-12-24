@@ -465,6 +465,10 @@ const PQSay = (() => {
       sub: z(`${f.n} 条链里，${f.u} 条今天能换用抗量子签名`, `Holders can switch to post-quantum signatures on ${f.u} of ${f.n} chains today`), fig: logo("?"),
       t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的持币人今天能换用抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. Holders can switch to post-quantum signatures on ${f.u} of the ${f.n} blockchains we track.`),
       q: z("哪些币已经暴露、今天能做什么：", "Which coins are exposed, and what to do today:") }),
+    "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
+      sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
+      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用密码里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
+      q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
     "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子吗？]", "Are Ethereum layer 2s\n[quantum resistant?]"),
       sub: z("还不能：普通账户仍用 ECDSA 签名", "Not today: ordinary accounts still sign with ECDSA"), fig: logo("?"),
       t: z("以太坊 layer 2 还不能抗量子：普通账户仍用 ECDSA 签名。各条链自己说过什么，都附日期和出处。", "Ethereum layer 2s are not quantum resistant today: ordinary accounts still sign with ECDSA. What each network has said, dated and sourced."),
@@ -561,7 +565,7 @@ const PQSay = (() => {
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
     "quantum-address-check": ["你的地址呢？粘贴就能查。", "What about yours? Paste it and see."],
     fix: ["在这里提交就行。", "Found one? Send it here."], "quantum-resistant-blockchains": ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."],
-    "ml-dsa": ["你的币用的是哪组参数？看看名单和出处。", "Which parameter set does your coin use? See the list and sources."], "quantum-threat": ["你的币暴露了吗？看看今天能做什么。", "Are your coins exposed? See what you can do today."], "ethereum-layer-2": ["你的币在哪条 layer 2 上？看看它怎么说。", "Which layer 2 do you use? See what it says."], "quantum-resistant-privacy-coins": ["你用的是哪个隐私币？看看它的两个答案。", "Which privacy coin do you use? See both answers for it."], listing: ["你的项目够格吗？看看要过哪三项检验。", "Does your project qualify? See the three tests."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
+    "ml-dsa": ["你的币用的是哪组参数？看看名单和出处。", "Which parameter set does your coin use? See the list and sources."], "quantum-threat": ["你的币暴露了吗？看看今天能做什么。", "Are your coins exposed? See what you can do today."], "did-ai-break-bitcoin": ["你的币用的是哪条曲线？看看各条链在做什么。", "Which curve does your coin use? See what each chain is doing."], "ethereum-layer-2": ["你的币在哪条 layer 2 上？看看它怎么说。", "Which layer 2 do you use? See what it says."], "quantum-resistant-privacy-coins": ["你用的是哪个隐私币？看看它的两个答案。", "Which privacy coin do you use? See both answers for it."], listing: ["你的项目够格吗？看看要过哪三项检验。", "Does your project qualify? See the three tests."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
     scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);

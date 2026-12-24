@@ -55,8 +55,8 @@
  },
  "bnb-chain": {
   "stage": 2,
-  "en": "It is on the testnet only. No mainnet date has been given.",
-  "zh": "目前只在测试网上，主网日期还没公布。",
+  "en": "It is on the testnet only. The mainnet target is mid to late January 2027.",
+  "zh": "目前只在测试网上，主网目标是 2027 年 1 月中下旬。",
   "src": "hold.today, hold.signal"
  },
  "canton-network": {

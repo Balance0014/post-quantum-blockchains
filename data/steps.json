@@ -112,7 +112,27 @@
    "proposal": {
     "kind": "merged",
     "url": "https://github.com/bnb-chain/BEPs/pull/743"
-   }
+   },
+   "now": {
+    "date": "2026-12-03",
+    "en": "BEP-736 (Draft) is merged: contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures, on the Chapel testnet since 21 December.",
+    "zh": "BEP-736（草案）已合并：合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名，2026-12-21 起在 Chapel 测试网可用。"
+   },
+   "targets": [
+    {
+     "date": "2027-01",
+     "due": "mainnet",
+     "zh": "主网合约可验抗量子签名",
+     "en": "Contracts check post-quantum signatures on mainnet",
+     "set_by": "team",
+     "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+     "checked": true,
+     "say": {
+      "zh": "2027 年 1 月中下旬",
+      "en": "Mid to late January 2027"
+     }
+    }
+   ]
   },
   "xrp-ledger": {
    "path": {
@@ -125,7 +145,8 @@
    },
    "now": {
     "zh": "账户能用抗量子密钥签名，只限 XRPL 基金会的公开实验测试网 AlphaNet；还没有选定算法。",
-    "en": "Accounts can sign with post-quantum keys, only on AlphaNet, the XRPL Foundation's experimental public test network; no algorithm is chosen."
+    "en": "Accounts can sign with post-quantum keys, only on AlphaNet, the XRPL Foundation's experimental public test network; no algorithm is chosen.",
+    "date": "2026-12-03"
    },
    "targets": [
     {
@@ -2080,8 +2101,8 @@
     {
      "date": "2027-01-12",
      "due": "mainnet",
-     "zh": "抗量子账户密钥",
-     "en": "Post-quantum account keys",
+     "zh": "主网启用抗量子账户密钥",
+     "en": "Post-quantum account keys on mainnet",
      "set_by": "team",
      "url": "https://github.com/tempoxyz/tempo/pull/10081",
      "checked": true

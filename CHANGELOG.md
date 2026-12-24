@@ -2,6 +2,42 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.34 — December 24, 2026
+
+A new page answers the question of the month, whether AI broke Bitcoin's signatures, and eight chain pages are corrected or completed after readers who had not written them compared every sentence with its source.
+
+**Fixed**
+
+- Back and reload: every page opens again as you left it, with the tab you were on, the lists and sections you had opened and your place on the page. The Updates page used to go back to its first tab, and lists opened with "Show all" closed again; a month picked on the posts page was lost too.
+- The language switch: at the very top of a page you stay at the top in the other language. If the address still named a section, such as the chain list you had visited before, the switch used to jump there. A reload and Back follow the same rule, on every page.
+- Compare chains: "Share" works after you add or remove a chain; one press used to open the panel and close it at once. Its picture is drawn, here and on a list you filtered yourself; the box used to say "Drawing the image…" and never finish. Two quick presses on × take both chains away.
+- Compare chains: where a later step came first, such as a public test cluster that opened before the proposal became a draft (Solana), the table says that the dates are right.
+- Share images: when you pick another chain, its text and links are there at once; while the picture was being drawn they were still those of the last chain. On an iPhone, Enter picks the name you typed.
+- Escape closes the filters and the chart's scale menu wherever you pressed last.
+- Finding a chain: every search box now follows the same rules as the one on the home page. In "Compare chains" a ticker such as BTC, ADA or DOGE finds its chain, and KAS lists Kaspa first. A name we do not have stays in the box and the page says so.
+- The home page's search: the "not found" note goes away with the next letter you type and is no longer shown twice.
+- Chinese headings break only between words, on every phone.
+- Posts on X: the list of chains stays inside the page; opened near the right edge it used to slide the whole page sideways.
+
+**New page**
+
+- "Did AI break Bitcoin's signatures?": what two AI labs, the US government, NIST and the Ethereum Foundation said in December 2026, which curves were named and which were not, and what Bitcoin, Zcash, Monero and Firo developers are doing about it. Every statement was read at its source.
+
+**Corrected**
+
+- Bitcoin: only addresses starting with 1, 3 or bc1q hide their public key until the first spend; the page said so of every address.
+- BNB Chain: both post-quantum schemes are on the Chapel testnet since 21 December, and stage 2 dates from 3 December. The mainnet target from its documentation is added: mid to late January 2027 (the page said there was no date).
+- XRP Ledger: the days on which UOV, Falcon-512 and SHRINCS were enabled on AlphaNet, and the day accounts could first use a post-quantum key.
+- Ethereum: the leanSPHINCS row gives the parameters the developer network runs, not those of a later draft.
+
+**Added**
+
+- Ethereum: a draft for a shared key store that lets an account change its kind of key and keep its address.
+- Stellar: the draft for a new signature format is merged.
+- Solana: the merged code for validators to register an ML-DSA-44 key, and the foundation's working group.
+- Arc and Ethereum: Circle's registry where an address records a post-quantum public key; it does not protect funds.
+- Tempo: quantum-resistant encryption of deposits into private zones, scheduled for its next upgrade.
+
 ## 0.7.33 — December 24, 2026
 
 The list of chains starts on the first screen and fits many more chains on it, the header has room to breathe, and seven chains are new. The changes to the pages come from measuring ours against large data and developer sites, side by side.

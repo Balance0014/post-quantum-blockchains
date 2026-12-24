@@ -533,7 +533,7 @@ test.describe('Home', () => {
     const menu = page.locator('details.menu');
     await menu.locator('summary').click();
     const entry = menu.locator('#mnav a[href$="designers/"]');
-    await expect(entry).toHaveText(lang === 'zh' ? '签名算法和设计者' : 'Signature standards and designers');
+    await expect(entry).toHaveText(lang === 'zh' ? '签名标准与设计者' : 'Signature standards and designers');
     await entry.click();
     await expect(page).toHaveURL(/\/designers\/$/);
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '设计者' : 'designers');

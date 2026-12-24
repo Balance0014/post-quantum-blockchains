@@ -34,7 +34,7 @@ test('every expand/collapse is the one component: its chevron, no browser triang
 // 0.7.33 (24 December, a reader who went from the home page to Compare saw the whole head move): from page to page the head stays put
 test('from page to page the head stays put: the title on one line across the menu\'s pages, the sentence under it one step below and in one size', async ({ page, u }) => {
   const at = {};
-  for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'milestones/', 'changes/', 'attention/', 'x/', 'official/', 'quantum-threat/', 'questions/', 'method/', 'data/', 'verify/', 'make/', 'fix/', 'about/', 'listing/']) {
+  for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'milestones/', 'changes/', 'attention/', 'x/', 'official/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'questions/', 'method/', 'data/', 'verify/', 'make/', 'fix/', 'about/', 'listing/']) {
     await page.goto(u(p));
     at[p] = await page.evaluate(() => { const h = [...document.querySelectorAll('#app h1')].find((e) => e.getClientRects().length), r = h.getBoundingClientRect(), n = h.nextElementSibling, lede = n && n.matches('p:not(.pg-date, .note-small)') && n.getClientRects().length ? [Math.round(n.getBoundingClientRect().top - r.bottom), getComputedStyle(n).fontSize].join() : ''; return { x: Math.round(r.left), y: Math.round(r.top + scrollY), lede }; });
   }

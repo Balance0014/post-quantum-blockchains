@@ -51,6 +51,7 @@ EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/a
                 'econ': 'data/token-economics-labels.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 # Cloudflare Web Analytics (no cookies, no personal identifiers; the token is public by design and sits in every page).
+WORDS = (Path(__file__).parent / 'site' / 'words.html').read_text(encoding='utf-8').strip()  # Chinese pages only
 # Added only with --analytics, which .github/workflows/pages.yml passes. A future Content-Security-Policy must allow
 # static.cloudflareinsights.com (script) and cloudflareinsights.com (beacon requests).
 CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -3122,7 +3123,7 @@ def list_ld(views, lang, asof, url, origin_path):
 # page and the primary source behind it. They are text pages (rendered by renderProse) made here instead of in data/pages/,
 # because their words carry the counts. The three that list chains are in the top menu under Tracker, by the short name in
 # "menu" (0.7.32); the other two are not ("menu": False): the home answer, the footer, the chain pages and the questions page link them.
-ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2', 'quantum-resistant-privacy-coins')
+ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'ethereum-layer-2', 'quantum-resistant-privacy-coins', 'did-ai-break-bitcoin')
 PRIVACY_COINS = 'data/privacy-coins.json'
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
@@ -3143,7 +3144,7 @@ def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
     on the ML-DSA page; chains with an exposed-key figure on the threat page; Ethereum on the layer 2 page; privacy coins on theirs)."""
     return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
-        (['ethereum-layer-2'] if v['id'] == 'ethereum' else []) + \
+        (['ethereum-layer-2'] if v['id'] == 'ethereum' else []) + (['did-ai-break-bitcoin'] if v['id'] in AI_CHAINS else []) + \
         (['quantum-resistant-privacy-coins'] if v['id'] in {c['id'] for c in privacy_coins()['coins']} else [])
 
 
@@ -3255,6 +3256,88 @@ def layer2_page(views):
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}}]}]},
         ],
         'qa': {'q': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?', 'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'}, 'ids': []},
+        'sf': {},
+    }
+
+
+# /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
+# on AI_CHECKED. A line changes only after that page is read again.
+AI_CHECKED = '2026-12-24'
+AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
+AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
+AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
+AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
+AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
+AI_BN254 = 'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
+AI_ETH = 'https://ethereum.org/roadmap/security/ai-resilience/'
+AI_PAPER1, AI_PAPER2 = 'https://hexagonmath.org/abs/2612.02490', 'https://hexagonmath.org/abs/2612.03048'
+
+
+def ai_page(views):
+    """The answer page for the question of December 2026: did AI break Bitcoin's signatures?"""
+    site = ORIGIN + PUBLIC_BASE
+    by = {v['id']: v for v in views}
+    a = lambda href, en='source', zh='出处': {'href': href, 'text': {'en': en, 'zh': zh}}
+    item = lambda en, zh, *src: {'text': {'en': en, 'zh': zh}, 'src': list(src)} if src else {'en': en, 'zh': zh}
+
+    def of(cid, en, zh, href):
+        v = by[cid]
+        return {**item(f"{v['name']}: {en}", f"{v['zh_name'] or v['name']}：{zh}", {'href': f'{site}chains/{cid}/', 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}, a(href)),
+                'chain': {'id': cid, 'name': v['name'], 'icon': v['icon']}}
+    return {
+        'slug': 'did-ai-break-bitcoin', 'group': 'research', 'foot': 'data', 'menu': False,
+        'checked': {'en': f"Checked on {say_date(AI_CHECKED, 'en')}: each statement read at the address linked beside it.", 'zh': f'核对日期 {AI_CHECKED}：每条说法都在旁边链接的原文读过。'},
+        'nav': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'},
+        'title': {'en': "Did AI break Bitcoin's signatures? What was disclosed in December 2026", 'zh': 'AI 攻破比特币的签名了吗？2026 年 12 月公布了什么'},
+        'desc': {'en': 'No published method breaks the curve behind Bitcoin and Ethereum signatures. What AI labs and governments said in December 2026, with sources.',
+                 'zh': '目前没有公开的方法能破解比特币和以太坊签名用的曲线。AI 公司和政府在 2026 年 12 月说了什么，逐条附出处。'},
+        'lede': {'en': f"Not that anyone has shown: as of {say_date(AI_CHECKED, 'en')}, no published method breaks secp256k1, the curve behind Bitcoin and Ethereum signatures. "
+                       'Two AI labs did find weaknesses in some cryptography in use today and told the US government. They have not published the method or named the curves, so nobody outside can say how far it reaches.',
+                 'zh': f'没有人公开证明过：截至 {AI_CHECKED}，没有公开的方法能破解 secp256k1，也就是比特币和以太坊签名用的曲线。'
+                       '但有两家 AI 公司确实在部分现用密码里找到了弱点，并报告给了美国政府。他们没有公开方法，也没有点名是哪些曲线，所以外界无法判断影响有多大。'},
+        'sections': [
+            {'id': 'disclosed', 'h': {'en': 'What was disclosed', 'zh': '公布了什么'},
+             'body': [{'list': [
+                 item('2 December 2026, US government (ONCD, NSA and CISA): AI companies disclosed discoveries that affect some cryptography in use. The agencies do not see an immediate and widespread threat, and ask everyone to upgrade quickly. They name no algorithm, curve or date.',
+                      '2026-12-02，美国政府（ONCD、NSA、CISA）：AI 公司披露的发现影响部分现用密码。三家机构认为目前没有即时、大范围的威胁，要求尽快升级；没有点名算法、曲线，也没有给日期。', a(AI_US)),
+                 item('3 December 2026, NIST: it keeps its confidence in its post-quantum standards and will soon publish a tighter timetable for retiring quantum-vulnerable cryptography.',
+                      '2026-12-03，NIST：对自己的抗量子标准仍有信心，很快会公布更紧的停用时间表，针对量子计算机能破解的密码。', a(AI_NIST)),
+                 item('5 December 2026, OpenAI and Anthropic: each found the weaknesses with models it had not released. They lie in the mathematics itself, do not touch NIST’s post-quantum standards and are not an immediate threat to the public. The methods stay unpublished.',
+                      '2026-12-05，OpenAI 和 Anthropic：两家各自用未发布的模型发现了这些弱点。弱点在数学本身，不影响 NIST 的抗量子标准，对公众没有即时威胁。方法不公开。', a(AI_LABS, 'Anthropic', 'Anthropic'), a(AI_LABS2, 'OpenAI', 'OpenAI')),
+                 item('6 December 2026, Ethereum Foundation researchers: treat BN254, a curve used by some proof systems and by Tornado Cash, as insecure even without a quantum computer. Ordinary wallets are not affected.',
+                      '2026-12-06，以太坊基金会研究员：BN254 应当作已不可靠，不需要量子计算机也一样；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。', a(AI_BN254)),
+                 item('15 and 16 December 2026, two preprints: a faster method in theory for elliptic curves in general. Both pages say the text is mostly AI-generated and that no person has checked it; the second calls the attack impractical for secp256k1 at present.',
+                      '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
+            {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
+             'body': [{'list': [
+                 item('No official statement we could read names secp256k1 or Ed25519. The NSA’s own advisory did not open for us, so we do not quote it.',
+                      '我们能读到的官方声明，都没有点名 secp256k1 或 Ed25519。NSA 自己的通告我们打不开，所以不引用。'),
+                 item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
+                      '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
+                 item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',
+                      '比特币开发者对严重程度看法不一。一位密码学家认为尽快离开 secp256k1 应当排第一，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
+            {'id': 'chains', 'h': {'en': 'What chains are doing about it', 'zh': '各条链在做什么'},
+             'tl': {'en': 'All of these are drafts, discussions or plans. A larger elliptic curve is not post-quantum: a large enough quantum computer would break it too.',
+                    'zh': '下面都还是草案、讨论或计划。换成更大的椭圆曲线不等于抗量子：足够大的量子计算机同样能破解。'},
+             'body': [{'list': [
+                 of('bitcoin', 'ten developers propose Waystone, an output type that takes a P-521 signature, the hash-based SHRINCS, or both. A design, not adopted.',
+                    '十位开发者提出 Waystone，一种新的输出类型，可用 P-521 签名、哈希签名 SHRINCS，或两者一起。是设计稿，没有被采纳。', 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'),
+                 of('zcash', 'a draft rule, held in reserve, to freeze the shielded pools if an attack on their curves becomes imminent. It changes nothing today.',
+                    '一份备用的规则草案：如果对所用曲线的攻击迫近，就冻结屏蔽池。今天什么都不改变。', 'https://github.com/zcash/zips/pull/1540'),
+                 of('monero', 'researchers discuss 384-bit curves for the next hard fork. No decision.', '研究人员在讨论下一次硬分叉改用 384 位曲线，还没有决定。', 'https://github.com/monero-project/research-lab/issues/170'),
+                 of('firo', 'the team plans a move to P-384 by the end of the first quarter of 2027, and post-quantum transparent addresses separately.',
+                    '团队计划在 2027 年第一季度末前换成 P-384，抗量子的透明地址另外做。', 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}]},
+            {'id': 'what-to-do', 'h': {'en': 'What a holder can do now', 'zh': '持币人现在能做什么'},
+             'body': [{'list': [
+                 item('Bitcoin, Ethereum: there is no post-quantum signature to move to on mainnet yet, and no official advice to move coins.', '比特币、以太坊：主网上还没有可以换过去的抗量子签名，也没有官方建议转移币。'),
+                 item('Tornado Cash users: the Ethereum Foundation’s researchers recommend withdrawing calmly.', 'Tornado Cash 用户：以太坊基金会研究员建议从容取出。', a(AI_BN254)),
+                 item('Post-quantum signatures do not rest on elliptic curves. The two labs write that the new standards do not share these weaknesses.', '抗量子签名不依赖椭圆曲线。两家公司写明，新标准没有这些弱点。', a(AI_LABS))]},
+                      {'p': {'en': 'A record of published statements; not a security rating, not investment advice.', 'zh': '这里只记录公开发表的说法；不是安全评级，也不是投资建议。'}},
+                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}},
+                                 {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}},
+                                 {'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
+        ],
+        'qa': {'q': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}, 'ids': []},
         'sf': {},
     }
 
@@ -3496,7 +3579,8 @@ def answer_pages(views, head, asof, gov=None):
                  {'text': {'en': "A large enough one could: BIP-360 says Shor's algorithm on it “allows the derivation of private keys from public keys”. It also says it is unclear when or if such a machine will come.",
                            'zh': '足够大的可以：BIP-360 写明，在这样的机器上运行 Shor 算法，能从公钥推出私钥；它也写明，这种机器什么时候出现、会不会出现，都还不清楚。'},
                   'src': [{'href': BIP360_URL, 'text': {'en': 'BIP-360, draft', 'zh': 'BIP-360（草案）'}}]},
-                 {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]}]},
+                 {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]},
+                      {'links': [{'href': site + 'did-ai-break-bitcoin/', 'text': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}}]}]},
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
              'tl': {'en': 'A public key shows on chain once an address has been spent from or reused, and in some output types from the start.',
                     'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
@@ -3518,6 +3602,7 @@ def answer_pages(views, head, asof, gov=None):
         'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
         'sf': {'n': total, 'u': use},
     })
+    pages.append(ai_page(views))  # 0.7.34: December 2026, AI and elliptic curves
     pages.append(layer2_page(views))  # 0.7.30: Ethereum layer 2s, which have no chain page each
     # 4. (0.7.31) which privacy coins are quantum resistant? For each one we track, two answers that must not be mixed: could coins be
     # stolen, and could past payments be read (data/privacy-coins.json, each from a primary source). Its own question and heading, so
@@ -4056,7 +4141,7 @@ def main():
     write_llms_zh(out, views, checked, release, base, asof, tpages, watch)
     if people:
         zh_llms = out / 'zh' / 'llms.txt'
-        zh_add = (f'- [签名算法和设计者]({ORIGIN + base}zh/designers/)：NIST 的抗量子签名标准及其状态和日期、本站使用各标准的链，'
+        zh_add = (f'- [签名标准与设计者]({ORIGIN + base}zh/designers/)：NIST 的抗量子签名标准及其状态和日期、本站使用各标准的链，'
                   f'以及在 NIST 公开的签名提交记录中按姓名查找；data/nist-signature-people.json。'
                   f'含一张图，比较这些链在用或提议的方案的公钥大小和签名大小：https://balance0014.github.io/post-quantum-blockchains/zh/designers/#sig-sizes')
         zh_llms.write_text(zh_llms.read_text(encoding='utf-8').replace('\n## 数据', zh_add + '\n\n## 数据', 1), encoding='utf-8')
@@ -4188,7 +4273,7 @@ def main():
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
-            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
+            'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),

@@ -1,0 +1,203 @@
+{
+ "date": "2026-12-24",
+ "kind": "corrections",
+ "version": "0.7.34",
+ "about": "What readers who had not written the pages found on 2026-12-24 in ten chain pages, each point read at its source before it was changed. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Eight chain pages corrected and completed after a second reading",
+  "zh": "复读之后更正、补全 8 条链的页面"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "which unspent addresses hide their key",
+    "zh": "写清哪些地址没花过就不公开公钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said any address that has never spent hides its public key. That holds for addresses starting with 1, 3 or bc1q; Taproot (bc1p) and P2PK outputs show it from the start.",
+     "zh": "更正：页面原来写从没花过币的地址都不公开公钥。这只对 1、3、bc1q 开头的地址成立；Taproot（bc1p）和 P2PK 一开始就公开。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "a draft store for account keys",
+    "zh": "账户密钥库的草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: EIP-8571, a shared key store, merged as a Draft.",
+     "zh": "补上 2026-12-23 一行：共用密钥库 EIP-8571 以草案状态合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: Circle's PQ Registry, a third party's record of post-quantum keys.",
+     "zh": "补上 2026-12-18 一行：第三方 Circle 的抗量子公钥登记处。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the leanSPHINCS row gave the parameters of the 21 December draft; it now gives those the developer network runs.",
+     "zh": "更正：leanSPHINCS 一行原来写的是 12 月 21 日草案的参数，现在写开发网络在跑的参数。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "mainnet target added: January 2027",
+    "zh": "补上主网目标：2027 年 1 月"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: both schemes were marked proposed. Contracts on the Chapel testnet can check them since 21 December.",
+     "zh": "更正：两种方案原来标为提案中；2026-12-21 起 Chapel 测试网的合约已经能验证。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: stage 2 was reached on 3 December, when BEP-736 was first merged; the page gave 14 December.",
+     "zh": "更正：到阶段 2 的日期是 2026-12-03（BEP-736 首次合并），页面原来写 2026-12-14。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said mainnet had no date. BNB Chain's documentation has given a target since 17 December: mid to late January 2027, exact time to be announced.",
+     "zh": "更正：页面原来写主网没有日期。BNB Chain 的官方文档自 2026-12-17 起写着目标：2027 年 1 月中下旬，具体时间另行公布。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "dates of the AlphaNet key types",
+    "zh": "更正 AlphaNet 各种密钥的启用日"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: UOV, Falcon-512 and SHRINCS were enabled on AlphaNet on 4, 7 and 11 December; the page gave 13 December for all three.",
+     "zh": "更正：UOV、Falcon-512、SHRINCS 分别在 2026-12-04、12-07、12-11 在 AlphaNet 启用；页面原来都写 12-13。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: accounts could sign with post-quantum keys from 3 December; the page gave 16 December, the day the report was updated.",
+     "zh": "更正：账户从 2026-12-03 起就能用抗量子密钥签名；页面原来写的 12-16 是报告更新日。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "validator key registration merged",
+    "zh": "验证者登记密钥的代码合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 23 Dec 2026 row: solana-sdk #1142, validator registration of ML-DSA-44 keys.",
+     "zh": "补上 2026-12-23 一行：solana-sdk #1142，验证者登记 ML-DSA-44 密钥。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: the Foundation's Post-Quantum Working Group.",
+     "zh": "补上 2026-12-09 一行：基金会的抗量子工作组。"
+    },
+    {
+     "field": "latest",
+     "en": "The text of 23 Dec 2026 now names the merged code.",
+     "zh": "2026-12-23 的最新进展改为已合并的代码。"
+    },
+    {
+     "field": "data",
+     "en": "Squads' post-quantum multisig on mainnet, as the Foundation lists it, replaces an older report.",
+     "zh": "Squads 主网抗量子多签改用基金会公布的说法，替掉旧的一条。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "accounts can record a post-quantum key",
+    "zh": "账户可以登记抗量子公钥"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: Circle's PQ Registry on Arc mainnet.",
+     "zh": "补上 2026-12-18 一行：Circle 的 PQ Registry 在 Arc 主网上线。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    },
+    {
+     "field": "data",
+     "en": "What holders can do now names the registry and what it does not do.",
+     "zh": "持币人现在能做什么：写上登记处，以及它不做什么。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "encrypted deposits scheduled too",
+    "zh": "私密存入的加密也已排期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 22 Dec 2026 row: TIP-1196, quantum-resistant encryption of deposits into private zones, scheduled for T15.",
+     "zh": "补上 2026-12-22 一行：TIP-1196，私密区存入的抗量子加密，排在 T15。"
+    },
+    {
+     "field": "data",
+     "en": "The two target dates now say which is the testnet and which is mainnet.",
+     "zh": "两个目标日期现在写明哪个是测试网、哪个是主网。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "new signature format merged as a draft",
+    "zh": "新的签名格式以草案合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The CAP-0091 row now says the draft is merged (24 Dec 2026).",
+     "zh": "CAP-0091 一行改为已合并（2026-12-24），状态仍是草案。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 Dec 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "the Epoch project and its target added",
+    "zh": "补上 Epoch 项目和它的目标"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 1 Oct 2026 row: Shielded Labs starts Epoch and targets an implementation by the end of 2027.",
+     "zh": "补上 2026-10-01 一行：Shielded Labs 启动 Epoch，目标 2027 年底前做出实现。"
+    }
+   ]
+  }
+ ]
+}
