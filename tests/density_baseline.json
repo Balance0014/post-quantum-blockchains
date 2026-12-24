@@ -340,7 +340,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 3,
-  "phrases": 2,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 2
  },
@@ -724,7 +724,7 @@
   "chips_card": 0,
   "ext_links": 36,
   "long": 2,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1002,7 +1002,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 56,
   "long": 1,
   "phrases": 0,
   "repeated": 1,
@@ -1042,8 +1042,8 @@
  },
  "en /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 28,
-  "long": 19,
+  "ext_links": 30,
+  "long": 20,
   "phrases": 3,
   "repeated": 2,
   "src_alone": 0
@@ -1556,7 +1556,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 4,
-  "phrases": 9,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1676,7 +1676,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 3,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1796,7 +1796,7 @@
   "chips_card": 0,
   "ext_links": 36,
   "long": 2,
-  "phrases": 8,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1860,7 +1860,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 12,
-  "phrases": 14,
+  "phrases": 15,
   "repeated": 0,
   "src_alone": 3
  },
@@ -2074,7 +2074,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 53,
+  "ext_links": 56,
   "long": 1,
   "phrases": 1,
   "repeated": 1,
@@ -2114,8 +2114,8 @@
  },
  "zh /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 28,
-  "long": 14,
+  "ext_links": 30,
+  "long": 15,
   "phrases": 4,
   "repeated": 1,
   "src_alone": 0

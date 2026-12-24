@@ -70,10 +70,10 @@ test.describe('The stream', () => {
   test('The week\'s stage changes stand first, are those in the data, and mark one entry each', async ({ page, u }) => {
     await page.goto(u('changes/'));
     const want = await page.evaluate(() => { const D = window.PQ, lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10); return D.stage90.filter((s) => (s.event || s.date) > lo).map((s) => [s.id, s.from, s.to]); });
-    const got = await page.locator('.wk li').evaluateAll((l) => l.map((x) => [x.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), +x.querySelector('.wk-s b').textContent, +x.querySelector('.wk-s .badge').textContent.match(/\d/)[0]]));
+    const got = await page.locator('.week-c li').evaluateAll((l) => l.map((x) => [x.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), +x.querySelector('.wk-s b').textContent, +x.querySelector('.wk-s .badge').textContent.match(/\d/)[0]]));
     expect(got).toEqual(want.slice(0, 8));
-    if (want.length) expect(+(await page.locator('.wk h2').textContent()).match(/\d+/)[0] || 0).toBeGreaterThan(0);
-    expect(await page.evaluate(() => document.querySelector('.wk').getBoundingClientRect().top < document.querySelector('.upd-tabs').getBoundingClientRect().top)).toBe(true);
+    if (want.length) expect(+(await page.locator('.week-c h2').textContent()).match(/\d+/)[0] || 0).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.querySelector('.week-c').getBoundingClientRect().top < document.querySelector('.upd-tabs').getBoundingClientRect().top)).toBe(true);
     const marks = await page.locator('#stream .upd-mv').evaluateAll((l) => l.map((x) => x.closest('.upd').id));
     expect(new Set(marks).size).toBe(marks.length);
     expect(marks.length).toBeLessThanOrEqual(await page.evaluate(() => window.PQ.stage90.length));

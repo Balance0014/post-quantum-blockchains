@@ -2160,7 +2160,7 @@ const consMain = () => CONS_MAIN || (CONS_MAIN = CONS.filter((v) => v !== "unver
 const consOther = () => [...CONS.filter((v) => !consMain().includes(v)), ...CONS_OFF].filter((v) => consN(v));
 const consOtherDef = () => { const o = consOther(), J = lang === "zh" ? "、" : ", ";
   return [o.filter((v) => !CONS_OFF.includes(v)).map((v) => evLab("consensus", v)).join(J), ...o.filter((v) => CONS_OFF.includes(v)).map((v) => `${evLab("consensus", v)}${CO()}${evDef("consensus", v)}`)].filter(Boolean).join("\n"); };
-const consShort = (v) => v === "other" ? L("cons_other") : v; /* the chip shows the short form (PoS); its tip the full name and meaning */
+const consShort = (v) => v === "other" ? L("cons_other") : v === "Hybrid" ? "PoW + PoS" : v; /* the chip shows the short form (PoS); its tip the full name and meaning */
 function consSel() {
   const vals = [...consMain(), "other"], all = vals.map((v) => `${F.cons.lab(v)}${CO()}${v === "other" ? consOther().map((x) => evLab("consensus", x)).join(lang === "zh" ? "、" : ", ") : F.cons.def(v)}`).join("\n");
   return `<div class="frow" role="group" aria-label="${esc(L(LAB.cons))}"><span class="lab">${esc(L(LAB.cons))}${info(all, L(LAB.cons))}</span><div class="fopts">${fbtn("cons", null, esc(L("any")))}${vals.map((v) => fbtn("cons", v, esc(consShort(v)), `${F.cons.lab(v)}${CO()}${F.cons.def(v)}`)).join("")}</div></div>`;
@@ -4107,7 +4107,7 @@ const WK_N = 8;
 function weekHTML() {
   const S9 = D.stage90 || [], lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10), day = (s) => s.event || s.date, W = S9.filter((s) => day(s) > lo);
   if (!S9.length) return "";
-  return `<section class="card wk" aria-labelledby="wk-h"><h2 id="wk-h">${esc(W.length ? L("wk_h")(new Set(W.map((s) => s.id)).size) : L("wk_0"))}</h2>${W.length ? `<ul>${W.slice(0, WK_N).map((s) => `<li><span class="wk-c">${chainLink(chainById(s.id), 24)}<span class="wk-d">${esc(dayShort(day(s)))}</span></span><span class="wk-s"><b class="mono">${s.from}</b><i aria-hidden="true">→</i>${badge(s.to)}</span></li>`).join("")}</ul>` : `<p class="note-small">${esc(L("wk_last")(fmtDate(day(S9[0]))))}</p>`}<p class="wk-a"><a href="${href("changes/")}#stages" data-tos>${esc(L("wk_all"))}${lang === "zh" ? `（${S9.length}）` : ` (${S9.length})`} →</a></p></section>`;
+  return `<section class="card week-c" aria-labelledby="wk-h"><h2 id="wk-h">${esc(W.length ? L("wk_h")(new Set(W.map((s) => s.id)).size) : L("wk_0"))}</h2>${W.length ? `<ul>${W.slice(0, WK_N).map((s) => `<li><span class="wk-c">${chainLink(chainById(s.id), 24)}<span class="wk-d">${esc(dayShort(day(s)))}</span></span><span class="wk-s"><b class="mono">${s.from}</b><i aria-hidden="true">→</i>${badge(s.to)}</span></li>`).join("")}</ul>` : `<p class="note-small">${esc(L("wk_last")(fmtDate(day(S9[0]))))}</p>`}<p class="wk-a"><a href="${href("changes/")}#stages" data-tos>${esc(L("wk_all"))}${lang === "zh" ? `（${S9.length}）` : ` (${S9.length})`} →</a></p></section>`;
 }
 function updDays(rows) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;

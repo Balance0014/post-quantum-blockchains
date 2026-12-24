@@ -201,6 +201,37 @@
    }
   },
   {
+   "id": "firo",
+   "group": "classical",
+   "stage": 1,
+   "theft": {
+    "en": "Possible. Neither transparent coins nor Spark, its private part, has post-quantum protection yet.",
+    "zh": "有可能。透明币和隐私部分 Spark 都还没有抗量子保护。",
+    "src": [
+     {
+      "href": "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   },
+   "past": {
+    "en": "A risk, the team says: linkable data recorded today could be used later. It is weighing ways to reduce it.",
+    "zh": "团队自己说有这个风险：现在被记录下来的、能关联的数据，以后可能被利用。它在考虑怎么减轻。",
+    "src": [
+     {
+      "href": "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260",
+      "text": {
+       "en": "source",
+       "zh": "出处"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "beldex",
    "group": "classical",
    "stage": 1,
@@ -372,8 +403,7 @@
   "Pirate Chain",
   "Nockchain",
   "Verge",
-  "Epic Cash",
-  "Firo"
+  "Epic Cash"
  ],
  "not_checked_src": {
   "href": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=privacy-coins&order=market_cap_desc&per_page=10",

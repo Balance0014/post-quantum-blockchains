@@ -40303,8 +40303,8 @@
     "zh": "Syscoin 开发者为 SHRINCS 支付和抗量子 ChainLocks 提交了 PR（未合并），并在官方文档中说明了设计。尚未合并或启用。"
    },
    "algo": {
-    "en": "None yet (in development: SHA-256 SHRINCS for payments and finality votes)",
-    "zh": "尚无（开发中：支付和终局投票用 SHA-256 SHRINCS）"
+    "en": "None yet (in development: hash-based SHRINCS with SHA-256 for payments and finality votes)",
+    "zh": "尚无（开发中：支付和终局投票用基于哈希的 SHRINCS，配 SHA-256）"
    },
    "algo_chips": [
     "nonstd"
@@ -40431,7 +40431,7 @@
     {
      "scheme": "SHRINCS",
      "family": "hash",
-     "params": "SHRINCS with SHA-256 (548 B compact, 5777 B stateless signature)",
+     "params": "SHRINCS, SHA-256 (548 B / 5777 B)",
      "param_std": false,
      "track": "var",
      "role": "proposed",
@@ -40879,8 +40879,8 @@
    "coingecko_id": "coredaoorg",
    "stage": 1,
    "stage_basis": {
-    "en": "Core's official X account set out a post-quantum upgrade plan on 19 March 2026: NIST algorithms, with both signatures during the transition. No code, proposal or test network was found.",
-    "zh": "Core 官方 X 账号 2026 年 3 月 19 日发布抗量子升级计划：采用 NIST 算法，过渡期两种签名并用。没查到代码、提案或测试网。"
+    "en": "Core's official X account set out a post-quantum upgrade plan on 19 Mar 2026: NIST algorithms, with both signatures during the transition. No code, proposal or test network was found.",
+    "zh": "Core 官方 X 账号于 2026-03-19 发布抗量子升级计划：采用 NIST 算法，过渡期两种签名并用。没查到代码、提案或测试网。"
    },
    "algo": {
     "en": "None yet (planned: NIST post-quantum algorithms, none named)",
@@ -41037,8 +41037,8 @@
    "coingecko_id": "qubic-network",
    "stage": 1,
    "stage_basis": {
-    "en": "Qubic's official X account said on 6 December 2026 it is preparing to move to post-quantum cryptography. No algorithm, code or test network was found.",
-    "zh": "Qubic 官方 X 账号 2026 年 12 月 6 日表示正准备转向抗量子密码，每位持币人都需要迁移。没查到算法名称、代码或测试网。"
+    "en": "Qubic's official X account said on 6 Dec 2026 it is preparing to move to post-quantum cryptography. No algorithm, code or test network was found.",
+    "zh": "Qubic 官方 X 账号于 2026-12-06 表示正准备转向抗量子密码，每位持币人都需要迁移。没查到算法名称、代码或测试网。"
    },
    "algo": {
     "en": "None yet (migration announced; no algorithm named)",

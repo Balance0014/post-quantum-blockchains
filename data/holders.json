@@ -3460,8 +3460,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Proposals are drafts; transactions still use ECDSA.",
-   "zh": "提案还是草案，交易仍用 ECDSA 签名。"
+   "en": "The proposals are still drafts, with no test network to try them on.",
+   "zh": "提案还是草案，还没有测试网能试。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3529,8 +3529,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "This is research and planning only.",
-   "zh": "目前只是研究和规划。"
+   "en": "This is research and planning only; coins still rely on elliptic curves.",
+   "zh": "目前只是研究和规划，动用币仍依赖椭圆曲线。"
   },
   "signs": {
    "en": "ECDSA (secp256k1) and Spark proofs",

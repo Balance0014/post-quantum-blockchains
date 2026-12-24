@@ -2,6 +2,32 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.33 — December 24, 2026
+
+The list of chains starts on the first screen and fits many more chains on it, the header has room to breathe, and seven chains are new. The changes to the pages come from measuring ours against large data and developer sites, side by side.
+
+**The site**
+
+- The list starts on the first screen. On a phone a chain takes one short row instead of a card, so all chains fit in about 9 screens instead of 24; on a computer the rows are lower too. "Details" brings the longer rows back, and the choice is remembered.
+- A strip at the top of the home page shows how many rated chains stand at each stage; a tap on a stage filters the list.
+- One row of filters, the stages, stands over the list, with a choice for stages 4 and 5 together; the rest is under "More filters".
+- The Updates page opens with the stage changes of the past week and has a tab for stage changes alone.
+- Comparing takes one tap: the compare page offers ready pairs, and a chain page has a Compare button.
+- On a chain page the stage stands beside the name, on phones too.
+- The header: the menu stands in the middle with open space on both sides, on the same spot of every page; the tools at the right are plain icons, and only the search has a frame.
+
+**New on the chain pages**
+
+- New: IoTeX at stage 2 (five draft proposals merged on 16 December, part of the code merged, nothing switched on). At stage 1: Casper, Syscoin, Firo, Nexa, Core and Qubic, which have published plans or first code.
+- Aragon, a third party, says its post-quantum multisig for teams is live on Ethereum, Polygon and Monad (22 December). It does not change a stage.
+- Sei Labs reported its own benchmark with ML-DSA-44 and 40 validators (23 December); it is not a public testnet. ML-DSA-44 is switched on in Aptos's devnet, and still off on its testnet and mainnet.
+- Aztec's roadmap gives two dates for full post-quantum security, the first quarter of 2027 and the end of 2027; the page now says so.
+- "On X" has 26 more posts by official accounts and core developers, with the first ones for Hyperliquid, Neo, Dash and Aztec.
+
+**Under the hood**
+
+- Older data versions keep their files, and pictures only for the first version of a month, so the site grows much more slowly.
+
 ## 0.7.32 — December 24, 2026
 
 Every one of the 121 chain pages has now been read sentence by sentence against its sources, twice, by people who did not write it. Six chains change stage, all upward, and many dates, figures and missed steps are corrected. Three chains are new: Midnight, Arc and Tempo. The light theme is redesigned, long pages are easier to read, and one picture shows the progress of all rated chains.
