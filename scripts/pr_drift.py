@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PR_URL = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/pull/(\d+)(?:[/#?].*)?$')
 MR_URL = re.compile(r'https://(gitlab\.[A-Za-z0-9.-]+)/([A-Za-z0-9_./-]+?)/-/merge_requests/(\d+)(?:[/#?].*)?$')
 # "not merged", "not yet merged", "unmerged", "without merge", "without merging", "none merged", "none of them is merged",
-# "no pull request merged" say a pull request is not merged
+# "no pull request merged", "no post-quantum code merged" (12-24: the hyphen made this one read as merged) say a pull request is not merged
 NOT_MERGED = re.compile(r'\bnot (?:yet )?merged\b|\bunmerged\b|\bwithout merg|\bnone (?:of them )?(?:(?:is|are|was|were|has been|have been) )?(?:yet )?merged\b'
-                        r'|\bno [\w ]{0,30}?merged\b', re.I)
+                        r'|\bno [\w -]{0,40}?merged\b', re.I)
 # a title or a name quoted in the text ("... (DRAFT)") is not the state of the pull request
 QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d|\u300c[^\u300d]*\u300d')
 # a GitHub draft, as the site writes it: "Draft pull request", "as a Draft pull request", "(draft, open)", "draft, open"

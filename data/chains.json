@@ -21549,7 +21549,7 @@
    },
    "latest_step": {
     "date": "2026-12-22",
-    "text": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
+    "text": "PIP-4, a draft in an open pull request, proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
     "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种哈希签名 FXMSS。",
     "pq": "core",
     "news": {
@@ -21644,7 +21644,7 @@
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "primary",
-     "name": "PIP-4 (draft, open) proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
+     "name": "PIP-4, a draft in an open pull request, proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
      "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种哈希签名 FXMSS。",
      "status": {
       "en": "Open pull request; not merged",

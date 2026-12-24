@@ -18,7 +18,8 @@ def m(status, name='A pull request.'):
 class Read(unittest.TestCase):
     def test_none_merged_is_not_merged(self):
         for t in ('Open pull requests; none merged', 'Open; none of them is merged', 'Open, not yet merged',
-                  'Open pull request, not merged', 'Unmerged draft', 'Open; no pull request merged'):
+                  'Open pull request, not merged', 'Unmerged draft', 'Open; no pull request merged',
+                  'Open pull request; no post-quantum code merged'):
             self.assertEqual(P.stored_state(m(t))[0], 'open', t)
 
     def test_merged_and_closed(self):
