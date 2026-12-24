@@ -39,7 +39,8 @@ class DarkTheme(unittest.TestCase):
             self.assertGreaterEqual(contrast(CHOSEN['--line-3'], CHOSEN[on]), 3, 'the edge of a field (WCAG 1.4.11)')
 
     def test_type_scale(self):
-        size = {k: float(v) for k, v in re.findall(r'--t-(xs|sm|md|base):([\d.]+)px', CSS)}
+        # the first place each is set is the page's own scale; the header sets smaller ones for itself further down
+        size = {k: float(v) for k, v in reversed(re.findall(r'--t-(xs|sm|md|base):([\d.]+)px', CSS))}
         self.assertEqual({'xs': 13, 'sm': 14, 'md': 15, 'base': 16}, size)
 
 
