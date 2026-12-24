@@ -473,6 +473,10 @@
   "naoris": {
    "github": "naorisprotocol",
    "src": "https://www.naox.org/favicon-180.png"
+  },
+  "blazar-bot-chain": {
+   "github": "cannergtfo-commits",
+   "src": "https://raw.githubusercontent.com/cannergtfo-commits/blazar-bot-chain/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-miner-ui/assets/favicon.svg"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

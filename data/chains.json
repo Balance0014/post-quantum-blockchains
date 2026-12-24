@@ -38166,6 +38166,225 @@
     "en": "Planned for the public mainnet: governance could move validators to their SLH-DSA backup keys without a hard fork. We could not check it.",
     "zh": "计划随公开主网提供：治理可以让验证者换用 SLH-DSA 备用密钥，不用硬分叉。我们没法核实。"
    }
+  },
+  {
+   "id": "blazar-bot-chain",
+   "name": "Blazar Bot Chain",
+   "zh_name": null,
+   "aliases": [
+    "BBC",
+    "Blazar"
+   ],
+   "pinyin": [],
+   "ticker": "BBC",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "stage_basis": {
+    "en": "Blazar Bot Chain's consensus code has accepted only ML-DSA-65 signatures since its beta mainnet started on 14 December 2026; it never had an older account type.",
+    "zh": "Blazar Bot Chain 的共识代码自 2026-12-14 测试版主网启动起只接受 ML-DSA-65 签名，从来没有更早的账户类型。"
+   },
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204, standard parameters): the only signature that can spend coins; two separate libraries must both accept it",
+    "zh": "ML-DSA-65（FIPS 204，标准参数）：唯一能花费币的签名；要两套不同的程序库都验证通过"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
+   },
+   "holder_can_use_today": {
+    "en": "Every coin on Blazar Bot Chain is spent with an ML-DSA-65 signature; the chain accepts no other signature type.",
+    "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "An account can replace its key and keep its address. A second scheme, SLH-DSA, has a reserved number; switching it on needs a network upgrade.",
+    "zh": "账户可以换密钥，地址不变。第二种方案 SLH-DSA 预留了编号，要做网络升级才能启用。"
+   },
+   "note": {
+    "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. Its two wallet apps are closed source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
+    "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。两个钱包应用不公开源码。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+   },
+   "four": {
+    "today": {
+     "en": "Every coin on Blazar Bot Chain is spent with an ML-DSA-65 signature; the chain accepts no other signature type.",
+     "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
+    },
+    "watch": {
+     "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. Its two wallet apps are closed source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
+     "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。两个钱包应用不公开源码。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+    },
+    "can": {
+     "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose.",
+     "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。"
+    },
+    "next": {
+     "en": "An independent audit, a second block explorer, and SLH-DSA, which has a reserved number and is not active.",
+     "zh": "独立审计、第二个区块浏览器，以及只预留了编号、还没有启用的 SLH-DSA。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-14",
+    "text": "Blazar Bot Chain started its beta mainnet, where only ML-DSA-65 signatures can spend coins.",
+    "zh": "Blazar Bot Chain 启动测试版主网，只有 ML-DSA-65 签名能花费币。",
+    "pq": "core",
+    "news": {
+     "en": "Blazar Bot Chain started its beta mainnet, where only quantum-resistant ML-DSA-65 signatures can spend coins.",
+     "zh": "Blazar Bot Chain 启动测试版主网，只有抗量子的 ML-DSA-65 签名能花费币。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-14",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Blazar Bot Chain started its beta mainnet, where only ML-DSA-65 signatures can spend coins.",
+     "zh": "Blazar Bot Chain 启动测试版主网，只有 ML-DSA-65 签名能花费币。",
+     "status": {
+      "en": "Live, beta",
+      "zh": "运行中，测试版"
+     },
+     "source_url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L231",
+     "verified": true,
+     "news": {
+      "en": "Blazar Bot Chain started its beta mainnet, where only quantum-resistant ML-DSA-65 signatures can spend coins.",
+      "zh": "Blazar Bot Chain 启动测试版主网，只有抗量子的 ML-DSA-65 签名能花费币。"
+     },
+     "pq": "core"
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "cannergtfo-commits/blazar-bot-chain at 7e67347: crates/bbc-crypto/src/sig.rs, bbc-types/src/params.rs and tx.rs, bbc-runtime/src/lib.rs and genesis.rs, bbc-consensus/src/emission.rs and coinbase.rs, bbc-p2p/src/transport.rs, SPEC.md, SECURITY.md, docs/ML-DSA-PREMAINNET.md",
+    "explorer.blazarforce.net on 2026-12-24: every block from 0 to 25,484 read in order, no gap; genesis id equal to the constant in the code",
+    "Signature size on chain worked out from the gas of transfer 822445413578ebdaa21b423a31f0fcf914d7bf96174b947e24d45b3b48a471e8 (3,309 bytes); the explorer does not show raw transactions",
+    "CoinGecko search \"blazar\" on 2026-12-24: no result, so coingecko_id is null"
+   ],
+   "sources": [
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L47-L50",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L86-L137",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L231",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md#L16-L18",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/docs/ML-DSA-PREMAINNET.md#L9-L12"
+   ],
+   "extra_sources": [
+    {
+     "label": "transport.rs: hybrid X25519MLKEM768 key exchange, and temporary self-signed certificates",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-p2p/src/transport.rs#L44-L48"
+    },
+    {
+     "label": "SPEC.md: key rotation with the address unchanged",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/SPEC.md#L157"
+    }
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.blazarforce.net/api/status",
+     "steps": [
+      {
+       "url": "https://explorer.blazarforce.net/api/status",
+       "extract": {
+        "height": "tip.height",
+        "time": "tip.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 30,
+    "block_interval_source": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L374",
+    "source_kind": "project",
+    "probe_source": "The project's own block explorer; no other explorer was found (2026-12-24).",
+    "view_url": "https://explorer.blazarforce.net/"
+   },
+   "code": {
+    "repo": "cannergtfo-commits/blazar-bot-chain"
+   },
+   "last_reviewed": "2026-12-24",
+   "intro": {
+    "en": "Blazar Bot Chain (BBC) is a proof-of-work chain for AI agents and blockchain games, with smart contracts, tokens and NFTs. Its beta mainnet started on 14 December 2026. The project states no pre-mine and no team allocation, and the genesis code refuses any.",
+    "zh": "Blazar Bot Chain（BBC）是面向 AI 代理和链上游戏的工作量证明链，支持智能合约、代币和 NFT。测试版主网于 2026 年 12 月 14 日启动。项目称没有预挖，也没有团队份额；创世代码也不接受任何预先分配。"
+   },
+   "intro_sources": [
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md#L3-L18",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-runtime/src/genesis.rs#L46-L48"
+   ],
+   "pq_mainnet_since": {
+    "date": "2026-12-14",
+    "basis": "genesis",
+    "event": {
+     "en": "Mainnet genesis time in the code: 2026-12-14 00:00 UTC.",
+     "zh": "代码写明的主网创世时间：2026-12-14 00:00 UTC。"
+    },
+    "source_url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L231",
+    "grade": "primary"
+   },
+   "migration": {
+    "value": "native",
+    "en": "A new chain that has signed this way since genesis; there are no classical-key coins to move.",
+    "zh": "新链自创世起就这样签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-runtime/src/genesis.rs#L46-L48",
+    "grade": "primary",
+    "date": "2026-12-14"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says its code was reviewed by AI and has not been independently audited.",
+    "zh": "项目说明代码由 AI 审查过，没有独立审计。",
+    "source_url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md#L10",
+    "grade": "primary"
+   },
+   "basis_cite": {
+    "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L47-L50",
+    "label": {
+     "en": "Consensus code: ML-DSA-65 is the only active scheme",
+     "zh": "共识代码：只启用 ML-DSA-65"
+    },
+    "supports": "The consensus code in which ML-DSA-65 is the only signature scheme that is active."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis, 2026-12-14",
+      "zh": "主网创世，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "since_tag": "genesis",
+     "source": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L16-L19",
+     "note": {
+      "en": "All accounts. Payment channels and node identity also use ML-DSA-65.",
+      "zh": "所有账户。支付通道和节点身份也用 ML-DSA-65。"
+     }
+    }
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-24",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-03-14",
+    "source": "https://explorer.blazarforce.net/",
+    "note": {
+     "en": "Mainnet started on 14 December 2026; only the project's own explorer was found. No responsible person or company is named; the project states no presale, no pre-mine and no team allocation.",
+     "zh": "主网 2026 年 12 月 14 日启动；只找到项目方自己的区块浏览器。没有写明负责人或公司；项目称没有预售、没有预挖、没有团队份额。"
+    }
+   }
   }
  ],
  "not_listed_reasons": {

@@ -2463,6 +2463,20 @@
      "zh": "供应上限补为「无上限」：Kusama 每年持续增发约 10% 的 KSM。"
     }
    ]
+  },
+  {
+   "chain": "blazar-bot-chain",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 24 Dec 2026. Entered as pending listing: its beta mainnet started on 14 December, so the 90 days are not reached yet.",
+     "zh": "2026-12-24 收录。列入待收录：测试版主网 12 月 14 日才启动，还没有满 90 天。"
+    }
+   ]
   }
  ]
 }

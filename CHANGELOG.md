@@ -25,6 +25,7 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - Naoris says a wallet can derive an ML-DSA-87 key from the 12-word phrase a holder already has; it runs only on its invite-only network (9 December). It also says each validator registers an SLH-DSA backup key (22 December). NEAR's command-line tool can open an account with an ML-DSA-65 key (22 December), and Canton's Wallet SDK 1.9.0 supports ML-DSA-65 keys (21 December).
 - Plans the pages had passed over: Canton adds ML-DSA-87, SLH-DSA and post-quantum encryption in the first half of 2027; Algorand protects existing application and LogicSig accounts later in the first quarter of 2027; Tezos plans post-quantum consensus for the upgrade after Vienna; Zodl plans post-quantum encryption and a new shielded pool for Zcash, with no dates. Ethereum Foundation researchers recommend Keccak-256 for hash-based signatures (24 November), and Nimiq gives post-quantum research a higher priority (23 December).
 - Targets taken from the projects' own roadmap pages: Avalanche's Quill and Aztec's Alpha V7 in the first quarter of 2027, a Monad testnet in January 2027. Verona published a roadmap on 16 December. Aztec said on 23 December that it moves to a zkVM.
+- Entered as pending listing: Blazar Bot Chain, a proof-of-work chain whose beta mainnet has accepted only ML-DSA-65 signatures since 14 December. It can be listed once it has run for 90 days, on 14 March 2027 at the earliest.
 - In all, 63 chains have new rows, each read at its source.
 - Eighteen pages now show a fact that stood only in the data files, where readers never saw it: Zano switched off its Gateway addresses in September after a flaw let someone mint coins and the chain was rolled back; Midstate's developer reset the chain in April; BTX closed its shielded pool in August; the time OKX had set for account tests on X Layer has passed without a release.
 
@@ -50,7 +51,7 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - The light theme has its own colours instead of a brightened copy of the dark one: clearer edges between cards, rows and the page, darker text, and stage and status colours checked for contrast in both languages.
 - Long pages read in a narrower column with their chapters beside it, and a row of chapters on phones. On a phone a chain page puts what holders have to do right after the answer.
 - The list of quantum-resistant blockchains opens with the 15 largest coins, each with a one-word answer and its stage. The menu also opens the comparison page, that list, the privacy coins and the layer 2s.
-- The dagger beside a stage is explained where it stands, and the data page says how its 121 chains split into rated and pending ones. "No commits in 90 days" says that it counts the main branch. Text at 150% no longer pushes a table or a button off a phone's screen.
+- The dagger beside a stage is explained where it stands, and the data page says how its chains split into rated and pending ones. "No commits in 90 days" says that it counts the main branch. Text at 150% no longer pushes a table or a button off a phone's screen.
 
 **Checks**
 

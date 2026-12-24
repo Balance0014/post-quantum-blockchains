@@ -3916,6 +3916,33 @@
     }
    },
    "status": "unknown"
+  },
+  "blazar-bot-chain": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 25495,
+    "time_utc": "2026-12-24T00:23:17Z",
+    "queried_at_utc": "2026-12-24T00:24:48Z",
+    "age_minutes": 1.5,
+    "source": "https://explorer.blazarforce.net/api/status",
+    "reads": 2,
+    "heights_seen": [
+     25495
+    ]
+   },
+   "code": {
+    "repo": "cannergtfo-commits/blazar-bot-chain",
+    "release": "v0.1.0-beta.2",
+    "release_date": "2026-12-21",
+    "tag_only": true,
+    "branch": "main",
+    "commits_90d": 373,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-24T00:25:15Z",
+    "last_commit": "2026-12-21"
+   },
+   "status": "ok"
   }
  }
 }

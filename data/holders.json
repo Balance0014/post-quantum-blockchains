@@ -3325,5 +3325,28 @@
    "en": "ML-DSA-87, per the project’s site",
    "zh": "ML-DSA-87（据项目官网）"
   }
+ },
+ "blazar-bot-chain": {
+  "today": {
+   "en": "Every coin on Blazar Bot Chain is spent with an ML-DSA-65 signature; the chain accepts no other signature type.",
+   "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
+  },
+  "signal": {
+   "en": "An independent audit, a second block explorer, and SLH-DSA, which has a reserved number and is not active.",
+   "zh": "独立审计、第二个区块浏览器，以及只预留了编号、还没有启用的 SLH-DSA。"
+  },
+  "action": {
+   "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose.",
+   "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "The chain accepts only ML-DSA-65 signatures.",
+   "zh": "链只接受 ML-DSA-65 签名。"
+  },
+  "signs": {
+   "en": "ML-DSA-65",
+   "zh": "ML-DSA-65"
+  }
  }
 }

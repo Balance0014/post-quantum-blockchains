@@ -4192,6 +4192,40 @@
    "sources": [
     "https://www.naox.org/build"
    ]
+  },
+  "blazar-bot-chain": {
+   "name": "Blazar Bot Chain",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work (ProgPoW 0.9.4 variant)",
+   "supply_cap": 20890000,
+   "supply_cap_approx": true,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "2.5 BBC per block after a slow start of 86,400 blocks, halving every 4,200,000 blocks; no tail issuance. Half of each base fee goes to miners and half to a staking vault.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md",
+     "quote": "ProgPoW 0.9.4 proof of work"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-consensus/src/emission.rs#L11",
+     "quote": "total issuance converges to about 20.89 M BBC"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L381",
+     "quote": "halving_interval: 4_200_000"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-consensus/src/coinbase.rs#L9",
+     "quote": "Nothing is burned."
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-24"
   }
  }
 }
