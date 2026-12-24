@@ -18,11 +18,13 @@ const put = (id, html) => { if (HYD) return; let h = noTermTabs(zhKeep(oneDateSt
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
   if (PRE) OUT[id] = h.includes("<pre") ? h : h.replace(/\n[ \t]+(?=<)/g, "\n"); /* the built page drops the template's indentation (a line break still separates the tags, so nothing renders differently): the home page's size limit is tight */
-  else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
+  else wordsIn(document.getElementById(id), h); };
 /* Text the page writes after it has loaded goes through here, not straight to innerHTML: Chinese line breaks (zhKeep) and one date style (oneDateStyle)
    are applied the way put() applies them to the page, so a line cannot end on "第" with its number on the next. tests/test_html_writes.py fails on a
    direct write. */
-const setHTML = (el, h) => { el.innerHTML = zhKeep(oneDateStyle(el.closest("table") || el.tagName === "TBODY" ? noTermTabs("<table>" + h + "</table>").slice(7, -8) : h)); }; /* html-ok */
+const setHTML = (el, h) => wordsIn(el, zhKeep(oneDateStyle(el.closest("table") || el.tagName === "TBODY" ? noTermTabs("<table>" + h + "</table>").slice(7, -8) : h)));
+/* written, then the words of its Chinese headings are marked as those of the built page are (words.html) */
+function wordsIn(el, h) { el.innerHTML = h; /* html-ok: put() and setHTML() */ if (window.PQ_W) window.PQ_W(el); }
 /* the contents list is a rail at the right on a wide screen: it spans exactly the rows of the blocks beside it. It spanned 99 rows
    once (12-09); the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/. The rows are
    counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
@@ -3489,7 +3491,7 @@ function renderHome() {
   /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
      otherwise, with "Did you mean" above it) */
   q.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.isComposing || !norm(q.value)) return;
+    if (e.key !== "Enter" || !norm(q.value)) return;
     e.preventDefault();
     const r = find(q.value);
     if (r.go) { location.href = chainURL(r.go.id); return; }
@@ -6734,6 +6736,9 @@ function cmpFlip(draw) {
 }
 
 /* Enter commits a box: WebKit fires no change event for Enter in a search box; leaving the box does. Every box that acts on "change" takes it */
+/* a key that belongs to a Chinese, Japanese or Korean word still being typed is the input method's, not the page's: no box on the site sees it
+   (12-24: Enter over unfinished pinyin added a chain to the comparison). 229 with "Enter": Safari ends the word before it sends the key */
+if (!PRE) window.addEventListener("keydown", (e) => { if (e.isComposing || (e.keyCode === 229 && e.key === "Enter")) e.stopImmediatePropagation(); }, true);
 function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); }
 let cmpIds = []; /* the chains on the comparison now: two quick presses on × both count (the second reads this, not the list it was drawn with) */
 let cmpPop = false, cmpNext = false; /* cmpNext: a chain was just added from the box, which keeps the focus */
@@ -7105,7 +7110,6 @@ function fdBuild() {
   const inp = d.querySelector("#fd-q"), ul = d.querySelector("#fd-l");
   inp.addEventListener("input", () => fdDraw());
   inp.addEventListener("keydown", (e) => {
-    if (e.isComposing) return;
     const n = FD.rows.length;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) fdMark(e.key === "ArrowDown" ? (FD.act + 1) % n : (FD.act <= 0 ? n - 1 : FD.act - 1)); }
     else if (e.key === "Enter") { e.preventDefault(); if (FD.act >= 0) fdGo(FD.rows[FD.act]); else if (FD.go) fdGo(FD.go); }

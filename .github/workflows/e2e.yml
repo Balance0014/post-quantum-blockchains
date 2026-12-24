@@ -29,14 +29,15 @@ jobs:
           node-version: '22'
       - name: 'Every workflow file parses (a file GitHub cannot read runs none of its checks and cannot report it itself)'
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
-      - name: Build the website under its published path
-        run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
+      - name: 'Build the website under its published path, and beside it a second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
+        run: |  # both at once since 0.7.35 (one after the other: 5 minutes)
+          python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve" & second=$!
+          python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
+          wait "$second"
       - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: 'A second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
-        run: python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve"
       - name: Pack the built site for the test jobs
         run: tar -cf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP" serve
       - uses: actions/upload-artifact@v4
@@ -45,11 +46,10 @@ jobs:
           path: ${{ runner.temp }}/site.tar
           compression-level: 0
           retention-days: 1
-  # One job per engine, project and shard, side by side; each job installs only its own browser (欠账总表 §5.4). Per project the
-  # tests took (test-minutes on 0.7.10, a run of 4 workers): Chromium 6 to 8 each, Firefox 8 (English) and 12 (Chinese), WebKit 18 to
-  # 20 each; WebKit runs in 6 shards over both projects (4 until 0.7.29: a shard took 18 to 30 minutes and on 12-22 hit the 30-minute limit) (the way it ran on 0.7.10: its Back-navigation tests fail in WebKit when the
-  # two projects are split apart, 12-16), Firefox runs in 3 shards per language and the Chinese phone in 2 since 0.7.34 (a round took 33 minutes, 25 of them the slowest shard; 19 jobs, one below the 20 that GitHub runs at a time) (Playwright --shard, test by test; English ran whole until 0.7.29, when it took 19 to 30 minutes and on 12-22 hit the 30-minute limit) and Chromium whole. Every
-  # test still runs once: the shards of a project add up to the project, and the projects add up to the eight.
+  # One job per engine, project and shard, side by side (19 jobs; 20 is GitHub's limit); each job installs only its own browser.
+  # The shares follow the minutes measured on 24 December (four workers a job): a file named in ONE_LANGUAGE in
+  # tests/e2e/playwright.config.js runs in en-desktop, zh-phone, firefox-zh-desktop and webkit-en-iphone only, so those four are the
+  # long ones. WebKit's two projects stay in one group: its Back tests fail when they are split apart (16 December).
   e2e:
     name: e2e (${{ matrix.id }})
     needs: build
@@ -72,12 +72,12 @@ jobs:
           - { id: webkit 4/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=4/6' }
           - { id: webkit 5/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=5/6' }
           - { id: webkit 6/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=6/6' }
-          - { id: firefox en-desktop 1/3, engine: firefox, args: '--project=firefox-en-desktop --shard=1/3' }
-          - { id: firefox en-desktop 2/3, engine: firefox, args: '--project=firefox-en-desktop --shard=2/3' }
-          - { id: firefox en-desktop 3/3, engine: firefox, args: '--project=firefox-en-desktop --shard=3/3' }
-          - { id: firefox zh-desktop 1/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/3' }
-          - { id: firefox zh-desktop 2/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/3' }
-          - { id: firefox zh-desktop 3/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=3/3' }
+          - { id: firefox en-desktop 1/2, engine: firefox, args: '--project=firefox-en-desktop --shard=1/2' }
+          - { id: firefox en-desktop 2/2, engine: firefox, args: '--project=firefox-en-desktop --shard=2/2' }
+          - { id: firefox zh-desktop 1/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/4' }
+          - { id: firefox zh-desktop 2/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/4' }
+          - { id: firefox zh-desktop 3/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=3/4' }
+          - { id: firefox zh-desktop 4/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=4/4' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

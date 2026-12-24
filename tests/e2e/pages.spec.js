@@ -69,6 +69,26 @@ async function embedLinks(page, request) {
 const CHAIN_IDS = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed).map((c) => c.id); // a chain pending listing has a page but is in no list or count
 const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) => CHAIN_IDS.slice(i * 15, i * 15 + 15));
 
+// a sentence that stands twice in the running text of a page (Rule C, 'Each thing said once' below)
+const repeated = (main) => {
+  /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
+  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
+  const zh = document.documentElement.lang.startsWith('zh');
+  const seen = new Map();
+  const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
+  for (const e of main.querySelectorAll(BLOCK)) {
+    if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
+    const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
+    for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
+      s = s.replace(/\s+/g, ' ').trim();
+      const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
+      // a card of the stream names its chain at the top and not in the sentence, so two chains may have done the same thing (0.7.31)
+      if (n >= 8) { const of = e.closest('.upd')?.querySelector('.upd-c')?.textContent.trim() || ''; seen.set(of + s, (seen.get(of + s) || 0) + 1); }
+    }
+  }
+  return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);
+};
+
 test.describe('Chain pages', () => {
   test('The site lists every chain of the data file (the batches below cover them all)', async ({ request }) => {
     const all = (await (await request.get('data/chains/index.json')).json()).chains;
@@ -79,13 +99,16 @@ test.describe('Chain pages', () => {
     const WATCH_IDS = require('../../data/chains.json').chains.filter((c) => !require('./listing-rule').isListed(c)).map((c) => c.id);
     expect(all.filter((c) => c.listing === 'watch').map((c) => c.id).sort()).toEqual([...WATCH_IDS].sort());
   });
-  BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back (${i + 1}/${BATCHES.length})`, async ({ page, u }) => {
+  BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back, and says nothing twice (${i + 1}/${BATCHES.length})`, async ({ page, u, phone }) => {
+    const twice = [];
     for (const id of batch) {
       const r = await page.goto(u(`chains/${id}/`));
       expect(r.status(), id).toBe(200);
       await expect(page.locator('h1'), id).toBeVisible();
       await expect(page.locator('.crumb a'), id).toBeVisible();
+      if (!phone) { const r2 = await page.locator('main').evaluate(repeated); if (r2.length) twice.push(`${id}: ${r2.join(' | ')}`); } // the text is the same at every width
     }
+    expect(twice).toEqual([]);
   }));
 
   // 0.7.4 (12-09): the network row gives the block's own time (UTC) and the day it was checked, never "N min ago";
@@ -1245,24 +1268,6 @@ test.describe('Accessibility', () => {
 // (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
 test.describe('Each thing said once', () => {
   const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'changes/', 'data/'];
-  const repeated = (main) => {
-    /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
-    const zh = document.documentElement.lang.startsWith('zh');
-    const seen = new Map();
-    const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
-    for (const e of main.querySelectorAll(BLOCK)) {
-      if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
-      const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
-      for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
-        s = s.replace(/\s+/g, ' ').trim();
-        const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
-        // a card of the stream names its chain at the top and not in the sentence, so two chains may have done the same thing (0.7.31)
-        if (n >= 8) { const of = e.closest('.upd')?.querySelector('.upd-c')?.textContent.trim() || ''; seen.set(of + s, (seen.get(of + s) || 0) + 1); }
-      }
-    }
-    return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);
-  };
   test('Running text on the main pages has no sentence twice', async ({ page, u }) => {
     for (const p of PAGES) {
       const r = await page.goto(u(p));
@@ -1270,16 +1275,7 @@ test.describe('Each thing said once', () => {
       expect(await page.locator('main').evaluate(repeated), p || 'home').toEqual([]);
     }
   });
-  BATCHES.forEach((batch, i) => test(`Running text on every chain page has no sentence twice (${i + 1}/${BATCHES.length})`, async ({ page, u, phone }) => {
-    test.skip(phone, 'the text is the same at every width');
-    const bad = [];
-    for (const id of batch) {
-      await page.goto(u(`chains/${id}/`));
-      const r = await page.locator('main').evaluate(repeated);
-      if (r.length) bad.push(`${id}: ${r.join(' | ')}`);
-    }
-    expect(bad).toEqual([]);
-  }));
+  // on every chain page: in 'Every chain page loads' above (one opening of each page since 0.7.35)
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/')); // the time of its last block, in Basics

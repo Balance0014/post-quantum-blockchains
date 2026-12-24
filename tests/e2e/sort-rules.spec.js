@@ -64,27 +64,23 @@ test.describe('List order: the rules', () => {
     }
   });
 
-  // one case for each filter group (a case that went through every group took 90 s on a slow runner); the checks are the same ones
-  const FKEYS = ['stage', 'ss', 'cov', 'fam', 'mig', 'audit', 'agility', 'netw', 'net', 'issue', 'cons', 'scope', 'burn'];
-  const optionsOf = (page) => page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
-  test('Every filter group is covered by a case below', async ({ page, u }) => {
+  // one page, every option of every group in turn, by the address (0.7.35; until then a page was opened twice for each of three options of a group)
+  test('Every filter option: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
+    test.setTimeout(150_000);
     await page.goto(u(''));
-    const keys = [...new Set((await optionsOf(page)).map((o) => o.split('=')[0]))];
-    expect(keys.filter((k) => !FKEYS.includes(k)), 'a filter group with no case of its own').toEqual([]);
+    const list = await page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
+    expect(new Set(list.map((o) => o.split('=')[0])).size, 'filter groups').toBeGreaterThan(8);
+    let seen = 0;
+    for (const o of list) {
+      const n = +(await page.locator(`.filters .fbtn[data-k="${o.split('=')[0]}"][data-v="${o.split('=')[1]}"] .n`).first().textContent());
+      await page.evaluate((h) => { location.hash = h; }, `chains?${o}`);
+      if (!n) continue;
+      await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0], o).toBe(n);
+      await expectRule(page, o); seen++;
+      await page.evaluate(() => { location.hash = 'chains'; });
+    }
+    expect(seen, 'options with chains').toBeGreaterThan(20);
   });
-  for (const k of FKEYS) {
-    test(`Filter group "${k}": the groups stay, empty ones are not shown, the order does not change`, async ({ page, u }) => {
-      await page.goto(u(''));
-      const list = (await optionsOf(page)).filter((o) => o.split('=')[0] === k);
-      for (const o of list.slice(0, 3)) {
-        await page.goto(u('') + `#chains?${o}`);
-        await page.reload();
-        const n = await page.locator('#tbody tr.row').count();
-        if (!n) continue;
-        await expectRule(page, o);
-      }
-    });
-  }
   test('Filters stacked: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
     await page.goto(u('') + '#chains?stage=4&scope=top');
     await page.reload();

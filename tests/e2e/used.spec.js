@@ -38,7 +38,7 @@ for (const [path, steps, same] of USED) {
       /* the end of the way, not only the panel: its picture is drawn, and the link opens the same comparison */
       if (same && i === steps.length - 1) {
         await expect(pop.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 15000 }); await expect(pop.locator('.sp-img img')).toHaveJSProperty('naturalWidth', 1200); await expect(pop.locator('.sp-wait')).toBeHidden();
-        [link, h1] = [new URL(await pop.getAttribute('data-u')).search, await page.locator('h1').innerText()];
+        [link, h1] = [new URL(await pop.getAttribute('data-u')).search, await page.locator('h1').textContent()]; // (Firefox's innerText puts a line break at every <wbr>; what a reader copies has none)
       }
       await page.keyboard.press('Escape'); await expect(share).toHaveAttribute('aria-expanded', 'false'); await page.waitForTimeout(600);
     }
@@ -83,4 +83,38 @@ test('/compare/: two quick presses on × take both chains away', async ({ page, 
   await page.goto(u('compare/?c=bitcoin,ethereum,solana,qrl')); await ready(page);
   await page.evaluate(() => { const x = (id) => document.querySelector(`[data-rm="${id}"]`).click(); x('bitcoin'); setTimeout(() => x('ethereum'), 50); });
   await expect.poll(() => new URL(page.url()).searchParams.get('c')).toBe('solana,qrl');
+});
+
+/* 12-24: Enter over unfinished pinyin added a chain. One listener keeps every box from seeing the input method's keys, so every box is tried */
+for (const [path, box] of [['compare/?c=ethereum,solana', '#cmp-q'], ['make/?k=chain&c=solana', '#mk-q'], ['', '#check-q'], ['changes/', '#fd-q']]) {
+  test(`Enter over a Chinese word that is not finished chooses nothing: ${box}`, async ({ page, u }) => {
+    await page.goto(u(path));
+    if (box === '#fd-q') await page.locator('#hd-check').click();
+    const q = page.locator(box), at = page.url();
+    await q.fill('bitcoin');
+    await page.waitForTimeout(300);
+    const press = (init) => q.evaluate((e, i) => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...i })), init);
+    await press({ isComposing: true, keyCode: 229 }); await press({ keyCode: 229 }); // the second is Safari's
+    await page.waitForTimeout(300);
+    expect(page.url()).toBe(at);
+    await expect(q).toHaveValue('bitcoin');
+    await q.press('Enter'); // the word is finished: the same key now chooses
+    await expect(page).toHaveURL(/bitcoin/);
+  });
+}
+
+test('/compare/ on a phone: the names above the table lead to the chains\' pages', async ({ page, u, phone }) => {
+  test.skip(!phone, 'phone only');
+  await page.goto(u('compare/?c=ethereum,solana'));
+  const a = page.locator('table.cmp thead a').nth(1);
+  expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await a.click();
+  await expect(page).toHaveURL(/chains\/solana\/$/);
+});
+
+test('A title the page writes itself has its Chinese words marked too, so 抗量子 is never split', async ({ page, u, lang }) => {
+  test.skip(lang !== 'zh', 'Chinese only');
+  await page.goto(u('compare/?c=ethereum,solana'));
+  const h = await page.locator('h1').innerHTML();
+  expect(h).toMatch(/抗量子<wbr>/);
 });

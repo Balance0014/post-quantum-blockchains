@@ -2262,7 +2262,7 @@ table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(-
 table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
 table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}table.cmp th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
 .lad{list-style:none;margin:8px 0 0;padding:0;font-size:var(--t-sm)}.lad .wy-s{max-width:260px;display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:4px;font-size:var(--t-sm);line-height:20px}.lad .wy-s:not(:last-child)::before{left:9px;top:20px}
-.lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}.lad .now .lad-d{color:var(--ink)}table.cmp .df :is(.none,.later) .nm,table.cmp .df :not(.now)>.lad-d{color:var(--ink-2)}
+.lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}@media (min-width:641px) and (max-width:1100px){.lad-d{flex-basis:100%;margin-inline-start:28px}}/* a tablet's columns: the date under its step, not at the far edge */.lad .now .lad-d{color:var(--ink)}table.cmp .df :is(.none,.later) .nm,table.cmp .df :not(.now)>.lad-d{color:var(--ink-2)}
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
 table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
 table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
@@ -2281,8 +2281,8 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
   .fx-two{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  /* the comparison as one card per row: each value names its chain */
-  table.cmp thead{display:none}
+  /* the comparison as one card per row: each value names its chain. The names at the top stay: they are the way to each chain's page */
+  table.cmp thead{display:block}table.cmp thead th:first-child{display:none}table.cmp thead th{display:block;padding:0 6px;border:0;min-width:0;white-space:normal}table.cmp thead th a{min-height:44px}table.cmp thead th a::after{content:"→";display:inline;color:var(--ink-3)}
   table.cmp tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:4px;border-bottom:1px solid var(--line);padding:8px}table.cmp tr[hidden]{display:none}
   table.cmp tbody th{display:block;width:auto;padding:4px 8px;border:0;grid-column:1/-1}table.cmp th small{display:inline}.lad .wy-s{font-size:12px;gap:0 4px}
   table.cmp td{display:block;padding:4px 6px;border:0;border-radius:var(--r-md);min-width:0;overflow-wrap:anywhere}
