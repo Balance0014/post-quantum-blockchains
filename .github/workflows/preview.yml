@@ -35,6 +35,16 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py _preview/post-quantum-blockchains
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/archive-png
+          key: archive-png-${{ hashFiles('scripts/shrink_archive.py', 'archive/v/*/SHA256SUMS') }}
+          restore-keys: archive-png-
+      - name: 'Release check: the site as it would be deployed is under 800 MB (scripts/shrink_archive.py, scripts/site_size.py)'
+        run: |
+          pip install --quiet Pillow==12.3.0
+          python3 -B scripts/shrink_archive.py _preview/post-quantum-blockchains --cache "$RUNNER_TEMP/archive-png"
+          python3 -B scripts/site_size.py _preview/post-quantum-blockchains
       - name: Keep the preview under Cloudflare Pages' 20,000-file limit (only the newest archived version; the live site keeps all)
         run: |
           d=_preview/post-quantum-blockchains/v

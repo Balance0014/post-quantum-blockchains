@@ -7,6 +7,7 @@ each answered by one page in its title and first paragraph, on a site built from
   in the sitemap with their language alternates, with a canonical address, a description and a link-preview image;
 - the first paragraph opens with the data date and its numbers equal counts made here from data/chains.json; the lists hold
   exactly the chains counted, each linking its chain page and a source; a "Checked on" line follows the answer;
+- /quantum-resistant-privacy-coins/ (0.7.31): two separate answers per coin, theft and past payments; coins not tracked named as not checked;
 - their structured data parses: a FAQPage whose answer is the first paragraph word for word, and an ItemList of the chains listed;
 - the home page, the questions page and the chain pages link them; llms.txt lists them;
 - the chain pages link them (how a chain page answers its own question: tests/test_chain_answer.py);
@@ -16,23 +17,26 @@ each answered by one page in its title and first paragraph, on a site built from
 """
 import json
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from datetime import date, timedelta
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import answer as ANS  # noqa: E402
 import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
+import sig_scatter as SIG  # noqa: E402
+import steps as STEPS  # noqa: E402
 
 O = B.ORIGIN + B.PUBLIC_BASE
 LANGS = (('en', ''), ('zh', 'zh/'))
-SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
+SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat', 'quantum-resistant-privacy-coins')
+PC = json.loads((ROOT / 'data/privacy-coins.json').read_text(encoding='utf-8'))  # /quantum-resistant-privacy-coins/ (0.7.31), dated by the day its own sources were read
 
 
 def text_of(fragment):
@@ -46,20 +50,17 @@ def say(d, lang):
 class AnswerPages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
         cls.sitemap = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
         cls.n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
-
     def page(self, pre, rel):
         return (self.site / pre / rel / 'index.html').read_text(encoding='utf-8')
+
+    def day(self, slug):
+        return PC['reviewed'] if slug == 'quantum-resistant-privacy-coins' else self.asof
 
     def lede(self, h):
         m = re.search(r'<p class="lede" data-desc>(.*?)</p>', h, re.S)
@@ -97,7 +98,7 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.asof, 'en') if lang == 'en' else '核对日期 ' + self.asof), pd.group(1))
+                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对日期 ' + self.day(slug)), pd.group(1))
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 
     def test_structured_data(self):
@@ -108,7 +109,7 @@ class AnswerPages(unittest.TestCase):
                     lds = {x['@type']: x for x in self.lds(h)}
                     faq = lds['FAQPage']
                     self.assertEqual(faq['url'], O + pre + slug + '/')
-                    self.assertEqual(faq['dateModified'], self.asof)
+                    self.assertEqual(faq['dateModified'], self.day(slug))
                     self.assertEqual(faq['mainEntity'][0]['acceptedAnswer']['text'], self.lede(h), 'the FAQ answer is the first paragraph, word for word')
                     if slug != 'quantum-threat':
                         il = lds['ItemList']
@@ -138,7 +139,30 @@ class AnswerPages(unittest.TestCase):
                     self.assertEqual(len(items), len(ids), sec)
                     linked = sorted({m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)})
                     self.assertEqual(linked, ids, f'{sec}: each chain once, with its page')
-                    self.assertTrue(all(li.count('<a ') >= 2 for li in items), 'each item links its chain page and a source')
+                    # 0.7.31: a card is the coin (logo, name, signature: its dates and sources are on its page); one to turn on says with what, with the
+                    # source, and what becomes of the coins already held
+                    for c in (c for c in self.chains if want(c)):
+                        li = next(x for x in items if f'/chains/{c["id"]}/' in x)
+                        self.assertEqual(li.count('<a '), 1 if sec == 'default' else 2, c['id'])
+                        role = 'default' if c['stage'] == 5 else 'selectable'
+                        for nm in SIG.short_names([r for r in c['sig_sets'] if r['role'] == role]):
+                            self.assertIn(nm[lang], text_of(li))
+                        if sec != 'default':
+                            r = STEPS.load()['chains'][c['id']]
+                            self.assertIn(r['tool'][lang], text_of(li))
+                            self.assertIn(f'href="{r["tool"]["url"]}"', li)
+                            old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
+                            for k, w in old.items():
+                                self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
+                # the bar: the same three groups, one number each, together the chains with these signatures on mainnet
+                parts = re.findall(r'<a href="#([a-z-]+)" class="p\d" style="flex-grow:(\d+)"><b>(\d+)</b>', h)
+                self.assertEqual([p[0] for p in parts], ['default', 'opt-in', 'no-wallet'])
+                self.assertEqual(sum(int(p[2]) for p in parts), use)
+                self.assertEqual(int(parts[0][2]), d5)
+                for sec, wide, k in parts:
+                    self.assertEqual((wide, int(k)), (k, len(self.section_items(h, sec))), sec)
+                    self.assertRegex(text_of(re.search(rf'<h2 id="{sec}">(.*?)</h2>', h)[1]), rf'\b{k}(?: 条)?$')
+                self.assertNotRegex(text_of(h[h.index('id="default"'):h.index('id="largest"')]), r'\d+ B\b|n=\d', 'no parameter text in the lists')
 
     def test_ml_dsa_numbers(self):
         """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
@@ -187,7 +211,7 @@ class AnswerPages(unittest.TestCase):
                     for li in items:
                         self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
                 qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
-                self.assertIn('compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
+                self.assertIn('Compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
                     li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')
@@ -231,6 +255,42 @@ class AnswerPages(unittest.TestCase):
                     self.assertIn(btc['exposure']['figure_zh'], lede)
                 self.assertIn(btc['exposure']['source_url'], h)
                 self.assertIn('nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', h)
+
+    def test_privacy_coins(self):
+        slug, stage = 'quantum-resistant-privacy-coins', {c['id']: c['stage'] for c in self.chains}
+        ids = [c['id'] for c in PC['coins']]
+        self.assertEqual({c['id']: c['stage'] for c in PC['coins']}, {i: stage.get(i) for i in ids}, 'the answers were written at the stage the chain has now')
+        everything = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        tracked = {c['name'].lower() for c in everything}
+        for n in PC['not_checked']:
+            self.assertNotIn(n.lower(), tracked, 'a coin we track is answered, not listed as not checked')
+        for c in PC['coins']:
+            for k in ('theft', 'past'):
+                self.assertTrue(c[k].get('src') or 'Not checked' in c[k]['en'], f"{c['id']}.{k}: a source, or it says we have not checked")
+                for a in c[k].get('src', []):
+                    self.assertNotRegex(a['href'], r'^https://(?:[\w-]+\.)*(?:x|twitter)\.com(?:/|$)', 'no answer rests on an X post')
+                self.assertNotRegex(c[k]['en'], r'(?i)\b(?:safe|secure|price|invest)\b')
+                self.assertNotRegex(c[k]['zh'], r'安全|后量子|价格')
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                h = self.page(pre, slug)
+                title, list_title = (text_of(re.search(r'<h1>(.*?)</h1>', self.page(pre, s), re.S).group(1)) for s in (slug, 'quantum-resistant-blockchains'))
+                self.assertIn('privacy coins' if lang == 'en' else '隐私币', title)
+                self.assertNotIn(list_title.split('？' if lang == 'zh' else '?')[0], title, 'it does not repeat the question of the list page')
+                items = self.section_items(h, 'larger') + self.section_items(h, 'built-in')
+                self.assertEqual(len(items), 2 * len(ids))
+                t, p = ('Theft: ', 'Past payments: ') if lang == 'en' else ('被偷：', '过去的付款：')
+                for i in range(0, len(items), 2):
+                    self.assertTrue(text_of(items[i]).startswith(t) and text_of(items[i + 1]).startswith(p), items[i])
+                # each coin's card starts with its mark and name, linked to its own page (0.7.31: the link was a third bracket after the first answer)
+                self.assertEqual(re.findall(r'<div class="qa-coin"><a class="qls-c" href="[^"]*/chains/([a-z0-9-]+)/">', h), ids)
+                sec = text_of(' '.join(self.section_items(h, 'not-checked')))
+                for n in PC['not_checked']:
+                    self.assertIn(n, sec)
+                self.assertNotRegex(sec, r'(?i)stage 0|阶段 0')
+                self.assertIn(f'href="{B.PUBLIC_BASE}{pre}{slug}/"', self.page(pre, 'quantum-resistant-blockchains'))
+                for i in ids:
+                    self.assertIn(f'href="{B.PUBLIC_BASE}{pre}{slug}/"', self.page(pre, f'chains/{i}').split('<footer')[0], f'{i} links it')
 
     def test_chain_pages(self):
         for c in self.chains:

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""0.7.31 (P218): each kind of content has one home. A row of the ML-DSA page says who, which parameter set, in what role and since when;
+block heights, epochs, protocol and version numbers stay on the chain's own page. The home block of the native chains shows post-quantum
+work only; upkeep stays on the chain's own page. The download card says in plain words what is in the file; field names are in the notes."""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_site as B  # noqa: E402
+
+# what belongs on the chain's page only
+DETAIL = re.compile(r'block|height|epoch|protocol|runtime|\bv\d|\bversion \d|mainnet \d|\d{1,3}(?:,\d{3})+|\d{5,}|commit|github|区块|高度|纪元|协议|运行时|版本 ?\d|提交', re.I)
+
+
+class SignatureRows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        *_, cls.checked, cls.views = B.site_views()
+        page = next(p for p in B.answer_pages(cls.views, B.headline(cls.views, cls.checked), cls.checked) if p['slug'] == 'ml-dsa')
+        cls.rows = []
+
+        def walk(o):
+            if isinstance(o, dict):
+                cls.rows.extend(o.get('list') or [])
+                for x in o.values():
+                    walk(x)
+            elif isinstance(o, list):
+                for x in o:
+                    walk(x)
+        walk(page)
+
+    def test_rows_hold_no_detail_of_the_chain_page(self):
+        self.assertGreater(len(self.rows), 20)
+        for r in self.rows:
+            for lang in ('en', 'zh'):
+                self.assertNotRegex(re.split(': |：', r['text'][lang], maxsplit=1)[1], DETAIL)  # after the name (NEAR Protocol)
+
+    def test_the_check_finds_the_detail(self):
+        for t in ('since block 3,426,263', 'epoch 1112', 'protocol version 135', 'runtime 431', 'v35', '第 41,940 个区块', '协议 135 版'):
+            self.assertRegex(t, DETAIL)
+
+    def test_every_row_says_set_role_and_day_or_that_none_was_found(self):
+        for r in self.rows:
+            for part in r['text']['en'].split('. ')[0].split(': ', 1)[1].split('; '):
+                bits = part.split(' · ')
+                self.assertEqual(len(bits), 3, part)
+                self.assertRegex(bits[2], r'^(since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
+            for part in r['text']['zh'].split('。')[0].split('：', 1)[1].split('；'):
+                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起)?|20\d\d 年第.季度起|日期没找到)$')
+
+    def test_a_day_is_a_start_not_something_else(self):
+        v = {'timeline': [{'date': '2026-02-03', 'en': 'New rules from block 3,426,263.'}], 'since': {'date': '2020-01-01'}}
+        s = lambda text, role='selectable': B.since_day(dict(v, sig_sets=[{'role': role}]), {'role': role, 'since': {'en': text}})
+        self.assertEqual(s('mainnet protocol 135 (2026-12-09)'), '2026-12-09')
+        self.assertEqual(s('after block 3,426,263'), '2026-02-03', 'the day the timeline gives for that block')
+        for t in ('seen live 2026-12-20', 'no date found', 'in the code since 2026-01-02', 'scheduled for 2027-01-01', 'block 9,999,999'):
+            self.assertIsNone(s(t), t)
+        self.assertEqual(s('', 'default'), '2020-01-01', "the only default set: the chain's first usable date")
+
+
+class NativeBlock(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        *_, cls.checked, cls.views = B.site_views()
+
+    def test_upkeep_is_not_post_quantum_work(self):
+        for t in ('Cellframe node update fixes two startup crashes on 32-bit ARM devices.', 'Abelian switched to dual proof of work; transactions are still signed with its quantum-resistant PQRingCTX scheme.',
+                  'Neptune Cash resumed its quantum-resistant network after a vulnerability halt, rolling back to block 23,400.', 'QRL released a node version that makes fork recovery more robust and keeps legacy XMSS compatibility.',
+                  'Tidecoin released stable 1.0.0; its signatures, quantum-resistant Falcon-512 on mainnet, stay the same.', 'Wallets can now export their master seed for backup; two wallet bugs fixed.'):
+            self.assertFalse(B.about_pq({'en': t}), t)
+        for t in ('Quantus merged quantum-resistant SLH-DSA signature support into its main code; not yet in a release.', 'Tidecoin released a test version with more quantum-resistant schemes; mainnet still uses Falcon-512.',
+                  'Dilithion launched its mainnet, signing with quantum-resistant Dilithium from the first block.'):
+            self.assertTrue(B.about_pq({'en': t}), t)
+
+    def test_every_line_shown_is_post_quantum_work(self):
+        rows = B.native_activity(self.views, self.checked)
+        self.assertGreaterEqual(len(rows), 8)
+        by = {v['id']: v for v in self.views}
+        for r in B.native_activity(self.views, self.checked, 99):
+            v, en = by[r['id']], r['fact']['en']
+            news = next((t for t in v['timeline'] if t['date'] == r['date'] and t.get('news') == r['fact']), None)
+            if news:
+                self.assertTrue(B.about_pq(r['fact']), en)
+                self.assertFalse([t for t in v['timeline'] if len(t.get('date') or '') == 10 and r['date'] < t['date'] <= self.checked and t.get('news') and B.about_pq(t['news'])], f'{r["id"]}: its newest one')
+            else:
+                self.assertRegex(en, r'^Quantum-resistant (signatures|proofs) on mainnet by default$')
+                self.assertEqual(r['date'], v['since']['date'])
+            if v.get('recent'):
+                self.assertNotEqual(en, v['recent']['en'], f'{r["id"]}: its recent work is on its own page')
+        self.assertEqual([r['date'] for r in rows], sorted((r['date'] for r in rows), reverse=True))
+
+
+class DownloadCard(unittest.TestCase):
+    def test_plain_words_on_the_card_field_names_in_the_notes(self):
+        js = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
+        cards = re.findall(r'dp_dl_p: \(n, w\) => `(.*?)`, dp_dl_more', js)
+        self.assertEqual(len(cards), 2)
+        for t in cards:
+            self.assertNotRegex(t, r'listing ?=|=|\bwatch\b|\.csv|\.json|\\`')
+        self.assertRegex(js, r'csv_p:[^\n]*listing', 'the field notes say how the pending chains are marked')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

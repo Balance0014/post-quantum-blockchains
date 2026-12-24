@@ -73,18 +73,41 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     await expect(page.locator('#count')).toBeVisible();
   });
 
-  test('the home "Updates" lines are never cut inside brackets', async ({ page, u }) => {
-    await page.goto(u(''));
-    const lines = await page.locator('.lp-strip .lps-t').allTextContents();
-    expect(lines.length).toBeGreaterThan(0);
-    for (const t of lines) {
-      expect((t.match(/[(（]/g) || []).length, `"${t}"`).toBe((t.match(/[)）]/g) || []).length);
-    }
-  });
-
   test('a long text page: the contents column spans exactly the blocks beside it', async ({ page, u }) => {
     await page.goto(u('data/'));
     const n = await page.evaluate(() => { const t = document.querySelector('nav.toc:not(.dtoc)'); return [t.parentElement.children.length - 1, t.style.getPropertyValue('--toc-rows')]; });
     expect(Number(n[1]), 'the --toc-rows the page carries').toBe(n[0]);
   });
+
+  test('the files on the data page: a longer description does not pull the text of the cards beside it apart', async ({ page, u }) => {
+    await page.goto(u('data/'));
+    await page.locator('#reference').evaluate((d) => { d.open = true; });
+    const gaps = await page.locator('.file').evaluateAll((els) => els.map((e) => { const [n, s] = [...e.children].map((x) => x.getBoundingClientRect()); return s.top - n.bottom; }));
+    expect(gaps.length).toBeGreaterThan(4);
+    expect(Math.max(...gaps) - Math.min(...gaps), 'the same space between name and description on every card').toBeLessThanOrEqual(1);
+  });
+});
+
+// 0.7.31: the steps of a chain page's first card stand on one grid on every coin's page: circles in one column on one line, texts from one left
+// edge, nothing off the card, a phone puts the text under the step's name. (The three cells this replaced had the tags of the Aere Network page
+// in a tall column, 老板 12-23.)
+test('chain page, first card: the steps stand on one grid', async ({ page, u, phone }) => {
+  const at = {};
+  for (const id of ['aere-network', 'algorand', 'raqcoin', 'solana', 'bitcoin', 'beldex', 'ethereum']) for (const w of phone ? [360, 390] : [1240, 760]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto(u(`chains/${id}/`));
+    const r = await page.locator('.answer').evaluate((card) => {
+      const box = card.getBoundingClientRect(), R = (e) => e.getBoundingClientRect();
+      const li = [...card.querySelectorAll('.wy-s')].map((x) => { const n = R(x.querySelector('.no')), nm = R(x.querySelector('.nm')), b = R(x.querySelector('.wy-b')); return { no: Math.round(n.left - box.left), size: [Math.round(n.width), Math.round(n.height)], nm: Math.round(nm.left - box.left), b: Math.round(b.left - box.left), under: b.top >= nm.bottom - 1, end: b.right, inner: x.querySelector('.wy-b').scrollWidth - x.querySelector('.wy-b').clientWidth }; });
+      return { li, right: box.right, rows: [...card.querySelectorAll('.hs-b')].map((x) => Math.round(R(x).left - box.left)) };
+    });
+    const where = `${id} at ${w}px`;
+    expect(new Set(r.li.map((x) => `${x.no}|${x.nm}|${x.b}|${x.size}|${x.under}`)).size, `${where}: every row on the same grid`).toBe(1);
+    expect(r.li[0].size, where).toEqual([28, 28]);
+    expect(r.li[0].under, `${where}: the text under the name on a phone, beside it on a desktop`).toBe(!!phone);
+    for (const x of r.li) { expect(x.end, where).toBeLessThanOrEqual(r.right); expect(x.inner, `${where}: nothing cut`).toBeLessThanOrEqual(0); }
+    if (w === 1240) expect(new Set([r.li[0].b, ...r.rows]).size, `${where}: the rows below start on the same edge`).toBe(1);
+    (at[w] = at[w] || new Set()).add(`${r.li[0].no}|${r.li[0].nm}|${r.li[0].b}`);
+  }
+  for (const [w, s] of Object.entries(at)) expect(s.size, `the same grid on every coin's page at ${w}px`).toBe(1);
 });

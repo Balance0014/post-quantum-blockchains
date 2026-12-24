@@ -22,9 +22,9 @@ APP = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
 
 # NIST's family names (IR 8528 table headings) and the site's Chinese for them, in the order the row shows them
 FAM_EN = {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
-          'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'own': 'Own design, not published', 'none': 'None yet'}
+          'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'notsig': 'Proof instead of a signature', 'own': 'Own design, not published', 'none': 'Not chosen yet'}
 FAM_ZH = {'lattice': '格密码', 'hash': '哈希签名', 'multivariate': '多变量', 'code': '编码密码', 'isogeny': '同源密码',
-          'mpcith': 'MPC-in-the-Head', 'symmetric': '基于对称密码的签名', 'own': '自研方案', 'none': '尚无'}
+          'mpcith': 'MPC-in-the-Head', 'symmetric': '基于对称密码的签名', 'notsig': '用证明代替签名', 'own': '自研方案', 'none': '还没选定'}
 
 
 def labels(lang):
@@ -42,7 +42,7 @@ class Terms(unittest.TestCase):
 
     def test_order_and_keys_match_the_build(self):
         self.assertEqual(list(FAM_EN), list(B.SIG_FAMILIES))
-        self.assertIn('const SFAMS = ' + str(list(B.SIG_FAMILIES)).replace("'", '"'), APP)
+        self.assertIn('const SFAMS = ' + str([f for f in B.SIG_FAMILIES if f != 'own']).replace("'", '"'), APP)  # 0.7.31: 'own' names a row of a chain page, no longer a filter option
 
     def test_no_loose_words_for_a_published_scheme(self):
         for lang, d in (('en', FAM_EN), ('zh', FAM_ZH)):
@@ -108,8 +108,8 @@ class Classes(unittest.TestCase):
         for v in self.all:
             for n in v['nist']:
                 if n['scheme'] and n['fam'] != 'other':
-                    self.assertIn(n['fam'], v['sfam'], f"{v['id']}: {n['scheme']} is {n['fam']}")
-            if 'own' in v['sfam'] and len(v['sfam']) == 1:
+                    self.assertIn(n['fam'], v['pfam'], f"{v['id']}: {n['scheme']} is {n['fam']}")
+            if 'own' in v['pfam'] and len(v['pfam']) == 1:
                 self.assertIn('custom', {st for _, st in v['schemes']}, f"{v['id']}: filed as own design but has a published scheme")
 
     def test_scheme_to_status(self):

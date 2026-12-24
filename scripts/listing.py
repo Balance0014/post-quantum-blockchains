@@ -20,6 +20,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOP_N = 200  # the market-cap cut, the same constant as scripts/rank.py (checked by tests/test_listing.py)
 
+# Which chains outside the top TOP_N we add ourselves (12-23). One wording: llms.txt prints it, and docs/stages.md, docs/methodology.md and
+# data/pages/listing.json carry the same sentences (tests/test_listing_rule.py).
+RULE = {'en': ('Outside the top {n} we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top {n} must pass the same three listing tests.').format(n=TOP_N),
+        'zh': ('前 {n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 {n} 名以外的项目，都要过同样的三项收录检验。').format(n=TOP_N)}
+# why a chain at stage 0 outside the top TOP_N is listed all the same (data/chains.json "found_by"): rule (3), or its team or someone else sent it in
+FOUND_BY = ('talked_about', 'submitted')
+
 LISTED, WATCH = 'listed', 'watch'
 STATUSES = (LISTED, WATCH)
 # The listing bar is three tests (1: the mainnet produces blocks with public block data, the project's own explorer counts;
@@ -121,6 +128,15 @@ def missing(chain):
     return list(effective(chain.get('listing')).get('missing') or [])
 
 
+def gates(listing, mainnet, quiet=False):
+    """The three tests of a chain pending listing as its row on the home page shows them, from the same fields the decision is made from:
+    code: the node code is public; main: the mainnet produces blocks ('yes', 'quiet': no recent blocks, 'no': there is no mainnet);
+    days: the 90 days in a row are 'met', counting to eligible_on ('count'), being checked ('check') or not begun ('no')."""
+    miss = (listing or {}).get('missing') or []
+    days = 'no' if not mainnet else 'met' if 'mainnet_90d' not in miss else 'count' if listing.get('eligible_on') else 'check'
+    return {'code': 'code' not in miss, 'main': 'no' if not mainnet else 'quiet' if quiet else 'yes', 'days': days}
+
+
 def of_view(v):
     """The same decision for a site view (build_site.chain_view carries the chain's `listing` field)."""
     return effective(v.get('listing'))
@@ -196,6 +212,22 @@ def removed_errors(items, chain_ids):
                 bad.append(f'removed {rid}: {k} needs en and zh')
         if not (r.get('source') or '').startswith('https://'):
             bad.append(f'removed {rid}: needs a source address (https)')
+    return bad
+
+
+def outside_rule_errors(chains, ever_top):
+    """A listed chain that needs upgrading and is outside the top TOP_N needs a post-quantum step of its own (stage 1 or higher,
+    RULE (2)) or a recorded reason: "found_by": {"why": one of FOUND_BY, "date": "YYYY-MM-DD", "source": https}. ever_top is
+    the ids that were in the top TOP_N in a released version: they keep their place."""
+    import re
+    bad = []
+    for c in chains:
+        cid, f = c['id'], c.get('found_by')
+        if f is not None and not (isinstance(f, dict) and f.get('why') in FOUND_BY and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(f.get('date')))
+                                  and str(f.get('source')).startswith('https://')):
+            bad.append(f'{cid}: found_by is {{"why": {" or ".join(FOUND_BY)}, "date": YYYY-MM-DD, "source": https}}')
+        if c.get('kind') == 'upgrading' and is_listed(c) and c.get('mcap_rank') is None and c['stage'] < 1 and cid not in ever_top and f is None:
+            bad.append(f'{cid}: outside the top {TOP_N} at stage 0 with no post-quantum step of its own; record why it is listed (found_by) or take it out')
     return bad
 
 

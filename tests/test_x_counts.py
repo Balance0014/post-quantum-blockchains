@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """0.7.29: community talk on X, per chain: the window and arrow maths, the import (never overwrites a published day) and the page block."""
+import csv
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -13,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import embeds  # noqa: E402
 import import_x_counts as IMP  # noqa: E402
 import xcount as X  # noqa: E402
 
@@ -134,6 +137,35 @@ class Page(unittest.TestCase):
             self.assertEqual(head[-5:], ['x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end'])
             row = next(x for x in csvs if x.startswith('raqcoin,'))
             self.assertTrue(row.endswith(',140,70,14,28,2026-12-21'))
+
+    def test_the_counts_are_a_download(self):
+        """0.7.31: one row per chain and day in data/x-posts-daily.csv; a day without a count is an empty cell, a counted 0 stays 0."""
+        q = {'query': 'q', 'quantum_query': 'qq'}
+        day = lambda d, n: {'date': d, 'count': n}
+        fx = {'chains': {'raqcoin': dict(q, days=[day('2026-12-18', 17), day('2026-12-20', 0), day('2026-12-21', 23)], quantum_days=[day('2026-12-18', 11)]),
+                         'bitcoin': dict(q, days=[day('2026-12-21', 900)], quantum_days=[day('2026-12-21', 40)])}}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'x.json'
+            f.write_text(json.dumps(fx))
+            out = Path(d) / 'post-quantum-blockchains'
+            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(out)], check=True, capture_output=True, env=dict(os.environ, PQB_X_COMMUNITY=str(f)))
+            raw = (out / 'data/x-posts-daily.csv').read_bytes()
+            rows = list(csv.DictReader(raw.decode('utf-8').splitlines()))
+            self.assertEqual(list(rows[0]), ['chain_id', 'chain', 'date', 'posts', 'posts_quantum', 'credit'])
+            of = lambda cid: [(r['date'], r['posts'], r['posts_quantum']) for r in rows if r['chain_id'] == cid]
+            self.assertEqual(of('raqcoin'), [('2026-12-18', '17', '11'), ('2026-12-19', '', ''), ('2026-12-20', '0', ''), ('2026-12-21', '23', '')])
+            self.assertEqual(of('bitcoin'), [('2026-12-18', '', ''), ('2026-12-19', '', ''), ('2026-12-20', '', ''), ('2026-12-21', '900', '40')])
+            self.assertEqual({r['credit'] for r in rows}, {embeds.CREDIT_EN})
+            with open(out / 'data/chains.csv', encoding='utf-8') as c:
+                listed = {r['id']: r['name'] for r in csv.DictReader(c) if r['listing'] == 'listed'}
+            self.assertEqual({r['chain_id']: r['chain'] for r in rows}, listed, 'every listed chain, under the name of chains.csv')
+            sums = dict(reversed(x.split('  ', 1)) for x in (out / 'data/SHA256SUMS').read_text(encoding='utf-8').splitlines())
+            self.assertEqual(sums['x-posts-daily.csv'], hashlib.sha256(raw).hexdigest())
+            for page, words in (('data/index.html', 'counts only'), ('zh/data/index.html', '只有计数')):
+                t = (out / page).read_text(encoding='utf-8')
+                files = re.findall(r'<a class="file" href="[^"]*/data/([^"]+)">.*?<span class="fs">([^<]*)</span>', t)
+                self.assertIn(words, dict(files)['x-posts-daily.csv'], page)
+                self.assertEqual([n for n, _ in files if n not in sums], [], f'{page}: every file on the list exists and has its checksum')
 
 
 if __name__ == '__main__':

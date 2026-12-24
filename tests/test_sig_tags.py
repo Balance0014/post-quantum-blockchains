@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""The "Scheme and standard" column of the tables (0.7.31, P215): at most two signature names, the furthest along first, each with how far it is,
+"+N" for the rest, "none yet" when there is none; never the sentence, which stays on the chain's own page.
+
+Run: python3 -B tests/test_sig_tags.py   (PQ_SITE=<built site folder> reuses a build)"""
+import re
+import unittest
+from html import unescape
+
+from test_chain_slots import Built, LANGS
+import listing as LST
+import sig_scatter as SIG
+import steps as STEPS
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', h))).strip()
+
+
+class SigTags(Built):
+    def setUp(self):
+        self.listed = [c for c in self.chains if LST.is_listed(c)]
+        self.tags = {c['id']: SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')) for c in self.listed}
+
+    def test_the_rule(self):
+        for c in self.listed:
+            g, sets = self.tags[c['id']], SIG.current_sets(c) or []
+            with self.subTest(chain=c['id']):
+                self.assertLessEqual(len(g['t']), 2)
+                self.assertFalse(g['m'] and len(g['t']) < 2)
+                names = [t['n']['en'] for t in g['t'] if t['n']]
+                self.assertEqual(len(names), len(set(names)))
+                if sets:
+                    rank = SIG.ROLE_ORDER.index
+                    self.assertEqual(rank(g['t'][0]['r']), min(rank(r['role']) for r in sets), 'the furthest along comes first')
+                if c['stage'] >= 4:
+                    self.assertIn(g['t'][0]['r'], ('default', 'selectable'))
+
+    def test_the_tables(self):
+        for lang, pre in LANGS.items():
+            h = self.html(f'{pre}index.html')
+            cells = dict(re.findall(r'<tr class="row[^"]*" data-id="([a-z0-9-]+)">.*?<td class="c-algo">(.*?)</td>', h, re.S))
+            # the home page carries its first rows; the group pages with a list carry all of theirs
+            for v in sorted((self.site / pre / 'view').glob('*/index.html')):
+                cells.update(re.findall(r'<tr class="row[^"]*" data-id="([a-z0-9-]+)">.*?<td class="c-algo">(.*?)</td>', v.read_text(encoding='utf-8'), re.S))
+            self.assertEqual(set(cells), set(self.tags), lang)
+            for i, cell in cells.items():
+                g, text = self.tags[i], plain(cell)
+                with self.subTest(lang=lang, chain=i):
+                    if not g['t']:
+                        self.assertEqual(text, '尚无' if lang == 'zh' else 'None yet')
+                        continue
+                    for t in g['t']:
+                        self.assertIn(t['n'][lang] if t['n'] else '', text)
+                    self.assertEqual(cell.count('class="chip '), len({t['r'] for t in g['t']}), 'two that are equally far say it once')
+                    self.assertEqual(re.findall(r' \+(\d+)$', text), [str(g['m'])] if g['m'] else [])
+            for c in self.listed:  # nothing is lost: the sentence stands on the chain's page
+                self.assertIn(plain(c['algo'][lang])[:60], plain(self.html(f"{pre}chains/{c['id']}/index.html")), (lang, c['id']))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

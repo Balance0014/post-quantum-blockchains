@@ -75,7 +75,7 @@ class ChangesPage(unittest.TestCase):
     def test_index_stays_latest_milestones_and_lists_every_issue(self):
         for lang, h1 in (('en', 'Updates'), ('zh', '动态')):
             self.assertRegex(self.html[lang], rf'<h1>{h1}</h1>', f'{lang}: /changes/ is still the milestones page after a patrol issue')
-            self.assertIn('class="lp-tab"', self.html[lang])
+            self.assertIn('id="stream"', self.html[lang])
             self.assertNotIn('Fixture change for the test.', shown(self.html[lang]), f'{lang}: the patrol issue is not shown in place of the milestones')
             for d in ('2099-01-01-patrol', '2099-01-01', '2000-01-08'):
                 self.assertRegex(self.html[lang], rf'href="[^"]*changes/{d}/"', f'{lang}: the list links {d}')

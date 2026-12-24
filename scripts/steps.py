@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""The way from stage 0 to stage 5, chain by chain (0.7.31): what the steps on a chain page, the timeline, the group pages and the
+comparison show about the way ahead. Read from data/steps.json, data/chains.json and the stage; nothing here decides a stage.
+
+A row is one step, or several steps that have nothing of their own to say:
+  done   a step before the present one, with its day, one sentence and its source; `open` when that step's own condition is not met
+  none   earlier steps with no record of their own (or, on a chain that was post-quantum from the start, steps it never had)
+  now    the present step: its day and the sentence the stage rests on
+  next   the step after it: what is missing, and the date somebody gave for it
+  later  the steps after that
+`python3 -B scripts/steps.py` prints every chain's rows (TSV)."""
+import calendar
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+import answer as ANS
+import listing as LST
+
+ROOT = Path(__file__).resolve().parents[1]
+MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+# what the next stage asks for (docs/stages.md), said for a chain of which nothing more exact is on record; the key is the present stage
+NEED = {0: {'en': 'A roadmap, proposal or code published by the core team; any one of them counts', 'zh': '核心团队公开的路线图、提案或代码，有一样就算'},
+        1: {'en': 'A post-quantum proposal merged into the repository, or a core-team specification', 'zh': '一份抗量子提案合并进提案库，或核心团队发布协议规范'},
+        2: {'en': 'A public testnet where holders can sign transfers with a post-quantum signature', 'zh': '公开测试网上，持币人能用抗量子签名授权转账'},
+        3: {'en': 'Mainnet letting holders choose a post-quantum signature', 'zh': '主网上，持币人可以选用抗量子签名'},
+        4: {'en': 'New wallets using a post-quantum signature by default; today it is a choice', 'zh': '新钱包默认就用抗量子签名，现在要自己选'}}
+SET_BY = {'team': {'en': 'set by the team', 'zh': '项目团队定的'}, 'foundation': {'en': 'set by the foundation', 'zh': '基金会定的'},
+          'founder': {'en': 'said by the founder on X', 'zh': '项目创始人在 X 上说的'}, 'draft': {'en': 'from a draft, not decided', 'zh': '草案里写的，还没定'}}
+# what a holder turns it on with, in the order the list page shows them; `wallet3` is a wallet from somebody other than the project
+TOOLS = ('wallet', 'cli', 'sdk', 'wallet3', 'none')
+OLD_COINS = ('in_place', 'new_address', 'both')
+DUE = ('roadmap', 'proposal', 'testnet', 'mainnet', 'default')
+DATE = re.compile(r'^(\d{4})(?:-(?:(\d{2})(?:-(\d{2}))?|Q([1-4])|H([12])))?$')
+
+
+_DOC = {}
+
+
+def load(path=None):
+    path = path or ROOT / 'data' / 'steps.json'
+    if path not in _DOC:
+        _DOC[path] = json.loads(path.read_text(encoding='utf-8'))
+    return _DOC[path]
+
+
+def span(d):
+    """The first and the last day a date can mean: '2027-Q1' -> 2027-01-01, 2027-03-31."""
+    m = DATE.match(d)
+    if not m:
+        raise ValueError(f'not a date: {d}')
+    y, mo, day, q, h = (int(x) if x else None for x in m.groups())
+    if day:
+        return dt.date(y, mo, day), dt.date(y, mo, day)
+    a, b = (mo, mo) if mo else (3 * q - 2, 3 * q) if q else (6 * h - 5, 6 * h) if h else (1, 12)
+    return dt.date(y, a, 1), dt.date(y, b, calendar.monthrange(y, b)[1])
+
+
+def say_target(d, lang):
+    """A target date in words: 2027-Q1 -> 2027 年第一季度 / Q1 2027."""
+    m = DATE.match(d)
+    y, mo, day, q, h = m.groups()
+    if day:
+        return d if lang == 'zh' else f'{int(day)} {MON[int(mo) - 1]} {y}'
+    if lang == 'zh':
+        return f'{y} 年' + (f' {int(mo)} 月' if mo else f"第{'一二三四'[int(q) - 1]}季度" if q else ('上半年' if h == '1' else '下半年') if h else '')
+    return f'{MON[int(mo) - 1]} {y}' if mo else f'Q{q} {y}' if q else (f"{'First' if h == '1' else 'Second'} half of {y}" if h else y)
+
+
+def targets_of(rec, today):
+    """The dates given for a chain, earliest first: `past` when the last day a date can mean is over (the chain is not there yet, or it would have moved)."""
+    out = []
+    for t in rec.get('targets') or []:
+        a, b = span(t['date'])
+        out.append({'when': t.get('say') or {l: say_target(t['date'], l) for l in ('en', 'zh')}, 'en': t['en'], 'zh': t['zh'], 'by': t.get('by') or SET_BY[t['set_by']],
+                    'url': t['url'], 'due': t['due'], 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
+    return sorted(out, key=lambda t: (t['to'], t['from']))
+
+
+def undated(text, d, lang):
+    """The sentence without the day that already stands in front of it."""
+    if not d or len(d) != 10:
+        return text
+    if lang == 'zh':
+        for a, b in ((f'自 {d} 起，', ''), (f'自 {d} 起', ''), (f'自 {d} ', '自'), (f'已于 {d} ', '已'), (f'于 {d} ', ''), (f'（{d}）', ''), (f'（{d}，', '（'), (f'{d}，', ''), (f' {d} 的', '的'), (f' {d} ', ' ')):
+            text = text.replace(a, b)
+        return re.sub(r'(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])', '', text.strip())  # "官网 2026-12-11 发布": no gap where the day was
+    y, m, day = d.split('-')
+    for D in (d, f'{int(day)} {MON[int(m) - 1]} {y}', f'{calendar.month_name[int(m)]} {int(day)}, {y}', f'{int(day)} {calendar.month_name[int(m)]} {y}'):
+        text = re.sub(rf'^(?:Since|On|From) {re.escape(D)},? (\w)', lambda x: x.group(1).upper(), text)
+        for a in (f' ({D})', f' on {D}', f' of {D}', f' since {D}'):
+            text = text.replace(a, '')
+        text = text.replace(f'({D}, ', '(').replace(f', {D})', ')')
+    return text
+
+
+def basis_day(c, rec, basis_src):
+    """The day of the present step: since when mainnet has it (stages 4 and 5), else the day of the newest milestone the stage sentence cites;
+    at stage 0 the day we last looked."""
+    if c['stage'] >= 4:
+        return (c.get('pq_mainnet_since') or {}).get('date')
+    if c['stage'] == 0:
+        return c['last_reviewed']
+    if (rec.get('now') or {}).get('date'):
+        return rec['now']['date']
+    urls = {basis_src, *(p['url'] for p in c.get('basis_parts') or [])}
+    return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}), default=None)
+
+
+def rows_of(c, rec, native, basis_src, today):
+    s, path = c['stage'], rec.get('path') or {}
+    kind = {(m.get('date'), m.get('source_url')): m['type'] for m in c.get('milestones') or []}
+    rows, gap = [], []
+
+    def close():
+        if gap:
+            rows.append({'k': 'none', 'lv': list(gap), 'native': native})
+            gap.clear()
+    for lv in range(1, s):
+        p = path.get(str(lv))
+        if p and not native:
+            close()
+            rows.append(dict({'k': 'done', 'lv': [lv], 'date': p['date'], 'en': p['en'], 'zh': p['zh'], 'url': p['url'], 't': kind.get((p['date'], p['url']))}, **({'open': True} if p.get('open') else {})))
+        else:
+            gap.append(lv)
+    close()
+    d = basis_day(c, rec, basis_src)
+    own = rec.get('now') or {}
+    parts = [] if own.get('zh') else [{l: undated(p[l], d, l) for l in ('en', 'zh')} | {'url': p['url'], 'label': p.get('label')} for p in c.get('basis_parts') or []]
+    rows.append({'k': 'now', 'lv': [s], 'date': d, 'since': (c.get('pq_mainnet_since') or {}).get('basis') if s >= 4 else None, 'looked': s == 0,
+                 'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')}]})
+    if s < 5:
+        rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': targets_of(rec, today), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url')})
+        if s < 4:
+            rows.append({'k': 'later', 'lv': list(range(s + 2, 6))})
+    return rows
+
+
+def errors(doc, chains):
+    """What is wrong with data/steps.json, as sentences; `chains` is the list of data/chains.json."""
+    by, out = {c['id']: c for c in chains}, []
+    both = lambda x: isinstance(x, dict) and all((x.get(l) or '').strip() for l in ('en', 'zh'))
+    for cid, r in doc['chains'].items():
+        c = by.get(cid)
+        if not c:
+            out.append(f'{cid} is not in data/chains.json')
+            continue
+        for lv, p in (r.get('path') or {}).items():
+            if not (lv.isdigit() and 1 <= int(lv) < c['stage']):
+                out.append(f'{cid}.path.{lv}: the chain is at stage {c["stage"]}; a step before it is 1 to {c["stage"] - 1}')
+            if not both(p):
+                out.append(f'{cid}.path.{lv}: one sentence in each language')
+            if not any(m.get('date') == p.get('date') and m.get('source_url') == p.get('url') for m in c.get('milestones') or []):
+                out.append(f'{cid}.path.{lv}: rests on a milestone of data/chains.json (same date and source_url)')
+        if 'now' in r and not (set(r['now']) <= {'date', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
+            out.append(f'{cid}.now: a date, a sentence in both languages, or both')
+        if 'need' in r and not both(r['need']):
+            out.append(f'{cid}.need: both languages')
+        if 'need' in r and len(r['need']['zh']) > 40:
+            out.append(f'{cid}.need.zh: {len(r["need"]["zh"])} characters, at most 40')
+        if c['stage'] >= 4 and ('plan' in r or any(t.get('due') != 'default' for t in r.get('targets') or []) or c['stage'] == 5 and r.get('targets')):
+            out.append(f'{cid}: usable on mainnet (stage {c["stage"]}): the only date left to give is when it becomes the default (due: default, stage 4)')
+        if c['stage'] < 4 and any(t.get('due') == 'default' for t in r.get('targets') or []):
+            out.append(f'{cid}.targets: due "default" is for a chain at stage 4')
+        if r.get('targets') and 'plan' in r:
+            out.append(f'{cid}: either dated targets or a plan without a date')
+        for i, t in enumerate(r.get('targets') or []):
+            if not DATE.match(t.get('date') or ''):
+                out.append(f'{cid}.targets[{i}].date: YYYY, YYYY-H1, YYYY-Q1, YYYY-MM or YYYY-MM-DD')
+            if not both(t) or not str(t.get('url')).startswith('https://') or t.get('due') not in DUE or t.get('set_by') not in SET_BY or type(t.get('checked')) is not bool:
+                out.append(f'{cid}.targets[{i}]: en, zh, an https url, due ({", ".join(DUE)}), set_by ({", ".join(SET_BY)}) and checked (true or false)')
+        if 'audit' in r and (c.get('audit') or not both(r['audit']) or not r['audit'].get('value') or not str(r['audit'].get('source_url')).startswith('https://')):
+            out.append(f'{cid}.audit: value, en, zh and an https source_url, and only while data/chains.json has none')
+        p, k = r.get('proposal'), r.get('code')
+        if p is not None and (p.get('kind') not in PROPOSAL or not str(p.get('url')).startswith('https://')):
+            out.append(f'{cid}.proposal: kind ({", ".join(PROPOSAL)}) and an https url')
+        if k is not None and (k.get('state') not in (*CODE, 'no_record') or k.get('state') != 'no_record' and not both(k) and not CODE[k['state']] or 'url' in k and not str(k['url']).startswith('https://')):
+            out.append(f'{cid}.code: state (no_record, {", ".join(CODE)}), an https url; en and zh where the state alone does not say it')
+    # a chain holders have to turn it on for says with what, and what becomes of the coins they hold (the list page and the comparison)
+    for cid, c in by.items():
+        r = doc['chains'].get(cid) or {}
+        if c['stage'] in (1, 2) and LST.is_listed(c) and not r.get('code'):
+            out.append(f'{cid}.code: at stage 1 and 2 (state no_record when there is none)')
+        if c['stage'] != 4 or not LST.is_listed(c):
+            continue
+        tool, old = r.get('tool') or {}, r.get('old_coins') or {}
+        if not both(tool) or tool.get('kind') not in TOOLS or not str(tool.get('url')).startswith('https://'):
+            out.append(f'{cid}.tool: at stage 4: kind ({", ".join(TOOLS)}), en, zh and an https url')
+        if ANS.has_tool(c.get('pq_tool')) and tool.get('kind') not in ('wallet', 'cli'):
+            out.append(f'{cid}.tool: data/chains.json names a wallet or command (pq_tool), so its kind is wallet or cli')
+        if old.get('value') not in OLD_COINS or not str(old.get('url')).startswith('https://'):
+            out.append(f'{cid}.old_coins: at stage 4: value ({", ".join(OLD_COINS)}) and an https url')
+    return out
+
+
+def tool_of(c, rec):
+    """What a holder turns it on with. A chain that joins by its own date before its row was reviewed gets what its data already names, else "none
+    confirmed" with the source of its stage."""
+    if rec.get('tool'):
+        return rec['tool']
+    p = c.get('pq_tool') or c.get('tool') or {}
+    if ANS.has_tool(p):
+        return {'kind': 'wallet' if p.get('use') == 'wallet' else 'cli', 'zh': p['zh'], 'en': p['name'], 'url': p['url']}
+    return {'kind': 'none', 'zh': '出处', 'en': 'Source', 'url': c.get('basis_src') or c['listing']['source']}
+
+
+def ahead(chains, today):
+    """What the timeline shows to the right of today: every date the chains not yet usable have published, in order, and the chains with a plan but
+    no date and with nothing dated on record. With the usable chains they are all the chains given."""
+    recs = {c['id']: load()['chains'].get(c['id'], {}) for c in chains}
+    ways = {c['id']: way(c, recs[c['id']]) for c in chains}
+    goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past')}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
+    return {'goals': sorted(goals, key=lambda g: (g['to'], g['due'] != 'mainnet', next(c['name'] for c in chains if c['id'] == g['id']).lower())),
+            **{k: [c['id'] for c in sorted(chains, key=lambda c: c['name'].lower()) if ways[c['id']] == k] for k in ('plan', 'none')}}
+
+
+# the pages of stage 1 and 2: how far the proposal and the code are; what the code covers is said when it is not accounts
+PROPOSAL = {'merged': {'en': 'In the proposal repository', 'zh': '已收进提案库'}, 'open': {'en': 'Proposal under review', 'zh': '提案在审'}, 'discussion': {'en': 'Under discussion', 'zh': '讨论中'},
+            'motion': {'en': 'Research motion adopted', 'zh': '研究动议已通过'}, 'plan': {'en': 'Plan published, no proposal', 'zh': '公布了计划，没有提案'}}
+CODE = {'no_core_code': {'en': 'Demo code only', 'zh': '只有演示代码'}, 'not_public': {'en': 'Code not public', 'zh': '代码没有公开'}, 'unmerged': {'en': 'Written, not merged', 'zh': '写了，还没合并'},
+        'test_branch': {'en': 'On a test branch', 'zh': '在测试分支里'}, 'merged': {'en': 'Merged, not switched on', 'zh': '已合并，还没启用'}, 'merged_library_only': None,
+        'running_testnet': {'en': 'Running on testnet', 'zh': '测试网在用'}, 'running_mainnet': {'en': 'Running on mainnet', 'zh': '主网在用'}, 'running_mainnet_not_verified': None}
+COVERS = {'nodes_validators': {'en': 'nodes only', 'zh': '只管节点'}, 'contracts_only': {'en': 'contracts only', 'zh': '只管合约'}, 'credentials_only': {'en': 'credentials only', 'zh': '只管凭证'}}
+NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
+
+
+def audit_of(c, rec):
+    """The audit record of a chain: its own in data/chains.json, else what the review of 22 December found."""
+    return c.get('audit') or rec.get('audit')
+
+
+def goal_of(rec, lang, today):
+    """The next date a chain has set (the last one that passed when none is ahead), a plan without a date, or None."""
+    ts = targets_of(rec, today)
+    t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
+    if t:
+        return {'t': t['when'][lang], 's': t[lang], 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
+    return {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
+
+
+def ladder(rows):
+    """The steps of a chain, one per stage from 1 to 5: [what it is, its date]."""
+    out = {}
+    for r in rows:
+        for lv in r['lv']:
+            out[lv] = [('skip' if r.get('native') else 'open' if r.get('open') else r['k']), r.get('date') if r['k'] in ('done', 'now') else None]
+    return [out[lv] for lv in range(1, 6)]
+
+
+def early_of(c, rec, lang, today):
+    """One row of the stage 1 and 2 groups: the proposal, how far the code is, the next date. A cell with nothing on record says so (k: 0)."""
+    p, k = rec.get('proposal'), rec.get('code') or {'state': 'no_record'}
+    none = {'t': NO_RECORD[lang], 'k': 0}
+    code = none if k['state'] == 'no_record' else {'t': k.get(lang) or CODE[k['state']][lang], **({'u': k['url']} if k.get('url') else {}), **({'g': COVERS[k['covers']][lang]} if k.get('covers') in COVERS else {})}
+    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else none, code, goal_of(rec, lang, today) or none]
+
+
+def way(c, rec):
+    """Where a listed chain stands on the way to mainnet: usable today, a target date, a plan without a date, or nothing dated on record."""
+    return 'usable' if c['stage'] >= 4 else 'target' if rec.get('targets') else 'plan' if 'plan' in rec else 'none'
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import build_site as B
+    for v in B.site_views()[4]:
+        for r in v['steps']:
+            print('\t'.join([v['id'], str(v['stage']), r['k'], ','.join(map(str, r['lv'])), str(r.get('date') or ''),
+                             ' / '.join(p['zh'] for p in r.get('parts') or []) or r.get('zh') or (r.get('need') or {}).get('zh') or '',
+                             ' / '.join(p['en'] for p in r.get('parts') or []) or r.get('en') or (r.get('need') or {}).get('en') or '']))

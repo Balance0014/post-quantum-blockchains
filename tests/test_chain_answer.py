@@ -16,13 +16,14 @@ The answers come from one rule, scripts/answer.py, checked here case by case and
 """
 import collections
 import json
+import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -31,7 +32,6 @@ import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
 
 LANGS = (('en', ''), ('zh', 'zh/'))
-SITE = None
 
 
 def text_of(html):
@@ -86,21 +86,10 @@ class Rule(unittest.TestCase):
 class Pages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = None
-        if SITE:
-            cls.site = Path(SITE)
-        else:
-            cls.tmp = tempfile.TemporaryDirectory()
-            cls.site = Path(cls.tmp.name) / 'post-quantum-blockchains'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.all = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
         cls.chains = LST.listed(cls.all)
         cls.pages = {(c['id'], lang): (cls.site / pre / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8') for c in cls.all for lang, pre in LANGS}
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls.tmp:
-            cls.tmp.cleanup()
 
     def each(self, chains=None):
         """Every (chain, language, page); a failure names the page through longMessage."""
@@ -133,17 +122,18 @@ class Pages(unittest.TestCase):
             self.assertNotRegex(ans, r'(?i)\b(?:safe|secure|price|invest\w*|buy|sell)\b|安全|后量子|价格|投资')
 
     def test_1_the_facts_shown_before_all_remain(self):
+        views = {v['id']: v['steps'] for v in B.site_views()[4]}
         for c, lang, h in self.each():
             t = text_of(h[h.index('<main'):])
             facts = [B.STAGE_NAMES[lang][c['stage']], c.get('ticker') or c['name']]
             self.assertTrue(all(f.lower() in t.lower() for f in facts), facts)
             for sel in ('class="card answer', 'id="d-algo"', 'id="d-prog"', 'id="d-ev"', 'id="d-bg"', 'id="holders"', 'class="pg-share"', 'data-ref="cat.'):
                 self.assertIn(sel, h)
-            self.assertRegex(h, r'<dl class="facts"')
             flat = lambda x: re.sub(r'\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}|[\s↗]+', '', x)  # the page writes its dates its own way
-            parts = [p[lang] for p in c.get('basis_parts') or []] or [c['stage_basis'][lang]]
-            for p in parts:
-                self.assertIn(flat(p), flat(t), 'why it is at this stage')
+            # 0.7.31: the present step's sentence (scripts/steps.py: the stage sentence, without the day that stands in front of it)
+            now = next(r for r in views[c['id']] if r['k'] == 'now')
+            for p in now['parts']:
+                self.assertIn(flat(p[lang]), flat(t), 'why it is at this stage')
 
     def test_2_titles(self):
         seen = collections.Counter()
@@ -168,8 +158,9 @@ class Pages(unittest.TestCase):
         holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
         lines = {'en': collections.Counter(), 'zh': collections.Counter()}
         for c, lang, h in self.each():
+            # 0.7.31: the plan is the steps (tests/test_chain_steps.py); under them the signature and what a holder does
             secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)">(.*?)</section>', h, re.S))
-            self.assertEqual(list(secs), ['ha-sig', 'ha-plan', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
+            self.assertEqual(list(secs), ['ha-sig', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
             self.assertNotRegex(' '.join(re.findall(r'<h[1-3]\b.*?</h[1-3]>|"name": ?"[^"]*"', h, re.S)), r'量子安全吗')  # Chinese pages do not ask it
             self.assertNotRegex(h, r'What can an? ')
             for k, s in secs.items():
@@ -179,15 +170,12 @@ class Pages(unittest.TestCase):
             if re.search(r'\breports\b', holders[c['id']]['answer']['en']):  # the project says it is live and we have not read it: no box may say it is not deployed
                 box = text_of(h[h.index('class="card answer'):h.index('id="holders"')])
                 self.assertNotRegex(box, r'not deployed|None yet|未部署|尚无')
-                self.assertRegex(box, r'not confirmed by us|未核实')
+                self.assertRegex(box, r'no reading of the network|没有读到')
             if [x for x in c.get('extra_sources', []) if isinstance(x, dict) and "Ethereum's signing code" in x.get('label', '')]:  # inferred, not the project's own statement
                 self.assertRegex(sig, r"EVM-compatible; Ethereum's client|兼容 EVM；以太坊客户端", 'the page says the signature is inferred')
             self.assertIn(holders[c['id']]['signs'][lang].split(' ')[0], sig, 'the signature in use is named')
             self.assertNotRegex(sig, r'not in our sources|not named in our sources|出处里没有', 'every chain names its scheme')
-            plan = text_of(secs['ha-plan'])
-            if c['stage'] < 4:
-                self.assertRegex(plan, r'Timing|时间')
-            for k in ('ha-sig', 'ha-plan', 'ha-act'):
+            for k in ('ha-sig', 'ha-act'):
                 for p in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', secs[k].split('</h2>')[1], re.S):
                     t = text_of(p)
                     if len(t) > (45 if lang == 'en' else 20):
@@ -197,9 +185,26 @@ class Pages(unittest.TestCase):
         for lang in lines:
             self.assertEqual([(t, n) for t, n in lines[lang].items() if n > 4 and not re.match(r'(?:Source|Where we looked|出处|查过的地方)', t)], [], lang)
 
+    def test_3b_the_questions_a_holder_asks(self):
+        """0.7.31: under "What can X holders do now?", each recorded question with its answer in whole sentences and its source."""
+        holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+        n = 0
+        for c, lang, h in self.each():
+            act = re.search(r'<section class="hs" id="ha-act">(.*?)</section>', h, re.S).group(1)
+            blocks = re.findall(r'<div class="ask"><h3>(.*?)</h3><div class="ask-a">(.*?)</div></div>', act, re.S)
+            asks = holders[c['id']].get('asks') or []
+            self.assertEqual(len(blocks), len(asks), c['id'])
+            for (q, body), a in zip(blocks, asks):
+                n += 1
+                self.assertTrue(text_of(q).endswith('？' if lang == 'zh' else '?'), q)
+                shown = re.sub(r'\s', '', text_of(re.sub(r'<span class="ask-src">.*?</span>', '', body)))
+                self.assertEqual(shown, re.sub(r'\s', '', a[lang]))
+                self.assertEqual(re.findall(r'<a class="bp-src" href="([^"]+)"', body), [s['url'] for s in a['src']])
+        self.assertGreaterEqual(n, 2 * 9 * 2, 'nine chains, two languages')
+
     def first_sentence(self, h, lang):
         body = h[h.index('<main'):]
-        m = re.search(r'<h1\b[^>]*>.*?</h1>\s*<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)
+        m = re.search(r'<h1\b[^>]*>.*?</h1>\s*(?:<p class="qls-lead">.*?</nav><div class="qls-r"><details class="dsc qls-txt"><summary>.*?</summary>)?<p class="(?:ans [^"]*|lede)"[^>]*>(.*?)</p>', body, re.S)  # 0.7.31: on the list page the picture of the three groups comes first, then the sentence it shows
         self.assertIsNotNone(m, 'the answer is the first thing after the title')
         before = body[:m.end()]
         self.assertNotRegex(before, r'class="[^"]*\b(?:share|share-b|share-pop|pg-share|embx|cite)\b')
@@ -287,5 +292,5 @@ class Pages(unittest.TestCase):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and not sys.argv[1].startswith('-'):
-        SITE = sys.argv.pop(1)
+        os.environ['PQ_SITE'] = sys.argv.pop(1)
     unittest.main(verbosity=1)

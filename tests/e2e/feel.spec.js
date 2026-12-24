@@ -55,12 +55,13 @@ test.describe('Feel: one class, one check', () => {
   test('A6: no key cell is cut without its full text in reach, and no title attribute holds a date', async ({ page, u }) => {
     for (const p of PAGES) {
       await page.goto(u(p));
-      const cut = await page.evaluate(() => [...document.querySelectorAll('#tbody .c-latest .x, #tbody .c-algo .a, .lp-tab .lp-t, .lp-strip .lps-t')]
-        .filter((e) => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)
+      const cut = await page.evaluate(() => [...document.querySelectorAll('#tbody .c-latest .x, #tbody .c-algo .a, .upd-t, .upd-ck')]
+        .filter((e) => e.offsetParent && !(e.closest('.upd') && getComputedStyle(e).overflow === 'visible') // 0.7.31: a card of the stream grows with its text, nothing in it is clipped
+          && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)
           && !(e.title && e.title.length >= e.textContent.trim().length)) // a teaser line that is cut carries its full text, and its row or link opens the page that holds it
         .map((e) => e.textContent.trim().slice(0, 40)));
       expect(cut, `${p}: cut cells`).toEqual([]);
-      const titles = await page.evaluate(() => [...document.querySelectorAll('[title]:not(.latest .x):not(.lps-t):not(.algo .a):not(a.arc)')].map((e) => e.getAttribute('title'))
+      const titles = await page.evaluate(() => [...document.querySelectorAll('[title]:not(.latest .x):not(.algo .a):not(a.arc)')].map((e) => e.getAttribute('title'))
         .filter((t) => !/^[^\s]+\/[^\s]*$/.test(t.trim())) // 12-22: a bare address (a source link's full address in its hover) may hold a date in its path (0.7.28: a GitHub proposal file named 2026-12-16-...); the hover that says a date in words still fails
         .filter((t) => /\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|\d{4}-\d\d-\d\d|\d{4}年|\d+月\d+日/.test(t)));
       expect(titles, `${p}: a date only in a hover`).toEqual([]);
@@ -122,11 +123,12 @@ test.describe('Feel: one class, one check', () => {
     test.skip(!phone, 'phone only');
     for (const p of ['', 'view/', 'method/', 'about/', 'x/', 'changes/', 'chains/bitcoin/']) {
       await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { d.open = true; })); // a link in a closed fold cannot be brought on screen, so nothing could be measured there: every fold is opened first
       const small = await page.evaluate(() => [...document.querySelectorAll('a[href],button,summary')].filter((e) => {
         if (!e.offsetParent) return false;
         const b = e.getBoundingClientRect();
         if (b.width === 0 || b.height >= 40) return false;
-        if (e.matches('.pt, .of-n, .lps-c')) return false; // .lps-c: the home strip's lines are 28 px with the whole line as the target (home.spec.js)
+        if (e.matches('.pt, .of-n, .news-p')) return false; // .news-p: the news card's Pause button is off the screen on a phone until the keyboard reaches it (updates.spec.js)
         // // marks on a dense chart: neighbours overlap by design, the table beside it holds the same rows
         const prose = e.closest('p,h1,h2,h3');
         if (e.tagName === 'A' && prose && prose.textContent.length > e.textContent.length * 2.2) return false;

@@ -39,7 +39,7 @@ NOT_TEXT = {'script', 'style', 'svg', 'template', 'noscript'}
 # (breadcrumb, contents list, how to reach us, how to follow updates)
 SKIP = {'share', 'pg-share', 'cite', 'snips', 'prog-xc', 'talk', 'xk', 'cnav', 'flash', 'fl-fold', 'pg-date', 'q-quiet', 'left',
         'crumb', 'toc', 'subbox', 'nogh', 'contacts'}
-SKIP_ID = {'fig-run', 'cite'}  # days on mainnet so far; the citation block of the data page
+SKIP_ID = {'cite'}  # the citation block of the data page
 SKIP_REF = {'bg_rank'}  # a chain's market-cap rank
 # an element marked data-live in scripts/site/app.js holds what a machine reads every day (block height and time, market cap)
 DATE = r'(?:\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]{2} \d{4})'

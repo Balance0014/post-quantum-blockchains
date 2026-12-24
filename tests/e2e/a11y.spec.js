@@ -125,7 +125,7 @@ test.describe('Structure for assistive technology', () => {
                caption: !!f.querySelector('figcaption'), alt: !!alt, chars: text.length };
     })));
     }
-    expect(figs.length).toBeGreaterThanOrEqual(6);
+    expect(figs.length).toBeGreaterThanOrEqual(5); // 0.7.31: the dates ahead joined the first chart of /milestones/, the chart of running times went
     for (const f of figs) {
       expect(f.titled, `${f.id} has a heading naming it`).toBe(true);
       expect(f.caption, `${f.id} has a caption with its source`).toBe(true);

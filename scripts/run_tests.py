@@ -9,6 +9,7 @@ Every file runs even when one fails; the output of the failed ones is printed at
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,6 +25,8 @@ def run(path):
 
 
 def main(argv, folder=None):
+    if not os.environ.get('CI') and hasattr(os, 'nice'):
+        os.nice(15)  # on somebody's own computer the tests give way to everything else
     jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else max(2, min(4, (os.cpu_count() or 2) - 1))
     files = sorted((folder or ROOT / 'tests').glob('test_*.py'))
     if not files:
@@ -31,7 +34,14 @@ def main(argv, folder=None):
         return 1
     # the files that build a whole site go first, so that none of them is left running alone at the end
     files.sort(key=lambda p: 'build_site' not in p.read_text(encoding='utf-8'))
-    with ThreadPoolExecutor(jobs) as pool:
+    with tempfile.TemporaryDirectory(prefix='pq-built-') as top, ThreadPoolExecutor(jobs) as pool:
+        if folder is None and not os.environ.get('PQ_SITE'):
+            # one built site for every test that only reads it (tests/built.py); in the cloud the checks have just built _site
+            shared = ROOT / '_site'
+            if not (os.environ.get('CI') and (shared / 'index.html').is_file()):
+                shared = Path(top) / 'post-quantum-blockchains'
+                subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(shared)], cwd=str(ROOT), check=True, stdout=subprocess.DEVNULL)
+            os.environ['PQ_SITE'] = str(shared)
         done = list(pool.map(run, files))
     bad = [d for d in done if d[1]]
     for name, code, out in bad:

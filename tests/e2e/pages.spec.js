@@ -105,7 +105,7 @@ test.describe('Chain pages', () => {
   test('Network status: block time and check day, and no status once the check is 36 hours old', async ({ page, u, request }) => {
     const net = await (await request.get('data/network.json')).json();
     const b = net.chains.bitcoin.block, q = Date.parse(b.queried_at_utc || net.checked_at_utc);
-    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    const fact = page.locator('#d-bg .kv-stack .term').first(); // 0.7.31: the status stands in the chain's Basics, a closed fold
     for (const [hours, old] of [[1, false], [37, true]]) {
       await page.clock.setFixedTime(new Date(q + hours * 36e5));
       await page.goto(u('chains/bitcoin/'));
@@ -135,7 +135,7 @@ test.describe('Chain pages', () => {
     expect(await n('old'), 'every chain counts as not checked').toBe(ids.length);
     for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
     await page.goto(u(`chains/${unread}/`));
-    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    const fact = page.locator('#d-bg .kv-stack .term').first(); // 0.7.31: the status stands in the chain's Basics, a closed fold
     await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
@@ -476,8 +476,7 @@ test.describe('Discussion on X', () => {
     await expect(page.locator('[data-x="accounts"]')).toHaveText(String(new Set(w.posts.map((t) => t.who)).size));
     const items = page.locator('#xlist li[data-t]');
     await expect(items).toHaveCount(w.every.length);
-    // shown as "25 Nov 2026" or "2026-11-25": compare as days, not as text
-    const days = (await items.locator('.when').allTextContents()).map((d) => Date.parse(d));
+    const days = await page.evaluate(() => [...document.querySelectorAll('#xlist li[data-t]')].map((l) => Date.parse(l.closest('.upd-day').querySelector('time').dateTime))); // 0.7.31: the day is the heading over its posts
     expect(days.every((d) => !Number.isNaN(d)), 'every date reads').toBe(true);
     expect(days, 'newest first').toEqual([...days].sort((a, b) => b - a));
     const links = await page.locator('#xlist a[href*="/status/"]').evaluateAll((as) => as.map((x) => x.href));
@@ -555,7 +554,7 @@ test.describe('Discussion on X', () => {
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {
     await page.goto(u('x/'));
     await expect(page.locator('.xrule a[href$="method/#xtalk"]')).toHaveCount(1);
-    await expect(page.locator(`nav.main a[href$="/${u('x/')}"]`)).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator(`.upd-tabs a[href$="/${u('x/')}"]`)).toHaveAttribute('aria-current', 'page'); // 0.7.31 (P205): one of the three views of Updates, not a menu entry
     await ownLinks(page, request);
     await outsideLinks(page);
   });
@@ -583,7 +582,7 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
     }
     await page.goto(B + 'changes/');
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
+    await expect(page.locator('#stream .upd').first()).toBeVisible();
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
     const patrol = hrefs.find((h) => /\/changes\/\d{4}-\d{2}-\d{2}-patrol\/$/.test(h));
@@ -634,16 +633,19 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     expect(await page.locator('.dz-std').innerText()).not.toContain('404');
   });
 
-  test('Milestones (F4): the run chart shows its twelve longest first with the length in its own column; Show all opens the rest', async ({ page, u }) => {
+  // 0.7.31 (P215): the dates the chains set themselves, in place of the bars of how long each has run
+  test('Milestones: the dates ahead stand beside the line on a desktop and under it on a phone; the list shows eight, then all; nothing runs over', async ({ page, u, phone }) => {
     await page.goto(u('milestones/'));
-    await expect(page.locator('#fig-years')).toHaveCount(0);
-    const fold = page.locator('#fig-run .mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.isVisible()) await fold.click(); // phones show the chart folded
-    const rows = page.locator('#run-rows .rr:not(.ax)');
-    const n = await rows.count();
-    await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(Math.min(n, 12));
-    const xs = await page.locator('#run-rows .rr:not(.ax):visible .rl').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().right)));
-    expect(new Set(xs).size, 'the lengths line up in one column').toBe(1);
-    if (n > 12) { await page.locator('[data-run]').click(); await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(n); }
+    await expect(page.locator('#fig-years, #run-rows')).toHaveCount(0);
+    const line = await page.locator('#fig-since .cum .plot').boundingBox(), ahead = await page.locator('#fig-since .goal-p').boundingBox();
+    if (phone) expect(ahead.y).toBeGreaterThan(line.y + line.height);
+    else { expect(ahead.x).toBeGreaterThanOrEqual(line.x + line.width); expect(Math.abs(ahead.y - line.y), 'the same top').toBeLessThanOrEqual(1); }
+    const out = await page.locator('#fig-since .goal-p').evaluate((p) => { const nist = p.querySelector('.goal-n').getBoundingClientRect(); return [...p.querySelectorAll('.goal-c')].flatMap((c) => { const b = c.querySelector('.goal-s').getBoundingClientRect();
+      return [...c.querySelectorAll('.goal-d')].filter((d) => { const r = d.getBoundingClientRect(); return Math.abs(r.width - r.height) > 1 || r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || (r.right > nist.left && r.left < nist.right && r.top < nist.bottom && r.bottom > nist.top); }).map((d) => c.innerText.trim()); }); });
+    expect(out, 'every ring round and inside its own quarter or year, none under the NIST line\'s label').toEqual([]);
+    const rows = page.locator('#goal-rows > li'), n = await rows.count();
+    await expect(page.locator('#goal-rows > li:visible')).toHaveCount(Math.min(n, 8));
+    if (n > 8) { await page.locator('[data-run]').click(); await expect(page.locator('#goal-rows > li:visible')).toHaveCount(n); }
   });
 
   test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
@@ -715,9 +717,13 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('h1 img.cic')).toHaveCount(1);
     await expect.poll(() => page.locator('h1 img.cic').evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
-    await page.goto(u('chains/aere-network/'));
+    // whichever listed chain has no logo file now (0.7.31: read from the data; aere-network got its logo)
+    await page.goto(u(''));
+    const bare = await page.evaluate(() => { const c = window.PQ.chains.find((x) => !x.icon); return c && [c.id, c.name[0].toUpperCase()]; });
+    if (!bare) return;
+    await page.goto(u(`chains/${bare[0]}/`));
     await expect(page.locator('h1 img.cic')).toHaveCount(0);
-    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', 'A');
+    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', bare[1]);
   });
 
   test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {
@@ -774,11 +780,13 @@ test.describe('Lists of X posts say each thing once', () => {
     test(`/${path}: "X post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
       const word = lang === 'zh' ? 'X 帖核对' : 'X post checked'; // 12-03: each kind of date has its own name
-      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
-        const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
-        const li = [...ol.children].filter((x) => x.querySelector('.xh'));
+      // 0.7.31 (P216): /x/ lists the posts as cards under a heading per day; the check date stands once per month, a run is within a day
+      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl, .xmon ol.upds')].map((ol) => {
+        const box = ol.closest('.xmon') || ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
+        const li = [...ol.children].filter((x) => x.querySelector('.xh, .upd-w')).map((x) => ({ who: (x.querySelector('.xh b, .upd-w b') || {}).textContent, c: x.dataset.c,
+          rel: x.querySelector('.xr') ? x.querySelector('.xr').textContent : x.querySelector('.upd-w') ? x.querySelector('.upd-w').textContent.split(' · ').slice(1).join() : '', at: [...ol.children].indexOf(x) }));
         let rep = 0;
-        li.forEach((x, i) => { if (i && x.querySelector('.xr') && li[i - 1].querySelector('.xr') && x.querySelector('.xh b').textContent === li[i - 1].querySelector('.xh b').textContent && x.querySelector('.xr').textContent === li[i - 1].querySelector('.xr').textContent) rep++; });
+        li.forEach((x, i) => { const y = li[i - 1]; if (y && x.at === y.at + 1 && x.c === y.c && x.rel && x.who === y.who && x.rel === y.rel) rep++; });
         return { n, rep };
       }), word);
       expect(r.length).toBeGreaterThan(0);
@@ -797,11 +805,11 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      /* 0.7.30: the answer under the title is the one sentence, at every stage; the card opens with its three facts and has no line of its own */
+      /* 0.7.30: the answer under the title is the one sentence, at every stage; 0.7.31: the card opens with the steps */
       await expect(page.locator('.dhead .ans')).toHaveCount(1);
-      expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('dl.facts'))).toBe(true);
-      await expect(page.locator('.answer .facts > div')).toHaveCount(3);
-      const facts = await page.locator('.answer .facts').innerText();
+      expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
+      await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
+      const facts = await page.locator('.answer').innerText();
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
     });
   }
@@ -812,8 +820,8 @@ test.describe('Sharing and citing', () => {
 
   test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation, the chart as PNG and SVG, and the data', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
-    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
+    // three charts on the home page and two on the milestones page (0.7.31: the dates ahead are part of its first; the by-year chart is on the home page only since 12-03)
+    for (const [p, n] of [['milestones/', 2], ['', 3]]) {
       await page.goto(u(p));
       // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
       await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);
@@ -990,7 +998,7 @@ test.describe('Warning labels', () => {
     expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
     expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
     // 0.7.30: the name cell is the same for every coin: the icon (letters where there is no logo: .cic), the name, the ticker line and, for two weeks, "New"
-    const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
+    const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'nmt', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
@@ -1228,7 +1236,7 @@ test.describe('Each thing said once', () => {
   const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'changes/', 'data/'];
   const repeated = (main) => {
     /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
+    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
     const zh = document.documentElement.lang.startsWith('zh');
     const seen = new Map();
     const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
@@ -1238,7 +1246,8 @@ test.describe('Each thing said once', () => {
       for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
         s = s.replace(/\s+/g, ' ').trim();
         const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
-        if (n >= 8) seen.set(s, (seen.get(s) || 0) + 1);
+        // a card of the stream names its chain at the top and not in the sentence, so two chains may have done the same thing (0.7.31)
+        if (n >= 8) { const of = e.closest('.upd')?.querySelector('.upd-c')?.textContent.trim() || ''; seen.set(of + s, (seen.get(of + s) || 0) + 1); }
       }
     }
     return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);
@@ -1262,10 +1271,11 @@ test.describe('Each thing said once', () => {
   }));
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
-    await page.goto(u('chains/neptune-privacy/'));
+    await page.goto(u('chains/bitcoin/')); // the time of its last block, in Basics
     const t = await page.locator('#app').evaluate((e) => e.textContent); // a phone folds some sections; their text is still the page's
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
-    expect(t).toContain(lang === 'zh' ? '2025-11-28 00:00 UTC' : '28 Nov 2025');
+    // a block of the day of the check is written with its time alone
+    expect(t).toMatch(lang === 'zh' ? /(\d{4}-\d{2}-\d{2} |[^\d\s-]\s*)\d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   });
   // 12-03: the rules above and below the designers' count line run the full width of the column
   test('The designers count line spans its column', async ({ page, u }) => {

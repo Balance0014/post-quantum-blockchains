@@ -1,0 +1,468 @@
+{
+ "note": "Every case of the address check with the expected result and its evidence. Only addresses that are already widely published. Answers recorded by: node scripts/address_live.js --record",
+ "cases": [
+  {
+   "id": "p2pk-genesis",
+   "input": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+   "live": true,
+   "what": "The first block's address (P2PKH form of a P2PK key); never spent from",
+   "expect": {
+    "k": "p2pk",
+    "vis": true,
+    "at0": 0
+   },
+   "why": "Block 0's output is <public key> OP_CHECKSIG, so the key is on chain although no explorer counts a spend",
+   "src": "https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/kernel/chainparams.cpp#L72"
+  },
+  {
+   "id": "p2pk-block9",
+   "input": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
+   "what": "Block 9 address, sender of the first Bitcoin payment (block 170)",
+   "expect": {
+    "k": "hidden",
+    "vis": false,
+    "early": true
+   },
+   "why": "Its key is on chain in P2PK outputs, which the sources do not list under the 1… address: the result must carry the early-payment note",
+   "src": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16"
+  },
+  {
+   "id": "p2pkh-spent-coins",
+   "input": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
+   "what": "P2PKH form of the recipient of the first Bitcoin payment; spent from, coins there",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "Spent outputs of the P2PKH address; each input carries the key",
+   "src": "https://mempool.space/address/1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3"
+  },
+  {
+   "id": "p2pkh-spent-empty",
+   "input": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
+   "live": true,
+   "what": "The \"correct horse battery staple\" brain wallet: the private key is that phrase's SHA-256, so it is public; empty",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "Every output it received was spent",
+   "src": "https://mempool.space/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T"
+  },
+  {
+   "id": "p2pkh-received",
+   "input": "1BitcoinEaterAddressDontSendf59kuE",
+   "live": true,
+   "what": "Burn address, spelled out by hand; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false,
+    "early": true
+   },
+   "why": "No known key; nothing can spend from it",
+   "src": "https://mempool.space/address/1BitcoinEaterAddressDontSendf59kuE"
+  },
+  {
+   "id": "p2pkh-unused",
+   "input": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
+   "what": "P2PKH form of BIP-360's example P2WPKH address; no history",
+   "expect": {
+    "k": "unused",
+    "vis": false,
+    "early": true
+   },
+   "why": "No output on either source",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+  },
+  {
+   "id": "p2pkh-twin",
+   "input": "1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ",
+   "what": "P2PKH form of bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq; holds coins, never spent from",
+   "expect": {
+    "k": "twin",
+    "vis": true,
+    "twin": "p2wpkh"
+   },
+   "why": "The bc1q… address of the same key was spent from, so the key is on chain",
+   "src": "https://mempool.space/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"
+  },
+  {
+   "id": "p2sh-spent-coins",
+   "input": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+   "live": true,
+   "what": "Binance cold wallet, on every rich list; spent from, coins there",
+   "expect": {
+    "k": "script",
+    "vis": true,
+    "keys": 1
+   },
+   "why": "The spend's redeem script is P2WPKH and its witness holds the key; the hashes match",
+   "src": "https://mempool.space/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+  },
+  {
+   "id": "p2sh-received",
+   "input": "31h1vYVSYuKP6AhS86fbRdMw9XHieotbST",
+   "what": "P2SH address of the all-zero hash; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "No known script hashes to zero, so nothing can spend from it",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0016.mediawiki"
+  },
+  {
+   "id": "p2sh-unused",
+   "input": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
+   "what": "BIP-360's example P2SH address; no history",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "No output on either source",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+  },
+  {
+   "id": "p2sh-nokey",
+   "input": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
+   "what": "Peter Todd's SHA-1 collision bounty; claimed in 2017",
+   "expect": {
+    "k": "nokey",
+    "vis": null
+   },
+   "why": "The published script compares two hashes; it holds no key",
+   "src": "https://bitcointalk.org/index.php?topic=293382.0"
+  },
+  {
+   "id": "p2wpkh-spent-coins",
+   "input": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+   "what": "Example address of many Bitcoin guides; spent from, coins there",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "One spent output; its witness holds the key",
+   "src": "https://mempool.space/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"
+  },
+  {
+   "id": "p2wpkh-spent-empty",
+   "input": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+   "live": true,
+   "what": "BIP-173's example address (private key 1); empty",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "Every output it received was spent",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0173.mediawiki"
+  },
+  {
+   "id": "p2wpkh-capitals",
+   "input": "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+   "what": "BIP-173's example in capitals, as in a QR code",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "The same address",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0173.mediawiki"
+  },
+  {
+   "id": "p2wpkh-received",
+   "input": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs",
+   "what": "P2WPKH address of the all-zero hash; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "No known key hashes to zero",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0141.mediawiki"
+  },
+  {
+   "id": "p2wpkh-unused",
+   "input": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
+   "what": "BIP-360's example P2WPKH address; no history",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "No output on either source",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+  },
+  {
+   "id": "p2wsh-spent-coins",
+   "input": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65",
+   "live": true,
+   "what": "BIP-360's example P2WSH address; spent from, coins there",
+   "expect": {
+    "k": "script",
+    "vis": true,
+    "keys": 3
+   },
+   "why": "The witness script of its spend holds three keys; its SHA-256 is the address",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+  },
+  {
+   "id": "p2wsh-received",
+   "input": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8",
+   "what": "P2WSH address of the all-zero hash; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "No known script hashes to zero",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0141.mediawiki"
+  },
+  {
+   "id": "p2tr-coins",
+   "input": "bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u",
+   "live": true,
+   "what": "BIP-360's example P2TR address; coins there",
+   "expect": {
+    "k": "tap",
+    "vis": true
+   },
+   "why": "The address is the output key itself",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0341.mediawiki?plain=1#L46"
+  },
+  {
+   "id": "p2tr-empty",
+   "input": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+   "what": "BIP-86's first receiving address; empty",
+   "expect": {
+    "k": "tap",
+    "vis": true
+   },
+   "why": "The address is the output key itself",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0086.mediawiki"
+  },
+  {
+   "id": "p2tr-unused",
+   "input": "bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586",
+   "what": "BIP-341 test vector; no history",
+   "expect": {
+    "k": "tap",
+    "vis": true
+   },
+   "why": "The address is the output key itself, used or not",
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0341/wallet-test-vectors.json"
+  },
+  {
+   "id": "key-genesis",
+   "input": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+   "live": true,
+   "what": "The first block's public key",
+   "expect": {
+    "k": "key",
+    "vis": true
+   },
+   "why": "P2PK outputs pay to it, the first in block 0",
+   "src": "https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/kernel/chainparams.cpp#L72"
+  },
+  {
+   "id": "key-compressed",
+   "input": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "what": "The key of private key 1 (secp256k1's generator point)",
+   "expect": {
+    "k": "key",
+    "vis": true
+   },
+   "why": "Its addresses were spent from",
+   "src": "https://www.secg.org/sec2-v2.pdf"
+  },
+  {
+   "id": "eth-sent",
+   "input": "0x28C6c06298d514Db089934071355E5743bf21d60",
+   "live": true,
+   "what": "Binance hot wallet 14 (labelled by Etherscan)",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "Transaction count above zero, no code",
+   "src": "https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60"
+  },
+  {
+   "id": "eth-one-case",
+   "input": "0x28c6c06298d514db089934071355e5743bf21d60",
+   "what": "The same address without its checksum capitals",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "ERC-55: an address in one case carries no checksum",
+   "src": "https://eips.ethereum.org/EIPS/eip-55"
+  },
+  {
+   "id": "eth-never-sent",
+   "input": "0x000000000000000000000000000000000000dEaD",
+   "live": true,
+   "what": "Burn address; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "Transaction count zero on Ethereum and six other networks",
+   "src": "https://etherscan.io/address/0x000000000000000000000000000000000000dEaD"
+  },
+  {
+   "id": "eth-other-network",
+   "input": "0xe2fc31F816A9b94326492132018C3aEcC4a93aE1",
+   "what": "Binance hot wallet on BNB Chain; holds ETH, never sent on Ethereum",
+   "expect": {
+    "k": "net",
+    "vis": true,
+    "net": [
+     "BNB Chain"
+    ]
+   },
+   "why": "Transaction count zero on Ethereum, tens of millions on BNB Chain; one key, one address",
+   "src": "https://bscscan.com/address/0xe2fc31F816A9b94326492132018C3aEcC4a93aE1"
+  },
+  {
+   "id": "eth-contract",
+   "input": "0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe",
+   "live": true,
+   "what": "The Ethereum Foundation's multisig wallet",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "It has code",
+   "src": "https://etherscan.io/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe"
+  },
+  {
+   "id": "eth-contract-counter",
+   "input": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+   "live": true,
+   "what": "The deposit contract; its counter is 1, as EIP-161 sets for every contract",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "A counter above zero with code is still a contract",
+   "src": "https://ethereum.org/staking/deposit-contract/"
+  },
+  {
+   "id": "eth-delegated",
+   "input": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+   "what": "Foundry's and Hardhat's first test account (its private key is public), delegated on mainnet",
+   "expect": {
+    "k": "deleg",
+    "vis": true
+   },
+   "why": "Its code is 0xef0100 and an address",
+   "src": "https://github.com/ethereum/EIPs/blob/255a0b123e449404e1fa8c732cd14a5afda3ca2b/EIPS/eip-7702.md"
+  },
+  {
+   "id": "eth-contract-elsewhere",
+   "input": "0x4200000000000000000000000000000000000006",
+   "what": "Wrapped ETH on Base and OP Mainnet; nothing on Ethereum",
+   "expect": {
+    "k": "netcode",
+    "vis": null
+   },
+   "why": "No code and no transactions on Ethereum, code on Base",
+   "src": "https://docs.base.org/base-chain/network-information/base-contracts"
+  },
+  {
+   "id": "no-seed",
+   "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+   "what": "BIP-39 test phrase",
+   "expect": {
+    "k": "err:secret",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "no-wif",
+   "input": "5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ",
+   "what": "Private key in WIF, from the Bitcoin wiki",
+   "expect": {
+    "k": "err:secret",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "no-hexkey",
+   "input": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+   "what": "Foundry's first test private key",
+   "expect": {
+    "k": "err:secret",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "no-xprv",
+   "input": "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+   "what": "BIP-32 test vector 1",
+   "expect": {
+    "k": "err:secret",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "no-xpub",
+   "input": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8",
+   "what": "BIP-32 test vector 1",
+   "expect": {
+    "k": "err:xpub",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "typo-btc",
+   "input": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5",
+   "what": "BIP-173 example with its last letter changed",
+   "expect": {
+    "k": "err:typo",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "typo-eth",
+   "input": "0x28C6c06298d514Db089934071355E5743bf21D60",
+   "what": "One capital wrong (ERC-55)",
+   "expect": {
+    "k": "err:typo",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "testnet",
+   "input": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
+   "what": "BIP-173 test network example",
+   "expect": {
+    "k": "err:testnet",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "ens",
+   "input": "vitalik.eth",
+   "what": "A name, not an address",
+   "expect": {
+    "k": "err:name",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "other-coin",
+   "input": "LM2WMpR1Rp6j3Sa59cMXMs1SPzj9eXpGc1",
+   "what": "A Litecoin address",
+   "expect": {
+    "k": "err:other",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  }
+ ]
+}

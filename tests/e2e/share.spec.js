@@ -147,7 +147,7 @@ test.describe('Share', () => {
     await page.goto(u('milestones/'));
     const f = page.locator('figure#fig-since');
     const t = await f.locator('.share-pop [data-shu]').first().evaluate((x) => x.dataset.t);
-    const scope = (await f.evaluate((x) => x.textContent)).match(lang === 'zh' ? /阶段\s*4、5\s*的\s*(\d+)\s*条/ : /the (\d+) chains at stage 4 or 5/);
+    const scope = (await f.locator('.goal-sum').textContent()).match(lang === 'zh' ? /(\d+)\s*条主网已能用/ : /(\d+) usable on mainnet/);
     expect(scope, 'the scope line').not.toBeNull();
     expect(t.match(/\d+/)[0], t).toBe(scope[1]);
   });
@@ -171,26 +171,20 @@ test.describe('Share', () => {
 });
 
 test.describe('Updates (/changes/)', () => {
-  test('Stage changes first, then the last 90 days of timeline events newest first, then the site corrections folded', async ({ page, u, lang }) => {
+  test('The stream of the last 90 days newest first, then the stage changes, then the site corrections folded', async ({ page, u, lang }) => {
     await page.goto(u('changes/'));
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    const rows = page.locator('.lp-tab tbody tr');
-    expect(await rows.count()).toBeGreaterThan(0);
-    const d = await rows.evaluateAll((r) => r.map((x) => x.dataset.d));
-    expect(d, 'newest first').toEqual([...d].sort().reverse());
+    const d = await page.locator('#stream .upd-d time').evaluateAll((r) => r.map((x) => x.dateTime));
+    expect(d.length).toBeGreaterThan(0);
+    expect(d, 'newest first, one heading per day').toEqual([...new Set(d)].sort().reverse());
     const asof = new Date(d[0]); expect(Math.round((asof - new Date(d[d.length - 1])) / 864e5)).toBeLessThanOrEqual(90);
-    // every row: date, chain link, type tag, one line of text, and its source
-    // (a row that stands for several chains, e.g. one joint letter, says how many and links each of them under its text)
-    // read in one go: about 170 rows, row by row took WebKit over 90 seconds (12-23)
-    const wrong = await rows.evaluateAll((rs) => rs.map((r, i) => {
-      const names = r.querySelectorAll('.lp-names a').length, c = r.querySelector('.lp-c');
-      const chain = names ? new RegExp(`^${names}\\s?(chains|条链)$`).test(c ? c.textContent.trim() : '') : r.querySelectorAll('.lp-c a').length === 1;
-      return chain && r.querySelectorAll('.ttag').length === 1 ? null : `row ${i}: ${r.textContent.trim().slice(0, 80)}`;
-    }).filter(Boolean));
-    expect(wrong).toEqual([]);
-    const pos = await page.evaluate(() => ['.rel, .rel-none', '.lp-tab', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
+    // an entry names its chain; one that stands for several chains (e.g. one joint letter) says how many and links each of them under its text
+    const odd = await page.locator('#stream .upd').evaluateAll((ls) => ls.filter((l) => { const n = l.querySelectorAll('.upd-n a').length;
+      return !l.querySelector('.upd-t').textContent.trim() || (n ? !new RegExp(`^\\s*${n}\\s?(chains|条链)$`).test(l.querySelector('.upd-c').lastChild.textContent) : !l.matches(':has(a.upd-c)')); }).map((l) => l.textContent.slice(0, 60)));
+    expect(odd).toEqual([]);
+    const pos = await page.evaluate(() => ['#stream', '.rel, .rel-none', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos.every((x) => x >= 0)).toBe(true);
-    expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
+    expect(pos, 'the stream, then the stage changes, then the corrections').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
     await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
     await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
     // the menus call it by the new name too
@@ -356,7 +350,7 @@ for (const p of ['', 'milestones/']) {
   test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language, and its data as CSV`, async ({ page, u, request, lang }) => {
     await page.goto(u(p));
     const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
-    expect(figs.length).toBeGreaterThanOrEqual(3);
+    expect(figs.length).toBeGreaterThanOrEqual(2);
     for (const f of figs) {
       // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, its archived
       // image no longer matches and the build leaves its PNG and SVG out until the next data version (scripts/archive.py).

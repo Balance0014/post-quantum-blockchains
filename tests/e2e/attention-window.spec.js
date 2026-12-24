@@ -107,11 +107,11 @@ test.describe('/attention/ time navigator', () => {
     await expect(page.locator('#att-chart')).toHaveAttribute('data-gran', 'w');
   });
 
-  // 0.7.28: the chart on the page carries no signature (老板 12-21); the saved image does (controls.spec.js)
-  test('the zoomed chart carries no signature on the page and the shared image keeps the window', async ({ page, u }) => {
+  // 0.7.31 (P206): one watermark in the plot, on the page and in the saved image alike (controls.spec.js)
+  test('the zoomed chart keeps its watermark and the shared image keeps the window', async ({ page, u }) => {
     await page.goto(u('attention/#v?win=2026-09-01_2026-12-15'));
     await expect(page.locator('#att-chart svg').first()).toBeVisible();
-    await expect(page.locator('#att-chart .wm-c-svg')).toHaveCount(0);
+    await expect(page.locator('#att-chart .wm-c-svg')).toHaveCount(1);
     await page.locator('.att-fig-h .share-b').scrollIntoViewIfNeeded();
     await page.locator('.att-fig-h .share-b').click();
     const t = await page.locator('#sh-att').evaluate((p) => p.dataset.t);

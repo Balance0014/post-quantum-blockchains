@@ -83,6 +83,14 @@ class Phrases(unittest.TestCase):
         self.assertEqual(density.layout_counts('<main>' + a * 3)['ext_links'], 0)
         self.assertEqual(density.layout_counts('<main>' + a + '<a href="https://ethereum.org/x">x</a>')['ext_links'], 1)
 
+    # 12-23: a new dated row of a timeline carries its own source and does not make the page "denser"; a second link in the row does
+    def test_the_source_of_a_timeline_row_is_not_counted(self):
+        row = '<li data-d="2026-12-22" class="tl s2"><div class="l2">Status: Open - <a href="https://example.org/1">Source</a>%s</div></li>'
+        self.assertEqual(density.layout_counts(row % '')['ext_links'], 0)
+        self.assertEqual(density.layout_counts((row % '') * 3)['ext_links'], 0)
+        self.assertEqual(density.layout_counts(row % ' <a href="https://example.org/2">More</a>')['ext_links'], 1)
+        self.assertEqual(density.layout_counts('<p><a href="https://example.org/1">Source</a></p>')['ext_links'], 1)
+
     def test_text_with_a_date_repeated_is_reported(self):
         blocks = ['甲：主网于 2026-12-09 启用新签名', '乙：主网于 2026-12-09 启用新签名']
         found = density.repeated_phrases(blocks, 10)
@@ -221,6 +229,68 @@ class OwnPostLinks(unittest.TestCase):
 
     def test_the_same_post_listed_twice_is_not_free(self):
         self.assertEqual(density.layout_counts(self.PAGE.format(linked(1) + linked(1), ''))['ext_links'], 2)
+
+
+def entry(i, text, x=False, extra=''):
+    """An entry of the stream on /changes/ and /x/ as updCard in app.js writes it."""
+    url = f'https://x.com/a/status/{2130000000000000000 + i}' if x else f'https://github.com/a/b/pull/{i}'
+    ck = '<div class="upd-ck"><b>We verified</b><span>The mainnet turned on post-quantum account signatures (9 Dec)</span><span class="badge s4"><b>4</b>Mainnet opt-in</span></div>' if x else '<span class="badge s4"><b>4</b>Mainnet opt-in</span>'
+    return (f'<li class="upd {"upd-x" if x else "upd-p"}" id="u-{i}"><div class="upd-h"><a href="/chains/a/" class="upd-c">A chain with a long name</a><span class="upd-k">Post · Official</span></div>'
+            f'<p class="upd-t">{text} <a class="upd-src" href="{url}" target="_blank" rel="noopener">Source ↗</a></p>{extra}{ck}</li>')
+
+
+class StreamEntries(OwnPostLinks):
+    """0.7.31 (P209): the day's new entries pass the same baseline, each held to its own limit; the page's own text is counted as before."""
+    TEXT = 'Says design {} for post-quantum signatures moves every account of this chain to a new key scheme next year.'
+
+    def setUp(self):
+        self.few = ''.join(entry(i, self.TEXT.format(i), i % 2) for i in range(4))
+        self.base = {'long': 0, 'repeated': 0, 'phrases': 0, 'ext_links': 1, 'src_alone': 0, 'chips_card': 0}
+        r = self.run_page(self.PAGE.format(self.few, ''), self.base)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_new_post_with_its_own_link_passes(self):
+        r = self.run_page(self.PAGE.format(self.few + ''.join(entry(i, self.TEXT.format(i), i % 2) for i in range(4, 40)), ''), self.base)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_new_post_with_a_second_external_link_fails(self):
+        r = self.run_page(self.PAGE.format(self.few + entry(9, self.TEXT.format(9), True, '<a href="https://example.com/more">More</a>'), ''), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('ext_links 2 > 1', r.stdout)
+
+    def test_an_overlong_entry_fails_whatever_the_baseline(self):
+        for x, limit in ((True, density.XPOST_LIMIT['en']), (False, density.ENTRY_LIMIT['en'])):
+            self.assertEqual(self.run_page(self.PAGE.format(entry(1, 'y' * limit, x), ''), self.base).returncode, 0)
+            self.assertEqual(self.run_page(self.PAGE.format(entry(1, 'y' * (limit + 1), x), ''), self.base).returncode, 1)
+
+    def test_a_long_block_of_our_own_text_still_fails(self):
+        own = '<p>Our own long explanation of this page, written long enough to pass the limit of ninety characters without trouble.</p>'
+        r = self.run_page(self.PAGE.format(self.few, own), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('long 1 > 0', r.stdout)
+
+    def test_a_new_external_link_elsewhere_fails(self):
+        r = self.run_page(self.PAGE.format(self.few, '<p><a href="https://example.com/new">New</a></p>'), self.base)
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    test_the_same_post_listed_twice_is_not_free = None  # said of the older list
+
+
+
+class RaiseBaseline(unittest.TestCase):
+    """0.7.31: the daily patrol adds data (a link, a release), so it raises the counts its data raised. The rest of the file,
+    kept by hand (the notes, the chosen pages, lower counts), stays as it is."""
+
+    def test_only_what_rose_changes(self):
+        zero = dict.fromkeys(density.KINDS, 0)
+        base = {'_note': 'why', 'a/ en': dict(zero, ext_links=3, long=2), 'b/ en': {'long': 1}}
+        up = density.raised(base, {'a/ en': dict(zero, ext_links=5, long=1), 'b/ en': dict(zero, long=1, chips_card=9), 'new/ en': dict(zero, long=7)})
+        self.assertEqual(up, ['a/ en: ext_links 3 -> 5'])
+        self.assertEqual(base, {'_note': 'why', 'a/ en': dict(zero, ext_links=5, long=2), 'b/ en': {'long': 1}})
+
+    def test_the_file_is_in_the_form_the_raise_writes(self):
+        t = (Path(__file__).resolve().parent / 'density_baseline.json').read_text(encoding='utf-8')
+        self.assertEqual(json.dumps(json.loads(t), indent=1, ensure_ascii=False) + '\n', t)
 
 
 if __name__ == '__main__':

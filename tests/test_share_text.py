@@ -20,6 +20,8 @@ import unittest
 from html import unescape
 from pathlib import Path
 
+import built  # tests/built.py: the one built site
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_site as B  # noqa: E402
@@ -46,9 +48,7 @@ def text_of(h):
 class ShareText(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         cls.views = B.site_views()[4]
         ups = [v for v in cls.views if v['category'] == 'needs_upgrade']
         cls.up = (len(ups), sum(1 for v in ups if v['stage'] == 5 or (v['stage'] == 4 and v.get('tool'))))
@@ -82,10 +82,6 @@ class ShareText(unittest.TestCase):
                 Path(t, 's.js').write_text(src, encoding='utf-8')
                 run = subprocess.run(['node', str(Path(t, 's.js'))], capture_output=True, text=True, check=True)
             cls.news += [(lang, f, p) for f, p in zip(fs, json.loads(run.stdout))]
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def each(self):
         for lang, d in self.texts.items():

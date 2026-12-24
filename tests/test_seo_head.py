@@ -8,8 +8,9 @@
   "Checked" date in the page header are the same (the sitemap's lastmod is the day the page's words changed: tests/test_page_dates.py); the home page, its Dataset, llms.txt and llms-full.txt give the
   data date the home page shows;
 - structured data: each object in its own script element; WebSite, Dataset and a one-question FAQPage on the home pages;
-  BreadcrumbList and a FAQPage of five questions (four in Chinese) on every chain page (the first is the page's own, "Is Bitcoin (BTC) quantum
-  resistant?"; the last, in English only, is "Is Bitcoin quantum safe?", answered with facts), each question and answer written on the page itself;
+  BreadcrumbList and a FAQPage on every chain page (the first question is the page's own, "Is Bitcoin (BTC) quantum resistant?", answered with
+  the answer sentence and the step the chain is on; then the headings of the card under the chain's name, a holder's own questions, and in English
+  only "Is Bitcoin quantum safe?", answered with facts), each question and answer written on the page itself;
 - llms-full.txt lists every chain with its stage, basis, check date and page, and carries the credit.
 
 Also the description trimmer (build_site.fit_text) on small cases. Runs without network (Node renders the pages):
@@ -18,14 +19,14 @@ Also the description trimmer (build_site.fit_text) on small cases. Runs without 
 """
 import json
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from datetime import datetime
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -70,8 +71,8 @@ class Shown(HTMLParser):
 
 def shown(page):
     p = Shown()
-    # a basis in parts (0.7.4) puts a ↗ source icon after each part; an icon is not a word of the sentence (as in chain_card)
-    p.feed(re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', page, flags=re.S))
+    # a basis in parts (0.7.4) puts a ↗ source icon after each part, a step (0.7.31) its source links; neither is a word of the sentence (as in chain_card)
+    p.feed(re.sub(r'<a class="(?:bp-src|wy-a)"[^>]*>.*?</a>', '', page, flags=re.S))
     return re.sub(r'\s+', ' ', ''.join(p.out))
 
 
@@ -159,10 +160,7 @@ class FitText(unittest.TestCase):
 class BuiltSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT,
-                       stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         sys.path.insert(0, str(ROOT / 'scripts'))
         import listing as LST
         # the chains the site counts and lists; a chain on the watchlist (scripts/listing.py) is in no total, table or sitemap
@@ -173,10 +171,6 @@ class BuiltSite(unittest.TestCase):
             for lang, pre in (('en', ''), ('zh', 'zh/')):
                 cls.pages[c['id'], lang] = (cls.site / pre / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8')
         cls.home = {lang: (cls.site / pre / 'index.html').read_text(encoding='utf-8') for lang, pre in (('en', ''), ('zh', 'zh/'))}
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def faq(self, page):
         return next(b for b in blocks(page) if b['@type'] == 'FAQPage')
@@ -264,12 +258,17 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['item'] for x in crumbs], [O + pre, f'{O}{pre}chains/{cid}/'])
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
-                self.assertEqual(len(qs), 5 if lang == 'en' else 4, [q['name'] for q in qs])  # "quantum safe?" is asked in English only
+                # 0.7.31: the plan is told by the steps, whose heading is no question, so it is part of the first answer; each question a
+                # holder asks (data/holders.json) is one here too. "quantum safe?" is asked in English only
+                self.assertEqual(len(qs), (4 if lang == 'en' else 3) + page.count('<div class="ask">'), [q['name'] for q in qs])
+                self.assertIn('<section class="steps" id="ha-plan"><h2>', page)
                 text = shown(page)
                 h1 = shown('<main>' + re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1) + '</main>').strip()
                 self.assertEqual(qs[0]['name'], h1, 'the first question is the page heading')
+                nm = next(c.get('zh_name') if lang == 'zh' and c.get('zh_name') else c['name'] for c in self.chains if c['id'] == cid)
                 for q in qs:
-                    self.assertIn(q['name'], text)
+                    # the page's words, with nothing but the chain's name before a heading that stands under it on the page
+                    self.assertIn(q['name'] if q['name'] in text else q['name'].removeprefix(f"{nm}{'：' if lang == 'zh' else ': '}"), text)
                     # word for word; a label that ends its line on the page ("ECDSA", "Timing") gets its full stop or colon here
                     for s in sentences(q['acceptedAnswer']['text']):
                         for part in [s] if s.strip() in text else re.split(r'(?<=[:：])', s):

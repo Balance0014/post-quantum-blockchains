@@ -327,60 +327,47 @@ def timeline(projects, as_of, colours):
 
 # --- algorithm map ---------------------------------------------------------------------------
 
-FAM_LABEL = {'lattice-based': 'Lattice-based', 'hash-based': 'Hash-based', 'multivariate': 'Multivariate', 'other': 'Other / not a signature'}
-FAM_COLOUR = {'lattice-based': '#2a78d6', 'hash-based': '#eb6834', 'multivariate': '#1baf7a', 'other': GREY, 'classical': GREY}
-
-
-def chain_families(chain):
-    """NIST families named on the chain's signature table, else its algorithm text."""
-    fams = []
-    for row in chain.get('sig_sets') or []:
-        f = row.get('family')
-        key = 'lattice-based' if f == 'lattice' else 'hash-based' if f == 'hash' else f if f == 'multivariate' else 'other'
-        if key not in fams:
-            fams.append(key)
-    if not fams:
-        text = (chain.get('algo') or {}).get('en', '').lower()
-        if any(w in text for w in ('ml-dsa', 'dilithium', 'falcon', 'lattice')):
-            fams.append('lattice-based')
-        if any(w in text for w in ('slh-dsa', 'sphincs', 'xmss', 'lms', 'hash')):
-            fams.append('hash-based')
-        if any(w in text for w in ('rainbow', 'uov', 'multivariate')):
-            fams.append('multivariate')
-    return fams or ['other']
+# the groups of the site's family table, in its order (sig_scatter.families_of); a family no listed chain chose has no box
+FAM_LABEL = {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
+             'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'notsig': 'Proof instead of a signature', 'none': 'Not chosen yet'}
+FAM_COLOUR = {'lattice': '#2a78d6', 'hash': '#eb6834', 'multivariate': '#1baf7a'}
+# the same families as the points of the size scatter spell them
+PT_COLOUR = {'lattice-based': FAM_COLOUR['lattice'], 'hash-based': FAM_COLOUR['hash'], 'multivariate': FAM_COLOUR['multivariate']}
 
 
 def algorithm_map(chains, scatter, as_of):
-    """Listed chains by scheme family, then a log-log scatter of public-key vs signature bytes."""
+    """Listed chains by the signature family they chose, then a log-log scatter of public-key vs signature bytes."""
     import listing
+    from sig_scatter import families_of
     listed = [c for c in chains if not listing.is_watch(c)]
     out = []
     y = header(out, 'Post-Quantum Blockchains · Algorithm map',
-               f'{len(listed)} listed chains, grouped by the signature families they use. '
+               f'{len(listed)} listed chains, grouped by the post-quantum signature families they have chosen. '
                'The lower panel is a log-log scatter of public-key bytes against signature bytes.', as_of)
     y += 10
-    groups = {k: [] for k in ('lattice-based', 'hash-based', 'multivariate', 'other')}
+    groups = {k: [] for k in FAM_LABEL}
     for c in listed:
-        for f in chain_families(c):
+        for f in families_of(c) or ['none']:
             groups[f].append(c)
-    y = legend(out, M, y + 8, 'Family', [(swatch(FAM_COLOUR[k]), f'{FAM_LABEL[k]} ({len(groups[k])})') for k in groups if groups[k]])
+    groups = {k: cs for k, cs in groups.items() if cs}
+    y = legend(out, M, y + 8, 'Family', [(swatch(FAM_COLOUR.get(k, GREY)), f'{FAM_LABEL[k]} ({len(cs)})') for k, cs in groups.items()])
     y += 8
     col_w = (W - 2 * M - 18) / 2
     cols_x = [M, M + col_w + 18]
     col_y = [y, y]
-    for i, key in enumerate(('lattice-based', 'hash-based', 'multivariate', 'other')):
-        names = [c['name'] for c in groups[key]]
-        if not names:
-            continue
-        cx, cy = cols_x[i % 2], col_y[i % 2]
+    for key, cs in groups.items():
+        names = [c['name'] for c in cs]
+        side = 0 if col_y[0] <= col_y[1] else 1  # the next box goes under the shorter column
+        colour = FAM_COLOUR.get(key, GREY)
+        cx, cy = cols_x[side], col_y[side]
         lines = wrap(', '.join(names), 11, col_w - 16)
         h = 28 + 15 * len(lines)
-        out.append(rect(cx, cy, col_w, h, tint(FAM_COLOUR[key], 0.10), rx=6))
-        out.append(rect(cx, cy, 4, h, FAM_COLOUR[key], rx=2))
+        out.append(rect(cx, cy, col_w, h, tint(colour, 0.10), rx=6))
+        out.append(rect(cx, cy, 4, h, colour, rx=2))
         out.append(text(cx + 12, cy + 18, f'{FAM_LABEL[key]} · {len(names)}', 13, INK, weight=700))
         for j, line in enumerate(lines):
             out.append(text(cx + 12, cy + 36 + 15 * j, line, 11, INK2))
-        col_y[i % 2] += h + 10
+        col_y[side] += h + 10
     y = max(col_y) + 16
 
     pts = scatter['points']
@@ -388,12 +375,11 @@ def algorithm_map(chains, scatter, as_of):
     out.append(text(M, y, 'Public-key size vs signature size', 18, INK, weight=700))
     y += 20
     for line in wrap('Each point is one parameter set. Axes are logarithmic. Bubble size is the number of listed '
-                     'chains that use the set. These are algorithm encodings, not transaction sizes. Falcon uses '
+                     'chains that use the set or plan to. These are algorithm encodings, not transaction sizes. Falcon uses '
                      'the padded signature.', 13, W - 2 * M):
         out.append(text(M, y, line, 13, INK2))
         y += 18
-    y = legend(out, M, y + 8, 'Family', [(swatch(FAM_COLOUR[k]), FAM_LABEL.get(k, 'Classical reference'))
-                                        for k in ('lattice-based', 'hash-based', 'multivariate', 'classical')])
+    y = legend(out, M, y + 8, 'Family', [*((swatch(col), FAM_LABEL[k]) for k, col in FAM_COLOUR.items()), (swatch(GREY), 'Classical reference')])
     xs = [p['pk'] for p in pts]
     ys = [p['sig'] for p in pts]
     xmin, xmax = math.log10(min(xs) * 0.7), math.log10(max(xs) * 1.4)
@@ -422,7 +408,7 @@ def algorithm_map(chains, scatter, as_of):
     for p in pts:
         n = p['n_all']
         r = max(4.5, 3.5 + math.sqrt(max(n, 1)) * 2.2)
-        colour = FAM_COLOUR.get(p['family'], GREY)
+        colour = PT_COLOUR.get(p['family'], GREY)
         out.append(f'<circle cx="{num(sx(p["pk"]))}" cy="{num(sy(p["sig"]))}" r="{num(r)}" fill="{colour}" fill-opacity="0.85">'
                    f'<title>{escape(p["name"])}: public key {p["pk"]:,} bytes, signature {p["sig"]:,} bytes, {n} chains</title></circle>')
         if p['id'] in ('mldsa44', 'raq-rb-16-72-8-48', 'ed25519', 'uovc'):

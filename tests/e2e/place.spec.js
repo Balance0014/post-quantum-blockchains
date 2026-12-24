@@ -156,13 +156,13 @@ test('Milestones: every chart fold, "Show all" and the months range come back af
   await page.goto(u('milestones/'));
   const state = () => page.evaluate(() => ({
     mf: [...document.querySelectorAll('.mf[id]')].map((e) => `${e.id}:${e.classList.contains('open') ? 'open' : 'shut'}`),
-    run: document.getElementById('run-rows').classList.contains('all'),
+    run: document.getElementById('goal-rows').classList.contains('all'),
     rng: (document.querySelector('[data-rng][aria-pressed="true"]') || {}).dataset?.rng || null,
   }));
   const before = await state();
   for (const b of await page.locator('.mf[id] .mf-b').all()) if (await b.isVisible()) await b.click();
-  const fr = page.locator('#fig-run .mf-b'); // "Show all" sits in this chart (charts fold only on phones)
-  if (await fr.isVisible() && !(await page.locator('#fig-run.open').count())) await fr.click();
+  const fr = page.locator('#fig-since .mf-b'); // "Show all" sits in this chart (charts fold only on phones; the first one starts open)
+  if (await fr.isVisible() && !(await page.locator('#fig-since.open').count())) await fr.click();
   await page.locator('[data-run]').click();
   const other = page.locator('[data-rng]:not([aria-pressed="true"])').first();
   if (await other.count()) { const fm = page.locator('#fig-months .mf-b'); if (!(await other.isVisible()) && await fm.isVisible()) await fm.click(); await other.click(); }

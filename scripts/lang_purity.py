@@ -43,6 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
 # libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
+# SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
+# Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
@@ -59,13 +61,16 @@ OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
 libevm
+SVM
+Linea Scroll Offchain BoLD Council
+PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
     r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
-    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
+    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\bMainnet Beta\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')
@@ -180,6 +185,12 @@ def data_names():
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))
 
+    # privacy coins the privacy-coin page names as not checked (0.7.31)
+    p = ROOT / 'data/privacy-coins.json'
+    if p.exists():
+        for n in json.loads(p.read_text(encoding='utf-8'))['not_checked']:
+            names.update(LATIN.findall(n))
+
     # signature schemes submitted to NIST, by name
     p = ROOT / 'data/nist-signature-people.json'
     if p.exists():
@@ -205,7 +216,7 @@ def data_names():
                 zh_words.update(words(o))
             else:
                 en_words.update(LATIN.findall(o))
-    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
+    for f in ('chains.json', 'steps.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
               # the reference pages: NIST's signature submissions, official documents and their Chinese labels
               'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
               'token-economics.json', 'token-economics-labels.json',

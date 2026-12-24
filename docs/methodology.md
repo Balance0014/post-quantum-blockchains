@@ -12,6 +12,8 @@ Listing is free, is not for sale and is not a recommendation or a rating. The sa
 
 **Who it applies to.** Every project outside the top 200 coins by market cap on CoinGecko, whether its team submitted it, someone else did, or we found it, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.
 
+**What we add ourselves.** Outside the top 200 we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top 200 must pass the same three listing tests.
+
 **Listed.** All three tests must be true:
 
 1. The mainnet is producing blocks, and the block data is public (the project's own block explorer counts).
@@ -22,7 +24,7 @@ An outside proof, a statement of who is responsible, presale and team coins, and
 
 **Declined at once** (any one): it promises returns; it rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals (airdrop points for referrals are not that, but the page says so); it pretends to be another project; it has a credible record of fraud; it calls our listing a certificate, an endorsement or proof of security. The reply names the rule. A declined project can appeal once with a new source and gets an answer within 3 days; it is not reviewed again without something new.
 
-**Pending listing.** A project that hits no decline rule but fails one of the three tests is pending listing: its page stays up, marked "Pending listing" with what is missing, and it is not counted in any table, chart or total. Its page says what it lacks and, for the 90 days, the first date they can be confirmed; when the tests are met and checked, it is listed. A project still short after 90 days pending listing is checked once more and removed if nothing has changed.
+**Pending listing.** A project that hits no decline rule but fails one of the three tests is pending listing: its page stays up, marked "Pending listing" with what is missing, and it is not counted in any table, chart or total. Its page says what it lacks and, for the 90 days, the first date they can be confirmed; when the tests are met and checked, it is listed. A project still short after 90 days pending listing is checked once more by a person; it is not removed for being short, only for the reasons under Removal.
 
 **Removal.** A listed or watched project that hits a decline rule is removed the same day. The Changes page records the fact and its source, nothing without a clear source, and the old address shows a short note instead of an error. Removed projects are recorded in `data/removed.json`.
 
@@ -30,7 +32,7 @@ An outside proof, a statement of who is responsible, presale and team coins, and
 
 **Where each result shows up.** Listed: the main table, the project's page and the Changes page. Pending listing: the Pending listing block below the main table and the project's page. Removed: the Changes page and the project's old address. Declined: not on the site; the reply on the issue names the rule.
 
-**In the data.** Each chain in `data/chains.json` may carry `listing`: `{"status": "listed" | "watch", "since": date, "missing": ["code", "mainnet_90d"], "note": {en, zh}}`. A chain without it is listed, and so is a chain whose `missing` names neither `code` nor `mainnet_90d` (older entries may still name `independent` or `disclosure`, which show as notes). `mainnet_90d` means that we have not confirmed the 90 days, not that they have not passed; `eligible_on` is the first day they can be confirmed, and from that day the daily report names the chain until a person has checked it. Every count, table, chart, picker, image, sitemap and text file on the site takes its chains from one function, `scripts/listing.py`; only a person changes a status. A chain pending listing that climbs into the top 200 is listed for review in the daily report; nothing changes by itself.
+**In the data.** Each chain in `data/chains.json` may carry `listing`: `{"status": "listed" | "watch", "since": date, "missing": ["code", "mainnet_90d"], "note": {en, zh}}`. A chain without it is listed, and so is a chain whose `missing` names neither `code` nor `mainnet_90d` (older entries may still name `independent` or `disclosure`, which show as notes). The published `data/chains.json` applies this: every entry there says `listed` or `watch`, the same as `chains.csv` and the per-chain files. `mainnet_90d` means that we have not confirmed the 90 days, not that they have not passed; `eligible_on` is the first day they can be confirmed, and from that day the daily report names the chain until a person has checked it. Every count, table, chart, picker, image, sitemap and text file on the site takes its chains from one function, `scripts/listing.py`; only a person changes a status. A chain pending listing that climbs into the top 200 is listed for review in the daily report; nothing changes by itself.
 
 ## Evidence
 

@@ -9,14 +9,13 @@ neutral flag (ns: say what new accounts use, claim no start), as a chain without
 text names the break: every coin's text has the same form, and the parameter set's row on the page has the break with its sources.
 Run: python3 -B tests/test_share_broken_genesis.py   (PQ_SITE=<built site folder> reuses a build)"""
 import json
-import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -35,20 +34,9 @@ def broken_genesis(c):
 class BrokenGenesis(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = None
-        if os.environ.get('PQ_SITE'):
-            cls.site = Path(os.environ['PQ_SITE'])
-        else:
-            cls.tmp = tempfile.TemporaryDirectory()
-            cls.site = Path(cls.tmp.name) / 'site'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
         cls.ids = [c['id'] for c in chains if broken_genesis(c)]
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls.tmp:
-            cls.tmp.cleanup()
 
     def pops(self, lang, cid):
         p = (self.site / 'chains' if lang == 'en' else self.site / 'zh' / 'chains') / cid / 'index.html'

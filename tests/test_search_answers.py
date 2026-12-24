@@ -19,11 +19,12 @@ import json
 import re
 import subprocess
 import sys
-import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -60,9 +61,7 @@ def text_of(html_fragment):
 class SearchAnswers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.site = Path(cls.tmp.name) / 'site'
-        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.site = built.site()
         sys.path.insert(0, str(ROOT / 'scripts'))
         import listing as LST
         # the chains the site counts and lists: those on the watchlist (scripts/listing.py) are in no total, table or sitemap
@@ -76,10 +75,6 @@ class SearchAnswers(unittest.TestCase):
         n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
         cls.n = n
         cls.use = n[4] + n[5]
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     # --- the home page ---
     def test_home_answer_is_visible_and_the_faq_says_the_same(self):
@@ -138,7 +133,7 @@ class SearchAnswers(unittest.TestCase):
                     if lang == 'zh':  # 0.7.30: not asked in Chinese; the page does not use the word 安全 for it
                         self.assertFalse([q for q in qs if '安全' in q['name'] + q['acceptedAnswer']['text']])
                         continue
-                    q = qs[-1]
+                    q, = [q for q in qs if 'quantum safe?' in q['name']]
                     nm = c['name']
                     # a long name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
                     self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?'))
@@ -209,7 +204,7 @@ class SearchAnswers(unittest.TestCase):
                 seen = []
                 for sec in secs:
                     s = int(re.search(r'aria-labelledby="vw-g(\d)"', sec).group(1))
-                    names = [text_of(x) for x in re.findall(r'<li><a [^>]*>(.*?)</a></li>', sec)]
+                    names = [text_of(x) for x in re.findall(r'(?:<li>|<th scope="row">)<a [^>]*>(.*?)</a>', sec)]  # stages 1 and 2 are rows (0.7.31)
                     self.assertEqual(len(names), self.n[s], f'stage {s}')
                     self.assertEqual(int(text_of(re.search(r'<span class="vw-n">(.*?)</span>', sec).group(1))), self.n[s])
                     seen += re.findall(r'href="[^"]*chains/([a-z0-9-]+)/"', sec)

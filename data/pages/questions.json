@@ -2,7 +2,7 @@
  "slug": "questions",
  "group": "about",
  "faq": true,
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "nav": {
   "en": "Questions and glossary",
   "zh": "常见问题和术语表"
@@ -49,6 +49,13 @@
        "text": {
         "en": "The chains that offer them",
         "zh": "能用的是哪几条链"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/ethereum-layer-2/",
+       "text": {
+        "en": "Ethereum layer 2s",
+        "zh": "以太坊 layer 2"
        }
       }
      ]
@@ -121,6 +128,17 @@
       "en": "On a chain below stage 4 there is no post-quantum step to take yet. Only chains at stage 4 or 5 offer one today; the home table shows each chain's stage.",
       "zh": "阶段低于 4 的链，今天还没有可做的抗量子步骤；只有阶段 4、5 的链有，首页表格列出每条链的阶段。"
      }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-address-check/",
+       "text": {
+        "en": "Check a Bitcoin or Ethereum address",
+        "zh": "查一个比特币或以太坊地址"
+       }
+      }
+     ]
     }
    ]
   },
@@ -151,6 +169,13 @@
        "text": {
         "en": "What is exposed today",
         "zh": "今天哪些币已经暴露"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
+       "text": {
+        "en": "Privacy coins",
+        "zh": "隐私币"
        }
       }
      ]

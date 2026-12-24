@@ -19,7 +19,7 @@ class Trigger(unittest.TestCase):
 
     def test_every_job_is_skipped_after_a_failed_deployment_and_runs_otherwise(self):
         jobs = re.findall(r'^  ([\w-]+):\n    (if: .+)?', self.smoke.split('\njobs:\n', 1)[1], re.M)
-        self.assertEqual([j for j, _ in jobs], ['live', 'share-full'])
+        self.assertEqual([j for j, _ in jobs], ['live', 'address', 'share-full'])
         for _, cond in jobs:
             self.assertEqual(cond, "if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'")
 

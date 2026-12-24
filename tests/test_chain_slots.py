@@ -13,16 +13,15 @@
 
 Run: python3 -B tests/test_chain_slots.py   (PQ_SITE=<built site folder> reuses a build)"""
 import json
-import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -31,24 +30,21 @@ import listing as LST  # noqa: E402
 
 VOID = {'br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr'}
 LANGS = {'en': '', 'zh': 'zh/'}
-CELLS = {'en': ['Algorithm', 'Availability', 'Network'], 'zh': ['算法', '可用范围', '网络']}
+CELLS = {'en': ['Signature in use now', 'What holders do'], 'zh': ['现在用的签名', '持币人要做什么']}
 # the slots, in order; None: on every page. A state's rule is a function of the chain's own record, or 'some' for what only the build
 # knows (news and corrections are dated): then the block has to be there for several chains, never for one
 SLOTS = [
     ('header h1', None), ('header ans', None), ('header meta', None), ('header pg-share', None),
     ('watch-note', lambda c, lang: LST.is_watch(c)),
-    ('card facts', None),
-    ('card card-src', lambda c, lang: B.category_of(c) != 'native' and c['stage'] < 5),
-    ('card scalebox6', None), ('card ha-sig', None), ('card ha-plan', None), ('card ha-act', None),
+    ('card ha-plan', None), ('card ha-sig', None), ('card ha-act', None),
     ('card ha-sq', lambda c, lang: lang == 'en' and not LST.is_watch(c)),
     ('card row-btns', lambda c, lang: not LST.is_watch(c)),
-    ('card corr-line', 'some'), ('card appeal', None),
+    ('card corr-line', 'some'), ('card wy-foot', None),
     ('stale', 'some'), ('flash', 'some'), ('toc', None), ('d-algo', None), ('d-cov', 'some'),
 ]
-# the small labels a header, the card's cells and the stage bar may carry, each by a rule that holds for any chain: first listed in the last
-# 14 days, pending listing, a mainnet younger than 180 days
-LABELS = {'newb', 'wtag', 'young'}
-PLAIN = {'algo-pre', 'badge', 'blk', 'catm', 'chip', 'cur', 'mono', 'n', 'nb', 'nb-w', 'nm', 'nw', 'sdot', 'term', 'vh'}
+# the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing
+LABELS = {'newb', 'wtag'}
+PLAIN = {'catm', 'mono', 'nb', 'nb-w', 'term', 'vh'}
 
 
 class Tree(HTMLParser):
@@ -107,7 +103,7 @@ def name_of(n):
 
 
 def top_of(page):
-    """The blocks above the progress list, in order; the card's cell names; the classes of small labels in the header and the card."""
+    """The blocks above the progress list, in order; the card's row names; the classes of small labels in the header and the card."""
     page = next(n for n in walk(Tree(page).root) if cls(n) == ['page'])
     out, cells, labels = [], [], set()
     for n in kids(page):
@@ -118,14 +114,12 @@ def top_of(page):
             for x in kids(n):
                 if x['a'].get('id') == 'holders':
                     out += ['card ' + name_of(y) for y in kids(x)]
+                    cells = [text(kids(y)[0]).strip() for y in kids(x)][:2]
+                    # the holder's questions (asks in data/holders.json, nine chains) follow the holder's row, each a block of its own
+                    if any([w['tag'] for w in kids(y) if 'ask' not in cls(w)] != ['h2', 'div'] or any('ask' in cls(w) for w in kids(y)[:2]) for y in kids(x)):
+                        out.append('card holders: a row of another shape')
                     continue
                 out.append('card ' + name_of(x))
-                if 'facts' in cls(x):
-                    cells = [text(y).strip() for y in walk(x) if y['tag'] == 'dt']
-                    if any(z['tag'] != 'div' or [w['tag'] for w in kids(z)] != ['dt', 'dd'] for z in kids(x)):
-                        out.append('card facts: a cell of another shape')
-                if 'facts' in cls(x) or 'scalebox6' in cls(x):
-                    labels |= {w for y in walk(x) if 'scale6' not in cls(y) for w in cls(y) if y['tag'] == 'span' and w == cls(y)[0]}
         elif 'dmain' in cls(n):
             for x in kids(n):
                 if x['a'].get('id') == 'd-prog':
@@ -141,19 +135,8 @@ def top_of(page):
 class Built(unittest.TestCase):
     @classmethod
     def setUpClass(cls_):
-        cls_.tmp = None
-        if os.environ.get('PQ_SITE'):
-            cls_.site = Path(os.environ['PQ_SITE'])
-        else:
-            cls_.tmp = tempfile.TemporaryDirectory()
-            cls_.site = Path(cls_.tmp.name) / 'site'
-            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls_.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls_.site = built.site()
         cls_.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
-
-    @classmethod
-    def tearDownClass(cls_):
-        if cls_.tmp:
-            cls_.tmp.cleanup()
 
     def html(self, rel):
         return (self.site / rel).read_text(encoding='utf-8')
@@ -169,7 +152,7 @@ class SameSlots(Built):
                     blocks, cells, _ = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
                     self.assertEqual([b for b in blocks if b not in order], [], 'a block no other coin has a slot for')
                     self.assertEqual(blocks, sorted(set(blocks), key=order.index), 'each slot once, in the one order')
-                    self.assertEqual(cells, CELLS[lang], 'the first card has the same three cells')
+                    self.assertEqual(cells, CELLS[lang], 'the first card has the same two rows')
                     for w, rule in SLOTS:
                         if rule is None or callable(rule):
                             self.assertEqual(w in blocks, rule is None or bool(rule(c, lang)), f'{w}: there for every chain in this state, and for no other')
@@ -202,8 +185,36 @@ class SameSlots(Built):
             cells = re.findall(r'<tr class="row[^"]*" data-id="([^"]+)">\s*<td class="c-chain">(.*?)</td>', self.html(pre + 'index.html'), re.S)
             self.assertGreater(len(cells), 10)  # the rows in the page as it is sent; tests/e2e/pages.spec.js reads all of them
             for cid, cell in cells:
-                own = {re.split(r'\s+', x)[0] for x in re.findall(r'<span class="([^"]+)"', cell)} - {'cic', 'nmr', 'sub', 'newb', 'rk', 'sdot', 'term'}
+                own = {re.split(r'\s+', x)[0] for x in re.findall(r'<span class="([^"]+)"', cell)} - {'cic', 'nmr', 'nmt', 'sub', 'newb', 'rk', 'sdot', 'term'}
                 self.assertEqual(own, set(), f'{lang} {cid}: {cell[:300]}')
+
+
+class RowsReadRight(Built):
+    """0.7.31: with a set for each scheme a chain has chosen, and an introduction for every chain, what the rows say."""
+    def test_parameter_sets_are_in_the_page_s_language_and_an_unnamed_set_is_not_called_standard(self):
+        unnamed = 0
+        for lang, pre in LANGS.items():
+            for c in self.chains:
+                if not c.get('sig_sets'):
+                    continue
+                cells = [re.sub(r'<[^>]+>', '|', x) for x in re.findall(r'<td data-l="(?:Parameters|参数集)"><div class="v">(.*?)</div>', self.html(f"{pre}chains/{c['id']}/index.html"))]
+                self.assertEqual(len(cells), len(c['sig_sets']), f"{lang} {c['id']}")
+                for x in cells:
+                    with self.subTest(lang=lang, chain=c['id'], cell=x):
+                        if lang == 'zh':
+                            self.assertNotRegex(x, r'parameter set|not stated|defined in|height')
+                        if 'not stated' in x or '未写明' in x:
+                            unnamed += 1
+                            self.assertNotRegex(x, r'(?i)standard|标准')
+        self.assertEqual(unnamed, 2 * sum(r['params'] == 'parameter set not stated' for c in self.chains for r in c.get('sig_sets') or []))
+
+    def test_a_former_name_is_said_once(self):
+        with_former = [c for c in self.chains if c.get('formerly')]
+        self.assertTrue(with_former)
+        for lang, pre in LANGS.items():
+            for c in with_former:
+                m = re.search(r'<span class="k">(?:About the project|项目介绍)</span><span class="v">(.*?)</span>', self.html(f"{pre}chains/{c['id']}/index.html"), re.S)
+                self.assertEqual(re.sub(r'<br>.*', '', m.group(1), flags=re.S).count(c['formerly']), 1, f"{lang} {c['id']}")
 
 
 # a name that means this chain, and the words for the older set; both in one piece of text
@@ -272,9 +283,9 @@ class OwnPageOnly(Built):
             h = self.html(pre + 'chains/raqcoin/index.html')
             top = h[h.index('<header class="dhead'):h.index('id="d-prog"')]
             top = re.sub(r'<script.*?</script>', '', top, flags=re.S)
-            slot = re.search(r'<section class="hs" id="ha-act">.*?</section>', top, re.S).group(0)
+            slot = re.search(r'<section class="hs" id="ha-act"[^>]*>.*?</section>', top, re.S).group(0)
             said = lambda x: re.findall(r'(?i)\bbroken\b|攻破', re.sub(r'<[^>]+>', '', x))
-            card = top[:top.index('<section class="hs" id="ha-act">')] + top[top.index(slot) + len(slot):top.index('id="d-algo"')]
+            card = top[:top.index(slot)] + top[top.index(slot) + len(slot):top.index('id="d-algo"')]
             self.assertEqual(len(said(slot)), 1, f'{lang}: the reason, once')
             self.assertEqual(said(card), [], f'{lang}: and in no other slot of the header or the card')
 
@@ -291,6 +302,13 @@ class OwnPageOnly(Built):
             self.assertIn('<meta name="robots" content="noindex">', h)
             self.assertIn(f'<a href="{to}">', h)
         self.assertNotIn('view-broken', self.html('sitemap.xml'))
+
+    def test_a_chain_has_one_name(self):
+        """0.7.31: "Gate Layer / GateChain" was the one record with two names, and the one row of two lines on a computer. The other name
+        belongs in aliases, where search finds it."""
+        chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        self.assertEqual([c['name'] for c in chains if re.search(r'[/|(（]|, ', c['name'])], [])
+        self.assertIn('GateChain', next(c for c in chains if c['id'] == 'gate-layer')['aliases'])
 
 
 if __name__ == '__main__':

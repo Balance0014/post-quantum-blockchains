@@ -118,33 +118,3 @@ if __name__ == '__main__':
         t, a = c.get('pq_tool') or {}, H[c['id']]['answer']
         print('\t'.join((c['id'], str(c['stage']), WORDS[k]['en'], a['en'], f"{t['name']} ({t['use']})" if t else '', c['last_reviewed'],
                          title(c, 'en', c['last_reviewed'], k), WORDS[k]['zh'], a['zh'], title(c, 'zh', c['last_reviewed'], k))))
-
-
-# 0.7.30: below stage 4 the top of a page said one fact four or five times (the answer, "Which signature", the plan, what a holder can
-# do). Under "Which signature" the page shows the signature's name alone when the sentences that would follow it only say the answer
-# and the plan again; a sentence with something of its own (more than NEW_WORDS words found in neither) keeps them all.
-NEW_WORDS = 4
-COMMON = set("""a an the of on in at to for and or but is are be been has have had with by it its this that there no not yet still only now so as
-from can could would one any if which who whose than then into them they their while also both each more does do did up out over under
-after before same own such nothing none exists exist post-quantum mainnet today currently take step""".split())
-
-
-def _words(text):
-    out = set()
-    for w in re.findall(r"[a-z0-9](?:[a-z0-9.\-]*[a-z0-9])?", text.lower()):
-        if w in COMMON:
-            continue
-        for end in ('ing', 'ed', 'es', 's'):
-            if w.endswith(end) and len(w) - len(end) > 3:
-                w = w[:-len(end)]
-                break
-        out.add(w)
-    return out
-
-
-def says_again(chain, h):
-    """True when every English sentence of `today` only repeats the answer, the signature's name, the stage sentence and what to watch."""
-    if chain['stage'] >= 4 or not (h.get('answer') and h.get('signs')):
-        return False
-    said = _words(' '.join([h['answer']['en'], h['signs']['en'], h['signal']['en'], chain['stage_basis']['en'], chain['name'], chain.get('ticker') or '']))
-    return all(len(_words(x) - said) <= NEW_WORDS for x in re.split(r'(?<=[.!?]) (?=[A-Z0-9])', h['today']['en']))

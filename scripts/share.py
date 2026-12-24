@@ -53,7 +53,7 @@ def card_of(v, lang, asof):
         'today': _one(hold.get('today'), lang) or _one(four.get('today'), lang) or _one(v.get('holder'), lang),
         'next': _one(hold.get('signal'), lang) or _one(four.get('next'), lang),
         'watch': _one(four.get('watch'), lang),
-        'expo': ex and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
+        'expo': ex and expo_of(v, lang) and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
         'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang), **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}),
@@ -150,6 +150,9 @@ def use_of(v):
 
 
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
+# a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
+# source, kept out of the share image and texts, which have no room for that
+FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
 
 
 def expo_of(v, lang):
@@ -511,6 +514,12 @@ def chain_mini(v, lang):
     return c
 
 
+def is_std(r):
+    """A parameter set of a NIST standard (FIPS 204, FIPS 205, SP 800-208). A round 3 candidate or a draft standard used with its own
+    published parameters is not one (isStd in app.js; 0.7.31: Neo's share text counted SQIsign and UOV as NIST-standard)."""
+    return bool(r.get('param_std')) and r.get('track') in ('std', 'hash')
+
+
 def sigs_facts(v, lang):
     rows = v.get('sig_sets') or []
     cur = [r for r in rows if r.get('role') != 'legacy']
@@ -518,7 +527,7 @@ def sigs_facts(v, lang):
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
     # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
     # proposals), on every set in use is a default or selectable one, nb nothing said about breaks (an older set still accepted has one)
-    f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
+    f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if is_std(r)),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
     pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"
@@ -550,7 +559,8 @@ def sigs_rows(v, lang):
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
-        out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
+        par = r.get('params', '')
+        out.append([f"{r.get('scheme', '')}\n{(v.get('par_zh') or {}).get(par, par) if lang == 'zh' else par}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out
 
 
@@ -561,16 +571,16 @@ def prog_rows(v, lang):
 
 def scatter_pts(scatter):
     return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
-             'ids': [*p['chains']['mainnet'], *p['chains']['proposal'], *p['chains']['testnet']]} for p in scatter['points']]
+             'ids': [i for k in ('mainnet', 'verify', 'proposal', 'testnet') for i in p['chains'][k]]} for p in scatter['points']]
 
 
 # 0.7.26 (A4): each home chart shares an address of its own (charts/<slug>/), whose preview image tells the same numbers as the
 # chart's share text (say.js CHART). The numbers are worked out here as the charts on the home page work them out (app.js).
 NFAM = {'en': {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
-               'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'other': 'Other'},
+               'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based'},
         'zh': {'lattice': '格密码', 'hash': '哈希', 'multivariate': '多变量', 'code': '编码', 'isogeny': '同源', 'mpcith': 'MPC-in-the-Head',
-               'symmetric': '对称', 'other': '其他'}}
-NFAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')
+               'symmetric': '对称'}}
+NFAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric')
 CHART_PAGES = (('fig-stages', 'charts/stages/'), ('fig-years', 'charts/years/'), ('fig-algo', 'charts/algorithms/'))
 
 
@@ -593,13 +603,13 @@ def chart_facts(cid, views, lang, checked):
                 big = r
         return {'t': 'yrs', 'y0': y0, 'y': big[0], 'k': big[1], 'years': years}, {}
     if cid == 'fig-algo':
-        cs = [v for v in views if v['stage'] >= 2 and v.get('nist')]
-        n_of = {f: sum(1 for v in cs if any(x['fam'] == f for x in v['nist'])) for f in NFAMS}
+        cs = [v for v in views if v['sfam'] != ['none']]  # 0.7.31: the chains the family table counts as having chosen (sig_scatter.families_of)
+        n_of = {f: sum(1 for v in cs if f in v['sfam']) for f in NFAMS}
         fams = [f for f in NFAMS if n_of[f]]
         if not fams:
             return None, {}
         lead = sorted(fams, key=lambda f: -n_of[f])[0]
         big = sorted(cs, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name']))[:GRID_MAX]
         return {'t': 'alg', 'n': len(cs), 'f': NFAM[lang][lead], 'k': n_of[lead]}, \
-            {'ids': [v['id'] for v in big], 'on': [v['id'] for v in big if any(x['fam'] == lead for x in v['nist'])]}
+            {'ids': [v['id'] for v in big], 'on': [v['id'] for v in big if lead in v['sfam']]}
     return None, {}

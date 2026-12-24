@@ -2,7 +2,7 @@
 // the dates under the badges ran against the arrow). The expected order and counts are computed here from the data, not
 // taken from the page's own sort code:
 //  - every order in the Sort menu and every column header in both directions: the rows follow the stated keys, ties on the
-//    stage are broken by the post-quantum launch date ("since"), chains without that date or without a milestone come last
+//    stage are broken by the day post-quantum signatures were first usable ("since"), chains without that date or without a milestone come last
 //    in both directions, and the arrow and the menu always name the order on screen;
 //  - every filter chip and menu option alone and combined with one other filter: the chip's count, the "N of 106" count and
 //    the rows agree with the data; the remove × and "Clear all" put the counts back;
@@ -21,11 +21,9 @@ async function allRows(page) {
 }
 const go = async (page, u, q) => { await page.goto(u(q ? `#chains?${q}` : '#chains')); await expect(page.locator('#tbody tr.row').first()).toBeAttached(); };
 
-// the order checks, run in the page so names compare in the page's language; each returns the first pair out of order
+// the order checks, run in the page; each returns the first pair out of order. 0.7.31: names compare by the English name in both languages
 const CHECK = (sort) => {
   const D = window.PQ, byId = Object.fromEntries(D.chains.map((c) => [c.id, c]));
-  const zh = document.documentElement.lang.startsWith('zh');
-  const nm = (c) => (zh && c.zh_name) || c.name;
   const sk = (d) => d ? d.replace('-Q1', '-02').replace('-Q2', '-05').replace('-Q3', '-08').replace('-Q4', '-11').padEnd(10, '-15').slice(0, 10) : '';
   const und = (c) => (c.since ? 0 : c.stage >= 4 ? 1 : 2), sd = (c) => (c.since ? c.since.date : '');
   const pd = (c) => (c.prog.last ? sk(c.prog.last.date) : '');
@@ -36,8 +34,8 @@ const CHECK = (sort) => {
     since: (a, b) => und(a) - und(b) || sd(a).localeCompare(sd(b)),
     prog: (a, b) => !pd(a) - !pd(b) || pd(b).localeCompare(pd(a)),
     prog_a: (a, b) => !pd(a) - !pd(b) || pd(a).localeCompare(pd(b)),
-    name: (a, b) => nm(a).localeCompare(nm(b)),
-    name_d: (a, b) => nm(b).localeCompare(nm(a)),
+    name: (a, b) => a.name.localeCompare(b.name, 'en'),
+    name_d: (a, b) => b.name.localeCompare(a.name, 'en'),
   }[sort];
   const rows = [...document.querySelectorAll('#tbody tr.row')].map((r) => byId[r.dataset.id]);
   if (!cmp) return null;
@@ -79,8 +77,6 @@ test.describe('Chains table: sorting', () => {
       if (v === 'default') expect(hash(page)).not.toContain('sort='); else expect(hash(page)).toContain(`sort=${v}`);
       await allRows(page);
       expect(await page.evaluate(CHECK, v)).toBeNull();
-      // the launch-date orders say where the chains without a date went
-      await expect(page.locator('#sort-nd')).toBeVisible({ visible: v.startsWith('since') });
       if (v.startsWith('since')) {
         const tail = await page.evaluate(() => { const D = window.PQ, by = Object.fromEntries(D.chains.map((c) => [c.id, c]));
           const r = [...document.querySelectorAll('#tbody tr.row')].map((x) => !!by[x.dataset.id].since); return r.indexOf(false) === -1 || r.slice(r.indexOf(false)).every((x) => !x); });

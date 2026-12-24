@@ -386,7 +386,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-rb-256-104-8-64",
@@ -402,7 +403,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-rb-256-148-8-96",
@@ -418,7 +420,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-rb-16-32-32-32",
@@ -434,7 +437,8 @@
       "reference": false,
       "sources": [
         "size-raq-legacy"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-uov-256-112-44",
@@ -450,7 +454,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-uov-256-184-72",
@@ -466,7 +471,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-uov-256-244-96",
@@ -482,7 +488,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "raq-mix-513",
@@ -498,7 +505,8 @@
       "reference": false,
       "sources": [
         "size-raq-config"
-      ]
+      ],
+      "own_parameters": true
     },
     {
       "id": "wots-sha256-w16",
@@ -546,6 +554,74 @@
       "reference": false,
       "sources": [
         "size-raccoon-g"
+      ]
+    },
+    {
+      "id": "qbit-slh-bounded30",
+      "name": "SLH-DSA-SHA2-128s-bounded30 (Qbit)",
+      "family": "hash-based",
+      "public_key_bytes": 32,
+      "signature_bytes": 3680,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Qbit's own set: h=30, d=5, k=8, a=16, w=256; sizes stated in the project's README",
+      "status_note": "Not a FIPS 205 parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "own_parameters": true,
+      "sources": [
+        "size-qbit-bounded30"
+      ]
+    },
+    {
+      "id": "zcash-bonsai",
+      "name": "Bonsai (Zcash)",
+      "family": "hash-based",
+      "public_key_bytes": 40,
+      "signature_bytes": 7812,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "ZIP 274: a 40-byte public key and a 7,812-byte signature",
+      "status_note": "Not a FIPS 205 parameter set; ZIP 274 is a draft",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "own_parameters": true,
+      "sources": [
+        "size-zcash-bonsai"
+      ]
+    },
+    {
+      "id": "pearl-xmss-5-256",
+      "name": "XMSS-SHAKE256_5_256 (Pearl)",
+      "family": "hash-based",
+      "public_key_bytes": 64,
+      "signature_bytes": 2340,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Tree height 5; the key carries no parameter identifier",
+      "status_note": "Not an RFC 8391 or SP 800-208 parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "own_parameters": true,
+      "sources": [
+        "size-pearl-xmss"
+      ]
+    },
+    {
+      "id": "qrl-xmss-h12",
+      "name": "XMSS, tree height 12 (QRL)",
+      "family": "hash-based",
+      "public_key_bytes": 67,
+      "signature_bytes": 2564,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "4 + 32 + 67·32 bytes plus 32 for each level of the tree, at the wallet default height of 12; the key is a 3-byte descriptor and 64 bytes",
+      "status_note": "XMSS predating RFC 8391 and SP 800-208; a taller tree has a longer signature",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "own_parameters": true,
+      "sources": [
+        "size-qrl-xmss"
       ]
     }
   ]

@@ -1,0 +1,2681 @@
+{
+ "p2pk-genesis": {
+  "at": "2026-12-23T00:38:46.579Z",
+  "answers": {
+   "https://blockstream.info/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "chain_stats": {
+     "funded_txo_count": 84065,
+     "funded_txo_sum": 5793883125,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 68081
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981251,
+   "https://mempool.space/api/blocks/tip/height": 981251,
+   "https://mempool.space/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "chain_stats": {
+     "funded_txo_count": 84065,
+     "funded_txo_sum": 5793883125,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 68081
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2pk-block9": {
+  "at": "2026-12-23T00:38:53.783Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S": {
+    "address": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
+    "chain_stats": {
+     "funded_txo_count": 138,
+     "funded_txo_sum": 44412447,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 135
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S": {
+    "address": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
+    "chain_stats": {
+     "funded_txo_count": 138,
+     "funded_txo_sum": 44412447,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 135
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/bc1qzxekdm0up29kdlht4ewzufd8k6jarne3j7cv0v": {
+    "address": "bc1qzxekdm0up29kdlht4ewzufd8k6jarne3j7cv0v",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/36js41JpXLGXJR2AaG7ifoD8BfQZKhg3ry": {
+    "address": "36js41JpXLGXJR2AaG7ifoD8BfQZKhg3ry",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2pkh-spent-coins": {
+  "at": "2026-12-23T00:39:02.761Z",
+  "answers": {
+   "https://blockstream.info/api/address/1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3": {
+    "address": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
+    "chain_stats": {
+     "funded_txo_count": 74,
+     "funded_txo_sum": 4823686,
+     "spent_txo_count": 69,
+     "spent_txo_sum": 4758483,
+     "tx_count": 79
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3": {
+    "address": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
+    "chain_stats": {
+     "funded_txo_count": 74,
+     "funded_txo_sum": 4823686,
+     "spent_txo_count": 69,
+     "spent_txo_sum": 4758483,
+     "tx_count": 79
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252
+  }
+ },
+ "p2pkh-spent-empty": {
+  "at": "2026-12-23T00:39:10.021Z",
+  "answers": {
+   "https://blockstream.info/api/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T": {
+    "address": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
+    "chain_stats": {
+     "funded_txo_count": 148425,
+     "funded_txo_sum": 1594722475,
+     "spent_txo_count": 148425,
+     "spent_txo_sum": 1594722475,
+     "tx_count": 4163
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T": {
+    "address": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
+    "chain_stats": {
+     "funded_txo_count": 148425,
+     "funded_txo_sum": 1594722475,
+     "spent_txo_count": 148425,
+     "spent_txo_sum": 1594722475,
+     "tx_count": 4163
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2pkh-received": {
+  "at": "2026-12-23T00:39:17.256Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/1BitcoinEaterAddressDontSendf59kuE": {
+    "address": "1BitcoinEaterAddressDontSendf59kuE",
+    "chain_stats": {
+     "funded_txo_count": 5949,
+     "funded_txo_sum": 1343359730,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 5767
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/1BitcoinEaterAddressDontSendf59kuE": {
+    "address": "1BitcoinEaterAddressDontSendf59kuE",
+    "chain_stats": {
+     "funded_txo_count": 5949,
+     "funded_txo_sum": 1343359730,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 5767
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qwkwkvacfr6tnh85an8cec68m7slr7p0eqycj4g": {
+    "address": "bc1qwkwkvacfr6tnh85an8cec68m7slr7p0eqycj4g",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/37tDABN3wDc1ZtmKQyBAXvxV1JcCVnfLu8": {
+    "address": "37tDABN3wDc1ZtmKQyBAXvxV1JcCVnfLu8",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2pkh-unused": {
+  "at": "2026-12-23T00:39:25.816Z",
+  "answers": {
+   "https://blockstream.info/api/address/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
+    "address": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
+    "address": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku": {
+    "address": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5": {
+    "address": "3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2pkh-twin": {
+  "at": "2026-12-23T00:39:34.280Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ": {
+    "address": "1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ",
+    "chain_stats": {
+     "funded_txo_count": 1,
+     "funded_txo_sum": 1000,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 1
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ": {
+    "address": "1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ",
+    "chain_stats": {
+     "funded_txo_count": 1,
+     "funded_txo_sum": 1000,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 1
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
+    "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+    "chain_stats": {
+     "funded_txo_count": 134,
+     "funded_txo_sum": 18372521,
+     "spent_txo_count": 1,
+     "spent_txo_sum": 14293,
+     "tx_count": 135
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/39WtjyVmPmBrB6iGpCunobU9KiGkFsVgzg": {
+    "address": "39WtjyVmPmBrB6iGpCunobU9KiGkFsVgzg",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2sh-spent-coins": {
+  "at": "2026-12-23T00:39:42.809Z",
+  "answers": {
+   "https://blockstream.info/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
+    "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "chain_stats": {
+     "funded_txo_count": 5573,
+     "funded_txo_sum": 119037530264861,
+     "spent_txo_count": 734,
+     "spent_txo_sum": 119037526292474,
+     "tx_count": 5615
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
+    "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "chain_stats": {
+     "funded_txo_count": 5573,
+     "funded_txo_sum": 119037530264861,
+     "spent_txo_count": 734,
+     "spent_txo_sum": 119037526292474,
+     "tx_count": 5615
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo/txs": [
+    {
+     "txid": "9a90ce7a3af9bad79ffa5c12d4aad401aaa6fa7550e5d18b66657714ad40d6d0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "49c0aa6a82ebd837fc717889b055947ed972e25393b39cf9f7f5ccbdb23cec34",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "c492e292ea6d9e06d431bb1af0d5c3eee58a7eaa0b0e757490ef803e0d472c51",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "a3040e2ddb42bc370dc821f7dcff9c02c14ad5811b8651343e2806ae48551eb3",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+       },
+       "scriptsig": "1600141d41018a1c9ea2538d2c3a1ff76d9eb1640e512d",
+       "witness": [
+        "304402206a789cb37adca1c4e7d5ddfa250f6170e210f0b582a05be7598907fcbbbe91b502200d5cb94f8e80a5d11e6d4f3e1199c49ecaeb6e3a72e0ac5976e7bae66920224201",
+        "02a720e54e39b28434a4c55462718b4584db973331a834141b8cad7e52c317f695"
+       ]
+      },
+      {
+       "prevout": {
+        "scriptpubkey_address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+       },
+       "scriptsig": "1600141d41018a1c9ea2538d2c3a1ff76d9eb1640e512d",
+       "witness": [
+        "3045022100d78962c620d8fd3af00b1195a6b3cb964d775e9225c89da274aa45b0ada2f6ff022072d8d6abff76ff52b62bfe8990bc32fcaa35b345e5707414986a56990985d31401",
+        "02a720e54e39b28434a4c55462718b4584db973331a834141b8cad7e52c317f695"
+       ]
+      },
+      {
+       "prevout": {
+        "scriptpubkey_address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+       },
+       "scriptsig": "1600141d41018a1c9ea2538d2c3a1ff76d9eb1640e512d",
+       "witness": [
+        "3045022100b4b680fc3c59409ded342f49345ee97ae12cb2036f3d78b5ae4fe77320ed1c5502207368aae32fc956fff562bae41df32460d16e1f3ca6fad2c6e5f70299f3eac41d01",
+        "02a720e54e39b28434a4c55462718b4584db973331a834141b8cad7e52c317f695"
+       ]
+      }
+     ]
+    },
+    {
+     "txid": "0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "600533271c5749509f63085b8f6f2c2a33f7ee62e6804beae5404460718b2774",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7ce929aa662f268269854bf105ed8fd7af9d8de0e40661f71a1a7d2db76a0edf",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "23885b8052e36b5cec7f54641fb3db86e46b49a4097b520d9c76d0967c937f19",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "26dcebb92a6371ca8e1b27ad75d2256508a3d35f6745b306876ac47557f5dc0c",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "43101d55162a5439996925ad4298056bac0540a0623fdd443f002be7ce894e4f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "0a3166c95e1924ec5dcdbe16ebcc59532d4dc103b6e9bfc96bba05c67ffbd09b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "6d40173f2afdd9c4589b98056d03b0d745383a88e93dea34f949ed76316d102b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "a6f8475266f798d0ed7bcf8d8c2045c2a9e53c47c35ac03a188a05f0cc8bb70c",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "d08aad8d7aec8d6d5535fdd79e3c5f7dc77f95635b23a0e63abd6b217be8dda2",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "8de34e2737484f51ea4fbf1ecb6fd32b9688d06adb3c998e106f2c4583cbb664",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "ca2cc2c27ef31e0ed90c791e526a9341ec797ad2cb2e407c3326b8fdb385bec6",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "a3eaa4dd5c3d2b853625522ff3c64f28bab135924e3caa57a7536177c3f0ce6f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "91e863e915044f119928bb0b27557a61bb9163641f4e29fc74e6db8490969c28",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "669195baa747e4b11325bb2e0468936fe19c5a3260afd0bdbc2c7c74f116adab",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "ea9f28133dca1e58d24759e7f380fd67213c464fae6d9de4aa1b08a354c64cb3",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "ff77bad9f3f2db981c2c070df1116f5fbf503a2ce84973f9981db9a36900f5db",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "96e12a3d3d3514038a391a3bcfb227d67ae85d9993f903ea8a1e9a2d5724aeb1",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "6da624595873df86544fb81031a523b9908e08ceeedf5b2dcd137a003a6d0707",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    }
+   ]
+  }
+ },
+ "p2sh-received": {
+  "at": "2026-12-23T00:39:50.334Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/31h1vYVSYuKP6AhS86fbRdMw9XHieotbST": {
+    "address": "31h1vYVSYuKP6AhS86fbRdMw9XHieotbST",
+    "chain_stats": {
+     "funded_txo_count": 9,
+     "funded_txo_sum": 318987,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 9
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/31h1vYVSYuKP6AhS86fbRdMw9XHieotbST": {
+    "address": "31h1vYVSYuKP6AhS86fbRdMw9XHieotbST",
+    "chain_stats": {
+     "funded_txo_count": 9,
+     "funded_txo_sum": 318987,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 9
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2sh-unused": {
+  "at": "2026-12-23T00:39:57.614Z",
+  "answers": {
+   "https://blockstream.info/api/address/3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx": {
+    "address": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx": {
+    "address": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2sh-nokey": {
+  "at": "2026-12-23T00:40:04.908Z",
+  "answers": {
+   "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP": {
+    "address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
+    "chain_stats": {
+     "funded_txo_count": 23,
+     "funded_txo_sum": 249983220,
+     "spent_txo_count": 23,
+     "spent_txo_sum": 249983220,
+     "tx_count": 37
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP/txs": [
+    {
+     "txid": "9ec2a0db0c4c3423a6b2c3cb2a26fc626b037121b4b5f3f57b08916196ff14e0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP"
+       },
+       "scriptsig": "4d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017f46dc93a6b67e013b029aaa1db2560b45ca67d688c7f84b8c4c791fe02b3df614f86db1690901c56b45c1530afedfb76038e972722fe7ad728f0e4904e046c230570fe9d41398abe12ef5bc942be33542a4802d98b5d70f2a332ec37fac3514e74ddc0f2cc1a874cd0c78305a21566461309789606bd0bf3f98cda8044629a14d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017346dc9166b67e118f029ab621b2560ff9ca67cca8c7f85ba84c79030c2b3de218f86db3a90901d5df45c14f26fedfb3dc38e96ac22fe7bd728f0e45bce046d23c570feb141398bb552ef5a0a82be331fea48037b8b5d71f0e332edf93ac3500eb4ddc0decc1a864790c782c76215660dd309791d06bd0af3f98cda4bc4629b1086e879169a77ca787"
+      }
+     ]
+    },
+    {
+     "txid": "d0c4aca857939daae277e26a9e00183f3b2e8bd0d1c10441a71c1e769e254c22",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP"
+       },
+       "scriptsig": "4d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017f46dc93a6b67e013b029aaa1db2560b45ca67d688c7f84b8c4c791fe02b3df614f86db1690901c56b45c1530afedfb76038e972722fe7ad728f0e4904e046c230570fe9d41398abe12ef5bc942be33542a4802d98b5d70f2a332ec37fac3514e74ddc0f2cc1a874cd0c78305a21566461309789606bd0bf3f98cda8044629a14d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017346dc9166b67e118f029ab621b2560ff9ca67cca8c7f85ba84c79030c2b3de218f86db3a90901d5df45c14f26fedfb3dc38e96ac22fe7bd728f0e45bce046d23c570feb141398bb552ef5a0a82be331fea48037b8b5d71f0e332edf93ac3500eb4ddc0decc1a864790c782c76215660dd309791d06bd0af3f98cda4bc4629b1086e879169a77ca787"
+      }
+     ]
+    },
+    {
+     "txid": "bc8de52d80615e5047d2a6f9498049436a037f016ce3e7df3eae4cc4793673f3",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "570d9f23c7d6fb6e56a77c09831d0e141b46c6d5bd87f3a2be7f4dc43935ca16",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "d4493687e5b43f0bae3c6e3babcaeeee30311f64a1eb3e361a2b29e14af0a989",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP"
+       },
+       "scriptsig": "4d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017f46dc93a6b67e013b029aaa1db2560b45ca67d688c7f84b8c4c791fe02b3df614f86db1690901c56b45c1530afedfb76038e972722fe7ad728f0e4904e046c230570fe9d41398abe12ef5bc942be33542a4802d98b5d70f2a332ec37fac3514e74ddc0f2cc1a874cd0c78305a21566461309789606bd0bf3f98cda8044629a14d4001255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474682032203020522f4865696768742033203020522f547970652034203020522f537562747970652035203020522f46696c7465722036203020522f436f6c6f7253706163652037203020522f4c656e6774682038203020522f42697473506572436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d3120697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe017346dc9166b67e118f029ab621b2560ff9ca67cca8c7f85ba84c79030c2b3de218f86db3a90901d5df45c14f26fedfb3dc38e96ac22fe7bd728f0e45bce046d23c570feb141398bb552ef5a0a82be331fea48037b8b5d71f0e332edf93ac3500eb4ddc0decc1a864790c782c76215660dd309791d06bd0af3f98cda4bc4629b1086e879169a77ca787"
+      }
+     ]
+    },
+    {
+     "txid": "31206bcaca9dbf57713630a69bc9cc23f8e64202e75b439e0d240f22056fda1f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "0d8e4f763752e0acab60771f2f8dbcf3f2e6dbf6c3739d4216fbc66d35083cae",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b5ce7c390e9d624aa241458c82178e87e6af79913c70752e320254cddb855d63",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "5d2693589f091fbf13c25528fc93fe75f5923f9eddf19c0de688e02ffef246fe",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "4b57903f61da012061332da91867820d5b398fc3c883ebc8c6d8c3a3f23a837f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7fffb9eaf923fd384849fdf292fff6d0b120511d70b67b796c616bb416623075",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "61c7144af53cccc053659da543e259f8237e391c867b7ab38557c198dd35b55e",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "709a2cb2f28a15bf4781a17b348b21ee753f4501cbd4e3dd74124da914846cbd",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "975611562785080cd2a5e95404e8889ef2378bbb24bc9f18d85abe7719dae984",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "9a7b3c53d34b2d44d2d1dbf2fd88a927d39eb77272021c7d3a32f80418b7840d",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "8d31992805518fd62daa3bdd2a5c4fd2cd3054c9b3dca1d78055e9528cff6adc",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "5eb7934363c3cb5aeea6ce3778f58c5e7aa4a6ddc987f875f96532b14c130447",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "fc1617e5377f64f9317202be5d401eb1331abfbeb588131123cc793697eb11bf",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "bd2ee90f43520408e71047328f1478ecf7be710b522d0449be77c5d035c5c41b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b9462cf0414d37a02cc51e0d8066c1ff375cdc8b8b9d3c91882b54e40ddb2257",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "03a3e5fc4415af29440b3ad18d817f4a2419e48f44b72a9960c5b64576bd91a0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "8a8f16c53ffa82619462167a70c6a9d5f2303a126fa6d228f781da3fd4ee9423",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "dce6a58102fc00c9706741d7e08832af6ff8b39be1c86289b85939a868e48cc2",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "e6365b031cdd5793793343badfca3a582be7bab3e9d75f893dd86a66697b4b8b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "051b224c5a920e46ebca9481b49019343ce073861502b5da6741b5c9b5a6f133",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    }
+   ],
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP/txs/chain/051b224c5a920e46ebca9481b49019343ce073861502b5da6741b5c9b5a6f133": [
+    {
+     "txid": "bc92a96164c2b4f3298bcabef9c32044f1c306f1e5f2f2afdddf29c225ec5662",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "812bee538bd24d03af7876a77c989b2c236c063a5803c720769fc55222d36b47",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "eba48dbe2e8b3c36f3e6c9bc0b25cbc0eeb967e38e446010f9728738f32b4506",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "f8ef5fe06931e013b5192fd5763e8c4544360be0b385c732c31e750462d7f75b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7df86b37d73474518cde6487dbcec42dc5909ece6a7f407e9aca9a22c9bcaeee",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7ccad7c685a88b197469f04fd99f064881dd5eec570f03d9d567fec308cceb76",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "63e0d6ea9a5b6e8f6bd631214eeb6a5760d06dcf2bd04b109275dc30774f7c16",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "2c6c3a1319c3e42b4801dab62e3d3d59c51c3535b8dad20e9580650f114c7026",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "c64538b642bbc230d67a14c89d18fe03362e5225c9510b820ebbc6297b172872",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "744ebb8c7a4ee9ff6b5e01ed2798c549aba90bfa2a37b2cb4092f001c37562c3",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "397f12ee15f8a3d2ab25c0f6bb7d3c64d2038ca056af10dd8251b98ae0f076b0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "09de8e2de5f6261af40c522c8fcc008c6a8321368b4df707c0c2a8f431138a83",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    }
+   ],
+   "https://mempool.space/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP": {
+    "address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
+    "chain_stats": {
+     "funded_txo_count": 23,
+     "funded_txo_sum": 249983220,
+     "spent_txo_count": 23,
+     "spent_txo_sum": 249983220,
+     "tx_count": 37
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wpkh-spent-coins": {
+  "at": "2026-12-23T00:40:12.219Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
+    "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+    "chain_stats": {
+     "funded_txo_count": 134,
+     "funded_txo_sum": 18372521,
+     "spent_txo_count": 1,
+     "spent_txo_sum": 14293,
+     "tx_count": 135
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
+    "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+    "chain_stats": {
+     "funded_txo_count": 134,
+     "funded_txo_sum": 18372521,
+     "spent_txo_count": 1,
+     "spent_txo_sum": 14293,
+     "tx_count": 135
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wpkh-spent-empty": {
+  "at": "2026-12-23T00:40:19.472Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wpkh-capitals": {
+  "at": "2026-12-23T00:40:26.697Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wpkh-received": {
+  "at": "2026-12-23T00:40:33.897Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs": {
+    "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs",
+    "chain_stats": {
+     "funded_txo_count": 32,
+     "funded_txo_sum": 62900,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 32
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs": {
+    "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs",
+    "chain_stats": {
+     "funded_txo_count": 32,
+     "funded_txo_sum": 62900,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 32
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/1111111111111111111114oLvT2": {
+    "address": "1111111111111111111114oLvT2",
+    "chain_stats": {
+     "funded_txo_count": 392440,
+     "funded_txo_sum": 80984386521,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 260972
+    },
+    "mempool_stats": {
+     "funded_txo_count": 1,
+     "funded_txo_sum": 1000,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 1
+    }
+   },
+   "https://mempool.space/api/address/3B9cnnd9j7n1fri8jzNkZZgjquA3ANQFeJ": {
+    "address": "3B9cnnd9j7n1fri8jzNkZZgjquA3ANQFeJ",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wpkh-unused": {
+  "at": "2026-12-23T00:40:42.607Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku": {
+    "address": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku": {
+    "address": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
+    "address": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5": {
+    "address": "3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2wsh-spent-coins": {
+  "at": "2026-12-23T00:40:51.078Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65": {
+    "address": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65",
+    "chain_stats": {
+     "funded_txo_count": 2,
+     "funded_txo_sum": 53520352,
+     "spent_txo_count": 1,
+     "spent_txo_sum": 53519352,
+     "tx_count": 3
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65/txs": [
+    {
+     "txid": "fbf3517516ebdf03358a9ef8eb3569f96ac561c162524e37e9088eb13b228849",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b38a88b073743bcc84170071cff4b68dec6fb5dc0bc8ffcb3d4ca632c2c78255",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65"
+       },
+       "scriptsig": "",
+       "witness": [
+        "",
+        "30440220415899bbee08e42376d06e8f86c92b4987613c2816352fe09cd1479fd639f18c02200db57f508f69e266d76c23891708158bda18690c165a41b0aa88303b97609f7801",
+        "304402203973de2303e8787767090dd25c8a4dc97ce1aa7eb4c0962f13952ed4e856ff8e02203f1bb425def789eea8be46407d10b3c8730407176aef4dc2c29865eb5e5542bf01",
+        "522103848e308569b644372a5eb26665f1a8c34ca393c130b376db2fae75c43500013c2103cec1ee615c17e06d4f4b0a08617dffb8e568936bdff18fb057832a58ad4d1b752103eed7ae80c34d70f5ba93f93965f69f3c691da0f4607f242f4fd6c7a48789233e53ae"
+       ]
+      }
+     ]
+    },
+    {
+     "txid": "46ebe264b0115a439732554b2b390b11b332b5b5692958b1754aa0ee57b64265",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    }
+   ],
+   "https://mempool.space/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65": {
+    "address": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65",
+    "chain_stats": {
+     "funded_txo_count": 2,
+     "funded_txo_sum": 53520352,
+     "spent_txo_count": 1,
+     "spent_txo_sum": 53519352,
+     "tx_count": 3
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252
+  }
+ },
+ "p2wsh-received": {
+  "at": "2026-12-23T00:40:58.413Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8": {
+    "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8",
+    "chain_stats": {
+     "funded_txo_count": 1640,
+     "funded_txo_sum": 583604,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 119
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8": {
+    "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8",
+    "chain_stats": {
+     "funded_txo_count": 1640,
+     "funded_txo_sum": 583604,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 119
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252
+  }
+ },
+ "p2tr-coins": {
+  "at": "2026-12-23T00:41:05.695Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/address/bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u": {
+    "address": "bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u",
+    "chain_stats": {
+     "funded_txo_count": 48,
+     "funded_txo_sum": 103851,
+     "spent_txo_count": 13,
+     "spent_txo_sum": 15999,
+     "tx_count": 38
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u": {
+    "address": "bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u",
+    "chain_stats": {
+     "funded_txo_count": 48,
+     "funded_txo_sum": 103851,
+     "spent_txo_count": 13,
+     "spent_txo_sum": 15999,
+     "tx_count": 38
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252
+  }
+ },
+ "p2tr-empty": {
+  "at": "2026-12-23T00:41:12.996Z",
+  "answers": {
+   "https://blockstream.info/api/address/bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr": {
+    "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "chain_stats": {
+     "funded_txo_count": 16,
+     "funded_txo_sum": 478728,
+     "spent_txo_count": 16,
+     "spent_txo_sum": 478728,
+     "tx_count": 32
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr": {
+    "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "chain_stats": {
+     "funded_txo_count": 16,
+     "funded_txo_sum": 478728,
+     "spent_txo_count": 16,
+     "spent_txo_sum": 478728,
+     "tx_count": 32
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "p2tr-unused": {
+  "at": "2026-12-23T00:41:20.208Z",
+  "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981253,
+   "https://blockstream.info/api/address/bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586": {
+    "address": "bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/address/bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586": {
+    "address": "bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "key-genesis": {
+  "at": "2026-12-23T00:41:27.399Z",
+  "answers": {
+   "https://blockstream.info/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "chain_stats": {
+     "funded_txo_count": 84065,
+     "funded_txo_sum": 5793883125,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 68081
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/scripthash/3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474": {
+    "chain_stats": {
+     "funded_txo_count": 19,
+     "funded_txo_sum": 5001036288,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 19
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "scripthash": "3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474"
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981253,
+   "https://mempool.space/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "chain_stats": {
+     "funded_txo_count": 84065,
+     "funded_txo_sum": 5793883125,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 68081
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981253,
+   "https://mempool.space/api/scripthash/3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474": {
+    "chain_stats": {
+     "funded_txo_count": 19,
+     "funded_txo_sum": 5001036288,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 19
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "scripthash": "3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474"
+   }
+  }
+ },
+ "key-compressed": {
+  "at": "2026-12-23T00:41:34.759Z",
+  "answers": {
+   "https://blockstream.info/api/address/3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN": {
+    "address": "3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN",
+    "chain_stats": {
+     "funded_txo_count": 19,
+     "funded_txo_sum": 63390,
+     "spent_txo_count": 19,
+     "spent_txo_sum": 63390,
+     "tx_count": 38
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/scripthash/1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262": {
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "scripthash": "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+   },
+   "https://blockstream.info/api/address/1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH": {
+    "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+    "chain_stats": {
+     "funded_txo_count": 102,
+     "funded_txo_sum": 25035422,
+     "spent_txo_count": 102,
+     "spent_txo_sum": 25035422,
+     "tx_count": 201
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/blocks/tip/height": 981253,
+   "https://mempool.space/api/address/1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH": {
+    "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+    "chain_stats": {
+     "funded_txo_count": 102,
+     "funded_txo_sum": 25035422,
+     "spent_txo_count": 102,
+     "spent_txo_sum": 25035422,
+     "tx_count": 201
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN": {
+    "address": "3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN",
+    "chain_stats": {
+     "funded_txo_count": 19,
+     "funded_txo_sum": 63390,
+     "spent_txo_count": 19,
+     "spent_txo_sum": 63390,
+     "tx_count": 38
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 139,
+     "funded_txo_sum": 4692799,
+     "spent_txo_count": 139,
+     "spent_txo_sum": 4692799,
+     "tx_count": 255
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/scripthash/1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262": {
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "scripthash": "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+   },
+   "https://mempool.space/api/blocks/tip/height": 981253
+  }
+ },
+ "eth-sent": {
+  "at": "2026-12-23T00:41:42.115Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974037"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974037"
+    }
+   ]
+  }
+ },
+ "eth-one-case": {
+  "at": "2026-12-23T00:41:49.528Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974038"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "result": "0x1",
+     "id": 1
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974038"
+    }
+   ]
+  }
+ },
+ "eth-never-sent": {
+  "at": "2026-12-23T00:41:57.056Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x2ad63c789475c3fc4a0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974038"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x2ad63c789475c3fc4a0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974038"
+    }
+   ],
+   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa86a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x56dfe8acd9acfcfae"
+    }
+   ],
+   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x2105"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x403b3ab7c2402336"
+    }
+   ],
+   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x4591157ccd08551"
+    }
+   ],
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x38"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xf0370d548fac8db07e978"
+    }
+   ],
+   "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa4b1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x33921b6afa970b2e"
+    }
+   ],
+   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x89"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x586de44761e945d9de0"
+    }
+   ]
+  }
+ },
+ "eth-other-network": {
+  "at": "2026-12-23T00:42:05.357Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x90748f575007ec5d"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974039"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x90748f575007ec5d"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974038"
+    }
+   ],
+   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x23a87680396242f"
+    }
+   ],
+   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa86a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x361a3d74f648000"
+    }
+   ],
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x38"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x35b4ed1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x223f643eae006f2"
+    }
+   ],
+   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x89"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x18771befb8c08ec34a"
+    }
+   ],
+   "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa4b1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x1a6ede002c5ef1"
+    }
+   ],
+   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x2105"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x5476020976d"
+    }
+   ]
+  }
+ },
+ "eth-contract": {
+  "at": "2026-12-23T00:42:13.825Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x606060405236156100b95760e060020a6000350463173825d9811461010b5780632f54bf6e1461015b5780634123cb6b146101835780635c52c2f51461018c5780637065cb48146101b2578063746c9171146101db578063797af627146101e4578063b20d30a9146101f7578063b61d27f614610220578063b75c7dc614610241578063ba51a6df14610270578063c2cf732614610299578063cbf0b0c0146102d7578063f00d4b5d14610300578063f1736d861461032e575b61033860003411156101095760408051600160a060020a033316815234602082015281517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c929181900390910190a15b565b6103386004356000600036604051808383808284375050509081018190039020905061063d815b600160a060020a03331660009081526101026020526040812054818082811415610bb357610d0b565b61033a6004355b600160a060020a03811660009081526101026020526040812054115b919050565b61033a60015481565b610338600036604051808383808284375050509081018190039020905061078e81610132565b61033860043560003660405180838380828437505050908101819003902090506105b581610132565b61033a60005481565b61033a6004355b6000816109f181610132565b610338600435600036604051808383808284375050509081018190039020905061078281610132565b61033a6004803590602480359160443591820191013560006107ad33610162565b610338600435600160a060020a0333166000908152610102602052604081205490808281141561034c576103cb565b61033860043560003660405180838380828437505050908101819003902090506106fc81610132565b61033a600435602435600082815261010360209081526040808320600160a060020a0385168452610102909252822054828181141561075557610779565b610338600435600036604051808383808284375050509081018190039020905061079c81610132565b6103386004356024356000600036604051808383808284375050509081018190039020905061045681610132565b61033a6101055481565b005b60408051918252519081900360200190f35b50506000828152610103602052604081206001810154600284900a9290831611156103cb5780546001828101805492909101835590839003905560408051600160a060020a03331681526020810186905281517fc7fb647e59b18047309aa15aad418e5d7ca96d173ad704f1031a2c3d7591734b929181900390910190a15b50505050565b600160a060020a03831660028361010081101561000257508301819055600160a060020a03851660008181526101026020908152604080832083905584835291829020869055815192835282019290925281517fb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c929181900390910190a1505b505050565b156103cb5761046483610162565b1561046f5750610451565b600160a060020a0384166000908152610102602052604081205492508214156104985750610451565b6103d15b6101045460005b81811015610e5857610104805461010891600091849081101561000257600080516020610f1383398151915201548252506020918252604081208054600160a060020a0319168155600181018290556002810180548382559083528383209193610edd92601f92909201048101906109d9565b60018054810190819055600160a060020a038316906002906101008110156100025790900160005081905550600160005054610102600050600084600160a060020a03168152602001908152602001600020600050819055507f994a936646fe87ffe4f1e469d3d6aa417d6b855598397f323de5b449f765f0c3826040518082600160a060020a0316815260200191505060405180910390a15b505b50565b156105b0576105c382610162565b156105ce57506105b2565b6105d661049c565b60015460fa90106105eb576105e9610600565b505b60015460fa901061051657506105b2565b6106ba5b600060015b6001548110156109ed575b600154811080156106305750600281610100811015610002570154600014155b15610d1357600101610610565b1561045157600160a060020a03831660009081526101026020526040812054925082141561066b57506105b0565b600160016000505403600060005054111561068657506105b0565b600060028361010081101561000257508301819055600160a060020a038416815261010260205260408120556105fc61049c565b5060408051600160a060020a038516815290517f58619076adf5bb0943d100ef88d52d7c3fd691b19d3a9071b555b651fbf418da9181900360200190a1505050565b156105b05760015482111561071157506105b2565b600082905561071e61049c565b6040805183815290517facbdb084c721332ac59f9b8e392196c9eb0e4932862da8eb9beaf0dad4f550da9181900360200190a15050565b506001820154600282900a908116600014156107745760009350610779565b600193505b50505092915050565b156105b0575061010555565b156105b25760006101065550565b156105b05781600160a060020a0316ff5b156109c9576107c1846000610ded33610162565b1561087d577f92ca3a80853e6663fa31fa10b99225f18d4902939b4c53a9caae9043f6efd00433858786866040518086600160a060020a0316815260200185815260200184600160a060020a031681526020018060200182810382528484828181526020019250808284378201915050965050505050505060405180910390a184600160a060020a03168484846040518083838082843750505090810191506000908083038185876185025a03f150600093506109c992505050565b600036436040518084848082843750505090910190815260405190819003602001902091506108ad9050816101eb565b1580156108d0575060008181526101086020526040812054600160a060020a0316145b156109c95760008181526101086020908152604082208054600160a060020a03191688178155600181018790556002018054858255818452928290209092601f019190910481019084908682156109d1579182015b828111156109d1578235826000505591602001919060010190610925565b50507f1733cbb53659d713b79580f79f3f9ff215f78a7c7aa45890f3b89fc5cddfbf328133868887876040518087815260200186600160a060020a0316815260200185815260200184600160a060020a03168152602001806020018281038252848482818152602001925080828437820191505097505050505050505060405180910390a15b949350505050565b506109439291505b808211156109ed57600081556001016109d9565b5090565b15610ba05760008381526101086020526040812054600160a060020a031614610ba05760408051600091909120805460018201546002929092018054600160a060020a0392909216939091819083908015610a7157820191906000526020600020905b815481529060010190602001808311610a5457829003601f168201915b505091505060006040518083038185876185025a03f150505060008481526101086020908152604080519281902080546001820154600160a060020a033381811688529587018b905293860181905292166060850181905260a06080860181815260029390930180549187018290527fe7c957c06e9a662c1a6c77366179f5b702b97651dc28eee7d5bf1dff6e40bb4a975094958a959293909160c083019084908015610b4357820191906000526020600020905b815481529060010190602001808311610b2657829003601f168201915b5050965050505050505060405180910390a160008381526101086020908152604082208054600160a060020a031916815560018101839055600281018054848255908452828420919392610ba692601f92909201048101906109d9565b50919050565b505050600191505061017e565b60008581526101036020526040812080549093501415610c3b576000805483556001838101919091556101048054918201808255828015829011610c0a57818360005260206000209182019101610c0a91906109d9565b50505060028301819055610104805487929081101561000257600091909152600080516020610f1383398151915201555b506001810154600283900a90811660001415610d0b5760408051600160a060020a03331681526020810187905281517fe1c52dc63b719ade82e8bea94cc41a0d5d28e4aaf536adb5e9cccc9ff8c1aeda929181900390910190a1815460019011610cf8576000858152610103602052604090206002015461010480549091908110156100025760406000908120600080516020610f138339815191529290920181905580825560018281018290556002909201559450610d0b9050565b8154600019018255600182018054821790555b505050919050565b5b60018054118015610d3657506001546002906101008110156100025701546000145b15610d4a5760018054600019019055610d14565b60015481108015610d6d5750600154600290610100811015610002570154600014155b8015610d8757506002816101008110156100025701546000145b15610de857600154600290610100811015610002578101549082610100811015610002578101919091558190610102906000908361010081101561000257810154825260209290925260408120929092556001546101008110156100025701555b610605565b1561017e5761010754610e035b62015180420490565b1115610e1c57600061010655610e17610dfa565b610107555b6101065480830110801590610e3a5750610106546101055490830111155b15610e505750610106805482019055600161017e565b50600061017e565b6105b06101045460005b81811015610ee85761010480548290811015610002576000918252600080516020610f13833981519152015414610ed557610104805461010391600091849081101561000257600080516020610f1383398151915201548252506020919091526040812081815560018101829055600201555b600101610e62565b5050506001016104a3565b610104805460008083559190915261045190600080516020610f13833981519152908101906109d956004c0be60200faa20559308cb7b5a1bb3255c16cb1cab91f525b5ae7a03d02fabe"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x102dbb994125ea252d4"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403a"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x606060405236156100b95760e060020a6000350463173825d9811461010b5780632f54bf6e1461015b5780634123cb6b146101835780635c52c2f51461018c5780637065cb48146101b2578063746c9171146101db578063797af627146101e4578063b20d30a9146101f7578063b61d27f614610220578063b75c7dc614610241578063ba51a6df14610270578063c2cf732614610299578063cbf0b0c0146102d7578063f00d4b5d14610300578063f1736d861461032e575b61033860003411156101095760408051600160a060020a033316815234602082015281517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c929181900390910190a15b565b6103386004356000600036604051808383808284375050509081018190039020905061063d815b600160a060020a03331660009081526101026020526040812054818082811415610bb357610d0b565b61033a6004355b600160a060020a03811660009081526101026020526040812054115b919050565b61033a60015481565b610338600036604051808383808284375050509081018190039020905061078e81610132565b61033860043560003660405180838380828437505050908101819003902090506105b581610132565b61033a60005481565b61033a6004355b6000816109f181610132565b610338600435600036604051808383808284375050509081018190039020905061078281610132565b61033a6004803590602480359160443591820191013560006107ad33610162565b610338600435600160a060020a0333166000908152610102602052604081205490808281141561034c576103cb565b61033860043560003660405180838380828437505050908101819003902090506106fc81610132565b61033a600435602435600082815261010360209081526040808320600160a060020a0385168452610102909252822054828181141561075557610779565b610338600435600036604051808383808284375050509081018190039020905061079c81610132565b6103386004356024356000600036604051808383808284375050509081018190039020905061045681610132565b61033a6101055481565b005b60408051918252519081900360200190f35b50506000828152610103602052604081206001810154600284900a9290831611156103cb5780546001828101805492909101835590839003905560408051600160a060020a03331681526020810186905281517fc7fb647e59b18047309aa15aad418e5d7ca96d173ad704f1031a2c3d7591734b929181900390910190a15b50505050565b600160a060020a03831660028361010081101561000257508301819055600160a060020a03851660008181526101026020908152604080832083905584835291829020869055815192835282019290925281517fb532073b38c83145e3e5135377a08bf9aab55bc0fd7c1179cd4fb995d2a5159c929181900390910190a1505b505050565b156103cb5761046483610162565b1561046f5750610451565b600160a060020a0384166000908152610102602052604081205492508214156104985750610451565b6103d15b6101045460005b81811015610e5857610104805461010891600091849081101561000257600080516020610f1383398151915201548252506020918252604081208054600160a060020a0319168155600181018290556002810180548382559083528383209193610edd92601f92909201048101906109d9565b60018054810190819055600160a060020a038316906002906101008110156100025790900160005081905550600160005054610102600050600084600160a060020a03168152602001908152602001600020600050819055507f994a936646fe87ffe4f1e469d3d6aa417d6b855598397f323de5b449f765f0c3826040518082600160a060020a0316815260200191505060405180910390a15b505b50565b156105b0576105c382610162565b156105ce57506105b2565b6105d661049c565b60015460fa90106105eb576105e9610600565b505b60015460fa901061051657506105b2565b6106ba5b600060015b6001548110156109ed575b600154811080156106305750600281610100811015610002570154600014155b15610d1357600101610610565b1561045157600160a060020a03831660009081526101026020526040812054925082141561066b57506105b0565b600160016000505403600060005054111561068657506105b0565b600060028361010081101561000257508301819055600160a060020a038416815261010260205260408120556105fc61049c565b5060408051600160a060020a038516815290517f58619076adf5bb0943d100ef88d52d7c3fd691b19d3a9071b555b651fbf418da9181900360200190a1505050565b156105b05760015482111561071157506105b2565b600082905561071e61049c565b6040805183815290517facbdb084c721332ac59f9b8e392196c9eb0e4932862da8eb9beaf0dad4f550da9181900360200190a15050565b506001820154600282900a908116600014156107745760009350610779565b600193505b50505092915050565b156105b0575061010555565b156105b25760006101065550565b156105b05781600160a060020a0316ff5b156109c9576107c1846000610ded33610162565b1561087d577f92ca3a80853e6663fa31fa10b99225f18d4902939b4c53a9caae9043f6efd00433858786866040518086600160a060020a0316815260200185815260200184600160a060020a031681526020018060200182810382528484828181526020019250808284378201915050965050505050505060405180910390a184600160a060020a03168484846040518083838082843750505090810191506000908083038185876185025a03f150600093506109c992505050565b600036436040518084848082843750505090910190815260405190819003602001902091506108ad9050816101eb565b1580156108d0575060008181526101086020526040812054600160a060020a0316145b156109c95760008181526101086020908152604082208054600160a060020a03191688178155600181018790556002018054858255818452928290209092601f019190910481019084908682156109d1579182015b828111156109d1578235826000505591602001919060010190610925565b50507f1733cbb53659d713b79580f79f3f9ff215f78a7c7aa45890f3b89fc5cddfbf328133868887876040518087815260200186600160a060020a0316815260200185815260200184600160a060020a03168152602001806020018281038252848482818152602001925080828437820191505097505050505050505060405180910390a15b949350505050565b506109439291505b808211156109ed57600081556001016109d9565b5090565b15610ba05760008381526101086020526040812054600160a060020a031614610ba05760408051600091909120805460018201546002929092018054600160a060020a0392909216939091819083908015610a7157820191906000526020600020905b815481529060010190602001808311610a5457829003601f168201915b505091505060006040518083038185876185025a03f150505060008481526101086020908152604080519281902080546001820154600160a060020a033381811688529587018b905293860181905292166060850181905260a06080860181815260029390930180549187018290527fe7c957c06e9a662c1a6c77366179f5b702b97651dc28eee7d5bf1dff6e40bb4a975094958a959293909160c083019084908015610b4357820191906000526020600020905b815481529060010190602001808311610b2657829003601f168201915b5050965050505050505060405180910390a160008381526101086020908152604082208054600160a060020a031916815560018101839055600281018054848255908452828420919392610ba692601f92909201048101906109d9565b50919050565b505050600191505061017e565b60008581526101036020526040812080549093501415610c3b576000805483556001838101919091556101048054918201808255828015829011610c0a57818360005260206000209182019101610c0a91906109d9565b50505060028301819055610104805487929081101561000257600091909152600080516020610f1383398151915201555b506001810154600283900a90811660001415610d0b5760408051600160a060020a03331681526020810187905281517fe1c52dc63b719ade82e8bea94cc41a0d5d28e4aaf536adb5e9cccc9ff8c1aeda929181900390910190a1815460019011610cf8576000858152610103602052604090206002015461010480549091908110156100025760406000908120600080516020610f138339815191529290920181905580825560018281018290556002909201559450610d0b9050565b8154600019018255600182018054821790555b505050919050565b5b60018054118015610d3657506001546002906101008110156100025701546000145b15610d4a5760018054600019019055610d14565b60015481108015610d6d5750600154600290610100811015610002570154600014155b8015610d8757506002816101008110156100025701546000145b15610de857600154600290610100811015610002578101549082610100811015610002578101919091558190610102906000908361010081101561000257810154825260209290925260408120929092556001546101008110156100025701555b610605565b1561017e5761010754610e035b62015180420490565b1115610e1c57600061010655610e17610dfa565b610107555b6101065480830110801590610e3a5750610106546101055490830111155b15610e505750610106805482019055600161017e565b50600061017e565b6105b06101045460005b81811015610ee85761010480548290811015610002576000918252600080516020610f13833981519152015414610ed557610104805461010391600091849081101561000257600080516020610f1383398151915201548252506020919091526040812081815560018101829055600201555b600101610e62565b5050506001016104a3565b610104805460008083559190915261045190600080516020610f13833981519152908101906109d956004c0be60200faa20559308cb7b5a1bb3255c16cb1cab91f525b5ae7a03d02fabe"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x102dbb994125ea252d4"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1974039"
+    }
+   ]
+  }
+ },
+ "eth-contract-counter": {
+  "at": "2026-12-23T00:42:21.210Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x60806040526004361061003f5760003560e01c806301ffc9a71461004457806322895118146100a4578063621fd130146101ba578063c5f2892f14610244575b600080fd5b34801561005057600080fd5b506100906004803603602081101561006757600080fd5b50357fffffffff000000000000000000000000000000000000000000000000000000001661026b565b604080519115158252519081900360200190f35b6101b8600480360360808110156100ba57600080fd5b8101906020810181356401000000008111156100d557600080fd5b8201836020820111156100e757600080fd5b8035906020019184600183028401116401000000008311171561010957600080fd5b91939092909160208101903564010000000081111561012757600080fd5b82018360208201111561013957600080fd5b8035906020019184600183028401116401000000008311171561015b57600080fd5b91939092909160208101903564010000000081111561017957600080fd5b82018360208201111561018b57600080fd5b803590602001918460018302840111640100000000831117156101ad57600080fd5b919350915035610304565b005b3480156101c657600080fd5b506101cf6110b5565b6040805160208082528351818301528351919283929083019185019080838360005b838110156102095781810151838201526020016101f1565b50505050905090810190601f1680156102365780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561025057600080fd5b506102596110c7565b60408051918252519081900360200190f35b60007fffffffff0000000000000000000000000000000000000000000000000000000082167f01ffc9a70000000000000000000000000000000000000000000000000000000014806102fe57507fffffffff0000000000000000000000000000000000000000000000000000000082167f8564090700000000000000000000000000000000000000000000000000000000145b92915050565b6030861461035d576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260268152602001806118056026913960400191505060405180910390fd5b602084146103b6576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252603681526020018061179c6036913960400191505060405180910390fd5b6060821461040f576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260298152602001806118786029913960400191505060405180910390fd5b670de0b6b3a7640000341015610470576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260268152602001806118526026913960400191505060405180910390fd5b633b9aca003406156104cd576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260338152602001806117d26033913960400191505060405180910390fd5b633b9aca00340467ffffffffffffffff811115610535576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602781526020018061182b6027913960400191505060405180910390fd5b6060610540826114ba565b90507f649bbc62d0e31342afea4e5cd82d4049e7e1ee912fc0889aa790803be39038c589898989858a8a6105756020546114ba565b6040805160a0808252810189905290819060208201908201606083016080840160c085018e8e80828437600083820152601f017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe01690910187810386528c815260200190508c8c808284376000838201819052601f9091017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe01690920188810386528c5181528c51602091820193918e019250908190849084905b83811015610648578181015183820152602001610630565b50505050905090810190601f1680156106755780820380516001836020036101000a031916815260200191505b5086810383528881526020018989808284376000838201819052601f9091017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0169092018881038452895181528951602091820193918b019250908190849084905b838110156106ef5781810151838201526020016106d7565b50505050905090810190601f16801561071c5780820380516001836020036101000a031916815260200191505b509d505050505050505050505050505060405180910390a1600060028a8a600060801b604051602001808484808284377fffffffffffffffffffffffffffffffff0000000000000000000000000000000090941691909301908152604080517ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0818403018152601090920190819052815191955093508392506020850191508083835b602083106107fc57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016107bf565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610859573d6000803e3d6000fd5b5050506040513d602081101561086e57600080fd5b5051905060006002806108846040848a8c6116fe565b6040516020018083838082843780830192505050925050506040516020818303038152906040526040518082805190602001908083835b602083106108f857805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016108bb565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610955573d6000803e3d6000fd5b5050506040513d602081101561096a57600080fd5b5051600261097b896040818d6116fe565b60405160009060200180848480828437919091019283525050604080518083038152602092830191829052805190945090925082918401908083835b602083106109f457805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016109b7565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610a51573d6000803e3d6000fd5b5050506040513d6020811015610a6657600080fd5b5051604080516020818101949094528082019290925280518083038201815260609092019081905281519192909182918401908083835b60208310610ada57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610a9d565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610b37573d6000803e3d6000fd5b5050506040513d6020811015610b4c57600080fd5b50516040805160208101858152929350600092600292839287928f928f92018383808284378083019250505093505050506040516020818303038152906040526040518082805190602001908083835b60208310610bd957805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610b9c565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610c36573d6000803e3d6000fd5b5050506040513d6020811015610c4b57600080fd5b50516040518651600291889160009188916020918201918291908601908083835b60208310610ca957805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610c6c565b6001836020036101000a0380198251168184511680821785525050505050509050018367ffffffffffffffff191667ffffffffffffffff1916815260180182815260200193505050506040516020818303038152906040526040518082805190602001908083835b60208310610d4e57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610d11565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610dab573d6000803e3d6000fd5b5050506040513d6020811015610dc057600080fd5b5051604080516020818101949094528082019290925280518083038201815260609092019081905281519192909182918401908083835b60208310610e3457805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610df7565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610e91573d6000803e3d6000fd5b5050506040513d6020811015610ea657600080fd5b50519050858114610f02576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260548152602001806117486054913960600191505060405180910390fd5b60205463ffffffff11610f60576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260218152602001806117276021913960400191505060405180910390fd5b602080546001019081905560005b60208110156110a9578160011660011415610fa0578260008260208110610f9157fe5b0155506110ac95505050505050565b600260008260208110610faf57fe5b01548460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061102557805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610fe8565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015611082573d6000803e3d6000fd5b5050506040513d602081101561109757600080fd5b50519250600282049150600101610f6e565b50fe5b50505050505050565b60606110c26020546114ba565b905090565b6020546000908190815b60208110156112f05781600116600114156111e6576002600082602081106110f557fe5b01548460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061116b57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161112e565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa1580156111c8573d6000803e3d6000fd5b5050506040513d60208110156111dd57600080fd5b505192506112e2565b600283602183602081106111f657fe5b015460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061126b57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161122e565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa1580156112c8573d6000803e3d6000fd5b5050506040513d60208110156112dd57600080fd5b505192505b6002820491506001016110d1565b506002826112ff6020546114ba565b600060401b6040516020018084815260200183805190602001908083835b6020831061135a57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161131d565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790527fffffffffffffffffffffffffffffffffffffffffffffffff000000000000000095909516920191825250604080518083037ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8018152601890920190819052815191955093508392850191508083835b6020831061143f57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101611402565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa15801561149c573d6000803e3d6000fd5b5050506040513d60208110156114b157600080fd5b50519250505090565b60408051600880825281830190925260609160208201818036833701905050905060c082901b8060071a60f81b826000815181106114f457fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060061a60f81b8260018151811061153757fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060051a60f81b8260028151811061157a57fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060041a60f81b826003815181106115bd57fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060031a60f81b8260048151811061160057fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060021a60f81b8260058151811061164357fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060011a60f81b8260068151811061168657fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060001a60f81b826007815181106116c957fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a90535050919050565b6000808585111561170d578182fd5b83861115611719578182fd5b505082019391909203915056fe4465706f736974436f6e74726163743a206d65726b6c6520747265652066756c6c4465706f736974436f6e74726163743a207265636f6e7374727563746564204465706f7369744461746120646f6573206e6f74206d6174636820737570706c696564206465706f7369745f646174615f726f6f744465706f736974436f6e74726163743a20696e76616c6964207769746864726177616c5f63726564656e7469616c73206c656e6774684465706f736974436f6e74726163743a206465706f7369742076616c7565206e6f74206d756c7469706c65206f6620677765694465706f736974436f6e74726163743a20696e76616c6964207075626b6579206c656e6774684465706f736974436f6e74726163743a206465706f7369742076616c756520746f6f20686967684465706f736974436f6e74726163743a206465706f7369742076616c756520746f6f206c6f774465706f736974436f6e74726163743a20696e76616c6964207369676e6174757265206c656e677468a2646970667358221220dceca8706b29e917dacf25fceef95acac8d90d765ac926663ce4096195952b6164736f6c634300060b0033"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x4e81a08cbe05f1185136d7"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403a"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x60806040526004361061003f5760003560e01c806301ffc9a71461004457806322895118146100a4578063621fd130146101ba578063c5f2892f14610244575b600080fd5b34801561005057600080fd5b506100906004803603602081101561006757600080fd5b50357fffffffff000000000000000000000000000000000000000000000000000000001661026b565b604080519115158252519081900360200190f35b6101b8600480360360808110156100ba57600080fd5b8101906020810181356401000000008111156100d557600080fd5b8201836020820111156100e757600080fd5b8035906020019184600183028401116401000000008311171561010957600080fd5b91939092909160208101903564010000000081111561012757600080fd5b82018360208201111561013957600080fd5b8035906020019184600183028401116401000000008311171561015b57600080fd5b91939092909160208101903564010000000081111561017957600080fd5b82018360208201111561018b57600080fd5b803590602001918460018302840111640100000000831117156101ad57600080fd5b919350915035610304565b005b3480156101c657600080fd5b506101cf6110b5565b6040805160208082528351818301528351919283929083019185019080838360005b838110156102095781810151838201526020016101f1565b50505050905090810190601f1680156102365780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561025057600080fd5b506102596110c7565b60408051918252519081900360200190f35b60007fffffffff0000000000000000000000000000000000000000000000000000000082167f01ffc9a70000000000000000000000000000000000000000000000000000000014806102fe57507fffffffff0000000000000000000000000000000000000000000000000000000082167f8564090700000000000000000000000000000000000000000000000000000000145b92915050565b6030861461035d576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260268152602001806118056026913960400191505060405180910390fd5b602084146103b6576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252603681526020018061179c6036913960400191505060405180910390fd5b6060821461040f576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260298152602001806118786029913960400191505060405180910390fd5b670de0b6b3a7640000341015610470576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260268152602001806118526026913960400191505060405180910390fd5b633b9aca003406156104cd576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260338152602001806117d26033913960400191505060405180910390fd5b633b9aca00340467ffffffffffffffff811115610535576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602781526020018061182b6027913960400191505060405180910390fd5b6060610540826114ba565b90507f649bbc62d0e31342afea4e5cd82d4049e7e1ee912fc0889aa790803be39038c589898989858a8a6105756020546114ba565b6040805160a0808252810189905290819060208201908201606083016080840160c085018e8e80828437600083820152601f017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe01690910187810386528c815260200190508c8c808284376000838201819052601f9091017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe01690920188810386528c5181528c51602091820193918e019250908190849084905b83811015610648578181015183820152602001610630565b50505050905090810190601f1680156106755780820380516001836020036101000a031916815260200191505b5086810383528881526020018989808284376000838201819052601f9091017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0169092018881038452895181528951602091820193918b019250908190849084905b838110156106ef5781810151838201526020016106d7565b50505050905090810190601f16801561071c5780820380516001836020036101000a031916815260200191505b509d505050505050505050505050505060405180910390a1600060028a8a600060801b604051602001808484808284377fffffffffffffffffffffffffffffffff0000000000000000000000000000000090941691909301908152604080517ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0818403018152601090920190819052815191955093508392506020850191508083835b602083106107fc57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016107bf565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610859573d6000803e3d6000fd5b5050506040513d602081101561086e57600080fd5b5051905060006002806108846040848a8c6116fe565b6040516020018083838082843780830192505050925050506040516020818303038152906040526040518082805190602001908083835b602083106108f857805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016108bb565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610955573d6000803e3d6000fd5b5050506040513d602081101561096a57600080fd5b5051600261097b896040818d6116fe565b60405160009060200180848480828437919091019283525050604080518083038152602092830191829052805190945090925082918401908083835b602083106109f457805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe090920191602091820191016109b7565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610a51573d6000803e3d6000fd5b5050506040513d6020811015610a6657600080fd5b5051604080516020818101949094528082019290925280518083038201815260609092019081905281519192909182918401908083835b60208310610ada57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610a9d565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610b37573d6000803e3d6000fd5b5050506040513d6020811015610b4c57600080fd5b50516040805160208101858152929350600092600292839287928f928f92018383808284378083019250505093505050506040516020818303038152906040526040518082805190602001908083835b60208310610bd957805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610b9c565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610c36573d6000803e3d6000fd5b5050506040513d6020811015610c4b57600080fd5b50516040518651600291889160009188916020918201918291908601908083835b60208310610ca957805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610c6c565b6001836020036101000a0380198251168184511680821785525050505050509050018367ffffffffffffffff191667ffffffffffffffff1916815260180182815260200193505050506040516020818303038152906040526040518082805190602001908083835b60208310610d4e57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610d11565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610dab573d6000803e3d6000fd5b5050506040513d6020811015610dc057600080fd5b5051604080516020818101949094528082019290925280518083038201815260609092019081905281519192909182918401908083835b60208310610e3457805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610df7565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015610e91573d6000803e3d6000fd5b5050506040513d6020811015610ea657600080fd5b50519050858114610f02576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260548152602001806117486054913960600191505060405180910390fd5b60205463ffffffff11610f60576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260218152602001806117276021913960400191505060405180910390fd5b602080546001019081905560005b60208110156110a9578160011660011415610fa0578260008260208110610f9157fe5b0155506110ac95505050505050565b600260008260208110610faf57fe5b01548460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061102557805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101610fe8565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa158015611082573d6000803e3d6000fd5b5050506040513d602081101561109757600080fd5b50519250600282049150600101610f6e565b50fe5b50505050505050565b60606110c26020546114ba565b905090565b6020546000908190815b60208110156112f05781600116600114156111e6576002600082602081106110f557fe5b01548460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061116b57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161112e565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa1580156111c8573d6000803e3d6000fd5b5050506040513d60208110156111dd57600080fd5b505192506112e2565b600283602183602081106111f657fe5b015460405160200180838152602001828152602001925050506040516020818303038152906040526040518082805190602001908083835b6020831061126b57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161122e565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa1580156112c8573d6000803e3d6000fd5b5050506040513d60208110156112dd57600080fd5b505192505b6002820491506001016110d1565b506002826112ff6020546114ba565b600060401b6040516020018084815260200183805190602001908083835b6020831061135a57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0909201916020918201910161131d565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790527fffffffffffffffffffffffffffffffffffffffffffffffff000000000000000095909516920191825250604080518083037ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8018152601890920190819052815191955093508392850191508083835b6020831061143f57805182527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe09092019160209182019101611402565b51815160209384036101000a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01801990921691161790526040519190930194509192505080830381855afa15801561149c573d6000803e3d6000fd5b5050506040513d60208110156114b157600080fd5b50519250505090565b60408051600880825281830190925260609160208201818036833701905050905060c082901b8060071a60f81b826000815181106114f457fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060061a60f81b8260018151811061153757fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060051a60f81b8260028151811061157a57fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060041a60f81b826003815181106115bd57fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060031a60f81b8260048151811061160057fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060021a60f81b8260058151811061164357fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060011a60f81b8260068151811061168657fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053508060001a60f81b826007815181106116c957fe5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a90535050919050565b6000808585111561170d578182fd5b83861115611719578182fd5b505082019391909203915056fe4465706f736974436f6e74726163743a206d65726b6c6520747265652066756c6c4465706f736974436f6e74726163743a207265636f6e7374727563746564204465706f7369744461746120646f6573206e6f74206d6174636820737570706c696564206465706f7369745f646174615f726f6f744465706f736974436f6e74726163743a20696e76616c6964207769746864726177616c5f63726564656e7469616c73206c656e6774684465706f736974436f6e74726163743a206465706f7369742076616c7565206e6f74206d756c7469706c65206f6620677765694465706f736974436f6e74726163743a20696e76616c6964207075626b6579206c656e6774684465706f736974436f6e74726163743a206465706f7369742076616c756520746f6f20686967684465706f736974436f6e74726163743a206465706f7369742076616c756520746f6f206c6f774465706f736974436f6e74726163743a20696e76616c6964207369676e6174757265206c656e677468a2646970667358221220dceca8706b29e917dacf25fceef95acac8d90d765ac926663ce4096195952b6164736f6c634300060b0033"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x4e81a08cbe05f1185136d7"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403a"
+    }
+   ]
+  }
+ },
+ "eth-delegated": {
+  "at": "2026-12-23T00:42:28.742Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x3558"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0xef01008a67b5020ee254ef48e3b6a04927f39baf7e408a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403b"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "result": "0x1",
+     "id": 1
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x3558"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0xef01008a67b5020ee254ef48e3b6a04927f39baf7e408a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403b"
+    }
+   ]
+  }
+ },
+ "eth-contract-elsewhere": {
+  "at": "2026-12-23T00:42:36.295Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x35a549b7e8e37076d"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403c"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x35a549b7e8e37076d"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x197403c"
+    }
+   ],
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x38"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x15a3273d10bd9d2c"
+    }
+   ],
+   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x2105"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x6080604052600436106100bc5760003560e01c8063313ce56711610074578063a9059cbb1161004e578063a9059cbb146102cb578063d0e30db0146100bc578063dd62ed3e14610311576100bc565b8063313ce5671461024b57806370a082311461027657806395d89b41146102b6576100bc565b806318160ddd116100a557806318160ddd146101aa57806323b872dd146101d15780632e1a7d4d14610221576100bc565b806306fdde03146100c6578063095ea7b314610150575b6100c4610359565b005b3480156100d257600080fd5b506100db6103a8565b6040805160208082528351818301528351919283929083019185019080838360005b838110156101155781810151838201526020016100fd565b50505050905090810190601f1680156101425780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561015c57600080fd5b506101966004803603604081101561017357600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610454565b604080519115158252519081900360200190f35b3480156101b657600080fd5b506101bf6104c7565b60408051918252519081900360200190f35b3480156101dd57600080fd5b50610196600480360360608110156101f457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135811691602081013590911690604001356104cb565b34801561022d57600080fd5b506100c46004803603602081101561024457600080fd5b503561066b565b34801561025757600080fd5b50610260610700565b6040805160ff9092168252519081900360200190f35b34801561028257600080fd5b506101bf6004803603602081101561029957600080fd5b503573ffffffffffffffffffffffffffffffffffffffff16610709565b3480156102c257600080fd5b506100db61071b565b3480156102d757600080fd5b50610196600480360360408110156102ee57600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610793565b34801561031d57600080fd5b506101bf6004803603604081101561033457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff813581169160200135166107a7565b33600081815260036020908152604091829020805434908101909155825190815291517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9281900390910190a2565b6000805460408051602060026001851615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b820191906000526020600020905b81548152906001019060200180831161042f57829003601f168201915b505050505081565b33600081815260046020908152604080832073ffffffffffffffffffffffffffffffffffffffff8716808552908352818420869055815186815291519394909390927f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925928290030190a350600192915050565b4790565b73ffffffffffffffffffffffffffffffffffffffff83166000908152600360205260408120548211156104fd57600080fd5b73ffffffffffffffffffffffffffffffffffffffff84163314801590610573575073ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020547fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14155b156105ed5773ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020548211156105b557600080fd5b73ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020805483900390555b73ffffffffffffffffffffffffffffffffffffffff808516600081815260036020908152604080832080548890039055938716808352918490208054870190558351868152935191937fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef929081900390910190a35060019392505050565b3360009081526003602052604090205481111561068757600080fd5b33600081815260036020526040808220805485900390555183156108fc0291849190818181858888f193505050501580156106c6573d6000803e3d6000fd5b5060408051828152905133917f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65919081900360200190a250565b60025460ff1681565b60036020526000908152604090205481565b60018054604080516020600284861615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b60006107a03384846104cb565b9392505050565b60046020908152600092835260408084209091529082529020548156fea265627a7a72315820e496abb80c5983b030f680d0bd88f66bf44e261bc3be070d612dd72f9f1f5e9a64736f6c63430005110032"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x3aaf7469b7179779b089"
+    }
+   ],
+   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa86a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x3beb388f47c00e00"
+    }
+   ],
+   "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa4b1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x1a4246c582ad2aa6"
+    }
+   ],
+   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x6080604052600436106100bc5760003560e01c8063313ce56711610074578063a9059cbb1161004e578063a9059cbb146102cb578063d0e30db0146100bc578063dd62ed3e14610311576100bc565b8063313ce5671461024b57806370a082311461027657806395d89b41146102b6576100bc565b806318160ddd116100a557806318160ddd146101aa57806323b872dd146101d15780632e1a7d4d14610221576100bc565b806306fdde03146100c6578063095ea7b314610150575b6100c4610359565b005b3480156100d257600080fd5b506100db6103a8565b6040805160208082528351818301528351919283929083019185019080838360005b838110156101155781810151838201526020016100fd565b50505050905090810190601f1680156101425780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561015c57600080fd5b506101966004803603604081101561017357600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610454565b604080519115158252519081900360200190f35b3480156101b657600080fd5b506101bf6104c7565b60408051918252519081900360200190f35b3480156101dd57600080fd5b50610196600480360360608110156101f457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135811691602081013590911690604001356104cb565b34801561022d57600080fd5b506100c46004803603602081101561024457600080fd5b503561066b565b34801561025757600080fd5b50610260610700565b6040805160ff9092168252519081900360200190f35b34801561028257600080fd5b506101bf6004803603602081101561029957600080fd5b503573ffffffffffffffffffffffffffffffffffffffff16610709565b3480156102c257600080fd5b506100db61071b565b3480156102d757600080fd5b50610196600480360360408110156102ee57600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610793565b34801561031d57600080fd5b506101bf6004803603604081101561033457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff813581169160200135166107a7565b33600081815260036020908152604091829020805434908101909155825190815291517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9281900390910190a2565b6000805460408051602060026001851615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b820191906000526020600020905b81548152906001019060200180831161042f57829003601f168201915b505050505081565b33600081815260046020908152604080832073ffffffffffffffffffffffffffffffffffffffff8716808552908352818420869055815186815291519394909390927f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925928290030190a350600192915050565b4790565b73ffffffffffffffffffffffffffffffffffffffff83166000908152600360205260408120548211156104fd57600080fd5b73ffffffffffffffffffffffffffffffffffffffff84163314801590610573575073ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020547fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14155b156105ed5773ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020548211156105b557600080fd5b73ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020805483900390555b73ffffffffffffffffffffffffffffffffffffffff808516600081815260036020908152604080832080548890039055938716808352918490208054870190558351868152935191937fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef929081900390910190a35060019392505050565b3360009081526003602052604090205481111561068757600080fd5b33600081815260036020526040808220805485900390555183156108fc0291849190818181858888f193505050501580156106c6573d6000803e3d6000fd5b5060408051828152905133917f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65919081900360200190a250565b60025460ff1681565b60036020526000908152604090205481565b60018054604080516020600284861615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b60006107a03384846104cb565b9392505050565b60046020908152600092835260408084209091529082529020548156fea265627a7a7231582091c18790e0cca5011d2518024840ee00fecc67e11f56fd746f2cf84d5b583e0064736f6c63430005110032"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x3e9a371510a1620b160"
+    }
+   ],
+   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x89"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x32053ab8536763146"
+    }
+   ]
+  }
+ }
+}

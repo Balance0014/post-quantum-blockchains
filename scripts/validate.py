@@ -13,6 +13,7 @@ from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
 import answer as ANS
+import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,6 +192,10 @@ def timeline_errors(c):
         if t.get('use') not in ANS.TOOL_USES:
             out.append(f"{cid}: pq_tool.use must say who can use it, one of {', '.join(ANS.TOOL_USES)}")
     elif c.get('stage')==4:
+        # 12-23: Aere's timeline said its wallet had opened on mainnet while the page's first sentence still said no wallet was found
+        for m in c.get('milestones') or []:
+            if m.get('type')=='wallet' and m.get('verified'):
+                out.append(f"{cid}: a wallet is on the timeline ({m.get('date')}) but no tool is recorded (pq_tool); record it, or give the entry another type")
         for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
             if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
                 out.append(f'{cid}.{where}: opens with "Yes" but no official wallet or tool is recorded (pq_tool)')
@@ -323,7 +328,9 @@ def validate_chains():
     # chain icons: one PNG per entry and an entry per PNG, each with the exact https file it was copied from; no icon without a record
     icons=read('icons.json')['icons']; idir=ROOT/'scripts'/'site'/'icons'; ids={c['id'] for c in chains}
     require(set(icons)<=ids,f'icons.json names only listed chains: {sorted(set(icons)-ids)}')
-    require({f.stem for f in idir.glob('*.png')}==set(icons),'every icon file has an entry in icons.json and every entry has a file')
+    nets=read('icons.json').get('networks',{})  # layer 2s named on /ethereum-layer-2/, without a page of their own
+    require(all(i.startswith('l2-') for i in nets),'icons.json: the id of an entry under "networks" starts with l2-')
+    require({f.stem for f in idir.glob('*.png')}==set(icons)|set(nets),'every icon file has an entry in icons.json and every entry has a file')
     # 12-22: 48 chains had no icon and no check noticed (listing a chain never asked for one); now each chain has an icon or a
     # recorded reason it has none, so a new listing without either fails here
     none=read('icons.json').get('none',{})
@@ -351,7 +358,7 @@ def validate_chains():
         rows_ = c.get('sig_sets') or []
         if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
             en_ = ((c.get('agility_note') or {}).get('en') or '')
-            require(c.get('agility') == 'fork' or 'abstraction' in en_ or 'is a contract' in en_,f'agility is fork when every signature row is a proposal, experimental branch or testnet (or the note shows a live mechanism such as account abstraction): {cid}')
+            require(c.get('agility') == 'fork' or 'abstraction' in en_ or 'is a contract' in en_ or 'with no change to the protocol' in en_,f'agility is fork when every signature row is a proposal, experimental branch or testnet (or the note shows a live mechanism such as account abstraction): {cid}')
         # 12-18: availability is one of six, derived from the stage unless the entry says `avail` (contract wallets only / validators only)
         av=c.get('avail')
         require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
@@ -617,6 +624,7 @@ def validate_chains():
         sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
         if sets is not None:
             require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')
+            require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
                 require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
@@ -882,6 +890,59 @@ def answer_errors(chains,holders):
     return out
 
 
+# 0.7.31: the questions a holder really asks (`asks` in data/holders.json), each answered in one or two short sentences with its source.
+# A date belongs in `when`, which calls it a target (or says it is proposed or approved): an answer with a year in it goes stale unseen.
+ASK_KEYS=('exposed','later','enough','private','past')
+ASK_LINE={'en':95,'zh':40}
+ASK_BAN={'en':re.compile(r'\b(?:safe|secure|quantum[- ]proof|unbreakable|buy|sell|invest\w*|price)\b',re.I),'zh':re.compile(r'安全|后量子|投资|价格|买入|卖出')}
+WHEN_DATE=re.compile(r'20\d\d')
+WHEN_SAID={'en':re.compile(r'\b(?:targets?|intend\w*|proposed|approved|mentions)\b',re.I),'zh':re.compile(r'目标|打算|提议|投票通过|提到')}
+def ask_sentences(t,lang):
+    return [x.strip() for x in re.findall(r'[^。！？]+[。！？]*' if lang=='zh' else r'.+?(?:[.!?](?= [A-Z0-9])|$)',t) if x.strip()]
+def asks_errors(chains,holders):
+    out=[]
+    for c in chains:
+        cid,h=c['id'],holders.get(c['id']) or {}
+        when=h.get('when') or {}
+        for lang in ('en','zh'):
+            if WHEN_DATE.search(when.get(lang) or '') and not WHEN_SAID[lang].search(when[lang]):
+                out.append(f'{cid}.when.{lang}: gives a date without calling it a target: {when[lang]}')
+        asks=h.get('asks')
+        if asks is None: continue
+        keys=[a.get('k') for a in asks]
+        if not keys or any(k not in ASK_KEYS for k in keys) or keys!=sorted(set(keys),key=ASK_KEYS.index):
+            out.append(f'{cid}.asks: each of {", ".join(ASK_KEYS)} at most once, in this order: {keys}')
+        own=json.dumps(c,ensure_ascii=False)+json.dumps({k:v for k,v in h.items() if k!='asks'},ensure_ascii=False)
+        for a in asks:
+            w=f"{cid}.asks.{a.get('k')}"
+            for lang in ('en','zh'):
+                t=(a.get(lang) or '').strip()
+                if not t:
+                    out.append(f'{w}.{lang}: empty'); continue
+                ss=ask_sentences(t,lang)
+                if len(ss)>3 or any(len(x)>ASK_LINE[lang] for x in ss):
+                    out.append(f'{w}.{lang}: at most 3 sentences of {ASK_LINE[lang]} characters: {t}')
+                if not t.endswith('。' if lang=='zh' else '.'):
+                    out.append(f'{w}.{lang}: whole sentences: {t}')
+                if ASK_BAN[lang].search(t):
+                    out.append(f'{w}.{lang}: "{ASK_BAN[lang].search(t).group(0)}" is a verdict or advice, not a fact: {t}')
+                if WHEN_DATE.search(t):
+                    out.append(f'{w}.{lang}: a date goes in `when`, as a target: {t}')
+                new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()})
+                if new:
+                    out.append(f"{w}.{lang}: names {', '.join(new)}, which the chain's own record does not")
+            src=a.get('src') or []
+            if not src:
+                out.append(f'{w}: no source')
+            for s in src:
+                u=s.get('url') or ''
+                if not u.startswith('https://') or not s.get('en') or not s.get('zh'):
+                    out.append(f'{w}: a source has an https address and a name in both languages: {s}')
+                if re.match(r'https://(?:[\w-]+\.)*(?:x|twitter)\.com(?:/|$)',u):
+                    out.append(f'{w}: rests on an X post: {u}')
+    return out
+
+
 def stage_text_errors(chains,holders,edge):
     """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
     (section id = chain id) must show the chain's stage now in its heading."""
@@ -923,8 +984,11 @@ def now_texts(c,holders,lines):
     add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
     h=holders.get(cid) or {}
     for f in ('today','signal','action','signal_items','answer','signs','when'): add(f'holders.json {cid}.{f}',h.get(f))
+    add(f'holders.json {cid}.asks',[{'en':a.get('en'),'zh':a.get('zh')} for a in h.get('asks') or []])
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
+    st=STEPS.load()['chains'].get(cid) or {}
+    for x in (st.get('need'),st.get('now')): add(f'steps.json {cid}',{l:(x or {}).get(l) for l in ('en','zh')})
     return out
 
 def past_rows(c,today):
@@ -1173,8 +1237,12 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
+    require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    bad=asks_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'Holder questions and plan timing (0.7.31):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
@@ -1193,12 +1261,24 @@ def validate():
     import listing
     bad=listing.listing_errors(read('chains.json')['chains'])+listing.listing_errors(read('projects.json')['projects'])
     require(not bad,'Listing bar (data/chains.json "listing"):\n'+'\n'.join('  '+x for x in bad))
+    bad=listing.outside_rule_errors(read('chains.json')['chains'],ever_top_ids())
+    require(not bad,'Which chains are listed (docs/stages.md):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.age_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'A chain pending listing states an age that goes false by itself (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
     require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
     require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
+
+def ever_top_ids():
+    """The chains that had a market-cap rank in a released version (archive/v/*/data/chains.json): one that dropped out of the
+    top TOP_N keeps its place."""
+    out=set()
+    for f in (ROOT/'archive'/'v').glob('*/data/chains.json'):
+        a=json.loads(f.read_text(encoding='utf-8'))
+        out|={c['id'] for c in (a if isinstance(a,list) else a['chains']) if c.get('mcap_rank') is not None}
+    return out
+
 
 def first_release_ids():
     """The chains of the first release (0.5), as its archive keeps them: the only chains without a first entry in

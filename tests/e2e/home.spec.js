@@ -101,7 +101,7 @@ test.describe('Home', () => {
       expect(r.scroll, `${w}px: sideways scroll`).toBeLessThanOrEqual(1);
       expect(r.cut, `${w}px: cut text`).toEqual([]);
       expect(r.out, `${w}px: outside the table`).toEqual([]);
-      expect(r.head.length, `${w}px: five headings`).toBe(5);
+      expect(r.head.length, `${w}px: six headings`).toBe(6); // 0.7.31: stages 0–1, 2, 3, 4, 5 and the total
       expect(r.small, `${w}px: counts smaller than 44px`).toBe(0);
       expect(+r.total, `${w}px: the total is a number`).toBeGreaterThan(0);
     }
@@ -113,7 +113,8 @@ test.describe('Home', () => {
     for (const w of [360, 390, 412]) {
       await page.setViewportSize({ width: w, height: 800 });
       await page.waitForTimeout(150);
-      const cut = await page.evaluate(() => [...document.querySelectorAll('.nat-n b')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      // a name set inline wraps and is never cut; Firefox gives such an element a client width of 0 (0.7.31)
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.nat-n b')].filter((e) => getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
       expect(cut.map((n) => `${w}px ${n}`)).toEqual([]);
     }
   });
@@ -139,32 +140,6 @@ test.describe('Home', () => {
       for (const { id, g, r } of got) if (g && Math.abs(g - r) > Math.max(80, r / 4)) bad.push(`${w}px ${id}: placeholder ${g}, real ${r}`);
     }
     expect(bad).toEqual([]);
-  });
-
-  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
-    const li = page.locator('.lp-strip li');
-    await expect(li).toHaveCount(3);
-    // on a phone each one is a single line, 44 px high since 0.7.26 (a finger's target; 28 px before), and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(43.5); expect(h).toBeLessThan(56); }
-    // 0.7.29: the strip sits below the table, in a lazily drawn section: scroll to it and let it paint before testing the tap
-    if (phone) { await li.first().scrollIntoViewIfNeeded(); await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))); }
-    if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
-    const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
-    expect(ev).toEqual([...ev].sort().reverse());
-    await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
-    await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    // the line is the milestone's plain-words sentence (its news, without the chain's name in English, which stands just before it), or,
-    // for an entry with no news, the start of its name; the title holds the whole record either way (0.7.29, tests/test_updates_line.py)
-    const ev3 = await page.evaluate(() => window.PQ.recent3.map((e) => ({ news: e.news ? e.news[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'] : '' })));
-    const sp = (x) => x.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); // a no-break space (zhKeep) reads as a space
-    const ts = await page.locator('.lp-strip .lps-t').all();
-    for (const [i, t] of ts.entries()) {
-      const line = sp(await t.textContent()), title = sp(await t.getAttribute('title'));
-      expect(line.length, 'a line').toBeGreaterThan(5);
-      expect(title.length, 'the whole record in the title').toBeGreaterThanOrEqual(line.length * 0.5);
-      if (ev3[i].news) expect(sp(ev3[i].news).toLowerCase(), 'the line is the news sentence').toContain(line.toLowerCase().replace(/[。.]$/, ''));
-      else expect(title.startsWith(line), 'an entry with no news shows the start of its name').toBe(true);
-    }
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -857,13 +832,13 @@ test.describe('Phone first', () => {
   test('The algorithm map is a family-by-stage matrix of counts; a number lists its chains, each linking to its page (F1)', async ({ page, phone }) => {
     const fig = page.locator('#fig-algo');
     if (phone) await fig.locator('.mf-b').click();
-    await expect(fig.locator('table.amx thead th')).toHaveCount(6);
+    await expect(fig.locator('table.amx thead th')).toHaveCount(7); // 0.7.31: the family, five stage columns (0 and 1 share one) and the total
     await expect(fig.locator('.am, .amd, .ssw')).toHaveCount(0); // no chip cloud, no dot or dash codes
     const b = fig.locator('[data-am]').first();
     const n = +(await b.textContent());
     await b.click();
     await expect(b).toHaveAttribute('aria-expanded', 'true');
-    const list = fig.locator('#am-list [data-for]:visible li a');
+    const list = fig.locator('#am-list li a');
     await expect(list).toHaveCount(n);
     await expect(list.first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
     await b.click();
@@ -928,14 +903,14 @@ test.describe('All pages', () => {
 
   test('Home: the header menu opens and closes', async ({ page, u }) => {
     await page.goto(u(''));
-    // up to 960 px wide the four menu groups fold behind the menu button as grouped lists; wider, each group is a dropdown in the bar
+    // up to 960 px wide the three menu groups fold behind the menu button as grouped lists; wider, each group is a dropdown in the bar
     const menu = page.locator('details.menu'), summary = menu.locator('summary');
     const folded = await summary.isVisible();
     if (folded) {
       const link = menu.locator('#mnav a[data-sec="chains"]');
       await expect(link).toBeHidden();
       await summary.click();
-      await expect(menu.locator('.mg-h')).toHaveCount(4);
+      await expect(menu.locator('.mg-h')).toHaveCount(3);
       await expect(link).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(menu).not.toHaveAttribute('open', '');
@@ -944,7 +919,7 @@ test.describe('All pages', () => {
       await expect(menu).not.toHaveAttribute('open', '');
     } else {
       const btn = page.locator('nav.main .ng-b[aria-controls="ng-tracker"]'), pop = page.locator('#ng-tracker');
-      await expect(page.locator('nav.main .ng-b')).toHaveCount(4);
+      await expect(page.locator('nav.main .ng-b')).toHaveCount(3);
       await expect(pop).toBeHidden();
       await btn.click();
       await expect(btn).toHaveAttribute('aria-expanded', 'true');
@@ -974,15 +949,20 @@ test.describe('All pages', () => {
     await page.goto(u(''));
     // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
     await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
-    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
+    for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
       expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
     }
-    // quantum attention is a top-level entry: no dropdown to open, and first in the phone menu
-    await expect(page.locator(`#nav > .ng > a[href$="/${u('attention/')}"]`)).toHaveCount(1);
-    await expect(page.locator('#mnav > .mg').first().locator(`a[href$="/${u('attention/')}"]`)).toHaveCount(1);
+    // Updates (0.7.31, P205) and quantum attention are top-level entries: no dropdown to open, and first in the phone menu
+    for (const p of ['changes/', 'attention/']) {
+      await expect(page.locator(`#nav > .ng > a[href$="/${u(p)}"]`)).toHaveCount(1);
+      await expect(page.locator('#mnav > .mg').first().locator(`a[href$="/${u(p)}"]`)).toHaveCount(1);
+    }
+    // the posts on X are one of the three views of Updates: not in the menus, one tap from Updates and in the footer
+    await expect(page.locator(`#nav a[href$="/${u('x/')}"], #mnav a[href$="/${u('x/')}"]`)).toHaveCount(0);
+    expect(await page.locator(`#foot a[href$="/${u('x/')}"]`).count(), 'footer links to x/').toBeGreaterThan(0);
   });
 
   test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, u, lang, phone }) => {

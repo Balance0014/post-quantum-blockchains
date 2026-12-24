@@ -65,15 +65,15 @@ test.describe('watchlist', () => {
     await expect(page.locator('body')).toContainText(lang === 'zh' ? '待收录' : 'Pending listing');
   });
 
-  test('watchlist rows: logo, name and what is missing only (no badge, no date column)', async ({ page, u, lang }) => {
+  // 0.7.31 (P207): a row was the name and what is missing; it is the three tests side by side now (pending-list.spec.js)
+  test('watchlist rows: logo, name and the three tests only (no badge, no date it was put on the list)', async ({ page, u, lang }) => {
     await page.goto(u(''));
     const row = page.locator('#watchlist .watch-i').first();
     await expect(row.locator('th a img, th a svg, th a .ci, th a [class*=ic]').first()).toBeAttached();
     await expect(row.locator('.wtag')).toHaveCount(0);
-    await expect(row.locator('td')).toHaveCount(1);
-    // the day it was put on the watchlist is not shown; the day a missing point can first be met is ("from 2026-12-25", "2026-12-25 起")
-    expect(await row.innerText()).not.toMatch(/2026-12-17|Since/);
-    expect((await row.locator('td').innerText()).length).toBeLessThan(120);
+    await expect(row.locator('td')).toHaveCount(3);
+    expect(await row.innerText()).not.toMatch(/2026-12-17|Since/); // the day it was put on the list is not shown; the day a missing point can first be met is ("from 2026-12-25")
+    expect((await row.locator('td').allInnerTexts()).join(' ').length).toBeLessThan(120);
     // the rule: one short line on a desktop wide enough, no stacked cards
     if ((page.viewportSize() || {}).width >= 1000) expect((await row.boundingBox()).height).toBeLessThan(80);
   });
@@ -153,16 +153,17 @@ test.describe('watchlist', () => {
     await expect(page.locator('#watch-note')).toContainText(lang === 'zh' ? 'Pending listing' : '待收录');
   });
 
-  test('the watchlist folds to four rows and opens', async ({ page, u }) => {
+  // 0.7.31 (P207): a wide screen shows eleven of the one-line rows, a phone four of its cards
+  test('the watchlist folds and opens', async ({ page, u, phone }) => {
     await page.goto(u(''));
     const box = page.locator('#watchlist');
-    const total = await box.locator('.watch-i').count();
-    test.skip(total <= 4, 'fewer than five rows');
-    await expect(box.locator('.watch-i:visible')).toHaveCount(4);
+    const total = await box.locator('.watch-i').count(), first = phone ? 4 : 11;
+    test.skip(total <= first, 'every row fits');
+    await expect(box.locator('.watch-i:visible')).toHaveCount(first);
     await box.locator('[data-wf]').click();
     await expect(box.locator('.watch-i:visible')).toHaveCount(total);
     await box.locator('[data-wf]').click();
-    await expect(box.locator('.watch-i:visible')).toHaveCount(4);
+    await expect(box.locator('.watch-i:visible')).toHaveCount(first);
   });
 
   test('narrow screens: 320 and 390 wide, light and dark', async ({ page, u }) => {
