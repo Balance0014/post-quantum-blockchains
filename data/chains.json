@@ -12656,13 +12656,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "Dash Core merged the code for two post-quantum signatures, ML-DSA-65 (pull request #8395) and SLH-DSA-SHA2-128s (#8419). No consensus rule or command uses them yet.",
-    "zh": "Dash Core 合入两种抗量子签名的代码：ML-DSA-65（PR #8395）和 SLH-DSA-SHA2-128s（#8419）。还没有共识规则或命令用到它们。",
+    "date": "2026-12-24",
+    "text": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). Nothing calls this code yet.",
+    "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。目前还没有地方调用。",
     "pq": "core",
     "news": {
-     "en": "Dash merged the code for two quantum-resistant signatures, ML-DSA-65 and SLH-DSA; nothing uses them yet.",
-     "zh": "达世币合入两种抗量子签名 ML-DSA-65 和 SLH-DSA 的代码；还没有地方用到。"
+     "en": "Dash merged groundwork code for quantum-resistant outputs; nothing uses it yet.",
+     "zh": "达世币合入抗量子输出的基础代码；还没有地方用到。"
     }
    },
    "milestones": [
@@ -12805,6 +12805,42 @@
      },
      "verified": true,
      "pq": "core"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "DIP-18 reserves address types for post-quantum outputs (dips #208): Core chain addresses of this kind will start with dash1x. The DIPs that define the outputs and their addresses (#202, #204) are still open.",
+     "zh": "DIP-18 给抗量子输出预留了地址类型（dips #208）：Core 链上这类地址以 dash1x 开头。定义这类输出和地址的 DIP（#202、#204）仍未合并。",
+     "status": {
+      "en": "Merged; reserves the prefix only",
+      "zh": "已合并；只预留了开头"
+     },
+     "source_url": "https://github.com/dashpay/dips/pull/208",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Dash set aside the address prefix dash1x for future quantum-resistant outputs.",
+      "zh": "达世币给以后的抗量子地址预留了开头 dash1x。"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). Nothing calls this code yet.",
+     "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。目前还没有地方调用。",
+     "status": {
+      "en": "Merged into develop; not used, not released",
+      "zh": "已合并进 develop；还没有用上，也没有发布"
+     },
+     "source_url": "https://github.com/dashpay/dash/pull/8420",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Dash merged groundwork code for quantum-resistant outputs; nothing uses it yet.",
+      "zh": "达世币合入抗量子输出的基础代码；还没有地方用到。"
+     }
     }
    ],
    "unverified": [],
@@ -12815,7 +12851,8 @@
     "GitHub Discussions org:dashpay 'quantum' — none",
     "Web search for a Dash Core Group post-quantum plan — none found",
     "2026-12-22: dashpay/dash #8395 and #8419 (merged 2026-12-18) and #8388 (merged 2026-12-16, deployments NEVER_ACTIVE) read; dashpay/dips #200, #202, #203, #204, #206 and #212 open, none merged. The 'no post-quantum DIP' check of 2026-11-27 is older than these drafts",
-    "2026-12-24: dashpay/platform #6504, #6510, #6536, #6564, #6582, #6614 (merged 2026-12-05 to 12-07 into v5.2-dev), dashpay/dips #212 and dashpay/dash #8420, #8421, #8422, #8425 (open) read; latest Platform release v5.1.2"
+    "2026-12-24: dashpay/platform #6504, #6510, #6536, #6564, #6582, #6614 (merged 2026-12-05 to 12-07 into v5.2-dev), dashpay/dips #212 and dashpay/dash #8420, #8421, #8422, #8425 (open) read; latest Platform release v5.1.2",
+    "2026-12-25: dashpay/dips #208 (merged 2026-12-23) and dashpay/dash #8420 (merged 2026-12-24) read; dips #200, #202, #204 and dash #8421, #8422 still open. DIP-18 only reserves the address types and says it does not specify their payload formats, so the stage stays 1"
    ],
    "sources": [
     "https://github.com/dashpay/dips",
@@ -12842,7 +12879,7 @@
      "dashpay/platform"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [],
    "sig_sets": [
     {
@@ -12877,8 +12914,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L99",
      "note": {
-      "en": "For user outputs. Only the library is merged (#8395); the check itself is in open pull requests.",
-      "zh": "用于持币人的输出。只合入了算法库（#8395）；验证这类输出的代码还在未合并的 PR 里。"
+      "en": "For user outputs. The library (#8395) and the script-tree groundwork (#8420) are merged; the check itself is in open pull requests.",
+      "zh": "用于持币人的输出。算法库（#8395）和脚本树的基础代码（#8420）已合入；验证这类输出的代码还在未合并的 PR 里。"
      }
     },
     {
@@ -12896,8 +12933,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L100",
      "note": {
-      "en": "For user outputs. Only the library is merged (#8419); the check itself is in open pull requests.",
-      "zh": "用于持币人的输出。只合入了算法库（#8419）；验签代码还在未合并的 PR 里。"
+      "en": "For user outputs. The library (#8419) and the script-tree groundwork (#8420) are merged; the check itself is in open pull requests.",
+      "zh": "用于持币人的输出。算法库（#8419）和脚本树的基础代码（#8420）已合入；验证这类输出的代码还在未合并的 PR 里。"
      }
     },
     {
@@ -33472,13 +33509,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "Release of the Mercatura SDK 1.0.0 for Python, TypeScript and Go, with post-quantum signing for wallets, exchanges and shops.",
-    "zh": "发布 Mercatura SDK 1.0.0，支持 Python、TypeScript 和 Go，供钱包、交易所和商家做抗量子签名。",
+    "date": "2026-12-24",
+    "text": "Release v1.0.5: a maintenance update that improves the handling of post-quantum transactions and makes the wallet faster. Consensus rules are unchanged.",
+    "zh": "发布 v1.0.5：维护更新，改进抗量子交易的处理，钱包更快。共识规则不变。",
     "pq": "core",
     "news": {
-     "en": "Mercatura released a toolkit for quantum-resistant wallets and exchange support.",
-     "zh": "Mercatura 发布了供钱包和交易所使用的抗量子开发工具包。"
+     "en": "Mercatura released v1.0.5, which improves how it handles quantum-resistant transactions.",
+     "zh": "Mercatura 发布 v1.0.5，改进抗量子交易的处理。"
     }
    },
    "milestones": [
@@ -33555,6 +33592,24 @@
       "en": "Mercatura released a toolkit for quantum-resistant wallets and exchange support.",
       "zh": "Mercatura 发布了供钱包和交易所使用的抗量子开发工具包。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "Release v1.0.5: a maintenance update that improves the handling of post-quantum transactions and makes the wallet faster. Consensus rules are unchanged.",
+     "zh": "发布 v1.0.5：维护更新，改进抗量子交易的处理，钱包更快。共识规则不变。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.5",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Mercatura released v1.0.5, which improves how it handles quantum-resistant transactions.",
+      "zh": "Mercatura 发布 v1.0.5，改进抗量子交易的处理。"
+     }
     }
    ],
    "unverified": [],
@@ -33584,7 +33639,7 @@
    "code": {
     "repo": "Mercatura-Official/Mercatura-Core"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "native",
     "en": "A new chain with its own genesis and no inherited Bitcoin balances, so there are no classical-key coins to move.",

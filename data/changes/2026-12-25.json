@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-25",
+ "kind": "corrections",
+ "version": "0.7.35",
+ "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Dash reserves an address prefix and merges groundwork code; Mercatura releases v1.0.5",
+  "zh": "Dash 预留抗量子地址开头、合入基础代码；Mercatura 发布 v1.0.5"
+ },
+ "chains": [
+  {
+   "chain": "dash",
+   "short": {
+    "en": "address prefix dash1x and groundwork code",
+    "zh": "预留地址开头 dash1x，合入基础代码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: DIP-18 reserves the prefix dash1x for post-quantum outputs. Added 24 December 2026: Dash Core merged the script trees and signature message of these outputs.",
+     "zh": "补上 2026-12-23：DIP-18 给抗量子输出预留开头 dash1x。补上 2026-12-24：Dash Core 合入这类输出的脚本树和签名消息代码。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "data",
+     "en": "The stage stays 1: DIP-18 only reserves the prefix, and the DIPs that define the outputs are still open. The signature table now names the merged groundwork.",
+     "zh": "阶段仍为 1：DIP-18 只预留了开头，定义这类输出的 DIP 都还没合并。签名表写明基础代码已合入。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "release v1.0.5",
+    "zh": "发布 v1.0.5"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: release v1.0.5, which improves the handling of post-quantum transactions.",
+     "zh": "补上 2026-12-24：发布 v1.0.5，改进抗量子交易的处理。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  }
+ ]
+}
