@@ -4,7 +4,8 @@
  "sources": {
   "Federal Register API": "read 36 items",
   "CSRC publication search": "read 32 items",
-  "NIST news RSS": "read 1 items"
+  "NIST news RSS": "read 1 items",
+  "NIST post-quantum page": "read 1 items"
  },
  "candidates": [],
  "dismissed": []
