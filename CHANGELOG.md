@@ -2,6 +2,22 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.36 — December 26, 2026
+
+Small improvements from the walk through the site by someone who had not built it.
+
+**Changed**
+
+- The picture of a short list (up to six chains) names each chain under its logo.
+- Image maker on a phone: the picture stays in view while you choose, so a change of style shows at once.
+- Address check: when the keys of a spent `3…` address cannot be read, the answer says what to assume, what to do and where to go next.
+- Image of chains by signature family: a line says that a chain looking at several signatures appears under each.
+- Chinese texts to share have a space between Chinese and Latin letters throughout.
+
+**For developers**
+
+- Browser tests: the built site travels to the test machines compressed, without a second copy of the old versions.
+
 ## 0.7.35 — December 25, 2026
 
 Small faults found by pressing every kind of control on a computer, an Android phone and an iPhone, and a shorter test round.

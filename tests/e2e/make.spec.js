@@ -226,7 +226,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('/make/: the ready text keeps to the length and punctuation rules in every style', async ({ page, u, lang }) => {
-    for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=chain&c=pearl', 'k=attention&r=5y&i=m', 'k=attention&r=all']) {
+    for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=compare&c=bnb-chain,solana,near', 'k=chain&c=pearl', 'k=attention&r=5y&i=m', 'k=attention&r=all']) {
       await page.goto(u(`make/?${q}`));
       await drawn(page);
       const text = await page.locator('#mk-text').inputValue();
@@ -235,6 +235,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       // at most 280 as X counts it: a Chinese character 2, the link 23
       expect([...text.replace(link, '')].reduce((n, ch) => n + (ch.codePointAt(0) > 0x10ff && !/[\u2010-\u201f]/.test(ch) ? 2 : 1), 0) + 23, `${q}: length`).toBeLessThanOrEqual(280);
       expect(text.replace(link, ''), `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
+      // 0.7.36: a space between Chinese and Latin letters or numbers, also where two parts of the sentence meet ("BNB Chain还在提案")
+      if (lang === 'zh') expect(text.replace(link, '').match(/[㐀-鿿][A-Za-z0-9]|[A-Za-z0-9][㐀-鿿]/g), `${q}: a space between Chinese and Latin`).toBeNull();
       // the link opens the page in the same language
       expect(link.includes('/post-quantum-blockchains/zh/'), `${q}: language of the link`).toBe(lang === 'zh');
     }
@@ -357,6 +359,22 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       expect(Math.abs((await btn.boundingBox()).y - t0), `${z}: the button moved`).toBeLessThanOrEqual(1);
       expect(Math.abs((await page.locator('#mk-cv-box').boundingBox()).height - h0), `${z}: the image box changed height`).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('/make/ on a phone: the image stays in view while a style is chosen, covers no choice, and lets go while something is typed (0.7.36)', async ({ page, u, isMobile }) => {
+    test.skip(!isMobile, 'phones: the choices are under the image');
+    await page.goto(u('make/?k=chain&c=bitcoin'));
+    await drawn(page);
+    const cv = page.locator('#mk-cv-box'), shown = () => page.evaluate(() => { const r = document.getElementById('mk-cv-box').getBoundingClientRect(), h = document.querySelector('.top').getBoundingClientRect().bottom; return r.top >= h - 2 && r.bottom <= innerHeight; });
+    for (const k of ['compare', 'gov', 'chain']) {
+      const b = page.locator(`[data-mk="kind"][data-v="${k}"]`);
+      await b.focus(); await b.scrollIntoViewIfNeeded();
+      expect(await b.evaluate((x) => { const r = x.getBoundingClientRect(); return x.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${k}: the button is not under the image`).toBe(true);
+      await b.click(); await drawn(page);
+      await expect.poll(shown, { message: `${k}: the changed image is on the screen` }).toBe(true);
+    }
+    await page.locator('#mk-by').focus();
+    expect(await cv.evaluate((x) => getComputedStyle(x).position), 'room for the keyboard').toBe('relative');
   });
 
   test('A chain listed in the last 14 days carries the "New" tag on its page (a fixture: listed today)', async ({ page, u }) => {

@@ -2272,11 +2272,16 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .fx-two .card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
 .fx-two .card h2{margin:0;font-size:var(--t-lg)}.fx-two .card p{margin:0;color:var(--ink-2)}
 @media (max-width:860px){
-  .mk-wrap{grid-template-columns:1fr;gap:var(--sp-5)}
-  .mk-out{order:-1;container-type:inline-size} /* phones: the image first, the choices under it */
+  /* phones: the image first, the choices under it. 0.7.36: the image stays under the header while the choices scroll, so a tap on a style shows
+     what it did; it lets go while something is typed, when the keyboard leaves no room for both */
+  .mk-wrap{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-3)}
+  .mk-out{display:contents}.mk-out>*{order:-1}.mk-out>.mk-cv{order:-2;position:sticky;top:var(--hh);z-index:4}.mk-f{margin-top:var(--sp-4)}
+  .mk-wrap:has(input:focus) .mk-cv{position:relative;top:0}
+  .mk-f button,.mk-f select,.mk-f input,.mk-out .btn,.mk-out textarea{scroll-margin-top:calc(var(--hh) + min(100vw - 32px,42vh) + 12px)} /* what is reached with the keyboard is never under the image */
+  @media (max-height:500px){.mk-cv.mk-cv{position:relative;top:0}}
   /* the image box keeps one height whatever the size or style (that of the square, the tallest): a choice under it never
      moves the page or the button under the finger (12-10 audit: "Telegram square" moved the page in Chrome, the button in Safari) */
-  .mk-cv{height:min(100cqw,60vh);align-items:center}
+  .mk-cv{height:min(100vw - 32px,42vh);align-items:center}
   .mk-cv canvas{max-height:100%}
   .fx-two{grid-template-columns:1fr}
 }

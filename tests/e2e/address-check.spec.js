@@ -87,6 +87,18 @@ test.describe('The address check', () => {
     await box(page).fill('');
   });
 
+  test('A 3… address whose keys could not be read is not a dead end: what to assume, what to do, where to go next (0.7.36)', async ({ page, u, lang }) => {
+    await answer(page, 'p2sh-spent-coins', (x) => (/\/txs/.test(x) ? 'down' : ''));
+    await page.goto(u('quantum-address-check/'));
+    await check(page, by('p2sh-spent-coins').input);
+    await expect(title(page)).toHaveText(U.v.unread[lang]);
+    await expect(page.locator('#adr-out')).toContainText(U.m.unread[lang]);
+    await expect(page.locator('.adr-r h3')).toHaveCount(2);
+    await expect(page.locator('.adr-r section li, .adr-r > ul li')).toHaveCount(2);
+    await expect(page.locator('.adr-go a')).toHaveAttribute('href', /chains\/bitcoin\/$/);
+    await expect(page.locator('.adr-go .share-b'), 'no finding, so nothing to share').toHaveCount(0);
+  });
+
   test('A 1… address that was never spent from says that an early payment would not be seen, and never that it holds nothing', async ({ page, u, lang }) => {
     let now = '';
     await answer(page, () => now);

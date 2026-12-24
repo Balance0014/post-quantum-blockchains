@@ -39,11 +39,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
       - name: Pack the built site for the test jobs
-        run: tar -cf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP" serve
+        # 0.7.36: 1.8 GB went to each of 19 machines (2 min 45 s, and once it arrived cut short). Compressed, and the second build without its
+        # copies of the old versions, which no test opens there
+        run: tar --zstd -cf "$RUNNER_TEMP/site.tar.zst" --exclude='serve/pqb-same-day/v' -C "$RUNNER_TEMP" serve && ls -l "$RUNNER_TEMP/site.tar.zst"
       - uses: actions/upload-artifact@v4
         with:
           name: built-site-for-browser-tests
-          path: ${{ runner.temp }}/site.tar
+          path: ${{ runner.temp }}/site.tar.zst
           compression-level: 0
           retention-days: 1
   # One job per engine, project and shard, side by side (19 jobs; 20 is GitHub's limit); each job installs only its own browser.
@@ -91,7 +93,7 @@ jobs:
           name: built-site-for-browser-tests
           path: ${{ runner.temp }}/dl
       - name: Unpack the built site
-        run: tar -xf "$RUNNER_TEMP/dl/site.tar" -C "$RUNNER_TEMP" && rm -rf "$RUNNER_TEMP/dl"
+        run: tar --zstd -xf "$RUNNER_TEMP/dl/site.tar.zst" -C "$RUNNER_TEMP" && rm -rf "$RUNNER_TEMP/dl"
       - name: Install Playwright with ${{ matrix.engine }}
         working-directory: tests/e2e
         run: |
