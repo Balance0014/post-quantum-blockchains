@@ -6769,8 +6769,8 @@
     "zh": "CKB 开发者用的 TypeScript 工具包 CCC 发布 @ckb-ccc/sphincs-lock 0.1.0：支持 SPHINCS+ 锁定脚本的地址和签名，覆盖全部 12 套参数。这是给开发者的工具，不是钱包。",
     "pq": "usability",
     "news": {
-     "en": "CKB's developer toolkit added addresses and signing for the quantum-resistant SPHINCS+ lock.",
-     "zh": "CKB 的开发者工具包加入了抗量子 SPHINCS+ 锁定脚本的地址和签名。"
+     "en": "Nervos CKB's developer toolkit added addresses and signing for the quantum-resistant SPHINCS+ lock.",
+     "zh": "Nervos CKB 开发者工具包加入了抗量子 SPHINCS+ 锁定脚本的地址和签名。"
     }
    },
    "milestones": [
@@ -6841,8 +6841,8 @@
      ],
      "pq": "usability",
      "news": {
-      "en": "CKB's developer toolkit added addresses and signing for the quantum-resistant SPHINCS+ lock.",
-      "zh": "CKB 的开发者工具包加入了抗量子 SPHINCS+ 锁定脚本的地址和签名。"
+      "en": "Nervos CKB's developer toolkit added addresses and signing for the quantum-resistant SPHINCS+ lock.",
+      "zh": "Nervos CKB 开发者工具包加入了抗量子 SPHINCS+ 锁定脚本的地址和签名。"
      }
     }
    ],

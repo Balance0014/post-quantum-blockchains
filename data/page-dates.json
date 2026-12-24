@@ -67,7 +67,7 @@
   "chains/neo/": ["2026-12-24", "e181f5dcb851f705"],
   "chains/neptune-cash/": ["2026-12-24", "000be9aea07d3416"],
   "chains/neptune-privacy/": ["2026-12-24", "52c2580a5cf18699"],
-  "chains/nervos-ckb/": ["2026-12-24", "39cc31ef07acd675"],
+  "chains/nervos-ckb/": ["2026-12-24", "55ca9dcefe564ddb"],
   "chains/nexus/": ["2026-12-24", "96f3c7baf63cfb05"],
   "chains/nimiq/": ["2026-12-24", "226a0c2be9a59754"],
   "chains/ozone-chain/": ["2026-12-24", "c4bd190a4228579a"],
@@ -111,7 +111,7 @@
   "chains/xrp-ledger/": ["2026-12-24", "cff75c47db08ecbd"],
   "chains/zano/": ["2026-12-24", "5e32595af5e7ddee"],
   "chains/zcash/": ["2026-12-24", "2cb17af616c3f10d"],
-  "changes/": ["2026-12-24", "e14007a1cd981769"],
+  "changes/": ["2026-12-24", "d52c152202ee1433"],
   "changes/2026-12-03/": ["2026-12-24", "62205fc131c8e4f2"],
   "changes/2026-12-09/": ["2026-12-24", "bd7ead27ebdc537e"],
   "changes/2026-12-10/": ["2026-12-16", "bc4537b5f143e125"],
@@ -155,7 +155,7 @@
   "quantum-threat/": ["2026-12-24", "329af0894d69e8c0"],
   "questions/": ["2026-12-24", "a8f1b052cca37ff7"],
   "verify/": ["2026-12-24", "5f0ad07d5157279d"],
-  "x/": ["2026-12-24", "454580eb720e1f68"],
+  "x/": ["2026-12-24", "4818275dbf033347"],
   "zh/": ["2026-12-24", "4f5a1d327bad2473"],
   "zh/about/": ["2026-12-24", "c1e8876dd457463b"],
   "zh/attention/": ["2026-12-24", "b26a8bf512bd0e52"],
@@ -222,7 +222,7 @@
   "zh/chains/neo/": ["2026-12-24", "2a4216be565bd0dd"],
   "zh/chains/neptune-cash/": ["2026-12-24", "6940918b00887b9f"],
   "zh/chains/neptune-privacy/": ["2026-12-24", "3170cfa700a92e99"],
-  "zh/chains/nervos-ckb/": ["2026-12-24", "a9843ec07b924e68"],
+  "zh/chains/nervos-ckb/": ["2026-12-24", "59b4fe83e4b25375"],
   "zh/chains/nexus/": ["2026-12-24", "2a21bf3f6f4c2ad9"],
   "zh/chains/nimiq/": ["2026-12-24", "c7388b17f180be1f"],
   "zh/chains/ozone-chain/": ["2026-12-24", "fbb933e48ff86042"],
@@ -266,7 +266,7 @@
   "zh/chains/xrp-ledger/": ["2026-12-24", "006dfee7df865bee"],
   "zh/chains/zano/": ["2026-12-24", "cb244666151efdb4"],
   "zh/chains/zcash/": ["2026-12-24", "6afb8506e77dcf14"],
-  "zh/changes/": ["2026-12-24", "6e3288023204df84"],
+  "zh/changes/": ["2026-12-24", "9075cf5e4ef92480"],
   "zh/changes/2026-12-03/": ["2026-12-24", "a929e876e6b5d028"],
   "zh/changes/2026-12-09/": ["2026-12-24", "7f04b974520c0e3d"],
   "zh/changes/2026-12-10/": ["2026-12-16", "4716454ede992cbe"],
@@ -310,6 +310,6 @@
   "zh/quantum-threat/": ["2026-12-24", "cb9cd2453f5ab4cd"],
   "zh/questions/": ["2026-12-24", "d3dfe31b8a981525"],
   "zh/verify/": ["2026-12-24", "b5a848a0388fc562"],
-  "zh/x/": ["2026-12-24", "00cc4b490f868397"]
+  "zh/x/": ["2026-12-24", "ff5cd58afa8ad95d"]
  }
 }
