@@ -453,9 +453,12 @@ const UI = {
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
     arch_orig: (d) => [`This is the original, published on ${d}. `, "See the latest version", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
     arch_lede: (d, v) => `Every chart and share image we published with data version ${v} on ${d}, with its data files. What they show is never changed; newer data gets a new version.`,
-    arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_far: "The cards of this older version are kept in our GitHub repository. Each link opens the picture as we published it.", arch_charts: "Charts",
-    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, link preview image and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original from that data version: if a number, stage or sentence differs, the screenshot was changed.",
-    vf_label: "ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". An ID looks like v0.7-C03 or v0.7-bitcoin.`, vf_list: "Versions we have published",
+    arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_far: "The cards of this version are kept in our GitHub repository. Each link opens the picture as we published it.", arch_charts: "Charts",
+    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, link preview image and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original, or the data it was drawn from: if a number, stage or sentence differs, the screenshot was changed.",
+    vf_label: "ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". An ID looks like v0.7-C03 or v0.7-bitcoin.`, vf_list: "Versions with their pictures",
+    vf_rule: (v) => `Every version up to v${v}, then the first version of each month.`, vf_all: "Data files of every version, on GitHub",
+    vf_from: (v, d) => `Data version ${v} is from ${d}.`, vf_none: (v) => `After v${v} we keep the pictures of only the first version of each month, so this version has its data files only. Compare your screenshot with them:`,
+    vf_new: () => "This is the newest version, so its charts are still here. Compare this one with your screenshot, or use the data files below.", vf_this: () => " (what this picture shows)", vf_row: (id) => ` (what this picture shows: the row “${id}”)`,
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "CC BY 4.0: free to republish with credit.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
@@ -843,9 +846,12 @@ const UI = {
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
     arch_orig: (d) => [`这是 ${d} 发布的原版；`, "最新版在这里", ""], arch_h: (v) => `数据版本 ${v}：发布时的原版图表`,
     arch_lede: (d, v) => `${d} 随数据版本 ${v} 发布的每张图和分享图，连同当时的数据文件。它们的内容不再改动；数据更新会换新的版本号。`,
-    arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_far: "这个旧版本的卡片存放在我们的 GitHub 仓库里，每个链接打开当时发布的原图。", arch_charts: "图表",
-    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、链接预览图和链页阶段块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开那个数据版本的原件对照：数字、阶段或句子有不一样，就是截图被改过。",
-    vf_label: "编号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。编号的样子是 v0.7-C03 或 v0.7-bitcoin。`, vf_list: "已发布的版本",
+    arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_far: "这个版本的卡片存放在我们的 GitHub 仓库里，每个链接打开当时发布的原图。", arch_charts: "图表",
+    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、链接预览图和链页阶段块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开原图或画图用的数据来对照：数字、阶段或句子有不一样，就是截图被改过。",
+    vf_label: "编号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。编号的样子是 v0.7-C03 或 v0.7-bitcoin。`, vf_list: "保留了图的版本",
+    vf_rule: (v) => `v${v} 及以前的全部版本，之后每个月的第一个版本。`, vf_all: "每个版本的数据文件（在 GitHub）",
+    vf_from: (v, d) => `数据版本 ${v}，日期 ${d}。`, vf_none: (v) => `v${v} 之后，每个月只保留第一个版本的图，所以这个版本只有数据文件。请用它们核对截图：`,
+    vf_new: () => "这是最新的版本，图还在：请拿下面这张对照截图，也可以用后面的数据文件核对。", vf_this: () => "（这张图的数据）", vf_row: (id) => `（这张图的数据在「${id}」一行）`,
     data_llms: "页面、数据文件和每条链的阶段", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "CC BY 4.0：注明出处即可转载。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
@@ -2202,13 +2208,13 @@ const undLine = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.sinc
 /* the one-line scope every module carries at its top, in one style: which chains it counts */
 const scopeL = (t, tag = "p") => `<${tag} class="scope-l">${esc(L("scope_l")(t))}</${tag}>`;
 /* ---------- sharing and citing: every chart and chain page offers its image with our credit printed on it, and a citation
-   in three formats. The images are rendered once per data version (scripts/archive.py) and kept for good under /v/{version}/,
-   so a chart ID printed on an image (v0.5-C03) opens the original. ---------- */
+   in three formats. The ID printed on an image (v0.5-C03) opens, on /verify/, the original where it is kept, else the data of its
+   version (docs/archive.md). ---------- */
 const CHART_ID = { "fig-stages": "C01", "fig-since": "C02", "fig-months": "C03", "fig-years": "C04", "fig-algo": "C06" };
 const SH = D.shots || null; /* {v, date, files}: the archived images of the current data version, when they match the data */
 const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
+const shotURL = (n, ext) => `${D.base}${SH.at}${n}${lang === "zh" ? "-zh" : ""}.${ext}`; /* v/{version}/, or charts/ for a version read in the repository (docs/archive.md) */
 
 /* the watermark, one rule for every large chart with a plot area (0.7.31, P206): the X handle, faint, in the middle of the plot, two fifths
    of its width, under the data; the images made from a chart carry the same one (cards.js, attSave, buildShots). Tables, lists and
@@ -6090,12 +6096,14 @@ langA.addEventListener("click", (e) => { const qs = location.search.replace(/([?
   if (!e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); location.replace(langA.href); } });
 }
 
-/* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one ---------- */
+/* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one. a.cards_at and
+   a.files_at: where the cards, and the drawings and data files, are read in the repository when the site itself does not serve them ---------- */
 function renderArchive() {
   chrome("archive");
   const a = D.arch, v = a.version, sfx = lang === "zh" ? "-zh" : "", dir = `${D.base}v/${v}/`;
   const orig = (latest) => { const [x, y, z] = L("arch_orig")(fmtDate(a.date)); return `<p class="note-small">${esc(x)}<a href="${latest}">${esc(y)}</a>${esc(z)}</p>`; };
-  const dl = (n) => ["png", "svg"].map((x) => `<a href="${dir}${n}${sfx}.${x}" download="post-quantum-blockchains-v${v}-${n.replace("cards/", "")}${sfx}.${x}">${x.toUpperCase()}</a>`).join(" · ");
+  const raw = (f) => a.files_at.replace("/blob/", "/raw/") + f;
+  const dl = (n) => ["png", "svg"].map((x) => a.files_at && x === "svg" ? `<a href="${raw(`${n}${sfx}.svg`)}">SVG</a>` : `<a href="${dir}${n}${sfx}.${x}" download="post-quantum-blockchains-v${v}-${n.replace("cards/", "")}${sfx}.${x}">${x.toUpperCase()}</a>`).join(" · ");
   const dim = (n) => { const d = (a.dims || {})[n + sfx]; return d ? ` width="${d[0]}" height="${d[1]}"` : ""; };
   const charts = a.files.filter((n) => !n.startsWith("cards/"));
   const cards = a.files.filter((n) => n.startsWith("cards/"));
@@ -6106,31 +6114,47 @@ function renderArchive() {
     <h2>${esc(L("arch_charts"))}</h2>
     ${charts.map((n) => `<section class="arch-i" id="${n}"><h3 class="mono">v${esc(v)}-${esc(n)}</h3>
       <img src="${dir}${n}${sfx}.png"${dim(n)} alt="v${esc(v)}-${esc(n)}" loading="lazy"><p class="dli">${ICON_DL}${dl(n)}</p></section>`).join("")}
-    ${a.data && a.data.length ? `<h2>${esc(L("arch_data"))}</h2><ul class="arch-d">${a.data.map((f) => `<li><a class="mono" href="${dir}data/${f}" download>${esc(f)}</a></li>`).join("")}</ul>` : ""}
+    ${a.data && a.data.length ? `<h2>${esc(L("arch_data"))}</h2><ul class="arch-d">${a.data.map((f) => `<li><a class="mono" href="${a.files_at ? `${raw(`data/${f}`)}"` : `${dir}data/${f}" download`}>${esc(f)}</a></li>`).join("")}</ul>` : ""}
     ${cards.length ? `<details class="dsc arch-fold"><summary><h2>${esc(L("arch_cards"))}</h2>${ICON_CHEV}</summary>${a.cards_at ? `<p>${esc(L("arch_far"))}</p><ul class="arch-d">${cards.map((n) => { const id = n.slice(6);
       return `<li id="${id}"><a href="${a.cards_at}${n}${sfx}.png">${esc(nm(id))} <span class="mono">v${esc(v)}-${esc(id)}</span></a></li>`; }).join("")}</ul>` : `<div class="arch-c">${cards.map((n) => { const id = n.slice(6);
       return `<figure class="arch-i" id="${id}"><img src="${dir}${n}${sfx}.png" width="600" height="315" alt="${esc(nm(id))} · v${esc(v)}-${esc(id)}" loading="lazy">
         <figcaption><b class="mono">v${esc(v)}-${esc(id)}</b> · ${esc(nm(id))}<span class="dli">${dl(n)}</span></figcaption></figure>`; }).join("")}</div>`}</details>` : ""}
   </article></div>`);
 }
-/* ---------- /verify/: type the chart ID printed on an image, open its original ---------- */
+/* ---------- /verify/: type the ID printed on an image. A version that keeps its pictures (no x.f) opens at its page; for any other
+   the page is opened again with ?id= and names the version's data files, the one the picture was drawn from first ---------- */
+const VF_CSV = { C01: "chart-top-stages.csv", C02: "chart-mainnet-since.csv", C03: "chart-milestones-month.csv", C04: "chart-mainnet-since.csv", C06: "chart-algorithm-map.csv" };
 function renderVerify() {
   chrome("verify");
   put("app", () => `<div class="page"><article class="prose vf">
     <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
-    <h2 id="vf-l">${esc(L("vf_list"))}</h2><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.slice().reverse().reduce((g, x) => g.set(x.date, [...(g.get(x.date) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
+    <div class="prose arch" id="vf-a" hidden></div>
+    <h2 id="vf-l">${esc(L("vf_list"))}</h2><p>${esc(L("vf_rule")(D.last_all))}</p><p><a href="${D.repo}/tree/main/archive/v">${esc(L("vf_all"))}</a></p><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.filter((x) => x.f == null).reverse().reduce((g, x) => g.set(x.d, [...(g.get(x.d) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
-  document.getElementById("vf-f").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const raw = document.getElementById("vf-q").value.trim(), m = /^v?(\d+(?:\.\d+){1,2})[-\s#/]+([a-z0-9-]+)$/i.exec(raw.replace(/^.*\/v\//, "v"));
-    const a = m && D.archs.find((x) => x.v === m[1]);
-    const item = m && (/^c\d+$/i.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase());
-    if (a && (a.files.includes(item) || a.files.includes("cards/" + item))) { location.href = href(`v/${a.v}/`) + "#" + item; return; }
-    const msg = document.getElementById("vf-m"); msg.textContent = L("vf_bad")(raw.slice(0, 40)); msg.hidden = false;
-  });
+  const box = document.getElementById("vf-q"), msg = document.getElementById("vf-m"), ans = document.getElementById("vf-a");
+  /* typed: from the form, not from the address */
+  const open = (raw, typed) => {
+    const m = /^v?(\d+(?:\.\d+){1,2})(?:[-\s#/]+([a-z0-9-]+))?$/i.exec(raw.replace(/^.*(?:\/v\/|[?&]id=)v?/, "v").replace(/\/+$/, ""));
+    const a = m && D.archs.find((x) => x.v === m[1]), names = a ? D.lists[a.p] : [];
+    const item = m && m[2] ? (/^c\d+$/i.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase()) : "", chart = names.includes(item);
+    msg.hidden = ans.hidden = true;
+    if (!a || (item && !chart && !names.includes("cards/" + item))) { msg.textContent = L("vf_bad")(raw.slice(0, 40)); msg.hidden = false; return; }
+    const id = `v${a.v}${item && "-" + item}`;
+    const to = a.f == null ? href(`v/${a.v}/`) + (item && "#" + item) : typed ? `${href("verify/")}?id=${id}` : "";
+    if (to) { location[typed ? "assign" : "replace"](to); return; }
+    const here = chart && a.v === D.release.data_version && hasShot(item), own = item && (chart ? VF_CSV[item] : "chains.csv");
+    const files = D.lists[a.f].slice().sort((x, y) => (y === own) - (x === own)), at = `${D.repo}/raw/main/archive/v/${a.v}/data/`;
+    const from = L("vf_from")("v" + a.v, fmtDate(a.d));
+    setHTML(ans, `<h2 class="mono">${esc(id)}</h2><p>${esc(from)}${SEP(from)}${esc(L(here ? "vf_new" : "vf_none")(D.last_all))}</p>${here ? `<img src="${shotURL(item, "png")}" alt="${esc(id)}">` : ""}
+      <ul class="arch-d">${files.map((f) => `<li><a class="mono" href="${at}${esc(f)}">${esc(f)}</a>${f === own ? esc(L(chart ? "vf_this" : "vf_row")(item)) : ""}</li>`).join("")}</ul>`);
+    ans.hidden = false;
+  };
+  document.getElementById("vf-f").addEventListener("submit", (e) => { e.preventDefault(); open(box.value.trim(), true); });
+  const asked = new URLSearchParams(location.search).get("id");
+  if (asked) { box.value = asked; open(asked.trim(), false); }
 }
 
 /* ---------- glossary: the first time a term appears in a page's text, it gets a dotted underline and explains itself

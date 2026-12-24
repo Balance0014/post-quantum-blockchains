@@ -102,22 +102,26 @@ class Shrink(unittest.TestCase):
         self.assertEqual(SA.shrink_site(again, self.cache, jobs=2), (len(PICTURES), len(PICTURES)))
         self.assertEqual(before, {n: (d / n).read_bytes() for n in before})
 
-    def test_only_the_newest_versions_keep_their_cards_on_the_site(self):
+    def test_what_the_site_serves_today_stays_and_later_versions_are_left_alone(self):
+        """The cards of 0.7.22 to 0.7.32 stay on the site however many versions follow; those of 0.6 to 0.7.21 are in the
+        repository; a later version comes from build_site.copy_archive as it should be and is not touched here."""
         top = Path(self.tmp.name) / 'many'
         names = ['C01.svg', 'cards/bitcoin.png']
-        versions = [f'0.7.{n}' for n in range(5, 5 + SA.KEEP_CARDS + 2)]  # 0.7.9 before 0.7.10: numbers, not text
-        for v in versions:
+        cards = {'0.7.9': False, '0.7.21': False, SA.CARDS_FROM: True, '0.7.30': True, SA.LAST_ON_SITE: True, '0.7.33': True, '0.10.1': True}
+        for v in cards:
             (top / 'v' / v / 'cards').mkdir(parents=True)
             for n in names:
                 (top / 'v' / v / n).write_bytes((self.folder / n).read_bytes())
             (top / 'v' / v / 'SHA256SUMS').write_text(SA.sums(top / 'v' / v, names), encoding='utf-8')
+        first = (top / 'v' / '0.7.33' / 'SHA256SUMS').read_bytes()
         SA.shrink_site(top, jobs=1)
-        for i, v in enumerate(versions):
+        for v, kept in cards.items():
             d = top / 'v' / v
-            self.assertEqual((d / 'cards/bitcoin.png').exists(), i >= 2, v)
-            self.assertEqual([n for _, n in SA.listed(d / 'SHA256SUMS')], names if i >= 2 else names[:1], v)
-            if i < 2:
-                self.assertEqual([n for _, n in SA.listed(d / 'SHA256SUMS.original')], names, v)
+            self.assertEqual((d / 'cards/bitcoin.png').exists(), kept, v)
+            self.assertEqual([n for _, n in SA.listed(d / 'SHA256SUMS')], names if kept else names[:1], v)
+            self.assertEqual((d / 'SHA256SUMS.original').exists(), not kept, v)
+        self.assertEqual((top / 'v' / '0.7.33' / 'SHA256SUMS').read_bytes(), first)
+        self.assertEqual(SA.without_cards(cards), {'0.7.9', '0.7.21', '0.7.33', '0.10.1'})  # their pages link to the repository
 
     def test_a_file_that_is_not_the_published_one_stops_the_build(self):
         bad = Path(self.tmp.name) / 'bad' / 'v' / '0.7.30'

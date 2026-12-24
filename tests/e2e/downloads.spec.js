@@ -77,8 +77,8 @@ test.describe('Downloads and copies', () => {
     const v = await page.locator('.page a.mono[href*="/v/"]').first().getAttribute('href');
     await page.goto(v);
     const links = page.locator('a[download]');
-    expect(await links.count()).toBeGreaterThan(10);
-    for (const i of [0, 1, 2, 3]) { // the first chart in PNG and SVG, and the next one: the same code serves all of them
+    expect(await links.count()).toBeGreaterThan(4); // a version after 0.7.32 has its five charts here as PNG; the rest opens in the repository (docs/archive.md)
+    for (const i of [0, 1, 2, 3]) { // the first charts: the same code serves all of them
       const el = links.nth(i);
       const wait = page.waitForEvent('download', { timeout: 15_000 });
       await el.evaluate((a) => a.click());

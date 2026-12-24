@@ -154,7 +154,7 @@
   "quantum-resistant-privacy-coins/": ["2026-12-24", "ac46e63853535310"],
   "quantum-threat/": ["2026-12-24", "329af0894d69e8c0"],
   "questions/": ["2026-12-24", "a8f1b052cca37ff7"],
-  "verify/": ["2026-12-24", "5f0ad07d5157279d"],
+  "verify/": ["2026-12-24", "cd3b2b465a860298"],
   "x/": ["2026-12-24", "454580eb720e1f68"],
   "zh/": ["2026-12-24", "4f5a1d327bad2473"],
   "zh/about/": ["2026-12-24", "c1e8876dd457463b"],
@@ -309,7 +309,7 @@
   "zh/quantum-resistant-privacy-coins/": ["2026-12-24", "6c0e34c4ea4d8761"],
   "zh/quantum-threat/": ["2026-12-24", "cb9cd2453f5ab4cd"],
   "zh/questions/": ["2026-12-24", "d3dfe31b8a981525"],
-  "zh/verify/": ["2026-12-24", "b5a848a0388fc562"],
+  "zh/verify/": ["2026-12-24", "875267674fe49d0a"],
   "zh/x/": ["2026-12-24", "00cc4b490f868397"]
  }
 }
