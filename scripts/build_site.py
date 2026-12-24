@@ -4141,7 +4141,7 @@ def main():
     write_llms_zh(out, views, checked, release, base, asof, tpages, watch)
     if people:
         zh_llms = out / 'zh' / 'llms.txt'
-        zh_add = (f'- [签名算法和设计者]({ORIGIN + base}zh/designers/)：NIST 的抗量子签名标准及其状态和日期、本站使用各标准的链，'
+        zh_add = (f'- [签名标准与设计者]({ORIGIN + base}zh/designers/)：NIST 的抗量子签名标准及其状态和日期、本站使用各标准的链，'
                   f'以及在 NIST 公开的签名提交记录中按姓名查找；data/nist-signature-people.json。'
                   f'含一张图，比较这些链在用或提议的方案的公钥大小和签名大小：https://balance0014.github.io/post-quantum-blockchains/zh/designers/#sig-sizes')
         zh_llms.write_text(zh_llms.read_text(encoding='utf-8').replace('\n## 数据', zh_add + '\n\n## 数据', 1), encoding='utf-8')

@@ -126,6 +126,10 @@ const URL_BUG = tplZh(REPO + "/issues/new?template=site-problem.yml");
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
 const TIP = { pos: () => location.hash, copy: () => {} };
+/* the # part of the page's address. On Back, Forward and a reload the script in the page's head takes a plain "#name" off the address for
+   up to 1.6 s (so the browser does not jump to it) and keeps it in PQ_HASH. A page that reads its view from the address asks here, never
+   location.hash: read directly, the view came back as if nothing had been chosen (0.7.34: the Updates page's tab, the posts page's month) */
+const HASH = () => location.hash || window.PQ_HASH || "";
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const UI = {
@@ -698,7 +702,7 @@ const UI = {
     attk_def: (d) => `截至 ${d} 的 7 天里，X 上命中我们公开的量子和加密关键词查询的帖子数，来自 X 官方计数，不含转帖。有多少切题，量子关注度页附人工抽检。`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
-    nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
+    nav_designers: "签名标准与设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
     ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
@@ -1690,6 +1694,8 @@ function find(q) {
   if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains.concat(D.watch || []), k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
   return FOUND.get(k);
 }
+/* the listed chain a typed name means, by the same rule as Enter in the home box; null when it names none */
+const chainNamed = (t) => { const g = norm(t) && find(t).go; return (g && D.chains.find((c) => c.id === g.id && listed(c))) || null; };
 const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
 /* the keys a chain is known by, for "did you mean" when nothing matched */
 const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
@@ -1801,6 +1807,7 @@ function setURL(u, choice) {
     if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); OVL.cur.url = location.href; } /* inside an open sheet: its entry carries the choice (OVL.end) */
     else if (!choice || PRE || (s && s.pqv)) history.replaceState(s, "", u);
     else PLACE.push(u);
+    if (!PRE) window.PQ_HASH = ""; /* a choice has written the address: the one the head script kept is over */
   } catch (e) { urlT = setTimeout(() => setURL(u, choice), 1000); }
 }
 function writeHash(choice) {
@@ -2952,8 +2959,13 @@ function menuNav(o) {
   return { mark, key, act: () => act };
 }
 const optMark = (o) => { const c = o && o.dataset.c && chainById(o.dataset.c); return c ? chainIcon(c, 16) : ""; };
-const menuFind = (os, raw, none, hay) => { const t = PQSearch.norm(raw); let n = 0;
-  os.forEach((x) => { const on = !t || hay(x).includes(t); x.hidden = !on; n += on; });
+/* 0.7.34: options that are chains (of(x) gives the chain's id) are found and put in order by the site's one search, as in the home page's box: "btc"
+   finds Bitcoin and "kas" puts Kaspa before Akash; anything else is matched by its words. cs: the chains with the words each is known by, on a
+   page that does not carry the whole list */
+const menuFind = (os, raw, none, hay, of, cs) => { const t = PQSearch.norm(raw); let n = 0;
+  const pos = t && of && os.some((x) => of(x)) ? new Map((cs ? PQSearch.find(cs, raw, { lang }) : find(raw)).hits.filter((h) => h.tier < 6).map((h, i) => [h.c.id, i])) : null;
+  os.forEach((x) => { const on = !t || (pos ? pos.has(of(x)) : hay(x).includes(t)); x.hidden = !on; n += on; });
+  if (of && os.length) { const at = (x) => (pos && !x.hidden ? pos.get(of(x)) : 1e6); os.map((x, i) => [x, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).forEach(([x]) => x.parentNode.appendChild(x)); }
   if (none) { none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(raw.trim()); } return n; };
 const menuPlace = (anchor, pop) => {
   const r = anchor.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
@@ -3054,7 +3066,7 @@ function ddCombo(inp) {
   const pop = document.createElement("div"); pop.className = "dd-pop dd-combo"; pop.hidden = true;
   setHTML(pop, `<ul class="dd-list" id="${id}-l" role="listbox" aria-label="${esc(name)}"></ul><p class="dd-none" role="status" hidden></p>`);
   const host = inp.closest("label") || inp; host.insertAdjacentElement("afterend", pop);
-  const list = pop.querySelector(".dd-list"), none = pop.querySelector(".dd-none");
+  const list = pop.querySelector(".dd-list"), none = pop.querySelector(".dd-none"); let its = [];
   const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden && o.getAttribute("aria-disabled") !== "true"); /* the keys pass over a dimmed option */
   const isOpen = () => !pop.hidden;
   const close = () => { if (!isOpen()) return; pop.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-activedescendant", "");
@@ -3064,10 +3076,10 @@ function ddCombo(inp) {
   /* the options are read when the list opens, so the page's latest list (the chains still to add) is the one shown */
   const open = () => {
     setHTML(list, [...dl.querySelectorAll("option")].map((o, i) => /* not dl.options: Firefox leaves a disabled option out of it */ { const sub = o.label && o.label !== o.value ? o.label : (o.textContent.trim() !== o.value ? o.textContent.trim() : "");
-      return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}" aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}>${optMark(o)}<span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join(""));
+      return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}"${o.dataset.c ? ` data-c="${esc(o.dataset.c)}"` : ""} aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}>${optMark(o)}<span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join("")); its = [...list.children];
     pop.hidden = false; inp.setAttribute("aria-expanded", "true"); menuPlace(inp, pop);
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove); };
-  const narrow = () => { if (!isOpen()) open(); menuFind([...list.children], inp.value, none, (o) => PQSearch.norm(o.textContent)); menuPlace(inp, pop);
+  const narrow = () => { if (!isOpen()) open(); menuFind(its, inp.value, none, (o) => PQSearch.norm(o.textContent), (o) => o.dataset.c); menuPlace(inp, pop);
     const t = PQSearch.norm(inp.value), os = opts(), ex = os.findIndex((o) => PQSearch.norm(o.dataset.v) === t || PQSearch.norm(o.textContent) === t);
     nav.mark(Math.max(0, ex), true); }; /* the option typed in full is the one Enter takes, else the first that matches */
   /* the box is left (as Enter in the browser's own list does), which commits the value: the browser's change event when it fires,
@@ -3294,8 +3306,8 @@ function initCheckList() {
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
-  inp.addEventListener("input", () => show(false));
-  inp._showDym = () => show(true);
+  inp.addEventListener("input", () => { document.getElementById("check-x").hidden = true; show(false); }); /* what was said about the last name goes with the next letter */
+  inp._showDym = () => show(true); inp._shut = close;
   inp.addEventListener("keydown", (e) => {
     if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); return; }
     const n = opts();
@@ -3537,7 +3549,7 @@ function renderHome() {
     const r = find(v), ci = document.getElementById("check-q");
     if (ci.dataset.all) { delete ci.dataset.all; x.hidden = true; reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable(); return; }
     if (r.go) { location.href = chainURL(r.go.id); return; }
-    if (!r.hits.length) { x.hidden = false; setHTML(x, `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`); return; }
+    if (!r.hits.length) { ci._shut(); x.hidden = false; setHTML(x, `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`); return; }
     x.hidden = true;
     if (ci._showDym) ci._showDym();
   });
@@ -4032,17 +4044,17 @@ function pickInit(root, onPick) {
   const k = root.dataset.pk, id = "pk-" + k, row = (i, val, h, t, n) => `<li role="option" id="${id}-${i}" data-${k}="${esc(val)}" data-h="${esc(h)}" aria-selected="false">${k === "xc" && val ? chainIcon(chainById(val), 16) : ""}<span class="pk-t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`;
   ul.innerHTML = row(0, "", "", v.dataset.all, ul.dataset.all) + [...root.previousElementSibling.querySelectorAll("li[data-v]")].map((li, i) => row(i + 1, li.dataset.v, li.dataset.h, li.dataset.t || li.querySelector("a").textContent, li.querySelector(".n").textContent)).join(""); /* html-ok: the field's own options, no page text beyond what the page already holds */
   ul.firstElementChild.setAttribute("aria-selected", "true");
-  const os = [...ul.children];
+  const os = [...ul.children], cs = k === "xc" ? os.filter((o) => o.dataset.xc).map((o) => ({ id: o.dataset.xc, name: o.querySelector(".pk-t").textContent, aliases: o.dataset.h.split(" ") })) : null;
   let cur = "";
-  const vis = () => os.filter((o) => !o.hidden);
+  const vis = () => [...ul.children].filter((o) => !o.hidden);
   /* the site's one picker (menuNav, menuFind): the same keys and search as every other list the site opens */
   const nav = menuNav({ opts: vis, all: () => os, field: () => inp, find: () => true, pick: (o) => choose(o), close: (r) => close(r) }), mark = nav.mark;
-  const narrow = () => { const n = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent));
+  const narrow = () => { const n = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent), k === "xc" ? (o) => o.dataset.xc : null, cs);
     sr.textContent = n ? L("pk_n")(n) : "";
     mark(0); };
   const isOpen = () => !p.hidden;
   const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); };
-  const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; };
+  const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; if (k === "xc") os.forEach((o) => ul.appendChild(o)); };
   const open = () => { if (isOpen()) return; if (PK.skip) { setTimeout(open, 80); return; } show(); PK.open(() => hide()); narrow();
     const sel = os.findIndex((o) => o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] === cur); mark(Math.max(0, sel)); inp.focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" }); };
   const close = (refocus, then) => { if (!isOpen()) { if (then) then(); return; } PK.shut(() => { if (refocus) b.focus({ preventScroll: true }); if (then) then(); }); };
@@ -4119,14 +4131,15 @@ function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
   const lab = () => { if (!more) return; const n = +(st.dataset.v ? more.dataset.np : more.dataset.n), open = st.classList.contains("all"); more.hidden = n <= ST_N; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? L("show_less") : L("upd_more")(n); };
   const page = st.closest(".page"), hv = { "": "", s: "#stages", p: "#progress" };
-  const show = () => { st.dataset.v = location.hash === "#progress" ? "p" : location.hash === "#stages" ? "s" : ""; page.dataset.v = st.dataset.v; tabs.forEach((a) => { if (a.dataset.v === st.dataset.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); lab(); };
+  const show = () => { st.dataset.v = HASH() === "#progress" ? "p" : HASH() === "#stages" ? "s" : ""; page.dataset.v = st.dataset.v; tabs.forEach((a) => { if (a.dataset.v === st.dataset.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); lab(); };
   /* All and Project progress are the same page: no reload, one step in the history each, the address says which */
-  tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = hv[a.dataset.v]; if (location.hash !== h) setURL(h || location.pathname + location.search, true); show(); }));
+  tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = hv[a.dataset.v]; if (HASH() !== h) setURL(h || location.pathname + location.search, true); show(); }));
   const tos = document.querySelector("[data-tos]"); if (tos) tos.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); setURL("#stages", true); show(); document.querySelector(".upd-tabs").scrollIntoView({ block: "start" }); });
   if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); });
   /* an entry's own address (the home page's card links to it) opens the stream as far as that entry */
-  const at = () => { show(); const li = /^#u-/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); } li.scrollIntoView({ block: "center" }); };
+  const at = () => { show(); const li = /^#u-/.test(HASH()) && document.getElementById(HASH().slice(1)); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); } li.scrollIntoView({ block: "center" }); };
   window.addEventListener("hashchange", at); window.addEventListener("popstate", show); at();
+  PLACE.extra = () => (st.dataset.v ? { w: 1 } : {}); /* a tab is on: the page is shown once this script has drawn it */
 }
 function renderX() {
   chrome("x");
@@ -4240,9 +4253,9 @@ function renderX() {
   /* 0.7.8 (专页 12-10): the type, the chain and the month picked are in the address (#m-2026-11 for a month alone, else
      #x?t=…&c=…&m=…), and each pick is a step in history, so Back undoes exactly one (fromHash reads the address back) */
   const hashOf = () => { if (!st.t && !st.c && !st.all) return st.m ? `#m-${st.m}` : ""; const p = new URLSearchParams(); if (st.t) p.set("t", st.t); if (st.c) p.set("c", st.c); if (st.m) p.set("m", st.m); if (st.all) p.set("all", "1"); return "#x?" + p.toString(); };
-  const write = () => { const h = hashOf(); if (h !== location.hash) setURL(h || location.pathname + location.search, true); };
+  const write = () => { const h = hashOf(); if (h !== HASH()) setURL(h || location.pathname + location.search, true); };
   const fromHash = () => {
-    const h = location.hash;
+    const h = HASH();
     if (h.startsWith("#x?")) { const p = new URLSearchParams(h.slice(3)), t = p.get("t") || "", c = p.get("c") || "", m = p.get("m") || "";
       st.t = t && bar.querySelector(`[data-xt="${CSS.escape(t)}"]`) ? t : ""; st.c = chs.includes(c) ? c : ""; st.m = months.includes(m) ? m : ""; st.all = p.get("all") === "1"; }
     else { const mm = h.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = mm && months.includes(mm[1]) ? mm[1] : ""; st.t = ""; st.c = ""; st.all = false; }
@@ -4264,7 +4277,7 @@ function renderX() {
   /* the type and chain picked also travel with the reader's place across the language switch (an address without them) */
   PLACE.extra = () => ({ xs: { t: st.t, c: st.c, all: st.all } });
   const bk = PLACE.pending;
-  if (bk && bk.xs && !location.hash.startsWith("#x?")) { st.t = bk.xs.t || ""; st.c = chs.includes(bk.xs.c) ? bk.xs.c : ""; st.all = !!bk.xs.all; apply(); }
+  if (bk && bk.xs && !HASH().startsWith("#x?")) { st.t = bk.xs.t || ""; st.c = chs.includes(bk.xs.c) ? bk.xs.c : ""; st.all = !!bk.xs.all; apply(); }
 }
 /* a small six-step bar beside "2 → 3": the lit step is the new stage (its colour), and it moves from the old one once when the row scrolls into view; a move down is neutral, not red.
    aria-hidden: the words say it. With no motion, or before it runs, the lit step is the new stage. */
@@ -4320,7 +4333,7 @@ function renderChanges() {
       initFeedCopy(); initFlash(); initStream();
       document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
       /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
-      const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+      const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
       openTo(); window.addEventListener("hashchange", openTo);
     }
     return;
@@ -4461,7 +4474,7 @@ function renderData() {
   document.querySelectorAll("[data-efmt]").forEach((b) => b.addEventListener("click", () => { fmt = b.dataset.efmt; document.querySelectorAll("[data-efmt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
   document.querySelectorAll("[data-cf-tab]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-cf-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); document.querySelectorAll("[data-cf-box]").forEach((x) => { x.hidden = x.dataset.cfBox !== b.dataset.cfTab; }); }));
   /* a link to a part of the reference (or the citation formats) opens the fold around it, and Back closes it again */
-  const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); if (!t) return; let any = false; for (let d = t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; x.open = true; hashOpened(x, () => { x.open = false; }); any = true; } if (any) t.scrollIntoView(); };
+  const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); if (!t) return; let any = false; for (let d = t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; x.open = true; hashOpened(x, () => { x.open = false; }); any = true; } if (any) t.scrollIntoView(); };
   openTo(); addEventListener("hashchange", openTo);
 }
 
@@ -4741,7 +4754,7 @@ function renderMethod() {
   put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     ${submitBox()}</div>`);
   if (PRE) return;
-  const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+  const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
   openTo(); addEventListener("hashchange", openTo);
 }
 
@@ -5147,7 +5160,7 @@ function renderAttention() {
   box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
   document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) hide(true); });
   /* a link to a peak opens its row */
-  const openEv = () => { const d = /^#ev-\d+$/.test(location.hash) && document.querySelector(`${location.hash} details`); if (d) d.open = true; };
+  const openEv = () => { const d = /^#ev-\d+$/.test(HASH()) && document.querySelector(`${HASH()} details`); if (d) d.open = true; };
   openEv(); addEventListener("hashchange", openEv);
   /* a flag: the first press shows the card with the event's name, a second opens its row below */
   box.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#ev-']"); if (!a) return; const n = a.getAttribute("href").slice(4), ep = eps2.find((x) => String(x.n) === n); if (!ep) return;
@@ -5897,7 +5910,7 @@ function renderOfficial() {
   }
   /* "All sources" stays closed until asked for; a link into it (#of-3, #next, #list) opens it */
   const all = document.getElementById("all");
-  const openFor = () => { const h = location.hash.slice(1); if (h && (h === "all" || /^of-\d+$/.test(h) || h === "next" || h === "list")) { all.open = true; const t = document.getElementById(h); if (t) t.scrollIntoView(); } };
+  const openFor = () => { const h = HASH().slice(1); if (h && (h === "all" || /^of-\d+$/.test(h) || h === "next" || h === "list")) { all.open = true; const t = document.getElementById(h); if (t) t.scrollIntoView(); } };
   window.addEventListener("hashchange", openFor); openFor();
   const panel = document.getElementById("of-panel"), sc = document.querySelector(".of-scroll");
   let placed = false;
@@ -6257,7 +6270,7 @@ function glossify(root) {
    with its distance from the top, and put back once the page has been drawn. The language switch hands the same anchors
    to the other language's page, which has the same ids. */
 const PLACE = (() => {
-  const P = { pending: null, extra: () => ({}), restore: () => {} };
+  const P = { pending: null, extra: () => ({}), restore: () => {}, ready: () => {} };
   if (PRE) return P;
   const KEY = "pq-place", LKEY = "pq-place-lang", MAX = 40;
   const here = () => location.pathname + (location.hash || window.PQ_HASH || "");
@@ -6288,7 +6301,26 @@ const PLACE = (() => {
     /* mf: which folding blocks (the milestones charts, 12-09) are open, put back before the place so the heights match */
     const mf = Object.fromEntries([...document.querySelectorAll(".mf[id]")].map((e) => [e.id, e.classList.contains("open") ? 1 : 0]));
     /* "Show all" and the months range are not kept here: they are in the address (VSTEP), and a copy kept beside it pressed an old choice again on Back (12-17) */
-    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf }, P.extra());
+    const o = opened(), more = P.extra();
+    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf }, o.length ? { o, w: 1 } : {}, more);
+  };
+  /* 0.7.34: what the reader opened or closed on a page ("Show all", "+N more", a folding section), on every page alike: noted with the place
+     where it differs from how the page starts, and put back when the page is opened again with Back, Forward or a reload. A page has
+     nothing to do for it. Left out: menus and sheets, and what is kept elsewhere (the address: VSTEP; exp: the home list; mf) */
+  const FOLD = '#app button[aria-expanded]:not([aria-haspopup]):not([role]):not([data-run])', FOLD_D = "#app details";
+  const folds = () => {
+    const m = new Map(), put = (els, k, on) => { const by = {}; for (const e of els) { const c = e.getAttribute("aria-controls") || ""; (by[c] = by[c] || []).push(e); } /* the bars of a chart open one list: told apart by their order */
+      for (const [c, es] of Object.entries(by)) es.forEach((e, i) => m.set(e.id ? "#" + e.id : `${k}${c}:${i}/${es.length}`, [e, on(e)])); };
+    const inMenu = (e) => e.matches(".mf[id] > .mf-b, .mf[id] > * > .mf-b") || e.closest("#showall, #fsheet, .share, [popover], dialog, [role=dialog], .att-menu, .moref, .fmore, #tbody") || (e.hasAttribute("data-fold") && VSTEP.keys.some(([k]) => k === "o"));
+    put([...document.querySelectorAll(FOLD)].filter((e) => !inMenu(e)), "b", (e) => e.getAttribute("aria-expanded") === "true");
+    put([...document.querySelectorAll(FOLD_D)].filter((e) => !inMenu(e)), "d", (e) => e.open);
+    return m;
+  };
+  let start = null; /* how the page starts, before anything is put back */
+  const opened = () => { if (!start) return []; const r = []; for (const [k, [, on]] of folds()) if (on !== !!start.get(k)) r.push([k, on ? 1 : 0]); return r; };
+  P.ready = (rec) => {
+    start = new Map([...folds()].map(([k, [, on]]) => [k, on]));
+    for (const [k, on] of (rec && rec.o) || []) { const f = folds().get(k); if (!f || f[1] === !!on) continue; if (f[0].tagName === "DETAILS") f[0].open = !!on; else f[0].click(); }
   };
   const save = (k, rec) => {
     const all = get(KEY) || {};
@@ -6333,8 +6365,9 @@ const PLACE = (() => {
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
     [300, 800].forEach((t) => setTimeout(go, t));
     /* the early script took a plain #section off the address so the browser would not jump to it; it goes back now */
-    setTimeout(() => { go(true); stop(); root.classList.remove("pq-cv"); if (window.PQ_HASH && !location.hash) history.replaceState(history.state, "", window.PQ_HASH); }, 1600);
+    setTimeout(() => { go(true); stop(); root.classList.remove("pq-cv"); P.back(); }, 1600);
   };
+  P.back = () => { if (window.PQ_HASH && !location.hash) try { history.replaceState(history.state, "", window.PQ_HASH); } catch (e) { return; /* refused: kept for the next try */ } window.PQ_HASH = ""; };
   /* where this page should open: the language switch's hand-over (used once, within a minute), else the saved place when
      the reader comes back with Back or Forward or reloads */
   const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
@@ -6367,7 +6400,7 @@ const PLACE = (() => {
      was saved as the place of the address being left and Back "put back" the section. The place saved at the click stays */
   window.addEventListener("scroll", () => { const k = here(); clearTimeout(st); st = setTimeout(() => { if (here() === k && k !== left) save(k); }, 200); }, { passive: true });
   const hop = () => { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); };
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { clearTimeout(st); save(here());
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { P.back(); clearTimeout(st); save(here());
     if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) hop(); } }, true);
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* the language switch: the other page reads the anchors once it has been drawn */
@@ -6618,9 +6651,9 @@ function renderCompare() {
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
-      <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
+      <p class="note-small" id="cmp-full" role="status" hidden></p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
   /* a page of its own menu entry has no back link, as its neighbours in the menu have none: the title stands where theirs does */
@@ -6646,8 +6679,11 @@ function renderCompare() {
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
   /* Enter adds too: WebKit fires no change event for Enter in a search box */
   document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
-  document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.filter(listed).find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
-    if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else { if (c && !ids.includes(c.id)) document.getElementById("cmp-full").hidden = false; e.target.value = ""; } });
+  document.getElementById("cmp-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = document.getElementById("cmp-full"), more = c && !ids.includes(c.id);
+    if (more && ids.length < 4) { cmpNext = ddFine(); go([...ids, c.id]); return; }
+    say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : L("mk_bad")(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
+  document.getElementById("cmp-q").addEventListener("input", () => { document.getElementById("cmp-full").hidden = true; });
+  if (cmpNext) { cmpNext = false; document.getElementById("cmp-q").focus({ preventScroll: true }); } /* the next name can be typed at once */
   document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { const next = ids.filter((x) => x !== b.dataset.rm); cmpOut(b.dataset.rm, () => go(next)); }));
 }
 /* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
@@ -6679,7 +6715,7 @@ function cmpFlip(draw) {
   setTimeout(() => moved.forEach(([e]) => e.removeAttribute("style")), 230); /* nothing is left on the cells */
 }
 
-let cmpPop = false;
+let cmpPop = false, cmpNext = false; /* cmpNext: a chain was just added from the box, which keeps the focus */
 /* /fix/: the address printed on every image. Two ways in, both the existing issue forms */
 function renderFix() {
   chrome("fix");
@@ -6842,7 +6878,7 @@ function renderMake() {
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
-          <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("")}</datalist>
+          <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("")}</datalist><p class="note-small" id="mk-q-n" role="status"></p>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
         <fieldset id="mk-size-f"><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
         <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
@@ -6947,7 +6983,8 @@ function renderMake() {
     if (d) { st2.p = d[0][2]; e.target.value = ""; choose(); draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
   /* C17: the empty image says where to pick the chains, and takes the reader there (on a phone it is below the image and the text) */
   $("mk-none-go").addEventListener("click", () => { $("mk-scope").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); const q = $("mk-q"); if (q && q.offsetParent) q.focus({ preventScroll: true }); });
-  $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
+  $("mk-q").addEventListener("input", () => { $("mk-q-n").textContent = ""; });
+  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : ""; if (!c) return;
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); step = true; draw(); }, 350); });
   /* a browser that will not download or copy (an app's own browser, as inside X or Telegram, or a copy that was refused): the finished picture is shown as an image, which a long press can save */
@@ -7112,7 +7149,7 @@ function initFind() {
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); PLACE.ready(PLACE.pending); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 if (!PRE && D.doc && D.doc.tool && typeof initAddress === "function") initAddress();
 if (!PRE) initDDSel();
