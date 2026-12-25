@@ -9,7 +9,7 @@ Two new pictures in the image maker, five small improvements to the site, and te
 **Added**
 
 - Image maker: "What a project said, and what we found" sets a project's own words beside what the code, the network or the documents show. 15 chains have it; each pair was read against its original by someone who had not written it.
-- Image maker: the steps of up to six chains on one time line, for every listed chain.
+- Image maker: the steps of two to five chains on one time line, for every listed chain.
 
 **Changed**
 

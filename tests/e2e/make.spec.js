@@ -639,7 +639,7 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
       }
       return { n, out, ids: ids.length };
     });
-    expect(r.ids, 'chains with pairs').toBeGreaterThanOrEqual(16);
+    expect(r.ids, 'chains with pairs').toBeGreaterThanOrEqual(12); // a chain leaves when a pair of it has to be read again
     expect(r.n).toBeGreaterThan(450);
     expect(r.out).toEqual([]);
   });
