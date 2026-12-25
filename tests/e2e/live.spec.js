@@ -45,11 +45,17 @@ test.describe('Live smoke', () => {
     test.skip(!process.env.BASE_URL, 'asks the public services: only against the published site');
     test.setTimeout(420000);
     const ui = require('../../data/pages/quantum-address-check.json').ui, ex = require('../address_examples.json').examples, said = Object.values(ui.e).map((x) => x[lang]), none = ['unsure', 'down', 'differ'].map((k) => ui.v[k][lang]);
+    // helpers.js keeps every outside request away (a test is no visitor): the services this page asks, and only they, are let through
+    const hosts = new Set(Object.values(require('../../scripts/site/address.js').HOSTS).flat(Infinity).map((h) => (/^https?:/.test(h) ? new URL(h).host : h)));
+    await page.route((x) => hosts.has(x.host), (r) => r.continue());
     const title = page.locator('#adr-h'), msg = page.locator('#adr-m'), press = async (t) => { await page.goto(u('quantum-address-check/')); await page.fill('#adr-in', t); await page.click('#adr button[type=submit]'); };
     const answered = async () => { const h = await title.isVisible() ? (await title.innerText()).trim() : '', m = await msg.isVisible() ? (await msg.innerText()).trim() : ''; return h || (said.includes(m) ? m : ''); };
     const bad = [], out = [];
     for (const x of ex) {
       await press(x.input);
+      // a text that is an address on two chains, or that looks like a key (0x and 64 digits), is asked about first: the reader says which chain
+      const pick = page.locator('.adr-p button', { hasText: await page.evaluate((c) => D.doc.adr[c].n, x.chain) }).first();
+      if (await pick.waitFor({ timeout: 700 }).then(() => true, () => false)) await pick.click();
       let got = ''; await expect.poll(async () => (got = await answered()), { timeout: 60000, message: `${x.chain}: no answer at all` }).not.toBe('');
       if (got === x.head[lang]) continue;
       (x.lookup && none.includes(got) ? out : bad).push(`${x.chain}: "${got}", not "${x.head[lang]}"`);
