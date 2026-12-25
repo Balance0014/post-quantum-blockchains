@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 46 more chains corrected",
-  "zh": "日期、算法和代码状态重新核过：又有 46 条链有更正"
+  "en": "Dates, algorithms and code states read again: 47 more chains corrected",
+  "zh": "日期、算法和代码状态重新核过：又有 47 条链有更正"
  },
  "chains": [
   {
@@ -274,6 +274,11 @@
      "field": "timeline",
      "en": "Added 25 December 2026: QuHash, a hash-based commitment to the set of unspent outputs, is merged into the pq branch.",
      "zh": "补上 2026-12-25：QuHash（用哈希来承诺未花费输出的集合）合并进 pq 分支。"
+    },
+    {
+     "field": "timeline",
+     "en": "Ori Newman, who wrote the roadmap of 13 December, is the same core developer who opened KIP-22. We had used the word contributor in one row and core developer in the other.",
+     "zh": "12-13 路线图的作者 Ori Newman 就是提交 KIP-22 的那位核心开发者；此前一行写贡献者、另一行写核心开发者。"
     }
    ]
   },
@@ -724,6 +729,20 @@
      "field": "timeline",
      "en": "Added the row of 9 September 2026: a paper led by Theta Labs' CTO on what an attack would cost. It is not a plan for Theta, so the stage stays 0.",
      "zh": "补上 2026-09-09 一行：Theta Labs 首席技术官牵头的论文，研究攻击要多少资源。它不是 Theta 的计划，阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "a warning moved up",
+    "zh": "把一条提醒放到前面"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that every transfer is signed with ML-DSA-44. That holds for ordinary outputs only: until block 131,000, anyone can spend script and multisig outputs.",
+     "zh": "此前写的是每笔转账都用 ML-DSA-44 签名。这只对普通输出成立：到第 131,000 个区块前，脚本和多签输出任何人都能花走。"
     }
    ]
   }

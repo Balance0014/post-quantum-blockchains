@@ -1752,8 +1752,8 @@
    "path": {
     "3": {
      "date": "2026-10-23",
-     "en": "The public testnet runs v32.0.0-rc1 and accepts ML-DSA-65 account keys.",
-     "zh": "公开测试网运行 v32.0.0-rc1，接受 ML-DSA-65 账户密钥。",
+     "en": "The public testnet ran v32.0.0-rc1, which accepts ML-DSA-65 account keys.",
+     "zh": "公开测试网当时运行 v32.0.0-rc1，接受 ML-DSA-65 账户密钥。",
      "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0"
     }
    }
