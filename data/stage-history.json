@@ -407,7 +407,7 @@
     "to": 4,
     "en": "Raised from 3 to 4: feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC (version 8,596,849,777), so holders can rotate an account's key to a post-quantum one.",
     "zh": "由 3 升为 4：功能 107（SLH-DSA-SHA2-128s 账户，AIP-137）于 2026-12-21 15:22:50 UTC 的纪元切换时（第 8,596,849,777 号版本）在 Aptos 主网打开，持币人可把账户密钥轮换为抗量子密钥。",
-    "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
+    "source_url": "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
    }
   ],
   "akash": [
@@ -443,8 +443,8 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 2,
-    "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. X Layer has no proposal process, so its core team's published specification counts. On 23 December mainnet switched the checks on; accounts still sign with ECDSA.",
-    "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。X Layer 没有提案流程，所以看核心团队公布的规范。主网 12 月 23 日打开了这些功能，账户仍用 ECDSA 签名。",
+    "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. We found no public proposal process, so its core team's published specification counts. On 23 December mainnet switched the checks on; accounts still sign with ECDSA.",
+    "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。没有找到它公开的提案流程，所以看核心团队公布的规范。主网 12 月 23 日打开了这些功能，账户仍用 ECDSA 签名。",
     "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
    }
   ],

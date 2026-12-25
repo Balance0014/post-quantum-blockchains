@@ -1100,8 +1100,8 @@
   },
   "x-layer": {
    "now": {
-    "zh": "节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；X Layer 没有提案流程。",
-    "en": "Node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; X Layer has no proposal process."
+    "zh": "节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；没有找到它公开的提案流程。",
+    "en": "Node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; we found no public proposal process."
    },
    "need": {
     "zh": "公开测试网的账户能用抗量子签名授权转账，含手续费",
@@ -1263,7 +1263,7 @@
     },
     "3": {
      "date": "2026-12-09",
-     "url": "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862297618",
+     "url": "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618",
      "zh": "测试网打开抗量子账户。",
      "en": "Post-quantum accounts were switched on on testnet."
     }
@@ -1893,9 +1893,9 @@
     }
    ],
    "code": {
-    "state": "unmerged",
+    "state": "merged",
     "covers": "accounts",
-    "url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69"
+    "url": "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
    },
    "proposal": {
     "kind": "plan",

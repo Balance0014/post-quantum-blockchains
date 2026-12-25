@@ -3191,16 +3191,16 @@
    "zh": "主网暂无抗量子方案。"
   },
   "signal": {
-   "en": "Watch for a post-quantum transaction on testnet and for the pq_exp branch being merged.",
-   "zh": "关注测试网上的抗量子交易，以及 pq_exp 分支合并。"
+   "en": "Watch for a post-quantum transaction on testnet and for a release with the code.",
+   "zh": "关注测试网上的抗量子交易，以及包含这些代码的正式版本。"
   },
   "action": {
    "en": "There is nothing to switch to yet.",
    "zh": "目前没有可切换的方案。"
   },
   "answer": {
-   "en": "Spends use elliptic-curve signatures; the post-quantum work is a plan and branch code.",
-   "zh": "支出用椭圆曲线签名；抗量子工作还是计划和分支代码。"
+   "en": "Spends use elliptic-curve signatures; the post-quantum work is a plan and code that is not released.",
+   "zh": "支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。"
   },
   "signs": {
    "en": "Elliptic-curve signatures (d/v-CLSAG)",

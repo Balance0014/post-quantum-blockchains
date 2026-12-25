@@ -333,7 +333,7 @@
       "k": "ok",
       "zh": "12 月 21 日主网打开了；第一笔这样的交易，我们还没找到。",
       "en": "On since 21 December. We have found no such transaction yet.",
-      "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
+      "url": "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
      }
     },
     {
