@@ -114,6 +114,17 @@ test.describe('The picker on /x/', () => {
   });
 });
 
+// 0.7.41: with the chain list open, a type had to be pressed twice: the list's own step in history went back over the type just picked
+test('/x/: a type pressed while the chain list is open is chosen at once, and the list closes', async ({ page, u, phone }) => {
+  test.skip(phone, 'the list covers the types there');
+  await page.goto(u('method/')); await page.goto(u('x/'));
+  const t = page.locator('.fbtn[data-xt]:not([data-xt=""]):not([disabled])').first(), k = await t.getAttribute('data-xt');
+  await page.locator('#pk-xc-b').click(); await expect(page.locator('#pk-xc-b')).toHaveAttribute('aria-expanded', 'true');
+  await t.click(); await page.waitForTimeout(700);
+  await expect(page.locator('#pk-xc-b')).toHaveAttribute('aria-expanded', 'false'); await expect(t).toHaveAttribute('aria-pressed', 'true'); expect(page.url()).toContain(`t=${k}`);
+  await page.goBack(); await expect(t).toHaveAttribute('aria-pressed', 'false'); await page.goBack(); await expect(page).toHaveURL(/\/method\/$/);
+});
+
 test.describe('Back closes an open overlay, on a desktop as on a phone', () => {
   const cases = [
     { name: 'the share menu', path: 'chains/bitcoin/', open: async (page) => { await page.locator('.share-b').first().click(); }, shown: (page) => page.locator('.share-pop').first() },

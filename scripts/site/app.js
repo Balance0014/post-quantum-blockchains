@@ -461,7 +461,7 @@ const UI = {
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
-    lad_turned: "The dates are right: here a later step came first.",
+    lad_turned: (a, d, b, e) => `Reached out of order: ${a.toLowerCase()} (${d}) before ${b.toLowerCase()} (${e})`,
     cmp_note: "The chain pages say the same, with a source for each line.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "the same", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -469,7 +469,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", pic_again: "Ready. Press again to save.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -877,7 +877,7 @@ const UI = {
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
-    lad_turned: "日期没有写反：这条链是后一步先做到的。",
+    lad_turned: (a, d, b, e) => `${a}（${d}）比${b}（${e}）先做到`,
     cmp_note: "内容和各链页一致，每条的出处在链页。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥暴露数据", c_goal: "目标日期", c_goal_on: "主网现在就能用", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", c_same: "都一样", lad: { now: "现在在这", next: "下一步", none: "没单独记日期", skip: "不用走", open: "" },
     fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
@@ -885,7 +885,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", pic_again: "图备好了，再点一次保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对日期：${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -1843,7 +1843,8 @@ function readHash() {
 let urlT = 0;
 function setURL(u, choice) {
   clearTimeout(urlT);
-  if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); setURL(u, choice); }; return; } /* an overlay's entry is still going: after it */
+  const going = OVL.skip ? OVL : PK.skip ? PK : null; /* an overlay's or an open list's entry is still going: after it (0.7.41: a type pressed on the posts page while the chain list was open was undone by it) */
+  if (going) { const t = going.then; going.then = () => { if (t) t(); setURL(u, choice); }; return; }
   try {
     const s = history.state;
     if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); OVL.cur.url = location.href; } /* inside an open sheet: its entry carries the choice (OVL.end) */
@@ -2303,7 +2304,7 @@ const crdLine = (c) => (hasShot(`cards/${c.id}`) ? `<p class="crd mono">${esc(L(
 const ICON_SHARE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* one "Share" button per chart or chain block; everything else lives in its menu: the link, the citation in three
    formats, the data and the embed code. The images in /v/{version}/ stay for /verify/ and for link previews (og:image). */
-const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s(){}<>]*/g, (w) => `<span class="nw">${w}</span>`)).join("/<wbr>");
+const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>\u3000-\u9fff\uff00-\uffef]*-[^\s(){}<>\u3000-\u9fff\uff00-\uffef]*/g, /* 0.7.41: a Chinese line has no spaces: all of it was one piece that could not break, and the panel slid sideways */ (w) => `<span class="nw">${w}</span>`)).join("/<wbr>");
 /* 12-03: one share menu everywhere: each network's official share address with the page address and title, then Copy link;
    on a touch screen the system share sheet too, where the browser has one */
 const SHARE_NETS = [["x", "X"], ["telegram", "Telegram"], ["reddit", "Reddit"], ["linkedin", "LinkedIn"]];
@@ -2406,6 +2407,32 @@ if (!PRE) addEventListener("hashchange", () => { const t = location.hash && docu
   for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !(HOPEN[i].el.contains(t) || (HOPEN[i].el.matches("details.ev-d") && t.contains(HOPEN[i].el)))) { const h = HOPEN.splice(i, 1)[0]; h.close(); } openFold(t); });
 /* the browsers that cannot download or copy (an app's own browser, as inside X or Telegram): the picture is shown as an image, which a long press can save */
 const inApp = () => /Twitter|Telegram|FBAN|FBAV|Instagram|MicroMessenger|Line\/|Snapchat|TikTok|musical_ly|Weibo/i.test(navigator.userAgent);
+/* 0.7.41: every "save this picture" goes through savePic. An iPhone or iPad puts a download in Files, after a question; its share sheet, opened with the file, has
+   "Save Image", which puts it in the photos. The sheet opens only from the press itself, so the file is got ready before (picGet): with the picture, or as its link
+   comes into view. Everywhere else, and where the sheet is refused, it is downloaded (on Android that is in the gallery already). A sheet closed again is no fault */
+const PHOTOS = !PRE && !!(navigator.canShare && navigator.share) && (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));
+const PIC = new Map(), blobAt = (u) => SH_BLOB.has(u) ? Promise.resolve(SH_BLOB.get(u)) : fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); });
+function picGet(key, fn, get) {
+  let p = PIC.get(key); if (p) return p;
+  PIC.set(key, p = {}); if (PIC.size > 12) PIC.delete(PIC.keys().next().value);
+  p.p = get().then((b) => { const f = new File([b], fn, { type: "image/png" }); if (!navigator.canShare({ files: [f] })) throw new Error("no files"); return (p.f = f); });
+  p.p.catch(() => PIC.delete(key)); return p;
+}
+function fileDown(el, u, fn) { const a = document.createElement("a"); a.href = u; a.download = fn; a.hidden = true; a.dataset.dn = ""; el.parentElement.append(a); a.click(); setTimeout(() => a.remove(), 1000); } /* beside its button: a click outside a panel would close it */
+const blobDown = (el, b, fn) => { const u = URL.createObjectURL(b); fileDown(el, u, fn); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+function savePic(el, key, fn, get, down) {
+  if (!PHOTOS) { down(); return; }
+  const p = picGet(key, fn, get), open = (late) => navigator.share({ files: [p.f] }).catch((e) => { if (/Abort|InvalidState/.test(e.name)) return; if (late && e.name === "NotAllowedError") { clearTimeout(flashT); pop.textContent = L("pic_again"); placeOn(el); flashT = setTimeout(() => { pop.hidden = true; }, 4000); } else down(); });
+  if (p.f) open(); else p.p.then(() => open(true), down);
+}
+const PIC_A = 'a[download][href$=".png"]', picName = (a) => a.download || a.href.split("/").pop();
+let picOb = null, picN = 0; /* the first few links seen on a page; past them a file is got as the finger comes down */
+const picWatch = (root) => { if (PHOTOS && window.IntersectionObserver) { picOb = picOb || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && picN++ < 6) picGet(e.target.href, picName(e.target), () => blobAt(e.target.href)); if (e.isIntersecting) picOb.unobserve(e.target); })); root.querySelectorAll(PIC_A).forEach((a) => picOb.observe(a)); } };
+if (PHOTOS) {
+  const at = (e) => { const a = e.target.closest && e.target.closest(PIC_A); return a && a.dataset.dn == null ? a : null; };
+  document.addEventListener("pointerdown", (e) => { const a = at(e); if (a) picGet(a.href, picName(a), () => blobAt(a.href)); }, { passive: true });
+  document.addEventListener("click", (e) => { const a = at(e); if (a) { e.preventDefault(); savePic(a, a.href, picName(a), () => blobAt(a.href), () => fileDown(a, a.href, picName(a))); } });
+}
 const loadCards = () => window.PQCards ? Promise.resolve() : new Promise((res) => { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = res; s.onerror = res; document.body.appendChild(s); });
 const SH_BLOB = new Map(); /* a drawn image's file, by its blob address (the page's content policy does not let it fetch a blob: address) */
 const SH_DRAWN = new Map(); /* a view's drawn image, kept for the next time its panel opens */
@@ -2439,8 +2466,7 @@ async function shareImg(p) {
 /* the image as a file for the system share sheet, got ready while the panel is open (a share must start from the tap itself) */
 function shareFile(p, im) {
   p._file = null;
-  if (!(navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches)) return;
-  (SH_BLOB.has(im.src) ? Promise.resolve(SH_BLOB.get(im.src)) : fetch(im.src).then((r) => r.blob())).then((b) => { const f = new File([b], `${p.dataset.fn}.png`, { type: "image/png" }); if (navigator.canShare({ files: [f] })) p._file = f; }).catch(() => {});
+  if (navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches) picGet(im.src, `${p.dataset.fn}.png`, () => blobAt(im.src)).p.then((f) => { p._file = f; }).catch(() => {});
 }
 /* a panel that depends on the page's state is written again as it opens */
 function shareFill(p, o) {
@@ -2450,19 +2476,34 @@ function shareFill(p, o) {
 }
 let tmFrom = null; /* the badge button near the end of a chain page and where the page stood: the panel opens at the top, and × or Escape brings the reader back (0.7.35) */
 function shareClose(focus) {
-  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = true; p._me = (p._me || 0) + 1; if (focus) { if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus(); } });
+  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")), in_ = p.contains(document.activeElement); p.hidden = true; p._me = (p._me || 0) + 1; if (focus || in_) { /* what had the focus is gone with the panel, however it was closed */ if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus({ preventScroll: !focus }); } });
   if (focus) tmFrom = null;
   OVL.end("share");
 }
+/* 0.7.41: Tab goes round inside an open dialog (the Share panel, the phone's menu), never to what lies under it. Moved by hand: Safari's own Tab passes over links and buttons */
+const tabIn = (e, box) => { if (e.key !== "Tab") return; e.preventDefault();
+  const f = [...box.querySelectorAll("a[href], button:not([disabled]), summary, input, select")].filter((x) => (x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.offsetParent)), i = f.indexOf(document.activeElement);
+  if (f.length) f[e.shiftKey ? (i <= 0 ? f.length : i) - 1 : (i + 1) % f.length].focus(); };
+/* 0.7.41: a window made smaller, or a phone turned round, puts what is open back on the screen: one place for all of them (the search dialog, the
+   filter sheet and a select's list keep to it by their own style and menuPlace) */
+const refit = () => {
+  const b = document.querySelector(".share-b[aria-expanded='true']"), m = document.querySelector("details.menu[open]");
+  if (b) sharePlace(document.getElementById(b.getAttribute("aria-controls")), b);
+  if (m && !m.querySelector("summary").offsetParent) m.open = false; /* the wide header has menus of its own */
+  if (PK.cur && PK.at) PK.at();
+  if (!pop.hidden) { if (pinned && pinned.isConnected && pinned.getClientRects().length) showPop(pinned); else hidePop(); }
+};
 /* keep the panel on screen (a desktop): above its button when there is room, else below, else on the side with more room, and to the
    right or the left of the button; again each time a row inside it opens, which makes it taller. A phone's sheet is fixed */
 function sharePlace(p, b) {
-  if (getComputedStyle(p).position === "fixed") return;
   p.style.left = ""; p.style.right = ""; p.style.top = ""; p.style.bottom = ""; p.style.maxHeight = "";
-  const hh = (document.querySelector(".top") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom, br = b.getBoundingClientRect(), need = p.offsetHeight + 12;
+  if (getComputedStyle(p).position === "fixed") return;
+  const hh = (document.querySelector(".top") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom; let br = b.getBoundingClientRect();
+  if (br.top < hh || br.bottom > innerHeight) { b.scrollIntoView({ block: "center", behavior: "instant" }); br = b.getBoundingClientRect(); } /* a window made narrower has moved the button away */
+  const need = p.offsetHeight + 12;
   const above = br.top - hh - 12, below = innerHeight - br.bottom - 12, up = above >= need || above >= below;
   if (!up) { p.style.bottom = "auto"; p.style.top = "calc(100% + 6px)"; }
-  if (Math.min(up ? above : below, 640) < need) p.style.maxHeight = Math.max(240, Math.min(up ? above : below, 640)) + "px";
+  if (Math.min(up ? above : below, 640) < need) p.style.maxHeight = Math.min(up ? above : below, 640) + "px"; /* at least 200: a lower window has the sheet (style.css) */
   const r = p.getBoundingClientRect();
   if (r.right > innerWidth - 12) { p.style.left = "auto"; p.style.right = "0"; }
   if (p.getBoundingClientRect().left < 12) { p.style.right = "auto"; p.style.left = 12 - b.closest(".share").getBoundingClientRect().left + "px"; }
@@ -2488,7 +2529,7 @@ function shareOpen(b, viaLink) {
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
   sharePlace(p, b);
-  shareImg(p);
+  shareImg(p); picWatch(p);
   if (!viaLink) p.focus({ preventScroll: true }); /* focus goes in; it returns to the button when the panel closes (Escape, ×) */
 }
 function initShare() {
@@ -2509,7 +2550,7 @@ function initShare() {
     if (cl) { TIP.copy(cl, pp.dataset.u, L("copied"), null); made(ms, "link"); return; }
     const sv = e.target.closest("[data-sv]");
     if (sv) { const im = pp.querySelector(".sp-img img"); if (!im || !im.src) return;
-      const a = document.createElement("a"); a.href = im.src; a.download = `${pp.dataset.fn}.png`; a.hidden = true; pp.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); /* inside the panel: a click outside it would close it */
+      const fn = `${pp.dataset.fn}.png`; savePic(sv, im.src, fn, () => blobAt(im.src), () => fileDown(sv, im.src, fn));
       if (inApp()) { pp.querySelector(".sp-hold").hidden = false; im.scrollIntoView({ block: "nearest" }); } made(ms, "download"); return; }
     const u = e.target.closest("[data-shu]");
     if (u) { TIP.copy(u, sayLink(u.dataset.t, u.dataset.shu), L("copied"), u.previousElementSibling); made(ms, "text"); return; }
@@ -2518,7 +2559,7 @@ function initShare() {
     /* a tap outside closes it (on a phone, the dimmed page behind the sheet is the .share box itself) */
     if (!e.target.closest(".share") || e.target.classList.contains("share")) shareClose();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".share-b[aria-expanded='true']")) shareClose(true); });
+  document.addEventListener("keydown", (e) => { const b = document.querySelector(".share-b[aria-expanded='true']"); if (!b) return; if (e.key === "Escape") shareClose(true); else tabIn(e, document.getElementById(b.getAttribute("aria-controls"))); });
   document.addEventListener("toggle", (e) => { const p = e.target.closest && e.target.closest(".share-pop"), b = p && !p.hidden && document.querySelector(`.share-b[aria-controls="${p.id}"]`); if (b) sharePlace(p, b); }, true);
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
@@ -2998,7 +3039,7 @@ function initSort(onPick) {
   const opts = () => [...list.querySelectorAll("[role=option]")];
   let act = 0;
   const mark = (i) => { act = (i + opts().length) % opts().length; opts().forEach((o, j) => o.classList.toggle("act", j === act)); list.setAttribute("aria-activedescendant", opts()[act].id); opts()[act].scrollIntoView({ block: "nearest" }); };
-  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); OVL.open("sort", () => close(false)); };
+  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); OVL.open("sort", () => close(true)); };
   const close = (refocus) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open"); if (refocus) btn.focus(); OVL.end("sort"); };
   const pick = (i) => { onPick(opts()[i].dataset.v); close(true); };
   btn.addEventListener("click", () => (list.hidden ? open() : close(false)));
@@ -3122,7 +3163,7 @@ function ddSelect(sel) {
     const os = opts(), s = os.findIndex((o) => o.getAttribute("aria-selected") === "true"); mark(Math.max(0, s));
     (sheet || !ddFine() ? list : q || list).focus({ preventScroll: true }); /* a touch screen: the search box waits for a tap, so no keyboard covers the list */
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove);
-    OVL.open(id, () => close(false));
+    OVL.open(id, () => close(true));
   };
   const close = (refocus, then) => { if (!isOpen()) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open");
     if (sheet) { dd.appendChild(pop); ["role", "aria-modal", "aria-label"].forEach((k) => pop.removeAttribute(k)); ddScrim(false); }
@@ -3184,7 +3225,7 @@ function ddCombo(inp) {
   const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; inp.value = o.dataset.v; close();
     let told = false; const f = () => { told = true; }; inp.addEventListener("change", f, true);
     if (document.activeElement === inp) inp.blur();
-    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); };
+    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); if (inp.isConnected && document.activeElement === document.body) inp.focus({ preventScroll: true }); };
   inp.addEventListener("input", () => (inp.value.trim() ? narrow() : close()));
   /* read before the page's own keys (its Enter commits what was typed): a key the list uses goes no further */
   host.parentElement.addEventListener("keydown", (e) => { if (e.target !== inp) return;
@@ -3469,7 +3510,7 @@ function initSheet() {
   btn.addEventListener("click", () => {
     sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); const mf = sh.querySelector(".moref"); if (mf) mf.open = true; /* the built page has it closed */
     sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
-    OVL.open("sheet", () => close(false));
+    OVL.open("sheet", () => close(true));
     sh.querySelector(".fs-x").focus({ preventScroll: true });
   });
   bg.addEventListener("click", () => close(true));
@@ -4193,7 +4234,8 @@ function pickInit(root, onPick) {
     mark(sure ? 0 : null); };
   const isOpen = () => !p.hidden;
   /* the list stays inside the page: near the right edge it moves left (0.7.34: opening it slid the whole page sideways) */
-  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
+  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); PK.at = () => { fit(); p.scrollIntoView({ block: "nearest" }); }; fit(); };
+  const fit = () => { p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
   const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; if (k === "xc") os.forEach((o) => ul.appendChild(o)); };
   const open = () => { if (isOpen()) return; if (PK.skip) { setTimeout(open, 80); return; } show(); PK.open(() => hide()); narrow();
     const sel = os.findIndex((o) => o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] === cur); mark(Math.max(0, sel)); inp.focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" }); };
@@ -5399,7 +5441,7 @@ function renderAttention() {
   const commit = (e, quiet) => { const k = presetOf(); VSTEP.setAll([["range", k || null, "1y"], ["win", k ? null : win[0] + "_" + win[1], null]], e, quiet); };
   ctl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.range) { loadDaily(); if (!setPreset(b.dataset.range)) draw(); commit(e); }
-    else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); ctl.querySelector(".att-menu").open = false; }
+    else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); const m = ctl.querySelector(".att-menu"); m.open = false; m.firstElementChild.focus({ preventScroll: true }); }
     else if (b.hasAttribute("data-reset")) { st.log = false; setPreset("1y"); draw(); VSTEP.setAll([["range", null], ["win", null], ["log", null]], e); } });
   /* the strip: drag an end to zoom, the middle to move, or press anywhere on it to centre the window there. touch-action pan-y keeps the page scrolling up and down */
   let drag = null, px0 = null, raf = 0, pushOk = true, pushT = 0;
@@ -5424,7 +5466,8 @@ function renderAttention() {
   VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
   const wkb = document.getElementById("att-wiki"); if (wkb) wikiTip(wkb);
   if (width() !== 720) { draw(); if (wkb) wkb.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = wikiChart(width()); } /* phones get a narrower drawing, so its text stays readable */
-  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END, b)));
+  document.querySelectorAll("[data-att-dl]").forEach((b) => { const go = (k) => attSave(k, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END, b); b.addEventListener("click", () => go(b.dataset.attDl));
+    if (PHOTOS && b.dataset.attDl === "png") { let t = 0; const rd = () => { clearTimeout(t); t = setTimeout(() => go("ready"), 600); }; rd(); new MutationObserver(rd).observe(document.getElementById("att-chart"), { childList: true }); } }); /* got ready again each time the chart is drawn */
 }
 /* 0.7.13: the chart as a share image. What the image draws is what the visitor has selected: the range (2 years, 5 years, since the
    first year of data) and the interval (week or month), the complete weeks or months only. The facts (say.js "attc") say the
@@ -5474,11 +5517,12 @@ function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
     if (!f) { f = document.createElement("figure"); f.className = "mk-hold"; f.id = "att-hold"; setHTML(f, `<img alt="${esc(L("mk_hold_alt"))}"><figcaption><span role="status">${esc(L("mk_hold"))}</span></figcaption>`); (from.closest(".fig-f") || from).insertAdjacentElement("afterend", f); }
     const im = f.querySelector("img"); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); f.hidden = false; im.scrollIntoView({ block: "nearest" }); };
-  const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hold(blob); };
+  const save = (b, ext) => { blobDown(from, b, `${name}.${ext}`); hold(b); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
-  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = H * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => save(b, "png"), "image/png"); };
-  img.src = URL.createObjectURL(blob);
+  const png = () => new Promise((ok, no) => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = H * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"); }; img.onerror = no; img.src = URL.createObjectURL(blob); });
+  if (kind === "ready") picGet(s, `${name}.png`, png); /* the drawing itself is the key: another range is another picture */
+  else savePic(from, s, `${name}.png`, png, () => png().then((b) => save(b, "png")));
 }
 
 /* a script error on the page: kept in this browser only (the last ten: time, page path and message; nothing about the
@@ -6369,7 +6413,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); 
 document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it */
-{ const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { dm.open = false; }); else OVL.end("menu"); }); }
+{ const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
+  document.addEventListener("keydown", (e) => { if (dm && dm.open) tabIn(e, dm); });
+  let t = 0; addEventListener("resize", () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { const n = document.querySelector(".ng-b[aria-expanded='true']"); if (n && !n.offsetParent) ngClose(); refit(); }); }); }
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
 const ngClose = (except) => document.querySelectorAll(".ng-b[aria-expanded='true']").forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
 const ngOpen = (b, focusFirst) => { ngClose(b); b.setAttribute("aria-expanded", "true"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = false; if (focusFirst) p.querySelector("a").focus(); };
@@ -6956,16 +7002,17 @@ function renderCompare() {
   /* no chains in the address (not even "?c="): Bitcoin, Ethereum and Solana as an example, marked so; it is not written into the address until the reader changes something */
   const ex = !D.pick && (PRE || !new URLSearchParams(location.search).has("c"));
   const pick = () => { if (D.pick) return D.pick; if (ex) return ["bitcoin", "ethereum", "solana"].filter((id) => D.chains.some((c) => c.id === id)); const q = new URLSearchParams(location.search).get("c") || ""; return [...new Set(q.split(",").map((s) => mkShort.id(s.trim())).filter(Boolean))].slice(0, 4); /* ids or short ids */ };
-  const ids = pick();
+  const ids = pick(), lost = PRE || D.pick || ex ? [] : new URLSearchParams(location.search).get("c").split(",").map((s) => s.trim()).filter((s) => s && !mkShort.id(s)); /* what the address asks for and no chain here answers to: said, not dropped (0.7.41) */
   if (!PRE && !D.pick && !ex) HYD = false;
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
   const cell = (t, src, srcL) => `${esc(t || L("v_ns"))}${src ? `<span class="cmp-s">${srcLink(src, srcL)}</span>` : ""}`;
   /* 0.7.31 (P215): the steps of each chain side by side, one line a step, then what differs: a row that says the same for all is dimmed, and a cell that is not what most
      of the chains have is marked */
   const S = D.side || {};
-  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said */
-  const ladTurned = (l) => l.some(([, d], i) => d && l.slice(0, i).some(([, e]) => e && e > d));
-  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad) ? `<span class="cmp-s">${esc(L("lad_turned"))}</span>` : ""}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
+  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said, with both days (0.7.41) */
+  const day = (d, o) => d.slice(0, 4) !== o.slice(0, 4) ? fmtDate(d) : lang === "zh" ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "");
+  const ladTurned = (l) => l.flatMap(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; return j < 0 ? [] : [L("lad_turned")(stageName(i + 1), day(d, l[j][1]), stageName(j + 1), day(l[j][1], d))]; });
+  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad).map((x) => `<span class="cmp-s">${esc(x)}</span>`).join("")}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
   const rows = [
     ["c_stage", lad, (c) => c.stage],
     ["c_goal", cmpGoal],
@@ -6976,13 +7023,13 @@ function renderCompare() {
   ].map(([k, f, by]) => { const h = cs.map((c) => (c && S[c.id] ? f(c) : "")), v = by ? cs.map(by) : h, n = v.map((x) => v.filter((y) => y === x).length), most = Math.max(...n), free = k === "c_exp", all = !free && most === cs.length;
     const tie = new Set(v.filter((x, i) => n[i] === most)).size > 1; return { k, h, all, odd: n.map((x) => !free && !all && (tie || x < most)) }; });
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary()}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary()}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}`;
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
-      <p class="note-small" id="cmp-full" role="status" hidden></p></div>`;
+      <p class="note-small" id="cmp-full" role="status"${lost.length ? "" : " hidden"}>${lost.length ? esc(pickSay(lost.join(", "))) : ""}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
   /* a page of its own menu entry has no back link, as its neighbours in the menu have none: the title stands where theirs does */
@@ -7011,11 +7058,12 @@ function renderCompare() {
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); }); }
   enterCommits(document.getElementById("cmp-q"));
   document.getElementById("cmp-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = document.getElementById("cmp-full"), more = c && !ids.includes(c.id);
-    if (more && ids.length < 4) { cmpNext = ddFine(); go([...cmpIds, c.id]); return; }
+    if (more && ids.length < 4) { cmpNext = ddFine() && NaN; go([...cmpIds, c.id]); return; }
     say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : pickSay(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
   document.getElementById("cmp-q").addEventListener("input", () => { document.getElementById("cmp-full").hidden = true; });
-  if (cmpNext) { cmpNext = false; document.getElementById("cmp-q").focus({ preventScroll: true }); } /* the next name can be typed at once */
-  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => cmpOut(b.dataset.rm, () => go(cmpIds.filter((x) => x !== b.dataset.rm)))));
+  const xs = [...document.querySelectorAll("[data-rm]")];
+  if (cmpNext !== false) { const f = xs[Math.min(cmpNext, xs.length - 1)] || (ddFine() && document.getElementById("cmp-q")); if (f) f.focus({ preventScroll: true }); cmpNext = false; }
+  xs.forEach((b, i) => b.addEventListener("click", () => { const at = document.activeElement === b; cmpOut(b.dataset.rm, () => { if (at) cmpNext = i; go(cmpIds.filter((x) => x !== b.dataset.rm)); }); }));
 }
 /* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
    others glide from where they were to where they are (transform, 180 ms) and the one that comes fades in (opacity, 180 ms).
@@ -7050,9 +7098,9 @@ function cmpFlip(draw) {
 /* a key that belongs to a Chinese, Japanese or Korean word still being typed is the input method's, not the page's: no box on the site sees it
    (12-24: Enter over unfinished pinyin added a chain to the comparison). 229 with "Enter": Safari ends the word before it sends the key */
 if (!PRE) window.addEventListener("keydown", (e) => { if (e.isComposing || (e.keyCode === 229 && e.key === "Enter")) e.stopImmediatePropagation(); }, true);
-function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); }
+function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); if (el.isConnected && ddFine() && document.activeElement === document.body) el.focus({ preventScroll: true }); } }); } /* 0.7.41: the box keeps the focus where there is no keyboard on the screen to put away */
 let cmpIds = []; /* the chains on the comparison now: two quick presses on × both count (the second reads this, not the list it was drawn with) */
-let cmpPop = false, cmpNext = false; /* cmpNext: a chain was just added from the box, which keeps the focus */
+let cmpPop = false, cmpNext = false; /* what has the focus once the page is drawn again: NaN the box a chain was just added from, a number the × that now stands where the pressed one did (0.7.41) */
 /* /fix/: the address printed on every image. Two ways in, both the existing issue forms */
 function renderFix() {
   chrome("fix");
@@ -7089,7 +7137,7 @@ const mkSaid1 = () => (D.chains.filter((c) => mkCan("said", c.id)).sort((a, b) =
 const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ticker || "").toLowerCase(); if (t) n[t] = (n[t] || 0) + 1; });
   const ok = (c) => { const t = (c.ticker || "").toLowerCase(); return t && n[t] === 1 && !D.chains.some((o) => o.id === t && o !== c) ? t : ""; };
   const by = {}; D.chains.forEach((c) => { const t = ok(c); if (t) by[t] = c.id; });
-  return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
+  return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => { t = t.toLowerCase(); return D.chains.some((c) => c.id === t) ? t : by[t]; } }; })();
 const mkFlash = () => D.flash || [], mkFresh = () => mkFlash().filter((f) => !f.old); /* old: opened by its own address only (share.py flash_items) */
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
 const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}), ...(proofOnly(c) ? { pf: 1 } : {}), ...(c.cchk ? { cc: c.cchk } : {}) } : D.solo[c.id];
@@ -7311,7 +7359,7 @@ function renderMake() {
     $("mk-wait").hidden = true;
     blob = png;
     $("mk-dl").disabled = false;
-    const file = new File([blob], `${mkFile()}.png`, { type: "image/png" });
+    const file = new File([blob], `${mkFile()}.png`, { type: "image/png" }); if (PHOTOS) picGet(png, file.name, () => Promise.resolve(png));
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;
     $("mk-share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] })); $("mk-share").disabled = false;
     $("mk-share").onclick = () => navigator.share({ files: [file], text }).then(() => made(st2.k, "share")).catch(() => {});
@@ -7349,7 +7397,7 @@ function renderMake() {
   const IN_APP = inApp();
   let holdURL = "";
   const hold = () => { if (!blob) return; if (holdURL) URL.revokeObjectURL(holdURL); holdURL = URL.createObjectURL(blob); $("mk-hold-i").src = holdURL; $("mk-hold").hidden = false; };
-  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${mkFile()}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); if (IN_APP) hold(); made(st2.k, "download"); });
+  $("mk-dl").addEventListener("click", (e) => { if (!blob) return; const b = blob, fn = `${mkFile()}.png`; savePic(e.currentTarget, b, fn, () => Promise.resolve(b), () => blobDown($("mk-dl"), b, fn)); if (IN_APP) hold(); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); hold(); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
   $("mk-x").addEventListener("click", () => made(st2.k, "x"));
@@ -7469,7 +7517,7 @@ function fdOpen(text) {
   FD.el.hidden = false; document.documentElement.classList.add("fd-open");
   fdBehind().forEach((e) => { e.inert = true; });
   const inp = document.getElementById("fd-q"); inp.value = text || "";
-  OVL.open("find", () => fdClose(false));
+  OVL.open("find", () => fdClose(true));
   inp.focus({ preventScroll: true }); /* in the press that opened it: a phone raises its keyboard */
   requestAnimationFrame(() => FD.el.classList.add("on"));
   fdChains().then(() => { if (FD.open) fdDraw(); });
@@ -7507,7 +7555,7 @@ function initFind() {
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); PLACE.ready(PLACE.pending); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); picWatch(document); initMotion(); initFit(); initFind(); PLACE.ready(PLACE.pending); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 if (!PRE && D.doc && D.doc.tool && typeof initAddress === "function") initAddress();
 if (!PRE) initDDSel();

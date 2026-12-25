@@ -44,6 +44,30 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(0);
     await expect(page.locator('.vw-none')).toBeVisible();
     await expect(page.locator('.cmp-eg')).toHaveCount(0);
+    await expect(page.locator('table.cmp'), 'nothing is picked: no table (0.7.41)').toHaveCount(0);
+  });
+
+  test('a name in the address that is no chain here is named, a token as a token; the chains it does know are compared (0.7.41)', async ({ page, u, lang }) => {
+    const say = page.locator('#cmp-full'), n = page.locator('table.cmp thead th[scope="col"] a');
+    await page.goto(u('compare/?c=abc,def')); await expect(say).toContainText('abc, def'); await expect(n).toHaveCount(0);
+    await page.goto(u('compare/?c=tether')); await expect(say).toContainText(lang === 'zh' ? '是代币，不是链' : 'is a token, not a chain');
+    await page.goto(u('compare/?c=BITCOIN,Ethereum,zzqx')); await expect(n).toHaveCount(2); await expect(say).toContainText('zzqx');
+    await page.locator('[data-rm]').first().click(); await expect(page.locator('[data-rm]')).toHaveCount(1); await expect(say).toBeHidden();
+    await page.goto(u('compare/?c=%3Cimg%20src%3Dx%3E')); await expect(say).toContainText('<img src=x>'); await expect(say.locator('img')).toHaveCount(0);
+  });
+
+  test('a step reached before the one ahead of it is said with both days, read from the data (0.7.41)', async ({ page, u, lang }) => {
+    await page.goto(u('compare/?c=bitcoin,ethereum'));
+    const turned = await page.evaluate(() => Object.entries(D.side).filter(([, v]) => v.lad.some(([, d], i) => d && v.lad.slice(0, i).some(([, e]) => e && e > d))).map(([id, v]) => [id, v.lad]));
+    test.skip(!turned.length, 'no chain has one now');
+    for (const [id, lad] of turned) {
+      const i = lad.findIndex(([, d], n) => d && lad.slice(0, n).some(([, e]) => e && e > d)), j = lad.findIndex(([, e], n) => n < i && e && e > lad[i][1]), day = (d) => (lang === 'zh' ? d.slice(5) : String(+d.slice(8)));
+      await page.goto(u(`compare/?c=bitcoin,${id}`));
+      const t = await page.locator(`table.cmp td[data-c="${id}"]`).first().innerText();
+      const a = t.lastIndexOf(day(lad[i][1])), b = t.lastIndexOf(day(lad[j][1]));
+      expect(t, id).toMatch(lang === 'zh' ? /（[\d-]+）比.+（[\d-]+）先做到/ : /Reached out of order: .+ \(.+\) before .+ \(.+\)/);
+      expect(a > 0 && b > a, `${id}: ${t}`).toBe(true);
+    }
   });
 });
 

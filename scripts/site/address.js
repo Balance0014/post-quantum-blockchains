@@ -564,7 +564,9 @@ function initAddress() {
     const me = run; say(u.busy); btn.setAttribute("aria-busy", "true"); timer = setTimeout(() => { if (me === run) say(p.chain === "dash" ? u.slowdash : u.slow); }, 4000);
     let r; try { r = await PQAddr.run(p, { fetch: (a, o) => fetch(a, o), now: () => new Date().toISOString() }); } catch (x) { r = { chain: p.chain, type: p.type, k: "down", vis: null, src: [], skip: [], at: new Date().toISOString(), block: 0 }; } /* whatever went wrong: "could not check", never an answer */
     if (me !== run) return;
-    clearTimeout(timer); btn.removeAttribute("aria-busy"); say(""); result(r);
+    clearTimeout(timer); btn.removeAttribute("aria-busy");
+    if (r.k === "down" && navigator.onLine === false) { say(lang === "zh" ? "现在没有网络，连上后再查。" : "You are offline. Connect, then check again.", true); addEventListener("online", () => { if (me === run) say(""); }, { once: true }); return; } /* 0.7.41: waiting a minute does not help here */
+    say(""); result(r);
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); let p; try { p = parse(inp.value); } catch (x) { p = { err: "other" }; } check(p); });
 }
