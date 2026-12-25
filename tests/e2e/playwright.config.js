@@ -14,7 +14,7 @@ const live = !!process.env.BASE_URL;
 // minutes a round). These files run in four projects that still hold both languages, both screens and all three engines, and every
 // pair of language and screen once: English desktop and Chinese phone in Chromium, Chinese desktop in Firefox, English iPhone in WebKit.
 // A file that checks words or the room words take does not belong here. E2E_ALL=1 runs everything everywhere (one file, one project, by hand).
-const ONE_LANGUAGE = /\/(answers-on-screen|attention-chart|attention-dates|attention-window|back-rule|buttons-answer|changes-fold|consistency|contrast|downloads|early-clicks|eye|featured|feel|find-dialog|first-paint|host-errors|hover-card|in-app|keep-top|motion|negative|offline|picker|place|popups|release-swap|return|sort-rules|table|time-zones|used)\.spec\.js$/;
+const ONE_LANGUAGE = /\/(answers-on-screen|attention-chart|attention-dates|attention-window|back-rule|buttons-answer|changes-fold|consistency|contrast|downloads|early-clicks|featured|feel|find-dialog|first-paint|host-errors|hover-card|in-app|keep-top|motion|negative|offline|picker|place|popups|release-swap|return|sort-rules|table|time-zones|used)\.spec\.js$/;
 const testIgnore = process.env.E2E_ALL === '1' || live ? undefined : ONE_LANGUAGE;
 module.exports = defineConfig({
   testDir: '.',

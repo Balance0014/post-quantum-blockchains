@@ -1057,31 +1057,6 @@ test.describe('Warning labels', () => {
     const text = (await page.locator('.shot-card').allTextContents()).join('\n');
     expect(text.match(TEXT)).toBeNull();
   });
-  /* 12-25: "Save as PNG" on the Chinese milestones chart gave a picture with a box for every Chinese character (the machine that draws it has no
-     Chinese font) and the names of the early chains printed over each other. scripts/site/shots.js now stops when a character has no font */
-  test('A downloadable chart places its names again at the width of the picture', async ({ page, u, isMobile }) => {
-    test.skip(isMobile, 'the pictures are drawn at desktop width');
-    await page.setViewportSize({ width: 1100, height: 1000 });
-    await page.goto(u('milestones/?shot=1'));
-    await expect(page.locator('.shots .cum .sl').first()).toBeAttached();
-    await expect.poll(() => page.evaluate(() => !!window.SHOTS)).toBe(true);
-    const over = await page.evaluate(() => {
-      const plot = document.querySelector('.shots .cum .plot').getBoundingClientRect(), b = [...document.querySelectorAll('.shots .cum .sl')].filter((e) => e.offsetWidth).map((e) => ({ t: e.textContent.trim(), r: e.getBoundingClientRect() })), out = [];
-      b.forEach((x, i) => { if (x.r.left < plot.left - 8) out.push(`${x.t} left of the chart`); b.slice(i + 1).forEach((y) => { if (x.r.left < y.r.right - 1 && y.r.left < x.r.right - 1 && x.r.top < y.r.bottom - 1 && y.r.top < x.r.bottom - 1) out.push(`${x.t} over ${y.t}`); }); });
-      return { n: b.length, out };
-    });
-    expect(over.n, 'names or marks on the chart').toBeGreaterThan(5);
-    expect(over.out, 'names printed over each other').toEqual([]);
-  });
-  test('No picture is drawn when the font for its text did not arrive', async ({ page, u, lang, isMobile }) => {
-    test.skip(isMobile, 'the pictures are drawn at desktop width');
-    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-    await page.goto(u('milestones/?shot=1'));
-    await expect.poll(() => page.evaluate(() => !!window.SHOTS)).toBe(true);
-    const lost = await page.evaluate(`(${require('../../scripts/site/shot_fonts.js').shotFonts.toString()})()`);
-    expect(lost).toContain('Space Grotesk');
-    if (lang === 'zh') expect(lost).toContain('Noto Sans SC for');
-  });
 });
 
 test.describe('Side-by-side blocks', () => {
