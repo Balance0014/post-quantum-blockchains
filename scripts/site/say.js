@@ -357,25 +357,25 @@ const PQSay = (() => {
      said: rows [day, what it said, verdict, what we found] from data/said.json (scripts/said.py). The headline only counts; the verdicts
      never say or suggest that a project was wrong: what we could not confirm is "not confirmed", a plan is a plan
      tl: per chain the dated steps of its page and the date it published (scripts/said.py time_of), said as they stand there */
-  const VERDICT = () => ({ ok: z("核到了", "Confirmed"), part: z("核到一部分", "Partly confirmed"), limit: z("范围不同", "Different scope"), plan: z("是计划，还没上线", "A plan, not live yet"), none: z("没核到", "Not confirmed") });
+  const VERDICT = () => ({ ok: z("核到了", "Confirmed"), off: z("核到了，主网还没有", "Confirmed, not on mainnet"), part: z("核到一部分", "Partly confirmed"), limit: z("范围不同", "Different scope"), plan: z("是计划，还没上线", "A plan, not live yet"), none: z("没核到", "Not confirmed") });
   /* how many of them stand where, in the order of the verdicts: "1 confirmed, 1 still a plan" */
-  const tally = (f) => ["ok", "part", "limit", "plan", "none"].map((k) => [k, f.rows.filter((r) => r[2] === k).length]).filter(([, n]) => n).map(([k, n]) => ({ ok: z(`${n} 件核到了`, `${n} confirmed`), part: z(`${n} 件核到一部分`, `${n} partly confirmed`), limit: z(`${n} 件范围不同`, `${n} with a different scope`), plan: z(`${n} 件是计划`, n === 1 ? "1 still a plan" : `${n} still plans`), none: z(`${n} 件没核到`, `${n} not confirmed`) })[k]);
+  const tally = (f) => ["ok", "off", "part", "limit", "plan", "none"].map((k) => [k, f.rows.filter((r) => r[2] === k).length]).filter(([, n]) => n).map(([k, n]) => ({ ok: z(`${n} 件核到了`, `${n} confirmed`), off: z(`${n} 件主网还没有`, `${n} not on mainnet yet`), part: z(`${n} 件核到一部分`, `${n} partly confirmed`), limit: z(`${n} 件范围不同`, `${n} with a different scope`), plan: z(`${n} 件是计划`, n === 1 ? "1 still a plan" : `${n} still plans`), none: z(`${n} 件没核到`, `${n} not confirmed`) })[k]);
   function saidOf(f) {
     const n = nm(f.c), N = f.rows.length, V = VERDICT(), S = (x) => (isZh() ? cj(x) : x), C = tally(f), long = (d) => (isZh() ? `${+d.slice(0, 4)} 年 ${date(d)}` : day(d));
     return { tone: "v", who: f.c.id, h: z(`${n} 说的 ${N} 件事\n[${C[0]}]${C.slice(1).map((x) => "，" + x).join("")}`, `${N} things ${n} said:\n[${C[0]}]${C.slice(1).map((x) => ", " + x).join("")}`),
-      sub: "", fig: { k: "said", id: f.c.id, heads: [z("项目方说的", "What the project said"), z("我们核到的", "What we found")], rows: f.rows.map(([d, a, v, b]) => ({ d: long(d), s: S(a), k: v, v: V[v], f: S(b) })) },
-      t: z(`${n} 说的 ${N} 件事，我们逐件查了出处：${C.join("，")}。`, `We checked ${N} things ${n} said against the original sources: ${C.join(", ")}.`), q: z("每一句的日期和出处：", "The date and source of each one:") };
+      sub: "", fig: { k: "said", id: f.c.id, heads: [z("项目方说的（大意）", "What the project said, in short"), z("我们核到的", "What we found")], rows: f.rows.map(([d, a, v, b]) => ({ d: long(d), s: S(a), k: v, v: V[v], f: S(b) })) },
+      t: z(`${n} 说的 ${N} 件事，我们逐件查了出处：${C.join("，")}。`, `We checked ${N} things ${n} said against the original sources: ${C.join(", ")}.`), q: z("这条链的时间线和出处：", "The timeline and its sources:") };
   }
   const TL_W = () => ({ r: z("研究", "Research"), p: z("提案", "Proposal"), c: z("代码", "Code"), t: z("测试网", "Testnet"), m: z("主网", "Mainnet"), d: z("默认启用", "Default") });
   function tlOf(f) {
     const o = compare(f.cs), W = TL_W(), S = STEPS();
     const low = (w) => w.replace(/^(By|Around|Mid|Early|Late|Before|End)\b/, (m) => m.toLowerCase()); /* "by the end of January 2027", inside a line */
-    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("公布了计划，没给日期", "Plan published, no date given")] }; if (g.k === "none") return { p: 1, t: [z("目标：没有日期", "Target: no date")] };
+    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("公布了计划，没给日期", "Plan published, no date given")] }; 
       const w = g.w.replace(/(\d{4})-(\d\d)-(\d\d) ?/, (m, y, a, b) => (isZh() ? `${y} 年 ${+a} 月 ${+b} 日` : m)), L = g.p ? z(`目标 ${w}，日期已过`, `Target ${low(g.w)}, date passed`) : g.u ? z(`目标 [${w}]，还没定`, `Target [${low(g.w)}], not decided`) : z(`目标 [${w}]`, `Target [${low(g.w)}]`);
       return { ...(g.p ? { p: 1 } : { a: g.a, b: g.b }), t: [`${L}${z("：", ": ")}${isZh() ? cj(g.s) : g.s}`, L] }; };
     return { ...o, fig: { k: "tl", d: f.d, one: now(f.cs.length === 2 && isZh() ? o.h.replace(/([^，])\n(?=\S)/g, "$1，") : o.h).replace(/\n/g, isZh() ? "" : " "), key: [z("走到的一步", "Step reached"), z("公开提过的目标", "Announced target"), z(`数据日期 ${date(f.d)}`, `Data as of ${date(f.d)}`)],
-      rows: f.cs.map((c) => { const T = f.tl[c.id] || { m: [] }, no = (T.no || []).map((k) => W[k]); return { id: c.id, n: nm(c), s: c.s, w: half(c) ? z("主网已支持", "On mainnet") : now(S[c.s]), m: T.m.map(([k, d, s]) => [W[k], d, s]), g: goal(T.g),
-        ...(T.m.length ? {} : { z: c.s ? z("没有日期", "No date") : S[0] }), ...(no.length && T.m.length ? { no: z(`${no.join("和")}：没有日期`, `No date for ${no.join(" or ").toLowerCase()}`) } : {}) }; }) } };
+      rows: f.cs.map((c) => { const T = f.tl[c.id] || { m: [] }; return { id: c.id, n: nm(c), s: c.s, w: half(c) ? z("主网已支持", "On mainnet") : now(S[c.s]), m: T.m.map(([k, d, s]) => [W[k], d, s]), g: goal(T.g),
+        ...(T.m.length || !c.s ? {} : { z: z("没有日期", "No date") }) }; }) } };
   }
   const PAGE = {
     said: saidOf, tl: tlOf,
@@ -619,7 +619,8 @@ const PQSay = (() => {
     m: [...new Set(f.rows.map((r) => r.s))].sort((a, b) => b - a).map((s) => z(`${STEPS()[s]}：${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}。`, `${STEPS()[s]}: ${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}.`)),
     e: z("你的币呢？看看它最近一步和下一个日期。", "And your coin? See its latest step and next date.") }));
   /* 0.7.37: the count, then the first pair in full where it fits; for the time axis, the dates that have been published */
-  withPl("said", (f, o) => { const [, a, , b] = f.rows[0]; return { h: o.t, m: [z(`它说：${a}我们查到：${b}`, `It said: ${a} We found: ${b}`)], e: z("每一句的日期和出处都在这里。", "See the date and source of each one.") }; });
+  withPl("said", (f, o) => { const e = z("这条链的时间线和出处都在这里。", "See the timeline and its sources."), pairs = f.rows.map(([, a, , b]) => z(`它说的大意：${a}我们查到：${b}`, `In short, it said: ${a} We found: ${b}`));
+    const m = pairs.find((p) => xlen(o.t) + xlen(p) + xlen(e) <= POST_ROOM); return { h: o.t, m: m ? [m] : [], e }; }); /* the first pair that fits a post whole */
   withPl("tl", (f, o) => { const g = f.cs.map((c) => [c, (f.tl[c.id] || {}).g]).filter(([, x]) => x && x.a && !x.p);
     return { h: o.t2, m: g.length ? [z(`公开提过的目标：${g.map(([c, x]) => `${nm(c)}，${x.w}${x.u ? "（还没定）" : ""}`).join("；")}。`, `Announced targets: ${g.map(([c, x]) => `${nm(c)}, ${x.w.replace(/^(By|Around|Mid|Early|Late|Before|End)\b/, (m) => m.toLowerCase())}${x.u ? " (not decided)" : ""}`).join("; ")}.`), z("目标可能会变。", "Targets can change.")] : [], e: z("每一步的日期和出处都在这里。", "See the date and source of each step.") }; });
   withPl("cmp0", (f, o) => ({ h: o.t.split(isZh() ? "。" : ". ")[0].replace(/[.。]$/, "") + z("。", "."), m: [], e: z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") }));

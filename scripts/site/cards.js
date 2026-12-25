@@ -94,6 +94,8 @@
       best = nx; }
     return best[n] && best[n][1].map(([i, j]) => line(i, j));
   }
+  /* 「12 月 25 日」 stays on one line (the pairs of said) */
+  const wholeDays = (toks) => toks.reduce((o, t) => { const p = o[o.length - 1], end = p && p.map((q) => q[0]).join(""); if (p && /月\s*$/.test(end) && /^(?:\s+$|\d)/.test(t[0][0])) o[o.length - 1] = [...p, ...t]; else o.push(t); return o; }, []);
   /* the lines of a marked text at a width; null when a word is wider than the width */
   function flow(x, src, maxW, sty0, full) { /* full: running text, each line as full as it goes (a headline's lines are evened out) */
     const memo = new Map(), sty = (m) => { if (!memo.has(m)) memo.set(m, sty0(m)); return memo.get(m); };
@@ -102,7 +104,7 @@
       if (cur.length) ls.push(trimEnd(cur)); return ls; };
     const out = []; let open = "";
     for (const para of String(src).split("\n")) {
-      const toks = pieces(para, sty, open); open = toks.open; let ls = at(toks, maxW);
+      let toks = pieces(para, sty, open); open = toks.open; if (full === 2) toks = wholeDays(toks); let ls = at(toks, maxW);
       if (ls.some((l) => widthOf(x, l) > maxW + 0.5)) return null;
       if (ls.length > 1 && !full) ls = even(x, toks, maxW, ls.length) || ls;
       out.push(...ls);
@@ -634,6 +636,7 @@
   function sign(x, k, cx, cy, r, col) {
     x.save(); x.lineWidth = r * 0.3; x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = col; x.fillStyle = col; x.beginPath();
     if (k === "ok") { x.arc(cx, cy, r, 0, 7); x.fill(); x.strokeStyle = C.bg; x.beginPath(); x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.1, cy + r * 0.38); x.lineTo(cx + r * 0.48, cy - r * 0.34); x.stroke(); }
+    else if (k === "off") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx - r * 0.4, cy + r * 0.04); x.lineTo(cx - r * 0.08, cy + r * 0.34); x.lineTo(cx + r * 0.42, cy - r * 0.3); x.stroke(); }
     else if (k === "limit") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.arc(cx, cy, r * 0.34, 0, 7); x.fill(); }
     else if (k === "part") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx, cy - r * 0.86); x.arc(cx, cy, r * 0.86, -Math.PI / 2, Math.PI / 2, true); x.fill(); }
     else if (k === "plan") { x.setLineDash([r * 0.5, r * 0.62]); x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); }
@@ -642,32 +645,36 @@
   }
   const maker = (x, by, X, Y, px) => { fnt(x, 500, px); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(by, X, Y); x.textAlign = "left"; return x.measureText(by).width; };
   /* a last line of a word or two is evened out: the same number of lines, a little narrower */
-  const evened = (x, src, w, st) => { let l = flow(x, src, w, st, true); if (!l || l.length < 2) return l; for (let k = 0.95; k > 0.6 && widthOf(x, l[l.length - 1]) < 0.4 * Math.max(...l.map((q) => widthOf(x, q))); k -= 0.05) { const m = flow(x, src, w * k, st, true); if (!m || m.length > l.length) break; l = m; } return l; };
+  const evened = (x, src, w, st) => { let l = flow(x, src, w, st, 2); if (!l || l.length < 2) return l; for (let k = 0.95; k > 0.6 && widthOf(x, l[l.length - 1]) < 0.4 * Math.max(...l.map((q) => widthOf(x, q))); k -= 0.05) { const m = flow(x, src, w * k, st, 2); if (!m || m.length > l.length) break; l = m; } return l; };
   function saidCard(x, W, H, job, o) {
     const en = !zh(), sq = H >= W, pad = sq ? 56 : 52, CW = W - pad * 2, fl = floorOf(W), R = o.fig.rows, n = R.length;
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H); foot(x, W, H, pad, job.path);
-    let y = sq ? 56 : 34; const by = job.by ? maker(x, job.by, W - pad, y + 14, fl) : 0;
-    const ic = sq ? 92 : 64, TW = CW - ic - 22, h = fitText(x, o.h, TW, sizesFrom(sq ? 56 : 48, 34, 2), en ? 1.12 : 1.22, sq ? 2 : 1, sq ? 140 : 70, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE.v[0] : C.ink, keep: m === "[" }))
+    let y = sq ? 56 : 30; const by = job.by ? maker(x, job.by, W - pad, y + 14, fl) : 0;
+    const ic = sq ? 92 : 64, TW = CW - ic - 22, h = fitText(x, o.h, TW, sizesFrom(sq ? 56 : 48, 34, 2), en ? 1.12 : 1.22, sq ? (en ? 3 : 2) : 1, sq ? (en ? 180 : 140) : 70, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE.v[0] : C.ink, keep: m === "[" }))
       || fitText(x, o.h, TW, sizesFrom(sq ? 48 : 36, fl + 2, 1), en ? 1.12 : 1.22, 2, sq ? 140 : 84, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE.v[0] : C.ink }));
     if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
     if (by && pad + ic + 22 + widthOf(x, h.ls[0]) + 24 > W - pad - by) y += sq ? 34 : 26; /* the maker's name stands beside the headline where there is room, over it where there is not */
     const hH = Math.max(ic, h.h); mark(x, o.fig.id, pad, y + (hH - ic) / 2, ic, false); drawLines(x, h.ls, pad + ic + 22, y + (hH - h.h) / 2 + h.px * (en ? 0.88 : 0.96), h.lh); if ("letterSpacing" in x) x.letterSpacing = "0px";
-    y += hH + (sq ? 40 : 18);
-    const gap = sq ? 20 : 24, w = (CW - gap) / 2, X2 = pad + w + gap, hp = sq ? 30 : 27, IX = sq ? 22 : 20;
-    fnt(x, 700, hp); x.fillStyle = C.label; text(x, o.fig.heads[0], pad, y + hp * 0.9); text(x, o.fig.heads[1], X2, y + hp * 0.9); y += hp + (sq ? 16 : 12);
-    const bottom = H - (sq ? 122 : 98), g = sq ? 16 : 10, room = bottom - y - g * (n - 1), col = { ok: TONE.yes[0], part: TONE.yes[0], limit: TONE.v[0], plan: TONE.no[0], none: C.label };
+    y += hH + (sq ? 40 : 14);
+    const gap = sq ? 20 : 24, hp = sq ? 30 : 26, IX = sq ? 22 : 20;
+    const yh = y + hp * 0.9; y += hp + (sq ? 16 : 9);
+    const bottom = H - (sq ? 122 : 92), g = sq ? 16 : 10, room = bottom - y - g * (n - 1), col = { ok: TONE.yes[0], off: TONE.no[0], part: TONE.v[0], limit: TONE.v[0], plan: TONE.no[0], none: C.label }; /* green only where nothing is held back: what is not on mainnet is amber, what holds in part violet */
     let L2 = null;
     for (const px of sizesFrom(sq ? 40 : 36, fl, 1)) { const tp = Math.max(fl, Math.min(px - 4, sq ? 30 : 27)), lh = Math.round(px * (en ? 1.24 : 1.34)), pv = sq ? 18 : px > fl + 2 ? 12 : 9, st = () => ({ wt: 500, px, sp: 0, fam: RUN, fill: C.ink });
-      const ts = R.map((r) => [evened(x, r.s, w - IX * 2, st), evened(x, r.f, w - IX * 2, st)]); if (ts.some((a) => a.some((l) => !l))) continue;
+      for (const part of [0.5, 0.46, 0.42, 0.54]) { /* what was found usually takes more words: its column is wider where that makes the text larger */
+      const w1 = Math.round((CW - gap) * part), w2 = CW - gap - w1; let hq = hp; for (; hq > fl; hq--) { fnt(x, 700, hq); if (x.measureText(o.fig.heads[0]).width <= w1 && x.measureText(o.fig.heads[1]).width <= w2) break; }
+      fnt(x, 700, hq); if (part !== 0.5 && x.measureText(o.fig.heads[0]).width > w1) continue; const ts = R.map((r) => [evened(x, r.s, w1 - IX * 2, st), evened(x, r.f, w2 - IX * 2, st)]); if (ts.some((a) => a.some((l) => !l))) continue;
       const hs = ts.map((a) => pv * 2 + tp + 6 + Math.max(a[0].length, a[1].length) * lh), tot = hs.reduce((a, b) => a + b, 0); if (tot > room) continue;
-      L2 = { px, tp, lh, pv, ts, hs, left: (room - tot) / n }; break; }
+      L2 = { px, tp, lh, pv, ts, hs, w1, w2, hq, left: (room - tot) / n }; break; }
+      if (L2) break; }
     if (!L2) { CUTS.push(`said: the rows do not fit (${o.fig.id})`); return; }
+    const { w1, w2 } = L2, X2 = pad + w1 + gap; fnt(x, 700, L2.hq); if (x.measureText(o.fig.heads[0]).width > w1 + gap) CUTS.push(o.fig.heads[0]); x.fillStyle = C.label; text(x, o.fig.heads[0], pad, yh); text(x, o.fig.heads[1], X2, yh);
     const extra = Math.min(L2.left, sq ? 60 : 34); y += Math.max(0, (L2.left - extra) * n / 3);
     R.forEach((r, i) => { const RH = L2.hs[i] + extra, ty = y + L2.pv + extra / 2, c1 = col[r.k];
-      x.fillStyle = C.tile; rr(x, pad, y, w, RH, 14); x.fill(); rr(x, X2, y, w, RH, 14); x.fill();
-      x.save(); rr(x, X2, y, w, RH, 14); x.clip(); x.fillStyle = c1; x.fillRect(X2, y, 6, RH); x.restore();
+      x.fillStyle = C.tile; rr(x, pad, y, w1, RH, 14); x.fill(); rr(x, X2, y, w2, RH, 14); x.fill();
+      x.save(); rr(x, X2, y, w2, RH, 14); x.clip(); x.fillStyle = c1; x.fillRect(X2, y, 6, RH); x.restore();
       fnt(x, 500, L2.tp, 0, RUN); x.fillStyle = C.label; text(x, r.d, pad + IX, ty + L2.tp * 0.9);
-      const sr = L2.tp * 0.44; sign(x, r.k, X2 + IX + sr, ty + L2.tp * 0.56, sr, c1); fnt(x, 700, L2.tp, 0, RUN); x.fillStyle = c1; const tx = X2 + IX + sr * 2 + 10; if (x.measureText(r.v).width > w - (tx - X2) - IX) CUTS.push(r.v); text(x, r.v, tx, ty + L2.tp * 0.9);
+      const sr = L2.tp * 0.44; sign(x, r.k, X2 + IX + sr, ty + L2.tp * 0.56, sr, c1); fnt(x, 700, L2.tp, 0, RUN); x.fillStyle = c1; const tx = X2 + IX + sr * 2 + 10; if (x.measureText(r.v).width > w2 - (tx - X2) - IX) CUTS.push(r.v); text(x, r.v, tx, ty + L2.tp * 0.9);
       L2.ts[i].forEach((ls, k) => drawLines(x, ls, (k ? X2 : pad) + IX, ty + L2.tp + 6 + L2.px * (en ? 0.92 : 0.98), L2.lh));
       y += RH + g; });
     BOARD = { px: L2.px, rows: R.map((r, i) => ({ said: L2.ts[i][0].map(words).join(en ? " " : ""), found: L2.ts[i][1].map(words).join(en ? " " : ""), k: r.k })) };
@@ -676,7 +683,7 @@
   /* ---------- 0.7.37: several chains on one time axis ----------
      A row per chain. A full dot is a step it has reached, on its day, with the step's name; an outlined, dashed one is a date the project or a
      draft has named, as long as the time that date can mean (Q1 2027 is three months); the vertical line is the day of the data. Names that
-     would run into each other move apart and keep a thin line to their dot. What has no date says so; nothing is placed by guess */
+     would run into each other move apart and keep a thin line to their dot. Only days on record are drawn; nothing is placed by guess */
   const dayFull = (d, now) => (!zh() || (d.slice(0, 4) === now.slice(0, 4) && d.length === 10) ? dayOf(d, now) : `${+d.slice(0, 4)} 年${d.length > 4 ? ` ${+d.slice(5, 7)} 月` : ""}${d.length > 7 ? ` ${+d.slice(8, 10)} 日` : ""}`);
   const ymd = (d, end) => { const m = /^(\d{4})(?:-(\d\d))?(?:-(\d\d))?$/.exec(d); return Date.UTC(+m[1], m[2] ? +m[2] - 1 + (end && !m[3] ? 1 : 0) : end ? 12 : 0, m[3] ? +m[3] : 1) / 864e5 - (end && !m[3] ? 1 : 0); };
   function stepsCard(x, W, H, job, o) {
@@ -711,9 +718,8 @@
     fnt(x, 500, tk, 0, RUN); let edge = Infinity; const used = [];
     marks.sort((a, b) => a[0] - b[0]);
     for (const [t, l] of marks.slice().reverse()) { const tw = x.measureText(l).width, L0 = Math.max(X0 - r0, Math.min(at(t) - tw / 2, W - pad - tw)); used.push([t, l, L0, L0 + tw + 22 <= edge]); if (L0 + tw + 22 <= edge) edge = L0; }
-    used.forEach(([t, l, L0, show]) => { if (brk && !show) return; x.strokeStyle = C.dark; x.lineWidth = 2; x.beginPath(); x.moveTo(at(t), top); x.lineTo(at(t), base); x.stroke(); if (show) { x.fillStyle = C.label; text(x, l, L0, bottom - 2); } });
-    handle(x, X0, top, X1 - X0, base - top);
-    const out = [], boxes = []; /* boxes: what the line of today goes behind */
+    used.forEach(([, l, L0, show]) => { if (show) { x.fillStyle = C.label; text(x, l, L0, bottom - 2); } });
+    const out = [], boxes = []; /* boxes: the words, dots and bars the lines of the years and of today go behind */
     R.forEach((r, i) => {
       const Y = top + i * RH, on = r.s >= 4, tone = on ? TONE.yes[0] : TONE.no[0]; if (i) { x.fillStyle = C.dark; x.fillRect(pad, Y, CW, 2); }
       /* one step smaller where the row is low (five chains); what is left over is shared out between the lines */
@@ -721,7 +727,7 @@
       const [nIc, np, lp0, gp0, r0] = kinds.find((k) => RH - k[0] - k[2] * 0.95 - k[4] * 2 - k[3] >= need * (sq ? 8 : 6)) || kinds[kinds.length - 1]; let lp = lp0; const gp = gp0;
       const over = RH - nIc - lp * 0.95 - r0 * 2 - gp, sl = Math.max(2, Math.min(over / need, sq ? 16 : 12)), nY = Y + sl + Math.max(0, (over - sl * need) / 2), ly = nY + (sq ? nIc + sl : 0) + lp * 0.86, cy = ly + lp * 0.09 + sl + r0, gy = cy + r0 + sl + gp * 0.84;
       /* who it is, and where it stands now */
-      if (sq) { mark(x, r.id, pad, nY, nIc, false); fnt(x, 700, np, -0.3); x.fillStyle = C.ink; text(x, r.n, pad + nIc + 14, nY + nIc / 2 + np * 0.35); fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; x.textAlign = "right"; text(x, r.w, W - pad, nY + nIc / 2 + sp * 0.35); boxes.push([W - pad - x.measureText(r.w).width, W - pad, nY, nY + nIc]); x.textAlign = "left"; }
+      if (sq) { mark(x, r.id, pad, nY, nIc, false); fnt(x, 700, np, -0.3); x.fillStyle = C.ink; text(x, r.n, pad + nIc + 14, nY + nIc / 2 + np * 0.35); boxes.push([pad, pad + nIc + 14 + x.measureText(r.n).width, nY, nY + nIc]); fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; x.textAlign = "right"; text(x, r.w, W - pad, nY + nIc / 2 + sp * 0.35); boxes.push([W - pad - x.measureText(r.w).width, W - pad, nY, nY + nIc]); x.textAlign = "left"; }
       else { const nIc = mIc, my = Y + (RH - nIc) / 2; mark(x, r.id, pad, my, nIc, false); let p = mp; for (; p > fl; p--) { fnt(x, 700, p, -0.3); if (x.measureText(r.n).width <= LW - nIc - 40) break; } 
         /* a name longer than the column takes two lines, broken between words, never cut */
         const room = LW - nIc - 28, ws = r.n.split(" "); let n1 = ws.length; while (n1 > 1 && x.measureText(ws.slice(0, n1).join(" ")).width > room) n1--; const nl = [ws.slice(0, n1).join(" "), ws.slice(n1).join(" ")].filter(Boolean); if (nl.some((l) => x.measureText(l).width > room + 14)) CUTS.push(r.n);
@@ -731,7 +737,7 @@
       const said = []; let lx = null;
       if (r.m.length) {
         const ds = r.m.map(([l, d, k]) => ({ l, d, k, X: at(ymd(d)) })), last = ds[ds.length - 1]; lx = last.X;
-        x.fillStyle = done; if (ds.length > 1) { rr(x, ds[0].X, cy - 4, last.X - ds[0].X, 8, 4); x.fill(); }
+        x.fillStyle = done; if (ds.length > 1) { rr(x, ds[0].X, cy - 4, last.X - ds[0].X, 8, 4); x.fill(); boxes.push([ds[0].X, last.X, cy - 4, cy + 4]); }
         /* labels: over their dots, moved apart where they would meet */
         const lay = () => { fnt(x, 500, lp, 0, RUN); ds.forEach((d) => { fnt(x, 700, lp, 0, RUN); d.a = x.measureText(d.l).width + lp * 0.32; fnt(x, 500, lp, 0, RUN); d.w = d.a + x.measureText(dayFull(d.d, now)).width; d.p = Math.max(X0 - r0, Math.min(d.X - d.w / 2, X1 + r0 - d.w)); }); const G = 26;
           for (let t = 0; t < 40; t++) for (let q = 1; q < ds.length; q++) { const o2 = ds[q - 1].p + ds[q - 1].w + G - ds[q].p; if (o2 > 0.5) { ds[q - 1].p = Math.max(X0 - r0, ds[q - 1].p - o2 / 2); ds[q].p = Math.min(X1 + r0 - ds[q].w, ds[q].p + o2 / 2); } }
@@ -741,20 +747,21 @@
         ds.forEach((d) => { const c1 = d.k >= 4 ? yes : done, off = d.X < d.p ? d.p - d.X : Math.max(0, d.X - d.p - d.w); if (off > 4 && off < 34) { /* further away a line would run flat under the words: their order and the colour of a step in use tell which is which */ const ex = d.X < d.p ? d.p + 8 : d.p + d.w - 8; x.strokeStyle = C.label; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ex, ly + 6); x.lineTo(d.X, cy - r0); x.stroke(); }
           x.fillStyle = C.bg; x.beginPath(); x.arc(d.X, cy, r0 + 3, 0, 7); x.fill(); x.fillStyle = c1; x.beginPath(); x.arc(d.X, cy, r0, 0, 7); x.fill();
           fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; x.fillText(d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; x.fillText(dayFull(d.d, now), d.p + d.a, ly); TEXTS.push(`${d.l} ${dayFull(d.d, now)}`); said.push(`${d.l} ${dayFull(d.d, now)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
-      } else if (r.z) { fnt(x, 500, lp, 0, RUN); x.fillStyle = C.label; text(x, r.z, X0 - r0, ly); said.push(r.z); }
-      /* under the line: the goal, and on the left what has no date */
-      let gx = X1 + r0, noW = 0; if (r.no) { fnt(x, 500, gp, 0, RUN); noW = x.measureText(r.no).width; }
+      } else if (r.z) { fnt(x, 500, lp, 0, RUN); x.fillStyle = C.label; text(x, r.z, X0 - r0, ly); boxes.push([X0 - r0, X0 - r0 + x.measureText(r.z).width, ly - lp, ly + lp * 0.3]); said.push(r.z); }
+      /* under the line: the date it has published */
+      let gx = X1 + r0;
       if (r.g) { const g = r.g; if (g.a) { const a = at(ymd(g.a)), b = Math.max(a, at(ymd(g.b, true))), A = Math.min(a + r0, X1), Bx = Math.max(A, Math.min(b - r0, X1));
           if (lx != null && A - r0 > lx + r0) { x.save(); x.strokeStyle = goal; x.lineWidth = 3; x.setLineDash([6, 7]); x.beginPath(); x.moveTo(lx + r0 + 3, cy); x.lineTo(A - r0, cy); x.stroke(); x.restore(); }
           ring(A, Bx, cy, r0); boxes.push([A - r0, Bx + r0, cy - r0, cy + r0]); gx = (A + Bx) / 2; }
-        let ok = false; const lim = X1 + r0 - (X0 - r0) - (noW ? noW + 30 : 0);
-        for (const t of g.t) { for (let p = gp; p >= fl && !ok; p--) { const l = flow(x, t, 9999, (m) => ({ wt: m === "[" ? 700 : 500, px: p, sp: 0, fam: RUN, fill: m === "[" ? goal : C.ink2 }), true); const tw = l && widthOf(x, l[0]); if (tw <= lim) { ok = true; const tx = Math.max(X0 - r0 + (noW ? noW + 30 : 0), Math.min(gx - tw / 2, X1 + r0 - tw)); drawLines(x, l, tx, gy, gp); boxes.push([tx, tx + tw, gy - gp, gy + gp * 0.3]); said.push(words(l[0])); } } if (ok) break; }
+        let ok = false; const lim = X1 + r0 - (X0 - r0);
+        for (const t of g.t) { for (let p = gp; p >= fl && !ok; p--) { const l = flow(x, t, 9999, (m) => ({ wt: m === "[" ? 700 : 500, px: p, sp: 0, fam: RUN, fill: m === "[" ? goal : C.ink2 }), true); const tw = l && widthOf(x, l[0]); if (tw <= lim) { ok = true; const tx = Math.max(X0 - r0, Math.min(gx - tw / 2, X1 + r0 - tw)); drawLines(x, l, tx, gy, gp); boxes.push([tx, tx + tw, gy - gp, gy + gp * 0.3]); said.push(words(l[0])); } } if (ok) break; }
         if (!ok) CUTS.push(`${r.n}: ${PQSay.plain(g.t[g.t.length - 1])}`); }
-      if (r.no) { fnt(x, 500, gp, 0, RUN); x.fillStyle = C.label; text(x, r.no, X0 - r0, gy); said.push(r.no); }
       out.push({ id: r.id, name: r.n, step: r.w, lines: said });
     });
-    /* today, in the gaps the words and dots leave */
-    { const nx = at(N0); let a = top; for (const [, , b0, b1] of boxes.filter((b) => b[0] - 6 < nx && b[1] + 6 > nx).sort((p, q) => p[2] - q[2]).concat([[0, 0, base, base]])) { if (b0 - 3 > a + 4) nowLine(nx, a, b0 - 3); a = Math.max(a, b1 + 3); } }
+    /* the years and today, only in the gaps the words, dots and bars leave: no line runs through a word */
+    const gaps = (X, line) => { let a = top; for (const [, , b0, b1] of boxes.filter((b) => b[0] - 8 < X && b[1] + 8 > X).sort((p, q) => p[2] - q[2]).concat([[0, 0, base + 3, base]])) { if (b0 - 3 > a + 4) line(X, a, b0 - 3); a = Math.max(a, b1 + 3); } };
+    used.forEach(([t, , , show]) => { if (!brk || show) gaps(at(t), (X, a, b) => { x.strokeStyle = C.dark; x.lineWidth = 2; x.beginPath(); x.moveTo(X, a); x.lineTo(X, b); x.stroke(); }); });
+    gaps(at(N0), nowLine);
     if (brk) { const by2 = base; x.save(); x.strokeStyle = C.label; x.lineWidth = 2; for (const q of [-4, 4]) { x.beginPath(); x.moveTo(brk + q - 5, by2 + 6); x.lineTo(brk + q + 5, by2 - 10); x.stroke(); } x.restore(); }
     BOARD = { rows: out }; ALT = `${PQSay.plain(o.h)}${en ? ". " : "。"}${out.map((r) => (en ? `${r.name}, ${r.step}: ${r.lines.join("; ")}.` : `${r.name}，${r.step}：${r.lines.join("；")}。`)).join(en ? " " : "")}`;
   }
