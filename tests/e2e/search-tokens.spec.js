@@ -16,6 +16,17 @@ test.describe('Search: tokens and near misses', () => {
     });
   }
 
+  test('USDT: TRON is named first; "usdt trc20" finds TRON itself, in the table and in the box that Enter opens (0.7.41)', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    await page.locator('#q').fill('usdt');
+    await expect(page.locator('#tbody tr.none .tok a').first()).toHaveAttribute('href', /\/chains\/tron\/$/);
+    await page.locator('#q').fill(lang === 'zh' ? '泰达币 trc20' : 'USDT-TRC20');
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1); await expect(page.locator('#tbody tr.row[data-id="tron"]')).toHaveCount(1);
+    await page.locator('#q').fill(''); await page.goto(u(''));
+    const box = page.locator('.check input').first(); await box.fill('usdt trc20'); await box.press('Enter');
+    await expect(page).toHaveURL(/\/chains\/tron\/$/);
+  });
+
   test('"shib" finds nothing in a chain list (it was inside the pinyin of Dash); a real prefix and a real ticker still find their chain', async ({ page, u }) => {
     await page.goto(u(''));
     await page.locator('#q').fill('dash');
