@@ -268,6 +268,20 @@
      "zh": "更正：现在这一步的日期是 2026-01-12，即公布以 Falcon 为主的策略那天；页面原来写没有查到日期。"
     }
    ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "the developer kit has the newer script",
+    "zh": "开发包已有新脚本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the developer kit merged the newer WOTS+ script on 24 December 2026; the page said its pull request was open.",
+     "zh": "更正：开发包 2026-12-24 已合并较新的 WOTS+ 脚本；页面原来写 PR 还没合并。"
+    }
+   ]
   }
  ]
 }

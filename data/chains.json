@@ -13160,8 +13160,8 @@
      "since_date": "2026-12-02",
      "source": "https://github.com/dashpay/platform/pull/6354",
      "note": {
-      "en": "Dash Platform identities and, since 6 December, Platform addresses; in prerelease v5.2.0-dev.1, not in a stable release.",
-      "zh": "Dash Platform 的身份，12 月 6 日起也用于 Platform 地址；在预发布版 v5.2.0-dev.1 里，还没有正式版。"
+      "en": "Dash Platform identities and addresses, alone or together with ECDSA P-384 (#6582, both must verify); in prerelease v5.2.0-dev.1, not in a stable release.",
+      "zh": "Dash Platform 的身份和地址都能用，可以单独用，也可以和 ECDSA P-384 一起用（#6582，两个签名都要通过）；已进预发布版 v5.2.0-dev.1，还没进正式版。"
      }
     },
     {
@@ -27966,8 +27966,8 @@
      "since_date": "2026-12-08",
      "source": "https://github.com/bsv-blockchain/ts-stack/pull/1858",
      "note": {
-      "en": "Holders, through locking scripts, next to ECDSA. A key signs once. The Association's wallet code moved to a newer script, for RFC 8391, on 22 December (off by default); the developer kit's pull request is still open. Not audited.",
-      "zh": "持币人通过锁定脚本使用，和 ECDSA 一起签。一把密钥只签一次。协会的钱包代码 12 月 22 日已换成 RFC 8391 版本的新脚本（默认关闭），开发包的 PR 还没合并。没有审计。"
+      "en": "Holders, through locking scripts, next to ECDSA. A key signs once. The Association's wallet code moved to a newer script, for RFC 8391, on 22 December (off by default); the developer kit merged it on 24 December, with no package released yet. Not audited.",
+      "zh": "持币人通过锁定脚本使用，和 ECDSA 一起签。一把密钥只签一次。协会的钱包代码 12 月 22 日已换成 RFC 8391 版本的新脚本（默认关闭），开发包 12 月 24 日也合并了，还没发新版。没有审计。"
      }
     },
     {
