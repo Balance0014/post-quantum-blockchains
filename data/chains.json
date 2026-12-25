@@ -30200,7 +30200,7 @@
      "type": "code",
      "grade": "primary",
      "name": "The BSV Association's software kit adds locking scripts that need an ECDSA signature plus WOTS+ or SLH-DSA-SHA2-128s (@bsv/templates 2.4.0). A vault built on them was merged into its wallet code on 16 December, off by default.",
-     "zh": "BSV 协会的开发包加入了锁定脚本：除 ECDSA 签名外，还要 WOTS+ 或 SLH-DSA-SHA2-128s 签名（@bsv/templates 2.4.0）。用它们做的保险库 12 月 16 日合并进协会的钱包代码，默认关闭。",
+     "zh": "BSV 协会的开发包加入了锁定脚本，在 ECDSA 签名之上再加 WOTS+ 或 SLH-DSA-SHA2-128s 签名（@bsv/templates 2.4.0）。用它们做的保险库 12 月 16 日合并进协会的钱包代码，默认关闭。",
      "status": {
       "en": "Released for developers; the wallet vault is off by default",
       "zh": "已发布给开发者；钱包里的保险库默认关闭"

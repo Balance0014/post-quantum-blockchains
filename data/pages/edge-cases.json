@@ -326,8 +326,8 @@
     "zh": "2026-11-30 的格密码论文，会不会让 ML-DSA 链失效？"
    },
    "tl": {
-    "en": "Not now: the authors themselves say their algorithms are not practical against ML-DSA. No stage and no NIST status changes.",
-    "zh": "目前不会：论文作者自己写明，这些算法用来对付 ML-DSA 并不实用。阶段和 NIST 状态都不变。"
+    "en": "Not now: the authors call them impractical against ML-DSA. Stages and NIST status stay.",
+    "zh": "目前不会：作者写明，拿来对付 ML-DSA 不实用。阶段和 NIST 状态不变。"
    },
    "body": [
     {

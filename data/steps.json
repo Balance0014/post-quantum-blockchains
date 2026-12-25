@@ -360,7 +360,7 @@
    "now": {
     "date": "2025-10-24",
     "url": "https://github.com/monero-project/research-lab/issues/151",
-    "en": "A core developer asked the Research Lab which post-quantum encryption the planned Jamtis addresses should use. It is still research: no proposal is adopted and there is no code.",
+    "en": "A core developer opened a discussion at the Research Lab: which post-quantum encryption should the planned Jamtis addresses use? It is still research: no proposal is adopted and there is no code.",
     "zh": "一位核心开发者在研究实验室发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。现在还是研究，没有被采纳的提案，也没有代码。"
    }
   },
@@ -1658,7 +1658,7 @@
     "1": {
      "date": "2026-01-09",
      "url": "https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
-     "zh": "Sei Labs 公布分析：Sei Giga 改用 ML-DSA 签名的代价。",
+     "zh": "Sei Labs 发表分析：Sei Giga 改用 ML-DSA 签名的代价。",
      "en": "Sei Labs published an analysis of what ML-DSA signatures would cost Sei Giga."
     }
    },
@@ -1855,7 +1855,7 @@
       "zh": "2027-02-15 前"
      },
      "by": {
-      "en": "from the draft AEP-97",
+      "en": "per draft AEP-97",
       "zh": "草案 AEP-97 里写的"
      }
     },
@@ -1873,7 +1873,7 @@
      },
      "by": {
       "zh": "草案 AEP-97 里写的",
-      "en": "from the draft AEP-97"
+      "en": "per draft AEP-97"
      }
     }
    ],
@@ -2129,7 +2129,7 @@
     "date": "2017-07-18",
     "url": "https://github.com/neo-project/docs/commit/4afde9e5a7f6e69a10040c3158d8fc706fde3cd3",
     "en": "Neo's white paper has a section on NeoQS, a lattice-based mechanism; it was never built. Checks for post-quantum signatures were merged on 18 December 2026; the hard fork that turns them on has no date.",
-    "zh": "Neo 的白皮书有专门一节写抗量子机制 NeoQS，后来没有做出来。抗量子验签功能于 2026-12-18 合并，启用它的硬分叉还没定哪天。"
+    "zh": "Neo 的白皮书有一节专讲 NeoQS（抗量子机制），后来没有做出来。抗量子验签功能于 2026-12-18 合并，启用它的硬分叉还没定哪天。"
    }
   },
   "zano": {
