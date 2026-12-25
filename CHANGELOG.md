@@ -11,6 +11,15 @@ Two new pictures in the image maker, five small improvements to the site, and te
 - Image maker: "What a project said, and what we found" sets a project's own words beside what the code, the network or the documents show. 15 chains have it; each pair was read against its original by someone who had not written it.
 - Image maker: the steps of up to six chains on one time line, for every listed chain.
 
+**Changed**
+
+- Search: a coin without a page here gets the reason, when we know it, and the way to have a chain listed.
+- Menu: the progress board has its own entry under Tracker.
+- Header: the search button stays at every width and text size, and the menu no longer runs into the name of the site when text is enlarged.
+- Updates page: about a quarter of its former size. Each month has its own page; "Show all" and links to older entries still work.
+- Updates page, progress only: twelve entries at first, as intended, also after a busy day.
+- Ethereum and Conflux: a developer network is introduced as a test network for developers.
+
 **Data**
 
 - Solana: SIMD-0550 passed a governance vote on 28 August 2026 and is not active; the page still called it in review. New in the timeline: experimental releases of Web3.js that sign with ML-DSA-44, and demo code for a registry of backup keys. The stage stays 3.
