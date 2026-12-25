@@ -35,9 +35,19 @@
      "zh": "补上 2026-12-24：从主网第 4,924,700 个区块起，验证者每一票都在 Ed25519 之外带 ML-DSA-65。"
     },
     {
+     "field": "timeline",
+     "en": "Added 11 December 2026: Quantum Vault opens on the testnet, with an SLH-DSA-SHA2-128s recovery key.",
+     "zh": "补上 2026-12-11：量子保险库在测试网开放，备用密钥用 SLH-DSA-SHA2-128s。"
+    },
+    {
      "field": "latest",
      "en": "Now 24 December 2026.",
      "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: EVM transactions have needed a post-quantum-signed window since 25 September 2026 (block 2,981,742). We had written 20 September.",
+     "zh": "更正：EVM 交易要在抗量子签名打开的窗口内才被接受，是从 2026-09-25（第 2,981,742 个区块）起；原来写成 2026-09-20。"
     }
    ]
   },
@@ -95,6 +105,44 @@
      "field": "data",
      "en": "The page said the finality votes were not read by us. They are now: Ed25519 at block 9,744,896, ML-DSA-44 at block 9,745,408 (17 December 2026) and since. The stage stays 4.",
      "zh": "页面原来写终局投票没有读。现在读到了：第 9,744,896 个区块还是 Ed25519，第 9,745,408 个区块（2026-12-17）起是 ML-DSA-44。阶段仍为 4。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "ML-DSA and Falcon-512 accounts on the preview network",
+    "zh": "预览网络有了 ML-DSA 和 Falcon-512 账户"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: FNet moves to version fnet6; we read payments signed with ML-DSA and Falcon-512 keys there.",
+     "zh": "补上 2026-12-24：FNet 换到 fnet6 版；我们在上面读到用 ML-DSA 和 Falcon-512 密钥签名的付款。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 accounts on in devnet",
+    "zh": "ML-DSA-44 账户在开发网打开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: flags 133 and 134 are on in devnet, off on testnet and mainnet.",
+     "zh": "补上 2026-12-24：133 号和 134 号开关在开发网打开，测试网和主网没有打开。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
     }
    ]
   }

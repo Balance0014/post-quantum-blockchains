@@ -6543,11 +6543,12 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Falcon-1024 (deterministic variant, pre-FIPS 206), opt-in accounts; State Proofs also Falcon-1024",
-    "zh": "Falcon-1024（确定性签名变体，早于 FIPS 206 定稿），账户可选；状态证明同样使用 Falcon-1024"
+    "en": "Falcon-1024 (deterministic variant, pre-FIPS 206), opt-in accounts; State Proofs also Falcon-1024; ML-DSA and Falcon-512 accounts on the preview network FNet",
+    "zh": "Falcon-1024（确定性签名变体，早于 FIPS 206 定稿），账户可选；状态证明同样使用 Falcon-1024；预览网络 FNet 上另有 ML-DSA 和 Falcon-512 账户"
    },
    "algo_chips": [
-    "falcon"
+    "falcon",
+    "fips204"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS)",
@@ -6567,13 +6568,13 @@
     "zh": "共识参与密钥仍使用传统算法。Algorand 官方文档写明：约一半的应用地址和多签地址落在 Ed25519 曲线上，应用地址也没有任何提醒；不管所有者用什么密钥，量子计算机都可能伪造这些地址的签名。项目计划在 2027 年第一季度晚些时候，给现有的应用账户和 LogicSig 账户加上保护。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "go-algorand v5.1.2 adds groundwork for ML-DSA native accounts, not yet enabled; no protocol upgrade.",
-    "zh": "go-algorand v5.1.2 加入 ML-DSA 原生账户的基础代码，尚未启用；没有协议升级。",
+    "date": "2026-12-24",
+    "text": "FNet, Algorand's public preview network, moves to version fnet6 at block 27,796,284 (09:48 UTC). Block 27,796,324 holds payments signed with ML-DSA-44, ML-DSA-65, ML-DSA-87 and Falcon-512 keys: we read the keys and signatures, and did not verify them. Algorand plans this release for January.",
+    "zh": "Algorand 的公开预览网络 FNet 在第 27,796,284 个区块（09:48 UTC）换到 fnet6 版。第 27,796,324 个区块里有用 ML-DSA-44、ML-DSA-65、ML-DSA-87 和 Falcon-512 密钥签名的付款：密钥和签名我们都读到了，没有验算。Algorand 计划 1 月发布这一版。",
     "pq": "core",
     "news": {
-     "en": "Algorand's software added groundwork for quantum-resistant ML-DSA accounts; not yet enabled.",
-     "zh": "Algorand 软件加入了抗量子 ML-DSA 账户的基础功能；尚未启用。"
+     "en": "Algorand began testing quantum-resistant ML-DSA accounts on its public preview network.",
+     "zh": "Algorand 在公开预览网络上开始试用抗量子 ML-DSA 账户。"
     }
    },
    "milestones": [
@@ -6707,10 +6708,48 @@
       "en": "Algorand's software added groundwork for quantum-resistant ML-DSA accounts; not yet enabled.",
       "zh": "Algorand 软件加入了抗量子 ML-DSA 账户的基础功能；尚未启用。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "FNet, Algorand's public preview network, moves to version fnet6 at block 27,796,284 (09:48 UTC). Block 27,796,324 holds payments signed with ML-DSA-44, ML-DSA-65, ML-DSA-87 and Falcon-512 keys: we read the keys and signatures, and did not verify them. Algorand plans this release for January.",
+     "zh": "Algorand 的公开预览网络 FNet 在第 27,796,284 个区块（09:48 UTC）换到 fnet6 版。第 27,796,324 个区块里有用 ML-DSA-44、ML-DSA-65、ML-DSA-87 和 Falcon-512 密钥签名的付款：密钥和签名我们都读到了，没有验算。Algorand 计划 1 月发布这一版。",
+     "status": {
+      "en": "On the preview network; not on mainnet",
+      "zh": "预览网络已有；主网没有"
+     },
+     "source_url": "https://fnet-api.4160.nodely.dev/v2/blocks/27796324",
+     "verified": true,
+     "extra_sources": [
+      "https://fnet-api.4160.nodely.dev/v2/blocks/27796284?header-only=true",
+      "https://x.com/Algorand/status/2136056134327054371"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Algorand began testing quantum-resistant ML-DSA accounts on its public preview network.",
+      "zh": "Algorand 在公开预览网络上开始试用抗量子 ML-DSA 账户。"
+     }
     }
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-24",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Algorand says its preview network FNet now supports 9 native signing methods, Falcon-512 and ML-DSA among them, as a first look at January.",
+      "zh": "Algorand 称预览网络 FNet 现在支持 9 种原生签名方式，含 Falcon-512 和 ML-DSA，这是 1 月版本的预览。"
+     },
+     "url": "https://x.com/Algorand/status/2136056134327054371",
+     "checked": "2026-12-25"
+    },
     {
      "date": "2026-12-23",
      "who": "Algorand",
@@ -6946,7 +6985,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -7000,6 +7039,79 @@
       "zh": "Falcon 的确定性（去随机化）扩展，有自己的规范；不是 FN-DSA，FIPS 206 尚未定稿。状态证明也在默克尔签名算法里用 Falcon-1024。默认仍是 Ed25519，共识投票密钥仍是传统算法。"
      },
      "param_tag": "pre"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "FNet, 2026-12-24",
+      "zh": "FNet，2026-12-24"
+     },
+     "since_date": "2026-12-24",
+     "source": "https://github.com/algorand/go-algorand/pull/6822",
+     "note": {
+      "en": "Native accounts on the preview network FNet. Not on mainnet.",
+      "zh": "预览网络 FNet 上的原生账户。主网没有。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "FNet, 2026-12-24",
+      "zh": "FNet，2026-12-24"
+     },
+     "since_date": "2026-12-24",
+     "source": "https://github.com/algorand/go-algorand/pull/6822",
+     "note": {
+      "en": "Native accounts on the preview network FNet. Not on mainnet.",
+      "zh": "预览网络 FNet 上的原生账户。主网没有。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "FNet, 2026-12-24",
+      "zh": "FNet，2026-12-24"
+     },
+     "since_date": "2026-12-24",
+     "source": "https://github.com/algorand/go-algorand/pull/6822",
+     "note": {
+      "en": "Native accounts on the preview network FNet. Not on mainnet.",
+      "zh": "预览网络 FNet 上的原生账户。主网没有。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (897 B, about 616 B)",
+     "param_std": false,
+     "param_tag": "pre",
+     "track": "pre3",
+     "role": "testnet",
+     "since": {
+      "en": "FNet, 2026-12-24",
+      "zh": "FNet，2026-12-24"
+     },
+     "since_date": "2026-12-24",
+     "source": "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
+     "note": {
+      "en": "Native accounts on the preview network FNet. Not on mainnet, and not FN-DSA.",
+      "zh": "预览网络 FNet 上的原生账户。主网没有；也不是 FN-DSA。"
+     }
     }
    ],
    "intro": {
@@ -10652,8 +10764,8 @@
    },
    "audit": {
     "value": "none_found",
-    "en": "No independent audit was found; the ML-DSA-65 code is a modified PQClean copy whose upstream version is not recorded.",
-    "zh": "没有找到独立审计；ML-DSA-65 代码是改动过的 PQClean 副本，没有记录上游版本。",
+    "en": "No audit report was found. The white paper says the consensus code had an external security review, but names no reviewer. The ML-DSA-65 code is a modified PQClean copy whose upstream version is not recorded.",
+    "zh": "没有找到审计报告。白皮书说共识代码做过外部审查，没有写是谁做的。ML-DSA-65 代码是改动过的 PQClean 副本，没有记录上游版本。",
     "source_url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/pqcrypto/ml-dsa-65/PQCLEAN",
     "grade": "primary"
    },
@@ -24426,7 +24538,8 @@
     "zh": "混合签名：经典签名 + ML-DSA-87（FIPS 204），两者都必需"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS) · CometBFT",
@@ -24460,8 +24573,8 @@
     }
    },
    "stage_basis": {
-    "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature. Since 20 September 2026, EVM transactions are accepted only in a window that a post-quantum-signed message opens.",
-    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；自 2026-09-20 起，EVM 交易只在抗量子签名消息打开的窗口内才被接受。"
+    "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature. Since 25 September 2026, EVM transactions are accepted only in a window that a post-quantum-signed message opens.",
+    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；自 2026-09-25 起，EVM 交易只在抗量子签名消息打开的窗口内才被接受。"
    },
    "pq_mainnet_since": {
     "date": "2026-06-29",
@@ -24500,6 +24613,29 @@
      "news": {
       "en": "QoreChain launched its mainnet, a chain with a quantum-resistant signature module.",
       "zh": "QoreChain 主网上线，这条链带有抗量子签名模块。"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Quantum Vault opens on the public testnet (proposal 75): withdrawals wait for a delay, and an offline SLH-DSA-SHA2-128s key can move the coins to a fixed recovery address. We read such a recovery of 20 December in testnet block 12,213,369. On mainnet no vault can be created yet.",
+     "zh": "量子保险库在公共测试网开放（提案 75）：取款要等一段时间；离线保存的 SLH-DSA-SHA2-128s 密钥可以把币转到事先定好的地址。12 月 20 日的一次这种转移，我们在测试网第 12,213,369 个区块读到了。主网还不能新建。",
+     "status": {
+      "en": "Open on the testnet; closed on mainnet",
+      "zh": "测试网已开放；主网未开放"
+     },
+     "source_url": "https://github.com/qorechain/qorechain-docs/blob/main/docs/user-guide/quantum-vault.md",
+     "verified": true,
+     "extra_sources": [
+      "https://api-testnet.qore.host/cosmos/gov/v1/proposals/75",
+      "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/B33E11A4E19F4A98A240734A8DD021BA46580B9BE6AD0491E059EA2A095FE6C9",
+      "https://api.qore.host/qorechain/qvault/v1/params"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "QoreChain opened a vault with a quantum-resistant recovery key on its testnet.",
+      "zh": "QoreChain 在测试网开放了用抗量子密钥做备用的保险库。"
      }
     },
     {
@@ -24578,17 +24714,6 @@
       "zh": "媒体/新闻稿说法；未在链上核对。"
      },
      "url": "https://www.manilatimes.net/2026/07/04/tmt-newswire/globenewswire/blockchains-first-fully-post-quantum-transaction-just-settled-on-mainnet-here-is-the-hash/2378423"
-    },
-    {
-     "claim": {
-      "en": "A full \"quantum vault\" cycle on the QoreChain testnet, ending in an emergency recovery with a post-quantum key (QoreChain X post of 12 Dec 2026).",
-      "zh": "QoreChain 的 X 帖（2026-12-12）称测试网上跑通量子保险库完整流程，最后用抗量子密钥做紧急恢复。"
-     },
-     "reason": {
-      "en": "The project documents the vault: open on testnet since 11 December, closed to new vaults on mainnet. We found no record of this full cycle.",
-      "zh": "项目文档写了这个保险库：测试网 12 月 11 日起开放，主网还不能新建。没有找到这次完整流程的记录。"
-     },
-     "url": "https://github.com/qorechain/qorechain-docs/blob/main/docs/user-guide/quantum-vault.md"
     }
    ],
    "x_talk": [
@@ -24785,8 +24910,8 @@
      "since_tag": "genesis",
      "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/pqc/src/dilithium.rs#L8",
      "note": {
-      "en": "Required together with the classical signature. EVM transactions need it only since v3.2.0 (2026-09-20); before that the EVM lane did not check it.",
-      "zh": "要和传统签名一起提供。EVM 交易自 v3.2.0（2026-09-20）起才要求；此前 EVM 通道不检查。"
+      "en": "Required together with the classical signature. EVM transactions need it only since v3.2.0 (2026-09-25); before that the EVM lane did not check it.",
+      "zh": "要和传统签名一起提供。EVM 交易自 v3.2.0（2026-09-25）起才要求；此前 EVM 通道不检查。"
      }
     },
     {
@@ -24805,6 +24930,24 @@
      "note": {
       "en": "Validators only, next to Ed25519. All 8 mainnet validators sign with it; the testnet has since 9 December 2026.",
       "zh": "只有验证者用，和 Ed25519 一起签。主网 8 个验证者都在用；测试网从 2026-12-09 起用。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Testnet proposal 75, 2026-12-11",
+      "zh": "测试网提案 75，2026-12-11"
+     },
+     "since_date": "2026-12-11",
+     "source": "https://github.com/qorechain/qorechain-docs/blob/main/docs/user-guide/quantum-vault.md",
+     "note": {
+      "en": "Recovery key of the Quantum Vault only. The mainnet has the code; new vaults are closed there.",
+      "zh": "只用作量子保险库的备用密钥。主网已有这部分代码，还不能新建保险库。"
      }
     }
    ],
@@ -26168,13 +26311,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "aptos-core pull request #21279 is merged: the official command-line tool can create accounts with an SLH-DSA-SHA2-128s or ML-DSA-44 key, sign with them, and rotate an existing account to one. Until flag 133 is on, it refuses ML-DSA-44 keys.",
-    "zh": "aptos-core 合并 PR #21279：官方命令行工具可以用 SLH-DSA-SHA2-128s 或 ML-DSA-44 密钥新建账户、签名，也可以把现有账户的密钥换过去。133 号开关打开之前，它拒绝 ML-DSA-44 密钥。",
+    "date": "2026-12-24",
+    "text": "Aptos devnet has ML-DSA-44 accounts (flag 133) and the contract function that checks ML-DSA-44 signatures (flag 134) switched on. We read the flags on 25 December: 133 and 134 are on in devnet, off on testnet and mainnet.",
+    "zh": "Aptos 开发网打开了 ML-DSA-44 账户（133 号开关）和验证 ML-DSA-44 签名的合约函数（134 号开关）。我们 12 月 25 日读了开关：133 号和 134 号在开发网打开，测试网和主网没有打开。",
     "pq": "core",
     "news": {
-     "en": "Aptos merged quantum-resistant accounts into its command-line tool; it is not released.",
-     "zh": "Aptos 把抗量子账户合并进官方命令行工具，尚未发布。"
+     "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on its developer network.",
+     "zh": "Aptos 在开发网打开了第二种抗量子账户（ML-DSA-44）。"
     }
    },
    "milestones": [
@@ -26379,6 +26522,27 @@
       "en": "Aptos merged quantum-resistant accounts into its command-line tool; it is not released.",
       "zh": "Aptos 把抗量子账户合并进官方命令行工具，尚未发布。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Aptos devnet has ML-DSA-44 accounts (flag 133) and the contract function that checks ML-DSA-44 signatures (flag 134) switched on. We read the flags on 25 December: 133 and 134 are on in devnet, off on testnet and mainnet.",
+     "zh": "Aptos 开发网打开了 ML-DSA-44 账户（133 号开关）和验证 ML-DSA-44 签名的合约函数（134 号开关）。我们 12 月 25 日读了开关：133 号和 134 号在开发网打开，测试网和主网没有打开。",
+     "status": {
+      "en": "On in devnet; off on testnet and mainnet",
+      "zh": "开发网已打开；测试网、主网未打开"
+     },
+     "source_url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+     "verified": true,
+     "extra_sources": [
+      "https://x.com/AptosLabs/status/2135963699496230962"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on its developer network.",
+      "zh": "Aptos 在开发网打开了第二种抗量子账户（ML-DSA-44）。"
+     }
     }
    ],
    "unverified": [
@@ -26454,7 +26618,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
@@ -26464,6 +26628,22 @@
     "date": "2026-12-21"
    },
    "x_talk": [
+    {
+     "date": "2026-12-24",
+     "who": "Aptos Labs",
+     "relation": {
+      "en": "Official Aptos Labs account",
+      "zh": "Aptos Labs 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Aptos Labs says ML-DSA-44 accounts are now enabled on devnet, next to SLH-DSA, which is live on mainnet.",
+      "zh": "Aptos Labs 称 ML-DSA-44 账户已在开发网启用；SLH-DSA 已在主网上线。"
+     },
+     "url": "https://x.com/AptosLabs/status/2135963699496230962",
+     "checked": "2026-12-25"
+    },
     {
      "date": "2026-12-23",
      "who": "Avery Ching",
@@ -26747,8 +26927,8 @@
      "since_date": "2026-12-15",
      "source": "https://github.com/aptos-labs/aptos-core/pull/21234",
      "note": {
-      "en": "Behind a separate flag (133); off on testnet and mainnet.",
-      "zh": "由另一个开关（133 号）控制；测试网和主网均未打开。"
+      "en": "Behind a separate flag (133): on in devnet, off on testnet and mainnet.",
+      "zh": "由另一个开关（133 号）控制：开发网已打开，测试网和主网未打开。"
      }
     }
    ],
