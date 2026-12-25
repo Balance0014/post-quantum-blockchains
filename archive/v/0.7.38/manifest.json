@@ -2,9 +2,9 @@
  "version": "0.7.38",
  "release": "0.7.38",
  "date": "2026-12-25",
- "fingerprint": "b001867a838f57fa",
+ "fingerprint": "3219c777f4fc2b8b",
  "cards_fingerprint": "da34ce1f78dfef85",
- "stable_fingerprint": "d98102c330307417",
+ "stable_fingerprint": "4c4b299463b4ee94",
  "pictures": false,
  "files": [
   "C01",
@@ -139,11 +139,11 @@
   "x-posts-daily.csv"
  ],
  "sha256": {
-  "SHA256SUMS": "79fec74054a7f35654b05b5e19567f6cd74a3d547b8002d35a7f8f5e71ad5205",
-  "data/chains.csv": "b85cc2c60c199213fdaee071cd4a59b8e214d5c2dbd76a861aff1a9ef531a3dd",
-  "data/chains.json": "ef98b024b420d26b36a758f6c990b84b6884fe72f970cecd9f8f630d9c82d994",
+  "SHA256SUMS": "3662f0b4f15e81d38d823b454b6b1f950dcc122d3a28297d4fcfe1799091b91f",
+  "data/chains.csv": "ed261ca418d8c8eb6c7ce091f4351a4bca3c1c9c2163e004b898b57de2defba2",
+  "data/chains.json": "cd63ea61ca514a49a97e4e02253e7ed6d727a3c7145c768daa35a20f98dae425",
   "data/chart-algorithm-map.csv": "4000f106749722c55f85358bcb8848ffdc79a9b2188993ad1326995a0e395ac8",
-  "data/chart-mainnet-since.csv": "faec0d7cd471357306dc94329712f6ee80dcf4cbb75af9b2a7dde5fc308f4770",
+  "data/chart-mainnet-since.csv": "404f091290064b0779ca5b0f8386e4f80929aa7a888270b2e0d628a5c1e91ec6",
   "data/chart-milestones-month.csv": "c78017284b39753375c22878579c4633e1d691580ab85587cd52d8ba2ad77865",
   "data/chart-top-stages.csv": "11aa2e974f5fc88cb41a2b9eaa7b94737c9e174ed03b920210e6f74848513d75",
   "data/stage-history.csv": "66e2b36e996e221fab33b78a9a4bbcd9571ef0c957c5c66531eaa9a529a4c6b6",

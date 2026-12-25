@@ -26047,6 +26047,16 @@
      "disclosure"
     ]
    },
+   "pq_mainnet_since": {
+    "date": "2026-09-07",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block of the mainnet (chain ID 1668), read from the project's own node.",
+     "zh": "主网的创世区块（链 ID 1668），从项目自己的节点读取。"
+    },
+    "source_url": "https://rpc.quantaureum.com",
+    "grade": "primary"
+   },
    "sig_sets": [
     {
      "scheme": "Dilithium",
