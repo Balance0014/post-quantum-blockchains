@@ -58,8 +58,8 @@
   },
   "bnb-chain": {
    "stage": 2,
-   "newest": "2026-12-21",
-   "steps": 11,
+   "newest": "2026-12-24",
+   "steps": 12,
    "checked": "2026-12-25",
    "rows": [
     {
@@ -99,9 +99,9 @@
      },
      "found": {
       "k": "plan",
-      "zh": "主网还没有，具体时间等官方公布。",
-      "en": "Not on mainnet yet. The exact time is still to be announced.",
-      "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+      "zh": "主网还没有；12 月 24 日它说，不会急着上主网。",
+      "en": "Not on mainnet yet. On 24 December it said it will not rush.",
+      "url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet",
       "until": "2027-01-31"
      }
     }
