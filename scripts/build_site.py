@@ -129,8 +129,10 @@ ERR_MARKER = (r'<script>(function(){var m=/^#([a-z-]+\/[\w.\/-]*)$/.exec(locatio
 
 def fail_script(texts, base, page):
     """The inline script that defines pqN (err.js) and pqE (fail.js). texts: [line, link text], or a JS expression choosing one when a
-    page holds both languages; page: the page's own path under base, all that an error count says about it."""
-    return ('<script>window.pqT=' + texts + ';window.pqP=' + json.dumps([base, page]) + ';' + re.sub(r'\s*\n\s*', '', ERR_JS + FAIL_JS) + '</script>')
+    page holds both languages; page: the page's own path under base, all that an error count says about it. None on the page where an
+    address is typed: it says "This page keeps nothing", so the counter is not on it at all."""
+    count = 'window.pqP=' + json.dumps([base, page]) + ';' + ERR_JS if page else 'window.pqN=function(){};'
+    return '<script>window.pqT=' + texts + ';' + re.sub(r'\s*\n\s*', '', count + FAIL_JS) + '</script>'
 
 # The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
 SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
@@ -4446,7 +4448,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
-        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, ('/zh/' if lang == 'zh' else '/') + rel)
+        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, None if tool else ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
         sheet = f'{base}assets/style.css?v={version}'

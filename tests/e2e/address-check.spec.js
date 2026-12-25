@@ -210,7 +210,7 @@ test.describe('The address check', () => {
     await expect(pop).toBeHidden();
   });
 
-  test('When this page breaks, the page and the kind of error are counted, and the address is in nothing that goes out or stays (0.7.41)', async ({ page, u }) => {
+  test('This page keeps nothing: broken, or with the sources out of reach, it counts nothing, and the address is in nothing that goes out or stays (0.7.41)', async ({ page, u }) => {
     const c = by('p2pkh-twin');
     await answer(page, c.id);
     // both errors carry the address in their text, one of them thrown and one a promise nobody caught
@@ -218,12 +218,15 @@ test.describe('The address check', () => {
     await p.goto(u('quantum-address-check/'));
     await check(p, c.input);
     await expect(title(p)).toBeVisible();
-    const at = (k) => ({ location: `${SITE}_/err/${k}/${u('quantum-address-check/')}`, referrer: `${ORIGIN}/` });
-    await expect.poll(() => counts.map((x) => JSON.stringify(x)).sort()).toEqual([at('range'), at('type')].map((x) => JSON.stringify(x)));
+    await expect(p.locator('.errbar a'), 'the page did break').toHaveAttribute('href', /site-problem/);
+    for (const h of HOSTS) await p.route(`${h}/**`, (r) => r.abort());
+    await check(p, c.input);
+    await expect(title(p)).toBeVisible();
+    await p.waitForTimeout(1500); // the counter of the other pages goes out right after the load
+    expect(counts, 'no count of an error').toEqual([]);
     const mine = sent.filter((s) => !HOSTS.some((h) => s.startsWith(h))); // the sources the page names do get the address
-    expect(mine.some((s) => s.includes('/_/err/'))).toBe(true);
+    expect(mine.filter((s) => /\/_\/|cloudflareinsights/.test(s)), 'no count of any kind').toEqual([]);
     expect(mine.join('\n').toLowerCase()).not.toContain(c.input.toLowerCase());
-    await expect(p.locator('.errbar a')).toHaveAttribute('href', /site-problem/);
     expect((await elsewhere(p)).toLowerCase(), 'nor in the report link, nor in this browser').not.toContain(c.input.toLowerCase());
     await p.close();
   });
