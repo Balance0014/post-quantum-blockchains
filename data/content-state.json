@@ -185,41 +185,22 @@
    "zcashfoundation/zebra": "2026-12-25"
   },
   "claims": {
-   "https://github.com/bsv-blockchain/bsv-wallet/pull/129": {
-    "chain": "bitcoin-sv",
-    "first": "2026-12-24",
-    "pr": {
-     "author_association": "COLLABORATOR",
-     "base": "master",
-     "created_at": "2026-12-19T05:09:44Z",
-     "default_branch": "master",
-     "draft": false,
-     "html_url": "https://github.com/bsv-blockchain/bsv-wallet/pull/129",
-     "number": 129,
-     "pull_request": {
-      "merged_at": "2026-12-22T07:01:34Z"
-     },
-     "state": "closed",
-     "title": "feat(vault-pqc): lock to the canonical wots-plus-rfc8391 script template"
-    },
-    "why": "merged into the main line"
-   },
-   "https://github.com/bsv-blockchain/bsv-wallet/pull/131": {
-    "chain": "bitcoin-sv",
+   "https://github.com/neo-project/neo/pull/4950": {
+    "chain": "neo",
     "first": "2026-12-25",
     "pr": {
-     "author_association": "COLLABORATOR",
-     "base": "master",
-     "created_at": "2026-12-24T19:12:09Z",
-     "default_branch": "master",
+     "author_association": "CONTRIBUTOR",
+     "base": "master-n3",
+     "created_at": "2026-12-18T11:36:59Z",
+     "default_branch": "master-n3",
      "draft": false,
-     "html_url": "https://github.com/bsv-blockchain/bsv-wallet/pull/131",
-     "number": 131,
+     "html_url": "https://github.com/neo-project/neo/pull/4950",
+     "number": 4950,
      "pull_request": {
-      "merged_at": "2026-12-24T19:35:09Z"
+      "merged_at": "2026-12-25T07:44:24Z"
      },
      "state": "closed",
-     "title": "feat(vault): host-owned terms in the enroll wizard; bulk marker check at Post-quantum setup"
+     "title": "Widen script and storage limits for post-quantum keys and signatures"
     },
     "why": "merged into the main line"
    }
@@ -246,8 +227,17 @@
    "https://github.com/celestiaorg/celestia-app/pull/9016": "2026-12-23",
    "https://github.com/dashpay/dash/pull/8420": "2026-12-24",
    "https://github.com/dashpay/platform/pull/7141": "2026-12-24",
+   "https://github.com/dashpay/platform/pull/7628": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7630": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7632": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7645": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7648": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7651": "2026-12-25",
+   "https://github.com/dashpay/platform/pull/7657": "2026-12-25",
    "https://github.com/discretecoin/discrete/pull/71": "2026-12-23",
+   "https://github.com/kaspanet/rusty-kaspa/pull/1214": "2026-12-25",
    "https://github.com/near/near-cli-rs/pull/752": "2026-12-23",
+   "https://github.com/neo-project/neo/pull/4950": "2026-12-25",
    "https://github.com/okx/xlayer-toolkit/commit/779bdf7965f3b660dd425b666684f5a185cb0123": "2026-12-23",
    "https://github.com/sei-protocol/axion/pull/479": "2026-12-24",
    "https://github.com/sei-protocol/axion/pull/481": "2026-12-24",
@@ -314,6 +304,7 @@
   "file:stellar/stellar-protocol/core/cap-0087.md": "ff56bfd8c8562d26a1cae7c274106e596766bd28",
   "file:ton-blockchain/TEPs/text/0911-post-quantum-backup-commitments.md": "6004c4a5a60fdfec88361da6d4a7fdebaa7c1613",
   "file:vechain/VIPs/vips/VIP-255.md": "5f9c82413e423bece16f9c6c1d67b5e6aff6d06e",
+  "file:zcash/zips/zips/draft-alchemydc-emergency-shielded-pool-freeze.md": "f4e1557e4d43cf3794249b196e9656488e261988",
   "file:zcash/zips/zips/zip-0048.md": "0c3ff9dad3f94b9ab25c917b5e95e24e4f6c4081",
   "file:zcash/zips/zips/zip-0218.md": "88ab88778e7832c4ce0075c5c812a4efaec88a65",
   "file:zcash/zips/zips/zip-0258.md": "c8dbb6e0488127a524c6533b90c5a81c2e649171",
@@ -343,6 +334,7 @@
   "pull:RaoFoundation/subtensor#3505": "merged:474a9c5a557496c38ab0ff06de5c0080aefee558",
   "pull:XRPLF/xrpld#8815": "36d57223e9503dcfef4175a89e5f087b66c8040d",
   "pull:XRPLF/xrpld#8825": "13fdd90817405884afb72548601b8fb1b194746a",
+  "pull:algorand/go-algorand#6822": "merged:845f370b460aa2f28d76e608dd5226339e036d1d",
   "pull:anza-xyz/solana-sdk#537": "8a23c31534d20bc819d79e5d3196a93aa5fe5569",
   "pull:aptos-labs/aptos-core#18293": "merged:919f6ed53b749b9c4cc46a7a61291141445e8e29",
   "pull:aptos-labs/aptos-core#18300": "merged:8b09ec9792389c717dd3643a8e8b7b7649361756",
@@ -418,12 +410,15 @@
   "pull:dashpay/dash#8317": "merged:79c03b117669a26371d63160b1e75e19261339f0",
   "pull:dashpay/dash#8395": "merged:a0bad7a0760ce394e0d88f319aa8aefc99e35d8d",
   "pull:dashpay/dash#8419": "merged:30f1ce55276f027edd8a269d43ff802959c2f1cb",
+  "pull:dashpay/dash#8420": "merged:28348ae79458f77d87885c836654c311e4ae5a76",
   "pull:dashpay/dips#200": "af247b6851346d236d6d5f4b21f33122c7c8528a",
   "pull:dashpay/dips#202": "dc0f8738b88b02b0e5deb7fbf19bf2ac43bc97f7",
+  "pull:dashpay/dips#208": "merged:40f54d8466e5e524f6d38038f06cd7d16bc8a832",
   "pull:dashpay/dips#212": "315c589cbe7fa0bd6cd90be61f703c9ee817b806",
   "pull:dashpay/platform#6354": "merged:db9f87c07b28c6354082cc9a26c7d1000e8fbbea",
   "pull:dashpay/platform#6510": "merged:e4d4a6c573ff2339b334e3be1d063152ca5146ef",
   "pull:dashpay/platform#6536": "merged:1b99712f05b87c2c67aad1510deb99ba4e94f8b7",
+  "pull:dashpay/platform#6552": "merged:8c02d0bd6037e027353c94affb3c267fb7301496",
   "pull:dashpay/platform#6614": "merged:b61d7dcfb52e267b93cbfdf7a7bfec431db1c2cd",
   "pull:dfinity/ic#12420": "merged:9a39bd99aefa019654fe21cb13fa0f443a17a053",
   "pull:dfinity/ic#12460": "merged:b12a8e670fb3108ea15fd3505e79fa379e87aed6",
@@ -433,7 +428,7 @@
   "pull:dogecoin/dips#12": "3ca2c1559b1831d9065607731371fc637effe8c7",
   "pull:dogecoin/dips#13": "f3d2d556c92d2b8cddc97259d1fd0e7872eb8d8f",
   "pull:dogecoin/dips#14": "afb70905a5f533324a0b907168aaf978ea617b06",
-  "pull:dogecoin/dips#15": "9e9c3accf84f67c8f0943aa84e9487d65432eb2f",
+  "pull:dogecoin/dips#15": "8cbb5ad34681d6b11cd6e98dd26d7f7300f44af9",
   "pull:ethereum/EIPs#12801": "merged:2ef6c016444afef138b2109e32f825194bb74b82",
   "pull:ethereum/EIPs#12902": "543dab7c0abff484353fc687e207602aa89a59ac",
   "pull:ethereum/EIPs#13011": "88202d4bfc8ada4e2d15c327cc3f873d81351020",
@@ -461,6 +456,7 @@
   "pull:litecoin-project/litecoin#1084": "merged:7d547e93fc1dde08f4010cd189c3b4e49211e753",
   "pull:litecoin-project/litecoin#1179": "563953e752c67af29b002fb62b362bb277a2010d",
   "pull:monad-xyz/MIPs#138": "merged:2c47d44617eee9ac49823f3e0524a591fac03154",
+  "pull:monero-project/monero#11855": "6593584400d95be9473f1e184aab460414b989fd",
   "pull:near/near-cli-rs#752": "merged:066a99b70fa9a879f996538f6bda8be306d0f339",
   "pull:near/nearcore#15731": "merged:52fd40a4fd2126771603de3ad7327ded06ee9cee",
   "pull:near/nearcore#15878": "merged:b3c6a7fec8cc4456ef8473f630e8959430fe649a",
@@ -505,6 +501,7 @@
   "pull:tronprotocol/java-tron#7149": "merged:5da5b05f8d26b1fc8e93d70f72c34296eaccca46",
   "pull:tronprotocol/java-tron#7150": "50792309fd3e4caf4dc520daf89e666bfff111fd",
   "pull:zcash/zips#1499": "b31d2534e9d2c3deb490affe4e124398962ae8bf",
+  "pull:zcash/zips#1540": "merged:75696d5e8198d0deb534e95d628f5dd6415920f6",
   "pull:zcash/zips#1542": "merged:41d18962a8202f9a19ab1d5b3bd42da5c268be0c",
   "pull:zcash/zips#1586": "merged:63fbedc72c864ba8019da03ee43d3b1e6556b1f7",
   "pull:zcash/zips#1590": "merged:09640c835cd05f00cf3ec27d9428f45c75f4a417"
@@ -515,6 +512,11 @@
   "https://eprint.iacr.org/2026/3532": "2026-12-23",
   "https://eprint.iacr.org/2026/3534": "2026-12-23",
   "https://eprint.iacr.org/2026/3539": "2026-12-23",
-  "https://eprint.iacr.org/2026/3543": "2026-12-23"
+  "https://eprint.iacr.org/2026/3543": "2026-12-23",
+  "https://eprint.iacr.org/2026/3561": "2026-12-25",
+  "https://eprint.iacr.org/2026/3562": "2026-12-25",
+  "https://eprint.iacr.org/2026/3576": "2026-12-25",
+  "https://eprint.iacr.org/2026/3585": "2026-12-25",
+  "https://eprint.iacr.org/2026/3589": "2026-12-25"
  }
 }

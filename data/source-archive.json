@@ -77,9 +77,29 @@
    "snapshot": "https://web.archive.org/web/20261216101858/https://blog.ethereum.org/en/2026/12/08/pqai-2",
    "date": "2026-12-16"
   },
+  "https://bsvblockchain.com/quantum": {
+   "snapshot": "https://web.archive.org/web/20261223002419/https://bsvblockchain.com/quantum",
+   "date": "2026-12-23"
+  },
+  "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/": {
+   "snapshot": "https://web.archive.org/web/20261224061607/https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/",
+   "date": "2026-12-24"
+  },
   "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/": {
    "snapshot": "https://web.archive.org/web/20260520103253/https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
    "date": "2026-05-20"
+  },
+  "https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/": {
+   "snapshot": "https://web.archive.org/web/20260617193056/https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/",
+   "date": "2026-06-17"
+  },
+  "https://classix.dev/etc-key-exposure": {
+   "snapshot": "https://web.archive.org/web/20261009141755/https://classix.dev/etc-key-exposure",
+   "date": "2026-10-09"
+  },
+  "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026": {
+   "snapshot": "https://web.archive.org/web/20261223143117/https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026",
+   "date": "2026-12-23"
   },
   "https://dashboard.internetcomputer.org/proposal/145697": {
    "snapshot": "https://web.archive.org/web/20261221130946/https://dashboard.internetcomputer.org/proposal/145697",
@@ -97,6 +117,14 @@
    "snapshot": "https://web.archive.org/web/20261208105317/https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
    "date": "2026-12-08"
   },
+  "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228": {
+   "snapshot": "https://web.archive.org/web/20261208112605/https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+   "date": "2026-12-08"
+  },
+  "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789": {
+   "snapshot": "https://web.archive.org/web/20261221202206/https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+   "date": "2026-12-21"
+  },
   "https://docs.adi.foundation/adi-networks/adi-mainnet": {
    "snapshot": "https://web.archive.org/web/20261014095159/https://docs.adi.foundation/adi-networks/adi-mainnet",
    "date": "2026-10-14"
@@ -104,6 +132,10 @@
   "https://docs.adi.foundation/llms.txt": {
    "snapshot": "https://web.archive.org/web/20260609181734/https://docs.adi.foundation/llms.txt",
    "date": "2026-06-09"
+  },
+  "https://docs.arc.io/arc/concepts/consensus-layer": {
+   "snapshot": "https://web.archive.org/web/20261112195747/https://docs.arc.io/arc/concepts/consensus-layer",
+   "date": "2026-11-12"
   },
   "https://docs.arweave.org/developers/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.arweave.org/developers/llms.txt",
@@ -907,12 +939,18 @@
   "https://btxscan.io/block/1": "2026-12-24",
   "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/": "2026-12-16",
   "https://classix.dev/pqetc-pathway-proposal": "2026-12-16",
+  "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026": "2026-12-25",
+  "https://community.pqabelian.io/en/learn/abel-tokenomics": "2026-12-25",
+  "https://community.pqabelian.io/en/learn/cryptographic-agility": "2026-12-25",
   "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": "2026-12-23",
   "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": "2026-12-23",
+  "https://cronos-pos.org/explorer/proposal/38": "2026-12-25",
   "https://delvingbitcoin.org/t/2158": "2026-12-09",
+  "https://developers.stellar.org/docs/networks/audits/stellar-core": "2026-12-25",
   "https://discourse.luncgoblins.com/t/486": "2026-12-23",
   "https://discourse.luncgoblins.com/t/640": "2026-12-23",
   "https://discrete.cash/": "2026-12-09",
+  "https://docs.arc.io/arc/concepts/post-quantum-security": "2026-12-25",
   "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/": "2026-12-23",
   "https://docs.bnbchain.org/newl1/get-started/network-info/": "2026-12-23",
   "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7": "2026-12-16",
