@@ -2800,7 +2800,7 @@
    "code": {
     "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "basis_cite": {
     "url": "https://pages.xrpl.foundation/quantum-migration/",
     "label": {
@@ -3041,13 +3041,13 @@
     "zh": "Edgenet 运行的是 Agave v5.0 的开发版本，不是正式版；2026-12-23 重新启动过，写明有效期 14 天，所以可能关闭或再次重启。Anza 另在私有原型集群上测试 Falcon-512 和一种哈希签名方案。协议之外，Blueshift 公开了哈希签名保险库程序，Solana 基金会写明 Squads 的抗量子多签已在主网上线，支持 ML-DSA-44 和 Falcon-512；这两样我们都没有试过。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "solana-sdk merged pull request #1142: instructions for a validator to register and remove an ML-DSA-44 key, as SIMD-0772 describes. They concern validators only and are not active on any network.",
-    "zh": "solana-sdk 合并 PR #1142：验证者登记和注销 ML-DSA-44 密钥的指令，按 SIMD-0772 编写。只涉及验证者，还没有在任何网络启用。",
+    "date": "2026-12-24",
+    "text": "The Solana changelog links the public code of a post-quantum key registry: a wallet registers backup post-quantum keys in advance, so it could still be controlled if Ed25519 were broken. The code calls itself a demo; it is not audited and not deployed.",
+    "zh": "Solana 官方周报附上了抗量子密钥登记程序的公开代码：钱包先登记备用的抗量子密钥，万一 Ed25519 被攻破，还能用它们控制钱包。代码自称演示版，没有审计，也没有部署。",
     "pq": "core",
     "news": {
-     "en": "Solana's SDK merged instructions for validators to register a quantum-resistant ML-DSA-44 key; not active yet.",
-     "zh": "Solana 开发包合入验证者登记抗量子 ML-DSA-44 密钥的指令；还没有启用。"
+     "en": "Solana developers published demo code for registering backup quantum-resistant keys for a wallet; not audited, not deployed.",
+     "zh": "Solana 开发者公开了给钱包登记备用抗量子密钥的演示代码；没有审计，也没有部署。"
     }
    },
    "milestones": [
@@ -3262,6 +3262,49 @@
       "en": "Solana's SDK merged instructions for validators to register a quantum-resistant ML-DSA-44 key; not active yet.",
       "zh": "Solana 开发包合入验证者登记抗量子 ML-DSA-44 密钥的指令；还没有启用。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Experimental releases of Solana's JavaScript libraries, Web3.js and Kit, can sign v2 transactions; Web3.js signs them with ML-DSA-44. They let developers test on Edgenet. Mainnet does not accept these transactions.",
+     "zh": "Solana 的 JavaScript 开发包 Web3.js 和 Kit 发布实验版，可以签 v2 交易；其中 Web3.js 能用 ML-DSA-44 签。它们供开发者在 Edgenet 上测试，主网不接受这种交易。",
+     "status": {
+      "en": "Experimental releases; for testing",
+      "zh": "实验版，供测试"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-com/blob/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-changelog-december-24-2026.mdx",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Experimental releases of Solana's Web3.js can sign transactions with quantum-resistant ML-DSA-44; for testing, not mainnet.",
+      "zh": "Solana 开发包 Web3.js 的实验版能用抗量子 ML-DSA-44 签交易；供测试，主网还不能用。"
+     },
+     "extra_sources": [
+      "https://github.com/solana-foundation/solana-web3.js/pull/4182"
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "The Solana changelog links the public code of a post-quantum key registry: a wallet registers backup post-quantum keys in advance, so it could still be controlled if Ed25519 were broken. The code calls itself a demo; it is not audited and not deployed.",
+     "zh": "Solana 官方周报附上了抗量子密钥登记程序的公开代码：钱包先登记备用的抗量子密钥，万一 Ed25519 被攻破，还能用它们控制钱包。代码自称演示版，没有审计，也没有部署。",
+     "status": {
+      "en": "Demo code; not audited, not deployed",
+      "zh": "演示代码；未审计、未部署"
+     },
+     "source_url": "https://github.com/solana-program/pq-key-registry/tree/c9fedb9979a0d928b78c2cc9db03fadb90734958",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Solana developers published demo code for registering backup quantum-resistant keys for a wallet; not audited, not deployed.",
+      "zh": "Solana 开发者公开了给钱包登记备用抗量子密钥的演示代码；没有审计，也没有部署。"
+     },
+     "extra_sources": [
+      "https://github.com/solana-foundation/solana-com/blob/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-changelog-december-24-2026.mdx",
+      "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+     ]
     }
    ],
    "unverified": [
@@ -3519,7 +3562,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "closed_unmerged": [
     {
      "name": "SIMD-0461",
@@ -3698,13 +3741,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "SLH-DSA (FIPS 205) was added to TIP-899 under a separate governance switch, off by default.",
-    "zh": "TIP-899 加入 SLH-DSA（FIPS 205），由单独的治理开关控制，默认关闭。",
+    "date": "2026-12-24",
+    "text": "The TIP-899 author writes of leaning to ML-DSA-44 as the first option for mainnet, because its formats are already standardized, and would keep testing Falcon-512 on Nile. Nothing is decided.",
+    "zh": "TIP-899 作者表示：主网首选倾向 ML-DSA-44，因为它的格式已有标准；Falcon-512 继续在 Nile 测试。还没有决定。",
     "pq": "core",
     "news": {
-     "en": "TRON's proposal added quantum-resistant SLH-DSA signatures, off by default; the code is still open.",
-     "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
+     "en": "The author of TRON's quantum-resistant proposal leans to ML-DSA-44 first on mainnet and Falcon-512 staying on testnet; not decided.",
+     "zh": "波场抗量子提案的作者倾向主网先上 ML-DSA-44，Falcon-512 留在测试网继续测；还没有决定。"
     }
    },
    "milestones": [
@@ -3820,6 +3863,45 @@
       "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
      },
      "pq": "core"
+    },
+    {
+     "date": "2026-12-18",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "A core developer opens TIP discussion #958 on limiting ECDSA checks inside contracts for accounts that have moved to post-quantum keys. On 21 December the TIP-899 author opens code for a governance switch, off unless voted on, that would forbid ECDSA signatures (nile-testnet #105). Neither is merged.",
+     "zh": "一位核心开发者发起 TIP 讨论 #958：账户换成抗量子密钥之后，限制合约里的 ECDSA 验签。12 月 21 日，TIP-899 作者提交了禁用 ECDSA 签名的治理开关代码（nile-testnet #105），要投票才会打开。两样都没有合并。",
+     "status": {
+      "en": "Discussion and open code; nothing merged",
+      "zh": "讨论和未合并的代码"
+     },
+     "source_url": "https://github.com/tronprotocol/tips/issues/958",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "TRON developers are discussing how to retire ECDSA signatures once accounts use quantum-resistant keys; nothing is merged.",
+      "zh": "波场开发者在讨论账户换用抗量子密钥之后怎样停用 ECDSA 签名；还没有合并。"
+     },
+     "extra_sources": [
+      "https://github.com/tron-nile-testnet/nile-testnet/pull/105"
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "The TIP-899 author writes of leaning to ML-DSA-44 as the first option for mainnet, because its formats are already standardized, and would keep testing Falcon-512 on Nile. Nothing is decided.",
+     "zh": "TIP-899 作者表示：主网首选倾向 ML-DSA-44，因为它的格式已有标准；Falcon-512 继续在 Nile 测试。还没有决定。",
+     "status": {
+      "en": "The author's view; not decided",
+      "zh": "作者的看法；未决定"
+     },
+     "source_url": "https://github.com/tronprotocol/tips/issues/899#issuecomment-8026163871",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "The author of TRON's quantum-resistant proposal leans to ML-DSA-44 first on mainnet and Falcon-512 staying on testnet; not decided.",
+      "zh": "波场抗量子提案的作者倾向主网先上 ML-DSA-44，Falcon-512 留在测试网继续测；还没有决定。"
+     }
     }
    ],
    "unverified": [],
@@ -3947,7 +4029,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -4100,17 +4182,17 @@
     "zh": "主网要靠核心团队升级网络；测试网上，地址自己就能加这把密钥。"
    },
    "note": {
-    "en": "The testnet accepts the action that sets such a key, but we have found no address with one, and the node's code is not public, so the documentation and the example code are what we rate. Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. The documentation says CoreWriter and HyperEVM do not support SLH-DSA yet. Validators' signatures are not part of it.",
-    "zh": "测试网接受设置这种密钥的操作，但我们没找到已设置的地址，节点代码也没有公开，所以我们评的是文档和示例代码。转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。文档写明 CoreWriter 和 HyperEVM 还不支持 SLH-DSA。验证者的签名不在其中。"
+    "en": "The testnet accepts the action that sets such a key, but we have found no address with one, and the node's code is not public, so the documentation and the example code are what we rate. Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. The official example signs HyperEVM transactions on testnet with both keys since 24 December, though the documentation still says HyperEVM and CoreWriter do not support SLH-DSA. Validators' signatures are not part of it.",
+    "zh": "测试网接受设置这种密钥的操作，但我们没找到已设置的地址，节点代码也没有公开，所以我们评的是文档和示例代码。转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。官方示例从 12 月 24 日起能在测试网给 HyperEVM 交易签两把密钥；文档仍写 HyperEVM 和 CoreWriter 不支持 SLH-DSA。验证者的签名不在其中。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys. Its documentation says an address can add such a key beside its ECDSA key and that the feature is testnet-only for now.",
-    "zh": "Hyperliquid 发布 SLH-DSA-SHA2-128s 密钥的示例代码。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
+    "date": "2026-12-24",
+    "text": "Hyperliquid's example code adds HyperEVM transactions on testnet: once an address has an SLH-DSA key, each of its HyperEVM transactions must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+    "zh": "Hyperliquid 的示例代码加入了测试网 HyperEVM 交易：地址设了 SLH-DSA 密钥之后，它的每笔 HyperEVM 交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
     "pq": "core",
     "news": {
-     "en": "Hyperliquid published example code for optional quantum-resistant SLH-DSA keys; its docs say testnet only.",
-     "zh": "Hyperliquid 发布可选抗量子 SLH-DSA 密钥的示例代码；文档写明只限测试网。"
+     "en": "Hyperliquid added HyperEVM transactions to its testnet example of quantum-resistant SLH-DSA keys; mainnet is not covered.",
+     "zh": "Hyperliquid 的抗量子 SLH-DSA 示例加入了测试网 HyperEVM 交易；主网还不能用。"
     }
    },
    "milestones": [
@@ -4153,6 +4235,27 @@
       "en": "Hyperliquid published example code for optional quantum-resistant SLH-DSA keys; its docs say testnet only.",
       "zh": "Hyperliquid 发布可选抗量子 SLH-DSA 密钥的示例代码；文档写明只限测试网。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Hyperliquid's example code adds HyperEVM transactions on testnet: once an address has an SLH-DSA key, each of its HyperEVM transactions must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+     "zh": "Hyperliquid 的示例代码加入了测试网 HyperEVM 交易：地址设了 SLH-DSA 密钥之后，它的每笔 HyperEVM 交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
+     "status": {
+      "en": "Testnet only; the documentation has not caught up",
+      "zh": "只限测试网；文档还没跟上"
+     },
+     "source_url": "https://github.com/hyperliquid-dex/slh-auth-example/commit/9b0e4fff75b4e6610c3cf3be6b8f75c56b4d8865",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Hyperliquid added HyperEVM transactions to its testnet example of quantum-resistant SLH-DSA keys; mainnet is not covered.",
+      "zh": "Hyperliquid 的抗量子 SLH-DSA 示例加入了测试网 HyperEVM 交易；主网还不能用。"
+     },
+     "extra_sources": [
+      "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+     ]
     }
    ],
    "unverified": [
@@ -4190,7 +4293,7 @@
      "zh": "未找到公开的节点代码库"
     }
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -4608,6 +4711,27 @@
      }
     },
     {
+     "date": "2026-12-20",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "A draft ZIP, \"Emergency Freeze of Shielded Pools\", is merged into the ZIP repository. If attacks on the elliptic curves of the shielded pools became imminent, node operators could freeze a pool; its holders could not spend until a later upgrade. It does not say who would decide, and nothing is frozen.",
+     "zh": "ZIP 草案「紧急冻结屏蔽池」合并进提案仓库：屏蔽池所用的椭圆曲线一旦面临迫近的攻击，节点运营者可以冻结某个池；冻结期间持币人动不了里面的币，要等以后的升级。草案没有规定由谁决定，现在也没有冻结任何池。",
+     "status": {
+      "en": "Draft; nothing is frozen",
+      "zh": "草案；没有冻结任何池"
+     },
+     "source_url": "https://github.com/zcash/zips/blob/75696d5e8198d0deb534e95d628f5dd6415920f6/zips/draft-alchemydc-emergency-shielded-pool-freeze.md",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Zcash merged a draft for freezing shielded pools if their curves are about to be broken; quantum-resistant transparent addresses are not affected.",
+      "zh": "Zcash 合并了紧急冻结屏蔽池的草案，供椭圆曲线快被攻破时使用；抗量子透明地址不受影响。"
+     },
+     "extra_sources": [
+      "https://github.com/zcash/zips/pull/1540"
+     ]
+    },
+    {
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "primary",
@@ -4959,7 +5083,7 @@
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
@@ -5225,8 +5349,8 @@
      "date": "2026-12-06",
      "type": "proposal",
      "grade": "primary",
-     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork. ML-DSA-87 was added on 12 December.",
-     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里。12 月 12 日又加入 ML-DSA-87。",
+     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork. ML-DSA-87 was added on 12 December. Since 17 December it also reserves codes for SHRINCS and Falcon-512, accepted only on local test networks until their standards are final.",
+     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里。12 月 12 日又加入 ML-DSA-87。12 月 17 日起还给 SHRINCS 和 Falcon-512 预留了编号，标准定稿之前只在本地测试网接受。",
      "status": {
       "en": "Open pull request; not merged, not active",
       "zh": "合并请求仍开着；未合并、未启用"
@@ -5314,7 +5438,7 @@
    "code": {
     "repo": "dogecoin/dogecoin"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "basis_cite": {
     "url": "https://github.com/dogecoin/dips/pull/12",
     "label": {
@@ -5437,6 +5561,25 @@
       "zh": "写在未合并的 OP_CHECKSIGPQVERIFY DIP 草案里；共识不验证。"
      },
      "basis": "FIPS 205"
+    },
+    {
+     "scheme": "SHRINCS",
+     "family": "hash",
+     "params": "48 B, 548-5777 B",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP pull request, 2026-12-17",
+      "zh": "DIP 草案合并请求，2026-12-17"
+     },
+     "since_date": "2026-12-17",
+     "source": "https://github.com/dogecoin/dips/pull/12",
+     "note": {
+      "en": "Reserved in the draft OP_CHECKSIGPQVERIFY DIP, not merged; local test networks only until BIP 363 is final.",
+      "zh": "在未合并的 OP_CHECKSIGPQVERIFY DIP 草案里预留；BIP 363 定稿之前只限本地测试网。"
+     },
+     "basis": "FIPS 205"
     }
    ],
    "agility_note": {
@@ -5529,13 +5672,13 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "A Research Lab meeting took a non-binding straw poll on an earlier hard fork with FCMP++ and 384-bit curves, which are classical curves; no date or decision is recorded, and no post-quantum proposal is adopted.",
-    "zh": "研究实验室会议就提前硬分叉（FCMP++ 加 384 位曲线，仍是经典曲线）做了非约束性投票；没有记录日期或决定，也没有被采纳的抗量子提案。",
+    "date": "2026-12-10",
+    "text": "A contributor opens pull request #11855 to stop creating legacy 25-word seeds and to warn people who restore one. Research discussions say such seeds may not prove ownership in a post-quantum migration. On 11 December the author moved it back to draft.",
+    "zh": "一位贡献者提交 PR #11855：停止生成旧式 25 词助记词，恢复旧助记词时给出提醒。研究讨论认为，将来做抗量子迁移时，这种助记词可能证明不了所有权。12 月 11 日作者把它退回草稿。",
     "pq": "core",
     "news": {
-     "en": "Monero's research meeting polled a priority hard fork with FCMP++ and larger classical curves; no quantum-resistant change, no decision.",
-     "zh": "门罗研究会议就带 FCMP++ 和更大传统曲线的硬分叉做了意向调查；不含抗量子改动，也未决定。"
+     "en": "A Monero contributor drafted ending new 25-word seeds, which may not prove ownership in a quantum-resistant migration; not merged.",
+     "zh": "一位门罗贡献者起草停用旧式 25 词助记词，它在抗量子迁移时可能证明不了所有权；未合并。"
     }
    },
    "milestones": [
@@ -5614,6 +5757,28 @@
       "en": "Monero's research meeting polled a priority hard fork with FCMP++ and larger classical curves; no quantum-resistant change, no decision.",
       "zh": "门罗研究会议就带 FCMP++ 和更大传统曲线的硬分叉做了意向调查；不含抗量子改动，也未决定。"
      }
+    },
+    {
+     "date": "2026-12-10",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "A contributor opens pull request #11855 to stop creating legacy 25-word seeds and to warn people who restore one. Research discussions say such seeds may not prove ownership in a post-quantum migration. On 11 December the author moved it back to draft.",
+     "zh": "一位贡献者提交 PR #11855：停止生成旧式 25 词助记词，恢复旧助记词时给出提醒。研究讨论认为，将来做抗量子迁移时，这种助记词可能证明不了所有权。12 月 11 日作者把它退回草稿。",
+     "status": {
+      "en": "Draft pull request; not merged",
+      "zh": "草稿 PR；未合并"
+     },
+     "source_url": "https://github.com/monero-project/monero/pull/11855",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A Monero contributor drafted ending new 25-word seeds, which may not prove ownership in a quantum-resistant migration; not merged.",
+      "zh": "一位门罗贡献者起草停用旧式 25 词助记词，它在抗量子迁移时可能证明不了所有权；未合并。"
+     },
+     "extra_sources": [
+      "https://github.com/monero-project/research-lab/issues/169"
+     ],
+     "progress": false
     }
    ],
    "unverified": [],
@@ -5652,7 +5817,7 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-12-23",
+   "last_reviewed": "2026-12-25",
    "x_talk": [
     {
      "date": "2026-12-11",
@@ -11815,13 +11980,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "CHIP-2026-12_PQR, a post-quantum readiness roadmap (v1.0.1), is posted for discussion. It is informational: steps that need no upgrade, then native signatures (CHIP-2026-06) and a way to move existing keys (CHIP-2026-12_PQKM, active research). It sets no activation date.",
-    "zh": "抗量子准备路线图 CHIP-2026-12_PQR（v1.0.1）发布讨论。它只供参考：先做不用升级网络的步骤，再做原生签名（CHIP-2026-06）和现有密钥的迁移办法（CHIP-2026-12_PQKM，仍在研究）。没有激活日期。",
+    "date": "2026-12-18",
+    "text": "The Universal Post-Quantum Vault, a third-party contract design that checks SLH-DSA-SHA2-128s signatures in script, lists mainnet verification transactions; its revision of 18 December adds an experimental SHRINCS plug-in. It is not part of the protocol and does not change the stage.",
+    "zh": "第三方合约设计 Universal Post-Quantum Vault 在脚本里验证 SLH-DSA-SHA2-128s 签名，作者列出了主网验证交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。它不属于协议，不改变阶段。",
     "pq": "core",
     "news": {
-     "en": "Bitcoin Cash developers posted a roadmap for quantum-resistant signatures and for moving existing keys; no activation date.",
-     "zh": "比特币现金开发者发布抗量子签名和密钥迁移的路线图；没有激活日期。"
+     "en": "A third-party Bitcoin Cash vault design checks quantum-resistant SLH-DSA signatures in script; its author lists mainnet test transactions.",
+     "zh": "比特币现金的一套第三方保险库合约在脚本里验证抗量子 SLH-DSA 签名；作者列出了主网验证交易。"
     }
    },
    "milestones": [
@@ -11962,6 +12127,25 @@
       "en": "Bitcoin Cash developers posted a roadmap for quantum-resistant signatures and for moving existing keys; no activation date.",
       "zh": "比特币现金开发者发布抗量子签名和密钥迁移的路线图；没有激活日期。"
      }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "The Universal Post-Quantum Vault, a third-party contract design that checks SLH-DSA-SHA2-128s signatures in script, lists mainnet verification transactions; its revision of 18 December adds an experimental SHRINCS plug-in. It is not part of the protocol and does not change the stage.",
+     "zh": "第三方合约设计 Universal Post-Quantum Vault 在脚本里验证 SLH-DSA-SHA2-128s 签名，作者列出了主网验证交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。它不属于协议，不改变阶段。",
+     "status": {
+      "en": "Mainnet; third party",
+      "zh": "主网；第三方"
+     },
+     "source_url": "https://bitcoincashresearch.org/t/2745",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A third-party Bitcoin Cash vault design checks quantum-resistant SLH-DSA signatures in script; its author lists mainnet test transactions.",
+      "zh": "比特币现金的一套第三方保险库合约在脚本里验证抗量子 SLH-DSA 签名；作者列出了主网验证交易。"
+     },
+     "progress": false
     }
    ],
    "unverified": [
@@ -12014,7 +12198,7 @@
      "bitjson/quantumroot"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "Quantumroot by bitjson: vault contract with an LM-OTS quantum path (third party)",
@@ -14127,6 +14311,24 @@
      }
     },
     {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "official",
+     "name": "At the Technical Steering Committee meeting, a charter for a Post-Quantum Resistance Working Group is circulated. The members are to vote on it outside the meeting before 2027. The January workshop is planned in Edinburgh.",
+     "zh": "技术指导委员会会上传阅了抗量子工作组的章程草稿，成员将在 2027 年之前会外投票决定是否成立。1 月的工作会计划在爱丁堡开。",
+     "status": {
+      "en": "Charter circulated; vote pending",
+      "zh": "章程已传阅；等待投票"
+     },
+     "source_url": "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Cardano's technical committee is to vote on forming a quantum-resistant working group; the charter has been circulated.",
+      "zh": "Cardano 技术指导委员会将投票决定是否成立抗量子工作组；章程已传阅。"
+     }
+    },
+    {
      "date": "2026-12-17",
      "type": "proposal",
      "grade": "primary",
@@ -14316,7 +14518,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -16824,7 +17026,7 @@
      "stellar/stellar-protocol"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "planned",
     "en": "Under Stellar's Quantum Preparedness Plan classic accounts could add a post-quantum signer through set_options, after which the old signer can be removed. The foundation now targets Q1 2027.",

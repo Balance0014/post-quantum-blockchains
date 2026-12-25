@@ -313,12 +313,17 @@
      "field": "consensus_detail",
      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
      "quote": "Alpenglow"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/solana-foundation/solana-governance-proposals/blob/main/proposals/sgp-0002-double-disinflation.md",
+     "quote": "status: Accepted"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-25",
    "total_supply_coingecko": 638528590.8183032,
-   "disagreement": "Proposals to double the disinflation rate (SIMD-0550, status Review; earlier SIMD-0228 failed to reach quorum) were not found accepted or activated; the 8%/-15%/1.5% schedule is unchanged on fetched pages. Solana docs label this page a proposed schedule.",
+   "disagreement": "SIMD-0550, which doubles the disinflation rate, passed governance vote SGP-0002 on 28 August 2026 (67.00% for) but its feature gate is not active on mainnet (read 2026-12-25); the earlier SIMD-0228 failed to reach quorum. The 8%/-15%/1.5% schedule still applies.",
    "name": "Solana"
   },
   "tron": {
@@ -431,12 +436,18 @@
      "field": "burn",
      "url": "https://raw.githubusercontent.com/zcash/zcash/master/src/main.cpp",
      "quote": "CAmount cbTotalInputValue = consensusParams.GetBlockSubsidy(pindex->nHeight) + nFees;"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/zcash/zips/blob/main/zips/zip-0235.md",
+     "quote": "funds will be automatically and algorithmically reissued through future block"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-25",
    "total_supply_coingecko": 17072632.67749371,
-   "name": "Zcash"
+   "name": "Zcash",
+   "disagreement": "Since NU7, ZIP 235 takes 60% of transaction fees out of circulation and reissues them through later block subsidies; counted as not burned."
   },
   "dogecoin": {
    "consensus": "PoW",
@@ -1456,7 +1467,7 @@
   "stellar": {
    "consensus": "BFT",
    "consensus_detail": "Stellar Consensus Protocol (Federated Byzantine Agreement)",
-   "supply_cap": 50001786840,
+   "supply_cap": 50001786699,
    "issuance": "fixed-supply",
    "burn": false,
    "issuance_detail": "Inflation was ended by CAP-0026 and the supply cut to about 50B XLM in 2019; no more lumens will be created and fees collect in a non-circulating fee pool.",
@@ -1468,8 +1479,8 @@
     },
     {
      "field": "supply_cap",
-     "url": "https://developers.stellar.org/docs/learn/fundamentals/lumens",
-     "quote": "\"totalSupply\" : \"50001786839.9124767\""
+     "url": "https://dashboard.stellar.org/api/v3/lumens",
+     "quote": "\"totalSupply\": \"50001786699.1970694\""
     },
     {
      "field": "issuance",
@@ -1488,9 +1499,9 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-25",
    "total_supply_coingecko": 50001786837.39707,
-   "disagreement": "Stellar docs say about 50 billion; its lumens page lists totalSupply 50001786839.91 (rounded here); CoinGecko shows 50001786837.",
+   "disagreement": "Stellar docs say about 50 billion; its supply API gave totalSupply 50001786699.197 on 2026-12-25 (rounded here). The figure falls slowly, because lumens sent to a locked account count as burned.",
    "name": "Stellar"
   },
   "ton": {

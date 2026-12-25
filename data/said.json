@@ -81,8 +81,8 @@
   },
   "solana": {
    "stage": 3,
-   "newest": "2026-12-23",
-   "steps": 11,
+   "newest": "2026-12-24",
+   "steps": 13,
    "checked": "2026-12-25",
    "rows": [
     {
@@ -193,8 +193,8 @@
   },
   "hyperliquid": {
    "stage": 2,
-   "newest": "2026-12-17",
-   "steps": 2,
+   "newest": "2026-12-24",
+   "steps": 3,
    "checked": "2026-12-25",
    "rows": [
     {
@@ -231,7 +231,7 @@
   "zcash": {
    "stage": 4,
    "newest": "2026-12-23",
-   "steps": 15,
+   "steps": 16,
    "checked": "2026-12-25",
    "rows": [
     {

@@ -304,8 +304,8 @@
    },
    {
     "k": "later",
-    "en": "Coins in the old Sapling and Orchard pools must move out. A pause of Sapling is now proposed.",
-    "zh": "旧的 Sapling、Orchard 池里的币要转出来。已有提案要先暂停 Sapling。",
+    "en": "Move coins from the old Sapling and Orchard pools to Ironwood. A way to recover them later is planned; it is not live.",
+    "zh": "旧的 Sapling、Orchard 池里的币，建议转到 Ironwood。以后能取回的办法还在计划，没有上线。",
     "src": [
      {
       "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
@@ -316,6 +316,11 @@
       "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
       "en": "the proposal",
       "zh": "提案原文"
+     },
+     {
+      "url": "https://github.com/zcash/zips/blob/75696d5e8198d0deb534e95d628f5dd6415920f6/zips/draft-alchemydc-emergency-shielded-pool-freeze.md",
+      "en": "the freeze draft",
+      "zh": "冻结草案"
      }
     ]
    },
