@@ -1906,13 +1906,14 @@
     "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线。官方文档写的主网目标是 2027 年 1 月中下旬，具体时间另行公布。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC。它的 Devnet-3 自 12 月 14 日运行（链 ID 1105，12 月 23 日读取），官方文档说这个开发网络「极不稳定」。按文档，账户可以登记一把 ML-DSA-44 或 SLH-DSA 密钥并用它签名，传统密钥仍然有效。我们还没看到用这种密钥签名的交易。BNB Chain 写明的下一个里程碑是它的公共测试网，在 Devnet-4 之后。这些都不改变 BSC。"
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "After Hooke went live on the Chapel testnet, BNB Chain's demo wallet sent test transfers from two smart accounts, one checking ML-DSA-65 and one SLH-DSA-SHA2-128s signatures (we read the receipts, blocks 149,721,280 and 149,721,584). An ordinary ECDSA account, the bundler, still sends the outer transaction.",
-    "zh": "Hooke 在 Chapel 测试网生效后，BNB Chain 的演示钱包从两个智能账户各发出测试转账，一个验证 ML-DSA-65 签名，一个验证 SLH-DSA-SHA2-128s 签名（我们读了回执，第 149,721,280 和 149,721,584 个区块）。外层交易仍由普通 ECDSA 账户（打包者）发送。",
+    "date": "2026-12-24",
+    "text": "BNB Chain publishes what it learned from post-quantum transactions on the Chapel testnet. It estimates about 700 transactions a second with ML-DSA-65 and about 500 with SLH-DSA-SHA2-128s, against about 8,000 with ECDSA, and says it will not rush to mainnet.",
+    "zh": "官方博客公布测试网跑抗量子交易的心得：估算每秒笔数，ML-DSA-65 约 700，SLH-DSA-SHA2-128s 约 500，ECDSA 约 8,000；并说不会急着上主网。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "BNB Chain's demo wallet sent testnet transfers from accounts that check quantum-resistant signatures.",
-     "zh": "BNB Chain 的演示钱包在测试网上，从验证抗量子签名的账户发出了转账。"
+     "en": "BNB Chain says quantum-resistant signatures work on its testnet but would cut capacity sharply.",
+     "zh": "BNB Chain 测试网跑通抗量子签名，估算处理能力会大幅下降。"
     }
    },
    "milestones": [
@@ -2135,6 +2136,25 @@
       "en": "BNB Chain's demo wallet sent testnet transfers from accounts that check quantum-resistant signatures.",
       "zh": "BNB Chain 的演示钱包在测试网上，从验证抗量子签名的账户发出了转账。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "research",
+     "grade": "official",
+     "name": "BNB Chain publishes what it learned from post-quantum transactions on the Chapel testnet. It estimates about 700 transactions a second with ML-DSA-65 and about 500 with SLH-DSA-SHA2-128s, against about 8,000 with ECDSA, and says it will not rush to mainnet.",
+     "zh": "官方博客公布测试网跑抗量子交易的心得：估算每秒笔数，ML-DSA-65 约 700，SLH-DSA-SHA2-128s 约 500，ECDSA 约 8,000；并说不会急着上主网。",
+     "status": {
+      "en": "Testnet results; the figures are estimates",
+      "zh": "测试网结果；数字是估算"
+     },
+     "source_url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet",
+     "verified": true,
+     "checked": false,
+     "pq": "core",
+     "news": {
+      "en": "BNB Chain says quantum-resistant signatures work on its testnet but would cut capacity sharply.",
+      "zh": "BNB Chain 测试网跑通抗量子签名，估算处理能力会大幅下降。"
+     }
     }
    ],
    "unverified": [],
@@ -2177,7 +2197,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "x_talk": [
     {
      "date": "2026-12-24",
@@ -13140,8 +13160,8 @@
      "since_date": "2026-12-02",
      "source": "https://github.com/dashpay/platform/pull/6354",
      "note": {
-      "en": "Dash Platform identities and, since 6 December, Platform addresses; in prerelease v5.2.0-dev.1, not in a stable release.",
-      "zh": "Dash Platform 的身份，12 月 6 日起也用于 Platform 地址；在预发布版 v5.2.0-dev.1 里，还没有正式版。"
+      "en": "Dash Platform identities and addresses, alone or together with ECDSA P-384 (#6582, both must verify); in prerelease v5.2.0-dev.1, not in a stable release.",
+      "zh": "Dash Platform 的身份和地址都能用，可以单独用，也可以和 ECDSA P-384 一起用（#6582，两个签名都要通过）；已进预发布版 v5.2.0-dev.1，还没进正式版。"
      }
     },
     {
@@ -24206,8 +24226,8 @@
      "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输仍使用 secp256k1（项目自己公布的局限）。"
     },
     "can": {
-     "en": "Opting in means creating an ML-DSA account in the project's Aere Quantum Wallet and moving funds to it; ordinary secp256k1 accounts stay exposed until moved.",
-     "zh": "选用方式是在项目的 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。"
+     "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it; ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
+     "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5 on this site) and a third-party audit.",
@@ -24426,7 +24446,7 @@
      "aere-network/aere-research"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "projects_id": "aere-network",
    "migration": {
     "value": "available",
@@ -27946,8 +27966,8 @@
      "since_date": "2026-12-08",
      "source": "https://github.com/bsv-blockchain/ts-stack/pull/1858",
      "note": {
-      "en": "Holders, through locking scripts, next to ECDSA. A key signs once. The Association's wallet code moved to a newer script, for RFC 8391, on 22 December (off by default); the developer kit's pull request is still open. Not audited.",
-      "zh": "持币人通过锁定脚本使用，和 ECDSA 一起签。一把密钥只签一次。协会的钱包代码 12 月 22 日已换成 RFC 8391 版本的新脚本（默认关闭），开发包的 PR 还没合并。没有审计。"
+      "en": "Holders, through locking scripts, next to ECDSA. A key signs once. The Association's wallet code moved to a newer script, for RFC 8391, on 22 December (off by default); the developer kit merged it on 24 December, with no package released yet. Not audited.",
+      "zh": "持币人通过锁定脚本使用，和 ECDSA 一起签。一把密钥只签一次。协会的钱包代码 12 月 22 日已换成 RFC 8391 版本的新脚本（默认关闭），开发包 12 月 24 日也合并了，还没发新版。没有审计。"
      }
     },
     {
@@ -41130,7 +41150,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "name": "Firo",
    "aliases": [
     "FIRO",
@@ -41158,8 +41178,8 @@
    },
    "agility": "fork",
    "agility_note": {
-    "en": "The team writes that the transparent side would follow Bitcoin and needs a new output type.",
-    "zh": "团队表示透明部分将跟随比特币的方案，需要新的输出类型。"
+    "en": "The team is still choosing how transparent addresses would change: a design like Bitcoin's (SHRINCS) or Zcash's.",
+    "zh": "透明地址怎么换，团队还在选：类似比特币的方案（SHRINCS），或 Zcash 的方案。"
    },
    "four": {
     "today": {
@@ -41280,12 +41300,12 @@
     "https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af"
    ],
    "basis_cite": {
-    "url": "https://firo.org/about/roadmap/",
+    "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
     "label": {
-     "en": "Firo roadmap",
-     "zh": "Firo 路线图"
+     "en": "Firo forum, 21 December 2026",
+     "zh": "Firo 论坛，2026-12-21"
     },
-    "supports": "The project's own long-term goal of a quantum-resistant Spark."
+    "supports": "The team's own order of work: post-quantum transparent addresses are the priority, then a post-quantum successor to Spark."
    },
    "code": {
     "repo": "firoorg/firo"
@@ -41345,8 +41365,20 @@
    "network_status": "mainnet",
    "layer": "L1",
    "mcap_rank": null,
-   "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "unverified": [
+    {
+     "claim": {
+      "en": "\"FALCON post-quantum signatures already integrated on the testnet\" (Nexa's official forum account, 13 Nov 2026).",
+      "zh": "Nexa 官方论坛账号 2026-11-13 称「FALCON 抗量子签名已集成到测试网」。"
+     },
+     "reason": {
+      "en": "We found no testnet support in the node's main branch, and Nexa's December letter says post-quantum signatures are still ahead.",
+      "zh": "节点主分支里没有找到测试网支持；Nexa 12 月的年信也说抗量子签名还在后面。"
+     },
+     "url": "https://forum.nexa.org/t/1782/1"
+    }
+   ],
+   "last_reviewed": "2026-12-25",
    "name": "Nexa",
    "aliases": [
     "NEXA"

@@ -197,6 +197,91 @@
      "zh": "补上 2026-12-07：28 家成员的抗量子准备小组。"
     }
    ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "testnet results published",
+    "zh": "公布测试网结果"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: BNB Chain's estimates of what post-quantum signatures cost in capacity.",
+     "zh": "补上 2026-12-24：BNB Chain 估算抗量子签名让处理能力降多少。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "an existing address cannot switch keys yet",
+    "zh": "现有地址还不能换密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the project is testing a way for an existing address to change to a post-quantum key (AIP-27).",
+     "zh": "补上：项目方正在测试让现有地址换成抗量子密钥的办法（AIP-27）。"
+    }
+   ]
+  },
+  {
+   "chain": "firo",
+   "short": {
+    "en": "transparent addresses: two designs under evaluation",
+    "zh": "透明地址：两种方案还在评估"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said transparent addresses would follow Bitcoin. The team is still choosing between two designs.",
+     "zh": "更正：页面原来写透明地址跟随比特币的方案；团队其实还在两种方案里选。"
+    },
+    {
+     "field": "source",
+     "en": "Corrected: the stage sentence linked the roadmap page, which does not mention transparent addresses. It now links the team's post of 21 December 2026.",
+     "zh": "更正：阶段那句话原来链到路线图页，那一页没有提透明地址；现在链到团队 2026-12-21 的帖子。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "a testnet claim we could not confirm",
+    "zh": "一条没核到的测试网说法"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added to the claims we could not confirm: Falcon signatures on Nexa's testnet.",
+     "zh": "在没能核实的说法里补上：Nexa 测试网已集成 Falcon 签名。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the present step is dated 12 January 2026, the day of the strategy built around Falcon. The page said no date was found.",
+     "zh": "更正：现在这一步的日期是 2026-01-12，即公布以 Falcon 为主的策略那天；页面原来写没有查到日期。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "the developer kit has the newer script",
+    "zh": "开发包已有新脚本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the developer kit merged the newer WOTS+ script on 24 December 2026; the page said its pull request was open.",
+     "zh": "更正：开发包 2026-12-24 已合并较新的 WOTS+ 脚本；页面原来写 PR 还没合并。"
+    }
+   ]
   }
  ]
 }
