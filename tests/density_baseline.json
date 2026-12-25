@@ -828,7 +828,7 @@
   "chips_card": 0,
   "ext_links": 14,
   "long": 2,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -860,7 +860,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 2,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1892,7 +1892,7 @@
   "chips_card": 0,
   "ext_links": 36,
   "long": 14,
-  "phrases": 17,
+  "phrases": 18,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1900,7 +1900,7 @@
   "chips_card": 0,
   "ext_links": 14,
   "long": 2,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },

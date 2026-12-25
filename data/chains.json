@@ -12563,8 +12563,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "No protocol-level post-quantum signature. Third-party vault contracts work on mainnet today: PQVault (SLH-DSA beside the normal Schnorr key) and Quantumroot (one-time LM-OTS keys). They are not part of the protocol, and no outside audit has been published.",
-    "zh": "协议层没有抗量子签名。现在主网上能用的是第三方保险库合约：PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）和 Quantumroot（一次性的 LM-OTS 密钥）。它们不属于协议，也没有公布过外部审计。"
+    "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (SLH-DSA beside the normal Schnorr key). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
+    "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
    },
    "agility": "fork",
    "note": {
@@ -12573,8 +12573,8 @@
    },
    "four": {
     "today": {
-     "en": "No protocol-level post-quantum signature. Third-party vault contracts work on mainnet today: PQVault (SLH-DSA beside the normal Schnorr key) and Quantumroot (one-time LM-OTS keys). They are not part of the protocol, and no outside audit has been published.",
-     "zh": "协议层没有抗量子签名。现在主网上能用的是第三方保险库合约：PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）和 Quantumroot（一次性的 LM-OTS 密钥）。它们不属于协议，也没有公布过外部审计。"
+     "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (SLH-DSA beside the normal Schnorr key). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
+     "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
     },
     "watch": {
      "en": "A readiness roadmap of 16 December 2026 (CHIP-2026-12_PQR) gathers the open proposals: CHIP-2026-06 for signatures, and CHIP-2026-12_PQKM, still research, for moving existing keys. It is informational and sets no activation date; none of them is adopted. The third-party vaults have not been audited from outside. The author of one of them, Quantumroot, advises against real funds in it until an audited wallet exists.",
@@ -35887,7 +35887,8 @@
      },
      "pq": "core",
      "extra_sources": [
-      "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md"
+      "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md",
+      "https://explorer.mercaturacore.com/block/1"
      ]
     },
     {

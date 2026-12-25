@@ -142,6 +142,11 @@
      "field": "timeline",
      "en": "Version 1.0.1 of the roadmap dates from 18 December 2026, not from its first posting on 16 December.",
      "zh": "路线图 1.0.1 版是 2026-12-18 的，不是 12-16 首次发布时的版本。"
+    },
+    {
+     "field": "note",
+     "en": "Quantumroot was shown on the test network and is an experimental option in the OPTN wallet. One sentence had said it works on mainnet like PQVault.",
+     "zh": "Quantumroot 在测试网上演示过，OPTN 钱包里是实验选项；此前有一句写成了它和 PQVault 一样已在主网能用。"
     }
    ]
   },
