@@ -697,16 +697,16 @@
     if (by && pad + widthOf(x, h.ls[0]) + 24 > W - pad - by) y += sq ? 34 : 26;
     drawLines(x, h.ls, pad, y + h.px * (en ? 0.88 : 0.96), h.lh); if ("letterSpacing" in x) x.letterSpacing = "0px"; y += h.h + (sq ? 24 : 12);
     /* the key */
-    const kp = sq ? 27 : fl, r0 = sq ? 13 : 11, goal = TONE.v[0], done = C.lit[0], yes = TONE.yes[0];
+    const kp = sq ? 27 : 26, r0 = sq ? 13 : 11, goal = TONE.v[0], done = C.lit[0], yes = TONE.yes[0];
     let kx = pad; const ky = y + kp * 0.52; fnt(x, 500, kp, 0, RUN);
     const keyW = () => F.key.reduce((s, k) => s + r0 * 2 + 10 + x.measureText(k).width + 30, 0); if (keyW() > CW + 30) { fnt(x, 500, fl, -0.4, RUN); if (keyW() > CW + 30) CUTS.push(F.key.join(" ")); }
     F.key.forEach((k, i) => { if (!i) { x.fillStyle = done; x.beginPath(); x.arc(kx + r0, ky, r0, 0, 7); x.fill(); } else if (i === 1) ring(kx + r0, kx + r0, ky, r0); else { nowLine(kx + r0, ky - r0 - 3, ky + r0 + 3); } x.fillStyle = C.ink2; text(x, k, kx + r0 * 2 + 10, y + kp * 0.88); kx += r0 * 2 + 10 + x.measureText(k).width + 30; });
     if ("letterSpacing" in x) x.letterSpacing = "0px"; y += kp + (sq ? 22 : 12);
     function ring(a, b, cy, r) { x.save(); x.lineWidth = 3; x.strokeStyle = goal; x.fillStyle = C.bg; x.setLineDash([6, 5]); x.beginPath(); x.arc(a, cy, r - 1.5, Math.PI / 2, Math.PI * 1.5); x.arc(b, cy, r - 1.5, -Math.PI / 2, Math.PI / 2); x.closePath(); x.fill(); x.stroke(); x.restore(); }
     function nowLine(X, a, b) { x.save(); x.strokeStyle = C.label; x.lineWidth = 2; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(X, a); x.lineTo(X, b); x.stroke(); x.restore(); }
-    const bottom = H - (sq ? 120 : 96), tk = sq ? 26 : fl, top = y, base = bottom - tk - 10, RH = (base - top) / n;
+    const bottom = H - (sq ? 120 : 96), tk = sq ? 26 : 25, top = y, base = bottom - tk - 10, RH = (base - top) / n;
     /* the names: beside the row in the landscape, over it in the square */
-    const sp = sq ? (n > 4 ? 25 : 28) : fl, mIc = 50, mp = 31; let LW = 0;
+    const sp = sq ? (n > 4 ? 25 : 28) : 26, mIc = 50, mp = 31; let LW = 0;
     if (!sq) { for (const r of R) { fnt(x, 700, mp, -0.3); LW = Math.max(LW, x.measureText(r.n).width); fnt(x, 700, sp, 0, RUN); LW = Math.max(LW, x.measureText(r.w).width); } /* a name too long for one line takes two, at the smallest size; the column grows only when even that is too wide (a wider fallback font) */
       const need = Math.max(...R.map((r) => { fnt(x, 700, fl, -0.3); const ws = r.n.split(" "); let best = x.measureText(r.n).width; for (let i = 1; i < ws.length; i++) best = Math.min(best, Math.max(x.measureText(ws.slice(0, i).join(" ")).width, x.measureText(ws.slice(i).join(" ")).width)); return best; }));
       LW = Math.min(LW, Math.max(210, need - 12)) + mIc + 14 + 26; }

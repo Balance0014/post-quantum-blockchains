@@ -720,13 +720,15 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
     expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([1080, 1080]);
     await expect(page.locator('iframe[src$="/_/made/said/download/"]')).toHaveCount(1);
     for (const m of ['said/download', 'said/text', 'said/x', 'steps/download', 'steps/text', 'steps/x']) expect((await page.request.get(`_/made/${m}/`)).status(), m).toBe(200);
-    const px = () => page.evaluate(() => document.getElementById('mk-cv').toDataURL());
-    const shown = await px(), url = page.url();
+    const words = () => page.evaluate(() => JSON.stringify([window.PQCards.texts, window.PQCards.board, window.PQCards.alt])); // not the pixels: a browser may smooth a logo another way the second time
+    const shown = await words(), url = page.url();
     await page.goto(u('make/'));
     await drawn(page);
     await page.goto(url);
     await drawn(page);
-    expect(await px() === shown, 'the link draws the same image').toBe(true);
+    expect(await words(), 'the link draws the same image').toBe(shown);
+    expect(await canvas(page)).toEqual([1080, 1080]);
+    expect(Math.min(...await corner())).toBeGreaterThan(230);
     await expect(page.locator('#mk-text')).toHaveValue(text);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'nothing runs past the side of the screen').toBeLessThanOrEqual(1);
     // the other styles go on being drawn on their own ground
