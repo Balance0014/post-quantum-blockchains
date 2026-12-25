@@ -53,9 +53,26 @@ def event_row(v, h):
     return next((t for t in v.get('timeline') or [] if h.get('url') and t.get('url') == h['url'] and len(t.get('date') or '') == 10 and t['date'] <= h['date']), None)
 
 
+def event_date(v, h):
+    """The day a stage change happened, or its month, or None where nothing on record says (0.7.39: only an entry with the same address was
+    looked at, so /changes/ said "no date given" of Zcash's upgrade, whose day stands on its own page). In this order: that entry; the
+    day the chain's own page gives the step it moved to; the newest entry from the same place (another merge request of the same work)."""
+    t = event_row(v, h)
+    if t:
+        return t['date']
+    if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
+        return None
+    step = next((r['date'] for r in v.get('steps') or [] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')), None)
+    if step and step <= h['date']:
+        return step
+    at = (h.get('url') or '').rpartition('/')[0]
+    return max((t['date'] for t in v.get('timeline') or [] if at.count('/') > 3 and (t.get('url') or '').rpartition('/')[0] == at and len(t.get('date') or '') == 10 and t['date'] <= h['date']), default=None)
+
+
 def event_day(v, h):
-    """The day a stage change is dated by, wherever a reader sees it: the day it happened, or the day we rated it where the source gives no date."""
-    return (event_row(v, h) or h)['date']
+    """The day a stage change is dated by, wherever a reader sees it: the day it happened, or the day we rated it where no day is on record."""
+    d = event_date(v, h)
+    return d if d and len(d) == 10 else h['date']
 
 
 def own_correction(v, h):
@@ -121,7 +138,7 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
             if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= upto and not own_correction(v, h):
                 nw = change_said(v, h)
                 out.append((h['date'], {'id': v['id'], 'date': event_day(v, h), 'kind': 'stage', 'from': h['from'], 'to': h['to'],
-                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url'), **({} if event_row(v, h) else {'nd': 1}), **({'old': 1} if event_day(v, h) <= lo else {}), **({'news': nw} if nw else {})}))
+                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url'), **({} if len(event_date(v, h) or '') == 10 else {'nd': 1}), **({'old': 1} if event_day(v, h) <= lo else {}), **({'news': nw} if nw else {})}))
     out.sort(key=lambda x: (x[0], x[1]['id']), reverse=True)
     first, keep, moved = set(), [], set()
     for rated, x in out:

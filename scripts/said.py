@@ -158,11 +158,11 @@ def time_of(v, rec, lang, today):
     for r in v['steps']:
         lv = r['lv'][0]
         if r['k'] in ('done', 'now') and r.get('date') and lv:
-            # a dot is the day the chain got there, the day /changes/ gives the same step (share.py event_row). Where the change has no dated
+            # a dot is the day the chain got there, the day /changes/ gives the same step (share.py event_date). Where the change has no dated
             # entry: the row's own day, which on the step a chain is on is that of its newest entry, so never after the day we rated it
             h = moved.get(lv)
-            ev = h and SHARE.event_row(v, h)
-            day = ev['date'] if ev else min(r['date'], h['date']) if h else r['date']
+            ev = h and SHARE.event_date(v, h)
+            day = ev if ev else min(r['date'], h['date']) if h else r['date']
             seen[lv] = (day, r.get('t'), r['k'])
     first = min((seen[lv] + (lv,) for lv in (1, 2) if lv in seen), default=None)
     if first:

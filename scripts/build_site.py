@@ -3932,10 +3932,9 @@ def main():
     # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
     # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
     hi90 = max([release['date'], data_as_of(views, checked)] + [h['date'] for v in views for h in v['history'] if h.get('date')])
-    # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': the date of the chain's timeline entry with the
-    # same source address, or None) as well as the day we rated it ('date'); the page leads with the event's day
+    # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': share.py event_date, or None) as well as the day we rated it ('date'); the page leads with the event's day
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
-                       'event': (S.event_row(v, h) or {}).get('date'), **({'own': 1} if S.own_correction(v, h) else {})}
+                       'event': S.event_date(v, h), **({'own': 1} if S.own_correction(v, h) else {})}
                       for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
                      key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)

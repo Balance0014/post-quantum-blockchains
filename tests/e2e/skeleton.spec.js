@@ -143,7 +143,7 @@ test('/changes/: each correction is under an h3, and the page writes its dates o
   expect(await page.locator('.cr-g h2').count()).toBe(0);
   expect(await page.locator('.cr-g h3').count()).toBeGreaterThan(0);
   const days = await page.locator('.rel-days .rel-d').allInnerTexts();
-  for (const d of days) expect(d.trim(), d).toMatch(lang === 'zh' ? /^(事情发生：)?(\d{4}-\d{2}-\d{2}|出处没写日期|没有新动作)$/ : /^(Happened: )?(\d{1,2} [A-Z][a-z]{2} \d{4}|No date given|No new step)$/);
+  for (const d of days) expect(d.trim(), d).toMatch(lang === 'zh' ? /^(事情发生：)?(\d{4}-\d{2}(-\d{2})?|出处没写日期|没有新动作)$/ : /^(Happened: )?((\d{1,2} )?[A-Z][a-z]{2} \d{4}|No date given|No new step)$/);
 });
 
 test('the search knows the words readers type for pages', async ({ page, u, lang }) => {

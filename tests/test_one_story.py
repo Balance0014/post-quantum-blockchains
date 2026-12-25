@@ -10,6 +10,7 @@ Pages that report the past (/changes/, the frozen copies) are left out: a stage 
 Run: python3 -B tests/test_one_story.py   (PQ_SITE=<built site folder> reuses a build)"""
 import re
 import unittest
+from datetime import datetime
 from html import unescape
 
 from test_chain_slots import Built
@@ -113,6 +114,24 @@ class OneStory(Built):
                     mine = [m for m in c['milestones'] if m.get('date') and m['type'] in (live if c['stage'] >= 3 else live | {'proposal', 'code'}) and re.search(r'ML-DSA|Dilithium|genesis|创世', str(m.get('en')) + str(m.get('zh')))]
                     if mine:
                         wrong.append(f'/{rel}/: {n}: {x[:140]} — its own page: {mine[0]["date"]} {mine[0]["zh"][:60]}')
+        self.assertEqual(wrong, [])
+
+    def test_the_table_of_stage_changes_gives_every_day_on_record(self):
+        """/changes/ said "no date given" of Zcash's upgrade and of four other steps whose day stood on the chain's own page."""
+        path, by, wrong, rows = STEPS.load()['chains'], {c['id']: c for c in self.chains}, [], 0
+        for pre, none in (('', 'No date given'), ('zh/', '出处没写日期')):
+            for li in re.findall(r'<li><span class="rel-d.*?</li>', self.html(f'{pre}changes/index.html'), re.S):
+                rows += 1
+                if none not in li:
+                    continue
+                c, text = by[re.search(r'/chains/([^/"]+)/', li)[1]], ' '.join(chunks(li))
+                to, rated = int(re.search(r'→\s*(\d)', text)[1]), re.search(r'\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]{2} \d{4}', text)[0]
+                rated = rated if rated[4] == '-' else datetime.strptime(rated, '%d %b %Y').date().isoformat()
+                days = [path.get(c['id'], {}).get('path', {}).get(str(to), {}).get('date'), (c.get('pq_mainnet_since') or {}).get('date') if to >= 4 else None] + [m.get('date') for m in c['milestones'] if to < 3]
+                known = [d for d in days if d and d[:7] >= rated[:7] and d <= rated]
+                if known:
+                    wrong.append(f'{pre}{c["id"]} to stage {to}, rated {rated}: on record {known}')
+        self.assertGreater(rows, 40, 'the test reads nothing')
         self.assertEqual(wrong, [])
 
     def test_the_reader_of_this_test_finds_a_planted_fault(self):
