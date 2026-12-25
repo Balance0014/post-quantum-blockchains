@@ -21,7 +21,8 @@
   "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）",
   "Australian Signals Directorate (ACSC)": "澳大利亚信号局（ASD）",
   "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（NIS 合作小组）",
-  "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)": "美国国家网络总监办公室（ONCD）、美国国家安全局（NSA）和美国网络安全与基础设施安全局（CISA）"
+  "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)": "美国国家网络总监办公室（ONCD）、美国国家安全局（NSA）和美国网络安全与基础设施安全局（CISA）",
+  "German Federal Office for Information Security (BSI)": "德国「联邦信息安全办公室」（BSI）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
@@ -47,6 +48,14 @@
   "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities": {
    "en": "Joint statement",
    "zh": "联合声明"
+  },
+  "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography": {
+   "en": "NCSC statement",
+   "zh": "NCSC 声明"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html": {
+   "en": "BSI press release",
+   "zh": "BSI 新闻稿"
   }
  },
  "schedule": {
@@ -146,6 +155,11 @@
    "zh": "NIST：修订后更紧的停用时间表（针对易受量子攻击的密码）",
    "timing_zh": "很快；没有给出日期",
    "src_zh": "NIST 声明（2026-12-03）"
+  },
+  "EU Quantum Act (proposal): new public contracts must support post-quantum cryptography": {
+   "zh": "欧盟《量子法案》（提案）：公共机构的新采购合同必须支持抗量子密码",
+   "timing_zh": "生效满 6 个月后；还没有通过",
+   "src_zh": "欧盟委员会提案 COM(2026) 965（2026-11-25）"
   }
  },
  "summary_override": {
