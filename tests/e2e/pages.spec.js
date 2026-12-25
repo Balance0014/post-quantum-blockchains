@@ -26,6 +26,8 @@ async function contents(page) {
     await a.click();
     await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
     expect(new URL(page.url()).hash).toBe(`#${id}`);
+    // 0.7.38: Evidence and Basics are closed folds; the list went to a closed title, with nothing of what the reader asked for
+    await expect(page.locator(`section[id="${id}"] > details.ev-d:not([open])`), `#${id}: the fold the list leads to is open`).toHaveCount(0);
   }
 }
 
@@ -171,6 +173,19 @@ test.describe('Chain pages', () => {
       test.skip(secondLanguage, 'no words here: one language is enough');
       await page.goto(u(`chains/${id}/`));
       await contents(page);
+      // the next section stands at the top although the fold before it closes again; Back opens that fold once more; so does an address that names it
+      const top = (x) => page.locator(`#${x}`).evaluate((e) => Math.round(e.getBoundingClientRect().top)), open = (x) => page.locator(`#${x} > details.ev-d`).evaluate((d) => d.open);
+      const bar = await page.locator('#d-bg').evaluate((e) => parseFloat(getComputedStyle(e).scrollMarginTop));
+      await page.locator('nav.toc a[href="#d-ev"]').click();
+      await expect.poll(() => open('d-ev')).toBe(true);
+      await page.locator('nav.toc a[href="#d-bg"]').click();
+      await expect.poll(() => open('d-ev')).toBe(false);
+      await expect.poll(async () => Math.abs((await top('d-bg')) - bar) < 40 || page.evaluate(() => innerHeight + scrollY >= document.documentElement.scrollHeight - 4)).toBe(true);
+      await page.goBack();
+      await expect.poll(() => open('d-ev')).toBe(true);
+      await page.goto('about:blank');
+      await page.goto(u(`chains/${id}/#d-ev`));
+      await expect.poll(() => open('d-ev'), 'an address that names the section').toBe(true);
     });
   }
 

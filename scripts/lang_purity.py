@@ -62,7 +62,7 @@ Computor DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 Purse
 KOL
-libevm ZKsync abewalletmlp
+libevm ZKsync Era abewalletmlp
 SVM
 Linea Scroll Offchain BoLD Council
 PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie

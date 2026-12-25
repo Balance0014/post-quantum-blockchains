@@ -9,6 +9,7 @@ const USE = /Usable on mainnet today|今天主网能用/;
 async function expectCard(page, c) {
   await expect(card(page)).toBeVisible();
   await expect(card(page).locator('.pqc-t')).toBeVisible();
+  await expect(card(page).locator('.pqc-t .cic'), 'the mark stands before the name (0.7.38)').toHaveCount(1);
   await expect(card(page).locator('.badge')).toHaveCount(1);
   await expect(card(page).locator('.bar6')).toHaveCount(1);
   await expect(card(page)).toContainText(USE);

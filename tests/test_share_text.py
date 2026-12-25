@@ -102,7 +102,9 @@ class ShareText(unittest.TestCase):
             with self.subTest(lang=lang, chain=f['c']['id'], day=f['d']):
                 self.assertLessEqual(xlen(p) + 1 + 23, 280, p)
                 if f.get('nw'):
-                    self.assertIn(f['nw'][lang], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
+                    # 0.7.38: a common word after "On 24 December, " is written small ("Experimental releases" stood there with a capital)
+                    self.assertNotRegex(p, r'\bOn \d+ [A-Z][a-z]+, (?:A|An|The|One|Two|Ten|After|All|New|Developers|Experimental) ')
+                    self.assertIn(f['nw'][lang][1:], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
 
     def test_a_line_on_who_had_them_first_names_what_they_had(self):
         """12-23, Quantaureum: "Only 16 of the chains we track have had them from the start" after a news line, with nothing "them" could mean."""

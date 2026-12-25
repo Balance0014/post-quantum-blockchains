@@ -2023,7 +2023,8 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
                'data_version', 'data_checked', 'listing', 'signature_sets',
-               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')  # columns are only added at the end, never moved; listing: listed or watch
+               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end',
+               'latest_milestone')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
@@ -2187,7 +2188,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
                     release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v),
-                    *xc_csv(v)])
+                    *xc_csv(v), (prog['last'] or {}).get('date', '')])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -3182,13 +3183,15 @@ def chain_answer_links(v):
 # /ethereum-layer-2/: what each network has published about post-quantum signatures, read at its own address on LAYER2_CHECKED.
 # A line changes only after that page is read again. A network with its own chain page is not typed here: its answer, reason and
 # stage come from the data (LAYER2_CHAINS).
-LAYER2_CHECKED = '2026-12-23'
+LAYER2_CHECKED = '2026-12-25'
 LAYER2_CHAINS = ('starknet', 'mantle', 'polygon', 'x-layer', 'aztec')
 ARB_PQ = 'https://blog.arbitrum.io/post-quantum-roadmap-2027/'
-BASE_PQ = 'https://blog.base.org/post-quantum-roadmap'
+BASE_PQ = 'https://www.base.org/blog/post-quantum-roadmap'
+BASE_GROUP = 'https://www.base.org/blog/post-quantum-working-group'
 OP_PQ = 'https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains'
 OP_PQ_FIRST = 'https://www.optimism.io/blog/a-post-quantum-roadmap-for-the-superchain'
 ZKSYNC_PQ = 'https://www.zksync.io/blog/beyond-bn254-airbender-prime'
+ZKSYNC_LIVE = 'https://www.zksync.io/blog/post-quantum-proofs-live-mainnet'
 LINEA_PQ = 'https://linea.build/blog/linea-mainnet-pqai-2027-roadmap'
 SCROLL_DOC = 'https://docs.scroll.io/en/technology/chain/accounts/'
 ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
@@ -3228,30 +3231,30 @@ def layer2_page(views):
         'desc': {'en': 'Not today. What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
                  'zh': '还不能。Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
         'lede': {'en': 'Not today: ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
-                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs and Linea tie new account signatures to Ethereum’s upgrades; '
+                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs, ZKsync and Linea tie new account signatures to Ethereum’s upgrades; '
                        'Base targets the first quarter of 2027.',
                  'zh': '还不能：Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
-                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs、ZKsync 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
              'body': [{'list': [of(x) for x in (
                  item('Arbitrum, 17 December 2026: Offchain Labs proposed a roadmap. An existing account would register a post-quantum key and keep its address. It aims to finish its work in 2027; upgrades need Arbitrum DAO approval.',
                       'Arbitrum，2026-12-17：Offchain Labs 提出路线图。现有账户登记一把抗量子密钥，地址不变。它的目标是 2027 年完成自己的工作，升级要经 Arbitrum DAO 批准。',
                       a(ARB_PQ, 'source', '出处')),
-                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments.',
-                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。',
-                      a(BASE_PQ, 'source', '出处')),
+                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments. On 17 December it announced a working group of 33 founding members, including Coinbase, Ledger and Uniswap, that starts in January.',
+                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。12-17 宣布成立工作组，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap，2027 年 1 月开始。',
+                      a(BASE_PQ, 'source', '出处'), a(BASE_GROUP, 'December 17 post', '12-17 的文章')),
                  item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
                       'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
                       a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
-                 item('ZKsync, 8 December 2026: accounts use the same elliptic-curve signatures as Ethereum, and moving them to post-quantum schemes is a separate track. The post gives no date for it.',
-                      'ZKsync，2026-12-08：账户用和以太坊一样的椭圆曲线签名，换成抗量子方案是另一条线。文章没有给日期。',
-                      a(ZKSYNC_PQ, 'source', '出处')),
-                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are final. No date.',
+                 item('ZKsync, 23 December 2026: accounts still use the same elliptic-curve signatures as Ethereum. Changing them is a separate step that follows Ethereum’s post-quantum roadmap. No date.',
+                      'ZKsync，2026-12-23：账户仍用和以太坊一样的椭圆曲线签名。换签名是另一步，跟着以太坊的抗量子路线图走，没有给日期。',
+                      a(ZKSYNC_LIVE, 'source', '出处'), a(ZKSYNC_PQ, '8 December post', '12-08 的文章')),
+                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are finalized. No date.',
                       'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
                       a(LINEA_PQ, 'source', '出处')),
-                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 23 December 2026. Its documents say it has the same account types as Ethereum.',
-                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-23 查）。它的文档写明账户类型和以太坊一样。',
+                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 25 December 2026. Its documents say it has the same account types as Ethereum.',
+                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-25 查）。它的文档写明账户类型和以太坊一样。',
                       a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'documents', '文档')))]}]},
             {'id': 'tracked', 'h': {'en': 'Networks with their own page here', 'zh': '本站有单独页面的链'},
              'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
@@ -3269,9 +3272,9 @@ def layer2_page(views):
                  item('OP Stack chains: sequencer block signing and batch submission are to move to hash-based signatures, and the Ethereum contracts they rely on need to migrate too.',
                       'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
                       a(OP_PQ, 'source', '出处')),
-                 item('ZKsync: the final check of its proofs on Ethereum uses the BN254 elliptic curve. It aims to propose a second, hash-based proof by the end of 2026.',
-                      'ZKsync：它的证明在以太坊上的最后一步验证用 BN254 椭圆曲线。目标是 2026 年底前提交第二套纯哈希证明的升级提案。',
-                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('ZKsync, 23 December 2026: it says ZKsync Era now also checks a hash-based proof on mainnet for every batch it settles, beside the one that uses BN254. This covers the proofs, not users’ signatures; the external audit is still to come.',
+                      'ZKsync，2026-12-23：它说 ZKsync Era 现在每结算一批交易，除了用 BN254 的那份证明，还要在主网上多验一份纯哈希证明。这管的是结算证明，不是用户的签名；外部审计还没完成。',
+                      a(ZKSYNC_LIVE, 'source', '出处')),
                  item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
                       'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
                       a(LINEA_PQ, 'source', '出处'))]}]},
@@ -3725,7 +3728,8 @@ def release_diff(views, release, hist):
     prev = sorted((p.name for p in ARCHIVE.iterdir() if (p / 'data' / 'chains.json').is_file() and key(p.name) < key(cur)), key=key) if ARCHIVE.exists() else []
     if not prev:
         return None
-    old = {c['id']: c['stage'] for c in json.loads((ARCHIVE / prev[-1] / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+    # listed then and listed now: a chain that was only pending listing in the last version is a new chain in this one (0.7.38: xCoin)
+    old = {c['id']: c['stage'] for c in json.loads((ARCHIVE / prev[-1] / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains'] if LST.is_listed(c)}
     stage = []
     for v in views:
         if v['id'] in old and old[v['id']] != v['stage']:
@@ -3760,18 +3764,21 @@ def prerender(datas):
 NOINDEX = re.compile(r'^(view/.|v/.|compare/.|designers/.)')
 # /view/ groups the same chains as the list page, which owns the question: it points search engines there and stays out of the sitemap
 CANONICAL = {'view/': 'quantum-resistant-blockchains/'}
+# 0.7.38: a link to a list the reader picked (/view/?c=btc,sol) is served as this one page, so an app's link preview gets this one title: words that
+# are true of any list ("All 115 chains by post-quantum stage" stood over three picked chains)
+OG_TITLE = {'view/': {'en': 'How far these blockchains are on post-quantum signatures', 'zh': '这些链的抗量子签名走到了哪一步'}}
 
 
 def in_search(d, rel):
     """Whether search engines are offered this page: in the sitemap and without a noindex tag (d: the page's data)."""
     return not (d.get('wpage') or NOINDEX.match(rel) or rel in CANONICAL)
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram,
-# and (0.7.32) from the letters written to projects and authors: a link in one ends in ?via=mail
+# LinkedIn (0.7.38: ?via=linkedin) and (0.7.32) from the letters written to projects and authors: a link in one ends in ?via=mail
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
+MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'designer', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
-MARKERS = ('from/x', 'from/tg', 'from/mail') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+MARKERS = ('from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():
@@ -4296,10 +4303,11 @@ def main():
             if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
                 desc = own
         elif d['page'] == 'chain' and d.get('wpage'):
-            # 0.7.24: a chain pending listing is not rated yet; its description said "stage 5 … Yes, by default" from the template
-            nw = nm_of(d, lang)
-            desc = (f"{nw} 待收录，还没有评定阶段。本页列出它在抗量子签名上已公开的材料，以及收录前还缺什么。" if lang == 'zh' else
-                    f"{nw} is pending listing and has no stage yet. This page lists what it has published on post-quantum signatures and what is still missing before it can be listed.")
+            # 0.7.24: its description said "stage 5 … Yes, by default" from the template; 0.7.38: it said "has no stage yet" while the page
+            # shows our reading of the public record, so it names that stage and says that it is not counted
+            nw, st = nm_of(d, lang), d['chains'][0]['stage']
+            desc = (f"{nw} 待收录，还没有计入本站总数。按公开记录，它在阶段 {st}（0–5）：{STAGE_NAMES['zh'][st]}。本页列出依据，和收录前还缺什么。" if lang == 'zh' else
+                    f"{nw} is pending listing and is not in our totals yet. By the public record it is at stage {st} on the 0–5 scale: {STAGE_NAMES['en'][st].lower()}. This page lists the evidence and what is still missing.")
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
@@ -4311,7 +4319,7 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],

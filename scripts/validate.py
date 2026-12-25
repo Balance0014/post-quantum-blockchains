@@ -111,6 +111,16 @@ YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
 PQ_CLASSES=('core','usability','none')
 PQ_EN=r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
 PQ_ZH=r'抗量子|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
+# common words a news line may begin with; scripts/site/say.js writes them small after a date ("On 24 December, experimental releases …"): one list, checked below
+NEWS_LOW=re.search(r'const NEWS_LOW = /\^\(\?:([A-Za-z|]+)\)',(Path(__file__).resolve().parent/'site/say.js').read_text(encoding='utf-8')).group(1).split('|')
+_MID=[]
+def midcaps():
+    """Words written with a capital inside a sentence somewhere in the data, and the words of the chains' names."""
+    if not _MID:
+        t=(Path(__file__).resolve().parents[1]/'data/chains.json').read_text(encoding='utf-8')
+        names={w for c in json.loads(t)["chains"] for w in c["name"].split()} | {w.capitalize() for c in json.loads(t)["chains"] for w in c["name"].split() if w.isupper()}
+        _MID.append(set(re.findall(r"[a-z0-9,;)(] ([A-Z][\w.-]*)",t)) | names)
+    return _MID[0]
 
 def sort_day(d):
     """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
@@ -449,6 +459,8 @@ def validate_chains():
             if nws is not None:  # 0.7.17: the plain sentence a share text leads with while the event is fresh
                 require(isinstance(nws,dict) and nws.get('en') and nws.get('zh'),f'news has en and zh: {w}')
                 require(len(nws['en'])<=170 and len(nws['zh'])<=80,f'news is one or two short sentences: {w}')
+                first=re.split(r"['’]",nws['en'].split()[0].rstrip(','))[0]
+                require(not first[:1].isupper() or first in NEWS_LOW or first in midcaps() or nws['en'].split()[1][:1].isupper(),f'news.en begins with "{first}", a word never written with a capital inside a sentence: after "On 24 December, " it must be small, so add it to NEWS_LOW here and in scripts/site/say.js: {w}')
                 require(re.search(r'(moved up a step|had new code|new proposal|was revised|往前走了一步|有新提案|有新代码|进度有调整)',nws['en']+nws['zh'],re.I) is None,f'news must say what happened, not that something moved: {w}')
                 require(m.get('source_url'),f'news needs a source: {w}')
         if c.get('intro') is not None or c.get('intro_sources') is not None:  # 0.7.29: the project introduction of the Basics block
@@ -747,6 +759,9 @@ def issuance_errors(te):
 
 CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d|[\d.,]*\d(?: (?:thousand|million|billion|trillion))? (?:ceiling|maximum|limit|cap)\b|\d% of the (?:maximum supply|ceiling|limit|cap)\b',re.I)
 
+GENESIS_ROW=re.compile(r'\bgenesis block\b|\bblock [01] is dated\b',re.I)
+
+
 def same_fact_errors(chains,te):
     """12-24: one page, one fact, one answer. Qbit's introduction said "capped at 210 million" while its Basics said the
     maximum supply was not verified; Minima's page said no date was on record while a correction on it named one."""
@@ -762,7 +777,8 @@ def same_fact_errors(chains,te):
                 parts=[p for p in re.split(r'(?<=[.。])\s*',t) if len(p)>12]
                 twice=next((p for p in parts if parts.count(p)>1),None)
                 if twice: out.append(f"{c['id']}: the same sentence stands twice in one text: {twice[:80]!r}")
-        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and m.get('pq')=='usability' and m.get('date')),None)
+        # 0.7.38: also a genesis block (Quantaureum, built on Dilithium, stood under the chart of /milestones/ as "no sourced date" while its own timeline had the block)
+        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and (m.get('pq')=='usability' or GENESIS_ROW.search(m.get('name') or '')) and m.get('date')),None)
         if c['stage']>=4 and day and not c.get('pq_mainnet_since'):
             out.append(f"{c['id']}: a mainnet milestone is dated {day}, but pq_mainnet_since is missing, so the page says no date is on record")
     return out

@@ -46,7 +46,9 @@ const PQSay = (() => {
   /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
-  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en}`) : "");
+  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
+  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase())}`) : "");
+  /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py reads this list). Core is not one of them: it is also the name of a chain */
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
      need this upgrade have it live); the end says what the link shows. No sentence of the entry itself goes into a post. */
@@ -359,7 +361,7 @@ const PQSay = (() => {
      tl: per chain the dated steps of its page and the date it published (scripts/said.py time_of), said as they stand there */
   const VERDICT = () => ({ ok: z("核到了", "Confirmed"), off: z("核到了，主网还没有", "Confirmed, not on mainnet"), part: z("核到一部分", "Partly confirmed"), limit: z("范围不同", "Different scope"), plan: z("是计划，还没上线", "A plan, not live yet"), none: z("没核到", "Not confirmed") });
   /* how many of them stand where, in the order of the verdicts: "1 confirmed, 1 still a plan" */
-  const tally = (f) => ["ok", "off", "part", "limit", "plan", "none"].map((k) => [k, f.rows.filter((r) => r[2] === k).length]).filter(([, n]) => n).map(([k, n]) => ({ ok: z(`${n} 件核到了`, `${n} confirmed`), off: z(`${n} 件核到了但主网还没有`, `${n} confirmed but not on mainnet`), part: z(`${n} 件核到一部分`, `${n} partly confirmed`), limit: z(`${n} 件范围不同`, `${n} with a different scope`), plan: z(`${n} 件是计划`, n === 1 ? "1 still a plan" : `${n} still plans`), none: z(`${n} 件没核到`, `${n} not confirmed`) })[k]);
+  const tally = (f) => ["ok", "off", "part", "limit", "plan", "none"].map((k) => [k, f.rows.filter((r) => r[2] === k).length]).filter(([, n]) => n).map(([k, n]) => ({ ok: z(`${n} 件核到了`, `${n} confirmed`), off: z(`${n} 件核到了但主网还没有`, `${n} confirmed but not on mainnet`), part: z(`${n} 件核到一部分`, `${n} partly confirmed`), limit: z(`${n} 件范围不同`, `${n} with a different scope`), plan: n > 1 && n === f.rows.length ? z(`${n} 件都还是计划`, `${n === 2 ? "both" : "all"} still plans`) : z(`${n} 件是计划`, n === 1 ? "1 still a plan" : `${n} still plans`), none: z(`${n} 件没核到`, `${n} not confirmed`) })[k]);
   function saidOf(f) {
     const n = nm(f.c), N = f.rows.length, V = VERDICT(), S = (x) => (isZh() ? cj(x) : x), C = tally(f), long = (d) => (isZh() ? `${+d.slice(0, 4)} 年 ${date(d)}` : day(d));
     return { tone: "v", who: f.c.id, h: z(`${n} 说的 ${N} 件事\n[${C[0]}]${C.slice(1).map((x) => "，" + x).join("")}`, `${N} things ${n} said:\n[${C[0]}]${C.slice(1).map((x) => ", " + x).join("")}`),

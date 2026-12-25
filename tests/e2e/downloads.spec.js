@@ -10,7 +10,35 @@ const fs = require('fs');
 
 const PAGES = ['attention/', '', 'milestones/', 'data/', 'changes/', 'chains/bitcoin/'];
 
+// how far the "Copied" note reaches past the button it stands on (0.7.38: under "Copy link" it lay on the next heading, above "Copy text" on the text)
+// or falls short of it (it fills the button, so no half-covered word shows). It is read in the page as the note opens: it is gone after 1.6 s
+const watchNote = (page) => page.evaluate(() => {
+  const pop = document.getElementById('pop');
+  window.__off = null;
+  if (window.__noteOb) return;
+  window.__noteOb = new MutationObserver(() => {
+    const b = document.querySelector('button.done, a.done'); if (pop.hidden || !b || !/^(Copied|已复制)$/.test(pop.textContent)) return;
+    const p = pop.getBoundingClientRect(), q = b.getBoundingClientRect();
+    window.__off = Math.max(q.left - p.left, p.right - q.right, q.top - p.top, p.bottom - q.bottom, p.left - q.left, q.right - p.right, p.top - q.top, q.bottom - p.bottom);
+  });
+  window.__noteOb.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+});
+const noteOff = async (page) => { await expect.poll(() => page.evaluate(() => window.__off), 'the "Copied" note opens').not.toBeNull(); return page.evaluate(() => window.__off); };
+
 const png = (b) => (b.length > 24 && b.readUInt32BE(0) === 0x89504e47 ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null);
+
+for (const [name, path, open, sel] of [['the share panel', 'chains/ethereum/', '.pg-share button.share-b', '#sh-chain [data-cpl]'], ['the image maker', 'make/?k=chain&c=zcash', null, '#mk-copy-t']]) {
+  test(`"Copied" in ${name} stands on the button pressed and covers no words beside it`, async ({ page, u, browserName }) => {
+    test.skip(browserName !== 'chromium', 'the note is for a copy that worked; the others may refuse it to a script');
+    await page.goto(u(path));
+    if (open) await page.locator(open).first().click();
+    const b = page.locator(sel);
+    await b.scrollIntoViewIfNeeded();
+    await watchNote(page);
+    await b.click();
+    expect(await noteOff(page)).toBeLessThanOrEqual(14);
+  });
+}
 
 async function checkFile(page, d) {
   const name = d.suggestedFilename(), file = await d.path(), b = fs.readFileSync(file);
@@ -103,6 +131,7 @@ test.describe('Downloads and copies', () => {
         await reveal(page, b);
         const want = await b.evaluate((x) => { const id = x.dataset.copy; const el = id && document.getElementById(id); return (el ? el.textContent : '').trim(); });
         await page.evaluate(() => getSelection().removeAllRanges());
+        if (browserName === 'chromium') await watchNote(page);
         await b.click();
         if (browserName === 'chromium') {
           const got = () => page.evaluate(() => navigator.clipboard.readText().then((t) => t.trim()));
@@ -111,7 +140,7 @@ test.describe('Downloads and copies', () => {
           // a snippet's button says it copied, on itself and in the note beside it
           if (want) {
             await expect(b, 'this button shows it copied').toHaveClass(/\bdone\b/);
-            await expect(page.locator('#pop'), 'the "Copied" note next to the button').toHaveText(/^(Copied|已复制)$/);
+            expect(await noteOff(page), 'px of the "Copied" note outside the button (over what stands beside it) or short of it').toBeLessThanOrEqual(14);
           }
         } else {
           // WebKit and Firefox may refuse the clipboard to a script; then the text is selected for the reader instead

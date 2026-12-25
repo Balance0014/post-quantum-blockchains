@@ -207,7 +207,7 @@
      "zh": "主网抗量子签名，随 Solana 3.0",
      "en": "Post-quantum signatures on mainnet, with Solana 3.0",
      "set_by": "team",
-     "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/HEAD/apps/media/content/posts/solana-accelerates-post-quantum-roadmap-to-february-including-consensus.mdx",
+     "url": "https://github.com/solana-foundation/solana-com/blob/248ae2165b1c3999f962915fa162bee1627abcc5/apps/media/content/upgrades/post-quantum-transaction-signing.mdx",
      "checked": true,
      "by": {
       "zh": "Solana 基金会定的",
