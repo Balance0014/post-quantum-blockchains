@@ -3147,7 +3147,7 @@ def home_answer(views, head, asof, lang):
     lines = [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
             [f'None of the {top} major chains still on classical signatures offers post-quantum signatures on mainnet.']
     lines += [f'Counting all {n} chains, {use} {"does" if use == 1 else "do"}: {d} by default, {o} opt-in.']
-    return 'How many major blockchains can use post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
+    return 'How many major chains can use post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
 
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it

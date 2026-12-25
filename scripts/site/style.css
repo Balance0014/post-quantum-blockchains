@@ -1952,7 +1952,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){.en-n{flex-wrap:nowrap}.en-n > span{min-width:0}} /* phones: the sentence wraps beside its number, not on a line below it */
 @media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
-.since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}td .con-n{white-space:normal;max-width:17em;line-height:1.4}
 .dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}@media (max-width:640px){.dot-key{font-size:var(--t-xs);gap:2px 10px}}
 .dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
 .sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
@@ -3016,9 +3016,12 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   /* the finger's area of a dagger stays inside the screen; where two stand over each other the upper one keeps its whole area */
   #chains .ledger:not(.full) tr.row .dg::after{left:auto;right:-17px;transform:translateY(-50%)}#chains .ledger:not(.full) tr.row .c-stage .dg{z-index:1}
   /* sorted by the day it was first usable, the row shows that day */
-  #chains .ledger:not(.full) #tbody[data-sort^="since"] tr.row:has(.since-s) td.c-latest{display:none}
-  #chains .ledger:not(.full) #tbody[data-sort^="since"] .since-s{display:block}
+  #chains .ledger:not(.full) #tbody[data-sort^="since"] tr.row:has(.since-s:not(.con-n)) td.c-latest{display:none}
+  #chains .ledger:not(.full) #tbody[data-sort^="since"] .since-s:not(.con-n){display:block}
+  /* the sentence under a stage (contracts can check these signatures…) has a line of its own under the name: beside it, it ran into the rank */
+  .ledger.full tr.row:has(.con-n) td.c-stage{display:contents}.ledger.full tr.row:has(.con-n) .con-n{grid-column:1/-1;max-width:none;margin:0}
 }
+@media (min-width:341px) and (max-width:980px){.ledger.full tr.row:has(.con-n) .stagecell{grid-column:2;grid-row:1;align-self:start;justify-items:end}}
 /* a narrow screen or larger letters: the name has a line of its own, the stage and the day stand under it */
 @media (max-width:340px){#chains .ledger:not(.full) tr.row{grid-template-columns:auto minmax(0,1fr)}#chains .ledger:not(.full) tr.row td.c-chain{grid-row:1;grid-column:1/-1}#chains .ledger:not(.full) tr.row td.c-stage{grid-row:2}#chains .ledger:not(.full) tr.row td.c-latest{grid-row:3;grid-column:1/-1;justify-self:start}}
 @media (max-width:980px){html.bt #chains .ledger:not(.full) tr.row{grid-template-columns:auto minmax(0,1fr)}html.bt #chains .ledger:not(.full) tr.row td.c-chain{grid-row:1;grid-column:1/-1}html.bt #chains .ledger:not(.full) tr.row :is(td.c-stage,td.c-latest){grid-row:2}}
