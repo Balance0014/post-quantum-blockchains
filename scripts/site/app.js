@@ -155,7 +155,8 @@ const UI = {
     en_up_h: "Chains that need upgrading", en_up_p: () => "on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "", en_up_cav: (n, none) => `Starknet: opt-in Falcon-512 accounts.${none ? ` No independent audit found for any of the ${n}.` : ""}`, nat_ord: "", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed in NIST standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`, v_six_l: (k) => `Which ${k}? Show them`, q_empty_c: "Type a coin's name or ticker first, e.g. BTC.", q_empty_d: "Type a name first, e.g. Bernstein.",
     v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all}: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
-    nf_token: (n, s, r) => `${n} (${s}) is a token, not a chain (${r.toLowerCase()}). What it can do about quantum attacks depends on the chain it is held on.`,
+    nf_token: (n, s, r) => `${n}${s} is a token, not a chain (${r.charAt(0).toLowerCase() + r.slice(1)}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.`,
+    nf_no: (q) => `We have no page for “${q}”.`, nf_why: "If it is a chain, we have not listed it.", nf_rules: "Listing rules", nf_closed: (n, s, note) => `${n}${s} has no page yet. ${note}`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], no_gh: "No GitHub account? Email", sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
@@ -311,7 +312,7 @@ const UI = {
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
-    ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
+    ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", nav_board: "Progress board", ng_timeline: "Mainnet timeline", ng_data: "Data",
     ac_go: "Check a Bitcoin or Ethereum address", ac_home: "Is your address exposed?", nf_addr: "This looks like an address, not a coin.",
     fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
@@ -558,7 +559,8 @@ const UI = {
     en_up_h: "需要升级的链", en_up_p: () => "主网已提供", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "", en_up_cav: (n, none) => `Starknet 计入的是可选 Falcon-512 账户。${none ? `${n} 条都没找到独立审计。` : ""}`, nat_ord: "", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在 NIST 标准中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`, v_six_l: (k) => `是哪 ${k} 条？展开`, q_empty_c: "先输入币名或代码，如 BTC。", q_empty_d: "先输入一个名字，如 Bernstein。",
     v_scope: (n, all, top, nat, small, pre) => [`主流链：CoinGecko 市值前 ${n} 名。`, `表格共 ${all} 条：主流 ${top}、原生 ${nat}、小市值 ${small}、未上线 ${pre}。`],
-    nf_token: (n, s, r) => `${n}（${s}）是代币，不是链（${r}）。它能不能应对量子攻击，取决于它放在哪条链上。`,
+    nf_token: (n, s, r) => `${n}${s}是代币，不是链（${r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。`,
+    nf_no: (q) => `本站没有「${q}」的页面。`, nf_why: "如果它是一条链，本站还没有收录它。", nf_rules: "收录规则", nf_closed: (n, s, note) => `${n}${s}暂时没有页面。${note}`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], no_gh: "没有 GitHub 账号？发邮件到", sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
@@ -710,7 +712,7 @@ const UI = {
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名标准与设计者", nav_official: "政府期限", f_h2: "资料和数据",
-    ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
+    ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", nav_board: "进度榜", ng_timeline: "主网时间线", ng_data: "数据",
     ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
@@ -957,7 +959,7 @@ Object.assign(UI.en, {
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
   x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_k_share: (p) => `${p}% of all posts`, x_k_share2: (p, a, ch) => `${p}% of all posts · ${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
-  x_list_h: (d) => `Every post since ${d.replace(/ /g, "\u00a0")}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  x_list_h: (d) => `Every post since ${d.replace(/ /g, "\u00a0")}, newest first`, x_jump: "Jump to month", um_nav: "By month", um_h: (m) => `Post-quantum updates, ${m}`, um_d: (m, n) => `Every post-quantum update recorded in ${m}, newest first: what projects did and what they posted on X, each with its source. ${n} ${n === 1 ? "entry" : "entries"}.`, x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
@@ -984,7 +986,7 @@ Object.assign(UI.zh, {
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
   x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占总数 ${p}%`, x_k_share2: (p, a, ch) => `占总数 ${p}% · ${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
-  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
+  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", um_nav: "按月查看", um_h: (m) => `${m}的抗量子动态`, um_d: (m, n) => `${m}记下的抗量子动态，按天从新到旧排列：项目做了什么、在 X 上说了什么，每条都附出处链接，共 ${n} 条。`, x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
   cons_other: "其他 / 二层",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
@@ -1513,7 +1515,7 @@ function chrome(view) {
   const ex = D.extra || {};
   const groups = [
     /* 0.7.32: the pages that sort the same chains another way (two or more side by side, the native ones, privacy coins, Ethereum's layer 2s) stand with the list they are taken from */
-    ["tracker", [["#chains", "ng_chains"], ["compare/", "cmp_title"], ...["quantum-resistant-blockchains", "quantum-resistant-privacy-coins", "ethereum-layer-2"].map((s) => (ex.pages || []).find((x) => x.slug === s && x.menu)).filter(Boolean).map((x) => [x.slug + "/", null, x.menu]),
+    ["tracker", [["#chains", "ng_chains"], ["make/?k=board", "nav_board"], ["compare/", "cmp_title"], ...["quantum-resistant-blockchains", "quantum-resistant-privacy-coins", "ethereum-layer-2"].map((s) => (ex.pages || []).find((x) => x.slug === s && x.menu)).filter(Boolean).map((x) => [x.slug + "/", null, x.menu]),
       ex.milestones && ["milestones/", "ng_timeline"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"], ex.official && ["official/", "nav_official"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
@@ -1693,6 +1695,8 @@ const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: 
 /* search: every box (the home "Check a coin" box, the table filter, the 404 page) uses PQSearch.find in search.js, which
    build_site.py puts in front of this file: the same words give the same chains in the same order on every page */
 const norm = PQSearch.norm, editDist = PQSearch.ed;
+/* the coins with no page of their own and why (build_site.py puts them in front of this file): [rows, reasons] */
+const LEFT = typeof PQ_LEFT === "undefined" ? [[], []] : PQ_LEFT;
 /* the families by name, in both languages (格, 多变量, 哈希, lattice, multivariate), and the schemes a chain uses */
 const SFAM_WORDS = { lattice: "lattice lattice-based 格 格密码 基于格的签名", hash: "hash-based 哈希 哈希签名 基于哈希的签名", multivariate: "multivariate 多变量 多变量签名", code: "code-based 编码 编码密码", isogeny: "isogeny-based 同源 同源密码", mpcith: "mpc-in-the-head", symmetric: "symmetric-based", notsig: "proof stark 证明 用证明代替签名", own: "", none: "" };
 const hayText = (c) => c._hayT || (c._hayT = !c.algo ? "" : [c.algo.en, c.algo.zh, ...(c.chips || []).map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...(c.fam || []).map((f) => FAM_WORDS[f]), ...(c.sfam || []).map((f) => SFAM_WORDS[f]), ...(c.schemes || []).map(([k]) => SCHEME[k] || "")].join(" | "));
@@ -1700,7 +1704,7 @@ const FOUND = new Map();
 /* {hits: [{c, tier}], go, exact, guess} for a query, kept for the few queries in use (the table's and the box's) */
 function find(q) {
   const k = String(q || "").slice(0, 80);
-  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains.concat(D.watch || []), k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
+  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains.concat(D.watch || []), k, { lang, hay: hayText, tokens: LEFT[0] }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
   return FOUND.get(k);
 }
 /* the listed chain a typed name means, by the same rule as Enter in the home box; null when it names none */
@@ -2296,7 +2300,7 @@ const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "mile
 const pgPath = (view) => view in PG_SHARE ? PG_SHARE[view] : view === "designer" && D.person ? `designers/${D.person.slug}/` : view === "archive" && D.arch ? `v/${D.arch.version}/` : D.doc && view === D.doc.slug ? `${view}/` : null;
 /* what a Share button's Change-style link opens in the image maker, for the pages that have a style (0.7.13) */
 const pgMake = (view) => view === "home" ? "k=overview&s=top20" : view === "designer" && D.person ? `k=designer&p=${D.person.slug}` : view === "official" ? "k=gov" : "";
-const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, make: pgMake(view), url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : pgPath(view)) })}</div>`;
+const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, make: pgMake(view), url: D.site_url + (view === "changes" && (D.issue || D.month) ? `changes/${D.issue || D.month}/` : pgPath(view)) })}</div>`;
 /* the link-preview card of one of our pages (drawn at deploy by scripts/og_cards.py: og/<lang>/<page>.png): the image that goes
    out with its link on X, Telegram, Reddit and LinkedIn. The address is the page's own, so every card keeps the address it was
    first published at */
@@ -2557,12 +2561,25 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 /* a search for the idea rather than a coin ("抗量子", "quantum", "PQ", "原生") gets the native chains, not look-alike names */
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
-const tokenOf = (q) => (D.tokens && q.trim() ? find(q).token : null);
+const tokenOf = (q) => (q.trim() ? find(q).token : null);
 /* 0.7.31: someone pastes an address (or a key) into a coin search: the search says where it can be checked, never repeats it and never puts it in a link */
 const isAddr = (q) => /^\s*(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{50,})\s*$/i.test(q);
 const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))} →</a></span>`;
-const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(L("nf_token")(lang === "zh" && tk[1] ? tk[1] : tk[0], tk[2], D.tokr[tk[3]]))}</b>${tokHint()}` : notFoundPlain(q, dym); };
-const notFoundPlain = (q, dym) => isAddr(q) ? addrHint() : `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a> · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
+const rulesLink = () => `<a class="nf-rules" href="${href("listing/")}">${esc(L("nf_rules"))} →</a>`;
+/* a coin the data leaves out: why it has no page */
+const leftText = (tk) => {
+  const zh = lang === "zh", n = zh && tk[1] ? tk[1] : tk[0], s = tk[2] ? (zh ? `（${tk[2]}）` : ` (${tk[2]})`) : zh && /[A-Za-z0-9]$/.test(n) ? " " : "";
+  return tk[4] ? L("nf_closed")(n, s, tk[4][zh ? 1 : 0]) : L("nf_token")(n, s, LEFT[1][tk[3]][zh ? 1 : 0]);
+};
+const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(leftText(tk))}</b><span>${rulesLink()}</span>${tokHint()}` : notFoundPlain(q, dym); };
+/* every match is a guess, and none clear enough for Enter to open ("QOM" is one letter from QOR): say the name has no page before guessing */
+const onlyGuess = (r) => !r.exact && !r.go && r.hits.length > 0 && r.hits.every((h) => h.tier >= 5);
+const unlisted = (q) => `<li class="cl-none" role="presentation"><b>${esc(L("nf_no")(q.trim().slice(0, 40)))}</b><span>${esc(L("nf_why"))}${lang === "zh" ? "" : " "}${rulesLink()}</span></li>`;
+const notFoundPlain = (q, dym) => {
+  if (isAddr(q)) return addrHint();
+  const idea = PQ_WORDS.test(q), head = L(idea ? "nf_q" : "nf_no")(q.trim().slice(0, 40));
+  return `<b>${esc(head)}</b>${idea ? pqHint(q) : `${dym}<span>${esc(L("nf_why"))}${lang === "zh" ? "" : " "}${rulesLink()}</span>`}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a> · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
+};
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
 const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
@@ -3319,7 +3336,7 @@ function initCheckList() {
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
+    setHTML(ul, (onlyGuess(r) && !isAddr(inp.value) ? unlisted(inp.value) : "") + head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
@@ -4136,15 +4153,19 @@ function updDays(rows) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;
   return days.map((d) => { const es = rows.filter((e) => e.d === d), np = es.filter((e) => !e.x).length;
     const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" ");
-    const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter(Boolean).join(" "); return c && !cls ? " " + c : ""; };
+    /* an entry carries the cut its day does not: a day hidden from "All" still shows, in the progress view, only what is left of the twelve */
+    const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter((x) => x && !cls.split(" ").includes(x)).join(" "); return c ? " " + c : ""; };
     const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
     return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${li.join("")}</ol></section>`; }).join("");
 }
+const ymLab = (m) => L("x_month")(+m.slice(0, 4), +m.slice(5, 7));
+/* the month pages: how the whole stream is reached without script, and by search engines */
+const monthsNav = (now) => ((D.months || []).length ? `<nav class="st-months" aria-label="${esc(L("um_nav"))}"><span>${esc(L("um_nav"))}</span>${D.months.map(([m, n]) => `<a class="btn sm" href="${href(`changes/${m}/`)}"${m === now ? ' aria-current="page"' : ""}>${esc(ymLab(m))}<span class="n mono">${n}</span></a>`).join("")}</nav>` : "");
 function streamHTML() {
-  const R = D.stream, np = R.filter((e) => !e.x).length;
+  const R = D.stream, [all, np] = D.stotal || [0, 0];
   if (!R.length) return `<p>${esc(L("lp_none"))}</p>`;
   return `<div class="stream" id="stream" data-v="">${updDays(R)}</div>
-    <div class="st-f">${R.length > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${R.length}" data-np="${np}">${esc(L("upd_more")(R.length))}</button>` : ""}<p class="note-small nt-in">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></div>`;
+    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(L("upd_more")(all))}</button>` : ""}${monthsNav()}<p class="note-small nt-in">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></div>`;
 }
 function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
@@ -4154,9 +4175,20 @@ function initStream() {
   /* All and Project progress are the same page: no reload, one step in the history each, the address says which */
   tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = hv[a.dataset.v]; if (HASH() !== h) setURL(h || location.pathname + location.search, true); show(); }));
   const tos = document.querySelector("[data-tos]"); if (tos) tos.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); setURL("#stages", true); show(); document.querySelector(".upd-tabs").scrollIntoView({ block: "start" }); });
-  if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); });
+  /* the days older than the ones the page came with, from the month pages: asked for once, added under the last day, all of them
+     past the first twelve. A failed ask is asked again the next time */
+  let older = null;
+  const loadOlder = () => older || (older = Promise.all((D.months || []).filter(([m]) => m <= D.from_day.slice(0, 7)).map(([m]) => fetch(href(`changes/${m}/`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))).then((pages) => {
+    for (const html of pages) for (const sec of new DOMParser().parseFromString(html, "text/html").querySelectorAll("#stream > .upd-day")) {
+      if (sec.querySelector("time").getAttribute("datetime") >= D.from_day) continue;
+      const add = document.importNode(sec, true); add.classList.add("st-x", "st-xp"); st.appendChild(add); glossify(add); }
+  }).catch((e) => { older = null; throw e; }));
+  const monthURL = (day) => href(`changes/${day.slice(0, 7)}/`);
+  if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); else loadOlder().catch(() => { location.href = monthURL(D.from_day); }); });
   /* an entry's own address (the home page's card links to it) opens the stream as far as that entry */
-  const at = () => { show(); const li = /^#u-/.test(HASH()) && document.getElementById(HASH().slice(1)); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); } li.scrollIntoView({ block: "center" }); };
+  const at = () => { show(); if (!/^#u-/.test(HASH())) return; const id = HASH().slice(1), day = (/-(\d{4}-\d{2}-\d{2})(?:-x)?(?:-\d+)?$/.exec(id) || [])[1];
+    const go = () => { const li = document.getElementById(id); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); loadOlder().catch(() => {}); } li.scrollIntoView({ block: "center" }); };
+    if (!document.getElementById(id) && day && day < D.from_day) loadOlder().then(go, () => location.replace(`${monthURL(day)}#${id}`)); else go(); };
   window.addEventListener("hashchange", at); window.addEventListener("popstate", show); at();
   PLACE.extra = () => (st.dataset.v ? { w: 1 } : {}); /* a tab is on: the page is shown once this script has drawn it */
 }
@@ -4301,8 +4333,18 @@ function renderX() {
 /* a small six-step bar beside "2 → 3": the lit step is the new stage (its colour), and it moves from the old one once when the row scrolls into view; a move down is neutral, not red.
    aria-hidden: the words say it. With no motion, or before it runs, the lit step is the new stage. */
 const stBar = (a, b) => `<span class="stbar${b < a ? " dn" : ""}" aria-hidden="true" style="--f:${a};--n:${b}">${[0, 1, 2, 3, 4, 5].map((n) => `<i></i>`).join("")}<b class="s${b}"></b></span>`;
+/* one month of the stream, every entry open: the address that needs no script */
+function renderMonth() {
+  const m = D.month;
+  put("app", () => `<div class="page"><div class="crumb"><a href="${href("changes/")}">← ${esc(L("nav_changes"))}</a></div>
+    <section class="issue"><h1>${esc(L("um_h")(ymLab(m)))}</h1><p data-desc>${esc(L("um_d")(ymLab(m), D.stream.length))}</p></section>
+    <div class="stream all" id="stream" data-v="">${updDays(D.stream)}</div>${monthsNav(m)}${submitBox()}</div>`);
+}
 function renderChanges() {
   chrome("changes");
+  /* built pages: the markup is all there, so only the controls are wired (the data for drawing it again is not sent) */
+  if (D.month) return renderMonth();
+  if (D.index && HYD) return wireChanges();
   const feedURL = D.origin + D.feed;
   const rss = `<section class="card rss" aria-labelledby="rss-h"><h2 id="rss-h">${esc(L("c_rss"))}</h2><div class="rss-row"><code class="mono" id="feed-url">${esc(feedURL)}</code><button type="button" class="btn" data-copy-feed>${esc(L("copy"))}</button><a class="btn" href="${esc(D.feed)}">RSS</a></div></section>`;
   if (!D.changes.length) {
@@ -4348,13 +4390,7 @@ function renderChanges() {
     ${rss}
     ${fixBox}
   </div>`);
-    if (!PRE) {
-      initFeedCopy(); initFlash(); initStream();
-      document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
-      /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
-      const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
-      openTo(); window.addEventListener("hashchange", openTo);
-    }
+    if (!PRE) wireChanges();
     return;
   }
   const items = C.items.map((it) => {
@@ -4376,6 +4412,13 @@ function renderChanges() {
     ${fixBox}
   </div>`);
   if (!PRE) initFeedCopy();
+}
+function wireChanges() {
+  initFeedCopy(); initFlash(); initStream();
+  document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
+  /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
+  const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+  openTo(); window.addEventListener("hashchange", openTo);
 }
 function initFeedCopy() {
   const b = document.querySelector("[data-copy-feed]");
@@ -6132,7 +6175,11 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
    A 10 px probe is as tall as it is set when nothing enlarges it. */
 { const pr = document.createElement("span"); pr.setAttribute("aria-hidden", "true"); pr.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;font:10px/1 sans-serif;left:0;top:0";
   pr.textContent = "x"; document.body.appendChild(pr);
-  const bt = () => document.documentElement.classList.toggle("bt", pr.getBoundingClientRect().height > 14 || parseFloat(getComputedStyle(document.documentElement).fontSize) >= 24);
+  /* html.bx: the letters really are bigger (not only the root size): the header takes a second row on a computer. --hh follows a header that wrapped,
+     so the phone menu opens under it and not over its own button */
+  const bt = () => { const rs = document.documentElement, h = pr.getBoundingClientRect().height, hd = document.querySelector("header.top");
+    rs.classList.toggle("bt", h > 14 || parseFloat(getComputedStyle(rs).fontSize) >= 24); rs.classList.toggle("bx", h > 12);
+    rs.style.removeProperty("--hh"); if (hd && hd.offsetHeight > 64) rs.style.setProperty("--hh", `${hd.offsetHeight}px`); };
   bt(); addEventListener("resize", bt); }
 const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
@@ -7088,14 +7135,15 @@ const fdHay = (c) => c.h != null ? c.h : hayText(c);
 function fdFind(q) {
   const chains = FD.list || [], n = norm(q);
   if (!n) return { chains: chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 5), pages: fdPages().slice(0, 8), go: null, none: false, dym: false };
-  const r0 = PQSearch.find(chains, q, { lang, hay: fdHay }), named = r0.hits.filter((h) => h.tier < 6);
+  const r0 = PQSearch.find(chains, q, { lang, hay: fdHay, tokens: LEFT[0] }), named = r0.hits.filter((h) => h.tier < 6);
   const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0;
-  const pr = PQSearch.find(fdPages(), q, { lang }), pages = pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4);
+  const pr = PQSearch.find(fdPages(), q, { lang }), guess = onlyGuess(r0) && !pr.exact && pr.hits.every((h) => h.tier >= 5) && !PQ_WORDS.test(q) && !isAddr(q);
+  const pages = guess ? [] : pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4); /* a page that is itself a guess is no answer to a coin's name */
   /* C12: a word that only turns up in chains' algorithm text (数据, 抗量子, changes) lists no coins when a page answers it or it is
      the subject of the whole site; a page that matches comes before chains that only half match */
   const loose = pages.length > 0 || PQ_WORDS.test(q), cs = (loose ? named.filter((h) => h.tier < 5) : r.hits).map((h) => h.c); /* and no "did you mean" coin */
   const pagesFirst = pages.length > 0 && !(r0.exact > 0) && (pr.exact > 0 || !named.length || named[0].tier >= 3);
-  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, q };
+  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, guess, q };
 }
 const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
   : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}${watching(c) ? `<span class="fd-w">${esc(L("fd_watch"))}</span>` : ""}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
@@ -7106,9 +7154,10 @@ function fdDraw() {
   const q = inp.value, r = fdFind(q), rows = [];
   let h = "";
   const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;
-  if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFoundPlain(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
+  if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFound(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
   const pgs = () => { if (r.pages.length) { h += head(L("fd_pages")); r.pages.forEach((p) => { h += fdRow(rows.length, p, true); rows.push(p.url); }); } };
   if (r.pagesFirst) pgs();
+  if (r.guess) h += unlisted(q);
   if (r.chains.length) { h += head(!norm(q) ? L("fd_big") : r.dym ? L("dym").replace(/[:：]\s*$/, "") : L("fd_chains")); r.chains.forEach((c) => { h += fdRow(rows.length, c, false); rows.push(chainURL(c.id)); }); }
   if (r.more) { const all = href("") + "#chains?q=" + encodeURIComponent(q.trim().slice(0, 80)); h += `<li id="fd-o${rows.length}" role="option" aria-selected="false" class="cl-all" data-url="${esc(all)}">${esc(L("cl_all")(r.more))} <span aria-hidden="true">→</span></li>`; rows.push(all); }
   if (!r.pagesFirst) pgs();
