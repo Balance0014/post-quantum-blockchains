@@ -3886,9 +3886,9 @@ function stepBody(c, r) {
   }
   if (r.k === "later") return esc(r.lv.length > 1 ? r.lv.map(stageName).join(" → ") : L("st_last"));
   if (r.k === "next") return `<dl class="wy-nx"><div><dt>${esc(L("st_miss"))}</dt><dd>${esc(T(r.need))}</dd></div><div><dt>${esc(L("st_target"))}</dt><dd>${r.targets.length ? r.targets.map(stepTarget).join("") : r.plan ? `${esc(L("st_plan"))} ${stepSrc(r.plan_url, L("source"))}` : esc(L("st_none"))}</dd></div></dl>`;
-  /* now: at stages 4 and 5 the day has a source of its own when the sentence cites another one */
+  /* now: the day has a source of its own when the sentence cites another one (stages 4 and 5: since; 1 to 3: day_url, scripts/steps.py) */
   const d = !r.date ? L("ha_nodate") : r.looked ? L("st_chk")(fmtDate(r.date)) : !r.since ? fmtDate(r.date) : L(!["genesis", "relaunch"].includes(r.since) ? "st_since" : c.gen_open ? "st_open" : "st_launch")(fmtDate(r.date));
-  const own = r.since && c.since && c.since.source_url && !r.parts.some((p) => p.url === c.since.source_url) ? ` ${stepSrc(c.since.source_url, L("st_date"))}` : "";
+  const own = r.since && c.since && c.since.source_url && !r.parts.some((p) => p.url === c.since.source_url) ? ` ${stepSrc(c.since.source_url, L("st_date"))}` : r.day_url && !r.parts.some((p) => p.url === r.day_url) ? ` ${stepSrc(r.day_url, L("st_date"))}` : "";
   return `<b class="wy-here">${esc(L("st_now"))}</b> ${r.date && !r.since ? day(d) : `<span class="wy-d">${term(esc(d), r.date ? DF.th_since : L("since_missing"), d)}</span>`}${r.since && c.since ? dagger(c.since.grade) : ""} ${r.parts.map((p) => `${esc(T(p))}${sp}${stepSrc(p.url, L("source"), p.label && T(p.label))}`).join(" ")}${own}`;
 }
 const stepName = (r, c) => (r.k === "none" ? (r.native ? L(c && c.gen_open ? "st_open_n" : "st_native_n") : r.lv.length > 1 ? L("st_before") : stageName(r.lv[0])) : r.k === "later" && r.lv.length > 1 ? L("st_later") : stageName(r.lv[0]));

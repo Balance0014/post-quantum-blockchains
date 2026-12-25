@@ -159,6 +159,22 @@ class Data(unittest.TestCase):
                          (some, {'path': {'1': {'date': '1999-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}), (stage(0), {'need': {'en': 'x', 'zh': '长' * 41}}), ('no-such-chain', {})):
             self.assertTrue(bad(cid, **put), (cid, put))
 
+    def test_the_source_beside_a_day_is_the_record_of_that_day(self):
+        """0.7.41: the present step of Kaspa said October and its source opened a roadmap of December. Drawn from made-up rows, so it holds
+        whatever the data says today; the check of the data refuses a day whose source shown is not a record of it."""
+        ms = [{'date': '2026-10-19', 'type': 'proposal', 'name': 'KIP', 'source_url': 'https://a.example/kip'}, {'date': '2026-12-13', 'type': 'research', 'name': 'Roadmap', 'source_url': 'https://b.example/road'}]
+        c = {'id': 'x', 'stage': 1, 'stage_basis': {'en': 'A roadmap.', 'zh': '路线图。'}, 'basis_cite': {'url': 'https://b.example/road'}, 'milestones': ms}
+        said = {'en': 'A draft.', 'zh': '草案。'}
+        now = lambda n: next(r for r in S.rows_of(c, {'now': n}, False, 'https://b.example/road', '2026-12-25') if r['k'] == 'now')
+        day = {'date': '2026-10-19', 'url': 'https://a.example/kip'}
+        self.assertEqual([p['url'] for p in now({**day, **said})['parts']], ['https://a.example/kip'], 'its own sentence cites the record of the day')
+        r = now(day)
+        self.assertEqual(([p['url'] for p in r['parts']], r.get('day_url')), (['https://b.example/road'], 'https://a.example/kip'), 'the stage sentence keeps its source, the day has one beside it')
+        self.assertEqual(S.day_errors(c, day), [])
+        self.assertEqual(S.day_errors(c, {'date': '2026-12-13'}), [], 'the source shown is a record of that day')
+        for n, why in (({'date': '2026-10-19'}, 'not a record of 2026-10-19'), ({'date': '2026-10-19', **said}, 'not a record'), ({'date': '2026-12-13', 'url': 'https://a.example/kip'}, 'same date'), ({'url': 'https://a.example/kip'}, 'with a date')):
+            self.assertIn(why, ' '.join(S.day_errors(c, n)))
+
     def test_a_target_date_and_the_day_it_is_past(self):
         for d, en, zh, last in (('2027', '2027', '2027 年', '2027-12-31'), ('2027-H1', 'First half of 2027', '2027 年上半年', '2027-06-30'), ('2027-Q1', 'Q1 2027', '2027 年第一季度', '2027-03-31'),
                                 ('2027-02', 'Feb 2027', '2027 年 2 月', '2027-02-28'), ('2028-05-15', '15 May 2028', '2028-05-15', '2028-05-15')):

@@ -111,7 +111,7 @@ def basis_day(c, rec, basis_src):
     if (rec.get('now') or {}).get('date'):
         return rec['now']['date']
     urls = {basis_src, *(p['url'] for p in c.get('basis_parts') or [])}
-    return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}), default=None)
+    return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & cited(m)), default=None)
 
 
 # the kind of timeline entry that is a step's own: what a step without a day in data/steps.json falls back on
@@ -161,14 +161,37 @@ def rows_of(c, rec, native, basis_src, today):
     close()
     d = basis_day(c, rec, basis_src)
     own = rec.get('now') or {}
+    # 0.7.41: the source beside a day is the record of that day (Kaspa's day in October opened a roadmap of December). A sentence of its own is
+    # about that record and cites it; the stage sentence keeps its own source, and the day has a link beside it, as at stages 4 and 5
+    day_src = own.get('url') if 0 < s < 4 else None
     parts = [] if own.get('zh') else [{l: undated(p[l], d, l) for l in ('en', 'zh')} | {'url': p['url'], 'label': p.get('label')} for p in c.get('basis_parts') or []]
     rows.append({'k': 'now', 'lv': [s], 'date': d, 'since': (c.get('pq_mainnet_since') or {}).get('basis') if s >= 4 else None, 'looked': s == 0,
-                 'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')}]})
+                 'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | (
+                     {'url': day_src, 'label': None} if day_src and own.get('zh') else {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')})],
+                 **({'day_url': day_src} if day_src and not own.get('zh') else {})})
     if s < 5:
         rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': targets_of(rec, today), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url')})
         if s < 4:
             rows.append({'k': 'later', 'lv': list(range(s + 2, 6))})
     return rows
+
+
+def cited(m):
+    return {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}
+
+
+def day_errors(c, now):
+    """A day of the present step and the source shown beside it have to be one record (stages 1 to 3; later the day is mainnet's)."""
+    day, url = now.get('date'), now.get('url')
+    if url and not (day and 0 < c['stage'] < 4):
+        return ['url goes with a date, at stages 1 to 3']
+    if url and not any(m.get('date') == day and m.get('source_url') == url for m in c.get('milestones') or []):
+        return ['url rests on a milestone of data/chains.json (same date and source_url)']
+    if day and not url and 0 < c['stage'] < 4:
+        shown = {(c.get('basis_cite') or {}).get('url'), *([] if now.get('zh') else [p['url'] for p in c.get('basis_parts') or []])}
+        if not any(m.get('date') == day and shown & cited(m) for m in c.get('milestones') or []):
+            return [f'the source shown is not a record of {day}: give the url of the milestone of that day']
+    return []
 
 
 def errors(doc, chains):
@@ -187,8 +210,9 @@ def errors(doc, chains):
                 out.append(f'{cid}.path.{lv}: one sentence in each language')
             if not any(m.get('date') == p.get('date') and m.get('source_url') == p.get('url') for m in c.get('milestones') or []):
                 out.append(f'{cid}.path.{lv}: rests on a milestone of data/chains.json (same date and source_url)')
-        if 'now' in r and not (set(r['now']) <= {'date', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
-            out.append(f'{cid}.now: a date, a sentence in both languages, or both')
+        if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
+            out.append(f'{cid}.now: a date, a sentence in both languages, or both; url is the record of that day')
+        out += [f'{cid}.now: {x}' for x in day_errors(c, r.get('now') or {})]
         if 'need' in r and not both(r['need']):
             out.append(f'{cid}.need: both languages')
         if 'need' in r and len(r['need']['zh']) > 40:
