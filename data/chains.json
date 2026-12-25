@@ -4624,6 +4624,28 @@
      }
     },
     {
+     "date": "2026-12-11",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "NU8 activated on the public testnet at block 4,726,000 (06:13 UTC): testnet coins can move to transparent outputs that only a Bonsai signature can spend.",
+     "zh": "NU8 在公开测试网第 4,726,000 个区块激活（UTC 06:13）：测试币可以转入只有 Bonsai 签名能花的透明输出。",
+     "status": {
+      "en": "Live on testnet",
+      "zh": "测试网已上线"
+     },
+     "source_url": "https://testnet.zecblock.com/block/4726000",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0-rc.1",
+      "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Zcash's public testnet turned on quantum-resistant signatures for new transparent addresses.",
+      "zh": "Zcash 公开测试网为新的透明地址启用了抗量子签名。"
+     }
+    },
+    {
      "date": "2026-12-15",
      "type": "mainnet",
      "grade": "primary",
@@ -6827,6 +6849,29 @@
     }
    },
    "milestones": [
+    {
+     "date": "2022-09-21",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet block 23,592,082 holds Algorand's first State Proof: every 256 blocks, participating nodes sign a summary of the chain's history with Falcon-1024 keys. We read the keys and signatures, and did not verify them. It protects that record, not accounts or ordinary transfers.",
+     "zh": "主网第 23,592,082 个区块里有 Algorand 的第一份状态证明：参与节点每 256 个区块用 Falcon-1024 密钥给链上历史的摘要签一次名。密钥和签名我们都读到了，没有验算。它保护的是这份记录，不保护账户和普通转账。",
+     "status": {
+      "en": "Live on mainnet; does not protect accounts",
+      "zh": "主网在用；不保护账户"
+     },
+     "source_url": "https://lora.algokit.io/mainnet/block/23592082",
+     "verified": true,
+     "extra_sources": [
+      "https://mainnet-api.algonode.cloud/v2/blocks/23592082",
+      "https://github.com/algorand/go-algorand/releases/tag/v3.9.2-stable"
+     ],
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Algorand's mainnet recorded its first State Proof, a summary of the chain's history signed with quantum-resistant Falcon keys.",
+      "zh": "Algorand 主网写入第一份状态证明：用抗量子 Falcon 密钥签名的链上历史摘要。"
+     }
+    },
     {
      "date": "2026-06-18",
      "type": "research",
@@ -16996,7 +17041,8 @@
     "stellar/soroban-examples and OpenZeppelin/stellar-contracts file trees: no ML-DSA account contract (outdated: soroban-examples added ml_dsa_account on 2026-12-09)",
     "Horizon mainnet and testnet: current_protocol_version 30; first Protocol 30 mainnet ledger 65633432 (2026-11-23T17:00:06Z)",
     "stellar.org blog: Quantum Preparedness Plan (2026-06-09)",
-    "stellar/stellar-docs quantum-readiness pages (index and ecosystem, commit 5b2be57f92), lightsail-network/manatee-wallet, crossmint/stellar-smart-account v3.0.0, nidohq/nido, and transaction b73797a9…caf on Horizon (2026-12-22)"
+    "stellar/stellar-docs quantum-readiness pages (index and ecosystem, commit 5b2be57f92), lightsail-network/manatee-wallet, crossmint/stellar-smart-account v3.0.0, nidohq/nido, and transaction b73797a9…caf on Horizon (2026-12-22)",
+    "2026-12-25: audits of the ML-DSA checks: Stellar's own list of audits (developers.stellar.org/docs/networks/audits/stellar-core) ends at v25.0.0, before Protocol 30; the README of RustCrypto ml-dsa says it was never independently audited; no report in stellar/rs-soroban-env, stellar/stellar-core or stellar/stellar-docs"
    ],
    "sources": [
     "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
@@ -17008,7 +17054,9 @@
     "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/index.mdx",
     "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx",
     "https://github.com/lightsail-network/manatee-wallet/blob/a6887a363401be6c6fb03aae7928b8ab4b244165/README.md",
-    "https://github.com/stellar/soroban-examples/commit/53536cff84f45f2a436f00afd3a9e7eb208cc783"
+    "https://github.com/stellar/soroban-examples/commit/53536cff84f45f2a436f00afd3a9e7eb208cc783",
+    "https://github.com/stellar/stellar-protocol/blob/d28dd0096313b8b0209d5975f478f30b493398d2/core/cap-0087.md",
+    "https://developers.stellar.org/docs/networks/audits/stellar-core"
    ],
    "network": {
     "probe": {

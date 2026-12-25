@@ -281,6 +281,12 @@
      "url": "https://github.com/zcash/zips/blob/16290d82e97e5f447ffc5569293a201aaa74e5ef/zips/zip-0273.md",
      "zh": "透明支付的抗量子协议写成草案（ZIP 273）。",
      "en": "Drafted the post-quantum protocol for transparent payments (ZIP 273)."
+    },
+    "3": {
+     "date": "2026-12-11",
+     "url": "https://testnet.zecblock.com/block/4726000",
+     "zh": "公开测试网启用抗量子透明地址（NU8）。",
+     "en": "Switched on post-quantum transparent addresses on the public testnet (NU8)."
     }
    },
    "need": {
@@ -784,6 +790,14 @@
    "proposal": {
     "kind": "merged",
     "url": "https://github.com/stellar/stellar-protocol/blob/HEAD/core/cap-0087.md"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "CAP-0087 says the ML-DSA library it uses has had no independent audit of a stable release. Stellar's list of audits ends at version 25; these checks came with version 30.",
+    "zh": "CAP-0087 写明：所用的 ML-DSA 代码库，稳定版还没有经过独立审计。Stellar 公布的审计名单到第 25 版为止，这项验签是第 30 版才有的。",
+    "source_url": "https://github.com/stellar/stellar-protocol/blob/d28dd0096313b8b0209d5975f478f30b493398d2/core/cap-0087.md",
+    "grade": "primary",
+    "date": "2026-12-25"
    }
   },
   "ton": {
