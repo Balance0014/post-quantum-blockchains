@@ -4182,17 +4182,17 @@
     "zh": "主网要靠核心团队升级网络；测试网上，地址自己就能加这把密钥。"
    },
    "note": {
-    "en": "The testnet accepts the action that sets such a key, but we have found no address with one, and the node's code is not public, so the documentation and the example code are what we rate. Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. The official example signs HyperEVM transactions on testnet with both keys since 24 December, though the documentation still says HyperEVM and CoreWriter do not support SLH-DSA. Validators' signatures are not part of it.",
-    "zh": "测试网接受设置这种密钥的操作，但我们没找到已设置的地址，节点代码也没有公开，所以我们评的是文档和示例代码。转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。官方示例从 12 月 24 日起能在测试网给 HyperEVM 交易签两把密钥；文档仍写 HyperEVM 和 CoreWriter 不支持 SLH-DSA。验证者的签名不在其中。"
+    "en": "The testnet accepts the action that sets such a key, but we have found no address with one, so the documentation and the example code are what we rate. Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. For HyperEVM only the official example signs with both keys, on testnet since 24 December; the documentation says CoreWriter is not supported either. Validators' signatures are not part of it.",
+    "zh": "测试网接受设置这种密钥的操作，但我们没找到已设置的地址，所以我们评的是文档和示例代码。转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。HyperEVM 目前只有官方示例能在测试网签两把密钥（12 月 24 日起），文档写 CoreWriter 也不支持。验证者的签名不在其中。"
    },
    "latest_step": {
     "date": "2026-12-24",
-    "text": "Hyperliquid's example code adds HyperEVM transactions on testnet: once an address has an SLH-DSA key, each of its HyperEVM transactions must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
-    "zh": "Hyperliquid 的示例代码加入了测试网 HyperEVM 交易：地址设了 SLH-DSA 密钥之后，它的每笔 HyperEVM 交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
+    "text": "The official example code adds HyperEVM on testnet: once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+    "zh": "官方示例代码加入了 HyperEVM（只在测试网）：地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
     "pq": "core",
     "news": {
-     "en": "Hyperliquid added HyperEVM transactions to its testnet example of quantum-resistant SLH-DSA keys; mainnet is not covered.",
-     "zh": "Hyperliquid 的抗量子 SLH-DSA 示例加入了测试网 HyperEVM 交易；主网还不能用。"
+     "en": "Hyperliquid's testnet example of quantum-resistant SLH-DSA keys now covers HyperEVM; mainnet is not covered.",
+     "zh": "Hyperliquid 示例代码把抗量子签名用到了 HyperEVM 上，只在测试网；主网还不能用。"
     }
    },
    "milestones": [
@@ -4240,8 +4240,8 @@
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
-     "name": "Hyperliquid's example code adds HyperEVM transactions on testnet: once an address has an SLH-DSA key, each of its HyperEVM transactions must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
-     "zh": "Hyperliquid 的示例代码加入了测试网 HyperEVM 交易：地址设了 SLH-DSA 密钥之后，它的每笔 HyperEVM 交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
+     "name": "The official example code adds HyperEVM on testnet: once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+     "zh": "官方示例代码加入了 HyperEVM（只在测试网）：地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
      "status": {
       "en": "Testnet only; the documentation has not caught up",
       "zh": "只限测试网；文档还没跟上"
@@ -4250,8 +4250,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Hyperliquid added HyperEVM transactions to its testnet example of quantum-resistant SLH-DSA keys; mainnet is not covered.",
-      "zh": "Hyperliquid 的抗量子 SLH-DSA 示例加入了测试网 HyperEVM 交易；主网还不能用。"
+      "en": "Hyperliquid's testnet example of quantum-resistant SLH-DSA keys now covers HyperEVM; mainnet is not covered.",
+      "zh": "Hyperliquid 示例代码把抗量子签名用到了 HyperEVM 上，只在测试网；主网还不能用。"
      },
      "extra_sources": [
       "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
@@ -5677,8 +5677,8 @@
     "zh": "一位贡献者提交 PR #11855：停止生成旧式 25 词助记词，恢复旧助记词时给出提醒。研究讨论认为，将来做抗量子迁移时，这种助记词可能证明不了所有权。12 月 11 日作者把它退回草稿。",
     "pq": "core",
     "news": {
-     "en": "A Monero contributor drafted ending new 25-word seeds, which may not prove ownership in a quantum-resistant migration; not merged.",
-     "zh": "一位门罗贡献者起草停用旧式 25 词助记词，它在抗量子迁移时可能证明不了所有权；未合并。"
+     "en": "A Monero contributor drafted ending new 25-word seeds: after a quantum-resistant upgrade they may not show who owns the coins; not merged.",
+     "zh": "一位门罗贡献者起草不再生成 25 个词的助记词：抗量子升级后，它可能证明不了币归谁；未合并。"
     }
    },
    "milestones": [
@@ -5772,8 +5772,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "A Monero contributor drafted ending new 25-word seeds, which may not prove ownership in a quantum-resistant migration; not merged.",
-      "zh": "一位门罗贡献者起草停用旧式 25 词助记词，它在抗量子迁移时可能证明不了所有权；未合并。"
+      "en": "A Monero contributor drafted ending new 25-word seeds: after a quantum-resistant upgrade they may not show who owns the coins; not merged.",
+      "zh": "一位门罗贡献者起草不再生成 25 个词的助记词：抗量子升级后，它可能证明不了币归谁；未合并。"
      },
      "extra_sources": [
       "https://github.com/monero-project/research-lab/issues/169"
@@ -11981,12 +11981,12 @@
    },
    "latest_step": {
     "date": "2026-12-18",
-    "text": "The Universal Post-Quantum Vault, a third-party contract design that checks SLH-DSA-SHA2-128s signatures in script, lists mainnet verification transactions; its revision of 18 December adds an experimental SHRINCS plug-in. It is not part of the protocol and does not change the stage.",
-    "zh": "第三方合约设计 Universal Post-Quantum Vault 在脚本里验证 SLH-DSA-SHA2-128s 签名，作者列出了主网验证交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。它不属于协议，不改变阶段。",
+    "text": "The author of the Universal Post-Quantum Vault, a third-party contract design, lists transactions that checked SLH-DSA-SHA2-128s signatures on mainnet; its revision of 18 December adds an experimental SHRINCS plug-in.",
+    "zh": "第三方合约设计 Universal Post-Quantum Vault 的作者列出了几笔在主网上验过 SLH-DSA-SHA2-128s 的交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。",
     "pq": "core",
     "news": {
-     "en": "A third-party Bitcoin Cash vault design checks quantum-resistant SLH-DSA signatures in script; its author lists mainnet test transactions.",
-     "zh": "比特币现金的一套第三方保险库合约在脚本里验证抗量子 SLH-DSA 签名；作者列出了主网验证交易。"
+     "en": "A third-party Bitcoin Cash vault design lists mainnet transactions that checked quantum-resistant SLH-DSA signatures.",
+     "zh": "比特币现金一套第三方保险库的作者，公布了主网上验过抗量子签名的几笔交易。"
     }
    },
    "milestones": [
@@ -12132,8 +12132,8 @@
      "date": "2026-12-18",
      "type": "thirdparty",
      "grade": "primary",
-     "name": "The Universal Post-Quantum Vault, a third-party contract design that checks SLH-DSA-SHA2-128s signatures in script, lists mainnet verification transactions; its revision of 18 December adds an experimental SHRINCS plug-in. It is not part of the protocol and does not change the stage.",
-     "zh": "第三方合约设计 Universal Post-Quantum Vault 在脚本里验证 SLH-DSA-SHA2-128s 签名，作者列出了主网验证交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。它不属于协议，不改变阶段。",
+     "name": "The author of the Universal Post-Quantum Vault, a third-party contract design, lists transactions that checked SLH-DSA-SHA2-128s signatures on mainnet; its revision of 18 December adds an experimental SHRINCS plug-in.",
+     "zh": "第三方合约设计 Universal Post-Quantum Vault 的作者列出了几笔在主网上验过 SLH-DSA-SHA2-128s 的交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。",
      "status": {
       "en": "Mainnet; third party",
       "zh": "主网；第三方"
@@ -12142,8 +12142,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "A third-party Bitcoin Cash vault design checks quantum-resistant SLH-DSA signatures in script; its author lists mainnet test transactions.",
-      "zh": "比特币现金的一套第三方保险库合约在脚本里验证抗量子 SLH-DSA 签名；作者列出了主网验证交易。"
+      "en": "A third-party Bitcoin Cash vault design lists mainnet transactions that checked quantum-resistant SLH-DSA signatures.",
+      "zh": "比特币现金一套第三方保险库的作者，公布了主网上验过抗量子签名的几笔交易。"
      },
      "progress": false
     }

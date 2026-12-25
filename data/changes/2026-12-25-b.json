@@ -2,12 +2,153 @@
  "date": "2026-12-25",
  "kind": "corrections",
  "version": "0.7.37",
- "about": "Found on 2026-12-25 while the pairs of the image maker were read against their sources, and confirmed on the test network.",
+ "about": "Found on 2026-12-25 while the pages of ten large chains were read again sentence by sentence; each point was then opened at its source.",
  "title": {
-  "en": "Sui: the day its testnet switched on ML-DSA-65 accounts",
-  "zh": "Sui：测试网打开 ML-DSA-65 账户的日期"
+  "en": "Ten large chains read again, and a date for Sui: what was corrected or added",
+  "zh": "十条大链逐句重读，另改 Sui 一处日期：更正和补上的内容"
  },
  "chains": [
+  {
+   "chain": "solana",
+   "short": {
+    "en": "inflation vote; two developer tools",
+    "zh": "通胀投票；两样开发工具"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: SIMD-0550 passed a governance vote on 28 August 2026 and is not active; the page said it was still in review.",
+     "zh": "更正：SIMD-0550 已在 2026-08-28 的治理投票中通过，还没有启用；页面原来写仍在评审。"
+    },
+    {
+     "field": "latest",
+     "en": "Added: experimental Web3.js signs with ML-DSA-44, and demo code for a key registry.",
+     "zh": "补上：Web3.js 实验版能用 ML-DSA-44 签名，以及密钥登记程序的演示代码。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "what holders do later; the freeze draft",
+    "zh": "持币人以后要做什么；冻结草案"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: a way to recover coins left in the old pools is planned, so the page advises moving them and no longer says it is the only way.",
+     "zh": "更正：旧池里的币以后计划有取回的办法，所以页面改为建议转出，不再写成只能转出。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added: the draft for an emergency freeze of shielded pools, merged on 20 December 2026.",
+     "zh": "补上：2026-12-20 合并的紧急冻结屏蔽池草案。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "a working group",
+    "zh": "工作组"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added: the charter for a Post-Quantum Resistance Working Group, circulated on 16 December 2026.",
+     "zh": "补上：2026-12-16 传阅的抗量子工作组章程。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "supply figure",
+    "zh": "供应量"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Updated: the official total supply, 50,001,786,699 on 25 December 2026.",
+     "zh": "更新：官方总供应量，2026-12-25 为 50,001,786,699。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "HyperEVM on testnet",
+    "zh": "测试网 HyperEVM"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added: the official example signs HyperEVM transactions on testnet since 24 December 2026.",
+     "zh": "补上：官方示例从 2026-12-24 起能在测试网签 HyperEVM 交易。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "which scheme first; retiring ECDSA",
+    "zh": "先上哪种签名；停用 ECDSA"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added: the proposal's author leans to ML-DSA-44 first on mainnet, 24 December 2026.",
+     "zh": "补上：2026-12-24 提案作者倾向主网先上 ML-DSA-44。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added: the discussion on retiring ECDSA, opened on 18 December 2026.",
+     "zh": "补上：2026-12-18 发起的停用 ECDSA 讨论。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "old seeds",
+    "zh": "旧助记词"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added: a draft to stop creating legacy 25-word seeds, 10 December 2026.",
+     "zh": "补上：2026-12-10 停止生成旧式 25 词助记词的草稿。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "a third-party vault",
+    "zh": "第三方保险库"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added: the Universal Post-Quantum Vault, revision of 18 December 2026; it does not change the stage.",
+     "zh": "补上：Universal Post-Quantum Vault，2026-12-18 修订；不改变阶段。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "two reserved schemes",
+    "zh": "两种预留的签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the draft reserves codes for SHRINCS and Falcon-512, for local test networks only.",
+     "zh": "补上：草案给 SHRINCS 和 Falcon-512 预留了编号，只限本地测试网。"
+    }
+   ]
+  },
   {
    "chain": "sui",
    "short": {
