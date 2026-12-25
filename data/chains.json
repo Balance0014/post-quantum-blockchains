@@ -12645,6 +12645,25 @@
    },
    "milestones": [
     {
+     "date": "2026-03-30",
+     "type": "testnet",
+     "grade": "official",
+     "name": "QANplatform's documentation names the algorithm for the first time: XLINK, its testnet app, pairs a secp256k1 key with an ML-DSA-65 key. No public code or transaction confirms it.",
+     "zh": "QANplatform 的文档第一次写明用哪种算法：测试网应用 XLINK 把 secp256k1 密钥和 ML-DSA-65 密钥配成一对。没有公开代码或交易能证实。",
+     "status": {
+      "en": "Beta 0.47 of the app, on testnet; the project's own account",
+      "zh": "测试网应用 0.47 测试版；项目方自己的说法"
+     },
+     "source_url": "https://github.com/QANplatform/docs/commit/88be85c98ca254b4fd20ec07df996593cfba94b9",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "QANplatform's documentation says its testnet app pairs ordinary keys with quantum-resistant ML-DSA-65 keys.",
+      "zh": "QANplatform 的文档写明，测试网应用把普通密钥和抗量子的 ML-DSA-65 密钥配成一对。"
+     }
+    },
+    {
      "date": "2026-11-30",
      "type": "code",
      "grade": "official",

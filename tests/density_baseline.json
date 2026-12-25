@@ -634,9 +634,9 @@
  },
  "en /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 25,
   "long": 2,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1706,9 +1706,9 @@
  },
  "zh /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 25,
   "long": 4,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },

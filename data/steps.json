@@ -4,7 +4,8 @@
  "chains": {
   "bitcoin": {
    "now": {
-    "date": "2026-02-11"
+    "date": "2026-02-11",
+    "url": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki"
    },
    "need": {
     "zh": "新签名提案 BIP 363 合并为草案，有代码和测试网",
@@ -123,6 +124,7 @@
    },
    "now": {
     "date": "2026-12-03",
+    "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
     "en": "BEP-736 (Draft) is merged: contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures, on the Chapel testnet since 21 December.",
     "zh": "BEP-736（草案）已合并：合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名，2026-12-21 起在 Chapel 测试网可用。"
    },
@@ -336,6 +338,7 @@
    },
    "now": {
     "date": "2026-03-02",
+    "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
     "en": "A Dogecoin Foundation developer opened code for Falcon-512 and Dilithium2 signatures, with a draft proposal. Dogecoin itself has merged none of it, and its consensus verifies no post-quantum signature.",
     "zh": "狗狗币基金会的开发者提交了 Falcon-512、Dilithium2 签名的代码，并附提案草案。狗狗币本身都没有合并，共识不验证任何抗量子签名。"
    }
@@ -350,6 +353,7 @@
    },
    "now": {
     "date": "2025-10-24",
+    "url": "https://github.com/monero-project/research-lab/issues/151",
     "en": "A contributor asked the Research Lab which post-quantum encryption the planned Jamtis addresses should use. It is still research: no proposal is adopted and there is no code.",
     "zh": "一位贡献者在研究实验室发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。现在还是研究，没有被采纳的提案，也没有代码。"
    }
@@ -492,6 +496,7 @@
   "bitcoin-cash": {
    "now": {
     "date": "2026-06-10",
+    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/b4635d3e1fbf1ad3d911478bb5df3852f938656b/README.md",
     "en": "Bitcoin Cash developers published the draft CHIP-2026-06 themselves. Its version 0.3 proposes a hybrid of secp256k1 and SLH-DSA-SHA2-128s signatures; no node release has it.",
     "zh": "比特币现金开发者自行发布草案 CHIP-2026-06。现在的 v0.3 提议加入 secp256k1 与 SLH-DSA-SHA2-128s 的混合签名，还没有节点版本带上它。"
    },
@@ -609,6 +614,7 @@
    },
    "now": {
     "date": "2026-03-02",
+    "url": "https://github.com/dashpay/grovedb/pull/447",
     "en": "A core developer proposed adding ML-KEM-768 to the encryption of private notes. Dash's plan of 5 December 2026 starts with masternode keys, then new addresses; the DIPs are open drafts.",
     "zh": "核心开发者提议给隐私票据的加密加上 ML-KEM-768。2026-12-05 的官方计划先做主节点密钥，再做新地址；相关 DIP 还是未合并的草案。"
    }
@@ -648,6 +654,7 @@
    },
    "now": {
     "date": "2025-11-15",
+    "url": "https://github.com/kaspanet/rusty-kaspa/pull/761",
     "en": "A core developer opened prototype code for Falcon-512 signatures in November 2025. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
     "zh": "核心开发者 2025 年 11 月提交 Falcon-512 签名的原型代码。2026-12-13 的路线图改选哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
    }
@@ -747,6 +754,7 @@
    ],
    "now": {
     "date": "2026-12-04",
+    "url": "https://github.com/ava-labs/avalanchego/pull/6480",
     "en": "An Ava Labs developer opened prototype code for post-quantum signatures; the company's roadmap followed three days later, without dates. No post-quantum ACP is merged.",
     "zh": "Ava Labs 的开发者提交了抗量子签名的原型代码，三天后公布路线图，没有日期。还没有抗量子 ACP 合并。"
    }
@@ -780,6 +788,7 @@
    },
    "now": {
     "date": "2023-07-19",
+    "url": "https://forum.polkadot.network/t/post-quantum-signatures/3456",
     "en": "A Web3 Foundation researcher proposed trying Falcon signatures in consensus. The Foundation and Parity have published plans since. RFC #165 is an open draft, and polkadot-sdk has no such code.",
     "zh": "Web3 基金会研究员提议在共识里试用 Falcon 签名，基金会和 Parity 后来都公布了计划。RFC #165 还是未合并的草案，polkadot-sdk 中尚无相关代码。"
    }
@@ -817,6 +826,7 @@
    },
    "now": {
     "date": "2026-05-19",
+    "url": "https://github.com/cometbft/cometbft/pull/5875",
     "en": "The core team opened code for ML-DSA-65 validator keys. SDK v0.55.0 supports such keys, but the Cosmos Hub runs v0.53.9 and signs only with classical keys.",
     "zh": "核心团队提交了 ML-DSA-65 验证者密钥的代码。Cosmos SDK v0.55.0 已支持这种密钥，但 Cosmos Hub 运行 v0.53.9，只用传统密钥签名。"
    }
@@ -987,6 +997,7 @@
    },
    "now": {
     "date": "2026-04-10",
+    "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
     "en": "Hedera published its first post-quantum plan. The roadmap of 10 December 2026 targets ML-DSA-87 account keys on testnet in Q1 2027; three draft HIPs are open.",
     "zh": "Hedera 第一次公布抗量子计划。2026-12-10 的路线图计划 2027 年第一季度在测试网推出 ML-DSA-87 账户密钥；三份 HIP 草案都没有合并。"
    }
@@ -1008,6 +1019,7 @@
    },
    "now": {
     "date": "2025-06-28",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
     "en": "A prototype that signs blocks and votes with Falcon appeared on a code branch. It is not merged, and no account can sign with a post-quantum key.",
     "zh": "代码分支里出现用 Falcon 给区块和投票签名的原型。它没有合并，账户也还不能用抗量子密钥签名。"
    }
@@ -1054,6 +1066,7 @@
    },
    "now": {
     "date": "2026-05-19",
+    "url": "https://github.com/digital-asset/canton/commit/8d252e6592354ac244eb65c850c4ef2a9a9b63c2",
     "en": "A test with ML-DSA-65 appeared in the public code, then experimental. Canton 3.7.7 ships it; the vote set the mainnet switch for 19 December 2026, and no open interface shows whether it ran.",
     "zh": "公开代码里出现 ML-DSA-65 的测试，当时是实验功能。Canton 3.7.7 已提供；投票把主网启用排在 2026-12-19，没有公开接口能看出它是否完成。"
    }
@@ -1098,9 +1111,10 @@
     }
    },
    "now": {
+    "date": "2026-12-21",
+    "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
     "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain.",
-    "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网。",
-    "date": "2026-12-21"
+    "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网。"
    },
    "targets": [
     {
@@ -1218,6 +1232,7 @@
    },
    "now": {
     "date": "2026-12-04",
+    "url": "https://web.archive.org/web/20261221073410/https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
     "en": "Stacks Labs published a post-quantum roadmap; its update of 21 December 2026 targets protocol-level signatures by 31 March 2027. SIP #287 is still an open draft.",
     "zh": "Stacks Labs 公布抗量子路线图；2026-12-21 的更新把协议层签名的目标定在 2027-03-31。SIP（#287）仍是未合并的草案。"
    }
@@ -1403,6 +1418,7 @@
    },
    "now": {
     "date": "2022-07-05",
+    "url": "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
     "en": "Flare's whitepaper proposed transactions that carry both an ECDSA and a Dilithium signature. Its plan of 14 December 2026 targets Q2 2027; there is no proposal, client code or testnet.",
     "zh": "Flare 的白皮书提出一种同时带 ECDSA 和 Dilithium 签名的交易。2026-12-14 公布的计划目标是 2027 年第二季度；还没有提案、客户端代码或测试网。"
    }
@@ -1499,6 +1515,7 @@
    },
    "now": {
     "date": "2026-12-04",
+    "url": "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/",
     "en": "Celestia published its plan for ML-DSA-65. Account code was merged later that month, off by default; no release has it, and there is no CIP.",
     "zh": "Celestia 公布换用 ML-DSA-65 的计划。账户代码当月合入，默认关闭；还没有版本包含，也没有对应的 CIP。"
    }
@@ -1635,6 +1652,7 @@
    },
    "now": {
     "date": "2026-07-27",
+    "url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "en": "SIP-5, ML-DSA-44 keys for accounts, was merged; it has been Final since 22 December 2026. The account code is only in the second client, Axion, not in sei-chain.",
     "zh": "SIP-5（账户可用 ML-DSA-44 密钥）合并，2026-12-22 定为终稿。账户代码只在第二个客户端 Axion 里，运行现在网络的 sei-chain 还没有。"
    }
@@ -1693,6 +1711,7 @@
    },
    "now": {
     "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
     "en": "Developers opened code for ML-DSA-65 accounts; it is not merged. Code for a node's ML-DSA-65 key was merged on 22 December 2026 and is not used to sign so far.",
     "zh": "开发者提交了 ML-DSA-65 账户的代码，还没有合并。节点 ML-DSA-65 密钥的代码于 2026-12-22 合入，还没有地方用它签名。"
    }
@@ -1707,6 +1726,7 @@
    },
    "now": {
     "date": "2021-09-07",
+    "url": "https://github.com/decred/cspp/pull/73",
     "en": "A core developer opened code for a post-quantum key exchange in the coin-mixing software; it shipped in January 2022. No post-quantum signature work or proposal exists.",
     "zh": "核心开发者为混币软件提交抗量子密钥交换的代码，2022 年 1 月随版本发布。没有抗量子签名的工作或提案。"
    }
@@ -1803,6 +1823,7 @@
    },
    "now": {
     "date": "2026-07-01",
+    "url": "https://blog.iota.org/update-q2-2026/",
     "en": "The IOTA Foundation said it is testing several quantum-resistant signature schemes for accounts. Today ML-DSA and SLH-DSA sign only credentials; transfers use classical signatures.",
     "zh": "IOTA 基金会说，正在为账户测试几种抗量子签名方案。现在 ML-DSA 和 SLH-DSA 只用来给凭证签名，转账仍用传统签名。"
    }
@@ -2088,6 +2109,7 @@
    },
    "now": {
     "date": "2025-10-22",
+    "url": "https://github.com/neo-project/neo/issues/4239",
     "en": "A core developer opened an issue to research and add post-quantum primitives. Verifiers were merged on 18 December 2026 behind a hard fork with no height set; the NEPs are open drafts.",
     "zh": "核心开发者发起议题，研究并接入抗量子算法。验签功能于 2026-12-18 合并，启用它的硬分叉还没定哪天；相关 NEP 是未合并的草案。"
    }
@@ -2119,6 +2141,7 @@
    },
    "now": {
     "date": "2026-12-06",
+    "url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
     "en": "SLH-DSA code appeared on an experimental branch; the roadmap followed on 22 December 2026. The code is in the development branch, not in a release.",
     "zh": "实验分支里出现 SLH-DSA 代码，2026-12-22 公布路线图。代码已进开发主线，还没有随版本发布。"
    }
@@ -2167,6 +2190,7 @@
    },
    "now": {
     "date": "2023-07-19",
+    "url": "https://forum.polkadot.network/t/post-quantum-signatures/3456",
     "en": "A Web3 Foundation researcher proposed trying Falcon signatures in consensus, for a time on Kusama. The 2025 research roadmap also puts Kusama first; the open draft RFC #165 covers Asset Hub.",
     "zh": "Web3 基金会研究员提议在共识里试用 Falcon 签名，并在 Kusama 上试一段时间。2025 年的研究路线图也提议先上 Kusama；未合并的 RFC #165 针对 Asset Hub。"
    }
@@ -2242,6 +2266,7 @@
    },
    "now": {
     "date": "2023-09-21",
+    "url": "https://web.archive.org/web/20230921221041/https://ozonechain.io/roadmap/",
     "en": "A copy of the roadmap saved that day planned to explore new post-quantum signature schemes in Q3 2024. The item is now set for Q4 2026; we found no published code or named algorithm.",
     "zh": "当天存下的路线图写着 2024 年第三季度探索新的抗量子签名方案。这一项现在排在 2026 年第四季度；没找到公开的代码，也没看到写明算法。"
    }
@@ -2270,7 +2295,8 @@
     "auditor": "Hacken"
    },
    "now": {
-    "date": "2026-03-30"
+    "date": "2026-03-30",
+    "url": "https://github.com/QANplatform/docs/commit/88be85c98ca254b4fd20ec07df996593cfba94b9"
    }
   },
   "midnight": {
@@ -2300,6 +2326,7 @@
   "arc": {
    "now": {
     "date": "2026-05-27",
+    "url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/crates/execution-config/src/hardforks.rs",
     "en": "The testnet turned on SLH-DSA-SHA2-128s checks for contracts, specified in the node code. Mainnet has had them since 16 September 2026; accounts still sign with ECDSA.",
     "zh": "测试网启用供合约用的 SLH-DSA-SHA2-128s 验签，规则写在节点代码里。主网 2026-09-16 起也有；账户签名用的还是 ECDSA。"
    },
@@ -2340,7 +2367,8 @@
     }
    },
    "now": {
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "url": "https://github.com/tempoxyz/tempo/pull/9781"
    },
    "need": {
     "en": "The T15 upgrade switched on in the public testnet, with post-quantum account keys",
@@ -2387,7 +2415,8 @@
   },
   "iceroot": {
    "now": {
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "url": "https://docs.iceroot.com/network/status/"
    },
    "need": {
     "en": "The mainnet started, with the same signatures",
@@ -2415,7 +2444,8 @@
     }
    },
    "now": {
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "url": "https://github.com/iotexproject/iips/pull/95"
    },
    "need": {
     "en": "The upgrade running on a public testnet, where an account signs with a post-quantum key",
@@ -2463,6 +2493,7 @@
    },
    "now": {
     "date": "2026-05-12",
+    "url": "https://www.casper.network/news/manifest",
     "en": "Casper's roadmap set out quantum-resistant keys, hybrid accounts and migration tools. The current one targets mainnet in Q1 2027; no public proposal or test network was found.",
     "zh": "Casper 的路线图写明要做抗量子密钥、混合账户和迁移工具。现在的目标是 2027 年第一季度上主网；没查到公开提案或公开测试网。"
    }
@@ -2482,6 +2513,7 @@
    },
    "now": {
     "date": "2026-08-19",
+    "url": "https://github.com/syscoin/syscoin/pull/609",
     "en": "Developers opened code for post-quantum ChainLocks; SHRINCS payments followed in a second pull request. Neither is merged or activated.",
     "zh": "开发者提交抗量子 ChainLocks 的代码，后来又提交了 SHRINCS 支付。都没有合并，也没有启用。"
    }
@@ -2516,6 +2548,7 @@
    },
    "now": {
     "date": "2026-01-26",
+    "url": "https://forum.firo.org/t/firo-post-quantum/2935/15",
     "en": "The Firo team said its research starts with smaller safeguards while it explores post-quantum private protocols; its direction of 5 April 2026 keeps that order. No such code or proposal is merged.",
     "zh": "Firo 团队说研究先做较小的防护，同时探索抗量子的隐私协议；2026-04-05 的方向也是这个顺序。还没有合并任何这类代码或提案。"
    }
@@ -2523,6 +2556,7 @@
   "nexa": {
    "now": {
     "date": "2026-01-12",
+    "url": "https://forum.nexa.org/t/quantum-threats-to-blockchain-security-and-the-nexa-post-quantum-migration-strategy/1644",
     "en": "Nexa published a migration strategy built around Falcon. Its roadmap plans testnet first, then mainnet in 2027; no transaction can use Falcon yet.",
     "zh": "Nexa 公布以 Falcon 为主的迁移策略。路线图计划先上测试网，2027 年上主网；还没有交易能用 Falcon。"
    },
