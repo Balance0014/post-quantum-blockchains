@@ -2100,7 +2100,7 @@ main:focus{outline:none}
   .of-axis .of-n::after{content:"";position:absolute;inset:-8px}
   .of-axis .of-dy{min-height:44px;display:inline-flex;align-items:center}
   .of-d a,.of-src a,.of-mean-a a,.dz-c a,.dz-use a,.dz-apart a,p > a[href$=".json"]:first-child,.check-a a{display:inline-flex;align-items:center;min-height:44px}
-  .check-a{margin:calc(-1*var(--sp-2)) 0}
+  .check-a{margin:0 0 calc(-1*var(--sp-2))}
   .dz-use a,.dz-apart a,.dz-more a{min-width:44px}
   .dz-more a{min-height:44px;display:inline-flex;align-items:center}
   .dzq .search input{min-height:44px;height:44px}
