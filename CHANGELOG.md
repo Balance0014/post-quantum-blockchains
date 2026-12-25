@@ -17,7 +17,6 @@ Two new pictures in the image maker, five small improvements to the site, and te
 - Menu: the progress board has its own entry under Tracker.
 - Header: the search button stays at every width and text size, and the menu no longer runs into the name of the site when text is enlarged.
 - Updates page: about a quarter of its former size. Each month has its own page; "Show all" and links to older entries still work.
-- Updates page, progress only: twelve entries at first, as intended, also after a busy day.
 - Ethereum and Conflux: a developer network is introduced as a test network for developers.
 
 **Data**
