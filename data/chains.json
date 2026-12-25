@@ -18787,8 +18787,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024 for new accounts; ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s on an existing one. Validator level: block and finality signatures use ML-DSA-44, per the project's docs; the block signature is also read by us. Classical Sr25519/Ed25519 (ECDSA for EVM accounts) stay the default.",
-    "zh": "账户层（可选）：新账户用 ML-DSA-65 和原版 Falcon-512/1024；现有账户可挂 ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s。验证者层：据项目文档，区块与终局投票签名用 ML-DSA-44；其中区块签名我们已读到。账户默认仍是 Sr25519/Ed25519，EVM 账户用 ECDSA。"
+    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024 for new accounts; ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s on an existing one. Validator level: block signatures and finality votes use ML-DSA-44; both read by us on mainnet. Classical Sr25519/Ed25519 (ECDSA for EVM accounts) stay the default.",
+    "zh": "账户层（可选）：新账户用 ML-DSA-65 和原版 Falcon-512/1024；现有账户可挂 ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s。验证者层：区块签名与终局投票用 ML-DSA-44，两样都在主网读到。账户默认仍是 Sr25519/Ed25519，EVM 账户用 ECDSA。"
    },
    "algo_chips": [
     "fips204",
@@ -18827,8 +18827,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks with ML-DSA-44, per the project's docs.",
-    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；据项目文档，验证者用 ML-DSA-44 签区块。"
+    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
+    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -18956,13 +18956,15 @@
      "name": "The post-quantum guide in the subtensor repository (PR #3505, merged 2026-12-18) states that since 17 December 2026 the nodes that produce and finalize Bittensor blocks sign them with ML-DSA-44. Wallets stay classical by default; an emergency brake and `btcli wallet migrate --zk` are the fallback.",
      "zh": "subtensor 代码库里的抗量子指南（PR #3505，2026-12-18 合并）写明：自 2026-12-17 起，Bittensor 出块和最终确认的节点用 ML-DSA-44 签名区块。钱包默认仍是传统签名；紧急刹车和 `btcli wallet migrate --zk` 是后备。",
      "status": {
-      "en": "Stated in the project's docs; we read the signature on block 9,780,475 (22 Dec 2026); finality votes not read by us",
-      "zh": "项目文档写明；我们读到第 9,780,475 个区块（2026-12-22）的签名；终局投票没有读"
+      "en": "Stated in the project's docs and read by us on mainnet: the signature on block 9,780,475, and the finality votes, Ed25519 at block 9,744,896 and ML-DSA-44 at block 9,745,408 (17 Dec 2026)",
+      "zh": "项目文档写明，我们也在主网读到：第 9,780,475 个区块的签名；终局投票在第 9,744,896 个区块还是 Ed25519，到第 9,745,408 个区块已全是 ML-DSA-44（2026-12-17）"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3505",
      "extra_sources": [
       "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475"
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9745408",
+      "https://github.com/RaoFoundation/subtensor/discussions/3576"
      ],
      "verified": true,
      "news": {
@@ -19095,7 +19097,8 @@
     "Releases list: v488 (2026-11-05) notes",
     "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
     "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read",
-    "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned"
+    "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned",
+    "2026-12-25: chain_getBlock on two public nodes (entrypoint-finney.opentensor.ai and archive.chain.opentensor.ai), the finality justifications stored at multiples of 512 blocks: all 14 votes are Ed25519 at block 9,744,896 and all 14 are ML-DSA-44 (tag 2, 2,420-byte signatures, 1,312-byte keys) at blocks 9,745,408, 9,780,736 and 9,793,024. The signatures themselves were not verified by us. Where to read them was shown by two readers in subtensor discussion 3576"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",

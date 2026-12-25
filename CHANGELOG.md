@@ -19,6 +19,7 @@ Small improvements from the walk through the site by someone who had not built i
 
 - Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). The stage stays 1.
 - Mercatura: release v1.0.5 (24 December).
+- Bittensor: the finality votes are read on mainnet: Ed25519 at block 9,744,896, ML-DSA-44 from block 9,745,408 (17 December). The page said they were not read. The stage stays 4.
 
 **For developers**
 

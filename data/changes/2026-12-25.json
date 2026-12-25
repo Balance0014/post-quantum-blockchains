@@ -4,8 +4,8 @@
  "version": "0.7.36",
  "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dash reserves an address prefix and merges groundwork code; Mercatura releases v1.0.5",
-  "zh": "Dash 预留抗量子地址开头、合入基础代码；Mercatura 发布 v1.0.5"
+  "en": "Dash reserves an address prefix and merges groundwork code; Mercatura releases v1.0.5; Bittensor finality votes read on mainnet",
+  "zh": "Dash 预留抗量子地址开头、合入基础代码；Mercatura 发布 v1.0.5；Bittensor 的终局投票在主网读到"
  },
  "chains": [
   {
@@ -48,6 +48,20 @@
      "field": "latest",
      "en": "Now 24 December 2026.",
      "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "finality votes read as ML-DSA-44",
+    "zh": "读到终局投票是 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said the finality votes were not read by us. They are now: Ed25519 at block 9,744,896, ML-DSA-44 at block 9,745,408 (17 December 2026) and since. The stage stays 4.",
+     "zh": "页面原来写终局投票没有读。现在读到了：第 9,744,896 个区块还是 Ed25519，第 9,745,408 个区块（2026-12-17）起是 ML-DSA-44。阶段仍为 4。"
     }
    ]
   }
