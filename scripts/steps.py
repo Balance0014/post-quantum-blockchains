@@ -152,13 +152,14 @@ def rows_of(c, rec, native, basis_src, today):
                 path[str(lv)] = {'date': m['date'], 'url': m['source_url'], **{l: undated(say[l], m['date'], l) for l in ('en', 'zh')}}
             after = (path.get(str(lv)) or {}).get('date') or after
     kind = {(m.get('date'), m.get('source_url')): m['type'] for m in c.get('milestones') or []}
-    rows, gap = [], []
+    rows, gap, said = [], [], rec.get('undated') or {}  # undated: why a step passed has no day, in a sentence of its own (TRON's step 2)
 
     def close():
         if gap:
             more = not native and any(m['type'] in {OF_STEP.get(lv) for lv in gap} for m in c.get('milestones') or [])
             ours = rated(c['id'], gap[0]) if len(gap) == 1 and not native else None
-            rows.append({'k': 'none', 'lv': list(gap), 'native': native, **({'more': True} if more else {}), **({'ours': ours} if ours else {})})
+            own = said.get(str(gap[0])) if len(gap) == 1 and not native else None
+            rows.append({'k': 'none', 'lv': list(gap), 'native': native, **({'more': True} if more else {}), **({'ours': ours} if ours else {}), **({'say': own} if own else {})})
             gap.clear()
     for lv in range(1, s):
         p = path.get(str(lv))
@@ -166,6 +167,8 @@ def rows_of(c, rec, native, basis_src, today):
             close()
             rows.append(dict({'k': 'done', 'lv': [lv], 'date': p['date'], 'en': p['en'], 'zh': p['zh'], 'url': p['url'], 't': kind.get((p['date'], p['url']))}, **({'open': True} if p.get('open') else {})))
         else:
+            if str(lv) in said or (gap and str(gap[-1]) in said):
+                close()
             gap.append(lv)
     close()
     d = basis_day(c, rec, basis_src)
@@ -231,6 +234,9 @@ def errors(doc, chains):
                 out.append(f'{cid}.path.{lv}: one sentence in each language')
             if not any(m.get('date') == p.get('date') and m.get('source_url') == p.get('url') for m in c.get('milestones') or []):
                 out.append(f'{cid}.path.{lv}: rests on a milestone of data/chains.json (same date and source_url)')
+        for lv, p in (r.get('undated') or {}).items():
+            if not (lv.isdigit() and 1 <= int(lv) < c['stage'] and both(p)) or lv in (r.get('path') or {}):
+                out.append(f'{cid}.undated.{lv}: a sentence in both languages for a step passed that has no day')
         if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
             out.append(f'{cid}.now: a date, a sentence in both languages, or both; url is the record of that day')
         out += [f'{cid}.now: {x}' for x in day_errors(c, r.get('now') or {})]

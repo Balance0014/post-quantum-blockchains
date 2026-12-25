@@ -3892,6 +3892,7 @@ function stepBody(c, r) {
   if (r.k === "none") {
     if (r.native) return esc(L(c.gen_open ? "nat_open" : noSig(c) ? "st_nosig" : "st_native"));
     /* 0.7.39: the timeline below holds entries of the kind, only later ones: the step says where they are, not "no record" */
+    if (r.say) return esc(T(r.say));
     const say = r.ours ? esc(L("st_ours")(fmtDate(r.ours), r.lv[0])) : r.more ? L("st_more")((w) => `<a class="wy-a" href="#d-prog">${esc(w)}</a>`) : esc(L("st_norec"));
     return r.lv.length > 1 ? esc(r.lv.map(stageName).join(lang === "zh" ? "、" : ", ") + CO()) + (lang === "en" ? say.replace(/^N/, "n") : say) : say;
   }

@@ -236,6 +236,12 @@
      "en": "A core developer set out Falcon-512 signatures for transactions and blocks (java-tron issue #6793)."
     }
    },
+   "undated": {
+    "2": {
+     "zh": "没有合并进提案库的提案，直接上了测试网。",
+     "en": "No proposal was merged; it went straight to a testnet."
+    }
+   },
    "need": {
     "zh": "先做完 TIP-899 的独立审计，再由治理投票在主网启用",
     "en": "An independent review of TIP-899, then a governance vote that switches it on"
