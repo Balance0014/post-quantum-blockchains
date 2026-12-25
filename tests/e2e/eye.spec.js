@@ -40,3 +40,22 @@ test('No name is written into a chart and then hidden', async ({ page, u, phone 
     expect(hid, `/${p}`).toEqual([]);
   }
 });
+
+// 0.7.39: one more date in a quarter widened the dates chart, and its last line (2030) was drawn outside the card at 1280 and 1440 px. The page itself did not scroll sideways, so no other test saw it
+test('Nothing in a chart is drawn outside its card', async ({ page, u, phone }) => {
+  test.setTimeout(90000);
+  for (const w of phone ? [null] : [1440, 1280, 1100, 800]) {
+    if (w) await page.setViewportSize({ width: w, height: 900 });
+    for (const p of ['', 'milestones/', 'designers/', 'official/', 'attention/', 'x/', 'view/', 'chains/bitcoin/']) {
+      await page.goto(u(p));
+      await page.waitForTimeout(300);
+      const out = await page.evaluate(() => [...document.querySelectorAll('main figure, main .card')].flatMap((f) => {
+        const r = f.getBoundingClientRect();
+        if (!r.width) return [];
+        const clipped = (e) => { for (let x = e.parentElement; x && x !== f.parentElement; x = x.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(x).overflowX)) return true; return false; };
+        return [...f.querySelectorAll('*')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== 'hidden' && (b.right > r.right + 1 || b.left < r.left - 1) && !e.closest('.sr, .vh, [hidden]') && !clipped(e); }).slice(0, 3).map((e) => `${f.id || f.className}: ${e.tagName.toLowerCase()}.${e.getAttribute('class')} ${Math.round(e.getBoundingClientRect().left)}–${Math.round(e.getBoundingClientRect().right)} of ${Math.round(r.left)}–${Math.round(r.right)}`);
+      }));
+      expect(out, `/${p} at ${w || 'phone'}`).toEqual([]);
+    }
+  }
+});

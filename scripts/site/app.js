@@ -2783,7 +2783,10 @@ function goalCols() {
 const goalChain = (g) => D.chains.find((c) => c.id === g.id);
 function goalsChart() {
   const cols = goalCols();
-  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${Math.max(1, Math.ceil(c.g.length / 6))}"><div class="goal-s" style="--n:${Math.max(1, Math.ceil(c.g.length / 6))}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
+  /* 0.7.39: a quarter with 37 dates needed a seventh column, and 2030 was pushed out of the card. The stacks grow by a row before the chart grows wider (522 px is its width beside the other half) */
+  let rows = 6; const wide = (r) => cols.reduce((s, c) => s + (c.q === "" ? 77 : Math.max(35, Math.ceil(c.g.length / r) * 28 + 5)), 0); while (rows < 8 && wide(rows) > 520) rows++;
+  const nOf = (c) => Math.max(1, Math.ceil(c.g.length / rows));
+  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;
 function goalsList() {
