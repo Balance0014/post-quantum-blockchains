@@ -461,7 +461,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -859,7 +859,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对日期：${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -2371,7 +2371,7 @@ async function shareImg(p) {
   /* 0.7.27 (acceptance): a ready card says it is loading in its frame (added here, not in the page: the first paint's inline style stays as it is) */
   if (!job && im.dataset.src && !fig.querySelector(".sp-wait")) { const w = document.createElement("span"); w.className = "sp-wait"; w.setAttribute("role", "status"); w.textContent = L("sh_load"); fig.append(w); }
   const wait = fig.querySelector(".sp-wait") || {}, me = (p._me = (p._me || 0) + 1);
-  const bad = () => { if (p._me !== me) return; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = true; }); if (!job && !wait.classList?.contains("sp-error")) { fig.hidden = true; return; } wait.hidden = false; wait.textContent = L("sh_fail"); }; /* a ready card that is missing hides its box; a drawing that failed says what to do */
+  const bad = () => { if (p._me !== me) return; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = true; }); if (navigator.onLine === false && wait.classList) { wait.hidden = false; wait.textContent = L("sh_off"); addEventListener("online", () => { if (p._me === me) shareImg(p); }, { once: true }); return; } /* 0.7.38: offline says so, and the image comes back with the connection */ if (!job && !wait.classList?.contains("sp-error")) { fig.hidden = true; return; } wait.hidden = false; wait.textContent = L("sh_fail"); }; /* a ready card that is missing hides its box; a drawing that failed says what to do */
   const show = (src) => { if (p._me !== me) return; im.onload = () => { if (p._me !== me) return; fig.dataset.ready = "1"; wait.hidden = true; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = false; }); shareFile(p, im); }; im.onerror = bad; im.src = src; };
   delete fig.dataset.ready;
   if (!job) { if (im.dataset.src) show(im.dataset.src); return; }
@@ -6556,7 +6556,7 @@ function tableShareURL() {
   const qs = stateQS(); return D.site_url + (qs ? "view/?" + qs : "");
 }
 /* the counts the owner reads in Cloudflare Web Analytics (requirement §5): one hidden visit to a marker page per image made and
-   per arrival from X, from Telegram or from a letter we wrote (0.7.32: its links end in ?via=mail). The marker pages carry only the
+   per arrival from X, Telegram, LinkedIn (0.7.38) or a letter we wrote (its links end in ?via=mail). The marker pages carry only the
    analytics beacon; nothing about the reader is sent */
 function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counted on a page where an address is typed */ const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
@@ -6568,7 +6568,7 @@ function arrivals() {
   if (PRE) return;
   const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
   let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) { r = ""; }
-  const from = ["x", "tg", "mail"].includes(s) ? s : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
+  const from = ["x", "tg", "mail", "linkedin"].includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
   if (from) hit(`from/${from}`);
   if (s) { q.delete("via"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
 }

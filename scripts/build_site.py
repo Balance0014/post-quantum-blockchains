@@ -3725,7 +3725,8 @@ def release_diff(views, release, hist):
     prev = sorted((p.name for p in ARCHIVE.iterdir() if (p / 'data' / 'chains.json').is_file() and key(p.name) < key(cur)), key=key) if ARCHIVE.exists() else []
     if not prev:
         return None
-    old = {c['id']: c['stage'] for c in json.loads((ARCHIVE / prev[-1] / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+    # listed then and listed now: a chain that was only pending listing in the last version is a new chain in this one (0.7.38: xCoin)
+    old = {c['id']: c['stage'] for c in json.loads((ARCHIVE / prev[-1] / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains'] if LST.is_listed(c)}
     stage = []
     for v in views:
         if v['id'] in old and old[v['id']] != v['stage']:
@@ -3766,12 +3767,12 @@ def in_search(d, rel):
     """Whether search engines are offered this page: in the sitemap and without a noindex tag (d: the page's data)."""
     return not (d.get('wpage') or NOINDEX.match(rel) or rel in CANONICAL)
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram,
-# and (0.7.32) from the letters written to projects and authors: a link in one ends in ?via=mail
+# LinkedIn (0.7.38: ?via=linkedin) and (0.7.32) from the letters written to projects and authors: a link in one ends in ?via=mail
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
+MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'designer', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
-MARKERS = ('from/x', 'from/tg', 'from/mail') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+MARKERS = ('from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():
@@ -4296,10 +4297,11 @@ def main():
             if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
                 desc = own
         elif d['page'] == 'chain' and d.get('wpage'):
-            # 0.7.24: a chain pending listing is not rated yet; its description said "stage 5 … Yes, by default" from the template
-            nw = nm_of(d, lang)
-            desc = (f"{nw} 待收录，还没有评定阶段。本页列出它在抗量子签名上已公开的材料，以及收录前还缺什么。" if lang == 'zh' else
-                    f"{nw} is pending listing and has no stage yet. This page lists what it has published on post-quantum signatures and what is still missing before it can be listed.")
+            # 0.7.24: its description said "stage 5 … Yes, by default" from the template; 0.7.38: it said "has no stage yet" while the page
+            # shows our reading of the public record, so it names that stage and says that it is not counted
+            nw, st = nm_of(d, lang), d['chains'][0]['stage']
+            desc = (f"{nw} 待收录，还没有计入本站总数。按公开记录，它在阶段 {st}（0–5）：{STAGE_NAMES['zh'][st]}。本页列出依据，和收录前还缺什么。" if lang == 'zh' else
+                    f"{nw} is pending listing and is not in our totals yet. By the public record it is at stage {st} on the 0–5 scale: {STAGE_NAMES['en'][st].lower()}. This page lists the evidence and what is still missing.")
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its

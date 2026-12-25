@@ -10934,8 +10934,8 @@
     "zh": "主网创世区块，从一开始就用 ML-DSA-65 签名，另有 SLH-DSA-SHA2-128s 备用分支。",
     "pq": "core",
     "news": {
-     "en": "XCoin launched its mainnet with quantum-resistant ML-DSA-65 signatures from the first block.",
-     "zh": "XCoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
+     "en": "xCoin launched its mainnet with quantum-resistant ML-DSA-65 signatures from the first block.",
+     "zh": "xCoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
     }
    },
    "milestones": [
@@ -10952,8 +10952,8 @@
      "source_url": "https://superknet.com/block/0",
      "verified": true,
      "news": {
-      "en": "XCoin launched its mainnet with quantum-resistant ML-DSA-65 signatures from the first block.",
-      "zh": "XCoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
+      "en": "xCoin launched its mainnet with quantum-resistant ML-DSA-65 signatures from the first block.",
+      "zh": "xCoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
      },
      "pq": "core"
     }
