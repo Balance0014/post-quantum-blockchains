@@ -1,0 +1,288 @@
+{
+ "date": "2026-12-25",
+ "kind": "corrections",
+ "version": "0.7.39",
+ "about": "The dated facts of the chains that holders can use today, read again at the source on 2026-12-25. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Dates and sources read again: 19 chains corrected",
+  "zh": "日期和出处重新核过：19 条链有更正"
+ },
+ "chains": [
+  {
+   "chain": "near",
+   "short": {
+    "en": "validator key date; a dead link replaced",
+    "zh": "验证人密钥的日期；换掉失效链接"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The pull request for validator keys (#17188) dates from 16 December 2026, not 15 December.",
+     "zh": "验证人密钥的 PR（#17188）是 2026-12-16 提交的，不是 12-15。"
+    },
+    {
+     "field": "source",
+     "en": "The block link for 20 July 2026 no longer opened the block. It now goes to the block data and to NEAR's own post.",
+     "zh": "2026-07-20 那个区块的链接已打不开原来的区块，改为区块数据和 NEAR 官方文章。"
+    }
+   ]
+  },
+  {
+   "chain": "stacks",
+   "short": {
+    "en": "draft SIP date",
+    "zh": "草案日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The draft SIP #287 dates from 12 December 2026. We had shown the date of the roadmap, 21 December.",
+     "zh": "SIP 草案 #287 的日期是 2026-12-12；此前写成了路线图的日期 12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "provenance",
+   "short": {
+    "en": "migration plan: month only",
+    "zh": "迁移计划只写到月份"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now December 2026.",
+     "zh": "现为 2026-12。"
+    },
+    {
+     "field": "timeline",
+     "en": "The migration plan gives December 2026 and no day; we had written 9 December.",
+     "zh": "迁移计划只写 2026 年 12 月，没有写哪一天；此前写成了 12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "Zodl on iPhone: 21 December",
+    "zh": "Zodl 的 iPhone 版是 12 月 21 日"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Zodl added post-quantum addresses on Android on 18 December (3.23.0) and on iPhone on 21 December (3.23.1). We had given 18 December for both.",
+     "zh": "Zodl 的抗量子地址：安卓版 12-18（3.23.0），iPhone 版 12-21（3.23.1）。此前两个都写成了 12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "minimum number of seals",
+    "zh": "封印的最少个数"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "From block 13,034,000 the schedule asked for 3 valid seals, but the effective minimum stayed at 1 until 14 August 2026. We had said that 3 were required.",
+     "zh": "从第 13,034,000 个区块起，计划要求 3 个有效封印，但实际要求到 2026-08-14 为止一直是 1 个。此前写成必须有 3 个。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "release notes: 8 December",
+    "zh": "发布说明是 12 月 8 日"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 2.7.0 release notes were added on 8 December 2026, not 7 December.",
+     "zh": "2.7.0 的发布说明是 2026-12-08 加入的，不是 12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "Falcon since 2023-01",
+    "zh": "Falcon 从 2023 年 1 月起"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Falcon entered the code in January 2023, not December 2022.",
+     "zh": "Falcon 是 2023 年 1 月加入代码的，不是 2022 年 12 月。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "account keys since block 9,484,619",
+    "zh": "账户密钥从第 9,484,619 个区块起"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "ML-DSA-65 and Falcon accounts start at block 9,484,619 (11 November 2026). Release 488 came out six days earlier and did not turn them on.",
+     "zh": "ML-DSA-65 和 Falcon 账户从第 9,484,619 个区块（2026-11-11）起可用；488 版早六天发布，当时没有打开。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "what Schnorr is for",
+    "zh": "Schnorr 签名的作用"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "A Schnorr signature is not required. A script that checks one must also check a post-quantum signature.",
+     "zh": "并不要求带 Schnorr 签名；脚本里如果验了它，就必须同时验一个抗量子签名。"
+    }
+   ]
+  },
+  {
+   "chain": "nexus",
+   "short": {
+    "en": "Falcon key size added",
+    "zh": "补上 Falcon 公钥大小"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added the public key size, 897 bytes; 809 bytes is the signature.",
+     "zh": "补上公钥大小 897 字节；809 字节是签名。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "new validator key: one block later",
+    "zh": "新验证者密钥晚一个区块"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Block 5,908,121 is the last one signed with the old validator key; the new key signs from the next block.",
+     "zh": "第 5,908,121 个区块是旧密钥签的最后一个，新密钥从下一个区块开始签。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "EVM rule of 25 September added",
+    "zh": "补上 9 月 25 日的 EVM 规则"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 September 2026: version 3.2.0 (proposal 6) enforces a post-quantum authorization window on EVM transactions.",
+     "zh": "补上 2026-09-25：3.2.0 版（提案 6）对 EVM 交易强制抗量子授权窗口。"
+    }
+   ]
+  },
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "NIST wording",
+    "zh": "关于 NIST 的说法"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "We now say \"not standardized by NIST\". We had no source for \"never submitted to NIST\".",
+     "zh": "改为「不是 NIST 标准算法」；此前写的「从未提交给 NIST」没有出处。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "v5.1.1: not yet enabled",
+    "zh": "v5.1.1 的内容尚未启用"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The Falcon-512 and LogicSig schemes in v5.1.1 are listed as not yet enabled. We had left that out.",
+     "zh": "v5.1.1 里的 Falcon-512 和 LogicSig 方案，发布说明写明尚未启用；此前漏写了。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "Bramble: turned on the same day",
+    "zh": "Bramble 当天就打开了"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Bramble turned its post-quantum accounts on remotely on 14 December 2026, the day of the release. We had said later.",
+     "zh": "Bramble 在发布当天（2026-12-14）就远程打开了抗量子账户；此前写的是之后再开。"
+    }
+   ]
+  },
+  {
+   "chain": "conflux",
+   "short": {
+    "en": "one date corrected",
+    "zh": "更正一个日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The earliest ML-DSA-44 transfers we found on net8888 date from 9 December 2026. We had shown the date of the code commit, 7 December.",
+     "zh": "我们在 net8888 上找到的最早的 ML-DSA-44 转账是 2026-12-09；此前写的是代码提交的日期 12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "nimiq",
+   "short": {
+    "en": "name of the roadmap section",
+    "zh": "路线图那一栏的名字"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The roadmap section is called \"Quantum research\", not \"Quantum Resistance\".",
+     "zh": "路线图那一栏叫「Quantum research」（量子研究），不叫「Quantum Resistance」。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-cash",
+   "short": {
+    "en": "the node already has the library",
+    "zh": "节点已经带上这个库"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The node already depends on tasm-lib 9.1.1, but we found no code in it that calls the ML-DSA-44 check. We had written that the node does not use this version.",
+     "zh": "节点已经依赖 tasm-lib 9.1.1，但我们没有在代码里找到对 ML-DSA-44 检查的调用；此前写成了节点还没有用这个版本。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "ML-DSA-65 is the default, not the only choice",
+    "zh": "ML-DSA-65 是默认，不是唯一"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The wallet uses ML-DSA-65 addresses by default. We had written that it uses only those.",
+     "zh": "钱包默认用 ML-DSA-65 地址；此前写成了只用这一种。"
+    }
+   ]
+  }
+ ]
+}
