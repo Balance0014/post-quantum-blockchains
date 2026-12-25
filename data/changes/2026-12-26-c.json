@@ -305,6 +305,30 @@
      "zh": "现为 2026-12-25。"
     }
    ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "what OKX says about post-quantum wallets",
+    "zh": "写明 OKX 对抗量子钱包的说法"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "What holders can do now says what OKX's CEO said on 23 December 2026: anyone can create a post-quantum wallet on X Layer with OKX Wallet. We had written that we found nothing about such accounts. We have not confirmed one on chain, and the stage stays at 2.",
+     "zh": "「持币人能做什么」写明 OKX 的 CEO 2026-12-23 的说法：任何人都可以用 OKX 钱包在 X Layer 建抗量子钱包。此前写的是没有找到这类账户的消息。我们还没在链上核实到，阶段仍是 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 22 December 2026: OKX Wallet says X Layer's block explorer will label post-quantum addresses.",
+     "zh": "补上 2026-12-22：OKX 钱包公告，X Layer 的区块浏览器会给抗量子地址打标签。"
+    },
+    {
+     "field": "stage",
+     "en": "The reason for stage 1 now says that node release v0.0.8 of 11 December 2026 already carried the code.",
+     "zh": "到阶段 1 的理由补上：2026-12-11 的节点版本 v0.0.8 已带代码。"
+    }
+   ]
   }
  ]
 }

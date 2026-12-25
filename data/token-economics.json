@@ -2190,6 +2190,11 @@
     },
     {
      "field": "issuance",
+     "url": "https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+     "quote": "totalSupply() read from BNB Chain on 2026-12-25: 10,000,000,000 BTW"
+    },
+    {
+     "field": "issuance",
      "url": "https://sourcify.dev/server/v2/contract/56/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa?fields=sources",
      "quote": "_mint(owner, totalSupply);"
     },

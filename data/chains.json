@@ -7464,13 +7464,6 @@
     {
      "label": "starkware-libs/starknet-l1: repository README (unaudited, development networks only)",
      "url": "https://github.com/starkware-libs/starknet-l1"
-    },
-    {
-     "label": {
-      "en": "Bramble 0.10.13: which accounts can turn on quantum protection",
-      "zh": "Bramble 0.10.13：哪些账户能开启抗量子保护"
-     },
-     "url": "https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13"
     }
    ],
    "network": {
@@ -13829,7 +13822,7 @@
    "latest_step": {
     "date": "2026-12-24",
     "text": "Litecoin Core merged the code for the exit-only mode of MWEB. It is off on every network, with no activation date, and gives coins no post-quantum signature.",
-    "zh": "Litecoin Core 并入 MWEB 只出不进模式的代码。它在所有网络上都关闭，没有启用日期，也不给币加抗量子签名。",
+    "zh": "Litecoin Core 并入让 MWEB 只出不进的代码。它在所有网络上都关闭，没有启用日期，也不给币加抗量子签名。",
     "pq": "core",
     "news": {
      "en": "Litecoin merged the emergency code of its quantum-resistance plan: an exit-only mode for MWEB, switched off, with no date.",
@@ -13927,7 +13920,7 @@
      "type": "code",
      "grade": "primary",
      "name": "Litecoin Core merges the code for the exit-only mode of MWEB, by David Burkett. It is off on every network, with no activation date, and in no release yet. Its documentation says it \"supplies no post-quantum ownership protection\": coins stay guarded by classical keys.",
-     "zh": "Litecoin Core 并入 MWEB 只出不进模式的代码，作者 David Burkett。它在所有网络上都关闭，没有启用日期，也还没进任何发布版本。文档写明它不提供抗量子的归属保护：币仍由传统密钥看管。",
+     "zh": "Litecoin Core 并入让 MWEB 只出不进的代码，作者 David Burkett。它在所有网络上都关闭，没有启用日期，也还没进任何发布版本。文档写明它不提供抗量子的归属保护：币仍由传统密钥看管。",
      "status": {
       "en": "Merged, switched off; not in a release",
       "zh": "已合并，未启用；还没有发布版本"
@@ -15314,7 +15307,7 @@
      "type": "code",
      "grade": "primary",
      "name": "QuHash is merged into the pq branch of rusty-kaspa (pull requests #1208 to #1211): a hash-based commitment to the set of unspent outputs, to replace MuHash. For now it runs only on networks that start with it, such as testnet 14; the code for switching over an existing network is still to come.",
-     "zh": "QuHash 合并进 rusty-kaspa 的 pq 分支（PR #1208 至 #1211）：用哈希来承诺未花费输出的集合，用来替换 MuHash。目前只能用在从一开始就采用它的网络上，如 14 号测试网；让已有网络切换过去的代码还没有做。",
+     "zh": "rusty-kaspa 的 pq 分支并入 QuHash（PR #1208 至 #1211）：用哈希来承诺未花费输出的集合，以后接替 MuHash。目前只能用在从一开始就采用它的网络上，如 14 号测试网；让已有网络切换过去的代码还没有做。",
      "status": {
       "en": "Merged into the pq branch; not on master",
       "zh": "已合并进 pq 分支；不在 master 上"
@@ -24472,18 +24465,18 @@
     "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
-    "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
-    "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
+    "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
+    "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
    },
    "agility": "fork",
    "note": {
-    "en": "OKX had set 15 to 23 December 2026 for testing post-quantum accounts on the testnet. That time has passed, and we found no release or documentation of such accounts. OKX says the dates for mainnet accounts and OKX Wallet are still to be confirmed.",
-    "zh": "OKX 原定 2026-12-15 到 23 日在测试网测试抗量子账户。这段时间已经过了，我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
+    "en": "OKX had set 15 to 23 December 2026 for testing post-quantum accounts on the testnet; we found no published result. We are looking for an account whose transfer and fee are both authorized without a classical signature.",
+    "zh": "OKX 原定 2026-12-15 到 23 日在测试网测试抗量子账户，没有找到公布的结果。我们在找这样的账户：转账和手续费都不靠传统签名授权。"
    },
    "four": {
     "today": {
-     "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
-     "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
+     "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
+     "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
     },
     "can": {
      "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
@@ -24494,13 +24487,13 @@
      "zh": "公开测试网上有账户用抗量子签名授权转账，手续费也算在内，即到阶段 3。"
     },
     "watch": {
-     "en": "OKX had set 15 to 23 December 2026 for testing post-quantum accounts on the testnet. That time has passed, and we found no release or documentation of such accounts. OKX says the dates for mainnet accounts and OKX Wallet are still to be confirmed.",
-     "zh": "OKX 原定 2026-12-15 到 23 日在测试网测试抗量子账户。这段时间已经过了，我们没有找到这类账户的发布版或文档。主网账户和 OKX 钱包的时间，OKX 说还待确认。"
+     "en": "OKX had set 15 to 23 December 2026 for testing post-quantum accounts on the testnet; we found no published result. We are looking for an account whose transfer and fee are both authorized without a classical signature.",
+     "zh": "OKX 原定 2026-12-15 到 23 日在测试网测试抗量子账户，没有找到公布的结果。我们在找这样的账户：转账和手续费都不靠传统签名授权。"
     }
    },
    "stage_basis": {
-    "en": "X Layer's node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; we found no public proposal process. Accounts still sign with ECDSA.",
-    "zh": "X Layer 的节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；没有找到它公开的提案流程。账户仍用 ECDSA 签名。"
+    "en": "X Layer's node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; we found no public proposal process. Ordinary accounts still sign with ECDSA.",
+    "zh": "X Layer 的节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；没有找到它公开的提案流程。普通账户仍用 ECDSA 签名。"
    },
    "basis_cite": {
     "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
@@ -24613,6 +24606,27 @@
      }
     },
     {
+     "date": "2026-12-22",
+     "type": "wallet",
+     "grade": "official",
+     "name": "OKX Wallet says X Layer's block explorer will show a \"Post-quantum address\" label on addresses that support post-quantum signatures.",
+     "zh": "OKX 钱包公告：X Layer 的区块浏览器会给支持抗量子签名的地址显示「抗量子地址」标签。",
+     "status": {
+      "en": "Announced; we have not found a labelled address yet",
+      "zh": "已公告；我们还没找到带标签的地址"
+     },
+     "source_url": "https://www.okx.com/en-us/help/okx-wallet-announcement-on-post-quantum-address-identification-in-x-layer-explorer",
+     "extra_sources": [],
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "usability",
+     "news": {
+      "en": "X Layer's block explorer will label addresses that support quantum-resistant signatures.",
+      "zh": "X Layer 的区块浏览器会给支持抗量子签名的地址打标签。"
+     }
+    },
+    {
      "date": "2026-12-23",
      "type": "mainnet",
      "grade": "primary",
@@ -24643,7 +24657,8 @@
     "OKX/X Layer have no own proposal repo; okx/KIPs is a 2023 OKC repo (last push 2023-03), not X Layer",
     "2026-12-16: okx/xlayer-sdk README at the pinned commit read; eth_call on the testnet and mainnet RPC endpoints for both precompile addresses; the X Layer node release notes do not mention them",
     "2026-12-23: xlayer-reth releases up to v0.0.8.2 and the okx/optimism code it uses read; on mainnet (two endpoints) and testnet, eth_call to both precompile addresses and to the settings precompile 0x786c617965720000000000000000000000000000 (getConfig, getPendingConfig, getFeatureEnabled 3 and 4), before and after block 79,227,000; xlayer-sdk, xlayer-toolkit and OKX's plan page read for post-quantum accounts on the testnet: only a load-test contract, no account type",
-    "2026-12-23: getPendingConfig on mainnet was empty at 03:23 UTC and at 03:46 UTC scheduled both checks for block 79,229,500; after that block (04:02 UTC) getFeatureEnabled(3) and (4) answer 1 on two endpoints, and both precompile addresses answer"
+    "2026-12-23: getPendingConfig on mainnet was empty at 03:23 UTC and at 03:46 UTC scheduled both checks for block 79,229,500; after that block (04:02 UTC) getFeatureEnabled(3) and (4) answer 1 on two endpoints, and both precompile addresses answer",
+    "2026-12-26: OKX's help centre, plan page and X Layer developer docs read for post-quantum accounts; on mainnet, smart accounts created in 122 samples of 100 blocks listed, and the transactions with the highest gas opened: none carried a post-quantum signature. The CEO's statement was read in press reports, not in the original post"
    ],
    "sources": [
     "https://github.com/okx/xlayer-reth",
@@ -24652,7 +24667,9 @@
     "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
     "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
     "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
-    "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs"
+    "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs",
+    "https://www.okx.com/en-us/help/okx-wallet-announcement-on-post-quantum-address-identification-in-x-layer-explorer",
+    "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/"
    ],
    "network": {
     "probe": {
