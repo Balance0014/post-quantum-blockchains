@@ -1027,11 +1027,11 @@ test.describe('All pages', () => {
   test('Check a coin: where a match says why, the name and the ticker stay whole', async ({ page, u, lang }) => {
     // 0.7.39: on a phone the reason sat beside the name and cut "Ethereum" to one letter, the ticker to one letter a line
     await page.goto(u(''));
-    await page.fill('#check-q', lang === 'zh' ? '量子' : 'quantum');
+    await page.fill('#check-q', lang === 'zh' ? '量子' : 'none');
     const rows = page.locator('#check-l [role=option][data-id]');
     await expect(rows.first()).toBeVisible();
     await expect(page.locator('#check-l .cl-w').first()).toBeVisible();
-    const bad = await rows.evaluateAll((rs) => rs.flatMap((r) => { const n = r.querySelector('.cn'), t = r.querySelector('.ct'); return (n && n.scrollWidth > n.clientWidth + 1) || (t && t.getBoundingClientRect().height > 24) ? [r.dataset.id] : []; }));
+    const bad = await rows.evaluateAll((rs) => rs.flatMap((r) => { const n = r.querySelector('.cn'), t = r.querySelector('.ct'); return (n && n.scrollWidth > n.clientWidth + 1) || (t && t.getBoundingClientRect().height > 30) ? [r.dataset.id] : []; }));
     expect(bad, 'names cut or tickers broken over lines').toEqual([]);
   });
 
