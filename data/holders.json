@@ -1953,8 +1953,8 @@
    "zh": "关注 ML-DSA 账户成为默认，以及第三方审计。"
   },
   "action": {
-   "en": "Opting in means creating an ML-DSA account in the project's Aere Quantum Wallet and moving funds to it; ordinary secp256k1 accounts stay exposed until moved. An address already in use cannot change its key yet; AIP-27, which would allow it, is being tested.",
-   "zh": "选用方式是在项目的 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。老地址还不能换密钥，相关提案 AIP-27 在测试中。"
+   "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it; ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
+   "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
   },
   "stage": 4,
   "answer": {
