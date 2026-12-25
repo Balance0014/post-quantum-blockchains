@@ -198,8 +198,13 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 # 0.7.32 acceptance: this page said 44 chains and the ML-DSA card of the designers page 40, from two sources; one list now
                 card = self.page(pre, 'designers').split('id="a-crystals-dilithium"')[1].split('<details class="dsc dz-who"')[0]
-                named = {m[1]: bool(m[2]) for m in re.finditer(r'/chains/([a-z0-9-]+)/" translate="no">.*?</a>(<span class="note-small">)?', card, re.S)}
-                self.assertEqual({k for k, var in named.items() if not var}, want['mainnet'] | want['testnet'] | want['proposals'])
+                # 0.7.39: the card counts them, and names what is not shown to be FIPS 204 on a line of its own (Q-BitX was in the count, marked)
+                card, _, odd = card.partition('class="dz-apart"')
+                chains = lambda t: set(re.findall(r'/chains/([a-z0-9-]+)/" translate="no">', t))
+                self.assertEqual(chains(card), want['mainnet'] | want['testnet'] | want['proposals'])
+                self.assertRegex(text_of(card), rf'· {n}(?!\d)')
+                self.assertIn('q-bitx', chains(odd))
+                self.assertLessEqual(chains(odd), want['dilithium-family'])
                 h = self.page(pre, 'ml-dsa')
                 lede = self.lede(h)
                 if lang == 'en':

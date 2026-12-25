@@ -19,7 +19,7 @@ test.describe('Signature size scatter', () => {
         const ids = [...document.querySelectorAll('#sigsz-out .chs a')].map((a) => a.getAttribute('href').match(/\/chains\/([^/]+)/)[1]);
         return { chart: inChart.size, list: ids.length, twice: ids.filter((i, k) => inChart.has(i) || ids.indexOf(i) !== k), all: new Set([...inChart, ...ids]).size,
           noMark: [...document.querySelectorAll('#sigsz-out .chs a')].filter((a) => !a.querySelector('.cic')).length,
-          sums: [...document.querySelectorAll('.sigsz-why')].map((w) => [+w.querySelector('b span').textContent.match(/\d+/)[0], w.querySelectorAll('.chs a').length]) }; }, mode);
+          sums: [...document.querySelectorAll('.sigsz-why')].map((w) => [+w.querySelector('b > span:last-child').textContent.match(/\d+/)[0], w.querySelectorAll('.chs a').length]) }; }, mode);
       expect(seen.chart, mode).toBe(drawn);
       expect(seen.list, mode).toBe(named);
       expect(seen.all, mode).toBe(n);
