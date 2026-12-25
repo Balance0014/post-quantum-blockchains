@@ -64,6 +64,11 @@
      "zh": "补上 2026-12-23：DIP-18 给抗量子输出预留开头 dash1x。补上 2026-12-24：Dash Core 合入这类输出的脚本树和签名消息代码。"
     },
     {
+     "field": "timeline",
+     "en": "Added 24 December 2026: Platform prerelease v5.2.0-dev.1 with post-quantum identity keys and addresses; earlier rows no longer say \"not released\".",
+     "zh": "补上 2026-12-24：Platform 预发布版 v5.2.0-dev.1 带上抗量子身份密钥和地址；前面几行不再写「未发布」。"
+    },
+    {
      "field": "latest",
      "en": "Now 24 December 2026.",
      "zh": "现为 2026-12-24。"
@@ -105,6 +110,11 @@
      "field": "data",
      "en": "The page said the finality votes were not read by us. They are now: Ed25519 at block 9,744,896, ML-DSA-44 at block 9,745,408 (17 December 2026) and since. The stage stays 4.",
      "zh": "页面原来写终局投票没有读。现在读到了：第 9,744,896 个区块还是 Ed25519，第 9,745,408 个区块（2026-12-17）起是 ML-DSA-44。阶段仍为 4。"
+    },
+    {
+     "field": "data",
+     "en": "Accounts with an attached key, read at mainnet block 9,796,938: two with ML-DSA-44, one with ML-DSA-65. We had written one and none.",
+     "zh": "挂上抗量子密钥的账户，在主网第 9,796,938 个区块读到：ML-DSA-44 两个，ML-DSA-65 一个；原来写的是一个和没有。"
     }
    ]
   },

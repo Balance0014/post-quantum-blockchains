@@ -12782,12 +12782,12 @@
    },
    "latest_step": {
     "date": "2026-12-24",
-    "text": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). Nothing calls this code yet.",
-    "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。目前还没有地方调用。",
+    "text": "Dash Platform v5.2.0-dev.1, a prerelease for devnets, contains its post-quantum identity keys and payment addresses. From protocol version 16 a new identity needs a post-quantum master key, and most classical keys can no longer be added (pull request #6552). Existing keys keep working.",
+    "zh": "Dash Platform 发布供开发网测试的预发布版 v5.2.0-dev.1，带上抗量子身份密钥和收款地址。从协议版本 16 起，新身份的主密钥必须是抗量子密钥，多数传统密钥不能再添加（PR #6552）；已有的密钥照常能用。",
     "pq": "core",
     "news": {
-     "en": "Dash merged groundwork code for quantum-resistant outputs; nothing uses it yet.",
-     "zh": "达世币合入抗量子输出的基础代码；还没有地方用到。"
+     "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
+     "zh": "Dash Platform 在给开发者测试的版本里带上了抗量子身份密钥和地址。"
     }
    },
    "milestones": [
@@ -12798,8 +12798,8 @@
      "name": "dashpay/platform pull request #6354: ML-DSA-65 identity keys from Platform protocol version 16, usable as an identity's master key; uses the ml-dsa crate 0.1.2, which the author notes has no audit he has seen.",
      "zh": "dashpay/platform PR #6354：从 Platform 协议版本 16 起支持 ML-DSA-65 身份密钥，可作身份主密钥；使用 ml-dsa 0.1.2 库，作者注明就他所见该库没有审计。",
      "status": {
-      "en": "Merged into v5.2-dev; not released",
-      "zh": "已合并（v5.2-dev），未发布"
+      "en": "In prerelease v5.2.0-dev.1 (24 December); no stable release",
+      "zh": "已进预发布版 v5.2.0-dev.1（12 月 24 日）；没有正式版"
      },
      "source_url": "https://github.com/dashpay/platform/pull/6354",
      "verified": true,
@@ -12807,8 +12807,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Dash merged quantum-resistant ML-DSA-65 identity keys for its Platform layer; not released.",
-      "zh": "达世币为 Platform 层合并了抗量子 ML-DSA-65 身份密钥；尚未发布。"
+      "en": "Dash merged quantum-resistant ML-DSA-65 identity keys for its Platform layer.",
+      "zh": "达世币为 Platform 层合并了抗量子 ML-DSA-65 身份密钥。"
      }
     },
     {
@@ -12879,16 +12879,16 @@
      "name": "Dash Platform merged more post-quantum keys into its development branch from 5 to 7 December: SLH-DSA-SHA2-128s (#6510) and ML-DSA-44 (#6614) for identities, and Platform addresses spent with ML-DSA-65 or SLH-DSA-SHA2-128s (#6536).",
      "zh": "Dash Platform 在 12 月 5 至 7 日往开发分支合并了更多抗量子密钥：身份可用 SLH-DSA-SHA2-128s（#6510）和 ML-DSA-44（#6614），Platform 地址可用 ML-DSA-65 或 SLH-DSA-SHA2-128s 签名（#6536）。",
      "status": {
-      "en": "Merged into v5.2-dev; not released",
-      "zh": "已合并进 v5.2-dev，未发布"
+      "en": "In prerelease v5.2.0-dev.1 (24 December); no stable release",
+      "zh": "已进预发布版 v5.2.0-dev.1（12 月 24 日）；没有正式版"
      },
      "source_url": "https://github.com/dashpay/platform/pull/6536",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Dash Platform merged addresses that are spent with a quantum-resistant signature; not released yet.",
-      "zh": "Dash Platform 合并了用抗量子签名的地址，还没发布。"
+      "en": "Dash Platform merged addresses that are spent with a quantum-resistant signature.",
+      "zh": "Dash Platform 合并了用抗量子签名的地址。"
      }
     },
     {
@@ -12965,6 +12965,27 @@
      "news": {
       "en": "Dash merged groundwork code for quantum-resistant outputs; nothing uses it yet.",
       "zh": "达世币合入抗量子输出的基础代码；还没有地方用到。"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Dash Platform v5.2.0-dev.1, a prerelease for devnets, contains its post-quantum identity keys and payment addresses. From protocol version 16 a new identity needs a post-quantum master key, and most classical keys can no longer be added (pull request #6552). Existing keys keep working.",
+     "zh": "Dash Platform 发布供开发网测试的预发布版 v5.2.0-dev.1，带上抗量子身份密钥和收款地址。从协议版本 16 起，新身份的主密钥必须是抗量子密钥，多数传统密钥不能再添加（PR #6552）；已有的密钥照常能用。",
+     "status": {
+      "en": "Prerelease for devnets; not on mainnet",
+      "zh": "供开发网测试的预发布版；主网没有"
+     },
+     "source_url": "https://github.com/dashpay/platform/releases/tag/v5.2.0-dev.1",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/dashpay/platform/pull/6552"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
+      "zh": "Dash Platform 在给开发者测试的版本里带上了抗量子身份密钥和地址。"
      }
     }
    ],
@@ -13076,8 +13097,8 @@
      "since_date": "2026-12-02",
      "source": "https://github.com/dashpay/platform/pull/6354",
      "note": {
-      "en": "Dash Platform identities and, since 6 December, Platform addresses; in the development branch, not in a release.",
-      "zh": "Dash Platform 的身份，12 月 6 日起也用于 Platform 地址；在开发分支里，不在任何发布版本中。"
+      "en": "Dash Platform identities and, since 6 December, Platform addresses; in prerelease v5.2.0-dev.1, not in a stable release.",
+      "zh": "Dash Platform 的身份，12 月 6 日起也用于 Platform 地址；在预发布版 v5.2.0-dev.1 里，还没有正式版。"
      }
     },
     {
@@ -13094,8 +13115,8 @@
      "since_date": "2026-12-07",
      "source": "https://github.com/dashpay/platform/pull/6614",
      "note": {
-      "en": "Dash Platform identities only, not Platform addresses; in the development branch, not in a release.",
-      "zh": "只用于 Dash Platform 的身份，不用于 Platform 地址；在开发分支里，不在任何发布版本中。"
+      "en": "Dash Platform identities only, not Platform addresses; in prerelease v5.2.0-dev.1, not in a stable release.",
+      "zh": "只用于 Dash Platform 的身份，不用于 Platform 地址；在预发布版 v5.2.0-dev.1 里，还没有正式版。"
      }
     },
     {
@@ -13113,8 +13134,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/platform/pull/6510",
      "note": {
-      "en": "Dash Platform identities and Platform addresses; in the development branch, not in a release.",
-      "zh": "Dash Platform 的身份和 Platform 地址；在开发分支里，不在任何发布版本中。"
+      "en": "Dash Platform identities and Platform addresses; in prerelease v5.2.0-dev.1, not in a stable release.",
+      "zh": "Dash Platform 的身份和 Platform 地址；在预发布版 v5.2.0-dev.1 里，还没有正式版。"
      }
     }
    ],
@@ -18930,8 +18951,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "At mainnet block 9,786,124 (2026-12-23) one account had attached an ML-DSA-44 key and one had committed to an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
-    "zh": "到主网第 9,786,124 个区块（2026-12-23），一个账户挂上了 ML-DSA-44 密钥，一个账户登记了 ML-DSA-65 密钥的承诺；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "At mainnet block 9,796,938 (2026-12-25) two accounts had attached an ML-DSA-44 key and one an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
+    "zh": "到主网第 9,796,938 个区块（2026-12-25），两个账户挂上了 ML-DSA-44 密钥，一个账户挂上了 ML-DSA-65 密钥；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
@@ -18939,8 +18960,8 @@
      "zh": "在主网上，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实转账。"
     },
     "watch": {
-     "en": "At mainnet block 9,786,124 (2026-12-23) one account had attached an ML-DSA-44 key and one had committed to an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
-     "zh": "到主网第 9,786,124 个区块（2026-12-23），一个账户挂上了 ML-DSA-44 密钥，一个账户登记了 ML-DSA-65 密钥的承诺；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "At mainnet block 9,796,938 (2026-12-25) two accounts had attached an ML-DSA-44 key and one an ML-DSA-65 key; the code also takes SLH-DSA-SHAKE-128s. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
+     "zh": "到主网第 9,796,938 个区块（2026-12-25），两个账户挂上了 ML-DSA-44 密钥，一个账户挂上了 ML-DSA-65 密钥；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "Optional, and the project's guide says most holders should wait. With btcli a holder can add an ML-DSA-44 key to an account and keep the address. This cannot be undone, and for now browser extensions and Ledger cannot sign for it. Or create an ML-DSA-65 or Falcon wallet and move TAO into it. If governance ever switches on its emergency brake, old keys could no longer move funds; a holder could still move the account to a new key with a proof from the recovery phrase and keep the address.",
@@ -18967,12 +18988,12 @@
    },
    "latest_step": {
     "date": "2026-12-18",
-    "text": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673; at block 9,786,124 (23 December) it was still the only one. The project's guide calls this optional and says most holders should wait.",
-    "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块；到第 9,786,124 个区块（12 月 23 日）仍只有它一个。项目指南写明这是可选的，多数持币人应该再等等。",
+    "text": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673, the second at block 9,794,747 (24 December). The project's guide calls this optional and says most holders should wait.",
+    "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块，第二个在第 9,794,747 个区块（12 月 24 日）。项目指南写明这是可选的，多数持币人应该再等等。",
     "pq": "core",
     "news": {
-     "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address; one account has done it.",
-     "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变；已有一个账户这样做。"
+     "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address.",
+     "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变。"
     }
    },
    "milestones": [
@@ -19056,8 +19077,8 @@
      "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500. Read from mainnet on 2026-12-16 (runtime v507, block 9,735,000): the binding call is in the runtime and no account has used it; migration by proof from the old seed works only after Sudo freezes the old signatures. The docs call the code an unaudited prototype.",
      "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500。2026-12-16 从主网读取（运行时 v507，区块 9,735,000）：绑定功能已在运行时里，还没有账户用过；用旧助记词证明的迁移要等 Sudo 冻结旧签名后才能用。文档称代码是未经审计的原型。",
      "status": {
-      "en": "Merged; binding call on mainnet, not used yet",
-      "zh": "已合并；绑定功能已在主网，还没人用"
+      "en": "Merged; first used on mainnet at block 9,788,832 (24 December)",
+      "zh": "已合并；主网第 9,788,832 个区块（12 月 24 日）首次使用"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3397",
      "verified": true,
@@ -19102,8 +19123,8 @@
      "date": "2026-12-18",
      "type": "mainnet",
      "grade": "primary",
-     "name": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673; at block 9,786,124 (23 December) it was still the only one. The project's guide calls this optional and says most holders should wait.",
-     "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块；到第 9,786,124 个区块（12 月 23 日）仍只有它一个。项目指南写明这是可选的，多数持币人应该再等等。",
+     "name": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673, the second at block 9,794,747 (24 December). The project's guide calls this optional and says most holders should wait.",
+     "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块，第二个在第 9,794,747 个区块（12 月 24 日）。项目指南写明这是可选的，多数持币人应该再等等。",
      "status": {
       "en": "On mainnet; read from the chain",
       "zh": "主网已有；从链上读到"
@@ -19116,8 +19137,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address; one account has done it.",
-      "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变；已有一个账户这样做。"
+      "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address.",
+      "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变。"
      }
     }
    ],
@@ -19252,7 +19273,7 @@
      "opentensor/bittensor"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "Two ways: attach an ML-DSA-44 key to an existing account, which keeps its address and cannot be undone; or create an ML-DSA-65 or Falcon account and transfer TAO to it. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
