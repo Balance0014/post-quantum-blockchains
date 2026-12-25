@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def shown(h):
-    """The page as drawn (from #app to the next script), without the page data that carries the later issues too."""
+    """The page as drawn (from #app to the next script), without its data."""
     a = h.find('id="app"')
     return h[a:h.find('<script', a)]
 
@@ -113,6 +113,21 @@ class ChangesPage(unittest.TestCase):
             self.assertRegex(self.issue[lang, '2099-01-01'], r'href="[^"]*changes/2000-01-08/"', f'{lang}: "Earlier issues" links to the issue page')
         for d in ('2099-01-01-patrol', '2099-01-01', '2000-01-08'):
             self.assertIn(f'changes/{d}/</loc>', self.sitemap)
+
+    def test_an_issue_page_carries_no_other_issue(self):
+        """0.7.41: each issue's page held every earlier issue in full, so a release added the whole history to the site again."""
+        texts = {'2099-01-01-patrol': ('Fixture change for the test.', '测试用的变化。'), '2099-01-01': ('Fixture correction row.', '测试用的更正行。'),
+                 '2000-01-08': ('Older fixture change.', '更早的测试变化。')}
+        for (lang, day), h in self.issue.items():
+            for d, words in texts.items():
+                for w in words if d != day else ():
+                    self.assertNotIn(w, h, f'{lang}: the page of {day} carries the text of {d}')
+        for lang, rows in (('en', ('Fixture corrections · 1 change', '· 1 change logged, no stage changes.')),
+                           ('zh', ('测试用的更正 · 改动 1 处', '· 本期记录 1 条变化，没有链调整阶段。'))):  # the rows of the earlier issues still say what each holds
+            table = re.search(r'<table class="cr-t iss-t">.*?</table>', self.issue[lang, '2099-01-01-patrol'], re.S).group(0)
+            words = re.sub(r'<[^>]+>', '', table).replace('\xa0', ' ')
+            for row in rows:
+                self.assertIn(row, words)
 
     def test_feed_links_each_issue_page(self):
         for lang in ('en', 'zh'):
