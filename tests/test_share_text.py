@@ -101,7 +101,9 @@ class ShareText(unittest.TestCase):
         for lang, f, p in self.news:
             with self.subTest(lang=lang, chain=f['c']['id'], day=f['d']):
                 self.assertLessEqual(xlen(p) + 1 + 23, 280, p)
-                if f.get('nw'):
+                if f.get('k') == 'stage' and f['to'] >= 4:  # 0.7.39: the change itself is the news, with its day, and it is the first line
+                    self.assertRegex(p.split('\n')[0], r' became usable on \d+ [A-Z][a-z]+' if lang == 'en' else r'\d+ 月 \d+ 日能用了')
+                elif f.get('nw'):
                     # 0.7.38: a common word after "On 24 December, " is written small ("Experimental releases" stood there with a capital)
                     self.assertNotRegex(p, r'\bOn \d+ [A-Z][a-z]+, (?:A|An|The|One|Two|Ten|After|All|New|Developers|Experimental) ')
                     self.assertIn(f['nw'][lang][1:], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
@@ -165,7 +167,8 @@ class ShareText(unittest.TestCase):
             v = next(x for x in self.views if rel == f'chains/{x["id"]}')
             with self.subTest(lang=lang, page=rel):
                 ln = S.line_of(v, lang)
-                if ln:
+                # 0.7.39: with news on top, a chain whose contracts check signatures keeps the line on what holders still cannot do
+                if ln and not (v.get('cchk') and re.search(r"还不能用它转账|can't use them for transfers yet", o['post'])):
                     self.assertIn(ln, o['post'].replace('现在', '今天') if ln not in o['post'] else o['post'])
                 for src in ((v.get('hold') or {}).get('today'), (v.get('four') or {}).get('today'), v.get('holder')):
                     if isinstance(src, dict):

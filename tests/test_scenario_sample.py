@@ -44,11 +44,11 @@ TRACK_OF = {
 }
 COV_EN = {
     'default': 'Mainnet default', 'optin': 'Mainnet, opt-in', 'contract': 'Contract wallets only',
-    'validators': 'Validators only', 'testnet': 'Testnet only', 'none': 'None yet',
+    'validators': 'Validators only', 'testnet': 'Testnet only', 'none': 'No post-quantum signing yet',
 }
 COV_ZH = {
     'default': '主网默认', 'optin': '主网可选', 'contract': '仅合约钱包',
-    'validators': '仅验证节点', 'testnet': '仅测试网', 'none': '尚无',
+    'validators': '仅验证节点', 'testnet': '仅测试网', 'none': '还不能用抗量子签名',
 }
 AG_EN = {'yes': 'Supported', 'fork': 'Requires a protocol upgrade', 'unknown': 'Not stated'}
 AG_ZH = {'yes': '已具备', 'fork': '需协议升级', 'unknown': '未说明'}

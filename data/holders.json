@@ -155,8 +155,8 @@
    "zh": "主网暂无。ML-DSA-44 已写好，还没启用。"
   },
   "signal": {
-   "en": "Watch for a mainnet release with a post-quantum parameter, then a governance proposal switching Falcon-512 on.",
-   "zh": "关注带抗量子参数的主网版本，以及随后启用 Falcon-512 的治理提案。"
+   "en": "Watch for a mainnet release with a post-quantum parameter, then a governance proposal that switches a scheme on. The proposal's author now leans to ML-DSA-44 first; Falcon-512 stays in tests.",
+   "zh": "关注带抗量子参数的主网版本，以及随后启用某种算法的治理提案。提案作者现在倾向先用 ML-DSA-44，Falcon-512 继续测试。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -216,8 +216,8 @@
  },
  "hyperliquid": {
   "today": {
-   "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, every action it signs must carry both signatures.",
-   "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。"
+   "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, every action it signs must carry both signatures. The documentation says HyperEVM does not support it.",
+   "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
   },
   "signal": {
    "en": "An address on the testnet with such a key set, and the technical proposal, which the team expects in Q1 2027.",
@@ -508,15 +508,15 @@
  },
  "starknet": {
   "today": {
-   "en": "On mainnet a holder can opt in with one of seven declared post-quantum account classes: six that developers can use through starknet.js, and the Bramble wallet's. None is audited; ordinary accounts use Stark-curve ECDSA.",
-   "zh": "主网上持币人可以自行选用已声明的 7 个抗量子账户类之一：6 个开发者可通过 starknet.js 使用，另一个是 Bramble 钱包的。都未审计。普通账户用 Stark 曲线 ECDSA。"
+   "en": "On mainnet a holder can opt in with one of seven declared post-quantum account classes: six that developers can use through starknet.js, and the Bramble wallet's. None has a published audit; ordinary accounts use Stark-curve ECDSA.",
+   "zh": "主网上持币人可以自行选用已声明的 7 个抗量子账户类之一：6 个开发者可通过 starknet.js 使用，另一个是 Bramble 钱包的。都没有公开的审计报告。普通账户用 Stark 曲线 ECDSA。"
   },
   "signal": {
    "en": "A published audit of any of these account classes, OpenZeppelin's Falcon-512 accounts leaving pre-release, and StarkWare's 2027 target for full post-quantum security.",
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes is audited. Other accounts stay classical until moved.",
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes has a published audit. Other accounts stay classical until moved.",
    "zh": "选用方式是部署抗量子账户并把资金转过去，或用 Bramble 钱包原地升级；这些账户类都没有公开审计。其他账户在转走资金前仍用传统密钥。"
   },
   "stage": 4,
@@ -830,8 +830,8 @@
  },
  "soqucoin": {
   "today": {
-   "en": "Every Soqucoin mainnet transfer is signed with ML-DSA-44 by default.",
-   "zh": "Soqucoin 主网每笔转账默认用 ML-DSA-44 签名。"
+   "en": "Ordinary Soqucoin mainnet transfers are signed with ML-DSA-44 by default. Script and multisig outputs are not protected yet: until block 131,000, about 13 January 2027, anyone can spend them.",
+   "zh": "Soqucoin 主网的普通转账默认用 ML-DSA-44 签名。脚本和多签输出还没有保护：到第 131,000 个区块（约 2027-01-13）之前，任何人都能花走。"
   },
   "signal": {
    "en": "It is already at stage 5; release 2.7.0 (18 Dec 2026) turns on new payment rules at mainnet block 131,000.",
@@ -843,8 +843,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every mainnet transfer is signed with ML-DSA-44 by default.",
-   "zh": "主网每笔转账默认用 ML-DSA-44 签名。"
+   "en": "Ordinary transfers use ML-DSA-44; until block 131,000 anyone can spend script and multisig outputs.",
+   "zh": "普通转账用 ML-DSA-44；区块 131,000 前脚本和多签输出谁都能花走。"
   },
   "signs": {
    "en": "ML-DSA-44",
@@ -876,8 +876,8 @@
  },
  "bitcoin-cash": {
   "today": {
-   "en": "No protocol-level post-quantum signature. Third-party vault contracts work on mainnet today: PQVault (SLH-DSA beside the normal Schnorr key) and Quantumroot (one-time LM-OTS keys). They are not part of the protocol, and no outside audit has been published.",
-   "zh": "协议层没有抗量子签名。现在主网上能用的是第三方保险库合约：PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）和 Quantumroot（一次性的 LM-OTS 密钥）。它们不属于协议，也没有公布过外部审计。"
+   "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (SLH-DSA beside the normal Schnorr key). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
+   "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
@@ -1250,8 +1250,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "The Cosmos Hub accepts only classical signatures: secp256k1, secp256r1 and Ed25519.",
-   "zh": "Cosmos Hub 只接受传统签名（secp256k1、Ed25519 等）。"
+   "en": "Cosmos Hub accounts and validators sign only with classical keys: secp256k1, secp256r1 and Ed25519.",
+   "zh": "Cosmos Hub 的账户和验证者只用传统密钥签名。"
   },
   "signs": {
    "en": "secp256k1",
@@ -1543,8 +1543,8 @@
    "zh": "没有可用的抗量子功能：Mantle 账户用 secp256k1 上的 ECDSA 签名。Mantle 上的合约可以用自己的代码检查抗量子签名，协议本身不检查。"
   },
   "signal": {
-   "en": "Watch for the hybrid signers of the upgrade multisig, and for the direction Mantle picks for native accounts. The plan names no dates.",
-   "zh": "关注升级多签何时用上混合签名的签名者，以及 Mantle 给原生账户选哪个方向。计划没有给出日期。"
+   "en": "Watch for the hybrid signers of the upgrade multisig, and for native accounts through EIP-8141, where Mantle said on 15 December that this work now goes. The plan names no dates.",
+   "zh": "关注升级多签何时用上混合签名的签名者，以及走 EIP-8141 的原生账户（12 月 15 日 Mantle 说这项工作转到那里）。计划没有给出日期。"
   },
   "action": {
    "en": "Mantle says nothing changes for holders today, and that it will publish clear guidance well in advance if accounts ever need to migrate.",
@@ -1689,8 +1689,8 @@
  },
  "stacks": {
   "today": {
-   "en": "No post-quantum signing on mainnet: accounts use secp256k1. A vault contract that needs an extra LMS signature can be tried on the testnet.",
-   "zh": "主网没有抗量子签名：账户用 secp256k1。测试网上有一个保险库合约可以试用，取币要多一个 LMS 签名。"
+   "en": "Mainnet accounts have no post-quantum signature: they use secp256k1. A vault contract that needs an extra LMS signature can be tried on the testnet.",
+   "zh": "主网账户没有抗量子签名：用的是 secp256k1。测试网上有一个保险库合约可以试用，取币要多一个 LMS 签名。"
   },
   "signal": {
    "en": "Watch for SIP #287 or a later post-quantum SIP to merge in stacksgov/sips, and for the audited vault on mainnet, targeted for February 2027.",
@@ -2032,8 +2032,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "The node accepts only Dilithium3, but all transactions we read came from one address.",
-   "zh": "节点只接受 Dilithium3 签名，但我们读到的交易都来自同一个地址。"
+   "en": "The node accepts only Dilithium3. All transactions we have read came from one address, perhaps the project's own.",
+   "zh": "节点只接受 Dilithium3 签名；目前读到的交易都来自同一个地址，可能只有项目方在用。"
   },
   "signs": {
    "en": "Dilithium3, the round-3 version, not ML-DSA-65",
@@ -2659,8 +2659,8 @@
   },
   "stage": 0,
   "answer": {
-   "en": "Accounts use elliptic-curve signatures, and we found no public post-quantum work.",
-   "zh": "账户用椭圆曲线签名，也没找到公开的抗量子工作。"
+   "en": "Accounts use elliptic-curve signatures, and Theta has published no plan of its own to replace them.",
+   "zh": "账户用椭圆曲线签名，Theta 还没有公布自己的更换计划。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3027,8 +3027,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Accounts sign with Schnorr or ECDSA, and no post-quantum option exists.",
-   "zh": "账户用 Schnorr 或 ECDSA 签名，还没有抗量子选项。"
+   "en": "Accounts sign with Schnorr or ECDSA; Aztec's own accounts offer no post-quantum option yet.",
+   "zh": "账户用 Schnorr 或 ECDSA 签名；Aztec 官方提供的账户还没有抗量子选项。"
   },
   "signs": {
    "en": "Schnorr or ECDSA",
@@ -3191,16 +3191,16 @@
    "zh": "主网暂无抗量子方案。"
   },
   "signal": {
-   "en": "Watch for a post-quantum transaction on testnet and for the pq_exp branch being merged.",
-   "zh": "关注测试网上的抗量子交易，以及 pq_exp 分支合并。"
+   "en": "Watch for a post-quantum transaction on testnet and for a release with the code.",
+   "zh": "关注测试网上的抗量子交易，以及包含这些代码的正式版本。"
   },
   "action": {
    "en": "There is nothing to switch to yet.",
    "zh": "目前没有可切换的方案。"
   },
   "answer": {
-   "en": "Spends use elliptic-curve signatures; the post-quantum work is a plan and branch code.",
-   "zh": "支出用椭圆曲线签名；抗量子工作还是计划和分支代码。"
+   "en": "Spends use elliptic-curve signatures; the post-quantum work is a plan and code that is not released.",
+   "zh": "支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。"
   },
   "signs": {
    "en": "Elliptic-curve signatures (d/v-CLSAG)",

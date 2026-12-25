@@ -108,8 +108,8 @@ const PQAddr = (() => {
     if (secret(s)) return { err: "secret" };
     if (/\b[xyzYZ]pub[1-9A-HJ-NP-Za-km-z]{20,}/.test(s)) return { err: "xpub" };
     const pk = pubkey(s.replace(/^0x/i, "")); if (pk) return { chain: "btc", type: "key", key: pk, h: hash160(unhex(pk)) };
-    const a = address(s);
-    if (!a) return { err: /^[^\s/]+\.eth$/i.test(s) ? "name" : /^(?:tb1|bcrt1)|^[mn2][1-9A-HJ-NP-Za-km-z]{25,34}$/i.test(s) && !/^(?:ltc|bitcoincash)/i.test(s) ? "testnet" : /^0x[0-9a-f]*$/i.test(s) || /^(?:bc1|[13][1-9A-HJ-NP-Za-km-z]{20,}$)/i.test(s) ? "typo" : "other" };
+    const a = address(s.replace(/(^|[^A-Za-z0-9])0X(?=[0-9a-fA-F]{40}(?![0-9A-Za-z]))/, "$10x"));
+    if (!a) return { err: /^[^\s/]+\.eth$/i.test(s) ? "name" : /^(?:tb1|bcrt1)|^[mn2][1-9A-HJ-NP-Za-km-z]{25,34}$/i.test(s) && !/^(?:ltc|bitcoincash)/i.test(s) ? "testnet" : /^0x[0-9a-f]*(?:(?:\u2026|\.{2,}|\*{2,})[0-9a-f]*)?$/i.test(s) || /^(?:bc1|[13][1-9A-HJ-NP-Za-km-z]{20,}$)/i.test(s) ? "typo" : "other" };
     if (a[1] === "x") return /[a-f]/.test(a.slice(2)) && /[A-F]/.test(a) && eip55(a) !== a ? { err: "typo" } : { chain: "eth", addr: eip55(a) };
     if (/^bc1/i.test(a)) {
       const lo = a.toLowerCase(); if (a !== lo && a !== a.toUpperCase()) return { err: "typo" };

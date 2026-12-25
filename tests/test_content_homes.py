@@ -51,9 +51,9 @@ class SignatureRows(unittest.TestCase):
             for part in r['text']['en'].split('. ')[0].split(': ', 1)[1].split('; '):
                 bits = part.split(' · ')
                 self.assertEqual(len(bits), 3, part)
-                self.assertRegex(bits[2], r'^(since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
+                self.assertRegex(bits[2], r'^((?:in the README )?since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
             for part in r['text']['zh'].split('。')[0].split('：', 1)[1].split('；'):
-                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起)?|20\d\d 年第.季度起|日期没找到)$')
+                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档)?)?|20\d\d 年第.季度起|日期没找到)$')
 
     def test_a_day_is_a_start_not_something_else(self):
         v = {'timeline': [{'date': '2026-02-03', 'en': 'New rules from block 3,426,263.'}], 'since': {'date': '2020-01-01'}}
@@ -147,18 +147,19 @@ class TheTable(unittest.TestCase):
 
 
 class TheDagger(unittest.TestCase):
-    def test_the_line_on_the_dagger_says_what_rule_4_says(self):
+    def test_the_line_on_the_dagger_says_whose_word_it_is(self):
         """0.7.32: the line said a project's statement is "not used to raise a stage", while rule 4 lets a roadmap on the project's own
-        channel reach stage 1 (BSV, Mantle, Provenance) and never stages 3 to 5"""
+        channel reach stage 1 (BSV, Mantle, Provenance) and never stages 3 to 5. 0.7.40: readers took "cannot reach stage 3" for a word
+        about the chain beside it; the line says only whose word it is, and promises nothing about stages"""
         rule = re.search(r'(?m)^4\. .*$', (ROOT / 'docs/stages.md').read_text(encoding='utf-8')).group(0)
         self.assertIn('is enough for stage 1', rule)
         self.assertIn("A project's own statements can never establish stages 3 to 5", rule)
         lines = re.findall(r'dagger_key: "([^"]*)"', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'))
         self.assertEqual(len(lines), 2)
-        for line, words in zip(lines, ('cannot reach stage 3', '到不了阶段 3')):
+        for line, words in zip(lines, ('we have not confirmed it', '本站还没有核实')):
             self.assertTrue(line.startswith('† '), line)
             self.assertIn(words, line)
-            self.assertNotRegex(line, r'(?i)not used|不用于')
+            self.assertNotRegex(line, r'(?i)not used|不用于|stage \d|阶段 \d')
 
 
 if __name__ == '__main__':

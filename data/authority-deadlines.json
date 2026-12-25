@@ -1,5 +1,5 @@
 {
- "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, body, doc_title, url, quote, verified.",
+ "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified.",
  "checked_at": "2026-12-02",
  "jurisdictions": [
   {
@@ -42,7 +42,9 @@
      "doc_title_zh": "EO 14412，见 NIST IR 8547 §4 引用",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "quote": "must adopt post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.",
-     "verified": true
+     "verified": true,
+     "part_en": "Federal high-value and high-impact systems",
+     "part_zh": "联邦高价值、高影响系统"
     }
    ]
   },
@@ -63,7 +65,9 @@
      "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS'",
      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
      "quote": "Software and firmware signing: begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030.",
-     "verified": true
+     "verified": true,
+     "part_en": "Software and firmware signing",
+     "part_zh": "软件和固件签名"
     },
     {
      "year": 2035,
@@ -75,7 +79,9 @@
      "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS', section 'Timing'",
      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
      "quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035 in line with NSM-10.",
-     "verified": true
+     "verified": true,
+     "part_en": "All national security systems",
+     "part_zh": "全部国家安全系统"
     }
    ]
   },
@@ -106,7 +112,9 @@
      "doc_title": "same",
      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
      "quote": "the protection of critical infrastructures should be transitioned to PQC as soon as possible, no later than by the end of 2030.",
-     "verified": true
+     "verified": true,
+     "part_en": "Critical infrastructure",
+     "part_zh": "关键基础设施"
     },
     {
      "year": 2035,
@@ -118,7 +126,9 @@
      "doc_title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, v1.1, EU PQC Workstream (NIS Cooperation Group), 11 June 2025",
      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
      "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
-     "verified": true
+     "verified": true,
+     "part_en": "Medium-risk uses",
+     "part_zh": "中风险场景"
     }
    ]
   },
@@ -149,7 +159,9 @@
      "doc_title": "same",
      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
      "quote": "Carry out your early, highest-priority PQC migration activities",
-     "verified": true
+     "verified": true,
+     "part_en": "Highest-priority systems",
+     "part_zh": "最优先的系统"
     },
     {
      "year": 2035,
@@ -161,7 +173,9 @@
      "doc_title": "same",
      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
      "quote": "Complete migration to PQC of all your systems, services and products",
-     "verified": true
+     "verified": true,
+     "part_en": "All systems, services and products",
+     "part_zh": "所有系统、服务和产品"
     }
    ]
   },
@@ -192,7 +206,9 @@
      "doc_title": "same",
      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
      "quote": "Completion of PQC migration of high priority systems",
-     "verified": true
+     "verified": true,
+     "part_en": "High-priority systems",
+     "part_zh": "高优先级系统"
     },
     {
      "year": 2035,
@@ -204,7 +220,9 @@
      "doc_title": "same",
      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
      "quote": "Completion of PQC migration of remaining systems",
-     "verified": true
+     "verified": true,
+     "part_en": "All remaining systems",
+     "part_zh": "其余系统"
     }
    ]
   },
@@ -224,7 +242,9 @@
      "doc_title": "BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography (27 Nov 2024)",
      "url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
      "quote": "the most sensitive use-cases should be protected against these attacks as soon as possible, latest by the end of 2030.",
-     "verified": true
+     "verified": true,
+     "part_en": "Most sensitive uses",
+     "part_zh": "最敏感的场景"
     }
    ]
   },

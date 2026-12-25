@@ -300,8 +300,9 @@ def raw_url(url):
 def fetch(url):
     if raw_url(url):  # files: no API quota spent
         url = raw_url(url)
-    elif urlparse(url).netloc == 'github.com':
-        api = github_api(url)
+    elif urlparse(url).netloc in ('github.com', 'api.github.com'):
+        # 0.7.40: a link to the API itself (the day a repository was made) went without the token, and a used-up quota read as a broken link
+        api = url if urlparse(url).netloc == 'api.github.com' else github_api(url)
         if api:
             headers = {'User-Agent': UA, 'Accept': 'application/vnd.github+json'}
             if os.environ.get('GITHUB_TOKEN'):

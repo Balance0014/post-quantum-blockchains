@@ -7,6 +7,8 @@ the last 30 days of the data date. A stage change, a revision or a correction by
 or "had a new proposal" never appear. The news is dropped before the meaning, the number or the action do not fit. Tested with a fixed clock:
 the same facts at the day of the change carry it, 31 days later they do not, and a text never says "just" or "today" for it.
 Also: every kind of text has a hook, a line that says why or what it means, and a closing pull, in both languages.
+0.7.39: a stage change is dated by the day it happened, our own corrected mistakes are never news, "moved a step forward" is one count of 30
+days everywhere, a date ahead says what is due on it, and a contract that checks signatures is told from a holder who can use them.
 """
 import json
 import re
@@ -20,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_site as B  # noqa: E402
+import said as SA  # noqa: E402
 import share as S  # noqa: E402
+import steps as STEPS  # noqa: E402
 
 SAY = (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')
 
@@ -45,7 +49,10 @@ def day(d, lang):
 class Fresh(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.views = B.site_views()[4]
+        got = B.site_views()
+        cls.views, cls.asof = got[4], B.data_as_of(got[4], got[3])
+        cls.recs = STEPS.load()['chains']
+        cls.flash = S.flash_items(cls.views, cls.asof, [])
         cls.by = {v['id']: v for v in cls.views}
         cls.up = S.up_of(cls.views)
 
@@ -159,6 +166,78 @@ class Fresh(unittest.TestCase):
                     self.assertGreaterEqual(len(blocks), 3 if name != 'home' else 2, f'hook, meaning, pull: {p}')
                     self.assertTrue(blocks[-1].endswith('\n👉'), p)
                     self.assertRegex(blocks[-1], r'[?？]|See|看看|Find|找', 'the closing line pulls: ' + p)
+
+    def rows(self):
+        for v in self.views:
+            for h in v.get('history') or []:
+                if h.get('from') is not None and h['to'] != h['from']:
+                    yield v, h
+
+    def test_a_change_is_dated_by_the_day_it_happened(self):
+        seen = 0
+        for v, h in self.rows():
+            days = [t['date'] for t in v.get('timeline') or [] if t.get('date') and t.get('url') == h.get('url') and len(t['date']) == 10 and t['date'] <= h['date']]
+            with self.subTest(chain=v['id'], rated=h['date']):
+                # an entry with the change's own address is the day; without one, a day the chain's own page gives, or the day we rated it
+                own = [r['date'] for r in v['steps'] if r.get('date')] + [t['date'] for t in v.get('timeline') or [] if t.get('date')]
+                # the source of a step to stage 3 can be a release: the day is then the testnet's own (Cronos 21 December, its release the 17th)
+                nets = [t['date'] for t in v.get('timeline') or [] if t.get('type') == 'testnet' and h['to'] == 3 and t.get('date') and t['date'] <= h['date']]
+                self.assertIn(S.event_day(v, h), days + nets if days else [d for d in own if d <= h['date']] + [h['date']])
+                seen += S.event_day(v, h) != h['date']
+        self.assertGreater(seen, 5, 'the data still holds changes rated later than they happened')
+        got = {(f['id'], f['to']): f['date'] for f in self.flash}
+        # found by readers, while they are in the window; Zcash and Aptos: their entry has another address than the change
+        for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-23', ('zcash', 4): '2026-12-17', ('aptos', 4): '2026-12-21'}.items():
+            self.assertIn(got.get(key, d), (d,), key)
+
+    def test_our_own_corrected_mistake_is_never_news(self):
+        own = [(v['id'], h['date']) for v, h in self.rows() if S.own_correction(v, h)]
+        self.assertIn(('quantaureum', '2026-12-17'), own)
+        for cid, d in own:
+            self.assertNotIn(f'{cid}-{d}', [f['slug'] for f in self.flash])
+        for v, h in self.rows():  # a chain that really moved is not taken for one: the source of the change is an event with a day
+            if S.event_row(v, h):
+                self.assertFalse(S.own_correction(v, h), v['id'])
+
+    def test_one_count_of_the_chains_that_moved_in_30_days(self):
+        n = sum(S.up30(v, self.asof) for v in self.views)
+        fresh = [f for f in self.flash if not f.get('old') and f['to'] > f['from']]
+        self.assertEqual(len(fresh), n, 'the news list offers exactly the chains the figure counts')
+        self.assertEqual(sum(bool(S.card_of(v, 'en', self.asof)['up30']) for v in self.views), n, "the maker's big number")
+        for lang, want in (('en', 'last 30 days'), ('zh', '近 30 天')):
+            post = say(lang, [{'t': 'ch', 'n': n, 'ids': []}])[0]
+            self.assertRegex(post, rf'\b{n}\b' if lang == 'en' else f'{n} 条')
+            self.assertIn(want, post)
+
+    def test_every_date_ahead_says_what_is_due_on_it(self):
+        ids = [v['id'] for v in self.views if any(not t['past'] for t in STEPS.targets_of(self.recs.get(v['id'], {}), self.asof))]
+        self.assertGreater(len(ids), 10)
+        for lang in ('en', 'zh'):
+            tl = {i: SA.time_of(self.by[i], self.recs[i], lang, self.asof) for i in ids}
+            facts = [{'t': 'tl', 'cs': [S.mini(self.by[i], lang)], 'd': self.asof, 'tl': {i: tl[i]}} for i in ids if (tl[i].get('g') or {}).get('a') and not tl[i]['g'].get('p')]
+            self.assertGreater(len(facts), 10)
+            for f, o in zip(facts, say(lang, facts)):
+                i = f['cs'][0]['id']
+                g = f['tl'][i]['g']
+                raw = next(t for t in self.recs[i]['targets'] if t[lang] == g['s'] and STEPS.span(t['date'])[1].isoformat() == g['b'])
+                line = next((x for x in o.split('\n') if re.search('目标：|[Tt]argets: ', x)), '')
+                with self.subTest(lang=lang, chain=i):
+                    first = re.split('[，；]' if lang == 'zh' else '[,;] ', g['s'])[0]
+                    self.assertIn(first[1:], line, 'what is due on the date')
+                    self.assertRegex(line, r'20\d\d')
+                    open_ = raw['set_by'] == 'draft' or '还没定' in (raw.get('by') or {}).get('zh', '')
+                    self.assertEqual(bool(re.search('还没定|not decided', line)), open_, line)
+
+    def test_a_contract_that_checks_signatures_is_told_from_a_holder_who_can_use_them(self):
+        run = {'code': {'covers': 'contracts_only', 'state': 'running_testnet'}}
+        live = {'code': {'covers': 'contracts_only', 'state': 'running_mainnet'}}
+        self.assertEqual(STEPS.contract_checks(2, run), 'testnet')
+        self.assertEqual(STEPS.contract_checks(2, live, 'For contracts only'), 'mainnet')
+        self.assertEqual(STEPS.contract_checks(2, live, 'ML-DSA (live on mainnet for contract accounts; no option for ordinary accounts)'), 'accounts')
+        for stage, rec in ((3, run), (1, live), (2, {}), (2, {'code': {'covers': 'nodes_validators', 'state': 'running_mainnet'}}), (2, {'code': {'covers': 'contracts_only', 'state': 'no_record'}})):
+            self.assertIsNone(STEPS.contract_checks(stage, rec))
+        got = {v['id']: v['cchk'] for v in self.views if v['cchk']}
+        self.assertTrue(got, 'the data still holds such a chain')
 
 
 if __name__ == '__main__':

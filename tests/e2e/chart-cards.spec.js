@@ -51,7 +51,7 @@ test.describe('Chart cards', () => {
       const e = eps[+r.id.slice(3) - 1];
       expect(r.open).toBe(false); expect(r.day && r.what.length > 3 && r.back.length > 2 && r.q, r.id).toBe(true);
       expect(r.x, r.id).toBeCloseTo(e.ratio, 1); expect(r.w, r.id).toBeCloseTo(e.ratio / top, 1);
-      expect(r.h, `${r.id}: half of what a peak took in 0.7.30`).toBeLessThan(phone ? 126 : 70);
+      expect(r.h, `${r.id}: half of what a peak took in 0.7.30 (each further event, with its own day, is a line more on a phone)`).toBeLessThan(phone ? 126 + 24 * (e.events.length - 1) : 70);
     }
     const last = page.locator(`#${peaks[peaks.length - 1].id}`);
     await expect(last.locator('blockquote')).toBeHidden();

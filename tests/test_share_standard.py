@@ -21,7 +21,7 @@ class Standard(unittest.TestCase):
     def test_only_standards_are_counted(self):
         for c in CHAINS:
             cur = [r for r in c['sig_sets'] if r['role'] != 'legacy'] or c['sig_sets']
-            want = sum(1 for r in cur if r['param_std'] and r['track'] in ('std', 'hash'))
+            want = sum(1 for r in cur if r['param_std'] and not r.get('conformance') and r['track'] in ('std', 'hash'))
             self.assertEqual(sum(1 for r in cur if S.is_std(r)), want, c['id'])
 
     def test_a_candidate_is_never_a_standard(self):
@@ -30,7 +30,7 @@ class Standard(unittest.TestCase):
         self.assertFalse([r['params'] for r in seen if S.is_std(r)])
 
     def test_the_page_uses_the_same_rule(self):
-        self.assertIn('const isStd = (r) => !!r.param_std && ["std", "hash"].includes(r.track);', APP)
+        self.assertIn('const isStd = (r) => !!r.param_std && !r.conformance && ["std", "hash"].includes(r.track);', APP)
         left = [ln.strip()[:120] for ln in APP.splitlines() if re.search(r'filter\(\(r\) => r\.param_std\)', ln)]
         self.assertEqual(left, [], 'a count of standard sets goes through isStd')
 

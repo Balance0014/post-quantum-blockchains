@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_site as B  # noqa: E402
+import share as SHARE  # noqa: E402
 import steps as ST  # noqa: E402
 
 
@@ -27,6 +28,23 @@ class CompareSteps(unittest.TestCase):
             for k, d in lad:
                 self.assertIn(k, ('done', 'open', 'now', 'next', 'none', 'later', 'skip'), v['id'])
                 self.assertFalse(d and k in ('next', 'none', 'later', 'skip'), f"{v['id']}: a date on a step not taken")
+
+    def test_a_step_has_one_day_wherever_it_is_drawn(self):
+        """0.7.40: Solana's testnet was 17 December on the timeline picture and 24 December on its own page and in the comparison. All three
+        take share.py reached; the chain's own page shows the row's day, so where the two differ data/steps.json has to state the day (now.date, or path)."""
+        off, n = [], 0
+        for v in self.views:
+            for r in v['steps']:
+                if r['k'] in ('done', 'now') and r.get('date') and r['lv'][0]:
+                    n += 1
+                    if SHARE.reached(v, r) != r['date']:
+                        off.append(f"{v['id']}, step {r['lv'][0]}: its page says {r['date']}, the picture and the comparison {SHARE.reached(v, r)}")
+            for h in v.get('history') or []:  # and the stage history under it, on the same page (Cronos: 21 and 17 December)
+                r = next((r for r in v['steps'] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')), None)
+                if r and h.get('from') is not None and h['to'] > h['from'] and not SHARE.own_correction(v, h) and SHARE.event_date(v, h) != r['date']:
+                    off.append(f"{v['id']}, stage {h['to']}: the step says {r['date']}, the stage history {SHARE.event_date(v, h)}")
+        self.assertGreater(n, 100)
+        self.assertEqual(off, [])
 
     def test_the_target_date_is_the_one_of_the_group_page(self):
         chains = {c['id']: c for c in self.data['chains']}

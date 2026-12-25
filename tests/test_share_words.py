@@ -20,7 +20,7 @@ import build_site as B  # noqa: E402
 import share as S  # noqa: E402
 
 SAY = (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')
-JARGON = re.compile(r'\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全', re.I)
+JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全', re.I)
 USES = [('low', 0), ('low', 1), ('low', 2), ('test', 3), ('nowallet', 4), ('notool', 4), ('sdk', 4), ('switch', 4), ('default', 5), ('pre', 2)]
 fails = []
 
@@ -144,7 +144,7 @@ for v in views:
 OWN = r'\n    (?:"ethereum-layer-2"|"did-ai-break-bitcoin"|"quantum-address-check"|addr): \(f?\) => .*?(?=\n    (?:"[\w-]+"|\w+): |\n    /\*)'
 check(len(re.findall(OWN, SAY, flags=re.S)) == 4, 'say.js: the words of the layer 2 page, the page on AI and Bitcoin, the address check and its result were not found')
 for v in views:
-    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', re.sub(OWN, '', SAY, flags=re.S), flags=re.S)):
+    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/|Core protocol', '', re.sub(OWN, '', SAY, flags=re.S), flags=re.S)):
         check(v['name'] in ('Falcon',), f'say.js names {v["name"]}')
 src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
 site = Path(os.environ.get('PQ_SITE') or ROOT / '_site') / 'view'

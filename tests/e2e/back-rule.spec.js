@@ -302,3 +302,30 @@ test.describe('Overlays on a phone', () => {
     expect(pathOf(page)).toMatch(/\/method\/$/);
   });
 });
+
+// 0.7.40 (a real iPhone, iOS Safari 27.2): Back takes the page out of memory (pageshow, persisted) and, because the site keeps the scroll
+// position itself, Safari then puts the page at its very top. Playwright's browsers keep no page in memory, so the two steps are made here
+for (const p of ['', 'compare/', 'chains/bitcoin/', 'milestones/']) {
+  test(`/${p}: a page the browser kept in memory comes back at the reader's place, not at the top`, async ({ page, u }) => {
+    await page.goto(u(p));
+    await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
+    await page.waitForTimeout(700);
+    await page.evaluate(() => window.scrollBy(0, 1));
+    await page.waitForTimeout(300);
+    const y = await page.evaluate(() => scrollY);
+    expect(y, 'the page is long enough to test').toBeGreaterThan(300);
+    const seen = await page.evaluate(async () => {
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      window.scrollTo(0, 0);
+      const l = [], t = performance.now();
+      while (performance.now() - t < 1000) { await new Promise((ok) => requestAnimationFrame(ok)); l.push(Math.round(scrollY)); }
+      return l;
+    });
+    expect(Math.abs(seen.at(-1) - y), `at ${seen.at(-1)}, was at ${y}`).toBeLessThanOrEqual(40);
+    // put back once, not fought over: after the first right frame every later one is right
+    const i = seen.findIndex((v) => Math.abs(v - y) <= 40);
+    expect(seen.slice(i).filter((v) => Math.abs(v - y) > 40), 'no jumping up and down').toEqual([]);
+    await page.waitForTimeout(700);
+    expect(Math.abs(await page.evaluate(() => scrollY) - y), 'and it stays there').toBeLessThanOrEqual(40);
+  });
+}

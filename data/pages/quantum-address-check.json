@@ -17,8 +17,8 @@
   "zh": "粘贴比特币或以太坊地址，看它的公钥是否已经公开在链上、这意味着什么、能做什么。不用注册，不要助记词，本站收不到你的地址。"
  },
  "lede": {
-  "en": "An address is exposed to a future quantum computer once its public key is on chain. For Bitcoin that is after the first spend, or from the start if the address begins with bc1p; for Ethereum, after the first transaction it sends. No publicly known quantum computer can use that key today.",
-  "zh": "公钥一旦公开在链上，这个地址就暴露给了将来的量子计算机。比特币地址花过第一笔就会公开公钥，bc1p 开头的从一开始就公开；以太坊地址发出第一笔交易后公开。目前已知的量子计算机都还用不了它。"
+  "en": "An address is exposed to a future quantum computer once its public key is on chain. For Bitcoin that is after the first spend, or from the start if the address begins with bc1p; for Ethereum, after the first transaction it sends. No publicly known quantum computer can work out a private key from a public one today.",
+  "zh": "公钥一旦公开在链上，这个地址就暴露给了将来的量子计算机。比特币地址花过第一笔就会公开公钥，bc1p 开头的从一开始就公开；以太坊地址发出第一笔交易后公开。目前已知的量子计算机，都还不能靠公开的公钥算出私钥。"
  },
  "ui": {
   "label": {

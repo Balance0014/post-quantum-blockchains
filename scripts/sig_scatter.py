@@ -29,6 +29,12 @@ def current_sets(chain):
     return rows if rows is None else [r for r in rows if r['role'] != 'legacy']
 
 
+def is_mldsa(row):
+    """Whether a signature set counts as ML-DSA (0.7.39: one test for the designers page and the size chart, the same as /ml-dsa/'s): named
+    ML-DSA, on the FIPS 204 track, and its source shows that it is FIPS 204. `conformance` in the data says why a set is not shown to be."""
+    return bool(re.search(r'ml-dsa', row['scheme'], re.I)) and row.get('track') == 'std' and not row.get('conformance')
+
+
 # 0.7.31 (P215): a signature in a tag or under a name. Its set when a set has a name people know (ML-DSA-65, Falcon-512), else the scheme; a proof,
 # a project's own cut of a standard and a combination are said in words
 SHORT = {'Triton VM': ('STARK proof', 'STARK 证明'), 'FROST-GKR': ('Hash-based proof', '哈希证明'), 'TreeKey': ('Winternitz', 'Winternitz'), 'S2morrow': ('Falcon-512', 'Falcon-512'),
@@ -161,10 +167,10 @@ RULES = (
     (r'^Rainbow$', r'Rainbow\(256,104,8,64\)', 'raq-rb-256-104-8-64'),
     (r'^Rainbow$', r'Rainbow\(256,148,8,96\)', 'raq-rb-256-148-8-96'),
     (r'^Rainbow$', r'Rainbow\(16,32,32,32\)', 'raq-rb-16-32-32-32'),
-    (r'^UOV$', r'UOV\(256,112,44\)', 'raq-uov-256-112-44'),
-    (r'^UOV$', r'UOV\(256,184,72\)', 'raq-uov-256-184-72'),
-    (r'^UOV$', r'UOV\(256,244,96\)', 'raq-uov-256-244-96'),
-    (r'^Rainbow \+ UOV$', r'Rainbow\(256,148,8,96\) \+ UOV\(256,244,96\)', 'raq-mix-513'),
+    (r'^UOV$', r'UOV\(q=256, v=112, o=44\)', 'raq-uov-256-112-44'),
+    (r'^UOV$', r'UOV\(q=256, v=184, o=72\)', 'raq-uov-256-184-72'),
+    (r'^UOV$', r'UOV\(q=256, v=244, o=96\)', 'raq-uov-256-244-96'),
+    (r'^Rainbow \+ UOV$', r'Rainbow\(256,148,8,96\) \+ UOV\(q=256, v=244, o=96\)', 'raq-mix-513'),
     (r'^WOTS\+', r'2144', 'wots-sha256-w16'),
     (r'^LM-OTS', r'2144', 'lmots-sha256-w4'),
     (r'^Raccoon-G', r'Raccoon-G-44', 'raccoon-g-44'),
@@ -239,6 +245,8 @@ def params_zh(p):
 
 
 def skip_reason(row):
+    if row.get('conformance'):
+        return 'not shown to be FIPS 204'
     if row.get('family') in SKIP_FAMILIES:
         return 'not a signature scheme'
     if row.get('params') == 'parameter set not stated':
@@ -257,8 +265,8 @@ def skip_reason(row):
 
 
 # why a chain is not in the chart, as the list under it groups them (each chain once, by its first row that counts)
-OUT_GROUPS = ('proof', 'varies', 'unstated', 'none')
-OUT_OF = {'not a signature scheme': 'proof', 'the project has not stated a parameter set': 'unstated'}
+OUT_GROUPS = ('proof', 'varies', 'unstated', 'apart', 'none')
+OUT_OF = {'not shown to be FIPS 204': 'apart', 'not a signature scheme': 'proof', 'the project has not stated a parameter set': 'unstated'}
 
 
 def chart_groups(listed, points, rank=None):
@@ -318,7 +326,8 @@ def payload(chains=None, sizes=None, sources=None, rank=None):
                     'ref': bool(p.get('reference')), 'own': bool(p.get('own_parameters')),
                     'chains': {'mainnet': [], 'verify': [], 'proposal': [], 'testnet': []},
                 })
-                bag = pt['chains'][b]
+                # 0.7.39: a set not shown to be FIPS 204 has the size, not the standard: named apart on the point's card, never in its number
+                bag = pt.setdefault('apart', {k: [] for k in pt['chains']})[b] if row.get('conformance') else pt['chains'][b]
                 if c['id'] not in bag:
                     bag.append(c['id'])
     # Classical and unused standard references stay on the chart with a chain count of 0.

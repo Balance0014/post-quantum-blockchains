@@ -708,6 +708,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
     // a phone draws the second timeline as a row of year buttons (0.7.25) instead of crowded points: a year opens its files
     const pt = page.locator('.of-n').last();
+    // 0.7.40: two documents a day apart had two dots on one spot, and only one of them could be pressed
+    const at = await page.locator('.of-n').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).filter((b) => b.width).map((b) => b.left + b.width / 2));
+    expect(at.slice(1).filter((v, i) => v - at[i] < 3), 'no two dots on one spot').toEqual([]);
     const n = (await pt.isVisible()) ? pt : page.locator('.of-axis .of-dy').last();
     await n.scrollIntoViewIfNeeded();
     await n.click();

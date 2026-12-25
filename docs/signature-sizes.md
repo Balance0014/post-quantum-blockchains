@@ -31,10 +31,10 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 | Rainbow(256,104,8,64) | 207,430 | 192 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
 | Rainbow(256,148,8,96) | 604,358 | 268 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
 | Rainbow(16,32,32,32) | 152,097 | 64 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L20-L22) |
-| UOV(256,112,44) | 43,598 | 172 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
-| UOV(256,184,72) | 189,254 | 272 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
-| UOV(256,244,96) | 447,014 | 356 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
-| Rainbow(256,148,8,96) + UOV(256,244,96) | 1,051,378 | 624 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| UOV(q=256, v=112, o=44) | 43,598 | 172 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| UOV(q=256, v=184, o=72) | 189,254 | 272 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| UOV(q=256, v=244, o=96) | 447,014 | 356 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| Rainbow(256,148,8,96) + UOV(q=256, v=244, o=96) | 1,051,378 | 624 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
 | WOTS+ (SHA-256, n=32, w=16) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8391.html) |
 | LM-OTS (SHA-256, n=32, w=4) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8554.html) |
 | Raccoon-G-44 | 16,144 | 20,768 | Not assigned here | Yes | [Specification](https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki) |
@@ -73,10 +73,10 @@ Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encoding
 - **Rainbow(256,104,8,64):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
 - **Rainbow(256,148,8,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
 - **Rainbow(16,32,32,32):** Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE. Raqcoin keys made before the upgrade of 1 Feb 2023.
-- **UOV(256,112,44):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
-- **UOV(256,184,72):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
-- **UOV(256,244,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
-- **Rainbow(256,148,8,96) + UOV(256,244,96):** Raqcoin mix configuration: both public keys and both signatures. Both signatures must verify; not a NIST parameter set.
+- **UOV(q=256, v=112, o=44):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **UOV(q=256, v=184, o=72):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **UOV(q=256, v=244, o=96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **Rainbow(256,148,8,96) + UOV(q=256, v=244, o=96):** Raqcoin mix configuration: both public keys and both signatures. Both signatures must verify; not a NIST parameter set.
 - **WOTS+ (SHA-256, n=32, w=16):** WOTS+ public key and signature are both len·n = 67·32 bytes. One-time hash signature used as a chain default; not a NIST category.
 - **LM-OTS (SHA-256, n=32, w=4):** LM-OTS public key and signature sizes as recorded on the test network (2144 bytes). One-time hash signature; RFC 8554 family.
 - **Raccoon-G-44:** Public key and signature bytes named on the Dogecoin commitment specification. Experimental HD variant of Raccoon; not a NIST standard parameter set.

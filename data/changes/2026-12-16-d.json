@@ -4,8 +4,8 @@
  "version": "0.7.12",
  "about": "Facts corrected in data version 0.7.12, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "What changed in 0.7.12",
-  "zh": "0.7.12 有什么变化"
+  "en": "New progress at Cardano, Bittensor, Ethereum and ten more; no stage changes",
+  "zh": "Cardano、Bittensor、以太坊等 13 条链补上新进展；阶段都不变"
  },
  "chains": [
   {

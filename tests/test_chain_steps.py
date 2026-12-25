@@ -35,7 +35,9 @@ class Steps(Built):
         return f'{self.at}: {super()._formatMessage(msg, standard)}'
 
     def pages(self):
+        views = {v['id']: v for v in [*B.site_all()[4], *B.site_all()[5]]}
         for c in self.chains:
+            c = {**c, 'steps': views[c['id']]['steps']}
             for lang, pre in LANGS.items():
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
                 m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol></section>', h, re.S)
@@ -58,7 +60,7 @@ class Steps(Built):
             self.assertEqual(kinds.count('next'), int(s < 5))
             self.assertNotIn(('none', 'none'), list(zip(kinds, kinds[1:])), 'levels without a record share one row')
             self.assertIn(str(s), head)
-            if 0 < s < 5:
+            if 0 < s < 5 and LST.is_listed(c):  # a chain pending listing says whose word the stage is, not what comes next
                 self.assertIn(name[s + 1].lower(), head.lower())
             cl, no, nm, body = rows[kinds.index('now')]
             self.assertTrue(plain(nm).startswith(f'{s} {name[s]}'), nm)
@@ -69,6 +71,8 @@ class Steps(Built):
         by = {c['id']: c for c in CH}
         for c, lang, h, head, rows in self.pages():
             path = DOC['chains'].get(c['id'], {}).get('path') or {}
+            # 0.7.39: a step data/steps.json does not date takes the first entry of its own kind on the timeline
+            path = {**path, **{str(r['lv'][0]): r for r in c['steps'] if r['k'] == 'done' and str(r['lv'][0]) not in path}}
             for cl, no, nm, body in rows:
                 self.assertEqual(no == '✓', cl[0] == 'done' and 'open' not in cl)
                 if cl[0] == 'done':
@@ -78,6 +82,30 @@ class Steps(Built):
                     self.assertIn(f'href="{p["url"]}"'.replace('&', '&amp;'), body)
                     self.assertTrue(any(m.get('date') == p['date'] and m['source_url'] == p['url'] for m in by[c['id']]['milestones']))
             self.assertEqual(sum(cl[0] == 'done' for cl, *_ in rows), len(path), 'every recorded step is shown')
+
+    def test_no_step_says_there_is_no_date_when_the_page_has_one(self):
+        """0.7.39: "no separate record" stood over a timeline that dates the step. Read from the page alone: a step without a day may stand only
+        where no entry of its kind on the same page is as old as the next dated step; entries that came later are pointed to."""
+        by = {c['id']: c for c in CH}
+        for c, lang, h, head, rows in self.pages():
+            if c['stage'] < 1:
+                continue
+            days = {int(plain(nm)[0]): r['date'] for (cl, no, nm, body), r in zip(rows, c['steps']) if r.get('date')}
+            for (cl, no, nm, body), r in zip(rows, c['steps']):
+                if cl[0] != 'none' or r.get('native'):
+                    continue
+                self.assertNotRegex(plain(body), r'没有记录|没有单独的记录|[Nn]o (?:separate )?record|没查到|没找到')
+                for lv in r['lv']:
+                    after = next((days[x] for x in sorted(days) if x > lv), None)
+                    mine = [m for m in by[c['id']]['milestones'] if m['type'] == S.OF_STEP[lv] and m.get('date')]
+                    early = [m['date'] for m in mine if after and m['date'] <= after and not (lv == 2 and re.search(r'not merged|open', (m.get('status') or {}).get('en') or '', re.I))]
+                    self.assertEqual(early, [], f'step {lv} has a day on this page')
+                    if mine and not r.get('ours'):
+                        self.assertIn('href="#d-prog"', body)
+                if len(r['lv']) == 1:
+                    rated = [x['date'] for x in S.load(ROOT / 'data/stage-history.json')['changes'].get(c['id'], []) if x['to'] == r['lv'][0]]
+                    if rated:
+                        self.assertIn(rated[0] if lang == 'zh' else B.say_date(rated[0], 'en'), plain(body), 'the day we rated it')
 
     def test_the_next_step_says_what_is_missing_and_whose_date(self):
         for c, lang, h, head, rows in self.pages():

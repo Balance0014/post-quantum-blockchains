@@ -36,9 +36,9 @@ VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'met
 NOT_TEXT = {'script', 'style', 'svg', 'template', 'noscript'}
 # share panel and citations · counts of posts on X (chain page, home cards) · neighbouring chains · downloads of recent news ·
 # "Checked on <data date>" · chains with nothing new for a year · the coins left out, by today's rank · the furniture many pages share
-# (breadcrumb, contents list, how to reach us, how to follow updates)
+# (breadcrumb, contents list, how to reach us, how to follow updates) · the "Today" line of the official timeline
 SKIP = {'share', 'pg-share', 'cite', 'snips', 'prog-xc', 'talk', 'xk', 'cnav', 'flash', 'fl-fold', 'pg-date', 'q-quiet', 'left',
-        'crumb', 'toc', 'subbox', 'nogh', 'contacts'}
+        'crumb', 'toc', 'subbox', 'nogh', 'contacts', 'ld-now'}
 SKIP_ID = {'cite'}  # the citation block of the data page
 SKIP_REF = {'bg_rank'}  # a chain's market-cap rank
 # an element marked data-live in scripts/site/app.js holds what a machine reads every day (block height and time, market cap)

@@ -214,7 +214,7 @@
     },
     {
      "said": {
-      "date": "2026-12-17",
+      "date": "2026-12-20",
       "zh": "地址可以再加一把抗量子密钥，只限测试网。",
       "en": "An address can add a post-quantum key, on the testnet only.",
       "url": "https://github.com/hyperliquid-dex/slh-auth-example"
@@ -239,7 +239,7 @@
       "date": "2026-12-18",
       "zh": "钱包 Zodl 加入了抗量子地址。",
       "en": "The Zodl wallet has added post-quantum addresses.",
-      "url": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
+      "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446"
      },
      "found": {
       "k": "part",
@@ -333,7 +333,7 @@
       "k": "ok",
       "zh": "12 月 21 日主网打开了；第一笔这样的交易，我们还没找到。",
       "en": "On since 21 December. We have found no such transaction yet.",
-      "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
+      "url": "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
      }
     },
     {
