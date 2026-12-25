@@ -6735,22 +6735,6 @@
    "unverified": [],
    "x_talk": [
     {
-     "date": "2026-12-24",
-     "who": "Algorand",
-     "relation": {
-      "en": "Official Algorand account",
-      "zh": "Algorand 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "en": "Algorand says its preview network FNet now supports 9 native signing methods, Falcon-512 and ML-DSA among them, as a first look at January.",
-      "zh": "Algorand 称预览网络 FNet 现在支持 9 种原生签名方式，含 Falcon-512 和 ML-DSA，这是 1 月版本的预览。"
-     },
-     "url": "https://x.com/Algorand/status/2136056134327054371",
-     "checked": "2026-12-25"
-    },
-    {
      "date": "2026-12-23",
      "who": "Algorand",
      "relation": {
@@ -26649,22 +26633,6 @@
     "date": "2026-12-21"
    },
    "x_talk": [
-    {
-     "date": "2026-12-24",
-     "who": "Aptos Labs",
-     "relation": {
-      "en": "Official Aptos Labs account",
-      "zh": "Aptos Labs 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "en": "Aptos Labs says ML-DSA-44 accounts are now enabled on devnet, next to SLH-DSA, which is live on mainnet.",
-      "zh": "Aptos Labs 称 ML-DSA-44 账户已在开发网启用；SLH-DSA 已在主网上线。"
-     },
-     "url": "https://x.com/AptosLabs/status/2135963699496230962",
-     "checked": "2026-12-25"
-    },
     {
      "date": "2026-12-23",
      "who": "Avery Ching",
