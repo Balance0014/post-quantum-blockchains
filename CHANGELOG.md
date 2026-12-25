@@ -43,6 +43,7 @@ Small improvements from the walk through the site by someone who had not built i
 - Image maker on a phone: the picture stays in view while you choose, so a change of style shows at once.
 - Address check: when the keys of a spent `3…` address cannot be read, the answer says what to assume, what to do and where to go next.
 - Image of chains by signature family: a line says that a chain looking at several signatures appears under each.
+- Updates page, progress only: twelve entries at first, as intended, also after a busy day.
 - Sharing a list with one chain left: the last line of the text also speaks of one chain.
 - Chinese texts to share have a space between Chinese and Latin letters throughout.
 
