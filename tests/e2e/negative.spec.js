@@ -62,7 +62,7 @@ test.describe('Check a coin with input it cannot match', () => {
   }
 
   test('special characters in the table search (address hash) are shown as text and the page keeps working', async ({ page, u }) => {
-    for (const q of ['<b>x</b>', '%', '#', '"', '🚀', '%E0%A4%A']) {
+    for (const q of ['<b>x</b>', '%', '&', '"', '🚀', '%E0%A4%A']) {
       await page.goto(u('#chains?q=' + encodeURIComponent(q)));
       await expect(page.locator('#tbody tr.none .ei')).toBeVisible();
       expect(await page.locator('#tbody b').evaluateAll((bs) => bs.some((b) => b.textContent === 'x' && b.closest('.ei')))).toBe(false);
