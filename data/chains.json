@@ -12850,7 +12850,7 @@
     "pq": "core",
     "news": {
      "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
-     "zh": "Dash Platform 在给开发者测试的版本里带上了抗量子身份密钥和地址。"
+     "zh": "达世币的 Platform 层在给开发者测试的版本里带上了抗量子身份密钥和地址。"
     }
    },
    "milestones": [
@@ -12951,7 +12951,7 @@
      "pq": "core",
      "news": {
       "en": "Dash Platform merged addresses that are spent with a quantum-resistant signature.",
-      "zh": "Dash Platform 合并了用抗量子签名的地址。"
+      "zh": "达世币的 Platform 层合并了用抗量子签名的地址。"
      }
     },
     {
@@ -13048,7 +13048,7 @@
      "pq": "core",
      "news": {
       "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
-      "zh": "Dash Platform 在给开发者测试的版本里带上了抗量子身份密钥和地址。"
+      "zh": "达世币的 Platform 层在给开发者测试的版本里带上了抗量子身份密钥和地址。"
      }
     }
    ],
