@@ -964,10 +964,10 @@ test.describe('Sharing and citing', () => {
     const bad = await page.locator('#vf-m').textContent();
     for (const t of ['', 'C03']) { await say(t); await expect(page.locator('#vf-m')).toBeVisible(); expect(await page.locator('#vf-m').textContent()).not.toBe(bad); await expect(page.locator('#vf-m')).toHaveText(t ? /complete ID|完整的编号/ : /Enter the ID first|请先填编号/); }
     for (const t of ['v0.5-c03', 'chart v0.5-C03', 'CHART V0.5-C03', 'ID: v0.5-C03', '图 v0.5-C03', '图号：v0.5-C03', '图号v0.5-C03', ' v0.5 – C03 ', '0.5 C03', 'Data as of 1 Dec 2026 · data version 0.5 · chart v0.5-C03 · free to use with credit']) {
+      await page.goto(u('verify/')); // the one before opened the archive
       await say(t);
       await expect(page, t).toHaveURL(/\/v\/0\.5\/#C03$/);
       await expect(page.locator('#C03 img'), t).toBeVisible();
-      if (t !== 'v0.5-c03') continue;
     }
     // the page says once that these are the original files; the items do not repeat it
     await expect(page.locator('.arch > .note-small a')).toHaveCount(1);
