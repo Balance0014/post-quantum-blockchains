@@ -74,6 +74,9 @@ PROPOSAL_REPOS = (
 WALLET_REPOS = (
     'theQRL/qrl-wallet',  # same verified organization as the node
     'monero-project/monero-gui',  # same organization as the node
+    # added 2026-12-25: what the reading of ten large chains found missing had landed in these
+    'solana-foundation/solana-web3.js',  # Solana's own JavaScript library; signs with ML-DSA-44 in an experimental release
+    'tron-nile-testnet/nile-testnet',  # the node of TRON's Nile testnet, where the post-quantum code is developed
     'starknet-innovation/bramble',  # bramble.fi says "Built by the Starknet Foundation."; Starknet's account calls it third-party
 )
 # whole organizations searched for new pull requests (checked to exist on 2026-12-18): the ecosystem repositories where

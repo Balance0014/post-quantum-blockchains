@@ -2,6 +2,29 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.37 — December 25, 2026
+
+Two new pictures in the image maker, five small improvements to the site, and ten large chains read again.
+
+**Added**
+
+- Image maker: "What a project said, and what we found" sets a project's own words beside what the code, the network or the documents show. 15 chains have it; each pair was read against its original by someone who had not written it.
+- Image maker: the steps of up to six chains on one time line, for every listed chain.
+
+**Data**
+
+- Solana: SIMD-0550 passed a governance vote on 28 August 2026 and is not active; the page still called it in review. New in the timeline: experimental releases of Web3.js that sign with ML-DSA-44, and demo code for a registry of backup keys. The stage stays 3.
+- Zcash: the page advises moving coins out of the old Sapling and Orchard pools; a way to recover them later is planned and not live. New: the merged draft for an emergency freeze of shielded pools, and a line on the 60% of fees that is reissued later. The stage stays 4.
+- Hyperliquid: the official example signs HyperEVM transactions on testnet since 24 December. The stage stays 2.
+- TRON: the author of TIP-899 leans to ML-DSA-44 first on mainnet (24 December); a discussion and open code on retiring ECDSA (18 and 21 December). The stage stays 3.
+- Cardano: a charter for a Post-Quantum Resistance Working Group is circulated (16 December). Monero: a draft to end legacy 25-word seeds (10 December). Bitcoin Cash: a third-party vault, the Universal Post-Quantum Vault (18 December). Dogecoin: the draft reserves codes for SHRINCS and Falcon-512. No stage changes.
+- Stellar: the official supply figure of 25 December.
+- Sui: corrected, the testnet switched on ML-DSA-65 accounts on 26 November; the page gave the day of the release, 24 November.
+
+**For developers**
+
+- Tests that checked the same thing twice are merged.
+
 ## 0.7.36 — December 25, 2026
 
 Small improvements from the walk through the site by someone who had not built it.
