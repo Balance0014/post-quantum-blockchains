@@ -2,6 +2,43 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.39 — December 25, 2026
+
+Three people who had not worked on the site read it page by page on 25 December and wrote down what they misunderstood. This release rewrites those places, in both languages, and adds a test for each kind.
+
+**Changed: wording that could be misread**
+
+- "Not found" is written only where nothing is on record. Where a chain has a dated step, every page now shows the date.
+- One chain, one stage: every page that writes a stage beside a chain takes it from that chain's own record. Cronos was called stage 1 with no testnet on the borderline cases page; it is at stage 3, on testnet.
+- Milestones page: 43 chains have set a date. 36 of them have a date for mainnet, 7 only for an earlier step, and each row says which. Chains without a date are in three groups, each explained.
+- Official timeline: a date at the end of a year is drawn at the end of that year.
+- Updates page and home page: "What we found" under a post is now "Latest step on this chain", and the stage beside it reads "Now".
+- Chain pages: "Caution" is open, a chain that is still pending has a grey stage badge, our own corrections are marked as corrections, and "Coverage" is on every page.
+- BNB Chain, Stellar, X Layer and Arc: contracts can check a post-quantum signature; holders still cannot use one to transfer. The home table, the Updates page and the milestones page now say both.
+- Types of posts on X no longer share a name with a stage.
+- Dots, colours and rings have a legend on the page that shows them. Popovers open beside the numbers they explain.
+- Search shows what each result is, and never says "nothing here" above a match.
+
+**Changed: images**
+
+- Share images use the same stage names as the site, name the chains they count, and give every step its date.
+- /verify/ says which images carry a number and where it is.
+
+**Added**
+
+- Did AI break Bitcoin's signatures: the UK (NCSC) and German (BSI) statements of 2 and 3 December.
+- Quantum threat: payments waiting to confirm, and the week in which 341,000 BTC left exposed addresses.
+- Stage rules: three sentences that write down what was already applied, on chains without signatures, on lock scripts, and on what makes a testnet public. No stage changes.
+
+**Data**
+
+- Official timeline: the UK and German statements of December 2026, and the EU Quantum Act proposal.
+- Bitcoin: the figure for exposed coins in the week to 6 December.
+
+**For developers**
+
+- New tests: a chain has the same stage on every page; a page may not say "not found" where the data has a date; a small card says the same after a second as at first; no name is written into a chart and then hidden; nothing in a chart is drawn outside its card.
+
 ## 0.7.38 — December 25, 2026
 
 Search results and link previews of the pending chains name their stage, three chains gain an entry, the launch chart can be read without a pointer, and the small faults found in a walk through 0.7.37 are fixed.

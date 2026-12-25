@@ -20,7 +20,8 @@ import share as S  # noqa: E402
 import steps as STEPS  # noqa: E402
 
 # our own stage names and the words no picture carries (tests/test_share_words.py; 分阶段, "in phases", is an ordinary word)
-JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段\s*\d|原生抗量子|安全|后量子', re.I)
+# 0.7.39: a step has one name everywhere, so an image may say Mainnet opt-in; a text that leaves the site says beside it what that means
+JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段\s*\d|原生抗量子|安全|后量子|opt[- ]?in\b(?!” \(usable now, if you turn it on\))|mainnet default(?!” \(used by default\))|主网可选(?!”（能用了，要自己开启）)|主网默认(?!”（默认就用）)', re.I)
 COUNT_ONLY = re.compile(r'^\W*(?:\d+ blockchains? changed|\d+ 条链有变化)', re.I)
 
 
@@ -130,7 +131,8 @@ class Updates(unittest.TestCase):
                     self.assertTrue(r.get('m') or r.get('x'), f'{who}: {r["id"]} does not say what changed')
                     self.assertNotEqual(r['n'], r['id'] if r['id'] in self.by and self.by[r['id']]['name'] != r['id'] else None, who)
                     self.assertFalse(JARGON.search(r.get('x', '')), f'{who}: {r.get("x")}')
-                self.assertFalse(JARGON.search(o['plain'] + o['post']), f'{who}: {o["plain"]} / {o["post"]}')
+                self.assertFalse(JARGON.search(re.sub('Mainnet (?:opt-in|default)|主网(?:可选|默认)', '', o['plain'])), f'{who}: {o["plain"]}')  # an image may carry a step's name
+                self.assertFalse(JARGON.search(o['post']), f'{who}: {o["post"]}')
                 # the marks tests/e2e/share.spec.js keeps out of every post ("PR #1199" would be shown as a tag)
                 self.assertNotRegex(o['post'], r'[「」『』【】→#…]|——|https?:', who)
 

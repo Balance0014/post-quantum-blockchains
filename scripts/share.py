@@ -384,7 +384,6 @@ def short_n(n, lang):
     return f'{int(float(f"{n:.3g}")):,}'
 
 
-BE = ('bitcoin', 'ethereum')  # the two the government date's picture names, while they still sign with the kind the rule covers (app.js mkFacts)
 CMP_EXAMPLE = ('bitcoin', 'ethereum', 'solana')  # the comparison page's example (app.js renderCompare): its card shows the same chains
 
 
@@ -587,7 +586,7 @@ def _facts(lang, rel, d, ctx):
         us = next(r for r in ctx['gov'] if r['id'] == 'us-nist')['ms']
         end = {k: max(x['year'] for x in us if x['kind'] == k) for k in ('deprecated', 'disallow')}
         # be: Bitcoin and Ethereum still sign with the kind the rule names, which the picture says only while it is so
-        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'y1': int(ctx['asof'][:4]), **({'be': [mini(by[i], lang)['n'] for i in BE]} if all(i in by and by[i]['stage'] < 4 for i in BE) else {}), 'up': up_of(views)}, {}
+        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'y1': int(ctx['asof'][:4]), **({'be': [by[i]['zh_name'] if lang == 'zh' and by[i].get('zh_name') else by[i]['name'] for i in ('bitcoin', 'ethereum')]} if all(i in by and by[i]['stage'] < 4 for i in ('bitcoin', 'ethereum')) else {}), 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
         # 0.7.24: the number of schemes is the page's own ("NIST received 60 signature submissions"): round-1 entries of the two

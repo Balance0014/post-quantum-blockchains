@@ -1026,9 +1026,9 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 58,
-  "long": 77,
-  "phrases": 49,
+  "ext_links": 61,
+  "long": 80,
+  "phrases": 53,
   "repeated": 4,
   "src_alone": 0
  },
@@ -2098,8 +2098,8 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 58,
-  "long": 95,
+  "ext_links": 61,
+  "long": 100,
   "phrases": 39,
   "repeated": 2,
   "src_alone": 0
