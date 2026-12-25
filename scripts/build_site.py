@@ -66,7 +66,11 @@ ORIGIN = 'https://balance0014.github.io'
 TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
                           'https://ethereum-rpc.publicnode.com', 'https://eth.api.pocket.network',
                           'https://bsc-rpc.publicnode.com', 'https://base-rpc.publicnode.com', 'https://arbitrum-one-rpc.publicnode.com',
-                          'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com')}
+                          'https://polygon-bor-rpc.publicnode.com', 'https://optimism-rpc.publicnode.com', 'https://avalanche-c-chain-rpc.publicnode.com',
+                          # 0.7.41: the other chains
+                          'https://litecoinspace.org', 'https://api.trongrid.io', 'https://tron-rpc.publicnode.com', 'https://api.mainnet.aptoslabs.com', 'https://aptos-rest.publicnode.com',
+                          'https://sochain.com', 'https://xrplcluster.com', 'https://toncenter.com', 'https://api.tzkt.io', 'https://chainz.cryptoid.info', 'https://dash-rpc.publicnode.com',
+                          'https://cosmos-rest.publicnode.com', 'https://mainnet-idx.4160.nodely.dev', 'https://near.api.pocket.network')}
 
 
 def csp_meta(page, analytics, connect=()):
@@ -638,7 +642,7 @@ TEXT = {
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_token': '{n}{s} is a token, not a chain ({r}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.',
-           'nf_addr': 'This looks like an address, not a coin.', 'ac_go': 'Check a Bitcoin or Ethereum address',
+           'nf_addr': 'This looks like an address, not a coin.', 'ac_go': 'Check a wallet address',
            'nf_no': 'We have no page for “{q}”.', 'nf_why': 'If it is a chain, we have not listed it.', 'nf_rules': 'Listing rules', 'nf_closed': '{n}{s} has no page yet. {note}',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About this tracker: who builds it and how stages are set',
@@ -670,7 +674,7 @@ TEXT = {
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_token': '{n}{s}是代币，不是链（{r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。',
-           'nf_addr': '这看起来是一个地址，不是币。', 'ac_go': '查一个比特币或以太坊地址',
+           'nf_addr': '这看起来是一个地址，不是币。', 'ac_go': '查一个钱包地址',
            'nf_no': '本站没有「{q}」的页面。', 'nf_why': '如果它是一条链，本站还没有收录它。', 'nf_rules': '收录规则', 'nf_closed': '{n}{s}暂时没有页面。{note}',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于本站：谁在做、阶段怎么定',
@@ -1346,7 +1350,6 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
-    'quantum-address-check/': ('Paste an address to see if yours is. No sign-up and no seed phrase.', '粘贴地址就能查，不用注册，也不要助记词。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
@@ -1633,7 +1636,7 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
-            kinds = set(b) - {'label', 'faq', 'ordered', 'coin'}
+            kinds = set(b) - {'label', 'faq', 'ordered', 'coin'} - ({'fold'} if b.get('fold') is True and 'label' in b and all('chain' in x for x in b.get('list', [{}])) else set())
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, cards or rows (the list page); faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page
@@ -3309,7 +3312,47 @@ def privacy_coins():
     return load(PRIVACY_COINS)
 
 
-ADDRESS_CHAINS = ('bitcoin', 'ethereum')  # the chains whose addresses /quantum-address-check/ can check
+ADDRESS_PAGE = 'data/pages/quantum-address-check.json'
+ADDRESS_CHAINS = {x['id'] for x in (load(ADDRESS_PAGE) or {}).get('chains', {}).values()}  # the chains whose addresses /quantum-address-check/ can read (0.7.41: its "chains")
+# the address page answers "is my wallet quantum resistant?" with the verdict the chain's own page gives (scripts/answer.py), in the words of that question
+ADDRESS_SAYS = {'no': (ANS.WORDS['no']['en'], '还不抗'), 'partly': ('Only if you turn it on', '要自己启用才抗'), 'yes': ('Yes', '抗')}
+ADDRESS_WHICH = {'no': ('None today', '现在一种都没有'), 'partly': ('Only the kind you turn on yourself', '只有自己启用的那一种'), 'yes': ('Today’s default ones', '现在默认的就是')}
+
+
+def address_page(d, views, lang):
+    """The address page with the site's own records written in (0.7.41): nothing about a chain's progress is typed there. Tokens in its texts:
+    {v:id} the verdict as an answer, {l:id} the same inside a sentence, {n:id} for "which addresses", {w:id} what comes next (data/holders.json: the
+    date its developers give, or the reason when there is none), {opt} the chains with an optional signature, {evm} the EVM chains, {c} the row's own chain.
+    d['adr']: what a result says about the chain of the address: name, ticker, stage, verdict and that same line."""
+    i, by = 1 if lang == 'zh' else 0, {v['id']: v for v in views}
+    gone = [x['id'] for x in d['chains'].values() if x['id'] not in by] + [x for x in d['evm'] if x not in by]
+    if gone:
+        sys.exit(f'{ADDRESS_PAGE}: not a listed chain: {", ".join(gone)}')
+    name = lambda v: (v['zh_name'] or v['name']) if lang == 'zh' else v['name']
+    k = lambda x: ANS.of_view(by[x])
+    line = lambda x: (by[x]['hold'].get('when') or by[x]['hold']['answer'] if k(x) == 'no' else by[x]['hold']['answer'])[lang]
+    d['adr'] = {a: {'n': name(by[x['id']]), 't': by[x['id']]['ticker'], 'id': x['id'], 's': by[x['id']]['stage'], 'v': k(x['id']), 'w': ANS.WORDS[k(x['id'])][lang], 'd': line(x['id']), 'r': x['rule']}
+                for a, x in d['chains'].items()}
+    join = lambda xs: '、'.join(xs) if lang == 'zh' else ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
+    word = {'{opt}': join(sorted(name(by[x['id']]) for x in d['chains'].values() if k(x['id']) == 'partly')), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
+    say = {'v': lambda x: ADDRESS_SAYS[k(x)][i], 'l': lambda x: ADDRESS_SAYS[k(x)][i][:1].lower() + ADDRESS_SAYS[k(x)][i][1:], 'n': lambda x: ADDRESS_WHICH[k(x)][i], 'w': line}
+
+    def walk(x, at=None):
+        if isinstance(x, dict):
+            c = by.get(x['chain']) if isinstance(x.get('chain'), str) else None
+            y = {a: walk(b, c or at) for a, b in x.items()}
+            if c:
+                y['chain'] = {'id': c['id'], 'name': name(c), 'icon': c['icon'], 'own': True}
+            return y
+        if isinstance(x, list):
+            return [walk(b, at) for b in x]
+        if not isinstance(x, str) or '{' not in x:
+            return x
+        x = re.sub(r'\{([vlnw]):([a-z0-9-]+)\}', lambda m: say[m.group(1)](m.group(2)), x)
+        for a, b in word.items():
+            x = x.replace(a, b)
+        return x.replace('{c}', name(at)) if at else x
+    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm')}
 
 
 def ml_dsa_link(v):
@@ -3788,7 +3831,7 @@ def answer_pages(views, head, asof, gov=None):
                                 *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)], 'chain': mark(btc)}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
-                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a Bitcoin or Ethereum address', 'zh': '查一个比特币或以太坊地址'}},
+                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a wallet address', 'zh': '查一个钱包地址'}},
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
                                  {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
         ],
@@ -4158,6 +4201,8 @@ def main():
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         for doc in tpages:
             d = json.loads(json.dumps(page_text(doc, lang), ensure_ascii=False).replace('{asof}', asof).replace('{top_n}', str(TOP_N)))
+            if d.get('tool') == 'address':
+                d = address_page(d, views, lang)
             # 0.7.39: a chain is its mark and its name wherever a page speaks of it: the headings that name their chains ("marks"),
             # and the lines of a list that open with a chain's name
             by_name = {(v['zh_name'] or v['name']) if lang == 'zh' else v['name']: v for v in views}
@@ -4181,7 +4226,7 @@ def main():
             if d.get('qa'):  # an answer page (answer_pages): its question answered by its first paragraph, and the chains it lists
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
                 ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': d['qa'].get('day') or asof,
-                       'mainEntity': [{'@type': 'Question', 'name': d['qa']['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': d['lede'], 'url': url}}]}]
+                       'mainEntity': [{'@type': 'Question', 'name': d['qa']['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': d['lede'], 'url': url}}, *(ld['mainEntity'] if ld else [])]}]  # 0.7.41: with the questions of its sections, when it has some (faq)
                 if d['qa']['ids']:
                     by = {v['id']: v for v in views}
                     items = [{'@type': 'ListItem', 'position': i + 1, 'name': by[x]['zh_name'] or by[x]['name'] if lang == 'zh' else by[x]['name'],
@@ -4453,6 +4498,8 @@ def main():
             own = (d.get('doc') or {}).get('desc') if rel.strip('/') in ANSWER_SLUGS else None
             if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
                 desc = own
+            if (d.get('doc') or {}).get('tool'):  # 0.7.41: a page that is a tool says what it does with what is typed; its intro is background
+                desc = d['doc']['desc']
         elif d['page'] == 'chain' and d.get('wpage'):
             # 0.7.24: its description said "stage 5 … Yes, by default" from the template; 0.7.38: it said "has no stage yet" while the page
             # shows our reading of the public record, so it names that stage and says that it is not counted

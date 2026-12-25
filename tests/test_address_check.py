@@ -8,10 +8,12 @@
 - the box has no name and the form no address, so what is typed cannot end up in a link or in our address bar;
 - the script writes to no storage and sends nothing to our own site;
 - what a reader shares names the finding and never holds an address;
-- the home, Bitcoin, Ethereum, questions and threat pages link it, and no other chain page does.
+- the home, questions and threat pages and the page of every chain it answers for link it, and no other chain page does (0.7.41);
+- each chain in it has its address form, its rule's source and our own data's verdict on the page, and a chain's stage is the one its page has.
 
   python3 -B tests/test_address_check.py
 """
+import html
 import json
 import re
 import subprocess
@@ -47,7 +49,8 @@ class Rules(unittest.TestCase):
     def test_the_cases_cover_every_kind(self):
         kinds = {c['expect']['k'] for c in CASES}
         self.assertLessEqual({'p2pk', 'spent', 'script', 'nokey', 'tap', 'hidden', 'unused', 'twin', 'key', 'sent', 'net', 'netcode', 'contract', 'deleg',
-                              'err:secret', 'err:xpub', 'err:typo', 'err:testnet', 'err:name', 'err:other'}, kinds)
+                              'self', 'hash', 'scr', 'prog', 'burn', 'pq', 'members', 'handed', 'rekey', 'unsure', 'unread', 'stored', 'rule', 'ruleyes',
+                              'err:secret', 'err:xpub', 'err:typo', 'err:testnet', 'err:name', 'err:other', 'err:pick'}, kinds)
         ids = [c['id'] for c in CASES]
         self.assertEqual(len(ids), len(set(ids)))
         for c in CASES:
@@ -57,13 +60,10 @@ class Rules(unittest.TestCase):
         u = DOC['ui']
         for c in CASES:
             k = c['expect']['k']
-            if k.startswith('err:'):
+            if k.startswith('err:') and k != 'err:pick':
                 self.assertIn(k[4:], u['e'])
-            elif k == 'hidden':
-                self.assertTrue({'btcno', 'ethno', 'ethno1'} <= set(u['k']))
-            else:
-                self.assertIn(k, u['k'])
-        for why in ('ok', 'late', 'busy', 'slow', 'down', 'odd', 'old'):
+        self.assertTrue({'two', 'may'} <= set(u['pick']))  # the words of a result: tests/address_rules.js
+        for why in ('ok', 'late', 'busy', 'slow', 'down', 'odd', 'old', 'alone', 'local'):
             self.assertIn(why, u['src'])
 
 
@@ -79,11 +79,21 @@ class Privacy(unittest.TestCase):
             self.assertNotIn(word, code)
         self.assertEqual(re.findall(r'\bfetch\((?!a, o\))', re.sub(r'io\.fetch\(', '', code)), [], 'requests go through ask(): no cookie, cache or referrer')
 
-    def test_the_page_names_every_receiver_before_the_button_is_pressed(self):
+    def test_the_page_names_every_receiver_beside_the_box(self):
+        """The line under the box links the section that names them; a host the script asks and the section leaves out fails here."""
+        names = {'mempool.space': 'mempool.space', 'blockstream.info': 'blockstream.info', 'sochain.com': 'SoChain', 'litecoinspace.org': 'Litecoin Space', 'xrplcluster.com': 'XRPL Cluster',
+                 'api.trongrid.io': 'TronGrid', 'toncenter.com': 'Toncenter', 'api.mainnet.aptoslabs.com': 'Aptos Labs', 'api.tzkt.io': 'TzKT', 'chainz.cryptoid.info': 'Chainz',
+                 'mainnet-idx.4160.nodely.dev': 'Nodely'}
+        sec = next(s for s in DOC['sections'] if s['id'] == 'privacy')
         for lang in ('en', 'zh'):
-            who = DOC['ui']['who'][lang]
-            for name in ('mempool.space', 'blockstream.info', 'PublicNode', 'Pocket Network'):
-                self.assertIn(name, who)
+            t = json.dumps([[r.get('text', r)[lang] for r in b['list']] for b in sec['body'] if 'list' in b], ensure_ascii=False)
+            for h in B.TOOL_HOSTS['address']:
+                host = h.split('//')[1]
+                want = 'PublicNode' if host.endswith('publicnode.com') else 'Pocket Network' if host.endswith('pocket.network') else names[host]
+                self.assertIn(want, t, f'{host} receives an address and is not named ({lang})')
+            # the promise of 0.7.31, word for word (0.7.41: visits and errors are not counted on this page either)
+            self.assertIn({'en': 'This page keeps nothing: no analytics, no cookies, no address in links or shared images.', 'zh': '本页不留任何记录：不做访问统计，不用 Cookie，链接和分享图里也没有地址。'}[lang], t)
+            self.assertIn('href="#privacy"', re.search(r'id="adr-who">.*', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')).group(0))
 
     def test_words(self):
         """No conclusion of safety, no urgency, no price; in Chinese the one term is 抗量子."""
@@ -113,12 +123,15 @@ class Page(unittest.TestCase):
         for lang, pre in (('en', ''), ('zh', 'zh/')):
             h = self.page(pre + SLUG)
             body = h[h.index('<main'):h.index('</main>')]
-            self.assertIn(DOC['title'][lang], body)
+            self.assertIn(f"<h1>{DOC['title'][lang]}</h1>", html.unescape(body))
             self.assertIn('id="adr-in"', body)
             self.assertIn('<noscript>', body)
             for s in DOC['sections']:
                 self.assertIn(f'id="{s["id"]}"', body)
             self.assertLess(body.index('data-desc'), body.index('id="adr"'))
+            shown = re.sub(r'<details class="dsc fold-l">.*?</details>', '', body, flags=re.S)
+            self.assertLessEqual(shown.count('class="cic"'), 1, 'the marks of 23 chains are 65 KB: they load when a list is opened')
+            self.assertGreaterEqual(body.count('class="cic"'), 20, 'a chain named in a list has its mark')
             self.assertLess(body.index('id="adr"'), body.index('id="types"'))
 
     def test_only_this_page_reaches_other_hosts_and_it_has_no_analytics(self):
@@ -160,11 +173,30 @@ class Page(unittest.TestCase):
     def test_linked_where_holders_look(self):
         for pre in ('', 'zh/'):
             link = f'href="{B.PUBLIC_BASE}{pre}{SLUG}/"'
-            for rel in ('', 'chains/bitcoin', 'chains/ethereum', 'questions', 'quantum-threat'):
+            for rel in ('', 'questions', 'quantum-threat', *(f"chains/{c['id']}" for c in DOC['chains'].values())):
                 h = self.page(pre + rel)
                 self.assertIn(link, h[h.index('<main'):h.index('</main>')], rel)
-            h = self.page(pre + 'chains/solana')
-            self.assertNotIn(link, h[h.index('<main'):h.index('</main>')])
+            for rel in ('chains/monero', 'chains/bnb-chain'):
+                h = self.page(pre + rel)
+                self.assertNotIn(link, h[h.index('<main'):h.index('</main>')], rel)
+            home = self.page(pre)
+            self.assertLess(home.index('id="check"'), home.index('class="check-a"'), 'the way in stands under the coin search')
+            self.assertLess(home.index('class="check-a"'), home.index('</form>', home.index('id="check"')))
+
+    def test_each_chain_answers_from_our_own_data(self):
+        """The second and third answers: stage, verdict and line of a chain are the ones its own page and the holders' list have."""
+        chains = {c['id']: c for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']}
+        for lang, pre in (('en', ''), ('zh', 'zh/')):
+            h = self.page(pre + SLUG)
+            i = h.index('"adr":{"') + len('"adr":')
+            adr = json.JSONDecoder().raw_decode(h[i:])[0]
+            self.assertEqual(set(adr), set(DOC['chains']))
+            for k, a in adr.items():
+                self.assertEqual(a['s'], chains[a['id']]['stage'], k)
+                self.assertTrue(a['n'] and a['w'] and a['d'] and a['r'].startswith('https://'), k)
+                self.assertIn(a['v'], ('yes', 'partly', 'no'), k)
+                if a['s'] >= 4:
+                    self.assertNotEqual(a['v'], 'no', f'{k} is at stage {a["s"]}: holders can switch')
 
 
 if __name__ == '__main__':

@@ -200,8 +200,9 @@
     }).filter(function (x) { return x[1] <= lim; }).sort(function (a, b) { return a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999); }).slice(0, 3).map(function (x) { return x[0]; });
   }
 
-  /* a pasted address or key, not a coin: hexadecimal, Bitcoin's forms, or a long run of letters and digits mixed (300 times "a" is none) */
-  function isAddr(q) { return /^\s*(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|(?=\D*\d)(?=.*[a-z])[1-9A-HJ-NP-Za-km-z]{50,})\s*$/i.test(q); }
+  /* a pasted address or key of any chain, not a coin: a digit in it, no space, 25 letters and digits or more (behind a prefix such as kaspa: too),
+     40 or more when it has - _ + / of its own (TON, base64), so "SPHINCS+-SHAKE-128s-simple" stays a signature; or a Hedera account (0.0.1234), or a NEAR one (root.near) */
+  function isAddr(q) { return /^\s*(?:(?=\S*\d)(?:(?:[a-z0-9]{2,16}:)?[a-z0-9]{25,}|[\w:+/=-]{40,})|0\.0\.\d{2,}|[a-z0-9_.-]+\.near)\s*$/i.test(q); }
 
   var api = { norm: norm, forms: forms, find: find, ed: ed, suggest: suggest, isAddr: isAddr, TRAD: TRAD, SIMP: SIMP };
   if (typeof module === "object" && module.exports) module.exports = api;

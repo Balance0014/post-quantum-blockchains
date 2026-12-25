@@ -541,15 +541,15 @@ const PQSay = (() => {
       t: z(`大的隐私币还没有用抗量子签名保护隐私付款。我们逐个看了 ${f.n} 个：币会不会被偷，过去的付款会不会被读出来。`, `No large privacy coin protects private payments with post-quantum signatures yet. We looked at ${f.n}: could coins be stolen, and could past payments be read?`),
       q: z("每个币的答案和出处：", "The answers for each coin, with sources:") }),
     /* 0.7.31: the address check's page, and what a reader shares of a result ("addr"): the finding, never the address */
-    "quantum-address-check": () => ({ tone: "no", h: z("我的地址\n[暴露公钥]了吗？", "Is [my address] exposed to quantum computers?"),
-      sub: z("比特币、以太坊地址，粘贴就能查", "Paste a Bitcoin or Ethereum address to see"), fig: logo("?"),
-      t: z("你的比特币或以太坊地址，公钥已经公开在链上了吗？粘贴就能查，不用注册。", "Is the public key of your Bitcoin or Ethereum address already visible on chain? Paste the address and see, no sign-up."),
+    "quantum-address-check": () => ({ tone: "no", h: z("我的钱包地址\n[公开公钥]了吗？", "Is [my wallet's public key] exposed?"),
+      sub: z("粘贴钱包地址，就能查", "Paste a wallet address to see"), fig: logo("?"),
+      t: z("你的钱包地址公开公钥了吗？粘贴就能查，不用注册。", "Is your wallet's public key already on chain? Paste an address and see, no sign-up."),
       q: z("查你的地址：", "Check yours:") }),
-    addr: (f) => { const c = f.c === "btc" ? z("比特币", "Bitcoin") : z("以太坊", "Ethereum"), a = f.c === "btc" ? "a Bitcoin" : "an Ethereum";
-      const T = { yes: { h: z(`这个${c}地址\n[公钥已经公开]`, `This ${c} address: [public key visible]`), t: z(`我查了一个${c}地址：公钥已经公开在链上。`, `I checked ${a} address: its public key is already visible on chain.`), m: z("将来足够强的量子计算机可以从公钥推算私钥，目前已知的都还做不到。", "A strong enough quantum computer could one day work out the private key from it. No publicly known one can today.") },
-        no: { h: z(`这个${c}地址\n[没有看到公钥]`, `This ${c} address: [public key not seen]`), t: z(`我查了一个${c}地址：在查过的范围里，没有看到公钥。`, `I checked ${a} address: its public key was not visible in what the check covers.`), m: z("从一个地址花费或转出，就会让它的公钥公开。", "Spending or sending from an address makes its public key visible.") },
-        contract: { h: z(`这个${c}地址\n[是合约账户]`, `This ${c} address [is a contract]`), t: z(`我查了一个${c}地址：它是合约账户，本身没有公钥。`, `I checked ${a} address: it is a contract, with no public key of its own.`), m: z("要看的是控制它的那些地址。", "What counts is the addresses that control it.") } }[f.v];
-      return { tone: f.v === "yes" ? "no" : "v", h: T.h, sub: z("你的地址呢？粘贴就能查", "And yours? Paste it and see"), fig: logo("?"), t: T.t, q: z("查你的地址：", "Check yours:"), pl: { h: T.t, m: [T.m], e: z("你的地址呢？粘贴就能查，不用注册。", "And yours? Paste it and see, no sign-up.") } }; },
+    addr: (f) => { const c = f.c, g = z(/^[A-Za-z]/.test(c) ? " " : "", ""), e = z(/[A-Za-z]$/.test(c) ? " " : "", ""), a = `${/^(?:[AEIOU]|XRP)/.test(c) ? "an" : "a"} ${c}`; /* c: the chain's name in this language */
+      const T = { yes: { h: z(`这个${g}${c}${e}地址\n[公钥已经公开]`, `This ${c} address: [public key visible]`), t: z(`我查了一个${g}${c}${e}地址：公钥已经公开在链上。`, `I checked ${a} address: its public key is already visible on chain.`), m: z("将来足够强的量子计算机可以从公钥推算私钥，目前已知的都还做不到。", "A strong enough quantum computer could one day work out the private key from it. No publicly known one can today.") },
+        no: { h: z(`这个${g}${c}${e}地址\n[没有看到公钥]`, `This ${c} address: [public key not seen]`), t: z(`我查了一个${g}${c}${e}地址：在查过的范围里，没有看到公钥。`, `I checked ${a} address: its public key was not visible in what the check covers.`), m: z("从一个地址花费或转出，就会让它的公钥公开。", "Spending or sending from an address makes its public key visible.") },
+        self: { h: z(`${c}${e}普通地址\n[本身就是公钥]`, `On ${c}, [the address is the public key]`), t: z(`${c}${e}的普通地址本身就是公钥，从一开始就公开。`, `An ordinary ${c} address is its own public key, so it is public from the start.`), m: z("将来足够强的量子计算机可以从公钥推算私钥，目前已知的都还做不到。", "A strong enough quantum computer could one day work out the private key from it. No publicly known one can today.") } }[f.v];
+      return { tone: f.v === "no" ? "v" : "no", h: T.h, sub: z("你的地址呢？粘贴就能查", "And yours? Paste it and see"), fig: logo("?"), t: T.t, q: z("查你的地址：", "Check yours:"), pl: { h: T.t, m: [T.m], e: z("你的地址呢？粘贴就能查，不用注册。", "And yours? Paste it and see, no sign-up.") } }; },
     listing: () => ({ tone: "v", h: z("[怎样才能]\n被收录", "How a project [gets listed]"), sub: z("规则公开，收录免费", "The rules are public, and listing is free"), fig: logo("?"),
       t: z("收录规则是公开的：要过哪三项检验、哪些直接拒绝、结果在哪里能看到。", "Want a project listed? The rules are public: the three tests it needs to pass, what is declined, and where each result shows up."), q: z("规则在这里：", "The rules are here:") }),
     "edge-cases": (f) => ({ tone: "v", h: z("难判的链\n[我们怎么判]", "How we judge [the hard cases]"), sub: z("用真实的例子讲清楚", "Shown on real blockchains"), fig: logo("?"),

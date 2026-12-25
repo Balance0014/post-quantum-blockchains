@@ -1,15 +1,16 @@
 {
  "p2pk-genesis": {
-  "at": "2026-12-23T00:38:46.579Z",
+  "at": "2026-12-25T16:13:29.736Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
     "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     "chain_stats": {
-     "funded_txo_count": 84065,
-     "funded_txo_sum": 5793883125,
+     "funded_txo_count": 84108,
+     "funded_txo_sum": 5794081379,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 68081
+     "tx_count": 68108
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -19,16 +20,14 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981251,
-   "https://mempool.space/api/blocks/tip/height": 981251,
    "https://mempool.space/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
     "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     "chain_stats": {
-     "funded_txo_count": 84065,
-     "funded_txo_sum": 5793883125,
+     "funded_txo_count": 84108,
+     "funded_txo_sum": 5794081379,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 68081
+     "tx_count": 68108
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -37,13 +36,14 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2pk-block9": {
-  "at": "2026-12-23T00:38:53.783Z",
+  "at": "2026-12-25T16:13:37.088Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S": {
     "address": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
     "chain_stats": {
@@ -61,7 +61,6 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S": {
     "address": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
     "chain_stats": {
@@ -79,6 +78,7 @@
      "tx_count": 0
     }
    },
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qzxekdm0up29kdlht4ewzufd8k6jarne3j7cv0v": {
     "address": "bc1qzxekdm0up29kdlht4ewzufd8k6jarne3j7cv0v",
     "chain_stats": {
@@ -94,6 +94,27 @@
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
      "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/BTC/12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 135,
+     "txs_total": 135,
+     "confirmed_balance": "0.44412447",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.44412447",
+     "first_active": {
+      "height": 220151,
+      "time": 1360299643
+     },
+     "last_active": {
+      "height": 977870,
+      "time": 1795824649
+     },
+     "has_p2pk": true,
+     "unspent_p2pk": true
     }
    },
    "https://mempool.space/api/address/36js41JpXLGXJR2AaG7ifoD8BfQZKhg3ry": {
@@ -116,16 +137,17 @@
   }
  },
  "p2pkh-spent-coins": {
-  "at": "2026-12-23T00:39:02.761Z",
+  "at": "2026-12-25T16:13:45.662Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3": {
     "address": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
     "chain_stats": {
      "funded_txo_count": 74,
      "funded_txo_sum": 4823686,
-     "spent_txo_count": 69,
-     "spent_txo_sum": 4758483,
-     "tx_count": 79
+     "spent_txo_count": 74,
+     "spent_txo_sum": 4823686,
+     "tx_count": 80
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -135,15 +157,14 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3": {
     "address": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
     "chain_stats": {
      "funded_txo_count": 74,
      "funded_txo_sum": 4823686,
-     "spent_txo_count": 69,
-     "spent_txo_sum": 4758483,
-     "tx_count": 79
+     "spent_txo_count": 74,
+     "spent_txo_sum": 4823686,
+     "tx_count": 80
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -153,12 +174,13 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2pkh-spent-empty": {
-  "at": "2026-12-23T00:39:10.021Z",
+  "at": "2026-12-25T16:13:52.938Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T": {
     "address": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
     "chain_stats": {
@@ -176,8 +198,6 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T": {
     "address": "1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T",
     "chain_stats": {
@@ -194,21 +214,21 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2pkh-received": {
-  "at": "2026-12-23T00:39:17.256Z",
+  "at": "2026-12-25T16:14:00.162Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
    "https://blockstream.info/api/address/1BitcoinEaterAddressDontSendf59kuE": {
     "address": "1BitcoinEaterAddressDontSendf59kuE",
     "chain_stats": {
-     "funded_txo_count": 5949,
-     "funded_txo_sum": 1343359730,
+     "funded_txo_count": 5951,
+     "funded_txo_sum": 1343365656,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 5767
+     "tx_count": 5769
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -218,14 +238,16 @@
      "tx_count": 0
     }
    },
+   "https://blockstream.info/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/1BitcoinEaterAddressDontSendf59kuE": {
     "address": "1BitcoinEaterAddressDontSendf59kuE",
     "chain_stats": {
-     "funded_txo_count": 5949,
-     "funded_txo_sum": 1343359730,
+     "funded_txo_count": 5951,
+     "funded_txo_sum": 1343365656,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 5767
+     "tx_count": 5769
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -235,7 +257,6 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/bc1qwkwkvacfr6tnh85an8cec68m7slr7p0eqycj4g": {
     "address": "bc1qwkwkvacfr6tnh85an8cec68m7slr7p0eqycj4g",
     "chain_stats": {
@@ -251,6 +272,27 @@
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
      "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/BTC/1BitcoinEaterAddressDontSendf59kuE": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 5769,
+     "txs_total": 5769,
+     "confirmed_balance": "13.43365656",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "13.43365656",
+     "first_active": {
+      "height": 132184,
+      "time": 1308619302
+     },
+     "last_active": {
+      "height": 981479,
+      "time": 1798150523
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
     }
    },
    "https://mempool.space/api/address/37tDABN3wDc1ZtmKQyBAXvxV1JcCVnfLu8": {
@@ -273,7 +315,7 @@
   }
  },
  "p2pkh-unused": {
-  "at": "2026-12-23T00:39:25.816Z",
+  "at": "2026-12-25T16:14:08.765Z",
   "answers": {
    "https://blockstream.info/api/address/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
     "address": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
@@ -292,8 +334,8 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
     "address": "1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan",
     "chain_stats": {
@@ -328,6 +370,21 @@
      "tx_count": 0
     }
    },
+   "https://sochain.com/api/v3/address_summary/BTC/1D7trjpTS4hbaggtqyGSXprqKZfGNwfNan": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 0,
+     "txs_total": 0,
+     "confirmed_balance": "0.00000000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.00000000",
+     "first_active": null,
+     "last_active": null,
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
    "https://mempool.space/api/address/3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5": {
     "address": "3NjyBfBrCrH5EWJkiWUjk6mgCuyfrStKD5",
     "chain_stats": {
@@ -348,9 +405,9 @@
   }
  },
  "p2pkh-twin": {
-  "at": "2026-12-23T00:39:34.280Z",
+  "at": "2026-12-25T16:14:17.737Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ": {
     "address": "1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ",
     "chain_stats": {
@@ -368,7 +425,6 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ": {
     "address": "1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ",
     "chain_stats": {
@@ -386,6 +442,7 @@
      "tx_count": 0
     }
    },
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
     "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
     "chain_stats": {
@@ -401,6 +458,27 @@
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
      "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/BTC/1NEJvEj6jB7f9aBhT4wXZnBR9uGJrKanhJ": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 1,
+     "txs_total": 1,
+     "confirmed_balance": "0.00001000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.00001000",
+     "first_active": {
+      "height": 617164,
+      "time": 1581571334
+     },
+     "last_active": {
+      "height": 617164,
+      "time": 1581571334
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
     }
    },
    "https://mempool.space/api/address/39WtjyVmPmBrB6iGpCunobU9KiGkFsVgzg": {
@@ -423,7 +501,7 @@
   }
  },
  "p2sh-spent-coins": {
-  "at": "2026-12-23T00:39:42.809Z",
+  "at": "2026-12-25T16:14:26.170Z",
   "answers": {
    "https://blockstream.info/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
     "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
@@ -442,7 +520,7 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
     "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     "chain_stats": {
@@ -460,7 +538,7 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo/txs": [
     {
      "txid": "9a90ce7a3af9bad79ffa5c12d4aad401aaa6fa7550e5d18b66657714ad40d6d0",
@@ -672,9 +750,9 @@
   }
  },
  "p2sh-received": {
-  "at": "2026-12-23T00:39:50.334Z",
+  "at": "2026-12-25T16:14:33.634Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/31h1vYVSYuKP6AhS86fbRdMw9XHieotbST": {
     "address": "31h1vYVSYuKP6AhS86fbRdMw9XHieotbST",
     "chain_stats": {
@@ -692,7 +770,6 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/31h1vYVSYuKP6AhS86fbRdMw9XHieotbST": {
     "address": "31h1vYVSYuKP6AhS86fbRdMw9XHieotbST",
     "chain_stats": {
@@ -709,12 +786,14 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2sh-unused": {
-  "at": "2026-12-23T00:39:57.614Z",
+  "at": "2026-12-25T16:14:40.951Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx": {
     "address": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
     "chain_stats": {
@@ -732,8 +811,6 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx": {
     "address": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
     "chain_stats": {
@@ -750,12 +827,14 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2sh-nokey": {
-  "at": "2026-12-23T00:40:04.908Z",
+  "at": "2026-12-25T16:14:48.273Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP": {
     "address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
     "chain_stats": {
@@ -773,7 +852,6 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
    "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP/txs": [
     {
      "txid": "9ec2a0db0c4c3423a6b2c3cb2a26fc626b037121b4b5f3f57b08916196ff14e0",
@@ -972,7 +1050,24 @@
      "vin": []
     }
    ],
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP": {
+    "address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
+    "chain_stats": {
+     "funded_txo_count": 23,
+     "funded_txo_sum": 249983220,
+     "spent_txo_count": 23,
+     "spent_txo_sum": 249983220,
+     "tx_count": 37
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
    "https://blockstream.info/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP/txs/chain/051b224c5a920e46ebca9481b49019343ce073861502b5da6741b5c9b5a6f133": [
     {
      "txid": "bc92a96164c2b4f3298bcabef9c32044f1c306f1e5f2f2afdddf29c225ec5662",
@@ -1058,29 +1153,13 @@
      },
      "vin": []
     }
-   ],
-   "https://mempool.space/api/address/37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP": {
-    "address": "37k7toV1Nv4DfmQbmZ8KuZDQCYK9x5KpzP",
-    "chain_stats": {
-     "funded_txo_count": 23,
-     "funded_txo_sum": 249983220,
-     "spent_txo_count": 23,
-     "spent_txo_sum": 249983220,
-     "tx_count": 37
-    },
-    "mempool_stats": {
-     "funded_txo_count": 0,
-     "funded_txo_sum": 0,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 0
-    }
-   }
+   ]
   }
  },
  "p2wpkh-spent-coins": {
-  "at": "2026-12-23T00:40:12.219Z",
+  "at": "2026-12-25T16:14:55.624Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
     "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
     "chain_stats": {
@@ -1098,8 +1177,7 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": {
     "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
     "chain_stats": {
@@ -1120,17 +1198,17 @@
   }
  },
  "p2wpkh-spent-empty": {
-  "at": "2026-12-23T00:40:19.472Z",
+  "at": "2026-12-25T16:15:02.916Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
     "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1140,15 +1218,15 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
     "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1161,17 +1239,16 @@
   }
  },
  "p2wpkh-capitals": {
-  "at": "2026-12-23T00:40:26.697Z",
+  "at": "2026-12-25T16:15:10.224Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
    "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
     "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1181,15 +1258,16 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
     "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1202,16 +1280,16 @@
   }
  },
  "p2wpkh-received": {
-  "at": "2026-12-23T00:40:33.897Z",
+  "at": "2026-12-25T16:15:17.503Z",
   "answers": {
    "https://blockstream.info/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs": {
     "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs",
     "chain_stats": {
-     "funded_txo_count": 32,
-     "funded_txo_sum": 62900,
+     "funded_txo_count": 74,
+     "funded_txo_sum": 85832,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 32
+     "tx_count": 38
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1221,16 +1299,15 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs": {
     "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs",
     "chain_stats": {
-     "funded_txo_count": 32,
-     "funded_txo_sum": 62900,
+     "funded_txo_count": 74,
+     "funded_txo_sum": 85832,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 32
+     "tx_count": 38
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1240,6 +1317,7 @@
      "tx_count": 0
     }
    },
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/1111111111111111111114oLvT2": {
     "address": "1111111111111111111114oLvT2",
     "chain_stats": {
@@ -1277,8 +1355,9 @@
   }
  },
  "p2wpkh-unused": {
-  "at": "2026-12-23T00:40:42.607Z",
+  "at": "2026-12-25T16:15:25.988Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku": {
     "address": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
     "chain_stats": {
@@ -1296,8 +1375,7 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku": {
     "address": "bc1qsnh5ktku9ztqeqfr89yrqjd05eh58nah884mku",
     "chain_stats": {
@@ -1352,7 +1430,7 @@
   }
  },
  "p2wsh-spent-coins": {
-  "at": "2026-12-23T00:40:51.078Z",
+  "at": "2026-12-25T16:15:34.576Z",
   "answers": {
    "https://blockstream.info/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65": {
     "address": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65",
@@ -1371,7 +1449,7 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65/txs": [
     {
      "txid": "fbf3517516ebdf03358a9ef8eb3569f96ac561c162524e37e9088eb13b228849",
@@ -1408,6 +1486,7 @@
      "vin": []
     }
    ],
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65": {
     "address": "bc1qvhu3557twysq2ldn6dut6rmaj3qk04p60h9l79wk4lzgy0ca8mfsnffz65",
     "chain_stats": {
@@ -1424,13 +1503,13 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   },
-   "https://mempool.space/api/blocks/tip/height": 981252
+   }
   }
  },
  "p2wsh-received": {
-  "at": "2026-12-23T00:40:58.413Z",
+  "at": "2026-12-25T16:15:41.879Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8": {
     "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8",
     "chain_stats": {
@@ -1448,7 +1527,7 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8": {
     "address": "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8",
     "chain_stats": {
@@ -1465,14 +1544,12 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   },
-   "https://mempool.space/api/blocks/tip/height": 981252
+   }
   }
  },
  "p2tr-coins": {
-  "at": "2026-12-23T00:41:05.695Z",
+  "at": "2026-12-25T16:15:49.151Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981252,
    "https://blockstream.info/api/address/bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u": {
     "address": "bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u",
     "chain_stats": {
@@ -1490,6 +1567,7 @@
      "tx_count": 0
     }
    },
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u": {
     "address": "bc1p92aslsnseq786wxfk3ekra90ds9ku47qttupfjsqmmj4z82xdq4q3rr58u",
     "chain_stats": {
@@ -1507,12 +1585,13 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2tr-empty": {
-  "at": "2026-12-23T00:41:12.996Z",
+  "at": "2026-12-25T16:15:56.407Z",
   "answers": {
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr": {
     "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
     "chain_stats": {
@@ -1530,8 +1609,6 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981252,
-   "https://mempool.space/api/blocks/tip/height": 981252,
    "https://mempool.space/api/address/bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr": {
     "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
     "chain_stats": {
@@ -1548,13 +1625,13 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571
   }
  },
  "p2tr-unused": {
-  "at": "2026-12-23T00:41:20.208Z",
+  "at": "2026-12-25T16:16:03.612Z",
   "answers": {
-   "https://blockstream.info/api/blocks/tip/height": 981253,
    "https://blockstream.info/api/address/bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586": {
     "address": "bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586",
     "chain_stats": {
@@ -1572,7 +1649,8 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981252,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/address/bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586": {
     "address": "bc1pz37fc4cn9ah8anwm4xqqhvxygjf9rjf2resrw8h8w4tmvcs0863sa2e586",
     "chain_stats": {
@@ -1593,25 +1671,8 @@
   }
  },
  "key-genesis": {
-  "at": "2026-12-23T00:41:27.399Z",
+  "at": "2026-12-25T16:16:10.896Z",
   "answers": {
-   "https://blockstream.info/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
-    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
-    "chain_stats": {
-     "funded_txo_count": 84065,
-     "funded_txo_sum": 5793883125,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 68081
-    },
-    "mempool_stats": {
-     "funded_txo_count": 0,
-     "funded_txo_sum": 0,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 0
-    }
-   },
    "https://blockstream.info/api/scripthash/3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474": {
     "chain_stats": {
      "funded_txo_count": 19,
@@ -1629,15 +1690,14 @@
     },
     "scripthash": "3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474"
    },
-   "https://blockstream.info/api/blocks/tip/height": 981253,
-   "https://mempool.space/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+   "https://blockstream.info/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
     "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     "chain_stats": {
-     "funded_txo_count": 84065,
-     "funded_txo_sum": 5793883125,
+     "funded_txo_count": 84108,
+     "funded_txo_sum": 5794081379,
      "spent_txo_count": 0,
      "spent_txo_sum": 0,
-     "tx_count": 68081
+     "tx_count": 68108
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1647,7 +1707,25 @@
      "tx_count": 0
     }
    },
-   "https://mempool.space/api/blocks/tip/height": 981253,
+   "https://blockstream.info/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "chain_stats": {
+     "funded_txo_count": 84108,
+     "funded_txo_sum": 5794081379,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 68108
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://mempool.space/api/blocks/tip/height": 981571,
    "https://mempool.space/api/scripthash/3318537dfb3135df9f3d950dbdf8a7ae68dd7c7dfef61ed17963ff80f3850474": {
     "chain_stats": {
      "funded_txo_count": 19,
@@ -1668,16 +1746,16 @@
   }
  },
  "key-compressed": {
-  "at": "2026-12-23T00:41:34.759Z",
+  "at": "2026-12-25T16:16:18.180Z",
   "answers": {
-   "https://blockstream.info/api/address/3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN": {
-    "address": "3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN",
+   "https://blockstream.info/api/address/1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH": {
+    "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
     "chain_stats": {
-     "funded_txo_count": 19,
-     "funded_txo_sum": 63390,
-     "spent_txo_count": 19,
-     "spent_txo_sum": 63390,
-     "tx_count": 38
+     "funded_txo_count": 103,
+     "funded_txo_sum": 25158662,
+     "spent_txo_count": 103,
+     "spent_txo_sum": 25158662,
+     "tx_count": 203
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1687,14 +1765,32 @@
      "tx_count": 0
     }
    },
+   "https://blockstream.info/api/blocks/tip/height": 981571,
    "https://blockstream.info/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
     "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://blockstream.info/api/address/3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN": {
+    "address": "3JvL6Ymt8MVWiCNHC7oWU6nLeHNJKLZGLN",
+    "chain_stats": {
+     "funded_txo_count": 19,
+     "funded_txo_sum": 63390,
+     "spent_txo_count": 19,
+     "spent_txo_sum": 63390,
+     "tx_count": 38
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1721,14 +1817,32 @@
     },
     "scripthash": "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
    },
-   "https://blockstream.info/api/address/1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH": {
-    "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+   "https://mempool.space/api/blocks/tip/height": 981571,
+   "https://mempool.space/api/scripthash/1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262": {
     "chain_stats": {
-     "funded_txo_count": 102,
-     "funded_txo_sum": 25035422,
-     "spent_txo_count": 102,
-     "spent_txo_sum": 25035422,
-     "tx_count": 201
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "scripthash": "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+   },
+   "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "chain_stats": {
+     "funded_txo_count": 140,
+     "funded_txo_sum": 4701094,
+     "spent_txo_count": 140,
+     "spent_txo_sum": 4701094,
+     "tx_count": 257
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1738,15 +1852,14 @@
      "tx_count": 0
     }
    },
-   "https://blockstream.info/api/blocks/tip/height": 981253,
    "https://mempool.space/api/address/1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH": {
     "address": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
     "chain_stats": {
-     "funded_txo_count": 102,
-     "funded_txo_sum": 25035422,
-     "spent_txo_count": 102,
-     "spent_txo_sum": 25035422,
-     "tx_count": 201
+     "funded_txo_count": 103,
+     "funded_txo_sum": 25158662,
+     "spent_txo_count": 103,
+     "spent_txo_sum": 25158662,
+     "tx_count": 203
     },
     "mempool_stats": {
      "funded_txo_count": 0,
@@ -1772,46 +1885,11 @@
      "spent_txo_sum": 0,
      "tx_count": 0
     }
-   },
-   "https://mempool.space/api/address/bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": {
-    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
-    "chain_stats": {
-     "funded_txo_count": 139,
-     "funded_txo_sum": 4692799,
-     "spent_txo_count": 139,
-     "spent_txo_sum": 4692799,
-     "tx_count": 255
-    },
-    "mempool_stats": {
-     "funded_txo_count": 0,
-     "funded_txo_sum": 0,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 0
-    }
-   },
-   "https://mempool.space/api/scripthash/1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262": {
-    "chain_stats": {
-     "funded_txo_count": 0,
-     "funded_txo_sum": 0,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 0
-    },
-    "mempool_stats": {
-     "funded_txo_count": 0,
-     "funded_txo_sum": 0,
-     "spent_txo_count": 0,
-     "spent_txo_sum": 0,
-     "tx_count": 0
-    },
-    "scripthash": "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
-   },
-   "https://mempool.space/api/blocks/tip/height": 981253
+   }
   }
  },
  "eth-sent": {
-  "at": "2026-12-23T00:41:42.115Z",
+  "at": "2026-12-25T16:16:25.517Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -1837,66 +1915,7 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974037"
-    }
-   ],
-   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0x1"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x120a00b"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0xb5b31ab9d24f9d8"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 5,
-     "result": "0x1974037"
-    }
-   ]
-  }
- },
- "eth-one-case": {
-  "at": "2026-12-23T00:41:49.528Z",
-  "answers": {
-   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0x1"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x120a00b"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0xb5b31ab9d24f9d8"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 5,
-     "result": "0x1974038"
+     "result": "0x1978a17"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
@@ -1923,15 +1942,74 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974038"
+     "result": "0x1978a17"
+    }
+   ]
+  }
+ },
+ "eth-one-case": {
+  "at": "2026-12-25T16:16:32.855Z",
+  "answers": {
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1978a18"
+    }
+   ],
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x28C6c06298d514Db089934071355E5743bf21d60\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x120a00b"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0xb5b31ab9d24f9d8"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": "0x1978a18"
     }
    ]
   }
  },
  "eth-never-sent": {
-  "at": "2026-12-23T00:41:57.056Z",
+  "at": "2026-12-25T16:16:40.229Z",
   "answers": {
-   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+   "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -1950,15 +2028,15 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x2ad63c789475c3fc4a0"
+     "result": "0x87bdb35199284bf5df"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974038"
+     "result": "0x1978a19"
     }
    ],
-   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
+   "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -1977,37 +2055,15 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x2ad63c789475c3fc4a0"
+     "result": "0x87bdb35199284bf5df"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974038"
+     "result": "0x1978a19"
     }
    ],
-   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0xa86a"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x56dfe8acd9acfcfae"
-    }
-   ],
-   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -2026,32 +2082,10 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x403b3ab7c2402336"
+     "result": "0x1aef920f92800"
     }
    ],
-   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0xa"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x4591157ccd08551"
-    }
-   ],
-   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -2070,10 +2104,10 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0xf0370d548fac8db07e978"
+     "result": "0x22e1ef76632e401"
     }
    ],
-   "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+   "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -2092,10 +2126,10 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x33921b6afa970b2e"
+     "result": "0x331089ba2ba8eb3a"
     }
    ],
-   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x000000000000000000000000000000000000dEaD\",\"latest\"]}]": [
+   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
@@ -2114,13 +2148,57 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x586de44761e945d9de0"
+     "result": "0x8ac77df79a624000"
+    }
+   ],
+   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x0"
+    }
+   ],
+   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xdEAD000000000000000042069420694206942069\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa86a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x0"
     }
    ]
   }
  },
  "eth-other-network": {
-  "at": "2026-12-23T00:42:05.357Z",
+  "at": "2026-12-25T16:16:48.473Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -2146,7 +2224,7 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974039"
+     "result": "0x1978a1a"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
@@ -2173,29 +2251,7 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974038"
-    }
-   ],
-   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0xa"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x23a87680396242f"
+     "result": "0x1978a1a"
     }
    ],
    "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
@@ -2220,33 +2276,11 @@
      "result": "0x361a3d74f648000"
     }
    ],
-   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+   "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
      "id": 1,
-     "result": "0x38"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x35b4ed1"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x223f643eae006f2"
-    }
-   ],
-   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0x89"
+     "result": "0xa"
     },
     {
      "jsonrpc": "2.0",
@@ -2261,7 +2295,7 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x18771befb8c08ec34a"
+     "result": "0x23a87680396242f"
     }
    ],
    "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
@@ -2307,11 +2341,55 @@
      "id": 4,
      "result": "0x5476020976d"
     }
+   ],
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x38"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x35b4ed1"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x224a5fc25f3e0f2"
+    }
+   ],
+   "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xe2fc31F816A9b94326492132018C3aEcC4a93aE1\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x89"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x18771befb8c08ec34a"
+    }
    ]
   }
  },
  "eth-contract": {
-  "at": "2026-12-23T00:42:13.825Z",
+  "at": "2026-12-25T16:16:56.742Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -2337,7 +2415,7 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403a"
+     "result": "0x1978a1a"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
@@ -2364,13 +2442,13 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x1974039"
+     "result": "0x1978a1a"
     }
    ]
   }
  },
  "eth-contract-counter": {
-  "at": "2026-12-23T00:42:21.210Z",
+  "at": "2026-12-25T16:17:04.135Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -2391,12 +2469,12 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x4e81a08cbe05f1185136d7"
+     "result": "0x4e9edce25d4463fda796d7"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403a"
+     "result": "0x1978a1b"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x00000000219ab540356cBB839Cbe05303d7705Fa\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
@@ -2418,18 +2496,18 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x4e81a08cbe05f1185136d7"
+     "result": "0x4e9edce25d4463fda796d7"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403a"
+     "result": "0x1978a1b"
     }
    ]
   }
  },
  "eth-delegated": {
-  "at": "2026-12-23T00:42:28.742Z",
+  "at": "2026-12-25T16:17:11.547Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -2440,7 +2518,7 @@
     {
      "jsonrpc": "2.0",
      "id": 2,
-     "result": "0x3558"
+     "result": "0x356d"
     },
     {
      "jsonrpc": "2.0",
@@ -2455,19 +2533,19 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403b"
+     "result": "0x1978a1b"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
      "jsonrpc": "2.0",
-     "result": "0x1",
-     "id": 1
+     "id": 1,
+     "result": "0x1"
     },
     {
      "jsonrpc": "2.0",
      "id": 2,
-     "result": "0x3558"
+     "result": "0x356d"
     },
     {
      "jsonrpc": "2.0",
@@ -2482,13 +2560,13 @@
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403b"
+     "result": "0x1978a1b"
     }
    ]
   }
  },
  "eth-contract-elsewhere": {
-  "at": "2026-12-23T00:42:36.295Z",
+  "at": "2026-12-25T16:17:19.054Z",
   "answers": {
    "https://ethereum-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
     {
@@ -2509,12 +2587,12 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x35a549b7e8e37076d"
+     "result": "0x35a5f43fa7c8a876d"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403c"
+     "result": "0x1978a1c"
     }
    ],
    "https://eth.api.pocket.network [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"eth_blockNumber\",\"params\":[]}]": [
@@ -2536,78 +2614,12 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x35a549b7e8e37076d"
+     "result": "0x35a5f43fa7c8a876d"
     },
     {
      "jsonrpc": "2.0",
      "id": 5,
-     "result": "0x197403c"
-    }
-   ],
-   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0x38"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x15a3273d10bd9d2c"
-    }
-   ],
-   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0x2105"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x6080604052600436106100bc5760003560e01c8063313ce56711610074578063a9059cbb1161004e578063a9059cbb146102cb578063d0e30db0146100bc578063dd62ed3e14610311576100bc565b8063313ce5671461024b57806370a082311461027657806395d89b41146102b6576100bc565b806318160ddd116100a557806318160ddd146101aa57806323b872dd146101d15780632e1a7d4d14610221576100bc565b806306fdde03146100c6578063095ea7b314610150575b6100c4610359565b005b3480156100d257600080fd5b506100db6103a8565b6040805160208082528351818301528351919283929083019185019080838360005b838110156101155781810151838201526020016100fd565b50505050905090810190601f1680156101425780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561015c57600080fd5b506101966004803603604081101561017357600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610454565b604080519115158252519081900360200190f35b3480156101b657600080fd5b506101bf6104c7565b60408051918252519081900360200190f35b3480156101dd57600080fd5b50610196600480360360608110156101f457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135811691602081013590911690604001356104cb565b34801561022d57600080fd5b506100c46004803603602081101561024457600080fd5b503561066b565b34801561025757600080fd5b50610260610700565b6040805160ff9092168252519081900360200190f35b34801561028257600080fd5b506101bf6004803603602081101561029957600080fd5b503573ffffffffffffffffffffffffffffffffffffffff16610709565b3480156102c257600080fd5b506100db61071b565b3480156102d757600080fd5b50610196600480360360408110156102ee57600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610793565b34801561031d57600080fd5b506101bf6004803603604081101561033457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff813581169160200135166107a7565b33600081815260036020908152604091829020805434908101909155825190815291517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9281900390910190a2565b6000805460408051602060026001851615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b820191906000526020600020905b81548152906001019060200180831161042f57829003601f168201915b505050505081565b33600081815260046020908152604080832073ffffffffffffffffffffffffffffffffffffffff8716808552908352818420869055815186815291519394909390927f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925928290030190a350600192915050565b4790565b73ffffffffffffffffffffffffffffffffffffffff83166000908152600360205260408120548211156104fd57600080fd5b73ffffffffffffffffffffffffffffffffffffffff84163314801590610573575073ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020547fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14155b156105ed5773ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020548211156105b557600080fd5b73ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020805483900390555b73ffffffffffffffffffffffffffffffffffffffff808516600081815260036020908152604080832080548890039055938716808352918490208054870190558351868152935191937fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef929081900390910190a35060019392505050565b3360009081526003602052604090205481111561068757600080fd5b33600081815260036020526040808220805485900390555183156108fc0291849190818181858888f193505050501580156106c6573d6000803e3d6000fd5b5060408051828152905133917f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65919081900360200190a250565b60025460ff1681565b60036020526000908152604090205481565b60018054604080516020600284861615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b60006107a03384846104cb565b9392505050565b60046020908152600092835260408084209091529082529020548156fea265627a7a72315820e496abb80c5983b030f680d0bd88f66bf44e261bc3be070d612dd72f9f1f5e9a64736f6c63430005110032"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x3aaf7469b7179779b089"
-    }
-   ],
-   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
-    {
-     "jsonrpc": "2.0",
-     "id": 1,
-     "result": "0xa86a"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 2,
-     "result": "0x0"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 3,
-     "result": "0x"
-    },
-    {
-     "jsonrpc": "2.0",
-     "id": 4,
-     "result": "0x3beb388f47c00e00"
+     "result": "0x1978a1c"
     }
    ],
    "https://arbitrum-one-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
@@ -2632,6 +2644,28 @@
      "result": "0x1a4246c582ad2aa6"
     }
    ],
+   "https://base-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x2105"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x6080604052600436106100bc5760003560e01c8063313ce56711610074578063a9059cbb1161004e578063a9059cbb146102cb578063d0e30db0146100bc578063dd62ed3e14610311576100bc565b8063313ce5671461024b57806370a082311461027657806395d89b41146102b6576100bc565b806318160ddd116100a557806318160ddd146101aa57806323b872dd146101d15780632e1a7d4d14610221576100bc565b806306fdde03146100c6578063095ea7b314610150575b6100c4610359565b005b3480156100d257600080fd5b506100db6103a8565b6040805160208082528351818301528351919283929083019185019080838360005b838110156101155781810151838201526020016100fd565b50505050905090810190601f1680156101425780820380516001836020036101000a031916815260200191505b509250505060405180910390f35b34801561015c57600080fd5b506101966004803603604081101561017357600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610454565b604080519115158252519081900360200190f35b3480156101b657600080fd5b506101bf6104c7565b60408051918252519081900360200190f35b3480156101dd57600080fd5b50610196600480360360608110156101f457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135811691602081013590911690604001356104cb565b34801561022d57600080fd5b506100c46004803603602081101561024457600080fd5b503561066b565b34801561025757600080fd5b50610260610700565b6040805160ff9092168252519081900360200190f35b34801561028257600080fd5b506101bf6004803603602081101561029957600080fd5b503573ffffffffffffffffffffffffffffffffffffffff16610709565b3480156102c257600080fd5b506100db61071b565b3480156102d757600080fd5b50610196600480360360408110156102ee57600080fd5b5073ffffffffffffffffffffffffffffffffffffffff8135169060200135610793565b34801561031d57600080fd5b506101bf6004803603604081101561033457600080fd5b5073ffffffffffffffffffffffffffffffffffffffff813581169160200135166107a7565b33600081815260036020908152604091829020805434908101909155825190815291517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9281900390910190a2565b6000805460408051602060026001851615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b820191906000526020600020905b81548152906001019060200180831161042f57829003601f168201915b505050505081565b33600081815260046020908152604080832073ffffffffffffffffffffffffffffffffffffffff8716808552908352818420869055815186815291519394909390927f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925928290030190a350600192915050565b4790565b73ffffffffffffffffffffffffffffffffffffffff83166000908152600360205260408120548211156104fd57600080fd5b73ffffffffffffffffffffffffffffffffffffffff84163314801590610573575073ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020547fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14155b156105ed5773ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020548211156105b557600080fd5b73ffffffffffffffffffffffffffffffffffffffff841660009081526004602090815260408083203384529091529020805483900390555b73ffffffffffffffffffffffffffffffffffffffff808516600081815260036020908152604080832080548890039055938716808352918490208054870190558351868152935191937fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef929081900390910190a35060019392505050565b3360009081526003602052604090205481111561068757600080fd5b33600081815260036020526040808220805485900390555183156108fc0291849190818181858888f193505050501580156106c6573d6000803e3d6000fd5b5060408051828152905133917f7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65919081900360200190a250565b60025460ff1681565b60036020526000908152604090205481565b60018054604080516020600284861615610100027fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0190941693909304601f8101849004840282018401909252818152929183018282801561044c5780601f106104215761010080835404028352916020019161044c565b60006107a03384846104cb565b9392505050565b60046020908152600092835260408084209091529082529020548156fea265627a7a72315820e496abb80c5983b030f680d0bd88f66bf44e261bc3be070d612dd72f9f1f5e9a64736f6c63430005110032"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x3b8abdc94abe35553807"
+    }
+   ],
    "https://optimism-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
     {
      "jsonrpc": "2.0",
@@ -2651,7 +2685,29 @@
     {
      "jsonrpc": "2.0",
      "id": 4,
-     "result": "0x3e9a371510a1620b160"
+     "result": "0x4400ad6271e03beb1a8"
+    }
+   ],
+   "https://bsc-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0x38"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x15a3273d10bd9d2c"
     }
    ],
    "https://polygon-bor-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
@@ -2675,7 +2731,3258 @@
      "id": 4,
      "result": "0x32053ab8536763146"
     }
+   ],
+   "https://avalanche-c-chain-rpc.publicnode.com [{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_getTransactionCount\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_getCode\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]},{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"eth_getBalance\",\"params\":[\"0x4200000000000000000000000000000000000006\",\"latest\"]}]": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": "0xa86a"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": "0x0"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": "0x"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": "0x3beb388f47c00e00"
+    }
    ]
+  }
+ },
+ "ltc-spent": {
+  "at": "2026-12-25T16:17:27.277Z",
+  "answers": {
+   "https://litecoinspace.org/api/blocks/tip/height": 3236197,
+   "https://litecoinspace.org/api/address/LfPt4mh2qw5oiCWBXj86M9bgtGpcpGkcUv": {
+    "address": "LfPt4mh2qw5oiCWBXj86M9bgtGpcpGkcUv",
+    "chain_stats": {
+     "funded_txo_count": 130388,
+     "funded_txo_sum": 164737441990137,
+     "spent_txo_count": 114006,
+     "spent_txo_sum": 164708849957133,
+     "tx_count": 130417
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236197,
+     "best_block_hash": "fc6f1c13a69d20f9472c313b5359b7ff335ac42962ccb317a9628fddd9d0202f",
+     "hashrate": "2000086237155888",
+     "mempool": {
+      "mempool_txs": 194,
+      "mempool_size": 46489,
+      "updated_at": 1798215448,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 185698,
+        "size": 60706,
+        "num_txs": 194,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "5.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/LTC/LfPt4mh2qw5oiCWBXj86M9bgtGpcpGkcUv": {
+    "status": "success",
+    "data": {
+     "txs_sent": 73011,
+     "txs_received": 130382,
+     "txs_total": 130417,
+     "confirmed_balance": "285.92033004",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "1647374.41990137",
+     "first_active": {
+      "height": 1473429,
+      "time": 1534164673
+     },
+     "last_active": {
+      "height": 3236195,
+      "time": 1798215210
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "ltc-received": {
+  "at": "2026-12-25T16:17:34.343Z",
+  "answers": {
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 55,
+      "mempool_size": 13072,
+      "updated_at": 1798215455,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 52230,
+        "size": 16401,
+        "num_txs": 55,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "4.81",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://litecoinspace.org/api/blocks/tip/height": 3236197,
+   "https://litecoinspace.org/api/address/ltc1q04nr76a9kqu6aemv2j3gy7alnqan9fpmxv9s6w": {
+    "address": "ltc1q04nr76a9kqu6aemv2j3gy7alnqan9fpmxv9s6w",
+    "chain_stats": {
+     "funded_txo_count": 1,
+     "funded_txo_sum": 19585110,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 1
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/LTC/ltc1q04nr76a9kqu6aemv2j3gy7alnqan9fpmxv9s6w": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 1,
+     "txs_total": 1,
+     "confirmed_balance": "0.19585110",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.19585110",
+     "first_active": {
+      "height": 3236158,
+      "time": 1798208501
+     },
+     "last_active": {
+      "height": 3236158,
+      "time": 1798208501
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://litecoinspace.org/api/address/LWf1DVKXLe9XswjNfwpCpoZPAuKZXHxt2E": {
+    "address": "LWf1DVKXLe9XswjNfwpCpoZPAuKZXHxt2E",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://litecoinspace.org/api/address/MEDzodZN1tbZe7fkAkPqwd7SFyQj2iowmL": {
+    "address": "MEDzodZN1tbZe7fkAkPqwd7SFyQj2iowmL",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "ltc-unused": {
+  "at": "2026-12-25T16:17:41.748Z",
+  "answers": {
+   "https://litecoinspace.org/api/address/LduVE2zrC6aYbmSM8xhmKMJaon1tnugwib": {
+    "address": "LduVE2zrC6aYbmSM8xhmKMJaon1tnugwib",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 69,
+      "mempool_size": 15900,
+      "updated_at": 1798215462,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 63526,
+        "size": 20044,
+        "num_txs": 69,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "5.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://litecoinspace.org/api/blocks/tip/height": 3236198,
+   "https://sochain.com/api/v3/address_summary/LTC/LduVE2zrC6aYbmSM8xhmKMJaon1tnugwib": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 0,
+     "txs_total": 0,
+     "confirmed_balance": "0.00000000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.00000000",
+     "first_active": null,
+     "last_active": null,
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://litecoinspace.org/api/address/ltc1qenk92vyzc6m0wzukyezfqv5c3fftue9yuh5wqp": {
+    "address": "ltc1qenk92vyzc6m0wzukyezfqv5c3fftue9yuh5wqp",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://litecoinspace.org/api/address/MERfaRdR1j4jKD3yYNs36fJNJNBMji3jy8": {
+    "address": "MERfaRdR1j4jKD3yYNs36fJNJNBMji3jy8",
+    "chain_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   }
+  }
+ },
+ "ltc-script": {
+  "at": "2026-12-25T16:17:49.260Z",
+  "answers": {
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 84,
+      "mempool_size": 19862,
+      "updated_at": 1798215470,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 79351,
+        "size": 25222,
+        "num_txs": 84,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "4.90",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://litecoinspace.org/api/address/ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh": {
+    "address": "ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh",
+    "chain_stats": {
+     "funded_txo_count": 22284,
+     "funded_txo_sum": 36716309784781,
+     "spent_txo_count": 22232,
+     "spent_txo_sum": 36020664909599,
+     "tx_count": 22263
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://litecoinspace.org/api/blocks/tip/height": 3236198,
+   "https://sochain.com/api/v3/address_summary/LTC/ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh": {
+    "status": "success",
+    "data": {
+     "txs_sent": 17956,
+     "txs_received": 22263,
+     "txs_total": 22263,
+     "confirmed_balance": "6956.44875182",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "367163.09784781",
+     "first_active": {
+      "height": 2728783,
+      "time": 1722255068
+     },
+     "last_active": {
+      "height": 3236192,
+      "time": 1798214034
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://litecoinspace.org/api/address/ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh/txs": [
+    {
+     "txid": "40a68a29fcadd277b8b4d6a24268622f00da341c39b387637505443ec9fc78ce",
+     "status": {
+      "confirmed": true
+     },
+     "vin": [
+      {
+       "prevout": {
+        "scriptpubkey_address": "ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh"
+       },
+       "scriptsig": "",
+       "witness": [
+        "",
+        "3044022026b2bc3e267a34e0e1cb8bd157e4e4aa609856dba9428431d37cc7f7d648a90e022043fb9035fab5b3e2f7909ed473565e0e9c2367e060b8649f7e4476e850e094c801",
+        "3045022100bb8bd1ffbce6404a7c46cf5e129da879987387b634b89472dbf7a208f0a6774b0220787f218bf365f178a7d3b9663c587af6f82813d2b4fbc4d6b0ffe6139081e76601",
+        "522102bc627252e730b608aa9827c8501b90a9bb046a5e9085a065206160146e80e4f82103f935279c5aa0a0a370d03bc5a805ccf8acb9e75aa01d0da7544ee5cb9016ae6f21032d0d7f6ef303e6e382f7eb765c5cb02f748e1b00e10ce24a87a8e4ea9d16ce0953ae"
+       ]
+      },
+      {
+       "prevout": {
+        "scriptpubkey_address": "ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh"
+       },
+       "scriptsig": "",
+       "witness": [
+        "",
+        "304402205ad7fbfc2acd533678a3aec8109b9e23875c4fb8f60ae49d1adea229506f968402205cc0752ba9cb331a836005d36a78e366b0aa86e37e67d9f378b1e576c0a1c37e01",
+        "3044022069f5c8b302867cee6e331479ac5dc41e51c0a24691e8bc9d2af7fd7cd4f33cb50220364cb8a52abc44a314929372402b8db42a2ea81baa31ca4b534bceb156e3aaf101",
+        "522102bc627252e730b608aa9827c8501b90a9bb046a5e9085a065206160146e80e4f82103f935279c5aa0a0a370d03bc5a805ccf8acb9e75aa01d0da7544ee5cb9016ae6f21032d0d7f6ef303e6e382f7eb765c5cb02f748e1b00e10ce24a87a8e4ea9d16ce0953ae"
+       ]
+      },
+      {
+       "prevout": {
+        "scriptpubkey_address": "ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh"
+       },
+       "scriptsig": "",
+       "witness": [
+        "",
+        "3044022012bb9a812d93bb9c0e643bffd962b11f6512733ae7cbffccf68241ce571d20c902206dbf20978b9163c6013ac19298658a2fc18a90017afcebe1f0c4ddda4621d96201",
+        "30450221009079ff880debede3e5aed3772d9732e574e462284ce8b2b4862e435cf2118c0a0220218554ba2260e35f91b047378adc66b043f8fcdc76185aa6ad04ca2e8084faee01",
+        "522102bc627252e730b608aa9827c8501b90a9bb046a5e9085a065206160146e80e4f82103f935279c5aa0a0a370d03bc5a805ccf8acb9e75aa01d0da7544ee5cb9016ae6f21032d0d7f6ef303e6e382f7eb765c5cb02f748e1b00e10ce24a87a8e4ea9d16ce0953ae"
+       ]
+      }
+     ]
+    },
+    {
+     "txid": "9cafaae5a229e88b0a6f732e34fdb99b4f22103c8f0fea1bddb8da37208ca2c0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b7217ce3be03fcea060afbb93216ac1886725eba184d1c43307c865f67b2f232",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "606bbfd0504d7c5af12dff8ea7f3fcb88d3ed3f12d9780f1259f8f99c8359230",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "757575486e33fb62456fc588010677806b97d371762da2634f5e3f8c7242590f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "4ab24027bbb618a5c218f350f83c0d1cfaddd3111818b1c105df44fa1d51ff92",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "5e9150d24aa8c2d9abc8a4db416a68b270df9554120d4ca98c5f92dc3625f4b6",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "03b385275438dd33f16355374c155079c97a22b0ae17163f06b5e2fa32866d14",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "06e83d7b6671b2138927d8949145d03b42c977ec0b030792811b77eb0444e4de",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7d6865d7daa53b4d1609156b484dccc52cc4195d0632b53f86e334b497d46f52",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "6d48cf0589a8420a77f750484448163c19d22df9d6c88710753e38d411019fb3",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "69964b3b78fe485bedec3962931001f84d02b66ee2fa95bdfe488b0812082bcf",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "7c196b19cc28241b1a649e18da283b7e2999ab1fd6714a8e5885b6e5edfbb75e",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "acb2995e3a22a51f0e0aa4b2f4dd0c06959c8fc2491a1c091abf058c8271966a",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "9d13a9c14870cbc38c48db79860f26516d045121d70c38dfa201f083d235560b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "54d6b755cb99d337f38a75c4ee96d4eff4c1016bbdb0026e66caad2d01a85abc",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "4bca4e342aba82c42077f155a9ca6e5ccfd21f9706f8903f0d5feff965fa214c",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "cb1b48c859395675d158e8888d48a87448242e95bd9fc4cf0b9ae5cd87e63f55",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "5ae0ef2f85edfe144f8276df548727e91a00dbb73d8d449c383b569b3bba964f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "162e25aaf8a919832e33d9af8c54849c7d1ce964a9605b5bbb3c16426abcc388",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "bc7d4e583febbc09fa30f801ae35c24d8b40c42dfbcd607d2453c62d852d0eed",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b2bc2979ee7ea2280b9a2c197a3af92e94d0d204de6bd13944e36005eb185936",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "09ec1e96c81df9a291b9f27037979b29bad35b27eb4f24954f740f81d51536ec",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "aa80b049276e7be182060eec7cbe94ec6d63c479a96acd7199982bf6bb360e18",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "e5df6c895ee01e780e414c78f3f687b1ddd6018c257a03529be5081b606b4cab",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "3ed81b272920f3aa54163fba69a771b584baa779bf3a996b226671eb46327adf",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "a8c70df77cf8b8bbce2c7da9aa64e443290448cb91ce17ef1773a98cc9b45069",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "92c91b6552925004b69583f9971845bb36ec3a75323de0b8b5f4782479b6bf71",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b3fdeeffecdaed6647db91ed4d1d86040f05207fed36cb6b2b9ef307bdbc8196",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "1af46a0c8749548bbcd078fb4c25d5e0245fe6488bc5c9aee5066e278f71425f",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "be8a3fb8d4df030651e99d8c226933325fabb34abafa803c0cfd6ab57be75376",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b51796df92505f70d2b9c9e99f93d517418bae755a25b9207cd3541e7e06a548",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "664f16e126f7aca77dc47effe7f07d8b1994d094072b470d3d72d468a67e6cd9",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "b93bcebec5e2e03d4071c844d42ca692c3a8b297363c55174c74ea578e93cfb4",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "26d2f26c92d69931a9a4890385fb03deb441f1bdc9a93b5b9a2fe904452ac3ca",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "10028081e956c972d19de894499d720fc49e4d9f6d8706aa0f0a8178e0e2e518",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "335aec0d11438d865b3d96f8b4668f262f1f3cbf4a27f34a2fd2cbe9a5c8d20c",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "110aea97330f61e3025a8c6cea6a1e0335d3673b8992d14d233f14ee9dac02fa",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "478aec7afa8870bfaf431248ed9f49a24e3274bad3a7bf69b7a600309dcd7a86",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "c27bf41efc645e545ca671ced36768b96f4ba560ba3205bfd0940b4593ce2eb1",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "c70df2f193ba1430dcc12093dabe062cb3526a1145049316de16407bc5ba5c06",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "bd040286d2192691daf1398f5486171d77d11006190e9502550707274c3be65b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "e05e6c0a9cbc447ca6fa99c64aba188a155b90e4831fd1d67571a7eb2fed2afa",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "c60f07746bde0237ab5238a11c4dd07cd7bb99a695abdba02900eba2caec4e80",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "63348c5dcf736fa019a11534ffdab13a92b5c7d271e39208bf3f7a5a13bb8004",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "098bb992d2ac3e91df40880cb39350dff78d52edce9b32aee1f84fa207be107b",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "1546eea5dc2976718b25ec051dce77fc1a42ea050fdd0f0b90fc10389c131800",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "75d4356ce44636965afcc46be5c9fce47e90a8916134260ce4e3d18a0afe7639",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "047221052d3f12db2826b1f315f83d884a54fd46901583deb7c614ec2f2bdff0",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    },
+    {
+     "txid": "ff639e531fda8161764df8a29155216090c4d2841f15bace49d46653139f58f7",
+     "status": {
+      "confirmed": true
+     },
+     "vin": []
+    }
+   ]
+  }
+ },
+ "ltc-old-3": {
+  "at": "2026-12-25T16:17:56.899Z",
+  "answers": {
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 112,
+      "mempool_size": 32096,
+      "updated_at": 1798215477,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 4,
+        "min_fee_rate_possible": 1,
+        "weight": 128243,
+        "size": 46574,
+        "num_txs": 112,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "3.78",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://litecoinspace.org/api/blocks/tip/height": 3236198,
+   "https://litecoinspace.org/api/address/MBAxNoqm9PAQZZEKDrBqCtYCX5ZN5DRCEn": {
+    "address": "MBAxNoqm9PAQZZEKDrBqCtYCX5ZN5DRCEn",
+    "chain_stats": {
+     "funded_txo_count": 5,
+     "funded_txo_sum": 40953230,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 5
+    },
+    "mempool_stats": {
+     "funded_txo_count": 0,
+     "funded_txo_sum": 0,
+     "spent_txo_count": 0,
+     "spent_txo_sum": 0,
+     "tx_count": 0
+    }
+   },
+   "https://sochain.com/api/v3/address_summary/LTC/MBAxNoqm9PAQZZEKDrBqCtYCX5ZN5DRCEn": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 5,
+     "txs_total": 5,
+     "confirmed_balance": "0.40953230",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.40953230",
+     "first_active": {
+      "height": 2232667,
+      "time": 1648043554
+     },
+     "last_active": {
+      "height": 2608037,
+      "time": 1704192167
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "doge-spent": {
+  "at": "2026-12-25T16:18:03.934Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/DOGE/D9KcZ3yGFCoc3FA1kFc6tFk7yAeS6jHANb": {
+    "status": "success",
+    "data": {
+     "txs_sent": 131,
+     "txs_received": 911,
+     "txs_total": 1042,
+     "confirmed_balance": "2.76290000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "6013637.16729823",
+     "first_active": {
+      "height": 5209976,
+      "time": 1715594123
+     },
+     "last_active": {
+      "height": 6513290,
+      "time": 1798209121
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "doge-received": {
+  "at": "2026-12-25T16:18:11.025Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/DOGE/D59dre2oAFac8UYqwrSCC4rcQapcC2PQA5": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 2,
+     "txs_total": 2,
+     "confirmed_balance": "20718.71503866",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "20718.71503866",
+     "first_active": {
+      "height": 6279598,
+      "time": 1783411168
+     },
+     "last_active": {
+      "height": 6279604,
+      "time": 1783411530
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 146,
+      "mempool_size": 41020,
+      "updated_at": 1798215492,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 163885,
+        "size": 58177,
+        "num_txs": 146,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "5.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://sochain.com/api/v3/block/LTC/3236198": {
+    "status": "success",
+    "data": {
+     "height": 3236198,
+     "time": 1798215427,
+     "confirmations": 1,
+     "num_txs": 149,
+     "version": 536870932,
+     "nonce": 2860761173,
+     "size": 49068,
+     "weight": 141906,
+     "hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "previous_block_hash": "fc6f1c13a69d20f9472c313b5359b7ff335ac42962ccb317a9628fddd9d0202f",
+     "next_block_hash": null,
+     "is_orphan": false,
+     "difficulty": "76607296.42609742",
+     "merkleroot": "1e935adcebe6dd83f4952672326990cea5d9fb5f15546a33024fbb7171a2d697",
+     "reward": "6.25000000",
+     "fees": "0.00432583",
+     "min_fee_rate": 1,
+     "median_fee_rate": 5,
+     "max_fee_rate": 235,
+     "min_fee_rate_precise": "1.00",
+     "median_fee_rate_precise": "5.00",
+     "max_fee_rate_precise": "234.70",
+     "value_out": "522481.19043382",
+     "bits": "1938105a",
+     "txs": [
+      "3bba4a0b9887a8d030c6382b9b0db7e507a6f024e9b93e0e1b2f9e583165320d",
+      "124a595903b96d8e3cc1e3c02d021ee936646f456fa01c34898da59bbc421d1e",
+      "ade46a38e86c5f0ad9078bc7f73be0dea2583cff2592787448de79a626495471",
+      "e8d53e41b195e3126627e52e7210740093cde9e6ad89a03005d716a3bd7ddf8c",
+      "dbda7a49460fad46c8a3c20cc72567c550a322460e635c0057f41723d790ca68",
+      "fcf9bf5c2e544f0c3c7eb85dc21dd3a45af9bf4bb355b928e86602f8ee4d86c0",
+      "59fae12366012c2a8b69fc4388357bf29e33f61eb4bc668852b8d757e39abb86",
+      "6247610dce93dd321801316fcd16f969e36a1e9a88ba0355958ae2dd9a02dabd",
+      "c385c6012917b7c835bde269ee5930da42344cdfcb8ce49d3067ddf017e01ec5",
+      "02ff36c8ccdc7ec97df5875c50c1ff5952aea5c1522904b2dd42494641dafb0e",
+      "d6ae13ed5e3f297ded949f1add6bf21711d2279d4215c667753b323842d987bb",
+      "3c6fe355276bc766c6192910c1d0c8fb2ad7c926417eea07e83654f34ba57fbb",
+      "6c320e64a1743f389669112de5c5b4027744951feb5ce42bdcb0ba588a169d2f",
+      "3ea399b05c282ebc83bc27f4351352cb5abb60d61075f768773a1dde9f4675d4",
+      "3583694724d888cbfe0cfec947324d2236f3c47d56c7ba73082cf17f8ce5580e",
+      "0b3e25c58b96597781219bca54f7f29fc52d7995cd24848da8a7fe3e3d930c70",
+      "627e197d96440832f45b9211d1467cdf1dc7304145a6db48eb9cf27ffabaf21f",
+      "1ba53b66a027e298abd0debdee2dd6175baff2bc2907db17244660f82c7cb8e3",
+      "242fa5a5f5e2cdc31eeb6b7efc935441f4b14f79df2e19ba1dbe2c3c4937ab5f",
+      "224891801ce1a458387f0c1075cf6304d6f5a7b64e6262df5c7fbe4582c590ce",
+      "71d6669a8cfc1f8e456f70f05703ba7965d2605a188b6a7fa90ac077d593c5eb",
+      "8ba6912c210e2aa385ec657b1bf071e221f9056aea2dce99015c6457940e03d6",
+      "0562921d8ad5b7aab58da08d79619e20c0e1fe4a996bff18b9790734d54e6ea9",
+      "d0f27f6744eb4aa000f1ed2ead0a8ceea690cf0fcc00e0bc79540db463f4b3c4",
+      "43f452cde3e079d9d8e13799c2a6f400bcac90973e049f9635f0af3ca74106df",
+      "60e4a50a15d61337ad07a802d8b174179e0545b0daf56be322cdf87e532cbb30",
+      "17aab6bba8b9371e4a160cf926f74f4b7b9f21c0753bb2ba720e00819a1dc70d",
+      "dceeb803718b96f0274054348187b2824690d6f684b284775db463a17add4f22",
+      "0f6f886d73434e4a4b1fc6dc17fd9cbcc528dda69387f4e71e511944447ea553",
+      "a5e0e8fb81d539f3b97f69fdbc7f9241128af24cb41ad975721be99e7649575c",
+      "efa4ea21d3fd59689ab1cf14b4d736a260f93623d87e77666f7e9566d5158061",
+      "218b415cf5181328f1cef0b74220aa7bdef7964f5b736e334cdbe42afe2c856a",
+      "7385e2d0bb99ec2b8b82348f2a31b719c8058dd44c4ae61ff5aa015eba5c2070",
+      "6802af31e37bfdca044a128e1d890f97b68337420fddd37ca6adcaf2368dff77",
+      "a1c4b84e174560efbb76993b2ec2db03ad2b5c282d4fd8836f022fde55f48a7d",
+      "f68b55eb1f47b453e68dba0abd437b8dc713ebc50e1580809c00e98c5c6d7982",
+      "70804c3dd78ce549ce44497d57bbae246cebb591f51240648868a4fcc5a8ab90",
+      "232aa6378978b7932a364882917fbbdebea518237785a71532e671d12b377c9b",
+      "5d9abb94785ac08659db23a03892675299a25d4fb8d50ec5b7cfc755ecf138a8",
+      "3c6ec7368bcb19a40784981e1ef9c5b6a1afc656c30cfcda1f2956d391e17cb4",
+      "11ba663d2e0a3830e28bc3dc86ea1ec3c8662bb3099822666c5e8df540c2bbb4",
+      "cc7a9b7bf140d50f9643779fee1e81e20da94531086a41a82bf85d12d6a63db6",
+      "b6b748f9a8af9c2e2e45a6e2d82140282ed09478c380bda40d17247a400a1cb9",
+      "f221feebac18eba4e443f5d73ac3f6452bc0a8576e63648836afd74f0705eec9",
+      "aa33113d9065bae82e4dbe97f7b0f5bbfc1e1511a8258393b978cf05e41935cc",
+      "35b0de614e5c8b784c05a83013776a45d4e6b7623b72e64e13469b1ff8c138cd",
+      "be6703481a9b257feb2f36e16f1eb9aa76c8c09a62dffb30794f00568cfe1bd3",
+      "fb820f31eab2a1dbdb0ab6a74c50c4020e5b8020b94fd74c8abc76dad0d823ec",
+      "5a5f989ba68746a6af5657c76b9907b8457542a2acb399d51f83844376e8f798",
+      "9ae5e68f6ddfb4c835fd10723daff549beac8e926cacb70f4a077c975662ed4b",
+      "979149c606311602063f6b60def1ed328a6d6da9c556a69b8d0d6cf3b324f28d",
+      "dfab01e9d81d3dfc5dca988df8a158e09f902e053cd989cccaf19ff80af38e18",
+      "8441dbbf639e113816d7af702a215855c1f07eea32689d4a74645bd8de0a2764",
+      "e7e32ca77454a0009c0d665eb01f6e2925708792ebbeceaa909d5f2e96ce145b",
+      "c876a5fdbeac8ad28efd74890a2d6f5635178fa6a86b31d32e18d3da7607c00a",
+      "31d384617760e97a27513901facfdfe95ca4c192fd23d197a07be8c5f4dc346f",
+      "8c17e81b4b2e8b15a49cfde0c31251190c7b04ea2b9e43b9c058ecc56e0f8daa",
+      "30079c1de45f55c7aec0c479e941d5e76d2a46263c2b028530fbea301ab14ec3",
+      "85db1f0acfeca7e8afb64aeb26ce2cde36309534b478eba17722768c35a6c4d3",
+      "b4c2c02f8b4f122d9b8cb021f2429d09488cf61241d5f823e0289c114e6ec0f2",
+      "e07913f1ad40a9458559748c4484026e6c3dbff151fdfcf4c2f83f0a48a1effc",
+      "49634ddac84e80dd3cf96d0565f385de691ee86359b9ff13b6b703cfd25c696d",
+      "0c2dc278ab1ef373ede9ab1a172a83b0b3a4008fc341711fd6d3680a127b26b6",
+      "adac42396b819545f8e6caedd1777e0963d16b99c20a38ec03a55b3d69ead65c",
+      "e59ce28e5cb0379031218351916b8eae59f6fabb4c5b55c4ed78ef2acd6df078",
+      "899d9bab23a8f76184473e414c802ce951ddb9375df5a001f5a176b829dc43ca",
+      "0da414204a67d9033ed2ad1359ae8fd5a899663685ea30385ffd252bc6848e40",
+      "8a1a25ef561f6d695891cec51fdb755e59c437f07ba122b426836510f8052fcb",
+      "47875e379791f04c757ef9183acb105d9a1eb8f578ae5f716daab31b2260d4d2",
+      "651bd4219413986f6e91842fb5c4e9f1793a2e25a505e05da7cd21c2c111f123",
+      "fa8cdec0ad86e406ad817c175378ee789c8a616dc4def7723650e0c755ba0abf",
+      "1c14e5dda292b2ef7b42d827e6686f097979734464b986ebd918e507ede51cc5",
+      "6ef30d597000d6b989205ef3bbcb235796050f29799f64a46b3b5060d0b4400f",
+      "9240b1c857137ae4532eae554ebfbdf91d881882e868c5362d350b0b5caf9815",
+      "195f72e7df78b281b2a4d7b926364daa440e0011388a668d88b002fb9544241f",
+      "3d52d7a516f9306e28a574a6f600a2c0745551383bf2a499da0a8bcb0574e423",
+      "77df8ce48f1b04134c2ddc2628f8cbf12498bcdc21e874ebd6409a0a5e9d8937",
+      "3b980a03ea9998e061c37125810a56e586379fc8f42f1280dde6c8c44351566e",
+      "6f4e54d237c9e3248860c0cb077e513e6a4e3c88d730c1b2e1b7c83fc49b3a7b",
+      "2de473cb5916567d7e1f7cc2cdbcc438fc6feda58ebd0994c3e9a58b510dabc3",
+      "06960b789b0865e30e1beb3573fd7d28df710bbe9c6800a3d9d313b0eefa1bdb",
+      "c704a7ed3982c3260f659d903e3bd9f708a0e942c8e21d8ce0ae628418c2b6ee",
+      "ee0b9cb4de8de3996daa4976125c319a11f2faf129041194e414e36ad1333f38",
+      "c9a9b58ba3983a0fa2217858dec64481547b193df721607618bf98cba8226d18",
+      "98a9d50e33f5304bd884ee0a6887f16f4ddc796fe6f3f6cd5a42d3b286e65049",
+      "bb06052d7062eb465c8ad7ecab21ee6c11185a56420faeeafc5e45a1af57eaed",
+      "2cf583ccd04e1baa916cb595a3a0d4616bc9872efd657ae9b416cba65a2a3af1",
+      "9775a19ac88a33a580452f3773e16254e296c2912bdbd39d6713cd2d814481ba",
+      "754c55f8abb0f2d36af600a792104a075462130c80363fe5cd9b3623c47957eb",
+      "15da20621fdeb45d83cff3de45ec324ef039eeb8ea860cee215536776727491a",
+      "1c5f304c229ab5194075ac2417dcee451600d92332babfd1f0fd9ab6a2074c1f",
+      "f6224b917a5ab278f5150993f7837767e2263d5cd7b7226b44c9e35b57af9338",
+      "ce3dab5e45aaa7542fbaff1655628ec1d6a56de489f3787cf5c53c36633b443c",
+      "0abec9966087a2c683e8203165b6690cea71d896830fc711e1beecb838071d52",
+      "76875994e6f3316f7cffa9e8b955c9428f6a3cd47020e70ab4fa26784c05285d",
+      "64e104579b79ecf0ee7f19b7e2d906244ec44816f006e6c84d9185b3936af864",
+      "a7551e51ea44949b2fc66513b9d2b34827c0223b946fc9e66b1464016f39d267",
+      "4367b8685effbe3783e6fd1229c272f2cced6ecfe07dbe7978cc9f51d35b2074",
+      "bc652e652062915d4d879802803d81ec47c43591b2e4bcb56a7f67e6928bf77f",
+      "5979d175881de6fd239e0adc7ce9f2aa619bf368a180f9afc34d5f8f0d97d9b1",
+      "81fba8db29e1c64885d769913a599fddb328ae86dee334d448fa841e613149bb",
+      "e58b641e43e40fd9609d6d667d6bea0227c09bf0622eaf069094984c573fefc8",
+      "72f1be78ed77c35bd5a99bfd58e3cc284378a733a593f161a38996a7d4af2ad2",
+      "548f234fd807714c5808756f78c7db07fd1748b9ff1c8e4d3a37d1a849043cea",
+      "0a881782492ac4227696cc955b6d7995dba72363dab938f9496d2d96e80908eb",
+      "51f15504ce24435a2431a2769db31c1ba1f1958a5dcc91656604ec192189a3f2",
+      "0f778954365df4209680e3d22e2defab8b7d29b9d15ee1758e8f9ae0fd181df3",
+      "74801a98e12baac59667b5cac5929e324a3050cd4962670c18f4f56b187b67f5",
+      "c549bc20bccb2d81df2008d0b48d57cb846070631c099758813b84c0fa3cf2fa",
+      "bbd9b59210f3011a0d740b162e8f5ef0f0323b0f1ed6fb64f848dea4c59f9a1c",
+      "1a1ac56ba134a542600480a8a59d254e4bf24049b82b590c962b1b6c8abea882",
+      "35ce86a49bc1a5db10848e98a3c9b44577389345904dcc82cfdeed25f8f7199e",
+      "4fa12445ff4b1ae570f364f775be3b08adb2c721fdf47638fb5c0c931a074ea2",
+      "25c1e506f2bdbed3751f8e475fc0ab67b582bed58954d708163592b6a820f6aa",
+      "b83f46fa1d09914d4d100fc05da9a9ebe2c1fad08de0b85856f9c127db153bc4",
+      "b6d24a08d5a04c7ca881d3408f2e81e982e92149febec537c61449281aec78a4",
+      "a826857a39b5d647bd18a6bc8f6a415ee18b638e4effb3437d8ff5c23b5a0586",
+      "0871230a1cb727d2e488f085f2a8f0e815ee03cd07bb001f66135eef194d2cdb",
+      "f85f8ed243fe8eca0f4834af9ab1497895c3df8510905dc5f21d8bc75c7cd32f",
+      "b9259f882537e6c366a2aa194ecfe9b66ee3f4c6a4c9495f82d7f4bea4249f22",
+      "c18b21cabe6b0604808f69da9d149a67a0c13ca46d54f90ae1b30def1d11542b",
+      "74eeca8ac4f64b811c88087a5a2bf94f489741e2f77e059651c91888066e7b99",
+      "98a6ffd00839592914f715468af6c28cd8f4bf55341e58d1288c13920d1e33e0",
+      "b962ef1f7a125b4ae56d1cc5b1cf472ebe39cd4a675242fac1a1f37410270b41",
+      "c3b85cf740e231355be1fd8aefef7774b2c35eeb09c51e4f8cabd472e5667968",
+      "6250fb20f051efed60a9a0b51480b7a8fef31f0ee4ed4a388ab3f967a433f534",
+      "c926c5534747ef8609e8445613898a7a852351bea498bcfcc15dac7a1de305c6",
+      "889eef78987d45d80fefd595833a46a90bbd5723c72e1702dd9da002d2ce6b74",
+      "056097b248abfb67103b7f1bf754c902393b70aebf50c84c3709d08c5c0895f9",
+      "5cfb55ad784bfc26ffc459baa214c5ee22b14d52a209d9fce4e133a9c4e74c4e",
+      "8cc420f47015bd5e1478011e8b71c303242b8faf92f55107dbb5e806157ba1e5",
+      "5fcdd8a1f3376fb4875520e8ffb1feee957f31bf184cd0450d038631193de196",
+      "6973dd652f1aa79b42d43303e002320ac59241ffbc28f01c528a8cee9c4d6486",
+      "a3e3f2ccb476697a633ab0d5d57f0ce3fb2f20996297b271e13fd4e4b347c6b0",
+      "542af723089c800e7937116472977a1710786be99fcb11c5a9f7a31b8af6c548",
+      "96c390c5a3a9523c3629c207ac0a0bce1e7dff3c1b0ce3fddf458eb12b3aca23",
+      "7d6253f12b97e757ac4c5e7f587b620d85dd3b141100110eccbf77b5fc48e454",
+      "d010f3d924d82c6e83be99a0fd78b719ae5b64ef1b73bc19355b3074e87cb752",
+      "f3b97561967e60f56a200731332da83a4426a434ce4e1e77a991981f2cf768d2",
+      "66e7c4d559dbe5647c8569e299706a97246343c72e8cc6ae8d11933a711eec4c",
+      "a3add4c5fb7fbed0184bd56117b80c36b76358b2890891f17ab287f76e165736",
+      "4cf7dac3b667a2c7c9474d269b97d2857a58d06dfe37dba3849f4d9f03a901a7",
+      "077799aea14ca65294ab2d4378a2098f7cdc94addde6d46497e13fb5006e8901",
+      "e1393346d3f9aeda558e7125d3820aa0dd7b934159d1ccb2280af5253cbf7932",
+      "f312e667304772d359f90d6bae4b183dd4a64ca5a41895d11a88ababa5815f70",
+      "ecdb7a23aba312ea4028dd217d61376d3c5d2e424395e6669a7b487b10fc29c7",
+      "7825222f6dd52e18350429909f641c0a12218e1b4184184285470448858b3dc8",
+      "99be7508be209d81e8277cf85ad554bfe6536baed56497c2c21fab3e010f81e4",
+      "e28fa95fac9b99638138c72fe08de17b5b17a333849bee681142534254c32b1e"
+     ],
+     "price": {
+      "value": "41.93213452",
+      "currency": "USD"
+     },
+     "kinds": {
+      "payment": {
+       "num_txs": 146,
+       "vsize": 32125,
+       "fees": "0.00424916"
+      },
+      "batch_payout": {
+       "num_txs": 1,
+       "vsize": 3016,
+       "fees": "0.00003767"
+      }
+     },
+     "median_time": 1798214424,
+     "chainwork": "0000000000000000000000000000000000000000000039a2ec86425900a7152e",
+     "stripped_size": 31712,
+     "mweb": {
+      "pool": "489878.30299814",
+      "pool_change": "-0.00003900",
+      "pegin": "0.00000000",
+      "pegin_count": 0,
+      "pegout": "0.00000000",
+      "pegout_count": 0,
+      "fees": "0.00003900",
+      "kernels": 1
+     },
+     "auxpow": null
+    }
+   }
+  }
+ },
+ "doge-unused": {
+  "at": "2026-12-25T16:18:18.710Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/DOGE/DPpdW5dfQrEmsxvnhQi2b6QRUhNv1pxHnw": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 0,
+     "txs_total": 0,
+     "confirmed_balance": "0.00000000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.00000000",
+     "first_active": null,
+     "last_active": null,
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236198,
+     "best_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "hashrate": "2105797461743700",
+     "mempool": {
+      "mempool_txs": 157,
+      "mempool_size": 43939,
+      "updated_at": 1798215498,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 300,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 175541,
+        "size": 63110,
+        "num_txs": 157,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "300.00",
+        "median_fee_rate_precise": "5.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://sochain.com/api/v3/block/LTC/3236198": {
+    "status": "success",
+    "data": {
+     "height": 3236198,
+     "time": 1798215427,
+     "confirmations": 1,
+     "num_txs": 149,
+     "version": 536870932,
+     "nonce": 2860761173,
+     "size": 49068,
+     "weight": 141906,
+     "hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "previous_block_hash": "fc6f1c13a69d20f9472c313b5359b7ff335ac42962ccb317a9628fddd9d0202f",
+     "next_block_hash": null,
+     "is_orphan": false,
+     "difficulty": "76607296.42609742",
+     "merkleroot": "1e935adcebe6dd83f4952672326990cea5d9fb5f15546a33024fbb7171a2d697",
+     "reward": "6.25000000",
+     "fees": "0.00432583",
+     "min_fee_rate": 1,
+     "median_fee_rate": 5,
+     "max_fee_rate": 235,
+     "min_fee_rate_precise": "1.00",
+     "median_fee_rate_precise": "5.00",
+     "max_fee_rate_precise": "234.70",
+     "value_out": "522481.19043382",
+     "bits": "1938105a",
+     "txs": [
+      "3bba4a0b9887a8d030c6382b9b0db7e507a6f024e9b93e0e1b2f9e583165320d",
+      "124a595903b96d8e3cc1e3c02d021ee936646f456fa01c34898da59bbc421d1e",
+      "ade46a38e86c5f0ad9078bc7f73be0dea2583cff2592787448de79a626495471",
+      "e8d53e41b195e3126627e52e7210740093cde9e6ad89a03005d716a3bd7ddf8c",
+      "dbda7a49460fad46c8a3c20cc72567c550a322460e635c0057f41723d790ca68",
+      "fcf9bf5c2e544f0c3c7eb85dc21dd3a45af9bf4bb355b928e86602f8ee4d86c0",
+      "59fae12366012c2a8b69fc4388357bf29e33f61eb4bc668852b8d757e39abb86",
+      "6247610dce93dd321801316fcd16f969e36a1e9a88ba0355958ae2dd9a02dabd",
+      "c385c6012917b7c835bde269ee5930da42344cdfcb8ce49d3067ddf017e01ec5",
+      "02ff36c8ccdc7ec97df5875c50c1ff5952aea5c1522904b2dd42494641dafb0e",
+      "d6ae13ed5e3f297ded949f1add6bf21711d2279d4215c667753b323842d987bb",
+      "3c6fe355276bc766c6192910c1d0c8fb2ad7c926417eea07e83654f34ba57fbb",
+      "6c320e64a1743f389669112de5c5b4027744951feb5ce42bdcb0ba588a169d2f",
+      "3ea399b05c282ebc83bc27f4351352cb5abb60d61075f768773a1dde9f4675d4",
+      "3583694724d888cbfe0cfec947324d2236f3c47d56c7ba73082cf17f8ce5580e",
+      "0b3e25c58b96597781219bca54f7f29fc52d7995cd24848da8a7fe3e3d930c70",
+      "627e197d96440832f45b9211d1467cdf1dc7304145a6db48eb9cf27ffabaf21f",
+      "1ba53b66a027e298abd0debdee2dd6175baff2bc2907db17244660f82c7cb8e3",
+      "242fa5a5f5e2cdc31eeb6b7efc935441f4b14f79df2e19ba1dbe2c3c4937ab5f",
+      "224891801ce1a458387f0c1075cf6304d6f5a7b64e6262df5c7fbe4582c590ce",
+      "71d6669a8cfc1f8e456f70f05703ba7965d2605a188b6a7fa90ac077d593c5eb",
+      "8ba6912c210e2aa385ec657b1bf071e221f9056aea2dce99015c6457940e03d6",
+      "0562921d8ad5b7aab58da08d79619e20c0e1fe4a996bff18b9790734d54e6ea9",
+      "d0f27f6744eb4aa000f1ed2ead0a8ceea690cf0fcc00e0bc79540db463f4b3c4",
+      "43f452cde3e079d9d8e13799c2a6f400bcac90973e049f9635f0af3ca74106df",
+      "60e4a50a15d61337ad07a802d8b174179e0545b0daf56be322cdf87e532cbb30",
+      "17aab6bba8b9371e4a160cf926f74f4b7b9f21c0753bb2ba720e00819a1dc70d",
+      "dceeb803718b96f0274054348187b2824690d6f684b284775db463a17add4f22",
+      "0f6f886d73434e4a4b1fc6dc17fd9cbcc528dda69387f4e71e511944447ea553",
+      "a5e0e8fb81d539f3b97f69fdbc7f9241128af24cb41ad975721be99e7649575c",
+      "efa4ea21d3fd59689ab1cf14b4d736a260f93623d87e77666f7e9566d5158061",
+      "218b415cf5181328f1cef0b74220aa7bdef7964f5b736e334cdbe42afe2c856a",
+      "7385e2d0bb99ec2b8b82348f2a31b719c8058dd44c4ae61ff5aa015eba5c2070",
+      "6802af31e37bfdca044a128e1d890f97b68337420fddd37ca6adcaf2368dff77",
+      "a1c4b84e174560efbb76993b2ec2db03ad2b5c282d4fd8836f022fde55f48a7d",
+      "f68b55eb1f47b453e68dba0abd437b8dc713ebc50e1580809c00e98c5c6d7982",
+      "70804c3dd78ce549ce44497d57bbae246cebb591f51240648868a4fcc5a8ab90",
+      "232aa6378978b7932a364882917fbbdebea518237785a71532e671d12b377c9b",
+      "5d9abb94785ac08659db23a03892675299a25d4fb8d50ec5b7cfc755ecf138a8",
+      "3c6ec7368bcb19a40784981e1ef9c5b6a1afc656c30cfcda1f2956d391e17cb4",
+      "11ba663d2e0a3830e28bc3dc86ea1ec3c8662bb3099822666c5e8df540c2bbb4",
+      "cc7a9b7bf140d50f9643779fee1e81e20da94531086a41a82bf85d12d6a63db6",
+      "b6b748f9a8af9c2e2e45a6e2d82140282ed09478c380bda40d17247a400a1cb9",
+      "f221feebac18eba4e443f5d73ac3f6452bc0a8576e63648836afd74f0705eec9",
+      "aa33113d9065bae82e4dbe97f7b0f5bbfc1e1511a8258393b978cf05e41935cc",
+      "35b0de614e5c8b784c05a83013776a45d4e6b7623b72e64e13469b1ff8c138cd",
+      "be6703481a9b257feb2f36e16f1eb9aa76c8c09a62dffb30794f00568cfe1bd3",
+      "fb820f31eab2a1dbdb0ab6a74c50c4020e5b8020b94fd74c8abc76dad0d823ec",
+      "5a5f989ba68746a6af5657c76b9907b8457542a2acb399d51f83844376e8f798",
+      "9ae5e68f6ddfb4c835fd10723daff549beac8e926cacb70f4a077c975662ed4b",
+      "979149c606311602063f6b60def1ed328a6d6da9c556a69b8d0d6cf3b324f28d",
+      "dfab01e9d81d3dfc5dca988df8a158e09f902e053cd989cccaf19ff80af38e18",
+      "8441dbbf639e113816d7af702a215855c1f07eea32689d4a74645bd8de0a2764",
+      "e7e32ca77454a0009c0d665eb01f6e2925708792ebbeceaa909d5f2e96ce145b",
+      "c876a5fdbeac8ad28efd74890a2d6f5635178fa6a86b31d32e18d3da7607c00a",
+      "31d384617760e97a27513901facfdfe95ca4c192fd23d197a07be8c5f4dc346f",
+      "8c17e81b4b2e8b15a49cfde0c31251190c7b04ea2b9e43b9c058ecc56e0f8daa",
+      "30079c1de45f55c7aec0c479e941d5e76d2a46263c2b028530fbea301ab14ec3",
+      "85db1f0acfeca7e8afb64aeb26ce2cde36309534b478eba17722768c35a6c4d3",
+      "b4c2c02f8b4f122d9b8cb021f2429d09488cf61241d5f823e0289c114e6ec0f2",
+      "e07913f1ad40a9458559748c4484026e6c3dbff151fdfcf4c2f83f0a48a1effc",
+      "49634ddac84e80dd3cf96d0565f385de691ee86359b9ff13b6b703cfd25c696d",
+      "0c2dc278ab1ef373ede9ab1a172a83b0b3a4008fc341711fd6d3680a127b26b6",
+      "adac42396b819545f8e6caedd1777e0963d16b99c20a38ec03a55b3d69ead65c",
+      "e59ce28e5cb0379031218351916b8eae59f6fabb4c5b55c4ed78ef2acd6df078",
+      "899d9bab23a8f76184473e414c802ce951ddb9375df5a001f5a176b829dc43ca",
+      "0da414204a67d9033ed2ad1359ae8fd5a899663685ea30385ffd252bc6848e40",
+      "8a1a25ef561f6d695891cec51fdb755e59c437f07ba122b426836510f8052fcb",
+      "47875e379791f04c757ef9183acb105d9a1eb8f578ae5f716daab31b2260d4d2",
+      "651bd4219413986f6e91842fb5c4e9f1793a2e25a505e05da7cd21c2c111f123",
+      "fa8cdec0ad86e406ad817c175378ee789c8a616dc4def7723650e0c755ba0abf",
+      "1c14e5dda292b2ef7b42d827e6686f097979734464b986ebd918e507ede51cc5",
+      "6ef30d597000d6b989205ef3bbcb235796050f29799f64a46b3b5060d0b4400f",
+      "9240b1c857137ae4532eae554ebfbdf91d881882e868c5362d350b0b5caf9815",
+      "195f72e7df78b281b2a4d7b926364daa440e0011388a668d88b002fb9544241f",
+      "3d52d7a516f9306e28a574a6f600a2c0745551383bf2a499da0a8bcb0574e423",
+      "77df8ce48f1b04134c2ddc2628f8cbf12498bcdc21e874ebd6409a0a5e9d8937",
+      "3b980a03ea9998e061c37125810a56e586379fc8f42f1280dde6c8c44351566e",
+      "6f4e54d237c9e3248860c0cb077e513e6a4e3c88d730c1b2e1b7c83fc49b3a7b",
+      "2de473cb5916567d7e1f7cc2cdbcc438fc6feda58ebd0994c3e9a58b510dabc3",
+      "06960b789b0865e30e1beb3573fd7d28df710bbe9c6800a3d9d313b0eefa1bdb",
+      "c704a7ed3982c3260f659d903e3bd9f708a0e942c8e21d8ce0ae628418c2b6ee",
+      "ee0b9cb4de8de3996daa4976125c319a11f2faf129041194e414e36ad1333f38",
+      "c9a9b58ba3983a0fa2217858dec64481547b193df721607618bf98cba8226d18",
+      "98a9d50e33f5304bd884ee0a6887f16f4ddc796fe6f3f6cd5a42d3b286e65049",
+      "bb06052d7062eb465c8ad7ecab21ee6c11185a56420faeeafc5e45a1af57eaed",
+      "2cf583ccd04e1baa916cb595a3a0d4616bc9872efd657ae9b416cba65a2a3af1",
+      "9775a19ac88a33a580452f3773e16254e296c2912bdbd39d6713cd2d814481ba",
+      "754c55f8abb0f2d36af600a792104a075462130c80363fe5cd9b3623c47957eb",
+      "15da20621fdeb45d83cff3de45ec324ef039eeb8ea860cee215536776727491a",
+      "1c5f304c229ab5194075ac2417dcee451600d92332babfd1f0fd9ab6a2074c1f",
+      "f6224b917a5ab278f5150993f7837767e2263d5cd7b7226b44c9e35b57af9338",
+      "ce3dab5e45aaa7542fbaff1655628ec1d6a56de489f3787cf5c53c36633b443c",
+      "0abec9966087a2c683e8203165b6690cea71d896830fc711e1beecb838071d52",
+      "76875994e6f3316f7cffa9e8b955c9428f6a3cd47020e70ab4fa26784c05285d",
+      "64e104579b79ecf0ee7f19b7e2d906244ec44816f006e6c84d9185b3936af864",
+      "a7551e51ea44949b2fc66513b9d2b34827c0223b946fc9e66b1464016f39d267",
+      "4367b8685effbe3783e6fd1229c272f2cced6ecfe07dbe7978cc9f51d35b2074",
+      "bc652e652062915d4d879802803d81ec47c43591b2e4bcb56a7f67e6928bf77f",
+      "5979d175881de6fd239e0adc7ce9f2aa619bf368a180f9afc34d5f8f0d97d9b1",
+      "81fba8db29e1c64885d769913a599fddb328ae86dee334d448fa841e613149bb",
+      "e58b641e43e40fd9609d6d667d6bea0227c09bf0622eaf069094984c573fefc8",
+      "72f1be78ed77c35bd5a99bfd58e3cc284378a733a593f161a38996a7d4af2ad2",
+      "548f234fd807714c5808756f78c7db07fd1748b9ff1c8e4d3a37d1a849043cea",
+      "0a881782492ac4227696cc955b6d7995dba72363dab938f9496d2d96e80908eb",
+      "51f15504ce24435a2431a2769db31c1ba1f1958a5dcc91656604ec192189a3f2",
+      "0f778954365df4209680e3d22e2defab8b7d29b9d15ee1758e8f9ae0fd181df3",
+      "74801a98e12baac59667b5cac5929e324a3050cd4962670c18f4f56b187b67f5",
+      "c549bc20bccb2d81df2008d0b48d57cb846070631c099758813b84c0fa3cf2fa",
+      "bbd9b59210f3011a0d740b162e8f5ef0f0323b0f1ed6fb64f848dea4c59f9a1c",
+      "1a1ac56ba134a542600480a8a59d254e4bf24049b82b590c962b1b6c8abea882",
+      "35ce86a49bc1a5db10848e98a3c9b44577389345904dcc82cfdeed25f8f7199e",
+      "4fa12445ff4b1ae570f364f775be3b08adb2c721fdf47638fb5c0c931a074ea2",
+      "25c1e506f2bdbed3751f8e475fc0ab67b582bed58954d708163592b6a820f6aa",
+      "b83f46fa1d09914d4d100fc05da9a9ebe2c1fad08de0b85856f9c127db153bc4",
+      "b6d24a08d5a04c7ca881d3408f2e81e982e92149febec537c61449281aec78a4",
+      "a826857a39b5d647bd18a6bc8f6a415ee18b638e4effb3437d8ff5c23b5a0586",
+      "0871230a1cb727d2e488f085f2a8f0e815ee03cd07bb001f66135eef194d2cdb",
+      "f85f8ed243fe8eca0f4834af9ab1497895c3df8510905dc5f21d8bc75c7cd32f",
+      "b9259f882537e6c366a2aa194ecfe9b66ee3f4c6a4c9495f82d7f4bea4249f22",
+      "c18b21cabe6b0604808f69da9d149a67a0c13ca46d54f90ae1b30def1d11542b",
+      "74eeca8ac4f64b811c88087a5a2bf94f489741e2f77e059651c91888066e7b99",
+      "98a6ffd00839592914f715468af6c28cd8f4bf55341e58d1288c13920d1e33e0",
+      "b962ef1f7a125b4ae56d1cc5b1cf472ebe39cd4a675242fac1a1f37410270b41",
+      "c3b85cf740e231355be1fd8aefef7774b2c35eeb09c51e4f8cabd472e5667968",
+      "6250fb20f051efed60a9a0b51480b7a8fef31f0ee4ed4a388ab3f967a433f534",
+      "c926c5534747ef8609e8445613898a7a852351bea498bcfcc15dac7a1de305c6",
+      "889eef78987d45d80fefd595833a46a90bbd5723c72e1702dd9da002d2ce6b74",
+      "056097b248abfb67103b7f1bf754c902393b70aebf50c84c3709d08c5c0895f9",
+      "5cfb55ad784bfc26ffc459baa214c5ee22b14d52a209d9fce4e133a9c4e74c4e",
+      "8cc420f47015bd5e1478011e8b71c303242b8faf92f55107dbb5e806157ba1e5",
+      "5fcdd8a1f3376fb4875520e8ffb1feee957f31bf184cd0450d038631193de196",
+      "6973dd652f1aa79b42d43303e002320ac59241ffbc28f01c528a8cee9c4d6486",
+      "a3e3f2ccb476697a633ab0d5d57f0ce3fb2f20996297b271e13fd4e4b347c6b0",
+      "542af723089c800e7937116472977a1710786be99fcb11c5a9f7a31b8af6c548",
+      "96c390c5a3a9523c3629c207ac0a0bce1e7dff3c1b0ce3fddf458eb12b3aca23",
+      "7d6253f12b97e757ac4c5e7f587b620d85dd3b141100110eccbf77b5fc48e454",
+      "d010f3d924d82c6e83be99a0fd78b719ae5b64ef1b73bc19355b3074e87cb752",
+      "f3b97561967e60f56a200731332da83a4426a434ce4e1e77a991981f2cf768d2",
+      "66e7c4d559dbe5647c8569e299706a97246343c72e8cc6ae8d11933a711eec4c",
+      "a3add4c5fb7fbed0184bd56117b80c36b76358b2890891f17ab287f76e165736",
+      "4cf7dac3b667a2c7c9474d269b97d2857a58d06dfe37dba3849f4d9f03a901a7",
+      "077799aea14ca65294ab2d4378a2098f7cdc94addde6d46497e13fb5006e8901",
+      "e1393346d3f9aeda558e7125d3820aa0dd7b934159d1ccb2280af5253cbf7932",
+      "f312e667304772d359f90d6bae4b183dd4a64ca5a41895d11a88ababa5815f70",
+      "ecdb7a23aba312ea4028dd217d61376d3c5d2e424395e6669a7b487b10fc29c7",
+      "7825222f6dd52e18350429909f641c0a12218e1b4184184285470448858b3dc8",
+      "99be7508be209d81e8277cf85ad554bfe6536baed56497c2c21fab3e010f81e4",
+      "e28fa95fac9b99638138c72fe08de17b5b17a333849bee681142534254c32b1e"
+     ],
+     "price": {
+      "value": "41.93213452",
+      "currency": "USD"
+     },
+     "kinds": {
+      "payment": {
+       "num_txs": 146,
+       "vsize": 32125,
+       "fees": "0.00424916"
+      },
+      "batch_payout": {
+       "num_txs": 1,
+       "vsize": 3016,
+       "fees": "0.00003767"
+      }
+     },
+     "median_time": 1798214424,
+     "chainwork": "0000000000000000000000000000000000000000000039a2ec86425900a7152e",
+     "stripped_size": 31712,
+     "mweb": {
+      "pool": "489878.30299814",
+      "pool_change": "-0.00003900",
+      "pegin": "0.00000000",
+      "pegin_count": 0,
+      "pegout": "0.00000000",
+      "pegout_count": 0,
+      "fees": "0.00003900",
+      "kernels": 1
+     },
+     "auxpow": null
+    }
+   }
+  }
+ },
+ "doge-script": {
+  "at": "2026-12-25T16:18:26.611Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/DOGE/9y8WDTKcBrzKPuun9dsDsbnFrZ6SJCxSxc": {
+    "status": "success",
+    "data": {
+     "txs_sent": 4,
+     "txs_received": 38,
+     "txs_total": 38,
+     "confirmed_balance": "904116015.53629555",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "934117031.89988033",
+     "first_active": {
+      "height": 6151868,
+      "time": 1775305319
+     },
+     "last_active": {
+      "height": 6513241,
+      "time": 1798205981
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "dash-spent": {
+  "at": "2026-12-25T16:18:33.758Z",
+  "answers": {
+   "https://chainz.cryptoid.info/dash/api.dws?q=addressinfo&a=XyMvBNVsBAfM4Er1pWUVuyLP5UgyJX6hcR": {
+    "address": "XyMvBNVsBAfM4Er1pWUVuyLP5UgyJX6hcR",
+    "balance": 0,
+    "firstBlock": 2594657,
+    "firstBlockTimestamp": 1798208883,
+    "lastBlock": 2594661,
+    "lastBlockTimestamp": 1798209096,
+    "transactionCount": 2
+   },
+   "https://dash-rpc.publicnode.com {\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"getblockcount\",\"params\":[]}": {
+    "result": 2594702,
+    "error": null,
+    "id": 1
+   }
+  }
+ },
+ "dash-unused": {
+  "at": "2026-12-25T16:18:41.616Z",
+  "answers": {
+   "https://chainz.cryptoid.info/dash/api.dws?q=addressinfo&a=XuNNo5Lv59Z5VuLmpi2gtrvcRuEJhPtUG5": null,
+   "https://dash-rpc.publicnode.com {\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"getblockcount\",\"params\":[]}": {
+    "result": 2594702,
+    "error": null,
+    "id": 1
+   },
+   "https://chainz.cryptoid.info/dash/api.dws?q=getblockcount": 2594701
+  }
+ },
+ "zec-spent": {
+  "at": "2026-12-25T16:18:59.455Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/ZEC/t1ZphbFX8wuykKrGmES4whnk3JToZamGWwm": {
+    "status": "success",
+    "data": {
+     "txs_sent": 1045,
+     "txs_received": 1813,
+     "txs_total": 2858,
+     "confirmed_balance": "3402.01272917",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "21367.05414006",
+     "first_active": {
+      "height": 3236537,
+      "time": 1770807922
+     },
+     "last_active": {
+      "height": 3714472,
+      "time": 1798214991
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "zec-unused": {
+  "at": "2026-12-25T16:19:06.473Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/ZEC/t1cZ8yA7A5m85wbo5uFXbB9LjrDqhRVQf2A": {
+    "status": "success",
+    "data": {
+     "txs_sent": 0,
+     "txs_received": 0,
+     "txs_total": 0,
+     "confirmed_balance": "0.00000000",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "0.00000000",
+     "first_active": null,
+     "last_active": null,
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   },
+   "https://sochain.com/api/v3/network_info/LTC": {
+    "status": "success",
+    "data": {
+     "block_count": 3236199,
+     "best_block_hash": "f2bceb778de1320ca6ab0713a4c0b4bbe9b37e934295b646d693ca71fb03c3d3",
+     "hashrate": "2109172137163161",
+     "mempool": {
+      "mempool_txs": 226,
+      "mempool_size": 56888,
+      "updated_at": 1798215547,
+      "blocks": [
+       {
+        "block_num": 1,
+        "min_fee_rate": 1,
+        "max_fee_rate": 427,
+        "median_fee_rate": 5,
+        "min_fee_rate_possible": 1,
+        "weight": 227205,
+        "size": 83172,
+        "num_txs": 226,
+        "min_fee_rate_precise": "1.00",
+        "max_fee_rate_precise": "426.81",
+        "median_fee_rate_precise": "4.90",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 2,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 3,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 4,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 5,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       },
+       {
+        "block_num": 6,
+        "min_fee_rate": 0,
+        "max_fee_rate": 0,
+        "median_fee_rate": 0,
+        "min_fee_rate_possible": 1,
+        "weight": 0,
+        "size": 0,
+        "num_txs": 0,
+        "min_fee_rate_precise": "0.00",
+        "max_fee_rate_precise": "0.00",
+        "median_fee_rate_precise": "0.00",
+        "min_fee_rate_possible_precise": "1.00"
+       }
+      ],
+      "quote_targets": null,
+      "loading": false
+     }
+    }
+   },
+   "https://sochain.com/api/v3/block/LTC/3236199": {
+    "status": "success",
+    "data": {
+     "height": 3236199,
+     "time": 1798215454,
+     "confirmations": 1,
+     "num_txs": 58,
+     "version": 536870912,
+     "nonce": 3640085522,
+     "size": 17240,
+     "weight": 54448,
+     "hash": "f2bceb778de1320ca6ab0713a4c0b4bbe9b37e934295b646d693ca71fb03c3d3",
+     "previous_block_hash": "dbc02930c255ba98f2b2e8325f0c7bb3dd40a5790ac5bc2175ebed2939cbc52d",
+     "next_block_hash": null,
+     "is_orphan": false,
+     "difficulty": "76607296.42609742",
+     "merkleroot": "616dd36159f2528e8ef9f1eaa9330fbe26117a840b50348970c40d9c6a39ed94",
+     "reward": "6.25000000",
+     "fees": "0.00123731",
+     "min_fee_rate": 1,
+     "median_fee_rate": 4,
+     "max_fee_rate": 300,
+     "min_fee_rate_precise": "1.00",
+     "median_fee_rate_precise": "3.01",
+     "max_fee_rate_precise": "300.00",
+     "value_out": "493462.50855254",
+     "bits": "1938105a",
+     "txs": [
+      "0fa006606ba387a68fd2287a8e595efff0b3f20dd098a786adf0ce45dc5c44c4",
+      "e01419d2e74769892f0bb810165c08f70e222dca4c2785fa99d72494b8f50450",
+      "cc94b92e8476605443dea6a8528232e452898dd6936efd5d39d06c7e1bcfce47",
+      "4047f4191f2adc6b4d221be1b42ae8c81ab7301ec047e48447109d87a449a6aa",
+      "b990e31d99e8993308260a50c6a8abbcef24a5e68455955f84306bac1aad03b6",
+      "f9a367f52f7fb2e7224d69bee3ff44cb6ac979a41496a294ea7d8961c054fc0b",
+      "f64fe7d6b88442dae40b50de52de5b9bf7b3ff84659a5996f8220c804f6bdd17",
+      "9c206485b26a2e9eeb922fb47bcdad2a26cb0d6461e52496c5d8b84d501a373a",
+      "0965fb311ab0e0bfdc4b3a078d37c1cdf4adccf3279a61d0fdb7839dd26ac0ab",
+      "546721560ca2072dd513edbb31f051b5fc3c892bc729f56fe824179180df4eb8",
+      "442301741fa3d9f3899305b4b0beb5925fa8afd2546213d2115cfd56f7bb5970",
+      "db869287b2f54e24a4a969a9748026e5c7adff318304d3ee83ccb7e2358c37b9",
+      "a8c403f7793ca4d5f80141c9d3d4b8d5d04ea66437452801341a3b0be9d280d5",
+      "156f847a76377d1ceceb23f09d9a68609e7dccc901897fdb36141468f48f636a",
+      "b8fc880aaa8e4998c5db42bf0b37a22d8a8034521d57272540ea64de210fd670",
+      "373bf36bad4e377a930a403a425556021d39bb1908ffebef9a7d721d7781f024",
+      "07709b9b2d01a7c0953837ce0fdf60e7d171d012af47cf0731a8d2507bba5acc",
+      "f76abbc8a94589a7be9fcd6800415aa6392f3f020b6516b6b438e9a0d3bf83d2",
+      "138996e187af287192e3cafbc31bdb4a4bba5e5780c8a4d70f9bb7686968d322",
+      "df0744879513965ecf7ea252ffe732a031eadb3f509ba06aa9062e87a296e9b4",
+      "7563a6ee55aac211cb71b7f803880fddf7ee4d6e785f6c63b8cca6204d12c0db",
+      "4201c5b8924198b83fa9dceaf358a557b83c3f6abf644ab0d49ba2b657a03bc6",
+      "d5ab7f3ca78eba08ddfb3a44a912a884050b51281dc017f0e6e1ba4e989a2dd9",
+      "d0bd46bee3ad0ba2541b6388f2dbe5d170627e9323d1a2a3cb213bef9ec2f317",
+      "67be260de326e3cb6f7082c32b972727194966c525c53bf2cdd0f2fd5d0ebbc5",
+      "587462ab0dd8229ee810d91a0c0988defe737680d19cb0e9849f0f3bd658c07e",
+      "8ff02cd527a277bfc5ea7c5ded3d6a949d21ebba54a84a036166eab8f6ca1d88",
+      "e26113e17622e644ec3cd2d412a1c74c8681043e361c0fca9d92dc13ed3b70e6",
+      "172dee41a268375c2e5fcc17a510e9097838336a170e951f2ad3b7d5e13881d5",
+      "730dcbbe7d415c01f1713ac2cbcac8e0a209ead72a5d76b12dd059932ac760f6",
+      "ed630071e9fe242b710b5ce2cd46de9116ef66d8927d99d2a696c417487e340f",
+      "17667fbebb743c991f6190aba0dc974a8224846484c397bc6d30d5b31ea4461a",
+      "91bb7bf372f9f9e5f27532ba1ae61567c5756b82ac24a29961377e61da359325",
+      "1f2355fbba93a06ed457f5840a4bc48770fc096463ec26b2ec2d77c1ea441a40",
+      "85b7e214ca99e2c97d52f8ef2b3a35d14a5fe20008f932ff855140bd031e8048",
+      "a234ff99726cba4118d3c158ed0cc144d9483d012456cfc9f0aee957d58afa55",
+      "0739242ffb1074109920cfd2fe88e8bd0119c2116e142f977534ec8d6c573181",
+      "0e0fcbb20ceeaa0da86cc430693b96d104d23cd4e343684a14d1263f70b80d8c",
+      "e148d9d21fe1cdf36f5855173b34d6f070a199a83b6ec64ae1117461b425759e",
+      "aa8b50b7f38746bd2d9eebbf2448a9b2621f31482ce5059ca7fe1960125ac6a5",
+      "703b8ea6ae9542ecaab9b5290a2ae6bb8b9f125efd57552319cc9a56c3db3eca",
+      "4cce19b89a1ff4aa12df65aecf5f3c526067ce08985d66eeabfd87436502a314",
+      "45a4b33dd9b977157f811faa4e080fbd0e6c752fd00a0630f6626191bba82bef",
+      "e0cf605e9436b25881647bcdad5fea07c56fe7b412d358ff11a5a2f0050cc2ab",
+      "f4c7b40337c9eb9aaa683296666c197ecdb7265e3fda9272c30f0b1031888d9b",
+      "1e97456b56face1b0e1259a11cd02cb9c8dfe1a7fba4c2a96a2b0f19daf0fdec",
+      "310e69066689da229c4ece2c3a9e4980eefa8d6122b263f57e1d45786ff328a8",
+      "82e91695cbb2c094d60436a3a7a2206587a8a7a019a063d661ab402bf651f761",
+      "52042bb2e3e8844e849491737ae0ac17f0f9f1997b3145e5083ecaea904719f8",
+      "95b742f3ac61537a610110095a02b8bc98b48eac9655e0f1694ee3dd3dc6baf2",
+      "68f8afc013f4ccfe26ca46b70664228e960da9a4f5a16a8abe48bddd9eaae4ca",
+      "c3b683e817afb5cba782d8b00d9b68ec930f971558726af107daa069ba2e3acb",
+      "56a29dfaef3320c2836e78559bca5bbdb5f52aa04c469fe54c5e0cabb3a6ad0d",
+      "8b59cf01987a26cb46ddcd344721d5b3dd61dd815af29ce082afb530d74e2111",
+      "de272ddd1ce273420e02457745377ace05133e9929af4506ee895ce3f2d60669",
+      "0a3dfcef1c1e2c513eb76fc64837dd8488f57c28fb4b2ff901e24013a300da9b",
+      "6f96b2a1dd3d3cb8f9d4ad808042130167f9223338abf1046e9f8a74746b039e",
+      "ea4e4630d859b93576170e7b46ceb04b6c280772ff33a14578a3d5d2df3d4b0b"
+     ],
+     "price": {
+      "value": "41.93213452",
+      "currency": "USD"
+     },
+     "kinds": {
+      "payment": {
+       "num_txs": 55,
+       "vsize": 12489,
+       "fees": "0.00123004"
+      },
+      "batch_payout": {
+       "num_txs": 1,
+       "vsize": 725,
+       "fees": "0.00000727"
+      }
+     },
+     "median_time": 1798214676,
+     "chainwork": "0000000000000000000000000000000000000000000039a2f117362a618d2e90",
+     "stripped_size": 12461,
+     "mweb": {
+      "pool": "489878.30299814",
+      "pool_change": "0.00000000",
+      "pegin": "0.00000000",
+      "pegin_count": 0,
+      "pegout": "0.00000000",
+      "pegout_count": 0,
+      "fees": "0.00000000",
+      "kernels": 0
+     },
+     "auxpow": null
+    }
+   }
+  }
+ },
+ "zec-script": {
+  "at": "2026-12-25T16:19:13.946Z",
+  "answers": {
+   "https://sochain.com/api/v3/address_summary/ZEC/t3gTjgtuCZ7sc8R4E1VTWVVEGCGhoqoEpix": {
+    "status": "success",
+    "data": {
+     "txs_sent": 3067,
+     "txs_received": 5423,
+     "txs_total": 5423,
+     "confirmed_balance": "11812.15379398",
+     "unconfirmed_balance": "0.00000000",
+     "confirmed_received": "4253572.65234819",
+     "first_active": {
+      "height": 3140956,
+      "time": 1763603610
+     },
+     "last_active": {
+      "height": 3714332,
+      "time": 1798211562
+     },
+     "has_p2pk": false,
+     "unspent_p2pk": false
+    }
+   }
+  }
+ },
+ "xrp-sent": {
+  "at": "2026-12-25T16:19:21.037Z",
+  "answers": {
+   "https://xrplcluster.com/ {\"method\":\"ledger\",\"params\":[{\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "ledger": {
+      "close_time_iso": "2026-12-25T16:19:12Z",
+      "ledger_index": "109232026"
+     }
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_info\",\"params\":[{\"account\":\"rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh\",\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "account_data": {
+      "Account": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
+      "Sequence": 568925,
+      "Balance": "40890131033"
+     }
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_tx\",\"params\":[{\"account\":\"rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh\",\"forward\":true,\"limit\":20,\"ledger_index_min\":-1}]}": {
+    "result": {
+     "marker": {
+      "ledger": 33933153,
+      "seq": 0
+     },
+     "transactions": [
+      {
+       "hash": "52EBC509C347D6D0C6392224AB12351354A575CF80EF989D5C85D99B03962023",
+       "tx": {
+        "Account": "rDCgaaSBAWYfsxUYhCk1n26Na7x8PQGmkq"
+       },
+       "meta": {
+        "AffectedNodes": [
+         {
+          "CreatedNode": {
+           "LedgerEntryType": "AccountRoot",
+           "NewFields": {
+            "Account": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
+            "Sequence": 1
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "hash": "6B11651AA781166DF2390165065394CA9A47E9542576715AED2BA4F4C7F62BE0",
+       "tx": {
+        "Account": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "2576232F6E1391AFA27C0AD8F5CF0D2D082FD52843CE9A097733AFF6BC1AE6C1",
+       "tx": {
+        "Account": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "779365B206C3BA4A1AD6BD1CA938FF8A0906D636563F3F9AAFA4A76974DC9D1C",
+       "tx": {
+        "Account": "rLW9gnQo7BQhU6igk5keqYnH3TVrCxGRzm"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "D89DF025CE97DC687D3A637DA01A8C62863DB66EBE2D24ED1153F613EE8F28A9",
+       "tx": {
+        "Account": "rPVMhWBsfF9iMXYj3aAzJVkPDTFNSyWdKy"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "5A9E8CA8345EE274E4B5D769F6A8D6B864B80D207610C662980B7459C25168AD",
+       "tx": {
+        "Account": "rPVMhWBsfF9iMXYj3aAzJVkPDTFNSyWdKy"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "xrp-deleted": {
+  "at": "2026-12-25T16:19:28.286Z",
+  "answers": {
+   "https://xrplcluster.com/ {\"method\":\"ledger\",\"params\":[{\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "ledger": {
+      "close_time_iso": "2026-12-25T16:19:21Z",
+      "ledger_index": "109232028"
+     }
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_info\",\"params\":[{\"account\":\"r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1\",\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "error": "actNotFound"
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_tx\",\"params\":[{\"account\":\"r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1\",\"forward\":true,\"limit\":20,\"ledger_index_min\":-1}]}": {
+    "result": {
+     "transactions": [
+      {
+       "hash": "B25B3EAD9763A649CED8FE63175800119D818D52F2DA706BEF466394C8A13013",
+       "tx": {
+        "Account": "r9xhTxTH2Wzp35vU4B1vFoWwR5eHLpgxGR"
+       },
+       "meta": {
+        "AffectedNodes": [
+         {
+          "CreatedNode": {
+           "LedgerEntryType": "AccountRoot",
+           "NewFields": {
+            "Account": "r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1",
+            "Sequence": 104300267
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "hash": "19EA3841FE5E0143593E71E5E15894BD2E77D0F11B92D0F82BCBFC2A8D00825B",
+       "tx": {
+        "Account": "r9d7SBJAcfjzhP87CJb4aWrK7Z7dXj73TT"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "A6FEF446B89700B7B9112E99CE7104BE2324073F3D0980B8B57DD4A46D6B384F",
+       "tx": {
+        "Account": "r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "D05E7E9D6E4B6BD590B8CD463770324D1D8055AA9199E31BAF2E41C15ED549B0",
+       "tx": {
+        "Account": "r9xhTxTH2Wzp35vU4B1vFoWwR5eHLpgxGR"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "8A01A232FB3DA57D915DCE8F6BE870EB00A009011ADA78C8EFB3221AECC8151A",
+       "tx": {
+        "Account": "r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      },
+      {
+       "hash": "49AADF2FF6B258E5793E5C0CE6970AFD69DC45D01AE1E9D50ADB3B0ADFCFFFC1",
+       "tx": {
+        "Account": "r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1"
+       },
+       "meta": {
+        "AffectedNodes": [
+         {
+          "CreatedNode": {
+           "LedgerEntryType": "AccountRoot",
+           "NewFields": {
+            "Account": "rmmJA1k8uPdPpTCbUfaB4M5mQa9JPcCYg",
+            "Sequence": 104300279
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "xrp-received": {
+  "at": "2026-12-25T16:19:35.542Z",
+  "answers": {
+   "https://xrplcluster.com/ {\"method\":\"account_tx\",\"params\":[{\"account\":\"r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH\",\"forward\":true,\"limit\":20,\"ledger_index_min\":-1}]}": {
+    "result": {
+     "transactions": [
+      {
+       "hash": "C23F72C3D9848D68759759023F15825660E48E5E5BFE07438538989E676FD32F",
+       "tx": {
+        "Account": "rNUhybf9aVZ4MPKw1yiTeyfTfkHMJ7WAnd"
+       },
+       "meta": {
+        "AffectedNodes": [
+         {
+          "CreatedNode": {
+           "LedgerEntryType": "AccountRoot",
+           "NewFields": {
+            "Account": "r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH",
+            "Sequence": 109230187
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "hash": "2DADA6FDD84318E6377069592850A8A62C1D29A82EE2EA6F7257CD7172FCC253",
+       "tx": {
+        "Account": "rNzocJ9L3AV9XFnEGJejBFqR6Vw56F7rY"
+       },
+       "meta": {
+        "AffectedNodes": []
+       }
+      }
+     ]
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_info\",\"params\":[{\"account\":\"r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH\",\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "account_data": {
+      "Account": "r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH",
+      "Sequence": 109230187,
+      "Balance": "50000010"
+     }
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"ledger\",\"params\":[{\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "ledger": {
+      "close_time_iso": "2026-12-25T16:19:31Z",
+      "ledger_index": "109232030"
+     }
+    }
+   }
+  }
+ },
+ "xrp-unused": {
+  "at": "2026-12-25T16:19:42.562Z",
+  "answers": {
+   "https://xrplcluster.com/ {\"method\":\"account_info\",\"params\":[{\"account\":\"rKgXxF6pfSLVLxkBxF57sLNFbZeccM9H5e\",\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "error": "actNotFound"
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"account_tx\",\"params\":[{\"account\":\"rKgXxF6pfSLVLxkBxF57sLNFbZeccM9H5e\",\"forward\":true,\"limit\":20,\"ledger_index_min\":-1}]}": {
+    "result": {
+     "transactions": []
+    }
+   },
+   "https://xrplcluster.com/ {\"method\":\"ledger\",\"params\":[{\"ledger_index\":\"validated\"}]}": {
+    "result": {
+     "ledger": {
+      "close_time_iso": "2026-12-25T16:19:40Z",
+      "ledger_index": "109232032"
+     }
+    }
+   }
+  }
+ },
+ "trx-sent": {
+  "at": "2026-12-25T16:19:49.520Z",
+  "answers": {
+   "https://api.trongrid.io/wallet/getaccount {\"address\":\"TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK\",\"visible\":true}": {
+    "address": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK",
+    "balance": 42998395041561,
+    "latest_opration_time": 1772436801000,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 1,
+     "keys": [
+      {
+       "address": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://tron-rpc.publicnode.com/wallet/getaccount {\"address\":\"TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK\",\"visible\":true}": {
+    "address": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK",
+    "balance": 42998395041561,
+    "latest_opration_time": 1772436801000,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 1,
+     "keys": [
+      {
+       "address": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://api.trongrid.io/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180188,
+      "timestamp": 1798215588000
+     }
+    }
+   },
+   "https://tron-rpc.publicnode.com/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180188,
+      "timestamp": 1798215588000
+     }
+    }
+   }
+  }
+ },
+ "trx-received": {
+  "at": "2026-12-25T16:19:56.661Z",
+  "answers": {
+   "https://api.trongrid.io/wallet/getaccount {\"address\":\"TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5\",\"visible\":true}": {
+    "address": "TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5",
+    "balance": 1000001,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 1,
+     "keys": [
+      {
+       "address": "TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://tron-rpc.publicnode.com/wallet/getaccount {\"address\":\"TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5\",\"visible\":true}": {
+    "address": "TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5",
+    "balance": 1000001,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 1,
+     "keys": [
+      {
+       "address": "TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://tron-rpc.publicnode.com/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180190,
+      "timestamp": 1798215594000
+     }
+    }
+   },
+   "https://api.trongrid.io/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180191,
+      "timestamp": 1798215597000
+     }
+    }
+   }
+  }
+ },
+ "trx-unused": {
+  "at": "2026-12-25T16:20:04.481Z",
+  "answers": {
+   "https://tron-rpc.publicnode.com/wallet/getaccount {\"address\":\"TUejxt4kGATSW8opZ6NBZUvxWMPvuHR7B8\",\"visible\":true}": {},
+   "https://api.trongrid.io/wallet/getaccount {\"address\":\"TUejxt4kGATSW8opZ6NBZUvxWMPvuHR7B8\",\"visible\":true}": {},
+   "https://tron-rpc.publicnode.com/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180193,
+      "timestamp": 1798215603000
+     }
+    }
+   },
+   "https://api.trongrid.io/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180194,
+      "timestamp": 1798215606000
+     }
+    }
+   }
+  }
+ },
+ "trx-contract": {
+  "at": "2026-12-25T16:20:12.159Z",
+  "answers": {
+   "https://tron-rpc.publicnode.com/wallet/getaccount {\"address\":\"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t\",\"visible\":true}": {
+    "address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    "type": "Contract",
+    "balance": 1101143046444
+   },
+   "https://api.trongrid.io/wallet/getaccount {\"address\":\"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t\",\"visible\":true}": {
+    "address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    "type": "Contract",
+    "balance": 1101143046444
+   },
+   "https://tron-rpc.publicnode.com/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180196,
+      "timestamp": 1798215612000
+     }
+    }
+   },
+   "https://api.trongrid.io/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180196,
+      "timestamp": 1798215612000
+     }
+    }
+   }
+  }
+ },
+ "trx-handed": {
+  "at": "2026-12-25T16:20:19.352Z",
+  "answers": {
+   "https://tron-rpc.publicnode.com/wallet/getaccount {\"address\":\"TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u\",\"visible\":true}": {
+    "address": "TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u",
+    "balance": 532092182,
+    "latest_opration_time": 1798215486000,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 2,
+     "keys": [
+      {
+       "address": "TGhDMYpznkA7tZfaAF9WQh2Ue87iCdDGkd",
+       "weight": 1
+      },
+      {
+       "address": "TSaZ31NdcF6UX5tbWJKWULttUKEJKAwu1T",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://api.trongrid.io/wallet/getaccount {\"address\":\"TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u\",\"visible\":true}": {
+    "address": "TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u",
+    "balance": 532092182,
+    "latest_opration_time": 1798215486000,
+    "owner_permission": {
+     "permission_name": "owner",
+     "threshold": 2,
+     "keys": [
+      {
+       "address": "TGhDMYpznkA7tZfaAF9WQh2Ue87iCdDGkd",
+       "weight": 1
+      },
+      {
+       "address": "TSaZ31NdcF6UX5tbWJKWULttUKEJKAwu1T",
+       "weight": 1
+      }
+     ]
+    }
+   },
+   "https://tron-rpc.publicnode.com/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180198,
+      "timestamp": 1798215618000
+     }
+    }
+   },
+   "https://api.trongrid.io/wallet/getblock {\"detail\":false}": {
+    "block_header": {
+     "raw_data": {
+      "number": 89180198,
+      "timestamp": 1798215618000
+     }
+    }
+   }
+  }
+ },
+ "ton-sent": {
+  "at": "2026-12-25T16:20:26.491Z",
+  "answers": {
+   "https://toncenter.com/api/v2/getAddressInformation?address=0%3A5e58eb716792965165546ceb64945d75fde1b50171edc71ae50b1a4de5959689": {
+    "ok": true,
+    "result": {
+     "balance": "1006612131",
+     "state": "active",
+     "sync_utime": 1798215626,
+     "block_id": {
+      "seqno": 114145385
+     },
+     "last_transaction_id": {
+      "lt": "59463815000007"
+     }
+    }
+   },
+   "https://toncenter.com/api/v2/runGetMethod {\"address\":\"0:5e58eb716792965165546ceb64945d75fde1b50171edc71ae50b1a4de5959689\",\"method\":\"get_public_key\",\"stack\":[]}": {
+    "ok": true,
+    "result": {
+     "exit_code": 0,
+     "stack": [
+      [
+       "num",
+       "0xe2d4f59180ec16b8cd70692529fc20536f53c2392eda90c50631275a097f3a10"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "ton-unused": {
+  "at": "2026-12-25T16:20:35.031Z",
+  "answers": {
+   "https://toncenter.com/api/v2/getAddressInformation?address=0%3Accec553082c6b6f70b9626449032988a52be64a4a5bc28abd2ef37f77854aef8": {
+    "ok": true,
+    "result": {
+     "balance": "0",
+     "state": "uninitialized",
+     "sync_utime": 1798215635,
+     "block_id": {
+      "seqno": 114145406
+     },
+     "last_transaction_id": {
+      "lt": "0"
+     }
+    }
+   }
+  }
+ },
+ "ton-contract": {
+  "at": "2026-12-25T16:20:42.059Z",
+  "answers": {
+   "https://toncenter.com/api/v2/getAddressInformation?address=0%3Ab113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe": {
+    "ok": true,
+    "result": {
+     "balance": "1077129543273",
+     "state": "active",
+     "sync_utime": 1798215642,
+     "block_id": {
+      "seqno": 114145424
+     },
+     "last_transaction_id": {
+      "lt": "125503576000039"
+     }
+    }
+   },
+   "https://toncenter.com/api/v2/runGetMethod {\"address\":\"0:b113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe\",\"method\":\"get_public_key\",\"stack\":[]}": {
+    "ok": true,
+    "result": {
+     "exit_code": 11,
+     "stack": [
+      [
+       "num",
+       "0x1339c"
+      ]
+     ]
+    }
+   },
+   "https://toncenter.com/api/v2/getWalletInformation?address=0%3Ab113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe": {
+    "ok": true,
+    "result": {
+     "wallet": false
+    }
+   }
+  }
+ },
+ "apt-sent": {
+  "at": "2026-12-25T16:20:52.154Z",
+  "answers": {
+   "https://aptos-rest.publicnode.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651860150",
+    "oldest_ledger_version": "8552060151",
+    "ledger_timestamp": "1798215653044600",
+    "node_role": "full_node",
+    "oldest_block_height": "1260095644",
+    "block_height": "1278261781",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": null
+   },
+   "https://api.mainnet.aptoslabs.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651860142",
+    "oldest_ledger_version": "8502060142",
+    "ledger_timestamp": "1798215653023670",
+    "node_role": "full_node",
+    "oldest_block_height": "1251876252",
+    "block_height": "1278261780",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": "6087fc038e98302a723f0811ca062869e370e109d683e3da849cdeb65ef2adfcbd066b5cb428b69ce6d7d046b1d1f387de0bd590a63cca53a0844fd9893664f5c23a8668de1ab8658fed8c95d04df21e9278566cf79ef7b2e31d1fe8ccccc7fd9a60a89a160bf8a10a609037f0329c2aeaed1f7ddaff845a524c62113aa1e49c376b6a5a6326e6f589bcd2a2384b938a160f186835068839d4d041edd7a8df1c400b6f506f2f07b27f387353de651b87e6f990afb9c2cfc5ba41affb5cef9e8d113b"
+   },
+   "https://api.mainnet.aptoslabs.com/v1/accounts/0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00": {
+    "sequence_number": "248312",
+    "authentication_key": "0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00"
+   },
+   "https://aptos-rest.publicnode.com/v1/accounts/0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00": {
+    "sequence_number": "248312",
+    "authentication_key": "0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00"
+   }
+  }
+ },
+ "apt-zero": {
+  "at": "2026-12-25T16:20:59.000Z",
+  "answers": {
+   "https://aptos-rest.publicnode.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651861022",
+    "oldest_ledger_version": "8552061029",
+    "ledger_timestamp": "1798215659805860",
+    "node_role": "full_node",
+    "oldest_block_height": "1260095811",
+    "block_height": "1278261953",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": null
+   },
+   "https://aptos-rest.publicnode.com/v1/accounts/0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed": {
+    "sequence_number": "0",
+    "authentication_key": "0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed"
+   },
+   "https://api.mainnet.aptoslabs.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651861049",
+    "oldest_ledger_version": "8502061049",
+    "ledger_timestamp": "1798215659921205",
+    "node_role": "full_node",
+    "oldest_block_height": "1251876385",
+    "block_height": "1278261957",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": "6087fc038e98302a723f0811ca062869e370e109d683e3da849cdeb65ef2adfcbd066b5cb428b69ce6d7d046b1d1f387de0bd590a63cca53a0844fd9893664f5c23a8668de1ab8658fed8c95d04df21e9278566cf79ef7b2e31d1fe8ccccc7fd9a60a89a160bf8a10a609037f0329c2aeaed1f7ddaff845a524c62113aa1e49c376b6a5a6326e6f589bcd2a2384b938a160f186835068839d4d041edd7a8df1c400b6f506f2f07b27f387353de651b87e6f990afb9c2cfc5ba41affb5cef9e8d113b"
+   },
+   "https://api.mainnet.aptoslabs.com/v1/accounts/0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed": {
+    "sequence_number": "0",
+    "authentication_key": "0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed"
+   },
+   "https://api.mainnet.aptoslabs.com/v1/accounts/0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed/resource/0x1::object::ObjectCore": {
+    "$404": {
+     "message": "Resource not found by Address(0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed), Struct tag(0x1::object::ObjectCore) and Ledger version(8651861079)",
+     "error_code": "resource_not_found",
+     "vm_error_code": null
+    }
+   }
+  }
+ },
+ "apt-rekey": {
+  "at": "2026-12-25T16:21:06.062Z",
+  "answers": {
+   "https://api.mainnet.aptoslabs.com/v1/accounts/0x9a77147bad715dcfa5899c591e37310a0e587b05d4ad96d59db310c0d1cf36e5": {
+    "sequence_number": "9021",
+    "authentication_key": "0x9bb0eda169c10d09c042733125bd43a5ddc16fde27af994b884fd63445ac945d"
+   },
+   "https://aptos-rest.publicnode.com/v1/accounts/0x9a77147bad715dcfa5899c591e37310a0e587b05d4ad96d59db310c0d1cf36e5": {
+    "sequence_number": "9021",
+    "authentication_key": "0x9bb0eda169c10d09c042733125bd43a5ddc16fde27af994b884fd63445ac945d"
+   },
+   "https://aptos-rest.publicnode.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651862050",
+    "oldest_ledger_version": "8552062064",
+    "ledger_timestamp": "1798215667019912",
+    "node_role": "full_node",
+    "oldest_block_height": "1260096046",
+    "block_height": "1278262147",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": null
+   },
+   "https://api.mainnet.aptoslabs.com/v1": {
+    "chain_id": 1,
+    "epoch": "18490",
+    "ledger_version": "8651862037",
+    "oldest_ledger_version": "8502062038",
+    "ledger_timestamp": "1798215666895542",
+    "node_role": "full_node",
+    "oldest_block_height": "1251876504",
+    "block_height": "1278262145",
+    "git_hash": "60d1bfb40e3bd9f47484669db7805730fa0f868e",
+    "encryption_key": "6087fc038e98302a723f0811ca062869e370e109d683e3da849cdeb65ef2adfcbd066b5cb428b69ce6d7d046b1d1f387de0bd590a63cca53a0844fd9893664f5c23a8668de1ab8658fed8c95d04df21e9278566cf79ef7b2e31d1fe8ccccc7fd9a60a89a160bf8a10a609037f0329c2aeaed1f7ddaff845a524c62113aa1e49c376b6a5a6326e6f589bcd2a2384b938a160f186835068839d4d041edd7a8df1c400b6f506f2f07b27f387353de651b87e6f990afb9c2cfc5ba41affb5cef9e8d113b"
+   }
+  }
+ },
+ "xtz-sent": {
+  "at": "2026-12-25T16:21:12.945Z",
+  "answers": {
+   "https://api.tzkt.io/v1/accounts/tz1WMUrSiFpbmNSABtHdDUh8D7JJnspbDAao": {
+    "address": "tz1WMUrSiFpbmNSABtHdDUh8D7JJnspbDAao",
+    "type": "user",
+    "revealed": true,
+    "numReveals": 1,
+    "balance": 24148275
+   },
+   "https://api.tzkt.io/v1/head": {
+    "level": 16396529,
+    "timestamp": "2026-12-25T16:21:10Z",
+    "synced": true
+   }
+  }
+ },
+ "xtz-emptied": {
+  "at": "2026-12-25T16:21:20.370Z",
+  "answers": {
+   "https://api.tzkt.io/v1/head": {
+    "level": 16396530,
+    "timestamp": "2026-12-25T16:21:16Z",
+    "synced": true
+   },
+   "https://api.tzkt.io/v1/accounts/tz1Maw221b2vH7KSgiWSSP4sZQaYxqK8RqEz": {
+    "address": "tz1Maw221b2vH7KSgiWSSP4sZQaYxqK8RqEz",
+    "type": "user",
+    "revealed": false,
+    "numReveals": 1,
+    "balance": 0
+   }
+  }
+ },
+ "xtz-received": {
+  "at": "2026-12-25T16:23:17.599Z",
+  "answers": {
+   "https://api.tzkt.io/v1/head": {
+    "level": 16396550,
+    "timestamp": "2026-12-25T16:23:16Z",
+    "synced": true
+   },
+   "https://api.tzkt.io/v1/accounts/tz1iuiRzCwm2s8HXN72jHj3LfY5VsCeeX8Vb": {
+    "address": "tz1iuiRzCwm2s8HXN72jHj3LfY5VsCeeX8Vb",
+    "type": "user",
+    "revealed": false,
+    "numReveals": 0,
+    "balance": 99903000
+   }
+  }
+ },
+ "xtz-unused": {
+  "at": "2026-12-25T16:21:35.055Z",
+  "answers": {
+   "https://api.tzkt.io/v1/accounts/tz1eKZewZEk25meNSKULn25SGTVZxpJcwHrr": {
+    "address": "tz1eKZewZEk25meNSKULn25SGTVZxpJcwHrr",
+    "type": "empty"
+   },
+   "https://api.tzkt.io/v1/head": {
+    "level": 16396533,
+    "timestamp": "2026-12-25T16:21:34Z",
+    "synced": true
+   }
+  }
+ },
+ "atom-sent": {
+  "at": "2026-12-25T16:21:42.407Z",
+  "answers": {
+   "https://cosmos-rest.publicnode.com/cosmos/auth/v1beta1/accounts/cosmos1h9ymfm2fxrqgd257dlw5nku3jgqjgpl59sm5ns": {
+    "account": {
+     "@type": "/cosmos.auth.v1beta1.BaseAccount",
+     "address": "cosmos1h9ymfm2fxrqgd257dlw5nku3jgqjgpl59sm5ns",
+     "pub_key": {
+      "@type": "/cosmos.crypto.secp256k1.PubKey",
+      "key": "A0ZluqHkOusR5dfwDxknZrXwn9uClAdCC4JRR1WJdnNT"
+     },
+     "account_number": "18236",
+     "sequence": "29030"
+    }
+   },
+   "https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/latest": {
+    "block": {
+     "header": {
+      "height": "34497245",
+      "time": "2026-12-25T16:21:36.931648166Z"
+     }
+    }
+   }
+  }
+ },
+ "atom-received": {
+  "at": "2026-12-25T16:21:49.366Z",
+  "answers": {
+   "https://cosmos-rest.publicnode.com/cosmos/auth/v1beta1/accounts/cosmos1v7xrfzjd6alhsdqrx5aralty5cvcpn8gnuxn23": {
+    "account": {
+     "@type": "/cosmos.auth.v1beta1.BaseAccount",
+     "address": "cosmos1v7xrfzjd6alhsdqrx5aralty5cvcpn8gnuxn23",
+     "pub_key": null,
+     "account_number": "3788221",
+     "sequence": "0"
+    }
+   },
+   "https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/latest": {
+    "block": {
+     "header": {
+      "height": "34497246",
+      "time": "2026-12-25T16:21:42.725809556Z"
+     }
+    }
+   }
+  }
+ },
+ "atom-unused": {
+  "at": "2026-12-25T16:21:56.353Z",
+  "answers": {
+   "https://cosmos-rest.publicnode.com/cosmos/auth/v1beta1/accounts/cosmos1enk92vyzc6m0wzukyezfqv5c3fftue9yw3spuu": {
+    "$404": {
+     "code": 5,
+     "message": "account cosmos1enk92vyzc6m0wzukyezfqv5c3fftue9yw3spuu not found",
+     "details": []
+    }
+   },
+   "https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/latest": {
+    "block": {
+     "header": {
+      "height": "34497248",
+      "time": "2026-12-25T16:21:54.566126201Z"
+     }
+    }
+   }
+  }
+ },
+ "atom-module": {
+  "at": "2026-12-25T16:22:03.431Z",
+  "answers": {
+   "https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/latest": {
+    "block": {
+     "header": {
+      "height": "34497249",
+      "time": "2026-12-25T16:21:56.378482379Z"
+     }
+    }
+   },
+   "https://cosmos-rest.publicnode.com/cosmos/auth/v1beta1/accounts/cosmos1fl48vsnmsdzcv85q5d2q4z5ajdha8yu34mf0eh": {
+    "account": {
+     "@type": "/cosmos.auth.v1beta1.ModuleAccount",
+     "base_account": {
+      "address": "cosmos1fl48vsnmsdzcv85q5d2q4z5ajdha8yu34mf0eh",
+      "pub_key": null,
+      "account_number": "25184",
+      "sequence": "0"
+     },
+     "name": "bonded_tokens_pool",
+     "permissions": [
+      "burner",
+      "staking"
+     ]
+    }
+   }
+  }
+ },
+ "algo-sent": {
+  "at": "2026-12-25T16:22:10.772Z",
+  "answers": {
+   "https://mainnet-idx.4160.nodely.dev/v2/accounts/JWTTOHXZ7THVWETN2ILN3R4BNX45MNFK35PGDBAWILD7CAQL57HK2P74X4?include-all=true&exclude=all": {
+    "account": {
+     "address": "JWTTOHXZ7THVWETN2ILN3R4BNX45MNFK35PGDBAWILD7CAQL57HK2P74X4",
+     "amount": 843118083914,
+     "amount-without-pending-rewards": 843118083914,
+     "created-at-round": 45126377,
+     "deleted": false,
+     "min-balance": 100000,
+     "pending-rewards": 0,
+     "reward-base": 218288,
+     "rewards": 0,
+     "round": 68217366,
+     "sig-type": "sig",
+     "status": "Offline",
+     "total-apps-opted-in": 0,
+     "total-assets-opted-in": 0,
+     "total-box-bytes": 0,
+     "total-boxes": 0,
+     "total-created-apps": 0,
+     "total-created-assets": 0
+    },
+    "current-round": 68217366
+   }
+  }
+ },
+ "algo-pq": {
+  "at": "2026-12-25T16:22:17.569Z",
+  "answers": {
+   "https://mainnet-idx.4160.nodely.dev/v2/accounts/PPF57PQNUKYUGNH7SENJFOJFFD7T2QFFCWDKAZ2TCPCURLS6QU7NRFNN7Y?include-all=true&exclude=all": {
+    "account": {
+     "address": "PPF57PQNUKYUGNH7SENJFOJFFD7T2QFFCWDKAZ2TCPCURLS6QU7NRFNN7Y",
+     "amount": 997014,
+     "amount-without-pending-rewards": 997014,
+     "created-at-round": 64318850,
+     "deleted": false,
+     "min-balance": 100000,
+     "pending-rewards": 0,
+     "reward-base": 218288,
+     "rewards": 0,
+     "round": 68217369,
+     "sig-type": "pqsig",
+     "status": "Offline",
+     "total-apps-opted-in": 0,
+     "total-assets-opted-in": 0,
+     "total-box-bytes": 0,
+     "total-boxes": 0,
+     "total-created-apps": 0,
+     "total-created-assets": 0
+    },
+    "current-round": 68217369
+   }
+  }
+ },
+ "algo-to-pq": {
+  "at": "2026-12-25T16:22:24.475Z",
+  "answers": {
+   "https://mainnet-idx.4160.nodely.dev/v2/accounts/YFH6HA5UIHNI6MZXYVATDIGAWXIU64FJ2YYTTMQEQRVDN7U3MBD7WDQK24?include-all=true&exclude=all": {
+    "account": {
+     "address": "YFH6HA5UIHNI6MZXYVATDIGAWXIU64FJ2YYTTMQEQRVDN7U3MBD7WDQK24",
+     "amount": 13695014,
+     "amount-without-pending-rewards": 13695014,
+     "auth-addr": "NQQTVNGH2F7N3QUWBAFT5XTHCTIEDOHK3YFZREN4R62JG3Y7EXKNKZOHGQ",
+     "created-at-round": 64661262,
+     "deleted": false,
+     "min-balance": 300000,
+     "pending-rewards": 0,
+     "reward-base": 218288,
+     "rewards": 0,
+     "round": 68217371,
+     "sig-type": "pqsig",
+     "status": "Offline",
+     "total-apps-opted-in": 0,
+     "total-assets-opted-in": 2,
+     "total-box-bytes": 0,
+     "total-boxes": 0,
+     "total-created-apps": 0,
+     "total-created-assets": 0
+    },
+    "current-round": 68217371
+   }
+  }
+ },
+ "algo-multisig": {
+  "at": "2026-12-25T16:22:31.325Z",
+  "answers": {
+   "https://mainnet-idx.4160.nodely.dev/v2/accounts/3V2MC7WJGAFU2EHWBHEETIMJVFJNAT4KKWVPOMJFJIM6ZPWEJRJ4POTXGI?include-all=true&exclude=all": {
+    "account": {
+     "address": "3V2MC7WJGAFU2EHWBHEETIMJVFJNAT4KKWVPOMJFJIM6ZPWEJRJ4POTXGI",
+     "amount": 805418,
+     "amount-without-pending-rewards": 805418,
+     "created-at-round": 0,
+     "deleted": false,
+     "min-balance": 100000,
+     "pending-rewards": 0,
+     "reward-base": 218288,
+     "rewards": 9491715905111,
+     "round": 68217374,
+     "sig-type": "msig",
+     "status": "Offline",
+     "total-apps-opted-in": 0,
+     "total-assets-opted-in": 0,
+     "total-box-bytes": 0,
+     "total-boxes": 0,
+     "total-created-apps": 0,
+     "total-created-assets": 0
+    },
+    "current-round": 68217374
+   }
+  }
+ },
+ "algo-app": {
+  "at": "2026-12-25T16:22:38.106Z",
+  "answers": {
+   "https://mainnet-idx.4160.nodely.dev/v2/accounts/XSKED5VKZZCSYNDWXZJI65JM2HP7HZFJWCOBIMOONKHTK5UVKENBNVDEYM?include-all=true&exclude=all": {
+    "account": {
+     "address": "XSKED5VKZZCSYNDWXZJI65JM2HP7HZFJWCOBIMOONKHTK5UVKENBNVDEYM",
+     "amount": 1782870676,
+     "amount-without-pending-rewards": 1782870676,
+     "created-at-round": 26051160,
+     "deleted": false,
+     "min-balance": 1771900000,
+     "pending-rewards": 0,
+     "reward-base": 218288,
+     "rewards": 0,
+     "round": 68217376,
+     "status": "Offline",
+     "total-apps-opted-in": 0,
+     "total-assets-opted-in": 17718,
+     "total-box-bytes": 0,
+     "total-boxes": 0,
+     "total-created-apps": 0,
+     "total-created-assets": 17718
+    },
+    "current-round": 68217376
+   }
+  }
+ },
+ "near-key": {
+  "at": "2026-12-25T16:22:44.973Z",
+  "answers": {
+   "https://near.api.pocket.network {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"query\",\"params\":{\"request_type\":\"view_access_key_list\",\"finality\":\"final\",\"account_id\":\"root.near\"}}": {
+    "result": {
+     "block_height": 230652773,
+     "keys": [
+      {
+       "public_key": "ed25519:bN6etqmzLFHuhdrT1Mzd2cHWH5ZjEHfFq2LdEnLZ9GD"
+      },
+      {
+       "public_key": "ed25519:6AcGRvKm3mYh2gnvoaH4Ynw3eFKdzGvk4MUuTBctdtUB"
+      }
+     ]
+    }
+   }
   }
  }
 }

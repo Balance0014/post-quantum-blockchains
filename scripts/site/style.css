@@ -2929,6 +2929,18 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .prose .adr-r .adr-w{padding:var(--sp-2) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--r-md)}
 .adr-lim{color:var(--ink-2)}.prose :is(#adr-key,#adr-who){max-width:var(--read)}
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+/* 0.7.41: a result is one sentence, its reason, two answers about the chain; the rest is folded. A choice only the reader can make has two buttons */
+.adr-q{display:grid;gap:var(--sp-2);margin:0;padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.adr-q dt{font-weight:600;color:var(--ink-2)}
+.adr-q dd{margin:0}
+.adr-q dd a{white-space:nowrap}
+.prose .adr-r :is(p,ul,dl){margin-top:0;margin-bottom:0}
+.adr-r .dsc>:not(summary){margin-top:var(--sp-2)}
+.adr-p{display:grid;gap:var(--sp-2);max-width:76ch}
+.prose .adr-p p{margin:0}
+.prose .fold-l{margin:0;border-top:1px solid var(--line)}.prose .fold-l>summary{font-size:inherit;font-weight:400;padding:var(--sp-2) 0}.fold-l>summary>.chev{margin-left:auto}.fold-l>summary b{color:var(--ink)}
+@media(max-width:640px){.prose #adr-who{margin-bottom:calc(-1*var(--sp-3))}} /* its link is 44px high for a finger; without this the card ends in a gap */
+.check-a{flex-basis:100%;margin:0}.check-a a{padding:var(--sp-2) 0}
 #adr-out:empty{display:none}
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */

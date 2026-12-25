@@ -133,6 +133,18 @@ class Search(unittest.TestCase):
                 return False
         self.assertEqual(sorted({ch for ch in text if '\u4e00' <= ch <= '\u9fff' and not big5(ch) and ch not in new}), [])
 
+    def test_an_address_of_any_chain_is_known(self):
+        """The search says where an address can be checked: one of every chain the address check knows, and never the name of a scheme."""
+        yes = [x['input'] for x in json.loads((ROOT / 'tests' / 'address_examples.json').read_text())['examples']] + ['0.0.1234']
+        names = [n for v in self.chains for n in [v['name'], *v['aliases'], *v['hay'].split('|')]]
+        no = ['SPHINCS+-SHAKE-128s-simple', 'falcon-512-padded-shake256', 'a' * 300, 'quantum resistant ledger 2', *names]
+        self.assertGreater(len(yes), 20)
+        js = 'const S=require(process.argv[1]),q=JSON.parse(require("fs").readFileSync(0,"utf8"));process.stdout.write(JSON.stringify(q.map(S.isAddr)))'
+        p = subprocess.run(['node', '-e', js, str(ROOT / 'scripts/site/search.js')], input=json.dumps(yes + no), capture_output=True, text=True, check=True)
+        got = json.loads(p.stdout)
+        self.assertEqual([q for q, g in zip(yes, got) if not g], [])
+        self.assertEqual([q for q, g in zip(no, got[len(yes):]) if g], [])
+
     def test_same_in_both_languages(self):
         """Without a language of its own, a case gives the same Enter and the same rows on English and Chinese pages."""
         bad = []

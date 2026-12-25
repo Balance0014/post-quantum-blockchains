@@ -11,7 +11,7 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'u
 const CASES = read('address_cases.json').cases;
 const REC = read('fixtures/address-answers.json');
 const DOC = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/pages/quantum-address-check.json'), 'utf8'));
-const U = DOC.ui, HOSTS = require('../../scripts/site/address.js').HOSTS;
+const U = DOC.ui, PQAddr = require('../../scripts/site/address.js'), HOSTS = PQAddr.HOSTS;
 const by = (id) => CASES.find((c) => c.id === id);
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
 const M = 'https://mempool.space/api', B = 'https://blockstream.info/api';
@@ -30,38 +30,48 @@ async function answer(page, id, how = () => '') {
     if (h === 'odd') return route.fulfill({ status: 200, headers: CORS, contentType: 'text/html', body: '<!doctype html><title>Welcome</title>' });
     if (h === 'hang') return undefined;
     if (h && h.n !== undefined) return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(JSON.parse(body).map((x) => ({ jsonrpc: '2.0', id: x.id, result: { eth_chainId: '0x1', eth_getTransactionCount: '0x' + h.n.toString(16), eth_getCode: h.code || '0x', eth_getBalance: '0x1', eth_blockNumber: '0x1973fee' }[x.method] }))) });
-    const k = body ? `${url.replace(/\/$/, '')} ${body}` : url, hit = [k, k.replace(M, B), k.replace(B, M)].find((x) => x in rec());
+    const k = body ? `${url.replace(/\/$/, '')} ${body}` : url, hit = [k, `${url} ${body}`, k.replace(M, B), k.replace(B, M)].find((x) => x in rec());
     if (!hit) return route.fulfill({ status: 503, headers: CORS, body: '' });
+    if (rec()[hit] && rec()[hit].$404) return route.fulfill({ status: 404, headers: CORS, contentType: 'application/json', body: JSON.stringify(rec()[hit].$404) });
     return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(rec()[hit]) });
   });
   return asked;
 }
 const box = (page) => page.locator('#adr-in'), go = (page) => page.locator('#adr button[type=submit]'), title = (page) => page.locator('#adr-h'), msg = (page) => page.locator('#adr-m');
-async function check(page, text) { await box(page).fill(text); await go(page).click(); }
+async function check(page, text, as) { await box(page).fill(text); await go(page).click(); if (as) await page.locator('.adr-p button').nth((PQAddr.parse(text).pick || PQAddr.parse(text).may.map((chain) => ({ chain }))).findIndex((x) => x.chain === as)).click(); }
+const asked1 = (c) => { const p = PQAddr.parse(c.input, c.as); return p.pick ? p.pick.find((x) => x.chain === c.as) : p; };
 // everything the page shows or keeps, the box itself left out
 const elsewhere = (page) => page.evaluate(() => { const i = document.getElementById('adr-in'), v = i.value; i.value = ''; const s = document.documentElement.outerHTML + location.href + document.title + JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie + JSON.stringify(history.state); i.value = v; return s; });
 
-const HEAD = { yes: 'yes', no: 'no' };
-const headOf = (c) => (c.expect.vis === true ? HEAD.yes : c.expect.vis === false ? HEAD.no : /contract|netcode/.test(c.expect.k) ? 'contract' : c.expect.k);
+// the head of a result, as the page's own code chooses it (its words: tests/address_rules.js)
+const headOf = (c) => U.v[PQAddr.words({ chain: asked1(c).chain, type: asked1(c).type, ...c.expect }).v];
+/* a screen's worth of time: what has to be asked more slowly than a test can wait is asked at once here */
+const quick = async (page) => { await page.clock.setFixedTime(new Date()); await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...x) => st(f, ms === 10000 || ms === 1200 ? 5 : ms, ...x); }); }; // after the clock, which brings its own setTimeout
 
 test.describe('The address check', () => {
   test('Every kind of address gives its result in words, and the address stays in the box', async ({ page, u, lang }) => {
-    test.setTimeout(150000);
+    test.setTimeout(240000);
     let now = '';
+    await quick(page);
     const asked = await answer(page, () => now);
     for (const c of CASES.filter((x) => !x.expect.k.startsWith('err:'))) {
       now = c.id; asked.length = 0;
+      await page.clock.setFixedTime(REC[c.id] ? new Date(REC[c.id].at) : new Date()); // "not visible" needs data that is current: the page's clock stands where the recording was made
       await page.goto(u('quantum-address-check/'));
-      await check(page, c.input);
-      await expect(title(page), c.id).toHaveText(U.v[headOf(c)][lang]);
+      await check(page, c.input, c.as);
+      await expect(title(page), c.id).toHaveText(headOf(c)[lang]);
       await expect(page.locator('.adr-why'), c.id).not.toBeEmpty();
       await expect(page.locator('#adr-out'), c.id).not.toContainText(/\{|undefined|NaN|null/);
-      const visible = c.expect.vis !== null;
-      await expect(page.locator('.adr-r h3'), `${c.id}: what it means, what to do`).toHaveCount(visible ? 2 : 0);
-      if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[REC[c.id] && c.input.startsWith('0x') ? 'eth' : 'btc'][lang]);
+      const local = PQAddr.local(asked1(c)), chain = DOC.chains[asked1(c).chain].id;
+      if (c.expect.k !== 'burn') { // the other two answers, for every chain: can it switch, and is there anything to do today
+        await expect(page.locator('.adr-q dt'), c.id).toHaveCount(2);
+        await expect(page.locator('.adr-q a'), c.id).toHaveAttribute('href', new RegExp(`/chains/${chain}/$`));
+        await expect(page.locator('.adr-q dd b').last(), c.id).toHaveText(U.today.b[lang]);
+      }
+      if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[chain === 'ethereum' ? 'eth' : 'all'][lang]);
       expect((await elsewhere(page)).toLowerCase(), `${c.id}: the address is only in the box`).not.toContain(c.input.toLowerCase());
       expect(page.url()).toBe(SITE + u('quantum-address-check/'));
-      expect(asked.length).toBeGreaterThan(1);
+      expect(asked.length > 0, `${c.id}: asked ${asked.length}`).toBe(!local);
       for (const a of asked) expect(a.headers.referer, 'no referrer').toBeUndefined();
     }
   });
@@ -90,29 +100,34 @@ test.describe('The address check', () => {
   test('A 3… address whose keys could not be read is not a dead end: what to assume, what to do, where to go next (0.7.36)', async ({ page, u, lang }) => {
     await answer(page, 'p2sh-spent-coins', (x) => (/\/txs/.test(x) ? 'down' : ''));
     await page.goto(u('quantum-address-check/'));
-    await check(page, by('p2sh-spent-coins').input);
+    await check(page, by('p2sh-spent-coins').input, 'btc');
     await expect(title(page)).toHaveText(U.v.unread[lang]);
     await expect(page.locator('#adr-out')).toContainText(U.m.unread[lang]);
-    await expect(page.locator('.adr-r h3')).toHaveCount(2);
-    await expect(page.locator('.adr-r section li, .adr-r > ul li')).toHaveCount(2);
-    await expect(page.locator('.adr-go a')).toHaveAttribute('href', /chains\/bitcoin\/$/);
+    await expect(page.locator('.adr-r h3').first()).toHaveText(U.do[lang]);
+    await expect(page.locator('.adr-q a')).toHaveAttribute('href', /chains\/bitcoin\/$/);
     await expect(page.locator('.adr-go .share-b'), 'no finding, so nothing to share').toHaveCount(0);
   });
 
-  test('A 1… address that was never spent from says that an early payment would not be seen, and never that it holds nothing', async ({ page, u, lang }) => {
-    let now = '';
-    await answer(page, () => now);
+  test('A 1… address that was never spent from: without SoChain, the result says that an early payment would not be seen, and never that it holds nothing', async ({ page, u, lang }) => {
+    let now = '', so = 'down';
+    await answer(page, () => now, (x) => (x.includes('sochain') ? so : ''));
     for (const id of ['p2pk-block9', 'p2pkh-received', 'p2pkh-unused', 'p2wpkh-received', 'p2pk-genesis', 'p2pkh-spent-coins']) {
       now = id;
       await page.goto(u('quantum-address-check/'));
       await check(page, by(id).input);
       await expect(title(page), id).toBeVisible();
-      const early = !!by(id).expect.early;
-      await expect(page.locator('.adr-w'), id).toHaveText(early ? [U.early[lang]] : []);
-      if (early) await expect(page.locator('.adr-r'), id).toContainText(U.m.early[lang]);
-      if (early) await expect(page.locator('.adr-f'), id).not.toHaveText(/\b0 BTC/);
-      if (early) await expect(page.locator('.adr-w + h3'), 'the note stands with the finding, above everything else').toHaveCount(1);
+      const early = ['p2pk-block9', 'p2pkh-received', 'p2pkh-unused'].includes(id);
+      if (!early) { await expect(title(page), id).not.toHaveText(U.v.early[lang]); continue; }
+      await expect(title(page), id).toHaveText(U.v.early[lang]);
+      await expect(page.locator('.adr-why'), id).toHaveText(U.k.early[lang]);
+      await page.locator('#adr-out summary').click();
+      await expect(page.locator('.adr-r'), id).toContainText(U.m.early[lang]);
+      await expect(page.locator('.adr-f'), id).not.toHaveText(/\b0 BTC/);
     }
+    [now, so] = ['p2pk-block9', '']; // SoChain lists such a payment: the key is visible
+    await page.goto(u('quantum-address-check/'));
+    await check(page, by(now).input);
+    await expect(title(page)).toHaveText(U.v.yes[lang]);
   });
 
   test('Ethereum: the two sources differ, or only one answers', async ({ page, u, lang }) => {
@@ -150,7 +165,7 @@ test.describe('The address check', () => {
   test('Keys, phrases and mistakes are refused, cleared where secret, and nothing is sent', async ({ page, u, lang }) => {
     const asked = await answer(page, '');
     await page.goto(u('quantum-address-check/'));
-    for (const c of CASES.filter((x) => x.expect.k.startsWith('err:'))) {
+    for (const c of CASES.filter((x) => x.expect.k.startsWith('err:') && x.expect.k !== 'err:pick')) {
       const e = c.expect.k.slice(4);
       await check(page, c.input);
       await expect(msg(page), c.id).toHaveText(U.e[e][lang]);
@@ -163,6 +178,46 @@ test.describe('The address check', () => {
     await go(page).click();
     await expect(msg(page)).toHaveText(U.e.empty[lang]);
     expect(asked).toEqual([]);
+  });
+
+  test('A text that is an address on two chains: the reader chooses, and 64 digits are cleared before that (0.7.41)', async ({ page, u, lang }) => {
+    const asked = await answer(page, '');
+    await page.goto(u('quantum-address-check/'));
+    const pick = page.locator('.adr-p');
+    await check(page, by('pick-3').input);
+    await expect(pick.locator('p').first()).toHaveText(U.pick.two[lang]);
+    await expect(pick.locator('button')).toHaveText(lang === 'zh' ? ['比特币', '莱特币'] : ['Bitcoin', 'Litecoin']);
+    await expect(pick).toBeInViewport({ ratio: 1 });
+    expect(asked).toEqual([]);
+    const c = by('near-implicit'), hex = c.input; // a private key looks the same
+    await check(page, hex);
+    await expect(box(page)).toHaveValue('');
+    await expect(msg(page)).toHaveText(U.e.secret[lang]);
+    await expect(pick.locator('p').first()).toHaveText(U.pick.may[lang]);
+    await expect(pick).toBeInViewport({ ratio: 1 });
+    expect(await elsewhere(page)).not.toContain(hex);
+    await pick.locator('button').first().click();
+    await expect(title(page)).toHaveText(U.v.self[lang]);
+    expect(asked, 'NEAR: the 64 digits are the key, nobody is asked').toEqual([]);
+    await box(page).fill('');
+    await check(page, hex);
+    await box(page).fill('x'); // typing something else takes the choice away
+    await expect(pick).toHaveCount(0);
+  });
+
+  test('On a phone the three answers are on one screen (0.7.41)', async ({ page, u, phone }) => {
+    test.skip(!phone, 'a phone’s question');
+    await page.setViewportSize({ width: 390, height: 664 }); // Safari with its toolbars
+    let now = ''; await answer(page, () => now); await quick(page);
+    for (const id of ['p2sh-spent-coins', 'eth-sent', 'eth-never-sent', 'xrp-sent', 'sol-wallet', 'dot-account', 'hbar-account', 'sui-account', 'algo-pq', 'apt-zero']) {
+      now = id; const c = by(id); await page.clock.setFixedTime(REC[id] ? new Date(REC[id].at) : new Date());
+      await page.goto(u('quantum-address-check/'));
+      await check(page, c.input, c.as);
+      await expect(title(page), id).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.adr-q'), id).toBeVisible();
+      const low = await page.locator('.adr-q').evaluate((e) => e.getBoundingClientRect().bottom - innerHeight), top = await title(page).evaluate((e) => e.getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
+      expect(low, `${id}: the third answer ends on the screen`).toBeLessThanOrEqual(0); expect(top, `${id}: the header does not cover the head`).toBeGreaterThanOrEqual(0);
+    }
   });
 
   test('A pasted key is cleared at once, before the button', async ({ page, u, lang, browserName }) => {
@@ -201,7 +256,7 @@ test.describe('The address check', () => {
     await expect(pop).toBeVisible();
     await expect(pop.locator('.sp-img[data-ready="1"] img'), 'the image is drawn').toBeVisible({ timeout: 15000 });
     const text = await pop.locator('.sp-txt pre').textContent();
-    expect(text).toContain(lang === 'zh' ? '公钥已经公开在链上' : 'already visible on chain');
+    expect(text).toContain(lang === 'zh' ? '我查了一个比特币地址：公钥已经公开在链上' : 'I checked a Bitcoin address: its public key is already visible on chain');
     expect(text).toContain('/quantum-address-check/');
     const all = decodeURIComponent(await pop.evaluate((p) => p.outerHTML));
     expect(all).not.toContain(c.input);
@@ -239,7 +294,7 @@ test.describe('The address check', () => {
     await expect(box(page)).toBeFocused();
     await page.keyboard.type(by('p2tr-coins').input);
     await page.keyboard.press('Enter');
-    await expect(title(page)).toHaveText(U.v.yes[lang]);
+    await expect(title(page)).toHaveText(U.v.self[lang]);
     await expect(title(page)).toBeFocused();
     await expect(page.locator('.adr-r')).toHaveAttribute('aria-labelledby', 'adr-h');
     await expect(box(page)).toHaveAccessibleName(U.label[lang]);
@@ -263,7 +318,7 @@ test.describe('The address check', () => {
       expect(await page.evaluate(() => [...document.querySelectorAll('#adr *, .adr-r *')].filter((e) => { const r = e.getBoundingClientRect(), b = e.closest('#adr, .adr-r').getBoundingClientRect(); return r.width && (r.right > b.right + 0.5 || r.left < b.left - 0.5); }).map((e) => e.className || e.tagName)), `${width} px`).toEqual([]);
     }
     await page.setViewportSize(size);
-    if (phone) for (const s of ['.adr-go .share-b', '.adr-go .btn', '#adr-out summary']) expect((await page.locator(s).first().boundingBox()).height, s).toBeGreaterThanOrEqual(40);
+    if (phone) for (const s of ['.adr-go .share-b', '#adr-out summary']) expect((await page.locator(s).first().boundingBox()).height, s).toBeGreaterThanOrEqual(40);
   });
 
   test('Without scripts: the question is answered, the form says why it cannot run and leads nowhere', async ({ browser, u, lang, isMobile, viewport }) => {
@@ -298,8 +353,8 @@ test.describe('The address check', () => {
     await expect(page.locator(`#fd-l ${link}`).first()).toBeVisible();
   });
 
-  test('Holders find it from the home page, the two chains and the common questions', async ({ page, u }) => {
-    for (const p of ['', 'chains/bitcoin/', 'chains/ethereum/', 'questions/']) {
+  test('Holders find it from the home page, the pages of its chains and the common questions', async ({ page, u }) => {
+    for (const p of ['', 'chains/bitcoin/', 'chains/ethereum/', 'chains/solana/', 'chains/tron/', 'questions/']) {
       await page.goto(u(p));
       await expect(page.locator(`main a[href$="/${u('quantum-address-check/')}"]`).first(), p).toBeVisible();
     }
