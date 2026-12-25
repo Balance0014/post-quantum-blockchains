@@ -9,7 +9,10 @@ Chinese) and Firefox (desktop, English and Chinese). CI runs the same projects o
 
 A file whose result cannot differ by language (a press, a sort, Back, a download) is named in `ONE_LANGUAGE` in
 `playwright.config.js` and runs in four of the eight, which between them hold both languages, both screens and all three
-engines. `E2E_ALL=1` runs it in any project you name.
+engines. `E2E_ALL=1` runs it in any project you name. A single test or group in another file that has no words to check
+(a press, Back, Tab) says `test.skip(secondLanguage, …)` and runs in the same four.
+
+One thing is checked once: before adding a test, look for the one that already looks at that page and control, and add to it.
 
 ## Before a push: the touched pages, on all three engines
 

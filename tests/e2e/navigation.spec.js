@@ -16,7 +16,8 @@ test.describe('Navigation', () => {
     }
   });
 
-  test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone }) => {
+  test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
     await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
@@ -40,7 +41,8 @@ test.describe('Navigation', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
-  test('Back and forward between pages', async ({ page, u }) => {
+  test('Back and forward between pages', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(''));
     await page.locator('a[href$="method/"]:visible').first().click();
     await page.waitForURL('**/method/');
@@ -74,7 +76,8 @@ test.describe('Navigation', () => {
     await page.waitForURL((url) => url.pathname.endsWith(lang === 'zh' ? '/post-quantum-blockchains/method/' : '/zh/method/'));
   });
 
-  test('A link with filters opens the table filtered and sorted', async ({ page, u }) => {
+  test('A link with filters opens the table filtered and sorted', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('#chains?cat=needs_upgrade&stage=1&sort=name'));
     await expect(page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.fbtn[data-k="stage"][data-v="1"]')).toHaveAttribute('aria-pressed', 'true');
@@ -84,7 +87,8 @@ test.describe('Navigation', () => {
     expect(n).toBeGreaterThan(0);
   });
 
-  test('A search with no match says so, says how else to search and offers a listing request', async ({ page, u }) => {
+  test('A search with no match says so, says how else to search and offers a listing request', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('#chains?q=zzqqxx'));
     await expect(page.locator('#q')).toHaveValue('zzqqxx');
     const box = page.locator('#tbody .ei');
@@ -93,16 +97,8 @@ test.describe('Navigation', () => {
     await expect(box.locator('a[href*="new-project"]')).toHaveCount(1);
   });
 
-  test('"Check a coin" with no match gives the same help', async ({ page, u }) => {
-    await page.goto(u(''));
-    await page.locator('#check-q').fill('zzqqxx');
-    await page.locator('#check-q').press('Enter');
-    const x = page.locator('#check-x');
-    await expect(x).toContainText('zzqqxx');
-    await expect(x.locator('a[href*="new-project"]')).toHaveCount(1);
-  });
-
-  test('A link with a search opens the table searched', async ({ page, u }) => {
+  test('A link with a search opens the table searched', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('#chains?q=falcon'));
     await expect(page.locator('#q')).toHaveValue('falcon');
     await expect(page.locator('#tbody tr.row[data-id="algorand"]')).toBeVisible();
@@ -112,10 +108,10 @@ test.describe('Navigation', () => {
     ['home chains table', '#chains', 'chains'],
     ['milestone month chart', 'milestones/#fig-months', 'fig-months'],
     ['method NIST table', 'method/#nist', 'nist'],
-    ['chain embed section', 'chains/bitcoin/#d-embed', 'd-embed'],
     ['data page API section', 'data/#api', 'api'],
   ]) {
-    test(`A link to a section opens there: ${label}`, async ({ page, u }) => {
+    test(`A link to a section opens there: ${label}`, async ({ page, u, secondLanguage }) => {
+      test.skip(secondLanguage, 'no words here: one language is enough');
       await page.goto(u(path));
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
     });

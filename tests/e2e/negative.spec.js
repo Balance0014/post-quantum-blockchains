@@ -25,6 +25,7 @@ test.describe('Check a coin with input it cannot match', () => {
     await expect(page.locator('#check-x')).toBeVisible();
     await expect(page.locator('#check-x')).not.toHaveText('');
     await expect(page.locator('#check-x')).toContainText('qzxqzxqzx');
+    await expect(page.locator('#check-x a[href*="new-project"]')).toHaveCount(1);
   });
 
   test('300 characters: handled without a script error, and the page does not scroll sideways', async ({ page }) => {
@@ -106,13 +107,6 @@ test.describe('Pages that do not exist', () => {
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   });
 
-  test('the 404 page search finds a chain from the missing address and from a typed word', async ({ page, u }) => {
-    await page.goto(u('chains/bitcoin-typo/'));
-    await page.locator('.nf-l:visible input').fill('bitcoin');
-    await page.locator('.nf-l:visible button[type=submit]').click();
-    await page.waitForURL('**/chains/bitcoin/');
-  });
-
   test('the 404 page with a word that matches nothing says so', async ({ page, u }) => {
     await page.goto(u('chains/zzqqxxnone/'));
     await page.locator('.nf-l:visible input').fill('zzqqxxnone');
@@ -179,14 +173,6 @@ test.describe('When data or scripts are missing', () => {
     await expect(page.locator('#active [data-unset]')).toHaveCount(1);
   });
 
-  test('the script file fails to load: the page is not white, it shows the table (written ahead of time) and the data links', async ({ page, u }) => {
-    await page.route('**/assets/app.js*', (route) => route.abort());
-    await page.goto(u(''));
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
-    expect((await page.locator('main').innerText()).length).toBeGreaterThan(500);
-    await expect(page.locator('a[href$="chains.csv"], a[href*="/data/"]').first()).toBeAttached();
-  });
 });
 
 test.describe('JavaScript turned off', () => {

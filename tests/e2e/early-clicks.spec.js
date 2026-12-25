@@ -82,6 +82,11 @@ test.describe('app.js that does not come', () => {
     await tap(page, '.fbtn[data-k="stage"][data-v="3"]');
     await expect(page.locator('html')).toHaveAttribute('data-app', 'failed', { timeout: 15000 });
     await expect(page.locator('#pq-fail')).toBeVisible();
+    // the page is not white: its title, the table written ahead of time and the data links are there
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    expect((await page.locator('main').innerText()).length).toBeGreaterThan(500);
+    await expect(page.locator('a[href$="chains.csv"], a[href*="/data/"]').first()).toBeAttached();
     await expect(page.locator('.fbtn[data-k="stage"][data-v="3"]').first()).toHaveAttribute('aria-pressed', 'false');
     await page.locator('a[href*="/method/"]').first().evaluate((a) => a.click());
     await expect(page).toHaveURL(/\/method\//);

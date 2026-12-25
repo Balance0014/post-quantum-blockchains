@@ -68,7 +68,10 @@ test.describe('Downloads and copies', () => {
         await reveal(page, el);
         const wait = page.waitForEvent('download', { timeout: 15_000 });
         if (await el.isVisible()) await el.click(); else await el.evaluate((a) => a.click());
-        await checkFile(page, await wait);
+        const dl = await wait;
+        await checkFile(page, dl);
+        // the saved attention chart keeps the watermark under its data, not only the name in a corner
+        if (await el.getAttribute('data-att-dl') === 'svg') expect(fs.readFileSync(await dl.path(), 'utf8'), 'the saved chart has its watermark').toContain('wm-c-svg');
         // Chromium ignores the eleventh download within one second; a reader never clicks that fast, a fast machine does
         await page.waitForTimeout(120);
       }
@@ -93,7 +96,8 @@ test.describe('Downloads and copies', () => {
     test(`/${p}: every copy button gives the reader its text`, async ({ page, u, browserName }) => {
       await page.goto(u(p));
       const btns = page.locator('[data-copy], [data-copy-feed]');
-      const n = await btns.count();
+      const n = await btns.count(), copied = [];
+      if (p === 'chains/bitcoin/' || p === 'data/') expect(n, 'the embed code has its copy buttons').toBeGreaterThan(0);
       for (let i = 0; i < n; i++) {
         const b = btns.nth(i);
         await reveal(page, b);
@@ -103,11 +107,18 @@ test.describe('Downloads and copies', () => {
         if (browserName === 'chromium') {
           const got = () => page.evaluate(() => navigator.clipboard.readText().then((t) => t.trim()));
           if (want) await expect.poll(got).toBe(want); else await expect.poll(got).not.toBe('');
+          copied.push(await got());
+          // a snippet's button says it copied, on itself and in the note beside it
+          if (want) {
+            await expect(b, 'this button shows it copied').toHaveClass(/\bdone\b/);
+            await expect(page.locator('#pop'), 'the "Copied" note next to the button').toHaveText(/^(Copied|已复制)$/);
+          }
         } else {
           // WebKit and Firefox may refuse the clipboard to a script; then the text is selected for the reader instead
           await expect.poll(() => b.evaluate((x) => x.classList.contains('done') || getSelection().toString().trim().length > 0)).toBe(true);
         }
       }
+      if (p === 'chains/bitcoin/' && browserName === 'chromium') expect(copied.join('\n'), "a chain page's code is about that chain").toContain('chains/bitcoin/');
     });
   }
 });

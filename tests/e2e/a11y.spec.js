@@ -57,14 +57,17 @@ test.describe('Keyboard only', () => {
     await expect(b).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('the first Tab on any page offers a way past the menu', async ({ page, u, phone }) => {
+  test('the first Tab on any page offers "Skip to content", which moves focus past the menu to the content', async ({ page, u, phone }) => {
     test.skip(phone, 'no keyboard on a phone');
     for (const p of ['', 'chains/bitcoin/', 'method/']) {
       await page.goto(u(p));
       await page.keyboard.press('Tab');
-      const first = await page.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, href: a.getAttribute('href') || '', text: (a.textContent || '').trim() }; });
-      expect(first.tag, `first stop on /${p}`).toBe('A');
-      expect(first.text.length, `the first stop on /${p} has a name`).toBeGreaterThan(0);
+      const s = page.locator('a.skip');
+      await expect(s, `first stop on /${p}`).toBeFocused();
+      await expect(s).toBeInViewport();
+      await expect(s, `the first stop on /${p} has a name`).toHaveText(/\S/);
+      await page.keyboard.press('Enter');
+      await expect(page.locator('main#main'), `/${p}: focus is in the content`).toBeFocused();
     }
   });
 });

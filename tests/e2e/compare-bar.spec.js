@@ -45,7 +45,8 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     expect(await page.locator('table.cmp tbody tr').first().locator('td').first().evaluate((e) => getComputedStyle(e, '::before').content)).toMatch(/Bitcoin|比特币/);
   });
 
-  test('Adding a chain: the others glide and the new column fades in, within 200 ms, with transform and opacity only; then nothing is left on the cells', async ({ page, u }) => {
+  test('Adding a chain: the others glide and the new column fades in, within 200 ms, with transform and opacity only; then nothing is left on the cells', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('compare/?c=bitcoin,ethereum'));
     await page.evaluate(() => {
       window.__log = [];
@@ -68,7 +69,8 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     expect(await page.evaluate(() => document.querySelectorAll('table.cmp [data-c][style]').length), 'nothing left behind').toBe(0);
   });
 
-  test('Removing a chain: its column fades out first, the rest close the gap; reduced motion changes it at once with no style left', async ({ page, u }) => {
+  test('Removing a chain: its column fades out first, the rest close the gap; reduced motion changes it at once with no style left', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('compare/?c=bitcoin,ethereum,near'));
     // the fading class is on the column for only 100 ms: the page itself writes down when it came and how many columns there were then (asking from outside misses it on a slow machine)
     await page.evaluate(() => { window.__out = []; new MutationObserver((ms) => ms.forEach((m) => { if (m.target.matches('table.cmp thead th.cmp-out')) window.__out.push([m.target.dataset.c, document.querySelectorAll('table.cmp thead th[data-c]').length]); })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); });
