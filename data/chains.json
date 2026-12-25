@@ -18207,8 +18207,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature.",
-    "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。"
+    "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
+    "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。DFINITY 创始人还说，网络自己的签名密钥要换成抗量子加传统两种，没有说算法和日期。"
    },
    "four": {
     "today": {
@@ -18216,8 +18216,8 @@
      "zh": "ICP 账户和神经元用椭圆曲线密钥，网络的门限 BLS 签名也不抗量子。一个子网上的 ML-KEM 密钥交换只保护节点之间的通信，不保护持币人的密钥。"
     },
     "watch": {
-     "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature.",
-     "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。"
+     "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
+     "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。DFINITY 创始人还说，网络自己的签名密钥要换成抗量子加传统两种，没有说算法和日期。"
     },
     "can": {
      "en": "There is no post-quantum step to take now: the merged ML-DSA-65 code is not connected to accounts, neurons or wallets.",
@@ -18233,13 +18233,13 @@
     "zh": "2021 年的 NNS 动议把抗量子列为研究目标；2026 年 12 月，dfinity/ic 合入验证 ML-DSA-65 签名的代码，目前还没有地方用到。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "dfinity/ic merged pull request #12420: connections between nodes will prefer the hybrid X25519MLKEM768 (ML-KEM) key exchange by default. On 23 December, 40 of 41 subnets still ran an earlier build without it. It encrypts traffic; signatures stay as they are.",
-    "zh": "dfinity/ic 合并 PR #12420：节点之间的连接以后默认优先用混合 X25519MLKEM768（ML-KEM）密钥交换。12 月 23 日，41 个子网里有 40 个还在运行没有它的旧版本。它加密流量，不改变签名。",
+    "date": "2026-12-18",
+    "text": "DFINITY's founder says on X that the network's own keys will be replaced with a double signature, post-quantum plus classical. He names no algorithm and no date; holders' keys are not part of it.",
+    "zh": "DFINITY 创始人在 X 上说，网络自己的密钥要换成双重签名：抗量子加传统。没有说算法和日期；不涉及持币人的密钥。",
     "pq": "core",
     "news": {
-     "en": "The Internet Computer merged a default quantum-resistant key exchange for node connections; most subnets do not run it yet.",
-     "zh": "互联网计算机合并了代码，让节点连接默认用抗量子密钥交换；多数子网还没运行这个版本。"
+     "en": "DFINITY's founder says the Internet Computer's own keys will move to a double signature, quantum-resistant plus classical.",
+     "zh": "DFINITY 创始人说，互联网计算机网络自己的密钥要换成抗量子加传统的双重签名。"
     }
    },
    "milestones": [
@@ -18328,6 +18328,25 @@
      "extra_sources": [
       "https://ic-api.internetcomputer.org/api/v3/subnets"
      ]
+    },
+    {
+     "date": "2026-12-18",
+     "type": "research",
+     "grade": "official",
+     "name": "Dominic Williams, founder of DFINITY, says on X that the key of the Network Nervous System and the keys of the subnets are being replaced with a double signature: a post-quantum threshold signature and the present classical one, so that both would have to be broken. He names no algorithm and no date. These keys sign the network's own answers, not holders' transfers.",
+     "zh": "DFINITY 创始人 Dominic Williams 在 X 上说，NNS 和各子网的密钥要换成双重签名：抗量子门限签名加上现在的传统门限签名，两样都破解才算破解。他没有说用哪种算法，也没有说哪天。这些密钥签的是网络自己给出的结果，不是持币人的转账。",
+     "status": {
+      "en": "Plan; no algorithm or date",
+      "zh": "计划；没有算法和日期"
+     },
+     "source_url": "https://x.com/dominic_w/status/2133958882758160823",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "DFINITY's founder says the Internet Computer's own keys will move to a double signature, quantum-resistant plus classical.",
+      "zh": "DFINITY 创始人说，互联网计算机网络自己的密钥要换成抗量子加传统的双重签名。"
+     }
     }
    ],
    "unverified": [
@@ -18456,8 +18475,8 @@
      "date": "2026-12-24",
      "type": "proposal",
      "grade": "primary",
-     "name": "NNS proposals and the DFINITY repositories: no design or proposal for post-quantum user signatures; the merged ML-DSA-65 code checks signatures and is not connected to anything.",
-     "zh": "NNS 提案和 DFINITY 的代码仓库：没有抗量子用户签名的设计或提案；已合并的 ML-DSA-65 代码只会验签，还没有接到任何地方。",
+     "name": "NNS proposals and the DFINITY repositories: no design or proposal for post-quantum user signatures, and none yet for the network's own keys, which DFINITY's founder says will change; the merged ML-DSA-65 code checks signatures and is not connected to anything.",
+     "zh": "NNS 提案和 DFINITY 的代码仓库：没有抗量子用户签名的设计或提案；创始人说要换的网络自身密钥，也还没有看到设计或提案。已合并的 ML-DSA-65 代码只会验签，还没有接到任何地方。",
      "status": {
       "en": "No design yet",
       "zh": "还没有设计"

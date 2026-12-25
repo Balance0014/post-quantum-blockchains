@@ -305,6 +305,25 @@
      "zh": "补上 2025-11-21：ScaleBit 对 SPHINCS+ 锁定脚本的审计。"
     }
    ]
+  },
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "a missing plan added",
+    "zh": "补上 1 件漏记的计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 18 December 2026: DFINITY's founder says the network's own keys will move to a post-quantum plus classical double signature.",
+     "zh": "补上 2026-12-18：DFINITY 创始人说，网络自己的密钥要换成抗量子加传统的双重签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
   }
  ]
 }
