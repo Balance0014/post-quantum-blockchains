@@ -643,7 +643,7 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_source','since_tag','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
@@ -659,6 +659,8 @@ def validate_chains():
                 if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
                 require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify'),f'sig_sets role: {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
+                # 0.7.39: source proves the parameters; since_source is the page that shows the day in `since`, when source does not
+                require(r.get('since_source') is None or (str(r['since_source']).startswith('https://') and r['since_source']!=r['source']),f'sig_sets since_source is a second https link: {w}')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
                 require(r.get('since_date') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(r['since_date'])),f'sig_sets since_date is a day: {w}')
                 require(r.get('combo') in (None,'and'),f'sig_sets combo is and (both must verify), or unset when the rule is unconfirmed: {w}')
