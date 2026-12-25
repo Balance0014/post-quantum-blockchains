@@ -2,6 +2,31 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.38 — December 25, 2026
+
+Search results and link previews of the pending chains name their stage, three chains gain an entry, and the small faults found in a walk through 0.7.37 are fixed.
+
+**Changed**
+
+- Pending chains: the description in search results and link previews names the stage the page shows. On all 18, in both languages, it said that there was no stage yet.
+- Updates page: a chain that moves from pending to listed counts as a new chain. xCoin was missing there in 0.7.36.
+- Ethereum layer 2s: ZKsync said on 23 December that ZKsync Era's batches now pass a second, hash-based proof check on mainnet; the page still called it a plan. Account signatures follow Ethereum's roadmap, without a date.
+- Copy buttons: "Copied" appears on the button pressed and no longer covers the words beside it.
+- A list of chains picked by the reader: the tab and the link preview no longer say "All 115 chains".
+- Share panel: without a connection it says so, and the image appears when the connection is back.
+- Image maker: "both still plans" instead of "2 still plans", common words are written small after a date, and Chinese lines no longer break inside our own terms.
+
+**Data**
+
+- Algorand: the first State Proof, in mainnet block 23,592,082 (21 September 2022), signed with Falcon-1024 keys. It does not protect accounts. The stage stays 4.
+- Zcash: NU8 activated on the public testnet on 11 December 2026, at block 4,726,000. The stage stays 4.
+- Stellar: CAP-0087 says that the ML-DSA library behind the contract checks has had no independent audit of a stable release.
+- Solana: the target "with Solana 3.0" links to the official upgrade page that names it.
+
+**For developers**
+
+- Unit tests run in two shares on two machines at the same time; browser tests that checked the same thing twice are merged.
+
 ## 0.7.37 — December 25, 2026
 
 Two new pictures in the image maker, five small improvements to the site, and ten large chains read again.

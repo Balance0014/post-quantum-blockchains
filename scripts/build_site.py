@@ -3189,6 +3189,7 @@ BASE_PQ = 'https://blog.base.org/post-quantum-roadmap'
 OP_PQ = 'https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains'
 OP_PQ_FIRST = 'https://www.optimism.io/blog/a-post-quantum-roadmap-for-the-superchain'
 ZKSYNC_PQ = 'https://www.zksync.io/blog/beyond-bn254-airbender-prime'
+ZKSYNC_LIVE = 'https://www.zksync.io/blog/post-quantum-proofs-live-mainnet'
 LINEA_PQ = 'https://linea.build/blog/linea-mainnet-pqai-2027-roadmap'
 SCROLL_DOC = 'https://docs.scroll.io/en/technology/chain/accounts/'
 ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
@@ -3228,10 +3229,10 @@ def layer2_page(views):
         'desc': {'en': 'Not today. What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
                  'zh': '还不能。Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
         'lede': {'en': 'Not today: ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
-                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs and Linea tie new account signatures to Ethereum’s upgrades; '
+                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs, ZKsync and Linea tie new account signatures to Ethereum’s upgrades; '
                        'Base targets the first quarter of 2027.',
                  'zh': '还不能：Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
-                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs、ZKsync 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
              'body': [{'list': [of(x) for x in (
@@ -3244,9 +3245,9 @@ def layer2_page(views):
                  item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
                       'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
                       a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
-                 item('ZKsync, 8 December 2026: accounts use the same elliptic-curve signatures as Ethereum, and moving them to post-quantum schemes is a separate track. The post gives no date for it.',
-                      'ZKsync，2026-12-08：账户用和以太坊一样的椭圆曲线签名，换成抗量子方案是另一条线。文章没有给日期。',
-                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('ZKsync, 23 December 2026: post-quantum transaction signatures are a separate step that follows Ethereum’s roadmap. No date. Accounts use the same elliptic-curve signatures as Ethereum.',
+                      'ZKsync，2026-12-23：交易签名换成抗量子是另外一步，跟着以太坊的路线图走，没有给日期。账户现在用和以太坊一样的椭圆曲线签名。',
+                      a(ZKSYNC_LIVE, 'source', '出处'), a(ZKSYNC_PQ, '8 December post', '12-08 的文章')),
                  item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are final. No date.',
                       'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
                       a(LINEA_PQ, 'source', '出处')),
@@ -3269,9 +3270,9 @@ def layer2_page(views):
                  item('OP Stack chains: sequencer block signing and batch submission are to move to hash-based signatures, and the Ethereum contracts they rely on need to migrate too.',
                       'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
                       a(OP_PQ, 'source', '出处')),
-                 item('ZKsync: the final check of its proofs on Ethereum uses the BN254 elliptic curve. It aims to propose a second, hash-based proof by the end of 2026.',
-                      'ZKsync：它的证明在以太坊上的最后一步验证用 BN254 椭圆曲线。目标是 2026 年底前提交第二套纯哈希证明的升级提案。',
-                      a(ZKSYNC_PQ, 'source', '出处')),
+                 item('ZKsync: it said on 23 December 2026 that every batch ZKsync Era settles on Ethereum now passes two proof checks, the existing one on the BN254 elliptic curve and a new hash-based one. This covers the proofs, not account signatures.',
+                      'ZKsync：2026-12-23 公布，ZKsync Era 每批交易在以太坊上结算前都要过两道证明检查：原来用 BN254 椭圆曲线的一道，加上新的纯哈希证明。这管的是证明，不管账户签名。',
+                      a(ZKSYNC_LIVE, 'source', '出处')),
                  item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
                       'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
                       a(LINEA_PQ, 'source', '出处'))]}]},
