@@ -135,15 +135,18 @@ class Page(unittest.TestCase):
 
     def test_errors_are_counted_by_the_page_built_in(self):
         """0.7.41 (scripts/site/err.js): every page names itself, the 404 page never the address asked for; the marker page rewrites its
-        address before the counting script; this page says that errors are counted and no longer that it keeps nothing."""
+        address before the counting script. This page says that it keeps nothing, so the counter is not on it at all."""
         named = lambda h: json.loads(re.search(r'window\.pqP=(\[.*?\]);', h).group(1))
-        for rel in ('', 'zh', 'chains/bitcoin', 'zh/chains/bitcoin', SLUG, 'zh/' + SLUG):
+        for rel in ('', 'zh', 'chains/bitcoin', 'zh/chains/bitcoin'):
             self.assertEqual(named(self.page(rel)), [B.PUBLIC_BASE, f'/{rel}/' if rel else '/'])
         self.assertEqual(named((self.out / '404.html').read_text(encoding='utf-8')), [B.PUBLIC_BASE, '/404/'])
         m = self.page('_/err')
         self.assertLess(m.index('history.replaceState'), m.index('data-cf-beacon'))
-        self.assertIn('what kind of error it was, never the address', self.page(SLUG))
-        self.assertIn('只记是哪一类错，不记地址', self.page('zh/' + SLUG))
+        for rel, says in ((SLUG, 'This page keeps nothing: no analytics'), ('zh/' + SLUG, '本页不留任何记录：不做访问统计')):
+            h = self.page(rel)
+            self.assertIn(says, h)
+            for x in ('pqP', '_/err', 'pq-err', 'data-cf-beacon', 'cloudflareinsights'):
+                self.assertNotIn(x, h, rel)
 
     def test_the_box_cannot_leak(self):
         for pre in ('', 'zh/'):

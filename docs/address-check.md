@@ -65,8 +65,7 @@ Not used: Bitcoin explorers whose terms need an issued key or a customer agreeme
 (its [terms](https://tenderly.co/terms-of-service), sections 1.1 and 1.3: personal use, registration required).
 
 One check makes 4 to 14 small requests. They carry no cookie and no referrer. They do show the reader's IP address to these services.
-The page has no analytics script, so its visits are not counted. If a script or file of the page fails, one count goes out as on every
-other page: this page and the kind of error, never the error text or the address ([err.js](../scripts/site/err.js)).
+The page has no analytics script, so its visits are not counted.
 
 ## Tests
 

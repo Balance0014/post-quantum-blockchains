@@ -1,6 +1,7 @@
 /* A page that breaks for a reader (0.7.41, P311): which page and which kind of error, counted the way images made and arrivals are
    (hit() in app.js: one hidden visit to a marker page that holds only the Cloudflare Web Analytics script). Inlined in every page's
-   head in front of fail.js, so an error before or inside app.js counts too; the 404 page has it as well.
+   head in front of fail.js, so an error before or inside app.js counts too; the 404 page has it as well. The address check page
+   does not have it: that page counts nothing (fail_script in build_site.py; a daily check of the live page says whether it works).
    What goes out is "<kind>/<page>" and nothing else. The kind is one of the eight words below. The page is window.pqP, written at
    build time, never the address bar: no ?query, no #hash, and the 404 page is "/404/" whatever was typed. The error's text is read
    here to choose the kind and goes nowhere. It reaches the marker page behind a #, which no request carries, and the marker page
