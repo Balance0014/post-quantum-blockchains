@@ -3218,8 +3218,8 @@
     "https://xrpl.org/about/history"
    ],
    "exposure": {
-    "figure": "60.4% of XRP held in accounts",
-    "figure_zh": "账户里 60.4% 的 XRP",
+    "figure": "60.4% of XRP held in accounts, public key on chain",
+    "figure_zh": "账户里 60.4% 的 XRP，公钥已在链上",
     "en": "41.7 billion XRP in the 1,534,737 accounts that the ledger state proves have sent a transaction, which puts their public key on chain; the XRPL Foundation read every account of Mainnet ledger 108,968,490. The key can be replaced without changing the address. We have not repeated the count.",
     "zh": "指 1,534,737 个账户里的 417 亿枚 XRP：账本状态证明它们发过交易，公钥因此已在链上。XRPL 基金会读取了主网第 108,968,490 个账本的每个账户。密钥可以更换，地址不变。我们没有重算。",
     "publisher": "XRPL Foundation",
@@ -3534,8 +3534,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Experimental releases of Solana's Web3.js can sign transactions with quantum-resistant ML-DSA-44; for testing, not mainnet.",
-      "zh": "Solana 开发包 Web3.js 的实验版能用抗量子 ML-DSA-44 签交易；供测试，主网还不能用。"
+      "en": "Experimental releases of Solana's Web3.js, the first on 18 December, can sign transactions with quantum-resistant ML-DSA-44; for testing, not mainnet.",
+      "zh": "Solana 开发包 Web3.js 的实验版（12 月 18 日起）能用抗量子 ML-DSA-44 签交易；供测试，主网还不能用。"
      },
      "extra_sources": [
       "https://github.com/solana-foundation/solana-web3.js/pull/4142",
@@ -4812,6 +4812,25 @@
     }
    },
    "milestones": [
+    {
+     "date": "2016-03-28",
+     "type": "research",
+     "grade": "primary",
+     "name": "Zcash developer Daira-Emma Hopwood opens \"Fully post-quantum Zcash\", an issue that lists the three parts such a Zcash needs: encryption, a review of the symmetric parameters, and a practical zero-knowledge proof.",
+     "zh": "Zcash 开发者 Daira-Emma Hopwood 发起议题「Fully post-quantum Zcash」，列出需要的三部分：加密、重新检查对称密码的参数、可用的零知识证明。",
+     "status": {
+      "en": "Open issue; research",
+      "zh": "未关闭的议题；研究"
+     },
+     "source_url": "https://github.com/zcash/zips/issues/1134",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Zcash developer listed what a fully post-quantum Zcash would need.",
+      "zh": "Zcash 开发者列出整条链做到抗量子要换哪几部分。"
+     }
+    },
     {
      "date": "2025-10-14",
      "type": "proposal",
@@ -6127,8 +6146,8 @@
      "date": "2025-10-24",
      "type": "research",
      "grade": "primary",
-     "name": "Monero Research Lab issue #151 \"Post-quantum encryption\", opened by the contributor tevador: which quantum-resistant encryption Jamtis, the planned address format, should use, so recorded payments stay private even if an address is known.",
-     "zh": "研究实验室贡献者 tevador 开了门罗研究实验室议题 #151「Post-quantum encryption」：计划中的地址格式 Jamtis 该用哪种抗量子加密，让已记录的付款在地址被知道后仍保密。",
+     "name": "Monero Research Lab issue #151 \"Post-quantum encryption\", opened by tevador, the developer of RandomX, the mining algorithm in Monero's node: which quantum-resistant encryption Jamtis, the planned address format, should use, so recorded payments stay private even if an address is known.",
+     "zh": "核心开发者 tevador（门罗挖矿算法 RandomX 的作者）开了门罗研究实验室议题 #151「Post-quantum encryption」：计划中的地址格式 Jamtis 该用哪种抗量子加密，让已记录的付款在地址被知道后仍保密。",
      "status": {
       "en": "Open research discussion",
       "zh": "研究讨论中"
@@ -6138,9 +6157,12 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A Research Lab contributor asked the lab to choose quantum-resistant encryption for the planned Jamtis addresses.",
-      "zh": "门罗研究实验室的一位贡献者发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。"
-     }
+      "en": "A core developer asked the Research Lab to choose quantum-resistant encryption for the planned Jamtis addresses.",
+      "zh": "门罗的一位核心开发者发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。"
+     },
+     "extra_sources": [
+      "https://github.com/monero-project/monero/blob/bb602b3a35ab039a5098a15f86b1836ff220af59/.gitmodules"
+     ]
     },
     {
      "date": "2026-05-21",
@@ -29628,6 +29650,25 @@
    },
    "milestones": [
     {
+     "date": "2026-09-21",
+     "type": "code",
+     "grade": "primary",
+     "name": "A core developer opens celestia-core pull request #3340: ML-DSA-65 keys in the consensus library, so that Celestia can check blocks of other chains whose validators use them. Celestia's own validators keep Ed25519.",
+     "zh": "核心开发者提交 celestia-core PR #3340：共识库加入 ML-DSA-65 密钥，用来验证别的链的区块（那些链的验证者用这种密钥）。Celestia 自己的验证者仍用 Ed25519。",
+     "status": {
+      "en": "Prototype for reading other chains; closed without merging on 14 October 2026",
+      "zh": "用来验证别的链的原型；2026-10-14 没有合并就关闭了"
+     },
+     "source_url": "https://github.com/celestiaorg/celestia-core/pull/3340",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Celestia developer wrote code to check other chains' quantum-resistant ML-DSA-65 signatures; it was not merged.",
+      "zh": "Celestia 开发者写了验证别的链抗量子签名（ML-DSA-65）的代码；没有合并。"
+     }
+    },
+    {
      "date": "2026-12-04",
      "type": "research",
      "grade": "official",
@@ -30112,6 +30153,25 @@
     }
    },
    "milestones": [
+    {
+     "date": "2026-12-07",
+     "type": "code",
+     "grade": "primary",
+     "name": "An engineer of the BSV Association opens pull request #1858 in the Association's developer kit: locking scripts that ask for a WOTS+ or SLH-DSA-SHA2-128s signature beside the ECDSA one.",
+     "zh": "BSV 协会的工程师给协会的开发包提交 PR #1858：锁定脚本除 ECDSA 签名外，还要一个 WOTS+ 或 SLH-DSA-SHA2-128s 签名。",
+     "status": {
+      "en": "Prototype scripts; no protocol change",
+      "zh": "脚本原型；不改协议"
+     },
+     "source_url": "https://github.com/bsv-blockchain/ts-stack/pull/1858/commits/07c3dff13954b085eb613e67f34f7e58c5160d16",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "The BSV Association's developer kit received code for locks that also need a quantum-resistant signature.",
+      "zh": "BSV 协会的开发包收到一段代码：锁定脚本还要多一个抗量子签名。"
+     }
+    },
     {
      "date": "2026-12-08",
      "type": "code",
@@ -31272,6 +31332,25 @@
    },
    "milestones": [
     {
+     "date": "2026-01-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Sei Labs publishes its researcher Ben Marsh's analysis for Sei Giga: ML-DSA signatures at 200,000 transactions a second would need 0.48 to 1.57 GB/s, so he points to zero-knowledge batches or later verification.",
+     "zh": "Sei Labs 发布研究员 Ben Marsh 对 Sei Giga 的分析：每秒 20 万笔交易都用 ML-DSA 签名，要 0.48–1.57 GB/s 的带宽；他认为可行的是用零知识证明批量验证，或先执行后验证。",
+     "status": {
+      "en": "Analysis; no plan or code",
+      "zh": "分析文章；没有计划或代码"
+     },
+     "source_url": "https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sei Labs worked out what quantum-resistant ML-DSA signatures would cost its Giga upgrade.",
+      "zh": "Sei Labs 算出 Giga 升级改用抗量子 ML-DSA 签名的代价。"
+     }
+    },
+    {
      "date": "2026-07-27",
      "type": "proposal",
      "grade": "primary",
@@ -32133,6 +32212,25 @@
     }
    },
    "milestones": [
+    {
+     "date": "2026-08-21",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Kushal Babel and Jan Camenisch post a draft on the Monad forum: an account could add or replace its keys, ML-DSA among them, without changing its address.",
+     "zh": "Kushal Babel 和 Jan Camenisch 在 Monad 论坛发布草案：账户可以增加或更换密钥（包括 ML-DSA），地址不变。",
+     "status": {
+      "en": "Draft on the forum",
+      "zh": "论坛上的草案"
+     },
+     "source_url": "https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Monad draft would let an account move to a post-quantum key and keep its address.",
+      "zh": "Monad 的一份草案：账户可以换成抗量子密钥，地址不变。"
+     }
+    },
     {
      "date": "2026-09-28",
      "type": "research",
@@ -40898,6 +40996,25 @@
    },
    "milestones": [
     {
+     "date": "2017-07-18",
+     "type": "research",
+     "grade": "primary",
+     "name": "The Chinese edition of the NEO white paper describes NeoQS, a lattice-based mechanism against quantum computers, as one of the technologies NEO will use.",
+     "zh": "NEO 白皮书中文版写明 NeoQS：一种基于格的抗量子密码机制，列为 NEO 将使用的技术之一。",
+     "status": {
+      "en": "Design in the white paper; not built",
+      "zh": "白皮书里的设计；没有做出来"
+     },
+     "source_url": "https://github.com/neo-project/docs/commit/4afde9e5a7f6e69a10040c3158d8fc706fde3cd3",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Neo's white paper named NeoQS, a quantum-resistant mechanism based on lattices.",
+      "zh": "Neo 白皮书写明抗量子机制 NeoQS，基于格密码。"
+     }
+    },
+    {
      "date": "2025-10-22",
      "type": "research",
      "grade": "primary",
@@ -43161,6 +43278,28 @@
      }
     },
     {
+     "date": "2026-04-08",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Circle publishes Arc's node software v0.6.0. Its code specifies the SLH-DSA-SHA2-128s check for contracts: the interface, a base cost of 230,000 gas and a signature of 7,856 bytes.",
+     "zh": "Circle 公布 Arc 节点软件 v0.6.0，代码里写清了供合约用的 SLH-DSA-SHA2-128s 验签：接口、23 万 gas 的基本费用、7,856 字节的签名大小。",
+     "status": {
+      "en": "Specified in the node code; the testnet turned it on in May 2026",
+      "zh": "写在节点代码里；2026 年 5 月测试网启用"
+     },
+     "source_url": "https://github.com/circlefin/arc-node/blob/ab6b9608e3f61128315b4ce6e10590d911057b9a/contracts/src/pq/IPQ.sol",
+     "extra_sources": [
+      "https://github.com/circlefin/arc-node/releases/tag/v0.6.0"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Arc's node software specified a quantum-resistant SLH-DSA signature check for contracts.",
+      "zh": "Arc 的节点软件写明了供合约用的抗量子 SLH-DSA 验签。"
+     }
+    },
+    {
      "date": "2026-05-27",
      "type": "testnet",
      "grade": "primary",
@@ -43438,6 +43577,25 @@
     }
    },
    "milestones": [
+    {
+     "date": "2026-10-08",
+     "type": "code",
+     "grade": "primary",
+     "name": "tempoxyz/tempo pull request #8186: a prototype, for development networks only, of accounts that sign with ML-DSA keys.",
+     "zh": "tempoxyz/tempo PR #8186：账户用 ML-DSA 密钥签名的原型，只供开发网使用。",
+     "status": {
+      "en": "Prototype; closed without merging on 19 October 2026",
+      "zh": "原型；2026-10-19 没有合并就关闭了"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/8186",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "The Tempo repository received prototype code for quantum-resistant ML-DSA account keys.",
+      "zh": "Tempo 代码仓收到账户用抗量子 ML-DSA 密钥的原型代码。"
+     }
+    },
     {
      "date": "2026-12-03",
      "type": "research",

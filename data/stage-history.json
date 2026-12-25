@@ -37,6 +37,13 @@
     "xrp-ledger",
     "mantle"
    ]
+  },
+  {
+   "version": "1.3",
+   "date": "2026-12-26",
+   "en": "What counts for stage 1, and from which day, written down: the first day the chain's own core team published research on changing its own signatures or encryption, a roadmap, a proposal or prototype code, merged or not. A contract or script prototype by the core team counts for stage 1 and no higher. The days of 64 chains were corrected; no stage changed.",
+   "zh": "写明阶段 1 算什么、从哪天算：这条链自己的核心团队第一次公布怎样换自己的签名或加密的研究、路线图、提案或原型代码的那天，合没合并都算。核心团队自己写的合约或脚本原型算阶段 1，不算更高。64 条链的日期有更正；没有阶段变动。",
+   "rerated": []
   }
  ],
  "first": {

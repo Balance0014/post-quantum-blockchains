@@ -1,5 +1,5 @@
 {
- "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence from the same source, when the stage sentence would repeat the answer at the top of the page. need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). proposal: merged into the proposal repository, open for review, under discussion, a research motion adopted, or only a plan published. code: how far the code is and what it covers. planned: which signature is considered. audit: the result of a search for an outside audit, for a chain whose record in data/chains.json has none. Reviewed 23 December 2026; scripts/validate.py checks the file.",
+ "about": "What the pages show about the way ahead, chain by chain (0.7.31). path: a step passed before the present one, each resting on a milestone of data/chains.json (same date and address); open: the step's own condition is not met yet. now: the day of the present step, when it is not the day of the newest milestone the stage sentence cites, and a shorter sentence, when the stage sentence would repeat the answer at the top of the page or speaks of a later record; url: the record of that day, the source_url of a milestone with the same date (stages 1 to 3). need: what is missing for the next stage, where more is known than the rule itself (scripts/steps.py NEED). targets: dates the project, its foundation or a draft gave, never ours; plan: a published plan without a date. tool, old_coins: how a holder opens it and moves older coins (opt-in chains). proposal: merged into the proposal repository, open for review, under discussion, a research motion adopted, or only a plan published. code: how far the code is and what it covers. planned: which signature is considered. audit: the result of a search for an outside audit, for a chain whose record in data/chains.json has none. Reviewed 23 December 2026; scripts/validate.py checks the file.",
  "checked": "2026-12-23",
  "chains": {
   "bitcoin": {
@@ -291,10 +291,10 @@
   "zcash": {
    "path": {
     "1": {
-     "date": "2025-10-14",
-     "url": "https://github.com/zcash/zips/pull/1104",
-     "zh": "核心开发者提出草案：量子攻击后仍能找回 Orchard 屏蔽池里的资金，即现在的 ZIP 2005。",
-     "en": "A core developer opened a draft that would let funds in the Orchard shielded pool be recovered after a quantum attack, now ZIP 2005."
+     "date": "2016-03-28",
+     "url": "https://github.com/zcash/zips/issues/1134",
+     "zh": "主网上线之前，核心开发者就列出了 Zcash 整条链做到抗量子要换哪几部分。",
+     "en": "Before mainnet launched, a core developer listed the parts that a fully post-quantum Zcash would need."
     },
     "2": {
      "date": "2025-10-28",
@@ -354,8 +354,8 @@
    "now": {
     "date": "2025-10-24",
     "url": "https://github.com/monero-project/research-lab/issues/151",
-    "en": "A contributor asked the Research Lab which post-quantum encryption the planned Jamtis addresses should use. It is still research: no proposal is adopted and there is no code.",
-    "zh": "一位贡献者在研究实验室发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。现在还是研究，没有被采纳的提案，也没有代码。"
+    "en": "A core developer asked the Research Lab which post-quantum encryption the planned Jamtis addresses should use. It is still research: no proposal is adopted and there is no code.",
+    "zh": "一位核心开发者在研究实验室发起讨论：计划中的 Jamtis 地址用哪种抗量子加密。现在还是研究，没有被采纳的提案，也没有代码。"
    }
   },
   "nexus": {
@@ -495,10 +495,10 @@
   },
   "bitcoin-cash": {
    "now": {
-    "date": "2026-06-10",
-    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/b4635d3e1fbf1ad3d911478bb5df3852f938656b/README.md",
-    "en": "Bitcoin Cash developers published the draft CHIP-2026-06 themselves. Its version 0.3 proposes a hybrid of secp256k1 and SLH-DSA-SHA2-128s signatures; no node release has it.",
-    "zh": "比特币现金开发者自行发布草案 CHIP-2026-06。现在的 v0.3 提议加入 secp256k1 与 SLH-DSA-SHA2-128s 的混合签名，还没有节点版本带上它。"
+    "date": "2026-04-10",
+    "url": "https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804",
+    "en": "Bitcoin Cash developers proposed on their research forum how to move coins to post-quantum addresses, with new consensus rules. CHIP-2026-06, a draft for hybrid signatures, followed in June 2026; no node release has either.",
+    "zh": "比特币现金开发者在研究论坛提出怎样把币转到抗量子地址，要新增共识规则。2026 年 6 月又有混合签名的草案 CHIP-2026-06；两样都没有节点版本带上。"
    },
    "need": {
     "zh": "节点团队把 CHIP-2026-06 纳入网络升级",
@@ -1231,10 +1231,10 @@
     "url": "https://github.com/stacksgov/sips/pull/287"
    },
    "now": {
-    "date": "2026-12-04",
-    "url": "https://web.archive.org/web/20261221073410/https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
-    "en": "Stacks Labs published a post-quantum roadmap; its update of 21 December 2026 targets protocol-level signatures by 31 March 2027. SIP #287 is still an open draft.",
-    "zh": "Stacks Labs 公布抗量子路线图；2026-12-21 的更新把协议层签名的目标定在 2027-03-31。SIP（#287）仍是未合并的草案。"
+    "date": "2026-10-15",
+    "url": "https://github.com/stx-labs/stacks-quantum",
+    "en": "A Stacks Labs contract released sBTC on mainnet after checking a hash-based signature. Its roadmap targets protocol-level signatures by 31 March 2027; SIP #287 is an open draft.",
+    "zh": "Stacks Labs 自己的合约在主网上验证哈希签名后放出了 sBTC。路线图把协议层签名的目标定在 2027-03-31；SIP（#287）仍是未合并的草案。"
    }
   },
   "x-layer": {
@@ -1514,10 +1514,10 @@
     "url": "https://github.com/celestiaorg/celestia-app/pull/8940"
    },
    "now": {
-    "date": "2026-12-04",
-    "url": "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/",
-    "en": "Celestia published its plan for ML-DSA-65. Account code was merged later that month, off by default; no release has it, and there is no CIP.",
-    "zh": "Celestia 公布换用 ML-DSA-65 的计划。账户代码当月合入，默认关闭；还没有版本包含，也没有对应的 CIP。"
+    "date": "2026-09-21",
+    "url": "https://github.com/celestiaorg/celestia-core/pull/3340",
+    "en": "A core developer opened ML-DSA-65 code to check other chains' signatures; it was closed unmerged. The plan for Celestia's own accounts came on 4 December 2026; its code is merged, off by default.",
+    "zh": "核心开发者提交 ML-DSA-65 代码，用来验证别的链的签名，后来没有合并。换掉 Celestia 自己账户签名的计划 2026-12-04 公布，代码已合入，默认关闭。"
    }
   },
   "bitcoin-sv": {
@@ -1554,6 +1554,12 @@
    "need": {
     "en": "A post-quantum address or key type in the protocol; the Association plans scripts and a wallet, not a protocol change",
     "zh": "协议里有抗量子的地址或密钥类型；协会只计划做脚本和钱包，不改协议"
+   },
+   "now": {
+    "date": "2026-12-07",
+    "url": "https://github.com/bsv-blockchain/ts-stack/pull/1858/commits/07c3dff13954b085eb613e67f34f7e58c5160d16",
+    "en": "The BSV Association opened prototype scripts that need a hash-based signature beside ECDSA. Its roadmap of 22 December 2026 aims to have them checked by 31 March 2027; the protocol does not change.",
+    "zh": "BSV 协会提交了脚本原型：除 ECDSA 外，还要一个基于哈希的签名。2026-12-22 的路线图打算在 2027-03-31 前核查完；协议不变。"
    }
   },
   "terra-classic": {
@@ -1644,10 +1650,10 @@
    },
    "path": {
     "1": {
-     "date": "2026-07-27",
-     "url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
-     "zh": "Sei 团队提出 SIP-5：账户可用 ML-DSA-44 密钥。",
-     "en": "The Sei team opened SIP-5: ML-DSA-44 keys for accounts."
+     "date": "2026-01-09",
+     "url": "https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
+     "zh": "Sei Labs 公布分析：Sei Giga 改用 ML-DSA 签名的代价。",
+     "en": "Sei Labs published an analysis of what ML-DSA signatures would cost Sei Giga."
     }
    },
    "now": {
@@ -1660,10 +1666,10 @@
   "monad": {
    "path": {
     "1": {
-     "date": "2026-09-28",
-     "url": "https://monad.xyz/blog/post-quantum-roadmap",
-     "zh": "公布路线图：账户改用抗量子密钥，地址不变。",
-     "en": "Published a roadmap: accounts move to post-quantum keys and keep their address."
+     "date": "2026-08-21",
+     "url": "https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526",
+     "zh": "论坛上的草案提出账户可加 ML-DSA 密钥、地址不变；9 月公布路线图。",
+     "en": "A draft on its forum let accounts add an ML-DSA key and keep their address; the roadmap followed in September."
     }
    },
    "targets": [
@@ -1942,8 +1948,8 @@
    },
    "tool": {
     "kind": "cli",
-    "zh": "节点自带的 xiond，没亲手跑过",
-    "en": "xiond, built into the node; not run by us",
+    "zh": "开发者用的命令行 xiond（节点自带），本站没有实际运行过",
+    "en": "xiond, the node's command line for developers; this site has not run it",
     "url": "https://raw.githubusercontent.com/cosmos/cosmos-sdk/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go"
    },
    "old_coins": {
@@ -2091,6 +2097,12 @@
    "proposal": {
     "kind": "plan",
     "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap"
+   },
+   "now": {
+    "date": "2026-04-20",
+    "url": "https://www.soniclabs.com/blog/sonics-road-to-quantum-resistance/",
+    "en": "Sonic Labs wrote how its consensus could change to Dilithium or Falcon signatures. Its roadmap of 10 December 2026 plans ML-DSA-65 validator keys for Q1 2027; nothing is live.",
+    "zh": "Sonic Labs 写明共识怎样换成 Dilithium 或 Falcon 签名。2026-12-10 的路线图计划 2027 年第一季度提供 ML-DSA-65 验证者密钥；目前都没有上线。"
    }
   },
   "neo": {
@@ -2108,10 +2120,10 @@
     "url": "https://github.com/neo-project/proposals/pull/251"
    },
    "now": {
-    "date": "2025-10-22",
-    "url": "https://github.com/neo-project/neo/issues/4239",
-    "en": "A core developer opened an issue to research and add post-quantum primitives. Verifiers were merged on 18 December 2026 behind a hard fork with no height set; the NEPs are open drafts.",
-    "zh": "核心开发者发起议题，研究并接入抗量子算法。验签功能于 2026-12-18 合并，启用它的硬分叉还没定哪天；相关 NEP 是未合并的草案。"
+    "date": "2017-07-18",
+    "url": "https://github.com/neo-project/docs/commit/4afde9e5a7f6e69a10040c3158d8fc706fde3cd3",
+    "en": "Neo's white paper has a section on NeoQS, a lattice-based mechanism; it was never built. Checks for post-quantum signatures were merged on 18 December 2026; the hard fork that turns them on has no date.",
+    "zh": "Neo 的白皮书有专门一节写抗量子机制 NeoQS，后来没有做出来。抗量子验签功能于 2026-12-18 合并，启用它的硬分叉还没定哪天。"
    }
   },
   "zano": {
@@ -2325,10 +2337,10 @@
   },
   "arc": {
    "now": {
-    "date": "2026-05-27",
-    "url": "https://github.com/circlefin/arc-node/blob/a7fb163658e6eb4ca4f3107b499fa61bd4f91310/crates/execution-config/src/hardforks.rs",
-    "en": "The testnet turned on SLH-DSA-SHA2-128s checks for contracts, specified in the node code. Mainnet has had them since 16 September 2026; accounts still sign with ECDSA.",
-    "zh": "测试网启用供合约用的 SLH-DSA-SHA2-128s 验签，规则写在节点代码里。主网 2026-09-16 起也有；账户签名用的还是 ECDSA。"
+    "date": "2026-04-08",
+    "url": "https://github.com/circlefin/arc-node/blob/ab6b9608e3f61128315b4ce6e10590d911057b9a/contracts/src/pq/IPQ.sol",
+    "en": "Circle published node code that specifies SLH-DSA-SHA2-128s checks for contracts; Arc has no public proposal process. Mainnet has had them since 16 September 2026; accounts still sign with ECDSA.",
+    "zh": "Circle 公开的节点代码写清了供合约用的 SLH-DSA-SHA2-128s 验签；Arc 没有公开的提案流程。主网 2026-09-16 起已启用；账户签名用的还是 ECDSA。"
    },
    "need": {
     "en": "Public testnet accounts that sign a transfer and its fee with a post-quantum signature",
@@ -2360,10 +2372,10 @@
   "tempo": {
    "path": {
     "1": {
-     "date": "2026-12-03",
-     "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
-     "zh": "公布抗量子计划：账户、私密存入和共识。",
-     "en": "Published its post-quantum plan: accounts, private deposits and consensus."
+     "date": "2026-10-08",
+     "url": "https://github.com/tempoxyz/tempo/pull/8186",
+     "zh": "有人提交账户用 ML-DSA 密钥的原型代码；12 月 3 日公布计划。",
+     "en": "Prototype code for ML-DSA account keys was opened; the plan followed on 3 December."
     }
    },
    "now": {

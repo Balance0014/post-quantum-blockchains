@@ -4,8 +4,8 @@
  "version": "0.7.41",
  "about": "The day shown for a stage is now the day the chain first met it: for stage 1 the day the core team opened the proposal or code, for stage 2 the day it was merged. Older records were looked for and read at the source. Written by hand, not by the patrol.",
  "title": {
-  "en": "The day each chain reached each stage, traced to its first record: 60 chains corrected",
-  "zh": "每条链走到每个阶段的日期，追到最早的记录：60 条链有更正"
+  "en": "The day each chain reached each stage, traced to its first record: 64 chains corrected",
+  "zh": "每条链走到每个阶段的日期，追到最早的记录：64 条链有更正"
  },
  "chains": [
   {
@@ -117,8 +117,8 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 14 October 2025, the day the draft that became ZIP 2005 was opened. We had shown 1 October 2026.",
-     "zh": "到阶段 1 的日期改为 2025-10-14：后来成为 ZIP 2005 的草案提出的那天。此前写的是 2026-10-01。"
+     "en": "Stage 1 is now dated 28 March 2016, the day a core developer listed what a fully post-quantum Zcash needs, before mainnet launched. We had shown 1 October 2026.",
+     "zh": "到阶段 1 的日期改为 2016-03-28：核心开发者列出整条链做到抗量子要换哪几部分的那天，早于主网上线。此前写的是 2026-10-01。"
     },
     {
      "field": "since",
@@ -162,6 +162,11 @@
      "field": "timeline",
      "en": "The discussion of 21 May 2026 was opened by a community member. We had written researchers.",
      "zh": "2026-05-21 的讨论是社区成员发起的；此前写成了研究者。"
+    },
+    {
+     "field": "note",
+     "en": "tevador, who opened the discussion of 24 October 2025, is called a core developer now: the node uses the RandomX code from that repository directly. We had written contributor.",
+     "zh": "2025-10-24 发起讨论的 tevador 现在写核心开发者：门罗节点直接使用其代码仓里的 RandomX。此前写的是贡献者。"
     }
    ]
   },
@@ -226,8 +231,8 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 10 June 2026, the day the first draft of CHIP-2026-06 came out. We had shown 15 December 2026.",
-     "zh": "到阶段 1 的日期改为 2026-06-10：CHIP-2026-06 第一版草案发布的那天。此前写的是 2026-12-15。"
+     "en": "Stage 1 is now dated 10 April 2026, the day its developers proposed a way to move coins to post-quantum addresses. We had shown 15 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-04-10：开发者提出怎样把币转到抗量子地址的那天。此前写的是 2026-12-15。"
     }
    ]
   },
@@ -461,8 +466,8 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 4 December 2026, the day Stacks Labs published its roadmap. We had shown 21 December 2026.",
-     "zh": "到阶段 1 的日期改为 2026-12-04：Stacks Labs 公布路线图的那天。此前写的是 2026-12-21。"
+     "en": "Stage 1 is now dated 15 October 2026, the day Stacks Labs' own contract checked a hash-based signature on mainnet. We had shown 21 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-10-15：Stacks Labs 自己的合约在主网验证哈希签名的那天。此前写的是 2026-12-21。"
     }
    ]
   },
@@ -560,8 +565,22 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 4 December 2026, the day Celestia published its plan. We had shown 18 December 2026.",
-     "zh": "到阶段 1 的日期改为 2026-12-04：Celestia 公布计划的那天。此前写的是 2026-12-18。"
+     "en": "Stage 1 is now dated 21 September 2026, the day a core developer opened ML-DSA-65 code, meant for checking other chains and never merged. We had shown 18 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-09-21：核心开发者提交 ML-DSA-65 代码的那天；它用来验证别的链，没有合并。此前写的是 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "date of the research step",
+    "zh": "研究这一步的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 7 December 2026, the day the Association's engineer opened the prototype scripts. We had shown 22 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-12-07：协会工程师提交脚本原型的那天。此前写的是 2026-12-22。"
     }
    ]
   },
@@ -593,13 +612,27 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 27 July 2026, the day SIP-5 was opened. We had shown 9 December 2026.",
-     "zh": "到阶段 1 的日期改为 2026-07-27：提案 SIP-5 提出的那天。此前写的是 2026-12-09。"
+     "en": "Stage 1 is now dated 9 January 2026, the day Sei Labs published its analysis of ML-DSA signatures. We had shown 9 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-01-09：Sei Labs 公布 ML-DSA 签名分析的那天。此前写的是 2026-12-09。"
     },
     {
      "field": "since",
-     "en": "Stage 2 is now dated 27 July 2026, the same day, when SIP-5 was merged. We had shown 22 December 2026.",
-     "zh": "到阶段 2 的日期改为 2026-07-27：同一天，SIP-5 合并。此前写的是 2026-12-22。"
+     "en": "Stage 2 is now dated 27 July 2026, the day SIP-5 was merged. We had shown 22 December 2026.",
+     "zh": "到阶段 2 的日期改为 2026-07-27：SIP-5 合并的那天。此前写的是 2026-12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "date of the research step",
+    "zh": "研究这一步的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 21 August 2026, the day the draft for adding an ML-DSA key to an account was posted. We had shown 28 September 2026.",
+     "zh": "到阶段 1 的日期改为 2026-08-21：账户可加 ML-DSA 密钥的草案发布的那天。此前写的是 2026-09-28。"
     }
    ]
   },
@@ -647,6 +680,11 @@
      "field": "since",
      "en": "Stage 1 is now dated 1 July 2026, the day the Foundation wrote that quantum-resistant schemes for accounts are being tested. We had shown 15 December 2026.",
      "zh": "到阶段 1 的日期改为 2026-07-01：基金会写明正在为账户测试抗量子签名的那天。此前写的是 2026-12-15。"
+    },
+    {
+     "field": "note",
+     "en": "Our first rating, on 2 December 2026, rested on signatures for identity credentials, which are not the protocol of the chain. It now rests on the Foundation post of 1 July 2026; the stage is the same.",
+     "zh": "2026-12-02 第一次评阶段时，依据的是身份凭证的签名，那不是这条链自己的协议。现在改按基金会 2026-07-01 的博客；阶段没变。"
     }
    ]
   },
@@ -717,6 +755,20 @@
    ]
   },
   {
+   "chain": "sonic",
+   "short": {
+    "en": "date of the research step",
+    "zh": "研究这一步的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 20 April 2026, the day Sonic Labs wrote how its consensus could change signatures. We had shown 10 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-04-20：Sonic Labs 写明共识怎样换签名的那天。此前写的是 2026-12-10。"
+    }
+   ]
+  },
+  {
    "chain": "neo",
    "short": {
     "en": "date of the research step",
@@ -725,8 +777,8 @@
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 22 October 2025, the day issue #4239 was opened. We had shown 18 December 2026.",
-     "zh": "到阶段 1 的日期改为 2025-10-22：议题 #4239 提出的那天。此前写的是 2026-12-18。"
+     "en": "Stage 1 is now dated 18 July 2017, the day its white paper described the lattice-based mechanism NeoQS. We had shown 18 December 2026.",
+     "zh": "到阶段 1 的日期改为 2017-07-18：白皮书写明抗量子机制 NeoQS 的那天。此前写的是 2026-12-18。"
     }
    ]
   },
@@ -786,8 +838,22 @@
     },
     {
      "field": "since",
-     "en": "Stage 2 is now dated 27 May 2026, the day the signature check was switched on on the testnet. We had shown 16 September 2026.",
-     "zh": "到阶段 2 的日期改为 2026-05-27：测试网启用验签功能的那天。此前写的是 2026-09-16。"
+     "en": "Stage 2 is now dated 8 April 2026, the day the node code that specifies the signature check was published. We had shown 16 September 2026.",
+     "zh": "到阶段 2 的日期改为 2026-04-08：写明验签功能的节点代码公开的那天。此前写的是 2026-09-16。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "date of the research step",
+    "zh": "研究这一步的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 8 October 2026, the day prototype code for ML-DSA keys was opened. We had shown 3 December 2026.",
+     "zh": "到阶段 1 的日期改为 2026-10-08：ML-DSA 密钥的原型代码提交的那天。此前写的是 2026-12-03。"
     }
    ]
   },
