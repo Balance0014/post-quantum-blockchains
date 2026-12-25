@@ -793,8 +793,12 @@
        "zh": "和访问任何网站一样，它们也会看到你的 IP 地址，适用它们各自的隐私政策。"
       },
       {
-       "en": "This page keeps nothing: no analytics, no cookies, no address in links or shared images.",
-       "zh": "本页不留任何记录：不做访问统计，不用 Cookie，链接和分享图里也没有地址。"
+       "en": "No visit count, no cookies, no address in links or shared images.",
+       "zh": "本页不做访问统计，不用 Cookie，链接和分享图里也没有地址。"
+      },
+      {
+       "en": "If this page breaks, we count what kind of error it was, never the address.",
+       "zh": "这一页出错时，只记是哪一类错，不记地址。"
       }
      ]
     }

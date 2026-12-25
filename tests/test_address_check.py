@@ -133,6 +133,18 @@ class Page(unittest.TestCase):
                 self.assertLessEqual(set(csp(h)), {"'self'", 'https://cloudflareinsights.com'}, f)
                 self.assertNotIn('assets/address.js', h, f)
 
+    def test_errors_are_counted_by_the_page_built_in(self):
+        """0.7.41 (scripts/site/err.js): every page names itself, the 404 page never the address asked for; the marker page rewrites its
+        address before the counting script; this page says that errors are counted and no longer that it keeps nothing."""
+        named = lambda h: json.loads(re.search(r'window\.pqP=(\[.*?\]);', h).group(1))
+        for rel in ('', 'zh', 'chains/bitcoin', 'zh/chains/bitcoin', SLUG, 'zh/' + SLUG):
+            self.assertEqual(named(self.page(rel)), [B.PUBLIC_BASE, f'/{rel}/' if rel else '/'])
+        self.assertEqual(named((self.out / '404.html').read_text(encoding='utf-8')), [B.PUBLIC_BASE, '/404/'])
+        m = self.page('_/err')
+        self.assertLess(m.index('history.replaceState'), m.index('data-cf-beacon'))
+        self.assertIn('what kind of error it was, never the address', self.page(SLUG))
+        self.assertIn('只记是哪一类错，不记地址', self.page('zh/' + SLUG))
+
     def test_the_box_cannot_leak(self):
         for pre in ('', 'zh/'):
             h = self.page(pre + SLUG)
