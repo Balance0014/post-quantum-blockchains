@@ -3973,7 +3973,7 @@ function renderChain() {
   const expoDef = c.expo ? [T(c.expo.explain), T(c.expo)].filter(Boolean).join("\n") : c.category === "native" ? "" : L("expo_how");
   const expo = c.expo ? `<b>${esc((lang === "zh" && c.expo.figure_zh) || c.expo.figure || "")}</b><br><span class="note-small">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher || "")}${c.expo.date ? " · " + esc(fmtDate(c.expo.date)) : ""} · ${srcLink(c.expo.source_url)}</span>` : esc(L(c.gen_open ? "nat_open" : c.category === "native" ? natExpo(c) : "expo_none"));
   const cov = `<div class="card dcard kvgrid">
-    ${kv(L("k_new"), `<b>${esc(tnSay(c, L("cov_new")[c.cov] || L("cov")[c.cov]))}</b>`, DF.cov[c.cov])}
+    ${kv(L("k_new"), `<b>${esc(c.cov === "none" && c.snote ? T(c.snote) : tnSay(c, L("cov_new")[c.cov] || L("cov")[c.cov]))}</b>`, DF.cov[c.cov])}
     ${c.stage >= 2 ? kv(L("k_mig"), c.mig ? rfield(c.mig, { ...L("mig"), ...(c.mig_part ? { native: L("mig_part") } : {}), testnet: tnSay(c, L("mig").testnet) }) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"]) : ""}
     ${kv(L("k_expo"), expo, expoDef)}
 </div>`;

@@ -276,6 +276,6 @@ test.describe('A script error', () => {
   test('The privacy note says what is counted, what is not and how to stay out of it', async ({ page, u }) => {
     await page.goto(u('disclaimer/'));
     const text = await page.locator('#d4 ~ p').evaluateAll((ps) => ps.filter((x) => { let e = x; while (e && e.tagName !== 'H2') e = e.previousElementSibling; return e.id === 'd4'; }).map((x) => x.textContent).join('\n'));
-    for (const w of [/Page errors|页面出错/, /error text|报错原文/, /what you type|输入的字/, /address you check|查过的地址/, /Do Not Track|不要跟踪/, /Global Privacy Control|全球隐私控制/, /cloudflareinsights\.com/]) expect(text).toMatch(w);
+    for (const w of [/Page errors|页面出错/, /error text|报错原文/, /what you type|输入的字/, /address check page counts nothing|地址自查页什么都不记/, /Do Not Track|不要跟踪/, /Global Privacy Control|全球隐私控制/, /cloudflareinsights\.com/]) expect(text).toMatch(w);
   });
 });

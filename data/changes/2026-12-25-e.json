@@ -316,7 +316,7 @@
     {
      "field": "since",
      "en": "The documentation first names ML-DSA-65 on 30 March 2026, with beta 0.47. We had 17 April, with beta 0.48.",
-     "zh": "文档最早写明 ML-DSA-65 是 2026-03-30 的 0.47 测试版；此前写的是 04-17 的 0.48 测试版。"
+     "zh": "ML-DSA-65 最早见于 0.47 测试版的文档（2026-03-30）；此前写的是 0.48 测试版（04-17）。"
     }
    ]
   },

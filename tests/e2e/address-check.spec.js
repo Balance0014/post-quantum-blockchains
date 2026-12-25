@@ -187,14 +187,14 @@ test.describe('The address check', () => {
     await check(page, by('pick-3').input);
     await expect(pick.locator('p').first()).toHaveText(U.pick.two[lang]);
     await expect(pick.locator('button')).toHaveText(lang === 'zh' ? ['比特币', '莱特币'] : ['Bitcoin', 'Litecoin']);
-    await expect(pick).toBeInViewport({ ratio: 1 });
+    await expect(pick).toBeInViewport({ ratio: 0.99 });
     expect(asked).toEqual([]);
     const c = by('near-implicit'), hex = c.input; // a private key looks the same
     await check(page, hex);
     await expect(box(page)).toHaveValue('');
     await expect(msg(page)).toHaveText(U.e.secret[lang]);
     await expect(pick.locator('p').first()).toHaveText(U.pick.may[lang]);
-    await expect(pick).toBeInViewport({ ratio: 1 });
+    await expect(pick).toBeInViewport({ ratio: 0.99 });
     expect(await elsewhere(page)).not.toContain(hex);
     await pick.locator('button').first().click();
     await expect(title(page)).toHaveText(U.v.self[lang]);

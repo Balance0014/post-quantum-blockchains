@@ -2860,7 +2860,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .ev-b > .note-small{margin:0 0 8px}
 /* the attention page: one main number, three lines under it */
 .att-main{display:grid;gap:16px;padding:24px;max-width:860px}
-.att-big{display:grid;gap:4px}.att-big b{font:600 40px var(--f-mono);line-height:1.1}.att-big > span{font-size:15px;color:var(--ink-2)}
+.att-big{display:grid;gap:4px}.att-big b{font:600 40px var(--f-mono);line-height:1.1}.att-big > span{font-size:15px;color:var(--ink-2)}.att-big .note-small{display:inline-block}
 .att-line{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
 .att-line b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
 @media (max-width:640px){.att-big b{font-size:32px}.att-main{padding:16px}}
@@ -2941,7 +2941,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .prose .adr-p p{margin:0}
 .prose .fold-l{margin:0;border-top:1px solid var(--line)}.prose .fold-l>summary{font-size:inherit;font-weight:400;padding:var(--sp-2) 0}.fold-l>summary>.chev{margin-left:auto}.fold-l>summary b{color:var(--ink)}
 @media(max-width:640px){.prose #adr-who{margin-bottom:calc(-1*var(--sp-3))}} /* its link is 44px high for a finger; without this the card ends in a gap */
-.check-a{flex-basis:100%;margin:0}.check-a a{padding:var(--sp-2) 0}
+.check-a{flex-basis:100%;margin:-6px 0 calc(-1*var(--sp-2))}.check-a a{display:inline-flex;align-items:center;min-height:44px}
 #adr-out:empty{display:none}
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */
