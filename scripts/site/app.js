@@ -2577,7 +2577,9 @@ function buildShots() {
   document.querySelectorAll(".shots .nic").forEach((e) => { e.textContent = e.dataset.l; e.classList.add("txt"); }); /* drawn as text, so the SVG keeps it */
   document.querySelectorAll(".shots img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); /* off-screen lazy images would never load */
   const imgs = [...document.querySelectorAll(".shots img")].map((i) => i.complete ? null : new Promise((ok) => { i.onload = i.onerror = ok; }));
-  Promise.all([document.fonts.ready, ...imgs]).then(() => { window.SHOTS = [...document.querySelectorAll("[data-shot]")].map((e) => ({ name: e.dataset.shot, theme: e.dataset.themeShot })); });
+  /* the copied chart keeps the places its labels had on the page, whose plot is narrower: placed again at the image's width (12-25: names printed over each other) */
+  window.SHOT_FIT = () => document.querySelectorAll(".shots .cum").forEach(fitLabels);
+  Promise.all([document.fonts.ready, ...imgs]).then(() => { window.SHOT_FIT(); window.SHOTS = [...document.querySelectorAll("[data-shot]")].map((e) => ({ name: e.dataset.shot, theme: e.dataset.themeShot })); });
 }
 const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 /* a search with no match: what was searched, how else to search, and the way to ask for a listing */

@@ -240,7 +240,7 @@ class OwnPostLinks(unittest.TestCase):
 def entry(i, text, x=False, extra=''):
     """An entry of the stream on /changes/ and /x/ as updCard in app.js writes it."""
     url = f'https://x.com/a/status/{2130000000000000000 + i}' if x else f'https://github.com/a/b/pull/{i}'
-    ck = '<div class="upd-ck"><b>We verified</b><span>The mainnet turned on post-quantum account signatures (9 Dec)</span><span class="badge s4"><b>4</b>Mainnet opt-in</span></div>' if x else '<span class="badge s4"><b>4</b>Mainnet opt-in</span>'
+    ck = '<div class="upd-ck"><b>Latest step on this chain</b><span>The mainnet turned on post-quantum account signatures (9 Dec)</span><span class="upd-now"><span>Now:</span><span class="badge s4"><b>4</b>Mainnet opt-in</span></span></div>' if x else '<span class="upd-now"><span>Now:</span><span class="badge s4"><b>4</b>Mainnet opt-in</span></span>'
     return (f'<li class="upd {"upd-x" if x else "upd-p"}" id="u-{i}"><div class="upd-h"><a href="/chains/a/" class="upd-c">A chain with a long name</a><span class="upd-k">Post · Official</span></div>'
             f'<p class="upd-t">{text} <a class="upd-src" href="{url}" target="_blank" rel="noopener">Source ↗</a></p>{extra}{ck}</li>')
 
