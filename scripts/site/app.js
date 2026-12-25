@@ -312,7 +312,7 @@ const UI = {
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
-    ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
+    ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", nav_board: "Progress board", ng_timeline: "Mainnet timeline", ng_data: "Data",
     ac_go: "Check a Bitcoin or Ethereum address", ac_home: "Is your address exposed?", nf_addr: "This looks like an address, not a coin.",
     fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
@@ -711,7 +711,7 @@ const UI = {
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名标准与设计者", nav_official: "政府期限", f_h2: "资料和数据",
-    ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
+    ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", nav_board: "进度榜", ng_timeline: "主网时间线", ng_data: "数据",
     ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
@@ -1513,7 +1513,7 @@ function chrome(view) {
   const ex = D.extra || {};
   const groups = [
     /* 0.7.32: the pages that sort the same chains another way (two or more side by side, the native ones, privacy coins, Ethereum's layer 2s) stand with the list they are taken from */
-    ["tracker", [["#chains", "ng_chains"], ["compare/", "cmp_title"], ...["quantum-resistant-blockchains", "quantum-resistant-privacy-coins", "ethereum-layer-2"].map((s) => (ex.pages || []).find((x) => x.slug === s && x.menu)).filter(Boolean).map((x) => [x.slug + "/", null, x.menu]),
+    ["tracker", [["#chains", "ng_chains"], ["make/?k=board", "nav_board"], ["compare/", "cmp_title"], ...["quantum-resistant-blockchains", "quantum-resistant-privacy-coins", "ethereum-layer-2"].map((s) => (ex.pages || []).find((x) => x.slug === s && x.menu)).filter(Boolean).map((x) => [x.slug + "/", null, x.menu]),
       ex.milestones && ["milestones/", "ng_timeline"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"], ex.official && ["official/", "nav_official"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
