@@ -14160,14 +14160,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "rusty-kaspa pull request #1201 merged into the pq branch: OpWotsC verifies one-time WOTS+C signatures. master is unchanged.",
-    "zh": "rusty-kaspa PR #1201 合并进 pq 分支：OpWotsC 可验证一次性签名 WOTS+C。master 未改。",
+    "date": "2026-12-25",
+    "text": "QuHash is merged into the pq branch of rusty-kaspa (pull requests #1208 to #1211): a hash-based commitment to the set of unspent outputs, to replace MuHash. For now it runs only on networks that start with it, such as testnet 14; the code for switching over an existing network is still to come.",
+    "zh": "QuHash 合并进 rusty-kaspa 的 pq 分支（PR #1208 至 #1211）：用哈希来承诺未花费输出的集合，用来替换 MuHash。目前只能用在从一开始就采用它的网络上，如 14 号测试网；让已有网络切换过去的代码还没有做。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Kaspa's test branch now also has code for quantum-resistant one-time signatures (WOTS+C); the main code does not.",
-     "zh": "Kaspa 的测试分支又加入了抗量子的一次性签名（WOTS+C）代码；主代码里还没有。"
+     "en": "Kaspa developers merged QuHash, part of the plan for a quantum-resistant network, into their test branch.",
+     "zh": "Kaspa 开发者把 QuHash 合并进测试分支，它是抗量子计划的一部分。"
     }
    },
    "milestones": [
@@ -14305,6 +14305,31 @@
       "zh": "Kaspa 的测试分支又加入了抗量子的一次性签名（WOTS+C）代码；主代码里还没有。"
      },
      "pq": "core"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "code",
+     "grade": "primary",
+     "name": "QuHash is merged into the pq branch of rusty-kaspa (pull requests #1208 to #1211): a hash-based commitment to the set of unspent outputs, to replace MuHash. For now it runs only on networks that start with it, such as testnet 14; the code for switching over an existing network is still to come.",
+     "zh": "QuHash 合并进 rusty-kaspa 的 pq 分支（PR #1208 至 #1211）：用哈希来承诺未花费输出的集合，用来替换 MuHash。目前只能用在从一开始就采用它的网络上，如 14 号测试网；让已有网络切换过去的代码还没有做。",
+     "status": {
+      "en": "Merged into the pq branch; not on master",
+      "zh": "已合并进 pq 分支；不在 master 上"
+     },
+     "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/1208",
+     "extra_sources": [
+      "https://github.com/kaspanet/rusty-kaspa/pull/1209",
+      "https://github.com/kaspanet/rusty-kaspa/pull/1211",
+      "https://github.com/kaspanet/rusty-kaspa/pull/1210"
+     ],
+     "verified": true,
+     "checked": false,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "Kaspa developers merged QuHash, part of the plan for a quantum-resistant network, into their test branch.",
+      "zh": "Kaspa 开发者把 QuHash 合并进测试分支，它是抗量子计划的一部分。"
+     }
     }
    ],
    "unverified": [],
@@ -14342,7 +14367,8 @@
     "https://github.com/kaspanet/kips/pull/48",
     "https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545",
     "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
-    "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/consensus/core/src/config/params.rs"
+    "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/consensus/core/src/config/params.rs",
+    "https://github.com/kaspanet/rusty-kaspa/blob/08c686251478ae7523ed8b6d5c994fa3eecf3c54/consensus/core/src/config/params.rs#L666-L667"
    ],
    "network": {
     "probe": {
@@ -14435,6 +14461,36 @@
    "intro_sources": [
     "https://kaspa.org/",
     "https://kaspa.org/about-kaspa/"
+   ],
+   "basis_cite": {
+    "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+    "label": {
+     "en": "Kaspa contributor's roadmap, 13 December 2026",
+     "zh": "Kaspa 贡献者的路线图，2026-12-13"
+    },
+    "supports": "Ori Newman's roadmap: a hard fork targeted for the end of January 2027, with SPHINCS+ and WOTS+C signatures."
+   },
+   "basis_parts": [
+    {
+     "en": "Kaspa contributors target a hard fork at the end of January 2027 with hash-based signatures;",
+     "zh": "Kaspa 贡献者的目标是 2027 年 1 月底硬分叉，加入基于哈希的签名；",
+     "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+     "label": {
+      "en": "Kaspa contributor's roadmap, 13 December 2026",
+      "zh": "Kaspa 贡献者的路线图，2026-12-13"
+     },
+     "supports": "Ori Newman's roadmap: a hard fork targeted for the end of January 2027, with SPHINCS+ and WOTS+C signatures."
+    },
+    {
+     "en": "it is not decided, and their code branch sets mainnet activation to never.",
+     "zh": "这还没有定，他们的代码分支把主网激活设为「从不」。",
+     "url": "https://github.com/kaspanet/rusty-kaspa/blob/08c686251478ae7523ed8b6d5c994fa3eecf3c54/consensus/core/src/config/params.rs#L666-L667",
+     "label": {
+      "en": "rusty-kaspa, pq branch: mainnet parameters",
+      "zh": "rusty-kaspa 的 pq 分支：主网参数"
+     },
+     "supports": "MAINNET_PARAMS: \"Resolve all TODO(PQ) and TODO(QuHash) items before scheduling mainnet activation.\", pq_activation set to never. Commit of 25 December 2026."
+    }
    ]
   },
   {
@@ -28816,7 +28872,15 @@
    "intro_sources": [
     "https://github.com/provenance-io/provenance/blob/main/README.md",
     "https://provenance.io/"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+    "label": {
+     "en": "Provenance migration plan (PDF)",
+     "zh": "Provenance 迁移计划（PDF）"
+    },
+    "supports": "Contents: \"Phase 1: Foundation (Q1 2027)\", \"Phase 2: Consensus migration (Q2 2027)\", \"Phase 3: Account migration (begins Q2 2027, ongoing)\"."
+   }
   },
   {
    "id": "celestia",
@@ -41565,6 +41629,14 @@
    "agility_note": {
     "en": "Planned for the public mainnet: governance could move validators to their SLH-DSA backup keys without a hard fork. We could not check it.",
     "zh": "计划随公开主网提供：治理可以让验证者换用 SLH-DSA 备用密钥，不用硬分叉。我们没法核实。"
+   },
+   "basis_cite": {
+    "url": "https://www.naox.org/build",
+    "label": {
+     "en": "Naoris (NaoX): Developer Hub",
+     "zh": "Naoris（NaoX）开发者页面"
+    },
+    "supports": "\"Invite-only Pre-Mainnet signs natively with ML-DSA-87 today; public RPC, Chain ID, explorer, faucet, and signer SDKs open with Public Mainnet (targeted Q1 2027).\""
    }
   },
   {
