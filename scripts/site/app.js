@@ -438,7 +438,7 @@ const UI = {
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
-    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Images to share", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.",
+    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Images to share", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.", fl_dc: "Pictures of this chain's latest news, ready to share. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `${stageName(a)} to ${stageName(b)}, ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
@@ -535,7 +535,7 @@ const UI = {
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project statement. On its own it cannot reach stage 3.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
-    mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => `Counts events, ${{ all: "by year", y2: "by month", m3: "by week" }[r]}: one chain can have several, so this is not the number of chains that launched.`,
+    mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => `Counts events ${{ all: "by year", y2: "by month", m3: "by week" }[r]}; one chain can have several, so it is not a count of chains.`,
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
     gz_side: (n) => [`Not there yet: target dates ${n} chains set themselves`, "Each logo is one target date; a chain can have several"], gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `NIST, the US standards body: ECDSA, EdDSA and RSA no longer recommended after ${y}`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
@@ -852,7 +852,7 @@ const UI = {
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
-    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "转发用的图", fl_fold: (n) => `转发用的图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。",
+    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "转发用的图", fl_fold: (n) => `转发用的图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。", fl_dc: "这条链最近新闻的图，可以直接转发。CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 从${stageName(a)}到${stageName(b)}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的原始出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
@@ -6786,8 +6786,8 @@ const ledger = (cs) => `<div class="tablebox"><table class="ledger${cs.length > 
 const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
 function flashCard(items, withNames, fold) {
   /* a table: the rows are one template (chain, what moved, date, images), read across like the feed below it */
-  return `<section class="card flash"${fold ? "" : ' aria-labelledby="fl-h"'}>${fold ? "" : `<h2 id="fl-h">${esc(L("fl_h"))}</h2>`}<p class="note-small">${esc(L("fl_d"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
-    <th scope="row">${withNames ? `${chainLink(chainById(f.id))}${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : f.news && T(f.news) ? `${fmtDate(f.date)}${CO()}${T(f.news)}` : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
+  return `<section class="card flash"${fold ? "" : ' aria-labelledby="fl-h"'}>${fold ? "" : `<h2 id="fl-h">${esc(L("fl_h"))}</h2>`}<p class="note-small">${esc(L(withNames ? "fl_d" : "fl_dc"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
+    <th scope="row">${withNames ? `${chainLink(chainById(f.id))}${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : !withNames && f.news && T(f.news) ? `${fmtDate(f.date)}${CO()}${T(f.news)}` : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
     <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
 }
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
