@@ -64,8 +64,8 @@
     }
    },
    "now": {
-    "zh": "账户能用 leanSPHINCS 签名授权转账（EIP-8141 草案），只限 hegota-devnet-0，那是为 Hegotá 升级搭的开发网络。",
-    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a developer network for the Hegotá upgrade."
+    "zh": "账户能用 leanSPHINCS 签名授权转账（EIP-8141 草案），只限 hegota-devnet-0，那是为 Hegotá 升级搭的开发网络（开发者用的测试网）。",
+    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a developer network (a test network for developers) for the Hegotá upgrade."
    },
    "need": {
     "zh": "Hegotá 升级定下激活日期，先测试网、后主网",
@@ -1787,8 +1787,8 @@
     }
    },
    "now": {
-    "en": "Accounts can sign with ML-DSA-44, only on the development network net8888.",
-    "zh": "账户能用 ML-DSA-44 签名，只限开发网络 net8888。",
+    "en": "Accounts can sign with ML-DSA-44, only on the development network net8888 (a test network for developers).",
+    "zh": "账户能用 ML-DSA-44 签名，只限开发网络 net8888（开发者用的测试网）。",
     "date": "2026-12-07"
    },
    "targets": [

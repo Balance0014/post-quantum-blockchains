@@ -159,7 +159,10 @@ const wide = () => {
   document.querySelectorAll('main details').forEach((d) => { if (!d.closest(skip)) d.open = true; });
   document.querySelectorAll('main button[aria-expanded="false"]:not([aria-haspopup]):not([role=combobox])').forEach((b) => { if (!b.closest(skip) && b.getClientRects().length) b.click(); });
   const d = document.documentElement, W = d.clientWidth, out = [];
-  if (d.scrollWidth > W) out.push(`the page is ${d.scrollWidth} px wide in ${W}`);
+  if (d.scrollWidth > W) { // say which one: a part under 2 px out, or the unseen finger area of a link, is not in the list below
+    const far = []; for (const e of document.querySelectorAll('body *')) { if (!e.checkVisibility()) continue; const r = e.getBoundingClientRect(); if (r.right > W + 0.2) far.push([r.right, e, '']); for (const q of ['::before', '::after']) { const s = getComputedStyle(e, q), x = r.right - parseFloat(s.right); if (!/none|normal/.test(s.content) && s.position === 'absolute' && x > W + 0.2) far.push([x, e, q]); } }
+    out.push(`the page is ${d.scrollWidth} px wide in ${W}: ${far.sort((a, b) => b[0] - a[0]).slice(0, 3).map(([x, e, q]) => `${e.tagName.toLowerCase()}.${e.getAttribute('class')}${q} "${e.textContent.trim().slice(0, 24)}" to ${x.toFixed(1)}`).join(', ')}`);
+  }
   for (const e of document.querySelectorAll('main *')) {
     if (e.closest(skip) || (e.closest('svg') && e.tagName !== 'svg') || !e.checkVisibility({ visibilityProperty: true })) continue;
     const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
