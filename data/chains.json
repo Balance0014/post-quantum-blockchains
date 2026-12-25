@@ -875,7 +875,10 @@
      "news": {
       "en": "Ethereum proposed a quantum-resistant Falcon-512 signature check for contracts (EIP-8052, draft).",
       "zh": "以太坊提出让合约验证抗量子 Falcon-512 签名的方案（EIP-8052，草案）。"
-     }
+     },
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/commit/f06ef587294d2b9ccef76f79e76d93bf374f0732"
+     ]
     },
     {
      "date": "2025-12-17",
@@ -893,7 +896,10 @@
      "news": {
       "en": "Ethereum proposed a quantum-resistant ML-DSA signature check for contracts (EIP-8051, draft).",
       "zh": "以太坊提出让合约验证抗量子 ML-DSA 签名的方案（EIP-8051，草案）。"
-     }
+     },
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/commit/108c8f7fb89a448afd63b45a862dbe7b6a6fe24a"
+     ]
     },
     {
      "date": "2026-01-29",
@@ -933,7 +939,10 @@
       "en": "Ethereum proposed quantum-resistant (ML-DSA) signature checks for contracts (EIP-8355, draft).",
       "zh": "以太坊提出让合约验证抗量子（ML-DSA）签名的方案（EIP-8355，草案）。"
      },
-     "pq": "core"
+     "pq": "core",
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/commit/54e1f09368557d380f08e44c3db6155355a4771c"
+     ]
     },
     {
      "date": "2026-09-07",
@@ -12437,16 +12446,16 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "Testnet app beta 0.48, 2026-04",
-      "zh": "测试网应用 0.48 测试版，2026-04"
+      "en": "Testnet app beta 0.47, 2026-03-30",
+      "zh": "测试网应用 0.47 测试版，2026-03-30"
      },
-     "since_date": "2026-04-16",
+     "since_date": "2026-03-30",
      "source": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/setup/qan-xlink/desktop-app.md?plain=1#L263",
      "note": {
       "en": "Paired with secp256k1 in the XLINK cross-signature per the documents; the implementation is not public.",
       "zh": "据文档与 secp256k1 配对用于 XLINK 交叉签名；实现未公开。"
      },
-     "since_source": "https://github.com/QANplatform/docs/commit/7c498aa382"
+     "since_source": "https://github.com/QANplatform/docs/commit/88be85c98ca254b4fd20ec07df996593cfba94b9"
     },
     {
      "scheme": "ML-DSA",
@@ -30844,8 +30853,8 @@
    "last_reviewed": "2026-12-24",
    "migration": {
     "value": "planned",
-    "en": "SIP-5 (Final) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",
-    "zh": "SIP-5（终稿）允许地址在不换地址的情况下绑定 ML-DSA-44 密钥，之后由治理设定停用传统签名的截止高度。",
+    "en": "SIP-5 (specification final, code not in the network yet) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",
+    "zh": "SIP-5（规范已定稿，网络里还没有它的代码）允许地址在不换地址的情况下绑定 ML-DSA-44 密钥，之后由治理设定停用传统签名的截止高度。",
     "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "grade": "primary",
     "date": "2026-07-27"
@@ -31533,7 +31542,10 @@
      },
      "source_url": "https://github.com/monad-xyz/MIPs/blob/6c90dd9c71d0ba3d1f801d658e261384935eaa87/MIPs/MIP-27.md",
      "verified": true,
-     "pq": "core"
+     "pq": "core",
+     "extra_sources": [
+      "https://github.com/monad-xyz/MIPs/pull/132"
+     ]
     },
     {
      "date": "2026-12-21",
@@ -31799,7 +31811,8 @@
      "note": {
       "en": "At 0x1005.",
       "zh": "在 0x1005。"
-     }
+     },
+     "since_source": "https://github.com/monad-xyz/MIPs/pull/132"
     },
     {
      "scheme": "ML-DSA",
@@ -31817,7 +31830,8 @@
      "note": {
       "en": "At 0x1006.",
       "zh": "在 0x1006。"
-     }
+     },
+     "since_source": "https://github.com/monad-xyz/MIPs/pull/132"
     }
    ],
    "agility_note": {

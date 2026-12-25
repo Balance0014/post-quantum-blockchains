@@ -193,6 +193,7 @@
     }
    },
    "now": {
+    "date": "2026-12-17",
     "zh": "账户能用 ML-DSA-44 签交易、付手续费，只限 Edgenet（Solana 基金会单独开的测试集群）。",
     "en": "Accounts can sign transactions and pay fees with ML-DSA-44, only on Edgenet, a test cluster the Solana Foundation runs."
    },
@@ -543,6 +544,9 @@
    "proposal": {
     "kind": "open",
     "url": "https://github.com/dashpay/dips/pull/202"
+   },
+   "now": {
+    "date": "2026-12-05"
    }
   },
   "kaspa": {
@@ -699,6 +703,9 @@
    "proposal": {
     "kind": "open",
     "url": "https://github.com/polkadot-fellows/RFCs/pull/165"
+   },
+   "now": {
+    "date": "2026-11-27"
    }
   },
   "cosmos": {
@@ -948,6 +955,9 @@
    "proposal": {
     "kind": "plan",
     "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/"
+   },
+   "now": {
+    "date": "2026-12-08"
    }
   },
   "bittensor": {
@@ -1415,6 +1425,7 @@
     }
    },
    "now": {
+    "date": "2026-09-24",
     "zh": "账户能在公开测试网上用 ML-DSA-44 授权转账：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet。主网上关闭。",
     "en": "Accounts can authorize transfers with ML-DSA-44 on public test networks: Quantumnet, and since 18 December Vnet and Viennanet. Switched off on mainnet."
    },
@@ -1497,6 +1508,9 @@
    "proposal": {
     "kind": "merged",
     "url": "https://github.com/monad-xyz/MIPs/blob/HEAD/MIPs/MIP-27.md"
+   },
+   "now": {
+    "date": "2026-11-24"
    }
   },
   "thorchain": {
@@ -1508,6 +1522,9 @@
     "state": "merged",
     "covers": "nodes_validators",
     "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5517"
+   },
+   "now": {
+    "date": "2026-12-03"
    }
   },
   "decred": {
@@ -1900,6 +1917,9 @@
    "proposal": {
     "kind": "plan",
     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/"
+   },
+   "now": {
+    "date": "2026-12-22"
    }
   },
   "mina": {
@@ -1943,6 +1963,9 @@
    "proposal": {
     "kind": "plan",
     "url": "https://forum.polkadot.network/t/13232"
+   },
+   "now": {
+    "date": "2025-06-05"
    }
   },
   "naoris": {
@@ -2037,6 +2060,9 @@
     "grade": "official",
     "date": "2026-12-24",
     "auditor": "Hacken"
+   },
+   "now": {
+    "date": "2026-03-30"
    }
   },
   "midnight": {
