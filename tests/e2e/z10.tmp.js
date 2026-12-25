@@ -1,0 +1,4 @@
+const { chromium } = require('@playwright/test');
+(async () => { const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); const P = process.argv[2];
+ await Promise.all([['n', 'http://127.0.0.1:8398/post-quantum-blockchains/'], ['o', 'https://balance0014.github.io/post-quantum-blockchains/']].map(async ([n, u]) => { const p = await c.newPage(); await p.goto(u); await p.waitForTimeout(800); const l = p.locator('#app .layer').last(); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await l.screenshot({ path: `${P}/layer-${n}.png` }); }));
+ const p = await c.newPage(); await p.goto('http://127.0.0.1:8398/post-quantum-blockchains/'); await p.waitForTimeout(500); await p.locator('.dot-key').scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await p.screenshot({ path: `${P}/dots.png` }); await b.close(); })();

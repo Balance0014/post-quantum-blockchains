@@ -78,9 +78,9 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   }
   // both halves say what they are, in the page's own numbers, side by side at the same height with one ground line; under each other on a phone
   const h = page.locator('#fig-since .cum-h');
-  const n = await page.evaluate(() => { const c = window.PQ.chains, l = c.filter((x) => x.stage >= 4), nat = l.filter((x) => x.category === 'native').length, g = new Set(window.PQ.ahead.goals.map((x) => x.id)).size; return { all: c.length, live: l.length, nat, late: l.length - nat, goal: g, rest: window.PQ.ahead.plan.length + window.PQ.ahead.none.length }; });
+  const n = await page.evaluate(() => { const c = window.PQ.chains, l = c.filter((x) => x.stage >= 4), nat = l.filter((x) => x.category === 'native').length, g = new Set(window.PQ.ahead.goals.map((x) => x.id)).size; return { all: c.length, live: l.length, nat, late: l.length - nat, goal: g, main: new Set(window.PQ.ahead.goals.filter((x) => /^(mainnet|default)$/.test(x.due)).map((x) => x.id)).size, rest: window.PQ.ahead.plan.length + window.PQ.ahead.none.length }; });
   const num = async (l) => ((await l.textContent()).match(/\d+/g) || []).map(Number);
-  expect(await num(page.locator('#fig-since figcaption > p'))).toEqual([n.all, n.live, n.goal, n.rest]);
+  expect(await num(page.locator('#fig-since figcaption > p'))).toEqual([n.all, n.live, n.goal, n.main, n.goal - n.main, n.rest]); // 0.7.39: "43 with a target date" counted dates for a proposal as dates for a launch
   expect(n.live + n.goal + n.rest).toBe(n.all);
   expect(await num(h.nth(0).locator('h3'))).toEqual([n.live]);
   expect((await num(h.nth(0).locator('p')))).toEqual([n.nat, n.late]);
@@ -151,4 +151,48 @@ test('The home table: the dot stands right after the last word of the name, in e
     expect(got.filter((x) => x.off).map((x) => x.name), `${width}px: the dot is on another line than the name's last word`).toEqual([]);
     if (!phone) expect(got.filter((x) => x.lines > 1).map((x) => x.name), `${width}px: names on two lines`).toEqual([]);
   }
+});
+
+/* 0.7.39: a small card that shows one thing and, half a second later, another (the 0.7.37 milestones card lost its mark this way) */
+const CARD_PAGES = ['', 'milestones/', 'designers/', 'official/', 'attention/', 'x/', 'changes/', 'method/', 'compare/?c=bitcoin,ethereum,solana', 'quantum-resistant-blockchains/', 'ml-dsa/', 'edge-cases/', 'chains/bitcoin/', 'chains/zcash/', 'chains/quantaureum/', 'chains/blazar-bot-chain/'];
+const TIPS = 'main [data-card], main [data-tip], main .term, main [data-def]';
+
+for (const p of CARD_PAGES) {
+  test(`/${p}: a card says the same after a second as at first`, async ({ page, u, phone, lang }) => {
+    test.skip(phone, 'cards open under a resting pointer');
+    test.skip(lang === 'zh', 'one language: the same script draws both');
+    test.setTimeout(60000);
+    await page.goto(u(p));
+    await page.waitForTimeout(500);
+    const T = page.locator(TIPS), n = await T.count(), step = Math.max(1, Math.floor(n / 8));
+    const said = () => page.evaluate(() => { const q = document.getElementById('pop'); return q && !q.hidden ? `${q.querySelectorAll('img, .cic, svg').length} ${q.innerText.replace(/\s+/g, ' ')}` : ''; });
+    let seen = 0;
+    for (let i = 0; i < n; i += step) {
+      const e = T.nth(i);
+      if (!(await e.isVisible())) continue;
+      await page.mouse.move(2, 2);
+      if (!(await e.scrollIntoViewIfNeeded({ timeout: 1000 }).then(() => e.hover({ timeout: 1000 })).then(() => true, () => false))) continue; // under another part of the page: not a place a pointer reaches
+      await page.waitForTimeout(150);
+      const a = await said();
+      await page.waitForTimeout(900);
+      const b = await said();
+      if (a) { seen++; expect(b, `card ${i} of ${n}`).toBe(a); }
+    }
+    if (n > 8) expect(seen, 'cards seen').toBeGreaterThan(0);
+  });
+}
+
+test('Timeline of mainnet launches: every dot shows its own card when the pointer stops on it', async ({ page, u, phone }) => {
+  // 0.7.39: dots that stand close showed the neighbour's card; in Firefox still so when the pointer stopped at once
+  test.skip(phone, 'a pointer; on a phone the tap is tested above');
+  await page.goto(u('milestones/'));
+  const pts = page.locator('#fig-since .pt'), n = await pts.count(), wrong = [];
+  await page.locator('#fig-since .cum').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  for (let i = 0; i < n; i++) {
+    const b = await pts.nth(i).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+    await page.mouse.move(x - 3, y + 40); await page.mouse.move(x, y, { steps: 3 }); await page.waitForTimeout(120);
+    const got = await page.evaluate((k) => { const w = JSON.parse(document.querySelectorAll('#fig-since .pt')[k].dataset.card).t, q = document.getElementById('pop'); return !q.hidden && q.innerText.includes(w) ? '' : `${w}: ${q.hidden ? 'no card' : q.innerText.replace(/\s+/g, ' ').slice(0, 40)}`; }, i);
+    if (got) wrong.push(got);
+  }
+  expect(n).toBeGreaterThan(30); expect(wrong).toEqual([]);
 });

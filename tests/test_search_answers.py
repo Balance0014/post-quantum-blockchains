@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What people search for and AI assistants quote (12-16), on a site built from the real data, in both languages:
 
-- the home page answers "How many blockchains use post-quantum signatures today?" in one visible block (0.7.30: which ones is the
+- the home page answers "How many major chains can use post-quantum signatures today?" in one visible block (0.7.30: which ones is the
   list page's question, /quantum-resistant-blockchains/; three pages competed for it), one sentence and the names (0.7.28; the
   full answer with the all-chains count, Bitcoin, Ethereum and the date is in llms.txt), and its FAQPage says exactly what that
   block says; every number equals the count of the data;
@@ -88,7 +88,7 @@ class SearchAnswers(unittest.TestCase):
                 self.assertEqual(text_of(re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S).group(1)), q['name'])
                 self.assertEqual(shown_lines(block.split('</h2>')[1].split('<p class="hq-go">')[0], lang, tight=True), q['acceptedAnswer']['text'])
                 self.assertEqual(faqs[0]['dateModified'], self.asof)
-                self.assertEqual(q['name'], 'How many blockchains use post-quantum signatures today?' if lang == 'en' else '今天有多少条链能用抗量子签名？')
+                self.assertEqual(q['name'], 'How many major chains can use post-quantum signatures today?' if lang == 'en' else '主流链里，今天有几条能用抗量子签名？')
                 self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
 
     def test_home_answer_numbers_equal_the_data(self):
@@ -110,7 +110,7 @@ class SearchAnswers(unittest.TestCase):
                 else:
                     self.assertTrue(card.startswith(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
                     continue  # llms.txt is English
-                a = next(x for x in llms.split('\n') if x.startswith('- How many blockchains use post-quantum signatures today? '))
+                a = next(x for x in llms.split('\n') if x.startswith('- How many major chains can use post-quantum signatures today? '))
                 self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
                 self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
                 self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
@@ -248,7 +248,7 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public test network only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
-                    self.assertIn(f'全部 {n} 条链里共 {use} 条', head[0])
+                    self.assertIn(f'全部 {n} 条里是 {use} 条', head[0])
                     self.assertIn(f"{use} 条主网上持币人今天就能用（{self.n[5]} 条默认使用，{self.n[4]} 条需要自己选用）；{self.n[3]} 条只在测试网上，{self.n[2]} 条只有提案，"
                                   f"{self.n[1]} 条只有研究，{self.n[0]} 条暂无公开进展", head[0])
                 self.assertIn(self.asof, head[0])

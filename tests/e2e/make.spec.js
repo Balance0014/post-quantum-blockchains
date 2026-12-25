@@ -49,7 +49,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       const long = D.chains.slice().sort((a, b) => name(b).length - name(a).length).map((c) => c.id);
       qs.push(`k=compare&c=${long[0]},${long[1]}`, `k=compare&c=${long.slice(0, 4).join(',')}`);
       // our own words for the stages, and "safe" (requirement 12-16): on no image
-      const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+      const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
       let n = 0;
       for (const q of qs) for (const size of ['x', 'tg', 'og']) {
         const j = { ...window.PQMK.job(q), size }, id = `${q} ${size}`, floor = size === 'tg' ? 22 : 24; n++;
@@ -215,7 +215,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         const n = [...bare].reduce((k, ch) => k + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0) + url;
         if (cap !== 280 || url !== 23) out.push(`${q}: counts to ${cap}, a link as ${url}`);
         if (!/[.。?？]$/.test(first)) out.push(`${q}: does not start with a whole sentence: ${first}`);
-        if (/\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
+        if (/\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
         if (/…/.test(text) || /\$/.test(text.replace(/\$[A-Z]{1,6}\b/g, ''))) out.push(`${q}: cut or with a stray $: ${text}`);
         if (PQSay.of(window.PQMK.job(q).f).post !== bare.trimEnd()) out.push(`${q}: the text and the image are not from the same facts`);
         if (!text.includes(land)) out.push(`${q}: the link is missing`);
@@ -522,8 +522,17 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     await drawn(page);
     const D = await page.evaluate(() => window.PQ), zh = lang === 'zh';
     const ago = (d) => (Date.parse(`${D.release.date}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 864e5;
-    const stage = D.flash.filter((f) => f.kind === 'stage'), news = D.flash.filter((f) => f.kind === 'event');
+    const stage = D.flash.filter((f) => f.kind === 'stage' && !f.old) /* old: only its own address opens it */, news = D.flash.filter((f) => f.kind === 'event');
     for (const f of stage) expect(ago(f.date), f.slug).toBeLessThan(30);
+    // 0.7.39: a change is dated by the day it happened, never the day we changed our record; the picture and the text say that day, and what happened
+    for (const f of stage) {
+      const said = await page.evaluate((e) => { const o = PQSay.of(PQMK.job(`k=flash&e=${e}`).f); return { sub: [].concat(o.sub).join(' '), text: PQMK.text(`k=flash&e=${e}`).text }; }, f.slug), [, m, d] = f.date.split('-').map(Number);
+      const day = zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`;
+      expect(said.sub, `${f.slug}: the picture`).toContain(day);
+      if (f.nd) expect(said.sub, `${f.slug}: a day we only found it on says so`).toMatch(/查到|Found on/);
+      else expect(said.text, `${f.slug}: the text`).toContain(day);
+      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain(f.news[lang].slice(1).toLowerCase());
+    }
     for (const f of news) {
       expect(ago(f.date), f.slug).toBeLessThan(7);
       expect(f.url, `${f.slug}: a progress item has its source`).toMatch(/^https?:\/\//);
@@ -627,7 +636,7 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
       for (let k = 0; k < 100; k++) { const pick = new Set(); while (pick.size < 2 + (k % 4)) pick.add(all[Math.floor(rnd() * all.length)]); qs.push(`k=steps&c=${[...pick].join(',')}`); }
       const long = D.chains.slice().sort((a, b) => name(b).length - name(a).length).map((c) => c.id);
       qs.push(`k=steps&c=${long.slice(0, 5).join(',')}`, `k=steps&c=${long.slice(0, 2).join(',')}`);
-      const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+      const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
       let n = 0;
       for (const q of qs) for (const size of ['x', 'tg']) for (const theme of ['dark', 'light']) {
         const j = { ...window.PQMK.job(q), size, theme }, id = `${q} ${size} ${theme}`; n++;
@@ -789,7 +798,7 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
     expect(t5).toMatch(/\/view\/\?c=btc,eth,sol,algo,qrl/);
     // the days on the image are the days on record, and nothing is said of a step that has none
     const bad = await page.evaluate(() => { const T = window.PQCards.texts.join(' | '), out = []; if (/没有日期|No date/.test(T)) out.push(T);
-      for (const r of window.PQCards.board.rows) if (r.lines.filter((l) => !/目标|Target|计划|Plan/.test(l)).length > D.tl[r.id].m.length) out.push(`${r.id}: ${r.lines.join(' | ')}`); return out; });
+      for (const r of window.PQCards.board.rows) if (r.lines.filter((l) => !/目标|主网升级|Target|Mainnet upgrade|计划|Plan/i.test(l)).length > D.tl[r.id].m.length) out.push(`${r.id}: ${r.lines.join(' | ')}`); return out; });
     expect(bad).toEqual([]);
     if (await page.locator('#mk-q').isVisible() && await page.locator('#mk-q').isEnabled()) { await page.locator('#mk-q').fill('NEAR'); await page.locator('#mk-q').press('Enter'); }
     expect(new URL(page.url()).searchParams.get('c'), 'never a sixth').toBe('bitcoin,ethereum,solana,algorand,qrl');

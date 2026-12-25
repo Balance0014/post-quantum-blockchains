@@ -1,0 +1,4 @@
+const { chromium } = require('@playwright/test');
+(async () => { const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await c.newPage(), B = 'http://127.0.0.1:8398/post-quantum-blockchains/', out = process.argv[2];
+ for (const [n, z] of [['r-en', ''], ['r-zh', 'zh/']]) { await p.goto(B + z + '#chains'); await p.waitForTimeout(500); console.log(n, await p.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].map((r) => [Math.round(r.getBoundingClientRect().height), r.querySelector('.nm').innerText]).filter((x) => x[0] > 76).slice(0, 20).join(' | '))); await p.screenshot({ path: `${out}/${n}.png`, clip: { x: 60, y: 60, width: 1160, height: 620 } }); }
+ await p.goto(B + 'chains/mochimo/'); console.log(await p.evaluate(() => { const d = document.querySelector('#d-prog .prog-watch'); return [d.open, d.outerHTML.slice(0, 700)]; })); await b.close(); })();

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import listing as LST
+import share as SHARE
 import steps as STEPS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,8 +155,11 @@ def time_of(v, rec, lang, today):
     without a day on record is not in it), g: the date it has published, or plan where it published a plan without one."""
     s, m, seen = v['stage'], [], {}
     for r in v['steps']:
-        if r['k'] in ('done', 'now') and r.get('date') and r['lv'][0]:
-            seen[r['lv'][0]] = (r['date'], r.get('t'), r['k'])
+        lv = r['lv'][0]
+        if r['k'] in ('done', 'now') and r.get('date') and lv:
+            # a dot is the day the chain got there, the day /changes/ gives the same step (share.py event_date). Where the change has no dated
+            # entry: the row's own day, which on the step a chain is on is that of its newest entry, so never after the day we rated it
+            seen[lv] = (SHARE.reached(v, r), r.get('t'), r['k'])
     first = min((seen[lv] + (lv,) for lv in (1, 2) if lv in seen), default=None)
     if first:
         m.append([FIRST.get(first[1], 'r') if first[2] == 'done' else 'rp'[first[3] - 1], first[0], first[3]])
@@ -168,7 +172,7 @@ def time_of(v, rec, lang, today):
     t = next((x for x in on if x['due'] in ('mainnet', 'default')), on[0] if on else ts[-1] if ts else None)
     if t:
         i = next(i for i in rec['targets'] if i['url'] == t['url'] and i['en'] == t['en'])
-        g = {'w': t['when'][lang], 's': t[lang], 'a': t['from'], 'b': t['to']}
+        g = {'w': t['when'][lang], 's': t[lang], 'a': t['from'], 'b': t['to'], 'd': t['due']}
         if i['set_by'] == 'draft' or '还没定' in t['by']['zh']:
             g['u'] = t['by'][lang]
         if t['past']:

@@ -1,0 +1,779 @@
+{
+ "date": "2026-12-25",
+ "kind": "corrections",
+ "version": "0.7.40",
+ "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Dates, algorithms and code states read again: 48 chains corrected",
+  "zh": "日期、算法和代码状态重新核过：48 条链有更正"
+ },
+ "chains": [
+  {
+   "chain": "conflux",
+   "short": {
+    "en": "one statement removed",
+    "zh": "删去一句"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "We dropped the statement that net8888 has no faucet: we have no source for it.",
+     "zh": "删去「net8888 没有水龙头」：没有出处。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "date of ML-DSA-65 and ML-DSA-87 in EIP-8051",
+    "zh": "EIP-8051 里 ML-DSA-65 和 ML-DSA-87 的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "EIP-8051 has covered ML-DSA-65 and ML-DSA-87 since its revision of 10 December 2026. We had shown 15 October 2025, when it covered ML-DSA-44.",
+     "zh": "EIP-8051 从 2026-12-10 的修订起才写 ML-DSA-65 和 ML-DSA-87；此前写的 2025-10-15 是它写 ML-DSA-44 的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "A team that uses Aragon's multisig can add a slower path that needs only its old multisig. We had written that both must always approve.",
+     "zh": "使用 Aragon 多签的团队可以另开一条较慢的通道，只需原来的多签；此前写成了一定要两边批准。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "three dates corrected",
+    "zh": "更正三个日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The earliest Raccoon-G commitment we found on mainnet is in block 6,174,161, of 20 April 2026. We had shown block 6,201,551, of 11 May.",
+     "zh": "我们在主网上找到的最早的 Raccoon-G 承诺在第 6,174,161 个区块（2026-04-20）；此前写的是第 6,201,551 个区块（05-11）。"
+    },
+    {
+     "field": "since",
+     "en": "ML-DSA-87 entered the draft DIP on 12 December 2026, not 6 December.",
+     "zh": "ML-DSA-87 是 2026-12-12 写进 DIP 草案的，不是 12-06。"
+    },
+    {
+     "field": "timeline",
+     "en": "Only SHRINCS was added on 17 December 2026. Falcon-512 was in the draft from the start.",
+     "zh": "2026-12-17 加进草案的只有 SHRINCS；Falcon-512 一开始就在里面。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "experimental JavaScript packages: from 18 December",
+    "zh": "JavaScript 实验版：12 月 18 日起"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The experimental JavaScript packages first came out on 18 December 2026. 24 December is the day of the changelog that announces them.",
+     "zh": "JavaScript 实验版最早在 2026-12-18 发布；12-24 是公布它们的更新日志的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "SIMD-0759 has a feature gate, whose number is not assigned yet. We had written that it has none.",
+     "zh": "SIMD-0759 有功能开关，只是编号还没分配；此前写成了没有开关。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "17 December is the day the repository was created",
+    "zh": "12 月 17 日是建仓的日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The example repository was created on 17 December 2026; its first code is dated 20 December. We had written that the code was published on the 17th.",
+     "zh": "示例代码仓建于 2026-12-17，最早的代码是 12-20 的；此前写成了 17 日发布代码。"
+    },
+    {
+     "field": "since",
+     "en": "The example code is dated 2026-12-20, the day of its first commit. We had used 2026-12-17, the day the repository was created.",
+     "zh": "示例代码的日期改为第一次提交的 2026-12-20；此前用的是建代码仓的 12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "validator keys: one of the two chains",
+    "zh": "验证者密钥：两条链里只有一条"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Validator keys with ML-DSA-65 are in the release of Cronos POS Chain only. The EVM chain has merged the code and not released it. We had said both chains have it built in.",
+     "zh": "只有 Cronos POS 链的发布版内置了 ML-DSA-65 验证者密钥；EVM 链合并了代码、还没有发布。此前写成了两条链都内置。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "what the meeting log says",
+    "zh": "会议记录里的说法"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The log of 9 December 2026 says that work towards the hard fork has priority, with no final decision on the fork. We had written that it records no decision.",
+     "zh": "2026-12-09 的会议记录写明优先为硬分叉做准备，硬分叉本身没有最后决定；此前写成了没有任何决定。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "PQVault also has an escape path; roadmap version",
+    "zh": "PQVault 另有应急路径；路线图版本"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "A PQVault contract can also be spent with SLH-DSA alone, through an escape path. We had said that both signatures are always needed.",
+     "zh": "PQVault 的合约另有一条应急路径，只用 SLH-DSA 就能花；此前写成了一定要两个签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "Version 1.0.1 of the roadmap dates from 18 December 2026, not from its first posting on 16 December.",
+     "zh": "路线图 1.0.1 版是 2026-12-18 的，不是 12-16 首次发布时的版本。"
+    },
+    {
+     "field": "note",
+     "en": "Quantumroot was shown on the test network and is an experimental option in the OPTN wallet. One sentence had said it works on mainnet like PQVault.",
+     "zh": "Quantumroot 在测试网上演示过，OPTN 钱包里是实验选项；此前有一句写成了它和 PQVault 一样已在主网能用。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "ML-DSA-44: visible since 13 September",
+    "zh": "ML-DSA-44：9 月 13 日起能看到"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The tests on the alphanet branch compare ML-DSA-44 key generation with OpenSSL. We had said nothing was compared with FIPS 204.",
+     "zh": "alphanet 分支的测试拿 ML-DSA-44 的密钥生成和 OpenSSL 对过；此前写成了没有对照 FIPS 204。"
+    },
+    {
+     "field": "timeline",
+     "en": "The public alphanet branch has had a Dilithium key type since 2026-09-13. The 5 November we gave before was a later merge.",
+     "zh": "公开的 alphanet 分支从 2026-09-13 起就有 Dilithium 密钥类型；此前写的 11-05 是后来的一次合并。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "four authors",
+    "zh": "四位作者"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The draft in pull request #1346 has four authors. We had written one outside author.",
+     "zh": "PR #1346 的草稿有四位作者；此前写成了一位外部作者。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "MyTonCtrl update",
+    "zh": "MyTonCtrl 的更新"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "We dropped \"blocks are signed as before\", which the update does not say. It publishes hashes of reserve keys on chain.",
+     "zh": "删去「区块的签名方式没有变」，更新说明里没有这句；它做的是把备用密钥的哈希公布到链上。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "date of the plan and of the draft",
+    "zh": "计划和草案的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "5 December 2026 is the day of Dash's plan. Draft DIP #202 was opened on 6 December.",
+     "zh": "2026-12-05 是 Dash 公布计划的日期；DIP 草案 #202 是 12-06 提交的。"
+    }
+   ]
+  },
+  {
+   "chain": "sonic",
+   "short": {
+    "en": "ML-DSA-44 in the plan",
+    "zh": "计划里的 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The first upgrade plans ML-DSA-65, with SLH-DSA-SHA2-128s as a fallback. ML-DSA-44 may be evaluated later. We had listed it as an option for the first upgrade.",
+     "zh": "第一次升级计划用 ML-DSA-65，SLH-DSA-SHA2-128s 作后备；ML-DSA-44 以后可能再评估。此前把它写成了第一次升级的备选。"
+    },
+    {
+     "field": "data",
+     "en": "ML-DSA-44 is not the first choice for signing consensus events. We had written that it is absent from the whole first upgrade.",
+     "zh": "ML-DSA-44 不是共识事件签名的首选；此前写成了整个第一次升级里都没有。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "Aragon: an optional slower path",
+    "zh": "Aragon：可选的较慢通道"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "A team that uses Aragon's multisig can add a slower path that needs only its old multisig. We had written that both must always approve.",
+     "zh": "使用 Aragon 多签的团队可以另开一条较慢的通道，只需原来的多签；此前写成了一定要两边批准。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "Aragon: an optional slower path",
+    "zh": "Aragon：可选的较慢通道"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "A team that uses Aragon's multisig can add a slower path that needs only its old multisig. We had written that both must always approve.",
+     "zh": "使用 Aragon 多签的团队可以另开一条较慢的通道，只需原来的多签；此前写成了一定要两边批准。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "WOTS+C and QuHash merged into the test branch",
+    "zh": "WOTS+C 和 QuHash 合并进测试分支"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 25 December 2026.",
+     "zh": "现为 2026-12-25。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: pull request #1201 (one-time WOTS+C signatures) merged into the pq branch. We had it as open.",
+     "zh": "补上 2026-12-24：PR #1201（一次性签名 WOTS+C）合并进 pq 分支；此前写的是未合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: QuHash, a hash-based commitment to the set of unspent outputs, is merged into the pq branch.",
+     "zh": "补上 2026-12-25：QuHash（用哈希来承诺未花费输出的集合）合并进 pq 分支。"
+    },
+    {
+     "field": "timeline",
+     "en": "Ori Newman, who wrote the roadmap of 13 December, is the same core developer who opened KIP-22. We had used the word contributor in one row and core developer in the other.",
+     "zh": "12-13 路线图的作者 Ori Newman 就是提交 KIP-22 的那位核心开发者；此前一行写贡献者、另一行写核心开发者。"
+    }
+   ]
+  },
+  {
+   "chain": "aztec",
+   "short": {
+    "en": "apps may write their own account contracts",
+    "zh": "应用可以自己写账户合约"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Aztec provides Schnorr and ECDSA account contracts, and apps may write their own. We had written that there is no post-quantum option.",
+     "zh": "Aztec 官方提供 Schnorr 和 ECDSA 两种账户合约，应用可以自己另写；此前写成了没有抗量子选项。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "ML-DSA-65 documented since 30 March",
+    "zh": "3 月 30 日起文档写明 ML-DSA-65"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The documentation first names ML-DSA-65 on 30 March 2026, with beta 0.47. We had 17 April, with beta 0.48.",
+     "zh": "文档最早写明 ML-DSA-65 是 2026-03-30 的 0.47 测试版；此前写的是 04-17 的 0.48 测试版。"
+    }
+   ]
+  },
+  {
+   "chain": "ozone-chain",
+   "short": {
+    "en": "wording of the roadmap",
+    "zh": "路线图的原话"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The roadmap says \"Quantum Tunnels between the Nodes\" for Q1 2027. We had called them post-quantum channels.",
+     "zh": "路线图写的是 2027 年第一季度在节点之间建「量子隧道」；此前写成了抗量子通道。"
+    }
+   ]
+  },
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "one statement removed",
+    "zh": "删去一句"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "We dropped the statement that node certificates stay Ed25519: we have no source for it.",
+     "zh": "删去「节点证书仍是 Ed25519」：没有出处。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "proposal process",
+    "zh": "提案流程"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "We now say that we found no public proposal process. We had said that Arc has none.",
+     "zh": "改为「没有找到它公开的提案流程」；此前写成了 Arc 没有提案流程。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "proposal process",
+    "zh": "提案流程"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "We now say that we found no public proposal process. We had said that X Layer has none.",
+     "zh": "改为「没有找到它公开的提案流程」；此前写成了 X Layer 没有提案流程。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "who built the wallet contract",
+    "zh": "钱包合约是谁做的"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The wallet contract on the Apothem testnet was built by XDC Innovation Labs. We had called it a third-party contract.",
+     "zh": "Apothem 测试网上的钱包合约是 XDC Innovation Labs 做的；此前写成了第三方合约。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "SLH-DSA code merged into the development branch",
+    "zh": "SLH-DSA 代码合并进开发主线"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: the SLH-DSA code for Gateway addresses was merged into the development branch. We had it as unmerged. No release has it yet.",
+     "zh": "补上 2026-12-24：Gateway 地址用的 SLH-DSA 代码合并进开发主线；此前写的是未合并。还没有随版本发布。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "default signature: Ed25519 plus ML-DSA",
+    "zh": "默认签名：Ed25519 加 ML-DSA"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "By default Ed25519 and ML-DSA-44 sign, and an SLH-DSA public key is only carried along. Our table listed SLH-DSA as a third signature.",
+     "zh": "默认是 Ed25519 和 ML-DSA-44 签名，SLH-DSA 只带公钥、不签；此前算法表把 SLH-DSA 也列成了签名。"
+    },
+    {
+     "field": "stage",
+     "en": "The switch applies from block 3,426,263, not after it.",
+     "zh": "切换从第 3,426,263 个区块起，不是在它之后。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "validator keys: support is already on mainnet",
+    "zh": "验证者密钥：主网软件已支持"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The software mainnet runs (v35.0.1) can already use ML-DSA-65 validator keys, once governance allows them. We had written that no final release has this.",
+     "zh": "主网在跑的软件（v35.0.1）已经能用 ML-DSA-65 验证者密钥，要治理放行；此前写成了还没有正式版包含。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "one XMSS spend, not \"the first\"",
+    "zh": "一笔 XMSS 花费，不写「第一笔」"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The source shows an XMSS spend on mainnet on 19 May 2026. It does not say that this was the first, so we dropped the word.",
+     "zh": "出处只说明 2026-05-19 主网有一笔 XMSS 花费，没有说是第一笔；删去「第一笔」。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "RC1 open since 14 December",
+    "zh": "RC1 从 12 月 14 日起开放"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "QRL's documentation has let anyone join Release Candidate 1 since 14 December 2026. We had 19 December, when the pages were revised.",
+     "zh": "QRL 文档从 2026-12-14 起就让任何人加入候选版 RC1；此前写的 12-19 是修订文档的日期。"
+    },
+    {
+     "field": "note",
+     "en": "The library's README says QRL's XMSS parameters predate NIST SP 800-208. We had written RFC 8391.",
+     "zh": "代码库说明写的是 XMSS 参数早于 NIST SP 800-208；此前写成了 RFC 8391。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "how the UOV sets are written",
+    "zh": "UOV 参数的写法"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "UOV parameters now name each number, for example q=256, v=112, o=44. Without names they could be read in the wrong order.",
+     "zh": "UOV 参数改为写明每个数是什么，例如 q=256、v=112、o=44；此前没有写，容易看错次序。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 accounts: merged on 17 December",
+    "zh": "ML-DSA-44 账户：12 月 17 日合并"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Code for ML-DSA-44 accounts was merged on 17 December 2026. We had 15 December, when the signature library was merged.",
+     "zh": "ML-DSA-44 账户的代码是 2026-12-17 合并的；此前写的 12-15 是签名算法库合并的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "The row of 9 December still said that feature 107 was off on mainnet. It has been on since 21 December.",
+     "zh": "12-09 那一行还写着主网没有打开 107 号功能；主网 12-21 已经打开。"
+    }
+   ]
+  },
+  {
+   "chain": "parano1d",
+   "short": {
+    "en": "who designed Poseidon2b",
+    "zh": "Poseidon2b 是谁设计的"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The Poseidon2b hash was published by outside researchers in 2025. We had called it the project's own; only FROST-GKR is.",
+     "zh": "Poseidon2b 哈希由外部研究者 2025 年发表；此前写成了项目自己设计的，项目自己的只有 FROST-GKR。"
+    }
+   ]
+  },
+  {
+   "chain": "genoryn",
+   "short": {
+    "en": "asset issuers do sign, with ML-DSA-87",
+    "zh": "资产发行方用 ML-DSA-87 签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Coin spends carry no signature, but asset issuers sign their actions with ML-DSA-87. We had written that the core code has no signature field.",
+     "zh": "花币不带签名，但资产发行方的操作要用 ML-DSA-87 签名；此前写成了核心代码里没有签名字段。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "date of the first draft",
+    "zh": "第一份草案的日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The draft on quantum recoverability was submitted on 14 October 2025. We had 17 October, the date of a later version of the same change.",
+     "zh": "量子可恢复性的草案是 2025-10-14 提交的；此前写的 10-17 是同一处改动后来更新的日期。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "first post-quantum keys on mainnet",
+    "zh": "主网上最早的抗量子密钥"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The first account attached an ML-DSA-44 key on 18 December 2026. The row of 9 December gave 24 December, which is the first ML-DSA-65 key.",
+     "zh": "第一个账户在 2026-12-18 挂上 ML-DSA-44 密钥；12-09 那一行写的 12-24 是第一个 ML-DSA-65 密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "Falcon-1024 accounts: 22 August",
+    "zh": "Falcon-1024 账户：8 月 22 日"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Falcon-1024 accounts have worked on mainnet since 22 August 2026 (block 64,318,659). We had 12 August, the day the software came out.",
+     "zh": "Falcon-1024 账户从 2026-08-22（第 64,318,659 个区块）起在主网可用；此前写的 08-12 是软件发布的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "The release notes of v5.1.1 list all of its post-quantum account code as not yet enabled. We had said so of two parts only.",
+     "zh": "v5.1.1 的发布说明写明抗量子账户的代码都还没启用；此前只写了其中两样。"
+    },
+    {
+     "field": "timeline",
+     "en": "We dropped \"private sandboxes only\" from the enterprise wallets: the announcement does not say it.",
+     "zh": "企业钱包那一行删去「只在私有沙盒里」：公告里没有这句。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "OpenZeppelin accounts: audited, no report yet",
+    "zh": "OpenZeppelin 账户：审计过，报告没公开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Zellic has audited the pre-release that OpenZeppelin's two account classes come from; its report is not published. We had called them unaudited.",
+     "zh": "OpenZeppelin 两个账户类所在的预发布版，Zellic 审计过，报告没有公开；此前写成了未经审计。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two short lines still called the OpenZeppelin account classes unaudited. Zellic audited the pre-release they come from; the report is not published.",
+     "zh": "还有两处短句写着 OpenZeppelin 账户类未经审计；它们所在的预发布版 Zellic 审计过，报告没有公开。"
+    }
+   ]
+  },
+  {
+   "chain": "kusama",
+   "short": {
+    "en": "what RFC #165 would try on Kusama",
+    "zh": "RFC #165 想在 Kusama 上试什么"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "RFC #165 says that experimental FN-DSA (Falcon) versions could be tried on Kusama. We had not named the scheme, and showed it beside SLH-DSA.",
+     "zh": "RFC #165 说可以先在 Kusama 上试的是 FN-DSA（Falcon）的实验版本；此前没有写明是哪种，还放在了 SLH-DSA 那一行。"
+    }
+   ]
+  },
+  {
+   "chain": "akash",
+   "short": {
+    "en": "validator keys are the third phase of four",
+    "zh": "验证者密钥是四步里的第 3 步"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Validator keys are the third of the plan's four phases. We had written that they come last.",
+     "zh": "验证者密钥是计划四步里的第 3 步；此前写成了最后一步。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "ML-DSA-44 in test builds since 30 June",
+    "zh": "6 月 30 日起测试网版本带 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "ML-DSA-44 has been in Nile testnet builds since 30 June 2026. We had only given 8 December, when it was merged into java-tron's post-quantum branch.",
+     "zh": "ML-DSA-44 从 2026-06-30 起就在 Nile 测试网版本里；此前只写了 12-08 合并进 java-tron 抗量子分支。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "where tz5 accounts are switched on",
+    "zh": "tz5 账户在哪些网络打开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The April announcement said tz5 accounts would be active on testnet. We read five networks on 25 December: on in Weeklynet and Snet, off in Shadownet, Ushuaianet and on mainnet.",
+     "zh": "4 月的公告说 tz5 账户会在测试网启用。我们 12-25 读了 5 个网络：Weeklynet 和 Snet 打开，Shadownet、Ushuaianet 和主网关闭。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "SIP-5 is Final",
+    "zh": "SIP-5 已是终稿"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Two older rows still called SIP-5 a draft. It has been Final since 22 December 2026.",
+     "zh": "两条较早的记录还把 SIP-5 写成草案；它 2026-12-22 起已是终稿。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "older rows brought up to date",
+    "zh": "较早的几行补上现状"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Three older rows still said that ML-DSA-65 accounts were planned or on the devnet only. They have been on mainnet since 9 December 2026.",
+     "zh": "三条较早的记录还写着 ML-DSA-65 账户只在计划中或只在开发网；它 2026-12-09 起已在主网。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "ML-DSA-65 has left the experimental stage",
+    "zh": "ML-DSA-65 已不是实验功能"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The row of 19 May still called ML-DSA-65 experimental. It has been part of Canton 3.7.7 since 8 December.",
+     "zh": "05-19 那一行还写着 ML-DSA-65 是实验功能；12-08 起它已包含在 Canton 3.7.7 里。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "IoTeX dropped its own account code",
+    "zh": "IoTeX 不再用自己写的账户代码"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "On 21 December IoTeX closed its own post-quantum account code unmerged, to follow Ethereum's EIP-8141. We had only mentioned the open change to IIP-64.",
+     "zh": "12-21，IoTeX 关掉自己写的抗量子账户代码（未合并），改为跟以太坊的 EIP-8141 一致；此前只写了 IIP-64 未合并的改动。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "its own papers disagree on mainnet",
+    "zh": "项目自己的文件对主网说法不一"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The project's whitepaper, like docs/NETWORK.md, still says testnet phase, while its README says mainnet is running. We now name all three.",
+     "zh": "项目的白皮书和 docs/NETWORK.md 一样，仍写测试网阶段，README 写主网在运行；现在把三处都写明。"
+    }
+   ]
+  },
+  {
+   "chain": "theta",
+   "short": {
+    "en": "a paper on attack costs added",
+    "zh": "补上一篇研究攻击成本的论文"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the row of 9 September 2026: a paper led by Theta Labs' CTO on what an attack would cost. It is not a plan for Theta, so the stage stays 0.",
+     "zh": "补上 2026-09-09 一行：Theta Labs 首席技术官牵头的论文，研究攻击要多少资源。它不是 Theta 的计划，阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "a warning moved up",
+    "zh": "把一条提醒放到前面"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written that every transfer is signed with ML-DSA-44. That holds for ordinary outputs only: until block 131,000, anyone can spend script and multisig outputs.",
+     "zh": "此前写的是每笔转账都用 ML-DSA-44 签名。这只对普通输出成立：到第 131,000 个区块前，脚本和多签输出任何人都能花走。"
+    }
+   ]
+  },
+  {
+   "chain": "mochimo",
+   "short": {
+    "en": "source of a date",
+    "zh": "一个日期的出处"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The wiki we cite gives the genesis date only. We had also credited it with the line that every transaction since then is signed with WOTS+.",
+     "zh": "我们引用的 wiki 只写了创世日期；此前把「此后每笔交易都用 WOTS+ 签名」也算在它名下。"
+    }
+   ]
+  }
+ ]
+}

@@ -183,8 +183,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. Spends use elliptic-curve signatures; the post-quantum work is a plan and branch code.",
-    "zh": "有可能。支出用椭圆曲线签名；抗量子工作还是计划和分支代码。",
+    "en": "Possible. Spends use elliptic-curve signatures; the post-quantum work is a plan and code that is not released.",
+    "zh": "有可能。支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。",
     "src": [
      {
       "href": "https://blog.zano.org/zanos-post-quantum-roadmap/",

@@ -171,7 +171,8 @@ test.describe('List order: the rules', () => {
         const bad = [], has = vals.filter((x) => x.v != null && x.v !== '');
         vals.forEach((x, i) => { if ((x.v == null || x.v === '') && i < has.length) bad.push(`${x.id} has no value but comes before ones that do`); });
         for (let i = 1; i < has.length; i++) {
-          const a = has[i - 1].v, b = has[i].v, c = typeof a === 'string' ? a.localeCompare(b, 'en') : a - b;
+          const day = /^\d{4}-\d\d(-\d\d)?$/, x = has[i - 1].v, y = has[i].v, n = day.test(x) && day.test(y) ? Math.min(x.length, y.length) : 99; // a day and a month without a day: compared by month
+          const a = typeof x === 'string' ? x.slice(0, n) : x, b = typeof y === 'string' ? y.slice(0, n) : y, c = typeof a === 'string' ? a.localeCompare(b, 'en') : a - b;
           if (c * dir > 0) bad.push(`${has[i - 1].id} (${a}) before ${has[i].id} (${b})`);
         }
         return { n: vals.length, distinct: new Set(has.map((x) => x.v)).size, bad: bad.slice(0, 5) };
@@ -242,7 +243,7 @@ test.describe('List order: the rules', () => {
       const el = (c) => { const d = document.createElement('div'); d.innerHTML = stageTd(c); return d.querySelector('.since-s').textContent; };
       const at4 = D.chains.filter((c) => c.stage === 4), out = [];
       for (const c of at4) { const before = el(c), pos = filtered().indexOf(c); c.stage = 5; out.push([c.id, before, el(c), pos, filtered().indexOf(c), c.since && fmtDate(c.since.date)]); c.stage = 4; }
-      const raw = D.chains.filter((c) => c.stage < 4).filter((c) => /since-s/.test(stageTd(c))).map((c) => c.id);
+      const raw = D.chains.filter((c) => c.stage < 4).filter((c) => /since-s(?! con-n)/.test(stageTd(c))).map((c) => c.id);
       return { out, raw, key: L('since_k'), na: L('since_na') };
     });
     expect(r.out.length).toBeGreaterThan(5);

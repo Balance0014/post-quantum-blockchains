@@ -42,10 +42,84 @@ def _first_sentence(text, lang):
     return text
 
 
+# a sentence of data/stage-history.json that says the earlier stage was our mistake
+OWN_ERROR = re.compile(r'\bour (?:own )?(?:error|mistake)\b|我们的错|我们记错', re.I)
+OWN_LAG = 30  # days: a chain usable this long before the change did not take that step now
+
+
+def event_row(v, h):
+    """The dated timeline entry behind a stage change: the one with the same source address, on or before the day we rated it.
+    An entry known only by its month (Provenance's plan) gives no day."""
+    return next((t for t in v.get('timeline') or [] if h.get('url') and t.get('url') == h['url'] and len(t.get('date') or '') == 10 and t['date'] <= h['date']), None)
+
+
+def event_date(v, h):
+    """The day a stage change happened, or its month, or None where nothing on record says (0.7.39: only an entry with the same address was
+    looked at, so /changes/ said "no date given" of Zcash's upgrade, whose day stands on its own page). In this order: that entry; the
+    day the chain's own page gives the step it moved to; the newest entry from the same place (another merge request of the same work)."""
+    t = event_row(v, h)
+    step = next((r['date'] for r in v.get('steps') or [] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')), None)
+    if t and t.get('type') != 'testnet' and h['to'] == 3 and (h.get('from') or 0) < 3 and step and step <= h['date'] and any(
+            m.get('type') == 'testnet' and m.get('date') == step for m in v.get('timeline') or []):
+        return step  # the source is a release, the step is the network: Cronos 17 and 21 December, Zcash 15 and 11
+    if t:
+        return t['date']
+    if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
+        return None
+    if step and step <= h['date']:
+        return step
+    at = (h.get('url') or '').rpartition('/')[0]
+    return max((t['date'] for t in v.get('timeline') or [] if at.count('/') > 3 and (t.get('url') or '').rpartition('/')[0] == at and len(t.get('date') or '') == 10 and t['date'] <= h['date']), default=None)
+
+
+def event_day(v, h):
+    """The day a stage change is dated by, wherever a reader sees it: the day it happened, or the day we rated it where no day is on record."""
+    d = event_date(v, h)
+    return d if d and len(d) == 10 else h['date']
+
+
+def reached(v, r):
+    """The day a chain got to a step (a row of its page), the same day wherever steps are drawn: the comparison, the timeline picture. The
+    row carries the day of its newest entry and the change of stage the day it happened (event_date); where they differ, the earlier.
+    0.7.40: Solana's testnet was 17 December on the picture and 24 December in the comparison."""
+    lv, day = r['lv'][0], r['date']
+    h = next((h for h in v.get('history') or [] if h.get('from') is not None and h['to'] == lv and h['to'] > h['from']), None)
+    if not h:
+        return day
+    ev = event_date(v, h)
+    return min(day, ev or h['date'])
+
+
+def own_correction(v, h):
+    """The change only corrects our own record; the chain took no step that day (Quantaureum, 2 to 5 on 2026-12-17, live since September).
+    Both must hold: the sentence says the error was ours, and the chain's own dates do not put a step near it (no dated entry with the
+    change's source, and its signatures were usable more than OWN_LAG days before, or are not usable at all)."""
+    if h.get('from') is None or not OWN_ERROR.search(f"{h.get('en') or ''} {h.get('zh') or ''}") or event_row(v, h):
+        return False
+    since = (v.get('since') or {}).get('date')
+    return not since or since[:10] < (date.fromisoformat(h['date']) - timedelta(days=OWN_LAG)).isoformat()
+
+
 def up30(v, asof):
-    """The chain moved up a stage in the 30 days to the data date (▲ on images)."""
+    """The chain took a step in the 30 days to the data date: the one count behind /changes/, its share text and the image maker's figure."""
     lo = (date.fromisoformat(asof) - timedelta(days=30)).isoformat()
-    return any(h.get('from') is not None and h['to'] > h['from'] and lo < h['date'] <= asof for h in v.get('history') or [])
+    return any(h.get('from') is not None and h['to'] > h['from'] and lo < event_day(v, h) <= asof and not own_correction(v, h) for h in v.get('history') or [])
+
+
+# "Raised from 1 to 3: " / "由 1 升为 3：" and the note in front of the colon ("after an outside correction (#67)")
+_MOVE_HEAD = (re.compile(r'^(?:Raised|Lowered|Moved|Corrected|Changed) from \d to \d[^:]*:\s*'), re.compile(r'^由 \d [^：]{1,4} \d[^：]*：\s*'))
+
+
+def change_said(v, h):
+    """What happened, in one sentence, for a stage change: the plain news line of the timeline entry with the same source (dated or not),
+    else the first sentence of the change's own reason. {'en', 'zh'} or None. Without it the share said only where the chain stands."""
+    nw = next((t['news'] for t in v.get('timeline') or [] if h.get('url') and t.get('url') == h['url'] and (t.get('news') or {}).get('en') and t['news'].get('zh')), None)
+    if nw:
+        return {'en': nw['en'], 'zh': nw['zh']}
+    if not h.get('en') or not h.get('zh'):
+        return None
+    en, zh = (_first_sentence(rx.sub('', h[k]), k) for rx, k in zip(_MOVE_HEAD, ('en', 'zh')))
+    return {'en': en[:1].upper() + en[1:] if v['name'] in en else f"{v['name']}: {en}", 'zh': zh if v['name'] in zh or (v.get('zh_name') or v['name']) in zh else f"{v.get('zh_name') or v['name']}：{zh}"}
 
 
 def card_of(v, lang, asof):
@@ -63,28 +137,32 @@ def card_of(v, lang, asof):
 
 def flash_items(views, upto, recent=(), days=30, progress_days=7):
     """The news style (requirement §8; 专页 12-10, 0.7.8 item 13): material to post every day, newest first, in two kinds.
-    - kind "stage": the stage changes of the last `days` days to the data date (the window of the overview card's "moved up
-      a stage in the last 30 days"), one per chain (its newest);
+    - kind "stage": the stage changes we rated in the last `days` days to the data date, one per chain (its newest), each dated by the
+      day it happened (event_day; nd: the source gives no day, so the date is the one we found it on). Corrections of our own record
+      are left out (own_correction): the chain did nothing that day. `old`: what happened is older than the window, so it is no news and
+      no list offers it; its address and its images stay, for the links already out;
     - kind "event": the new progress of the last `progress_days` days, the timeline events /changes/ lists with a source
       (`recent`), less those marked as not progress and those that are a stage change already offered (same chain, same day).
     Every item is fresh: the deploy draws its ready images (og_cards.py) at flash/<lang>/<slug>-<size>.png. A slug never
-    changes: <chain>-<date> for a stage change, <chain>-<date>-p<6 hex of its source and text> for progress."""
+    changes: <chain>-<day we rated it> for a stage change, <chain>-<date>-p<6 hex of its source and text> for progress."""
     top = date.fromisoformat(upto)
     lo, plo = (top - timedelta(days=days)).isoformat(), (top - timedelta(days=progress_days)).isoformat()
     out = []
     for v in views:
         for h in v.get('history') or []:
-            if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= upto:
-                out.append({'id': v['id'], 'date': h['date'], 'kind': 'stage', 'from': h['from'], 'to': h['to'],
-                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url')})
-    out.sort(key=lambda x: (x['date'], x['id']), reverse=True)
-    first, keep = set(), []
-    for x in out:
+            if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= upto and not own_correction(v, h):
+                nw = change_said(v, h)
+                out.append((h['date'], {'id': v['id'], 'date': event_day(v, h), 'kind': 'stage', 'from': h['from'], 'to': h['to'],
+                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url'), **({} if len(event_date(v, h) or '') == 10 else {'nd': 1}), **({'old': 1} if event_day(v, h) <= lo else {}), **({'news': nw} if nw else {})}))
+    out.sort(key=lambda x: (x[0], x[1]['id']), reverse=True)
+    first, keep, moved = set(), [], set()
+    for rated, x in out:
         if x['id'] in first:
             continue
         first.add(x['id'])
-        keep.append(dict(x, slug=f"{x['id']}-{x['date']}", fresh=True))
-    moved = {(x['id'], x['date']) for x in keep}
+        moved |= {(x['id'], rated), (x['id'], x['date'])}  # the day we rated it, and the day it happened
+        keep.append(dict(x, slug=f"{x['id']}-{rated}", fresh=True))
+    keep.sort(key=lambda x: (x['date'], x['id']), reverse=True)
     for e in recent:
         if plo < e['date'] <= upto and e.get('url') and not e.get('np') and (e['id'], e['date']) not in moved:
             h = hashlib.sha256(f"{e['url']}\n{e['en']}".encode('utf-8')).hexdigest()[:6]
@@ -191,6 +269,8 @@ def mini(v, lang):
         c['tk'] = test_kind(v, lang)
     if nobody_holds(v):
         c['nc'] = 1
+    if v.get('cchk'):  # steps.py contract_checks: said beside "Proposal" (say.js contractLine)
+        c['cc'] = v['cchk']
     x = expo_of(v, lang)
     return dict(c, x=x) if x else c
 
@@ -297,8 +377,10 @@ def broken_genesis_year(v):
 
 def no_start(v):
     """A native chain that is not said to have signed so "since its first block": its start date is not sourced ("Date not yet sourced" on
-    its page), or its genesis signature set has a published break (0.7.30: the text says what new accounts use, as for every other coin)."""
-    return not v.get('since') or broken_genesis_year(v) is not None
+    its page), its genesis signature set has a published break (0.7.30: the text says what new accounts use, as for every other coin), or
+    its page says the genesis could not be read (gen_open: Quantaureum, 0.7.40, whose text said "since its first block"), or the start
+    rests on the project's own words, the date with a dagger (Mochimo, Cellframe)."""
+    return (v.get('since') or {}).get('grade') in (None, 'official') or broken_genesis_year(v) is not None or bool(v.get('gen_open'))
 
 
 def hook_of(v, lang):
@@ -318,7 +400,7 @@ def post_of(v, lang, asof):
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
     if no_start(v):
-        c['ns'] = 1
+        c['ns'] = 2 if v.get('gen_open') else 1  # 2: the genesis could not be read, the text says what the node accepts today
     if hook_of(v, lang):
         c['hk'] = hook_of(v, lang)
     ln = line_of(v, lang)
@@ -368,6 +450,8 @@ def news_facts(f, v, lang, up=None):
          'c': post_of(v, lang, None), 'tx': {'en': f.get('en'), 'zh': f.get('zh')}}
     if f.get('news'):  # 0.7.29: the event's own plain sentence, not the chain's newest one (which may be a later event)
         o['nw'] = {'d': f['date'], 'en': f['news']['en'], 'zh': f['news']['zh']}
+    if f.get('nd'):
+        o['nd'] = 1
     return dict(o, up=up) if up else o
 
 
@@ -404,7 +488,7 @@ def after_name(t, v, lang):
 
 
 def plain_word(t):
-    """The one term of ours that chains' own sentences also use, in everyday words (a picture carries none of ours: say.js JARGON)."""
+    """A term of the stage names that chains' own sentences also use, in everyday words, so that a board row never seems to name a step twice."""
     return re.sub(r'\bopt-in\b', 'optional', t)
 
 
@@ -416,7 +500,7 @@ def board_facts(views, lang, asof, steps=None):
     steps = STEPS.load()['chains'] if steps is None else steps
     rows = []
     for v in top20(views)[:BOARD_N]:
-        r, lt, g = {k: x for k, x in mini(v, lang).items() if k in ('id', 'n', 's')}, v.get('latest') or {}, STEPS.goal_of(steps.get(v['id'], {}), lang, asof)
+        r, lt, g = {k: x for k, x in mini(v, lang).items() if k in ('id', 'n', 's', 'cc', 'nc')}, v.get('latest') or {}, STEPS.goal_of(steps.get(v['id'], {}), lang, asof)
         if lt.get('date'):
             r['l'] = [lt['date'], '' if lt.get('checked') else plain_word(after_name(_one(lt.get('news') or lt, lang), v, lang))]  # '': the day of a check that found nothing new
         if g:
@@ -531,12 +615,14 @@ def _facts(lang, rel, d, ctx):
         rows = issue_rows(c, d.get('names') or {}, by, lang)
         return {'t': 'iss', 'd': c['date'], 'v': c.get('version', ''), 'n': len(rows), 'rows': rows[:ISSUE_MAX]}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day; the data version tells their texts apart
     if page == 'changes':
-        ids = list(dict.fromkeys(x['id'] for x in ctx['stage90'] if x['to'] > x['from']))
+        # the image maker's figure for the last 30 days (n=up30) is this count: one function, one number
+        ids = [i for i in dict.fromkeys(x['id'] for x in ctx['stage90']) if i in by and up30(by[i], ctx['asof'])]
         return {'t': 'ch', 'n': len(ids)}, {'ids': ids[:GRID_MAX]}
     if page == 'official':
         us = next(r for r in ctx['gov'] if r['id'] == 'us-nist')['ms']
         end = {k: max(x['year'] for x in us if x['kind'] == k) for k in ('deprecated', 'disallow')}
-        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'up': up_of(views)}, {}
+        # be: Bitcoin and Ethereum still sign with the kind the rule names, which the picture says only while it is so
+        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'y1': int(ctx['asof'][:4]), **({'be': [by[i]['zh_name'] if lang == 'zh' and by[i].get('zh_name') else by[i]['name'] for i in ('bitcoin', 'ethereum')]} if all(i in by and by[i]['stage'] < 4 for i in ('bitcoin', 'ethereum')) else {}), 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
         # 0.7.24: the number of schemes is the page's own ("NIST received 60 signature submissions"): round-1 entries of the two
@@ -605,7 +691,7 @@ def chain_mini(v, lang):
 def is_std(r):
     """A parameter set of a NIST standard (FIPS 204, FIPS 205, SP 800-208). A round 3 candidate or a draft standard used with its own
     published parameters is not one (isStd in app.js; 0.7.31: Neo's share text counted SQIsign and UOV as NIST-standard)."""
-    return bool(r.get('param_std')) and r.get('track') in ('std', 'hash')
+    return bool(r.get('param_std')) and not r.get('conformance') and r.get('track') in ('std', 'hash')
 
 
 def sig_ids(r):
@@ -642,6 +728,8 @@ def sigs_facts(v, lang):
     pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"
     if pre:
         f['pre'] = pre
+    if use and all(r.get('conformance') for r in use):  # standard sizes, never shown to be the standard (Q-BitX): neither "standard" nor "non-standard"
+        f['cf'] = 1
     if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
         f['nl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):

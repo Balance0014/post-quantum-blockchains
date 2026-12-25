@@ -133,7 +133,7 @@ class OnTheSite(Folder):
         self.version('0.7.35', '2027-01-02', True)
         d = B.verify_rows(B.archives())
         a, b = d['archs']
-        self.assertEqual((a['v'], a['d'], b['v'], 'f' in b), ('0.7.33', '2026-12-25', '0.7.35', False))
+        self.assertEqual((a['v'], a['d'], b['v'], 'f' in b), ('0.7.33', B.release_days()['0.7.33'], '0.7.35', False))  # the day it went out (CHANGELOG.md), not the day the data was frozen
         self.assertIn('C03', d['lists'][a['p']])
         self.assertIn('cards/bitcoin', d['lists'][a['p']])
         self.assertIn('chains.json', d['lists'][a['f']])

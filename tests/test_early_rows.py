@@ -41,10 +41,13 @@ class Early(Built):
                 with self.subTest(lang=lang, chain=i):
                     self.assertEqual(len(tds), 3)
                     p, k, t = tds
-                    none = S.NO_RECORD[lang]
-                    self.assertEqual(none in plain(p), 'proposal' not in r)
-                    self.assertEqual(none in plain(k), r['code']['state'] == 'no_record')
-                    self.assertEqual(none in plain(t), S.way(self.early[i], r) == 'none')
+                    # 0.7.39: "No record" stood in the row of chains whose own timeline has a draft or code: such a row now says what its page has
+                    none, types = S.NO_RECORD[lang], {m['type'] for m in self.early[i]['milestones']}
+                    self.assertEqual(any(x in plain(p) for x in (none, S.NO_PROPOSAL[lang])), 'proposal' not in r)
+                    self.assertEqual(any(x in plain(k) for x in (none, S.OTHER_CODE[lang])), r['code']['state'] == 'no_record')
+                    self.assertEqual(S.NO_DATE[lang] in plain(t), S.way(self.early[i], r) == 'none')
+                    self.assertFalse(none in plain(p) and 'proposal' in types, 'its page has a proposal')
+                    self.assertFalse(none in plain(k) and 'code' in types, 'its page has code')
                     for td, u in ((p, (r.get('proposal') or {}).get('url')), (k, r['code'].get('url'))):
                         self.assertEqual([unescape(x) for x in re.findall(r'href="([^"]+)"', td)], [u] if u else [])
                     if r.get('targets'):

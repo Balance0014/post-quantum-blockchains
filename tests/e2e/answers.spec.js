@@ -11,7 +11,7 @@ test.describe('Search answers', () => {
     await page.goto(u(''));
     const block = page.locator('.hq-ans');
     await expect(block).toHaveCount(1);
-    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '今天有多少条链能用抗量子签名？' : 'How many blockchains use post-quantum signatures today?');
+    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '主流链里，今天有几条能用抗量子签名？' : 'How many major chains can use post-quantum signatures today?');
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(1);
     expect((await block.evaluate((el, zh) => [...el.querySelectorAll('.fig-b > p:not(.hq-go), .fig-b > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), lang === 'zh')).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);

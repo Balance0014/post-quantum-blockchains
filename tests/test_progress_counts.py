@@ -40,6 +40,17 @@ class SameEverywhere(unittest.TestCase):
             expect = sum(1 for m in self.shown[v['id']] if m.get('progress') is False)
             self.assertEqual(marked, expect, f"{v['id']}: timeline marks {marked} rows, data has {expect} with progress: false")
 
+    def test_an_uncounted_row_is_never_said_to_leave_the_stage_alone(self):
+        """A roadmap is not counted as a milestone, yet it is what puts a chain at stage 1: on 25 December, 17 chains said "now at
+        stage 1" above a timeline whose only key read "does not count as progress" (and, on hover, "no effect on the stage")."""
+        only = [v['id'] for v in self.views if v['stage'] >= 1 and (t := [x for x in v['timeline'] if not x.get('checked')]) and all(x.get('np') for x in t)]
+        self.assertTrue(only, 'no chain is at a stage on uncounted rows alone: this test has nothing to look at')
+        js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
+        said = re.findall(r'(?:^    |[ {])np(?:_tag)?: "([^"]+)"', js, re.M)
+        self.assertEqual(len(said), 6, 'the key, the tag and the definition, in both languages')
+        for t in said:
+            self.assertNotRegex(t, r'(?i)as progress|no effect on the stage|不计入进展|不影响阶段', f'{len(only)} chains stand at their stage on such rows: {only[:3]}')
+
     def test_home_chart_counts_only_counted_rows(self):
         expect = sum(1 for ms in self.shown.values() for m in ms
                      if m['type'] in B.CHART_TYPES and MONTH.match(m.get('date') or '') and not m.get('checked') and m.get('progress', True))
@@ -86,16 +97,16 @@ class SameEverywhere(unittest.TestCase):
 
     def test_every_list_greys_them_the_same_way(self):
         js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
-        self.assertIn('np_tag: "Not counted as progress"', js)
-        self.assertIn('np_tag: "不计入进展"', js)
+        self.assertIn('np_tag: "Not counted as a milestone"', js)
+        self.assertIn('np_tag: "不算里程碑"', js)
         for name, pat in (('chain timeline', r'm\.np \? " np"'), ('latest-milestone column', r'l\.np \? " np"')):
             self.assertRegex(js, pat, name)
         # 0.7.31 (P216): Updates lists everything that happened, on /changes/ and in the home page's news card; the rule stands once, under the stream
-        self.assertIn('plans, drafts and outside contributors’ code, which do not change a chain’s stage', js)
-        self.assertIn('计划、草案和外部贡献者的代码，这些不改变阶段', js)
+        self.assertIn('plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage', js)
+        self.assertIn('计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段', js)
         self.assertNotIn('<span class="nptag">', js, 'a per-row tag on most rows says nothing; the column header holds the rule')
-        self.assertIn('Grey rows are not counted as progress', js)
-        self.assertIn('灰色的行不计入进展', js)
+        self.assertIn('Grey rows are not counted as milestones', js)
+        self.assertIn('灰色的行不算里程碑', js)
         self.assertNotRegex(js, r'不影响阶段"|No effect on the stage"')
 
 

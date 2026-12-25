@@ -64,6 +64,26 @@ test('The home list on a phone says what † means over the first cards that car
   expect(page.url(), 'the card did not open instead').toBe(url);
 });
 
+// 0.7.40: on a chain's page a finger on the mark went to the link or the word beside it, and nothing explained the mark
+test('A finger on a dagger of a chain page opens its explanation', async ({ page, u }, info) => {
+  test.skip(!/-i?phone$/.test(info.project.name), 'touch, on a phone');
+  let seen = 0;
+  for (const id of ['mochimo', 'neptune-privacy', 'quantaureum', 'cellframe']) {
+    await page.goto(u(`chains/${id}/`));
+    await expect(page.locator('html[data-app="ready"]')).toBeAttached();
+    for (const m of await page.locator('main .dg:visible').all()) {
+      await m.evaluate((e) => e.scrollIntoView({ block: 'center' })); /* off the bars at the top */
+      const tip = await m.getAttribute('data-tip'), r = await m.boundingBox(), url = page.url();
+      expect(tip, `${id}: every dagger has its sentence`).toBeTruthy();
+      await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
+      await expect(page.getByText(tip, { exact: true }).last(), `${id}: ${tip}`).toBeVisible();
+      expect(page.url()).toBe(url);
+      await page.keyboard.press('Escape'); seen++;
+    }
+  }
+  expect(seen, 'daggers touched').toBeGreaterThan(3);
+});
+
 test.describe('Enlarged to 150% on a phone', () => {
   for (const width of [260, 275]) {
     test(`At ${width} px the hint in the coin search is whole and a chart's title has its card's width`, async ({ page, u }) => {

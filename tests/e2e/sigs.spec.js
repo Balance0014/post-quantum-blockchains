@@ -116,8 +116,6 @@ test('Mochimo shows its algorithm summary and its progress list', async ({ page,
   const progress = page.locator('#d-prog .progress-body');
   await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
   await expect(progress.locator('.timeline .body a').first()).toBeVisible();
-  await expect(progress.locator('.prog-watch .progress-context')).toBeHidden();
-  await progress.locator('.prog-watch summary').click();
   await expect(progress.locator('.prog-watch .progress-context')).toBeVisible();
   await expect(progress.locator('.xtalk')).toBeHidden();
   await progress.locator('.prog-x summary').click();

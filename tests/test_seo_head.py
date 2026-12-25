@@ -206,11 +206,12 @@ class BuiltSite(unittest.TestCase):
         for lang, pre in (('en', ''), ('zh', 'zh/')):
             for f in sorted((self.site / pre / 'chains').glob('*/index.html')):
                 page = f.read_text(encoding='utf-8')
-                badge = re.search(r'</h1>.*?<span class="badge s(\d)"><b>(\d)</b>([^<]+)</span>', page, re.S)
+                head = page[page.index('</h1>'):page.index('class="pg-share"', page.index('</h1>'))] if '</h1>' in page and 'class="pg-share"' in page else page
+                badge = re.search(r'<span class="badge s(\d)"><b>(\d)</b>([^<]+)</span>', head) or re.search(r'<span class="badge pend">[^<]*?·\s((\d))\s([^<]+)</span>', head)  # 0.7.39: a pending chain's stage is in a grey badge
                 if not badge:
                     continue  # a chain moved out has no badge
                 n, name = badge.group(2), unescape(badge.group(3))
-                pending = 'class="wtag"' in page[:badge.end() + 200]
+                pending = 'class="badge pend"' in head
                 seen['watch' if pending else 'listed'] += 1
                 descs = [meta(page, k) for k in ('description', 'og:description', 'twitter:description')]
                 descs += [b['description'] for b in blocks(page) if 'description' in b]

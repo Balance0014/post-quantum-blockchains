@@ -442,7 +442,7 @@
   },
   {
    "id": "raq-uov-256-112-44",
-   "name": "UOV(256,112,44)",
+   "name": "UOV(q=256, v=112, o=44)",
    "family": "multivariate",
    "public_key_bytes": 43598,
    "signature_bytes": 172,
@@ -459,7 +459,7 @@
   },
   {
    "id": "raq-uov-256-184-72",
-   "name": "UOV(256,184,72)",
+   "name": "UOV(q=256, v=184, o=72)",
    "family": "multivariate",
    "public_key_bytes": 189254,
    "signature_bytes": 272,
@@ -476,7 +476,7 @@
   },
   {
    "id": "raq-uov-256-244-96",
-   "name": "UOV(256,244,96)",
+   "name": "UOV(q=256, v=244, o=96)",
    "family": "multivariate",
    "public_key_bytes": 447014,
    "signature_bytes": 356,
@@ -493,7 +493,7 @@
   },
   {
    "id": "raq-mix-513",
-   "name": "Rainbow(256,148,8,96) + UOV(256,244,96)",
+   "name": "Rainbow(256,148,8,96) + UOV(q=256, v=244, o=96)",
    "family": "multivariate",
    "public_key_bytes": 1051378,
    "signature_bytes": 624,

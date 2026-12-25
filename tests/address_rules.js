@@ -26,6 +26,9 @@ const tests = {
     /* RIPEMD-160 and Keccak-256 vectors (their authors' own) */
     assert.equal(P.hex(P.ripemd160(Buffer.from("abc"))), "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"); assert.equal(P.hex(P.ripemd160(Buffer.from("1234567890".repeat(8)))), "9b752e45573d4b39f4dbd3323cab82bf63326bfb");
     assert.equal(P.hex(P.keccak256(new Uint8Array())), "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"); for (const a of ["0x52908400098527886E0F7030069857D2E4169EE7", "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359", "0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB"]) assert.equal(P.eip55(a.toLowerCase()), a); },
+  "a shortened address is called incomplete, and 0X is 0x"() { /* 0.7.40: "0xd8dA…6045" was answered as if it were not an address at all */
+    for (const s of ["0xd8dA\u20266045", "0xd8dA...6045", "0xd8dA***6045", "bc1qgd...vw97", "0xd8dA6BF2"]) assert.equal(P.parse(s).err, "typo", s);
+    const X0 = "d8dA6BF26964aF9D7eEd9e03E53415D37aA96045"; for (const s of ["0X" + X0, "0X" + X0.toUpperCase(), ` 0X${X0} `]) assert.equal(P.parse(s).addr, "0x" + X0, s); },
   "every one-letter typo in an address is caught"() { const A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz", b = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     for (let i = 1; i < EATER.length; i++) for (const c of A) if (c !== EATER[i]) assert.ok(P.parse(EATER.slice(0, i) + c + EATER.slice(i + 1)).err);
     for (let i = 4; i < W.length; i++) for (const c of b) if (c !== W[i]) assert.ok(P.parse(W.slice(0, i) + c + W.slice(i + 1)).err); },

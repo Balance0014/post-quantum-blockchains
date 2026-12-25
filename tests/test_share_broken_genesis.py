@@ -36,7 +36,10 @@ class BrokenGenesis(unittest.TestCase):
     def setUpClass(cls):
         cls.site = built.site()
         chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
-        cls.ids = [c['id'] for c in chains if broken_genesis(c)]
+        cls.unread = [c['id'] for c in chains if 'from genesis could not be checked' in ((c.get('migration') or {}).get('en') or '')]
+        cls.ids = [c['id'] for c in chains if broken_genesis(c)] + cls.unread + [
+            c['id'] for c in chains if c['kind'] == 'native' and c['network_status'] == 'mainnet' and c['id'] not in cls.unread and (c.get('pq_mainnet_since') or {}).get('grade') == 'official']
+        cls.broken = [c['id'] for c in chains if broken_genesis(c)]
 
     def pops(self, lang, cid):
         p = (self.site / 'chains' if lang == 'en' else self.site / 'zh' / 'chains') / cid / 'index.html'
@@ -53,13 +56,24 @@ class BrokenGenesis(unittest.TestCase):
                     self.assertGreaterEqual(len(pops), 3, 'the page, its signature section and its progress section')
                     for pid, t in pops:
                         self.assertIsNone(CLAIM[lang].search(t), f'{pid}: {t}')
-                        self.assertIsNone(BREAK.search(t), f'{pid}: {t}')
+                        if cid in self.broken:
+                            self.assertIsNone(BREAK.search(t), f'{pid}: {t}')
+
+    def test_a_page_whose_genesis_could_not_be_read_claims_nothing_about_it(self):
+        """0.7.40, Quantaureum: "from genesis could not be checked" stood on the page, "since its first block" in the text sent with its
+        link and "since launch" in step 5"""
+        self.assertIn('quantaureum', self.unread)
+        for cid in self.unread:
+            for lang, bad in (('en', r'since launch|since its first block|Never needed'), ('zh', r'上线起|从第一个区块起就|从第一个区块起一直')):
+                html = ((self.site / 'chains' if lang == 'en' else self.site / 'zh' / 'chains') / cid / 'index.html').read_text(encoding='utf-8')
+                main = re.sub(r'<script.*?</script>', '', html[html.index('<main'):html.index('</main>')], flags=re.S)
+                self.assertEqual(re.findall(bad, main), [], f'{cid} {lang}')
 
     def test_share_facts_claim_no_start(self):
         views = {v['id']: v for v in B.site_views()[4]}
         for cid in self.ids:
             for lang in ('en', 'zh'):
-                self.assertEqual(S.post_of(views[cid], lang, None).get('ns'), 1)
+                self.assertEqual(S.post_of(views[cid], lang, None).get('ns'), 2 if cid in self.unread else 1)
         other = next(v for v in views.values() if v['id'] not in self.ids and v['category'] == 'native' and v['since'])
         self.assertNotIn('ns', S.post_of(other, 'en', None))
 

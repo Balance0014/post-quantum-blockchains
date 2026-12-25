@@ -671,11 +671,21 @@ test.describe('Home', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
+  test('Where contracts can check a signature but holders cannot sign with one, the home list says so, on a phone too', async ({ page, u }) => {
+    await page.goto(u(''));
+    const n = page.locator('#tbody tr[data-id="bnb-chain"] .con-n');
+    await expect(n).toHaveCount(1);
+    await n.scrollIntoViewIfNeeded();
+    await expect(n).toBeVisible(); // 0.7.40: the line was in the page and hidden by the compact rows
+    const [a, b] = await page.evaluate(() => ['.con-n', '.badge'].map((s) => document.querySelector(`#tbody tr[data-id="bnb-chain"] ${s}`).getBoundingClientRect().toJSON()));
+    expect(a.top, 'under the stage, not over it').toBeGreaterThanOrEqual(b.bottom - 1);
+  });
+
   test('Milestone page: range buttons on the month chart', async ({ page, phone, u, lang }) => {
     await page.goto(u('milestones/'));
     await unfold(page, phone, '#fig-months');
     // 0.7.27 (独立验收 0.7.26): the caption under the title says the granularity of the range chosen
-    const cap = { all: ['Dated milestones by year.', '按年的带日期进展。'], y2: ['Dated milestones by month.', '按月的带日期进展。'], m3: ['Dated milestones by week.', '按周的带日期进展。'] };
+    const cap = { all: [/ by year;/, /按年/], y2: [/ by month;/, /按月/], m3: [/ by week;/, /按周/] };
     const n = await page.locator('[data-rng]').count();
     for (let i = n - 1; i >= 0; i--) {
       const b = page.locator('[data-rng]').nth(i);
@@ -1022,6 +1032,17 @@ test.describe('All pages', () => {
     await expect(list.locator('a[href*="new-project"]')).toHaveCount(1);
     await page.fill('#check-q', 'gougoubi');
     await expect(list.locator('[role=option][data-id="dogecoin"]')).toHaveCount(1);
+  });
+
+  test('Check a coin: where a match says why, the name and the ticker stay whole', async ({ page, u, lang }) => {
+    // 0.7.39: on a phone the reason sat beside the name and cut "Ethereum" to one letter, the ticker to one letter a line
+    await page.goto(u(''));
+    await page.fill('#check-q', lang === 'zh' ? '量子' : 'none');
+    const rows = page.locator('#check-l [role=option][data-id]');
+    await expect(rows.first()).toBeVisible();
+    await expect(page.locator('#check-l .cl-w').first()).toBeVisible();
+    const bad = await rows.evaluateAll((rs) => rs.flatMap((r) => { const n = r.querySelector('.cn'), t = r.querySelector('.ct'); return (n && n.scrollWidth > n.clientWidth + 1) || (t && t.getBoundingClientRect().height > 30) ? [r.dataset.id] : []; }));
+    expect(bad, 'names cut or tickers broken over lines').toEqual([]);
   });
 
   test('Check a coin: Escape closes the list', async ({ page, u }) => {

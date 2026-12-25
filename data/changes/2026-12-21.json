@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
  "kind": "corrections",
- "version": "0.7.24",
+ "version": "0.7.26",
  "about": "Facts changed in data on 2026-12-21, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
   "en": "Ethereum Classic moves to stage 2",

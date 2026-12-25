@@ -85,7 +85,7 @@ test.describe('watchlist', () => {
     const b = await first.locator('th').evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.paddingTop]; });
     expect(b[0]).toBe('0px');
     expect(b[1]).toBe('0px');
-    await expect(page.locator('.dhead .wtag')).toBeVisible();
+    await expect(page.locator('.dhead .badge.pend')).toBeVisible();
   });
 
   test('rules page: the three tests are one numbered list, no bullet on top of the number', async ({ page, u }) => {
@@ -113,7 +113,7 @@ test.describe('watchlist', () => {
     await page.locator('#check-q').fill('zetaphy');
     await page.locator('#check-q').press('Enter');
     await expect(page).toHaveURL(/chains\/zetaphy\/$/);
-    await expect(page.locator('.dhead .wtag')).toBeVisible();
+    await expect(page.locator('.dhead .badge.pend')).toBeVisible();
   });
 
   test('an old make address for a watch chain says it is pending listing and links to the page', async ({ page, u }) => {

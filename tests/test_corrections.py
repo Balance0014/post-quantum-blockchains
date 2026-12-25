@@ -1,5 +1,7 @@
 """A corrections issue's "Now <date>" row must match the chain's latest milestone (0.7.3 J2)."""
+import datetime as dt
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -43,6 +45,17 @@ class Corrections(unittest.TestCase):
 
     def test_the_real_issues_pass(self):
         self.assertEqual(V.corrections_errors(V.read('chains.json')['chains']), [])
+
+    def test_an_issue_names_a_version_that_was_not_out_before_it(self):
+        """0.7.40: the issue of 21 December named 0.7.24, released the day before; what it lists went out with 0.7.26"""
+        root = Path(__file__).resolve().parents[1]
+        out = {v: dt.datetime.strptime(d, '%B %d, %Y').date().isoformat()
+               for v, d in re.findall(r'(?m)^## (\d+\.\d+(?:\.\d+)?) — (\w+ \d+, \d{4})$', (root / 'CHANGELOG.md').read_text(encoding='utf-8'))}
+        named = {p.name: json.loads(p.read_text(encoding='utf-8')) for p in (root / 'data/changes').glob('*.json')}
+        named = {k: (d['version'].lstrip('v'), d['date']) for k, d in named.items() if isinstance(d, dict) and d.get('version') and d.get('date')}
+        self.assertGreater(len(named), 5)
+        self.assertEqual({k: (v, day) for k, (v, day) in named.items() if v in out and out[v] < day}, {})
+        self.assertEqual({k: v for k, (v, _) in named.items() if v not in out and not (root / 'archive/v' / v).is_dir()}, {})
 
 
 if __name__ == '__main__':

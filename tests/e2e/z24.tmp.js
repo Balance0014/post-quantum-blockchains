@@ -1,0 +1,5 @@
+const { chromium } = require('@playwright/test');
+(async () => { const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await c.newPage(), out = process.argv[2];
+ for (const [n, z] of [['fz', 'zh/'], ['fe', '']]) { await p.goto('http://127.0.0.1:8398/post-quantum-blockchains/' + z); await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${n}.png`, clip: { x: 0, y: 330, width: 375, height: 420 } });
+ console.log(await p.evaluate(() => { const i = [...document.querySelectorAll('.hero *, #overview *')].find((x) => /Algorand/.test(x.innerText) && x.children.length < 4 && x.getBoundingClientRect().height > 0); const o = []; for (let e = i; e && e.id !== 'main'; e = e.parentElement) { const r = e.getBoundingClientRect(), s = getComputedStyle(e); o.push([e.tagName, e.className, Math.round(r.top), Math.round(r.height), s.padding, s.overflow].join(' ')); } return o.slice(0, 7); })); }
+ await b.close(); })();

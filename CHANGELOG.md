@@ -2,6 +2,80 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.40 — December 25, 2026
+
+Three people who had not worked on the site read it page by page and wrote down what they misunderstood; 40 more places were then checked at random. This release rewrites those places in both languages, corrects 61 chains against their sources, and tests what can come back. Version 0.7.39 was prepared the same day and is part of this one.
+
+**Changed: wording that could be misread or said too much**
+
+- "Not found" is written only where nothing is on record. Where a chain has a dated step, every page now shows the date.
+- One chain, one stage: every page that writes a stage beside a chain takes it from that chain's own record. Cronos was called stage 1 with no testnet on the borderline cases page; it is at stage 3, on testnet.
+- Milestones page: 43 chains have set a date. 36 of them have a date for mainnet, 7 only for an earlier step, and each row says which. Chains without a date are in three groups, each explained.
+- Official timeline: a date at the end of a year is drawn at the end of that year.
+- Updates page and home page: "What we found" under a post is now "Latest step on this chain", and the stage beside it reads "Now".
+- Chain pages: "Caution" is open, a chain that is still pending has a grey stage badge, our own corrections are marked as corrections, and "Coverage" is on every page.
+- BNB Chain, Stellar, X Layer and Arc: contracts can check a post-quantum signature; holders still cannot use one to transfer. The home table, the Updates page and the milestones page now say both.
+- Types of posts on X no longer share a name with a stage.
+- Dots, colours and rings have a legend on the page that shows them. Popovers open beside the numbers they explain.
+- Search shows what each result is, and never says "nothing here" above a match. On a phone the reason for a match has its own line; it used to cut the name to one letter.
+- Q-BitX and one test-network key of XRP Ledger have the sizes of ML-DSA, and nothing shows that they are FIPS 204. Their pages, the lists and the comparison no longer call them "NIST standard" or "standard parameters".
+- Official timeline: a date that covers only some systems names them ("Critical infrastructure · done by the end of 2030"). All of them read "Transition complete by". The UK row for 2031 has its year.
+- Ratings that are still pending: the stage is called provisional, based on the project's public material.
+- Chain pages: the audit line says that the code was audited, or part of it; the line on the signature scheme says that no outside body has reviewed those parameters. Side by side they read as a contradiction (Cellframe). The comparison uses the same line as the chain page.
+- Chain pages: a hollow dot marks news that is not counted as a milestone. The definition used to add that such news never moves a stage; a project's own roadmap can support stage 1, and 16 chains stand there on exactly that.
+- The dagger beside a name says in one sentence what it means, and a network that did not answer reads "could not check".
+- Mochimo and Gate Layer: the tooltip names what is not verified, the supply cap.
+- Chain pages: "New accounts" says that they cannot use post-quantum signatures yet, instead of "None yet".
+- Address check: "work out a private key from a public one" instead of "use that key".
+- A chain that has post-quantum encryption and no post-quantum signature says so: Midnight and Aztec, in headlines and in the text sent with a link. "No post-quantum scheme" now reads "No post-quantum signature scheme".
+- Quantaureum: its genesis block could not be read, so neither the text sent with a link nor step 5 says "since its first block" or "since launch". The rule holds for every chain whose genesis was not checked.
+- Neptune Privacy: "Not needed (native)" stood above a sentence about old addresses whose coins have to be moved. The bold line now says that one old address type does.
+- On a phone, a touch on the dagger opens its explanation. It used to go to the link beside it.
+- Chains with nothing on record: "We checked on 24 December 2026: the team has published no post-quantum plan", instead of "nothing public".
+- Phases of a project's own roadmap are called its own steps, so they are not taken for a stage on this site (BNB Chain, XRP Ledger, Dogecoin, AERE Network, X Layer).
+- An issue of the Updates page opens with its changes shown. The day of an issue is the day its version went out, the same as on /verify/.
+- XRP Ledger: the status of ML-DSA names the one set that is not shown to be FIPS 204.
+- Address check: a shortened address ("0xd8dA…6045") is called incomplete, and an address that begins with "0X" is accepted.
+
+**Changed: dates and pictures**
+
+- Chain pages: the stage history gives the day of the event and the day of our rating. THORChain: 3 December and 16 December.
+- A step has one day: the chain's own page, its stage history, the comparison and the timeline picture take it from the same place. Solana's testnet was 17 December on the picture and 24 December in the comparison; it is 17 December, the day the network started.
+- Milestones by month: the chart says, also on the downloaded picture, that we started recording in late October 2026, so the months since cannot be compared with those before.
+- Updates page, posts page and the home list on a phone: where contracts can check a post-quantum signature but holders cannot sign with one, the line now says so. It was missing there.
+- The attention chart has a number when it is saved, and /verify/ answers it with the counts it is drawn from.
+- The picture sent with a link names the chains on it. Chinese pages without a picture of their own send the Chinese one. The steps on the picture of one chain are numbered.
+- Ethereum's timeline picture says what is due in the first quarter of 2027: the mainnet upgrade, not decided yet.
+- Home page: the card of post-quantum native chains lost a green dot that nothing explained.
+- Share images use the same stage names as the site, name the chains they count, and give every step its date.
+- /verify/ says which images carry a number and where it is.
+- Charts saved as PNG: in Chinese the words came out as empty boxes, and on the timeline the names of the first chains stood on each other. Both are fixed; a picture whose fonts are missing is no longer published.
+- Milestones page: where dots stand close together, the card is that of the nearest dot, in every browser.
+
+**Added**
+
+- Did AI break Bitcoin's signatures: the UK (NCSC) and German (BSI) statements of 2 and 3 December.
+- Quantum threat: payments waiting to confirm, and the week in which 341,000 BTC left exposed addresses.
+- Stage rules: eight sentences that write down what was already applied: chains without signatures, studies of what an attack costs, lock scripts, what makes a testnet public, one coin on two chains, funds of some kinds only, hybrid signatures, and what counts at stages 1 and 2. No stage changes.
+- Chain pages: a row of the signature table can link to the page that proves its day ("Source of the date").
+
+**Fixed**
+
+- The Updates issue of 21 December named version 0.7.24; it was 0.7.26. A test compares the two from now on.
+- Text at 150% and 200% on a phone: the Updates page no longer slides sideways.
+- Official timeline: the last point is no longer under the bar at the top when the keyboard or a link leads to it.
+
+**Data**
+
+- All 133 chains (18 of them pending listing) were read again at the source on the same day: 61 have a correction, among them dates of Ethereum, Dogecoin and Dash, and Zano, whose SLH-DSA code moved into the development branch on 24 December. Each is listed on the Updates page. No stage changes.
+- Official timeline: the UK and German statements of December 2026, and the EU Quantum Act proposal.
+- Bitcoin: the figure for exposed coins in the week to 6 December.
+- Aptos: two testnet blocks were no longer on the public node; the links go to the same blocks on the archive node.
+
+**For developers**
+
+- New tests: a chain has the same stage on every page; a step has the same day wherever it is drawn; a page may not say "not found" where the data has a date; a small card says the same after a second as at first.
+
 ## 0.7.38 — December 25, 2026
 
 Search results and link previews of the pending chains name their stage, three chains gain an entry, the launch chart can be read without a pointer, and the small faults found in a walk through 0.7.37 are fixed.
