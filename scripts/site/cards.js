@@ -216,7 +216,7 @@
       return false;
     },
     /* the chains as tiles; `on`: the ones that can are lit, the others grey. More than fit: three dots for the rest */
-    grid(x, B, f, tone) {
+    grid(x, B, f, tone, fl) {
       const all = f.ids, total = f.all || all.length; if (!all.length) return FIG.logo(x, B, {}, tone);
       let best = null;
       for (let c = 1; c <= 12; c++) { const n = total, r = Math.ceil(n / c), g = 13, w = (B.W - g * (c - 1)) / c, h = (B.H - g * (r - 1)) / r, s = Math.min(w, h * 1.12, 190); if (!best || s > best.s + 0.5) best = { s, c, r }; }
@@ -226,11 +226,15 @@
       n = Math.min(n, all.length < total ? all.length : total);
       if (total > n) all.splice(0, all.length, ...PQSay.shownIds(all, n - 1), ...all.slice(n - 1)); /* the featured chains stay among the tiles shown (say.js FEATURED_NATIVE) */
       const g = 13, w = s, h = s / 1.12, gw = c * w + (c - 1) * g, rows = Math.ceil(n / c), gh = rows * h + (rows - 1) * g, X0 = B.X + (B.W - gw) / (gw > B.W * 0.8 && B.W < 700 ? 1 : 2), Y0 = B.Y + (B.H - gh) / 2, on = f.on && new Set(f.on);
+      const npx = Math.max(fl || 24, 24), few = n <= 6 && total <= n && h >= 100, short = (id) => { const o = chainOf(id) || {}, nm = (lang === "zh" && o.zh_name) || o.name || id; fnt(x, 700, npx); return x.measureText(nm).width <= w - 14 ? nm : (o.ticker || nm); };
+      const names = few ? all.slice(0, n).map(short) : null;
       for (let i = 0; i < n; i++) {
         const X = X0 + (i % c) * (w + g), Y = Y0 + Math.floor(i / c) * (h + g), lit = !on || on.has(all[i]), rest = i === n - 1 && total > n;
         if (on && lit) { x.fillStyle = TONE.yes[0]; rr(x, X - 4, Y - 4, w + 8, h + 8, w * 0.19 + 4); x.fill(); }
         x.fillStyle = on && lit ? C.tileOn : C.tile; rr(x, X, Y, w, h, w * 0.19); x.fill();
         if (rest) { x.fillStyle = C.foot; for (const k of [-1, 0, 1]) { x.beginPath(); x.arc(X + w / 2 + k * w * 0.17, Y + h / 2, w * 0.05, 0, 7); x.fill(); } continue; }
+        /* 0.7.36: few enough to carry their names, they do: a logo alone tells little to a reader who does not know it. The ticker where the name is too long */
+        if (names) { const d = h * 0.5, t = names[i]; mark(x, all[i], X + (w - d) / 2, Y + h * 0.12, d, true, !lit); fnt(x, 700, npx); x.fillStyle = lit ? C.ink2 : C.label; x.textAlign = "center"; text(x, t, X + w / 2, Y + h * 0.12 + d + (h * 0.88 - d) / 2 + npx * 0.35); x.textAlign = "left"; continue; }
         const d = h * 0.72; mark(x, all[i], X + (w - d) / 2, Y + (h - d) / 2, d, true, !lit);
       }
       return true;

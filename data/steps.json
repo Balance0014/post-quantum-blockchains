@@ -2248,6 +2248,9 @@
    }
   },
   "nexa": {
+   "now": {
+    "date": "2026-01-12"
+   },
    "need": {
     "en": "A published specification for transactions signed with Falcon",
     "zh": "发布用 Falcon 签名交易的协议规范"

@@ -2,6 +2,38 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.36 — December 25, 2026
+
+Small improvements from the walk through the site by someone who had not built it.
+
+**Changed**
+
+- The picture of a short list (up to six chains) names each chain under its logo.
+- Image maker on a phone: the picture stays in view while you choose, so a change of style shows at once.
+- Address check: when the keys of a spent `3…` address cannot be read, the answer says what to assume, what to do and where to go next.
+- Image of chains by signature family: a line says that a chain looking at several signatures appears under each.
+- Updates page, progress only: twelve entries at first, as intended, also after a busy day.
+- Sharing a list with one chain left: the last line of the text also speaks of one chain.
+- Chinese texts to share have a space between Chinese and Latin letters throughout.
+
+**Data**
+
+- xCoin moves from pending to listed: its mainnet has run for 90 days in a row. 115 chains are listed, 18 are pending.
+- QoreChain (pending listing): validators sign blocks with ML-DSA-65 beside Ed25519 since mainnet block 4,924,700 (24 December), read from the chain. Corrected: the EVM window dates from 25 September, not 20 September. New in the timeline: the Quantum Vault on the testnet.
+- Algorand: the preview network FNet has native ML-DSA and Falcon-512 accounts since 24 December, read from the chain; mainnet does not. The stage stays 4.
+- Aptos: ML-DSA-44 accounts are on in devnet, off on testnet and mainnet. The stage stays 4.
+- Midnight (MPS-0058), Arc (encrypted private transactions on devnet) and Tempo (readiness group): one timeline row each. No stage changes.
+- BNB Chain: its own estimate from the testnet, about 700 transactions a second with ML-DSA-65 against about 8,000 with ECDSA (24 December). The stage stays 2.
+- Corrected: Firo (transparent addresses: two designs are under evaluation, and the source of the stage), Nexa (the date of the present step), Aere Network (an address in use cannot change its key yet), Bitcoin SV (its developer kit merged the newer WOTS+ script).
+- Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). Dash Platform's prerelease v5.2.0-dev.1 is in the timeline too. The stage stays 1.
+- Mercatura: release v1.0.5 (24 December).
+- Blazar Bot Chain (pending): the page now says where each statement about the start comes from: no pre-mine and no team allocation from the README, no presale from the submission.
+- Bittensor: the finality votes are read on mainnet: Ed25519 at block 9,744,896, ML-DSA-44 from block 9,745,408 (17 December). The page said they were not read. The numbers of keys attached to accounts are counted again at block 9,796,938. The stage stays 4.
+
+**For developers**
+
+- Browser tests: the built site travels to the test machines compressed, without a second copy of the old versions.
+
 ## 0.7.35 — December 25, 2026
 
 Small faults found by pressing every kind of control on a computer, an Android phone and an iPhone, and a shorter test round.

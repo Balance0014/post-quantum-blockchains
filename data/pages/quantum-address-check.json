@@ -196,6 +196,10 @@
    "zh": "这意味着什么"
   },
   "m": {
+   "unread": {
+    "en": "Until you have checked, treat its public key as visible.",
+    "zh": "确认之前，请当作公钥已经公开来看待。"
+   },
    "yes": {
     "en": "A future quantum computer strong enough to work out private keys could start from this key. No publicly known one can today.",
     "zh": "将来足够强的量子计算机，可以从这个公钥推算私钥。目前已知的量子计算机都还做不到。"

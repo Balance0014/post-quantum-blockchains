@@ -328,8 +328,8 @@ test.describe('Chains table: filters', () => {
     await expect(page.locator('#tbody tr.row')).toHaveCount(1);
     await expect(page.locator('#q')).toHaveValue('btc');
     // one chain left: its share picture names the chain and speaks of one, not "None of these 1 blockchains has"
-    const f = await page.evaluate(() => { const c = D.chains.find((x) => x.id === 'bitcoin'), s = PQSay.of ? PQSay.of(listFacts([c])) : PQSay.list(listFacts([c])); return [s.h, s.t, s.who]; });
-    expect(f.join(' ')).not.toMatch(/these 1 |这 1 条/);
+    const f = await page.evaluate(() => { const c = D.chains.find((x) => x.id === 'bitcoin'), s = PQSay.of ? PQSay.of(listFacts([c])) : PQSay.list(listFacts([c])); return [s.h, s.t, s.who, s.post]; });
+    expect(f.join(' ')).not.toMatch(/these 1 |这 1 条|哪几条|which ones/i);
     expect(f[1]).toContain(lang === 'zh' ? '比特币还用不上' : 'Bitcoin has no');
   });
 });

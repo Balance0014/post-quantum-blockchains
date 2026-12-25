@@ -50,7 +50,11 @@ test('The home list on a phone says what † means over the first cards that car
   expect([...seen].sort(), 'both kinds of list were seen').toEqual([0, 1]);
   // the tip, by touch: 44 px around a mark six pixels wide
   await page.goto(u(''));
-  const m = page.locator('#tbody .dg:visible').first(), tip = await m.getAttribute('data-tip');
+  // two rows in a row can carry a mark, 38 px apart: each then has its half of the space between, so the full 44 px are measured on a mark that stands alone
+  const alone = await page.locator('#tbody .dg:visible').evaluateAll((es) => { const c = es.map((e) => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+    return c.findIndex(([x, y], i) => c.every(([a, b], j) => i === j || Math.abs(a - x) > 44 || Math.abs(b - y) > 44)); });
+  expect(alone, 'a mark with no other beside it').toBeGreaterThanOrEqual(0);
+  const m = page.locator('#tbody .dg:visible').nth(alone), tip = await m.getAttribute('data-tip');
   await m.scrollIntoViewIfNeeded();
   const r = await m.boundingBox();
   for (const [dx, dy] of [[18, 0], [0, 18], [0, -18]]) expect(await m.evaluate((e, [x, y]) => { const q = e.getBoundingClientRect(); return document.elementFromPoint(Math.min(q.left + q.width / 2 + x, innerWidth - 2), q.top + q.height / 2 + y) === e; }, [dx, dy]), `${dx},${dy} px beside the mark`).toBe(true);

@@ -8,7 +8,7 @@
   "https://github.com/zcash/zips/pull/1563": "2026-12-17: wording fixes to ZIP 2005, which keep its meaning; open.",
   "https://github.com/zcash/zips/pull/1565": "2026-12-17: wallet derivation constants for ZIP 333; a detail of a listed upgrade.",
   "https://github.com/zcash/zips/pull/1579": "2026-12-17: encoding of key batches in the draft ZIP 48 revision, open and stacked on #1542; look again when #1542 merges.",
-  "https://github.com/ethereum/EIPs/pull/12932": "2026-12-17: open update to EIP-8141, which is listed; the verifier takes 40-byte messages, same signature family.",
+  "https://github.com/ethereum/EIPs/pull/12932": "2026-12-25: merged 2026-12-21; the timeline already has it as commit 4f04861db9 (40-byte keys, 6,772-byte signatures).",
   "https://github.com/ethereum/EIPs/pull/12912": "2026-12-17: merged update to EIP-8141, which is listed; follows the current leanSPHINCS specification, same signature family.",
   "https://github.com/ethereum/ERCs/pull/2379": "2026-12-17: a draft its author asks not to merge, stacked on #2361; look again when #2361 merges.",
   "https://github.com/bitcoin/bips/pull/2437": "2026-12-23: open draft adding optional ML-KEM-768 encryption to payjoin messages (BIP 77, an application protocol); it protects message privacy, not the signatures that move coins.",
@@ -79,6 +79,19 @@
   "https://github.com/ethereum/lean-xmss-specs/pull/88": "2026-12-22: formal proof; no rule change.",
   "https://github.com/aptos-labs/aptos-core/pull/21325": "2026-12-23: copy of #21279 to the 1.50 release branch; #21279 is on the page.",
   "https://github.com/near/near-cli-rs/pull/768": "2026-12-23: open fix of the key order in the command-line tool; nothing released.",
-  "https://github.com/near/near-signer-ios/pull/28": "2026-12-23: routine dependency update."
+  "https://github.com/near/near-signer-ios/pull/28": "2026-12-23: routine dependency update.",
+  "https://github.com/bsv-blockchain/bsv-wallet/pull/129": "2026-12-25: moves the wallet toolbox's Post-quantum Vault to the RFC 8391 WOTS+ script template; same scheme, off by default, no screen in the BSV Wallet app turns it on, and the signature table already says so.",
+  "https://github.com/ethereum/ERCs/pull/2335": "2026-12-25: adds a test vector, checker code and a comment to the assets of ERC-8373, an application-level key-binding draft we do not list; no transaction signature or protocol rule changes.",
+  "https://github.com/leanEthereum/leanVM/pull/1252": "2026-12-25: speeds up the leanXMSS signer's search; signatures are byte-identical.",
+  "https://github.com/ethereum/lean-xmss-specs/pull/90": "2026-12-25: tighter bounds in the formal proofs of lean XMSS; the scheme and its parameters are unchanged.",
+  "https://github.com/tempoxyz/tempo/pull/10084": "2026-12-25: memory fix in the listed ML-DSA-65 verifier; no scheme or activation change.",
+  "https://github.com/tempoxyz/tempo/pull/9827": "2026-12-25: performance change for SLH-DSA verification during block import; no scheme or activation change.",
+  "https://github.com/sei-protocol/axion/pull/509": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/501": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/497": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/486": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/484": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/481": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical.",
+  "https://github.com/sei-protocol/axion/pull/479": "2026-12-25: loader, packaging, cleanup and documentation work on code already listed; no new scheme and the default build stays classical."
  }
 }

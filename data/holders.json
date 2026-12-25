@@ -530,8 +530,8 @@
    "zh": "主网上持币人可以自选原生 Falcon-1024 账户（自共识版本 42 起）；普通 Ed25519 账户仍是默认。Pera 钱包可以新建或换绑到 Falcon-1024 账户。"
   },
   "signal": {
-   "en": "Watch for a protocol upgrade that brings in the Falcon-512 and post-quantum LogicSig support added in go-algorand v5.1.1.",
-   "zh": "关注把 go-algorand v5.1.1 新增的 Falcon-512 和抗量子 LogicSig 支持带入协议的升级。"
+   "en": "Watch for the mainnet release planned for January, with ML-DSA and Falcon-512 accounts.",
+   "zh": "关注计划 1 月发布的主网版本，它会带来 ML-DSA 和 Falcon-512 账户。"
   },
   "action": {
    "en": "Opting in means rekeying an account to a Falcon address or moving ALGO to a Falcon-1024 account; Ed25519 accounts stay as they are until then.",
@@ -1953,8 +1953,8 @@
    "zh": "关注 ML-DSA 账户成为默认，以及第三方审计。"
   },
   "action": {
-   "en": "Opting in means creating an ML-DSA account in the project's Aere Quantum Wallet and moving funds to it; ordinary secp256k1 accounts stay exposed until moved.",
-   "zh": "选用方式是在项目的 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。"
+   "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it; ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
+   "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
   },
   "stage": 4,
   "answer": {
@@ -1972,8 +1972,8 @@
    "zh": "QoreChain 主网上，Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名；在由抗量子签名消息打开的窗口内，EVM 交易仍只由 secp256k1 授权。"
   },
   "signal": {
-   "en": "Watch for validators signing with ML-DSA-65 as well, due from block 4,924,700, or a governance change to hybrid_signature_mode.",
-   "zh": "关注验证者从第 4,924,700 个区块起加上 ML-DSA-65 签名，或治理改动 hybrid_signature_mode。"
+   "en": "Watch for a governance change to hybrid_signature_mode, and for public source code of v3.3.0.",
+   "zh": "关注治理是否改动 hybrid_signature_mode，以及 v3.3.0 的源码是否公开。"
   },
   "action": {
    "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",

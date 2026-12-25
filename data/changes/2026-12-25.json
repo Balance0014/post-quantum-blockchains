@@ -1,0 +1,287 @@
+{
+ "date": "2026-12-25",
+ "kind": "corrections",
+ "version": "0.7.36",
+ "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
+ "title": {
+  "en": "xCoin moves from pending to listed; QoreChain validators sign blocks with ML-DSA-65; Dash, Bittensor and Mercatura updated",
+  "zh": "xCoin 从待收录转为已收录；QoreChain 验证者用 ML-DSA-65 签区块；Dash、Bittensor、Mercatura 有更新"
+ },
+ "chains": [
+  {
+   "chain": "xcoin",
+   "short": {
+    "en": "listed: mainnet has run 90 days",
+    "zh": "正式收录：主网满 90 天"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed: mainnet has run for 90 days in a row since 26 September 2026, checked block by block in steps of 100. Block data still comes from a single source.",
+     "zh": "正式收录：主网自 2026-09-26 起连续运行满 90 天，每 100 个区块核一个。区块数据仍只有一个来源。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "validators sign blocks with ML-DSA-65",
+    "zh": "验证者用 ML-DSA-65 签区块"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: from mainnet block 4,924,700 every validator vote carries ML-DSA-65 beside Ed25519.",
+     "zh": "补上 2026-12-24：从主网第 4,924,700 个区块起，验证者每一票都在 Ed25519 之外带 ML-DSA-65。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 11 December 2026: Quantum Vault opens on the testnet, with an SLH-DSA-SHA2-128s recovery key.",
+     "zh": "补上 2026-12-11：量子保险库在测试网开放，备用密钥用 SLH-DSA-SHA2-128s。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: EVM transactions have needed a post-quantum-signed window since 25 September 2026 (block 2,981,742). We had written 20 September.",
+     "zh": "更正：EVM 交易要在抗量子签名打开的窗口内才被接受，是从 2026-09-25（第 2,981,742 个区块）起；原来写成 2026-09-20。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "address prefix dash1x and groundwork code",
+    "zh": "预留地址开头 dash1x，合入基础代码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: DIP-18 reserves the prefix dash1x for post-quantum outputs. Added 24 December 2026: Dash Core merged the script trees and signature message of these outputs.",
+     "zh": "补上 2026-12-23：DIP-18 给抗量子输出预留开头 dash1x。补上 2026-12-24：Dash Core 合入这类输出的脚本树和签名消息代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: Platform prerelease v5.2.0-dev.1 with post-quantum identity keys and addresses; earlier rows no longer say \"not released\".",
+     "zh": "补上 2026-12-24：Platform 预发布版 v5.2.0-dev.1 带上抗量子身份密钥和地址；前面几行不再写「未发布」。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "data",
+     "en": "The stage stays 1: DIP-18 only reserves the prefix, and the DIPs that define the outputs are still open. The signature table now names the merged groundwork.",
+     "zh": "阶段仍为 1：DIP-18 只预留了开头，定义这类输出的 DIP 都还没合并。签名表写明基础代码已合入。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "release v1.0.5",
+    "zh": "发布 v1.0.5"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: release v1.0.5, which improves the handling of post-quantum transactions.",
+     "zh": "补上 2026-12-24：发布 v1.0.5，改进抗量子交易的处理。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "finality votes read as ML-DSA-44",
+    "zh": "读到终局投票是 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page said the finality votes were not read by us. They are now: Ed25519 at block 9,744,896, ML-DSA-44 at block 9,745,408 (17 December 2026) and since. The stage stays 4.",
+     "zh": "页面原来写终局投票没有读。现在读到了：第 9,744,896 个区块还是 Ed25519，第 9,745,408 个区块（2026-12-17）起是 ML-DSA-44。阶段仍为 4。"
+    },
+    {
+     "field": "data",
+     "en": "Accounts with an attached key, read at mainnet block 9,796,938: two with ML-DSA-44, one with ML-DSA-65. We had written one and none.",
+     "zh": "挂上抗量子密钥的账户，在主网第 9,796,938 个区块读到：ML-DSA-44 两个，ML-DSA-65 一个；原来写的是一个和没有。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "ML-DSA and Falcon-512 accounts on the preview network",
+    "zh": "预览网络有了 ML-DSA 和 Falcon-512 账户"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: FNet moves to version fnet6; we read payments signed with ML-DSA and Falcon-512 keys there.",
+     "zh": "补上 2026-12-24：FNet 换到 fnet6 版；我们在上面读到用 ML-DSA 和 Falcon-512 密钥签名的付款。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 accounts on in devnet",
+    "zh": "ML-DSA-44 账户在开发网打开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: flags 133 and 134 are on in devnet, off on testnet and mainnet.",
+     "zh": "补上 2026-12-24：133 号和 134 号开关在开发网打开，测试网和主网没有打开。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "midnight",
+   "short": {
+    "en": "a problem statement added",
+    "zh": "补上一份问题陈述"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 20 December 2026: MPS-0058, on contracts that need no rewriting when signature schemes change.",
+     "zh": "补上 2026-12-20：MPS-0058，换签名方案时合约不应需要重写。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "encryption of private transactions added",
+    "zh": "补上私密交易的加密"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 15 December 2026: Arc Privacy Sector encrypts private transactions with X-Wing, on devnet.",
+     "zh": "补上 2026-12-15：Arc 隐私区用 X-Wing 加密私密交易，在开发网。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "readiness group added",
+    "zh": "补上准备小组"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 7 December 2026: the Post-Quantum Readiness Group with 28 members.",
+     "zh": "补上 2026-12-07：28 家成员的抗量子准备小组。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "testnet results published",
+    "zh": "公布测试网结果"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: BNB Chain's estimates of what post-quantum signatures cost in capacity.",
+     "zh": "补上 2026-12-24：BNB Chain 估算抗量子签名让处理能力降多少。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "an existing address cannot switch keys yet",
+    "zh": "现有地址还不能换密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the project is testing a way for an existing address to change to a post-quantum key (AIP-27).",
+     "zh": "补上：项目方正在测试让现有地址换成抗量子密钥的办法（AIP-27）。"
+    }
+   ]
+  },
+  {
+   "chain": "firo",
+   "short": {
+    "en": "transparent addresses: two designs under evaluation",
+    "zh": "透明地址：两种方案还在评估"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the page said transparent addresses would follow Bitcoin. The team is still choosing between two designs.",
+     "zh": "更正：页面原来写透明地址跟随比特币的方案；团队其实还在两种方案里选。"
+    },
+    {
+     "field": "source",
+     "en": "Corrected: the stage sentence linked the roadmap page, which does not mention transparent addresses. It now links the team's post of 21 December 2026.",
+     "zh": "更正：阶段那句话原来链到路线图页，那一页没有提透明地址；现在链到团队 2026-12-21 的帖子。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "a testnet claim we could not confirm",
+    "zh": "一条没核到的测试网说法"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added to the claims we could not confirm: Falcon signatures on Nexa's testnet.",
+     "zh": "在没能核实的说法里补上：Nexa 测试网已集成 Falcon 签名。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the present step is dated 12 January 2026, the day of the strategy built around Falcon. The page said no date was found.",
+     "zh": "更正：现在这一步的日期是 2026-01-12，即公布以 Falcon 为主的策略那天；页面原来写没有查到日期。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "the developer kit has the newer script",
+    "zh": "开发包已有新脚本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the developer kit merged the newer WOTS+ script on 24 December 2026; the page said its pull request was open.",
+     "zh": "更正：开发包 2026-12-24 已合并较新的 WOTS+ 脚本；页面原来写 PR 还没合并。"
+    }
+   ]
+  }
+ ]
+}

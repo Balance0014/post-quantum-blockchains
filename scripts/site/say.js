@@ -282,8 +282,10 @@ const PQSay = (() => {
     const A = f.top ? z(`前 ${n} 大区块链里`, `of the top ${n} blockchains`) : z(`这 ${n} 条链里`, `of these ${n} blockchains`), num = k === n ? "All" : k ? String(k) : "None", one = k === 1 || !k, count = k === n ? "全部" : k ? `${k} 条` : "没有一条";
     const [h, t] = fam ? (k ? [z("还没选定抗量子签名", `${one ? "has" : "have"} not picked a quantum-resistant signature`), z("还没选定用哪种抗量子签名", `${one ? "has" : "have"} not picked a quantum-resistant signature yet`)] : [])
       : [z("一上线就用抗量子签名", `${one ? "has" : "have"} been quantum-resistant since launch`), z("一上线就用抗量子签名", `${one ? "has" : "have"} used quantum-resistant signatures since launch`)];
-    if (!h) return { tone: "v", fig, h: z(`${A}\n[每一条]都选了抗量子签名`, `[All] ${A} have picked a quantum-resistant signature`), t: z(`${A}，每一条都选了抗量子签名。`, `All ${A} have picked a quantum-resistant signature.`), q: z("各选了哪一种：", "Which one each picked:") };
-    return { tone: "v", fig, h: z(`${A}\n[${count}]${h}`, `[${num}] ${A} ${h}`), t: z(`${A}，${count}${t}。`, `${num} ${A} ${t}.`),
+    /* 0.7.36: the logos can add up to more than the chains counted, and the picture says why */
+    const sub = fam && f.cols.reduce((s, c) => s + c.ids.length, 0) > n ? z("一条链考虑几种签名，就出现几次", "A chain looking at several signatures appears under each") : undefined;
+    if (!h) return { tone: "v", fig, sub, h: z(`${A}\n[每一条]都选了抗量子签名`, `[All] ${A} have picked a quantum-resistant signature`), t: z(`${A}，每一条都选了抗量子签名。`, `All ${A} have picked a quantum-resistant signature.`), q: z("各选了哪一种：", "Which one each picked:") };
+    return { tone: "v", fig, sub, h: z(`${A}\n[${count}]${h}`, `[${num}] ${A} ${h}`), t: z(`${A}，${count}${t}。`, `${num} ${A} ${t}.`),
       q: fam ? z("其他链看中了哪一种：", "Which ones the others are looking at:") : k === n ? z("看看是哪几条：", "See which ones:") : z("其他链还要怎么升级：", "What the others still have to change:") };
   }
 
@@ -572,7 +574,7 @@ const PQSay = (() => {
     scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
-  for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
+  for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: f.n === 1 && k === "list" && f.c ? z("看看它走到哪一步、还差什么。", "See how far it has got and what is left.") : f.n === 1 && /^(view|list|group)$/.test(k) ? z("看看是哪一条。", "See which one.") : endOf(k) }; }); /* 0.7.36: one chain is not "which ones" */
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
@@ -618,7 +620,8 @@ const PQSay = (() => {
      to the page is shortened first; a comparison of long names then says its headline (t2): never a cut sentence */
   /* "today" is for the day something happened; a state is "now" (it stays true tomorrow) */
   const now = (s) => (isZh() ? s.replace(/今天/g, "现在") : s.replace(/\btoday\b(?!['’])/g, "now"));
-  function post(o) { return now(post0(o)); }
+  /* 0.7.36: the space between Chinese and Latin goes in last, over the joined lines ("BNB Chain还在提案") */
+  function post(o) { return isZh() ? cj(now(post0(o))) : now(post0(o)); }
   function post0(o) {
     const fits = (s) => xlen(s) + 1 + X_LINK <= X_MAX;
     if (o.pl) { /* hook, value, reason to click, then the pointing finger and the link: the value lines go first when it is too long, never the hook, the reason or the link */
