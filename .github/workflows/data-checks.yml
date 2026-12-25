@@ -14,10 +14,14 @@ permissions:
   contents: read
 jobs:
   validate:
+    name: validate (${{ matrix.python-version }})
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false  # each machine also runs a share of the unit tests: one red share does not hide what the other finds
       matrix:
-        python-version: ['3.9', '3.12']
+        include:
+          - { python-version: '3.9', share: '1/2' }
+          - { python-version: '3.12', share: '2/2' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,13 +39,6 @@ jobs:
         run: python3 -B scripts/validate.py --site _site
       - name: Text density per page (long explanation blocks, repeated sentences, phrases repeated across blocks) is no higher than the recorded baseline (scripts/density.py, tests/density_baseline.json)
         run: python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
-      - name: Pillow, for the tests that shrink pictures (they are skipped where it is missing)
-        if: matrix.python-version == '3.12'
-        run: pip install --quiet Pillow==12.3.0
-      # once, on 3.12: on 3.9 (the Python of older Macs) every script above and below still runs, the whole build among them (0.7.31)
-      - name: Every unit test in tests/ (a new test file runs without being listed here)
-        if: matrix.python-version == '3.12'
-        run: python3 -B scripts/run_tests.py
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
         run: python3 -B scripts/lang_purity.py --site _site
       - name: Every outlet (license, READMEs, citation, llms.txt, each chains.csv row, each API file, badges, cards, page footers, this version's archived images) names the repository and @balance0014 (scripts/credit_check.py says which)
@@ -67,6 +64,15 @@ jobs:
           git status --short
           git diff --exit-code
           test -z "$(git status --porcelain)"
+      # the unit tests run once, on 3.12, half on each machine (12-25: on one they took 11 to 20 minutes, the longest wait of a round);
+      # on 3.9 (the Python of older Macs) every script above has just run, the whole build among them (0.7.31)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pillow, for the tests that shrink pictures (they are skipped where it is missing)
+        run: pip install --quiet Pillow==12.3.0
+      - name: Every unit test in tests/, this machine's share (a new test file runs without being listed here)
+        run: python3 -B scripts/run_tests.py --share ${{ matrix.share }}
   links:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json

@@ -19,7 +19,7 @@ def pr_commands():
     for line in job.splitlines():
         s = re.sub(r'^\s*(- )?(run: )?', '', line).strip()
         if s.startswith(('python3 ', 'for t in ')):
-            out.append(s)
+            out.append(re.sub(r' --share \S.*$', '', s))  # a pull request runs the unit tests in shares, on machines side by side; the patrol runs them all
     return out
 
 

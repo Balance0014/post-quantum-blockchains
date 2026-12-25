@@ -15,6 +15,7 @@ When this fails after an edit, record the day of the pages you changed, and comm
 """
 import datetime
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,6 +23,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -77,7 +80,8 @@ class Sitemap(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.t = Path(cls.tmp.name)
-        cls.site = build(ROOT, cls.t / 'a' / 'post-quantum-blockchains')
+        # the shared build, but not in the patrol (OG_RECORD): it records new days after that build, so that build's sitemap is a step behind
+        cls.site = build(ROOT, cls.t / 'a' / 'post-quantum-blockchains') if os.environ.get('OG_RECORD') else built.site()
         cls.ledger = PD.load()
 
     @classmethod
