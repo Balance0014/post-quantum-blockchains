@@ -12759,8 +12759,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The plan covers DASH on the Core chain; nothing is released or active. Draft dips #212 would, once switched on, stop amounts over 100 DASH from being spent with an ECDSA signature alone. It has no date, and the main code does not have the freeze yet.",
-    "zh": "计划涵盖 Core 链上的 DASH，目前没有发布或激活。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
+    "en": "The plan covers DASH on the Core chain; nothing is active, and no stable release has it. Draft dips #212 would, once switched on, stop amounts over 100 DASH from being spent with an ECDSA signature alone. It has no date, and the main code does not have the freeze yet.",
+    "zh": "计划涵盖 Core 链上的 DASH，目前都没有启用，也没有进入正式版。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
    },
    "four": {
     "today": {
@@ -12768,8 +12768,8 @@
      "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
     },
     "watch": {
-     "en": "The plan covers DASH on the Core chain; nothing is released or active. Draft dips #212 would, once switched on, stop amounts over 100 DASH from being spent with an ECDSA signature alone. It has no date, and the main code does not have the freeze yet.",
-     "zh": "计划涵盖 Core 链上的 DASH，目前没有发布或激活。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
+     "en": "The plan covers DASH on the Core chain; nothing is active, and no stable release has it. Draft dips #212 would, once switched on, stop amounts over 100 DASH from being spent with an ECDSA signature alone. It has no date, and the main code does not have the freeze yet.",
+     "zh": "计划涵盖 Core 链上的 DASH，目前都没有启用，也没有进入正式版。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
     },
     "can": {
      "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional; a draft would later limit large amounts that only have today's signatures.",
@@ -12834,8 +12834,8 @@
      "date": "2026-12-06",
      "type": "code",
      "grade": "primary",
-     "name": "dashpay/dash pull request #8317 merged: the pqai deployment is added with NEVER_ACTIVE. No release includes it.",
-     "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。没有发布版本包含它。",
+     "name": "dashpay/dash pull request #8317 merged: the pqai deployment is added with NEVER_ACTIVE. Release candidate v24.1.0-rc.2 (17 December) has it, still switched off.",
+     "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。候选版 v24.1.0-rc.2（12 月 17 日）里有它，仍是关闭。",
      "news": {
       "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
       "zh": "达世币合并了抗量子升级代码，暂时关闭。"
