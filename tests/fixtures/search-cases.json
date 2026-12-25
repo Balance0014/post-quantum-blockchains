@@ -1,5 +1,5 @@
 {
- "_about": "The search acceptance list (改单 0.7.4 搜索, 12-09). go: the chain Enter opens (null: Enter opens nothing). first: the first row. has: rows that must be listed; first_two: the first two rows in any order; absent: rows that must not be listed; both_lines: native and upgrading chains both listed; none: nothing found. Without lang a case runs on English and Chinese pages and must give the same result. tests/test_search.py runs it on PQSearch.find; tests/e2e/search.spec.js runs it in every search box, English and Chinese, phone and desktop.",
+ "_about": "The search acceptance list (改单 0.7.4 搜索, 12-09). go: the chain Enter opens (null: Enter opens nothing). first: the first row. has: rows that must be listed; first_two: the first two rows in any order; absent: rows that must not be listed; both_lines: native and upgrading chains both listed; none: nothing found. token: the coin the box names as a token, not a chain (go is null). Without lang a case runs on English and Chinese pages and must give the same result. tests/test_search.py runs it on PQSearch.find; tests/e2e/search.spec.js runs it in every search box (home, table, 404, compare, image maker), English and Chinese, phone and desktop.",
  "cases": [
   {
    "q": "BTC",
@@ -287,6 +287,186 @@
     "sei"
    ],
    "note": "0.7.26 acceptance: a name match keeps label hits to whole words (Bittensor and Sei only say \"classical\" in their notes)"
+  },
+  {
+   "q": "泰达币",
+   "go": null,
+   "token": "Tether"
+  },
+  {
+   "q": "泰达",
+   "go": null,
+   "token": "Tether"
+  },
+  {
+   "q": "泰達幣",
+   "go": null,
+   "token": "Tether"
+  },
+  {
+   "q": "USDT TRC20",
+   "go": null,
+   "token": "Tether"
+  },
+  {
+   "q": "柴犬币",
+   "go": null,
+   "token": "Shiba Inu"
+  },
+  {
+   "q": "柴犬",
+   "go": null,
+   "token": "Shiba Inu"
+  },
+  {
+   "q": "柴犬幣",
+   "go": null,
+   "token": "Shiba Inu"
+  },
+  {
+   "q": "shiba",
+   "go": null,
+   "token": "Shiba Inu"
+  },
+  {
+   "q": "美元币",
+   "go": null,
+   "token": "USDC"
+  },
+  {
+   "q": "usd coin",
+   "go": null,
+   "token": "USDC"
+  },
+  {
+   "q": "wrapped bitcoin",
+   "go": null,
+   "token": "Wrapped Bitcoin"
+  },
+  {
+   "q": "wbtc",
+   "go": null,
+   "token": "Wrapped Bitcoin"
+  },
+  {
+   "q": "$WETH",
+   "go": null,
+   "token": "Wrapped Ether"
+  },
+  {
+   "q": "MANA",
+   "go": null,
+   "token": "Decentraland"
+  },
+  {
+   "q": "tether",
+   "go": null,
+   "token": "Tether"
+  },
+  {
+   "q": "柚子",
+   "go": null,
+   "none": true,
+   "note": "EOS (now Vaulta) is a chain we have not listed: not a token, and no near miss of one"
+  },
+  {
+   "q": "Nano",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "Kava",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "Celo",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "Telos",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "Base",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "Aleo",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "TROY",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "比特币黄金",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "BitcoinZ",
+   "go": null,
+   "note": "another coin whose name is one letter from a listed chain: never opened (0.7.41)"
+  },
+  {
+   "q": "比特幣",
+   "go": "bitcoin",
+   "first": "bitcoin"
+  },
+  {
+   "q": "萊特幣",
+   "go": "litecoin",
+   "first": "litecoin"
+  },
+  {
+   "q": "大餅",
+   "go": "bitcoin",
+   "first": "bitcoin"
+  },
+  {
+   "q": "以太幣",
+   "go": "ethereum",
+   "first": "ethereum"
+  },
+  {
+   "q": "狗狗幣",
+   "go": "dogecoin",
+   "first": "dogecoin"
+  },
+  {
+   "q": "門羅幣",
+   "go": "monero",
+   "first": "monero"
+  },
+  {
+   "q": "$BTC",
+   "go": "bitcoin",
+   "first": "bitcoin"
+  },
+  {
+   "q": "$eth",
+   "go": "ethereum",
+   "first": "ethereum"
+  },
+  {
+   "q": "＄SOL",
+   "go": "solana",
+   "first": "solana"
+  },
+  {
+   "q": "bitcoin",
+   "go": "bitcoin",
+   "first": "bitcoin",
+   "absent": [
+    "litecoin"
+   ],
+   "note": "Litecoin's algorithm text names Bitcoin; its name does not"
   }
  ]
 }
