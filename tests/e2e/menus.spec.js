@@ -137,3 +137,28 @@ test.describe('Menus: the site\'s own, on a desktop and as a sheet on a phone', 
     await expect(page.locator('#sigsz-sheet')).toHaveClass(/sigsz-pop/);
   });
 });
+
+// 0.7.41 (on a real iPhone, 12-25): a tap on a menu line can send one more click first, on <html> at (-1,-1). "Press elsewhere closes it"
+// heard it, the menu shut, and the real press landed on the page under it. One rule in every page's head keeps that click from all of them
+const stray = (page) => page.evaluate(() => { document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: -1, clientY: -1 })); });
+test('The extra click at (-1,-1) that iPhone Safari sends closes nothing; a press elsewhere still does', async ({ page, u, phone }) => {
+  await page.goto(u('chains/bitcoin/'));
+  await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const open = async () => {
+    if (phone) { await page.locator('header details.menu > summary').click(); return page.locator('header .menu-pop'); }
+    const b = page.locator('header .ng-b').first(); await b.click(); return page.locator(`#${await b.getAttribute('aria-controls')}`);
+  };
+  const elsewhere = () => page.locator('main h1').first().click({ position: { x: 2, y: 2 }, force: true });
+  let pop = await open(); await expect(pop).toBeVisible();
+  await stray(page); await expect(pop, 'the header menu').toBeVisible();
+  if (phone) await page.locator('header details.menu > summary').click(); else await elsewhere();
+  await expect(pop).toBeHidden();
+  const share = page.locator('main .share-b').first();
+  await share.click(); const panel = page.locator(`#${await share.getAttribute('aria-controls')}`);
+  await expect(panel).toBeVisible();
+  await stray(page); await expect(panel, 'the Share panel').toBeVisible();
+  await page.keyboard.press('Escape'); await expect(panel).toBeHidden();
+  // the 404 page carries its own header script: the same rule stands in its head
+  await page.goto('/post-quantum-blockchains/no-such-page-0741/');
+  if (!phone) { pop = await open(); await expect(pop).toBeVisible(); await stray(page); await expect(pop, 'the 404 page\'s menu').toBeVisible(); }
+});

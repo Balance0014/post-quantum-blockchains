@@ -131,6 +131,10 @@ def fail_script(texts, base, page):
     page holds both languages; page: the page's own path under base, all that an error count says about it."""
     return ('<script>window.pqT=' + texts + ';window.pqP=' + json.dumps([base, page]) + ';' + re.sub(r'\s*\n\s*', '', ERR_JS + FAIL_JS) + '</script>')
 
+# 0.7.41: a tap on a menu line in iPhone Safari can send one more click first, on <html> at (-1,-1), and every "press elsewhere closes
+# it" heard it: the menu shut and the real press landed on the page under it. That click is nobody's press. It is stopped on the
+# window, ahead of every listener on the page or in it; this one rule stands in every page's head, the 404 page's too
+STRAY_JS = '<script>addEventListener("click",function(e){if(e.target===document.documentElement&&e.clientX<0&&e.clientY<0)e.stopImmediatePropagation()},true)</script>'
 # The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
 SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
 
@@ -2270,7 +2274,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
              f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',
              f'- [chains.json]({ORIGIN + base}data/chains.json): every chain with its stage, evidence, milestones and sources',
-             f'- [network.json]({ORIGIN + base}data/network.json): the latest daily network check (newest block, code activity)',
+             f'- [network.json]({ORIGIN + base}data/network.json): what our daily on-chain check read for each chain (newest block, code activity), with the time',
              f'- [stage-history.csv]({ORIGIN + base}data/stage-history.csv): every chain\'s first published stage and each change since, with reason and source; '
              f'[method-versions.csv]({ORIGIN + base}data/method-versions.csv): each version of the rating rules and the day it took effect',
              f'- [x-posts-daily.csv]({ORIGIN + base}data/x-posts-daily.csv): posts on X per chain and day, and those that also mention quantum; counts only, a day without a count is empty',
@@ -2735,11 +2739,13 @@ LADDER_YEARS = (2024, 2035)
 
 
 
-def same_doc(m):
-    """A milestone's document title; "same" in the data marks the document of the row above, said in words on the page
-    (双语审稿 P5/Z21: the raw marker showed as "same · Read the original")."""
+def same_doc(m, above=()):
+    """A milestone's document title; "same" in the data marks the document of the row above. The page names that document (0.7.41: a
+    reader who opens one row alone cannot tell what "same as above" means). above: the rows before this one, as the data has them."""
     if (m.get('doc_title') or '').strip().lower() == 'same':
-        return {'en': 'Same source as above', 'zh': '同上'}
+        m = next((x for x in reversed(above) if (x.get('doc_title') or '').strip().lower() != 'same'), None)
+        if m is None:
+            return {'en': 'Same source as above', 'zh': '同上'}
     return {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}
 
 MONTHS_EN = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
@@ -2780,7 +2786,7 @@ def deadline_ladder(F):
     for j in F['jurisdictions']:
         w = f'authority-deadlines.json {j.get("id")}'
         nodes = []
-        for m in j['milestones']:
+        for i, m in enumerate(j['milestones']):
             if m.get('verified') is not True or not LADDER_YEARS[0] <= m['year'] <= LADDER_YEARS[1]:
                 continue
             if m['kind'] not in LADDER_KINDS or not m.get('quote') or not m.get('url', '').startswith('https://') or not m.get('what_en') or not m.get('what_zh'):
@@ -2789,7 +2795,7 @@ def deadline_ladder(F):
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
             nodes.append({'year': m['year'], 'date': d, **deadline_day(m), 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']}, **({'part': {'en': m['part_en'], 'zh': m['part_zh']}} if m.get('part_en') else {}),
-                          'body': m.get('body', ''), 'doc': same_doc(m), 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': same_doc(m, j['milestones'][:i]), 'quote': m['quote'], 'url': m['url']})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['at'], LADDER_KINDS.index(n['kind'])))
@@ -3169,15 +3175,15 @@ def home_answer(views, head, asof, lang):
     if zh:
         tail = (f'{nm(big[0])}、{nm(big[1])}：阶段 {st}（{label(st)}），主网未上线。' if same else
                 '；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。')
-        lines = [f'还在用传统签名的 {top} 条主流链里，{k} 条的主网能用抗量子签名：', names] if names else [f'还在用传统签名的 {top} 条主流链里，还没有一条的主网能用抗量子签名。']
+        lines = [f'需要升级的 {top} 条主流链里，{k} 条的主网能用抗量子签名：', names] if names else [f'需要升级的 {top} 条主流链里，还没有一条的主网能用抗量子签名。']
         lines += [f'不只算主流链，全部 {n} 条里是 {use} 条：{d} 条默认，{o} 条自选。']
         return '主流链里，今天有几条能用抗量子签名？', lines + [tail, {'small': f'数据截至 {asof}。'}]
     tail = (f'{nm(big[0])} and {nm(big[1])}: stage {st} ({label(st)}), nothing live on mainnet.' if same else
             '; '.join(f'{nm(x)}: stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
     # 0.7.24 (设计走查 P0-2): the answer opens with the hero's own figure (k of the top major chains) and gives the all-chains count
     # second, so the page does not lead with two denominators
-    lines = [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
-            [f'None of the {top} major chains still on classical signatures offers post-quantum signatures on mainnet.']
+    lines = [f'Of the {top} major chains that need upgrading, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
+            [f'None of the {top} major chains that need upgrading offers post-quantum signatures on mainnet.']
     lines += [f'Counting all {n} chains, {use} {"does" if use == 1 else "do"}: {d} by default, {o} opt-in.']
     return 'How many major chains can use post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
@@ -3272,10 +3278,16 @@ def privacy_coins():
 ADDRESS_CHAINS = ('bitcoin', 'ethereum')  # the chains whose addresses /quantum-address-check/ can check
 
 
+def ml_dsa_link(v):
+    """Whether a chain page offers the ML-DSA list. Not where holders already sign with another post-quantum scheme on mainnet and
+    ML-DSA is only tried or proposed (0.7.41: QRL signs with XMSS, and "Blockchains using ML-DSA signatures" read as if it did not)."""
+    return 'mldsa' in v['fam'] and (v['stage'] < 4 or any('ML-DSA' in r['scheme'] and r['role'] in ('default', 'selectable', 'legacy') for r in v.get('sig_sets') or []) or any('Dilithium' in r['scheme'] for r in v.get('sig_sets') or []))
+
+
 def chain_answer_links(v):
     """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
     on the ML-DSA page; chains with an exposed-key figure on the threat page; Ethereum on the layer 2 page; privacy coins on theirs)."""
-    return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
+    return (['quantum-address-check'] if v['id'] in ADDRESS_CHAINS else []) + ['quantum-resistant-blockchains'] + (['ml-dsa'] if ml_dsa_link(v) else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else []) + \
         (['ethereum-layer-2'] if v['id'] == 'ethereum' else []) + (['did-ai-break-bitcoin'] if v['id'] in AI_CHAINS else []) + \
         (['quantum-resistant-privacy-coins'] if v['id'] in {c['id'] for c in privacy_coins()['coins']} else [])
 
@@ -3538,15 +3550,15 @@ def answer_pages(views, head, asof, gov=None):
                        + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
                        + (f"On another {len(d4_no)}, mainnet accepts these signatures but no wallet or command for holders is confirmed. " if d4_no else '')
                        + f"That makes {use} with post-quantum signatures on mainnet. "
-                       + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
-                          f"None of the {len(major)} major chains still on classical signatures offers them yet. ") + big_en,
+                       + (f"Of the {len(major)} major chains that need upgrading, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
+                          f"None of the {len(major)} major chains that need upgrading offers them yet. ") + big_en,
                  'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5], 'zh')}"
                        + f"，在本站跟踪的 {total} 条区块链里共 {dflt} 条（截至 {asof}）。"
                        + (f"另有 {len(d4_use)} 条，持币人能用钱包或命令自选：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
                        + (f"还有 {len(d4_no)} 条主网已接受这类签名，但没核实到持币人能用的钱包或命令。" if d4_no else '')
                        + f"主网能用抗量子签名的合计 {use} 条。"
-                       + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
-                          f"还在用传统签名的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
+                       + (f"需要升级的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
+                          f"需要升级的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
         # the picture of the three groups; the sentence above, with every name, stays on the page as its text (0.7.31)
         'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'主网上能用抗量子签名的有 {use} 条'}, 'text': {'en': 'The same list as one sentence', 'zh': '这份名单的文字版'},
                 'parts': [{'id': i, 'n': len(vs), 'a': a, 'b': b} for i, vs, a, b in (
@@ -3657,11 +3669,11 @@ def answer_pages(views, head, asof, gov=None):
         'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with its parameter sets and source.',
                  'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
         'lede': {'en': f"As of {say_date(asof, 'en')}, {len(ml)} of the {total} blockchains we track use or propose ML-DSA, the NIST FIPS 204 signature standard formerly called CRYSTALS-Dilithium. "
-                       f"On {len(ml_live)} of them, holders can sign with ML-DSA on mainnet today; on {len(ml_test)}, ML-DSA runs only on a testnet; on {len(ml_plan)}, it is proposed, in research or only verified."
-                       + (f" Another {len(ml_pre)} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA." if ml_pre else ''),
+                       f"On {len(ml_live)} of them, holders can sign with ML-DSA on mainnet today; on {len(ml_test)}, ML-DSA runs only on a testnet; on {len(ml_plan)}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them)."
+                       + (f" {len(ml_pre)} more, not counted in the {len(ml)}, sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA." if ml_pre else ''),
                  'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA（NIST FIPS 204 签名标准）。"
-                       f"其中 {len(ml_live)} 条的持币人今天能在主网上用 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段或只做验证。"
-                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
+                       f"其中 {len(ml_live)} 条的持币人今天能在主网上用 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段，或只能验这种签名（持币人不能用它签）。"
+                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条（不在这 {len(ml)} 条里）在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
         'sections': [
             {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
              'body': [{'list': [ml_item(v) for v in ml_live]}]},
@@ -4451,6 +4463,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
+        fill['stray'] = STRAY_JS
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
@@ -4611,7 +4624,7 @@ def main():
                + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a'], TEXT['en']['fail_old']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'
+        '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">' + STRAY_JS +
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
         + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
