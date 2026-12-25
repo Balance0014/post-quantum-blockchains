@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 47 more chains corrected",
-  "zh": "日期、算法和代码状态重新核过：又有 47 条链有更正"
+  "en": "Dates, algorithms and code states read again: 48 more chains corrected",
+  "zh": "日期、算法和代码状态重新核过：又有 48 条链有更正"
  },
  "chains": [
   {
@@ -95,6 +95,11 @@
      "field": "timeline",
      "en": "The example repository was created on 17 December 2026; its first code is dated 20 December. We had written that the code was published on the 17th.",
      "zh": "示例代码仓建于 2026-12-17，最早的代码是 12-20 的；此前写成了 17 日发布代码。"
+    },
+    {
+     "field": "since",
+     "en": "The example code is dated 2026-12-20, the day of its first commit. We had used 2026-12-17, the day the repository was created.",
+     "zh": "示例代码的日期改为第一次提交的 2026-12-20；此前用的是建代码仓的 12-17。"
     }
    ]
   },
@@ -164,8 +169,8 @@
     },
     {
      "field": "timeline",
-     "en": "The public alphanet branch has had the Dilithium key type since 13 September 2026, the earliest version we can see. We had 5 November, a later merge.",
-     "zh": "公开的 alphanet 分支从 2026-09-13 起就有 Dilithium 密钥类型，这是我们能看到的最早版本；此前写的 11-05 是后来的一次合并。"
+     "en": "The public alphanet branch has had a Dilithium key type since 2026-09-13. The 5 November we gave before was a later merge.",
+     "zh": "公开的 alphanet 分支从 2026-09-13 起就有 Dilithium 密钥类型；此前写的 11-05 是后来的一次合并。"
     }
    ]
   },
@@ -594,6 +599,11 @@
      "field": "data",
      "en": "Zellic has audited the pre-release that OpenZeppelin's two account classes come from; its report is not published. We had called them unaudited.",
      "zh": "OpenZeppelin 两个账户类所在的预发布版，Zellic 审计过，报告没有公开；此前写成了未经审计。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two short lines still called the OpenZeppelin account classes unaudited. Zellic audited the pre-release they come from; the report is not published.",
+     "zh": "还有两处短句写着 OpenZeppelin 账户类未经审计；它们所在的预发布版 Zellic 审计过，报告没有公开。"
     }
    ]
   },
@@ -748,6 +758,20 @@
      "field": "data",
      "en": "We had written that every transfer is signed with ML-DSA-44. That holds for ordinary outputs only: until block 131,000, anyone can spend script and multisig outputs.",
      "zh": "此前写的是每笔转账都用 ML-DSA-44 签名。这只对普通输出成立：到第 131,000 个区块前，脚本和多签输出任何人都能花走。"
+    }
+   ]
+  },
+  {
+   "chain": "mochimo",
+   "short": {
+    "en": "source of a date",
+    "zh": "一个日期的出处"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The wiki we cite gives the genesis date only. We had also credited it with the line that every transaction since then is signed with WOTS+.",
+     "zh": "我们引用的 wiki 只写了创世日期；此前把「此后每笔交易都用 WOTS+ 签名」也算在它名下。"
     }
    ]
   }

@@ -273,6 +273,9 @@
    "code": {
     "state": "not_public",
     "covers": "accounts"
+   },
+   "now": {
+    "date": "2026-12-20"
    }
   },
   "zcash": {
@@ -581,6 +584,11 @@
    "proposal": {
     "kind": "open",
     "url": "https://github.com/kaspanet/kips/pull/48"
+   },
+   "now": {
+    "date": "2026-10-19",
+    "en": "A core developer opened KIP-22, a Draft that hides public keys until spending. The roadmap of 13 December adds hash-based signatures, with a hard fork targeted for the end of January 2027; it is not decided.",
+    "zh": "核心开发者提出 KIP-22 草案，把公钥藏到花费时。12 月 13 日的路线图加上哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
    }
   },
   "cardano": {
@@ -987,10 +995,10 @@
   "cronos": {
    "path": {
     "1": {
-     "date": "2026-12-09",
-     "url": "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8",
-     "zh": "Cronos 合并了抗量子验证者密钥的代码，保持关闭。",
-     "en": "Cronos merged code for post-quantum validator keys, switched off."
+     "date": "2026-11-13",
+     "url": "https://github.com/crypto-org-chain/cronos/pull/2263",
+     "zh": "Cronos 提出代码，测试抗量子验证者密钥；12 月 9 日合并，保持关闭。",
+     "en": "Cronos opened code that tests post-quantum validator keys; merged on 9 December, switched off."
     }
    },
    "now": {
@@ -1136,7 +1144,15 @@
       "en": "15 to 23 December 2026"
      }
     }
-   ]
+   ],
+   "path": {
+    "1": {
+     "date": "2026-12-12",
+     "url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md",
+     "zh": "测试网打开两个供合约使用的抗量子验签功能。",
+     "en": "The testnet turned on two post-quantum signature checks for contracts."
+    }
+   }
   },
   "pearl": {
    "need": {
@@ -1235,6 +1251,9 @@
     "zh": "评估中：ML-DSA-65、SLH-DSA 等",
     "en": "Evaluating ML-DSA-65, SLH-DSA and others",
     "url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety"
+   },
+   "now": {
+    "date": "2026-12-11"
    }
   },
   "flare": {

@@ -214,7 +214,7 @@
     },
     {
      "said": {
-      "date": "2026-12-17",
+      "date": "2026-12-20",
       "zh": "地址可以再加一把抗量子密钥，只限测试网。",
       "en": "An address can add a post-quantum key, on the testnet only.",
       "url": "https://github.com/hyperliquid-dex/slh-auth-example"

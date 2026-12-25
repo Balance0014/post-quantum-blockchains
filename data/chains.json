@@ -2658,8 +2658,8 @@
      "date": "2026-09-13",
      "type": "code",
      "grade": "primary",
-     "name": "The public \"alphanet\" branch of XRPLF/rippled (now XRPLF/xrpld) has a Dilithium key type and the Quantum amendment that switches it on. This is the earliest version of the branch we can see.",
-     "zh": "XRPLF/rippled（现名 XRPLF/xrpld）公开的 alphanet 分支里已有 Dilithium 密钥类型，以及打开它的 Quantum 修正案。这是我们能看到的最早版本。",
+     "name": "The public \"alphanet\" branch of XRPLF/rippled (now XRPLF/xrpld) has a Dilithium key type and the Quantum amendment that switches it on.",
+     "zh": "XRPLF/rippled（现名 XRPLF/xrpld）公开的 alphanet 分支里已有 Dilithium 密钥类型，以及打开它的 Quantum 修正案。",
      "status": {
       "en": "Prototype code on an experimental branch",
       "zh": "实验分支上的原型代码"
@@ -4356,11 +4356,11 @@
      }
     },
     {
-     "date": "2026-12-17",
+     "date": "2026-12-20",
      "type": "code",
      "grade": "primary",
-     "name": "Hyperliquid creates a repository with example code for SLH-DSA-SHA2-128s keys. Its documentation says an address can add such a key beside its ECDSA key and that the feature is testnet-only for now.",
-     "zh": "Hyperliquid 建立代码仓，放 SLH-DSA-SHA2-128s 密钥的示例代码。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
+     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. Its documentation says an address can add such a key beside its ECDSA key and that the feature is testnet-only for now.",
+     "zh": "Hyperliquid 公布 SLH-DSA-SHA2-128s 密钥的示例代码（代码仓 12 月 17 日建立）。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
      "status": {
       "en": "Testnet only, per the documentation; node code not public",
       "zh": "按文档只限测试网；节点代码未公开"
@@ -4370,7 +4370,8 @@
      "pq": "core",
      "extra_sources": [
       "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
-      "https://api.github.com/repos/hyperliquid-dex/slh-auth-example"
+      "https://api.github.com/repos/hyperliquid-dex/slh-auth-example",
+      "https://github.com/hyperliquid-dex/slh-auth-example/commit/8cd7bc882861531df2e58367f2c8ee85415a2af8"
      ],
      "news": {
       "en": "Hyperliquid published example code for optional quantum-resistant SLH-DSA keys; its docs say testnet only.",
@@ -4501,16 +4502,16 @@
      "track": "std",
      "role": "experimental",
      "since": {
-      "en": "Documented as testnet-only; example repository created 2026-12-17",
-      "zh": "文档写明只限测试网；示例代码仓 2026-12-17 建立"
+      "en": "Documented as testnet-only; first example code 2026-12-20",
+      "zh": "文档写明只限测试网；最早的示例代码 2026-12-20"
      },
-     "since_date": "2026-12-17",
+     "since_date": "2026-12-20",
      "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
      "note": {
       "en": "An optional key beside the ECDSA key. Mainnet does not have it, and we have found no testnet address with such a key set.",
       "zh": "在 ECDSA 密钥之外可选的一把密钥。主网没有；我们没在测试网找到已设置这种密钥的地址。"
      },
-     "since_source": "https://api.github.com/repos/hyperliquid-dex/slh-auth-example"
+     "since_source": "https://github.com/hyperliquid-dex/slh-auth-example/commit/8cd7bc882861531df2e58367f2c8ee85415a2af8"
     }
    ],
    "migration": {
@@ -6485,8 +6486,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "OpenZeppelin released a pre-release adding quantum-resistant Falcon-512 accounts for Starknet; unaudited.",
-      "zh": "OpenZeppelin 发布预发布版，为 Starknet 加入抗量子 Falcon-512 账户；未经审计。"
+      "en": "OpenZeppelin released a pre-release adding quantum-resistant Falcon-512 accounts for Starknet; no audit report is published.",
+      "zh": "OpenZeppelin 发布预发布版，为 Starknet 加入抗量子 Falcon-512 账户；没有公开的审计报告。"
      },
      "extra_sources": [
       "https://github.com/OpenZeppelin/cairo-contracts/blob/37b0ce066755a68ee7af44bccb746d02cb0da8a9/packages/account/src/falcon_512.cairo"
@@ -6499,8 +6500,8 @@
      "name": "Two OpenZeppelin Falcon-512 account classes are declared on Starknet mainnet (blocks 18,409,380 and 18,409,421). They come from a pre-release that Zellic has audited; the report is not published.",
      "zh": "两个 OpenZeppelin Falcon-512 账户类在 Starknet 主网声明（第 18,409,380 和 18,409,421 个区块）。它们来自预发布版，Zellic 审计过，报告没有公开。",
      "news": {
-      "en": "Two Falcon-512 account types were declared on Starknet mainnet; neither is audited.",
-      "zh": "Starknet 主网上声明了两种 Falcon-512 账户类，都没经过审计。"
+      "en": "Two Falcon-512 account types were declared on Starknet mainnet; neither has a published audit report.",
+      "zh": "Starknet 主网上声明了两种 Falcon-512 账户类，都没有公开的审计报告。"
      },
      "status": {
       "en": "Declared on mainnet; opt-in",
@@ -6876,8 +6877,8 @@
    },
    "flag_label": {
     "noaudit": {
-     "en": "Account-contract layer, not protocol; unaudited",
-     "zh": "账户合约层，不在协议层；未审计"
+     "en": "Account-contract layer, not protocol; no published audit",
+     "zh": "账户合约层，不在协议层；没有公开的审计报告"
     }
    },
    "sources": [
@@ -8623,8 +8624,8 @@
     "date": "2018-06-25",
     "basis": "genesis",
     "event": {
-     "en": "Mainnet genesis date given on the project's own site, which says every transaction since then has been signed with WOTS+.",
-     "zh": "项目自己的网站给出的主网创世日期；网站写明，此后每笔交易都用 WOTS+ 签名。"
+     "en": "Mainnet genesis; the date is from the project's own wiki.",
+     "zh": "主网创世；日期出自项目自己的 wiki。"
     },
     "source_url": "https://github.com/mochimodev/mochimo/wiki",
     "grade": "official"
@@ -8750,10 +8751,10 @@
    "last_reviewed": "2026-12-24",
    "migration": {
     "value": "native",
-    "en": "Mochimo transfers have been signed with WOTS+ one-time signatures since the 2018 launch, so there are no classical-key coins to move.",
-    "zh": "自 2018 年上线起，Mochimo 的转账都用 WOTS+ 一次性签名，没有传统密钥下的币需要迁移。",
-    "source_url": "https://github.com/mochimodev/mochimo/wiki",
-    "grade": "official",
+    "en": "The node's code accepts only WOTS+ one-time signatures, and its older address format is WOTS+ too, so there are no classical-key coins to move.",
+    "zh": "节点代码只接受 WOTS+ 一次性签名，旧的地址格式也是 WOTS+，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L150-L157",
+    "grade": "primary",
     "date": "2018-06-25"
    },
    "audit": {
@@ -25272,10 +25273,10 @@
    "projects_id": "dilithion",
    "migration": {
     "value": "native",
-    "en": "Dilithion has signed every DIL transfer with ML-DSA-65-sized keys since its January 2026 launch, so there are no classical-key coins to move on the native chain.",
-    "zh": "自 2026 年 1 月上线起，Dilithion 每笔 DIL 转账都用 ML-DSA-65 规格的密钥签名，原生链上没有传统密钥下的币需要迁移。",
-    "source_url": "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/README.md#L44-L46",
-    "grade": "official"
+    "en": "The node's code checks only ML-DSA-65-sized signatures when DIL is spent, so there are no classical-key coins to move on the native chain.",
+    "zh": "节点代码在花费 DIL 时只验证 ML-DSA-65 规格的签名，原生链上没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/dilithion/dilithion/blob/c4771b50798ef7be7c3bf8d7355187d7f5f417c2/src/script/interpreter.cpp#L66-L111",
+    "grade": "primary"
    },
    "audit": {
     "value": "none_found",
@@ -37429,8 +37430,8 @@
    },
    "latest_step": {
     "date": "2026-12-22",
-    "text": "Pull requests #779, #780, #782, #786 and #890 are merged into release/v36: a guard for validator key types (the software mainnet runs already supports ML-DSA-65, if governance allows it), a contract-callable check for ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s, a switch to refuse classical signatures (shipped set to allow them) and ML-DSA-65 for smart accounts. They are in release candidate tag v36.0.0-rc2, not on mainnet.",
-    "zh": "PR #779、#780、#782、#786、#890 合并进 release/v36：验证者密钥类型保护（主网在跑的软件已支持 ML-DSA-65，要治理放行）、合约可调用的 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s 验签、可拒收传统签名的开关（默认仍接受）、智能账户支持 ML-DSA-65。它们在候选版标签 v36.0.0-rc2 里，主网未上线。",
+    "text": "Pull requests #779, #780, #782, #786 and #890 are merged into release/v36: a guard for validator key types (the software mainnet runs already supports ML-DSA-65 validator keys, once governance allows them), a contract-callable check for ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s, a switch to refuse classical signatures (shipped set to allow them) and ML-DSA-65 for smart accounts. They are in release candidate tag v36.0.0-rc2, not on mainnet.",
+    "zh": "PR #779、#780、#782、#786、#890 合并进 release/v36：验证者密钥类型保护（主网在跑的软件已支持 ML-DSA-65 验证者密钥，要治理放行）、合约可调用的 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s 验签、可拒收传统签名的开关（默认仍接受）、智能账户支持 ML-DSA-65。它们在候选版标签 v36.0.0-rc2 里，主网未上线。",
     "pq": "core",
     "news": {
      "en": "Verona merged quantum-resistant options for smart accounts and contracts into its next version; mainnet does not have them yet.",
@@ -37592,8 +37593,8 @@
      "date": "2026-12-22",
      "type": "code",
      "grade": "primary",
-     "name": "Pull requests #779, #780, #782, #786 and #890 are merged into release/v36: a guard for validator key types (the software mainnet runs already supports ML-DSA-65, if governance allows it), a contract-callable check for ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s, a switch to refuse classical signatures (shipped set to allow them) and ML-DSA-65 for smart accounts. They are in release candidate tag v36.0.0-rc2, not on mainnet.",
-     "zh": "PR #779、#780、#782、#786、#890 合并进 release/v36：验证者密钥类型保护（主网在跑的软件已支持 ML-DSA-65，要治理放行）、合约可调用的 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s 验签、可拒收传统签名的开关（默认仍接受）、智能账户支持 ML-DSA-65。它们在候选版标签 v36.0.0-rc2 里，主网未上线。",
+     "name": "Pull requests #779, #780, #782, #786 and #890 are merged into release/v36: a guard for validator key types (the software mainnet runs already supports ML-DSA-65 validator keys, once governance allows them), a contract-callable check for ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s, a switch to refuse classical signatures (shipped set to allow them) and ML-DSA-65 for smart accounts. They are in release candidate tag v36.0.0-rc2, not on mainnet.",
+     "zh": "PR #779、#780、#782、#786、#890 合并进 release/v36：验证者密钥类型保护（主网在跑的软件已支持 ML-DSA-65 验证者密钥，要治理放行）、合约可调用的 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s 验签、可拒收传统签名的开关（默认仍接受）、智能账户支持 ML-DSA-65。它们在候选版标签 v36.0.0-rc2 里，主网未上线。",
      "status": {
       "en": "Merged; in release candidate tag v36.0.0-rc2, not on mainnet",
       "zh": "已合并；在候选版标签 v36.0.0-rc2 里，主网还没有"
