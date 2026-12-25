@@ -41578,7 +41578,7 @@
    "latest_step": {
     "date": "2026-12-25",
     "text": "Pull request #4950 is merged into Neo's main line: from HF_Iara, the size limits fit post-quantum keys and signatures. The checks themselves were merged on 18 December; no height is set.",
-    "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉启用，长度上限就放得下抗量子密钥和签名。验签功能 12 月 18 日已合并；还没定高度。",
+    "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉激活，长度上限就放得下抗量子密钥和签名。验签功能 12 月 18 日已合并；还没定高度。",
     "pq": "core",
     "news": {
      "en": "Neo's core code made room for the larger quantum-resistant keys and signatures; the fork that turns this on has no date.",
@@ -41671,7 +41671,7 @@
      "type": "code",
      "grade": "primary",
      "name": "Pull request #4950 is merged into Neo's main line: from the hard fork HF_Iara, transactions and stored values may be large enough for post-quantum keys and signatures, such as a 1,793-byte Falcon-1024 key. No height is set for that fork.",
-     "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉启用，交易和存储的长度上限就放宽，放得下抗量子密钥和签名，比如 1,793 字节的 Falcon-1024 公钥。这次分叉还没定高度。",
+     "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉激活，交易和存储的长度上限就放宽，放得下抗量子密钥和签名，比如 1,793 字节的 Falcon-1024 公钥。这次分叉还没定高度。",
      "status": {
       "en": "Merged code; hardfork not scheduled",
       "zh": "代码已合并；硬分叉未排期"
