@@ -502,7 +502,7 @@ const UI = {
     scheme_other: "Custom scheme",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : a === "no_category" ? "NIST gives the set in use no category" : `NIST security category ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
-    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, dot_key: "The dot after a name:", dot_keys: { ok: "producing blocks", quiet: "producing blocks, no new code in 90 days", stalled: "no recent block", unknown: "could not be read", old: "not read in the last 36 hours" },
+    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, dot_key: "The dot after a name:", dot_keys: { ok: "producing blocks", quiet: "no new code in 90 days", stalled: "no recent block", unknown: "not read", old: "not read in 36 hours" },
     mig: { native: "Not needed (native)", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unclear" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unclear", noscheme: "No scheme yet" },
     agility_w: { yes: "A new signature can be added without a network upgrade.", fork: "Changing the signature takes an upgrade of the whole network.", unknown: "The sources we read do not say." },
@@ -907,7 +907,7 @@ const UI = {
     scheme_other: "自研方案",
     level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : a === "no_category" ? "在用的参数集没有 NIST 类别" : `NIST 安全类别 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
-    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, dot_key: "名字后面的圆点：", dot_keys: { ok: "在出块", quiet: "在出块，代码 90 天没更新", stalled: "近期没有新区块", unknown: "没读到", old: "超过 36 小时没查" },
+    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, dot_key: "名字后面的圆点：", dot_keys: { ok: "在出块", quiet: "代码 90 天没更新", stalled: "近期没有新区块", unknown: "没读到", old: "超过 36 小时没查" },
     mig: { native: "无需迁移（原生）", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：暂无公开方案", unknown: "迁移：尚不明确" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "尚不明确", noscheme: "尚无方案" },
     agility_w: { yes: "以后想换签名算法，不用等全网升级。", fork: "以后想换签名算法，要等全网升级。", unknown: "读到的资料里没有写。" },
@@ -2786,8 +2786,9 @@ const goalChain = (g) => D.chains.find((c) => c.id === g.id);
 function goalsChart() {
   const cols = goalCols();
   /* 0.7.39: a quarter with 37 dates needed a seventh column, and 2030 was pushed out of the card. The stacks grow by a row before the chart grows wider (522 px is its width beside the other half) */
-  let rows = 6; const wide = (r) => cols.reduce((s, c) => s + (c.q === "" ? 77 : Math.max(35, Math.ceil(c.g.length / r) * 28 + 5)), 0); while (rows < 8 && wide(rows) > 520) rows++;
-  const nOf = (c) => Math.max(1, Math.ceil(c.g.length / rows));
+  const N = cols.length, cap = (i, r) => (i >= N - 4 ? Math.min(r, 5) : r); /* the last four columns stand under the NIST line's label: five rows at most */
+  let rows = 6; const nOf = (c, r = rows) => Math.max(1, Math.ceil(c.g.length / cap(cols.indexOf(c), r)));
+  const wide = (r) => cols.reduce((s, c) => s + (c.q === "" ? 77 : nOf(c, r) * 28 + 7), 0); while (rows < 8 && wide(rows) > 520) rows++;
   return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;

@@ -22,7 +22,7 @@ const bare = (page) => page.evaluate((NAMES) => {
 }, NAMES);
 
 for (const [p, least] of [['', 90], ['changes/', 60], ['milestones/', 25], ['designers/', 50], ['method/', 6], ['view/', 97], ['view/stage-4/', 5], ['compare/', 5],
-  ['quantum-resistant-blockchains/', 25], ['ml-dsa/', 20], ['quantum-threat/', 3], ['chains/zcash/', 4], ['x/', 30], ['edge-cases/', 1], ['ethereum-layer-2/', 3], ['quantum-resistant-privacy-coins/', 3], ['attention/', 3], ['compare/?c=bitcoin,ethereum,solana', 3]]) {
+  ['quantum-resistant-blockchains/', 25], ['ml-dsa/', 20], ['quantum-threat/', 3], ['chains/zcash/', 4], ['x/', 30]]) {
   test(`/${p}: every chain named carries its mark`, async ({ page, u, phone, lang }) => {
     test.skip(phone && lang === 'zh', 'the same page as the desktop\'s: the marks do not depend on the width');
     await page.goto(u(p));

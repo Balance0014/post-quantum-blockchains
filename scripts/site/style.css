@@ -222,9 +222,9 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .news-t,.news-ck{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.news-ck{white-space:nowrap;text-overflow:ellipsis}.news-ck b{font-weight:600;color:var(--accent-ink)}
 @media (prefers-reduced-motion:reduce){.news-w{overflow-y:auto}.news-p{display:none}}
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
-@media (max-width:999px){.news{display:flex;align-items:center;height:78px;border-radius:var(--r-lg)}.news-h{flex:none;padding:0 0 0 10px;border:0}.news-go{display:none}.news-h h2,.news-p:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .news-w{flex:1;min-width:0;height:76px;overflow:hidden;-webkit-mask:none;mask:none}.news-l li + li{border:0}.news-l .on{background:none}
-  .news-a{height:76px;align-content:center;gap:2px 8px;padding:0 12px 0 6px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}} /* 0.7.39: a phone names the chain and shows the sentence on two lines (it was a mark and half a sentence) */
+@media (max-width:999px){.news{display:flex;align-items:center;height:72px;border-radius:var(--r-lg)}.news-h{flex:none;padding:0 0 0 10px;border:0}.news-go{display:none}.news-h h2,.news-p:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .news-w{flex:1;min-width:0;height:70px;overflow:hidden;-webkit-mask:none;mask:none}.news-l li + li{border:0}.news-l .on{background:none}
+  .news-a{height:70px;align-content:center;gap:2px 8px;padding:0 12px 0 6px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}} /* 0.7.39: a phone names the chain and shows the sentence on two lines (it was a mark and half a sentence) */
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1936,7 +1936,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
 .since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
-.dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}
+.dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}@media (max-width:640px){.dot-key{font-size:var(--t-xs);gap:2px 10px}}
 .dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
 .sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
 .sub-l a{color:var(--ink-2)}
