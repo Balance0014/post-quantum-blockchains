@@ -46,9 +46,9 @@ const PQSay = (() => {
   /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
-  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Core|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
+  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
   const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase())}`) : "");
-  /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py NEWS_LOW keeps the same list) */
+  /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py reads this list). Core is not one of them: it is also the name of a chain */
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
      need this upgrade have it live); the end says what the link shows. No sentence of the entry itself goes into a post. */

@@ -3271,7 +3271,7 @@ def layer2_page(views):
                       'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
                       a(OP_PQ, 'source', '出处')),
                  item('ZKsync: it said on 23 December 2026 that every batch ZKsync Era settles on Ethereum now passes two proof checks, the existing one on the BN254 elliptic curve and a new hash-based one. This covers the proofs, not account signatures.',
-                      'ZKsync：2026-12-23 公布，ZKsync Era 每批交易在以太坊上结算前都要过两道证明检查：原来用 BN254 椭圆曲线的一道，加上新的纯哈希证明。这管的是证明，不管账户签名。',
+                      'ZKsync：2026-12-23 公布，主网每批交易在以太坊上结算前都要过两道证明检查：原来用 BN254 椭圆曲线的一道，加上新的纯哈希证明。这管的是证明，不管账户签名。',
                       a(ZKSYNC_LIVE, 'source', '出处')),
                  item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
                       'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
