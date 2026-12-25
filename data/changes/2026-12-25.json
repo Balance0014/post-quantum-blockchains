@@ -4,10 +4,29 @@
  "version": "0.7.36",
  "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dash reserves an address prefix and merges groundwork code; Mercatura releases v1.0.5; Bittensor finality votes read on mainnet",
-  "zh": "Dash 预留抗量子地址开头、合入基础代码；Mercatura 发布 v1.0.5；Bittensor 的终局投票在主网读到"
+  "en": "QoreChain validators sign blocks with ML-DSA-65; Dash reserves an address prefix; Bittensor finality votes read on mainnet; Mercatura releases v1.0.5",
+  "zh": "QoreChain 验证者用 ML-DSA-65 签区块；Dash 预留抗量子地址开头；Bittensor 的终局投票在主网读到；Mercatura 发布 v1.0.5"
  },
  "chains": [
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "validators sign blocks with ML-DSA-65",
+    "zh": "验证者用 ML-DSA-65 签区块"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: from mainnet block 4,924,700 every validator vote carries ML-DSA-65 beside Ed25519.",
+     "zh": "补上 2026-12-24：从主网第 4,924,700 个区块起，验证者每一票都在 Ed25519 之外带 ML-DSA-65。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 December 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
   {
    "chain": "dash",
    "short": {

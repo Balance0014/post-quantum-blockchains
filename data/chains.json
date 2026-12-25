@@ -19277,8 +19277,8 @@
      "track": "std",
      "role": "validators",
      "since": {
-      "en": "17 December 2026, says the project's guide; we read a signed block on 22 December",
-      "zh": "项目指南称 2026-12-17 起；本站 12 月 22 日读到签过名的区块"
+      "en": "17 December 2026: all finality votes at block 9,745,408, read by us; none at block 9,744,896",
+      "zh": "2026-12-17：本站读到第 9,745,408 个区块的终局投票全是它，第 9,744,896 个区块还没有"
      },
      "source": "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/vendor/polkadot-sdk/substrate/primitives/pq-consensus/src/lib.rs#L112",
      "note": {
@@ -24425,8 +24425,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators still sign blocks with Ed25519 only; signing with ML-DSA-65 as well is due from block 4,924,700, about 25 December 2026.",
-    "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者签区块仍只用 Ed25519；从第 4,924,700 个区块起（约 2026-12-25）要加上 ML-DSA-65。"
+    "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators sign blocks with ML-DSA-65 beside Ed25519 since block 4,924,700 (24 December 2026).",
+    "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者从第 4,924,700 个区块（2026-12-24）起，用 ML-DSA-65 和 Ed25519 一起签区块。"
    },
    "four": {
     "today": {
@@ -24434,16 +24434,16 @@
      "zh": "QoreChain 主网上，Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名；在由抗量子签名消息打开的窗口内，EVM 交易仍只由 secp256k1 授权。"
     },
     "watch": {
-     "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators still sign blocks with Ed25519 only; signing with ML-DSA-65 as well is due from block 4,924,700, about 25 December 2026.",
-     "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者签区块仍只用 Ed25519；从第 4,924,700 个区块起（约 2026-12-25）要加上 ML-DSA-65。"
+     "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators sign blocks with ML-DSA-65 beside Ed25519 since block 4,924,700 (24 December 2026).",
+     "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者从第 4,924,700 个区块（2026-12-24）起，用 ML-DSA-65 和 Ed25519 一起签区块。"
     },
     "can": {
      "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
      "zh": "每个账户登记一次 ML-DSA-87 密钥即可发混合签名转账；这是截至 2026-11-27 的链上参数要求，更早的历史未核实。"
     },
     "next": {
-     "en": "Validators signing with both keys on mainnet, and any governance change to hybrid_signature_mode.",
-     "zh": "主网验证者开始用两把密钥签名，以及治理对 hybrid_signature_mode 的任何修改。"
+     "en": "Watch for a governance change to hybrid_signature_mode, and for public source code of v3.3.0.",
+     "zh": "关注治理是否改动 hybrid_signature_mode，以及 v3.3.0 的源码是否公开。"
     }
    },
    "stage_basis": {
@@ -24461,13 +24461,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "Mainnet upgrades to v3.3.0 at block 4,881,500 (09:50 UTC, proposal 22). A new post-quantum key now needs a proof of possession, and validators can register ML-DSA-65 keys; all 8 bonded validators have. Two nodes on v3.3.0 connect with X25519 plus ML-KEM-768. The source of v3.3.0 is not public.",
-    "zh": "主网在第 4,881,500 个区块（09:50 UTC，提案 22）升级到 v3.3.0。新登记抗量子密钥须证明持有私钥；验证者可以登记 ML-DSA-65 密钥，8 个在任验证者都已登记。两个 v3.3.0 节点之间用 X25519 加 ML-KEM-768 建立连接。v3.3.0 的源码没有公开。",
+    "date": "2026-12-24",
+    "text": "From mainnet block 4,924,700 (19:38 UTC) every validator vote needs an ML-DSA-65 signature beside Ed25519. Block 4,924,701 is the first to carry them: we read 8 signatures from 8 validators, 3,309 bytes each, and did not verify them.",
+    "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票都要在 Ed25519 之外再带 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
     "pq": "core",
     "news": {
-     "en": "All QoreChain validators have registered quantum-resistant ML-DSA-65 keys; blocks are still signed with Ed25519.",
-     "zh": "QoreChain 全部验证者已登记抗量子 ML-DSA-65 密钥；区块仍用 Ed25519 签名。"
+     "en": "QoreChain validators now sign every block with quantum-resistant ML-DSA-65 beside Ed25519.",
+     "zh": "QoreChain 验证者现在用抗量子 ML-DSA-65 和 Ed25519 一起签每个区块。"
     }
    },
    "milestones": [
@@ -24516,8 +24516,8 @@
      "name": "Mainnet upgrades to v3.3.0 at block 4,881,500 (09:50 UTC, proposal 22). A new post-quantum key now needs a proof of possession, and validators can register ML-DSA-65 keys; all 8 bonded validators have. Two nodes on v3.3.0 connect with X25519 plus ML-KEM-768. The source of v3.3.0 is not public.",
      "zh": "主网在第 4,881,500 个区块（09:50 UTC，提案 22）升级到 v3.3.0。新登记抗量子密钥须证明持有私钥；验证者可以登记 ML-DSA-65 密钥，8 个在任验证者都已登记。两个 v3.3.0 节点之间用 X25519 加 ML-KEM-768 建立连接。v3.3.0 的源码没有公开。",
      "status": {
-      "en": "Live; the validators' new keys are not in use yet",
-      "zh": "已上线；验证者的新密钥尚未启用"
+      "en": "Live; the new keys came into use on 24 December",
+      "zh": "已上线；新密钥 12 月 24 日启用"
      },
      "source_url": "https://github.com/qorechain/qorechain-docs/blob/main/docs/developer-guide/upgrade-v330.md",
      "verified": true,
@@ -24527,8 +24527,30 @@
      ],
      "pq": "core",
      "news": {
-      "en": "All QoreChain validators have registered quantum-resistant ML-DSA-65 keys; blocks are still signed with Ed25519.",
-      "zh": "QoreChain 全部验证者已登记抗量子 ML-DSA-65 密钥；区块仍用 Ed25519 签名。"
+      "en": "All QoreChain validators registered quantum-resistant ML-DSA-65 keys to sign blocks with.",
+      "zh": "QoreChain 全部验证者登记了签区块用的抗量子 ML-DSA-65 密钥。"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "From mainnet block 4,924,700 (19:38 UTC) every validator vote needs an ML-DSA-65 signature beside Ed25519. Block 4,924,701 is the first to carry them: we read 8 signatures from 8 validators, 3,309 bytes each, and did not verify them.",
+     "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票都要在 Ed25519 之外再带 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
+     "status": {
+      "en": "Live; read from the chain",
+      "zh": "已启用；从链上读到"
+     },
+     "source_url": "https://rpc.qore.host/block?height=4924701",
+     "verified": true,
+     "extra_sources": [
+      "https://api.qore.host/qorechain/pqc/v1/consensus_status",
+      "https://github.com/qorechain/qorechain-docs/blob/3da74ea1/docs/architecture/consensus-mechanism.md"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "QoreChain validators now sign every block with quantum-resistant ML-DSA-65 beside Ed25519.",
+      "zh": "QoreChain 验证者现在用抗量子 ML-DSA-65 和 Ed25519 一起签每个区块。"
      }
     }
    ],
@@ -24643,7 +24665,8 @@
     "download.qore.host/mainnet/latest.json and /testnet/latest.json (chain ids, RPC servers)",
     "CoinGecko search 'qorechain': listed as qorechain (QOR)",
     "Live x/pqc parameters and block heights were read from the project's public node on 2026-11-27 to confirm the code defaults; no web page shows them.",
-    "2026-12-16: download.qore.host/mainnet/latest.json lists mainnet at v3.2.10 and the testnet qorechain-diana at v3.3.0, which the public repository does not contain"
+    "2026-12-16: download.qore.host/mainnet/latest.json lists mainnet at v3.2.10 and the testnet qorechain-diana at v3.3.0, which the public repository does not contain",
+    "2026-12-25: rpc.qore.host/block for blocks 4,924,700 (no pq_last_commit), 4,924,701 and 4,929,631 (pq_last_commit with 8 signatures of 3,309 bytes); the signatures were not verified by us"
    ],
    "sources": [
     "https://explore.qore.network/block/1",
@@ -24675,7 +24698,7 @@
      "qorechain/qorechain-sdk"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "projects_id": "qorechain",
    "migration": {
     "value": "native",
@@ -24720,14 +24743,14 @@
    },
    "checks": [
     {
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "type": "mainnet",
      "grade": "primary",
-     "name": "consensus_status on mainnet: 8 registered validator keys cover all bonded power; activation is set for block 4,924,700 and had not happened at block 4,906,635",
-     "zh": "主网的 consensus_status：已登记 8 把验证者密钥，覆盖全部质押权重；启用高度为第 4,924,700 个区块，查时在第 4,906,635 个，尚未启用",
+     "name": "consensus_status on mainnet: 8 registered validator keys cover all bonded power; the ML-DSA-65 rule is enforced since block 4,924,700. At block 4,929,631 all 8 votes carry it",
+     "zh": "主网的 consensus_status：已登记 8 把验证者密钥，覆盖全部质押权重；ML-DSA-65 规则从第 4,924,700 个区块起强制执行。第 4,929,631 个区块里 8 票都带着它",
      "status": {
-      "en": "Registered, not yet in use",
-      "zh": "已登记，尚未使用"
+      "en": "In use",
+      "zh": "已在使用"
      },
      "source_url": "https://api.qore.host/qorechain/pqc/v1/consensus_status",
      "nothing_found": false
@@ -24759,16 +24782,16 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "testnet",
+     "role": "validators",
      "since": {
-      "en": "Testnet block 11,572,700, 2026-12-09",
-      "zh": "测试网区块 11,572,700，2026-12-09"
+      "en": "Mainnet block 4,924,700, 2026-12-24",
+      "zh": "主网区块 4,924,700，2026-12-24"
      },
-     "since_date": "2026-12-09",
+     "since_date": "2026-12-24",
      "source": "https://github.com/qorechain/qorechain-docs/blob/main/docs/architecture/consensus-mechanism.md",
      "note": {
-      "en": "Validators only, next to Ed25519. All 8 mainnet validators have registered a key; signing with it is due from block 4,924,700, about 25 December 2026.",
-      "zh": "只有验证者用，和 Ed25519 一起签。主网 8 个验证者都已登记密钥，从第 4,924,700 个区块起（约 2026-12-25）要用它签名。"
+      "en": "Validators only, next to Ed25519. All 8 mainnet validators sign with it; the testnet has since 9 December 2026.",
+      "zh": "只有验证者用，和 Ed25519 一起签。主网 8 个验证者都在用；测试网从 2026-12-09 起用。"
      }
     }
    ],
@@ -24787,8 +24810,8 @@
     "url": "https://github.com/qorechain/qorechain-pqc/releases/tag/v0.2.6"
    },
    "agility_note": {
-    "en": "Each account records its algorithm, and governance can retire one. Adding an algorithm needs a software upgrade. Accounts sign with ML-DSA-87 only; validators are adding ML-DSA-65.",
-    "zh": "每个账户都记录自己用的算法，治理可以停用某一种；新增算法需要软件升级。账户只用 ML-DSA-87；验证者正在加上 ML-DSA-65。"
+    "en": "Each account records its algorithm, and governance can retire one. Adding an algorithm needs a software upgrade. Accounts sign with ML-DSA-87 only; validators also use ML-DSA-65.",
+    "zh": "每个账户都记录自己用的算法，治理可以停用某一种；新增算法需要软件升级。账户只用 ML-DSA-87；验证者另用 ML-DSA-65。"
    }
   },
   {
