@@ -29,7 +29,6 @@ import hashlib
 import unicodedata
 import html
 from html.parser import HTMLParser
-import collections
 import itertools
 import json
 import re
@@ -2134,7 +2133,7 @@ def llms_answers(views, head, asof, base, lang):
                      f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public test network only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
                      f'Grouped by what a holder can do, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
     a, b = two
-    lines.append(f'- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
+    lines.append('- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
                  if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
                             f'[{name(a)} vs {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'))
     lines.append('- ' + ('阶段怎么定？0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名；只看已经上线的内容。'
@@ -3470,7 +3469,6 @@ def answer_pages(views, head, asof, gov=None):
     site = ORIGIN + PUBLIC_BASE
     chain_u = lambda v: f"{site}chains/{v['id']}/"
     nm = lambda v: {'en': v['name'], 'zh': v['zh_name'] or v['name']}
-    day = lambda d: {'en': say_date(d, 'en'), 'zh': d}
     y, m = int(asof[:4]), int(asof[5:7])
     month = {'en': f'{MONTHS[m - 1]} {y}', 'zh': f'{y} 年 {m} 月'}
     stage_l = lambda s: {'en': f'stage {s}, {STAGE_NAMES["en"][s]}', 'zh': f'阶段 {s}（{STAGE_NAMES["zh"][s]}）'}
@@ -3478,8 +3476,6 @@ def answer_pages(views, head, asof, gov=None):
     # a list item about one chain starts with that chain's mark (0.7.31)
     mark = lambda v: {'id': v['id'], 'name': v['name'], 'icon': v['icon']}
     chain_l = lambda v: {'href': chain_u(v), 'mark': mark(v), 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}
-    src_basis = lambda v: [chain_l(v)] + \
-        ([{'href': v['basis_src'], 'text': {'en': 'source', 'zh': '出处'}}] if v.get('basis_src') else [])
     total, use, dflt, optin = len(views), head['use'], head['default'], head['optin']
     major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
     major_use = [v for v in major if v['stage'] >= 4]
@@ -4590,7 +4586,7 @@ def main():
         ft = re.search(r'<footer class="site">.*?</footer>', h, re.S).group(0)
         return hd, ft
     (nf_hd, nf_ft), (zh_hd, zh_ft) = nf_chrome('en'), nf_chrome('zh')
-    nf_main = f'<main id="main" tabindex="-1"><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}<noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript></div></main>'
+    nf_main = f'<main id="main" tabindex="-1"><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>'
     nf_head = f'<a class="skip" href="#main">{esc(t["skip"])}</a>' + nf_hd + nf_main + nf_ft + f'<template id="nf-zh">{zh_hd}{zh_ft}</template>'
     nf_crit = critical_css(css_text, '<html><body>' + nf_hd + nf_main)
     nf_sheet = f'{base}assets/style.css?v={version}'
@@ -4604,7 +4600,7 @@ def main():
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=optional" media="print" onload="this.media=\'all\'">'
-        f'<style>{nf_crit}</style><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
+        f'<style>{nf_crit}</style><noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
         f'<noscript><link rel="stylesheet" href="{nf_sheet}"></noscript></head><body>'
         + nf_head +
         # under /zh/ the page switches to Chinese: the block, the title, the header and the document language

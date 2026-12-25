@@ -170,7 +170,7 @@ test.describe('Signature size scatter', () => {
       await expect(tip).toBeVisible();
       await expect(tip).toContainText(lang === 'zh' ? '公钥' : 'Public key');
       await expect(tip).toContainText(lang === 'zh' ? '签名' : 'Signature');
-      await expect(page.locator('.sigsz-xh')).not.toHaveAttribute('hidden', /.*/);
+      await expect(page.locator('.sigsz-xh')).toHaveClass(/(^| )on( |$)/);
     }
     await pt.locator('.sigsz-dot').click({ force: true });
     const sheet = page.locator('#sigsz-sheet');

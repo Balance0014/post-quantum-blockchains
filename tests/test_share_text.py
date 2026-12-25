@@ -180,7 +180,6 @@ class ShareText(unittest.TestCase):
         for lang in ('en', 'zh'):
             posts = [o['post'] for rel, o in self.texts[lang].items() if rel.startswith('chains/')]
             self.assertEqual(len(set(posts)), len(posts), 'two chains have the same text')
-            hooks = {re.sub(r'^(Holding \S+\? |\S+ 持有者：)', '', p.split('\n')[0]).split(' ')[0] for p in posts}
             mids = {p.split('\n\n')[1] for p in posts if p.count('\n\n') >= 2}
             self.assertGreaterEqual(len(mids), 30, f'{lang}: only {len(mids)} different lines of value across the chains')
 

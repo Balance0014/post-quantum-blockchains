@@ -75,7 +75,6 @@ for (const path of PAGES) {
       base = page.url(); p0 = await page.evaluate(panels);
       return page.evaluate(tag);
     };
-    let base = '', p0 = 0;
     const kinds = await open();
     expect(kinds.length, 'the page has controls').toBeGreaterThan(3);
     const silent = [], pressed = [];

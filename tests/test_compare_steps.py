@@ -1,5 +1,4 @@
 """The comparison (0.7.31, P215): the five steps of each chain, its target date and the audit result agree with the chain's own steps and with every other place."""
-import json
 import sys
 import unittest
 from datetime import date
