@@ -133,6 +133,7 @@ test.describe('Search: no wrong door where a chain is picked, and nothing hidden
   // a chain picker with a search box of its own (posts, the badge's chain list): a token is said to be one and Enter takes nothing
   for (const [path, open, inp] of [['x/', '#pk-xc-b', '.fpick[data-pk="xc"] .pk-s'], ['data/', '.dd-btn >> nth=0', '.dd-q']]) test(`${path}: the chain list says a token is a token`, async ({ page, u, lang }) => {
     await page.goto(u(path));
+    if (!(await page.locator(open).first().isVisible())) await page.locator('#fopen').click(); // on a phone the filters are behind one button
     await page.locator(open).first().click();
     const q = page.locator(inp).first(), none = page.locator('.pk-none:visible, .dd-none:visible');
     for (const w of ['泰达币', 'tether', 'wbtc']) {

@@ -768,7 +768,7 @@ test.describe('404 page', () => {
     expect(r.status()).toBe(404);
     const form = page.locator(`#nfq-${lang}`);
     await expect(form).toBeVisible();
-    await expect(form).toHaveValue('no such chain');
+    await expect(form).toHaveValue(''); // nothing near it: the box waits empty (0.7.41)
     // a word that matches several chains opens the table filtered by it
     await form.fill('dilithium');
     await form.press('Enter');

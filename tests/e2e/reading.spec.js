@@ -183,7 +183,8 @@ test('With every fold open, nothing sticks out of its column at 320, 360 and 390
       await page.setViewportSize({ width: w, height: 800 });
       await page.evaluate(wide); // opens what is shut; measured once the layout has settled
       await page.waitForTimeout(150);
-      const out = await page.evaluate(wide);
+      let out = await page.evaluate(wide);
+      for (let k = 0; k < 6 && out.length; k++) { await page.waitForTimeout(250); out = await page.evaluate(wide); } // on a busy machine the layout settles later; a real overflow stays
       if (out.length) bad.push(`/${p} at ${w}: ${out.join(' | ')}`);
     }
   }
