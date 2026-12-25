@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import listing as LST
+import share as SHARE
 import steps as STEPS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,9 +154,16 @@ def time_of(v, rec, lang, today):
     """One chain's row: m [[what, day, stage], …] in order (r, p, c: its first step on record; then t testnet, m mainnet, d default; a step
     without a day on record is not in it), g: the date it has published, or plan where it published a plan without one."""
     s, m, seen = v['stage'], [], {}
+    moved = {h['to']: h for h in v.get('history') or [] if h.get('from') is not None and h['to'] > h['from']}
     for r in v['steps']:
-        if r['k'] in ('done', 'now') and r.get('date') and r['lv'][0]:
-            seen[r['lv'][0]] = (r['date'], r.get('t'), r['k'])
+        lv = r['lv'][0]
+        if r['k'] in ('done', 'now') and r.get('date') and lv:
+            # a dot is the day the chain got there, the day /changes/ gives the same step (share.py event_row). Where the change has no dated
+            # entry: the row's own day, which on the step a chain is on is that of its newest entry, so never after the day we rated it
+            h = moved.get(lv)
+            ev = h and SHARE.event_row(v, h)
+            day = ev['date'] if ev else min(r['date'], h['date']) if h else r['date']
+            seen[lv] = (day, r.get('t'), r['k'])
     first = min((seen[lv] + (lv,) for lv in (1, 2) if lv in seen), default=None)
     if first:
         m.append([FIRST.get(first[1], 'r') if first[2] == 'done' else 'rp'[first[3] - 1], first[0], first[3]])

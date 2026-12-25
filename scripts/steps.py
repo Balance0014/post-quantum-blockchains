@@ -266,6 +266,14 @@ NO_PROPOSAL = {'en': 'No formal proposal; drafts on its page', 'zh': '没有正�
 NO_DATE = {'en': 'No published date found', 'zh': '没查到公布的日期'}
 
 
+def contract_checks(stage, rec):
+    """Where contracts of a stage 2 chain can already check post-quantum signatures while its holders still cannot sign a transfer with
+    them: 'mainnet', 'testnet' or None. Read from the chain's code record alone (data/steps.json): it covers contracts only and it runs.
+    Such a chain's news says "works on testnet" beside the step "Proposal", so every place that shows both adds half a sentence for it."""
+    k = rec.get('code') or {}
+    return {'running_mainnet': 'mainnet', 'running_testnet': 'testnet'}.get(k.get('state')) if stage == 2 and k.get('covers') == 'contracts_only' else None
+
+
 def audit_of(c, rec):
     """The audit record of a chain: its own in data/chains.json, else what the review of 22 December found."""
     return c.get('audit') or rec.get('audit')

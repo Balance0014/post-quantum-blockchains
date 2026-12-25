@@ -430,7 +430,7 @@ const UI = {
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
-    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Images to share", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes of the last 30 days and new progress of the last 7, with images. CC BY 4.0.",
+    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Images to share", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
@@ -468,11 +468,16 @@ const UI = {
     arch_orig: (d) => [`This is the original, published on ${d}. `, "See the latest version", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
     arch_lede: (d, v) => `Every chart and share image we published with data version ${v} on ${d}, with its data files. What they show is never changed; newer data gets a new version.`,
     arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_far: "The cards of this version are kept in our GitHub repository. Each link opens the picture as we published it.", arch_charts: "Charts",
-    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, link preview image and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original, or the data it was drawn from: if a number, stage or sentence differs, the screenshot was changed.",
-    vf_label: "ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". An ID looks like v0.7-C03 or v0.7-bitcoin.`, vf_list: "Versions with their pictures",
+    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Charts downloaded from this site print an ID on their last line. Enter it to open the original we published. Enter a chain's ID to see its stage and the reason for it. Same ID but different content means the screenshot was changed.",
+    vf_label: "ID", vf_go: "Check", vf_bad: (id, v) => `We have published nothing with the ID "${id}". An ID looks like v${v}-C03 (a chart) or v${v}-bitcoin (a chain).`, vf_list: "Versions with their pictures",
     vf_rule: (v) => `Every version up to v${v}, then the first version of each month.`, vf_all: "Data files of every version, on GitHub",
     vf_from: (v, d) => `Data version ${v} is from ${d}.`, vf_none: (v) => `After v${v} we keep the pictures of only the first version of each month, so this version has its data files only. Compare your screenshot with them:`,
-    vf_new: () => "This is the newest version, so its charts are still here. Compare this one with your screenshot, or use the data files below.", vf_this: () => " (what this picture shows)", vf_row: (id) => ` (what this picture shows: the row “${id}”)`,
+    vf_where: "Where to find the ID", vf_rows: (v) => [["A downloaded chart", `Share a chart, then download it: its last line reads "chart v${v}-C03". Enter that to open the original picture.`],
+      ["A blockchain", `On a chain's page, press Share: the last line of the panel reads "ID v${v}-bitcoin". The stage cards of older versions print it at the bottom right. Enter that to see the chain's stage, the reason for it and the day we checked it.`],
+      ["Images without an ID", "Images from the image maker, the image that goes out with a share, and link previews carry no ID. They print a web address at the bottom: open it to see what the page says today."]],
+    vf_cnow: "This is the newest version. The chain's stage now, and the reason for it:", vf_cold: (v, now) => `We kept no picture of ${v}. This is the chain's stage now (v${now}); for its stage in ${v}, see its row in chains.csv below.`,
+    vf_ctake: "Getting this chain's stage…", vf_cchk: (d) => `Checked ${d}`, vf_cpage: "See all the evidence →", vf_cfail: "The stage could not be loaded. Open the chain's page →", vf_files: "The data files of this version:", vf_ifail: "The picture did not load. Reload the page, or compare with the data files below.",
+    vf_new: () => "This is the newest version. The original picture, to compare with your screenshot:", vf_this: () => " (what this picture shows)", vf_row: (id) => ` (see the row “${id}”)`,
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "CC BY 4.0: free to republish with credit.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
@@ -831,7 +836,7 @@ const UI = {
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
-    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "转发用的图", fl_fold: (n) => `转发用的图（${n} 条）`, fl_d: "近 30 天的阶段变化、近 7 天的新进展，图已做好，CC BY 4.0。",
+    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "转发用的图", fl_fold: (n) => `转发用的图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的原始出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
@@ -868,11 +873,16 @@ const UI = {
     arch_orig: (d) => [`这是 ${d} 发布的原版；`, "最新版在这里", ""], arch_h: (v) => `数据版本 ${v}：发布时的原版图表`,
     arch_lede: (d, v) => `${d} 随数据版本 ${v} 发布的每张图和分享图，连同当时的数据文件。它们的内容不再改动；数据更新会换新的版本号。`,
     arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_far: "这个版本的卡片存放在我们的 GitHub 仓库里，每个链接打开当时发布的原图。", arch_charts: "图表",
-    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、链接预览图和链页阶段块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开原图或画图用的数据来对照：数字、阶段或句子有不一样，就是截图被改过。",
-    vf_label: "编号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。编号的样子是 v0.7-C03 或 v0.7-bitcoin。`, vf_list: "保留了图的版本",
+    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "从这里下载的图表，最下面一行印着编号。填进来，就能打开我们发布的原图；填一条链的编号，直接看到它在哪个阶段、依据是什么。编号一样、内容不一样，就是截图被改过。",
+    vf_label: "编号", vf_go: "核对", vf_bad: (id, v) => `我们没有发布过编号「${id}」。编号的样子是 v${v}-C03（图表）或 v${v}-bitcoin（链）。`, vf_list: "保留了图的版本",
     vf_rule: (v) => `v${v} 及以前的全部版本，之后每个月的第一个版本。`, vf_all: "每个版本的数据文件（在 GitHub）",
     vf_from: (v, d) => `数据版本 ${v}，日期 ${d}。`, vf_none: (v) => `v${v} 之后，每个月只保留第一个版本的图，所以这个版本只有数据文件。请用它们核对截图：`,
-    vf_new: () => "这是最新的版本，图还在：请拿下面这张对照截图，也可以用后面的数据文件核对。", vf_this: () => "（这张图的数据）", vf_row: (id) => `（这张图的数据在「${id}」一行）`,
+    vf_where: "编号在哪儿", vf_rows: (v) => [["下载的图表", `点图表的「分享」再点下载，图的最下面一行写着「图号 v${v}-C03」。填进来，打开那张图的原图。`],
+      ["一条链", `在这条链的页面点「分享」，最下面一行写着「编号 v${v}-bitcoin」；旧版本的阶段卡印在右下角。填进来，看到它的阶段、依据和核对日期。`],
+      ["没有编号的图", "做图页做的图、随分享发出的图、链接预览图都不印编号。图的最下面印着网址，打开就是那一页现在的内容。"]],
+    vf_cnow: "这是最新的版本。这条链现在的阶段和依据：", vf_cold: (v, now) => `${v} 没有留图。下面是这条链现在（v${now}）的阶段；${v} 那时的阶段，在 chains.csv 里它的那一行。`,
+    vf_ctake: "正在取这条链的阶段…", vf_cchk: (d) => `核对日期 ${d}`, vf_cpage: "看全部依据 →", vf_cfail: "没取到这条链的阶段。打开它的页面看 →", vf_files: "这个版本的数据文件：", vf_ifail: "原图没加载出来。刷新页面再试，或用下面的数据文件核对。",
+    vf_new: () => "这是最新的版本。下面是原图，拿截图来对：", vf_this: () => "（这张图的数据）", vf_row: (id) => `（看「${id}」一行）`,
     data_llms: "页面、数据文件和每条链的阶段", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "CC BY 4.0：注明出处即可转载。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
@@ -2371,6 +2381,14 @@ const inApp = () => /Twitter|Telegram|FBAN|FBAV|Instagram|MicroMessenger|Line\/|
 const loadCards = () => window.PQCards ? Promise.resolve() : new Promise((res) => { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = res; s.onerror = res; document.body.appendChild(s); });
 const SH_BLOB = new Map(); /* a drawn image's file, by its blob address (the page's content policy does not let it fetch a blob: address) */
 const SH_DRAWN = new Map(); /* a view's drawn image, kept for the next time its panel opens */
+/* a job drawn and saved as a PNG, both checked to hold a picture: a browser short of memory hands back an empty canvas, or an empty file, without
+   an error, and it was saved as an all-white image (0.7.39). One more try, then it fails aloud. `on`: is this picture still wanted */
+const inked = (cv) => { const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d"); x.drawImage(cv, 0, 0, 24, 24); const p = x.getImageData(0, 0, 24, 24).data; let lo = 255, hi = 0; for (let i = 0; i < p.length; i += 4) { if (p[i + 3] < 250) return false; const v = (p[i] + p[i + 1] + p[i + 2]) / 3; lo = Math.min(lo, v); hi = Math.max(hi, v); } return hi - lo > 12; };
+async function drawnPNG(job, on = () => true) {
+  for (let i = 0; i < 2 && on(); i++) { const cv = document.createElement("canvas"); await window.PQCards.draw(job, cv); if (!on()) break; const b = inked(cv) && await new Promise((r) => cv.toBlob(r, "image/png")); if (b && b.size > 2000) return [cv, b]; }
+  if (on()) throw new Error("blank picture");
+  return [];
+}
 /* the panel's image: a ready card at its address, or a view's image drawn now with the same drawer as the image maker */
 async function shareImg(p) {
   const fig = p.querySelector(".sp-img"); if (!fig) return;
@@ -2387,9 +2405,7 @@ async function shareImg(p) {
   wait.hidden = false; im.removeAttribute("src");
   await loadCards();
   if (!window.PQCards || p._me !== me) { bad(); return; }
-  const cv = document.createElement("canvas");
-  try { await window.PQCards.draw(job, cv); } catch (e) { bad(); return; }
-  const blob = await new Promise((r) => cv.toBlob(r, "image/png")); if (!blob) { bad(); return; }
+  let blob; try { [, blob] = await drawnPNG(job); } catch (e) { bad(); return; }
   const url = URL.createObjectURL(blob); SH_BLOB.set(url, blob); SH_DRAWN.set(key, url); show(url);
 }
 /* the image as a file for the system share sheet, got ready while the panel is open (a share must start from the tap itself) */
@@ -6296,6 +6312,7 @@ function renderVerify() {
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <div class="prose arch" id="vf-a" hidden></div>
+    <h2 id="vf-w">${esc(L("vf_where"))}</h2><ul class="vf-w" aria-labelledby="vf-w">${L("vf_rows")(D.release.data_version).map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ul>
     <h2 id="vf-l">${esc(L("vf_list"))}</h2><p>${esc(L("vf_rule")(D.last_all))}</p><p><a class="vf-all" href="${D.repo}/tree/main/archive/v">${esc(L("vf_all"))}</a></p><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.filter((x) => x.f == null).reverse().reduce((g, x) => g.set(x.d, [...(g.get(x.d) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
@@ -6306,16 +6323,29 @@ function renderVerify() {
     const a = m && D.archs.find((x) => x.v === m[1]), names = a ? D.lists[a.p] : [];
     const item = m && m[2] ? (/^c\d+$/i.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase()) : "", chart = names.includes(item);
     msg.hidden = ans.hidden = true;
-    if (!a || (item && !chart && !names.includes("cards/" + item))) { msg.textContent = L("vf_bad")(raw.slice(0, 40)); msg.hidden = false; return; }
+    if (!a || (item && !chart && !names.includes("cards/" + item))) { msg.textContent = L("vf_bad")(raw.slice(0, 40), D.release.data_version); msg.hidden = false; return; }
     const id = `v${a.v}${item && "-" + item}`;
     const to = a.f == null ? href(`v/${a.v}/`) + (item && "#" + item) : typed ? `${href("verify/")}?id=${id}` : "";
     if (to) { location[typed ? "assign" : "replace"](to); return; }
     const here = chart && a.v === D.release.data_version && hasShot(item), own = item && (chart ? VF_CSV[item] : "chains.csv");
     const files = D.lists[a.f].slice().sort((x, y) => (y === own) - (x === own)), at = `${D.repo}/raw/main/archive/v/${a.v}/data/`;
-    const from = L("vf_from")("v" + a.v, fmtDate(a.d));
-    setHTML(ans, `<h2 class="mono">${esc(id)}</h2><p>${esc(from)}${SEP(from)}${esc(L(here ? "vf_new" : "vf_none")(D.last_all))}</p>${here ? `<img src="${shotURL(item, "png")}" alt="${esc(id)}">` : ""}
-      <ul class="arch-d">${files.map((f) => `<li><a class="mono" href="${at}${esc(f)}">${esc(f)}</a>${f === own ? esc(L(chart ? "vf_this" : "vf_row")(item)) : ""}</li>`).join("")}</ul>`);
+    const from = L("vf_from")("v" + a.v, fmtDate(a.d)), now = D.release.data_version, chain = item && !chart ? item.toLowerCase() : "";
+    const what = chain ? (a.v === now ? L("vf_cnow") : L("vf_cold")("v" + a.v, now)) : L(here ? "vf_new" : "vf_none")(D.last_all);
+    setHTML(ans, `<h2 class="mono">${esc(id)}</h2><p>${esc(from)}${SEP(from)}${esc(what)}</p>${chain ? `<div class="vf-c" id="vf-c" role="status">${esc(L("vf_ctake"))}</div>` : ""}${here ? `<img src="${shotURL(item, "png")}" alt="${esc(id)}">` : ""}
+      ${chain || here ? `<p>${esc(L("vf_files"))}</p>` : ""}<ul class="arch-d">${files.map((f) => `<li><a class="mono" href="${at}${esc(f)}">${esc(f)}</a>${f === own ? esc(L(chart ? "vf_this" : "vf_row")(item)) : ""}</li>`).join("")}</ul>`);
     ans.hidden = false;
+    { const im = ans.querySelector("img"); if (im) im.addEventListener("error", () => { im.outerHTML = `<p>${esc(L("vf_ifail"))}</p>`; }, { once: true }); }
+    if (chain) chainNow(chain);
+  };
+  /* 0.7.39: a chain's ID is answered here, with its stage and the reason for it, from the chain's own data file (data/chains/<id>.json); it used to send the reader to look for a row in a CSV */
+  const chainNow = async (id) => {
+    const at = document.getElementById("vf-c"), page = href(`chains/${id}/`); let c = null;
+    try { const r = await fetch(`${D.base}data/chains/${id}.json`); if (r.ok) c = await r.json(); } catch (e) { /* offline: the link to the chain's page */ }
+    if (!at.isConnected) return; /* another ID was entered while it loaded */
+    if (!c) { setHTML(at, `<a href="${page}">${esc(L("vf_cfail"))}</a>`); return; }
+    const k = { ...c, icon: true };
+    setHTML(at, `<p class="vf-cn">${chainLab(k, 28)}${badge(c.stage)}</p><p>${esc(c.basis[lang])}</p><p class="note-small">${esc(L("vf_cchk")(fmtDate(c.last_reviewed)))} · <a href="${page}">${esc(L("vf_cpage"))}</a></p>`);
+    const im = at.querySelector("img.cic"); if (im) im.addEventListener("error", () => { im.outerHTML = chainIcon({ ...c, icon: false }, 28); }, { once: true });
   };
   document.getElementById("vf-f").addEventListener("submit", (e) => { e.preventDefault(); open(box.value.trim(), true); });
   const asked = new URLSearchParams(location.search).get("id");
@@ -6897,7 +6927,7 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
 const mkFlash = () => D.flash || [];
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
-const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}) } : D.solo[c.id];
+const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}), ...(c.cchk ? { cc: c.cchk } : {}) } : D.solo[c.id];
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
 /* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
 const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
@@ -6956,15 +6986,15 @@ function mkLanding(st) {
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
   return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`;
 }
-/* 0.7.16: the ecosystem map's facts: every chain of the data, in the boxes of PQSay (say.js, ECO_KEYS) by how far it has got, from the
-   stage and the category of our own data and nothing else. A chain whose main network is not live is placed by its stage, never
-   in the two boxes of what is usable, and is listed in `pre` (the picture rings it). In a box: market cap rank, then name */
+/* 0.7.16: the ecosystem map's facts: every chain of the data, in the boxes of PQSay (say.js, ECO_KEYS) by the stage it has reached (0.7.39:
+   by stage alone, so the two boxes on mainnet count what the home page's sentence counts). A chain whose main network is not live is
+   never in those two, and is listed in `pre` (the picture rings it). In a box: market cap rank, then name */
 /* a chain pending listing (data/chains.json listing.status "watch"; a missing field is listed) stays out of the images and the comparer's picker; search still finds it, labelled */
 const watching = (c) => (((c.listing && c.listing.status) || c.listing_status || c.watch) === "watch" || c.watch === true);
 const listed = (c) => !watching(c);
 function ecoFacts() {
   const live = (c) => c.category !== "pre_mainnet", rk = (a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0) || byName(a, b);
-  const key = (c) => { const s = live(c) ? c.stage : Math.min(c.stage, 3); return s >= 4 ? (c.category === "native" ? "day" : "use") : ["none", "res", "prop", "test"][s]; };
+  const key = (c) => { const s = live(c) ? c.stage : Math.min(c.stage, 3); return ["none", "res", "prop", "test", "opt", "def"][s]; };
   const boxes = PQSay.ECO_KEYS.map((k) => { const cs = D.chains.filter((c) => listed(c) && key(c) === k).sort(rk); return { k, ids: cs.map((c) => c.id), pre: cs.filter((c) => !live(c)).map((c) => c.id) }; });
   const a = boxes[0].ids.length;
   return { t: "eco", n: D.chains.filter(listed).length, k: a + boxes[1].ids.length, a, boxes };
@@ -6978,8 +7008,8 @@ function mkFacts(st) {
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
   if (st.k === "said") return { t: "said", c: mini(by(st.c[0])), d: D.asof, rows: D.said[st.c[0]] };
   if (st.k === "steps") return { t: "tl", cs: st.c.map(by).map(mini), d: D.asof, tl: Object.fromEntries(st.c.map((id) => [id, D.tl[id]])) };
-  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(f.news ? { nw: { d: f.date, en: f.news.en, zh: f.news.zh } } : {}), ...(D.up ? { up: D.up } : {}) }; }
-  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(f.nd ? { nd: 1 } : {}), ...(f.news ? { nw: { d: f.date, en: f.news.en, zh: f.news.zh } } : {}), ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), y1: +D.asof.slice(0, 4), ...(["bitcoin", "ethereum"].every((id) => (by(id) || { stage: 9 }).stage < 4) ? { be: 1 } : {}), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
   if (st.k === "eco") return ecoFacts();
@@ -6988,7 +7018,7 @@ function mkFacts(st) {
     if (st.n === "use") return v("view-use", cap((c) => c.stage >= 4));
     if (st.n === "native") return v("cat-native", cap((c) => c.category === "native"));
     if (st.n === "zero") return v("stage-0", cap((c) => c.stage === 0));
-    if (st.n === "up30") { const cs = cap((c) => c.card.up30); return { t: "ch", m: 1, n: cs.length, ids: ids(cs) }; }
+    if (st.n === "up30") { const cs = cap((c) => c.card.up30); return { t: "ch", n: cs.length, ids: ids(cs) }; } /* the chains /changes/ counts (share.py up30) */
     if (st.n.startsWith("expo-")) return { t: "expo", c: mini(by(st.n.slice(5))) };
     return { ...home, top: 1 };
   }
@@ -7106,13 +7136,13 @@ function renderMake() {
     if (me !== drawing) return;
     if (!window.PQCards) { $("mk-wait").textContent = L("mk_fail"); return; }
     const job = mkJob(st2), [w, h] = window.PQCards.SIZES[job.size];
-    const tmp = document.createElement("canvas");
-    try { await window.PQCards.draw(job, tmp); } catch (e) { if (me === drawing) $("mk-wait").textContent = L("mk_fail"); return; }
-    if (me !== drawing) return;
+    let tmp, png;
+    try { [tmp, png] = await drawnPNG(job, () => me === drawing); } catch (e) { if (me === drawing) { blob = null; $("mk-wait").textContent = L("mk_fail"); } return; }
+    if (me !== drawing) return; /* also after the file was made: a second choice while it was being made got its buttons lit by the first, over a picture not drawn yet (0.7.39) */
     cv.width = w; cv.height = h; cv.getContext("2d").drawImage(tmp, 0, 0); cv.style.aspectRatio = `${w} / ${h}`;
     cv.setAttribute("aria-label", mkThemed(st2.k) ? window.PQCards.alt : st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
     $("mk-wait").hidden = true;
-    blob = await new Promise((r) => tmp.toBlob(r, "image/png"));
+    blob = png;
     $("mk-dl").disabled = false;
     const file = new File([blob], `${mkFile()}.png`, { type: "image/png" });
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;

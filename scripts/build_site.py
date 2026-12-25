@@ -1964,6 +1964,8 @@ def home_view(v, lang):
     if v['sfro']:  # the family table's lists: a family the chain has only proposed or tries on a testnet
         h['sfro'] = v['sfro']
     h['tags'] = {'t': [[t['n'] and t['n'][lang], t['r']] for t in v['tags']['t']], 'm': v['tags']['m']}
+    if v['cchk']:
+        h['cchk'] = v['cchk']
     if v['alab']:  # 0.7.30: without it the comparison pages listed every scheme of a stage 3 chain as "On testnet" (TRON, Ethereum)
         h['alab'] = one_lang(v['alab'], lang)
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
@@ -2816,8 +2818,13 @@ def site_all():
     for v in views:
         v['econ'] = econ.get(v['id'])
     today = date.fromisoformat(checked)
+    recs = STEPS.load()['chains']
     for v in views:
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
+        v['cchk'] = STEPS.contract_checks(v['stage'], recs.get(v['id'], {}))
+        for h in v['history']:
+            if S.own_correction(v, h):
+                h['own'] = 1
     watch = [v for v in views if LST.is_watch_view(v)]
     views = [v for v in views if not LST.is_watch_view(v)]
     return data, mc, mcap_date, checked, views, sorted(watch, key=LST.watch_key)
@@ -3881,7 +3888,7 @@ def main():
     # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': the date of the chain's timeline entry with the
     # same source address, or None) as well as the day we rated it ('date'); the page leads with the event's day
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
-                       'event': next((t['date'] for t in v['timeline'] if h.get('url') and t.get('url') == h['url'] and t.get('date') and t['date'] <= h['date']), None)}
+                       'event': (S.event_row(v, h) or {}).get('date'), **({'own': 1} if S.own_correction(v, h) else {})}
                       for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
                      key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)

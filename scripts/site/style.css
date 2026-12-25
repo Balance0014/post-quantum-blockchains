@@ -1641,6 +1641,10 @@ section.arch-i{margin-block:var(--sp-6)}
 .vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
 .vf-f label{display:block;margin-bottom:var(--sp-2);font-weight:600}
 .vf-m{color:var(--danger,#b42318);margin-top:var(--sp-2)}
+/* a chain's ID answered in place; where each kind of picture carries its ID */
+.vf-c{margin:var(--sp-3) 0;padding:var(--sp-4);border:1px solid var(--line-2,var(--line));border-radius:var(--r-md);background:var(--surface)}.arch .vf-c p{margin:0}.arch .vf-c p+p{margin-top:var(--sp-2)}.arch .vf-c img.cic{display:inline-block;width:28px;height:28px;border:0;border-radius:6px;background:none}
+.vf-cn{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);font-weight:600}
+.prose ul.vf-w{list-style:none;padding:0;gap:var(--sp-3)}.vf-w p{margin:2px 0 0;color:var(--ink-2)}
 /* the list of data versions is navigation, but its links read as text links, not as the header's menu buttons */
 .vf-nav a{padding:0;border-radius:0;color:var(--accent-ink);text-decoration:underline;font-weight:inherit;font-size:inherit;transition:none}@media (hover:hover){.vf-nav a:hover{background:none;color:var(--accent-ink)}}
 /* running text that quotes code names or bare addresses (hash_lock_from_after_image_192_bit_security, a PDF path) breaks inside them rather than widen the page on a phone */
