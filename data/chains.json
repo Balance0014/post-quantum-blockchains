@@ -2196,6 +2196,38 @@
      "checked": "2026-12-24"
     },
     {
+     "date": "2026-12-24",
+     "who": "BNB Chain",
+     "relation": {
+      "en": "Official BNB Chain account",
+      "zh": "BNB Chain 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "BNB Chain says phase 0 of its four-phase post-quantum roadmap is live on BSC Testnet and phase 1 is underway, moving from wallet signatures to how the network communicates.",
+      "zh": "BNB Chain 称四阶段抗量子路线图的第 0 阶段已在 BSC 测试网上线，第 1 阶段正在进行，工作从钱包签名扩展到网络通信。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2136069654460379503",
+     "checked": "2026-12-25"
+    },
+    {
+     "date": "2026-12-24",
+     "who": "BNB Chain",
+     "relation": {
+      "en": "Official BNB Chain account",
+      "zh": "BNB Chain 官方号"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "BNB Chain shares testnet research on what larger post-quantum signatures cost: about 8,000 transactions a second with ECDSA against about 700 with post-quantum signatures; both are its own estimates.",
+      "zh": "BNB Chain 分享测试网研究，说明更大的抗量子签名要付出的代价：按它自己的估算，ECDSA 每秒约 8,000 笔，抗量子签名约 700 笔。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2136117545543590306",
+     "checked": "2026-12-25"
+    },
+    {
      "date": "2026-12-23",
      "who": "BNB Chain",
      "relation": {
@@ -6164,6 +6196,38 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-24",
+     "who": "StarkWare",
+     "relation": {
+      "en": "Official account of StarkWare, which develops Starknet",
+      "zh": "StarkWare 官方账号，Starknet 的开发公司"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "StarkWare argues that hash-based STARKs are the sounder base against quantum computers and AI: what breaks RSA, elliptic curves or lattices does not break hashes.",
+      "zh": "StarkWare 认为，面对量子计算机和 AI，基于哈希的 STARK 是更稳妥的基础：能攻破 RSA、椭圆曲线或格密码的方法，攻不破哈希。"
+     },
+     "url": "https://x.com/StarkWareLtd/status/2136084023097385046",
+     "checked": "2026-12-25"
+    },
+    {
+     "date": "2026-12-24",
+     "who": "Eli Ben-Sasson",
+     "relation": {
+      "en": "Co-founder and CEO of StarkWare",
+      "zh": "StarkWare 联合创始人兼 CEO"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "StarkWare's CEO says the planned Starknet L1 is designed to withstand quantum computers and AI, with a way to upgrade to stronger signatures and mechanisms to prevent theft; more details are to follow.",
+      "zh": "StarkWare CEO 称计划中的 Starknet L1 按抵御量子计算机和 AI 来设计：能升级到更强的签名，并有防盗机制；更多细节之后公布。"
+     },
+     "url": "https://x.com/EliBenSasson/status/2136131754914124202",
+     "checked": "2026-12-25"
+    },
+    {
      "date": "2026-12-23",
      "who": "StarkWare",
      "relation": {
@@ -6711,6 +6775,38 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-24",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Algorand previews what it plans for January: its preview network FNet now supports nine native signing methods, among them the post-quantum Falcon-512 and ML-DSA.",
+      "zh": "Algorand 预览计划 1 月推出的内容：预览网络 FNet 现已支持 9 种原生签名方式，包括抗量子的 Falcon-512 和 ML-DSA。"
+     },
+     "url": "https://x.com/Algorand/status/2136056134327054371",
+     "checked": "2026-12-25"
+    },
+    {
+     "date": "2026-12-24",
+     "who": "D13",
+     "relation": {
+      "en": "Head of Engineering at Algorand",
+      "zh": "Algorand 工程负责人"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Algorand's Head of Engineering shows accounts on FNet signing with ML-DSA at three levels and with Falcon-512. Native multisig that mixes key types is a stretch goal for January, otherwise later in Q1.",
+      "zh": "Algorand 工程负责人展示 FNet 上用三种 ML-DSA 和 Falcon-512 签名的账户；能混用不同密钥的原生多签争取 1 月推出，最迟第一季度。"
+     },
+     "url": "https://x.com/d13_co/status/2136049853192937983",
+     "checked": "2026-12-25"
+    },
     {
      "date": "2026-12-23",
      "who": "Algorand",
@@ -20537,6 +20633,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-24",
+     "who": "Injective",
+     "relation": {
+      "en": "Official Injective account",
+      "zh": "Injective 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Injective introduces IIP-729, a vote on opening its Frontier testnet, where accounts and validators would try post-quantum signatures. It aims for account key changes that keep the same address.",
+      "zh": "Injective 介绍 IIP-729 提案：投票决定要不要开放 Frontier 测试网，让账户和验证者试用抗量子签名；目标是换密钥时地址不变。"
+     },
+     "url": "https://x.com/injective/status/2136097108415717740",
+     "checked": "2026-12-25"
+    },
+    {
      "date": "2026-12-04",
      "who": "Injective",
      "relation": {
@@ -26388,6 +26500,22 @@
     "date": "2026-12-21"
    },
    "x_talk": [
+    {
+     "date": "2026-12-24",
+     "who": "Aptos Labs",
+     "relation": {
+      "en": "Official account of Aptos Labs, which develops Aptos",
+      "zh": "Aptos Labs 官方账号，Aptos 的开发公司"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Aptos Labs says ML-DSA-44, a second post-quantum signature option for accounts, is on in devnet; hash-based SLH-DSA is already live on mainnet.",
+      "zh": "Aptos Labs 称账户的第二种抗量子签名 ML-DSA-44 已在开发网启用；基于哈希的 SLH-DSA 此前已在主网上线。"
+     },
+     "url": "https://x.com/AptosLabs/status/2135963699496230962",
+     "checked": "2026-12-25"
+    },
     {
      "date": "2026-12-23",
      "who": "Avery Ching",

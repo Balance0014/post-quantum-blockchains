@@ -11,7 +11,7 @@
 
 - CoinGecko 前 200 里需要升级的 72 条（都有自己的网络）里，今天有 **8** 条能让持币人在主网用上抗量子签名：Zcash、NEAR Protocol、Sui、Bittensor、Algorand、Pearl、Starknet、Aptos；另有 **18** 条原生抗量子链，从创世起就默认使用抗量子签名。
 - 收录的 **114** 条链里，**31** 条已在主网可选或默认使用抗量子签名（默认 18 条、可选 13 条）。
-- 近 90 天有 **213** 条 X 原帖是官方号或核心人物在谈抗量子，来自 114 条里的 54 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
+- 近 90 天有 **221** 条 X 原帖是官方号或核心人物在谈抗量子，来自 114 条里的 54 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
 <!-- /summary -->
 
 ## 全景图里有什么
