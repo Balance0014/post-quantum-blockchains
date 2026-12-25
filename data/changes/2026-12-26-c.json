@@ -1,0 +1,291 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.42",
+ "title": {
+  "en": "Corrections from a second reading: {n} chains",
+  "zh": "重读后的更正：{n} 条链"
+ },
+ "about": "Thirty chains were read again, sentence by sentence, against their sources by a reader who had not written them; each point below was then opened at its source once more. Written by hand, not by the patrol.",
+ "chains": [
+  {
+   "chain": "sui",
+   "short": {
+    "en": "contracts: devnet only; tools that cannot sign yet",
+    "zh": "合约验签只在开发网；补上还不能签的工具"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "12 December 2026: contracts can check ML-DSA-65 on the devnet only. We had also named the testnet, going by the code; the testnet itself does not have it.",
+     "zh": "2026-12-12：合约验证 ML-DSA-65 只在开发网能用。此前按代码写了测试网也能用，从链上读，测试网没有。"
+    },
+    {
+     "field": "note",
+     "en": "What holders can do now names two tools that cannot sign with ML-DSA-65 yet: the Sui app on Ledger and the YubiKey signer.",
+     "zh": "「持币人能做什么」点名两样还不能用 ML-DSA-65 签名的工具：Ledger 上的 Sui 应用和 YubiKey。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "the two wallets named",
+    "zh": "写明是哪两个钱包"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "What holders can do now names the two wallets that can register backup keys: Gram Wallet and My Wallet, by the core team's post of 16 December 2026.",
+     "zh": "「持币人能做什么」写明能登记备用密钥的两个钱包：Gram Wallet 和 My Wallet（核心团队 2026-12-16 的公告）。"
+    }
+   ]
+  },
+  {
+   "chain": "avalanche",
+   "short": {
+    "en": "reason for stage 1 completed",
+    "zh": "到阶段 1 的理由补全"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The reason for stage 1 now starts with the prototype code of 4 December 2026, the day the stage is dated from; it named only the blog of 7 December.",
+     "zh": "到阶段 1 的理由补上 2026-12-04 的原型代码，日期就是从那天算的；此前只写了 12-07 的博客。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "testnet 14 is public; reason for stage 1 corrected",
+    "zh": "14 号测试网已公开；更正到阶段 1 的理由"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: testnet 14, open to anyone, for trying out post-quantum signatures. The stage stays at 1 until we read a post-quantum transfer on it.",
+     "zh": "补上 2026-12-25：14 号测试网向所有人开放，用来试验抗量子签名。从链上读到抗量子转账之前，仍记在阶段 1。"
+    },
+    {
+     "field": "note",
+     "en": "The line on the hash-based signatures no longer says that no public testnet 14 was confirmed.",
+     "zh": "哈希签名那一行不再写「没有确认公开的 testnet 14」。"
+    },
+    {
+     "field": "stage",
+     "en": "The reason for stage 1 now names the Falcon-512 prototype of 15 November 2025, the day the stage is dated from; it had named KIP-22, which only hides keys.",
+     "zh": "到阶段 1 的理由改为 2025-11-15 的 Falcon-512 原型代码，日期就是从那天算的；此前写的 KIP-22 只做公钥隐藏。"
+    }
+   ]
+  },
+  {
+   "chain": "bittorrent-chain",
+   "short": {
+    "en": "BTT is burned",
+    "zh": "BTT 有销毁"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins destroyed: yes. BitTorrent buys BTT back with its revenue and burns it; the first round was on 16 October 2026. We had read only the chain's documents, which do not mention it.",
+     "zh": "销毁：有。BitTorrent 用收入回购 BTT 并销毁，第一轮在 2026-10-16。此前只读了这条链的文档，文档没提。"
+    }
+   ]
+  },
+  {
+   "chain": "bitway",
+   "short": {
+    "en": "BTW supply: 10 billion, fixed",
+    "zh": "BTW 供应：100 亿，不增发"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Supply: 10 billion BTW, fixed. We had shown the rules of the coin on Bitway's own chain; the BTW people hold is a token on BNB Chain, minted once.",
+     "zh": "供应：100 亿枚 BTW，不再增发。此前写的是 Bitway 自己那条链上的币的规则；大家持有的 BTW 是 BNB Chain 上的代币，一次铸完。"
+    }
+   ]
+  },
+  {
+   "chain": "pi-network",
+   "short": {
+    "en": "node code: none public",
+    "zh": "节点代码：没有公开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Code: no public node repository found. We had counted commits in the repository for proposals, which made the chain look inactive.",
+     "zh": "代码：没有找到公开的节点代码库。此前数的是提案库的提交次数，看上去像停更。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "a date, and a warning from Cosmos Labs",
+    "zh": "一个日期，和 Cosmos Labs 的提醒"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The code for switching account keys dates from 10 October 2026. We had shown 13 October, the day of a related change.",
+     "zh": "账户换密钥的代码日期改为 2026-10-10。此前写的 10-13 是另一处相关改动的日子。"
+    },
+    {
+     "field": "note",
+     "en": "Added that Cosmos Labs asks chains not to turn on post-quantum validator keys before its release in Q1 2027.",
+     "zh": "补上：Cosmos Labs 要求各链在它 2027 年第一季度的版本之前，先别启用抗量子验证者密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "which Bramble accounts can upgrade",
+    "zh": "Bramble 里哪些账户能升级"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Upgrading in place works for accounts made in the Bramble wallet, not for accounts imported from Argent or Braavos. We had not said so.",
+     "zh": "原地升级只限在 Bramble 里新建的账户，从 Argent、Braavos 导入的不行。此前没有写明。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "one plan, shown once",
+    "zh": "同一份计划只列一次"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Removed the row of 21 December 2026, a post that repeated the plan; what it added now stands in the row of 11 December, the day the plan came out.",
+     "zh": "去掉 2026-12-21 那行，它只是重复计划的帖子；多出来的内容并入 12-11 计划发布那行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "provenance",
+   "short": {
+    "en": "migration plan: 9 December",
+    "zh": "迁移计划：12-09"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The migration plan is dated 9 December 2026, the day of the press release about it. The plan itself gives only the month.",
+     "zh": "迁移计划的日期写到 2026-12-09，这是公布它的新闻稿的日子；计划本身只写到月份。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "two lines brought up to date",
+    "zh": "两句话更新"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "What to watch now speaks of Draft ECIP-1133, under which moving to a post-quantum key is optional; it still spoke of an older draft.",
+     "zh": "「需要注意」改说草案 ECIP-1133：换不换抗量子密钥由账户自己定；此前说的还是更早的一份草案。"
+    },
+    {
+     "field": "note",
+     "en": "The skinnyCAT demo contract is no longer called third-party: Classix, which made it, also maintains Ethereum Classic clients.",
+     "zh": "演示合约 skinnyCAT 不再写成第三方：做它的 Classix 也在维护以太经典的客户端。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "stage 1 dated from July; emergency code merged; past amounts",
+    "zh": "到阶段 1 的日期提前到 7 月；应急代码已并入；过去的金额"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 17 July 2026, the day a page on quantum resistance entered the node's documentation. We had shown 21 December.",
+     "zh": "到阶段 1 的日期改为 2026-07-17：节点文档加入抗量子一页的那天。此前写的是 12-21。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: the code for the exit-only mode of MWEB, merged and switched off.",
+     "zh": "补上 2026-12-24：MWEB 只出不进模式的代码并入，没有启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 Dec 2026.",
+     "zh": "现为 2026-12-24。"
+    },
+    {
+     "field": "note",
+     "en": "We no longer say outright that past MWEB amounts stay hidden: each is also stored encrypted under an elliptic-curve key (LIP-0004).",
+     "zh": "不再直接写 MWEB 过去的金额仍然隐藏：按 LIP-0004，每笔金额还用椭圆曲线密钥加密存了一份。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "its website's page added",
+    "zh": "补上官网专页"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Added Injective's own page on its post-quantum work: ML-DSA-65 for accounts and validators, key changes that keep the address, no date.",
+     "zh": "补上 Injective 官网的抗量子专页：账户和验证者改用 ML-DSA-65，换密钥不换地址，没给日期。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "where XMSS works; adding a scheme",
+    "zh": "XMSS 用在哪；加新算法"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "XMSS signatures also work in P2TR scripts; we had said P2MR outputs only. Only P2MR has no elliptic-curve key path.",
+     "zh": "P2TR 的脚本里也能用 XMSS 签名，此前写的是只用于 P2MR 输出。只有 P2MR 没有椭圆曲线密钥这条路。"
+    },
+    {
+     "field": "note",
+     "en": "Added that a new signature scheme takes a hard fork, by the draft PIP-4.",
+     "zh": "补上：按 PIP-4 草案，加新的签名算法需要硬分叉。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "what the first prototype did, and when",
+    "zh": "最早的原型做了什么"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The branch of 28 June 2025 began with tests of Falcon; signing of blocks came on 5 July and of votes on 23 July. We had written as if all of it was there on the first day.",
+     "zh": "2025-06-28 的代码分支一开始只是试用 Falcon；7 月 5 日才能签区块，7 月 23 日才能签投票。此前写得像第一天就都有了。"
+    }
+   ]
+  }
+ ]
+}

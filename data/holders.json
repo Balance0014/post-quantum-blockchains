@@ -526,8 +526,8 @@
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with Bramble (its docs say not for mainnet funds yet); none has a published audit. Other accounts stay classical until moved.",
-   "zh": "选用方式是部署抗量子账户并把资金转过去，或用 Bramble 钱包原地升级（它自己写着先别用于主网资金）；都没有公开审计。其他账户在转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading an account made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Other accounts stay classical until moved.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或把 Bramble 里新建的账户原地升级（它自己写着先别用于主网资金）；都没有公开审计。其他账户在转走资金前仍用传统密钥。"
   },
   "stage": 4,
   "answer": {
@@ -964,13 +964,18 @@
    },
    {
     "k": "past",
-    "en": "The plan makes MWEB exit-only if there is credible evidence of a quantum threat. Amounts sent before then stay hidden (draft LIP-0003); amounts moved out later become public.",
-    "zh": "按计划，有可信的量子威胁证据时，MWEB 改为只出不进。在那之前转过的金额仍然隐藏（LIP-0003 草案）。之后再转出 MWEB，金额会公开。",
+    "en": "On credible evidence of a threat, MWEB becomes exit-only; amounts moved out then are public. Draft LIP-0003 expects earlier amounts to stay hidden. But each is also stored under elliptic-curve encryption (LIP-0004), so it is not certain.",
+    "zh": "有可信的威胁证据时，MWEB 改为只出不进，转出的金额会公开。之前的金额，LIP-0003 草案认为仍然隐藏。但每笔金额还用椭圆曲线密钥加密存了一份（LIP-0004），所以说不准。",
     "src": [
      {
       "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki",
       "en": "LIP-0003 (draft)",
       "zh": "LIP-0003（草案）"
+     },
+     {
+      "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0004.mediawiki",
+      "en": "LIP-0004",
+      "zh": "LIP-0004"
      },
      {
       "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
@@ -991,8 +996,8 @@
    "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
-   "en": "Nothing to do now. A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
-   "zh": "现在不用做什么。第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+   "en": "Nothing to do now. skinnyCAT, a demo contract, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+   "zh": "现在不用做什么。演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
   },
   "stage": 2,
   "answer": {
@@ -1050,8 +1055,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Addresses carry Schnorr keys; post-quantum code is still in development, not on mainnet.",
-   "zh": "地址用 Schnorr 公钥；抗量子代码还在开发中，主网没有启用。"
+   "en": "Addresses carry Schnorr keys; post-quantum code is being tried on a public testnet, not on mainnet.",
+   "zh": "地址用 Schnorr 公钥；抗量子代码正在公开测试网上试，主网没有启用。"
   },
   "signs": {
    "en": "Schnorr",
@@ -1380,8 +1385,8 @@
    "zh": "关注 TON Core 称将公布的钱包合约和共识路线图，以及能校验抗量子签名的 TVM 指令：PR #2671 提出了 ML-DSA-44 的指令，尚未合并。"
   },
   "action": {
-   "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
-   "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
+   "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, in Gram Wallet or My Wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
+   "zh": "如果你的 TON 钱包在链上用过，TON Core 建议在 Gram Wallet 或 My Wallet 里给每个账户登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
   },
   "stage": 2,
   "answer": {
@@ -1403,8 +1408,8 @@
    "zh": "Slush 钱包的正式版，计划 2027 年 1 月发布，受支持类型的新钱包默认用抗量子地址。"
   },
   "action": {
-   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Check that your tools can sign with ML-DSA-65.",
-   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；先确认工具支持 ML-DSA-65。"
+   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. The Sui app on Ledger and the YubiKey signer cannot sign with ML-DSA-65 yet, so check your tools first.",
+   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
   },
   "stage": 4,
   "answer": {

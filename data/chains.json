@@ -7468,6 +7468,13 @@
     {
      "label": "starkware-libs/starknet-l1: repository README (unaudited, development networks only)",
      "url": "https://github.com/starkware-libs/starknet-l1"
+    },
+    {
+     "label": {
+      "en": "Bramble 0.10.13: which accounts can turn on quantum protection",
+      "zh": "Bramble 0.10.13：哪些账户能开启抗量子保护"
+     },
+     "url": "https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13"
     }
    ],
    "network": {
@@ -7485,11 +7492,11 @@
      "eqlabs/pathfinder"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
-    "en": "A Starknet holder can deploy an account from one of seven post-quantum account classes declared on mainnet and send funds to it; a Bramble wallet account can also be upgraded in place, though its own documentation says it is not for mainnet funds yet. None of the seven has a published audit.",
-    "zh": "Starknet 持币人可以用主网上已声明的 7 个抗量子账户类之一部署账户，再把资金转过去；Bramble 钱包里的账户也可以原地升级，但它自己的文档写明还不要用于主网资金。这 7 个都没有公开的审计报告。",
+    "en": "A Starknet holder can deploy an account from one of seven post-quantum account classes declared on mainnet and send funds to it; an account made in the Bramble wallet can be upgraded in place, while accounts imported there from Argent or Braavos cannot. Bramble's documentation says it is not for mainnet funds yet. None of the seven has a published audit.",
+    "zh": "Starknet 持币人可以用主网上已声明的 7 个抗量子账户类之一部署账户，再把资金转过去；在 Bramble 钱包里新建的账户可以原地升级，从 Argent、Braavos 导入的不行。Bramble 的文档写明还不要用于主网资金。这 7 个都没有公开的审计报告。",
     "source_url": "https://starknet-js.com/docs/guides/account/postQuantum/",
     "grade": "primary"
    },
@@ -13781,8 +13788,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it; the plan has no LIP, date or released code.",
-    "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；这份计划还没有 LIP、日期或已发布的代码。"
+    "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21, shared by the official Litecoin account; there is no LIP or date, and its merged exit-only code is off.",
+    "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；目前没有 LIP，也没有日期，计划里的只出不进代码已并入，没有启用。"
    },
    "algo": {
     "en": "None yet (plan: follow the scheme Bitcoin settles on; MWEB switch commitments)",
@@ -13819,18 +13826,18 @@
      "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
     },
     "next": {
-     "en": "A LIP or released code that gives holders a post-quantum signature, or Litecoin code for the exit-only mode.",
-     "zh": "拿出让持币人使用抗量子签名的 LIP 或已发布的代码，或只出不进模式的莱特币代码。"
+     "en": "A LIP, or released code that gives holders a post-quantum signature.",
+     "zh": "有了抗量子的 LIP，或发布让持币人能用抗量子签名的代码。"
     }
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "David Burkett published \"Post-Quantum Plan for Litecoin\" as a gist, and the official Litecoin account shared it as the developers' plan.",
-    "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。",
+    "date": "2026-12-24",
+    "text": "Litecoin Core merged the code for the exit-only mode of MWEB. It is off on every network, with no activation date, and gives coins no post-quantum signature.",
+    "zh": "Litecoin Core 并入 MWEB 只出不进模式的代码。它在所有网络上都关闭，没有启用日期，也不给币加抗量子签名。",
     "pq": "core",
     "news": {
-     "en": "Litecoin's developers published a quantum-resistance plan: follow Bitcoin's choice, and make MWEB exit-only only on credible evidence of a threat.",
-     "zh": "莱特币开发者发布抗量子计划：跟随比特币的方案；出现可信威胁证据时，MWEB 才改为只出不进。"
+     "en": "Litecoin merged the emergency code of its quantum-resistance plan: an exit-only mode for MWEB, switched off, with no date.",
+     "zh": "莱特币并入抗量子计划里的应急代码：MWEB 只出不进模式，默认关闭，没有启用日期。"
     }
    },
    "milestones": [
@@ -13855,6 +13862,28 @@
      "extra_sources": [
       "https://github.com/litecoin-project/lips/commit/53745bef5c7270edf04c361e5b40313f218ea6b8"
      ]
+    },
+    {
+     "date": "2026-07-17",
+     "type": "research",
+     "grade": "primary",
+     "name": "David Burkett adds a page on quantum resistance to the node's documentation. MWEB's hidden amounts were built so that they can later be switched to another type of commitment, which would stop a quantum attacker from creating coins unseen. It names no signature scheme and no date.",
+     "zh": "David Burkett 在节点文档里加了一页，专讲抗量子：MWEB 隐藏金额的写法，从一开始就留了以后换成另一种承诺的办法，防止量子攻击者暗中造币。没有写用哪种签名，也没有日期。",
+     "status": {
+      "en": "Documentation; no scheme, no date",
+      "zh": "说明文档；没定算法，没有日期"
+     },
+     "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md",
+     "extra_sources": [
+      "https://github.com/litecoin-project/litecoin/commit/cb2c94d12d7a8b755642dca438f1c215bffd4dfd"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Litecoin's node documentation explained how MWEB could later be made quantum resistant; no scheme or date.",
+      "zh": "莱特币的节点文档写了 MWEB 以后怎么改成抗量子；没定算法和日期。"
+     }
     },
     {
      "date": "2026-12-12",
@@ -13882,8 +13911,8 @@
      "name": "David Burkett publishes \"Post-Quantum Plan for Litecoin\" as a gist; the official Litecoin account shares it as the developers' plan. Non-MWEB transactions would follow the scheme Bitcoin settles on. MWEB would get an exit-only mode through its existing switch commitments, activated by miner signaling only if there is credible evidence of a threat; the code \"will be released soon but left inactive\". Until then holders need do nothing.",
      "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。非 MWEB 交易将跟随比特币选定的方案。只有出现可信的威胁证据，MWEB 才会通过已有的切换承诺进入只出不进模式，由矿工信号激活；代码「will be released soon but left inactive」。在此之前持币人无需做任何事。",
      "status": {
-      "en": "Plan; no LIP, no date, code not released",
-      "zh": "计划；没有 LIP、没有日期，代码未发布"
+      "en": "Plan; no LIP, no date",
+      "zh": "计划；没有 LIP、没有日期"
      },
      "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
      "verified": true,
@@ -13896,6 +13925,28 @@
      "extra_sources": [
       "https://x.com/litecoin/status/2135020756623110165"
      ]
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Litecoin Core merges the code for the exit-only mode of MWEB, by David Burkett. It is off on every network, with no activation date, and in no release yet. Its documentation says it \"supplies no post-quantum ownership protection\": coins stay guarded by classical keys.",
+     "zh": "Litecoin Core 并入 MWEB 只出不进模式的代码，作者 David Burkett。它在所有网络上都关闭，没有启用日期，也还没进任何发布版本。文档写明它不提供抗量子的归属保护：币仍由传统密钥看管。",
+     "status": {
+      "en": "Merged, switched off; not in a release",
+      "zh": "已合并，未启用；还没有发布版本"
+     },
+     "source_url": "https://github.com/litecoin-project/litecoin/commit/dc7b0559ee17e27d00b888eb0a18fadff232b27c",
+     "extra_sources": [
+      "https://github.com/litecoin-project/litecoin/blob/1b59293a19/doc/mweb/quantum_resistance.md"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Litecoin merged the emergency code of its quantum-resistance plan: an exit-only mode for MWEB, switched off, with no date.",
+      "zh": "莱特币并入抗量子计划里的应急代码：MWEB 只出不进模式，默认关闭，没有启用日期。"
+     }
     }
    ],
    "unverified": [
@@ -13918,7 +13969,8 @@
     "GitHub Discussions in org litecoin-project: 'quantum' — none",
     "Web search for a Litecoin Foundation quantum statement — none found besides the X post above",
     "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27",
-    "2026-12-22: gist post_quantum_litecoin.md by DavidBurkett read in full (created 2026-12-21 14:11 UTC); litecoin-project/litecoin pull request #1179 (outside contributor, open) read; litecoin-project/lips searched again, no post-quantum LIP"
+    "2026-12-22: gist post_quantum_litecoin.md by DavidBurkett read in full (created 2026-12-21 14:11 UTC); litecoin-project/litecoin pull request #1179 (outside contributor, open) read; litecoin-project/lips searched again, no post-quantum LIP",
+    "2026-12-25: litecoin-project/litecoin master read (commits dc7b0559ee and 1b59293a19 of 24 December, doc/mweb/quantum_resistance.md, release notes \"There is no scheduled activation\"); no GitHub release holds the code; litecoin-project/lips still has no post-quantum LIP"
    ],
    "sources": [
     "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki",
@@ -13946,7 +13998,7 @@
    "code": {
     "repo": "litecoin-project/litecoin"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
@@ -13959,6 +14011,13 @@
     {
      "label": "Signature of ordinary accounts today: ECDSA or Schnorr (secp256k1), node code",
      "url": "https://github.com/litecoin-project/litecoin/blob/817a1574fa96190d65247cf1d789f89fc96415db/src/pubkey.cpp#L206"
+    },
+    {
+     "label": {
+      "en": "Litecoin Core: MWEB pegout-only mode",
+      "zh": "Litecoin Core 文档：MWEB 只出不进模式"
+     },
+     "url": "https://github.com/litecoin-project/litecoin/blob/1b59293a19/doc/mweb/quantum_resistance.md"
     }
    ],
    "checks": [
@@ -14004,7 +14063,7 @@
    ],
    "basis_parts": [
     {
-     "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it;",
+     "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21, shared by the official Litecoin account;",
      "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；",
      "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
      "label": {
@@ -14014,14 +14073,24 @@
      "supports": "Gist post_quantum_litecoin.md by DavidBurkett, created 2026-12-21: non-MWEB transactions would follow Bitcoin's choice; MWEB would become exit-only only on credible evidence of a threat; holders need do nothing."
     },
     {
-     "en": "the plan has no LIP, date or released code.",
-     "zh": "这份计划还没有 LIP、日期或已发布的代码。",
+     "en": "there is no LIP or date,",
+     "zh": "目前没有 LIP，也没有日期，",
      "url": "https://github.com/litecoin-project/lips",
      "label": {
       "en": "LIPs repository",
       "zh": "LIP 提案库"
      },
      "supports": "The LIPs repository holds no post-quantum proposal; LIP-0003 mentions quantum computers once."
+    },
+    {
+     "en": "and its merged exit-only code is off.",
+     "zh": "计划里的只出不进代码已并入，没有启用。",
+     "url": "https://github.com/litecoin-project/litecoin/blob/1b59293a19/doc/mweb/quantum_resistance.md",
+     "label": {
+      "en": "Litecoin Core: MWEB pegout-only mode",
+      "zh": "Litecoin Core 文档：MWEB 只出不进模式"
+     },
+     "supports": "\"disabled by default on every network. There is no scheduled activation.\" \"This deployment supplies no post-quantum ownership protection\"."
     }
    ],
    "x_talk": [
@@ -14098,8 +14167,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Even if the draft precompile is adopted, ordinary accounts keep their existing keys.",
-    "zh": "就算预编译草案被采纳，普通账户仍用原有密钥。"
+    "en": "Under Draft ECIP-1133 the move is optional: an account that does nothing keeps its ECDSA key.",
+    "zh": "按草案 ECIP-1133，迁移是自愿的：不操作的账户仍用原来的 ECDSA 密钥。"
    },
    "four": {
     "today": {
@@ -14107,16 +14176,16 @@
      "zh": "协议层没有。开发团队 Classix 做的演示合约 skinnyCAT 未经审计，允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
     },
     "can": {
-     "en": "Nothing to do now. A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
-     "zh": "现在不用做什么。第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+     "en": "Nothing to do now. skinnyCAT, a demo contract, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+     "zh": "现在不用做什么。演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
     },
     "next": {
      "en": "A fork block set on the Mordor testnet, or a client that implements ECIP-1133 on Ethereum Classic, would be the next step toward stage 3.",
      "zh": "在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133，是迈向阶段 3 的下一步。"
     },
     "watch": {
-     "en": "Even if the draft precompile is adopted, ordinary accounts keep their existing keys.",
-     "zh": "就算预编译草案被采纳，普通账户仍用原有密钥。"
+     "en": "Under Draft ECIP-1133 the move is optional: an account that does nothing keeps its ECDSA key.",
+     "zh": "按草案 ECIP-1133，迁移是自愿的：不操作的账户仍用原来的 ECDSA 密钥。"
     }
    },
    "latest_step": {
@@ -14333,7 +14402,7 @@
      "ethereumclassic/core-geth"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "skinnyCAT by Classix: unaudited demo contract verifying leanSPHINCS signatures on ETC mainnet (not part of the protocol)",
@@ -15054,13 +15123,13 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "QuHash is merged into the pq branch of rusty-kaspa (pull requests #1208 to #1211): a hash-based commitment to the set of unspent outputs, to replace MuHash. For now it runs only on networks that start with it, such as testnet 14; the code for switching over an existing network is still to come.",
-    "zh": "QuHash 合并进 rusty-kaspa 的 pq 分支（PR #1208 至 #1211）：用哈希来承诺未花费输出的集合，用来替换 MuHash。目前只能用在从一开始就采用它的网络上，如 14 号测试网；让已有网络切换过去的代码还没有做。",
+    "text": "Kaspa's developers opened testnet 14 to anyone, to try out post-quantum signatures: node software, an explorer and a faucet. We have not read a post-quantum transfer on it yet.",
+    "zh": "Kaspa 开发者向所有人开放 14 号测试网，用来试验抗量子签名，有节点软件、浏览器和水龙头。我们还没从链上读到抗量子转账。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Kaspa developers merged QuHash, part of the plan for a quantum-resistant network, into their test branch.",
-     "zh": "Kaspa 开发者把 QuHash 合并进测试分支，它是抗量子计划的一部分。"
+     "en": "Kaspa's developers opened a public test network for trying out hash-based, quantum-resistant signatures.",
+     "zh": "Kaspa 开发者开放了一个公开测试网，用来试验哈希类抗量子签名。"
     }
    },
    "milestones": [
@@ -15246,6 +15315,30 @@
       "en": "Kaspa developers merged QuHash, part of the plan for a quantum-resistant network, into their test branch.",
       "zh": "Kaspa 开发者把 QuHash 合并进测试分支，它是抗量子计划的一部分。"
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Kaspa's developers open testnet 14 to anyone, \"for experimenting with post-quantum signatures\": node software (v2.3.0-tn14.1), an explorer and a faucet. Its settings have the new hash-based opcodes on from the first block. We have not read a post-quantum transfer on it yet.",
+     "zh": "Kaspa 开发者向所有人开放 14 号测试网，写明用来试验抗量子签名：有节点软件（v2.3.0-tn14.1）、区块浏览器和水龙头。参数里，新的哈希签名操作码从第一个区块起就打开。我们还没从链上读到抗量子转账。",
+     "status": {
+      "en": "Open to anyone; a post-quantum transfer not confirmed by us",
+      "zh": "任何人可用；抗量子转账我们尚未核实"
+     },
+     "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+     "extra_sources": [
+      "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md",
+      "https://tn14.kaspa.stream"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Kaspa's developers opened a public test network for trying out hash-based, quantum-resistant signatures.",
+      "zh": "Kaspa 开发者开放了一个公开测试网，用来试验哈希类抗量子签名。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -15317,7 +15410,7 @@
    "code": {
     "repo": "kaspanet/rusty-kaspa"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "Community draft KIP by bitcoinsSG: P2PKH-Blake2b-256-via-P2SH addresses that hide the public key (outside the KIP repository)",
@@ -15347,8 +15440,8 @@
      "since_date": "2026-12-17",
      "source": "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/crypto/txscript/src/opcodes/sphincs_plus.rs#L8-L25",
      "note": {
-      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. No public testnet 14 was confirmed. An SLH-DSA-128s signature is 7,856 bytes.",
-      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。没有确认公开的 testnet 14。SLH-DSA-128s 签名 7,856 字节。"
+      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. That testnet has been public since 25 December 2026; we have not read an OpSphincs signature on it yet. An SLH-DSA-128s signature is 7,856 bytes.",
+      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。这个测试网 2026-12-25 起公开，我们还没从链上读到 OpSphincs 签名。SLH-DSA-128s 签名 7,856 字节。"
      }
     },
     {
@@ -15570,7 +15663,7 @@
    "code": {
     "repo": "Beldex-Coin/beldex"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -16838,7 +16931,7 @@
      "near/near-cli-rs"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "A NEAR holder can add an ML-DSA-65 access key to an existing account with near-cli-rs and then delete the classical keys.",
@@ -17240,7 +17333,7 @@
    "code": {
     "repo": "ava-labs/avalanchego"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "closed_unmerged": [
     {
      "name": "AIP-QR-001 (ACPs #278)",
@@ -17637,7 +17730,7 @@
      "polkadot-fellows/RFCs"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-24",
@@ -17891,16 +17984,16 @@
      ]
     },
     {
-     "date": "2026-10-13",
+     "date": "2026-10-10",
      "type": "code",
      "grade": "primary",
-     "name": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
-     "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。",
+     "name": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and, on 13 October, #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
+     "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 10 月 13 日的 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。",
      "status": {
       "en": "Open pull requests",
       "zh": "PR 未合并"
      },
-     "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26872",
+     "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26865",
      "verified": true,
      "progress": false,
      "pq": "core",
@@ -17909,7 +18002,7 @@
       "zh": "Cosmos 提交了把账户切换为抗量子 ML-DSA-65 密钥的代码；尚未合并。"
      },
      "extra_sources": [
-      "https://github.com/cosmos/cosmos-sdk/pull/26865"
+      "https://github.com/cosmos/cosmos-sdk/pull/26872"
      ]
     },
     {
@@ -18105,7 +18198,7 @@
      "cometbft/cometbft"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "sig_sets": [
     {
      "scheme": "ML-DSA",
@@ -18120,8 +18213,8 @@
      },
      "source": "https://github.com/cosmos/gaia/pull/4241",
      "note": {
-      "en": "The Hub verifies ML-DSA-65 signatures in IBC headers of other chains. Hub accounts and validators cannot use it; chains on SDK v0.55 can.",
-      "zh": "Hub 能验证其他链 IBC 区块头里的 ML-DSA-65 签名。Hub 自己的账户和验证者不能用；运行 SDK v0.55 的链可以。"
+      "en": "The Hub verifies ML-DSA-65 signatures in IBC headers of other chains. Hub accounts and validators cannot use it. Chains on SDK v0.55 can, but Cosmos Labs asks them not to turn on such validator keys before its Q1 2027 release.",
+      "zh": "Hub 能验证其他链 IBC 区块头里的 ML-DSA-65 签名。Hub 自己的账户和验证者不能用；运行 SDK v0.55 的链可以，但 Cosmos Labs 要求在它 2027 年第一季度的版本之前，先别启用这种验证者密钥。"
      },
      "since_source": "https://github.com/cosmos/gaia/releases/tag/v29.2.0"
     }
@@ -18485,7 +18578,7 @@
      "dfinity/internet-identity"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-24",
@@ -19286,8 +19379,8 @@
      "zh": "TON 仍校验 Ed25519 签名。支持 TEP-911 的钱包可以把抗量子备用密钥的哈希记到链上，留给将来的恢复协议，目前还没有这个协议。"
     },
     "can": {
-     "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
-     "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
+     "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, in Gram Wallet or My Wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
+     "zh": "如果你的 TON 钱包在链上用过，TON Core 建议在 Gram Wallet 或 My Wallet 里给每个账户登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
     },
     "next": {
      "en": "Transfers authorized by a post-quantum signature on the public testnet would mean stage 3.",
@@ -19447,7 +19540,7 @@
      "ton-blockchain/TEPs"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -19653,8 +19746,8 @@
      "zh": "Sui 计划 2027 年 1 月推出 Slush 正式版，支持的新钱包类型默认用抗量子地址。开发者模式 2026 年 12 月已推出。验证者这边，计划写的是 2027 年 2 月用 ML-DSA-44，而为开发网合并的代码设定用 Ed25519 加 FN-DSA-512 的密钥签区块。用谷歌、苹果账号登录的账户（zkLogin）还没有抗量子的办法，Sui 的目标是 2027 年第一季度。"
     },
     "can": {
-     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Check that your tools can sign with ML-DSA-65.",
-     "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；先确认工具支持 ML-DSA-65。"
+     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. The Sui app on Ledger and the YubiKey signer cannot sign with ML-DSA-65 yet, so check your tools first.",
+     "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
     },
     "next": {
      "en": "Stage 5 would need new wallets to create post-quantum addresses by default.",
@@ -19846,20 +19939,23 @@
      "date": "2026-12-12",
      "type": "code",
      "grade": "primary",
-     "name": "PR #28900 merged: Move contracts can check ML-DSA-65 signatures. Protocol 147 turns it on for the devnet and testnet, not for mainnet.",
-     "zh": "合并 PR #28900：Move 合约可以验证 ML-DSA-65 签名。协议版本 147 在开发网和测试网打开它，主网没有。",
+     "name": "PR #28900 merged: Move contracts can check ML-DSA-65 signatures. The code sets it for every network but mainnet from protocol 147. Read on 25 December, only the devnet has it (protocol 148); the testnet, on 147, does not.",
+     "zh": "合并 PR #28900：Move 合约可以验证 ML-DSA-65 签名。代码写的是协议版本 147 起，除主网外都打开；12 月 25 日从链上读，只有开发网（148）有，测试网（147）还没有。",
      "status": {
-      "en": "Merged; devnet and testnet only",
-      "zh": "已合并；仅开发网和测试网"
+      "en": "Merged; devnet only",
+      "zh": "已合并；仅开发网"
      },
      "source_url": "https://github.com/MystenLabs/sui/pull/28900",
      "verified": true,
      "progress": false,
      "pq": "usability",
      "news": {
-      "en": "Sui contracts on its test networks can now check quantum-resistant ML-DSA-65 signatures; mainnet cannot yet.",
-      "zh": "Sui 测试网上的合约已能验证抗量子 ML-DSA-65 签名；主网还不能。"
-     }
+      "en": "Sui contracts on its developer network can now check quantum-resistant ML-DSA-65 signatures; testnet and mainnet cannot yet.",
+      "zh": "Sui 开发网上的合约已能验证抗量子 ML-DSA-65 签名；测试网和主网还不能。"
+     },
+     "extra_sources": [
+      "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
+     ]
     },
     {
      "date": "2026-12-16",
@@ -20110,7 +20206,7 @@
      "sui-foundation/sips"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "A Sui holder can move funds to a new ML-DSA-65 address, or keep the address and add an ML-DSA-65 key to it as an alias, with the official SDK or command line. The Slush wallet has a developer version; its public release is planned for January 2027.",
@@ -20250,6 +20346,13 @@
     {
      "label": "Sui blog: post-quantum signatures on mainnet",
      "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
+    },
+    {
+     "label": {
+      "en": "Sui docs: post-quantum signatures",
+      "zh": "Sui 文档：抗量子签名"
+     },
+     "url": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
     }
    ],
    "intro": {
@@ -20582,7 +20685,7 @@
      "hiero-ledger/hiero-improvement-proposals"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "closed_unmerged": [
     {
      "name": "HIP PR #1103",
@@ -20830,7 +20933,7 @@
    "code": {
     "repo": "XinFinOrg/XDPoSChain"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-24",
@@ -21240,7 +21343,7 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
@@ -22220,7 +22323,7 @@
      "crypto-org-chain/chain-main"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-28",
@@ -22451,7 +22554,7 @@
      "mantle-xyz/op-geth"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -22918,7 +23021,7 @@
      "0xPolygon/Polygon-Improvement-Proposals"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -23128,7 +23231,7 @@
      "gatechain/gatechain-docs"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -23376,7 +23479,7 @@
      "zh": "节点源代码自 2026 年 9 月 9 日起不公开"
     }
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-24",
@@ -23390,6 +23493,19 @@
       "zh": "没有可读的代码"
      },
      "source_url": "https://github.com/InjectiveFoundation/injective-core/releases"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "research",
+     "grade": "official",
+     "nothing_found": false,
+     "name": "Injective's website has a page on its post-quantum work: it is \"integrating ML-DSA-65\" for accounts and validators and designing key changes that keep the address. The page carries no date and names none.",
+     "zh": "Injective 官网有一页专讲抗量子工作：正在为账户和验证者接入 ML-DSA-65，并设计换密钥、不换地址的办法。这一页没有写发布日期，也没有给出时间。",
+     "status": {
+      "en": "In development; no date",
+      "zh": "开发中；没有日期"
+     },
+     "source_url": "https://injective.com/quantum-security"
     }
    ],
    "intro": {
@@ -23431,7 +23547,16 @@
    "agility_note": {
     "en": "Needs a chain upgrade; the proposal aims to keep existing addresses when account keys change.",
     "zh": "需要链升级；提案的目标是换账户密钥时地址不变。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": {
+      "en": "Injective: Quantum Security",
+      "zh": "Injective 官网：抗量子专页"
+     },
+     "url": "https://injective.com/quantum-security"
+    }
+   ]
   },
   {
    "id": "pi-network",
@@ -23529,12 +23654,16 @@
     "view_url": "https://minepi.com/blockexplorer"
    },
    "code": {
-    "repo": "PiNetwork/PiRC",
     "also": [
+     "PiNetwork/PiRC",
      "PiNetwork/SmartContracts"
-    ]
+    ],
+    "note": {
+     "en": "No public node repository found",
+     "zh": "未找到公开的节点代码库"
+    }
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "extra_sources": [
     {
      "label": "PiRC submissions from outside contributors mentioning post-quantum (e.g. #283, #372); none from the core team, none merged",
@@ -24121,7 +24250,7 @@
      "WhiteBIT-Exchange/wbt"
     ]
    },
-   "last_reviewed": "2026-12-23",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -24250,7 +24379,7 @@
    "code": {
     "repo": "MemeCore-Foundation/Go-MemeCore"
    },
-   "last_reviewed": "2026-12-23",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -24523,7 +24652,7 @@
      "okx/xlayer-docs"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -24810,7 +24939,7 @@
      "bitwaylabs/networks"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-11-27",
@@ -24896,8 +25025,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "The output type selects the algorithm: P2TR (classical) or P2MR (XMSS).",
-    "zh": "输出类型决定算法：P2TR（传统）或 P2MR（XMSS）。"
+    "en": "The output type selects the algorithm: P2TR (classical) or P2MR (XMSS). Adding a new scheme takes a hard fork, says the draft PIP-4.",
+    "zh": "输出类型决定算法：P2TR（传统）或 P2MR（XMSS）。要加新的算法，PIP-4 草案写明需要硬分叉。"
    },
    "note": {
     "en": "The fix for the last slot is in PR #569, not merged yet.",
@@ -25093,7 +25222,7 @@
      "pearl-research-labs/pips"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
     "en": "A holder can move coins to a P2MR address and spend them with an XMSS signature.",
@@ -25215,8 +25344,8 @@
      "break": null,
      "source": "https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss/src/xmss.cpp",
      "note": {
-      "en": "Built on the RFC 8391 reference code; the code comment says this set is not in RFC 8391. Stateful: 32 one-time slots per key and reusing an index breaks it; the last slot currently gives an invalid signature (issue #389). P2MR outputs only; the default stays P2TR.",
-      "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥 32 个一次性名额，重复使用编号会失效；目前最后一个名额签出的签名无效（议题 #389）。只用于 P2MR 输出；默认仍是 P2TR。"
+      "en": "Built on the RFC 8391 reference code; the code comment says this set is not in RFC 8391. Stateful: 32 one-time slots per key and reusing an index breaks it; the last slot currently gives an invalid signature (issue #389). P2TR scripts can check it too, but only P2MR has no elliptic-curve key path. The default stays P2TR.",
+      "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥 32 个一次性名额，重复使用编号会失效；目前最后一个名额签出的签名无效（议题 #389）。P2TR 的脚本里也能验，但只有 P2MR 没有椭圆曲线密钥这条路。默认仍是 P2TR。"
      },
      "since_source": "https://blockbook.pearlresearch.ai/api/v2/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53"
     }
@@ -28491,13 +28620,13 @@
     "zh": "博客给出分阶段计划。四个讨论帖是 GitHub Discussions，不是 FIP，其中日期只是计划，我们只展示、不评级。"
    },
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "Filecoin's official account restated its plan: Lotus connections already use hybrid post-quantum key exchange (transport only, not signatures) and an opt-in FEVM vault is designed. No FIP is merged.",
-    "zh": "Filecoin 官方账号重申计划：Lotus 连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的 FEVM 金库已设计。尚无 FIP 合并。",
+    "date": "2026-12-17",
+    "text": "A core developer opened FIPs pull request #1339, for signing addresses with post-quantum keys (f5). It has been ready for review since 21 December and is not merged.",
+    "zh": "核心开发者提交 FIPs PR #1339：给抗量子密钥用的签名地址（f5）。12 月 21 日转为待评审，尚未合并。",
     "pq": "core",
     "news": {
-     "en": "Filecoin restated its quantum-resistance plan: node connections already use hybrid key exchange; signatures are not changed yet.",
-     "zh": "Filecoin 重申抗量子计划：节点之间的连接已用混合密钥交换；签名尚未改变。"
+     "en": "A Filecoin core developer opened a draft proposal for quantum-resistant signing addresses (f5); not merged.",
+     "zh": "Filecoin 核心开发者提交了抗量子签名地址（f5）的提案草稿；未合并。"
     }
    },
    "milestones": [
@@ -28551,19 +28680,19 @@
      "date": "2026-12-11",
      "type": "research",
      "grade": "official",
-     "name": "Filecoin blog post on its post-quantum plan (roadmap to be shared in January 2027)",
-     "zh": "Filecoin 博客文章：抗量子计划（路线图将于 2027 年 1 月公布）",
+     "name": "Filecoin publishes its post-quantum plan: Lotus, its main node software, already uses hybrid post-quantum key exchange on its connections (transport only, not signatures), an opt-in vault contract is designed and hash-based prototypes are built. It aims to finish by the end of 2027; the roadmap is due in January.",
+     "zh": "Filecoin 公布抗量子计划：主节点软件 Lotus 的连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的金库合约已设计好，并做出基于哈希的原型。目标是 2027 年底前全部完成，路线图 1 月公布。",
      "status": {
-      "en": "Plan; roadmap not yet published",
-      "zh": "计划；路线图尚未公布"
+      "en": "Plan; vault designed, not live; roadmap due January 2027",
+      "zh": "计划；金库已设计、未上线；路线图 2027 年 1 月公布"
      },
      "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Filecoin published a blog on its quantum-resistance plan; a roadmap is due in January 2027.",
-      "zh": "Filecoin 发文介绍抗量子计划；路线图将于 2027 年 1 月公布。"
+      "en": "Filecoin published its quantum-resistance plan: node connections already use hybrid key exchange; signatures are not changed yet.",
+      "zh": "Filecoin 公布抗量子计划：节点之间的连接已用混合密钥交换；签名尚未改变。"
      }
     },
     {
@@ -28607,28 +28736,6 @@
       "en": "A Filecoin core developer opened a draft proposal for quantum-resistant signing addresses (f5); not merged.",
       "zh": "Filecoin 核心开发者提交了抗量子签名地址（f5）的提案草稿；未合并。"
      }
-    },
-    {
-     "date": "2026-12-21",
-     "type": "research",
-     "grade": "official",
-     "name": "The official Filecoin account restates its plan: core developers have added hybrid post-quantum key exchange to Lotus connections (a transport-layer change, not a signature), designed an opt-in FEVM vault and built hash-based prototypes. A roadmap is still to come.",
-     "zh": "Filecoin 官方账号重申计划：核心开发者已让 Lotus 连接用上混合抗量子密钥交换（传输层改动，不是签名），设计了可选的 FEVM 金库，并做出哈希原型。路线图待公布。",
-     "status": {
-      "en": "Plan; vault designed, not live; roadmap due January 2027",
-      "zh": "计划；金库已设计、未上线；路线图 2027 年 1 月公布"
-     },
-     "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
-     "verified": true,
-     "progress": false,
-     "pq": "core",
-     "news": {
-      "en": "Filecoin restated its quantum-resistance plan: node connections already use hybrid key exchange; signatures are not changed yet.",
-      "zh": "Filecoin 重申抗量子计划：节点之间的连接已用混合密钥交换；签名尚未改变。"
-     },
-     "extra_sources": [
-      "https://x.com/Filecoin/status/2135143754809909744"
-     ]
     }
    ],
    "unverified": [],
@@ -28666,7 +28773,7 @@
    "code": {
     "repo": "filecoin-project/lotus"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-02",
@@ -29155,7 +29262,7 @@
    "code": {
     "repo": "vechain/thor"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-02",
@@ -30003,7 +30110,7 @@
     "zh": "分三阶段，2027 年起，是目标而非承诺。"
    },
    "latest_step": {
-    "date": "2026-12",
+    "date": "2026-12-09",
     "text": "Provenance published its post-quantum migration plan: ML-DSA-65 for validator and account keys, in three phases from Q1 2027.",
     "zh": "Provenance 发布抗量子迁移计划：验证者和账户密钥改用 ML-DSA-65，分三个阶段，2027 年第一季度起。",
     "pq": "core",
@@ -30014,7 +30121,7 @@
    },
    "milestones": [
     {
-     "date": "2026-12",
+     "date": "2026-12-09",
      "type": "research",
      "grade": "official",
      "name": "Provenance Blockchain Post-Quantum Migration Plan (whitepaper by two Figure engineers): ML-DSA-65 for validator and account keys; Foundation phase Q1 2027, consensus Q2 2027, accounts from Q2 2027; timelines are targets, not commitments.",
@@ -30030,7 +30137,10 @@
      "news": {
       "en": "Provenance published a plan to move validator and account keys to quantum-resistant ML-DSA-65 during 2027.",
       "zh": "Provenance 公布计划：2027 年把验证者和账户密钥迁移到抗量子 ML-DSA-65。"
-     }
+     },
+     "extra_sources": [
+      "https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan"
+     ]
     }
    ],
    "unverified": [],
@@ -30039,7 +30149,8 @@
     "provenance-io org issues/PRs 'quantum': none relevant (one dependency bump)",
     "provenance-io/docs (cloned 2026-12-02): grepped post-quantum, quantum-resist, ML-DSA, Dilithium, SPHINCS, SLH-DSA, Falcon — one hit, the grants page topic above",
     "No separate proposal repository found; the chain uses on-chain governance",
-    "2026-12-16: provenance.io migration plan PDF read in full (11 pages, dated 9 Dec 2026)"
+    "2026-12-16: provenance.io migration plan PDF read in full (11 pages, dated Dec 2026)",
+    "2026-12-25: press release \"Figure & Provenance Blockchain Publish Post-Quantum Migration Plan\", NEW YORK, Dec. 09, 2026 (GLOBE NEWSWIRE), read in the copy on finviz.com; the original on globenewswire.com and Figure's investor page refuse automated reading"
    ],
    "sources": [
     "https://github.com/provenance-io/docs/blob/5c08f8b25f03f07a708495fa95452d7516ea64bf/ecosystem/funding-program/grants-program-details.md",
@@ -30059,7 +30170,7 @@
    "code": {
     "repo": "provenance-io/provenance"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-02",
@@ -30118,6 +30229,13 @@
     {
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
      "url": "https://github.com/provenance-io/cosmos-sdk/blob/9668a2b74846e06a82135de30ed3994dab002e0d/x/auth/ante/sigverify.go#L585"
+    },
+    {
+     "label": {
+      "en": "Figure's press release, dated 9 December 2026 (copy on Finviz)",
+      "zh": "Figure 的新闻稿，日期 2026-12-09（Finviz 转载）"
+     },
+     "url": "https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan"
     }
    ],
    "sig_sets": [
@@ -30604,7 +30722,7 @@
      "bttcprotocol/delivery"
     ]
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "checks": [
     {
      "date": "2026-12-02",

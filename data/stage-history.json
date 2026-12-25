@@ -318,9 +318,9 @@
     "date": "2026-11-28",
     "from": 0,
     "to": 1,
-    "en": "A Kaspa core developer opened KIP-22 as a Draft pull request; it hides keys only and is not merged.",
-    "zh": "Kaspa 核心开发者提交 KIP-22 的草稿 PR；只做公钥隐藏，尚未合并。",
-    "source_url": "https://github.com/kaspanet/kips/pull/48"
+    "en": "Raised from 0 to 1. The first step that counts is a core developer's prototype code for Falcon-512 signatures (pull request #761, 2025-11-15); it is not merged. KIP-22, which we cited first, only hides keys.",
+    "zh": "由 0 升为 1。算数的第一步是核心开发者 2025-11-15 提交的 Falcon-512 签名原型代码（PR #761），尚未合并。我们最初引用的 KIP-22 只做公钥隐藏。",
+    "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/761"
    }
   ],
   "cronos": [
@@ -470,9 +470,9 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
-    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，以及一份没有日期的路线图。当时还没有 ACP 或版本。",
-    "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
+    "en": "Raised from 0 to 1: an Ava Labs developer opened prototype code for post-quantum signatures (avalanchego #6480) on 2026-12-04. Ava Labs published a working proof of concept and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
+    "zh": "由 0 升为 1：Ava Labs 开发者 2026-12-04 提交抗量子签名的原型代码（avalanchego #6480），Ava Labs 2026-12-07 又发布可运行的概念验证和一份没有日期的路线图。当时还没有 ACP 或版本。",
+    "source_url": "https://github.com/ava-labs/avalanchego/pull/6480"
    }
   ],
   "ton": [
@@ -580,9 +580,9 @@
     "date": "2026-12-22",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. There is no LIP, date or released code.",
-    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。目前没有 LIP、日期或已发布的代码。",
-    "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
+    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. His first public step was a page on quantum resistance in the node's documentation, 2026-07-17. There is no LIP, date or released code.",
+    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。最早的公开动作是他 2026-07-17 写进节点文档的抗量子一页。目前没有 LIP、日期或已发布的代码。",
+    "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md"
    }
   ],
   "ozone-chain": [
