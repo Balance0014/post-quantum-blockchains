@@ -1440,7 +1440,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .check-l li{display:flex;align-items:center;gap:var(--sp-2);padding:7px var(--sp-2);border-radius:var(--r-sm);cursor:pointer;font-size:var(--t-sm)}
 .check-l li[aria-selected="true"]{background:var(--sunk)}@media (hover:hover){.check-l li:hover{background:var(--sunk)}}
 .check-l .cn{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.check-l .ct{color:var(--ink-3);font-size:var(--t-xs)}
+.check-l .ct{color:var(--ink-3);font-size:var(--t-xs);flex:none}
 .check-l li.cl-none{display:grid;gap:var(--sp-2);cursor:default;padding:var(--sp-3);white-space:normal;color:var(--ink-2)}@media (hover:hover){.check-l li.cl-none:hover{background:none}}
 .check-l li.cl-none a:not(.tok a){display:inline-flex;align-items:center;min-height:44px}.cl-none .tok a{position:relative}.cl-none .tok a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)} /* A12: links inside the sentence keep its line height; the hit area is around them */
 .check-l li.cl-h{cursor:default;padding:var(--sp-2) var(--sp-2) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;color:var(--ink-3)}@media (hover:hover){.check-l li.cl-h:hover{background:none}}
@@ -1485,6 +1485,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .dym a,.nf-q input,.nf-q .btn{min-height:44px}.dym a{display:inline-flex;align-items:center;gap:.3em}
 
   .check-l li[role=option]{min-height:44px;box-sizing:border-box}
+  .check-l li:has(.cl-w){flex-wrap:wrap;row-gap:2px}.check-l .cl-w{order:9;flex:1 0 100%;padding-left:28px;box-sizing:border-box;white-space:normal} /* why it matched, on its own line: beside the name it cut the name to one letter */
   /* a defined term in a section label: the dotted line stays under the word, the target is 44px */
   .scope-l .term{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px;border-bottom:0;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
   /* a source on its own line ("Source: github.com ↗"), in a list of sources or in a table cell: the line grows to 44px */

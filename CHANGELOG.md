@@ -17,7 +17,7 @@ Three people who had not worked on the site read it page by page on 25 December 
 - BNB Chain, Stellar, X Layer and Arc: contracts can check a post-quantum signature; holders still cannot use one to transfer. The home table, the Updates page and the milestones page now say both.
 - Types of posts on X no longer share a name with a stage.
 - Dots, colours and rings have a legend on the page that shows them. Popovers open beside the numbers they explain.
-- Search shows what each result is, and never says "nothing here" above a match.
+- Search shows what each result is, and never says "nothing here" above a match. On a phone the reason for a match has its own line; it used to cut the name to one letter.
 
 **Changed: images**
 
