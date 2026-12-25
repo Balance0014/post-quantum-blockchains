@@ -269,8 +269,8 @@
  },
  "zcash": {
   "today": {
-   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum transparent addresses on Android and iPhone since 3.23.0 (18 December).",
-   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum transparent addresses, on Android since 3.23.0 (18 December) and on iPhone since 3.23.1 (21 December).",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 有抗量子透明地址：安卓版从 3.23.0（12 月 18 日）起，iPhone 版从 3.23.1（12 月 21 日）起。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",

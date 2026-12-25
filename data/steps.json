@@ -415,7 +415,7 @@
    "path": {
     "3": {
      "date": "2025-11-25",
-     "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script#testnet",
+     "url": "https://testnet.explorer.nervos.org/transaction/0x631d9a6049fb1fc3790e89d9daf35abe535b5e754cd8c3404319319710f0b106",
      "zh": "SPHINCS+ 锁定脚本部署到公开测试网。",
      "en": "Deployed the SPHINCS+ lock script on the public testnet."
     }
@@ -627,7 +627,7 @@
     },
     "2": {
      "date": "2026-07-21",
-     "url": "https://github.com/near/NEPs/blob/master/neps/nep-0645.md",
+     "url": "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
      "zh": "签名标准 NEP-645 以草案合并，2026 年 12 月定稿。",
      "en": "The signature standard NEP-645 was merged as a draft and made final in December 2026."
     }
@@ -830,7 +830,7 @@
     },
     "3": {
      "date": "2026-11-26",
-     "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
+     "url": "https://www.sui.io/post-quantum",
      "zh": "测试网打开 ML-DSA-65 账户。",
      "en": "ML-DSA-65 accounts were switched on on testnet."
     }
@@ -1263,7 +1263,7 @@
     },
     "3": {
      "date": "2026-12-09",
-     "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+     "url": "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862297618",
      "zh": "测试网打开抗量子账户。",
      "en": "Post-quantum accounts were switched on on testnet."
     }
