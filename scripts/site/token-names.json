@@ -1,0 +1,42 @@
+{
+ "_about": "What readers call a coin that is not a chain, for the search boxes (scripts/site/search.js; 0.7.41: 泰达币 opened Cardano, one character from 艾达币). names: other names of the coins data/chains.json leaves out (not_listed), by CoinGecko id. more: coins outside that list which a search took for the chain one letter away (WBTC for BTC, MANA for MINA), by reason: [name, Chinese name, symbol, other names…]. Only what is certainly a token goes here: 柚子 is EOS (now Vaulta), a chain we have not listed, so it is answered as not found. tests/test_search.py reads this file.",
+ "reasons": {
+  "wrapped": {"en": "Wrapped or staked version of another coin", "zh": "别的币的包装版或质押版"}
+ },
+ "names": {
+  "tether": ["泰达币", "泰达", "泰达美元", "Tether USD", "USD Tether"],
+  "usd-coin": ["USDCoin", "美元币"],
+  "shiba-inu": ["Shiba", "柴犬币", "柴犬", "屎币"],
+  "pepe": ["佩佩", "佩佩蛙", "青蛙币"],
+  "official-trump": ["特朗普币", "特朗普", "川普币", "川普"],
+  "worldcoin-wld": ["世界币"],
+  "pancakeswap-token": ["Pancake", "薄饼", "煎饼"],
+  "tether-gold": ["泰达黄金"],
+  "pudgy-penguins": ["Pudgy", "胖企鹅"],
+  "mx-token": ["MEXC", "抹茶币"],
+  "bitget-token": ["Bitget"],
+  "leo-token": ["Unus Sed Leo"],
+  "paypal-usd": ["PayPal"],
+  "lido-dao": ["Lido"],
+  "curve-dao-token": ["Curve"],
+  "the-graph": ["Graph"],
+  "virtual-protocol": ["Virtuals"],
+  "jasmycoin": ["Jasmy"],
+  "world-liberty-financial": ["World Liberty"]
+ },
+ "more": {
+  "wrapped": [
+   ["Wrapped Bitcoin", "", "WBTC", "Wrapped BTC", "包装比特币"], ["Coinbase Wrapped BTC", "", "cbBTC"], ["Binance Bitcoin", "", "BTCB"], ["tBTC", "", ""], ["Lombard Staked BTC", "", "LBTC"],
+   ["SolvBTC", "", ""], ["FBTC", "", ""], ["Huobi BTC", "", "HBTC"], ["Wrapped Ether", "", "WETH", "Wrapped ETH", "Wrapped Ethereum", "包装以太坊"], ["Lido Staked Ether", "", "stETH", "Lido Staked ETH"], ["Wrapped stETH", "", "wstETH"],
+   ["Wrapped eETH", "", "weETH", "eETH"], ["Rocket Pool ETH", "", "rETH"], ["Coinbase Wrapped Staked ETH", "", "cbETH"], ["Wrapped Beacon ETH", "", "WBETH", "BETH"], ["Mantle Staked Ether", "", "mETH"],
+   ["Wrapped BNB", "", "WBNB"], ["Wrapped SOL", "", "WSOL"], ["Jito Staked SOL", "", "JitoSOL"], ["Marinade Staked SOL", "", "mSOL"], ["BlazeStake Staked SOL", "", "bSOL"], ["Binance Staked SOL", "", "BNSOL"], ["Jupiter Staked SOL", "", "JupSOL"],
+   ["Wrapped TRX", "", "WTRX"], ["Wrapped AVAX", "", "WAVAX"], ["Benqi Liquid Staked AVAX", "", "sAVAX"], ["Wrapped Matic", "", "WMATIC"], ["Wrapped POL", "", "WPOL"]
+  ],
+  "stablecoin": [["Binance USD", "", "BUSD"], ["Pax Dollar", "", "USDP"]],
+  "meme": [["Baby Doge Coin", "", "BABYDOGE", "Baby Doge"], ["Dogelon Mars", "", "ELON", "Dogelon"], ["Book of Meme", "", "BOME"], ["Peanut the Squirrel", "", "PNUT"], ["Fartcoin", "", ""], ["Turbo", "", ""], ["Melania Meme", "", "MELANIA"]],
+  "app": [
+   ["Maker", "", "MKR", "MakerDAO"], ["The Sandbox", "", "SAND", "Sandbox"], ["Decentraland", "", "MANA"], ["Axie Infinity", "", "AXS", "Axie"], ["Sushi", "", "", "SushiSwap", "寿司币", "寿司"], ["1inch", "", ""], ["Synthetix", "", "SNX"],
+   ["yearn.finance", "", "YFI", "Yearn"], ["Basic Attention Token", "", "BAT"], ["Balancer", "", "BAL"], ["Loopring", "", "LRC", "路印"], ["Jito", "", "JTO"], ["Trust Wallet Token", "", "TWT", "Trust Wallet"], ["STEPN", "", "GMT"]
+  ]
+ }
+}

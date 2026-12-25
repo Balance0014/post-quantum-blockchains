@@ -1728,7 +1728,7 @@ const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || 
 const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: "slh-dsa sphincs", hash: "hash xmss wots winternitz", other: "", none: "" };
 /* search: every box (the home "Check a coin" box, the table filter, the 404 page) uses PQSearch.find in search.js, which
    build_site.py puts in front of this file: the same words give the same chains in the same order on every page */
-const norm = PQSearch.norm, editDist = PQSearch.ed;
+const norm = PQSearch.norm, isAddr = PQSearch.isAddr;
 /* the coins with no page of their own and why (build_site.py puts them in front of this file): [rows, reasons] */
 const LEFT = typeof PQ_LEFT === "undefined" ? [[], []] : PQ_LEFT;
 /* the families by name, in both languages (格, 多变量, 哈希, lattice, multivariate), and the schemes a chain uses */
@@ -1744,18 +1744,11 @@ function find(q) {
 /* the listed chain a typed name means, by the same rule as Enter in the home box; null when it names none */
 const chainNamed = (t) => { const g = norm(t) && find(t).go; return (g && D.chains.find((c) => c.id === g.id && listed(c))) || null; };
 const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
-/* the keys a chain is known by, for "did you mean" when nothing matched */
-const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
 /* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
 /* the stage's name beside the number in a list of suggestions (it said "upgrading" even for a chain with nothing public) */
 const lineTag = (c) => `<span class="ln st">${esc(stageName(c.stage))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
-function suggest(q, cs) {
-  const n = norm(q);
-  if (n.length < 2) return [];
-  return (cs || D.chains.concat(D.watch || [])).map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
-    .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
-}
+const suggest = (q, cs) => PQSearch.suggest(cs || D.chains.concat(D.watch || []), q);
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
 const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
@@ -2156,16 +2149,20 @@ function tableBody() {
   /* a search Enter could not open (several exact matches, or only guesses): "Did you mean" and the first three, on top */
   if (rows.length && norm(state.q)) {
     const r = find(state.q);
-    if (state.dym || (!r.exact && !r.go && r.hits[0].tier === 5)) html = `<tr class="dymrow"><td colspan="7">${dymHTML(rows.slice(0, 3))}</td></tr>` + html;
+    if (r.token) html = `<tr class="dymrow"><td colspan="7"><b>${esc(leftText(r.token))}</b> ${rulesLink()}</td></tr>` + html;
+    else if (state.dym || (!r.exact && !r.go && r.hits[0].tier === 5)) html = `<tr class="dymrow"><td colspan="7">${dymHTML(rows.slice(0, 3))}</td></tr>` + html;
   }
   if (!rows.length) {
     const sug = state.q.trim() ? suggest(state.q) : [];
     const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<button type="button" class="link-btn" data-suggest="${esc(name(c))}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></button>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
     /* a search that only a project pending listing answers: the table never holds it, so say so and link to its page, not a bare "no results" */
-    const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
+    const fh = state.q.trim() ? find(state.q).hits : [];
+    let wh = fh.map((h) => h.c).filter((c) => c.listing).slice(0, 5);
     const wn = watchRows().length;
-    /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing */
-    const hid = state.q.trim() && !wh.length ? find(state.q).hits.filter((h) => h.tier < 5 && listed(h.c)).map((h) => h.c) : [];
+    /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing.
+       0.7.41: a project pending listing that shares a word of the name (Quantum Bitcoin for "bitcoin") does not speak for the chain in the table */
+    const hh = fh.filter((h) => h.tier < 5 && listed(h.c)), hid = hh.length && !fh.some((h) => h.c.listing && h.tier < hh[0].tier) ? hh.map((h) => h.c) : [];
+    if (hid.length) wh = [];
     const body = hid.length ? `<b>${esc(L("nf_hid")(hid.length))}</b><span class="hid">${hid.slice(0, 3).map((c) => chainLink(c)).join(" ")}</span>` : !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}${hid.length ? `<button type="button" class="btn" data-unfilter>${esc(L("nf_unf"))}</button>` : `<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button>`}</div></td></tr>`;
   }
@@ -2611,8 +2608,7 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
 const tokenOf = (q) => (q.trim() ? find(q).token : null);
-/* 0.7.31: someone pastes an address (or a key) into a coin search: the search says where it can be checked, never repeats it and never puts it in a link */
-const isAddr = (q) => /^\s*(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{50,})\s*$/i.test(q);
+/* 0.7.31: someone pastes an address (or a key) into a coin search (isAddr): the search says where it can be checked, never repeats it and never puts it in a link */
 const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))} →</a></span>`;
 const rulesLink = () => `<a class="nf-rules" href="${href("listing/")}">${esc(L("nf_rules"))} →</a>`;
 /* a coin the data leaves out: why it has no page */
@@ -2620,6 +2616,10 @@ const leftText = (tk) => {
   const zh = lang === "zh", n = zh && tk[1] ? tk[1] : tk[0], s = tk[2] ? (zh ? `（${tk[2]}）` : ` (${tk[2]})`) : zh && /[A-Za-z0-9]$/.test(n) ? " " : "";
   return tk[4] ? L("nf_closed")(n, s, tk[4][zh ? 1 : 0]) : L("nf_token")(n, s, LEFT[1][tk[3]][zh ? 1 : 0]);
 };
+/* the same, above a list that also holds chains whose names start with it ("quant": Quant is a token, QuantumCoin a chain) */
+const leftRow = (tk) => `<li class="cl-none" role="presentation"><b>${esc(leftText(tk))}</b><span>${rulesLink()}</span></li>`;
+/* one line for a name typed where a chain is picked (compare, the image maker) that is no chain to pick */
+const pickSay = (t) => { const tk = tokenOf(t); return tk ? leftText(tk) : isAddr(t) ? L("nf_addr") : L("mk_bad")(t.slice(0, 40)); };
 const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(leftText(tk))}</b><span>${rulesLink()}</span>${tokHint()}` : notFoundPlain(q, dym); };
 /* every match is a guess, and none clear enough for Enter to open ("QOM" is one letter from QOR): say the name has no page before guessing */
 /* the words of a chain's algorithm or labels a search found it by: shown beside its name, so the row says why it is there */
@@ -3025,7 +3025,7 @@ let DD_N = 0;
    when none is left; menuPlace fixes a list to the screen under its field (above it when there is more room there). */
 function menuNav(o) {
   let act = -1, typed = "", typedAt = 0;
-  const mark = (i, scroll = true) => { const os = o.opts(); act = os.length ? Math.max(0, Math.min(i, os.length - 1)) : -1;
+  const mark = (i, scroll = true) => { const os = o.opts(); act = os.length && i != null ? Math.max(0, Math.min(i, os.length - 1)) : -1;
     o.all().forEach((x) => x.classList.remove("act")); o.field().setAttribute("aria-activedescendant", act < 0 ? "" : os[act].id);
     if (act >= 0) { os[act].classList.add("act"); if (scroll) os[act].scrollIntoView({ block: "nearest" }); } };
   const key = (e) => {
@@ -3050,10 +3050,13 @@ const optMark = (o) => { const c = o && o.dataset.c && chainById(o.dataset.c); r
    finds Bitcoin and "kas" puts Kaspa before Akash; anything else is matched by its words. cs: the chains with the words each is known by, on a
    page that does not carry the whole list */
 const menuFind = (os, raw, none, hay, of, cs) => { const t = PQSearch.norm(raw); let n = 0;
-  const pos = t && of && os.some((x) => of(x)) ? new Map((cs ? PQSearch.find(cs, raw, { lang }) : find(raw)).hits.filter((h) => h.tier < 6).map((h, i) => [h.c.id, i])) : null;
+  const r = t && of && os.some((x) => of(x)) ? (cs ? PQSearch.find(cs, raw, { lang, tokens: LEFT[0] }) : find(raw)) : null, pos = r && new Map(r.hits.filter((h) => h.tier !== 6).map((h, i) => [h.c.id, i]));
   os.forEach((x) => { const on = !t || (pos ? pos.has(of(x)) : hay(x).includes(t)); x.hidden = !on; n += on; });
   if (of && os.length) { const at = (x) => (pos && !x.hidden ? pos.get(of(x)) : 1e6); os.map((x, i) => [x, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).forEach(([x]) => x.parentNode.appendChild(x)); }
-  if (none) { none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(raw.trim()); } return n; };
+  const tk = r && r.token; /* 0.7.41: a token is said to be one, as in the home page's box */
+  if (none) { none.hidden = n > 0 && !tk; none.textContent = tk ? leftText(tk) : n ? "" : L("pk_none")(raw.trim()); }
+  /* sure: the first option may be taken by Enter; a list of near misses alone waits for the reader to choose (泰达币 + Enter added Cardano) */
+  return { n, sure: !r || !!r.go || (!tk && r.hits.some((h) => h.tier < 4)) }; };
 const menuPlace = (anchor, pop) => {
   const r = anchor.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
   pop.classList.toggle("dd-up", up);
@@ -3101,9 +3104,9 @@ function ddSelect(sel) {
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
   const place = () => menuPlace(btn, pop);
   const isOpen = () => !pop.hidden;
-  const narrow = () => { menuFind([...list.querySelectorAll("[role=option]")], q.value, none, (o) => PQSearch.norm(o.textContent));
+  const narrow = () => { const { sure } = menuFind([...list.querySelectorAll("[role=option]")].sort((a, b) => a.dataset.i - b.dataset.i), q.value, none, (o) => PQSearch.norm(o.textContent), ...(sel.hasAttribute("data-chains") ? [(o) => sel.options[+o.dataset.i].value, D.pick] : []));
     list.querySelectorAll("ul[role=group]").forEach((g) => { g.parentElement.hidden = !g.querySelector("[role=option]:not([hidden])"); });
-    mark(0); };
+    mark(sure ? 0 : null); };
   const onMove = () => { if (isOpen() && !sheet) place(); };
   const open = () => {
     if (isOpen()) return; sheet = ddSheet(); build(); pop.classList.toggle("dd-sheet", sheet); pop.style.cssText = "";
@@ -3166,9 +3169,9 @@ function ddCombo(inp) {
       return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}"${o.dataset.c ? ` data-c="${esc(o.dataset.c)}"` : ""} aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}>${optMark(o)}<span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join("")); its = [...list.children];
     pop.hidden = false; inp.setAttribute("aria-expanded", "true"); menuPlace(inp, pop);
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove); };
-  const narrow = () => { if (!isOpen()) open(); menuFind(its, inp.value, none, (o) => PQSearch.norm(o.textContent), (o) => o.dataset.c); menuPlace(inp, pop);
+  const narrow = () => { if (!isOpen()) open(); const { sure } = menuFind(its, inp.value, none, (o) => PQSearch.norm(o.textContent), (o) => o.dataset.c); menuPlace(inp, pop);
     const t = PQSearch.norm(inp.value), os = opts(), ex = os.findIndex((o) => PQSearch.norm(o.dataset.v) === t || PQSearch.norm(o.textContent) === t);
-    nav.mark(Math.max(0, ex), true); }; /* the option typed in full is the one Enter takes, else the first that matches */
+    nav.mark(ex >= 0 ? ex : sure ? 0 : null, true); }; /* the option typed in full is the one Enter takes, else the first that matches */
   /* the box is left (as Enter in the browser's own list does), which commits the value: the browser's change event when it fires,
      else one of ours; so a page that redraws itself on the change never redraws twice */
   const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; inp.value = o.dataset.v; close();
@@ -3411,7 +3414,7 @@ function initCheckList() {
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    setHTML(ul, (onlyGuess(r) && !isAddr(inp.value) && !PQ_WORDS.test(inp.value) && !r.hits.some((h) => h.tier === 6) ? unlisted(inp.value) : "") + head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo")(inp.value.trim().slice(0, 20)))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${i >= nNamed && hayWord(c, inp.value) ? `<span class="cl-w">${esc(hayWord(c, inp.value))}</span>` : ""}${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
+    setHTML(ul, (r.token ? leftRow(r.token) : onlyGuess(r) && !isAddr(inp.value) && !PQ_WORDS.test(inp.value) && !r.hits.some((h) => h.tier === 6) ? unlisted(inp.value) : "") + head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo")(inp.value.trim().slice(0, 20)))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${i >= nNamed && hayWord(c, inp.value) ? `<span class="cl-w">${esc(hayWord(c, inp.value))}</span>` : ""}${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
@@ -4173,9 +4176,9 @@ function pickInit(root, onPick) {
   const vis = () => [...ul.children].filter((o) => !o.hidden);
   /* the site's one picker (menuNav, menuFind): the same keys and search as every other list the site opens */
   const nav = menuNav({ opts: vis, all: () => os, field: () => inp, find: () => true, pick: (o) => choose(o), close: (r) => close(r) }), mark = nav.mark;
-  const narrow = () => { const n = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent), k === "xc" ? (o) => o.dataset.xc : null, cs);
+  const narrow = () => { const { n, sure } = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent), k === "xc" ? (o) => o.dataset.xc : null, cs);
     sr.textContent = n ? L("pk_n")(n) : "";
-    mark(0); };
+    mark(sure ? 0 : null); };
   const isOpen = () => !p.hidden;
   /* the list stays inside the page: near the right edge it moves left (0.7.34: opening it slid the whole page sideways) */
   const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
@@ -4614,7 +4617,7 @@ function renderData() {
     ${tocNav(L("dp_toc"))}
     ${credH}
     ${H("embed", L("emb_h"))}<p>${esc(L("emb_p"))}</p>
-    <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c">${opts}</select></label>
+    <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c" data-chains>${opts}</select></label>
       <div class="seg" role="group" aria-label="${esc(L("emb_lang"))}">${["en", "zh"].map((l) => `<button type="button" data-elang="${l}" lang="${l === "zh" ? "zh-Hans" : "en"}" aria-pressed="${l === lang}">${l === "zh" ? "中文" : "English"}</button>`).join("")}</div>
       <div class="seg" role="group" aria-label="${esc(L("emb_fmt"))}">${["md", "html"].map((f) => `<button type="button" data-efmt="${f}" aria-pressed="${f === "md"}">${f === "md" ? "Markdown" : "HTML"}</button>`).join("")}</div></div>
     <div id="emb-b">${embedOne(first, embURLs(first.id), lang, "md")}</div>
@@ -5849,7 +5852,7 @@ function bindScatter() {
 /* a name's search form: no accents or case, ß as ss, and ue/oe/ae folded to u/o/a so Hülsing, Huelsing and Hulsing meet */
 const deKey = (s) => String(s || "").replace(/ß/g, "ss").replace(/([AaOoUu])\u0308/g, "$1").replace(/[äÄ]/g, "a").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u");
 const wordDist = (w, t) => { const a = w.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u"), b = t.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
-  return Math.min(editDist(a, b, 3), b.length > a.length ? editDist(a, b.slice(0, a.length), 3) : 9); };
+  return Math.min(PQSearch.ed(a, b, 3), b.length > a.length ? PQSearch.ed(a, b.slice(0, a.length), 3) : 9); };
 const nameKey = (s) => deKey(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
 function renderDesigners() {
   chrome("designers");
@@ -6974,7 +6977,7 @@ function renderCompare() {
   enterCommits(document.getElementById("cmp-q"));
   document.getElementById("cmp-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = document.getElementById("cmp-full"), more = c && !ids.includes(c.id);
     if (more && ids.length < 4) { cmpNext = ddFine(); go([...cmpIds, c.id]); return; }
-    say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : L("mk_bad")(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
+    say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : pickSay(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
   document.getElementById("cmp-q").addEventListener("input", () => { document.getElementById("cmp-full").hidden = true; });
   if (cmpNext) { cmpNext = false; document.getElementById("cmp-q").focus({ preventScroll: true }); } /* the next name can be typed at once */
   document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => cmpOut(b.dataset.rm, () => go(cmpIds.filter((x) => x !== b.dataset.rm)))));
@@ -7302,7 +7305,7 @@ function renderMake() {
   $("mk-none-go").addEventListener("click", () => { $("mk-scope").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); const q = $("mk-q"); if (q && q.offsetParent) q.focus({ preventScroll: true }); });
   enterCommits($("mk-q")); enterCommits($("mk-dz"));
   $("mk-q").addEventListener("input", () => { $("mk-q-n").textContent = ""; });
-  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : c && !mkCan(st2.k, c.id) ? L("mk_said_no")(name(c), "") : ""; if (!c || !mkCan(st2.k, c.id)) return;
+  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? pickSay(t) : c && !mkCan(st2.k, c.id) ? L("mk_said_no")(name(c), "") : ""; if (!c || !mkCan(st2.k, c.id)) return;
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (MK.max[st2.k] === 1 ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); step = true; draw(); }, 350); });
   /* a browser that will not download or copy (an app's own browser, as inside X or Telegram, or a copy that was refused): the finished picture is shown as an image, which a long press can save */
@@ -7358,12 +7361,12 @@ function fdFind(q) {
   const r0 = PQSearch.find(chains, q, { lang, hay: fdHay, tokens: LEFT[0] }), named = r0.hits.filter((h) => h.tier < 6);
   const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0;
   const pr = PQSearch.find(fdPages(), q, { lang }), guess = onlyGuess(r0) && !pr.exact && pr.hits.every((h) => h.tier >= 5) && !PQ_WORDS.test(q) && !isAddr(q);
-  const pages = guess ? [] : pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4); /* a page that is itself a guess is no answer to a coin's name */
+  const pages = guess || (r0.token && !pr.exact) ? [] : pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4); /* a page that is itself a guess is no answer to a coin's name */
   /* C12: a word that only turns up in chains' algorithm text (数据, 抗量子, changes) lists no coins when a page answers it or it is
      the subject of the whole site; a page that matches comes before chains that only half match */
   const loose = pages.length > 0 || PQ_WORDS.test(q), cs = (loose ? named.filter((h) => h.tier < 5) : r.hits).map((h) => h.c); /* and no "did you mean" coin */
   const pagesFirst = pages.length > 0 && !(r0.exact > 0) && (pr.exact > 0 || !named.length || named[0].tier >= 3);
-  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, guess, q };
+  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, guess, token: r0.token, q };
 }
 const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
   : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}${watching(c) ? `<span class="fd-w">${esc(L("fd_watch"))}</span>` : ""}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
@@ -7377,7 +7380,7 @@ function fdDraw() {
   if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFound(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
   const pgs = () => { if (r.pages.length) { h += head(L("fd_pages")); r.pages.forEach((p) => { h += fdRow(rows.length, p, true); rows.push(p.url); }); } };
   if (r.pagesFirst) pgs();
-  if (r.guess) h += unlisted(q);
+  if (r.token) h += leftRow(r.token); else if (r.guess) h += unlisted(q);
   if (r.chains.length) { h += head(!norm(q) ? L("fd_big") : r.dym ? L("dym").replace(/[:：]\s*$/, "") : L("fd_chains")); r.chains.forEach((c) => { h += fdRow(rows.length, c, false); rows.push(chainURL(c.id)); }); }
   if (r.more) { const all = href("") + "#chains?q=" + encodeURIComponent(q.trim().slice(0, 80)); h += `<li id="fd-o${rows.length}" role="option" aria-selected="false" class="cl-all" data-url="${esc(all)}">${esc(L("cl_all")(r.more))} <span aria-hidden="true">→</span></li>`; rows.push(all); }
   if (!r.pagesFirst) pgs();

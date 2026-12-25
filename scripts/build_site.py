@@ -127,9 +127,41 @@ def fail_script(texts):
 # The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
 SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
 
-# The 404 page's search, without app.js: PQSearch.find as on every page, plus suggest and PQ_WORDS as in scripts/site/app.js.
+def search_hay(v):
+    """A chain's algorithm text and labels as PQSearch.find reads them (hayText in app.js): what the text says in each language, then a label each."""
+    return '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
+                     *[FAM_WORDS.get(f, '') for f in v['fam']], *[SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])
+
+
+def search_tokens(data, mrank):
+    """(rows, reasons) of the coins that are not chains, for PQSearch.find: the data's not_listed, then scripts/site/token-names.json
+    (their other names, and tokens outside that list whose symbol is one letter from a chain's: WBTC, MANA)."""
+    names = json.loads((Path(__file__).resolve().parent / 'site' / 'token-names.json').read_text(encoding='utf-8'))
+    why = {k: [v['en'], v['zh']] for k, v in {**data['not_listed_reasons'], **names['reasons']}.items()}
+    rows, reasons = [], []
+
+    def add(en, zh, sy, reason, note, also):
+        if why[reason] not in reasons:
+            reasons.append(why[reason])
+        row = [en, zh if zh != en else '', sy, reasons.index(why[reason]), note or 0, also]
+        while len(row) > 4 and not row[-1]:
+            row.pop()
+        rows.append(row)
+
+    for x in sorted(data.get('not_listed', []), key=lambda x: mrank.get(x['coingecko_id']) or 9999):
+        note = [x['note']['en'], x['note']['zh']] if x['reason'] == 'no_public_network' and x.get('note') else 0
+        # an English page does not write a Chinese ticker; the name still finds it
+        add(x.get('name_en') or x['name'], x['name'], '' if CJK.search(x['symbol']) else x['symbol'], x['reason'], note, names['names'].get(x['coingecko_id'], []))
+    for reason, more in names['more'].items():
+        for en, zh, sy, *also in more:
+            add(en, zh, sy, reason, 0, also)
+    return rows, reasons
+
+
+# The 404 page's search, without app.js: PQSearch.find and .suggest as on every page, plus PQ_WORDS as in scripts/site/app.js.
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
+
 NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
@@ -141,11 +173,8 @@ var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.styl
 function big(){var h=s.getBoundingClientRect().height;d.classList.toggle("bt",h>14||parseFloat(getComputedStyle(d).fontSize)>=24);d.classList.toggle("bx",h>12)}big();addEventListener("resize",big)})()"""
 NF_JS = r"""
 var zh=location.pathname.indexOf(B+"zh/")===0,T=X[zh?"zh":"en"],home=B+(zh?"zh/":"");
-var norm=PQSearch.norm,ed=PQSearch.ed,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h},tokens:K})};
-C.forEach(function(c){c.k=[c.name,c.zh_name,c.ticker,c.id].concat(c.aliases,c.pinyin).filter(Boolean).map(norm)});
-function suggest(n){if(n.length<2)return[];var lim=Math.min(3,Math.max(1,Math.floor(n.length/3)));
-return C.map(function(c){return[c,Math.min.apply(null,c.k.map(function(k){return Math.min(ed(n,k,3),k.length>n.length?ed(n,k.slice(0,n.length),3):9)}))]})
-.filter(function(x){return x[1]<=lim}).sort(function(a,b){return a[1]-b[1]||(a[0].rank||999)-(b[0].rank||999)}).slice(0,3).map(function(x){return x[0]})}
+var norm=PQSearch.norm,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h},tokens:K})};
+function suggest(q){return PQSearch.suggest(C,q)}
 var PQ=/抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function dym(r,list){if(!list.length)return;var s=el("span","dym",T.nf_dym);list.forEach(function(c){s.appendChild(document.createTextNode(" "));
@@ -154,19 +183,22 @@ if(c.icon){m.src=B+"assets/icons/"+c.id+".png";m.alt="";m.width=m.height=16}else
 a.appendChild(m);a.appendChild(el("span",null,nm));if(c.ticker&&c.ticker.toUpperCase()!==nm.toUpperCase())a.appendChild(el("span","mono",c.ticker));s.appendChild(a)});r.appendChild(s)}
 document.querySelectorAll(".nf-q").forEach(function(f){var i=f.querySelector("input"),r=f.parentNode.querySelector(".nf-r");
 var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";w=w.replace(/\.html?$/,"").replace(/[-_]+/g," ").slice(0,40);
-if(w&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;
-/* a mistyped chain address: offer the closest chain names straight away (C8: by name or ticker only, never a loose match on the text, so "not a chain" suggests nothing) */
-dym(r,suggest(norm(w)))}
+/* a mistyped chain address: offer the closest chain names straight away (C8: by name or ticker only, never a loose match on the text, so "not a chain" suggests nothing).
+With none, the box stays empty: "/en/" is no chain, and what was typed after a leftover "nothing" found nothing */
+var at=find(w),near=at.exact?at.hits.filter(function(h){return h.tier<2}).slice(0,3).map(function(h){return h.c}):at.token?[]:suggest(w);
+if(near.length&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;dym(r,near)}
+/* the first press in the box selects what is in it, so typing replaces it */
+var fresh=1;i.addEventListener("focus",function(){fresh=1;i.select()});i.addEventListener("click",function(){if(fresh)i.select();fresh=0});
 f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),n=norm(q);r.textContent="";
-if(/^(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{50,})$/i.test(q)){r.appendChild(el("b",null,T.nf_addr));r.appendChild(document.createTextNode(" "));var ad=el("a",null,T.ac_go+" →");ad.href=home+"quantum-address-check/";r.appendChild(ad);return}
+if(PQSearch.isAddr(q)){r.appendChild(el("b",null,T.nf_addr));r.appendChild(document.createTextNode(" "));var ad=el("a",null,T.ac_go+" →");ad.href=home+"quantum-address-check/";r.appendChild(ad);return}
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
-if(res.hits.length){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
+if(res.hits.length&&!res.token){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
 function rules(){var a=el("a","nf-rules",T.nf_rules+" →");a.href=home+"listing/";r.appendChild(document.createTextNode(" "));r.appendChild(a)}
 if(res.token){var tt=res.token,w4=tt[4],nm=zh&&tt[1]?tt[1]:tt[0],sy=tt[2]?(zh?"（"+tt[2]+"）":" ("+tt[2]+")"):(zh&&/[A-Za-z0-9]$/.test(nm)?" ":"");
 r.appendChild(el("b",null,(w4?T.nf_closed.replace("{note}",w4[zh?1:0]):T.nf_token.replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].charAt(0).toLowerCase()+R[tt[3]][0].slice(1))).replace("{n}",nm).replace("{s}",sy)));rules()}
 else{var idea=PQ.test(q);r.appendChild(el("b",null,(idea?T.nf_none:T.nf_no).replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
-if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(n));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
+if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(q));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
 var tk=el("span","tok"),U=["ethereum","solana","bnb-chain"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
@@ -3979,20 +4011,10 @@ def main():
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
     # Every coin the data leaves out (not_listed: tokens, and a network nobody outside can reach yet): a search for one says why it has no
-    # page instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons, and for
-    # a closed network its note as [English, Chinese]]; the reasons are [English, Chinese] pairs, each once. They travel in app.js
-    # (every page's search boxes) and inline in the 404 page.
-    tok_reasons, tokens = [], []
-    for x in sorted(data.get('not_listed', []), key=lambda x: mrank.get(x['coingecko_id']) or 9999):
-        en, zh = x.get('name_en') or x['name'], x['name']
-        sy = '' if CJK.search(x['symbol']) else x['symbol']  # an English page does not write a Chinese ticker; the name still finds it
-        r = [data['not_listed_reasons'][x['reason']]['en'], data['not_listed_reasons'][x['reason']]['zh']]
-        if r not in tok_reasons:
-            tok_reasons.append(r)
-        row = [en, zh if zh != en else '', sy, tok_reasons.index(r)]
-        if x['reason'] == 'no_public_network' and x.get('note'):
-            row.append([x['note']['en'], x['note']['zh']])
-        tokens.append(row)
+    # page instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons, for
+    # a closed network its note as [English, Chinese] (else 0), and the other names readers use]; the reasons are [English, Chinese] pairs,
+    # each once. They travel in app.js (every page's search boxes) and inline in the 404 page.
+    tokens, tok_reasons = search_tokens(data, mrank)
 
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
@@ -4179,7 +4201,7 @@ def main():
         if archs:
             pages.append((lang, 'verify/', dict(common, page='verify', chains=[], **verify_rows(archs)),
                           t['vf_title'] + t['title_tail'], '', None))
-        pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
+        pick = [{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'rank')}, **{k: v[k] for k in ('aliases', 'pinyin') if v[k]}} for v in views]  # aliases, pinyin: the badge's chain list is searched as every other box
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
               'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
@@ -4573,8 +4595,7 @@ def main():
                 f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a></div></section>')
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
     nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')}, 'icon': bool(v.get('icon')),
-                           'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
-                                          *[FAM_WORDS.get(f, '') for f in v['fam']], *[SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
+                           'h': search_hay(v)} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records
     (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'rv': v.get('reviewed'), 'lt': ({'date': x['date'], **{k: (x.get('news') or {}).get(k) or x[k] for k in ('en', 'zh')}} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_no', 'nf_why', 'nf_rules', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token', 'nf_closed', 'nf_addr', 'ac_go')} for l in ('en', 'zh')}, ensure_ascii=False)
