@@ -340,7 +340,7 @@ const UI = {
     dz_pub: "Published", dz_drafting: "Standard still being drafted",
     dz_other_h: "Every other submission, by round, newest first", dz_ann: (d) => `Announced ${d}`, dz_closed: (d) => `Call closed ${d}`, dz_gsrc: { on3: "NIST news, 2026", on2: "NIST IR 8528", on1: "NIST news, 2023", r3f: "NIST IR 8309", r3a: "NIST news, 2020", r2: "NIST news, 2019", r1: "NIST round 1 page" }, dz_people: (n) => `${n} people`,
     dz_step: { standard: "Chosen as a standard", on3: "Additional call: round 3, being evaluated now", r3f: "Original call: round 3 finalist", r3a: "Original call: round 3 alternate", on2: "Additional call: got as far as round 2", r2: "Original call: got as far as round 2", on1: "Additional call: round 1", r1: "Original call: round 1", wd: "Withdrawn" },
-    dz_kem: "Encryption submission with a signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
+    dz_kem: "Encryption submission, signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
     dz_src: "NIST page", dz_use: "Chains that use, test or propose it", dz_use0: "None listed yet", dz_dl: "Download the list (JSON)",
     sz_h: "Post-quantum signatures: how large are the public key and the signature",
     sz_note: "Post-quantum public key and signature sizes (not full transaction size).",
@@ -2164,7 +2164,7 @@ function tableBody() {
     const wn = watchRows().length;
     /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing.
        0.7.41: a project pending listing that shares a word of the name (Quantum Bitcoin for "bitcoin") does not speak for the chain in the table */
-    const hh = fh.filter((h) => h.tier < 5 && listed(h.c)), hid = hh.length && !fh.some((h) => h.c.listing && h.tier < hh[0].tier) ? hh.map((h) => h.c) : [];
+    const hh = fh.filter((h) => h.tier < 5 && !h.c.listing), hid = hh.length && !fh.some((h) => h.c.listing && h.tier < hh[0].tier) ? hh.map((h) => h.c) : [];
     if (hid.length) wh = [];
     const body = hid.length ? `<b>${esc(L("nf_hid")(hid.length))}</b><span class="hid">${hid.slice(0, 3).map((c) => chainLink(c)).join(" ")}</span>` : !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="6" class="empty"><div class="ei">${body}${hid.length ? `<button type="button" class="btn" data-unfilter>${esc(L("nf_unf"))}</button>` : `<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button>`}</div></td></tr>`;
@@ -6093,7 +6093,7 @@ function renderOfficial() {
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}
-        <div class="ld-ticks" aria-hidden="true">${Array.from({ length: span + 1 }, (_, k) => `<i style="left:${tx(`${ya + k}-01-01`)}%;width:${(100 / span).toFixed(2)}%">${k < span ? `<b>${ya + k}</b>` : ""}</i>`).join("")}</div>
+        <div class="ld-ticks" aria-hidden="true">${Array.from({ length: span + 1 }, (_, k) => `<i style="left:${tx(`${ya + k}-01-01`)}%${k < span ? `;width:${(100 / span).toFixed(2)}%"><b>${ya + k}</b>` : '">'}</i>`).join("")}</div>
         <div class="ld-row ld-head" aria-hidden="true"></div>
         ${LD.rows.map(rowHTML).join("")}
         <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>
