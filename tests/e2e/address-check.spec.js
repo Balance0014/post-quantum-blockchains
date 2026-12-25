@@ -5,7 +5,7 @@
 // an address here instead of repeating it.
 const fs = require('fs');
 const path = require('path');
-const { test, expect, SITE } = require('./helpers');
+const { test, expect, SITE, ORIGIN, brokenPage } = require('./helpers');
 
 const read = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'utf8'));
 const CASES = read('address_cases.json').cases;
@@ -208,6 +208,24 @@ test.describe('The address check', () => {
     expect(all).toContain(U.shnote[lang]);
     await page.keyboard.press('Escape');
     await expect(pop).toBeHidden();
+  });
+
+  test('When this page breaks, the page and the kind of error are counted, and the address is in nothing that goes out or stays (0.7.41)', async ({ page, u }) => {
+    const c = by('p2pkh-twin');
+    await answer(page, c.id);
+    // both errors carry the address in their text, one of them thrown and one a promise nobody caught
+    const { p, sent, counts } = await brokenPage(page, ['assets/address.js', 'document.addEventListener("submit",function(){var v=document.getElementById("adr-in").value;setTimeout(function(){throw new TypeError("cannot read "+v)},300);Promise.reject(new RangeError(v))},true)']);
+    await p.goto(u('quantum-address-check/'));
+    await check(p, c.input);
+    await expect(title(p)).toBeVisible();
+    const at = (k) => ({ location: `${SITE}_/err/${k}/${u('quantum-address-check/')}`, referrer: `${ORIGIN}/` });
+    await expect.poll(() => counts.map((x) => JSON.stringify(x)).sort()).toEqual([at('range'), at('type')].map((x) => JSON.stringify(x)));
+    const mine = sent.filter((s) => !HOSTS.some((h) => s.startsWith(h))); // the sources the page names do get the address
+    expect(mine.some((s) => s.includes('/_/err/'))).toBe(true);
+    expect(mine.join('\n').toLowerCase()).not.toContain(c.input.toLowerCase());
+    await expect(p.locator('.errbar a')).toHaveAttribute('href', /site-problem/);
+    expect((await elsewhere(p)).toLowerCase(), 'nor in the report link, nor in this browser').not.toContain(c.input.toLowerCase());
+    await p.close();
   });
 
   test('With the keyboard alone: into the box, Enter, and focus is on the result', async ({ page, u, phone, lang }) => {

@@ -119,10 +119,18 @@ SEARCH_JS = (Path(__file__).resolve().parent / 'site' / 'search.js').read_text(e
 FAIL_JS = (Path(__file__).resolve().parent / 'site' / 'fail.js').read_text(encoding='utf-8')
 FAIL_JS = re.sub(r'/\*.*?\*/\s*', '', FAIL_JS, count=1, flags=re.S)
 
+# A page that breaks for a reader: which page and which kind of error, counted under _/err/ (scripts/site/err.js), in front of it
+ERR_JS = re.sub(r'/\*.*?\*/\s*', '', (Path(__file__).resolve().parent / 'site' / 'err.js').read_text(encoding='utf-8'), flags=re.S)
+# Its marker page takes "<kind>/<page>" from behind the # into its own path, and names only its own host as the referrer (a full one
+# could hold a ?query in a browser without iframe.referrerPolicy, and none at all would count as a visit), before the counting script reads both
+ERR_MARKER = (r'<script>(function(){var m=/^#([a-z-]+\/[\w.\/-]*)$/.exec(location.hash);history.replaceState(null,"",location.pathname+(m?m[1]:""));'
+              'Object.defineProperty(document,"referrer",{value:location.origin+"/"})})()</script>')
 
-def fail_script(texts):
-    """The inline script that defines pqE; texts: [line, link text], or a JS expression choosing one when a page holds both languages."""
-    return '<script>window.pqT=' + texts + ';' + re.sub(r'\s*\n\s*', '', FAIL_JS) + '</script>'
+
+def fail_script(texts, base, page):
+    """The inline script that defines pqN (err.js) and pqE (fail.js). texts: [line, link text], or a JS expression choosing one when a
+    page holds both languages; page: the page's own path under base, all that an error count says about it."""
+    return ('<script>window.pqT=' + texts + ';window.pqP=' + json.dumps([base, page]) + ';' + re.sub(r'\s*\n\s*', '', ERR_JS + FAIL_JS) + '</script>')
 
 # The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
 SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
@@ -3880,7 +3888,7 @@ def in_search(d, rel):
 # its menu) and how it left: /_/made/<style>/<kind>/
 MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'designer', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
-MARKERS = ('from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+MARKERS = ('err', 'from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():
@@ -4438,7 +4446,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
-        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
+        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
         sheet = f'{base}assets/style.css?v={version}'
@@ -4600,7 +4608,7 @@ def main():
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
-        + fail_script(nf_fail) +
+        + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=optional" media="print" onload="this.media=\'all\'">'
@@ -4650,7 +4658,7 @@ def main():
         dest = out / '_' / mk / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>.</title></head><body>'
-                        + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
+                        + (ERR_MARKER if mk == 'err' else '') + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     # the service worker (scripts/site/sw.js), versioned with the build, or the one that removes it (--no-sw)
     sw_src = (SITE_SRC / ('sw-off.js' if args.no_sw else 'sw.js')).read_text(encoding='utf-8')
     (out / 'sw.js').write_text(sw_src.replace('__VERSION__', version), encoding='utf-8')

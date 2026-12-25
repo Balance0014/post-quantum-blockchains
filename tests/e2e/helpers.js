@@ -160,4 +160,31 @@ async function openEverything(page) {
   });
 }
 
-module.exports = { test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+// 0.7.41: a second page of the test's browser on which a script may really fail (the shared page fails the test on any error), and what
+// goes out when it does. broken: [part of a file's address, code added at its end], or [part, null] for a file that never arrives.
+// The counting script of the marker page is answered by a stand-in that sends what the real one reads: the page's address and referrer
+// (it is put in when the site was built without --analytics). how: "" answers, "blocked" refuses, "hang" never answers.
+// (The page's own visit count, there when the site was built with --analytics, is left out.)
+// sent: every request of the marker page and every one to another host, with address, referrer and body; counts: what the counter got.
+async function brokenPage(page, broken, how = '') {
+  await page.context().clearPermissions(); // WebKit has no clipboard permission, and opens no second page while one is asked for
+  const p = await page.context().newPage(), sent = [], counts = [], frame = (r) => { try { return r.frame(); } catch (e) { return null; } };
+  const [part, code] = broken;
+  await p.route((url) => url.origin === ORIGIN && url.pathname.includes(part), async (route) => {
+    if (code === null) return route.abort();
+    const r = await route.fetch();
+    return route.fulfill({ response: r, body: (await r.text()) + '\n;' + code });
+  });
+  const TAG = 'https://static.cloudflareinsights.com/beacon.min.js', RUM = 'https://cloudflareinsights.com/cdn-cgi/rum';
+  await p.route((url) => url.href.startsWith(SITE + '_/err/'), async (route) => {
+    const r = await route.fetch(), b = await r.text();
+    return route.fulfill({ response: r, body: b.includes(TAG) ? b : b.replace('</body>', `<script type="module" src="${TAG}"></script></body>`) });
+  });
+  await p.route((url) => url.href.startsWith(TAG), (route) => (frame(route.request()) === p.mainFrame() ? outside(route) : how === 'blocked' ? route.abort() : how === 'hang' ? undefined
+    : route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: `fetch("${RUM}",{method:"POST",body:JSON.stringify({location:location.href,referrer:document.referrer})})` })));
+  await p.route((url) => url.href.startsWith(RUM), (route) => { counts.push(JSON.parse(route.request().postData())); return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } }); });
+  p.on('request', (r) => { if (frame(r) !== p.mainFrame() || !r.url().startsWith(ORIGIN)) sent.push(`${r.url()} ${r.headers().referer || ''} ${r.postData() || ''}`); });
+  return { p, sent, counts };
+}
+
+module.exports = { brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
