@@ -8,7 +8,6 @@ in app.js that is not marked html-ok on the same line (an icon, a chart that is 
   python3 -B tests/test_html_writes.py
 """
 import re
-import sys
 import unittest
 from pathlib import Path
 

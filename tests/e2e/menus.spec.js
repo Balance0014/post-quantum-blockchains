@@ -15,7 +15,7 @@ test.describe('Menus: the site\'s own, on a desktop and as a sheet on a phone', 
     const pop = page.locator('#sig-sizes .dd-pop');
     await expect(pop).toBeVisible();
     // the site's surface and border, not the system's white list
-    const look = await pop.evaluate((el) => { const s = getComputedStyle(el), r = getComputedStyle(document.documentElement); return [s.backgroundColor, s.borderTopStyle, s.position]; });
+    const look = await pop.evaluate((el) => { const s = getComputedStyle(el); return [s.backgroundColor, s.borderTopStyle, s.position]; });
     const surface = await page.evaluate(() => { const d = document.createElement('div'); d.style.background = 'var(--surface)'; document.body.appendChild(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; });
     expect(look).toEqual([surface, 'solid', 'fixed']);
     await expect(pop.locator('.dd-g')).toHaveCount(await page.evaluate(() => new Set(scatterPoints('main').map((p) => p.family)).size));

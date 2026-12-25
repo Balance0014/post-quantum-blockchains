@@ -1477,6 +1477,6 @@ if __name__=='__main__':
         print(f'OK: every source on the updates pages of {args.site} is named by its title, not a file name')
         bad=major_errors(args.site)
         require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
-        print(f'OK: index.json, the home sentence and llms.txt count the same major chains')
+        print('OK: index.json, the home sentence and llms.txt count the same major chains')
     else:
         validate()

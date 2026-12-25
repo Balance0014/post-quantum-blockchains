@@ -30,7 +30,6 @@ const PQSay = (() => {
      "mainnet" or "accounts"). Its news says "works on testnet" beside the step "Proposal"; this half sentence says why both are true */
   const ccOn = (c) => c.cc === "testnet" ? z("测试网", "testnet") : z("主网", "mainnet"); /* "accounts": on mainnet, and a contract account can already ask for them (Stellar), so only ordinary accounts cannot */
   const contractLine = (c, row) => row && !isZh() ? `${c.cc === "testnet" ? "Testnet" : "Mainnet"} contracts check these signatures; ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them yet` /* one line of the board */ : z(`${ccOn(c)}合约能验证，${c.cc === "accounts" || c.nc ? "普通账户" : "持币人"}还不能用它转账`, `Contracts on ${ccOn(c)} can check these signatures, but ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them for transfers yet`);
-  const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* what is left out of a picture is counted in words */
   const moreOf = (n) => z(`还有 ${n} 条`, `+${n} more`);
   /* a chain by what its holders can do (share.py use_of): can = today with an official tool or by default; half = the
@@ -46,7 +45,6 @@ const PQSay = (() => {
      Every line comes from the page's own facts; a fact the entry lacks leaves its line out. */
   const sents = (s) => (s || "").replace(/\*\*|[[\]{}]/g, "").replace(/\s+/g, " ").trim().replace(isZh() ? /([。！？])/g : /([.!?])\s+(?=[A-Z0-9“"(])/g, "$1\n").split("\n").reduce((o, x) => { if (o.length && /(^|\s)[A-Z]\.$/.test(o[o.length - 1])) o[o.length - 1] += " " + x; else o.push(x); return o; }, []).map((x) => x.trim())  /* no lookbehind: older Safari does not run a script with one */.filter((x) => x.length > (isZh() ? 4 : 5));
   /* the first sentences of a page text that fit `room` characters together (at least one, if it is a sentence at all) */
-  const take = (s, room, k = 2) => { const out = []; for (const x of sents(s)) { if (out.length >= k || (out.length && out.join("").length + x.length > room) || x.length > room) break; out.push(x); } return out.join(isZh() ? "" : " "); };
   const tick = (c) => (c.k && c.k.length <= 6 && c.k.toUpperCase() !== nm(c).toUpperCase() ? "$" + c.k.toUpperCase() : "");
   /* who a line is for: "Holding ZEC? " / "ZEC 持有者：". A chain with no coin of its own, or whose coin nobody can hold yet (share.py
      nobody_holds: Tempo, Arc), has users, not holders: "Using Tempo? " / "在用 Tempo："; it goes before a whole sentence. */
@@ -61,7 +59,7 @@ const PQSay = (() => {
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
      need this upgrade have it live); the end says what the link shows. No sentence of the entry itself goes into a post. */
   function chainPl(c, up) {
-    const n = nm(c), T = tick(c), native = c.g === "native", rl = !!c.rl;
+    const n = nm(c), native = c.g === "native", rl = !!c.rl;
     let hw = false;
     const who = (cn, en) => { hw = true; return z(`${hd(c)}${cn}`, `${hd(c)}${en}`); };
     const x = c.x ? plain(expoT(c.x)).trim() : "";
@@ -418,7 +416,7 @@ const PQSay = (() => {
       fig: { k: "scatter", pts: f.pts || [] },
       t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),
-    sigs: (f) => { const n = nm(f.c), T = tick(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s";
+    sigs: (f) => { const n = nm(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s";
       /* 0.7.29: a chain with no parameter set (Nimiq, Ozone Chain) gets no share of this section, as no share page is built for it
          (build_site.py); should one be asked for, it says only that, never "0 sets" with a standard or break tail made for a count */
       if (!k) { const t0 = z(`${hd(f.c)}${n} 还没有可核实的抗量子签名实现。`, `${hd(f.c)}${n} has no verifiable post-quantum signature implementation yet.`);
@@ -440,7 +438,7 @@ const PQSay = (() => {
         t: hook,
         q: z("看看每个参数集有多大、出处在哪。", "See each set's size and its source."),
         pl: { h: hook, m: [val], e: z("看明细和出处。", "See the list and sources.") } }; },
-    prog: (f) => { const n = nm(f.c), T = tick(f.c), k = f.n || 0, d = f.d && f.d.length === 10 ? date(f.d) : "";
+    prog: (f) => { const n = nm(f.c), k = f.n || 0, d = f.d && f.d.length === 10 ? date(f.d) : "";
       const h = z(`${n} 的抗量子进展\n[记下了 ${k} 步]`, `${n}: [${k} dated step${k === 1 ? "" : "s"}]\ntoward quantum resistance`);
       const sub = f.d && f.d.length === 10 ? z(`最近一步：${f.d}`, `Latest step: ${f.d}`) : z("按日期记下每一步", "Each step, dated");
       return { tone: "v", who: f.c.id, h, sub, fig: { k: "logo" },
@@ -601,7 +599,7 @@ const PQSay = (() => {
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each chain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {
-    const c = f.c, n = nm(c), d = date(f.d), T = tick(c), who = (cn, en) => z(`${hd(c)}${cn}`, `${hd(c)}${en}`);
+    const c = f.c, n = nm(c), d = date(f.d), who = (cn, en) => z(`${hd(c)}${cn}`, `${hd(c)}${en}`);
     /* where the chain stands, as a whole sentence that names it (never "Name: sentence") */
     const at = (st) => [z(`${n} 还没有公开的抗量子计划。`, `${n} has no public plan to become quantum-resistant.`), z(`${n} 的抗量子升级还在研究，主网上还用不上。`, `${n}'s quantum upgrade is still in research; nothing is live yet.`), z(`${n} 有抗量子升级提案了，但你现在还用不上。`, `${n} has a quantum upgrade proposal, but nothing you can use yet.`),
       z(`${n} 的抗量子签名已经在测试网上跑，真币还用不上。`, `Quantum-resistant signatures are running on ${n}'s testnet, but not yet for real coins.`), z(`${n} 的抗量子签名已经能用了。`, `${n}'s quantum-resistant signatures are usable.`)][Math.min(st, 4)];
@@ -617,7 +615,7 @@ const PQSay = (() => {
     /* any other event: its own plain sentence (the data's `news`) when the chain's newest news is this event, else where the chain stands */
     /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
     const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) && !/[「」『』【】"“”]/.test(tx) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
-    const low = c.s < 4, fr = f.nw ? freshOf(f.nw) : c.nw && c.nw.d === f.d ? freshOf(c.nw) : own;
+    const fr = f.nw ? freshOf(f.nw) : c.nw && c.nw.d === f.d ? freshOf(c.nw) : own;
     return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr ? left(Math.min(c.s, 4)) : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */

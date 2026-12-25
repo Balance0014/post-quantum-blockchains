@@ -25,7 +25,6 @@ import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
 
 VOID = {'br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr'}

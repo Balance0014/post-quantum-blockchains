@@ -19,3 +19,8 @@ jobs:
           python-version: '3.12'
       - name: 'Every workflow file parses and has triggers, jobs and steps (scripts/workflow_check.py)'
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
+      # 0.7.41: two checkers, versions pinned, only the rules that catch a mistake (.oxlintrc.json; ruff's E9 and F)
+      - name: 'No undefined name, repeated key, unreachable line, always-true test or unused variable in the scripts (oxlint, .oxlintrc.json)'
+        run: npx --yes oxlint@1.99.0 scripts tests
+      - name: 'No syntax error, undefined name or unused import in the Python (ruff E9, F)'
+        run: python3 -m pip install --quiet ruff==0.15.0 && python3 -m ruff check --no-cache --select E9,F .

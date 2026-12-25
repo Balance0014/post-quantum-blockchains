@@ -256,7 +256,7 @@
     /* 0.7.39: many chains, or chains in groups: a row for each step (the furthest on top) or group, with its count, then every chain in it by logo
        and name. What does not fit is counted at the end of its row, never dropped in silence */
     ladder(x, B, f, tone, fl) {
-      const rows = f.steps ? f.cols.slice().reverse() : f.cols, en = !zh();
+      const rows = f.steps ? f.cols.slice().reverse() : f.cols;
       const plan = (px, k, cut) => {
         const lh = Math.round(px * k), d = Math.round(px * 1.22), gx = Math.round(px * 0.72); let aw = 0, lw = 0, nw = 0;
         rows.forEach((r) => { if (r.at) { fnt(x, 500, px - 1 > fl ? px - 1 : fl); aw = Math.max(aw, x.measureText(r.at).width + 14); } fnt(x, 700, px); lw = Math.max(lw, x.measureText(r.l).width); fnt(x, 500, px); nw = Math.max(nw, x.measureText(r.n).width); });
@@ -325,7 +325,7 @@
        needs the least height is used */
     eco(x, B, f, tone, fl) {
       const boxes = f.boxes.filter((b) => b.ids.length), G = 12, PX = 12, U = 12; let tp = fl + 2; /* the titles' size: the smallest text size plus 2 px, the smallest only as a last resort */
-      const pre = new Set(boxes.flatMap((b) => b.pre || [])), anyPre = boxes.some((b) => b.ids.some((id) => pre.has(id)));
+      const pre = new Set(boxes.flatMap((b) => b.pre || []));
       const cwC = new Map(), cw = (t, px, wt) => { const k = `${t}|${px}|${wt}`; if (cwC.has(k)) return cwC.get(k); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = "0px"; const w = x.measureText(t).width; cwC.set(k, w); return w; };
       const nmC = new Map(), nm = (id, px) => { const k = `${id}|${px}`; if (!nmC.has(k)) nmC.set(k, fitName(x, id, px * 9.4, px, px, 500)); return nmC.get(k); }, more = f.more || ((n) => `+${n}`);
       const titlesAt = () => boxes.map((b) => cw(b.l, tp, 700) + 14 + cw(String(b.ids.length), tp, 700) + PX * 2);

@@ -119,7 +119,7 @@ class AnswerPages(unittest.TestCase):
                             self.assertTrue((self.site / rel / 'index.html').is_file(), it['url'])
 
     def test_list_page_numbers(self):
-        use, d5, d4, total = self.n[4] + self.n[5], self.n[5], self.n[4], len(self.chains)
+        use, d5, total = self.n[4] + self.n[5], self.n[5], len(self.chains)
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-resistant-blockchains')

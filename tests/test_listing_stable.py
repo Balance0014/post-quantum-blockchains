@@ -66,7 +66,6 @@ class Stable(unittest.TestCase):
         self.assertEqual(listing.BLOCKING, ('code', 'mainnet_90d'))
 
     def test_expected_new_chains(self):
-        base = set(json.loads((ROOT / 'data/listed-baseline.json').read_text(encoding='utf-8')))
         self.assertTrue({'raqcoin', 'qbit', 'discrete', 'dilithion', 'aere-network', 'quantaureum', 'neptune-privacy', 'q-bitx'} <= now_listed())
 
 

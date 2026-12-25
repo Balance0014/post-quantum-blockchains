@@ -460,7 +460,6 @@ test.describe('Home', () => {
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
     await closeFilters(page, phone);
     await expect.poll(() => hash(page)).toContain('cons=PoW');
-    const h1 = hash(page);
     // 2. a sort, from the sort menu (phones show cards, without the table's head)
     await page.locator('#sortdd .dd-btn').click();
     await page.locator('#sortdd [role=option][aria-selected="false"]').first().click();

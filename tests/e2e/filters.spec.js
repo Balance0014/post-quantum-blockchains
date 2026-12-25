@@ -96,13 +96,14 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     expect(t).not.toMatch(/非 NIST\/IETF 标准|Not a NIST or IETF standard/i);
     // every status label on the page is the algorithm map's word for it
     await page.goto(u(''));
-    const same = await page.evaluate(() => ({ std: 'fips', sel: 'draft', hash: 'sp800208', round3: 'round3', dropped: 'dropped' }) && Object.entries({ std: 'fips', sel: 'draft', hash: 'sp800208', round3: 'round3', dropped: 'dropped' }).every(([k, n]) => L('ss')[k] === L('nist')[n]));
+    const same = await page.evaluate(() => Object.entries({ std: 'fips', sel: 'draft', hash: 'sp800208', round3: 'round3', dropped: 'dropped' }).every(([k, n]) => L('ss')[k] === L('nist')[n]));
     expect(same).toBe(true);
   });
 
   test('(c) every chain is found by name, Chinese name and ticker in the table box and in the header finder', async ({ page }) => {
     const bad = await page.evaluate(async () => {
-      const bad = [], list = await fdChains();
+      const bad = [];
+      await fdChains();
       for (const c of D.chains.concat(D.watch || [])) {
         const listed = D.chains.includes(c);
         for (const q of [c.name, c.zh_name, c.ticker].filter(Boolean)) {

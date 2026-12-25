@@ -108,7 +108,7 @@ def events(kind, before, after):
         elif bd != ad:
             out.append('marked ready for review' if ad == 'ready' else 'turned back into a draft')
     else:
-        (bs, br, bt), (as_, ar, at) = b, a
+        (bs, _, bt), (as_, _, at) = b, a
         if as_ != bs:
             out.append('closed' if as_ == 'closed' else 'reopened')
     if bt != at:

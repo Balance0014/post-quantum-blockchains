@@ -4,7 +4,6 @@ shows has at least three words (six characters in Chinese) and is not just an id
 used when it has one."""
 import html
 import re
-import sys
 import unittest
 from pathlib import Path
 

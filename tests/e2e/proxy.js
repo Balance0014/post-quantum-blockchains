@@ -54,7 +54,6 @@ const test = base.extend({
     const p = await startProxy();
     // the fonts: nothing outside reaches the internet; the stylesheet answers (empty) at once, unless this test holds it
     await context.route((url) => url.origin !== p.origin, async (route) => {
-      const url = new URL(route.request().url());
       if (p.rules.fonts) await new Promise((ok) => setTimeout(ok, p.rules.fonts));
       await route.fulfill({ status: 200, contentType: route.request().resourceType() === 'stylesheet' ? 'text/css' : 'text/plain', body: '' }).catch(() => {});
     });

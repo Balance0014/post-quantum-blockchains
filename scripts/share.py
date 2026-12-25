@@ -574,7 +574,7 @@ def _facts(lang, rel, d, ctx):
     and what only the drawing needs (which icons, the bars), added for the link-preview job."""
     views, page = ctx['views'], d['page']
     by = {v['id']: v for v in views}
-    n, t20 = len(views), top20(views)
+    n = len(views)
     m = lambda v: mini(v, lang)
     # 0.7.14: the home card counts the same major chains as the page it links to (6 of 69), not the 20 largest of any kind
     maj = majors(views)
