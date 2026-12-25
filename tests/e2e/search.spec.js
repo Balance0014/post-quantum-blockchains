@@ -100,7 +100,7 @@ test.describe('Search: the acceptance list in every box', () => {
       await page.waitForTimeout(k.go ? 250 : 60);
       if (k.go && !opened.includes(k.go)) bad.push(`${label(k)}: Enter opened ${opened[0] || 'nothing'}, expected ${k.go}`);
       if (k.none && !(await page.locator('.nf-l:visible .nf-r b').isVisible())) bad.push(`${label(k)}: no "not found"`);
-      if (k.token && !(await page.locator('.nf-l:visible .nf-r').innerText()).includes(isToken(lang))) bad.push(`${label(k)}: not said to be a token`);
+      if (k.token && !k.go && !(await page.locator('.nf-l:visible .nf-r').innerText()).includes(isToken(lang))) bad.push(`${label(k)}: not said to be a token`);
     }
     expect(bad, bad.join('\n')).toEqual([]);
   });

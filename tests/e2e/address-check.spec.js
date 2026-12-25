@@ -69,7 +69,7 @@ test.describe('The address check', () => {
         // the chain's own record, word for word (0.7.41: "nothing to switch to" stood beside Dash's and TON's advice; tests/test_address_today.py)
         const k = c.expect.k, act = DOC.act[code], own = act[c.expect.vis === true || k === 'unread' || k === 'nokey' ? 'yes' : c.expect.vis === false ? 'no' : ''] || {}, dd = page.locator('.adr-q dd').last();
         await expect(dd.locator('b'), c.id).toHaveText((own.b || act.b || U.today.b)[lang]);
-        expect((await dd.innerText()).toLowerCase(), c.id).toContain((k === 'pq' && code !== 'qrl' ? U.today.yes : own.t || act.t)[lang].toLowerCase());
+        expect((await dd.innerText()).replace(/\u00a0/g, ' ').toLowerCase(), c.id).toContain((k === 'pq' && code !== 'qrl' ? U.today.yes : own.t || act.t)[lang].toLowerCase());
         await expect(page.locator('.adr-r > .note-small').first(), c.id).toHaveText(U.scam[lang]);
       }
       if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[chain === 'ethereum' ? 'eth' : 'all'][lang]);
