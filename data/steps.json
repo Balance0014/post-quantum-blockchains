@@ -1038,7 +1038,7 @@
    "now": {
     "date": "2025-06-28",
     "url": "https://github.com/XinFinOrg/XDPoSChain/commit/35ea1ae65532ae25e8334001db6b3a5d70320a91",
-    "en": "A code branch that tries Falcon signatures for validators appeared; within weeks it signed blocks and votes. It is not merged, and no account can sign with a post-quantum key.",
+    "en": "A code branch appeared in which validators try Falcon signatures; within weeks it signed blocks and votes. It is not merged, and no account can sign with a post-quantum key.",
     "zh": "代码分支里出现给验证者试用 Falcon 签名的原型，几周后能签区块和投票。它没有合并，账户也还不能用抗量子密钥签名。"
    }
   },

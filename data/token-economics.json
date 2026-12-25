@@ -2162,7 +2162,7 @@
   },
   "bitway": {
    "consensus": "PoS",
-   "consensus_detail": "Cosmos SDK / Tendermint (CometBFT) chain bitway-1 with delegated-stake validator set (staking module, max_validators 100)",
+   "consensus_detail": "Cosmos SDK / Tendermint (CometBFT) chain bitway-1 with delegated-stake validator set (staking module)",
    "supply_cap": 10000000000,
    "issuance": "fixed-supply",
    "burn": false,
@@ -2177,11 +2177,6 @@
      "field": "consensus",
      "url": "https://raw.githubusercontent.com/bitwaylabs/networks/main/docs/validator%26fullnode/3%20-%20running-a-validator.md",
      "quote": "A validator's stake is slashed if they become unavailable or sign blocks at the same height."
-    },
-    {
-     "field": "consensus",
-     "url": "https://github.com/bitwaylabs/networks/raw/main/mainnet/bitway-1/genesis.tar.gz",
-     "quote": "\"max_validators\": 100"
     },
     {
      "field": "burn",

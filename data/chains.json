@@ -7454,10 +7454,6 @@
    ],
    "extra_sources": [
     {
-     "label": "starknet.js: post-quantum accounts",
-     "url": "https://starknet-js.com/docs/guides/account/postQuantum/"
-    },
-    {
      "label": "S2morrow Falcon-512 account contract (fork by GitHub user feltroidprime; no published audit)",
      "url": "https://github.com/feltroidprime/s2morrow/tree/4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b"
     },
@@ -7495,7 +7491,7 @@
    "last_reviewed": "2026-12-25",
    "migration": {
     "value": "available",
-    "en": "A Starknet holder can deploy an account from one of seven post-quantum account classes declared on mainnet and send funds to it; an account made in the Bramble wallet can be upgraded in place, while accounts imported there from Argent or Braavos cannot. Bramble's documentation says it is not for mainnet funds yet. None of the seven has a published audit.",
+    "en": "A Starknet holder can deploy an account from one of seven post-quantum account classes declared on mainnet and send funds to it; an account made in Bramble, a wallet, can be upgraded where it is, while accounts imported there from Argent or Braavos cannot. Bramble's documentation says it is not for mainnet funds yet. None of the seven has a published audit.",
     "zh": "Starknet 持币人可以用主网上已声明的 7 个抗量子账户类之一部署账户，再把资金转过去；在 Bramble 钱包里新建的账户可以原地升级，从 Argent、Braavos 导入的不行。Bramble 的文档写明还不要用于主网资金。这 7 个都没有公开的审计报告。",
     "source_url": "https://starknet-js.com/docs/guides/account/postQuantum/",
     "grade": "primary"
@@ -14015,7 +14011,7 @@
     {
      "label": {
       "en": "Litecoin Core: MWEB pegout-only mode",
-      "zh": "Litecoin Core 文档：MWEB 只出不进模式"
+      "zh": "Litecoin Core 文档：只出不进模式"
      },
      "url": "https://github.com/litecoin-project/litecoin/blob/1b59293a19/doc/mweb/quantum_resistance.md"
     }
@@ -14088,7 +14084,7 @@
      "url": "https://github.com/litecoin-project/litecoin/blob/1b59293a19/doc/mweb/quantum_resistance.md",
      "label": {
       "en": "Litecoin Core: MWEB pegout-only mode",
-      "zh": "Litecoin Core 文档：MWEB 只出不进模式"
+      "zh": "Litecoin Core 文档：只出不进模式"
      },
      "supports": "\"disabled by default on every network. There is no scheduled activation.\" \"This deployment supplies no post-quantum ownership protection\"."
     }
@@ -14167,8 +14163,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Under Draft ECIP-1133 the move is optional: an account that does nothing keeps its ECDSA key.",
-    "zh": "按草案 ECIP-1133，迁移是自愿的：不操作的账户仍用原来的 ECDSA 密钥。"
+    "en": "Under Draft ECIP-1133 the move is optional: accounts that do nothing keep ECDSA.",
+    "zh": "按草案 ECIP-1133，迁移自愿：不操作的账户照旧用 ECDSA。"
    },
    "four": {
     "today": {
@@ -14184,8 +14180,8 @@
      "zh": "在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133，是迈向阶段 3 的下一步。"
     },
     "watch": {
-     "en": "Under Draft ECIP-1133 the move is optional: an account that does nothing keeps its ECDSA key.",
-     "zh": "按草案 ECIP-1133，迁移是自愿的：不操作的账户仍用原来的 ECDSA 密钥。"
+     "en": "Under Draft ECIP-1133 the move is optional: accounts that do nothing keep ECDSA.",
+     "zh": "按草案 ECIP-1133，迁移自愿：不操作的账户照旧用 ECDSA。"
     }
    },
    "latest_step": {
@@ -14598,8 +14594,8 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "Dash Core merged the rules for spending post-quantum outputs (pull request #8421): a coin can be locked to a script that checks an ML-DSA-65 or SLH-DSA-SHA2-128s signature. The rules sit behind a switch that nothing turns on yet.",
-    "zh": "Dash Core 合入抗量子输出的花费规则（PR #8421）：币可以锁在一段脚本里，花的时候验 ML-DSA-65 或 SLH-DSA-SHA2-128s 签名。规则由一个开关控制，目前还没有任何地方打开它。",
+    "text": "The rules for spending post-quantum outputs are merged into Dash Core (pull request #8421): a coin can be locked to a script that checks an SLH-DSA-SHA2-128s or ML-DSA-65 signature. They sit behind a switch that nothing turns on yet.",
+    "zh": "花抗量子输出的规则合并进 Dash Core（PR #8421）：币可以锁在一段脚本里，花的时候验 SLH-DSA-SHA2-128s 或 ML-DSA-65 签名。规则由一个开关控制，目前还没有任何地方打开它。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -14832,8 +14828,8 @@
      "date": "2026-12-25",
      "type": "code",
      "grade": "primary",
-     "name": "Dash Core merged the rules for spending post-quantum outputs (pull request #8421): a coin can be locked to a script that checks an ML-DSA-65 or SLH-DSA-SHA2-128s signature. The rules sit behind a switch that nothing turns on yet.",
-     "zh": "Dash Core 合入抗量子输出的花费规则（PR #8421）：币可以锁在一段脚本里，花的时候验 ML-DSA-65 或 SLH-DSA-SHA2-128s 签名。规则由一个开关控制，目前还没有任何地方打开它。",
+     "name": "The rules for spending post-quantum outputs are merged into Dash Core (pull request #8421): a coin can be locked to a script that checks an SLH-DSA-SHA2-128s or ML-DSA-65 signature. They sit behind a switch that nothing turns on yet.",
+     "zh": "花抗量子输出的规则合并进 Dash Core（PR #8421）：币可以锁在一段脚本里，花的时候验 SLH-DSA-SHA2-128s 或 ML-DSA-65 签名。规则由一个开关控制，目前还没有任何地方打开它。",
      "status": {
       "en": "Merged into develop; switched off, not released",
       "zh": "已合并进 develop；开关没打开，也没有发布"
@@ -15220,7 +15216,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "Kaspa core developer Ori Newman opened a pull request for KIP-22 (Pay-to-Public-Key-Hash via P2SH), status Draft: it hides public keys until spending, adds no post-quantum signature, and is not merged.",
-     "zh": "Kaspa 核心开发者 Ori Newman 为草案状态的 KIP-22（Pay-to-Public-Key-Hash via P2SH）提交 PR：让公钥在花钱之前不露出来，不含抗量子签名，尚未合并。",
+     "zh": "Ori Newman 为草案状态的 KIP-22（Pay-to-Public-Key-Hash via P2SH）提交 PR：让公钥在花钱之前不露出来，不含抗量子签名，尚未合并。",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "PR 未合并"
@@ -19768,7 +19764,7 @@
      "zh": "Sui 计划 2027 年 1 月推出 Slush 正式版，支持的新钱包类型默认用抗量子地址。开发者模式 2026 年 12 月已推出。验证者这边，计划写的是 2027 年 2 月用 ML-DSA-44，而为开发网合并的代码设定用 Ed25519 加 FN-DSA-512 的密钥签区块。用谷歌、苹果账号登录的账户（zkLogin）还没有抗量子的办法，Sui 的目标是 2027 年第一季度。"
     },
     "can": {
-     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. The Sui app on Ledger and the YubiKey signer cannot sign with ML-DSA-65 yet, so check your tools first.",
+     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
      "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
     },
     "next": {
@@ -28703,7 +28699,7 @@
      "type": "research",
      "grade": "official",
      "name": "Filecoin publishes its post-quantum plan: Lotus, its main node software, already uses hybrid post-quantum key exchange on its connections (transport only, not signatures), an opt-in vault contract is designed and hash-based prototypes are built. It aims to finish by the end of 2027; the roadmap is due in January.",
-     "zh": "Filecoin 公布抗量子计划：主节点软件 Lotus 的连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的金库合约已设计好，并做出基于哈希的原型。目标是 2027 年底前全部完成，路线图 1 月公布。",
+     "zh": "Filecoin 说明怎样换成抗量子：主节点软件 Lotus 的连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的金库合约已设计好，并做出基于哈希的原型。目标是 2027 年底完成，路线图 1 月公布。",
      "status": {
       "en": "Plan; vault designed, not live; roadmap due January 2027",
       "zh": "计划；金库已设计、未上线；路线图 2027 年 1 月公布"

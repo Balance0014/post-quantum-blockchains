@@ -964,7 +964,7 @@
    },
    {
     "k": "past",
-    "en": "On credible evidence of a threat, MWEB becomes exit-only; amounts moved out then are public. Draft LIP-0003 expects earlier amounts to stay hidden. But each is also stored under elliptic-curve encryption (LIP-0004), so it is not certain.",
+    "en": "On credible evidence of a threat, MWEB goes exit-only; amounts moved out become public. Draft LIP-0003 expects earlier amounts to stay hidden. But each is also under elliptic-curve encryption (LIP-0004), so that is not certain.",
     "zh": "有可信的威胁证据时，MWEB 改为只出不进，转出的金额会公开。之前的金额，LIP-0003 草案认为仍然隐藏。但每笔金额还用椭圆曲线密钥加密存了一份（LIP-0004），所以说不准。",
     "src": [
      {
@@ -1087,7 +1087,7 @@
      {
       "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
       "en": "Ori Newman, Kaspa core developer, 13 Dec 2026",
-      "zh": "Kaspa 核心开发者 Ori Newman，2026-12-13"
+      "zh": "Ori Newman 的路线图，2026-12-13"
      }
     ]
    }
@@ -1408,7 +1408,7 @@
    "zh": "Slush 钱包的正式版，计划 2027 年 1 月发布，受支持类型的新钱包默认用抗量子地址。"
   },
   "action": {
-   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. The Sui app on Ledger and the YubiKey signer cannot sign with ML-DSA-65 yet, so check your tools first.",
+   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
    "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
   },
   "stage": 4,

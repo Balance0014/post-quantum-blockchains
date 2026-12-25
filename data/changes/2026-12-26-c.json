@@ -214,8 +214,8 @@
   {
    "chain": "litecoin",
    "short": {
-    "en": "stage 1 dated from July; emergency code merged; past amounts",
-    "zh": "到阶段 1 的日期提前到 7 月；应急代码已并入；过去的金额"
+    "en": "stage 1 dated from July; emergency code merged",
+    "zh": "阶段 1 提前到 7 月；应急代码已并入"
    },
    "items": [
     {
