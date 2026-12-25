@@ -13,6 +13,7 @@ from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
 import answer as ANS
+import said as SAID_PAIRS
 import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
 
@@ -1290,6 +1291,8 @@ def validate():
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
     require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
+    bad=SAID_PAIRS.errors(read('said.json'),read('chains.json')['chains'],read('steps.json'))
+    require(not bad,'What a project said and what we found (data/said.json, 0.7.37):\n'+'\n'.join('  '+x for x in bad))
     bad=holder_copy_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'One text, two versions (0.7.32):\n'+'\n'.join('  data/chains.json '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))

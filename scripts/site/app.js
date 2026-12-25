@@ -415,14 +415,15 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum signatures work only on a testnet", "Accounts that have not switched to post-quantum signatures", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
-    mk_kind: "Style", mk_kinds: { board: "Progress board", chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
+    mk_kind: "Style", mk_kinds: { board: "Progress board", chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", said: "Said and found", steps: "Timelines 2–5", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" },
     mk_cols: { fam: { none: "None yet", other: "Other", hash: "Hash", slhdsa: "SLH-DSA", falcon: "Falcon", mldsa: "ML-DSA" }, cat: { pre_mainnet: "Not launched", needs_upgrade: "Has to upgrade", native: "Since launch" } },
     mk_fl_other: (nm) => `${nm} has no stage change in the last 30 days and no new progress in the last 7, so this shows the newest item on the site.`,
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
-    mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
+    mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" }, mk_theme: "Background", mk_themes: { dark: "Dark", light: "Light" },
+    mk_said_no: (nm, f) => `${nm} has fewer than two public statements we could set beside a source, so this style has no image of it.${f ? ` Showing ${f} instead.` : ""}`,
     mk_pick: "Add a chain", mk_bad: (b, f) => `No listed chain matches “${b}”.${f ? ` Showing ${f} instead.` : ""}`, mk_go_pick: "Pick chains", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`, mk_empty: "No image yet", mk_empty_d: (n) => n === 1 ? "Add a chain under “Chains” and its image appears here." : `Add at least ${n} chains under “Chains” and their image appears here.`,
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied", mk_copy_no: "This browser would not copy it", mk_hold: "Press and hold the image to save it", mk_hold_alt: "The finished image",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
@@ -813,14 +814,15 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子签名只在测试网上可用", "没有换成抗量子签名的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
-    mk_kind: "样式", mk_kinds: { board: "进度榜", chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
+    mk_kind: "样式", mk_kinds: { board: "进度榜", chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", said: "说的和核到的", steps: "时间线 2–5 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" },
     mk_cols: { fam: { none: "还没选", other: "别的", hash: "哈希类", slhdsa: "SLH-DSA", falcon: "Falcon", mldsa: "ML-DSA" }, cat: { pre_mainnet: "还没上线", needs_upgrade: "要升级", native: "一上线就用" } },
     mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 30 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一条。`,
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
-    mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
+    mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" }, mk_theme: "底色", mk_themes: { dark: "深色", light: "浅色" },
+    mk_said_no: (nm, f) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}公开说过、能对上出处的话不到两句，这种图还做不了。${f ? `先换成了${/^[\x00-\x7f]/.test(f) ? " " : ""}${f}。` : ""}`,
     mk_pick: "加一条链", mk_bad: (b, f) => `没找到“${b}”这条链。${f ? `先换成了 ${f}。` : ""}`, mk_go_pick: "去选链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`, mk_empty: "还没有图", mk_empty_d: (n) => `在“选哪些链”里至少加 ${n} 条，图就会出现在这里。`,
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
@@ -6766,12 +6768,17 @@ function renderFix() {
 
 /* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
    then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["board", "chain", "number", "flash", "compare", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
-  max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
+const MK = { kinds: ["board", "chain", "number", "flash", "compare", "said", "steps", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"], themes: ["dark", "light"],
+  max: { overview: 40, compare: 4, chain: 1, said: 1, steps: 5 }, min: { overview: 1, compare: 2, chain: 1, said: 1, steps: 2 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
 /* 0.7.32: the progress board, drawn at every deploy at one address for good (build_site.py, og_jobs) */
 const BOARD_IMG = `board/${lang}.png`;
-const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
+const mkPicks = (k) => k === "chain" || k === "compare" || k === "said" || k === "steps"; /* styles that always use the reader's own chains */
+/* 0.7.37: the two styles drawn on a dark or a light ground (?t=light); the others are dark only */
+const mkThemed = (k) => k === "said" || k === "steps";
+/* 0.7.37: the chains the style can show: "said" needs two statements or more with what we found (data/said.json, D.said), largest first */
+const mkCan = (k, id) => k !== "said" || !!(D.said && D.said[id]);
+const mkSaid1 = () => (D.chains.filter((c) => mkCan("said", c.id)).sort((a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0))[0] || {}).id;
 /* a chain in a custom overview's address (printed on the image, 专页 12-10): its ticker in lower case where no other chain
    has it, else its id; the maker reads either */
 const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ticker || "").toLowerCase(); if (t) n[t] = (n[t] || 0) + 1; });
@@ -6796,7 +6803,7 @@ const mkDzFirst = () => (mkDz().slice().sort((x, y) => y[4].length - x[4].length
 function mkState(qs) {
   const q = new URLSearchParams(qs !== undefined ? qs : PRE ? "" : location.search), k0 = MK.old[q.get("k")] || q.get("k");
   const st = { k: MK.kinds.includes(k0) ? k0 : "overview", s: MK.scopes.includes(q.get("s")) ? q.get("s") : "top20", g: MK.groups.includes(q.get("g")) ? q.get("g") : "stage",
-    n: q.get("n") || "top20", e: q.get("e") || "", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x",
+    n: q.get("n") || "top20", e: q.get("e") || "", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x", t: q.get("t") === "light" ? "light" : "dark",
     r: ATT_RANGES.includes(q.get("r")) ? q.get("r") : "2y", i: ATT_GRANS.includes(q.get("i")) ? q.get("i") : "w", /* the attention chart's range and interval */
     by: (q.get("by") || "").replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32), c: [...new Set((q.get("c") || "").split(",").map((t) => mkShort.id(t.trim())).filter(Boolean))] };
   /* an old address that names a chain pending listing: it is not drawn (the maker offers listed chains only); the page says so and links to it */
@@ -6805,6 +6812,7 @@ function mkState(qs) {
   /* C18: a name in the address that matches no listed chain is said, not silently replaced */
   st.bad = (q.get("c") || "").split(",").map((t) => t.trim()).filter((t) => t && !mkShort.id(t) && !(D.watch || []).some((w) => w.id === t)).slice(0, 3);
   if (st.k === "chain" && !st.c.length) { st.c = [top20()[0].id]; st.fb = true; }
+  if (st.k === "said") { st.no = st.c.find((id) => !mkCan("said", id)) || ""; st.c = st.c.filter((id) => mkCan("said", id)); if (!st.c.length) { st.c = [mkSaid1()].filter(Boolean); st.fb = true; } }
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
   if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFlash()[0] || {}).slug || "";
   st.p = mkDz().some((d) => d[2] === q.get("p")) ? q.get("p") : mkDzFirst();
@@ -6821,17 +6829,18 @@ const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k);
   if (st.k === "designer" && st.p) p.set("p", st.p);
   if (st.k === "attention") { if (st.r !== "2y") p.set("r", st.r); if (st.i !== "w") p.set("i", st.i); }
   if (st.k === "board") return p.toString(); /* one picture: no size, no name */
-  if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
+  if (st.z !== "x") p.set("z", st.z); if (mkThemed(st.k) && st.t === "light") p.set("t", "light"); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
 /* the address an image's link opens: the same view as a page of its own (requirement §2) */
 function mkLanding(st) {
-  if (st.k === "chain") return `${D.site_url}chains/${st.c[0]}/`;
+  if (st.k === "chain" || st.k === "said") return `${D.site_url}chains/${st.c[0]}/`;
+  if (st.k === "steps" && st.c.length > MK.max.compare) return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`; /* the comparison holds four */
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return f ? `${D.site_url}chains/${f.id}/` : `${D.site_url}changes/`; }
   if (st.k === "number") return D.site_url + (NUMS().find((x) => x.id === st.n) || NUMS()[0]).land;
   if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r);
   if (st.k === "eco" || st.k === "board") return D.site_url; /* the home page, where the table of every chain is */
-  if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
+  if (st.k === "compare" || st.k === "steps") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
@@ -6857,6 +6866,8 @@ function mkFacts(st) {
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
+  if (st.k === "said") return { t: "said", c: mini(by(st.c[0])), d: D.asof, rows: D.said[st.c[0]] };
+  if (st.k === "steps") return { t: "tl", cs: st.c.map(by).map(mini), d: D.asof, tl: Object.fromEntries(st.c.map((id) => [id, D.tl[id]])) };
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(f.news ? { nw: { d: f.date, en: f.news.en, zh: f.news.zh } } : {}), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
@@ -6880,12 +6891,13 @@ function mkFacts(st) {
   if (st.s === "native") return v("cat-native", cs);
   return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), ...ltOf(cs), fig: steps };
 }
-const mkJob = (st) => ({ kind: st.k, size: st.k === "board" ? "board" : st.z, by: st.k === "board" ? "" : st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
+const mkJob = (st) => ({ kind: st.k, size: st.k === "board" ? "board" : st.z, by: st.k === "board" ? "" : st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st), ...(mkThemed(st.k) && st.t === "light" ? { theme: "light" } : {}) });
 /* the text to post with the image: what the image says, the line that leads to the page, and the link that opens the same view;
    within X's 280, a link counted as 23 (say.js, post) */
 const mkText = (st, url) => sayLink(PQSay.of(mkFacts(st)).post, url);
 /* for the tests: the ready text and link of any maker address ("k=compare&c=bitcoin,ethereum") */
 window.PQMK = { text: (qs) => { const st = mkState(qs), land = mkLanding(st); return { text: mkText(st, land), land, cap: PQSay.X_MAX, url: PQSay.X_LINK }; }, job: (qs) => mkJob(mkState(qs)) };
+const mkOpts = (k) => D.chains.filter((c) => mkCan(k, c.id)).sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("");
 function renderMake() {
   chrome("make");
   const st = mkState();
@@ -6908,9 +6920,10 @@ function renderMake() {
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
-          <datalist id="mk-list">${D.chains.slice().sort(byName).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}">${esc(c.ticker)}</option>`).join("")}</datalist><p class="note-small" id="mk-q-n" role="status"></p>
+          <datalist id="mk-list">${mkOpts("")}</datalist><p class="note-small" id="mk-q-n" role="status"></p>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
         <fieldset id="mk-size-f"><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
+        <fieldset id="mk-theme-f" hidden><legend>${esc(L("mk_theme"))}</legend>${seg("theme", MK.themes, L("mk_themes"), st.t)}</fieldset>
         <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
       </form>
       <div class="mk-out">
@@ -6926,7 +6939,7 @@ function renderMake() {
     </div>
   </div>`);
   if (PRE) return;
-  const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
+  const st2 = mkState(); let blob = null, drawing = 0, flFrom = "", listFor = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
   if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
   /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
@@ -6940,13 +6953,16 @@ function renderMake() {
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
   const $ = (id) => document.getElementById(id);
-  const cv = $("mk-cv"), mkFile = () => st2.k === "board" ? `post-quantum-progress-board-${D.asof}${lang === "zh" ? "-zh" : ""}` : `post-quantum-${st2.k}-${st2.z}`;
+  const cv = $("mk-cv"), mkFile = () => st2.k === "board" ? `post-quantum-progress-board-${D.asof}${lang === "zh" ? "-zh" : ""}` : `post-quantum-${st2.k}-${st2.z}${mkThemed(st2.k) && st2.t === "light" ? "-light" : ""}`;
+  /* the chain asked for has no image in this style: say so, and which one is shown instead */
+  const saidNo = () => { const c = st2.no && D.chains.find((x) => x.id === st2.no), f = D.chains.find((x) => x.id === st2.c[0]); $("mk-q-n").textContent = c ? L("mk_said_no")(name(c), f ? name(f) : "") : ""; st2.no = ""; };
   if (st2.k === "board") { cv.width = 1080; cv.height = 1440; } /* the room it will take, before it is drawn */
   const sync = () => {
-    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g, range: st2.r, gran: st2.i }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur)); });
+    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g, range: st2.r, gran: st2.i, theme: st2.t }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur)); });
     const picks = mkPicks(st2.k) || (st2.k === "overview" && st2.s === "pick");
     $("mk-scope").hidden = !(mkPicks(st2.k) || st2.k === "overview"); $("mk-scope-seg").hidden = st2.k !== "overview";
-    ["mk-size-f", "mk-by-f"].forEach((id) => { $(id).hidden = st2.k === "board"; }); $("mk-fix").hidden = st2.k !== "board";
+    ["mk-size-f", "mk-by-f"].forEach((id) => { $(id).hidden = st2.k === "board"; }); $("mk-fix").hidden = st2.k !== "board"; $("mk-theme-f").hidden = !mkThemed(st2.k);
+    { const w = st2.k === "said" ? "said" : ""; if (w !== listFor) { listFor = w; setHTML($("mk-list"), mkOpts(w)); } } if (st2.no) saidNo(); /* only the chains the style can show are offered */
     $("mk-g-f").hidden = st2.k !== "overview"; $("mk-att-f").hidden = st2.k !== "attention"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
     const flC = st2.k === "flash" && flFrom && mkFlash().length ? D.chains.find((x) => x.id === flFrom) : null;
     $("mk-fl-n").hidden = !flC; $("mk-fl-n").textContent = flC ? L("mk_fl_other")(name(flC)) : "";
@@ -6984,7 +7000,7 @@ function renderMake() {
     try { await window.PQCards.draw(job, tmp); } catch (e) { if (me === drawing) $("mk-wait").textContent = L("mk_fail"); return; }
     if (me !== drawing) return;
     cv.width = w; cv.height = h; cv.getContext("2d").drawImage(tmp, 0, 0); cv.style.aspectRatio = `${w} / ${h}`;
-    cv.setAttribute("aria-label", st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
+    cv.setAttribute("aria-label", mkThemed(st2.k) ? window.PQCards.alt : st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
     $("mk-wait").hidden = true;
     blob = await new Promise((r) => tmp.toBlob(r, "image/png"));
     $("mk-dl").disabled = false;
@@ -6995,12 +7011,13 @@ function renderMake() {
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
-    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g", range: "r", gran: "i" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose();
+    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g", range: "r", gran: "i", theme: "t" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose(); if (k === "k") $("mk-q-n").textContent = "";
+      if (k === "k" && st2.k === "said") { const on = st2.c.filter((id) => mkCan("said", id)); st2.no = st2.c.length && !on.length ? st2.c[0] : ""; st2.c = (on.length ? on : [mkSaid1()].filter(Boolean)).slice(0, 1); }
       /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
       if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
       if (k === "k") { if (mkPicks(st2.k)) st2.s = "pick"; else if (st2.k !== "overview") st2.s = "top20"; } /* a style with no choice of chains keeps none: the address does not hold it, so Forward would not bring it back */
       if (k === "k" && st2.k === "overview" && !st2.c.length) st2.s = "top20";
-      if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
+      if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, MK.max[st2.k] === 1 ? 1 : 3);
       st2.c = st2.c.slice(0, MK.max[st2.k] || 40); draw(); return; }
     const rm = e.target.closest("#mk-on [data-rm]");
     if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); choose(); draw(); return; }
@@ -7018,8 +7035,8 @@ function renderMake() {
   $("mk-none-go").addEventListener("click", () => { $("mk-scope").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); const q = $("mk-q"); if (q && q.offsetParent) q.focus({ preventScroll: true }); });
   enterCommits($("mk-q")); enterCommits($("mk-dz"));
   $("mk-q").addEventListener("input", () => { $("mk-q-n").textContent = ""; });
-  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : ""; if (!c) return;
-    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
+  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : c && !mkCan(st2.k, c.id) ? L("mk_said_no")(name(c), "") : ""; if (!c || !mkCan(st2.k, c.id)) return;
+    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (MK.max[st2.k] === 1 ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); step = true; draw(); }, 350); });
   /* a browser that will not download or copy (an app's own browser, as inside X or Telegram, or a copy that was refused): the finished picture is shown as an image, which a long press can save */
   const IN_APP = inApp();

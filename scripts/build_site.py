@@ -39,6 +39,7 @@ import sys
 import tempfile
 from datetime import date, timedelta
 import xcount as XC
+import said as SAID
 import steps as STEPS
 from pathlib import Path
 
@@ -3738,7 +3739,7 @@ def in_search(d, rel):
 # and (0.7.32) from the letters written to projects and authors: a link in one ends in ?via=mail
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco')
+MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
 MARKERS = ('from/x', 'from/tg', 'from/mail') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
@@ -3914,7 +3915,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), nc=[v['id'] for v in views if S.nobody_holds({'id': v['id']})], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, board=S.board_facts(views, lang, asof, stp), **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), nc=[v['id'] for v in views if S.nobody_holds({'id': v['id']})], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, board=S.board_facts(views, lang, asof, stp), said=SAID.page(SAID.load(), views, lang, asof), tl={v['id']: SAID.time_of(v, stp.get(v['id'], {}), lang, asof) for v in views}, **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
         # /compare/ lists the largest chains with a link to each pair among them (COMPARE_TOP)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_TOP]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids, side=side), '', '', None))
