@@ -798,7 +798,7 @@
   "long": 3,
   "phrases": 5,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/sui/": {
   "chips_card": 0,
@@ -1870,7 +1870,7 @@
   "long": 6,
   "phrases": 17,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/sui/": {
   "chips_card": 0,
