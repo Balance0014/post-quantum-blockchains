@@ -1179,8 +1179,8 @@
         {
          "href": "https://bitcoin.org/en/protect-your-privacy",
          "text": {
-          "en": "bitcoin.org",
-          "zh": "bitcoin.org"
+          "en": "Bitcoin privacy guide",
+          "zh": "比特币隐私指南"
          }
         }
        ]
@@ -1543,8 +1543,8 @@
         {
          "href": "https://mempool.space/privacy-policy",
          "text": {
-          "en": "mempool.space",
-          "zh": "mempool.space"
+          "en": "mempool.space privacy policy",
+          "zh": "mempool.space 隐私说明"
          }
         },
         {
@@ -1614,7 +1614,7 @@
          }
         },
         {
-         "href": "https://www.trongrid.io/privacy-policy",
+         "href": "https://www.trongrid.io/",
          "text": {
           "en": "TronGrid",
           "zh": "TronGrid"

@@ -510,6 +510,11 @@ if (typeof module !== "undefined") module.exports = PQAddr;
    site's own records, written in at build); does anything have to be done today. The rest waits under "More about this answer" */
 function initAddress() {
   const u = D.doc.ui, A = D.doc.adr, $ = (id) => document.getElementById(id), form = $("adr"), inp = $("adr-in"), out = $("adr-out"), msg = $("adr-m"), btn = form.querySelector("button");
+  /* a chain taken off the list is not answered for: its addresses are "not one we cover" until its rule leaves this file too */
+  const parse = (t, as) => { const p = PQAddr.parse(t, as), has = (c) => !!A[c]; if (p.chain && !has(p.chain)) return { err: "other" };
+    if (p.may) { const may = p.may.filter(has); return { ...p, may: may.length ? may : undefined }; }
+    if (p.pick) { const pick = p.pick.filter((x) => has(x.chain)); return pick.length > 1 ? { ...p, pick } : pick[0] || { err: "other" }; }
+    return p; };
   const fill = (t, v) => Object.keys(v).reduce((s, k) => s.split(`{${k}}`).join(v[k]), t), and = (l) => (lang === "zh" ? l.join("、") : l.length < 3 ? l.join(" and ") : l.slice(0, -1).join(", ") + " and " + l[l.length - 1]);
   const ICON = { yes: '<path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="10" cy="10" r="2.4"/>', no: '<path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><path d="M4 16 16 4"/>', na: '<circle cx="10" cy="10" r="7.5"/><path d="M10 6.2v4.6M10 13.6v.2"/>' };
   const UNIT = { xrp: 1e6, trx: 1e6, xtz: 1e6, ton: 1e9 };
@@ -523,9 +528,9 @@ function initAddress() {
     for (const b of out.querySelectorAll("button")) b.addEventListener("click", () => f(+b.dataset.i)); };
   /* a key or a phrase leaves the box at once, before anything is asked; nothing was sent. 64 hexadecimal digits may also be an address: they
      are kept in this function only, for the one press that says so, and dropped at the next change or after a minute */
-  const refuse = (p) => { const err = p.err, was = inp.value; stop(); if (err === "secret" || err === "xpub") inp.value = ""; say(u.e[err], true); if (p.may) { held = was; timer = setTimeout(stop, 60000); choose(u.pick.may, p.may, (i) => { const t = held; stop(); if (!t) return; inp.value = t; check(PQAddr.parse(t, p.may[i])); }); } inp.focus(); if (p.may) out.scrollIntoView({ block: "nearest" }); };
+  const refuse = (p) => { const err = p.err, was = inp.value; stop(); if (err === "secret" || err === "xpub") inp.value = ""; say(u.e[err], true); if (p.may) { held = was; timer = setTimeout(stop, 60000); choose(u.pick.may, p.may, (i) => { const t = held; stop(); if (!t) return; inp.value = t; check(parse(t, p.may[i])); }); } inp.focus(); if (p.may) out.scrollIntoView({ block: "nearest" }); };
   inp.addEventListener("input", (e) => { if (inp.value === asked && asked) return; if (asked || msg.textContent || out.textContent) { stop(); asked = ""; say(""); } /* another address: the answer to the last one goes */
-    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") { const p = PQAddr.parse(inp.value); if (p.err === "secret" || p.err === "xpub") refuse(p); } });
+    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") { const p = parse(inp.value); if (p.err === "secret" || p.err === "xpub") refuse(p); } });
   addEventListener("pagehide", () => { held = ""; });
 
   const TX = { btc: "https://mempool.space/tx/", ltc: "https://litecoinspace.org/tx/", xrp: "https://livenet.xrpl.org/transactions/" };
@@ -561,5 +566,5 @@ function initAddress() {
     if (me !== run) return;
     clearTimeout(timer); btn.removeAttribute("aria-busy"); say(""); result(r);
   }
-  form.addEventListener("submit", (e) => { e.preventDefault(); let p; try { p = PQAddr.parse(inp.value); } catch (x) { p = { err: "other" }; } check(p); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); let p; try { p = parse(inp.value); } catch (x) { p = { err: "other" }; } check(p); });
 }

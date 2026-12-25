@@ -3392,9 +3392,23 @@ def address_page(d, views, lang):
     date its developers give, or the reason when there is none), {opt} the chains with an optional signature, {evm} the EVM chains, {c} the row's own chain.
     d['adr']: what a result says about the chain of the address: name, ticker, stage, verdict and that same line."""
     i, by = 1 if lang == 'zh' else 0, {v['id']: v for v in views}
-    gone = [x['id'] for x in d['chains'].values() if x['id'] not in by] + [x for x in d['evm'] if x not in by]
+    # a chain taken off the list takes its rows, its questions and its answers with it; the page and the site go on (0.7.41)
+    gone = {x['id'] for x in d['chains'].values() if x['id'] not in by} | {x for x in d['evm'] if x not in by}
     if gone:
-        sys.exit(f'{ADDRESS_PAGE}: not a listed chain: {", ".join(gone)}')
+        print(f'{ADDRESS_PAGE}: left out, not a listed chain: {", ".join(sorted(gone))}')
+        d = {**d, 'chains': {a: x for a, x in d['chains'].items() if x['id'] in by}, 'evm': [x for x in d['evm'] if x in by]}
+
+    def about(x):
+        """Whether one row or paragraph speaks of a chain that is gone: it is the chain's own row, or a text of it asks for that chain's answer."""
+        if isinstance(x, dict):
+            return str(x.get('chain')) in gone or any(about(b) for b in x.values() if not isinstance(b, list))
+        return isinstance(x, str) and any(m in gone for m in re.findall(r'\{[vlnw]:([a-z0-9-]+)\}', x))
+
+    def kept(xs):
+        out = [{**x, **{k: kept(b) for k, b in x.items() if isinstance(b, list)}} if isinstance(x, dict) else x for x in xs if not about(x)]
+        return [x for x in out if not (isinstance(x, dict) and any(k in x and not x[k] for k in ('body', 'list')))]
+    if gone:
+        d = {**d, 'sections': kept([x for x in d['sections'] if not about(x['body'][0])])}  # a question goes with its answer
     name = lambda v: (v['zh_name'] or v['name']) if lang == 'zh' else v['name']
     k = lambda x: ANS.of_view(by[x])
     line = lambda x: (by[x]['hold'].get('when') or by[x]['hold']['answer'] if k(x) == 'no' else by[x]['hold']['answer'])[lang]

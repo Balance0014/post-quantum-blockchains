@@ -63,8 +63,8 @@ def event_date(v, h):
     if t and t.get('type') != 'testnet' and h['to'] == 3 and (h.get('from') or 0) < 3 and step and step <= h['date'] and any(
             m.get('type') == 'testnet' and m.get('date') == step for m in v.get('timeline') or []):
         return step  # the source is a release, the step is the network: Cronos 17 and 21 December, Zcash 15 and 11
-    if t:
-        return t['date']
+    if t:  # the source names one entry; where the page dates the step by an earlier one, the step was reached that day
+        return min(t['date'], step) if step and h.get('from') is not None and h['to'] > h['from'] else t['date']
     if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
         return None
     if step and step <= h['date']:
