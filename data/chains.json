@@ -7122,43 +7122,7 @@
     {
      "scheme": "ML-DSA",
      "family": "lattice",
-     "params": "ML-DSA-44 (1312 B, 2420 B)",
-     "param_std": true,
-     "track": "std",
-     "role": "testnet",
-     "since": {
-      "en": "FNet, 2026-12-24",
-      "zh": "FNet，2026-12-24"
-     },
-     "since_date": "2026-12-24",
-     "source": "https://github.com/algorand/go-algorand/pull/6822",
-     "note": {
-      "en": "Native accounts on the preview network FNet. Not on mainnet.",
-      "zh": "预览网络 FNet 上的原生账户。主网没有。"
-     }
-    },
-    {
-     "scheme": "ML-DSA",
-     "family": "lattice",
-     "params": "ML-DSA-65 (1952 B, 3309 B)",
-     "param_std": true,
-     "track": "std",
-     "role": "testnet",
-     "since": {
-      "en": "FNet, 2026-12-24",
-      "zh": "FNet，2026-12-24"
-     },
-     "since_date": "2026-12-24",
-     "source": "https://github.com/algorand/go-algorand/pull/6822",
-     "note": {
-      "en": "Native accounts on the preview network FNet. Not on mainnet.",
-      "zh": "预览网络 FNet 上的原生账户。主网没有。"
-     }
-    },
-    {
-     "scheme": "ML-DSA",
-     "family": "lattice",
-     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "params": "ML-DSA-44, -65, -87",
      "param_std": true,
      "track": "std",
      "role": "testnet",
@@ -7176,7 +7140,7 @@
     {
      "scheme": "Falcon",
      "family": "lattice",
-     "params": "Falcon-512 (897 B, about 616 B)",
+     "params": "Falcon-512 (897 B)",
      "param_std": false,
      "param_tag": "pre",
      "track": "pre3",
