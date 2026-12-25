@@ -24609,8 +24609,8 @@
      "date": "2026-12-22",
      "type": "wallet",
      "grade": "official",
-     "name": "OKX Wallet says X Layer's block explorer will show a \"Post-quantum address\" label on addresses that support post-quantum signatures.",
-     "zh": "OKX 钱包公告：X Layer 的区块浏览器会给支持抗量子签名的地址显示「抗量子地址」标签。",
+     "name": "OKX Wallet says the X Layer Explorer will show a \"Post-quantum address\" label on addresses that support post-quantum signatures.",
+     "zh": "OKX 钱包公告：在 X Layer 浏览器里，支持抗量子签名的地址会显示「抗量子地址」标签。",
      "status": {
       "en": "Announced; we have not found a labelled address yet",
       "zh": "已公告；我们还没找到带标签的地址"
@@ -24622,8 +24622,8 @@
      "progress": false,
      "pq": "usability",
      "news": {
-      "en": "X Layer's block explorer will label addresses that support quantum-resistant signatures.",
-      "zh": "X Layer 的区块浏览器会给支持抗量子签名的地址打标签。"
+      "en": "X Layer's block explorer will label quantum-resistant addresses.",
+      "zh": "X Layer 的区块浏览器会给抗量子地址打标签。"
      }
     },
     {
@@ -24668,7 +24668,6 @@
     "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
     "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
     "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/op-revm/src/xlayer_config.rs",
-    "https://www.okx.com/en-us/help/okx-wallet-announcement-on-post-quantum-address-identification-in-x-layer-explorer",
     "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/"
    ],
    "network": {

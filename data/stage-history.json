@@ -443,7 +443,7 @@
     "from": 0,
     "to": 1,
     "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. When rated we had only the README; node release v0.0.8 of 11 December was later found to carry the code.",
-    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。评定时只查到自述文件；后来查明，12 月 11 日的节点版本 v0.0.8 已带代码。",
+    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。评定时只查到自述文件；后来查明，12 月 11 日的节点版本 v0.0.8 里就有这些代码。",
     "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
    },
    {
