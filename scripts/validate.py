@@ -795,6 +795,9 @@ def x_community_errors(root=None):
             ds=[x.get('date') for x in c.get(k,[])]
             if not all(isinstance(d,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) for d in ds) or ds!=sorted(set(ds)): out.append(f'x_community: {cid}.{k} dates are ISO, sorted and unique')
             if not all(type(x.get('count')) is int and x['count']>=0 for x in c.get(k,[])): out.append(f'x_community: {cid}.{k} counts are whole numbers from 0')
+    import xcount
+    gone=[cid for cid in doc.get('chains',{}) if not xcount.of_chain(doc,cid)]
+    if len(gone)>max(3,0.1*len(doc.get('chains',{}))): out.append(f'x_community: {len(gone)} of {len(doc["chains"])} chains on file would show no weekly number on their page (0.7.36: 97 did): {", ".join(gone[:6])}')
     try:
         old=json.loads(subprocess.run(['git','show','HEAD:data/attention/x_community.json'],cwd=root,capture_output=True,text=True,check=True).stdout)
     except Exception:

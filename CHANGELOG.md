@@ -18,6 +18,7 @@ Two new pictures in the image maker, five small improvements to the site, and te
 - Header: the search button stays at every width and text size, and the menu no longer runs into the name of the site when text is enlarged.
 - Updates page: about a quarter of its former size. Each month has its own page; "Show all" and links to older entries still work.
 - Ethereum and Conflux: a developer network is introduced as a test network for developers.
+- Chain pages: the weekly count of posts on X is back on 97 chains. In 0.7.36 it went missing for a few hours, because eight new chains had a count for one day more than the others.
 
 **Data**
 
