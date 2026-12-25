@@ -375,7 +375,7 @@ const UI = {
     of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
     of_tick: "Vertical line: 1 January of that year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
-    of_lg_doc: "A circle is the day a document came out:", of_lg_mixed: "Several kinds that day", of_lg_n: "Number: how many came out that day", of_lg_y: "A year that documents set a deadline in; choose it to see which",
+    of_lg_doc: "A circle is the day a document came out:", of_lg_mixed: "Several kinds that day", of_lg_n: "Number: how many came out within two weeks", of_lg_y: "A year that documents set a deadline in; choose it to see which",
     of_mean_h: "What it means for your coins",
     of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} government documents, the full timeline and what comes next`,
     of_tbl: "Where each chain stands now: the tracker table",
@@ -792,7 +792,7 @@ const UI = {
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_tick: "竖线 = 那一年的 1 月 1 日", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
-    of_lg_doc: "圆圈 = 文件发布的那天：", of_lg_mixed: "同一天有几类", of_lg_n: "圈里的数字 = 同一天发布了几份", of_lg_y: "有文件把期限定在那一年，点年份看是哪几份",
+    of_lg_doc: "圆圈 = 文件发布的那天：", of_lg_mixed: "同一天有几类", of_lg_n: "圈里的数字 = 两周内发布了几份", of_lg_y: "有文件把期限定在那一年，点年份看是哪几份",
     of_mean_h: "和你的币有什么关系",
     of_mean_link: "按阶段看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份政府文件、完整时间线和接下来的节点`,
     of_tbl: "每条链现在到哪个阶段：看主表",
@@ -6015,8 +6015,9 @@ function renderOfficial() {
   const TL = D.tl, items = TL.items, today = D.asof, y0 = +items[0].date.slice(0, 4), y1 = 2035;
   const T0 = Date.UTC(y0, 0, 1), T1 = Date.UTC(y1 + 1, 0, 1), x = (d) => ((msUTC(d) - T0) / (T1 - T0) * 100).toFixed(2);
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
-  /* documents published the same day share one dot */
-  const days = []; items.forEach((it, i) => { const g = days[days.length - 1]; if (g && g.date === it.date) g.ix.push(i); else days.push({ date: it.date, ix: [i] }); });
+  /* documents published within two weeks share one dot: on a line of fourteen years a day is a fifth of a pixel, so two dots a few days apart
+     lay on each other and one of them could not be pressed (0.7.40: 2 and 3 December 2026) */
+  const days = []; items.forEach((it, i) => { const g = days[days.length - 1]; if (g && msUTC(it.date) - msUTC(g.date) <= 14 * 864e5) { g.ix.push(i); g.end = it.date; } else days.push({ date: it.date, end: it.date, ix: [i] }); });
   /* the names above the line. 0.7.39: each runs to the right or the left of its stalk on one of six rows, so that no name lies on another,
      on another's stalk or on the "today" line (widths are estimated for a 560-pixel line, the narrowest one drawn; on a wider one they only
      move apart). The lowest rows win; the search is small (a handful of names) and stops after 20,000 steps */
@@ -6037,7 +6038,7 @@ function renderOfficial() {
   /* a circle takes a press as far as halfway to the next one, so that none covers its neighbour */
   const apart = (k) => Math.min(...[k - 1, k + 1].filter((j) => days[j]).map((j) => Math.abs(x(days[j].date) - x(days[k].date))), 9).toFixed(2);
   const dot = (g, k) => { const cat = catOf(g);
-    return `<a class="of-n c-${cat}${g.ix.length > 1 ? " of-many" : ""}" href="#of-${g.ix[0]}" data-day="${k}" style="left:${x(g.date)}%;--g:${apart(k)}%${spot.has(k) ? `;--l:${spot.get(k).l}` : ""}" aria-label="${esc(`${fmtDate(g.date)} · ${[...new Set(g.ix.map((i) => T(items[i].body)))].join(lang === "zh" ? "、" : ", ")}`)}"><i>${g.ix.length > 1 ? g.ix.length : ""}</i>${g.lab ? `<span class="of-lb ${spot.get(k).side}">${esc(T(g.lab))}</span>` : ""}</a>`; };
+    return `<a class="of-n c-${cat}${g.ix.length > 1 ? " of-many" : ""}" href="#of-${g.ix[0]}" data-day="${k}" style="left:${x(g.date)}%;--g:${apart(k)}%${spot.has(k) ? `;--l:${spot.get(k).l}` : ""}" aria-label="${esc(`${fmtDate(g.date)}${g.end === g.date ? "" : ` – ${fmtDate(g.end)}`} · ${[...new Set(g.ix.map((i) => T(items[i].body)))].join(lang === "zh" ? "、" : ", ")}`)}"><i>${g.ix.length > 1 ? g.ix.length : ""}</i>${g.lab ? `<span class="of-lb ${spot.get(k).side}">${esc(T(g.lab))}</span>` : ""}</a>`; };
   const yr = (y) => `<button type="button" class="of-dy" data-year="${y}" style="left:${x(`${y}-01-01`)}%" aria-label="${esc(L("of_year")(y, docsFor(y).length))}">${y}</button>`;
   const sched = (it) => it.sched.length ? `<div class="tscroll"><table class="of-sched"><caption>${esc(L("of_sched"))}</caption><thead><tr>${L("of_sched_cols").map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.sched.map((r) => `<tr><td>${esc(T(r.cat))}</td><td>${esc(T(r.say))}${lang === "zh" ? `<br><span class="note-small" lang="en">${esc(r.say.en)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "";
   /* rule C: a quote is printed once on the page, where it first appears */

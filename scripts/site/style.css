@@ -311,7 +311,7 @@ html[data-app="ready"] .stream:not(.all)[data-v=""] .st-x,html[data-app="ready"]
 /* ---------- rating history ---------- */
 .hist .hstage{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .hist .arrow{color:var(--ink-3)}.hist .h-d>span{display:block;color:var(--ink-2);font-size:var(--t-sm)}.hist .h-d .mono{color:var(--ink)}
-.hist td:first-child{white-space:nowrap}
+.hist td:first-child{white-space:nowrap}@media (max-width:640px){table.hist td.h-d:first-child{white-space:normal}.hist .h-d .mono{white-space:nowrap}} /* "Rated by us 23 Dec 2026" at doubled text is wider than a phone: it breaks before the date */
 
 /* ---------- page layout ---------- */
 main{padding-block:var(--sp-8) var(--sp-16)}
@@ -2471,6 +2471,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
   .sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .sub-rl{margin-top:calc(var(--sp-1) + 24px)} /* two stacked links with 44px hit areas: the areas must not overlap, or the lower one takes the upper one's touches */
+  .nogh + .sub-rl{margin-top:var(--sp-1)} /* after the e-mail address, which is 44px tall itself, the 24px above were empty */
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
   .rel li>a,.cr-g h3 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}

@@ -1,4 +1,0 @@
-const { chromium } = require('@playwright/test');
-(async () => { const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true }), p = await c.newPage(), B = 'http://127.0.0.1:8398/post-quantum-blockchains/';
- for (const z of ['', 'zh/']) { await p.goto(B + z + 'attention/'); await p.waitForTimeout(400); console.log((await p.evaluate(() => [...document.querySelectorAll('.att-ev')].map((l) => Math.round(l.getBoundingClientRect().height) + ' ' + l.id + ' ' + l.innerText.replace(/\s+/g, ' ').slice(0, 170)))).join('\n')); await p.locator('.att-ev').nth(5).evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 120)); await p.waitForTimeout(300); await p.screenshot({ path: `${process.argv[2]}/att${z ? 'z' : 'e'}.png` }); }
- await b.close(); })();

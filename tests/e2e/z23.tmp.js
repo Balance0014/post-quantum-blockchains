@@ -1,6 +1,0 @@
-const { chromium } = require('@playwright/test');
-(async () => { const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await c.newPage(), out = process.argv[2];
- for (const [n, z, q] of [['sq1', 'zh/', '量子'], ['sq2', '', 'quantum']]) { await p.goto('http://127.0.0.1:8398/post-quantum-blockchains/' + z); await p.fill('#check-q', q); await p.waitForTimeout(600);
- console.log(await p.evaluate(() => [...document.querySelectorAll('#check-l [role=option][data-id]')].slice(0, 5).map((r) => { const n = r.querySelector('.cn'), t = r.querySelector('.ct'), w = r.querySelector('.cl-w'); return [r.dataset.id, n.scrollWidth, n.clientWidth, t && Math.round(t.getBoundingClientRect().height), w && w.textContent.slice(0, 40), getComputedStyle(r).flexWrap].join(' '); }))); await p.screenshot({ path: `${out}/${n}.png` });
- await p.evaluate(() => { document.querySelector('.dot-key').scrollIntoView({ block: 'center' }); }); await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${n}k.png` }); console.log(await p.evaluate(() => [document.querySelector('.dot-key').getBoundingClientRect().height, document.documentElement.scrollHeight])); }
- await b.close(); })();

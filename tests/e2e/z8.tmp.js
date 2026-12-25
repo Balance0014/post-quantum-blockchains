@@ -1,9 +1,0 @@
-const { chromium } = require('@playwright/test');
-(async () => { const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
- for (const [n, base] of [['新', 'http://127.0.0.1:8398/post-quantum-blockchains/'], ['线上', 'https://balance0014.github.io/post-quantum-blockchains/']]) { const p = await c.newPage();
-  await p.addInitScript(() => { window.__s = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__s.push([+e.value.toFixed(3), Math.round(e.startTime), ...e.sources.slice(0, 4).map((x) => { const n = x.node && (x.node.nodeType === 3 ? x.node.parentElement : x.node); return (n ? (n.id || n.className || n.tagName) : '?') + ` ${Math.round(x.previousRect.top)}→${Math.round(x.currentRect.top)} h${Math.round(x.previousRect.height)}→${Math.round(x.currentRect.height)}`; })]); })).observe({ type: 'layout-shift', buffered: true }); });
-  await p.goto(base); await p.waitForTimeout(3000); console.log(n, JSON.stringify(await p.evaluate(() => window.__s))); }
- const m = await b.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
- for (const [n, base] of [['新', 'http://127.0.0.1:8398/post-quantum-blockchains/'], ['线上', 'https://balance0014.github.io/post-quantum-blockchains/']]) { const p = await m.newPage(); await p.goto(base); await p.waitForTimeout(1000);
-  console.log(n, await p.evaluate(() => { document.querySelectorAll('main section, .figs, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; }); return JSON.stringify([innerHeight, document.documentElement.scrollHeight, ...[...document.querySelectorAll('#app > * > *, footer.site')].map((e) => (e.id || e.className.slice(0, 24) || e.tagName) + ' ' + e.offsetHeight)]); })); }
- await b.close(); })();

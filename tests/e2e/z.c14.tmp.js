@@ -1,1 +1,0 @@
-const c = require('./playwright.config.js'); module.exports = { ...c, testMatch: /z14\.tmp\.js$/, testIgnore: undefined, projects: c.projects.filter((p) => p.name === 'en-desktop').map(({ testIgnore, ...p }) => p), reporter: 'line', retries: 0 };

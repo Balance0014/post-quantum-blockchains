@@ -80,8 +80,9 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   const h = page.locator('#fig-since .cum-h');
   const n = await page.evaluate(() => { const c = window.PQ.chains, l = c.filter((x) => x.stage >= 4), nat = l.filter((x) => x.category === 'native').length, g = new Set(window.PQ.ahead.goals.map((x) => x.id)).size; return { all: c.length, live: l.length, nat, late: l.length - nat, goal: g, main: new Set(window.PQ.ahead.goals.filter((x) => /^(mainnet|default)$/.test(x.due)).map((x) => x.id)).size, rest: window.PQ.ahead.plan.length + window.PQ.ahead.none.length }; });
   const num = async (l) => ((await l.textContent()).match(/\d+/g) || []).map(Number);
-  expect(await num(page.locator('#fig-since figcaption > p'))).toEqual([n.all, n.live, n.goal, n.main, n.goal - n.main, n.rest]); // 0.7.39: "43 with a target date" counted dates for a proposal as dates for a launch
-  expect(n.live + n.goal + n.rest).toBe(n.all);
+  expect(await num(page.locator('#fig-since figcaption > p'))).toEqual([n.live, n.goal, n.main, n.goal - n.main, n.rest]); // 0.7.39: "43 with a target date" counted dates for a proposal as dates for a launch
+  expect(n.live + n.goal + n.rest).toBe(n.all); // the total stands once, in the scope above the sentence (0.7.40)
+  expect(await num(page.locator('#fig-since .scope-l').first())).toEqual([n.all]);
   expect(await num(h.nth(0).locator('h3'))).toEqual([n.live]);
   expect((await num(h.nth(0).locator('p')))).toEqual([n.nat, n.late]);
   expect(await num(h.nth(1).locator('h3'))).toEqual([n.goal]);
