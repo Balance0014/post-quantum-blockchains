@@ -3670,7 +3670,7 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "Solana 官方称抗量子上线提前到 2027 年 2 月，比此前早一个月；Anza 已在测试集群跑通 Falcon-512、ML-DSA-44、SLH-DSA-128s，区块最终确认和共识的抗量子改造也排进 2 月升级。",
+      "zh": "Solana 官方称抗量子上线提前一个月，到 2027 年 2 月；Anza 已在测试集群跑通 Falcon-512、ML-DSA-44、SLH-DSA-128s，区块最终确认和共识的抗量子改造也排进 2 月。",
       "en": "Solana says it is now going post-quantum in February 2027, a month earlier than guided. It says Anza tested Falcon-512, ML-DSA-44 and SLH-DSA-128s on a post-quantum cluster, and post-quantum finality and consensus work is added to the February upgrade."
      },
      "url": "https://x.com/solana/status/2133605046889636017",

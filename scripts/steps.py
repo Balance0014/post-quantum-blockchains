@@ -98,7 +98,7 @@ def undated(text, d, lang):
     if not d or len(d) != 10:
         return text
     if lang == 'zh':
-        for a, b in ((f'自 {d} 起，', ''), (f'自 {d} 起', ''), (f'自 {d} ', '自'), (f'已于 {d} ', '已'), (f'于 {d} ', ''), (f'（{d}）', ''), (f'（{d}，', '（'), (f'{d}，', ''), (f' {d} 的', '的'), (f' {d} ', ' ')):
+        for a, b in ((f'自 {d} 起，', ''), (f'自 {d} 起', ''), (f'自 {d} ', '自'), (f'已于 {d} ', '已'), (f'于 {d} ', ''), (f'（{d}）', ''), (f'（{d}，', '（'), (f'{d}，', ''), (f'）{d} ', '）'), (f' {d} 的', '的'), (f' {d} ', ' ')):
             text = text.replace(a, b)
         return re.sub(r'(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])', '', text.strip())  # "官网 2026-12-11 发布": no gap where the day was
     y, m, day = d.split('-')

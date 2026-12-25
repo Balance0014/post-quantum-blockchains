@@ -2182,7 +2182,10 @@ main:focus{outline:none}
 .dzq .search:focus-within{box-shadow:none}
 .dzq .search input{width:100%;box-sizing:border-box;border:1px solid var(--line-3);background:var(--surface);padding:var(--sp-2) var(--sp-3) var(--sp-2) 34px;min-height:44px;height:auto;border-radius:var(--r-md);font-size:16px}
 .dzq .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400;white-space:nowrap}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}.dz-gs{margin:0 0 var(--sp-2)}
+.dz-g summary .dz-d{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:400;white-space:nowrap}.dz-g summary .dz-d + .chev{margin-left:var(--sp-3)}
+/* on a phone the day stands under the name: beside it, it pushed the arrow out of the box between 341 and 360 px */
+@media (max-width:640px){.dz-g>summary{display:grid;grid-template:"b n c" auto "d d c" auto/minmax(0,max-content) auto 1fr;gap:0 var(--sp-2)}.dz-g>summary>b{grid-area:b}.dz-g>summary>.n{grid-area:n}.dz-g>summary>.dz-d{grid-area:d;margin:0;white-space:normal}.dz-g>summary>.chev{grid-area:c;justify-self:end}}
+.dz-gs{margin:0 0 var(--sp-2)}
 
 /* 12-03: a † stays on the line of the badge or date it qualifies */
 .sbw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
