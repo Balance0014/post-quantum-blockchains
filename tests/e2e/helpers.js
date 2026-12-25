@@ -30,6 +30,9 @@ const test = base.test.extend({
   // a site path in the test's language: u('method/') is /zh/method/ in a Chinese run
   u: async ({ lang }, use) => use((p = '') => (lang === 'zh' ? 'zh/' : '') + p),
   phone: async ({ isMobile }, use) => use(!!isMobile),
+  // true in the four runs that a file of ONE_LANGUAGE (playwright.config.js) leaves out: a group inside a both-language file that has
+  // no words to check skips itself with it. E2E_ALL=1 runs it everywhere
+  secondLanguage: async ({}, use, info) => use(process.env.E2E_ALL !== '1' && ['en-phone', 'zh-desktop', 'webkit-zh-iphone', 'firefox-en-desktop'].includes(info.project.name)),
   page: async ({ page, context, browserName }, use, info) => {
     const errors = [];
     // WebKit cannot scroll an element inside a section drawn lazily (content-visibility: auto) into view for a click, so the lazy

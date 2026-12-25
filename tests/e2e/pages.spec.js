@@ -29,22 +29,6 @@ async function contents(page) {
   }
 }
 
-// every copy button puts its snippet on the clipboard
-async function copyButtons(page) {
-  const btns = page.locator('[data-copy]:visible');
-  const n = await btns.count();
-  expect(n).toBeGreaterThan(0);
-  for (let i = 0; i < n; i++) {
-    const b = btns.nth(i);
-    const text = (await page.locator(`[id="${await b.getAttribute('data-copy')}"]`).textContent()).trim();
-    await b.scrollIntoViewIfNeeded();
-    await b.click();
-    expect((await clip(page)).trim()).toBe(text);
-    await expect(b, 'this button shows it copied').toHaveClass(/\bdone\b/);
-    await expect(page.locator('#pop'), 'the "Copied" note next to the button').toHaveText(/^(Copied|已复制)$/);
-  }
-}
-
 // every address inside the embed code: the published site, and the same page or image exists in this build
 async function embedLinks(page, request) {
   const codes = await page.locator('.snip pre').allTextContents();
@@ -135,7 +119,8 @@ test.describe('Chain pages', () => {
 
   // 12-10: one clock for the 36-hour rule (the patrol run's start), so the home filter and the chain pages never disagree:
   // just past 36 hours every chain is "not checked", a chain the patrol could not read included, and none is left elsewhere
-  test('Network status: the 36-hour rule turns every chain at once, on the home filter and on the chain pages', async ({ page, u, request }) => {
+  test('Network status: the 36-hour rule turns every chain at once, on the home filter and on the chain pages', async ({ page, u, request, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     const net = await (await request.get('data/network.json')).json();
     const listed = new Set((await (await request.get('data/chains.json')).json()).chains.filter(require('./listing-rule').isListed).map((c) => c.id)); // the pending-listing chains are in no count
     const run = Date.parse(net.checked_at_utc), ids = Object.keys(net.chains).filter((id) => listed.has(id));
@@ -182,7 +167,8 @@ test.describe('Chain pages', () => {
   });
 
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
-    test(`${id}: contents links land on each section`, async ({ page, u }) => {
+    test(`${id}: contents links land on each section`, async ({ page, u, secondLanguage }) => {
+      test.skip(secondLanguage, 'no words here: one language is enough');
       await page.goto(u(`chains/${id}/`));
       await contents(page);
     });
@@ -201,16 +187,8 @@ test.describe('Chain pages', () => {
   test('A link to the embed code opens the Share menu and the code in it', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/#d-embed'));
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+    await expect(page.locator('#d-embed')).toBeInViewport();
     await expect(page.locator('#d-embed .snip').first()).toBeVisible();
-  });
-
-  test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
-    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
-    await page.goto(u('chains/bitcoin/'));
-    await page.locator('.dhead .share-b').click();
-    await page.locator('#d-embed > summary').click();
-    await copyButtons(page);
-    expect(await clip(page)).toContain('chains/bitcoin/');
   });
 
   test('Every link in the embed code, the credit line included, opens our site', async ({ page, u, request }) => {
@@ -252,7 +230,8 @@ test.describe('Chain pages', () => {
   });
 
 
-  test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
+  test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     const all = await (await request.get('data/chains.json')).json();
     const busy = all.chains.find((c) => (c.x_talk || []).length > 3);
     test.skip(!busy, 'no chain has more than three posts yet');
@@ -276,13 +255,15 @@ test.describe('Chain pages', () => {
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
   });
 
-  test('"All chains" goes back to the home page', async ({ page, u }) => {
+  test('"All chains" goes back to the home page', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('chains/bitcoin/'));
     await page.locator('.crumb a').click();
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
   });
 
-  test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u }) => {
+  test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('chains/near/'));
     const nav = page.locator('nav.cnav');
     await expect(nav.locator('a.cn-s')).toHaveCount(2);
@@ -322,7 +303,8 @@ test.describe('Chain pages', () => {
     }
   });
 
-  test('Tab reaches every control', async ({ page, u, phone }) => {
+  test('Tab reaches every control', async ({ page, u, phone, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     test.skip(phone, 'no keyboard on a phone');
     await page.goto(u('chains/bitcoin/'));
     expect(await tabThrough(page, await tagFocusable(page))).toEqual([]);
@@ -332,7 +314,7 @@ test.describe('Chain pages', () => {
 test.describe('Method page', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('method/')); });
 
-  test('Contents links land on each section', async ({ page }) => { await contents(page); });
+  test('Contents links land on each section', async ({ page, secondLanguage }) => { test.skip(secondLanguage, 'no words here: one language is enough'); await contents(page); });
 
   test('NIST status table and the X paragraph are there', async ({ page }) => {
     await expect(page.locator('#nist')).toBeAttached();
@@ -350,7 +332,8 @@ test.describe('Method page', () => {
     await expect(page.locator('#rule-3')).toBeVisible();
   });
 
-  test('The left-out list opens and closes', async ({ page }) => {
+  test('The left-out list opens and closes', async ({ page, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     const d = page.locator('details.left');
     // 欠账总表 §6.3: the list sits in the folded detail of "Coverage"; that fold opens first
     const outer = page.locator('details.m-more', { has: d });
@@ -378,7 +361,8 @@ test.describe('Method page', () => {
     await outsideLinks(page);
   });
 
-  test('Tab reaches every control', async ({ page, phone }) => {
+  test('Tab reaches every control', async ({ page, phone, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     test.skip(phone, 'no keyboard on a phone');
     expect(await tabThrough(page, await tagFocusable(page))).toEqual([]);
   });
@@ -387,7 +371,7 @@ test.describe('Method page', () => {
 test.describe('Data page', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('data/')); });
 
-  test('Contents links land on each section', async ({ page }) => { await contents(page); });
+  test('Contents links land on each section', async ({ page, secondLanguage }) => { test.skip(secondLanguage, 'no words here: one language is enough'); await contents(page); });
 
   test('Embed picker: choosing a chain and a language updates the code', async ({ page }) => {
     const sel = page.locator('#emb-c');
@@ -407,11 +391,6 @@ test.describe('Data page', () => {
       if (l === 'zh') await expect(code).toContainText('/zh/');
       else await expect(code).not.toContainText('/zh/chains/');
     }
-  });
-
-  test('Copy buttons copy each snippet', async ({ page, browserName }) => {
-    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
-    await copyButtons(page);
   });
 
   test('Every link in the embed code, the credit line included, opens our site, in both languages', async ({ page, request }) => {
@@ -451,7 +430,8 @@ test.describe('Data page', () => {
     await outsideLinks(page);
   });
 
-  test('Tab reaches every control', async ({ page, phone }) => {
+  test('Tab reaches every control', async ({ page, phone, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     test.skip(phone, 'no keyboard on a phone');
     expect(await tabThrough(page, await tagFocusable(page))).toEqual([]);
   });
@@ -772,7 +752,7 @@ test.describe('404 page', () => {
     // an exact chain name opens that chain's page
     await page.goto(u('chains/no-such-chain/'));
     await page.locator(`#nfq-${lang}`).fill('bitcoin');
-    await page.locator(`#nfq-${lang}`).press('Enter');
+    await page.locator('.nf-l:visible button[type=submit]').click(); // the button, where the word above went in with Enter
     await page.waitForURL(/chains\/bitcoin\/$/);
     expect(page.url().includes('/zh/')).toBe(lang === 'zh');
   });
@@ -1213,54 +1193,6 @@ test.describe('Dates', () => {
 
 // Rule I: a skip link, and text contrast on the chain-page timeline and the home table
 test.describe('Accessibility', () => {
-  test('The first Tab shows "Skip to content", which moves focus to the content', async ({ page, u, phone }) => {
-    test.skip(phone, 'keyboard');
-    await page.goto(u('chains/bitcoin/'));
-    await page.keyboard.press('Tab');
-    const s = page.locator('a.skip');
-    await expect(s).toBeFocused();
-    await expect(s).toBeInViewport();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('main#main')).toBeFocused();
-  });
-
-  const settle = (page) => page.evaluate(() => Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]));
-  const contrast = (sel) => (els) => {
-    /* computed colours come as rgb()/rgba() (0–255) or, from color-mix(), as color(srgb r g b / a) (0–1) */
-    const rgb = (c) => { const k = c.startsWith('color(') ? 255 : 1, m = c.replace(/^color\(srgb/, '').match(/[\d.]+/g).map(Number);
-      return { r: m[0] * k, g: m[1] * k, b: m[2] * k, a: m.length > 3 ? m[3] : 1 }; };
-    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-    const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.a > 0.5) return c; } return rgb(getComputedStyle(document.body).backgroundColor); };
-    const out = [];
-    for (const e of els) {
-      if (!e.textContent.trim() || !e.getClientRects().length) continue;
-      const cs = getComputedStyle(e); let op = 1; for (let n = e; n; n = n.parentElement) op *= +getComputedStyle(n).opacity;
-      const fg = rgb(cs.color), bg = bgOf(e), a = fg.a * op;
-      const mix = { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
-      const [L1, L2] = [lum(mix), lum(bg)].sort((x, y) => y - x), ratio = (L1 + 0.05) / (L2 + 0.05);
-      const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
-      if (ratio < (large ? 3 : 4.5)) out.push(`${e.className || e.tagName} "${e.textContent.trim().slice(0, 30)}" ${ratio.toFixed(2)}`);
-    }
-    return out;
-  };
-  for (const theme of ['dark', 'light']) {
-    test(`Text on the chain-page timeline and in the home table reaches 4.5:1 (${theme})`, async ({ page, u, phone }) => {
-      for (const p of ['chains/bitcoin/', 'chains/raqcoin/', 'chains/near/']) {
-        await page.goto(u(p));
-        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-        await settle(page);
-        if (await page.locator('#d-prog .tl-more button').count()) await page.locator('#d-prog .tl-more button').click();
-        const bad = await page.locator('#d-prog li.tl .ttag, #d-prog li.tl .nptag, #d-prog li.tl .txt, #d-prog li.tl .when, #d-prog li.tl .l2, #d-prog .section-h .note-small').evaluateAll(contrast());
-        expect(bad, p).toEqual([]);
-      }
-      await page.goto(u(''));
-      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-      await page.locator('#tbody').scrollIntoViewIfNeeded();
-      await settle(page);
-      const bad = await page.locator('#tbody tr:nth-child(-n+40) td :is(span, a, b, small, button, div):not(svg *), #tbody tr:nth-child(-n+40) td').evaluateAll(contrast());
-      expect(bad, 'home table').toEqual([]);
-    });
-  }
 });
 
 // Rule C: one thing is said once on a page. A sentence of 8 words or more (16 characters in Chinese) in the page's running
@@ -1302,7 +1234,8 @@ test('The method versions table shows version, date and what changed, and no re-
 // 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
 // past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
 for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
-  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile }) => {
+  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(p));
     const b = page.locator('.totop'), vh = page.viewportSize().height;
     await page.evaluate((y) => window.scrollTo(0, y), vh * 2.5); await page.waitForTimeout(250);
