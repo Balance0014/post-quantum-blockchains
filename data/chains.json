@@ -8437,7 +8437,7 @@
    "latest_step": {
     "date": "2026-12-19",
     "text": "CCC, the TypeScript toolkit for CKB developers, releases @ckb-ccc/sphincs-lock 0.1.0: addresses and signing for the SPHINCS+ lock, all 12 parameter sets. It is a tool for developers, not a wallet.",
-    "zh": "CKB 开发者用的 TypeScript 工具包 CCC 发布 @ckb-ccc/sphincs-lock 0.1.0：支持 SPHINCS+ 锁定脚本的地址和签名，覆盖全部 12 套参数。这是给开发者的工具，不是钱包。",
+    "zh": "CKB 开发者用的 TypeScript 工具包 CCC 发布 @ckb-ccc/sphincs-lock 0.1.0：支持 SPHINCS+ 锁定脚本的地址和签名，12 套参数都能用。这是给开发者的工具，不是钱包。",
     "pq": "usability",
     "news": {
      "en": "Nervos CKB's developer toolkit added addresses and signing for the quantum-resistant SPHINCS+ lock.",
@@ -8486,8 +8486,8 @@
      "date": "2025-11-21",
      "type": "code",
      "grade": "primary",
-     "name": "ScaleBit finishes its audit of the SPHINCS+ lock script: one minor finding, which the project acknowledged. The SPHINCS+ library underneath is not in the list of audited files.",
-     "zh": "ScaleBit 完成对 SPHINCS+ 锁定脚本的审计：一处轻微问题，项目方已确认。底层的 SPHINCS+ 代码库不在审计文件清单里。",
+     "name": "ScaleBit finishes its audit of the SPHINCS+ lock script: one minor finding, which the project acknowledged. The audit leaves out the SPHINCS+ library that the script calls.",
+     "zh": "审计公司 ScaleBit 审完 SPHINCS+ 锁定脚本，只有一处轻微问题（项目方已确认）。脚本调用的 SPHINCS+ 库这次没有审。",
      "status": {
       "en": "Audit report; the library underneath is not covered",
       "zh": "审计报告；不包括底层代码库"
@@ -8498,7 +8498,7 @@
      "pq": "core",
      "news": {
       "en": "An outside audit of Nervos CKB's quantum-resistant SPHINCS+ lock script, by ScaleBit, found one minor issue.",
-      "zh": "ScaleBit 审计了 Nervos CKB 的抗量子锁定脚本，找到一处轻微问题。"
+      "zh": "Nervos CKB 的抗量子锁定脚本做完外部审计（ScaleBit），找到一处轻微问题。"
      }
     },
     {
@@ -8545,7 +8545,7 @@
      "type": "code",
      "grade": "primary",
      "name": "CCC, the TypeScript toolkit for CKB developers, releases @ckb-ccc/sphincs-lock 0.1.0: addresses and signing for the SPHINCS+ lock, all 12 parameter sets. It is a tool for developers, not a wallet.",
-     "zh": "CKB 开发者用的 TypeScript 工具包 CCC 发布 @ckb-ccc/sphincs-lock 0.1.0：支持 SPHINCS+ 锁定脚本的地址和签名，覆盖全部 12 套参数。这是给开发者的工具，不是钱包。",
+     "zh": "CKB 开发者用的 TypeScript 工具包 CCC 发布 @ckb-ccc/sphincs-lock 0.1.0：支持 SPHINCS+ 锁定脚本的地址和签名，12 套参数都能用。这是给开发者的工具，不是钱包。",
      "status": {
       "en": "Released; a developer tool",
       "zh": "已发布；开发者工具"
@@ -9749,7 +9749,7 @@
      "name": "QRL releases Halborn's audit of qrypto.js, its JavaScript library for ML-DSA-87 and Dilithium signatures: 13 findings, all in the lowest class, all resolved. The present mainnet signs with XMSS, which this audit does not cover.",
      "zh": "QRL 公布 Halborn 对 qrypto.js 的审计，这是它用 JavaScript 写的 ML-DSA-87 和 Dilithium 签名库：13 处问题都是最低一级，已全部处理。现在的主网用 XMSS 签名，不在这次审计里。",
      "status": {
-      "en": "Audit result; not the present mainnet’s signatures",
+      "en": "Audit report; not the present mainnet’s signatures",
       "zh": "审计结果；不是现在主网用的签名"
      },
      "source_url": "https://www.theqrl.org/press/halborn-audit-validates-qrls-postquantum-cryptography-library/",
@@ -18208,7 +18208,7 @@
    "agility": "fork",
    "note": {
     "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
-    "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。DFINITY 创始人还说，网络自己的签名密钥要换成抗量子加传统两种，没有说算法和日期。"
+    "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，代码仓库加入了 ML-DSA-65 验签功能，还没接到任何地方；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥以后也会换，算法和日期都没有说。"
    },
    "four": {
     "today": {
@@ -18217,7 +18217,7 @@
     },
     "watch": {
      "en": "Two steps are done, and neither changes how a holder signs. dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. One mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
-     "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，dfinity/ic 合入 ML-DSA-65 验签代码，目前还没有地方用到；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。DFINITY 创始人还说，网络自己的签名密钥要换成抗量子加传统两种，没有说算法和日期。"
+     "zh": "已完成两步，都不改变持币人的签名方式：2026 年 12 月，代码仓库加入了 ML-DSA-65 验签功能，还没接到任何地方；一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥以后也会换，算法和日期都没有说。"
     },
     "can": {
      "en": "There is no post-quantum step to take now: the merged ML-DSA-65 code is not connected to accounts, neurons or wallets.",
@@ -41577,11 +41577,11 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "neo-project/neo pull request #4950 merged: from HF_Iara, the size limits fit post-quantum keys and signatures. The checks themselves were merged on 18 December; no height is set.",
-    "zh": "neo-project/neo 的 PR #4950 已合并：从 HF_Iara 起，长度上限放得下抗量子密钥和签名。验签功能 12 月 18 日已合并；还没定高度。",
+    "text": "Pull request #4950 is merged into Neo's main line: from HF_Iara, the size limits fit post-quantum keys and signatures. The checks themselves were merged on 18 December; no height is set.",
+    "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉启用，长度上限就放得下抗量子密钥和签名。验签功能 12 月 18 日已合并；还没定高度。",
     "pq": "core",
     "news": {
-     "en": "Neo's core code made room for the larger quantum-resistant keys and signatures; not yet switched on.",
+     "en": "Neo's core code made room for the larger quantum-resistant keys and signatures; the fork that turns this on has no date.",
      "zh": "Neo 核心代码放宽长度上限，放得下更大的抗量子密钥和签名；尚未启用。"
     }
    },
@@ -41670,8 +41670,8 @@
      "date": "2026-12-25",
      "type": "code",
      "grade": "primary",
-     "name": "neo-project/neo pull request #4950 merged into master-n3: from the hard fork HF_Iara, transactions and stored values may be large enough for post-quantum keys and signatures, such as a 1,793-byte Falcon-1024 key. No height is set for that fork.",
-     "zh": "neo-project/neo 的 PR #4950 合并进 master-n3：从硬分叉 HF_Iara 起，交易和存储的长度上限放宽，放得下抗量子密钥和签名，比如 1,793 字节的 Falcon-1024 公钥。这次分叉还没定高度。",
+     "name": "Pull request #4950 is merged into Neo's main line: from the hard fork HF_Iara, transactions and stored values may be large enough for post-quantum keys and signatures, such as a 1,793-byte Falcon-1024 key. No height is set for that fork.",
+     "zh": "Neo 主线代码合入 PR #4950：等 Iara 硬分叉启用，交易和存储的长度上限就放宽，放得下抗量子密钥和签名，比如 1,793 字节的 Falcon-1024 公钥。这次分叉还没定高度。",
      "status": {
       "en": "Merged code; hardfork not scheduled",
       "zh": "代码已合并；硬分叉未排期"
@@ -41681,7 +41681,7 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Neo's core code made room for the larger quantum-resistant keys and signatures; not yet switched on.",
+      "en": "Neo's core code made room for the larger quantum-resistant keys and signatures; the fork that turns this on has no date.",
       "zh": "Neo 核心代码放宽长度上限，放得下更大的抗量子密钥和签名；尚未启用。"
      }
     }
