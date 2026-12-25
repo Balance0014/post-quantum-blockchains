@@ -171,7 +171,13 @@
           return hit;
         });
       });
-      if (token) { exact = []; res = res.filter(function (r) { return r.tier <= 2 && !r.lo; }); }
+      if (token) {
+        exact = []; res = res.filter(function (r) { return r.tier <= 2 && !r.lo; });
+        /* 0.7.41: "usdt trc20" says where it is held: that chain is the answer */
+        var std = /^(erc|trc|bep)20|(?:(erc|trc|bep)20|(spl))$/.exec(qs[0]), at = std && { erc: "ethereum", trc: "tron", bep: "bnb-chain", spl: "solana" }[std[1] || std[2] || std[3]];
+        var home = at && chains.filter(function (c) { return c.id === at; })[0];
+        if (home) return { hits: [{ c: home, tier: 0, d: 0, gap: 0, whole: true }], go: home, exact: 0, guess: false, token: token };
+      }
     }
     /* a near miss is only a guess: once a name matches exactly, the guesses go */
     if (exact.length) res = res.filter(function (r) { return r.tier !== 5 && !(r.lo && r.tier > 1); }); /* A11: 比特币 names Bitcoin; 比特流 (BitTorrent) shares only 比特 */

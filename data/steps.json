@@ -1061,6 +1061,7 @@
    ],
    "code": {
     "state": "running_mainnet_not_verified",
+    "since": "2026-12-19",
     "covers": "accounts_and_nodes",
     "url": "https://www.canton.network/canton-network-press-releases/canton-network-fast-tracks-its-first-post-quantum-upgrade",
     "zh": "项目说主网已排期启用，没有公开接口能核实",

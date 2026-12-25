@@ -218,7 +218,7 @@ else{var idea=PQ.test(q);r.appendChild(el("b",null,(idea?T.nf_none:T.nf_no).repl
 if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(q));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
-var tk=el("span","tok"),U=["ethereum","solana","bnb-chain"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
+var tk=el("span","tok"),U=["tron","ethereum","bnb-chain","solana"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
 else tk.appendChild(document.createTextNode(w))});r.appendChild(tk)})})
 """
 
@@ -644,7 +644,7 @@ TEXT = {
            'nf_token': '{n}{s} is a token, not a chain ({r}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.',
            'nf_addr': 'This looks like an address, not a coin.', 'ac_go': 'Check a wallet address',
            'nf_no': 'We have no page for “{q}”.', 'nf_why': 'If it is a chain, we have not listed it.', 'nf_rules': 'Listing rules', 'nf_closed': '{n}{s} has no page yet. {note}',
-           'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
+           'nf_tok': ['A token follows the chain it is held on: ', 'TRON', ' (TRC-20), ', 'Ethereum', ' (ERC-20), ', 'BNB Chain', ' (BEP-20) or ', 'Solana', ' (SPL).'],
            'about_title': 'About this tracker: who builds it and how stages are set',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
            'disc_title': 'Disclaimer: what this tracker can and cannot tell you',
@@ -676,7 +676,7 @@ TEXT = {
            'nf_token': '{n}{s}是代币，不是链（{r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。',
            'nf_addr': '这看起来是一个地址，不是币。', 'ac_go': '查一个钱包地址',
            'nf_no': '本站没有「{q}」的页面。', 'nf_why': '如果它是一条链，本站还没有收录它。', 'nf_rules': '收录规则', 'nf_closed': '{n}{s}暂时没有页面。{note}',
-           'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
+           'nf_tok': ['代币跟着所在的链走，看', '波场', '（TRC-20）、', '以太坊', '（ERC-20）、', 'BNB Chain', '（BEP-20）或 ', 'Solana', '（SPL）。'],
            'about_title': '关于本站：谁在做、阶段怎么定',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明：这份进度表能说明什么、不能说明什么',
@@ -3313,6 +3313,11 @@ def safe_answer(v, nm):
     ps = nm + "'s"
     # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
     st = f' (stage {s}, {label})'
+    said = STEPS.load()['chains'].get(v['id'], {}).get('code') or {}
+    if s < 4 and said.get('state') == 'running_mainnet_not_verified':  # 0.7.41: its developers say it is live, nothing public shows it (Canton): neither yes nor no
+        since = f" since {say_date(said['since'], 'en')}" if said.get('since') else ''
+        return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [
+            f'{nm.replace(" Network", "")} reports post-quantum signatures live on mainnet{since}.', f'We could not confirm it, so the stage stays at {s} ({label}).', 'A record of what is live, not a security rating.']
     first = (f'No post-quantum signature on {ps} mainnet yet; no public plan found.' if s == 0 else
              # 0.7.30: contracts on this mainnet already check such signatures (Stellar), so only ordinary transfers have none
              f'Ordinary transfers on {ps} mainnet have no post-quantum signature yet{st}.' if s < 3 and v.get('pqc') == 'running' and v.get('netw') == 'mainnet' else
@@ -3386,6 +3391,23 @@ ADDRESS_SAYS = {'no': (ANS.WORDS['no']['en'], '还不抗'), 'partly': ('Only if 
 ADDRESS_WHICH = {'no': ('None today', '现在一种都没有'), 'partly': ('Only the kind you turn on yourself', '只有自己启用的那一种'), 'yes': ('Today’s default ones', '现在默认的就是')}
 
 
+def holder_step(act, action, lang):
+    """What "Do I need to do anything today?" says for one chain (0.7.41: the general sentence said "nothing to switch to" beside Dash's and TON's
+    own advice). "t" is always the chain's own record, word for word (data/holders.json, "action"); "yes" is for an address whose key is visible, "no"
+    for one whose key was not seen, "b" the short answer before it. When the record has changed and no longer holds the words picked from it, the
+    whole record is shown without a short answer, so the two pages cannot disagree; tests/test_address_today.py says so and asks for new words."""
+    texts = [act.get('t')] + [act[s]['t'] for s in ('yes', 'no') if 't' in act.get(s, {})]
+    if not all(t and t in action for t in texts):
+        return {'t': action, 'b': ''}
+
+    def full(t):
+        t = t[:1].upper() + t[1:]
+        return t if t[-1] in '.。' else t + ('。' if lang == 'zh' else '.')
+    out = {a: full(b) if a == 't' else b for a, b in act.items() if isinstance(b, str)}
+    out.update({s: {a: full(b) if a == 't' else b for a, b in act[s].items()} for s in ('yes', 'no') if s in act})
+    return out
+
+
 def address_page(d, views, lang):
     """The address page with the site's own records written in (0.7.41): nothing about a chain's progress is typed there. Tokens in its texts:
     {v:id} the verdict as an answer, {l:id} the same inside a sentence, {n:id} for "which addresses", {w:id} what comes next (data/holders.json: the
@@ -3414,6 +3436,11 @@ def address_page(d, views, lang):
     line = lambda x: (by[x]['hold'].get('when') or by[x]['hold']['answer'] if k(x) == 'no' else by[x]['hold']['answer'])[lang]
     d['adr'] = {a: {'n': name(by[x['id']]), 't': by[x['id']]['ticker'], 'id': x['id'], 's': by[x['id']]['stage'], 'v': k(x['id']), 'w': ANS.WORDS[k(x['id'])][lang], 'd': line(x['id']), 'r': x['rule']}
                 for a, x in d['chains'].items()}
+    # 0.7.41: chains with a way of their own to write an EVM address (xdc…, gno:0x…): their key follows Ethereum's rule, their rows are their own
+    rule = d['chains'].get('eth', {}).get('rule', '')
+    d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'v': k(x), 'w': ANS.WORDS[k(x)][lang], 'd': line(x), 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
+    for a, x in d['adr'].items():
+        x['act'] = holder_step(d['act'].get(a) or {}, by[x['id']]['hold']['action'][lang], lang)
     join = lambda xs: '、'.join(xs) if lang == 'zh' else ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
     word = {'{opt}': join(sorted(name(by[x['id']]) for x in d['chains'].values() if k(x['id']) == 'partly')), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
     say = {'v': lambda x: ADDRESS_SAYS[k(x)][i], 'l': lambda x: ADDRESS_SAYS[k(x)][i][:1].lower() + ADDRESS_SAYS[k(x)][i][1:], 'n': lambda x: ADDRESS_WHICH[k(x)][i], 'w': line}
@@ -3433,7 +3460,7 @@ def address_page(d, views, lang):
         for a, b in word.items():
             x = x.replace(a, b)
         return x.replace('{c}', name(at)) if at else x
-    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm')}
+    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'own', 'act')}
 
 
 def ml_dsa_link(v):

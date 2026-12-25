@@ -304,6 +304,10 @@
     "en": "We found no public service to look this up on {c}, so this is the rule, not a finding. Receiving alone does not show the key.",
     "zh": "{c} 没有本页能用的公开查询服务，所以这里只讲规则，没有查过这个地址。只收款不会公开公钥。"
    },
+   "own": {
+    "en": "We did not check {c}. If this wallet has ever sent there, its public key is already visible.",
+    "zh": "我们没有查 {c}。这个钱包只要在那边转出过，公钥就已经公开。"
+   },
    "ruleyes": {
     "en": "Hedera keeps each account’s public key in its public record. This is the rule; we did not look the account up.",
     "zh": "Hedera 把每个账户的公钥存在公开记录里。这里只讲规则，没有查过这个账户。"
@@ -362,26 +366,14 @@
     "en": "No.",
     "zh": "不用。"
    },
-   "no": {
-    "en": "{c} has nothing to switch to yet.",
-    "zh": "{c} 还没有可以换用的抗量子签名。"
-   },
-   "partly": {
-    "en": "Switching is optional.",
-    "zh": "换不换由你决定。"
-   },
    "yes": {
     "en": "It already uses them.",
     "zh": "它本来就在用。"
-   },
-   "zec": {
-    "en": "That is for this address. ZEC in the old Sapling pool is different: its developers ask holders to move it, in the wallet itself.",
-    "zh": "这只说这个地址。旧的 Sapling 池里的 ZEC 不一样：开发者请持币人在钱包里转出来。"
    }
   },
   "scam": {
-   "en": "Treat any message that urges you to migrate your coins as a likely scam.",
-   "zh": "凡是催你「迁移」资产的消息，都很可能是骗局。"
+   "en": "Anyone who sends a link or asks for your recovery phrase to \"migrate\" your coins is most likely a scammer. For the project’s real advice, go to its own site or wallet.",
+   "zh": "有人发链接或要助记词，让你「迁移」资产，多半是骗局。官方有没有建议，只看它的官网和钱包。"
   },
   "m": {
    "yes": {
@@ -555,6 +547,10 @@
    "typo": {
     "en": "This address is incomplete or has a typo. Copy it from your wallet again. Nothing was sent.",
     "zh": "这个地址不完整或有错字。请从钱包里重新复制。没有发出任何内容。"
+   },
+   "space": {
+    "en": "This address has a space in it or is incomplete. Copy it from your wallet again. Nothing was sent.",
+    "zh": "地址中间有空格或不完整，请从钱包里重新复制。没有发出任何内容。"
    },
    "testnet": {
     "en": "This is a test network address. Paste a mainnet address. Nothing was sent.",
@@ -1164,8 +1160,8 @@
    "body": [
     {
      "p": {
-      "en": "Most holders have nothing to do today. A message that urges you to move coins is likely a scam.",
-      "zh": "今天大多数人不用动。催你转币的消息，多半是骗局。"
+      "en": "Most holders have nothing to do today. A link sent to you to move coins is likely a scam.",
+      "zh": "今天大多数人不用动。发链接、要助记词让你转币的，多半是骗局。"
      }
     },
     {
@@ -1869,5 +1865,236 @@
   "theta",
   "beam"
  ],
+ "own": {
+  "xdc": "xdc-network",
+  "gno": "gnosis",
+  "sei": "sei",
+  "etc": "ethereum-classic",
+  "cro": "cronos",
+  "mantle": "mantle",
+  "okb": "x-layer"
+ },
+ "act": {
+  "btc": {
+   "t": {
+    "en": "There is no post-quantum signature to move to yet.",
+    "zh": "尚无可以换过去的抗量子签名。"
+   }
+  },
+  "eth": {
+   "t": {
+    "en": "ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired.",
+    "zh": "ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。"
+   }
+  },
+  "xrp": {
+   "t": {
+    "en": "The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds.",
+    "zh": "XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。"
+   }
+  },
+  "trx": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ton": {
+   "t": {
+    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet.",
+    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。"
+   },
+   "b": {
+    "en": "Optional.",
+    "zh": "可做可不做。"
+   },
+   "no": {
+    "b": {
+     "en": "No.",
+     "zh": "不用。"
+    },
+    "t": {
+     "en": "Wallets never activated, and Telegram's own wallet, need nothing.",
+     "zh": "没激活过的钱包和 Telegram 自带钱包不用做。"
+    }
+   }
+  },
+  "apt": {
+   "t": {
+    "en": "Switching is optional; we confirmed no wallet for it. Before changing keys, check your wallet can still sign afterwards.",
+    "zh": "不换也行，不会自动迁移。没核实到支持的钱包；换新密钥前，先确认钱包换完还能签名。"
+   }
+  },
+  "xtz": {
+   "t": {
+    "en": "There is no post-quantum step to take on mainnet now; accounts with post-quantum keys work only on test networks.",
+    "zh": "带抗量子密钥的账户目前只能在测试网上用。"
+   }
+  },
+  "atom": {
+   "t": {
+    "en": "In the draft plan each account changes its key later and keeps its address; nothing is unstaked or moved.",
+    "zh": "按草案，以后每个账户自己换密钥、保留地址，不用解除质押，也不用转移资金。"
+   }
+  },
+  "sui": {
+   "t": {
+    "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it.",
+    "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效"
+   }
+  },
+  "doge": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ltc": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "dash": {
+   "t": {
+    "en": "Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one.",
+    "zh": "地址不要重复使用；花过币的地址，把剩下的币转到新地址。"
+   },
+   "yes": {
+    "b": {
+     "en": "Dash advises it.",
+     "zh": "官方建议转。"
+    }
+   }
+  },
+  "zec": {
+   "b": {
+    "en": "Optional for this address.",
+    "zh": "这个地址可换可不换。"
+   },
+   "t": {
+    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
+    "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
+   }
+  },
+  "bch": {
+   "t": {
+    "en": "Some third parties offer quantum-resistant vault contracts; none has a published audit.",
+    "zh": "有第三方做了抗量子保管合约，都没有公布过外部审计"
+   }
+  },
+  "ada": {
+   "t": {
+    "en": "there is nothing post-quantum to switch to on mainnet yet.",
+    "zh": "主网上还没有可切换的抗量子方案。"
+   }
+  },
+  "sol": {
+   "t": {
+    "en": "Solana's upgrade page says an existing address will not become post-quantum by itself: once your wallet supports it, you move funds to a new address with an ML-DSA-44 key.",
+    "zh": "Solana 的升级说明写明：现有地址不会自动变成抗量子地址，等钱包支持后，要把资产转到由 ML-DSA-44 密钥控制的新地址。"
+   }
+  },
+  "xlm": {
+   "t": {
+    "en": "An ordinary account cannot add a post-quantum signer yet.",
+    "zh": "普通账户暂时还加不了抗量子签名者。"
+   }
+  },
+  "dot": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ksm": {
+   "t": {
+    "en": "there is nothing to switch to yet.",
+    "zh": "还没有可切换的抗量子方案。"
+   }
+  },
+  "tao": {
+   "t": {
+    "en": "the project's guide says most holders should wait.",
+    "zh": "项目的指南说多数持币人应该再等等。"
+   }
+  },
+  "kas": {
+   "t": {
+    "en": "Nothing is asked of holders today.",
+    "zh": "现在不需要持币人做什么。"
+   }
+  },
+  "algo": {
+   "t": {
+    "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon.",
+    "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。"
+   }
+  },
+  "near": {
+   "b": {
+    "en": "No, switching is optional.",
+    "zh": "不用，换不换由你决定。"
+   },
+   "t": {
+    "en": "Adding a new key is not enough: an old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted.",
+    "zh": "只加新密钥不够：旧的 Ed25519 或 secp256k1 完全访问密钥没删掉，仍能转走资产。"
+   }
+  },
+  "hbar": {
+   "t": {
+    "en": "claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
+    "zh": "「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
+   }
+  },
+  "qrl": {
+   "t": {
+    "en": "Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
+    "zh": "每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
+   }
+  },
+  "xdc": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "gno": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "sei": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "etc": {
+   "t": {
+    "en": "A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+    "zh": "第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+   }
+  },
+  "cro": {
+   "t": {
+    "en": "Existing Cronos POS Chain accounts are not affected; new keys need a new account.",
+    "zh": "Cronos POS 链的现有账户不受影响；要用新密钥，得开新账户。"
+   }
+  },
+  "mantle": {
+   "t": {
+    "en": "Mantle says nothing changes for holders today, and that it will publish clear guidance well in advance if accounts ever need to migrate.",
+    "zh": "Mantle 说持币人现在不用做什么；如果账户将来需要迁移，它会提前发布清楚的说明。"
+   }
+  },
+  "okb": {
+   "t": {
+    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
+    "zh": "OKX 说你现在不需要转移资金、换钱包或升级账户，并提醒不要理会主动发来的迁移链接。"
+   }
+  }
+ },
  "faq": true
 }

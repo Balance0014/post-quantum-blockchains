@@ -38,6 +38,15 @@ const tests = {
   "a shortened address is called incomplete, and 0X is 0x"() { /* 0.7.40: "0xd8dA…6045" was answered as if it were not an address at all */
     for (const s of ["0xd8dA\u20266045", "0xd8dA...6045", "0xd8dA***6045", "bc1qgd...vw97", "0xd8dA6BF2"]) assert.equal(P.parse(s).err, "typo", s);
     const X0 = "d8dA6BF26964aF9D7eEd9e03E53415D37aA96045"; for (const s of ["0X" + X0, "0X" + X0.toUpperCase(), ` 0X${X0} `]) assert.equal(P.parse(s).addr, "0x" + X0, s); },
+  "an address in groups, or broken over two lines, is read; a phrase or a key in groups is not (0.7.41)"() { const E = "0x28C6c06298d514Db089934071355E5743bf21d60", parts = (x, n) => x.match(new RegExp(`.{1,${n}}`, "g"));
+    for (const id of ["p2wpkh-spent-coins", "p2pkh-received", "eth-sent", "xrp-sent", "trx-sent", "ton-sent", "doge-spent", "ltc-spent", "dash-spent", "atom-sent", "ada-account", "kas-account", "algo-sent", "xlm-account"]) { const x = byId(id).input, want = JSON.stringify(P.parse(x)); for (const sep of [" ", "\n", "\u00a0"]) assert.equal(JSON.stringify(P.parse([x.slice(0, 20), x.slice(20)].join(sep))), want, `${id} ${JSON.stringify(sep)}`); }
+    assert.equal(P.parse(parts(E, 4).join(" ")).addr, E); assert.equal(P.parse(parts(W, 4).join(" ")).addr, W);
+    assert.equal(P.parse("5Kb8kLf9zgWQnogidDA76Mz PL6TsZZY36hWXMssSzNydYXYB9KF").err, "secret"); assert.equal(P.parse("legal winner thank year wave sausage worth useful legal winner thank yellow").err, "secret");
+    for (const x of ["0x28C6c06298d514Db0899 34071355E5743bf21d6", "1BitcoinEater AddressDontSendf59kuX"]) assert.equal(P.parse(x).err, "space", x); for (const x of ["hello there", "how do I check 0x28"]) assert.equal(P.parse(x).err, "other", x); assert.equal(P.parse("alice bob.near").addr, "bob.near"); },
+  "a chain's own way to write an address is never answered as Ethereum or Bitcoin (0.7.41)"() { const x = "28C6c06298d514Db089934071355E5743bf21d60";
+    for (const t of [`xdc${x}`, `XDC${x}`, `xdc:0x${x}`, `https://xdcscan.com/address/xdc${x}`]) { const p = P.parse(t); assert.deepEqual([p.chain, p.type], ["xdc", "own"], t); assert.ok(P.local(p)); }
+    for (const c of P.OWN) assert.equal(P.parse(`${c}:0x${x}`).chain, c); for (const c of ["eth", "bnb", "base", "arb1", "matic", "oeth", "avax", "ethereum", "Address"]) assert.equal(P.parse(`${c}:0x${x}`).chain, "eth", c);
+    assert.equal(P.parse(`xdc:0x${x.replace("C6c", "C6C")}`).err, "typo"); assert.deepEqual([P.parse(`bitcoincash:${EATER}`).chain, P.parse(`bitcoin:${EATER}`).chain], ["bch", "btc"]); for (const t of [`bsv:${EATER}`, `ronin:0x${x}`]) assert.equal(P.parse(t).err, "other", t); },
   "every one-letter typo in an address is caught"() { const A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz", b = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     for (let i = 1; i < EATER.length; i++) for (const c of A) if (c !== EATER[i]) assert.ok(P.parse(EATER.slice(0, i) + c + EATER.slice(i + 1)).err);
     for (let i = 4; i < W.length; i++) for (const c of b) if (c !== W[i]) assert.ok(P.parse(W.slice(0, i) + c + W.slice(i + 1)).err); },

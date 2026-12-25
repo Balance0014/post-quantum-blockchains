@@ -49,6 +49,15 @@ cleared from the box and nothing is sent; only when the reader then says which c
 
 ## How a result is decided
 
+**The chain a text names is the chain that answers.** `xdc…` and Safe's `gno:0x…` are addresses of XDC Network and Gnosis (the page's `own` list).
+They are not looked up, so the page gives the rule and that chain's own rows, never an answer about Ethereum. A prefix of a chain without a page
+here (`ronin:`, `bsv:`) is refused. Spaces and line breaks inside an address are taken out before it is read.
+
+**"Do I need to do anything today?"** is the chain's own record, word for word: `act` in
+[data/pages/quantum-address-check.json](../data/pages/quantum-address-check.json) picks the words from `action` in
+[data/holders.json](../data/holders.json). When the record changes, the page shows the whole record until new words are picked
+(`python3 tests/test_address_today.py`).
+
 1. **Visible** needs one source that shows it, because what is on chain stays there. Ethereum: see 3.
 2. **Not visible** needs two sources that agree and are at the same height (two blocks apart at most on Bitcoin, 25 on Ethereum), or one
    source whose newest block is recent (three hours on Bitcoin, 15 minutes on Ethereum). The result says when only one answered.

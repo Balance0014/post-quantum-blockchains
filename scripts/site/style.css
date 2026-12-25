@@ -1839,7 +1839,7 @@ body:has(.fsheet.open) .totop{display:none}
 }
 
 /* the coin search leads the first screen: a large box, three example coins beside its label */
-@media (min-width:641px){.check .search input{min-height:50px;font-size:var(--t-lg)}.check button[type=submit]{min-height:50px;padding-inline:var(--sp-5)}}
+@media (min-width:641px){.check .search input{min-height:50px;font-size:var(--t-lg)}.check button[type=submit]{min-height:50px;padding-inline:var(--sp-5)}.term.i::after{content:"";position:absolute;inset:-4px}}
 /* the government deadline: one narrow note under the two cards */
 .gov{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 var(--r-md) var(--r-md) 0;font-size:var(--t-sm);color:var(--ink-2)}
 /* both home cards name their chains in the same two-column grid, four rows each */
@@ -1940,7 +1940,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .errbar a{white-space:nowrap;color:var(--accent-ink)}
 /* the "?" stays 16px but its tap target is 24px */
 .term.i{position:relative}
-@media (min-width:641px){.term.i::after{content:"";position:absolute;inset:-4px}} /* a phone's is 44px already: 4 more at the end of a line made the page wider than the screen (0.7.41) */
+/* on a phone it is 44px already: 4 more at the end of a line made the page wider than the screen, so .term.i::after stands with the desktop's search box, .check, above (0.7.41) */
 @media (max-width:640px){footer.site .fmain a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 /* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
 :is(.fig,.card,.answer,.figs,.layer,section,main section,#fig-algo):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it; #fig-algo is listed so this beats its own id rule (0.7.6: its open share menu was cut off above the card) */

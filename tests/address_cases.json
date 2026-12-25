@@ -1237,6 +1237,38 @@
     "vis": null
    },
    "why": "Refused before any request"
+  },
+  {
+   "id": "xdc-own",
+   "input": "xdc28C6c06298d514Db089934071355E5743bf21d60",
+   "what": "XDC Network's own way to write an address: Binance's hot wallet on Ethereum",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "It is an XDC address and XDC is not looked up: the rule, never an answer about Ethereum",
+   "src": "https://docs.xdc.network/"
+  },
+  {
+   "id": "gno-own",
+   "input": "gno:0x28C6c06298d514Db089934071355E5743bf21d60",
+   "what": "Safe's short name for Gnosis before the same address",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "The chain is named, and it is not looked up",
+   "src": "https://github.com/ethereum-lists/chains/tree/master/_data/chains"
+  },
+  {
+   "id": "space-lost",
+   "input": "0x28C6c06298d514Db0899 34071355E5743bf21d6",
+   "what": "A space inside and one character missing",
+   "expect": {
+    "k": "err:space",
+    "vis": null
+   },
+   "why": "Refused before any request; not \"a chain we do not cover\""
   }
  ]
 }

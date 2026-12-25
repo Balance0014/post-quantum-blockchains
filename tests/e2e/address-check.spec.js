@@ -62,11 +62,15 @@ test.describe('The address check', () => {
       await expect(title(page), c.id).toHaveText(headOf(c)[lang]);
       await expect(page.locator('.adr-why'), c.id).not.toBeEmpty();
       await expect(page.locator('#adr-out'), c.id).not.toContainText(/\{|undefined|NaN|null/);
-      const local = PQAddr.local(asked1(c)), chain = DOC.chains[asked1(c).chain].id;
+      const local = PQAddr.local(asked1(c)), code = asked1(c).chain, chain = DOC.chains[code] ? DOC.chains[code].id : DOC.own[code];
       if (c.expect.k !== 'burn') { // the other two answers, for every chain: can it switch, and is there anything to do today
         await expect(page.locator('.adr-q dt'), c.id).toHaveCount(2);
         await expect(page.locator('.adr-q a'), c.id).toHaveAttribute('href', new RegExp(`/chains/${chain}/$`));
-        await expect(page.locator('.adr-q dd b').last(), c.id).toHaveText(U.today.b[lang]);
+        // the chain's own record, word for word (0.7.41: "nothing to switch to" stood beside Dash's and TON's advice; tests/test_address_today.py)
+        const k = c.expect.k, act = DOC.act[code], own = act[c.expect.vis === true || k === 'unread' || k === 'nokey' ? 'yes' : c.expect.vis === false ? 'no' : ''] || {}, dd = page.locator('.adr-q dd').last();
+        await expect(dd.locator('b'), c.id).toHaveText((own.b || act.b || U.today.b)[lang]);
+        expect((await dd.innerText()).toLowerCase(), c.id).toContain((k === 'pq' && code !== 'qrl' ? U.today.yes : own.t || act.t)[lang].toLowerCase());
+        await expect(page.locator('.adr-r > .note-small').first(), c.id).toHaveText(U.scam[lang]);
       }
       if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[chain === 'ethereum' ? 'eth' : 'all'][lang]);
       expect((await elsewhere(page)).toLowerCase(), `${c.id}: the address is only in the box`).not.toContain(c.input.toLowerCase());

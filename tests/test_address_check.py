@@ -50,7 +50,7 @@ class Rules(unittest.TestCase):
         kinds = {c['expect']['k'] for c in CASES}
         self.assertLessEqual({'p2pk', 'spent', 'script', 'nokey', 'tap', 'hidden', 'unused', 'twin', 'key', 'sent', 'net', 'netcode', 'contract', 'deleg',
                               'self', 'hash', 'scr', 'prog', 'burn', 'pq', 'members', 'handed', 'rekey', 'unsure', 'unread', 'stored', 'rule', 'ruleyes',
-                              'err:secret', 'err:xpub', 'err:typo', 'err:testnet', 'err:name', 'err:other', 'err:pick'}, kinds)
+                              'err:secret', 'err:xpub', 'err:typo', 'err:space', 'err:testnet', 'err:name', 'err:other', 'err:pick'}, kinds)
         ids = [c['id'] for c in CASES]
         self.assertEqual(len(ids), len(set(ids)))
         for c in CASES:
@@ -190,7 +190,7 @@ class Page(unittest.TestCase):
             h = self.page(pre + SLUG)
             i = h.index('"adr":{"') + len('"adr":')
             adr = json.JSONDecoder().raw_decode(h[i:])[0]
-            self.assertEqual(set(adr), set(DOC['chains']))
+            self.assertEqual(set(adr), set(DOC['chains']) | set(DOC['own']))
             for k, a in adr.items():
                 self.assertEqual(a['s'], chains[a['id']]['stage'], k)
                 self.assertTrue(a['n'] and a['w'] and a['d'] and a['r'].startswith('https://'), k)

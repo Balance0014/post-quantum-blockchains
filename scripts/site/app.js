@@ -157,7 +157,7 @@ const UI = {
     v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all}: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
     nf_token: (n, s, r) => `${n}${s} is a token, not a chain (${r.charAt(0).toLowerCase() + r.slice(1)}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.`,
     nf_no: (q) => `We have no page for “${q}”.`, nf_why: "If it is a chain, we have not listed it.", nf_rules: "Listing rules", nf_closed: (n, s, note) => `${n}${s} has no page yet. ${note}`,
-    nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], no_gh: "No GitHub account? Email", sub_gh: "Needs a GitHub account; include a primary source",
+    nf_tok: ["A token follows the chain it is held on: ", "TRON", " (TRC-20), ", "Ethereum", " (ERC-20), ", "BNB Chain", " (BEP-20) or ", "Solana", " (SPL)."], no_gh: "No GitHub account? Email", sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Opt-in on mainnet" },
@@ -579,7 +579,7 @@ const UI = {
     v_scope: (n, all, top, nat, small, pre) => [`主流链：CoinGecko 市值前 ${n} 名。`, `表格共 ${all} 条：主流 ${top}、原生 ${nat}、小市值 ${small}、未上线 ${pre}。`],
     nf_token: (n, s, r) => `${n}${s}是代币，不是链（${r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。`,
     nf_no: (q) => `本站没有「${q}」的页面。`, nf_why: "如果它是一条链，本站还没有收录它。", nf_rules: "收录规则", nf_closed: (n, s, note) => `${n}${s}暂时没有页面。${note}`,
-    nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], no_gh: "没有 GitHub 账号？发邮件到", sub_gh: "需要 GitHub 账号，附出处",
+    nf_tok: ["代币跟着所在的链走，看", "波场", "（TRC-20）、", "以太坊", "（ERC-20）、", "BNB Chain", "（BEP-20）或 ", "Solana", "（SPL）。"], no_gh: "没有 GitHub 账号？发邮件到", sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     tl_keys: { native: "原生抗量子", needs_upgrade: "主网可选" },
@@ -2682,7 +2682,7 @@ const notFoundPlain = (q, dym) => {
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
 const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
-const TOK_CHAINS = ["ethereum", "solana", "bnb-chain"];
+const TOK_CHAINS = ["tron", "ethereum", "bnb-chain", "solana"];
 function tokHint() {
   if (!TOK_CHAINS.every((id) => D.chains.some((c) => c.id === id))) return "";
   /* the words in odd places are the three chain names, each linked to its page */

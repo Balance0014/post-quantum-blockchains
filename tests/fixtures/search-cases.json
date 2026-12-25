@@ -305,7 +305,27 @@
   },
   {
    "q": "USDT TRC20",
-   "go": null,
+   "go": "tron",
+   "token": "Tether"
+  },
+  {
+   "q": "usdt erc20",
+   "go": "ethereum",
+   "token": "Tether"
+  },
+  {
+   "q": "USDT-BEP20",
+   "go": "bnb-chain",
+   "token": "Tether"
+  },
+  {
+   "q": "trc20 usdt",
+   "go": "tron",
+   "token": "Tether"
+  },
+  {
+   "q": "泰达币 TRC20",
+   "go": "tron",
    "token": "Tether"
   },
   {

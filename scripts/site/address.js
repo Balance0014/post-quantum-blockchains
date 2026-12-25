@@ -141,7 +141,7 @@ const PQAddr = (() => {
     if (KEYS.some((x) => x.test(s))) return true;
     if (/^S[1-9A-HJ-NP-Za-km-z]{21}(?:[1-9A-HJ-NP-Za-km-z]{8})?$/.test(one)) return true; /* mini private key */
     if ((s.match(/(?:^|[^0-9])\d{6}(?![0-9])/g) || []).length > 3) return true; /* eight groups of six digits: the XRP Ledger's secret numbers */
-    const words = s.split(/[^A-Za-z0-9\u00c0-\u024f]+/).filter((w) => /^\d{0,2}[A-Za-z\u00c0-\u024f]{3,8}\d{0,2}$/.test(w)).length, held = address(s) || find(s);
+    const words = s.split(/[^A-Za-z0-9\u00c0-\u024f]+/).filter((w) => /^\d{0,2}[A-Za-z\u00c0-\u024f]{3,8}\d{0,2}$/.test(w)).length, held = address(s) || (find(s) || { err: 1 }).err === undefined;
     if (words >= (held ? 11 : 4)) return true; /* four short words or more: a recovery phrase, or part of one (they have 12 to 34) */
     if ((s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g) || []).length >= 6 && !held) return true; /* a phrase in Chinese, Japanese or Korean */
     const h = one.replace(/^0x/i, "").replace(/\s+/g, "");
@@ -154,17 +154,21 @@ const PQAddr = (() => {
   /* the address inside a longer text: a wallet's "bitcoin:…?amount=" or an explorer's link */
   function address(s) { const m = /(?:^|[^A-Za-z0-9])(0x[0-9a-fA-F]{40}|(?:bc1|BC1)[a-zA-Z0-9]{8,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})(?![A-Za-z0-9])/.exec(s); return m ? m[1] : ""; }
   const pieces = (s) => { const o = []; for (const w of s.split(/[^\x21-\x7e]+|["'`<>()[\]{},;|\\]+/)) { const x = w.replace(/[.:!]+$/, ""); if (!x) continue; o.push(x); if (/[:/?&=#]/.test(x)) o.push(...x.split(/[/?&=#]+/), ...x.split(/[:/?&=#]+/)); } return o.filter((x) => x.length > 4); };
-  const find = (s) => { for (const x of pieces(s)) { const r = read(x); if (r && !r.err) return r; } return null; };
+  const find = (s) => { for (const x of pieces(s)) { const r = read(x); if (r && (!r.err || r.stop)) return r; } return null; };
 
   /* the version byte of a base58 address: its chain and kind. 5 is Bitcoin's and, in its old form, Litecoin's too */
   const V21 = { 0: ["btc", "p2pkh"], 48: ["ltc", "p2pkh"], 50: ["ltc", "p2sh"], 30: ["doge", "p2pkh"], 22: ["doge", "p2sh"], 76: ["dash", "p2pkh"], 16: ["dash", "p2sh"], 65: ["trx", "trx"] };
   const TZ = { "06a19f": "tz1", "06a1a1": "tz2", "06a1a4": "tz3", "06a1a6": "tz4", "06a1a9": "tz5", "025a79": "KT1", "067c75": "sr1" };
+  const OWN = ["xdc", "gno", "sei", "etc", "cro", "mantle", "okb"]; /* the page's "own": the short names of ethereum-lists/chains */
   const evm = (a) => { if (/[a-f]/.test(a.slice(2)) && /[A-F]/.test(a) && eip55(a) !== a) return { err: "typo" }; const x = eip55(a); return { chain: "eth", type: /^0x0{39,40}[01]?$/.test(x) || /^0x0{36}dead$/i.test(x) ? "burn" : "eth", addr: x }; };
   /* one piece of text: {chain, type, addr, h?} · {pick: [the same text on two chains]} · {err} · null when it has none of these forms */
   function read(t) {
     let b, d; const B = /^[1-9A-HJ-NP-Za-km-z]+$/.test(t), lo = t.toLowerCase();
     if (/^0x[0-9a-fA-F]{40}$/.test(t)) return evm(t);
-    if (/^xdc[0-9a-fA-F]{40}$/.test(t)) return evm("0x" + t.slice(3).toLowerCase()); /* XDC Network's own way to write 0x */
+    /* a chain's own way to write an EVM address: xdc…, or Safe's "gno:0x…". It is that chain's address, which is not looked up here, never Ethereum's (0.7.41) */
+    if ((d = /^(?:xdc|([a-z]{2,9}):0x)([0-9a-f]{40})$/i.exec(t)) && OWN.includes((d[1] || "xdc").toLowerCase())) { const x = evm("0x" + (d[1] ? d[2] : d[2].toLowerCase())); return x.err ? x : { ...x, chain: (d[1] || "xdc").toLowerCase(), type: x.type === "burn" ? "burn" : "own" }; }
+    if (/^bitcoincash:[13]/i.test(t)) { d = b58c(t.slice(12)); return d && d.length === 21 && (d[0] === 0 || d[0] === 5) ? { chain: "bch", type: d[0] ? "script" : "bch", addr: t.slice(12) } : { err: "typo" }; } /* its old form, the same letters as Bitcoin's */
+    if (/^(?:ronin|ron|ecash|xec|bitcoin-?sv|bsv|bitcoin-?gold|btg|digibyte|dgb|celo|linea|scr|zksync|blast|bera|sonic|harmony|fuse|kaia|klay|astr|ftm|metis-andromeda|boba|moonbeam|mbeam):./i.test(t)) return { err: "other", stop: true }; /* names a chain that has no page here to answer from */
     if (/^(?:bc|ltc)1[a-z0-9]{8,87}$/i.test(t)) {
       if (t !== lo && t !== t.toUpperCase()) return { err: "typo" };
       const w = unsegwit(lo), chain = lo[0] === "b" ? "btc" : "ltc"; if (!w) return { err: "typo" };
@@ -222,12 +226,16 @@ const PQAddr = (() => {
     const x64 = /^(0x)?([0-9a-f]{64})$/i.exec(s), link = /:\/\/[^\s]*?\b(aptos|sui|near)[^\s]*?[/=](?:0x)?([0-9a-f]{64})(?![0-9a-z])/i.exec(s);
     if (x64 && as) return wide(as, x64[2]);
     if (link && !/\/(?:tx|txn|txblock|transactions?)\//i.test(s)) return wide({ aptos: "apt", sui: "sui", near: "near" }[link[1].toLowerCase()], link[2]);
-    if (secret(s)) return { err: "secret", ...(x64 ? { may: x64[1] ? ["apt", "sui"] : ["near", "apt", "sui"] } : {}) };
+    /* some wallets show an address in groups, and a copy keeps the spaces or the line breaks: read without them (0.7.41). Groups of letters look like
+       words, so a whole text whose checksum holds is read before it is taken for a recovery phrase, which has none of these forms */
+    const one = s.replace(/\s+/g, ""), gap = one !== s && /^[\x21-\x7e]{20,130}$/.test(one) && /\d/.test(one), w = gap && !secret(one) ? read(one) : null; if (w && !w.err && !/^(?:eth|sol|near|hbar|apt|sui)$/.test(w.chain || (w.pick ? "btc" : "eth"))) return w;
+    if (secret(s) || (gap && secret(one))) return { err: "secret", ...(x64 ? { may: x64[1] ? ["apt", "sui"] : ["near", "apt", "sui"] } : {}) };
     if (/\b(?:[xyztuvYZk]pub|dgub|Ltub|Mtub|drkp)[1-9A-HJ-NP-Za-km-z]{20,}|\b(?:uview|zxviews)1[a-z0-9]{20,}/.test(s)) return { err: "xpub" };
     const pk = pubkey(s.replace(/^0x/i, "")); if (pk) return { chain: "btc", type: "key", key: pk, h: hash160(unhex(pk)) };
     const s2 = s.replace(/(^|[^A-Za-z0-9])0X(?=[0-9a-fA-F]{40}(?![0-9A-Za-z]))/, "$10x"), hit = find(s2); if (hit) return hit;
-    const all = pieces(s2), bad = all.map(read).find((x) => x && x.err); if (bad) return bad;
-    const a = address(s2), r = a && read(a); if (r) return r;
+    if (w && !w.err && !/^(?:near|hbar)$/.test(w.chain)) return w;
+    const all = pieces(s2), bad = all.map(read).find((x) => x && x.err); if (bad && !(gap && bad.err === "typo")) return bad;
+    const a = address(s2), r = a && read(a); if (r && !r.err) return r; if (gap && !/[^\sA-Za-z0-9:_+/=-]/.test(s2)) return { err: "space" }; if (r) return r; if (bad) return bad;
     return { err: /^[^\s/]+\.(?:eth|sol|bnb|ton|trx|xrp|sui|apt|algo|btc|ada|tez|xlm|crypto|wallet|base)$/i.test(s) ? "name" : /^(?:tb1|bcrt1)|^[mn2][1-9A-HJ-NP-Za-km-z]{25,34}$/i.test(s) ? "testnet" : /^(?:zs1|u1)[a-z0-9]{40,}$/i.test(s) ? "shield"
       : /^0x[0-9a-f]*$/i.test(s) || /^[A-Za-z0-9:]{2,}(?:\u2026|\.{2,}|\*{2,})[A-Za-z0-9]{2,}$/.test(s) || /^(?:bc1|ltc1|cosmos1|addr1|stake1|kaspa:|bitcoincash:|[EU]Q[A-Za-z0-9_-]{20,}$|[GC][A-Z2-7]{40,}$|Q[0-9a-f]{30,}$)/i.test(s) || /^[1-9A-HJ-NP-Za-km-z]{22,49}$/.test(s) ? "typo" : "other" };
   }
@@ -484,7 +492,7 @@ const PQAddr = (() => {
     if (r.ok && r.v.keys.some((x) => /^(?:ed25519|secp256k1):/.test(x))) return done({ k: "stored", vis: true, only: true, block: r.v.block }); if (r.ok) r.alone = true; return done({ k: "down", vis: null });
   }
   /* answered from the address alone: nothing is sent */
-  const LOCAL = { sol: "self", xlm: "self", sub: "self", kas: "self", implicit: "self", mweb: "self", hash: "hash", system: "prog", burn: "burn", pq: "pq", qrl: "pq", hbar: "ruleyes", ada: "rule", bch: "rule", sui: "rule" }, SCRIPT = { xlm: "contract", xtz: "contract", kas: "scr", ada: "scr", bch: "scr" };
+  const LOCAL = { sol: "self", xlm: "self", sub: "self", kas: "self", implicit: "self", mweb: "self", hash: "hash", system: "prog", burn: "burn", pq: "pq", qrl: "pq", hbar: "ruleyes", ada: "rule", bch: "rule", sui: "rule", own: "rule" }, SCRIPT = { xlm: "contract", xtz: "contract", kas: "scr", ada: "scr", bch: "scr" };
   const ASK = { btc, ltc: btc, eth, doge: soOnly, zec: soOnly, dash, xrp, trx: tron, ton, apt, xtz, atom, algo, near };
   const local = (p) => p.type in LOCAL || p.type === "script";
   const run = (p, io) => { const o = { ...io, end: Date.now() + (io.total || (p.chain === "dash" ? 27000 : 15000)) }; /* 15 seconds in all, whatever the sources do */
@@ -494,14 +502,14 @@ const PQAddr = (() => {
   const HEAD = { netcode: "contract", scr: "hash", burn: "prog", self: "self", tap: "self", ruleyes: "ruleyes" };
   function reason(r) {
     const c = r.chain, eth = c === "eth", coin = c in FORM;
-    if (r.k === "spent" && r.wait) return "wait"; if (r.k === "self" && /^(?:dot|ksm|tao)$/.test(c)) return "selfsub"; if (r.k === "script") return r.keys > 1 ? "scripts" : "script"; if (r.k === "p2pk") return r.at0 == null ? "p2pks" : "p2pk";
+    if (r.type === "own") return "own"; if (r.k === "spent" && r.wait) return "wait"; if (r.k === "self" && /^(?:dot|ksm|tao)$/.test(c)) return "selfsub"; if (r.k === "script") return r.keys > 1 ? "scripts" : "script"; if (r.k === "p2pk") return r.at0 == null ? "p2pks" : "p2pk";
     if (r.k === "hidden" || r.k === "unused") return eth ? (r.okNets && r.okNets.length ? "ethno" : "ethno1") : r.early ? "early" : r.k === "unused" ? (coin ? "unused" : "acct0") : coin ? "utxono" : "acct";
     if (r.k === "sent") return eth ? "sent" : "out"; if (r.k === "unread") return FORM[c].p2wpkh ? "unread" : "unreads"; if (r.k === "prog") return c === "sol" && r.type !== "system" ? "progsol" : "prog";
     if (r.k === "hash") return c === "algo" ? "hashalgo" : c === "tao" ? "hashtao" : "hash"; if (r.k === "pq") return c === "algo" ? "pqacct" : c === "xtz" ? "tz5" : "pq"; if (r.k === "contract" && !eth) return "code"; return r.k;
   }
   /* which words a finding takes: v, the head (the page's "v") and k, the reason (its "k") */
   const words = (r) => ({ v: r.early ? "early" : reason(r) === "selfsub" ? "selfsub" : HEAD[r.k] || (r.vis === true ? "yes" : r.vis === false ? "no" : r.k), k: reason(r) });
-  return { words, FORM, NAME, point, parse, run, spend, secret, local, HOSTS, BTC, ETH, NETS, ask, stats, tip, fresh, rpc, forms, hex, sha256, ripemd160, keccak256, eip55, inputKeys, p2pk, hash160 };
+  return { words, FORM, NAME, OWN, point, parse, run, spend, secret, local, HOSTS, BTC, ETH, NETS, ask, stats, tip, fresh, rpc, forms, hex, sha256, ripemd160, keccak256, eip55, inputKeys, p2pk, hash160 };
 })();
 if (typeof module !== "undefined") module.exports = PQAddr;
 
@@ -547,14 +555,14 @@ function initAddress() {
     const hold = early && !r.bal ? "" : amount(r); /* early: coins in the earliest outputs are not in the balance, so it is given as what the sources list, and never as zero */
     const tips = r.k === "keynew" || !(yes || no || r.k === "unread") ? [] : F.p2pkh ? [u.d.fresh, ...(F.p2tr ? [u.d.tap] : [])] : eth ? [u.d.eth, ...(yes ? [u.d.ethyes] : [])] : [];
     const kind = r.type === "key" ? u.keyt : F[r.type] ? `${a.n}${sp ? ", " : "，"}${F[r.type]}${sp ? ` (${NAME[r.type]})` : `（${NAME[r.type]}）`}` : a.n;
-    const row = (q, b, t, more) => `<div><dt>${esc(word(q))}</dt><dd><b>${esc(b)}</b>${sp}${esc(word(t))}${more || ""}</dd></div>`, act = r.k === "pq" ? "yes" : c === "zec" ? "zec" : a.v;
+    const row = (q, b, t, more) => `<div><dt>${esc(word(q))}</dt><dd>${b ? `<b>${esc(b)}</b>${sp}` : ""}${esc(word(t))}${more || ""}</dd></div>`, act = r.k === "pq" && c !== "qrl" ? { t: u.today.yes } : { ...a.act, ...(yes || r.k === "unread" || r.k === "nokey" ? a.act.yes : no ? a.act.no : {}) };
     const told = r.k === "self" && /^(?:sol|xlm|dot|ksm|tao|kas|algo)$/.test(c) ? "self" : look; /* what is true of every ordinary address of a chain is shared as that, not as a finding */
     if (yes || no) SHARE_LIVE["sh-addr"] = () => ({ id: "addr", url: `${D.site_url}${D.doc.slug}/`, date: D.asof, say: PQSay.of({ t: "addr", v: told, c: a.n }).post, job: { kind: "view", size: "og", path: `${D.doc.slug}/`, f: { t: "addr", v: told, c: a.n } }, foot: `<p class="note-small">${esc(u.shnote)}</p>` });
     setHTML(out, `<section class="adr-r is-${early ? "na" : look}" aria-labelledby="adr-h"><h2 id="adr-h" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[early ? "na" : look]}</svg>${esc(head)}</h2>
       ${p(word(u.k[W.k]), "adr-why")}${warn.map((w) => p(word(w), "adr-w")).join("")}
-      ${fail || r.k === "burn" ? "" : `<dl class="adr-q">${row(u.q.can, a.w + (sp ? "." : "。"), a.d, ` <a href="${href(`chains/${a.id}/`)}">${esc(word(u.q.stage))}\u00a0→</a>`)}${row(u.q.today, u.today.b, `${u.today[act]}${act === "zec" ? "" : sp + u.scam}`)}</dl>`}
+      ${fail || r.k === "burn" ? "" : `<dl class="adr-q">${row(u.q.can, a.w + (sp ? "." : "。"), a.d, ` <a href="${href(`chains/${a.id}/`)}">${esc(word(u.q.stage))}\u00a0→</a>`)}${row(u.q.today, act.b == null ? u.today.b : act.b, act.t)}</dl>${p(u.scam, "note-small")}`}
       ${yes || no ? `<div class="adr-go">${shareMenu({ id: "addr", label: u.share, date: D.asof, url: `${D.site_url}${D.doc.slug}/`, say: " ", live: true })}</div>` : ""}
-      <details class="dsc"${fail ? " open" : ""}><summary>${esc(u.how)}${ICON_CHEV}</summary><p class="adr-f">${esc(kind)}${hold ? `<span>${esc(fill(early || r.k === "p2pk" ? u.listed : u.holds, { x: hold }))}</span>` : ""}</p>${p(yes ? u.m.yes : early ? u.m.early : no ? u.m.no : r.k === "unread" ? u.m.unread : "")}${tips.length ? `<h3>${esc(u.do)}</h3><ul>${tips.map((x) => `<li>${esc(word(x))}</li>`).join("")}</ul>` : ""}${no ? p(eth ? u.lim.eth : u.lim.all, "adr-lim") : ""}${eth && (yes || no) ? p(u.evm) : ""}
+      <details class="dsc"${fail ? " open" : ""}><summary>${esc(u.how)}${ICON_CHEV}</summary><p class="adr-f">${esc(kind)}${hold ? `<span>${esc(fill(early || r.k === "p2pk" ? u.listed : u.holds, { x: hold }))}</span>` : ""}</p>${p(yes ? u.m.yes : early ? u.m.early : no ? u.m.no : r.k === "unread" ? u.m.unread : "")}${tips.length ? `<h3>${esc(u.do)}</h3><ul>${tips.map((x) => `<li>${esc(word(x))}</li>`).join("")}</ul>` : ""}${no ? p(eth ? u.lim.eth : u.lim.all, "adr-lim") : ""}${(eth && (yes || no)) || a.own ? p(u.evm) : ""}
       <h3>${esc(u.from)}</h3><ul>${src}${tx ? out1(tx, u.tx) : ""}${out1(a.r, word(u.rule))}</ul>${r.src.length ? p(fill(r.block ? u.at : u.at0, { t: time, b: N0(r.block) }), "note-small") : ""}</details></section>`);
     const h = $("adr-h"); h.focus({ preventScroll: true }); h.closest("section").scrollIntoView({ block: "nearest", behavior: "auto" }); if (h.getBoundingClientRect().top < 70) window.scrollBy(0, h.getBoundingClientRect().top - 84);
   }
