@@ -849,14 +849,15 @@
         const ds = r.m.map(([l, d, k]) => ({ l, d, k, X: at(ymd(d)) })), last = ds[ds.length - 1]; lx = last.X;
         x.fillStyle = done; if (ds.length > 1) { rr(x, ds[0].X, cy - 4, last.X - ds[0].X, 8, 4); x.fill(); boxes.push([ds[0].X, last.X, cy - 4, cy + 4]); }
         /* labels: over their dots, moved apart where they would meet */
-        const lay = () => { fnt(x, 500, lp, 0, RUN); ds.forEach((d) => { fnt(x, 700, lp, 0, RUN); d.a = x.measureText(d.l).width + lp * 0.32; fnt(x, 500, lp, 0, RUN); d.w = d.a + x.measureText(dayFull(d.d, now)).width; d.p = Math.max(X0 - r0, Math.min(d.X - d.w / 2, X1 + r0 - d.w)); }); const G = 26;
+        let G = 26, brief = false; const day = (d) => dayFull(brief ? d.slice(0, 7) : d, now), lay = () => { fnt(x, 500, lp, 0, RUN); ds.forEach((d) => { fnt(x, 700, lp, 0, RUN); d.a = x.measureText(d.l).width + lp * 0.32; fnt(x, 500, lp, 0, RUN); d.w = d.a + x.measureText(day(d.d)).width; d.p = Math.max(X0 - r0, Math.min(d.X - d.w / 2, X1 + r0 - d.w)); });
           for (let t = 0; t < 40; t++) for (let q = 1; q < ds.length; q++) { const o2 = ds[q - 1].p + ds[q - 1].w + G - ds[q].p; if (o2 > 0.5) { ds[q - 1].p = Math.max(X0 - r0, ds[q - 1].p - o2 / 2); ds[q].p = Math.min(X1 + r0 - ds[q].w, ds[q].p + o2 / 2); } }
           for (let q = 1; q < ds.length; q++) ds[q].p = Math.max(ds[q].p, ds[q - 1].p + ds[q - 1].w + G);
           ds[ds.length - 1].p = Math.min(ds[ds.length - 1].p, X1 + r0 - ds[ds.length - 1].w); for (let q = ds.length - 2; q >= 0; q--) ds[q].p = Math.min(ds[q].p, ds[q + 1].p - ds[q].w - G); return ds[0].p >= X0 - r0 - 1; };
-        while (!lay() && lp > fl) lp--; if (ds[0].p < X0 - r0 - 1) CUTS.push(`${r.n}: the steps do not fit`);
+        /* at the smallest size and still too long (0.7.41: Nervos, four steps with their years): closer together, then the month without its day */
+        while (!lay() && lp > fl) lp--; const off = () => ds[0].p < X0 - r0 - 1; if (off()) { G = 14; lay(); } if (off()) { brief = true; lay(); } if (off()) CUTS.push(`${r.n}: the steps do not fit`);
         ds.forEach((d) => { const c1 = d.k >= 4 ? yes : done, off = d.X < d.p ? d.p - d.X : Math.max(0, d.X - d.p - d.w); if (off > 4 && off < 34) { /* further away a line would run flat under the words: their order and the colour of a step in use tell which is which */ const ex = d.X < d.p ? d.p + 8 : d.p + d.w - 8; x.strokeStyle = C.label; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ex, ly + 6); x.lineTo(d.X, cy - r0); x.stroke(); }
           x.fillStyle = C.bg; x.beginPath(); x.arc(d.X, cy, r0 + 3, 0, 7); x.fill(); x.fillStyle = c1; x.beginPath(); x.arc(d.X, cy, r0, 0, 7); x.fill();
-          fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; put(x, d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; put(x, dayFull(d.d, now), d.p + d.a, ly); TEXTS.push(`${d.l} ${dayFull(d.d, now)}`); said.push(`${d.l} ${dayFull(d.d, now)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
+          fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; put(x, d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; put(x, day(d.d), d.p + d.a, ly); TEXTS.push(`${d.l} ${day(d.d)}`); said.push(`${d.l} ${day(d.d)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
       } else if (r.z) { fnt(x, 500, lp, 0, RUN); x.fillStyle = C.label; text(x, r.z, X0 - r0, ly); boxes.push([X0 - r0, X0 - r0 + x.measureText(r.z).width, ly - lp, ly + lp * 0.3]); said.push(r.z); }
       /* under the line: the date it has published */
       let gx = X1 + r0;

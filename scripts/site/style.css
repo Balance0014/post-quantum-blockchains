@@ -507,7 +507,7 @@ select{font:inherit;font-size:var(--t-sm);min-height:38px;padding:var(--sp-2) 10
 table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--t-md)}
 .ledger th{position:sticky;top:var(--hh);z-index:2;text-align:left;font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding:10px var(--sp-3);background:var(--surface);box-shadow:inset 0 -1px var(--line);text-wrap:balance} /* a header may take two lines: on one line the headers alone outgrew the box with wider fonts, and the box clips */
 .ledger th button{all:unset;cursor:pointer;display:inline-flex;gap:5px;align-items:center;border-radius:var(--r-xs)}@media (hover:hover){.ledger th button:hover{color:var(--ink)}}
-.ledger th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ledger th button:focus-visible,.share-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ledger th button .ar{opacity:.35;font-size:11px}.ledger th button[aria-sort]{color:var(--ink)}.ledger th button[aria-sort] .ar{opacity:1;color:var(--accent-ink)}
 .ledger td{padding:var(--sp-3);border-bottom:1px solid var(--line);vertical-align:top;transition:background var(--ease)}
 .ledger tbody tr:last-child td{border-bottom:0}
@@ -1036,7 +1036,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 /* hero additions: who it is for, the two largest chains, the coin search and the citation strip */
 .hero .who{color:var(--ink);font-weight:500}
 .hero .big{color:var(--ink);font-size:var(--t-md);font-weight:600;margin:0}
-.check{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);max-width:680px}
+.check{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);max-width:680px}.check-a{flex-basis:100%;margin:0}
 .check label{font-weight:600;font-size:var(--t-sm)}
 /* the arrow inside the coin box: phones only, where the "Check" button is hidden */
 .check-go{display:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:var(--r-md);background:none;color:var(--accent,var(--ink));cursor:pointer}
@@ -1792,7 +1792,6 @@ body:has(.fsheet.open) .totop{display:none}
 .share{position:relative;display:inline-flex}
 .share-b{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--line-2);border-radius:var(--r-full);background:none;color:var(--ink-2);font:500 var(--t-xs)/1 var(--f-sans);cursor:pointer}
 .share-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-3)}@media (hover:hover){.share-b:hover{color:var(--ink);border-color:var(--ink-3)}}
-.share-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .share-pop{position:absolute;left:0;bottom:calc(100% + 6px);z-index:55;width:min(420px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:hidden auto;display:grid;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:var(--ink);font-size:var(--t-sm);text-align:left}
 /* 0.7.13: one Share panel: the image that goes out in a box of one fixed shape, X, Telegram, Reddit and LinkedIn, then copy link,
    save image and change style; the older rows (ready-made text, downloads, citation, embed) stay below, small */
@@ -2100,7 +2099,8 @@ main:focus{outline:none}
 @media (max-width:760px){
   .of-axis .of-n::after{content:"";position:absolute;inset:-8px}
   .of-axis .of-dy{min-height:44px;display:inline-flex;align-items:center}
-  .of-d a,.of-src a,.of-mean-a a,.dz-c a,.dz-use a,.dz-apart a,p > a[href$=".json"]:first-child{display:inline-flex;align-items:center;min-height:44px}
+  .of-d a,.of-src a,.of-mean-a a,.dz-c a,.dz-use a,.dz-apart a,p > a[href$=".json"]:first-child,.check-a a{display:inline-flex;align-items:center;min-height:44px}
+  .check-a{margin:calc(-1*var(--sp-2)) 0}
   .dz-use a,.dz-apart a,.dz-more a{min-width:44px}
   .dz-more a{min-height:44px;display:inline-flex;align-items:center}
   .dzq .search input{min-height:44px;height:44px}
@@ -2947,7 +2947,6 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .prose .adr-p p{margin:0}
 .prose .fold-l{margin:0;border-top:1px solid var(--line)}.prose .fold-l>summary{font-size:inherit;font-weight:400;padding:var(--sp-2) 0}.fold-l>summary>.chev{margin-left:auto}.fold-l>summary b{color:var(--ink)}
 @media(max-width:640px){.prose #adr-who{margin-bottom:calc(-1*var(--sp-3))}} /* its link is 44px high for a finger; without this the card ends in a gap */
-.check-a{flex-basis:100%;margin:-6px 0 calc(-1*var(--sp-2))}.check-a a{display:inline-flex;align-items:center;min-height:44px}
 #adr-out:empty{display:none}
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */

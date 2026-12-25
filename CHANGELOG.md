@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.41 — December 26, 2026
 
-The address check answers for 25 chains instead of 2. The day beside each stage is now the day the chain first met it: 60 chains are corrected, each traced to its first record. Readers' errors are counted by kind, so a page that breaks is found the same day. The rest is what a page-by-page read of the site turned up.
+The address check answers for 25 chains instead of 2. The day beside each stage is now the day the chain first met it: 64 chains are corrected, each traced to its first record. Readers' errors are counted by kind, so a page that breaks is found the same day. The rest is what a page-by-page read of the site turned up.
 
 **Added**
 

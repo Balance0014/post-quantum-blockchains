@@ -100,7 +100,9 @@ class Steps(Built):
                     mine = [m for m in by[c['id']]['milestones'] if m['type'] == S.OF_STEP[lv] and m.get('date')]
                     early = [m['date'] for m in mine if after and m['date'] <= after and not (lv == 2 and re.search(r'not merged|open', (m.get('status') or {}).get('en') or '', re.I))]
                     self.assertEqual(early, [], f'step {lv} has a day on this page')
-                    if mine and not r.get('ours'):
+                    if r.get('say'):  # why it has no day, in a sentence of its own (data/steps.json undated)
+                        self.assertIn(r['say'][lang], plain(body))
+                    elif mine and not r.get('ours'):
                         self.assertIn('href="#d-prog"', body)
                 if len(r['lv']) == 1:
                     rated = [x['date'] for x in S.load(ROOT / 'data/stage-history.json')['changes'].get(c['id'], []) if x['to'] == r['lv'][0]]
@@ -127,7 +129,8 @@ class Steps(Built):
                 on = [int(plain(nm)[0]) for cl, no, nm, body in rows if want in plain(body)]
                 self.assertEqual(on, [max(at[x['due']], c['stage'] + 1)], want)
                 body = next(b for cl, no, nm, b in rows if want in plain(b))
-                self.assertIn((x.get('by') or S.SET_BY[x['set_by']])[lang], plain(body), 'who set the date')
+                same = '（出处同上一步）' if lang == 'zh' else '(same source as the step above)'  # a later date of the same record names the step above, not its author again
+                self.assertTrue((x.get('by') or S.SET_BY[x['set_by']])[lang] in plain(body) or same in plain(body), 'who set the date: ' + plain(body))
 
     def test_a_chain_without_signatures_claims_none(self):
         """0.7.41: Neptune Cash, Neptune Privacy and Parano1d guard coins with a proof and say "no signature" in their own table, and the same pages said

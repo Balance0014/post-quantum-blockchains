@@ -4,8 +4,8 @@
  "version": "0.7.41",
  "about": "The day shown for a stage is now the day the chain first met it: for stage 1 the day the core team opened the proposal or code, for stage 2 the day it was merged. Older records were looked for and read at the source. Written by hand, not by the patrol.",
  "title": {
-  "en": "The day each chain reached each stage, traced to its first record: 64 chains corrected",
-  "zh": "每条链走到每个阶段的日期，追到最早的记录：64 条链有更正"
+  "en": "The day each chain reached each stage, traced to its first record: {n} chains corrected",
+  "zh": "每条链走到每个阶段的日期，追到最早的记录：{n} 条链有更正"
  },
  "chains": [
   {
