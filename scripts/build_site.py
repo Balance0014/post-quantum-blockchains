@@ -2023,7 +2023,8 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
                'data_version', 'data_checked', 'listing', 'signature_sets',
-               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')  # columns are only added at the end, never moved; listing: listed or watch
+               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end',
+               'latest_milestone')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
@@ -2187,7 +2188,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
                     release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v),
-                    *xc_csv(v)])
+                    *xc_csv(v), (prog['last'] or {}).get('date', '')])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -3182,10 +3183,11 @@ def chain_answer_links(v):
 # /ethereum-layer-2/: what each network has published about post-quantum signatures, read at its own address on LAYER2_CHECKED.
 # A line changes only after that page is read again. A network with its own chain page is not typed here: its answer, reason and
 # stage come from the data (LAYER2_CHAINS).
-LAYER2_CHECKED = '2026-12-23'
+LAYER2_CHECKED = '2026-12-25'
 LAYER2_CHAINS = ('starknet', 'mantle', 'polygon', 'x-layer', 'aztec')
 ARB_PQ = 'https://blog.arbitrum.io/post-quantum-roadmap-2027/'
-BASE_PQ = 'https://blog.base.org/post-quantum-roadmap'
+BASE_PQ = 'https://www.base.org/blog/post-quantum-roadmap'
+BASE_GROUP = 'https://www.base.org/blog/post-quantum-working-group'
 OP_PQ = 'https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains'
 OP_PQ_FIRST = 'https://www.optimism.io/blog/a-post-quantum-roadmap-for-the-superchain'
 ZKSYNC_PQ = 'https://www.zksync.io/blog/beyond-bn254-airbender-prime'
@@ -3239,20 +3241,20 @@ def layer2_page(views):
                  item('Arbitrum, 17 December 2026: Offchain Labs proposed a roadmap. An existing account would register a post-quantum key and keep its address. It aims to finish its work in 2027; upgrades need Arbitrum DAO approval.',
                       'Arbitrum，2026-12-17：Offchain Labs 提出路线图。现有账户登记一把抗量子密钥，地址不变。它的目标是 2027 年完成自己的工作，升级要经 Arbitrum DAO 批准。',
                       a(ARB_PQ, 'source', '出处')),
-                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments.',
-                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。',
-                      a(BASE_PQ, 'source', '出处')),
+                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments. On 17 December it announced a working group of 33 founding members, including Coinbase, Ledger and Uniswap, that starts in January.',
+                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。12-17 宣布成立工作组，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap，2027 年 1 月开始。',
+                      a(BASE_PQ, 'source', '出处'), a(BASE_GROUP, 'December 17 post', '12-17 的文章')),
                  item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
                       'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
                       a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
-                 item('ZKsync, 23 December 2026: post-quantum transaction signatures are a separate step that follows Ethereum’s roadmap. No date. Accounts use the same elliptic-curve signatures as Ethereum.',
-                      'ZKsync，2026-12-23：交易签名换成抗量子是另外一步，跟着以太坊的路线图走，没有给日期。账户现在用和以太坊一样的椭圆曲线签名。',
+                 item('ZKsync, 23 December 2026: accounts still use the same elliptic-curve signatures as Ethereum. Changing them is a separate step that follows Ethereum’s post-quantum roadmap. No date.',
+                      'ZKsync，2026-12-23：账户仍用和以太坊一样的椭圆曲线签名。换签名是另一步，跟着以太坊的抗量子路线图走，没有给日期。',
                       a(ZKSYNC_LIVE, 'source', '出处'), a(ZKSYNC_PQ, '8 December post', '12-08 的文章')),
-                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are final. No date.',
+                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are finalized. No date.',
                       'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
                       a(LINEA_PQ, 'source', '出处')),
-                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 23 December 2026. Its documents say it has the same account types as Ethereum.',
-                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-23 查）。它的文档写明账户类型和以太坊一样。',
+                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 25 December 2026. Its documents say it has the same account types as Ethereum.',
+                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-25 查）。它的文档写明账户类型和以太坊一样。',
                       a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'documents', '文档')))]}]},
             {'id': 'tracked', 'h': {'en': 'Networks with their own page here', 'zh': '本站有单独页面的链'},
              'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
@@ -3270,8 +3272,8 @@ def layer2_page(views):
                  item('OP Stack chains: sequencer block signing and batch submission are to move to hash-based signatures, and the Ethereum contracts they rely on need to migrate too.',
                       'OP Stack 链：排序器出块签名和批次提交要改用哈希签名，它们依赖的以太坊合约也要迁移。',
                       a(OP_PQ, 'source', '出处')),
-                 item('ZKsync: it said on 23 December 2026 that every batch ZKsync Era settles on Ethereum now passes two proof checks, the existing one on the BN254 elliptic curve and a new hash-based one. This covers the proofs, not account signatures.',
-                      'ZKsync：2026-12-23 公布，主网每批交易在以太坊上结算前都要过两道证明检查：原来用 BN254 椭圆曲线的一道，加上新的纯哈希证明。这管的是证明，不管账户签名。',
+                 item('ZKsync, 23 December 2026: it says ZKsync Era now also checks a hash-based proof on mainnet for every batch it settles, beside the one that uses BN254. This covers the proofs, not users’ signatures; the external audit is still to come.',
+                      'ZKsync，2026-12-23：它说 ZKsync Era 现在每结算一批交易，除了用 BN254 的那份证明，还要在主网上多验一份纯哈希证明。这管的是结算证明，不是用户的签名；外部审计还没完成。',
                       a(ZKSYNC_LIVE, 'source', '出处')),
                  item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
                       'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',

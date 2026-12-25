@@ -10,7 +10,9 @@ Search results and link previews of the pending chains name their stage, three c
 
 - Pending chains: the description in search results and link previews names the stage the page shows. On all 18, in both languages, it said that there was no stage yet.
 - Updates page: a chain that moves from pending to listed counts as a new chain. xCoin was missing there in 0.7.36.
-- Ethereum layer 2s: ZKsync said on 23 December that ZKsync Era's batches now pass a second, hash-based proof check on mainnet; the page still called it a plan. Account signatures follow Ethereum's roadmap, without a date.
+- Ethereum layer 2s, read again on 25 December: ZKsync says that ZKsync Era now also checks a hash-based proof on mainnet for every batch; the page still called it a plan. Base announced a working group on 17 December. The other four are unchanged.
+- Comparison and image maker titles in Chinese: Firefox pulled the words apart.
+- Chain pages: Evidence and Basics open when the list of contents, or a link, leads to them.
 - Copy buttons: "Copied" appears on the button pressed and no longer covers the words beside it.
 - A list of chains picked by the reader: the tab and the link preview no longer say "All 115 chains".
 - Share panel: without a connection it says so, and the image appears when the connection is back.
@@ -25,7 +27,8 @@ Search results and link previews of the pending chains name their stage, three c
 
 **For developers**
 
-- Unit tests run in two shares on two machines at the same time; browser tests that checked the same thing twice are merged.
+- `chains.csv` has a new last column, `latest_milestone`: the date the site shows. `latest_pq_progress` keeps its meaning and leaves out what is not a step forward, so the two differ on some chains.
+- Data page: every column of `chains.csv` is explained, including the counts of posts on X.
 
 ## 0.7.37 — December 25, 2026
 

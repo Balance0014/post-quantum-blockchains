@@ -20,6 +20,16 @@ test.describe('/make/: saving where Download does not work', () => {
     await expect(img).toHaveAttribute('alt', /./);
   });
 
+  test('inside an app browser (X, Telegram) Download also shows the image', async ({ page, u }) => {
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'userAgent', { get: () => navigator.appVersion + ' Twitter for iPhone', configurable: true }); });
+    await page.goto(u('make/'));
+    await drawn(page);
+    await expect(page.locator('#mk-hold')).toBeHidden();
+    await page.locator('#mk-dl').click();
+    await expect(page.locator('#mk-hold')).toBeVisible();
+    await expect(page.locator('#mk-hold-i')).toHaveAttribute('src', /^blob:/);
+  });
+
   test('an ordinary browser downloads and does not show the extra image', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
