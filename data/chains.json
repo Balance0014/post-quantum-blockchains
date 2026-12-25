@@ -24612,7 +24612,7 @@
      "name": "OKX Wallet says the X Layer Explorer will show a \"Post-quantum address\" label on addresses that support post-quantum signatures.",
      "zh": "OKX 钱包公告：在 X Layer 浏览器里，支持抗量子签名的地址会显示「抗量子地址」标签。",
      "status": {
-      "en": "Announced; we have not found a labelled address yet",
+      "en": "Announced; we have not found an address with the label yet",
       "zh": "已公告；我们还没找到带标签的地址"
      },
      "source_url": "https://www.okx.com/en-us/help/okx-wallet-announcement-on-post-quantum-address-identification-in-x-layer-explorer",
