@@ -269,8 +269,8 @@
  },
  "zcash": {
   "today": {
-   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum transparent addresses, on Android since 3.23.0 (18 December) and on iPhone since 3.23.1 (21 December).",
-   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 有抗量子透明地址：安卓版从 3.23.0（12 月 18 日）起，iPhone 版从 3.23.1（12 月 21 日）起。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool's release notes list receiving and spending post-quantum coins, and Zodl has post-quantum transparent addresses on Android and iPhone since 3.23.0 (18 December).",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
@@ -508,15 +508,15 @@
  },
  "starknet": {
   "today": {
-   "en": "On mainnet a holder can opt in with one of seven declared post-quantum account classes: six that developers can use through starknet.js, and the Bramble wallet's. None is audited; ordinary accounts use Stark-curve ECDSA.",
-   "zh": "主网上持币人可以自行选用已声明的 7 个抗量子账户类之一：6 个开发者可通过 starknet.js 使用，另一个是 Bramble 钱包的。都未审计。普通账户用 Stark 曲线 ECDSA。"
+   "en": "On mainnet a holder can opt in with one of seven declared post-quantum account classes: six that developers can use through starknet.js, and the Bramble wallet's. None has a published audit; ordinary accounts use Stark-curve ECDSA.",
+   "zh": "主网上持币人可以自行选用已声明的 7 个抗量子账户类之一：6 个开发者可通过 starknet.js 使用，另一个是 Bramble 钱包的。都没有公开的审计报告。普通账户用 Stark 曲线 ECDSA。"
   },
   "signal": {
    "en": "A published audit of any of these account classes, OpenZeppelin's Falcon-512 accounts leaving pre-release, and StarkWare's 2027 target for full post-quantum security.",
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes is audited. Other accounts stay classical until moved.",
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with the Bramble wallet; none of the classes has a published audit. Other accounts stay classical until moved.",
    "zh": "选用方式是部署抗量子账户并把资金转过去，或用 Bramble 钱包原地升级；这些账户类都没有公开审计。其他账户在转走资金前仍用传统密钥。"
   },
   "stage": 4,

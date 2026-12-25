@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 24 more chains corrected",
-  "zh": "日期、算法和代码状态重新核过：又有 24 条链有更正"
+  "en": "Dates, algorithms and code states read again: 39 more chains corrected",
+  "zh": "日期、算法和代码状态重新核过：又有 39 条链有更正"
  },
  "chains": [
   {
@@ -76,6 +76,11 @@
      "field": "timeline",
      "en": "The experimental JavaScript packages first came out on 18 December 2026. 24 December is the day of the changelog that announces them.",
      "zh": "JavaScript 实验版最早在 2026-12-18 发布；12-24 是公布它们的更新日志的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "SIMD-0759 has a feature gate, whose number is not assigned yet. We had written that it has none.",
+     "zh": "SIMD-0759 有功能开关，只是编号还没分配；此前写成了没有开关。"
     }
    ]
   },
@@ -143,14 +148,19 @@
   {
    "chain": "xrp-ledger",
    "short": {
-    "en": "ML-DSA-44 test",
-    "zh": "ML-DSA-44 的测试"
+    "en": "ML-DSA-44: visible since 13 September",
+    "zh": "ML-DSA-44：9 月 13 日起能看到"
    },
    "items": [
     {
      "field": "note",
      "en": "The tests on the alphanet branch compare ML-DSA-44 key generation with OpenSSL. We had said nothing was compared with FIPS 204.",
      "zh": "alphanet 分支的测试拿 ML-DSA-44 的密钥生成和 OpenSSL 对过；此前写成了没有对照 FIPS 204。"
+    },
+    {
+     "field": "timeline",
+     "en": "The public alphanet branch has had the Dilithium key type since 13 September 2026, the earliest version we can see. We had 5 November, a later merge.",
+     "zh": "公开的 alphanet 分支从 2026-09-13 起就有 Dilithium 密钥类型，这是我们能看到的最早版本；此前写的 11-05 是后来的一次合并。"
     }
    ]
   },
@@ -376,6 +386,241 @@
      "field": "timeline",
      "en": "Added 24 December 2026: the SLH-DSA code for Gateway addresses was merged into the development branch. We had it as unmerged. No release has it yet.",
      "zh": "补上 2026-12-24：Gateway 地址用的 SLH-DSA 代码合并进开发主线；此前写的是未合并。还没有随版本发布。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "default signature: Ed25519 plus ML-DSA",
+    "zh": "默认签名：Ed25519 加 ML-DSA"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "By default Ed25519 and ML-DSA-44 sign, and an SLH-DSA public key is only carried along. Our table listed SLH-DSA as a third signature.",
+     "zh": "默认是 Ed25519 和 ML-DSA-44 签名，SLH-DSA 只带公钥、不签；此前算法表把 SLH-DSA 也列成了签名。"
+    },
+    {
+     "field": "stage",
+     "en": "The switch applies from block 3,426,263, not after it.",
+     "zh": "切换从第 3,426,263 个区块起，不是在它之后。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "validator keys: support is already on mainnet",
+    "zh": "验证者密钥：主网软件已支持"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The software mainnet runs (v35.0.1) can already use ML-DSA-65 validator keys, once governance allows them. We had written that no final release has this.",
+     "zh": "主网在跑的软件（v35.0.1）已经能用 ML-DSA-65 验证者密钥，要治理放行；此前写成了还没有正式版包含。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "one XMSS spend, not \"the first\"",
+    "zh": "一笔 XMSS 花费，不写「第一笔」"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The source shows an XMSS spend on mainnet on 19 May 2026. It does not say that this was the first, so we dropped the word.",
+     "zh": "出处只说明 2026-05-19 主网有一笔 XMSS 花费，没有说是第一笔；删去「第一笔」。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "RC1 open since 14 December",
+    "zh": "RC1 从 12 月 14 日起开放"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "QRL's documentation has let anyone join Release Candidate 1 since 14 December 2026. We had 19 December, when the pages were revised.",
+     "zh": "QRL 文档从 2026-12-14 起就让任何人加入候选版 RC1；此前写的 12-19 是修订文档的日期。"
+    },
+    {
+     "field": "note",
+     "en": "The library's README says QRL's XMSS parameters predate NIST SP 800-208. We had written RFC 8391.",
+     "zh": "代码库说明写的是 XMSS 参数早于 NIST SP 800-208；此前写成了 RFC 8391。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "how the UOV sets are written",
+    "zh": "UOV 参数的写法"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "UOV parameters now name each number, for example q=256, v=112, o=44. Without names they could be read in the wrong order.",
+     "zh": "UOV 参数改为写明每个数是什么，例如 q=256、v=112、o=44；此前没有写，容易看错次序。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 accounts: merged on 17 December",
+    "zh": "ML-DSA-44 账户：12 月 17 日合并"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Code for ML-DSA-44 accounts was merged on 17 December 2026. We had 15 December, when the signature library was merged.",
+     "zh": "ML-DSA-44 账户的代码是 2026-12-17 合并的；此前写的 12-15 是签名算法库合并的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "The row of 9 December still said that feature 107 was off on mainnet. It has been on since 21 December.",
+     "zh": "12-09 那一行还写着主网没有打开 107 号功能；主网 12-21 已经打开。"
+    }
+   ]
+  },
+  {
+   "chain": "parano1d",
+   "short": {
+    "en": "who designed Poseidon2b",
+    "zh": "Poseidon2b 是谁设计的"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The Poseidon2b hash was published by outside researchers in 2025. We had called it the project's own; only FROST-GKR is.",
+     "zh": "Poseidon2b 哈希由外部研究者 2025 年发表；此前写成了项目自己设计的，项目自己的只有 FROST-GKR。"
+    }
+   ]
+  },
+  {
+   "chain": "genoryn",
+   "short": {
+    "en": "asset issuers do sign, with ML-DSA-87",
+    "zh": "资产发行方用 ML-DSA-87 签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Coin spends carry no signature, but asset issuers sign their actions with ML-DSA-87. We had written that the core code has no signature field.",
+     "zh": "花币不带签名，但资产发行方的操作要用 ML-DSA-87 签名；此前写成了核心代码里没有签名字段。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "date of the first draft",
+    "zh": "第一份草案的日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The draft on quantum recoverability was submitted on 14 October 2025. We had 17 October, the date of a later version of the same change.",
+     "zh": "量子可恢复性的草案是 2025-10-14 提交的；此前写的 10-17 是同一处改动后来更新的日期。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "first post-quantum keys on mainnet",
+    "zh": "主网上最早的抗量子密钥"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The first account attached an ML-DSA-44 key on 18 December 2026. The row of 9 December gave 24 December, which is the first ML-DSA-65 key.",
+     "zh": "第一个账户在 2026-12-18 挂上 ML-DSA-44 密钥；12-09 那一行写的 12-24 是第一个 ML-DSA-65 密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "Falcon-1024 accounts: 22 August",
+    "zh": "Falcon-1024 账户：8 月 22 日"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Falcon-1024 accounts have worked on mainnet since 22 August 2026 (block 64,318,659). We had 12 August, the day the software came out.",
+     "zh": "Falcon-1024 账户从 2026-08-22（第 64,318,659 个区块）起在主网可用；此前写的 08-12 是软件发布的日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "The release notes of v5.1.1 list all of its post-quantum account code as not yet enabled. We had said so of two parts only.",
+     "zh": "v5.1.1 的发布说明写明抗量子账户的代码都还没启用；此前只写了其中两样。"
+    },
+    {
+     "field": "timeline",
+     "en": "We dropped \"private sandboxes only\" from the enterprise wallets: the announcement does not say it.",
+     "zh": "企业钱包那一行删去「只在私有沙盒里」：公告里没有这句。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "OpenZeppelin accounts: audited, no report yet",
+    "zh": "OpenZeppelin 账户：审计过，报告没公开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Zellic has audited the pre-release that OpenZeppelin's two account classes come from; its report is not published. We had called them unaudited.",
+     "zh": "OpenZeppelin 两个账户类所在的预发布版，Zellic 审计过，报告没有公开；此前写成了未经审计。"
+    }
+   ]
+  },
+  {
+   "chain": "kusama",
+   "short": {
+    "en": "what RFC #165 would try on Kusama",
+    "zh": "RFC #165 想在 Kusama 上试什么"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "RFC #165 says that experimental FN-DSA (Falcon) versions could be tried on Kusama. We had not named the scheme, and showed it beside SLH-DSA.",
+     "zh": "RFC #165 说可以先在 Kusama 上试的是 FN-DSA（Falcon）的实验版本；此前没有写明是哪种，还放在了 SLH-DSA 那一行。"
+    }
+   ]
+  },
+  {
+   "chain": "akash",
+   "short": {
+    "en": "validator keys are the third phase of four",
+    "zh": "验证者密钥是四步里的第 3 步"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Validator keys are the third of the plan's four phases. We had written that they come last.",
+     "zh": "验证者密钥是计划四步里的第 3 步；此前写成了最后一步。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "ML-DSA-44 in test builds since 30 June",
+    "zh": "6 月 30 日起测试网版本带 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "ML-DSA-44 has been in Nile testnet builds since 30 June 2026. We had only given 8 December, when it was merged into java-tron's post-quantum branch.",
+     "zh": "ML-DSA-44 从 2026-06-30 起就在 Nile 测试网版本里；此前只写了 12-08 合并进 java-tron 抗量子分支。"
     }
    ]
   }
