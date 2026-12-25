@@ -233,7 +233,9 @@
       const rise = (d) => cs.reduce((hi, c, i) => (i ? Math.min(hi, lo + (room - need(c, d) - lo) * (n - 1) / i) : room - need(c, d) < lo ? 0 : hi), room * 0.82);
       /* the largest logos that still leave a staircase one sees climbing; with none, the steepest there is */
       const sizes = [96, 88, 80, 72, 64, 56, 48, 42], d = sizes.find((v) => rise(v) - lo >= Math.min(150, room * 0.5)) || sizes[sizes.length - 1], hi = rise(d), rowH = rowOf(d);
-      if (hi - lo >= (n - 1) * 9) {
+      /* two on one step stand beside their logos: where the ticker would have to take a name's place, the rows are used, which have the room */
+      const named = cs.every((c) => !beside(c) || c.ids.every((id) => [nameOf(id), shortName(id)].includes(fitName(x, id, w + gap - 42, fl + 1, fl).t)));
+      if (named && hi - lo >= (n - 1) * 9) {
         cs.forEach((c, i) => {
           const X = B.X + i * (w + gap), h = lo + (hi - lo) * i / (n - 1), cx = X + w / 2;
           step(x, X, base - h, w, h, c.yes ? TONE.yes : C.lit);
@@ -258,7 +260,7 @@
         rows.forEach((r) => { if (r.at) { fnt(x, 500, px - 1 > fl ? px - 1 : fl); aw = Math.max(aw, x.measureText(r.at).width + 14); } fnt(x, 700, px); lw = Math.max(lw, x.measureText(r.l).width); fnt(x, 500, px); nw = Math.max(nw, x.measureText(r.n).width); });
         const X0 = aw + lw + 18 + nw + 26, W = B.W - X0 - 14, out = [];
         rows.forEach((r, i) => {
-          const ids = cut[i] ? PQSay.shownIds(r.ids, r.ids.length - cut[i]) : r.ids, cells = ids.map((id) => { const m = fitName(x, id, 190, px, Math.max(fl, px - 1), 500); return { id, m, w: d + 8 + m.w }; });
+          const ids = cut[i] ? PQSay.shownIds(r.ids, r.ids.length - cut[i]) : r.ids, cells = ids.map((id) => { const m = fitName(x, id, px * 9.4, px, Math.max(fl, px - 1), 500); return { id, m, w: d + 8 + m.w }; });
           if (cut[i]) { fnt(x, 500, px); cells.push({ more: cut[i], w: x.measureText(PQSay.moreOf(cut[i])).width }); }
           const ls = [[]]; let cur = 0; for (const c of cells) { if (cur && cur + c.w > W) { ls.push([]); cur = 0; } c.x = cur; cur += c.w + gx; ls[ls.length - 1].push(c); }
           out.push({ r, ls, h: Math.max(1, ls.length) * lh });

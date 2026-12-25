@@ -48,8 +48,9 @@ OWN_LAG = 30  # days: a chain usable this long before the change did not take th
 
 
 def event_row(v, h):
-    """The dated timeline entry behind a stage change: the one with the same source address, on or before the day we rated it."""
-    return next((t for t in v.get('timeline') or [] if h.get('url') and t.get('url') == h['url'] and t.get('date') and t['date'] <= h['date']), None)
+    """The dated timeline entry behind a stage change: the one with the same source address, on or before the day we rated it.
+    An entry known only by its month (Provenance's plan) gives no day."""
+    return next((t for t in v.get('timeline') or [] if h.get('url') and t.get('url') == h['url'] and len(t.get('date') or '') == 10 and t['date'] <= h['date']), None)
 
 
 def event_day(v, h):
