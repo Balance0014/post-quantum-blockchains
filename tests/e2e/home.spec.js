@@ -776,27 +776,6 @@ test.describe('Categories', () => {
   });
 });
 
-test.describe('Back to top', () => {
-  // on a phone it shows only while the reader scrolls back up, so it never covers the text being read (改单 0.7.4 手机电脑 3)
-  test('A button appears once the reader is a screen down (on a phone, when scrolling back up), and takes them back to the top', async ({ page, u, phone }) => {
-    for (const path of ['', 'chains/bitcoin/']) {
-      await page.goto(u(path));
-      const b = page.locator('.totop');
-      await expect(b).toBeHidden();
-      await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
-      if (phone) {
-        await page.waitForTimeout(150);
-        await expect(b, 'hidden while reading down').toBeHidden();
-        await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
-      }
-      await expect(b).toBeVisible();
-      await b.click();
-      await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
-      await expect(b).toBeHidden();
-    }
-  });
-});
-
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 

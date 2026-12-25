@@ -1241,11 +1241,12 @@ test('The method versions table shows version, date and what changed, and no re-
 
 // 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
 // past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
-for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
-  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile, secondLanguage }) => {
+for (const p of ['', 'method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
+  test(`Back to top on a long page (/${p}): hidden at the top, shows when wanted, 44 px, returns to the top and to the title, and goes`, async ({ page, u, isMobile, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(p));
     const b = page.locator('.totop'), vh = page.viewportSize().height;
+    await expect(b, 'nothing to go back to at the top').toBeHidden();
     await page.evaluate((y) => window.scrollTo(0, y), vh * 2.5); await page.waitForTimeout(250);
     if (isMobile) {
       await expect(b, 'hidden while reading down a phone screen').toBeHidden();
@@ -1256,6 +1257,7 @@ for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
     await expect(b).toHaveAttribute('aria-label', /.+/);
     await b.click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+    await expect(b, 'gone once back at the top').toBeHidden();
     await expect(page.locator('main h1, main').first()).toBeFocused();
   });
 }

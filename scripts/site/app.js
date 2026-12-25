@@ -6010,12 +6010,24 @@ function renderOfficial() {
 if (!PRE) {
 const pop = document.getElementById("pop");
 let pinned = null, touch = false, flashT = 0;
+const ownSize = () => { pop.classList.remove("on"); pop.style.minWidth = pop.style.minHeight = ""; };
 function place(el) {
-  pop.hidden = false; pop.classList.remove("pqc-pop");
+  pop.hidden = false; pop.classList.remove("pqc-pop"); ownSize();
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
   const top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
   pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
+}
+/* 0.7.38: the short "Copied" note stands on the control that was pressed and fills it, as if the button itself said so: it covers no words
+   beside it (under "Copy link" it lay on the next heading, above "Copy text" on the text just copied) and leaves no half-covered word on
+   a wide button; by a control much narrower than the note it stays beside it */
+function placeOn(el) {
+  place(el);
+  const r = el.getBoundingClientRect();
+  if (pop.offsetWidth > r.width + 28 || pop.offsetHeight > r.height + 12) return;
+  pop.classList.add("on"); pop.style.minWidth = r.width + "px"; pop.style.minHeight = r.height + "px";
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.min(Math.max(4, r.left + r.width / 2 - w / 2), innerWidth - w - 4) + "px"; pop.style.top = Math.max(4, r.top + r.height / 2 - h / 2) + "px";
 }
 /* where each defined term is explained in full on the method page */
 function methodAnchor(ref) {
@@ -6033,7 +6045,7 @@ let described = null; /* the term the open tooltip describes (aria-describedby="
 function undescribe() { if (described) described.removeAttribute("aria-describedby"); described = null; }
 /* a chart mark's card: beside it on a desktop (above or below, never over it); on a phone a full-width card on the half of the screen the mark is not in */
 function placeCard(el) {
-  pop.hidden = false;
+  pop.hidden = false; ownSize();
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   if (innerWidth <= 640) { pop.style.left = "12px"; pop.style.top = (r.top + r.height / 2 > innerHeight / 2 ? 8 : innerHeight - h - 8) + "px"; return; }
   /* 0.7.25: a chain's card on a name in a table starts past the name's column, so the names of the rows under it stay readable */
@@ -6055,7 +6067,7 @@ function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pin
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
-  const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; place(el); el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };
+  const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; placeOn(el); document.querySelectorAll("button.done, a.done").forEach((x) => { if (x !== el) x.classList.remove("done"); }); /* a second copy within 1.6 s stopped the first one's timer, and that button kept its tick for good */ el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };
   /* refused (or no clipboard): say so in words and leave the text selected, so the reader can copy it by hand */
   const sel = (n) => { const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   const pick = () => { clearTimeout(flashT);
@@ -6664,6 +6676,7 @@ function renderView() {
     ${n ? (LIST ? groups() : D.early && cs.every((c) => D.early[c.id]) ? earlyTable(cs) : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
     <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
+  if (!PRE && !V) { document.title = title; document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => { m.content = title; }); } /* 0.7.38: a list the reader picked is named in the tab as in its heading (/compare/ does the same) */
 }
 
 /* /compare/ (any 2–4 chains, in the query: ?c=bitcoin,ethereum) and /compare/<a>-vs-<b>/ (every pair of the 20 largest) */

@@ -3761,6 +3761,9 @@ def prerender(datas):
 NOINDEX = re.compile(r'^(view/.|v/.|compare/.|designers/.)')
 # /view/ groups the same chains as the list page, which owns the question: it points search engines there and stays out of the sitemap
 CANONICAL = {'view/': 'quantum-resistant-blockchains/'}
+# 0.7.38: a link to a list the reader picked (/view/?c=btc,sol) is served as this one page, so an app's link preview gets this one title: words that
+# are true of any list ("All 115 chains by post-quantum stage" stood over three picked chains)
+OG_TITLE = {'view/': {'en': 'How far these blockchains are on post-quantum signatures', 'zh': '这些链的抗量子签名走到了哪一步'}}
 
 
 def in_search(d, rel):
@@ -4313,7 +4316,7 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
