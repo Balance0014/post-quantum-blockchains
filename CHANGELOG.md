@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.39 — December 25, 2026
 
-Three people who had not worked on the site read it page by page on 25 December and wrote down what they misunderstood. This release rewrites those places, in both languages, and adds a test for each kind.
+Three people who had not worked on the site read it page by page on 25 December and wrote down what they misunderstood. This release rewrites those places, in both languages, and tests the ones that can come back: a day on record called missing, two stages for one chain.
 
 **Changed: wording that could be misread**
 

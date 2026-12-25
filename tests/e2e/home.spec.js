@@ -675,7 +675,7 @@ test.describe('Home', () => {
     await page.goto(u('milestones/'));
     await unfold(page, phone, '#fig-months');
     // 0.7.27 (独立验收 0.7.26): the caption under the title says the granularity of the range chosen
-    const cap = { all: ['Dated milestones by year.', '按年的带日期进展。'], y2: ['Dated milestones by month.', '按月的带日期进展。'], m3: ['Dated milestones by week.', '按周的带日期进展。'] };
+    const cap = { all: [/, by year:/, /^按年数/], y2: [/, by month:/, /^按月数/], m3: [/, by week:/, /^按周数/] };
     const n = await page.locator('[data-rng]').count();
     for (let i = n - 1; i >= 0; i--) {
       const b = page.locator('[data-rng]').nth(i);

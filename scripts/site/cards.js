@@ -233,7 +233,9 @@
       const rise = (d) => cs.reduce((hi, c, i) => (i ? Math.min(hi, lo + (room - need(c, d) - lo) * (n - 1) / i) : room - need(c, d) < lo ? 0 : hi), room * 0.82);
       /* the largest logos that still leave a staircase one sees climbing; with none, the steepest there is */
       const sizes = [96, 88, 80, 72, 64, 56, 48, 42], d = sizes.find((v) => rise(v) - lo >= Math.min(150, room * 0.5)) || sizes[sizes.length - 1], hi = rise(d), rowH = rowOf(d);
-      if (hi - lo >= (n - 1) * 9) {
+      /* two on one step stand beside their logos: where the ticker would have to take a name's place, the rows are used, which have the room */
+      const named = cs.every((c) => !beside(c) || c.ids.every((id) => [nameOf(id), shortName(id)].includes(fitName(x, id, w + gap - 42, fl + 1, fl).t)));
+      if (named && hi - lo >= (n - 1) * 9) {
         cs.forEach((c, i) => {
           const X = B.X + i * (w + gap), h = lo + (hi - lo) * i / (n - 1), cx = X + w / 2;
           step(x, X, base - h, w, h, c.yes ? TONE.yes : C.lit);
@@ -258,7 +260,7 @@
         rows.forEach((r) => { if (r.at) { fnt(x, 500, px - 1 > fl ? px - 1 : fl); aw = Math.max(aw, x.measureText(r.at).width + 14); } fnt(x, 700, px); lw = Math.max(lw, x.measureText(r.l).width); fnt(x, 500, px); nw = Math.max(nw, x.measureText(r.n).width); });
         const X0 = aw + lw + 18 + nw + 26, W = B.W - X0 - 14, out = [];
         rows.forEach((r, i) => {
-          const ids = cut[i] ? PQSay.shownIds(r.ids, r.ids.length - cut[i]) : r.ids, cells = ids.map((id) => { const m = fitName(x, id, 190, px, Math.max(fl, px - 1), 500); return { id, m, w: d + 8 + m.w }; });
+          const ids = cut[i] ? PQSay.shownIds(r.ids, r.ids.length - cut[i]) : r.ids, cells = ids.map((id) => { const m = fitName(x, id, px * 9.4, px, Math.max(fl, px - 1), 500); return { id, m, w: d + 8 + m.w }; });
           if (cut[i]) { fnt(x, 500, px); cells.push({ more: cut[i], w: x.measureText(PQSay.moreOf(cut[i])).width }); }
           const ls = [[]]; let cur = 0; for (const c of cells) { if (cur && cur + c.w > W) { ls.push([]); cur = 0; } c.x = cur; cur += c.w + gx; ls[ls.length - 1].push(c); }
           out.push({ r, ls, h: Math.max(1, ls.length) * lh });
@@ -350,8 +352,8 @@
       for (let p = fl + 6; p >= fl; p -= 2) for (let k = 1.7; k >= 1.2; k -= 0.1) tiers.push([p, Math.round(p * k)]);
       let L2 = null, cut = boxes.map(() => 0);
       for (const [p, d] of tiers) { L2 = layout(p, d, cut, H); if (L2) break; }
-      /* too much for the smallest size: leave chains out, from the biggest box, down to a chain or two in each */
-      for (const [p, d, least] of [[fl, Math.round(fl * 1.2), 2], [fl, fl, 1]]) {
+      /* too much at the size a phone's feed can read (the card's smallest plus 2 px): leave chains out, from the biggest box, down to a chain or two in each */
+      for (const [p, d, least] of [[fl + 2, fl + 4, 2], [fl, Math.round(fl * 1.2), 2], [fl, fl, 1]]) {
         if (L2) break; cut = boxes.map(() => 0); tp = least === 1 ? fl : tp;
         for (let g = 0; g < 300 && !L2; g++) { let bi = 0; boxes.forEach((b, i) => { const v = b.ids.length - cut[i]; if (v >= boxes[bi].ids.length - cut[bi]) bi = i; }); if (boxes[bi].ids.length - cut[bi] <= least) break; cut[bi] = cut[bi] ? cut[bi] + 1 : 2; L2 = layout(p, d, cut, H); } }
       if (!L2) return false;
@@ -448,13 +450,13 @@
     },
     /* 0.7.39: a designer's schemes, a row each with how far it got: chosen as a standard, still being judged, or out */
     plans(x, B, f, tone, fl) {
-      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? 104 : 120);
+      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? [0, 250, 170, 130][n] || 104 : [0, 190, 150][n] || 120), k = Math.max(1, side ? Math.min(1.7, h / 104) : Math.min(1.35, h / 120)); /* one or two schemes: larger tiles, not a strip in an empty half */
       let Y = B.Y + Math.max(0, (B.H - n * h - (n - 1) * gap) / 2);
       for (const r of shown) {
         const col = r.st === "yes" ? TONE.yes[0] : r.st === "on" ? TONE.v[0] : C.label; x.fillStyle = r.st === "yes" ? C.tileOn : C.tile; rr(x, B.X, Y, B.W, h, 16); x.fill();
         x.fillStyle = col; rr(x, B.X, Y + h * 0.2, 7, h * 0.6, 3); x.fill();
-        if (side) { label2(x, r.n, B.X + 28, Y + h / 2 - 8, B.W - 44, C.ink, 32, fl); label2(x, r.l, B.X + 28, Y + h / 2 + 28, B.W - 44, col, 26, fl, 500); }
-        else { label2(x, r.n, B.X + 32, Y + h / 2 + 13, B.W * 0.5, C.ink, 38, fl); fnt(x, 500, 32); x.fillStyle = col; x.textAlign = "right"; text(x, r.l, B.X + B.W - 28, Y + h / 2 + 11); x.textAlign = "left"; }
+        if (side) { label2(x, r.n, B.X + 28, Y + h / 2 - 8 * k, B.W - 44, C.ink, Math.round(32 * k), fl); label2(x, r.l, B.X + 28, Y + h / 2 + 28 * k, B.W - 44, col, Math.round(26 * Math.min(k, 1.3)), fl, 500); }
+        else { label2(x, r.n, B.X + 32, Y + h / 2 + 13, B.W * 0.5, C.ink, Math.round(38 * k), fl); fnt(x, 500, 32); x.fillStyle = col; x.textAlign = "right"; text(x, r.l, B.X + B.W - 28, Y + h / 2 + 11); x.textAlign = "left"; }
         Y += h + gap;
       }
       if (more) { fnt(x, 500, Math.max(fl, 27)); x.fillStyle = C.ink2; text(x, zh() ? `还有 ${R.length - shown.length} 套` : `+${R.length - shown.length} more`, B.X + 28, Y + h / 2); }
@@ -661,7 +663,8 @@
     const fit = (px, gap, pv, k) => { const lh = Math.round(px * k), ts = R.map((r) => say(r).map((t) => flow(x, t, IW, (m) => sty(m, px), true))); if (ts.some((a) => a.some((l) => !l))) return null;
       const hs = ts.map((a) => pv * 2 + IC1 + 6 + a.reduce((q, l) => q + l.length, 0) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); return tot <= bottom - top ? { px, lh, ts, hs, gap, pv, left: (bottom - top - tot) / R.length } : null; };
     for (const px of sizesFrom(38, READ, 1)) if ((L2 = fit(px, 10, 12, en ? 1.24 : 1.34))) break;
-    for (const px of L2 ? [] : sizesFrom(READ + 1, fl, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
+    for (const px of L2 ? [] : sizesFrom(READ + 1, READ, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
+    for (const px of L2 ? [] : sizesFrom(READ, fl, 1)) if ((L2 = fit(px, 7, 3, en ? 1.13 : 1.22))) break;
     if (!L2) { CUTS.push("board: the rows do not fit"); return; }
     const extra = Math.min(L2.left, 26); let Y = top;
     R.forEach((r, i) => {
@@ -676,7 +679,7 @@
       L2.ts[i].forEach((ls, k) => { drawLines(x, ls, X, y + (k ? 4 : 0) + L2.px * 0.98, L2.lh); y += ls.length * L2.lh; });
       Y += RH + L2.gap;
     });
-    BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], note: r.c || "", lines: L2.ts[i].map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
+    BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], note: r.c || "", lines: L2.ts[i].slice(r.c ? 1 : 0).map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
   }
   /* 0.7.32: what a dated update changed, a row per chain: its mark and name, then the two steps or the update's short line. The rows that do
      not fit are counted under them, never dropped in silence */

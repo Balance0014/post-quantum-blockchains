@@ -142,10 +142,10 @@ test.describe('The news card on the first screen', () => {
     expect(got.length).toBeGreaterThan(3);
     expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
     expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
-    // on the first screen, beside the question on a computer, one line under it on a phone
+    // on the first screen, beside the question on a computer, under it on a phone
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
     expect(q.y + q.height).toBeLessThan(vh);
-    if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height).toBeLessThan(50); }
+    if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height, 'the chain, and its sentence on two lines').toBeLessThan(80); }
     else { expect(q.x).toBeGreaterThanOrEqual(h.x + h.width); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/); }
     // one news block on the page
     await expect(page.locator('.lp-strip')).toHaveCount(0);

@@ -18,7 +18,7 @@ const NETS = [['x', 'https://x.com/intent/post?'], ['telegram', 'https://t.me/sh
 const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
 
 // the rules every share text keeps (12-16), counted here on their own, not with the site's counter (say.js)
-const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
 const xlen = (t) => [...t].reduce((n, ch) => n + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0);
 const sayFaults = (t, zh) => [
   !/^.{12,}[.。?？]$/.test(t.split('\n')[0]) && 'the first line is not a whole sentence',
@@ -186,7 +186,7 @@ test.describe('Updates (/changes/)', () => {
     expect(pos.every((x) => x >= 0)).toBe(true);
     expect(pos, 'the stream, then the stage changes, then the corrections').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
     await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
-    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
+    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站改动（\d+\s处）$/ : /^Changes to this site’s records \(\d+\)$/);
     // the menus call it by the new name too
     const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
     expect(nav).toContain(lang === 'zh' ? '动态' : 'Updates');

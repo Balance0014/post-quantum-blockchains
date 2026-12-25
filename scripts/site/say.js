@@ -26,9 +26,10 @@ const PQSay = (() => {
   /* the six steps, in the site's own stage names (app.js stageName; tests/test_share_words.py holds the two lists together) */
   const STEPS = () => isZh() ? ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"] : ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"];
   const chainsN = (n) => z(`${n} 条`, `${n} chain${n === 1 ? "" : "s"}`);
-  /* 0.7.39: a chain at the proposal step whose contracts can already check these signatures (c.cc: scripts/steps.py contract_checks, "testnet"
-     or "mainnet"). Its news says "works on testnet" beside the step "Proposal"; this half sentence says why both are true */
-  const contractLine = (c) => z(`${c.cc === "mainnet" ? "主网" : "测试网"}合约能验证，${c.nc ? "普通账户" : "持币人"}还不能用它转账`, `Contracts on ${c.cc} can check these signatures, but ${c.nc ? "accounts" : "holders"} can't use them for transfers yet`);
+  /* 0.7.39: a chain at the proposal step whose contracts can already check these signatures (c.cc: scripts/steps.py contract_checks, "testnet",
+     "mainnet" or "accounts"). Its news says "works on testnet" beside the step "Proposal"; this half sentence says why both are true */
+  const ccOn = (c) => c.cc === "testnet" ? z("测试网", "testnet") : z("主网", "mainnet"); /* "accounts": on mainnet, and a contract account can already ask for them (Stellar), so only ordinary accounts cannot */
+  const contractLine = (c, row) => row && !isZh() ? `${c.cc === "testnet" ? "Testnet" : "Mainnet"} contracts check these signatures; ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them yet` /* one line of the board */ : z(`${ccOn(c)}合约能验证，${c.cc === "accounts" || c.nc ? "普通账户" : "持币人"}还不能用它转账`, `Contracts on ${ccOn(c)} can check these signatures, but ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them for transfers yet`);
   const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* what is left out of a picture is counted in words */
   const moreOf = (n) => z(`还有 ${n} 条`, `+${n} more`);
@@ -90,7 +91,8 @@ const PQSay = (() => {
     } else if (c.u === "pre") {
       h = who(`${n} 的主网还没上线，它的抗量子签名还用不上。`, `${n} hasn't launched its mainnet yet, so its quantum-resistant signatures can't be used.`); e = z("看看它走到哪一步了。", "See how far it has got.");
     } else if (c.s === 2 && c.cc) {
-      h = who(`${n} ${c.cc === "mainnet" ? "主网" : "测试网"}合约能验证抗量子签名了，但你还不能用它转账。`, `Contracts on ${n}'s ${c.cc} can check quantum-resistant signatures, but you can't use them for transfers yet.`); e = seeLeft;
+      h = c.cc === "accounts" && c.v ? who(`${n} 主网合约能验证抗量子签名了。`, `Contracts on ${n}'s mainnet can check quantum-resistant signatures.`) /* its own line says what accounts can and cannot do */
+        : who(`${n} ${ccOn(c)}合约能验证抗量子签名了，但你还不能用它转账。`, `Contracts on ${n}'s ${ccOn(c)} can check quantum-resistant signatures, but you can't use them for transfers yet.`); e = seeLeft;
     } else if (c.s === 2) {
       h = who(`${n} 有升级提案了，但还没有能用的抗量子签名。`, `${n} has upgrade proposals, but no quantum-resistant signature you can use yet.`); e = seeLeft;
     } else if (c.s === 1) {
@@ -108,6 +110,12 @@ const PQSay = (() => {
     /* the news: as line 2 where it fits beside the hook, else as the hook itself ("Holding X? On 17 December, ...") with the value lines
        after it (not where the hook is the limit a holder must know: no official wallet or tool); where it fits in neither way it is left out
        (n: the news line, hn: the news as the hook) */
+    if (c.cc && hn) {
+      const says = (t) => /合约|contract/i.test(t || "");
+      if (says(fr)) return { h: hn, m: ms, e }; /* the news is the hook's own fact with its day: said once */
+      if (!/签名|signature/i.test(fr)) return { h, m: ms, e, n: fr }; /* the news is about something else: it never takes the place of the limit */
+      return { h, m: ms, e, n: fr, hn, hm: [...(says(c.v) ? [] : [`${contractLine(c)}${z("。", ".")}`]), c.v].filter(Boolean) }; /* the limit stays where the news becomes the hook */
+    }
     return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
   }
 
@@ -164,7 +172,10 @@ const PQSay = (() => {
   const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
   function compare(cs) {
     const ok = cs.filter(can), hf = cs.filter(half), no = cs.filter((c) => !can(c) && !half(c)), N = cs.length; let h;
-    if (N === 2) {
+    if (N === 1) { /* one chain left on the timeline: named, not "None of these 1" */
+      const a = nm(cs[0]);
+      h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, `${a} [has no] quantum-resistant signatures yet`);
+    } else if (N === 2) {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
       if (ok.length === 2) h = z(`${pair}\n[今天都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures`);
       else if (no.length === 2) h = z(`${pair}\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures yet`);
@@ -335,8 +346,9 @@ const PQSay = (() => {
   const desFacts = (n, g, ch) => ({ t: "des", n, g: g.length, gs: g.map((x) => [x[0], x[1], !!x[3]]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), solo: g.every((x) => x[4] === 1), ch });
   /* 0.7.39: the picture beside a designer is the schemes themselves with how far each got (yes: chosen, on: still being judged), furthest
      first; our mark stood there and read as a chart of six figures */
-  const PLAN = () => ({ standard: z("美国标准", "US standard"), on3: z("第 3 轮，还在评", "Round 3, still in"), r3f: z("止于第 3 轮", "Ended in round 3"), r3a: z("止于第 3 轮", "Ended in round 3"), on2: z("第 2 轮，还在评", "Round 2, still in"), r2: z("止于第 2 轮", "Ended in round 2"), on1: z("第 1 轮，还在评", "Round 1, still in"), r1: z("止于第 1 轮", "Ended in round 1"), wd: z("已撤回", "Withdrawn") });
-  const planRows = (gs) => { const P = PLAN(), at = (g) => DZ_STEPS.indexOf(g[1]) * 2 + (g[2] ? 0 : 1); return gs.slice().sort((a, b) => at(a) - at(b) || (a[0] < b[0] ? -1 : 1)).map(([n, st, pub]) => ({ n, l: st === "standard" && !pub ? z("已选中，待发布", "Chosen, not out yet") : P[st] || "", st: st === "standard" ? "yes" : /^on/.test(st) ? "on" : "off" })); };
+  /* only round 3 of the additional call is being evaluated now; every other round is how far a scheme got (app.js dz_step says the same) */
+  const PLAN = () => { const to = (n) => z(`止于第 ${n} 轮`, `Got to round ${n}`); return { standard: z("美国标准", "US standard"), on3: z("第 3 轮，还在评", "In round 3 now"), r3f: to(3), r3a: to(3), on2: to(2), r2: to(2), on1: to(1), r1: to(1), wd: z("已撤回", "Withdrawn") }; };
+  const planRows = (gs) => { const P = PLAN(), at = (g) => DZ_STEPS.indexOf(g[1]) * 2 + (g[2] ? 0 : 1); return gs.slice().sort((a, b) => at(a) - at(b) || (a[0] < b[0] ? -1 : 1)).map(([n, st, pub]) => ({ n, l: st === "standard" && !pub ? z("已选中，待发布", "Chosen, not out yet") : P[st] || "", st: st === "standard" ? "yes" : st === "on3" ? "on" : "off" })); };
   function designer(f) {
     const tops = dzTop(f.gs), [s0, step, pub] = tops[0], pl = tops.length > 1, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
     const names = pl ? (tops.length <= 3 ? tops.map((g) => g[0]) : null) : [s0];
@@ -489,7 +501,7 @@ const PQSay = (() => {
         fig: m ? { k: "stairs", at: m[1], id: one.id } : one || !r.length ? logo() : { k: "rows", rows: r, n: f.n },
         t: z(`${date(f.d)}这次更新改了哪些记录，每一条都附出处。`, `What the ${date(f.d)} update changed, each change with its source.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }; },
     /* 0.7.32: the post-quantum progress board (share.py board_facts): the largest chains side by side, the same cells for each */
-    board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r) } : r)), d: f.d },
+    board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
     of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
@@ -582,9 +594,9 @@ const PQSay = (() => {
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}.`),
-    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是政府系统，不是区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. The rule covers government systems, not blockchains.`)
+    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是政府系统，不是区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. The rule is for US government systems.`)
       : z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are deprecated after ${f.y0}. The rule covers US government systems, not blockchains.`)],
-    e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each blockchain stands.") }));
+    e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each chain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {
     const c = f.c, n = nm(c), d = date(f.d), T = tick(c), who = (cn, en) => z(`${hd(c)}${cn}`, `${hd(c)}${en}`);
@@ -595,7 +607,7 @@ const PQSay = (() => {
     const left = (st) => [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，主网还用不上。", "Its developers are studying it; nothing is live on mainnet yet."),
       !c.cc ? z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet.") : /合约|contract/i.test(c.v || "") ? "" : `${contractLine(c)}${z("。", ".")}`,
       z(`已经在${c.tk || "测试网"}上跑，真币还用不上。`, `It runs on ${c.tk || "a testnet"}, but not yet for real coins.`), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][st];
-    if (f.k === "stage" && f.to >= 4) { const p = chainPl(c, f.up); return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看你要做什么。", "See what you need to do.") }; }
+    if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看你要做什么。", "See what you need to do.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: the text leads with what happened (f.nw: the sentence of the entry behind it, or the change's own reason), then says where that leaves the chain. No day in it where the source gives none */
       const own = f.nw && f.nw[isZh() ? "zh" : "en"], fr = own ? (f.nd ? own : freshOf(f.nw)) : freshOf(c.nw);
       return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
@@ -648,7 +660,7 @@ const PQSay = (() => {
     const m = pairs.find((p) => xlen(o.t) + xlen(p) + xlen(e) <= POST_ROOM); return { h: o.t, m: m ? [m] : [], e }; }); /* the first pair that fits a post whole */
   /* 0.7.39: every date says what is due on it, in the data's own words (data/steps.json targets, scripts/said.py time_of), and "not decided"
      where nobody has decided it. Too long for a post: the first clause of each, then as many chains as fit, the rest named as being in the picture */
-  const COMMON = /^(?:A|Account|Active|All|Contracts|Cryptographic|Draft|Full|Fully|Hard|Hash-based|Hybrid|Main|Minimum|New|No|Post-quantum|Public|Roadmap|Technical|Upgrade|Validators|Validator)(?= |$)/;
+  const COMMON = /^(?:A|Account|Active|All|Contracts|Core protocol|Cryptographic|Draft|Full|Fully|Hard|Hash-based|Hybrid|Main|Minimum|New|No|Post-quantum|Public|Roadmap|Technical|Upgrade|Validators|Validator)(?= |$)/;
   const dueOn = (w) => (/^\d{1,2} to /.test(w) ? `from ${w}` : /^\d{1,2} [A-Z]/.test(w) ? `on ${w}` : /^(?:By|Around|Before)\b/.test(w) ? w[0].toLowerCase() + w.slice(1) : /^End\b/.test(w) ? `at the e${w.slice(1)}` : /^Week\b/.test(w) ? `in the w${w.slice(1)}` : `in ${w.replace(/^(?:Early|Mid|Late)\b/, (m) => m.toLowerCase())}`);
   function dueLine(c, g, short) {
     const s = short ? g.s.split(isZh() ? /[，；]/ : /[,;] /)[0] : g.s;
