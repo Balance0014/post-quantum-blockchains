@@ -360,7 +360,7 @@ const PQSay = (() => {
     if (f.k === "stage") {
       /* the day is the day it happened (share.py event_day), as on /changes/, never the day we changed our record; nd: the source gives none, so it is the day we found it, and says so */
       const on = f.nd ? z(`${d}查到`, `Found on ${d}`) : d;
-      if (f.to >= 4) { const o = chain(c, f.up); return { ...o, sub: z(`${d}上主网`, `On mainnet since ${d}`), t: o.t, q: z(`${d}的新变化，改了什么：`, `New on ${d}. What changed:`) }; }
+      if (f.to >= 4) { const o = chain(c, f.up); return { ...o, sub: z(`${d}起能用`, `First usable ${d}`), t: o.t, q: z(`${d}的新变化，改了什么：`, `New on ${d}. What changed:`) }; }
       const was = DID(null, f.from, 1) || z("还在测试", "was still testing");
       return { tone: "no", who: c.id, h: NOW(f.to), sub: f.to === 2 && c.cc ? `${on}${z("，", ". ")}${contractLine(c)}` : z(`${on}，今天还用不上`, `${on}. Holders can't use it yet`), fig: stairs({ ...c, s: f.to }),
         t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance: ${["no public plan", "its developers are now studying it", "it now has a proposal", `it now runs on ${c.tk || "a testnet"}`][f.to]} (${d}).`) : z(`${n}的抗量子进度改了：现在是“${STEPS()[f.to]}”。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "testnet only"][f.to]}.`),
@@ -492,7 +492,7 @@ const PQSay = (() => {
     board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
-    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z("比特币、以太坊现在用的就是这类。", "Bitcoin and Ethereum use this kind now. ") : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
+    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
       fig: { k: "when", y: [f.y1 || f.y0 - 4, f.y0, f.y], at: [z("现在", "Now"), z(`${f.y0} 年后`, `After ${f.y0}`), z(`${f.y} 年后`, `After ${f.y}`)], l: [z("在用", "In use"), z("不推荐", "Deprecated"), z("不再允许", "Disallowed")] },
       t: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。管的是美国政府系统，不是区块链。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}. The rule covers US government systems, not blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
     dzs: (f) => ({ tone: "v", h: z(`[${f.n} 人]设计了\n送 NIST 评选的\n抗量子签名`, `[${f.n} people] designed the quantum-resistant signatures sent to NIST`), sub: z("NIST 是美国定标准的机构", "NIST is the US standards body"), fig: logo(),
@@ -582,7 +582,7 @@ const PQSay = (() => {
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}.`),
-    m: [f.up && f.up.n ? z(`${f.be ? "比特币、以太坊现在用的就是这类，" : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是政府系统，不是区块链。`, `${f.be ? "Bitcoin and Ethereum sign that way now, like" : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. The rule covers government systems, not blockchains.`)
+    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是政府系统，不是区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. The rule covers government systems, not blockchains.`)
       : z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are deprecated after ${f.y0}. The rule covers US government systems, not blockchains.`)],
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each blockchain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
@@ -628,13 +628,13 @@ const PQSay = (() => {
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
-    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS(), fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
+    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`“${n}”`, `“${n}”`) + (i === 4 ? z("（能用了，要自己开启）", " (usable now, if you turn it on)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
     if (!r.length) return { h: o.t, m: [], e };
     const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
-    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从“${S[x.m[0]]}”到“${S[x.m[1]]}”。`, `${d} update: ${x.n} went from “${S[x.m[0]]}” to “${S[x.m[1]]}”.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
+    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从${S[x.m[0]]}到${S[x.m[1]]}。`, `${d} update: ${x.n} went from ${S[x.m[0]]} to ${S[x.m[1]]}.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
     if (mv.length) { const g = [...new Set(mv.map((x) => x.m[1]))].sort((a, b) => b - a).map((s) => mv.filter((x) => x.m[1] === s));
       for (let k = g.length; k >= 1; k--) { const on = g.slice(0, k), n = on.flat().length;
-        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到“${S[xs[0].m[1]]}”`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to “${S[xs[0].m[1]]}”`).join(", ")}${more(f.n - n)}.`);
+        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到${S[xs[0].m[1]]}`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to ${S[xs[0].m[1]]}`).join(", ")}${more(f.n - n)}.`);
         if (fit(h, "") || k === 1) return { h, m: [], e }; } }
     for (let k = Math.min(3, r.length); ; k--) { const h = z(`${d}更新了 ${join(r.slice(0, k).map((x) => x.n))}${f.n > k ? `等 ${f.n} 条链` : ""}的记录。`, `${d} update: ${f.n > k ? `${r.slice(0, k).map((x) => x.n).join(", ")} and ${f.n - k} more blockchain${f.n - k === 1 ? "" : "s"}` : join(r.slice(0, k).map((x) => x.n))}.`);
       const m = r.slice(0, k).map((x) => z(`${x.n}：${x.x}。`, `${x.n}: ${x.x}.`)); if (k > 1 && !fit(h, m[0])) continue; return { h, m, e }; }
@@ -648,7 +648,7 @@ const PQSay = (() => {
     const m = pairs.find((p) => xlen(o.t) + xlen(p) + xlen(e) <= POST_ROOM); return { h: o.t, m: m ? [m] : [], e }; }); /* the first pair that fits a post whole */
   /* 0.7.39: every date says what is due on it, in the data's own words (data/steps.json targets, scripts/said.py time_of), and "not decided"
      where nobody has decided it. Too long for a post: the first clause of each, then as many chains as fit, the rest named as being in the picture */
-  const COMMON = /^(?:A|Account|Active|All|Contracts|Core|Cryptographic|Draft|Full|Fully|Hard|Hash-based|Hybrid|Main|Minimum|New|No|Post-quantum|Public|Roadmap|Technical|Upgrade|Validators|Validator)(?= |$)/;
+  const COMMON = /^(?:A|Account|Active|All|Contracts|Cryptographic|Draft|Full|Fully|Hard|Hash-based|Hybrid|Main|Minimum|New|No|Post-quantum|Public|Roadmap|Technical|Upgrade|Validators|Validator)(?= |$)/;
   const dueOn = (w) => (/^\d{1,2} to /.test(w) ? `from ${w}` : /^\d{1,2} [A-Z]/.test(w) ? `on ${w}` : /^(?:By|Around|Before)\b/.test(w) ? w[0].toLowerCase() + w.slice(1) : /^End\b/.test(w) ? `at the e${w.slice(1)}` : /^Week\b/.test(w) ? `in the w${w.slice(1)}` : `in ${w.replace(/^(?:Early|Mid|Late)\b/, (m) => m.toLowerCase())}`);
   function dueLine(c, g, short) {
     const s = short ? g.s.split(isZh() ? /[，；]/ : /[,;] /)[0] : g.s;

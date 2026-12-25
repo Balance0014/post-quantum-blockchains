@@ -962,7 +962,7 @@ const UI = {
 /* what people with a public identity say on X about a chain's quantum plans */
 Object.assign(UI.en, {
   xt_h: "Quantum discussion on X", xt_note: (r) => r ? "Claims. Only the project's own roadmap counts, for stage 1 and no more." : "Claims. Not counted in the stage.", xt_empty: "No posts recorded.", xt_post: "Post", xt_checked: (d) => `X post checked ${d}`, xt_checked_most: (d, nw) => `X posts mostly checked ${d}; newest post ${nw}`, xt_checked_s: (d) => `this post checked ${d}`,
-  xt_type: { plan: "Plan or timeline", proposal: "Proposal", release: "Release", research: "Research", statement: "Statement" },
+  xt_type: { plan: "On plans", proposal: "On a proposal", release: "On a release", research: "On research", statement: "Statement" },
   /* the home card and the x/ page: every number is counted at build time from data/chains.json */
   kpi_x: (c, d) => [`posts on X from project accounts and core figures, last ${d} days, `, "about their chain's quantum plans", `; ${c} chains`],
   kpi_x_go: "See the posts on X", kpi_x_note: "",
@@ -2711,7 +2711,7 @@ function bins(range) {
 function monthsBody(range) {
   const rows = bins(range);
   const max = Math.max(1, ...rows.map((r) => r.a[0] + r.a[1] + r.a[2]));
-  const top = Math.max(4, Math.ceil(max * 1.12 / 2) * 2); /* 12% headroom: the tallest bar's own count stays inside the plot (0.7.9: it ran into the watermark row) */
+  const half = max * 1.12 / 2, ten = 10 ** Math.floor(Math.log10(Math.max(1, half))), top = 2 * Math.max(2, Math.ceil([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((k) => k * ten >= half) * ten)); /* 0.7.39: round steps (it read 68 and 136) */ /* 12% headroom: the tallest bar's own count stays inside the plot (0.7.9: it ran into the watermark row) */
   const cols = rows.map((r, idx) => {
     const segs = r.a.map((n, j) => n ? `<i class="s${j + 2}" style="height:${(n / top) * 100}%"></i>` : "").join("");
     const tip = L("mo_tip")(r.full || r.lab, r.a);
@@ -6337,7 +6337,7 @@ function renderVerify() {
     setHTML(ans, `<h2 class="mono">${esc(id)}</h2><p>${esc(from)}${SEP(from)}${esc(what)}</p>${chain ? `<div class="vf-c" id="vf-c" role="status">${esc(L("vf_ctake"))}</div>` : ""}${here ? `<img src="${shotURL(item, "png")}" alt="${esc(id)}">` : ""}
       ${chain || here ? `<p>${esc(L("vf_files"))}</p>` : ""}<ul class="arch-d">${files.map((f) => `<li><a class="mono" href="${at}${esc(f)}">${esc(f)}</a>${f === own ? esc(L(chart ? "vf_this" : "vf_row")(item)) : ""}</li>`).join("")}</ul>`);
     ans.hidden = false;
-    { const im = ans.querySelector("img"); if (im) im.addEventListener("error", () => { im.outerHTML = `<p>${esc(L("vf_ifail"))}</p>`; }, { once: true }); }
+    { const im = ans.querySelector("img"); if (im) im.addEventListener("error", () => { const n = document.createElement("p"); n.textContent = L("vf_ifail"); im.replaceWith(n); }, { once: true }); }
     if (chain) chainNow(chain);
   };
   /* 0.7.39: a chain's ID is answered here, with its stage and the reason for it, from the chain's own data file (data/chains/<id>.json); it used to send the reader to look for a row in a CSV */
@@ -6348,7 +6348,7 @@ function renderVerify() {
     if (!c) { setHTML(at, `<a href="${page}">${esc(L("vf_cfail"))}</a>`); return; }
     const k = { ...c, icon: true };
     setHTML(at, `<p class="vf-cn">${chainLab(k, 28)}${badge(c.stage)}</p><p>${esc(c.basis[lang])}</p><p class="note-small">${esc(L("vf_cchk")(fmtDate(c.last_reviewed)))} · <a href="${page}">${esc(L("vf_cpage"))}</a></p>`);
-    const im = at.querySelector("img.cic"); if (im) im.addEventListener("error", () => { im.outerHTML = chainIcon({ ...c, icon: false }, 28); }, { once: true });
+    const im = at.querySelector("img.cic"); if (im) im.addEventListener("error", () => { im.outerHTML = chainIcon({ ...c, icon: false }, 28); /* html-ok: a mark, no page text */ }, { once: true });
   };
   document.getElementById("vf-f").addEventListener("submit", (e) => { e.preventDefault(); open(box.value.trim(), true); });
   const asked = new URLSearchParams(location.search).get("id");
@@ -7012,7 +7012,7 @@ function mkFacts(st) {
   if (st.k === "said") return { t: "said", c: mini(by(st.c[0])), d: D.asof, rows: D.said[st.c[0]] };
   if (st.k === "steps") return { t: "tl", cs: st.c.map(by).map(mini), d: D.asof, tl: Object.fromEntries(st.c.map((id) => [id, D.tl[id]])) };
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(f.nd ? { nd: 1 } : {}), ...(f.news ? { nw: { d: f.date, en: f.news.en, zh: f.news.zh } } : {}), ...(D.up ? { up: D.up } : {}) }; }
-  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), y1: +D.asof.slice(0, 4), ...(["bitcoin", "ethereum"].every((id) => (by(id) || { stage: 9 }).stage < 4) ? { be: 1 } : {}), ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), y1: +D.asof.slice(0, 4), ...(["bitcoin", "ethereum"].every((id) => (by(id) || { stage: 9 }).stage < 4) ? { be: ["bitcoin", "ethereum"].map((id) => name(by(id))) } : {}), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
   if (st.k === "eco") return ecoFacts();

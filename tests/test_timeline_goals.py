@@ -37,10 +37,13 @@ class Goals(Built):
                 n = [int(x) for x in re.findall(r'\d+', plain(re.search(r'<p class="goal-sum">(.*?)</p>', box, re.S)[1]))]
                 folds = re.findall(r'<details class="dsc goal-f"><summary>(.*?)</summary>(.*?)</details>', box, re.S)
                 named = [sorted(set(re.findall(r'/chains/([a-z0-9-]+)/', b))) for _, b in folds]
-                self.assertEqual(named, [ids('plan'), ids('none')])
+                at0 = {c['id'] for c in self.chains if c['stage'] == 0}
+                # 0.7.39: "no date" was one group; a chain with a proposal or a testnet and one with nothing public are told apart
+                self.assertEqual(named, [ids('plan'), [i for i in ids('none') if i not in at0], [i for i in ids('none') if i in at0]])
                 m = [int(re.search(r'\d+', plain(s))[0]) for s, _ in folds]
                 self.assertEqual(m, [len(x) for x in named])
-                self.assertEqual(n, [len(self.chains), len(ids('usable')), len(ids('target'))])
+                main = {c['id'] for c in self.chains if ways[c['id']] == 'target' and any(t['due'] in ('mainnet', 'default') for t in recs[c['id']]['targets'])}
+                self.assertEqual(n, [len(self.chains), len(ids('usable')), len(ids('target')), len(main), len(ids('target')) - len(main)])
                 self.assertEqual(n[0], n[1] + n[2] + sum(m), 'every listed chain, once')
                 self.assertIn('not a forecast' if lang == 'en' else '不是本站的预测', plain(box))
                 self.assertIn(str(B.NIST_DEPRECATED), plain(re.search(r'<span class="goal-n".*?</span>', fig, re.S)[0]))
@@ -51,7 +54,7 @@ class Goals(Built):
         g = S.ahead(views, '2027-04-01')['goals']
         self.assertTrue([x for x in g if x['past']] and [x for x in g if not x['past']])
         self.assertTrue(all(x['past'] == (x['to'] < '2027-04-01') for x in g))
-        self.assertEqual([x['to'] for x in g], sorted(x['to'] for x in g))
+        self.assertEqual([x.get('ord') or x['to'] for x in g], sorted(x.get('ord') or x['to'] for x in g), 'by the day it ends; "early 2027" by the end of its first quarter')
 
 
 if __name__ == '__main__':

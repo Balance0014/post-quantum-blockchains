@@ -35,7 +35,9 @@ class Steps(Built):
         return f'{self.at}: {super()._formatMessage(msg, standard)}'
 
     def pages(self):
+        views = {v['id']: v for v in [*B.site_all()[4], *B.site_all()[5]]}
         for c in self.chains:
+            c = {**c, 'steps': views[c['id']]['steps']}
             for lang, pre in LANGS.items():
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
                 m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol></section>', h, re.S)
@@ -58,7 +60,7 @@ class Steps(Built):
             self.assertEqual(kinds.count('next'), int(s < 5))
             self.assertNotIn(('none', 'none'), list(zip(kinds, kinds[1:])), 'levels without a record share one row')
             self.assertIn(str(s), head)
-            if 0 < s < 5:
+            if 0 < s < 5 and LST.is_listed(c):  # a chain pending listing says whose word the stage is, not what comes next
                 self.assertIn(name[s + 1].lower(), head.lower())
             cl, no, nm, body = rows[kinds.index('now')]
             self.assertTrue(plain(nm).startswith(f'{s} {name[s]}'), nm)

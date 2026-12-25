@@ -586,7 +586,7 @@ def _facts(lang, rel, d, ctx):
         us = next(r for r in ctx['gov'] if r['id'] == 'us-nist')['ms']
         end = {k: max(x['year'] for x in us if x['kind'] == k) for k in ('deprecated', 'disallow')}
         # be: Bitcoin and Ethereum still sign with the kind the rule names, which the picture says only while it is so
-        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'y1': int(ctx['asof'][:4]), **({'be': 1} if all(i in by and by[i]['stage'] < 4 for i in ('bitcoin', 'ethereum')) else {}), 'up': up_of(views)}, {}
+        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'y1': int(ctx['asof'][:4]), **({'be': [by[i]['zh_name'] if lang == 'zh' and by[i].get('zh_name') else by[i]['name'] for i in ('bitcoin', 'ethereum')]} if all(i in by and by[i]['stage'] < 4 for i in ('bitcoin', 'ethereum')) else {}), 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
         # 0.7.24: the number of schemes is the page's own ("NIST received 60 signature submissions"): round-1 entries of the two
