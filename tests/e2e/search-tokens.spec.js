@@ -56,6 +56,21 @@ test.describe('Search: tokens and near misses', () => {
     await expect(nf.locator('.nf-r a')).toHaveAttribute('href', /quantum-address-check\/$/);
   });
 
+  test('a name that is only near another coin\'s is said to have no page before the guess', async ({ page, u, lang }) => {
+    const no = lang === 'zh' ? '本站没有「QOM」的页面' : 'We have no page for “QOM”';
+    await page.goto(u(''));
+    await page.locator('#check-q').fill('QOM');
+    await expect(page.locator('#check-l .cl-none')).toContainText(no);
+    await expect(page.locator('#check-l [role="option"]').first()).toContainText('QoreChain');
+    await page.locator('#hd-check').click();
+    await page.locator('#fd-q').fill('QOM');
+    await expect(page.locator('#fd-l .cl-none')).toContainText(no);
+    await expect(page.locator('#fd-l [role="option"]').first()).toContainText('QoreChain');
+    await page.locator('#fd-q').fill('bitcion'); // a slip with one clear answer: just the answer
+    await expect(page.locator('#fd-l [role="option"]').first()).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
+    await expect(page.locator('#fd-l .cl-none')).toHaveCount(0);
+  });
+
   test('the two home boxes, the header search and the 404 page say why there is no page', async ({ page, u, lang }) => {
     await page.goto(u(''));
     for (const k of CASES) { await page.locator('#q').fill(k[0]); await says(page.locator('#tbody tr.none'), lang, k); }
