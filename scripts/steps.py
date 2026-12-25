@@ -239,6 +239,10 @@ def errors(doc, chains):
                 out.append(f'{cid}.undated.{lv}: a sentence in both languages for a step passed that has no day')
         if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
             out.append(f'{cid}.now: a date, a sentence in both languages, or both; url is the record of that day')
+        for k, o in [('now', r.get('now') or {}), *(r.get('path') or {}).items()]:  # the page writes the day in front of the sentence
+            y, m = (o.get('date') or '').split('-')[:2] if (o.get('date') or '').count('-') else ('', '')
+            if m and (f'{y} 年 {int(m)} 月' in (o.get('zh') or '') or f' in {calendar.month_name[int(m)]} {y}' in (o.get('en') or '')):
+                out.append(f'{cid}.{k}: the sentence says {y}-{m} again; the page already writes the day in front of it')
         out += [f'{cid}.now: {x}' for x in day_errors(c, r.get('now') or {})]
         if 'need' in r and not both(r['need']):
             out.append(f'{cid}.need: both languages')

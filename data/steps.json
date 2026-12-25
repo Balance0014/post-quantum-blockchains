@@ -661,8 +661,8 @@
    "now": {
     "date": "2025-11-15",
     "url": "https://github.com/kaspanet/rusty-kaspa/pull/761",
-    "en": "A core developer opened prototype code for Falcon-512 signatures in November 2025. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
-    "zh": "核心开发者 2025 年 11 月提交 Falcon-512 签名的原型代码。2026-12-13 的路线图改选哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
+    "en": "A core developer opened prototype code for Falcon-512 signatures. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
+    "zh": "核心开发者提交了 Falcon-512 签名的原型代码。2026-12-13 的路线图改选哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
    }
   },
   "cardano": {
