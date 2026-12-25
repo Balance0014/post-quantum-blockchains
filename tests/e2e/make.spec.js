@@ -522,8 +522,17 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     await drawn(page);
     const D = await page.evaluate(() => window.PQ), zh = lang === 'zh';
     const ago = (d) => (Date.parse(`${D.release.date}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 864e5;
-    const stage = D.flash.filter((f) => f.kind === 'stage'), news = D.flash.filter((f) => f.kind === 'event');
+    const stage = D.flash.filter((f) => f.kind === 'stage' && !f.old) /* old: only its own address opens it */, news = D.flash.filter((f) => f.kind === 'event');
     for (const f of stage) expect(ago(f.date), f.slug).toBeLessThan(30);
+    // 0.7.39: a change is dated by the day it happened, never the day we changed our record; the picture and the text say that day, and what happened
+    for (const f of stage) {
+      const said = await page.evaluate((e) => { const o = PQSay.of(PQMK.job(`k=flash&e=${e}`).f); return { sub: [].concat(o.sub).join(' '), text: PQMK.text(`k=flash&e=${e}`).text }; }, f.slug), [, m, d] = f.date.split('-').map(Number);
+      const day = zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`;
+      expect(said.sub, `${f.slug}: the picture`).toContain(day);
+      if (f.nd) expect(said.sub, `${f.slug}: a day we only found it on says so`).toMatch(/查到|Found on/);
+      else expect(said.text, `${f.slug}: the text`).toContain(day);
+      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain(f.news[lang].slice(1).toLowerCase());
+    }
     for (const f of news) {
       expect(ago(f.date), f.slug).toBeLessThan(7);
       expect(f.url, `${f.slug}: a progress item has its source`).toMatch(/^https?:\/\//);

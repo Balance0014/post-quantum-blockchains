@@ -106,7 +106,8 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
     """The news style (requirement §8; 专页 12-10, 0.7.8 item 13): material to post every day, newest first, in two kinds.
     - kind "stage": the stage changes we rated in the last `days` days to the data date, one per chain (its newest), each dated by the
       day it happened (event_day; nd: the source gives no day, so the date is the one we found it on). Corrections of our own record
-      are left out (own_correction): the chain did nothing that day;
+      are left out (own_correction): the chain did nothing that day. `old`: what happened is older than the window, so it is no news and
+      no list offers it; its address and its images stay, for the links already out;
     - kind "event": the new progress of the last `progress_days` days, the timeline events /changes/ lists with a source
       (`recent`), less those marked as not progress and those that are a stage change already offered (same chain, same day).
     Every item is fresh: the deploy draws its ready images (og_cards.py) at flash/<lang>/<slug>-<size>.png. A slug never
@@ -119,14 +120,14 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
             if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= upto and not own_correction(v, h):
                 nw = change_said(v, h)
                 out.append((h['date'], {'id': v['id'], 'date': event_day(v, h), 'kind': 'stage', 'from': h['from'], 'to': h['to'],
-                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url'), **({} if event_row(v, h) else {'nd': 1}), **({'news': nw} if nw else {})}))
+                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url'), **({} if event_row(v, h) else {'nd': 1}), **({'old': 1} if event_day(v, h) <= lo else {}), **({'news': nw} if nw else {})}))
     out.sort(key=lambda x: (x[0], x[1]['id']), reverse=True)
     first, keep, moved = set(), [], set()
     for rated, x in out:
         if x['id'] in first:
             continue
         first.add(x['id'])
-        moved.add((x['id'], rated))
+        moved |= {(x['id'], rated), (x['id'], x['date'])}  # the day we rated it, and the day it happened
         keep.append(dict(x, slug=f"{x['id']}-{rated}", fresh=True))
     keep.sort(key=lambda x: (x['date'], x['id']), reverse=True)
     for e in recent:

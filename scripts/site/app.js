@@ -431,7 +431,7 @@ const UI = {
     mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
     copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_h: "Images to share", fl_fold: (n) => `Ready-made images and text (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.",
-    fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
+    fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `${stageName(a)} to ${stageName(b)}, ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
     /* beside the big number: what it is counted out of (the sentence above it says what it means) */
@@ -837,7 +837,7 @@ const UI = {
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
     copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_h: "转发用的图", fl_fold: (n) => `转发用的图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。",
-    fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
+    fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 从${stageName(a)}到${stageName(b)}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的原始出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
     nums: { top20: "市值最大的 20 条链里", use: (n) => `收录的 ${n} 条链里，主网今天能用的`,
@@ -6930,7 +6930,7 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   const ok = (c) => { const t = (c.ticker || "").toLowerCase(); return t && n[t] === 1 && !D.chains.some((o) => o.id === t && o !== c) ? t : ""; };
   const by = {}; D.chains.forEach((c) => { const t = ok(c); if (t) by[t] = c.id; });
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
-const mkFlash = () => D.flash || [];
+const mkFlash = () => D.flash || [], mkFresh = () => mkFlash().filter((f) => !f.old); /* old: opened by its own address only (share.py flash_items) */
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
 const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}), ...(c.cchk ? { cc: c.cchk } : {}) } : D.solo[c.id];
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
@@ -6959,7 +6959,7 @@ function mkState(qs) {
   if (st.k === "chain" && !st.c.length) { st.c = [top20()[0].id]; st.fb = true; }
   if (st.k === "said") { st.no = st.c.find((id) => !mkCan("said", id)) || ""; st.c = st.c.filter((id) => mkCan("said", id)); if (!st.c.length) { st.c = [mkSaid1()].filter(Boolean); st.fb = true; } }
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
-  if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFlash()[0] || {}).slug || "";
+  if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFresh()[0] || {}).slug || "";
   st.p = mkDz().some((d) => d[2] === q.get("p")) ? q.get("p") : mkDzFirst();
   st.c = st.c.slice(0, MK.max[st.k] || 40);
   return st;
@@ -7048,7 +7048,7 @@ function renderMake() {
   const st = mkState();
   if (!PRE && st.bad.length) HYD = false; /* C18: the prerendered page has no note for a name that matched nothing: draw it again */
   const seg = (key, vals, labs, cur) => `<div class="mk-seg" role="radiogroup" aria-label="${esc(L("mk_" + key))}">${vals.map((v) => `<button type="button" role="radio" aria-checked="${v === cur}" data-mk="${key}" data-v="${v}">${esc(labs[v])}</button>`).join("")}</div>`;
-  const nums = NUMS(), fl = mkFlash();
+  const nums = NUMS(), fl = mkFlash().filter((f) => !f.old || f.slug === st.e);
   put("app", () => `<div class="page mkp">
     <header class="dhead"><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     ${st.bad.length ? `<p class="note-small mk-watch" role="note">${esc(L("mk_bad")(st.bad.join(lang === "zh" ? "、" : ", "), st.fb ? name(D.chains.find((c) => c.id === st.c[0])) : ""))}</p>` : ""}
@@ -7159,7 +7159,7 @@ function renderMake() {
     if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g", range: "r", gran: "i", theme: "t" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose(); if (k === "k") $("mk-q-n").textContent = "";
       if (k === "k" && st2.k === "said") { const on = st2.c.filter((id) => mkCan("said", id)); st2.no = st2.c.length && !on.length ? st2.c[0] : ""; st2.c = (on.length ? on : [mkSaid1()].filter(Boolean)).slice(0, 1); }
       /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
-      if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
+      if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFresh().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
       if (k === "k") { if (mkPicks(st2.k)) st2.s = "pick"; else if (st2.k !== "overview") st2.s = "top20"; } /* a style with no choice of chains keeps none: the address does not hold it, so Forward would not bring it back */
       if (k === "k" && st2.k === "overview" && !st2.c.length) st2.s = "top20";
       if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, MK.max[st2.k] === 1 ? 1 : 3);

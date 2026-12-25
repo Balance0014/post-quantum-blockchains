@@ -4021,7 +4021,7 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm))) if lang == 'en' else None, nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm))) if lang == 'en' else None, nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh'] and not f.get('old')), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
                                                                   more=chain_answer_links(v), ans=page_answer(v, lang)),
                           ANS.title(v, lang, chain_date(v), ANS.of_view(v)), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
@@ -4143,7 +4143,7 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and always holds the stream; each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the stream
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=(inline := stream_inline(streams[lang])), steps=stream_chains(views, inline, lang), stage90=stage90, flash=[f for f in flash if f['fresh']],
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=(inline := stream_inline(streams[lang])), steps=stream_chains(views, inline, lang), stage90=stage90, flash=[f for f in flash if f['fresh'] and not f.get('old')],
                                              months=stream_months(streams[lang]), from_day=inline[-1]['d'] if inline else '', stotal=[len(streams[lang]), sum(1 for e in streams[lang] if not e.get('x'))],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))

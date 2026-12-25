@@ -448,7 +448,7 @@
     },
     /* 0.7.39: a designer's schemes, a row each with how far it got: chosen as a standard, still being judged, or out */
     plans(x, B, f, tone, fl) {
-      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? [0, 250, 170, 130][n] || 104 : [0, 190, 150][n] || 120), k = side ? Math.min(1.7, h / 104) : Math.min(1.35, h / 120); /* one or two schemes: larger tiles, not a strip in an empty half */
+      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? [0, 250, 170, 130][n] || 104 : [0, 190, 150][n] || 120), k = Math.max(1, side ? Math.min(1.7, h / 104) : Math.min(1.35, h / 120)); /* one or two schemes: larger tiles, not a strip in an empty half */
       let Y = B.Y + Math.max(0, (B.H - n * h - (n - 1) * gap) / 2);
       for (const r of shown) {
         const col = r.st === "yes" ? TONE.yes[0] : r.st === "on" ? TONE.v[0] : C.label; x.fillStyle = r.st === "yes" ? C.tileOn : C.tile; rr(x, B.X, Y, B.W, h, 16); x.fill();
@@ -661,7 +661,8 @@
     const fit = (px, gap, pv, k) => { const lh = Math.round(px * k), ts = R.map((r) => say(r).map((t) => flow(x, t, IW, (m) => sty(m, px), true))); if (ts.some((a) => a.some((l) => !l))) return null;
       const hs = ts.map((a) => pv * 2 + IC1 + 6 + a.reduce((q, l) => q + l.length, 0) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); return tot <= bottom - top ? { px, lh, ts, hs, gap, pv, left: (bottom - top - tot) / R.length } : null; };
     for (const px of sizesFrom(38, READ, 1)) if ((L2 = fit(px, 10, 12, en ? 1.24 : 1.34))) break;
-    for (const px of L2 ? [] : sizesFrom(READ + 1, fl, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
+    for (const px of L2 ? [] : sizesFrom(READ + 1, READ, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
+    for (const px of L2 ? [] : sizesFrom(READ, fl, 1)) if ((L2 = fit(px, 7, 3, en ? 1.13 : 1.22))) break;
     if (!L2) { CUTS.push("board: the rows do not fit"); return; }
     const extra = Math.min(L2.left, 26); let Y = top;
     R.forEach((r, i) => {
@@ -676,7 +677,7 @@
       L2.ts[i].forEach((ls, k) => { drawLines(x, ls, X, y + (k ? 4 : 0) + L2.px * 0.98, L2.lh); y += ls.length * L2.lh; });
       Y += RH + L2.gap;
     });
-    BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], note: r.c || "", lines: L2.ts[i].map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
+    BOARD = { px: L2.px, rows: R.map((r, i) => ({ id: r.id, name: r.n, step: S[r.s], note: r.c || "", lines: L2.ts[i].slice(r.c ? 1 : 0).map((ls) => ls.map((l) => l.map((p) => p[0]).join("")).join(" ")) })) };
   }
   /* 0.7.32: what a dated update changed, a row per chain: its mark and name, then the two steps or the update's short line. The rows that do
      not fit are counted under them, never dropped in silence */

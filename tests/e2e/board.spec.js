@@ -66,7 +66,7 @@ test.describe('The post-quantum progress board', () => {
     await drawn(page);
     const r = await page.evaluate(async () => {
       const P = window.PQCards; await P.draw(window.PQMK.job('k=board'));
-      return { rows: D.board.rows, day: D.board.d, shown: P.board, cuts: P.cuts, texts: P.texts, foot: P.foot, root: D.site_url.replace(/^https?:\/\//, ''), steps: PQSay.STEPS(), note: D.board.rows.map((x) => (x.cc ? PQSay.contractLine(x) : '')) };
+      return { rows: D.board.rows, day: D.board.d, shown: P.board, cuts: P.cuts, texts: P.texts, foot: P.foot, root: D.site_url.replace(/^https?:\/\//, ''), steps: PQSay.STEPS(), note: D.board.rows.map((x) => (x.cc ? PQSay.contractLine(x, true) : '')) };
     });
     expect(r.cuts).toEqual([]);
     expect(r.shown.px, 'the running text: 28 px of a 1080 px picture is 10 px on a 390 px phone').toBeGreaterThanOrEqual(28);

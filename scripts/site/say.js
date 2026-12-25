@@ -29,7 +29,7 @@ const PQSay = (() => {
   /* 0.7.39: a chain at the proposal step whose contracts can already check these signatures (c.cc: scripts/steps.py contract_checks, "testnet",
      "mainnet" or "accounts"). Its news says "works on testnet" beside the step "Proposal"; this half sentence says why both are true */
   const ccOn = (c) => c.cc === "testnet" ? z("测试网", "testnet") : z("主网", "mainnet"); /* "accounts": on mainnet, and a contract account can already ask for them (Stellar), so only ordinary accounts cannot */
-  const contractLine = (c) => z(`${ccOn(c)}合约能验证，${c.cc === "accounts" || c.nc ? "普通账户" : "持币人"}还不能用它转账`, `Contracts on ${ccOn(c)} can check these signatures, but ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them for transfers yet`);
+  const contractLine = (c, row) => row && !isZh() ? `${c.cc === "testnet" ? "Testnet" : "Mainnet"} contracts check these signatures; ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them yet` /* one line of the board */ : z(`${ccOn(c)}合约能验证，${c.cc === "accounts" || c.nc ? "普通账户" : "持币人"}还不能用它转账`, `Contracts on ${ccOn(c)} can check these signatures, but ${c.cc === "accounts" ? "ordinary accounts" : c.nc ? "accounts" : "holders"} can't use them for transfers yet`);
   const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* what is left out of a picture is counted in words */
   const moreOf = (n) => z(`还有 ${n} 条`, `+${n} more`);
@@ -346,8 +346,9 @@ const PQSay = (() => {
   const desFacts = (n, g, ch) => ({ t: "des", n, g: g.length, gs: g.map((x) => [x[0], x[1], !!x[3]]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), solo: g.every((x) => x[4] === 1), ch });
   /* 0.7.39: the picture beside a designer is the schemes themselves with how far each got (yes: chosen, on: still being judged), furthest
      first; our mark stood there and read as a chart of six figures */
-  const PLAN = () => ({ standard: z("美国标准", "US standard"), on3: z("第 3 轮，还在评", "Round 3, still in"), r3f: z("止于第 3 轮", "Ended in round 3"), r3a: z("止于第 3 轮", "Ended in round 3"), on2: z("第 2 轮，还在评", "Round 2, still in"), r2: z("止于第 2 轮", "Ended in round 2"), on1: z("第 1 轮，还在评", "Round 1, still in"), r1: z("止于第 1 轮", "Ended in round 1"), wd: z("已撤回", "Withdrawn") });
-  const planRows = (gs) => { const P = PLAN(), at = (g) => DZ_STEPS.indexOf(g[1]) * 2 + (g[2] ? 0 : 1); return gs.slice().sort((a, b) => at(a) - at(b) || (a[0] < b[0] ? -1 : 1)).map(([n, st, pub]) => ({ n, l: st === "standard" && !pub ? z("已选中，待发布", "Chosen, not out yet") : P[st] || "", st: st === "standard" ? "yes" : /^on/.test(st) ? "on" : "off" })); };
+  /* only round 3 of the additional call is being evaluated now; every other round is how far a scheme got (app.js dz_step says the same) */
+  const PLAN = () => { const to = (n) => z(`止于第 ${n} 轮`, `Got to round ${n}`); return { standard: z("美国标准", "US standard"), on3: z("第 3 轮，还在评", "In round 3 now"), r3f: to(3), r3a: to(3), on2: to(2), r2: to(2), on1: to(1), r1: to(1), wd: z("已撤回", "Withdrawn") }; };
+  const planRows = (gs) => { const P = PLAN(), at = (g) => DZ_STEPS.indexOf(g[1]) * 2 + (g[2] ? 0 : 1); return gs.slice().sort((a, b) => at(a) - at(b) || (a[0] < b[0] ? -1 : 1)).map(([n, st, pub]) => ({ n, l: st === "standard" && !pub ? z("已选中，待发布", "Chosen, not out yet") : P[st] || "", st: st === "standard" ? "yes" : st === "on3" ? "on" : "off" })); };
   function designer(f) {
     const tops = dzTop(f.gs), [s0, step, pub] = tops[0], pl = tops.length > 1, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
     const names = pl ? (tops.length <= 3 ? tops.map((g) => g[0]) : null) : [s0];
@@ -500,7 +501,7 @@ const PQSay = (() => {
         fig: m ? { k: "stairs", at: m[1], id: one.id } : one || !r.length ? logo() : { k: "rows", rows: r, n: f.n },
         t: z(`${date(f.d)}这次更新改了哪些记录，每一条都附出处。`, `What the ${date(f.d)} update changed, each change with its source.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }; },
     /* 0.7.32: the post-quantum progress board (share.py board_facts): the largest chains side by side, the same cells for each */
-    board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r) } : r)), d: f.d },
+    board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
     of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
