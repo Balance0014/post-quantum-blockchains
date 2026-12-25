@@ -174,6 +174,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .term.i{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:var(--sp-1);border:1px solid var(--line-2);border-radius:50%;font-size:10px;font-weight:600;color:var(--ink-3);vertical-align:1px;text-transform:none;letter-spacing:0}
 #pop{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop);padding:var(--sp-2) var(--sp-3);font-size:var(--t-sm);line-height:1.5;pointer-events:none}
 #pop.pinned{pointer-events:auto}
+#pop.on:not([hidden]){display:grid;place-content:center;text-align:center;padding:4px} /* 0.7.38: "Copied" fills the button pressed */
 #pop b{display:block;margin-bottom:2px;font-size:var(--t-sm)}
 #pop .num{font-family:var(--f-mono);font-weight:600}
 /* copy-link button beside section headings */
@@ -394,12 +395,11 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
 .cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
 .cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}@media (hover:hover){.cum .pt:hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}}
-.cum .ann{position:absolute;font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;pointer-events:none}
-.cum .ann b{font-family:var(--f-mono);color:var(--ink)}
-@media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:80px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2}}
+@media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:76px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2}}
 /* the dates ahead, beside the line on a desktop and under it on a phone: a ringed logo per date, in its quarter or year */
-.cum-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 var(--sp-3)}
-.goal{padding-top:20px;min-width:0;position:relative}.goal-h{position:absolute;top:0;left:0;font-size:var(--t-xs);color:var(--ink-2)}
+.cum-2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 var(--sp-3)}
+.goal{padding-top:20px;min-width:0;position:relative}
+.cum-h{grid-row:1;align-self:start;min-width:0}.cum-h h3{margin:0;font-size:var(--t-md);line-height:1.35;text-wrap:balance}.cum-h p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2)}
 .goal-p{position:relative;display:flex;height:264px;padding-top:0}
 .goal-c{flex:1 1 0;min-width:min-content;display:flex;flex-direction:column;border-left:1px dashed var(--line-2)}
 .goal-s{flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:4px;padding:4px;border-bottom:1px solid var(--line-2)}
@@ -412,7 +412,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .goal-t{list-style:none;margin:0;padding:0}.goal-t li{display:grid;grid-template-columns:170px 190px minmax(0,1fr);gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:var(--t-sm)}
 .goal-w{font-weight:600}.goal-k{color:var(--ink-2)}.goal-t:not(.all) .x{display:none}
 .goal-sum{margin:var(--sp-3) 0 0;font-size:var(--t-sm);color:var(--ink-2)}.goal-f{display:inline-block;margin-right:24px;vertical-align:top}.goal-f[open]{display:block}
-@media (max-width:760px){.cum-2{grid-template-columns:minmax(0,1fr)}.goal{margin-top:var(--sp-4);padding-top:24px}
+@media (max-width:760px){.cum-2{grid-template-columns:minmax(0,1fr)}.cum-h{grid-row:auto}.cum~.cum-h{margin-top:var(--sp-5)}.goal{padding-top:8px}
   /* a phone has no room for a column per quarter: each quarter is a row, its icons side by side, the NIST line at the end */
   .goal-p{display:block;height:auto}.goal-c{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);border-left:0;border-top:1px dashed var(--line-2)}
   .goal-c .goal-x{order:-1;height:auto;padding:10px 0 0;text-align:left}.goal-c .goal-s{flex-wrap:wrap;justify-content:flex-start;min-height:32px;box-sizing:border-box;border-bottom:0}
@@ -865,7 +865,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .gtop .more-n{font-size:var(--t-xs);color:var(--ink-3)}
 #pop .hint{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}
 .cw{min-width:0}
-.cum .ann{font-size:var(--t-xs)}
 .sortl{display:contents}
 .list-h.no-filters{justify-content:flex-end}
 /* phones, no filter on: "104 of 104 chains" only repeats the heading, so it stays for screen readers but takes no room */
@@ -979,8 +978,9 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 @media (max-width:980px){.q5{grid-template-columns:minmax(0,1fr)}.qcard,.qcard.q-quiet,.qcard.q-risk{grid-column:auto}}
 /* cumulative step labels */
 /* F4: a step's label sits left of its dot with its baseline at the dot, clear of the lower step line */
-.cum .sl{position:absolute;transform:translate(calc(-100% - 8px),-1px);font-size:11px;line-height:1.2;color:var(--ink-2);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--surface) 80%,transparent);padding:0 2px;border-radius:3px}
-@media (max-width:640px){.cum .sl{font-size:10px}}
+.cum .sl{--up:10px;position:absolute;transform:translate(calc(9px - 100%),calc(0px - var(--up)));font-size:11px;line-height:16px;color:var(--ink-2);white-space:nowrap;padding:0 2px}
+.cum .sl.r{transform:translate(-9px,calc(0px - var(--up)))}.cum .sl.ic{transform:translate(-50%,calc(0px - var(--up)))}.cum .sl.ic .chl>span:last-child{display:none}
+.cum .sl::after{content:"";position:absolute;top:100%;right:9px;height:var(--st,0px);border-left:1px solid var(--line-2);pointer-events:none}.cum .sl.r::after{right:auto;left:9px}.cum .sl.ic::after{right:auto;left:50%}
 /* how long on mainnet */
 .run-more{margin-top:var(--sp-2)}
 /* figure header tools (range switch) */
@@ -1208,9 +1208,6 @@ footer.site{contain-intrinsic-size:auto 280px}
 .kpi{position:relative}
 .kpi > .term.i{position:absolute;top:var(--sp-3);right:var(--sp-3);margin:0}
 /* step labels near the left edge: one name per line, narrow enough to stay inside the card */
-.cum .sl .chl + .chl{margin-left:6px}
-@media (max-width:640px){.cum .sl:not(.r) .chl{display:flex;justify-content:flex-end}.cum .sl:not(.r) .chl + .chl{margin:2px 0 0}} /* one name to a line: side by side they ran over the axis */
-.cum .sl.r{transform:translate(10px,calc(100% + 6px))}
 /* chain page: the embed code behind one button at the foot */
 .embx-b{display:grid;gap:var(--sp-4);margin-top:var(--sp-4)}
 .numbers{display:grid;gap:var(--sp-3)}
@@ -2694,7 +2691,7 @@ html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{widt
 html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}@media (max-width:999px){html.bt .news-p:not(:focus-visible){min-height:0}}
 @media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
-.goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal{padding-top:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-h{position:static}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
@@ -3024,7 +3021,7 @@ html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
    search and no name: a reader who came from a search saw no name of the site at all) */
 @media (min-width:360px) and (max-width:440px){.top .brand{gap:var(--sp-2)}.top .brand .bn{position:static;width:min-content;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;/* fit: two lines in the bar's height */font-size:12.5px;line-height:1.2/* end fit */}.top .brand .bn .nw{white-space:nowrap}} /* the Chinese name too breaks only between its two words: a width of six characters split 区块链 on iPhones, whose characters are a hair wider */
 /* tablets (641 to 1180 px): three pages were wider than the screen */
-@media (min-width:761px) and (max-width:1180px){.cum-2{grid-template-columns:minmax(0,1fr)}.goal{margin-top:var(--sp-8)}}
+@media (min-width:761px) and (max-width:1199px){.cum-2{grid-template-columns:minmax(0,1fr)}.cum-h{grid-row:auto}.cum~.cum-h{margin-top:var(--sp-6)}}
 @media (max-width:900px){.qls-o .nb-w{white-space:normal}}
 @media (min-width:641px) and (max-width:900px){.rel-rows .rel-ch li{grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,1.6fr) 8em}}
 .top .find .fi path{stroke-width:1.6}@media (max-width:440px){.top .find .fi{width:16px;height:16px}} /* as heavy as its neighbours */

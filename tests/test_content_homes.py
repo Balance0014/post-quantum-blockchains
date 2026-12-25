@@ -117,6 +117,35 @@ class DownloadCard(unittest.TestCase):
             self.assertIn(words, B.shown_text(re.search(r'<main.*?</main>', (site / lang / 'data/index.html').read_text(encoding='utf-8'), re.S).group(0)))
 
 
+class TheTable(unittest.TestCase):
+    """0.7.38, the walk through 0.7.37: six columns of chains.csv had no word on the data page, and the date a reader took for "Latest
+    milestone" was another one (35 of 115 chains): latest_pq_progress leaves out what is not a step forward."""
+    @classmethod
+    def setUpClass(cls):
+        cls.site = built.site()
+        with open(cls.site / 'data/chains.csv', encoding='utf-8', newline='') as f:
+            r = csv.DictReader(f)
+            cls.rows, cls.columns = {x['id']: x for x in r}, r.fieldnames
+
+    def test_every_column_is_explained_on_the_data_page_and_nothing_else(self):
+        for lang in ('', 'zh/'):
+            s = (self.site / lang / 'data/index.html').read_text(encoding='utf-8')
+            s = s[re.search(r'id="?csv"?[ >]', s).end():]
+            cells = re.findall(r'<tr><td[^>]*><code class="?mono"?>(.*?)</code></td>', s[:s.index('</table>')])
+            names = [n for c in cells for n in re.split(r'[,、] ?', c)]
+            with self.subTest(page=lang + 'data/'):
+                self.assertEqual(sorted(names), sorted(self.columns))
+
+    def test_latest_milestone_is_the_date_in_the_sites_own_column(self):
+        """The lists under /view/ show that column for every chain at stage 0 or 3 to 5; stages 1 and 2 have a table of their own there."""
+        shown = {}
+        for p in [self.site / 'zh/index.html', *(self.site / 'zh/view').glob('*/index.html')]:
+            for k, d in re.findall(r'<tr class="row" data-id="([\w-]+)">(?:(?!</tr>).)*?<td class="c-latest"><div class="latest[^"]*"><span class="d">(?:<span class="lk">[^<]*</span>)?([\d-]+)', p.read_text(encoding='utf-8'), re.S):
+                shown.setdefault(k, set()).add(d)
+        self.assertGreater(len(shown), 90)
+        self.assertEqual({k: {self.rows[k]['latest_milestone']} for k in shown}, shown)
+
+
 class TheDagger(unittest.TestCase):
     def test_the_line_on_the_dagger_says_what_rule_4_says(self):
         """0.7.32: the line said a project's statement is "not used to raise a stage", while rule 4 lets a roadmap on the project's own

@@ -145,9 +145,9 @@ class Page(unittest.TestCase):
             self.assertNotIn('Community talk on X', text('chains/bitcoin/index.html'))
             csvs = (out / 'data/chains.csv').read_text(encoding='utf-8').splitlines()
             head = csvs[0].split(',')
-            self.assertEqual(head[-5:], ['x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end'])
+            self.assertEqual(head[-6:-1], ['x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end'])
             row = next(x for x in csvs if x.startswith('raqcoin,'))
-            self.assertTrue(row.endswith(',140,70,14,28,2026-12-21'))
+            self.assertRegex(row, r',140,70,14,28,2026-12-21,[^,]*$')
 
     def test_the_counts_are_a_download(self):
         """0.7.31: one row per chain and day in data/x-posts-daily.csv; a day without a count is an empty cell, a counted 0 stays 0."""

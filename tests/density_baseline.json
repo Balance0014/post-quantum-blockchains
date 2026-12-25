@@ -798,7 +798,7 @@
   "long": 3,
   "phrases": 5,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/sui/": {
   "chips_card": 0,
@@ -986,7 +986,7 @@
  },
  "en /ethereum-layer-2/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 21,
   "phrases": 2,
   "repeated": 2,
@@ -1870,7 +1870,7 @@
   "long": 6,
   "phrases": 17,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/sui/": {
   "chips_card": 0,
@@ -2058,7 +2058,7 @@
  },
  "zh /ethereum-layer-2/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 26,
   "long": 21,
   "phrases": 8,
   "repeated": 0,

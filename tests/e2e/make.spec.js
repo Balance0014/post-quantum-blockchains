@@ -400,6 +400,11 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.goto(u('view/?c=btc,eth,sol,qrl,ada'));
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
     await expect(page.locator('h1')).toContainText('QRL');
+    // 0.7.38: the tab says what the heading says; an app's link preview reads the served page, the same for every list, so its title counts no chains
+    const plain = (s) => s.replace(/[\u2060\u200b]/g, '').replace(/\s+/g, ' ').trim(); // a heading carries invisible marks for its line breaks, and a browser squeezes a title's spaces
+    expect(plain(await page.title())).toBe(plain(await page.locator('h1').textContent()));
+    const served = await (await page.request.get(u('view/?c=btc,eth,sol,qrl,ada'))).text();
+    for (const k of ['property="og:title"', 'name="twitter:title"']) expect(served.match(new RegExp(`<meta ${k} content="([^"]+)"`))[1]).not.toMatch(/\d|All |全部/);
   });
 
   test('Lines break only between Chinese words, never between a number and its unit or a label and its number (专页 12-10)', async ({ page, u }) => {

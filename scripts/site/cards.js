@@ -38,7 +38,9 @@
      between a number and its unit (「2,050 万枚」, "20.5 million"), never between a label and its number ("round 2", 「第 2 轮」),
      never after an opening bracket, and never with a closing mark at a line start */
   const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
-  const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); segC.set(s, b); } return b; };
+  /* 0.7.38: our own terms, which the word segmenter does not know (it split 「真/币」「测试/网」「密/钥」): no line breaks inside one */
+  const TERMS = /抗量子|测试网|开发网|以太坊|比特币|币安|基金会|验证者|持有者|持币人|真币|隐私币|密钥|公钥|私钥|哈希|格密码|零知识|验签|多签|预编译|代码库|正式版|开发版|新地址|旧地址|硬分叉|软分叉|手续费|质押|跨链|桥接|二层|出块|区块|上线|链上|待收录|收录|评级|用不上|用得上|还没有|还没|花费|换上|能用|现在/g;
+  const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); for (const m of s.matchAll(TERMS)) for (let k = 1; k < m[0].length; k++) b.delete(m.index + k); segC.set(s, b); } return b; };
   const UNIT = /^[万亿千百枚个条项套人轮级年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion|times|BTC|ETH|posts|blockchains?|people)\b/i;
   const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|[Oo]ther|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/, OF = /(?:^|\s)(?:\d+|None|All) (?:of (?:the )?)?$/; /* "17 of the top 20", "None of these 4": one count */
   function toksOf(s) {

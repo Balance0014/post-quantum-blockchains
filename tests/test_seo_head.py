@@ -198,6 +198,36 @@ class BuiltSite(unittest.TestCase):
                     self.assertIn(s.strip(), text, f'{d}: not on the page')
                 self.assertEqual(d, meta(page, 'og:description'))
 
+    def test_a_description_names_the_stage_the_page_shows(self):
+        """12-25: the 18 chains pending listing said "has no stage yet" in search results and link previews, above a page that shows one.
+        Every chain page, listed or pending, in both languages: each description (search, link preview, structured data) that speaks of a
+        stage gives the number and the name of the badge under the title; a pending chain's always does, and says that it is pending."""
+        seen = {'listed': 0, 'watch': 0}
+        for lang, pre in (('en', ''), ('zh', 'zh/')):
+            for f in sorted((self.site / pre / 'chains').glob('*/index.html')):
+                page = f.read_text(encoding='utf-8')
+                badge = re.search(r'</h1>.*?<span class="badge s(\d)"><b>(\d)</b>([^<]+)</span>', page, re.S)
+                if not badge:
+                    continue  # a chain moved out has no badge
+                n, name = badge.group(2), unescape(badge.group(3))
+                pending = 'class="wtag"' in page[:badge.end() + 200]
+                seen['watch' if pending else 'listed'] += 1
+                descs = [meta(page, k) for k in ('description', 'og:description', 'twitter:description')]
+                descs += [b['description'] for b in blocks(page) if 'description' in b]
+                with self.subTest(chain=f.parent.name, lang=lang):
+                    for d in descs:
+                        self.assertNotRegex(d, r'(?i)no stage|not (?:been )?rated|unrated|(?:没有|尚未|还没|未)评定', 'the page shows a stage')
+                        said = re.findall(r'(?i)stage (\d)[^.]*?(?:: ([^.]+))?\.' if lang == 'en' else r'阶段 (\d)[^。]*?(?:：([^。]+))?。', d)
+                        self.assertEqual({k for k, _ in said} - {n}, set(), d)
+                        # stage 0 of a listed chain is worded as what it lacks, a public plan (build_site.chain_desc)
+                        if n != '0' or pending:
+                            self.assertEqual({w.lower() for _, w in said} - {name.lower()}, set(), d)
+                        if pending:
+                            self.assertTrue(said, f'no stage in it: {d}')
+                            self.assertIn('待收录' if lang == 'zh' else 'pending listing', d)
+        self.assertEqual(seen['listed'], 2 * len(self.chains))
+        self.assertEqual(seen['watch'], 2 * len(_WATCH))
+
     def test_home_description_says_what_the_site_is(self):
         n = str(len(self.chains))
         for lang, limit in (('en', 155), ('zh', 80)):

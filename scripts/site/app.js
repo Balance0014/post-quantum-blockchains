@@ -461,7 +461,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -486,8 +486,8 @@ const UI = {
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
-    cum_note: (n, k, y, t) => `${k} of the ${n} dated chains arrived in ${y}${t > n ? ` (${n} of the ${t} have a known date)` : ""}.`,
-    cum_total: "chains",
+    cum_note: (n, a, b) => `${n} chains: ${a} already usable, ${b} with a target date they set themselves, ${n - a - b} with no date.`,
+    cum_h: (n) => [`Post-quantum signatures usable now: ${n}, added up by start date`, (a, b) => `${a} from day one, ${b} added later and opt-in`],
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
@@ -523,7 +523,7 @@ const UI = {
     mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => ({ all: "Dated milestones by year.", y2: "Dated milestones by month.", m3: "Dated milestones by week." })[r],
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
-    gz_side: "Dates the chains set themselves", gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `After ${y}, NIST stops recommending ECDSA, EdDSA and RSA`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
+    gz_side: (n) => [`Not there yet: target dates ${n} chains set themselves`, "Each logo is one target date; a chain can have several"], gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `NIST, the US standards body: ECDSA, EdDSA and RSA no longer recommended after ${y}`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
     gz_all: (n) => `Show all ${n} dates`, gz_sum: (n, a, b) => `${n} chains: ${a} usable on mainnet, ${b} with a target date, and:`, gz_plan: (n) => `${n} with a plan but no date`, gz_none: (n) => `${n} with no date on record`,
     am_title: (n) => `Which post-quantum signature the ${n} chains chose`, am_note2: (n, two) => `All ${n} chains are in the table.${two ? ` ${two} chose more than one family and count once in each.` : ""}`, am_fam: "Signature family", am_all: "Chains", am_c01: "Research or earlier", am_none: "Not named in code, proposals or roadmap", am_rest: "Other families", am_rest_n: "On NIST's list; no chain uses them", am_more: (t) => `${t} and others`, am_tot: (f, n) => `${f} · ${n} ${n === 1 ? "chain" : "chains"}`, am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.",
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
@@ -859,7 +859,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对日期：${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -884,8 +884,8 @@ const UI = {
     keys_h: "图例",
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
-    cum_note: (n, k, y, t) => (t > n ? `${t} 条里 ${n} 条有日期，其中 ${k} 条在 ${y} 年上线。` : `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`),
-    cum_total: "条",
+    cum_note: (n, a, b) => `${n} 条链：${a} 条已经能用，${b} 条自己定了目标日，其余 ${n - a - b} 条没有日期。`,
+    cum_h: (n) => [`已经能用抗量子签名：${n} 条，按开始的日期往上加`, (a, b) => `${a} 条从第一天就是，${b} 条是后来加上、用户自己选用`],
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
@@ -921,7 +921,7 @@ const UI = {
     mo_title2: "抗量子里程碑数量", mo_note2: (n, r = "y2") => ({ all: "按年的带日期进展。", y2: "按月的带日期进展。", m3: "按周的带日期进展。" })[r],
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
-    gz_side: "各链自己定的目标日", gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `${y} 年后，NIST 不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
+    gz_side: (n) => [`还没做到：${n} 条自己定的目标日`, "一个图标是一个目标日，同一条链可以有几个"], gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `美国标准机构 NIST：${y} 年后不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
     gz_all: (n) => `显示全部 ${n} 个日子`, gz_sum: (n, a, b) => `${n} 条链：${a} 条主网已能用，${b} 条有目标日，另外：`, gz_plan: (n) => `${n} 条有计划，没给日期`, gz_none: (n) => `${n} 条没记录到日期`,
     am_title: (n) => `${n} 条链都选了哪种抗量子签名`, am_note2: (n, two) => `${n} 条链全在表里。${two ? `${two} 条选了不止一类，每类各算一次。` : ""}`, am_fam: "签名家族", am_all: "链数", am_c01: "研究或更早", am_none: "代码、提案和路线图里都没写明", am_rest: "其他家族", am_rest_n: "NIST 名单上有，目前没有链在用", am_more: (t) => `${t} 等`, am_tot: (f, n) => `${f} · ${n} 条链`, am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。",
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
@@ -1045,7 +1045,7 @@ Object.assign(UI.en, {
   csv_h: "Columns of data/chains.csv", csv_p: "One row per chain, by market-cap rank, including the chains pending listing (see the listing column). chains.json is our working record: its `listing.status` can say `watch` for a few more chains than the ones the site leaves out, so filter with chains.csv or data/chains/index.json. Columns are only added at the end.",
   no_rec: "No record", ea_h: ["Proposal", "Code", "Target date"], tag_none: "None yet", tag_more: (n) => `and ${n} more`, tag_role: { default: "default", selectable: "opt-in", validators: "validators", planned: "planned", evaluating: "evaluating", experimented: "tested", testnet: "testnet", proposed_informally: "under discussion", not_chosen: "Not chosen yet", follows_other: "Will follow Bitcoin" },
   role_not_live: { proposed: "proposed", testnet: "testnet only", experimental: "experimental", verify: "verification only", legacy: "legacy", trial: "trial only" },
-  csv_rows: [["id, name, ticker", "The chain's id (as in the page URL and the API), its name and its ticker"], ["group", "Old grouping, kept for existing users: `top`, `optin`, `native` or `early`; use `category`"], ["kind", "`upgrading` (launched with classical signatures) or `native` (designed post-quantum), as recorded in chains.json"], ["market_cap_rank", "CoinGecko market-cap rank within the top 200, else empty"], ["stage, stage_name", "Stage 0 to 5 and its English name; see the method page"], ["algorithm", "The post-quantum signature scheme in plain words, or `None yet`"], ["default_signature", "`post-quantum` for stage 5 chains, else `classical`"], ["standard_status", "Each scheme with its status, `scheme=status` separated by `; `: `nist_standard`, `nist_selected`, `stateful_hash_based`, `nist_round3_candidate`, `nist_not_selected`, `variant_not_reviewed` (a variant, or a published scheme with non-standard parameters), `own_construction`; `none` when there is no scheme"], ["security_level", "NIST strength level 1 to 5 of the parameter sets in use (`1 / 3 / 5` for several), `not_stated`, `unassessed`, or `not_applicable` below stage 3"], ["publicly_broken_parameters", "`yes` when a parameter set the chain used has a published practical break, else empty"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, migration_source", "How existing coins move (`native`, `available`, `planned`, `testnet`, `unknown`, or empty) and the source"], ["audit, audit_source", "Outside audit of the post-quantum code: `partial`, `none_found`, or empty when not applicable, and the source"], ["pq_progress_90d, latest_pq_progress", "How many recorded post-quantum milestones fall in the last 90 days, and the date of the latest one"], ["network_status", "From the daily network check: `ok`, `quiet` (no new block for longer than expected) or `unknown`"], ["pq_mainnet_since, pq_mainnet_since_basis, pq_mainnet_since_source", "The day post-quantum signatures were first usable on the current mainnet (it does not change when they later become the default), what that day is (`genesis`, `activation`, `relaunch`, `deployment`) and the source; empty when not yet"], ["stage_basis, stage_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed", "When a person last reviewed this chain"], ["page", "The chain's page on this site"], ["category", "`needs_upgrade`, `native` or `pre_mainnet`; see the fields above"], ["credit", "The credit line to show when you reuse the row"], ["data_version, data_checked", "The data version and the date the data was checked"], ["listing", "`listed` (counted on the site) or `watch` (pending listing: in the file, not counted anywhere on the site); keep `listed` to match the site's numbers"]],
+  csv_rows: [["id, name, ticker", "The chain's id (as in the page URL and the API), its name and its ticker"], ["group", "Old grouping, kept for existing users: `top`, `optin`, `native` or `early`; use `category`"], ["kind", "`upgrading` (launched with classical signatures) or `native` (designed post-quantum), as recorded in chains.json"], ["market_cap_rank", "CoinGecko market-cap rank within the top 200, else empty"], ["stage, stage_name", "Stage 0 to 5 and its English name; see the method page"], ["algorithm", "The post-quantum signature scheme in plain words, or `None yet`"], ["default_signature", "`post-quantum` for stage 5 chains, else `classical`"], ["standard_status", "Each scheme with its status, `scheme=status` separated by `; `: `nist_standard`, `nist_selected`, `stateful_hash_based`, `nist_round3_candidate`, `nist_not_selected`, `variant_not_reviewed` (a variant, or a published scheme with non-standard parameters), `own_construction`; `none` when there is no scheme"], ["security_level", "NIST strength level 1 to 5 of the parameter sets in use (`1 / 3 / 5` for several), `not_stated`, `unassessed`, or `not_applicable` below stage 3"], ["publicly_broken_parameters", "`yes` when a parameter set the chain used has a published practical break, else empty"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, migration_source", "How existing coins move (`native`, `available`, `planned`, `testnet`, `unknown`, or empty) and the source"], ["audit, audit_source", "Outside audit of the post-quantum code: `partial`, `none_found`, or empty when not applicable, and the source"], ["pq_progress_90d, latest_pq_progress", "Steps forward only (no comments, target dates or ordinary releases): how many with a primary source fall in the last 90 days, and the date of the newest one with any source. For the date the site shows, use `latest_milestone`"], ["network_status", "From the daily network check: `ok`, `quiet` (no new block for longer than expected) or `unknown`"], ["pq_mainnet_since, pq_mainnet_since_basis, pq_mainnet_since_source", "The day post-quantum signatures were first usable on the current mainnet (it does not change when they later become the default), what that day is (`genesis`, `activation`, `relaunch`, `deployment`) and the source; empty when not yet"], ["stage_basis, stage_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed", "When a person last reviewed this chain"], ["page", "The chain's page on this site"], ["category", "`needs_upgrade`, `native` or `pre_mainnet`; see the fields above"], ["credit", "The credit line to show when you reuse the row"], ["data_version, data_checked", "The data version and the date the data was checked"], ["listing", "`listed` (counted on the site) or `watch` (pending listing: in the file, not counted anywhere on the site); keep `listed` to match the site's numbers"], ["signature_sets", "Each parameter set the chain uses or tests: `parameters | standard or not | NIST status | role | date of a published break, or none_found`; sets are separated by ` ; `"], ["x_posts_7d, x_posts_prev_7d", "Posts on X that name the chain in the 7 days to `x_window_end`, and in the 7 days before. Counting began on 16 December 2026, so the earlier week is empty until the counts reach 29 December (later for chains added since)"], ["x_quantum_7d, x_quantum_prev_7d", "How many of those posts also mention quantum, for the same two weeks"], ["x_window_end", "The last day of the counted week"], ["latest_milestone", "The date in the site's Latest milestone column: the newest dated entry in the chain's timeline, whether or not it is a step forward; our own checks are left out"]],
   fields_rows: [["stage, stage_name", "0 to 5, see the method page; the name in English and Chinese"], ["category", "`needs_upgrade` (mainnet launched with classical signatures), `native` (post-quantum by default since genesis) or `pre_mainnet` (testnet or devnet only); see the method page"], ["group", "Old field, kept for existing users; use `category`. `top`, `optin`, `native` or `early`"], ["market_cap_rank", "Rank by market cap on CoinGecko when it is in the top 200, else `null`. The same number is `mcap_rank` in chains.json and `market_cap_rank` in chains.csv; all three come from one list, and the build stops if they differ"], ["signature_sets", "Optional, only where the chain accepts several configurations: one object per configuration with `scheme`, `family`, `params` (plain text, e.g. `Rainbow(16,72,8,48)`), `param_std` (true: a parameter set NIST published; false: non-standard parameters), `track` (a status key), `role` (`default`, `selectable`, `legacy`, `testnet`, `proposed`), `since`, `break` (date, source and note of a published break of that exact parameter set, empty = none found) and `source`. In `chains.csv` it is the column `signature_sets`: `params | standard_parameters or non_standard_parameters | NIST status | role | break date or none_found`, rows joined by ` ; `"], ["schemes", "Each signature scheme with its status: `std` (NIST standard), `sel` (NIST-selected, standard in development), `hash` (stateful hash-based, NIST SP 800-208), `round3` (round 3 candidate, NIST additional signatures), `dropped` (not selected by NIST), `var` (variant or non-standard parameters · no outside review), `custom` (own design), `none`"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, audit", "How existing coins move; whether the post-quantum code has an outside audit"], ["post_quantum_mainnet_since", "The day the current mainnet first offered post-quantum signatures, or `null`"], ["basis, basis_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed, data_checked", "When a person last reviewed this chain; when the network data was read"], ["page, badge, card", "Links in English and Chinese"], ["attribution, license", "The credit to show and the terms"]],
   emb_h: "Embed a live badge or card", emb_p: "Pick a chain and a format; each snippet carries the credit.",
   emb_chain: "Chain", emb_lang: "Language", emb_short: "Short badge", emb_short_md: "Markdown short badge (README)", emb_short_html: "HTML short badge", emb_badge: "Badge", emb_card: "Card", emb_md: "Markdown badge (README)", emb_html: "HTML badge", emb_cardc: "HTML card with credit",
@@ -1086,7 +1086,7 @@ Object.assign(UI.zh, {
   csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名，待收录的链也在其中（见 `listing` 列）。chains.json 是我们的工作记录，里面 `listing.status` 写 `watch` 的链会比网站没计入的链多几条，筛选请用 chains.csv 或 data/chains/index.json。列只在末尾增加。",
   no_rec: "没有记录", ea_h: ["提案", "代码走到哪", "目标日期"], tag_none: "尚无", tag_more: (n) => `另有 ${n} 种`, tag_role: { default: "默认", selectable: "主网可选", validators: "验证者用", planned: "计划", evaluating: "评估中", experimented: "试过", testnet: "测试网", proposed_informally: "讨论中", not_chosen: "还没选定", follows_other: "跟随比特币" },
   role_not_live: { proposed: "提案", testnet: "仅测试网", experimental: "实验版本", verify: "只做验证", legacy: "旧版", trial: "只做过试验" },
-  csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`stateful_hash_based`、`nist_round3_candidate`、`nist_not_selected`、`variant_not_reviewed`（变体，或已公布的方案用了非标准参数）、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 安全类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子首次可用：抗量子签名第一次能在现行主网上用的那天（以后改成默认使用也不变）、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"], ["listing", "`listed`（计入网站）或 `watch`（待收录：在文件里，但不计入网站上的任何数字）；只留 `listed`，数字就和网站一致"]],
+  csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`stateful_hash_based`、`nist_round3_candidate`、`nist_not_selected`、`variant_not_reviewed`（变体，或已公布的方案用了非标准参数）、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 安全类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "只算真正往前走的一步（评论、目标日期、普通发版不算）：近 90 天内有一手出处的条数，以及最近一条的日期（出处不限）。要和网站上一样的日期，用 `latest_milestone`"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子首次可用：抗量子签名第一次能在现行主网上用的那天（以后改成默认使用也不变）、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"], ["listing", "`listed`（计入网站）或 `watch`（待收录：在文件里，但不计入网站上的任何数字）；只留 `listed`，数字就和网站一致"], ["signature_sets", "这条链在用或在测的每组参数：`参数 | 是否标准参数 | NIST 状态 | 用途 | 公开攻破的日期，没有则为 none_found`；多组之间用 ` ; ` 分隔"], ["x_posts_7d、x_posts_prev_7d", "到 `x_window_end` 为止的 7 天里，X 上提到这条链的帖子数，以及再往前 7 天的帖子数。从 2026-12-16 开始计数，数到 12-29 才有完整的上一周，之前这一格是空的（后来收录的链更晚）"], ["x_quantum_7d、x_quantum_prev_7d", "上面这些帖子里，同时提到量子的有多少，同样是这两周"], ["x_window_end", "计数那一周的最后一天"], ["latest_milestone", "网站「最新里程碑」那一列的日期：时间线里最近一条有日期的记录，不管算不算往前走了一步；我们自己的核对不算"]],
   fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["signature_sets", "可选，只在链接受多种配置时出现：每种配置一个对象，含 `scheme`、`family`、`params`（纯文本，如 `Rainbow(16,72,8,48)`）、`param_std`（true：NIST 发布过的参数集；false：非标准参数）、`track`（状态键）、`role`（`default`、`selectable`、`legacy`、`testnet`、`proposed`）、`since`、`break`（这组参数的公开攻破的日期、出处和说明，为空表示未找到）和 `source`。在 `chains.csv` 里是 `signature_sets` 列：`参数 | standard_parameters 或 non_standard_parameters | NIST 状态 | 角色 | 攻破日期或 none_found`，多行用 ` ; ` 连接"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，标准制定中）、`hash`（有状态哈希签名，NIST SP 800-208）、`round3`（NIST 附加签名第 3 轮候选）、`dropped`（NIST 未选用）、`var`（变体或非标准参数 · 未经外部评估）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
   emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式；每段代码都自带署名。",
   emb_chain: "链", emb_lang: "语言", emb_short: "短徽章", emb_short_md: "Markdown 短徽章（README 用）", emb_short_html: "HTML 短徽章", emb_badge: "徽章", emb_card: "卡片", emb_md: "Markdown 徽章（README 用）", emb_html: "HTML 徽章", emb_cardc: "带署名的 HTML 卡片",
@@ -2352,13 +2352,16 @@ function shareRows(o, say0) {
    leaves that #section, so Back undoes the opening as well as the jump */
 const HOPEN = [];
 const hashOpened = (el, close) => { const h = HOPEN.find((x) => x.el === el); if (h) h.close = close; else HOPEN.push({ el, close }); }; /* the later one knows more: the badge code's own close also shuts the Share panel around it (0.7.35: on a phone Back left the panel over the page) */
+/* 0.7.38: a section that is one closed fold (Evidence, Basics on a chain page) opens when a link asks for it: the contents list went to its closed title */
+const openFold = (t) => { const d = t && t.matches("section.dsec") && t.querySelector(":scope > details.ev-d:not([open])"); if (d) { d.open = true; hashOpened(d, () => { d.open = false; }); } return !!d; };
 /* the browser opens a closed fold around a link's #target by itself (Chromium): the folds closed at the tap are noted then */
 /* the address is read from the attribute: a link inside a chart's SVG (the flags on /attention/) has no .hash */
 if (!PRE) document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'), h = a ? a.getAttribute("href") : ""; if (h.length < 2) return;
   const t = document.getElementById(decHash(h.slice(1)));
+  if (t && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { for (let i = HOPEN.length - 1; i >= 0; i--) if (HOPEN[i].el.matches("details.ev-d") && !t.contains(HOPEN[i].el) && !HOPEN[i].el.contains(t)) HOPEN.splice(i, 1)[0].close(); /* closed before the jump: after it, what is above the target would shrink and move the target */ openFold(t); }
   for (let d = t && t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; hashOpened(x, () => { x.open = false; }); } }, true);
 if (!PRE) addEventListener("hashchange", () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1)));
-  for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !HOPEN[i].el.contains(t)) { const h = HOPEN.splice(i, 1)[0]; h.close(); } });
+  for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !(HOPEN[i].el.contains(t) || (HOPEN[i].el.matches("details.ev-d") && t.contains(HOPEN[i].el)))) { const h = HOPEN.splice(i, 1)[0]; h.close(); } openFold(t); });
 /* the browsers that cannot download or copy (an app's own browser, as inside X or Telegram): the picture is shown as an image, which a long press can save */
 const inApp = () => /Twitter|Telegram|FBAN|FBAV|Instagram|MicroMessenger|Line\/|Snapchat|TikTok|musical_ly|Weibo/i.test(navigator.userAgent);
 const loadCards = () => window.PQCards ? Promise.resolve() : new Promise((res) => { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = res; s.onerror = res; document.body.appendChild(s); });
@@ -2371,7 +2374,7 @@ async function shareImg(p) {
   /* 0.7.27 (acceptance): a ready card says it is loading in its frame (added here, not in the page: the first paint's inline style stays as it is) */
   if (!job && im.dataset.src && !fig.querySelector(".sp-wait")) { const w = document.createElement("span"); w.className = "sp-wait"; w.setAttribute("role", "status"); w.textContent = L("sh_load"); fig.append(w); }
   const wait = fig.querySelector(".sp-wait") || {}, me = (p._me = (p._me || 0) + 1);
-  const bad = () => { if (p._me !== me) return; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = true; }); if (!job && !wait.classList?.contains("sp-error")) { fig.hidden = true; return; } wait.hidden = false; wait.textContent = L("sh_fail"); }; /* a ready card that is missing hides its box; a drawing that failed says what to do */
+  const bad = () => { if (p._me !== me) return; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = true; }); if (navigator.onLine === false && wait.classList) { wait.hidden = false; wait.textContent = L("sh_off"); addEventListener("online", () => { if (p._me === me) shareImg(p); }, { once: true }); return; } /* 0.7.38: offline says so, and the image comes back with the connection */ if (!job && !wait.classList?.contains("sp-error")) { fig.hidden = true; return; } wait.hidden = false; wait.textContent = L("sh_fail"); }; /* a ready card that is missing hides its box; a drawing that failed says what to do */
   const show = (src) => { if (p._me !== me) return; im.onload = () => { if (p._me !== me) return; fig.dataset.ready = "1"; wait.hidden = true; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = false; }); shareFile(p, im); }; im.onerror = bad; im.src = src; };
   delete fig.dataset.ready;
   if (!job) { if (im.dataset.src) show(im.dataset.src); return; }
@@ -2648,22 +2651,20 @@ function cumHTML() {
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${stageTitle(c.stage)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
     return `<a class="pt ${catCls(c)}" href="${chainURL(c.id)}" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-label="${esc(tip)}"${cardAttr(msDotCard(c, i, pts))}></a>`;
   }).join("");
-  /* steps before the current year are named on the chart; neighbours less than 6% apart share one label */
-  const early = pts.map((c, i) => ({ c, i })).filter(({ c }) => +c.since.date.slice(0, 4) < yc);
-  const labels = [];
-  for (const p of early) { const last = labels[labels.length - 1]; if (last && X(p.c.since.date) - X(last.at.c.since.date) < 6) { last.cs.push(p.c); last.at = p; } else labels.push({ cs: [p.c], at: p }); }
-  /* near the left edge there is no room on the left: the names stand to the right, under the line */
-  const lab = labels.map(({ cs, at }) => { const r = X(at.c.since.date) < 15; return `<span class="sl${r ? " r" : ""}" style="left:${X(at.c.since.date)}%;bottom:${Y(at.i + 1)}%" aria-hidden="true">${cs.map((c) => chainLab(c, 12)).join(" ")}</span>`; }).join("");
+  /* 0.7.38: every step before the current year has its own mark above its dot, with the name where there is room (placeMarks). A label that found no room was left out whole, and seven of eleven
+     chains could not be told. It carries the dot's card: a pointer goes to the mark first */
+  const lab = pts.map((c, i) => +c.since.date.slice(0, 4) < yc ? `<span class="sl" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-hidden="true"${cardAttr(msDotCard(c, i, pts))}>${chainLab(c, 14)}</span>` : "").join("");
   /* B14: with the current year zoomed in, a year label that would sit against it is left out (the break mark shows the gap) */
   const xl = []; for (let y = y0; y <= yc; y++) if (!(ZOOM && y < yc && X(`${yc}-01-01`) - X(`${y}-01-01`) < 9)) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}${ZOOM && y === yc ? ` <small>${esc(L("cum_zoom"))}</small>` : ""}</span>`);
   if (ZOOM) ["04", "07", "10"].filter((m) => `${yc}-${m}-01` < D.checked).forEach((m) => xl.push(`<span class="mt" style="left:${X(`${yc}-${m}-01`)}%">${lang === "zh" ? `${+m} 月` : MON[+m - 1]}</span>`));
   const yl = [0, top / 2, top].map((v) => `<span style="bottom:${Y(v)}%">${v}</span>`).join("");
-  const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length;
-  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="cum-2"><div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
+  const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length, nat = live.filter((c) => c.category === "native").length, set = new Set(D.ahead.goals.map((g) => g.id)).size;
+  const half = ([t, s]) => `<div class="cum-h"><h3>${esc(t)}</h3><p>${lang === "zh" ? s.match(/[^，]+，?/g).map((x) => `<span class="nb-w">${esc(x)}</span>`).join("") : esc(s)}</p></div>`, [lh, ls] = L("cum_h")(live.length);
+  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(D.chains.length, live.length, set)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+    body: `<div class="cum-2">${half([lh, ls(nat, live.length - nat)])}<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
-      <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
-      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${goalsChart()}</div>${catKeys(live, true).replace("</div>", `<span class="goal-key"><i class="goal-d"></i>${esc(L("gz_key")[0])}</span><span class="goal-key"><i class="goal-d pre"></i>${esc(L("gz_key")[1])}</span></div>`)}${undLine()}${goalsList()}` });
+      </div>
+      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${half(L("gz_side")(set))}${goalsChart()}</div>${catKeys(live, true).replace("</div>", `<span class="goal-key"><i class="goal-d"></i>${esc(L("gz_key")[0])}</span><span class="goal-key"><i class="goal-d pre"></i>${esc(L("gz_key")[1])}</span></div>`)}${undLine()}${goalsList()}` });
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
@@ -2760,7 +2761,7 @@ function goalCols() {
 const goalChain = (g) => D.chains.find((c) => c.id === g.id);
 function goalsChart() {
   const cols = goalCols();
-  return `<div class="goal"><div class="goal-h" aria-hidden="true">${esc(L("gz_side"))}</div><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${Math.max(1, Math.ceil(c.g.length / 6))}"><div class="goal-s" style="--n:${Math.max(1, Math.ceil(c.g.length / 6))}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || !i) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
+  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${Math.max(1, Math.ceil(c.g.length / 6))}"><div class="goal-s" style="--n:${Math.max(1, Math.ceil(c.g.length / 6))}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;
 function goalsList() {
@@ -3154,7 +3155,29 @@ function fitLabels(root) {
     if (!hit) kept.push(r); else if (el.matches(".sl")) el.style.display = "none"; /* out of the flow: a label that is only made invisible still widens the page */ else el.style.visibility = "hidden"; };
   const ax = [...root.querySelectorAll(".xax span")], yrs = ax.filter((x) => !x.classList.contains("mt")).reverse(), mts = ax.filter((x) => x.classList.contains("mt"));
   if (ax.length) [yrs[0], ...mts, ...yrs.slice(1)].filter(Boolean).forEach(ok);
-  kept.length = 0; [...root.querySelectorAll(".sl")].reverse().forEach(ok);
+  placeMarks(root);
+}
+/* the marks of the first launches (0.7.38): each stands straight above its dot, on a thin stem, as low as it can without touching the line or another mark (chains of the same week make a column). From the left to the right: a name runs
+   to the left of its stem, over the chains before it, so no stem is ever crossed; at the left edge, where there is no room, to the right. No room for the name: the mark alone. On a narrow chart, marks only */
+function placeMarks(root) {
+  const plot = root.querySelector(".plot"), sl = plot ? [...plot.querySelectorAll(".sl")] : []; if (!sl.length) return;
+  const b = plot.getBoundingClientRect(), W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+  const pts = [...plot.querySelectorAll(".pt")].map((p) => ({ x: parseFloat(p.style.left) / 100 * W, y: parseFloat(p.style.bottom) / 100 * H })), kept = [], stems = [];
+  const line = (x) => pts.reduce((h, p) => (p.x <= x + 8 ? Math.max(h, p.y) : h), 0); /* how high the line has come at x */
+  const free = (q) => q.x0 >= (q.cls === "ic" ? -6 : 2) && !(q.cls === "r" && pts.some((p) => p.x > q.x + 6 && p.x < q.x1 - 3)) && q.x1 <= W && q.y1 <= H && q.y0 >= line(q.x1) + 8 && !kept.some((k) => q.x0 < k.x1 + 4 && q.x1 > k.x0 - 4 && q.y0 < k.y1 + 2 && q.y1 > k.y0 - 2) && !(q.cls !== "ic" && stems.some((s) => Math.abs(s.x - q.x) > 6 && q.x0 < s.x + 3 && q.x1 > s.x - 3 && q.y0 < s.y1 && q.y1 > s.y0));
+  sl.forEach((el, i) => {
+    el.classList.remove("ic", "r"); const { x, y } = pts[i], w = el.offsetWidth, h = el.offsetHeight;
+    el.classList.add("ic"); const wi = el.offsetWidth; let best = null;
+    for (const [cls, x0, x1] of [...(W < 420 ? [] : [["", x + 9 - w, x + 9], ["r", x - 9, x - 9 + w]]), ["ic", x - wi / 2, x + wi / 2]]) {
+      if (best && cls === "ic") break;
+      for (let up = 10; y + up + h <= H; up += 2) { const q = { x, x0, x1, y0: y + up, y1: y + up + h, cls, up };
+        if (free(q) && !kept.some((k) => k.x0 < x && k.x1 - 3 > x && k.y0 < q.y0 && k.y1 > y && !(k.cls !== "" && (cls === "ic" || Math.abs(k.x - x) <= 6)))) { if (!best || up < best.up - 24) best = q; break; } }
+    }
+    if (!best) best = { x, x0: x - wi / 2, x1: x + wi / 2, y0: y + 10, y1: y + 10 + h, cls: "ic", up: 10 };
+    el.classList.toggle("ic", best.cls === "ic"); el.classList.toggle("r", best.cls === "r"); el.style.setProperty("--up", best.up + "px"); el.style.zIndex = sl.length - i;
+    el.style.setProperty("--st", Math.max(0, best.y0 - 5 - pts.reduce((m, p) => (Math.abs(p.x - x) < 5 ? Math.max(m, p.y) : m), y)) + "px"); /* chains of the same week share one stem, above the highest of their dots */
+    kept.push(best); stems.push({ x, y0: y, y1: best.y0 });
+  });
 }
 function initFit() {
   document.querySelectorAll(".cum").forEach((c) => {
@@ -3967,7 +3990,7 @@ function renderChain() {
     /* 0.7.8 §五.1: "Show N more" and "Show N earlier" keep the lists open in the address (#v?o=0,2) and leave no history entry (quiet) */
     const folds = () => [...document.querySelectorAll("#app [data-fold]")];
     const openIx = () => folds().map((b, i) => b.getAttribute("aria-expanded") === "true" ? i : -1).filter((i) => i >= 0).join(",");
-    initCopy(); initFlash(); initTeam(); initFoldPh(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) { foldList(fd); VSTEP.set("o", openIx(), "", e, true); } });
+    initCopy(); initFlash(); initTeam(); initFoldPh(); { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); if (openFold(t)) t.scrollIntoView(); } document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) { foldList(fd); VSTEP.set("o", openIx(), "", e, true); } });
     VSTEP.bind("o", "", (v) => { const on = v ? v.split(",") : []; folds().forEach((b, i) => { if ((b.getAttribute("aria-expanded") === "true") !== on.includes(String(i))) b.click(); }); });
   }
 }
@@ -4908,7 +4931,7 @@ function cardHTML(o) {
   const tot = bar ? bar.reduce((n, b) => n + b[1], 0) : 0, pc = bar ? bar.map((b) => Math.round(b[1] / tot * 100)) : [];
   const up = hasChg && o.chg.p >= 0;
   return `<div class="pqc" data-pqc="${kinds}">
-    ${o.t ? `<div class="pqc-t">${o.ci ? chainLab(chainById(o.ci), 18) : esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
+    ${o.t ? `<div class="pqc-t">${o.c || o.ci ? chainLab(o.c || chainById(o.ci), 18) : esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
     ${o.v != null ? `<div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>` : ""}
     ${hasChg ? `<div class="pqc-c ${up ? "up" : "down"}">${cardArrow(up)}<b>${esc((up ? "+" : "−") + pctTxt(o.chg.p))}</b><span>${esc(o.chg.vs)}</span><span class="vh">${esc(L("at_c_ar")[up ? "up" : "down"])}</span></div>` : ""}
     ${o.rank ? `<div class="pqc-r">${esc(o.rank)}</div>` : ""}
@@ -6010,12 +6033,24 @@ function renderOfficial() {
 if (!PRE) {
 const pop = document.getElementById("pop");
 let pinned = null, touch = false, flashT = 0;
+const ownSize = () => { pop.classList.remove("on"); pop.style.minWidth = pop.style.minHeight = ""; };
 function place(el) {
-  pop.hidden = false; pop.classList.remove("pqc-pop");
+  pop.hidden = false; pop.classList.remove("pqc-pop"); ownSize();
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
   const top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
   pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
+}
+/* 0.7.38: the short "Copied" note stands on the control that was pressed and fills it, as if the button itself said so: it covers no words
+   beside it (under "Copy link" it lay on the next heading, above "Copy text" on the text just copied) and leaves no half-covered word on
+   a wide button; by a control much narrower than the note it stays beside it */
+function placeOn(el) {
+  place(el);
+  const r = el.getBoundingClientRect();
+  if (pop.offsetWidth > r.width + 28 || pop.offsetHeight > r.height + 12) return;
+  pop.classList.add("on"); pop.style.minWidth = r.width + "px"; pop.style.minHeight = r.height + "px";
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.min(Math.max(4, r.left + r.width / 2 - w / 2), innerWidth - w - 4) + "px"; pop.style.top = Math.max(4, r.top + r.height / 2 - h / 2) + "px";
 }
 /* where each defined term is explained in full on the method page */
 function methodAnchor(ref) {
@@ -6033,7 +6068,7 @@ let described = null; /* the term the open tooltip describes (aria-describedby="
 function undescribe() { if (described) described.removeAttribute("aria-describedby"); described = null; }
 /* a chart mark's card: beside it on a desktop (above or below, never over it); on a phone a full-width card on the half of the screen the mark is not in */
 function placeCard(el) {
-  pop.hidden = false;
+  pop.hidden = false; ownSize();
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   if (innerWidth <= 640) { pop.style.left = "12px"; pop.style.top = (r.top + r.height / 2 > innerHeight / 2 ? 8 : innerHeight - h - 8) + "px"; return; }
   /* 0.7.25: a chain's card on a name in a table starts past the name's column, so the names of the rows under it stay readable */
@@ -6055,7 +6090,7 @@ function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pin
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
-  const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; place(el); el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };
+  const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; placeOn(el); document.querySelectorAll("button.done, a.done").forEach((x) => { if (x !== el) x.classList.remove("done"); }); /* a second copy within 1.6 s stopped the first one's timer, and that button kept its tick for good */ el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };
   /* refused (or no clipboard): say so in words and leave the text selected, so the reader can copy it by hand */
   const sel = (n) => { const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   const pick = () => { clearTimeout(flashT);
@@ -6100,14 +6135,14 @@ document.addEventListener("pointerover", (e) => { hcPT = e.pointerType; }, true)
 const hcFine = () => hcPT === "mouse" || hcPT === "pen" || (hcPT !== "touch" && !(matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0))); /* a touch screen (nothing hovers, and the finger is coarse or there are touch points): no card. Before any pointer has moved, a browser that reports no pointer at all is a desktop (keyboard focus shows the card) */
 const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
 const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
-const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, nav, header.top") && hcId(el) ? el : null; };
+const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.dataset.card && !el.closest(".crumb, .toc, nav, header.top") && hcId(el) ? el : null; }; /* a mark of a chart (data-card) has a card of its own: after 0.3 s this one took its place (0.7.38) */
 function hcHide() { clearTimeout(HC.t); clearTimeout(HC.h); if (HC.el) { if (HC.el.dataset.hcT) { HC.el.setAttribute("title", HC.el.dataset.hcT); delete HC.el.dataset.hcT; } HC.el = null; } if (pop.classList.contains("hc")) { pop.hidden = true; pop.classList.remove("hc", "pqc-pop"); } }
 function hcShow(el) {
   fdChains().then((list) => {
     if (HC.el !== el) return;
     const c = list.find((x) => x.id === hcId(el)); if (!c) return;
     const rv = c.reviewed || c.rv, lt = (c.prog && c.prog.last) || c.lt, ltx = lt && (lt.news && T(lt.news) ? T(lt.news) : lang === "zh" ? lt.zh || lt.en : lt.en || lt.zh); /* the home table's "Latest milestone" */
-    const html = cardHTML({ t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : L("v_ns")}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
+    const html = cardHTML({ c, t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : L("v_ns")}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
     pop.classList.add("pqc-pop", "hc"); pop.classList.remove("pinned");
     setHTML(pop, html.replace(/(<div class="pqc-t">.*?<\/div>)/, `$1<div class="hc-st">${badge(c.stage)}${bar6(c.stage)}</div>`));
     placeCard(el);
@@ -6556,7 +6591,7 @@ function tableShareURL() {
   const qs = stateQS(); return D.site_url + (qs ? "view/?" + qs : "");
 }
 /* the counts the owner reads in Cloudflare Web Analytics (requirement §5): one hidden visit to a marker page per image made and
-   per arrival from X, from Telegram or from a letter we wrote (0.7.32: its links end in ?via=mail). The marker pages carry only the
+   per arrival from X, Telegram, LinkedIn (0.7.38) or a letter we wrote (its links end in ?via=mail). The marker pages carry only the
    analytics beacon; nothing about the reader is sent */
 function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counted on a page where an address is typed */ const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
@@ -6568,7 +6603,7 @@ function arrivals() {
   if (PRE) return;
   const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
   let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) { r = ""; }
-  const from = ["x", "tg", "mail"].includes(s) ? s : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
+  const from = ["x", "tg", "mail", "linkedin"].includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
   if (from) hit(`from/${from}`);
   if (s) { q.delete("via"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
 }
@@ -6664,6 +6699,7 @@ function renderView() {
     ${n ? (LIST ? groups() : D.early && cs.every((c) => D.early[c.id]) ? earlyTable(cs) : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
     <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
+  if (!PRE && !V) { document.title = title; document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => { m.content = title; }); } /* 0.7.38: a list the reader picked is named in the tab as in its heading (/compare/ does the same) */
 }
 
 /* /compare/ (any 2–4 chains, in the query: ?c=bitcoin,ethereum) and /compare/<a>-vs-<b>/ (every pair of the 20 largest) */
