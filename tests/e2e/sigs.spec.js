@@ -37,7 +37,7 @@ test.describe('Signature algorithms', () => {
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const sum = await page.locator('.sigs-sum').innerText();
-    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用的7个参数集都是非标准参数，目前没有已公开的攻击方法。$/ : /Default: Rainbow\. All 7 current parameter sets are non-standard; none has a published break\.$/);
+    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用7个参数集都是非标准参数，没有已公开的攻击。$/ : /Default: Rainbow\. All 7 current parameter sets are non-standard; none has a published break\.$/);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
