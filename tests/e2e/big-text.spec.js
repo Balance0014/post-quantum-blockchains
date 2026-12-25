@@ -44,3 +44,45 @@ for (const [mode, m] of MODES) {
     });
   }
 }
+
+// The header's buttons stay, on every kind of page, at every width, with the text as it is, at 150% and never under 24 px: the search was hidden at
+// 340 px and under (150% on a phone is 268 px), and on a computer bigger letters laid the menu over the site's name.
+const HEADS = ['', 'chains/bitcoin/', 'changes/', 'method/', 'compare/', 'make/', 'no-such-page/'];
+const lost = () => {
+  const W = document.documentElement.clientWidth, on = (e) => e && e.getClientRects().length > 0;
+  const all = [...document.querySelectorAll('.top .brand, .top nav.main :is(.ng-b, .ng-a), .top .tools > :is(a, button), .top .menu summary')].filter(on);
+  const bad = all.filter((e) => { const q = e.getBoundingClientRect(), hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return q.left < -1 || q.right > W + 1 || !(hit && (e === hit || e.contains(hit))); }).map((e) => `${e.id || e.className}: out or covered`);
+  const box = all.map((e) => [e.id || e.className, (e.querySelector('.bn') || e).getBoundingClientRect()]).filter(([, r]) => r.width > 2);
+  box.forEach(([a, p], i) => box.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) bad.push(`${a} lies on ${b}`); }));
+  if (document.querySelector('#hd-check') && !on(document.querySelector('#hd-check'))) bad.push('the search button is gone');
+  return bad;
+};
+
+for (const [mode, m] of [['text as it is', null], ['text at 150%', { k: 1.5, min: 0 }], ['no text under 24 px', { k: 1, min: 24 }]]) {
+  test(`the header keeps its buttons, ${mode}`, async ({ page, u, phone }) => {
+    test.skip(phone, 'sets its own widths');
+    test.setTimeout(120000);
+    const bad = [];
+    for (const p of HEADS) {
+      for (const w of [1280, 961, 768, 390, 320, 268]) {
+        // a load per width: the sizes set here are fixed ones, and would be carried from one layout into the next
+        await page.setViewportSize({ width: w, height: 800 });
+        await page.goto(u(p));
+        if (p !== 'no-such-page/') await page.locator('html[data-app="ready"]').waitFor({ state: 'attached' });
+        if (m) await page.evaluate(scale, m);
+        // a browser's own minimum leaves "font-size: 0" (the icon-only search button) alone; this stand-in does not
+        if (m && m.min && w <= 960) await page.evaluate(() => document.querySelectorAll('#hd-check, #hd-check *').forEach((e) => e.style.removeProperty('font-size')));
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        for (const x of await page.evaluate(lost)) bad.push(`/${p} ${w}: ${x}`);
+        // a header that took a second row: the phone menu opens under it, and its button still closes it
+        if (w === 390 && p !== 'no-such-page/') {
+          await page.locator('details.menu summary').click();
+          for (const x of await page.evaluate(lost)) bad.push(`/${p} ${w}, menu open: ${x}`);
+          await page.locator('details.menu summary').click();
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+}
+

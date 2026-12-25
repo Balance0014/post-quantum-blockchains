@@ -6144,7 +6144,11 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
    A 10 px probe is as tall as it is set when nothing enlarges it. */
 { const pr = document.createElement("span"); pr.setAttribute("aria-hidden", "true"); pr.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;font:10px/1 sans-serif;left:0;top:0";
   pr.textContent = "x"; document.body.appendChild(pr);
-  const bt = () => document.documentElement.classList.toggle("bt", pr.getBoundingClientRect().height > 14 || parseFloat(getComputedStyle(document.documentElement).fontSize) >= 24);
+  /* html.bx: the letters really are bigger (not only the root size): the header takes a second row on a computer. --hh follows a header that wrapped,
+     so the phone menu opens under it and not over its own button */
+  const bt = () => { const rs = document.documentElement, h = pr.getBoundingClientRect().height, hd = document.querySelector("header.top");
+    rs.classList.toggle("bt", h > 14 || parseFloat(getComputedStyle(rs).fontSize) >= 24); rs.classList.toggle("bx", h > 12);
+    rs.style.removeProperty("--hh"); if (hd && hd.offsetHeight > 64) rs.style.setProperty("--hh", `${hd.offsetHeight}px`); };
   bt(); addEventListener("resize", bt); }
 const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
