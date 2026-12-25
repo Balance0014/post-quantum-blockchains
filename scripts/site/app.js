@@ -1434,6 +1434,8 @@ const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
 /* a "·" right after a closing bracket in Chinese text stays on that line (a word joiner), so no line starts with it */
 const T = (o) => { const t = o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || "")); return lang === "zh" ? t.replace(/([）」』】》)\]])·/g, "$1\u2060·") : t; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* every box a reader types into (0.7.41): an iPhone's keyboard turned "usdt trc20" into "User trc20" and "trx" into "Tex" (tests/test_inputs.py) */
+const RAW = 'autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"';
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 /* a source link with no label of its own gets a plain name from its address, never the bare site name, so two sources
    on one site read differently (0.7.4 B12): a release, pull request, issue, commit or file on GitHub; a transaction or
@@ -3146,7 +3148,7 @@ function ddSelect(sel) {
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
       : opt(c, ++i)).join("");
     const many = sel.options.length > DD_FIND;
-    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" spellcheck="false">` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
@@ -3542,7 +3544,7 @@ function renderHome() {
   const H = D.head; /* the three figures, counted at build time by headline() in build_site.py, the same numbers as the README */
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
-  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}"><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
     <p class="check-x" id="check-x" role="status" hidden></p><p class="check-a"><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}</a></p></form>`; /* 0.7.41: the way to the address check stands under the box where a holder looks for a coin */
   /* 0.7.8 §五.4 (专页 12-10): the "6" opens the six chains right there (it used to jump 1,100 px down to the table); the table
      is one link further, and a line under the answer says how the 70, the 24 and the 107 relate */
@@ -3561,7 +3563,7 @@ function renderHome() {
       <div class="ch-top">${secH("chains", "", L("nav_chains"), "", `<span class="count h-n mono" id="count" role="status">${esc(tb.count)}</span>`)}
       <div class="seg dens" role="group" aria-label="${esc(L("dens"))}">${["c", "f"].map((v) => `<button type="button" data-dens="${v}" aria-pressed="${v === "c"}">${esc(L("dens_" + v))}</button>`).join("")}</div>
       <div class="toolbar">
-        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
+        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}" ${RAW}><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
         <div class="tb-acts">${shareMenu({ ...tableShareOpts(), label: L("sh_page"), live: true })}</div>
@@ -4212,7 +4214,7 @@ function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice, c]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${c ? chainLab(c) : esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk-w"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
     <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}" data-all="${all}"></ul>
     <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
 }
@@ -5016,7 +5018,7 @@ function renderDisclaimer() {
 /* 0.7.31: the address check's form (/quantum-address-check/), written into the page so it is there before any script; address.js
    answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
    can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it */
-const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who"><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
     <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}${lang === "zh" ? "" : " "}<a href="#privacy">${esc(u.whol)}</a></p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 const QL_IC = Object.fromEntries(Object.entries({
@@ -5969,7 +5971,7 @@ function renderDesigners() {
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
     <h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc hidden>${esc(L("dz_lede"))}</p>
     ${"" /* 0.7.8 (专页 12-10): the name search is the page's first tool, in a phone's first screen; results show in place under it */}
-    <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
+    <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" placeholder="${esc(L("dz_q_ph"))}" ${RAW}></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
     <div class="dz-std">${std.map(stdCard).join("")}${(P.more_std || []).map(moreCard).join("")}</div>
@@ -6511,7 +6513,7 @@ function renderVerify() {
   chrome("verify");
   put("app", () => `<div class="page"><article class="prose vf">
     <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
-    <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
+    <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" placeholder="v${esc(D.release.data_version)}-C03" ${RAW}>
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <div class="prose arch" id="vf-a" hidden></div>
     <h2 id="vf-w">${esc(L("vf_where"))}</h2><ul class="vf-w" aria-labelledby="vf-w">${L("vf_rows")(D.release.data_version).map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ul>
@@ -7030,7 +7032,7 @@ function renderCompare() {
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" placeholder="${esc(L("cmp_add"))}" list="cmp-list" ${RAW}></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
       <p class="note-small" id="cmp-full" role="status"${lost.length ? "" : " hidden"}>${lost.length ? esc(pickSay(lost.join(", "))) : ""}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
@@ -7272,17 +7274,17 @@ function renderMake() {
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
         <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${["stage", "event"].map((g) => { const fs = fl.filter((f) => f.kind === g); return fs.length ? `<optgroup label="${esc(L("mk_fl_g")[g])}">${fs.map((f) => { const c = D.chains.find((x) => x.id === f.id), nm = c ? name(c) : f.id, t = T(f);
           return `<option value="${esc(f.slug)}" data-c="${f.id}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date).replace(/ /g, "\u00a0")) : `${fmtDate(f.date)} · ${clipText(t, 68)}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
-        <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list"></label>
+        <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list" ${RAW}></label>
           <datalist id="mk-dz-list" lang="en">${mkDz().map((d) => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist><p class="note-small" id="mk-dz-n" role="status"></p></fieldset>
         <div id="mk-att-f" class="mk-two"><fieldset><legend>${esc(L("mk_range"))}</legend>${seg("range", ATT_RANGES, L("mk_ranges"), st.r)}</fieldset><fieldset><legend>${esc(L("mk_gran"))}</legend>${seg("gran", ATT_GRANS, L("mk_grans"), st.i)}</fieldset></div>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
-          <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
+          <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" placeholder="${esc(L("mk_pick"))}" list="mk-list" ${RAW}></label>
           <datalist id="mk-list">${mkOpts("")}</datalist><p class="note-small" id="mk-q-n" role="status"></p>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
         <fieldset id="mk-size-f"><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
         <fieldset id="mk-theme-f" hidden><legend>${esc(L("mk_theme"))}</legend>${seg("theme", MK.themes, L("mk_themes"), st.t)}</fieldset>
-        <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
+        <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" placeholder="@yourname" value="${esc(st.by)}" ${RAW}></label>
       </form>
       <div class="mk-out">
         <div class="mk-cv" id="mk-cv-box"><canvas id="mk-cv" width="1200" height="675" role="img" aria-label="${esc(L("mk_title"))}"></canvas><p class="mk-wait" id="mk-wait">${esc(L("mk_wait"))}</p><div class="mk-none" id="mk-none" role="status" hidden>${ICON_IMG}<b>${esc(L("mk_empty"))}</b><span id="mk-none-d"></span><button type="button" class="btn sm" id="mk-none-go">${esc(L("mk_go_pick"))} ↓</button></div></div>
@@ -7484,7 +7486,7 @@ const fdGo = (u) => { if (!u) return; fdClose(false, () => { location.href = u; 
 function fdBuild() {
   const d = document.createElement("div"); d.id = "fd"; d.hidden = true;
   setHTML(d, `<div class="fd-bg"></div><div class="fd-box" role="dialog" aria-modal="true" aria-labelledby="fd-t"><h2 class="vh" id="fd-t">${esc(L("fd_t"))}</h2>
-    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}"></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
+    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}" ${RAW}></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
     <ul class="check-l fd-l" id="fd-l" role="listbox" aria-label="${esc(L("fd_t"))}"></ul><p class="fd-k" aria-hidden="true">${esc(L("fd_keys"))}</p><p class="vh" id="fd-s" role="status" aria-live="polite"></p></div>`);
   document.body.appendChild(d);
   const inp = d.querySelector("#fd-q"), ul = d.querySelector("#fd-l");

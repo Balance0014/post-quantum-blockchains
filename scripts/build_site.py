@@ -4804,7 +4804,7 @@ def main():
         t, home = TEXT[l], path_for(l, '')
         return (f'<section class="nf-l" lang="{l}"{" hidden" if l == "zh" else ""}><h1>{esc(t["nf_h"])}</h1><p>{esc(t["nf_p"])}</p>'
                 f'<form class="nf-q" action="{home}" role="search" data-home="{home}"><label class="sr" for="nfq-{l}">{esc(t["nf_search"])}</label>'
-                f'<input id="nfq-{l}" name="q" type="search" placeholder="{esc(t["nf_search"])}" autocomplete="off">'
+                f'<input id="nfq-{l}" name="q" type="search" placeholder="{esc(t["nf_search"])}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">'
                 f'<button class="btn primary" type="submit">{esc(t["nf_go"])}</button></form>'
                 f'<p class="nf-r" role="status" aria-live="polite"></p>'
                 f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a></div></section>')

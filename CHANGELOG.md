@@ -30,6 +30,7 @@ The address check answers for 25 chains instead of 2. The day beside each stage 
 **Changed: search**
 
 - A search never opens a chain for the name of a coin that is not one. 泰达币 (USDT) opened Cardano. Such a coin is named, with the reason it is not listed.
+- What is typed stays as typed. An English iPhone keyboard turned "usdt trc20" into "User trc20" in every box but the address check's.
 - Traditional Chinese characters, "$BTC" and "USDT TRC20" are understood: the second opens TRON, where that USDT is held. "bitcoin" no longer lists Litecoin.
 - A chain that a filter hides is said to be in the table, with a button that takes the filter off.
 
