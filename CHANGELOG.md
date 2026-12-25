@@ -23,21 +23,25 @@ Three people who had not worked on the site read it page by page on 25 December 
 
 - Share images use the same stage names as the site, name the chains they count, and give every step its date.
 - /verify/ says which images carry a number and where it is.
+- Charts saved as PNG: in Chinese the words came out as empty boxes, and on the timeline the names of the first chains stood on each other. Both are fixed; a picture whose fonts are missing is no longer published.
+- Milestones page: where dots stand close together, the card is that of the nearest dot.
 
 **Added**
 
 - Did AI break Bitcoin's signatures: the UK (NCSC) and German (BSI) statements of 2 and 3 December.
 - Quantum threat: payments waiting to confirm, and the week in which 341,000 BTC left exposed addresses.
-- Stage rules: three sentences that write down what was already applied, on chains without signatures, on lock scripts, and on what makes a testnet public. No stage changes.
+- Stage rules: seven sentences that write down what was already applied: chains without signatures, lock scripts, what makes a testnet public, one coin on two chains, funds of some kinds only, hybrid signatures, and what counts at stages 1 and 2. No stage changes.
+- Chain pages: a row of the signature table can link to the page that proves its day ("Source of the date").
 
 **Data**
 
+- 43 chains that can be used on mainnet (11 of them pending listing): every date was read again at its source. 19 chains have a correction, 7 of them a date; each is listed on the Updates page. No stage changes.
 - Official timeline: the UK and German statements of December 2026, and the EU Quantum Act proposal.
 - Bitcoin: the figure for exposed coins in the week to 6 December.
 
 **For developers**
 
-- New tests: a chain has the same stage on every page; a page may not say "not found" where the data has a date; a small card says the same after a second as at first; no name is written into a chart and then hidden; nothing in a chart is drawn outside its card.
+- New tests: a chain has the same stage on every page; a page may not say "not found" where the data has a date; a small card says the same after a second as at first.
 
 ## 0.7.38 — December 25, 2026
 

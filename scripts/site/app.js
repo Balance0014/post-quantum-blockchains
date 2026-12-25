@@ -4631,11 +4631,12 @@ const METHOD = {
   en: {
     title: "Method", lede: "How each stage is decided. The question: can a holder sign with a post-quantum key today?",
     scale_h: "The six stages", cols: ["Stage", "What it means", "Example"],
+    s12_p: "Stages 1 and 2 count any post-quantum work on the chain's own protocol, encryption and node connections included.",
     ans_p: "A chain page opens with one word from its stage: Yes at stage 5, Partly at stage 4, Not yet below that. At stage 5 the word is also Partly while the chain still accepts keys on publicly broken parameters.",
     rules_h: "Stage rules",
     rules: [
-      "A chain gets the highest stage that primary sources support on the check date.",
-      "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. On chains without signatures, proving knowledge of a secret behind a hash inside a hash-based proof (Neptune Cash, Neptune Privacy) counts as authorizing a spend.",
+      "A chain gets the highest stage that primary sources support on the check date. Where one coin runs on two chains, the stage is the higher of the two and the basis sentence names the chain (Cronos). Where only some kinds of funds can use it, the page says which (Zcash).",
+      "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. On chains without signatures, proving knowledge of a secret behind a hash inside a hash-based proof (Neptune Cash, Neptune Privacy) counts as authorizing a spend. A hybrid signature counts when the post-quantum part must be valid for the transfer to pass (QuantumCoin).",
       "Third-party wallets, vaults and contracts are listed but do not change a chain's stage. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it. The chain's page names the author and whether it is audited. The same holds where every coin is guarded by a lock script and the protocol has no built-in signature (Nervos CKB): a post-quantum lock published by the chain's own core team and deployed on mainnet counts.",
       "Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
       "A public testnet is any test network of this chain's protocol that its core developers, foundation or a main client team run and that anyone can use without asking (a public endpoint, and a faucet or node software to join), whether it is the chain's standing testnet or one set up for the post-quantum work; a devnet open only to client teams, a local network, and a contract or account module deployed on a testnet are not. A stage 3 rating stands while the project keeps running such a network, that one or its successor, and the basis sentence of each chain names the network and says what kind it is. When such a network ends, the chain's page says so from that day; if the project opens no successor within 30 days, the rating goes back to what the remaining evidence supports. A person decides; no rating drops by itself. What counts is whether anyone can join and use it, not its name: a network called a devnet with a public endpoint and a faucet is a public testnet.",
@@ -4714,11 +4715,12 @@ const METHOD = {
   zh: {
     title: "方法说明", lede: "每个阶段如何判定。评的是一个问题：持币人今天能不能用抗量子密钥签名？",
     scale_h: "六个阶段", cols: ["阶段", "含义", "例子"],
+    s12_p: "阶段 1、2 算这条链自己协议上的任何抗量子工作，加密和节点连接也算。",
     ans_p: "每条链的页面开头用一个词回答能不能抗量子，由阶段决定：阶段 5 是「能」，阶段 4 是「部分能」，更低是「还不能」。阶段 5 的链如果仍接受用已公开攻破的参数生成的密钥，也答「部分能」。",
     rules_h: "阶段判定规则",
     rules: [
-      "按核对当日原始出处能支持的最高阶段评定。",
-      "阶段 3 至 5 要求能以抗量子签名授权转账。仅隐藏公钥，或让资产将来可以恢复，会被记录，但最高只评定阶段 2。没有签名的链，用哈希类证明来证明自己知道哈希背后的秘密（Neptune Cash、Neptune Privacy），也算授权转账。",
+      "按核对当日原始出处能支持的最高阶段评定。一个币有两条链的，按走得更远的那条算，依据里写明是哪条（Cronos）。只有一部分资金能用的，页面写明是哪些（Zcash）。",
+      "阶段 3 至 5 要求能以抗量子签名授权转账。仅隐藏公钥，或让资产将来可以恢复，会被记录，但最高只评定阶段 2。没有签名的链，用哈希类证明来证明自己知道哈希背后的秘密（Neptune Cash、Neptune Privacy），也算授权转账。混合签名里，抗量子那部分必须验过转账才放行的，算（QuantumCoin）。",
       "第三方钱包、保险库和合约只做记录，不影响链的阶段。唯一例外：如果一条链的每个账户都是合约、协议本身没有内置账户签名（如 Starknet），那么主网上已声明的抗量子账户类计入阶段，不论作者是谁；该链页面会写明作者和是否经过审计。每枚币都由锁脚本看管、协议里没有内置签名的链（Nervos CKB）也一样：官方核心团队发布、已部署上主网的抗量子锁脚本算数。",
       "计划和目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。",
       "公共测试网是指：跑这条链自己的协议，由核心开发者、基金会或主要客户端团队运行，任何人不用申请就能用的测试网（有公开接口，并有水龙头或能加入的节点软件）。它可以是这条链常设的测试网，也可以是专为抗量子工作搭的。只对客户端团队开放的开发网、本地网络，以及部署在测试网上的合约或账户模块，都不算。项目还在运行这样的网络（原来那个或它的后继），阶段 3 就成立；每条链的依据里写明是哪个网络、属于哪一种。这样的网络结束后，链的页面从当天起写明；项目 30 天内没有开出后继网络的，阶段退回到其余证据能支持的位置。由人来判断，阶段不会自动下调。看的是谁都能不能进来用，不看叫什么：名字叫开发网、但有公开接口和水龙头的，就是公开测试网。",
@@ -4851,7 +4853,7 @@ function howHTML() {
     <h1>${esc(M.title)}</h1>
     <p class="lede" data-desc>${esc(M.lede)}</p>
     ${tocNav(toc.map(([id, k]) => [id, M[k] || L(k)]))}
-    ${foldMethod(`${H("stages", "scale_h")}${table(M.cols, stages)}<p>${esc(M.ans_p)}</p>
+    ${foldMethod(`${H("stages", "scale_h")}${table(M.cols, stages)}<p>${esc(M.s12_p)}</p><p>${esc(M.ans_p)}</p>
     ${H("rules", "rules_h")}${ul(M.rules, "rule")}
     ${H("stage-evidence", "ev_h")}<p>${esc(M.ev_p)}</p>${table(M.ev_cols, M.ev_rows.map((r, i) => `<tr><td>${badge(i + 1)}</td>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join(""))}<p>${esc(M.ev_note)}</p>
     ${H("categories", "cat_h")}<p>${esc(M.cat_p)}</p>${table(M.cat_cols, CATS.map((k) => `<tr><td>${esc(L("cat")[k])}</td><td>${esc(DF.cat[k])}</td><td class="mono">${k === "needs_upgrade" ? "0–5" : k === "native" ? "5" : "0–3"}</td><td class="mono">${D.head ? D.head.cats[k] : ""}</td></tr>`).join(""))}
@@ -6241,6 +6243,13 @@ TIP.copy = (el, text, done, selectEl) => {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, pick); else pick();
 };
 const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]");
+/* 0.7.39: marks that stand closer together than their targets are wide: the one whose centre is nearest is the one meant, for the card and for the link. The last
+   drawn used to win, so pointing at one chain at the top of the line showed its neighbour */
+const nearMark = (e) => { const a = e.target.closest && e.target.closest(".cum .pt, .of-n"); if (!a) return null; let n = a, d = 1e9;
+  for (const p of a.parentElement.children) if (p.className.split(" ")[0] === a.className.split(" ")[0]) { const r = p.getBoundingClientRect(), q = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (q < d) { d = q; n = p; } }
+  return n; };
+const nearUp = (e) => { const n = nearMark(e); if (!n || n.classList.contains("near")) return; for (const p of n.parentElement.querySelectorAll(".near")) p.classList.remove("near"); n.classList.add("near"); };
+document.addEventListener("pointermove", nearUp, { passive: true }); document.addEventListener("pointerdown", nearUp, true);
 document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; }, true);
 let tipT; /* 0.7.24: while a chain's hover card is open, a tip the pointer crosses on its way to the card waits 300 ms and gives way if the pointer reaches the card */
 document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (!t || pinned || touch) return; clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) { tipT = setTimeout(() => { if (!pop.matches(":hover")) showPop(t); }, 300); return; } showPop(t); });
@@ -6251,9 +6260,10 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest(".term");
   if (t) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); return; }
   /* on a touch screen the first tap on a chart mark shows its values; a second tap on a link opens it */
-  const d = touch && e.target.closest("[data-tip], [data-card]");
+  const m1 = touch && nearMark(e), d = m1 && m1.dataset.card ? m1 : touch && e.target.closest("[data-tip], [data-card]");
   if (d && !d.matches("button")) {
     if (pinned !== d) { e.preventDefault(); e.stopPropagation(); pin(d, true); return; }
+    if (d === m1 && !d.contains(e.target)) { e.preventDefault(); location.href = d.href; return; }
     if (!d.matches("a[href]")) { e.preventDefault(); hidePop(); return; }
   }
   if (!e.target.closest("#pop")) hidePop();

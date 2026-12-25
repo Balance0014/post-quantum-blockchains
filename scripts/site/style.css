@@ -396,7 +396,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum svg path{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .cum svg path.area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
 .cum .pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
-.cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
+.cum .pt.near,a.of-n.near{z-index:3}.cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
 .cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
 .cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}@media (hover:hover){.cum .pt:hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}}
 @media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:76px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2}}
