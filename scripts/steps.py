@@ -8,7 +8,7 @@ A row is one step, or several steps that have nothing of their own to say:
          timeline below holds entries of that kind, all of them later than the step after it
   now    the present step: its day and the sentence the stage rests on
   next   the step after it: what is missing, and the date somebody gave for it
-  later  the steps after that
+  later  the steps after that; a date somebody gave stands on the step it is for (0.7.41: "contracts on mainnet in January" stood under Testnet)
 `python3 -B scripts/steps.py` prints every chain's rows (TSV)."""
 import calendar
 import datetime as dt
@@ -60,7 +60,7 @@ def span(d):
 
 
 # 0.7.39: a date for a paper is not a date for a launch (Bitcoin's stood in the row of the testnet step)
-ONLY = {'proposal': {'en': 'a proposal only, not a launch', 'zh': '只到提案，不是上线'}, 'roadmap': {'en': 'a roadmap only, not a launch', 'zh': '只到路线图，不是上线'}}
+ONLY = {'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
 
 
 def say_target(d, lang):
@@ -82,6 +82,15 @@ def targets_of(rec, today):
         out.append({'when': t.get('say') or {l: say_target(t['date'], l) for l in ('en', 'zh')}, 'en': t['en'], 'zh': t['zh'], 'by': t.get('by') or SET_BY[t['set_by']],
                     'url': t['url'], 'due': t['due'], **({'only': ONLY[t['due']]} if t['due'] in ONLY else {}), 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
     return sorted(out, key=lambda t: (t['to'], t['from']))
+
+
+LEVEL = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+
+
+def step_of_target(due, stage):
+    """The step a published date stands on: the one it is for. A date for a step the chain has already reached (one more proposal, a vote)
+    is for what comes next, and says itself that it is no launch (ONLY)."""
+    return max(LEVEL[due], stage + 1)
 
 
 def undated(text, d, lang):
@@ -111,7 +120,7 @@ def basis_day(c, rec, basis_src):
     if (rec.get('now') or {}).get('date'):
         return rec['now']['date']
     urls = {basis_src, *(p['url'] for p in c.get('basis_parts') or [])}
-    return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}), default=None)
+    return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & cited(m)), default=None)
 
 
 # the kind of timeline entry that is a step's own: what a step without a day in data/steps.json falls back on
@@ -161,14 +170,49 @@ def rows_of(c, rec, native, basis_src, today):
     close()
     d = basis_day(c, rec, basis_src)
     own = rec.get('now') or {}
+    # 0.7.41: the source beside a day is the record of that day (Kaspa's day in October opened a roadmap of December). A sentence of its own is
+    # about that record and cites it; the stage sentence keeps its own source, and the day has a link beside it, as at stages 4 and 5
+    day_src = own.get('url') if 0 < s < 4 else None
     parts = [] if own.get('zh') else [{l: undated(p[l], d, l) for l in ('en', 'zh')} | {'url': p['url'], 'label': p.get('label')} for p in c.get('basis_parts') or []]
     rows.append({'k': 'now', 'lv': [s], 'date': d, 'since': (c.get('pq_mainnet_since') or {}).get('basis') if s >= 4 else None, 'looked': s == 0,
-                 'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')}]})
+                 'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | (
+                     {'url': day_src, 'label': None} if day_src and own.get('zh') else {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')})],
+                 **({'day_url': day_src} if day_src and not own.get('zh') else {})})
     if s < 5:
-        rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': targets_of(rec, today), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url')})
-        if s < 4:
-            rows.append({'k': 'later', 'lv': list(range(s + 2, 6))})
+        at = {}
+        for t in targets_of(rec, today):
+            at.setdefault(step_of_target(t['due'], s), []).append(t)
+        rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': at.get(s + 1, []), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url'),
+                     **({'after': True} if at and s + 1 not in at else {})})
+        for lv in range(s + 2, 6):
+            if lv in at:
+                rows.append({'k': 'later', 'lv': [lv], 'targets': at[lv]})
+            elif rows[-1]['k'] == 'later' and 'targets' not in rows[-1]:
+                rows[-1]['lv'].append(lv)
+            else:
+                rows.append({'k': 'later', 'lv': [lv]})
+        for r in rows:  # a step alone with no date says what it takes (the last one has a line of its own); several share one row and are only named
+            if r['k'] == 'later' and 'targets' not in r and len(r['lv']) == 1 and r['lv'][0] < 5:
+                r['need'] = NEED[r['lv'][0] - 1]
     return rows
+
+
+def cited(m):
+    return {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}
+
+
+def day_errors(c, now):
+    """A day of the present step and the source shown beside it have to be one record (stages 1 to 3; later the day is mainnet's)."""
+    day, url = now.get('date'), now.get('url')
+    if url and not (day and 0 < c['stage'] < 4):
+        return ['url goes with a date, at stages 1 to 3']
+    if url and not any(m.get('date') == day and m.get('source_url') == url for m in c.get('milestones') or []):
+        return ['url rests on a milestone of data/chains.json (same date and source_url)']
+    if day and not url and 0 < c['stage'] < 4:
+        shown = {(c.get('basis_cite') or {}).get('url'), *([] if now.get('zh') else [p['url'] for p in c.get('basis_parts') or []])}
+        if not any(m.get('date') == day and shown & cited(m) for m in c.get('milestones') or []):
+            return [f'the source shown is not a record of {day}: give the url of the milestone of that day']
+    return []
 
 
 def errors(doc, chains):
@@ -187,8 +231,9 @@ def errors(doc, chains):
                 out.append(f'{cid}.path.{lv}: one sentence in each language')
             if not any(m.get('date') == p.get('date') and m.get('source_url') == p.get('url') for m in c.get('milestones') or []):
                 out.append(f'{cid}.path.{lv}: rests on a milestone of data/chains.json (same date and source_url)')
-        if 'now' in r and not (set(r['now']) <= {'date', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
-            out.append(f'{cid}.now: a date, a sentence in both languages, or both')
+        if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
+            out.append(f'{cid}.now: a date, a sentence in both languages, or both; url is the record of that day')
+        out += [f'{cid}.now: {x}' for x in day_errors(c, r.get('now') or {})]
         if 'need' in r and not both(r['need']):
             out.append(f'{cid}.need: both languages')
         if 'need' in r and len(r['need']['zh']) > 40:
@@ -264,6 +309,8 @@ NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
 OTHER_CODE = {'en': 'None for signatures; other code on its page', 'zh': '没有管签名的；别的代码见链页'}
 NO_PROPOSAL = {'en': 'No formal proposal; drafts on its page', 'zh': '没有正式提案；相关文件见链页'}
 NO_DATE = {'en': 'No published date found', 'zh': '没查到公布的日期'}
+# 0.7.41: a chain that has said it is working on this and gave no day. Not "a plan without a date": some of them have no plan yet
+NO_ANNOUNCED = {'en': 'No date announced', 'zh': '还没公布日期'}
 
 
 def contract_checks(stage, rec, algo=None):
@@ -288,7 +335,7 @@ def goal_of(rec, lang, today):
     t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
     if t:
         return {'t': t['when'][lang], 's': t[lang] + ((f"（{t['only'][lang]}）" if lang == 'zh' else f" ({t['only'][lang]})") if t.get('only') else ''), 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
-    return {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
+    return {'t': NO_ANNOUNCED[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
 
 
 def ladder(rows, day=lambda r: r.get('date')):

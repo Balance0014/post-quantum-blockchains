@@ -1,5 +1,5 @@
 {
- "note": "Every case of the address check with the expected result and its evidence. Only addresses that are already widely published. Answers recorded by: node scripts/address_live.js --record",
+ "note": "Every case of the address check with the expected result and its evidence. Only addresses that are already widely published, or made for the test (the private key was never kept). \"as\": the chain a reader presses when the text is an address on two of them; \"probe\": the case that asks this chain's services in the daily check. Answers recorded by: node scripts/address_live.js --record",
  "cases": [
   {
    "id": "p2pk-genesis",
@@ -19,12 +19,12 @@
    "input": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
    "what": "Block 9 address, sender of the first Bitcoin payment (block 170)",
    "expect": {
-    "k": "hidden",
-    "vis": false,
-    "early": true
+    "k": "p2pk",
+    "vis": true
    },
-   "why": "Its key is on chain in P2PK outputs, which the sources do not list under the 1… address: the result must carry the early-payment note",
-   "src": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16"
+   "why": "Its key is on chain in P2PK outputs, which the Esplora servers do not list under the 1… address; SoChain does",
+   "src": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+   "live": true
   },
   {
    "id": "p2pkh-spent-coins",
@@ -56,8 +56,7 @@
    "what": "Burn address, spelled out by hand; received only",
    "expect": {
     "k": "hidden",
-    "vis": false,
-    "early": true
+    "vis": false
    },
    "why": "No known key; nothing can spend from it",
    "src": "https://mempool.space/address/1BitcoinEaterAddressDontSendf59kuE"
@@ -68,8 +67,7 @@
    "what": "P2PKH form of BIP-360's example P2WPKH address; no history",
    "expect": {
     "k": "unused",
-    "vis": false,
-    "early": true
+    "vis": false
    },
    "why": "No output on either source",
    "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
@@ -97,7 +95,8 @@
     "keys": 1
    },
    "why": "The spend's redeem script is P2WPKH and its witness holds the key; the hashes match",
-   "src": "https://mempool.space/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+   "src": "https://mempool.space/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+   "as": "btc"
   },
   {
    "id": "p2sh-received",
@@ -108,7 +107,8 @@
     "vis": false
    },
    "why": "No known script hashes to zero, so nothing can spend from it",
-   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0016.mediawiki"
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0016.mediawiki",
+   "as": "btc"
   },
   {
    "id": "p2sh-unused",
@@ -119,7 +119,8 @@
     "vis": false
    },
    "why": "No output on either source",
-   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+   "src": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+   "as": "btc"
   },
   {
    "id": "p2sh-nokey",
@@ -130,7 +131,8 @@
     "vis": null
    },
    "why": "The published script compares two hashes; it holds no key",
-   "src": "https://bitcointalk.org/index.php?topic=293382.0"
+   "src": "https://bitcointalk.org/index.php?topic=293382.0",
+   "as": "btc"
   },
   {
    "id": "p2wpkh-spent-coins",
@@ -294,15 +296,15 @@
   },
   {
    "id": "eth-never-sent",
-   "input": "0x000000000000000000000000000000000000dEaD",
+   "input": "0xdEAD000000000000000042069420694206942069",
    "live": true,
-   "what": "Burn address; received only",
+   "what": "A burn address that is not the usual one; received only",
    "expect": {
     "k": "hidden",
     "vis": false
    },
    "why": "Transaction count zero on Ethereum and six other networks",
-   "src": "https://etherscan.io/address/0x000000000000000000000000000000000000dEaD"
+   "src": "https://etherscan.io/address/0xdEAD000000000000000042069420694206942069"
   },
   {
    "id": "eth-other-network",
@@ -456,10 +458,782 @@
   },
   {
    "id": "other-coin",
-   "input": "LM2WMpR1Rp6j3Sa59cMXMs1SPzj9eXpGc1",
-   "what": "A Litecoin address",
+   "input": "RXissueAssetXXXXXXXXXXXXXXXXXhhZGt",
+   "what": "A Ravencoin address: a chain that is not covered",
    "expect": {
     "k": "err:other",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "eth-burn",
+   "input": "0x000000000000000000000000000000000000dEaD",
+   "what": "The usual burn address",
+   "expect": {
+    "k": "burn",
+    "vis": null
+   },
+   "why": "Nobody chose it from a key: no private key exists for it, and nothing is asked",
+   "src": "https://etherscan.io/address/0x000000000000000000000000000000000000dEaD"
+  },
+  {
+   "id": "ltc-spent",
+   "input": "LfPt4mh2qw5oiCWBXj86M9bgtGpcpGkcUv",
+   "live": true,
+   "probe": "Litecoin",
+   "what": "Litecoin, spent from many times",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "A P2PKH spend shows the key",
+   "src": "https://litecoinspace.org/address/LfPt4mh2qw5oiCWBXj86M9bgtGpcpGkcUv"
+  },
+  {
+   "id": "ltc-received",
+   "input": "ltc1q04nr76a9kqu6aemv2j3gy7alnqan9fpmxv9s6w",
+   "what": "Litecoin, received once",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "No spend in either source",
+   "src": "https://litecoinspace.org/address/ltc1q04nr76a9kqu6aemv2j3gy7alnqan9fpmxv9s6w"
+  },
+  {
+   "id": "ltc-unused",
+   "input": "LduVE2zrC6aYbmSM8xhmKMJaon1tnugwib",
+   "what": "Litecoin, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "Never seen on chain",
+   "src": "https://litecoinspace.org/address/LduVE2zrC6aYbmSM8xhmKMJaon1tnugwib"
+  },
+  {
+   "id": "ltc-script",
+   "input": "ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh",
+   "what": "Litecoin, a P2WSH script that was spent",
+   "expect": {
+    "k": "script",
+    "vis": true
+   },
+   "why": "The witness script hashes to the address and holds the keys",
+   "src": "https://litecoinspace.org/address/ltc1qkt8llsx0mc54lf8e03hcx3rjthdgkchggwctsgafwp69pzkl6p8sh398eh"
+  },
+  {
+   "id": "ltc-old-3",
+   "input": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+   "as": "ltc",
+   "what": "A 3… address read as Litecoin",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "The same text is MBA4… on Litecoin: the reader chooses the chain",
+   "src": "https://litecoinspace.org/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"
+  },
+  {
+   "id": "doge-spent",
+   "input": "D9KcZ3yGFCoc3FA1kFc6tFk7yAeS6jHANb",
+   "live": true,
+   "probe": "Dogecoin and Zcash",
+   "what": "Dogecoin, spent from",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "A P2PKH spend shows the key",
+   "src": "https://sochain.com/address/DOGE/D9KcZ3yGFCoc3FA1kFc6tFk7yAeS6jHANb"
+  },
+  {
+   "id": "doge-received",
+   "input": "D59dre2oAFac8UYqwrSCC4rcQapcC2PQA5",
+   "what": "Dogecoin, in Binance's list of reserves; received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "Two receipts, no spend",
+   "src": "https://sochain.com/address/DOGE/D59dre2oAFac8UYqwrSCC4rcQapcC2PQA5"
+  },
+  {
+   "id": "doge-unused",
+   "input": "DPpdW5dfQrEmsxvnhQi2b6QRUhNv1pxHnw",
+   "what": "Dogecoin, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "Never seen on chain",
+   "src": "https://sochain.com/address/DOGE/DPpdW5dfQrEmsxvnhQi2b6QRUhNv1pxHnw"
+  },
+  {
+   "id": "doge-script",
+   "input": "9y8WDTKcBrzKPuun9dsDsbnFrZ6SJCxSxc",
+   "what": "Dogecoin, a script that was spent",
+   "expect": {
+    "k": "unread",
+    "vis": null
+   },
+   "why": "The spend published the script; the source does not give its keys",
+   "src": "https://sochain.com/address/DOGE/9y8WDTKcBrzKPuun9dsDsbnFrZ6SJCxSxc"
+  },
+  {
+   "id": "dash-spent",
+   "input": "XyMvBNVsBAfM4Er1pWUVuyLP5UgyJX6hcR",
+   "probe": "Dash",
+   "what": "Dash, spent from",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "More came in than is left",
+   "src": "https://insight.dash.org/insight/address/XyMvBNVsBAfM4Er1pWUVuyLP5UgyJX6hcR"
+  },
+  {
+   "id": "dash-unused",
+   "input": "XuNNo5Lv59Z5VuLmpi2gtrvcRuEJhPtUG5",
+   "what": "Dash, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "Never seen on chain",
+   "src": "https://insight.dash.org/insight/address/XuNNo5Lv59Z5VuLmpi2gtrvcRuEJhPtUG5"
+  },
+  {
+   "id": "zec-spent",
+   "input": "t1ZphbFX8wuykKrGmES4whnk3JToZamGWwm",
+   "what": "Zcash, a transparent address that was spent from",
+   "expect": {
+    "k": "spent",
+    "vis": true
+   },
+   "why": "A P2PKH spend shows the key",
+   "src": "https://blockchair.com/zcash/address/t1ZphbFX8wuykKrGmES4whnk3JToZamGWwm"
+  },
+  {
+   "id": "zec-unused",
+   "input": "t1cZ8yA7A5m85wbo5uFXbB9LjrDqhRVQf2A",
+   "what": "Zcash, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "Never seen on chain",
+   "src": "https://blockchair.com/zcash/address/t1cZ8yA7A5m85wbo5uFXbB9LjrDqhRVQf2A"
+  },
+  {
+   "id": "zec-script",
+   "input": "t3gTjgtuCZ7sc8R4E1VTWVVEGCGhoqoEpix",
+   "what": "Zcash, a script that was spent",
+   "expect": {
+    "k": "unread",
+    "vis": null
+   },
+   "why": "The spend published the script; the source does not give its keys",
+   "src": "https://blockchair.com/zcash/address/t3gTjgtuCZ7sc8R4E1VTWVVEGCGhoqoEpix"
+  },
+  {
+   "id": "xrp-sent",
+   "input": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
+   "live": true,
+   "probe": "XRP Ledger",
+   "what": "XRP Ledger, a Binance account",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "It signed its own transactions",
+   "src": "https://livenet.xrpl.org/accounts/rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh"
+  },
+  {
+   "id": "xrp-deleted",
+   "input": "r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1",
+   "what": "XRP Ledger, an account that sent and was then deleted",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "Its own transactions stay in the history",
+   "src": "https://livenet.xrpl.org/accounts/r9DrCCTwNEvCBNV7BZfc98X1onML9tCCa1"
+  },
+  {
+   "id": "xrp-received",
+   "input": "r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH",
+   "what": "XRP Ledger, received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "Its Sequence is still the one it was created with",
+   "src": "https://livenet.xrpl.org/accounts/r74KbEMFRAoBocX6e4w9s8ffCsYTwaZFH"
+  },
+  {
+   "id": "xrp-unused",
+   "input": "rKgXxF6pfSLVLxkBxF57sLNFbZeccM9H5e",
+   "what": "XRP Ledger, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "actNotFound and no history",
+   "src": "https://livenet.xrpl.org/accounts/rKgXxF6pfSLVLxkBxF57sLNFbZeccM9H5e"
+  },
+  {
+   "id": "trx-sent",
+   "input": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK",
+   "live": true,
+   "probe": "TRON",
+   "what": "TRON, in Binance's list of reserves",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "latest_opration_time is set by its own transactions only",
+   "src": "https://tronscan.org/#/address/TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTK"
+  },
+  {
+   "id": "trx-received",
+   "input": "TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5",
+   "what": "TRON, received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "The account exists and has no latest_opration_time",
+   "src": "https://tronscan.org/#/address/TDtfu2jg6jjKouWp2BTiytjWtwmcb27AY5"
+  },
+  {
+   "id": "trx-unused",
+   "input": "TUejxt4kGATSW8opZ6NBZUvxWMPvuHR7B8",
+   "what": "TRON, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "Both services return an empty account",
+   "src": "https://tronscan.org/#/address/TUejxt4kGATSW8opZ6NBZUvxWMPvuHR7B8"
+  },
+  {
+   "id": "trx-contract",
+   "input": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "what": "TRON, Tether's token contract",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "type is Contract",
+   "src": "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+  },
+  {
+   "id": "trx-handed",
+   "input": "TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u",
+   "what": "TRON, an account whose owner permission lists other keys",
+   "expect": {
+    "k": "handed",
+    "vis": true
+   },
+   "why": "It sent before; its own key is no longer among the owners",
+   "src": "https://tronscan.org/#/address/TNV5tJKxMhtwF4cS7poSXf47mQb1gqoz3u"
+  },
+  {
+   "id": "ton-sent",
+   "input": "UQBeWOtxZ5KWUWVUbOtklF11_eG1AXHtxxrlCxpN5ZWWiR_A",
+   "live": true,
+   "probe": "TON",
+   "what": "TON, a wallet that is deployed",
+   "expect": {
+    "k": "stored",
+    "vis": true
+   },
+   "why": "get_public_key returns the key",
+   "src": "https://tonviewer.com/UQBeWOtxZ5KWUWVUbOtklF11_eG1AXHtxxrlCxpN5ZWWiR_A"
+  },
+  {
+   "id": "ton-unused",
+   "input": "UQDM7FUwgsa29wuWJkSQMpiKUr5kpKW8KKvS7zf3eFSu-FK_",
+   "what": "TON, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "uninitialized, no balance, no transaction",
+   "src": "https://tonviewer.com/UQDM7FUwgsa29wuWJkSQMpiKUr5kpKW8KKvS7zf3eFSu-FK_"
+  },
+  {
+   "id": "ton-contract",
+   "input": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+   "what": "TON, Tether's token contract",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "No get_public_key, not a wallet",
+   "src": "https://tonviewer.com/EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs"
+  },
+  {
+   "id": "apt-sent",
+   "input": "0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00",
+   "as": "apt",
+   "live": true,
+   "probe": "Aptos",
+   "what": "Aptos, in Binance's list of reserves",
+   "expect": {
+    "k": "sent",
+    "vis": true
+   },
+   "why": "sequence_number above 0",
+   "src": "https://explorer.aptoslabs.com/account/0x5bd7de5c56d5691f32ea86c973c73fec7b1445e59736c97158020018c080bb00?network=mainnet"
+  },
+  {
+   "id": "apt-zero",
+   "input": "0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed",
+   "as": "apt",
+   "what": "Aptos, sequence_number 0 with a balance",
+   "expect": {
+    "k": "unsure",
+    "vis": null
+   },
+   "why": "Orderless transactions do not move the number (AIP-123): 0 proves nothing",
+   "src": "https://explorer.aptoslabs.com/account/0x109904acc44e8ef4c3808d9abf6284e7cc68de168d9a02763e088a78498f86ed?network=mainnet"
+  },
+  {
+   "id": "apt-rekey",
+   "input": "0x9a77147bad715dcfa5899c591e37310a0e587b05d4ad96d59db310c0d1cf36e5",
+   "as": "apt",
+   "what": "Aptos, an account whose key was changed",
+   "expect": {
+    "k": "rekey",
+    "vis": true
+   },
+   "why": "authentication_key is not the address",
+   "src": "https://explorer.aptoslabs.com/account/0x9a77147bad715dcfa5899c591e37310a0e587b05d4ad96d59db310c0d1cf36e5?network=mainnet"
+  },
+  {
+   "id": "apt-system",
+   "input": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "as": "apt",
+   "what": "Aptos, the framework account",
+   "expect": {
+    "k": "prog",
+    "vis": null
+   },
+   "why": "No key; nothing is asked",
+   "src": "https://explorer.aptoslabs.com/account/0x0000000000000000000000000000000000000000000000000000000000000001?network=mainnet"
+  },
+  {
+   "id": "xtz-sent",
+   "input": "tz1WMUrSiFpbmNSABtHdDUh8D7JJnspbDAao",
+   "live": true,
+   "probe": "Tezos",
+   "what": "Tezos, revealed",
+   "expect": {
+    "k": "stored",
+    "vis": true
+   },
+   "why": "revealed is true",
+   "src": "https://tzkt.io/tz1WMUrSiFpbmNSABtHdDUh8D7JJnspbDAao"
+  },
+  {
+   "id": "xtz-emptied",
+   "input": "tz1Maw221b2vH7KSgiWSSP4sZQaYxqK8RqEz",
+   "what": "Tezos, revealed and then emptied",
+   "expect": {
+    "k": "stored",
+    "vis": true
+   },
+   "why": "revealed is false again, numReveals is not 0",
+   "src": "https://tzkt.io/tz1Maw221b2vH7KSgiWSSP4sZQaYxqK8RqEz"
+  },
+  {
+   "id": "xtz-received",
+   "input": "tz1iuiRzCwm2s8HXN72jHj3LfY5VsCeeX8Vb",
+   "what": "Tezos, received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "numReveals 0",
+   "src": "https://tzkt.io/tz1iuiRzCwm2s8HXN72jHj3LfY5VsCeeX8Vb"
+  },
+  {
+   "id": "xtz-unused",
+   "input": "tz1eKZewZEk25meNSKULn25SGTVZxpJcwHrr",
+   "what": "Tezos, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "type is empty",
+   "src": "https://tzkt.io/tz1eKZewZEk25meNSKULn25SGTVZxpJcwHrr"
+  },
+  {
+   "id": "xtz-contract",
+   "input": "KT1WBLrLE2vG8SedBqiSJFm4VVAZZBytJYHc",
+   "what": "Tezos, a contract",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "KT1 addresses are contracts; nothing is asked",
+   "src": "https://tzkt.io/KT1WBLrLE2vG8SedBqiSJFm4VVAZZBytJYHc"
+  },
+  {
+   "id": "atom-sent",
+   "input": "cosmos1h9ymfm2fxrqgd257dlw5nku3jgqjgpl59sm5ns",
+   "live": true,
+   "probe": "Cosmos Hub",
+   "what": "Cosmos Hub, a Bitfinex wallet",
+   "expect": {
+    "k": "stored",
+    "vis": true
+   },
+   "why": "pub_key is in the account record",
+   "src": "https://www.mintscan.io/cosmos/address/cosmos1h9ymfm2fxrqgd257dlw5nku3jgqjgpl59sm5ns"
+  },
+  {
+   "id": "atom-received",
+   "input": "cosmos1v7xrfzjd6alhsdqrx5aralty5cvcpn8gnuxn23",
+   "what": "Cosmos Hub, received only",
+   "expect": {
+    "k": "hidden",
+    "vis": false
+   },
+   "why": "pub_key is null, sequence 0",
+   "src": "https://www.mintscan.io/cosmos/address/cosmos1v7xrfzjd6alhsdqrx5aralty5cvcpn8gnuxn23"
+  },
+  {
+   "id": "atom-unused",
+   "input": "cosmos1enk92vyzc6m0wzukyezfqv5c3fftue9yw3spuu",
+   "what": "Cosmos Hub, made for the test",
+   "expect": {
+    "k": "unused",
+    "vis": false
+   },
+   "why": "account not found",
+   "src": "https://www.mintscan.io/cosmos/address/cosmos1enk92vyzc6m0wzukyezfqv5c3fftue9yw3spuu"
+  },
+  {
+   "id": "atom-module",
+   "input": "cosmos1fl48vsnmsdzcv85q5d2q4z5ajdha8yu34mf0eh",
+   "what": "Cosmos Hub, a module account",
+   "expect": {
+    "k": "prog",
+    "vis": null
+   },
+   "why": "The chain runs it; it has no key",
+   "src": "https://www.mintscan.io/cosmos/address/cosmos1fl48vsnmsdzcv85q5d2q4z5ajdha8yu34mf0eh"
+  },
+  {
+   "id": "algo-sent",
+   "input": "JWTTOHXZ7THVWETN2ILN3R4BNX45MNFK35PGDBAWILD7CAQL57HK2P74X4",
+   "live": true,
+   "probe": "Algorand",
+   "what": "Algorand, an ordinary account",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The address is the key",
+   "src": "https://allo.info/account/JWTTOHXZ7THVWETN2ILN3R4BNX45MNFK35PGDBAWILD7CAQL57HK2P74X4"
+  },
+  {
+   "id": "algo-pq",
+   "input": "PPF57PQNUKYUGNH7SENJFOJFFD7T2QFFCWDKAZ2TCPCURLS6QU7NRFNN7Y",
+   "what": "Algorand, a Falcon account",
+   "expect": {
+    "k": "pq",
+    "vis": null
+   },
+   "why": "sig-type pqsig; the address is a hash and no curve point",
+   "src": "https://allo.info/account/PPF57PQNUKYUGNH7SENJFOJFFD7T2QFFCWDKAZ2TCPCURLS6QU7NRFNN7Y"
+  },
+  {
+   "id": "algo-to-pq",
+   "input": "YFH6HA5UIHNI6MZXYVATDIGAWXIU64FJ2YYTTMQEQRVDN7U3MBD7WDQK24",
+   "what": "Algorand, an account that handed control to a Falcon key",
+   "expect": {
+    "k": "pq",
+    "vis": null
+   },
+   "why": "auth-addr is no curve point and sig-type is pqsig",
+   "src": "https://allo.info/account/YFH6HA5UIHNI6MZXYVATDIGAWXIU64FJ2YYTTMQEQRVDN7U3MBD7WDQK24"
+  },
+  {
+   "id": "algo-multisig",
+   "input": "3V2MC7WJGAFU2EHWBHEETIMJVFJNAT4KKWVPOMJFJIM6ZPWEJRJ4POTXGI",
+   "what": "Algorand, a multisig that sent",
+   "expect": {
+    "k": "members",
+    "vis": true
+   },
+   "why": "Each spend lists the members’ keys",
+   "src": "https://allo.info/account/3V2MC7WJGAFU2EHWBHEETIMJVFJNAT4KKWVPOMJFJIM6ZPWEJRJ4POTXGI"
+  },
+  {
+   "id": "algo-app",
+   "input": "XSKED5VKZZCSYNDWXZJI65JM2HP7HZFJWCOBIMOONKHTK5UVKENBNVDEYM",
+   "what": "Algorand, the account of an application",
+   "expect": {
+    "k": "hash",
+    "vis": null
+   },
+   "why": "A hash that is no curve point",
+   "src": "https://allo.info/account/XSKED5VKZZCSYNDWXZJI65JM2HP7HZFJWCOBIMOONKHTK5UVKENBNVDEYM"
+  },
+  {
+   "id": "near-key",
+   "input": "root.near",
+   "live": true,
+   "probe": "NEAR",
+   "what": "NEAR, a named account",
+   "expect": {
+    "k": "stored",
+    "vis": true
+   },
+   "why": "Its access keys are in the public record",
+   "src": "https://nearblocks.io/address/root.near"
+  },
+  {
+   "id": "near-implicit",
+   "input": "18174e7cba5333a819e4d2d5873279026abeff4128d2985270fa9c20d29b8688",
+   "as": "near",
+   "what": "NEAR, an implicit account",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The account ID is the key; nothing is asked",
+   "src": "https://nearblocks.io/address/18174e7cba5333a819e4d2d5873279026abeff4128d2985270fa9c20d29b8688"
+  },
+  {
+   "id": "sol-wallet",
+   "input": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "what": "Solana, a Binance wallet",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The address is the key",
+   "src": "https://explorer.solana.com/address/5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
+  },
+  {
+   "id": "sol-derived",
+   "input": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+   "what": "Solana, a program-derived address",
+   "expect": {
+    "k": "prog",
+    "vis": null
+   },
+   "why": "Off the curve: no private key exists",
+   "src": "https://explorer.solana.com/address/5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1"
+  },
+  {
+   "id": "xlm-account",
+   "input": "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+   "what": "Stellar, a Binance account",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "G… is the key",
+   "src": "https://stellar.expert/explorer/public/account/GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6"
+  },
+  {
+   "id": "xlm-contract",
+   "input": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "what": "Stellar, the contract of XLM itself",
+   "expect": {
+    "k": "contract",
+    "vis": null
+   },
+   "why": "C… is a contract",
+   "src": "https://stellar.expert/explorer/public/account/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+  },
+  {
+   "id": "dot-account",
+   "input": "13agS8R2CsBkKrf6oPdSw8Ex4tjDpCuLJE6fg5wRYvgM8ue5",
+   "what": "Polkadot, an active account",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The address is an sr25519 key",
+   "src": "https://polkadot.subscan.io/account/13agS8R2CsBkKrf6oPdSw8Ex4tjDpCuLJE6fg5wRYvgM8ue5"
+  },
+  {
+   "id": "dot-multisig",
+   "input": "1bpcL87V5JoYaVNNqiMezxKXVzPvZvSQfpDePQjPS8jwwhp",
+   "what": "Polkadot, a multisig",
+   "expect": {
+    "k": "hash",
+    "vis": null
+   },
+   "why": "The address is a hash: no key of either kind",
+   "src": "https://polkadot.subscan.io/account/1bpcL87V5JoYaVNNqiMezxKXVzPvZvSQfpDePQjPS8jwwhp"
+  },
+  {
+   "id": "ksm-account",
+   "input": "HgYgA8TtwQpdGyHd271wTpxZoVb6k3BCMHCN13yLJ4PEgLP",
+   "what": "Kusama, an exchange",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The address is an sr25519 key",
+   "src": "https://kusama.subscan.io/account/HgYgA8TtwQpdGyHd271wTpxZoVb6k3BCMHCN13yLJ4PEgLP"
+  },
+  {
+   "id": "tao-account",
+   "input": "5DunDrFV6BPbzsgLZUtMQtCq7w9fcUEbM59BUwx5E7N9Bn5E",
+   "what": "Bittensor, an active account",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "The address is an sr25519 key",
+   "src": "https://taostats.io/account/5DunDrFV6BPbzsgLZUtMQtCq7w9fcUEbM59BUwx5E7N9Bn5E"
+  },
+  {
+   "id": "kas-account",
+   "input": "kaspa:qpamkvhgh0kzx50gwvvp5xs8ktmqutcy3dfs9dc3w7lm9rq0zs76vf959mmrp",
+   "what": "Kaspa, a mining pool",
+   "expect": {
+    "k": "self",
+    "vis": true
+   },
+   "why": "Version 0: the address is a Schnorr key",
+   "src": "https://explorer.kaspa.org/addresses/kaspa:qpamkvhgh0kzx50gwvvp5xs8ktmqutcy3dfs9dc3w7lm9rq0zs76vf959mmrp"
+  },
+  {
+   "id": "kas-script",
+   "input": "kaspa:precqv0krj3r6uyyfa36ga7s0u9jct0v4wg8ctsfde2gkrsgwgw8jgxfzfc98",
+   "what": "Kaspa, the development fund",
+   "expect": {
+    "k": "scr",
+    "vis": null
+   },
+   "why": "Version 8: the hash of a script",
+   "src": "https://explorer.kaspa.org/addresses/kaspa:precqv0krj3r6uyyfa36ga7s0u9jct0v4wg8ctsfde2gkrsgwgw8jgxfzfc98"
+  },
+  {
+   "id": "hbar-account",
+   "input": "0.0.1282",
+   "what": "Hedera, an account",
+   "expect": {
+    "k": "ruleyes",
+    "vis": null
+   },
+   "why": "Accounts hold a public key; nothing is asked",
+   "src": "https://hashscan.io/mainnet/account/0.0.1282"
+  },
+  {
+   "id": "qrl-account",
+   "input": "Q01060072fa256ba5f0e699e0e8bb3924cfaa31414c9af1e4ddee83208c719a9248c4030ec3e6d1",
+   "what": "QRL, a miner",
+   "expect": {
+    "k": "pq",
+    "vis": null
+   },
+   "why": "XMSS from the first block",
+   "src": "https://explorer.theqrl.org/a/Q01060072fa256ba5f0e699e0e8bb3924cfaa31414c9af1e4ddee83208c719a9248c4030ec3e6d1"
+  },
+  {
+   "id": "sui-account",
+   "input": "0x647d1c6cac597da132d6d59487430e68aa4ead6289fe51e89fa0f6fed5cb4b62",
+   "as": "sui",
+   "what": "Sui, in Binance's list of reserves",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "Only the rule is given; nothing is asked",
+   "src": "https://suiscan.xyz/mainnet/account/0x647d1c6cac597da132d6d59487430e68aa4ead6289fe51e89fa0f6fed5cb4b62"
+  },
+  {
+   "id": "ada-account",
+   "input": "addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9",
+   "what": "Cardano, a Bitfinex wallet",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "Only the rule is given; nothing is asked",
+   "src": "https://cardanoscan.io/address/addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9"
+  },
+  {
+   "id": "ada-byron",
+   "input": "DdzFFzCqrhstFM5XQYA28G2ekCkvpb6bPdhUT5vcsZtqYT3i7wAtjNPCTEGNbUmgL4ym9udeV5k6Utc3vCmAbky6Bvda72r1SQknZH9L",
+   "what": "Cardano, an address in the oldest form",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "Only the rule is given; nothing is asked",
+   "src": "https://cardanoscan.io/address/DdzFFzCqrhstFM5XQYA28G2ekCkvpb6bPdhUT5vcsZtqYT3i7wAtjNPCTEGNbUmgL4ym9udeV5k6Utc3vCmAbky6Bvda72r1SQknZH9L"
+  },
+  {
+   "id": "ada-script",
+   "input": "addr1w8982xkzd9kp6nfwfcjrg0gjv9gta8rght2nhe4p2ceghkckzxkz5",
+   "what": "Cardano, a script",
+   "expect": {
+    "k": "scr",
+    "vis": null
+   },
+   "why": "The header says that the payment part is a script",
+   "src": "https://cardanoscan.io/address/addr1w8982xkzd9kp6nfwfcjrg0gjv9gta8rght2nhe4p2ceghkckzxkz5"
+  },
+  {
+   "id": "bch-account",
+   "input": "bitcoincash:qzg0y2znj5vex92q7rsaufwmcqynfxx855d866cy6t",
+   "what": "Bitcoin Cash, spent from",
+   "expect": {
+    "k": "rule",
+    "vis": null
+   },
+   "why": "Only the rule is given; nothing is asked",
+   "src": "https://blockchair.com/bitcoin-cash/address/bitcoincash:qzg0y2znj5vex92q7rsaufwmcqynfxx855d866cy6t"
+  },
+  {
+   "id": "pick-3",
+   "input": "3FkhZo7sGNue153xhgqPBcUaBsYvJW6tTx",
+   "what": "A 3… address with no chain chosen",
+   "expect": {
+    "k": "err:pick",
+    "vis": null
+   },
+   "why": "Bitcoin and Litecoin share this form: two buttons, no guess"
+  },
+  {
+   "id": "typo-xrp",
+   "input": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLg",
+   "what": "A checksum that does not match",
+   "expect": {
+    "k": "err:typo",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "typo-trx",
+   "input": "TT1DyeqXaaJkt6UhVYFWUXBXknaXnBudTJ",
+   "what": "A checksum that does not match",
+   "expect": {
+    "k": "err:typo",
+    "vis": null
+   },
+   "why": "Refused before any request"
+  },
+  {
+   "id": "typo-atom",
+   "input": "cosmos1h9ymfm2fxrqgd257dlw5nku3jgqjgpl59sm5nq",
+   "what": "A checksum that does not match",
+   "expect": {
+    "k": "err:typo",
     "vis": null
    },
    "why": "Refused before any request"

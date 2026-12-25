@@ -26,7 +26,7 @@ const AUDIT = () => {
     if (hidden) continue;
     const svg = e.closest('svg');
     const col = rgb(svg ? c.fill : c.color);
-    let bg = [0, 0, 0], have = false;
+    let bg = [0, 0, 0];
     const chain = []; for (let x = svg ? svg.parentElement : e; x; x = x.parentElement) chain.push(x);
     bg = mix(bodyBg[3] ? bodyBg : page, [255, 255, 255], 1);
     for (const x of chain.reverse()) { const b = rgb(getComputedStyle(x).backgroundColor); if (b[3] > 0) bg = mix(b, bg, b[3]); }

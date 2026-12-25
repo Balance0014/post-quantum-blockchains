@@ -69,6 +69,15 @@ class Pairs(unittest.TestCase):
         self.assertFalse(S.held_back('zh', {'zh': '年底上测试网，明年上主网。'}, {'zh': '都提前了：测试网 11 月 24 日，主网 12 月 9 日。'}))
         self.assertTrue(S.held_back('zh', {'zh': '抗量子签名已放进协议。'}, {'zh': '代码在里面；主网上的开关还关着。'}))
 
+    def test_two_steps_on_one_day(self):
+        """0.7.41 (Sei, Akash): the first step on record is found by day alone, and of two steps on one day the later one is drawn,
+        once. A step may have no kind, which must not be compared with a word."""
+        rows = [{'k': 'done', 'lv': [1], 'date': '2026-07-27', 't': None}, {'k': 'done', 'lv': [2], 'date': '2026-07-27', 't': 'code'}]
+        for steps in (rows, [dict(rows[0], t='proposal'), dict(rows[1], t=None)]):
+            for stage in (1, 2):
+                m = S.time_of({'stage': stage, 'steps': steps}, {}, 'en', DAY)['m']
+                self.assertEqual([(d, lv) for _, d, lv in m], [('2026-07-27', 2)])
+
     def test_a_plan_leaves_after_its_last_day(self):
         n = 0
         for c in CH:

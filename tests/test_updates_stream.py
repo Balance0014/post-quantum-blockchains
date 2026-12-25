@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""0.7.31 (P216, P208): Updates is one stream of what happened and what the projects say on X. Every dated row of the last 90 days is in it
-once, each post stands beside the newest step we verified of that chain, a post changes nothing that is counted, and the news card on the
+"""0.7.31 (P216, P208): Updates is one stream of what happened and what the projects say on X. Every dated row of the last 90 days and of the
+month they begin in is in it once, each post stands beside the newest step we verified of that chain, a post changes nothing that is counted, and the news card on the
 home page is the newest rows of the same stream. Expectations are worked out from the data; no count is written here."""
+import calendar
+import json
 import re
 import sys
 import unittest
@@ -9,7 +11,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'tests')]
+import built  # noqa: E402
 import build_site as B  # noqa: E402
 
 
@@ -17,11 +20,11 @@ class Stream(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         *_, cls.upto, cls.views = B.site_views()
-        cls.lo = (date.fromisoformat(cls.upto) - timedelta(days=B.STREAM_DAYS)).isoformat()
+        cls.lo = (date.fromisoformat(cls.upto) - timedelta(days=B.STREAM_DAYS)).isoformat()[:7]
         cls.rows = {l: B.stream(cls.views, cls.upto, l) for l in ('en', 'zh')}
 
     def test_every_dated_row_and_every_post_of_the_window_is_in_once(self):
-        inside = lambda d: len(d or '') == 10 and self.lo < d <= self.upto
+        inside = lambda d: re.fullmatch(r'\d{4}-\d\d(-\d\d)?', d or '') and self.lo <= d <= self.upto
         want = sorted((v['id'], t['date']) for v in self.views for t in v['timeline'] if inside(t.get('date')))
         for lang, rows in self.rows.items():
             got = sorted((i, e['d']) for e in rows if not e.get('x') for i in (e.get('ids') or [e['id']]))
@@ -31,6 +34,38 @@ class Stream(unittest.TestCase):
             self.assertEqual(len({e['k'] for e in rows}), len(rows), 'every entry has an address of its own')
             self.assertEqual([e['d'] for e in rows], sorted((e['d'] for e in rows), reverse=True), 'newest first')
         self.assertEqual([e['k'] for e in self.rows['en']], [e['k'] for e in self.rows['zh']], 'both languages show the same entries in the same order')
+
+    def test_a_month_page_holds_its_whole_month(self):
+        """0.7.41: "Every post-quantum update recorded in September 2026" stood over 2 entries of 36: the 90 days cut the month. Every built month
+        page is counted against data/chains.json itself, and no published month goes: its address was given to search engines."""
+        doc = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        at, listed = built.site(), {v['id'] for v in self.views}
+        for pre in ('', 'zh/'):
+            pages = {p.parent.name: p.read_text(encoding='utf-8') for p in (at / f'{pre}changes').glob('*/index.html') if re.fullmatch(r'\d{4}-\d\d', p.parent.name)}
+            months, y, m = [], 2026, 9
+            while f'{y}-{m:02d}' <= self.upto[:7]:
+                months.append(f'{y}-{m:02d}')
+                y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+            self.assertEqual(sorted(pages), months, f'{pre}changes/: a page for every month since September 2026')
+            for month, h in pages.items():
+                rows = [t for c in doc if c['id'] in listed for t in c.get('milestones') or [] if re.fullmatch(month + r'(-\d\d)?', t.get('date') or '') and t['date'] <= self.upto and t.get('verified', True) and t.get('pq') != 'none']
+                posts = [t for c in doc if c['id'] in listed for t in c.get('x_talk') or [] if t['date'].startswith(month) and t['date'] <= self.upto]
+                cards = re.findall(r'<li class="upd (upd-[xp])[^"]*".*?</li>', h, re.S)
+                one = [re.search(r'data-l="(\d+)"', x[0]) for x in re.finditer(r'<li class="upd upd-p[^"]*".*?</li>', h, re.S)]
+                self.assertEqual((sum(int(x[1]) if x else 1 for x in one), cards.count('upd-x')), (len(rows), len(posts)), f'{pre}changes/{month}/: steps, posts')
+                self.assertRegex(re.search(r'<p data-desc>(.*?)</p>', h, re.S)[1], rf'\b{len(cards)}\b' if not pre else rf'{len(cards)}\s?条', 'the count in its first line')
+
+    def test_a_month_page_shares_its_own_month(self):
+        """0.7.41: the ready-made text of October's page told of 24 December."""
+        for pre in ('', 'zh/'):
+            for p in (built.site() / f'{pre}changes').glob('*/index.html'):
+                if re.fullmatch(r'\d{4}-\d\d', p.parent.name):
+                    y, m = p.parent.name.split('-')
+                    t = re.sub(r'<[^>]+>', '', re.search(r'<pre class="mono">(.*?)</pre>', p.read_text(encoding='utf-8'), re.S)[1])
+                    name = f'{y} 年 {int(m)} 月' if pre else f'{calendar.month_name[int(m)]} {y}'
+                    self.assertIn(name, t)
+                    said = {int(x) for x in re.findall(r'(\d+) 月', t)} if pre else {i for i, n in enumerate(calendar.month_name) if i and re.search(rf'\b{n}\b', t)}
+                    self.assertEqual(said, {int(m)}, t)
 
     def test_the_posts_stand_in_the_same_order_on_both_pages(self):
         urls = [e['url'] for e in self.rows['en'] if e.get('x')]

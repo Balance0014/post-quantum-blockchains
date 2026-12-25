@@ -3,7 +3,6 @@
 release counts as activity, and every dated timeline row names post-quantum work (a plain sentence or a scheme name)."""
 import html
 import re
-import sys
 import unittest
 from pathlib import Path
 

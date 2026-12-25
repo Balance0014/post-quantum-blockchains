@@ -6,7 +6,7 @@
    The figure is the staircase of our logo: a chain's icon stands on the step it has reached, the steps below it are lit and
    the steps above are dark. Orange: holders cannot use it yet; green: they can today; purple: neutral. The footer is one line:
    the logo mark and the page's address. The words are PQSay's (say.js), the same ones the share text says; this file only
-   lays them out. Nothing is ever cut: a text that does not fit whole is recorded in PQCards.cuts, and scripts/site/og_cards.js
+   lays them out. Nothing is ever cut or printed over another text: either is recorded in PQCards.cuts, and scripts/site/og_cards.js
    and the browser tests fail on it.
 
    Loaded only on /make/ (app.js adds it when the page opens), never on other pages. */
@@ -27,20 +27,31 @@
   const chainOf = (id) => byId().get(id) || (D.watch || []).find((c) => c.id === id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
-  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, BOARD = null, MARKED = false, ALT = ""; /* ALT: the image in words, for a screen reader (said, steps); BOARD: the rows a board or a list of changes shows, ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
+  let MIN = Infinity, CUTS = [], TEXTS = [], BOXES = [], BREAKS = [], FOOT = null, ECO = null, BOARD = null, MARKED = false, ALT = ""; /* ALT: the image in words, for a screen reader (said, steps); BOARD: the rows a board or a list of changes shows, ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
   /* no text under 24 px on a 1200-px wide image, the same share of the width on the square */
   const floorOf = (W) => Math.round(24 * W / 1200);
   const RUN = FONT.replace('"Space Grotesk", ', ""); /* running text on the board: Noto Sans SC's Latin letters are narrower, so the text can be larger */
   const fnt = (x, wt, px, sp = 0, fam = FONT) => { MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`; return px; };
-  const text = (x, t, X, Y) => { if (t) TEXTS.push(t); x.fillText(t, X, Y); };
+  const text = (x, t, X, Y) => { if (t) TEXTS.push(t); put(x, t, X, Y); };
+  /* 0.7.41: every text leaves the box its ink fills. Two boxes on one height with less than 4 px between them are a fault like a cut text (draw), so a card whose words run into the
+     names under the steps is never published. The handle behind a chart and the letters of a mark are no texts to read: they leave no box */
+  function put(x, t, X, Y, row) { /* row: the pieces of one line, one box */
+    x.fillText(t, X, Y); if (!String(t).trim()) return;
+    const m = x.measureText(t), T = x.getTransform(), P = [[X - m.actualBoundingBoxLeft, Y - m.actualBoundingBoxAscent], [X + m.actualBoundingBoxRight, Y + m.actualBoundingBoxDescent]].map(([a, b]) => [T.a * a + T.c * b + T.e, T.b * a + T.d * b + T.f]);
+    const b = { t, a: Math.min(P[0][0], P[1][0]), b: Math.min(P[0][1], P[1][1]), c: Math.max(P[0][0], P[1][0]), d: Math.max(P[0][1], P[1][1]) };
+    if (row && row.b) { const r = row.b; r.t += t; r.a = Math.min(r.a, b.a); r.b = Math.min(r.b, b.b); r.c = Math.max(r.c, b.c); r.d = Math.max(r.d, b.d); } else { if (row) row.b = b; BOXES.push(b); }
+  }
+  const meet = () => { const out = []; BOXES.forEach((p, i) => { for (const q of BOXES.slice(i + 1)) { const w = Math.min(p.c, q.c) - Math.max(p.a, q.a), h = Math.min(p.d, q.d) - Math.max(p.b, q.b); if (w > -4 && h > 2) out.push(`two texts meet (${Math.round(w)} x ${Math.round(h)} px): "${p.t.trim()}" and "${q.t.trim()}"`); } }); return out; };
 
   /* where a line may break (专页 12-10): Chinese only between words, by the browser's word segmenter (never 「方/案」), never
      between a number and its unit (「2,050 万枚」, "20.5 million"), never between a label and its number ("round 2", 「第 2 轮」),
      never after an opening bracket, and never with a closing mark at a line start */
   const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
   /* 0.7.38: our own terms, which the word segmenter does not know (it split 「真/币」「测试/网」「密/钥」): no line breaks inside one */
-  const TERMS = /抗量子|测试网|开发网|以太坊|比特币|币安|基金会|验证者|持有者|持币人|真币|隐私币|密钥|公钥|私钥|哈希|格密码|零知识|验签|多签|预编译|代码库|正式版|开发版|新地址|旧地址|硬分叉|软分叉|手续费|质押|跨链|桥接|二层|出块|区块|上线|链上|待收录|收录|评级|用不上|用得上|还没有|还没|花费|换上|能用|现在/g;
-  const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); for (const m of s.matchAll(TERMS)) for (let k = 1; k < m[0].length; k++) b.delete(m.index + k); segC.set(s, b); } return b; };
+  const TERMS = /区块链|助记词|所有权|第[一二三四]季度|中下旬|付过款|后继|写明|抗量子|测试网|开发网|以太坊|比特币|币安|基金会|验证者|持有者|持币人|真币|隐私币|密钥|公钥|私钥|哈希|格密码|零知识|验签|多签|预编译|代码库|正式版|开发版|新地址|旧地址|硬分叉|软分叉|手续费|质押|跨链|桥接|二层|出块|区块|上线|链上|待收录|收录|评级|用不上|用得上|还没有|还没|花费|换上|能用|现在/g;
+  /* 0.7.41: nor inside a chain's Chinese name (「互联网/计算机」) */
+  let ZH_NAMES = null; const zhNames = () => ZH_NAMES || (ZH_NAMES = new RegExp([...new Set((D.chains || []).map((c) => c.zh_name).filter((n) => /[一-鿿]{2}/.test(n || "")))].sort((a, b) => b.length - a.length).join("|") || "(?!)", "g"));
+  const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); for (const re of [TERMS, zhNames()]) for (const m of s.matchAll(re)) for (let k = 1; k < m[0].length; k++) b.delete(m.index + k); segC.set(s, b); } return b; };
   const UNIT = /^[万亿千百枚个条项套人轮级年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion|times|BTC|ETH|posts|blockchains?|people)\b/i;
   const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|[Oo]ther|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/, OF = /(?:^|\s)(?:\d+|None|All) (?:of (?:the )?)?$/; /* "17 of the top 20", "None of these 4": one count */
   function toksOf(s) {
@@ -48,7 +59,7 @@
     const b = SEG && /[一-鿿]/.test(s) ? wordStarts(s) : null, out = []; let off = 0;
     for (const t of raw) {
       const prev = out[out.length - 1];
-      const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
+      const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && (!b.has(off) || /^(?:[的了]|里(?!程碑))/.test(s.slice(off, off + 3)))) /* 0.7.41: nor does a line start with 的, 了 or 里 (「115 条区块链 / 里，」) */
         || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev))
         || (/主$/.test(prev) && /^网/.test(t)) || (/抗$/.test(prev) && /^量/.test(t)) || (/抗量子$/.test(prev) && /^[签的]/.test(t)) || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || (OF.test(prev) && /^(?:of|the|top|these) $/.test(t)) || /[（「『《【“(\[]$/.test(prev));
       if (glue) out[out.length - 1] = prev + t; else out.push(t);
@@ -61,6 +72,7 @@
     const lines = []; let cur = "";
     for (const k of toksOf(String(t || ""))) { const nx = cur + k; if (x.measureText(nx.trimEnd()).width <= maxW || !cur) { cur = nx; continue; } lines.push(cur.trimEnd()); cur = k.trimStart(); }
     if (cur.trim()) lines.push(cur.trimEnd());
+    lines.slice(1).forEach((q, i) => BREAKS.push([lines[i], q]));
     return lines;
   }
 
@@ -114,7 +126,8 @@
     return out;
   }
   function drawLines(x, ls, X, Y, lh) {
-    ls.forEach((l, i) => { let cx = X; TEXTS.push(l.map((p) => p[0]).join("")); for (const [t, s] of l) { setF(x, s); x.fillStyle = s.fill; x.fillText(t, cx, Y + i * lh); cx += x.measureText(t).width; } });
+    const t = ls.map((l) => l.map((p) => p[0]).join("")); t.slice(1).forEach((q, i) => BREAKS.push([t[i], q]));
+    ls.forEach((l, i) => { let cx = X; TEXTS.push(l.map((p) => p[0]).join("")); const row = {}; for (const [t, s] of l) { setF(x, s); x.fillStyle = s.fill; put(x, t, cx, Y + i * lh, row); cx += x.measureText(t).width; } });
   }
   /* the largest of the sizes at which the text takes at most n lines (or one line per line of its own) and h high */
   function fitText(x, src, maxW, sizes, lhK, n, h, sty) {
@@ -184,7 +197,7 @@
   }
 
   /* the same, set from the left */
-  function label2(x, t, X, Y, maxW, col, px, floor, wt = 700) { let p = px; for (; p > floor; p -= 2) { fnt(x, wt, p); if (x.measureText(t).width <= maxW) break; } fnt(x, wt, p, 0); if (x.measureText(t).width > maxW) CUTS.push(t); x.fillStyle = col; text(x, t, X, Y); }
+  function label2(x, t, X, Y, maxW, col, px, floor, wt = 700) { let p = Math.max(px, floor); for (; p > floor; p = Math.max(floor, p - 2)) { fnt(x, wt, p); if (x.measureText(t).width <= maxW) break; } /* 0.7.41: an odd size stepped to 23, under the smallest */ for (const s of [0, -0.6, -1.2]) { fnt(x, wt, p, s); if (x.measureText(t).width <= maxW) break; } if (x.measureText(t).width > maxW) CUTS.push(t); x.fillStyle = col; text(x, t, X, Y); if ("letterSpacing" in x) x.letterSpacing = "0px"; }
 
   /* ---------- figures: each fills the box B {X, Y, W, H}; its labels are inside the box ---------- */
   /* 0.7.31 (P206): the maker's handle, faint, in the middle of a chart's plot area, two fifths of its width, drawn before the data (the same as on the page's own charts, app.js wmText) */
@@ -256,7 +269,7 @@
     /* 0.7.39: many chains, or chains in groups: a row for each step (the furthest on top) or group, with its count, then every chain in it by logo
        and name. What does not fit is counted at the end of its row, never dropped in silence */
     ladder(x, B, f, tone, fl) {
-      const rows = f.steps ? f.cols.slice().reverse() : f.cols, en = !zh();
+      const rows = f.steps ? f.cols.slice().reverse() : f.cols;
       const plan = (px, k, cut) => {
         const lh = Math.round(px * k), d = Math.round(px * 1.22), gx = Math.round(px * 0.72); let aw = 0, lw = 0, nw = 0;
         rows.forEach((r) => { if (r.at) { fnt(x, 500, px - 1 > fl ? px - 1 : fl); aw = Math.max(aw, x.measureText(r.at).width + 14); } fnt(x, 700, px); lw = Math.max(lw, x.measureText(r.l).width); fnt(x, 500, px); nw = Math.max(nw, x.measureText(r.n).width); });
@@ -325,7 +338,7 @@
        needs the least height is used */
     eco(x, B, f, tone, fl) {
       const boxes = f.boxes.filter((b) => b.ids.length), G = 12, PX = 12, U = 12; let tp = fl + 2; /* the titles' size: the smallest text size plus 2 px, the smallest only as a last resort */
-      const pre = new Set(boxes.flatMap((b) => b.pre || [])), anyPre = boxes.some((b) => b.ids.some((id) => pre.has(id)));
+      const pre = new Set(boxes.flatMap((b) => b.pre || []));
       const cwC = new Map(), cw = (t, px, wt) => { const k = `${t}|${px}|${wt}`; if (cwC.has(k)) return cwC.get(k); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = "0px"; const w = x.measureText(t).width; cwC.set(k, w); return w; };
       const nmC = new Map(), nm = (id, px) => { const k = `${id}|${px}`; if (!nmC.has(k)) nmC.set(k, fitName(x, id, px * 9.4, px, px, 500)); return nmC.get(k); }, more = f.more || ((n) => `+${n}`);
       const titlesAt = () => boxes.map((b) => cw(b.l, tp, 700) + 14 + cw(String(b.ids.length), tp, 700) + PX * 2);
@@ -533,7 +546,7 @@
     if (by) { fnt(x, 700, 27); x.textAlign = "right"; text(x, by, W - pad, y); x.textAlign = "left"; free -= x.measureText(by).width + 24; }
     for (const a of [root + (path || ""), up && root + up[0], root].filter(Boolean)) for (const [px, sp] of [[27, 0], [26, 0], [24, 0], [24, -1], [fl, 0], [fl, -1], [fl, -1.6]]) {
       fnt(x, 500, px, sp); if (x.measureText(a).width > free) continue;
-      TEXTS.push(a); FOOT = { text: a, lines: 1 }; x.fillText(a, X, y); if ("letterSpacing" in x) x.letterSpacing = "0px"; return;
+      TEXTS.push(a); FOOT = { text: a, lines: 1 }; put(x, a, X, y); if ("letterSpacing" in x) x.letterSpacing = "0px"; return;
     }
     CUTS.push(`address: ${path}`);
   }
@@ -551,7 +564,8 @@
     const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bopt[- ]in\b/gi, "optional").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
     if (R.kind === "prog" && R.rows && R.rows.length) {
       const [day, event, source] = R.rows[0];
-      const inset = 30, width = CW - inset * 2, maxHeight = H - 287;
+      /* 0.7.41: the sentence gets the height its card has once the day above it and the source under it are set (it ran over one or both on 58 English and 9 Chinese images) */
+      const inset = 30, width = CW - inset * 2, top = 142, bottom = H - (R.rows.length > 1 ? 130 : 108), under = source ? 49 : 24, maxHeight = bottom - top - 48 - under;
       let lead = [], px = 44, lh = 0;
       for (const size of [44, 40, 36, 32, 28, fl]) {
         fnt(x, 700, size);
@@ -560,9 +574,8 @@
         if (lines.length && lines.length * lineHeight <= maxHeight) { lead = lines; px = size; lh = lineHeight; break; }
       }
       if (!lead.length) { lead = [en ? "Read the latest milestone and its source" : "查看最近一条进展与出处"]; px = 36; lh = 47; }
-      const top = 142, bottom = H - (R.rows.length > 1 ? 130 : 108);
       x.fillStyle = C.tile; rr(x, pad, top, CW, bottom - top, 12); x.fill();
-      const start = top + Math.max(48, (bottom - top - lead.length * lh) / 2);
+      const start = Math.min(bottom - under - lead.length * lh, top + Math.max(48, (bottom - top - lead.length * lh) / 2));
       fnt(x, 600, 27); x.fillStyle = col; text(x, scrub(day), pad + inset, start - 18);
       fnt(x, 700, px); x.fillStyle = C.ink;
       lead.forEach((line, i) => text(x, line, pad + inset, start + px + i * lh));
@@ -737,7 +750,7 @@
     else { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx - r * 0.36, cy); x.lineTo(cx + r * 0.36, cy); x.stroke(); }
     x.restore();
   }
-  const maker = (x, by, X, Y, px) => { fnt(x, 500, px); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(by, X, Y); x.textAlign = "left"; return x.measureText(by).width; };
+  const maker = (x, by, X, Y, px) => { fnt(x, 500, px); x.fillStyle = C.foot; x.textAlign = "right"; put(x, by, X, Y); x.textAlign = "left"; return x.measureText(by).width; };
   /* a last line of a word or two is evened out: the same number of lines, a little narrower */
   const evened = (x, src, w, st) => { let l = flow(x, src, w, st, 2); if (!l || l.length < 2) return l; for (let k = 0.95; k > 0.6 && widthOf(x, l[l.length - 1]) < 0.4 * Math.max(...l.map((q) => widthOf(x, q))); k -= 0.05) { const m = flow(x, src, w * k, st, 2); if (!m || m.length > l.length) break; l = m; } return l; };
   function saidCard(x, W, H, job, o) {
@@ -828,7 +841,7 @@
       else { const nIc = mIc, my = Y + (RH - nIc) / 2; mark(x, r.id, pad, my, nIc, false); let p = mp; for (; p > fl; p--) { fnt(x, 700, p, -0.3); if (x.measureText(r.n).width <= LW - nIc - 40) break; } 
         /* a name longer than the column takes two lines, broken between words, never cut */
         const room = LW - nIc - 28, ws = r.n.split(" "); let n1 = ws.length; while (n1 > 1 && x.measureText(ws.slice(0, n1).join(" ")).width > room) n1--; const nl = [ws.slice(0, n1).join(" "), ws.slice(n1).join(" ")].filter(Boolean); if (nl.some((l) => x.measureText(l).width > room + 14)) CUTS.push(r.n);
-        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2; nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? mid - 17 + k * 25 : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + 33 : mid + sp + 1); }
+        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2; nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? mid - 19 + k * 25 : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + 35 : mid + sp + 1); }
       if ("letterSpacing" in x) x.letterSpacing = "0px";
       x.fillStyle = C.dark; rr(x, X0 - r0, cy - 2, X1 - X0 + r0 * 2, 4, 2); x.fill();
       const said = []; let lx = null;
@@ -843,7 +856,7 @@
         while (!lay() && lp > fl) lp--; if (ds[0].p < X0 - r0 - 1) CUTS.push(`${r.n}: the steps do not fit`);
         ds.forEach((d) => { const c1 = d.k >= 4 ? yes : done, off = d.X < d.p ? d.p - d.X : Math.max(0, d.X - d.p - d.w); if (off > 4 && off < 34) { /* further away a line would run flat under the words: their order and the colour of a step in use tell which is which */ const ex = d.X < d.p ? d.p + 8 : d.p + d.w - 8; x.strokeStyle = C.label; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ex, ly + 6); x.lineTo(d.X, cy - r0); x.stroke(); }
           x.fillStyle = C.bg; x.beginPath(); x.arc(d.X, cy, r0 + 3, 0, 7); x.fill(); x.fillStyle = c1; x.beginPath(); x.arc(d.X, cy, r0, 0, 7); x.fill();
-          fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; x.fillText(d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; x.fillText(dayFull(d.d, now), d.p + d.a, ly); TEXTS.push(`${d.l} ${dayFull(d.d, now)}`); said.push(`${d.l} ${dayFull(d.d, now)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
+          fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; put(x, d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; put(x, dayFull(d.d, now), d.p + d.a, ly); TEXTS.push(`${d.l} ${dayFull(d.d, now)}`); said.push(`${d.l} ${dayFull(d.d, now)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
       } else if (r.z) { fnt(x, 500, lp, 0, RUN); x.fillStyle = C.label; text(x, r.z, X0 - r0, ly); boxes.push([X0 - r0, X0 - r0 + x.measureText(r.z).width, ly - lp, ly + lp * 0.3]); said.push(r.z); }
       /* under the line: the date it has published */
       let gx = X1 + r0;
@@ -898,7 +911,7 @@
     let top = sq ? 72 : 52;
     /* the maker's name, small, above the card's own words: never on the footer line */
     let byRoom = 0; /* the ecosystem map keeps its name in the top right corner, beside the headline, to leave the room to the chains */
-    if (job.by) { fnt(x, 500, 26); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(job.by, W - pad, top + 12); x.textAlign = "left"; if (eco && x.measureText(job.by).width + 30 < CW * 0.3) byRoom = x.measureText(job.by).width + 30; else if (!o.who) top += 44; }
+    if (job.by) { fnt(x, 500, 26); x.fillStyle = C.foot; x.textAlign = "right"; put(x, job.by, W - pad, top + 12); x.textAlign = "left"; if (eco && x.measureText(job.by).width + 30 < CW * 0.3) byRoom = x.measureText(job.by).width + 30; else if (!o.who) top += 44; }
     let fig = o.fig, wide = WIDE[fig.k];
     const col = o.warn ? TONE.no[0] : TONE[tone][0];
     const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
@@ -957,7 +970,8 @@
     drawLines(x, h.ls, pad, ty + h.px * (en ? 0.88 : 0.98), h.lh); ty += h.h;
     if (S) { ty += 22; drawLines(x, S.ls, pad, ty + S.px * 1.08, S.lh); ty += S.h; }
     if ("letterSpacing" in x) x.letterSpacing = "0px";
-    const B = stacked ? { X: pad, Y: bottom - figH, W: CW, H: figH } : fig.k === "grid" ? { X: W - pad - sideW, Y: job.by ? 106 : 66, W: sideW, H: bottom - (job.by ? 106 : 66) } : fig.k === "logo" ? { X: W - pad - sideW, Y: 110, W: sideW, H: bottom - 110 - 40 } : { X: W - pad - sideW, Y: o.big ? 200 : job.by ? 96 : 64, W: sideW, H: bottom - (o.big ? 200 : job.by ? 96 : 64) };
+    const figY = o.big ? (job.by ? 244 : 200) : job.by ? 96 : 64; /* 0.7.41: a maker's name moves the big line down 44 px, so the figure under it as well */
+    const B = stacked ? { X: pad, Y: bottom - figH, W: CW, H: figH } : fig.k === "grid" ? { X: W - pad - sideW, Y: job.by ? 106 : 66, W: sideW, H: bottom - (job.by ? 106 : 66) } : fig.k === "logo" ? { X: W - pad - sideW, Y: 110, W: sideW, H: bottom - 110 - 40 } : { X: W - pad - sideW, Y: figY, W: sideW, H: bottom - figY };
     if (sq && fig.k === "logo") { const w = Math.min(CW, B.H * 1.22); B.W = Math.min(w, 640); B.X = W - pad - B.W; }
     if (!FIG[fig.k](x, B, fig, tone, fl)) FIG.grid(x, B, { ids: [...new Set(fig.cols.flatMap((c) => c.ids))] }, tone);
   }
@@ -1007,7 +1021,7 @@
     const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
     for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false; ALT = "";
+      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; BOXES = []; BREAKS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false; ALT = "";
       C = lt ? LIGHT : DARK; TONE = lt ? TONE_L : TONE_D; LOGO = lt ? LOGO_L : LOGO_D;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
@@ -1016,9 +1030,10 @@
     }
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
+    bad.push(...meet());
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
     const empty = band(x, W, H, lt);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, board: BOARD, handle: MARKED, alt: ALT });
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, breaks: BREAKS, foot: FOOT, eco: ECO, board: BOARD, handle: MARKED, alt: ALT });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...DARK, TONE: TONE_D }, light: { ...LIGHT, TONE: TONE_L }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

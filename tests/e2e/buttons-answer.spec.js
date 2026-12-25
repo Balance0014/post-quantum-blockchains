@@ -66,16 +66,13 @@ for (const path of PAGES) {
     test.setTimeout(path === 'changes/' ? 300000 : 150000); // the longest page: Safari's engine needed 2.6 minutes for it on the test machine (0.7.32)
     await page.addInitScript(hooks);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    const panels = () => document.querySelectorAll('dialog[open], [role=dialog]:not([hidden]), #pop:not([hidden]), [aria-modal=true]:not([hidden]), details[open]').length;
     const open = async () => {
       await page.goto('about:blank');
       await page.goto(u(path));
       await page.evaluate(() => document.fonts.ready);
       if (path === 'make/') await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
-      base = page.url(); p0 = await page.evaluate(panels);
       return page.evaluate(tag);
     };
-    let base = '', p0 = 0;
     const kinds = await open();
     expect(kinds.length, 'the page has controls').toBeGreaterThan(3);
     const silent = [], pressed = [];

@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import built  # noqa: E402
 import validate as V  # noqa: E402
 
 
@@ -56,6 +57,31 @@ class Corrections(unittest.TestCase):
         self.assertGreater(len(named), 5)
         self.assertEqual({k: (v, day) for k, (v, day) in named.items() if v in out and out[v] < day}, {})
         self.assertEqual({k: v for k, (v, _) in named.items() if v not in out and not (root / 'archive/v' / v).is_dir()}, {})
+
+    def test_the_counts_on_the_pages_are_the_counts_of_the_records(self):
+        """0.7.41: 0.7.40 went out with two records (18 chains, 20 changes; 48 chains, 67) and the updates page said 67; the issue of 24 December said
+        "Eight chain pages" over nine. The updates page counts all records of its version, each record names the others, a title counts by {n}."""
+        root = Path(__file__).resolve().parents[1]
+        docs = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in (root / 'data/changes').glob('*.json')}
+        docs = {k: d for k, d in docs.items() if d.get('kind') == 'corrections'}
+        for k, d in docs.items():
+            for t in d['title'].values():
+                self.assertNotRegex(t, r'(?i)(?:\d+|[a-z]+) chain(?:s| pages) (?:corrected|completed)|\d+ 条链(?:有更正|的页面)', f'{k}: a title counts its own chains with {{n}}')
+        n = lambda ks: sum(len(g['items']) for k in ks for g in docs[k]['chains'])
+        by = {}
+        for k, d in docs.items():
+            by.setdefault(d['version'], []).append(k)
+        for pre in ('', 'zh/'):
+            page = lambda rel: re.sub(r'<[^>]+>', '', re.search(r'<main.*?</main>', (built.site() / pre / rel / 'index.html').read_text(encoding='utf-8'), re.S)[0])
+            top = re.search(r'(?:本站改动（|records \()(\d+)', page('changes'))
+            newest = max(docs, key=lambda k: (tuple(int(x) for x in docs[k]['version'].split('.'))))
+            self.assertEqual(int(top[1]), n(by[docs[newest]['version']]), f'{pre}changes/')
+            for v, ks in by.items():
+                for k in ks if len(ks) > 1 else []:
+                    raw = (built.site() / pre / 'changes' / k / 'index.html').read_text(encoding='utf-8')
+                    for o in ks:
+                        self.assertTrue(o == k or f'changes/{o}/"' in raw[raw.find('cr-same'):][:900], f'{k} names {o}')
+                    self.assertIn(str(n(ks)), page(f'changes/{k}'))
 
 
 if __name__ == '__main__':

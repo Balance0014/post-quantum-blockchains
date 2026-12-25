@@ -333,7 +333,7 @@ def main(argv=None):
         lines.append(f"### Stage trigger: {names.get(cid, cid)}: has {net}, the test network its stage {stage.get(cid)} rests on, been replaced?\n\n"
                      f"- Chain: `{cid}`, stage {stage.get(cid)} today\n" + ''.join(
                          f"- Expected: {p['label']}. Read today: {what}. Source: {source(p)}\n" for p, what in why) +
-                     f"\nA question for a person; nothing on the site changes by itself, and the stage stays until someone has read the network by hand. "
+                     "\nA question for a person; nothing on the site changes by itself, and the stage stays until someone has read the network by hand. "
                      + (f"{net} is expected to be replaced by {nxt}: is that running with the feature on? " if nxt else "Is a successor running with the feature on? ")
                      + "If so, point the chain's \"holds\" in data/stage-triggers.json and its page at it. A stage 3 rating stands while the project "
                      "keeps running such a network. If it has ended, say so on the page from that day and record the day (data/chains.json test_network.ended). "

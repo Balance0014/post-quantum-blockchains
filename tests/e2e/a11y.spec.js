@@ -103,7 +103,7 @@ test.describe('Structure for assistive technology', () => {
           if (el.querySelector('img[alt]:not([alt=""]), [aria-label]')) return 'inner';
           return '';
         };
-        const shown = (el) => { const r = el.getBoundingClientRect(); return !el.closest('[hidden]') && getComputedStyle(el).display !== 'none'; };
+        const shown = (el) => { return !el.closest('[hidden]') && getComputedStyle(el).display !== 'none'; };
         const out = [];
         document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, summary').forEach((el) => {
           if (!shown(el)) return;
@@ -146,4 +146,45 @@ test.describe('Structure for assistive technology', () => {
       expect(bad, `${p}: large drawings without a text alternative`).toEqual([]);
     }
   });
+});
+
+// 0.7.41: axe on one page of each kind, English on a desktop in light colours and Chinese on a phone in dark ones.
+// What it reports and we leave is in tests/check_ignore.tsv, one line each with the reason.
+const AXE_PAGES = ['', 'chains/', 'chains/bitcoin/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'designers/', 'milestones/', 'official/',
+  'questions/', 'attention/', 'x/', 'data/', 'make/', 'use/', 'view/cov-testnet/', 'method/', 'about/', 'changes/', 'quantum-address-check/',
+  'listing/', 'verify/', 'fix/', 'disclaimer/', 'edge-cases/', 'ethereum-layer-2/', 'quantum-threat/', 'ml-dsa/',
+  'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'notes/', 'no-such-page/'];
+const AXE_IGNORED = require('fs').readFileSync(require('path').join(__dirname, '..', 'check_ignore.tsv'), 'utf8').split('\n')
+  .map((l) => l.split('\t')).filter((c) => c[0] === 'axe').map((c) => [c[1].split(' ')[0], c[1].slice(c[1].indexOf(' ') + 1)]);
+
+test('axe finds nothing on one page of each kind', async ({ page, u }, info) => {
+  test.skip(!['en-desktop', 'zh-phone'].includes(info.project.name), 'one run on a desktop, one on a phone');
+  test.setTimeout(180_000);
+  await page.emulateMedia({ colorScheme: info.project.name === 'en-desktop' ? 'light' : 'dark', reducedMotion: 'reduce' });
+  await page.addInitScript({ path: require.resolve('axe-core/axe.min.js') });
+  const bad = [];
+  const look = async (p) => {
+    await page.goto(u(p));
+    // what a fold holds is looked at too (axe leaves closed content out), from the top of the page (a header over a link is not the link's fault)
+    await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); window.scrollTo(0, 0); });
+    const found = await page.evaluate(async (ignored) => {
+      const r = await window.axe.run(document, {
+        preload: false /* the fonts' style sheet is another site's: the page may not fetch it */, resultTypes: ['violations'],
+        rules: { 'label-content-name-mismatch': { enabled: true }, 'target-size': { enabled: true } },
+      });
+      return r.violations.flatMap((v) => v.nodes
+        .filter((n) => !ignored.some(([id, sel]) => id === v.id && document.querySelector(n.target[0])?.matches(sel)))
+        .map((n) => `${v.id} ${n.target.join(' ')}`));
+    }, AXE_IGNORED);
+    for (const f of found) bad.push(`/${u(p)}: ${f}`);
+  };
+  for (const p of AXE_PAGES) await look(p);
+  // and one day's changes and one designer's page, whose addresses move with the data
+  for (const [from, to] of [['changes/', /\/changes\/(\d{4}-\d\d-\d\d[^/"#]*\/)/], ['designers/', /\/(designers\/[a-z0-9-]+\/)/]]) {
+    await page.goto(u(from));
+    const found = (await page.locator('main').innerHTML()).match(to);
+    expect(found, `a page to look at under /${from}`).not.toBeNull();
+    await look(from === 'changes/' ? `changes/${found[1]}` : found[1]);
+  }
+  expect(bad, 'axe violations').toEqual([]);
 });

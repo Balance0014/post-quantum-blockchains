@@ -462,7 +462,6 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
                 L.append(t['links_bad'].format(u=code(u, 120)))
         if c['extra_links']:
             L.append(t['links_more'].format(n=MAX_LINKS))
-    hits = [m for m in c['matches'] if 'repo' not in m[2] or len(m[2]) > 1]
     repo_hits = [m for m in c['matches'] if 'repo' in m[2]]
     name_hits = [m for m in c['matches'] if m[2] != ['repo']]
     L.append(t['name_hit'].format(x=', '.join(entry_words(m, lang) for m in name_hits[:3])) if name_hits else t['name_none'])

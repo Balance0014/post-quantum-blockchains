@@ -90,6 +90,12 @@ def families_of(chain):
     return [f for f in FAMILIES if f in got]
 
 
+def proof_only(chain):
+    """Whether coins of the chain are protected by a proof in place of a signature (Neptune Cash, Parano1d): every set in use is 'notsig'. Such a
+    chain's pages never say that it signs, or that a signature is its default (0.7.41)."""
+    return families_of(chain) == ['notsig']
+
+
 def family_roles(chain):
     """{family: role} for the families a chain at stage 3 or higher has chosen but not reached with: Aptos is at stage 4 with a hash-based
     signature, its lattice one is only proposed. The table's lists say so beside the name."""

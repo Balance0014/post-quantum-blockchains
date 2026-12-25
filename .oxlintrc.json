@@ -1,0 +1,81 @@
+{
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true,
+    "serviceworker": true
+  },
+  "rules": {
+    "no-undef": "error",
+    "no-dupe-keys": "error",
+    "no-unreachable": "error",
+    "no-constant-binary-expression": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "vars": "local",
+        "args": "none",
+        "caughtErrors": "none"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "scripts/site/**"
+      ],
+      "globals": {
+        "PQSay": "readonly",
+        "PQSearch": "readonly",
+        "PQ_LEFT": "readonly",
+        "pqE": "readonly",
+        "pqN": "readonly",
+        "pqT": "readonly"
+      }
+    },
+    {
+      "files": [
+        "scripts/site/app.js"
+      ],
+      "globals": {
+        "pin": "readonly",
+        "isDark": "readonly",
+        "initAddress": "readonly"
+      }
+    },
+    {
+      "files": [
+        "scripts/site/address.js",
+        "scripts/site/cards.js",
+        "scripts/site/say.js"
+      ],
+      "globals": {
+        "D": "readonly",
+        "L": "readonly",
+        "T": "readonly",
+        "CO": "readonly",
+        "N0": "readonly",
+        "lang": "readonly",
+        "href": "readonly",
+        "esc": "readonly",
+        "fmtDate": "readonly",
+        "setHTML": "readonly",
+        "shareMenu": "readonly",
+        "SHARE_LIVE": "readonly",
+        "ICON_CHEV": "readonly"
+      }
+    },
+    {
+      "files": [
+        "tests/e2e/**"
+      ],
+      "rules": {
+        "no-undef": "off"
+      }
+    }
+  ]
+}

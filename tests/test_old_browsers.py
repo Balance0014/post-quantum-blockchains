@@ -1,7 +1,7 @@
 """No regular expression with a lookbehind ((?<=x) or (?<!x)) in the scripts a browser runs (12-16).
 
 Safari before 16.4 cannot parse one, and a script that does not parse does not run at all: search, filters, sharing and menus
-were dead there. Checked: scripts/site/app.js, address.js, cards.js, say.js, search.js, fail.js, sw.js, sw-off.js, the inline scripts of
+were dead there. Checked: scripts/site/app.js, address.js, cards.js, say.js, search.js, err.js, fail.js, sw.js, sw-off.js, the inline scripts of
 page.html and of the built 404 page. It also runs the replacements (the block between @pure-start and @pure-end in app.js) on
 samples against the lookbehind forms they replaced, in Node.
 
@@ -11,13 +11,12 @@ import json
 import re
 import shutil
 import subprocess
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'scripts' / 'site'
-BROWSER_JS = ['app.js', 'address.js', 'cards.js', 'say.js', 'search.js', 'fail.js', 'sw.js', 'sw-off.js']
+BROWSER_JS = ['app.js', 'address.js', 'cards.js', 'say.js', 'search.js', 'err.js', 'fail.js', 'sw.js', 'sw-off.js']
 
 LOOKBEHIND = re.compile(r'\(\?<[=!]')  # Safari before 16.4 cannot parse one
 

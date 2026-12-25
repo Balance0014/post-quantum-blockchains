@@ -17,8 +17,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Pending listing since 19 Dec 2026. Not met yet: Mainnet running for 90 days in a row. Node code is public. The research network is three hosted peers on one host, run by one operator, with public read-only access. Stage 1: only the operator can submit transactions. Separate from Bitcoin and Q-BitX. Verification line pqb-verify-111 is on the official repository.",
-     "zh": "2026-12-19 起为「待收录」。还没达到：主网连续运行满 90 天。节点代码公开。研究网络是同一台主机上的三个托管节点，由同一运营方运行，公众只能只读访问。阶段 1：只有运营方能提交交易。与比特币和 Q-BitX 不是同一项目。官方代码库有核验行 pqb-verify-111。"
+     "en": "Pending listing since 19 Dec 2026. It still lacks: a mainnet running for 90 days in a row. Node code is public. The research network is three hosted peers on one host, run by one operator, with public read-only access. Stage 1: only the operator can submit transactions. Separate from Bitcoin and Q-BitX. The project has put our verification text, pqb-verify-111, in its official repository.",
+     "zh": "2026-12-19 起为「待收录」。现在还缺：主网连续运行满 90 天。节点代码公开。研究网络是同一台主机上的三个托管节点，由同一运营方运行，公众只能只读访问。阶段 1：只有运营方能提交交易。与比特币和 Q-BitX 不是同一项目。项目方已在官方代码库里放了本站给的核验语 pqb-verify-111。"
     }
    ]
   },

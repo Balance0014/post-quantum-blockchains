@@ -4,8 +4,8 @@
  "version": "0.7.37",
  "about": "Found on 2026-12-25 while the pages of ten large chains were read again sentence by sentence; each point was then opened at its source.",
  "title": {
-  "en": "Ten large chains read again, and a date for Sui: what was corrected or added",
-  "zh": "十条大链逐句重读，另改 Sui 一处日期：更正和补上的内容"
+  "en": "Large chains read again: {n} chains corrected or completed",
+  "zh": "大链逐句重读：{n} 条链有更正或补充"
  },
  "chains": [
   {

@@ -106,12 +106,12 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(nm(v), card)
                 self.assertNotIn('Counting all' if lang == 'en' else '全部', card, 'the home card is one sentence and the names')
                 if lang == 'en':
-                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:'), card)
+                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:'), card)
                 else:
-                    self.assertTrue(card.startswith(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
+                    self.assertTrue(card.startswith(f'需要升级的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
                     continue  # llms.txt is English
                 a = next(x for x in llms.split('\n') if x.startswith('- How many major chains can use post-quantum signatures today? '))
-                self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
+                self.assertIn(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:', a)
                 self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
                 self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
                 for v in usable:

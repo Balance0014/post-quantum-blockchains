@@ -407,7 +407,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .goal-p{position:relative;display:flex;height:264px;padding-top:0}
 .goal-c{flex:1 1 0;min-width:min-content;display:flex;flex-direction:column;border-left:1px dashed var(--line-2)}
 .goal-s{flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:4px;padding:4px;border-bottom:1px solid var(--line-2)}
-.goal-x{height:24px;padding-top:6px;box-sizing:border-box;font:11px/1 var(--f-mono);color:var(--ink-3);text-align:center;white-space:nowrap}.goal-x small{font-size:10px;margin-left:4px}
+.goal-x{height:24px;padding-top:6px;box-sizing:border-box;font:11px/1 var(--f-mono);color:var(--ink-3);text-align:center;white-space:nowrap}.goal-x small{font-size:11px;margin-left:4px}
 .goal-d{display:inline-grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border:1.5px dashed var(--accent);border-radius:50%}.goal-d.pre{border:1.5px dotted var(--ink-3)}.goal-d .cic{box-shadow:none!important}
 .goal-c.nist{border-right:2px solid var(--warn)}
 .goal-n{background:var(--surface);padding-left:4px;position:absolute;right:8px;top:0;max-width:13em;font-size:var(--t-xs);line-height:1.4;color:var(--warn);text-align:right}
@@ -424,7 +424,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
   .goal-t li{display:flex;flex-wrap:wrap;gap:0 12px;padding:4px 0 8px}.goal-t li>a{display:inline-flex;align-items:center;min-height:44px;min-width:0;max-width:100%;margin-right:auto}.goal-w{order:1}.goal-k{order:2;flex:0 0 100%}}
 .cum .xax{position:relative;height:18px;margin-top:6px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px}
+.cum .xax small{font-size:11px;color:var(--ink-3)}.cum .xax span.mt{font-size:11px}
 /* 0.7.25: where the axis changes scale (whole years, then this year by month) a dashed line runs up the plot and the axis is cut with a double slash */
 .cum .cum-brk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line-2);pointer-events:none}
 .cum .xbrk{position:absolute;top:-10px;width:12px;height:12px;transform:translateX(-50%);background:linear-gradient(115deg,transparent 30%,var(--ink-3) 30% 40%,var(--surface) 40% 60%,var(--ink-3) 60% 70%,transparent 70%)}
@@ -636,7 +636,8 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
 .wy-nx dt{font-weight:600;color:var(--accent-ink)}
 .wy-nx dd{margin:0;min-width:0}
-.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}
+.wy-s.later .wy-nx{padding:0;border:0;color:var(--ink-2)}.wy-s.later .wy-nx dt{color:inherit}
+.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
 .wy-past{color:var(--warn);font-size:var(--t-sm)}
 .answer .holder{padding-top:var(--sp-5);margin-top:var(--sp-1)}
 .answer .row-btns{margin-top:var(--sp-3)}
@@ -719,7 +720,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .cr-t{width:100%;border-collapse:collapse;font-size:var(--t-md)}
 .cr-t th,.cr-t td{text-align:left;vertical-align:top;padding:var(--sp-2) 12px var(--sp-2) 0;border-bottom:1px solid var(--line)}
 .cr-t th{font-weight:600;color:var(--ink-2);width:9.5em}
-@media (max-width:560px){.cr-t th{width:6.5em;font-size:13px}}
+@media (max-width:560px){.cr-t th{width:6.5em;font-size:13px}.cr-t td{overflow-wrap:anywhere}}
 /* the issues list: the date column fits its date on one line, at every width */
 .cr-t.iss-t th{width:1%;white-space:nowrap;font-weight:500}
 .corr-line{margin:var(--sp-2) 0 0}
@@ -752,7 +753,7 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .toc a[aria-current]{color:var(--accent-ink);background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 @media (hover:hover){.toc a:hover{color:var(--ink)}}
 .toc a:focus-visible{outline-offset:-3px}
-@media (max-width:640px){.toc{--gut:var(--sp-4)}}
+@media (max-width:640px){.toc{--gut:var(--sp-4)}.toc a{max-width:calc(100vw - 2*var(--gut))}} /* 0.7.41: a tab folded to two lines and cut at the edge did not read as a row to swipe; only a name wider than the screen folds, so the one being read is always whole */
 @media (max-width:1099px){.toc-w{display:none}.toc:not(.toc-w) ~ * [id],.toc:not(.toc-w) ~ [id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
 /* URLs on the data page: break only after a slash, never inside a hyphenated segment; the text copied is the plain URL */
 .urlbox{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px}
@@ -929,7 +930,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 /* 0.7.28: a chain page's evidence, one closed row under a section-sized title; open, a tight list (the type of each source beside it) */
 .ev-d>summary{color:var(--ink);gap:var(--sp-3)}.ev-d>summary h2{margin:0;font-size:var(--t-xl)}.ev-d>summary .ev-n{font-size:var(--t-sm);font-weight:500;color:var(--ink-3)}
 .ev-b{display:grid;gap:var(--sp-2)}.ev-b ul.src{gap:0;line-height:20px;font-size:var(--t-sm)}.ev-b ul.src li{padding-block:12px}
-.ev-b .src a{display:inline-block;vertical-align:top;min-height:0;padding-block:12px;margin-block:-12px}.ev-b .src .sk{display:inline;margin-left:8px;white-space:nowrap} /* a row is 44px: each link's finger area (12px above and below its 20px line) is its row's padding, so the lines sit 20px apart within a row and the bullet stays on the first */
+.ev-b .src a{display:inline-block;vertical-align:top;min-height:0;padding-block:12px;margin-block:-12px}.ev-b .src .arc{position:relative} /* its own finger area lies over the next row's, not under it (0.7.41, axe) */.ev-b .src .sk{display:inline;margin-left:8px;white-space:nowrap} /* a row is 44px: each link's finger area (12px above and below its 20px line) is its row's padding, so the lines sit 20px apart within a row and the bullet stays on the first */
 @media (hover:hover){.dsc>summary:hover{color:var(--ink)}}
 .dd.open .chev{transform:rotate(180deg)}
 .dd-list{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:100%;width:max-content;max-width:min(320px,90vw);margin:0;padding:var(--sp-1);list-style:none;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop);outline:none}
@@ -962,7 +963,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .qh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}
 .qh h3{font-size:var(--t-base)}
 .qn{font:600 var(--t-3xl)/1 var(--f-mono);letter-spacing:-.02em;color:var(--ink)}
-.q-use .qn{color:var(--accent-ink)}
 .qr{font-size:var(--t-sm);color:var(--ink-2);line-height:1.45}
 .ql{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--t-sm)}
 .ql li{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-2)}
@@ -1258,7 +1258,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-pt.sigsz-on .sigsz-dot{stroke-width:3}
 .sigsz-pt:focus{outline:none}
 .sigsz-pt:focus-visible{outline:none}
-.sigsz-xh{pointer-events:none}
+.sigsz-xh{pointer-events:none}.sigsz-xh:not(.on){display:none}
 .sigsz-xh line{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
 .prose ul.sigsz-leg,.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;margin:0 0 var(--sp-2);padding:0;max-width:none}
 .sigsz-fam{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;margin:0;min-height:44px;padding:4px 8px;border:1px solid transparent;border-radius:var(--r-full);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:opacity var(--ease),background var(--ease),border-color var(--ease)}
@@ -1334,7 +1334,7 @@ details.dz-g{border:1px solid var(--line);border-radius:var(--r-lg);background:v
 details.dz-g>summary{padding:var(--sp-2) var(--sp-4)}
 details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px}
 .dz-list{display:grid;border-top:1px solid var(--line)}
-.dz-row{padding:var(--sp-3) var(--sp-4);display:grid;gap:4px}
+.dz-row{padding:var(--sp-3) var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .dz-row + .dz-row{border-top:1px solid var(--line)}
 .dz-names{color:var(--ink-2);font-size:var(--t-sm)}
 .brk{color:var(--ink-2)}
@@ -1413,7 +1413,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .chip.c-deadline{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad)}
 .chip.c-risk{border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn)}
 .dz-st{font-size:var(--t-sm);color:var(--ink-2);margin:0}
-.dz-c{display:inline-flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--t-sm)}
+.dz-c{display:inline-flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--t-sm);min-width:0;max-width:100%}.dz-c .chip{white-space:normal} /* 0.7.41: "Encryption submission with a signature included" ran off a 360 px phone */
 .dz-hits > li > .note-small{display:block}
 @media (max-width:600px){.of-next li{grid-template-columns:1fr}.of-next li .note-small{grid-column:1}}
 /* chain icons: each project's own mark on a white plate, ringed so dark logos stay visible on the dark theme */
@@ -1464,6 +1464,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .btn.icon{width:44px}
   /* the "?" keeps its 16px ring, drawn inside a 44px button; negative margins keep the line as tall as before */
   .term.i{position:relative;width:44px;height:44px;margin:-14px -14px -14px calc(var(--sp-1) - 14px);border:0;border-radius:var(--r-full)}
+  .att-risk .term.i{margin-right:0} /* 0.7.41: at the end of its sentence the finger target hung past the column */
   .term.i::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:50%}
   .kpi > .term.i{top:calc(var(--sp-3) - 14px);right:calc(var(--sp-3) - 14px);margin:0}
   .term.gl{position:relative}.term.gl::after{content:"";position:absolute;inset:-13px 0}
@@ -1734,7 +1735,7 @@ section.arch-i{margin-block:var(--sp-6)}
 /* one line down the whole chart for each 1 January, its year on top */
 .ld-ticks{position:absolute;inset:0 var(--pr) 20px var(--nw);z-index:-1;pointer-events:none}
 .ld-ticks i{position:absolute;top:18px;bottom:0;width:0;border-left:1px solid var(--line)}
-.ld-ticks b{position:absolute;bottom:100%;left:0;transform:translateX(-50%);padding-bottom:3px;font:500 11px/1 var(--f-mono);color:var(--ink-3)}
+.ld-ticks b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:3px;font:500 11px/1 var(--f-mono);color:var(--ink-3)}
 .ld-name{display:flex;flex-direction:column;justify-content:center;line-height:1.25;padding-right:var(--sp-2);min-width:0;font-size:var(--t-sm)}
 .ld-name span{font-size:var(--t-xs);color:var(--ink-3)}
 .ld-track{position:relative;min-width:0}
@@ -1970,14 +1971,14 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .ttag.s0::before{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .xtalk .ttag::before{display:none}
 .nptag{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);border:1px dashed var(--line-2);border-radius:5px;padding:1px 6px}
-.tl.np .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
+.tl.np .pin::before{border-radius:2px;background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
 .tl .txt sup.dg{font-size:.75em;vertical-align:super;line-height:0}
 .tl .when.nd{font-style:italic}
 .tl-key{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);margin:0 0 var(--sp-3)}
 .tl-key .tk{display:inline-flex;align-items:center;gap:7px}
 .tl-key i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc)}
 .tl-key i.off{background:none;box-shadow:inset 0 0 0 2px var(--sc)}
-.tl-key i.np{background:none;box-shadow:inset 0 0 0 2px var(--ink-3)}
+.tl-key i.np{border-radius:2px;background:none;box-shadow:inset 0 0 0 2px var(--ink-3)}
 .tl-more{list-style:none;padding:var(--sp-2) 0 0 124px} /* after the newest rows, before nothing: the older rows open above it */
 .tl-closed{margin:var(--sp-2) 0 0}
 .tl-nd{margin-top:var(--sp-5)}
@@ -2530,6 +2531,7 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
   .dcard .more-l{position:relative}
   .lp-strip h2 a,th>a,td>a:where(:not(.btn)) /* a button has its own 44px: with these margins the image buttons on a phone lay over their date line */,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
   th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
+  .m-more p>a{margin-inline:0;padding-inline:0} /* 0.7.41: a link that opened a line stuck 8 px out of the text column; its words and its 44 px still make the target */
 }
 
 /* a view's table drops a column that says the same on every row (the filter already says it) */
@@ -2656,6 +2658,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .att-ctl .att-reset{margin-inline-start:2px}
 .att-menu{position:relative}.att-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.att-menu>summary::-webkit-details-marker{display:none}
 .att-menu[open]>summary .chev{transform:rotate(180deg)}
+.att-menu-b{width:max-content}.att-menu-b .btn.sm{min-width:44px;padding-inline:14px;justify-content:center} /* 0.7.41: 25 px wide, the words against the border */
 .att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
 .att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .att-nav .nv-tr{position:absolute;inset:0 45px}
@@ -2735,6 +2738,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sigs{margin-top:var(--sp-2)}
 .sigtab{width:100%;font-size:var(--t-sm)}
 .sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:6px var(--sp-2)}
+@media (min-width:761px){.sigtab .sig-again,.sigtab br:has(+ .sig-again){display:none}}
 .sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
 .sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
 @media (min-width:761px){.sigtab td:nth-child(1){min-width:10.5em}.sigtab td:nth-child(3){min-width:6.5em}.sigtab td:nth-child(4){min-width:8em}.sigtab td:nth-child(6){white-space:nowrap}.sigtab td:nth-child(5){min-width:10em}}
@@ -2847,7 +2851,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .holder{padding-top:24px}
 @media (max-width:640px){.layer + .layer{margin-top:16px;padding-top:24px}} /* 40 between sections on a phone, twice what it was: the home page stays within eight screens (home.spec.js) */
 /* a source link sits on the same line as its fact */
-.kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
+.kv .v > br{display:none}.kv .v > .note-small{display:inline}.kv .v > .note-small::before{content:" "} /* 0.7.41: a space, not a margin: a margin stayed as an indent where the source began a new line */
 /* the network row is several facts, one per line (status; latest block and where to check it; why it matters): its own line breaks stay,
    so it never reads 「运行中最新区块」 or leaves 「义。」 alone on a line (12-22 review) */
 .kv .v > .kv-stack{display:block}
@@ -2886,6 +2890,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
   main :is(a,b,span,small,strong,em,li,p,dt,dd,td,th,summary,figcaption,label,code,h1,h2,h3,h4):not(.sr,.vh,.news *,.badge,.badge *,.btn,.btn *){white-space:normal!important;overflow-wrap:break-word}
   main :is(div,ul,ol,li,section,article,figure,p,button,summary,details,nav,form,header,dl,dt,dd,img,h1,h2,h3){min-width:0}
   main .btn{max-width:100%}
+  main .badge.pend{white-space:normal} /* 0.7.41: "Pending listing · 5 Mainnet default" ran 10 px past the page */
   .cr-t th{width:5em;padding-right:8px}.cr-t td,.xks .xk *,main .ct *{overflow-wrap:anywhere!important}.xks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ledger tr.row{grid-template-columns:minmax(0,1fr)}.ledger tr.row td.c-stage{grid-column:1;grid-row:auto}.ledger tr.row td.c-stage .stagecell{justify-items:start}
   .toolbar{grid-template-areas:"q q" "acts f" "sort sort"}.xbar .toolbar .search{flex:1 0 100%}.qls-cards{grid-template-columns:minmax(0,1fr)!important}.urlbox code.url{overflow-wrap:anywhere;min-width:0;flex-basis:100%}.sigsz-tog{max-width:100%}.sigsz-tog .btn{white-space:normal;min-width:0;padding-inline:8px}.dd-k{display:none}
@@ -2925,6 +2930,18 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .prose .adr-r .adr-w{padding:var(--sp-2) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--r-md)}
 .adr-lim{color:var(--ink-2)}.prose :is(#adr-key,#adr-who){max-width:var(--read)}
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+/* 0.7.41: a result is one sentence, its reason, two answers about the chain; the rest is folded. A choice only the reader can make has two buttons */
+.adr-q{display:grid;gap:var(--sp-2);margin:0;padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.adr-q dt{font-weight:600;color:var(--ink-2)}
+.adr-q dd{margin:0}
+.adr-q dd a{white-space:nowrap}
+.prose .adr-r :is(p,ul,dl){margin-top:0;margin-bottom:0}
+.adr-r .dsc>:not(summary){margin-top:var(--sp-2)}
+.adr-p{display:grid;gap:var(--sp-2);max-width:76ch}
+.prose .adr-p p{margin:0}
+.prose .fold-l{margin:0;border-top:1px solid var(--line)}.prose .fold-l>summary{font-size:inherit;font-weight:400;padding:var(--sp-2) 0}.fold-l>summary>.chev{margin-left:auto}.fold-l>summary b{color:var(--ink)}
+@media(max-width:640px){.prose #adr-who{margin-bottom:calc(-1*var(--sp-3))}} /* its link is 44px high for a finger; without this the card ends in a gap */
+.check-a{flex-basis:100%;margin:0}.check-a a{padding:var(--sp-2) 0}
 #adr-out:empty{display:none}
 .hq-ans .hq-go{flex-direction:row;gap:0 var(--sp-4)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */
@@ -3073,3 +3090,6 @@ html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
    header that still does not fit takes a second row; on a computer with bigger letters the menu has the second row to itself instead of lying over the name */
 @media (max-width:340px){.top .wrap{flex-wrap:wrap;padding-inline:8px;gap:4px}.top .tools{gap:0;margin-left:auto}.top .tools .btn:not(.icon):not(.find){padding-inline:6px}}
 @media (min-width:961px){html.bx .top .wrap{grid-template-columns:minmax(0,1fr) auto}html.bx .top .brand{grid-area:1/1}html.bx .top .tools{grid-area:1/2}html.bx .top nav.main{grid-area:2/1/3/-1;justify-self:center;flex-wrap:wrap;justify-content:center}}
+/* 0.7.41 (axe): two links one under the other in a table cell each keep 24 px of their own */
+@media (min-width:641px){.scale td>a[target]:has(+br),.scale td>br+a[target]{display:inline-block;line-height:24px}.dz-use a,.dz-apart a{line-height:24px}}
+/* fit: the finger areas of stacked links */@media (max-width:640px){.scale td>br+a[target]:not([href^="#"]){margin-top:-12px}}/* end fit */

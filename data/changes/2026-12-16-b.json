@@ -5,7 +5,7 @@
  "about": "Facts corrected in data version 0.7.10, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
   "en": "Provenance moves to stage 1; stage notes rewritten at Monero, Kaspa, Dash and others",
-  "zh": "Provenance 升到阶段 1；门罗币、Kaspa、Dash 等链的阶段说明改写"
+  "zh": "Provenance 升到阶段 1；门罗币、Kaspa、达世币等链的阶段说明改写"
  },
  "chains": [
   {
