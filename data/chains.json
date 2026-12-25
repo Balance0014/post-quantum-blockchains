@@ -3484,19 +3484,19 @@
      "date": "2026-02-01",
      "type": "proposal",
      "grade": "primary",
-     "name": "SIMD-0461 is opened: a built-in function (syscall) with which Solana contracts could check Falcon-512 signatures; account signatures would stay Ed25519. On 17 June its author paused it until there is more demand, since a contract can already do the check on its own.",
-     "zh": "SIMD-0461 提出：加一个内置函数（syscall），让 Solana 合约能验证 Falcon-512 签名；账户签名仍是 Ed25519。6 月 17 日作者把它暂停，等需求多了再开，因为合约自己已经能做这种验证。",
+     "name": "SIMD-0461 is opened: a built-in function (syscall) with which Solana contracts could check Falcon-512 signatures; account signatures would stay Ed25519. On 17 June its author closed it, to be reopened when there is more demand: a contract can already do the check on its own.",
+     "zh": "SIMD-0461 提出：加一个内置函数（syscall），让 Solana 合约能验证 Falcon-512 签名；账户签名仍是 Ed25519。6 月 17 日作者把它关掉，说需求多了再开，因为合约自己已经能做这种验证。",
      "status": {
-      "en": "Paused by its author on 17 June 2026; not merged",
-      "zh": "作者 2026-06-17 暂停；未合并"
+      "en": "Proposal; its author closed it on 17 June 2026, not merged",
+      "zh": "提案；作者 2026-06-17 关闭，未合并"
      },
      "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/461",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A Solana proposal would let contracts check quantum-resistant Falcon-512 signatures more cheaply (SIMD-0461); its author later paused it.",
-      "zh": "Solana 提案 SIMD-0461：让合约能更省地验证抗量子签名 Falcon-512；作者后来把它暂停。"
+      "en": "A Solana proposal would let contracts check quantum-resistant Falcon-512 signatures more cheaply (SIMD-0461); its author later closed it.",
+      "zh": "Solana 提案 SIMD-0461：让合约能更省地验证抗量子签名 Falcon-512；作者后来把它关掉。"
      }
     },
     {
@@ -4010,12 +4010,6 @@
    ],
    "last_reviewed": "2026-12-25",
    "closed_unmerged": [
-    {
-     "name": "SIMD-0461",
-     "zh": "SIMD-0461",
-     "date": "2026-06-17",
-     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/461"
-    },
     {
      "name": "Firedancer #9446",
      "zh": "Firedancer #9446",

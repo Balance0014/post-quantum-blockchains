@@ -70,8 +70,8 @@
     },
     {
      "field": "timeline",
-     "en": "Added 1 February 2026: SIMD-0461 (Falcon-512 checks for contracts), paused by its author on 17 June.",
-     "zh": "补上 2026-02-01：SIMD-0461（供合约用的 Falcon-512 验签），6 月 17 日由作者暂停。"
+     "en": "Added 1 February 2026: SIMD-0461 (Falcon-512 checks for contracts), closed by its author on 17 June.",
+     "zh": "补上 2026-02-01：SIMD-0461（供合约用的 Falcon-512 验签），6 月 17 日由作者关闭。"
     }
    ]
   },
