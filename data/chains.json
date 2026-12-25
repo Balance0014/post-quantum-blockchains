@@ -24439,7 +24439,7 @@
    "agility": "fork",
    "note": {
     "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators sign blocks with ML-DSA-65 beside Ed25519 since block 4,924,700 (24 December 2026).",
-    "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者从第 4,924,700 个区块（2026-12-24）起，用 ML-DSA-65 和 Ed25519 一起签区块。"
+    "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。从区块 4,924,700（2026-12-24）起，验证者签区块除了 Ed25519，还加 ML-DSA-65。"
    },
    "four": {
     "today": {
@@ -24448,7 +24448,7 @@
     },
     "watch": {
      "en": "Inside an open EVM window (up to 17,280 blocks, 1,000 transactions and a set outflow cap), EVM transactions are authorized by secp256k1 alone. Validators sign blocks with ML-DSA-65 beside Ed25519 since block 4,924,700 (24 December 2026).",
-     "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。验证者从第 4,924,700 个区块（2026-12-24）起，用 ML-DSA-65 和 Ed25519 一起签区块。"
+     "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。从区块 4,924,700（2026-12-24）起，验证者签区块除了 Ed25519，还加 ML-DSA-65。"
     },
     "can": {
      "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
@@ -24476,11 +24476,11 @@
    "latest_step": {
     "date": "2026-12-24",
     "text": "From mainnet block 4,924,700 (19:38 UTC) every validator vote needs an ML-DSA-65 signature beside Ed25519. Block 4,924,701 is the first to carry them: we read 8 signatures from 8 validators, 3,309 bytes each, and did not verify them.",
-    "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票都要在 Ed25519 之外再带 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
+    "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票除了 Ed25519，还要有 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
     "pq": "core",
     "news": {
-     "en": "QoreChain validators now sign every block with quantum-resistant ML-DSA-65 beside Ed25519.",
-     "zh": "QoreChain 验证者现在用抗量子 ML-DSA-65 和 Ed25519 一起签每个区块。"
+     "en": "QoreChain validators now add a quantum-resistant ML-DSA-65 signature to every block.",
+     "zh": "QoreChain 验证者现在给每个区块加上抗量子的 ML-DSA-65 签名。"
     }
    },
    "milestones": [
@@ -24541,7 +24541,7 @@
      "pq": "core",
      "news": {
       "en": "All QoreChain validators registered quantum-resistant ML-DSA-65 keys to sign blocks with.",
-      "zh": "QoreChain 全部验证者登记了签区块用的抗量子 ML-DSA-65 密钥。"
+      "zh": "QoreChain 全部验证者登记了签区块用的抗量子密钥（ML-DSA-65）。"
      }
     },
     {
@@ -24549,7 +24549,7 @@
      "type": "mainnet",
      "grade": "primary",
      "name": "From mainnet block 4,924,700 (19:38 UTC) every validator vote needs an ML-DSA-65 signature beside Ed25519. Block 4,924,701 is the first to carry them: we read 8 signatures from 8 validators, 3,309 bytes each, and did not verify them.",
-     "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票都要在 Ed25519 之外再带 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
+     "zh": "从主网第 4,924,700 个区块（19:38 UTC）起，验证者每一票除了 Ed25519，还要有 ML-DSA-65 签名。第 4,924,701 个区块最先带上：我们读到 8 个验证者的 8 个签名，每个 3,309 字节；没有验算。",
      "status": {
       "en": "Live; read from the chain",
       "zh": "已启用；从链上读到"
@@ -24562,8 +24562,8 @@
      ],
      "pq": "core",
      "news": {
-      "en": "QoreChain validators now sign every block with quantum-resistant ML-DSA-65 beside Ed25519.",
-      "zh": "QoreChain 验证者现在用抗量子 ML-DSA-65 和 Ed25519 一起签每个区块。"
+      "en": "QoreChain validators now add a quantum-resistant ML-DSA-65 signature to every block.",
+      "zh": "QoreChain 验证者现在给每个区块加上抗量子的 ML-DSA-65 签名。"
      }
     }
    ],
