@@ -6628,7 +6628,7 @@ const PLACE = (() => {
   };
   /* put it back now, after the next frames, once fonts and images have loaded and a little later (lazily drawn sections
      settle their height as they come near), unless the reader has started to scroll, touch or type */
-  P.restore = (rec) => {
+  P.restore = (rec, kept) => {
     for (const [id, open] of Object.entries(rec.mf || {})) {
       const el = document.getElementById(id), b = el && el.querySelector(".mf-b");
       if (el && el.classList.contains("mf")) { el.classList.toggle("open", !!open); if (b) b.setAttribute("aria-expanded", String(!!open)); }
@@ -6642,7 +6642,9 @@ const PLACE = (() => {
     /* 欠账总表 §5.2: Firefox paints before the place is put back (no render-blocking), so the page stays hidden until the
        place is reached, or at the last try */
     const go = (last) => { if ((done || apply(rec)) || last === true) root.classList.remove("pq-hold"); };
-    go(); requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
+    /* kept: the page comes out of the browser's memory (iPhone). Safari shows it in place and about 20 ms later puts it at the very top, so the
+       place is put back right after that jump, once; tried at every frame, the page flickered between the two (0.7.40, on an iPhone 16 Pro) */
+    if (kept) window.addEventListener("scroll", go, { once: true, passive: true }); else { go(); requestAnimationFrame(() => { go(); requestAnimationFrame(go); }); }
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
     [300, 800].forEach((t) => setTimeout(go, t));
@@ -6686,6 +6688,8 @@ const PLACE = (() => {
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { P.back(); clearTimeout(st); save(here());
     if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) hop(); } }, true);
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
+  /* back from the browser's memory nothing is loaded again, so the part above that puts the place back does not run */
+  window.addEventListener("pageshow", (e) => { if (!e.persisted) return; clearTimeout(st); const r = (get(KEY) || {})[here()]; if (r) P.restore({ y: r.y, f: r.f, a: r.a || [] }, true); });
   /* the language switch: the other page reads the anchors once it has been drawn */
   P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
   /* the page the switch opened is the same page with the same choices: it stands for that entry (a choice made on it replaces, as it did) */
