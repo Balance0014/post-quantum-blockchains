@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 39 more chains corrected",
-  "zh": "日期、算法和代码状态重新核过：又有 39 条链有更正"
+  "en": "Dates, algorithms and code states read again: 46 more chains corrected",
+  "zh": "日期、算法和代码状态重新核过：又有 46 条链有更正"
  },
  "chains": [
   {
@@ -209,14 +209,19 @@
   {
    "chain": "sonic",
    "short": {
-    "en": "ML-DSA-44 is a later possibility",
-    "zh": "ML-DSA-44 只是以后可能"
+    "en": "ML-DSA-44 in the plan",
+    "zh": "计划里的 ML-DSA-44"
    },
    "items": [
     {
      "field": "timeline",
      "en": "The first upgrade plans ML-DSA-65, with SLH-DSA-SHA2-128s as a fallback. ML-DSA-44 may be evaluated later. We had listed it as an option for the first upgrade.",
      "zh": "第一次升级计划用 ML-DSA-65，SLH-DSA-SHA2-128s 作后备；ML-DSA-44 以后可能再评估。此前把它写成了第一次升级的备选。"
+    },
+    {
+     "field": "data",
+     "en": "ML-DSA-44 is not the first choice for signing consensus events. We had written that it is absent from the whole first upgrade.",
+     "zh": "ML-DSA-44 不是共识事件签名的首选；此前写成了整个第一次升级里都没有。"
     }
    ]
   },
@@ -621,6 +626,104 @@
      "field": "since",
      "en": "ML-DSA-44 has been in Nile testnet builds since 30 June 2026. We had only given 8 December, when it was merged into java-tron's post-quantum branch.",
      "zh": "ML-DSA-44 从 2026-06-30 起就在 Nile 测试网版本里；此前只写了 12-08 合并进 java-tron 抗量子分支。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "where tz5 accounts are switched on",
+    "zh": "tz5 账户在哪些网络打开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The April announcement said tz5 accounts would be active on testnet. We read five networks on 25 December: on in Weeklynet and Snet, off in Shadownet, Ushuaianet and on mainnet.",
+     "zh": "4 月的公告说 tz5 账户会在测试网启用。我们 12-25 读了 5 个网络：Weeklynet 和 Snet 打开，Shadownet、Ushuaianet 和主网关闭。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "SIP-5 is Final",
+    "zh": "SIP-5 已是终稿"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Two older rows still called SIP-5 a draft. It has been Final since 22 December 2026.",
+     "zh": "两条较早的记录还把 SIP-5 写成草案；它 2026-12-22 起已是终稿。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "older rows brought up to date",
+    "zh": "较早的几行补上现状"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Three older rows still said that ML-DSA-65 accounts were planned or on the devnet only. They have been on mainnet since 9 December 2026.",
+     "zh": "三条较早的记录还写着 ML-DSA-65 账户只在计划中或只在开发网；它 2026-12-09 起已在主网。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "ML-DSA-65 has left the experimental stage",
+    "zh": "ML-DSA-65 已不是实验功能"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The row of 19 May still called ML-DSA-65 experimental. It has been part of Canton 3.7.7 since 8 December.",
+     "zh": "05-19 那一行还写着 ML-DSA-65 是实验功能；12-08 起它已包含在 Canton 3.7.7 里。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "IoTeX dropped its own account code",
+    "zh": "IoTeX 不再用自己写的账户代码"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "On 21 December IoTeX closed its own post-quantum account code unmerged, to follow Ethereum's EIP-8141. We had only mentioned the open change to IIP-64.",
+     "zh": "12-21，IoTeX 关掉自己写的抗量子账户代码（未合并），改为跟以太坊的 EIP-8141 一致；此前只写了 IIP-64 未合并的改动。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "its own papers disagree on mainnet",
+    "zh": "项目自己的文件对主网说法不一"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The project's whitepaper, like docs/NETWORK.md, still says testnet phase, while its README says mainnet is running. We now name all three.",
+     "zh": "项目的白皮书和 docs/NETWORK.md 一样，仍写测试网阶段，README 写主网在运行；现在把三处都写明。"
+    }
+   ]
+  },
+  {
+   "chain": "theta",
+   "short": {
+    "en": "a paper on attack costs added",
+    "zh": "补上一篇研究攻击成本的论文"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the row of 9 September 2026: a paper led by Theta Labs' CTO on what an attack would cost. It is not a plan for Theta, so the stage stays 0.",
+     "zh": "补上 2026-09-09 一行：Theta Labs 首席技术官牵头的论文，研究攻击要多少资源。它不是 Theta 的计划，阶段仍为 0。"
     }
    ]
   }
