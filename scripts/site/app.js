@@ -486,7 +486,7 @@ const UI = {
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
-    cum_note: (n, a, b) => `${n} chains: ${a} already usable, ${b} with a target date they set themselves, ${n - a - b} with no date.`,
+    cum_note: (n, a, b, m) => `${n} chains: ${a} already usable; ${b} have set a date (${m} for mainnet, ${b - m} only for an earlier step); ${n - a - b} have no date.`,
     cum_h: (n) => [`Post-quantum signatures usable now: ${n}, added up by start date`, (a, b) => `${a} from day one, ${b} added later and opt-in`],
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: (q) => `“${q}” is in the algorithm or a label of`, cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
@@ -886,7 +886,7 @@ const UI = {
     keys_h: "图例",
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
-    cum_note: (n, a, b) => `${n} 条链：${a} 条已经能用，${b} 条自己定了目标日，其余 ${n - a - b} 条没有日期。`,
+    cum_note: (n, a, b, m) => `${n} 条链：${a} 条已经能用；${b} 条自己定了日子，其中 ${m} 条有上主网的日子，${b - m} 条只到更早的一步；其余 ${n - a - b} 条没有日期。`,
     cum_h: (n) => [`已经能用抗量子签名：${n} 条，按开始的日期往上加`, (a, b) => `${a} 条从第一天就是，${b} 条是后来加上、用户自己选用`],
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: (q) => `算法或标签里带「${q}」的链`, cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
@@ -1465,7 +1465,7 @@ if (!PRE) {
   document.addEventListener("error", (e) => { if (e.target && e.target.tagName === "IMG") letter(e.target); }, true);
   document.querySelectorAll("img.cic").forEach((i) => { if (i.complete && !i.naturalWidth && i.currentSrc) letter(i); });
 }
-const info = (def, title) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-def="${esc(def)}" data-title="${esc(title)}">?</span>`;
+const info = (def, title, under) => `<span class="term i" tabindex="0" role="button"${under ? ` data-under="${under}"` : ""} aria-label="${esc(title)}" data-def="${esc(def)}" data-title="${esc(title)}">?</span>`;
 const stageName = (s) => L("stage_names")[s];
 const stageTitle = (s) => `${L("stage_word")} ${s} · ${stageName(s)}`;
 /* a largest-coin link read aloud: the chain first, then its stage (比特币 BTC：阶段 2 · 已有提案) */
@@ -2666,7 +2666,7 @@ function cumHTML() {
   const yl = [0, top / 2, top].map((v) => `<span style="bottom:${Y(v)}%">${v}</span>`).join("");
   const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length, nat = live.filter((c) => c.category === "native").length, set = new Set(D.ahead.goals.map((g) => g.id)).size;
   const half = ([t, s]) => `<div class="cum-h"><h3>${esc(t)}</h3><p>${lang === "zh" ? s.match(/[^，]+，?/g).map((x) => `<span class="nb-w">${esc(x)}</span>`).join("") : esc(s)}</p></div>`, [lh, ls] = L("cum_h")(live.length);
-  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(D.chains.length, live.length, set)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(D.chains.length, live.length, set, new Set(D.ahead.goals.filter((g) => ["mainnet", "default"].includes(g.due)).map((g) => g.id)).size)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="cum-2">${half([lh, ls(nat, live.length - nat)])}<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
       </div>
@@ -3454,7 +3454,7 @@ function renderHome() {
   /* 0.7.14 (A2): the three numbers of the sentence are links of one look; each opens the table filtered to exactly that set, so the
      count the table then shows is the number that was clicked. One "?" at the end holds the three definitions (no dotted words) */
   const vLink = (n, set) => `<a class="v-k" href="#chains?${esc({ top: "cat=needs_upgrade&scope=top", use: "cat=needs_upgrade&scope=top&view=use", nat: "cat=native", all: "view=use", def: "stage=5", opt: "stage=4" }[set])}">${n}</a>`;
-  const vAbout = info([L("major_def")(D.top_n), DF.pqsig, L("kpi_def_nat")(D.head.cats.native)].join("\n"), L("v_what"));
+  const vAbout = info([L("major_def")(D.top_n), DF.pqsig, L("kpi_def_nat")(D.head.cats.native)].join("\n"), L("v_what"), ".sst");
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, vLink, D.head);
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
@@ -6061,10 +6061,12 @@ let pinned = null, touch = false, flashT = 0;
 const ownSize = () => { pop.classList.remove("on"); pop.style.minWidth = pop.style.minHeight = ""; };
 function place(el) {
   pop.hidden = false; pop.classList.remove("pqc-pop"); ownSize();
-  const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
-  const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
-  const top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
-  pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
+  const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, mid = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+  const cell = el.closest("td"), x0 = cell && innerWidth > 640 ? cell.getBoundingClientRect().right + 8 : null; /* in a table it starts past the column of names, as a chain's card does */
+  /* 0.7.39: under the mark; a mark whose numbers stand right below it names their block (data-under), and the text opens under that, so both can be read */
+  const under = el.dataset.under && document.querySelector(el.dataset.under), low = under && under.getBoundingClientRect().bottom + 8, x = x0 != null && x0 + w <= innerWidth - 12 ? x0 : mid;
+  const y = low && low + h <= innerHeight - 4 ? low : r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
+  pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
 }
 /* 0.7.38: the short "Copied" note stands on the control that was pressed and fills it, as if the button itself said so: it covers no words
    beside it (under "Copy link" it lay on the next heading, above "Copy text" on the text just copied) and leaves no half-covered word on

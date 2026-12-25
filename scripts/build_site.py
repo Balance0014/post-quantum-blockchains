@@ -3310,7 +3310,7 @@ def layer2_page(views):
 
 # /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
 # on AI_CHECKED. A line changes only after that page is read again.
-AI_CHECKED = '2026-12-24'
+AI_CHECKED = '2026-12-25'
 AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
 AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
 AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
@@ -3348,6 +3348,10 @@ def ai_page(views):
              'body': [{'list': [
                  item('2 December 2026, US government (ONCD, NSA and CISA): AI companies disclosed discoveries that affect some cryptography in use. The agencies do not see an immediate and widespread threat, and ask everyone to upgrade quickly. They name no algorithm, curve or date.',
                       '2026-12-02，美国政府（ONCD、NSA、CISA）：AI 公司披露的发现影响部分现用密码。三家机构认为目前没有即时、大范围的威胁，要求尽快升级；没有点名算法、曲线，也没有给日期。', a(AI_US)),
+                 item('2 and 3 December 2026, UK (NCSC) and Germany (BSI): both ask organisations to move to post-quantum cryptography promptly. BSI sees no immediate, large-scale danger, and says timelines may have to be shortened a lot if AI makes further major progress.',
+                      '2026-12-02 和 12-03，英国（NCSC）和德国（BSI）：都要求各机构尽快换成抗量子密码。BSI 认为目前没有即时、大范围的危险，同时写明：如果 AI 再有重大进展，迁移时间表可能要大幅提前。',
+                      a('https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography', 'NCSC', 'NCSC'),
+                      a('https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html', 'BSI, in German', 'BSI，德文')),
                  item('3 December 2026, NIST: it keeps its confidence in its post-quantum standards and will soon publish a tighter timetable for retiring quantum-vulnerable cryptography.',
                       '2026-12-03，NIST：对自己的抗量子标准仍有信心，很快会公布更紧的停用时间表，针对量子计算机能破解的密码。', a(AI_NIST)),
                  item('5 December 2026, OpenAI and Anthropic: each found the weaknesses with models it had not released. They lie in the mathematics itself, do not touch NIST’s post-quantum standards and are not an immediate threat to the public. The methods stay unpublished.',
@@ -3636,7 +3640,14 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
              'tl': {'en': 'A public key shows on chain once an address has been spent from or reused, and in some output types from the start.',
                     'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
-             'body': [{'list': [exp_item(v) for v in expo]}]},
+             'body': [{'list': [x for v in expo for x in [exp_item(v), *([
+                 {'text': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.',
+                           'zh': '截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包。'},
+                  'src': [{'href': 'https://research.glassnode.com/the-week-onchain-week-49-2026/', 'text': {'en': 'Glassnode', 'zh': 'Glassnode'}}], 'chain': mark(v)}] if v['id'] == 'bitcoin' else [])]]
+                 + [{'text': {'en': 'A payment waiting to confirm shows its public key too. A December 2026 paper led by Google researchers estimates that 13 to 37 networked quantum computers could work out the private key in about 21 seconds; '
+                                    'in its model that beats confirmation 96.6% of the time on Bitcoin and 9.8% on Ethereum. No such machine exists today.',
+                              'zh': '转账等待确认时，公钥也是公开的。谷歌研究人员领衔的论文（2026 年 12 月）估算：13 到 37 台联网的量子计算机约 21 秒就能算出私钥；按论文的模型，赶在确认之前得手的概率，比特币是 96.6%，以太坊是 9.8%。这样的机器今天还不存在。'},
+                     'src': [{'href': 'https://arxiv.org/abs/2612.13694', 'text': {'en': 'paper, table 1', 'zh': '论文表 1'}}]}]}]},
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
              'body': [{'p': {'en': 'We do not forecast a year. Governments have set dates for their own systems, not for blockchains:',
                              'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},

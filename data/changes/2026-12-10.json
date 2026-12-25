@@ -4,8 +4,8 @@
  "version": "0.7.7",
  "about": "Facts corrected in data version 0.7.7, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "What changed in 0.7.7",
-  "zh": "0.7.7 有什么变化"
+  "en": "Small corrections at Cellframe, Kaia, MemeCore, THORChain and Arweave",
+  "zh": "Cellframe、Kaia、MemeCore、THORChain、Arweave 的小更正"
  },
  "chains": [
   {
