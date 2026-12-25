@@ -805,7 +805,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 /* ---------- phone ---------- */
 @media (max-width:640px){
   main{padding-block:22px var(--sp-12)}
-  .page{gap:var(--sp-4)}.layer{gap:12px} /* the phone home stays about as long as before the new lines */
+  .page{gap:12px}.layer{gap:12px} /* the phone home stays about as long as before the new lines */
   .hero p{font-size:16px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi.lead{grid-column:1/-1}
@@ -813,7 +813,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   .entries{grid-template-columns:1fr}
   .entry{padding:14px var(--sp-4)}
   .kpi .v .date{font-size:var(--t-xl)}
-  .layer + .layer{padding-top:20px}
+  .layer + .layer{padding-top:16px}
   .card-h{padding:14px var(--sp-4) 0}.card-b{padding:14px var(--sp-4) var(--sp-4)}
   .fig-h{padding:var(--sp-4) var(--sp-4) 0}.fig-b{padding:var(--sp-4)}.fig-f{padding:10px var(--sp-4)}
   .legend6{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1953,7 +1953,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
 .since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}td .con-n{white-space:normal;max-width:17em;line-height:1.4}
-.dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}@media (max-width:640px){.dot-key{font-size:var(--t-xs);gap:2px 8px}.dot-key .tk{gap:4px}.dk-l{display:none}}
+.dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}.dk-s{display:none}@media (max-width:640px){.dot-key{font-size:var(--t-xs);gap:2px 8px}.dot-key .tk{gap:4px}.dk-l{display:none}.dot-key .dk-s{display:inline}}
 .dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
 .sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
 .sub-l a{color:var(--ink-2)}

@@ -510,7 +510,7 @@ const UI = {
     scheme_other: "Custom scheme",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : a === "no_category" ? "NIST gives the set in use no category" : `NIST security category ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
-    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, dot_key: ["The dot", " after a name", ":"], dot_keys: { ok: "producing blocks", quiet: "no new code in 90 days", stalled: "no recent block", unknown: "not read", old: "not read in 36 hours" },
+    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, dot_key: ["The dot after a name:", "Dot:"], dot_keys: { ok: "producing blocks", quiet: "no code in 90 days", stalled: "no recent block", unknown: "not read", old: "not read in 36 hours" },
     mig: { native: "Not needed (native)", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unclear" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unclear", noscheme: "No scheme yet" },
     agility_w: { yes: "A new signature can be added without a network upgrade.", fork: "Changing the signature takes an upgrade of the whole network.", unknown: "The sources we read do not say." },
@@ -923,7 +923,7 @@ const UI = {
     scheme_other: "自研方案",
     level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : a === "no_category" ? "在用的参数集没有 NIST 类别" : `NIST 安全类别 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
-    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, dot_key: ["", "名字后面的", "圆点："], dot_keys: { ok: "在出块", quiet: "代码 90 天没更新", stalled: "近期没有新区块", unknown: "没读到", old: "超过 36 小时没查" },
+    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, dot_key: ["名字后面的圆点：", "圆点："], dot_keys: { ok: "在出块", quiet: "代码 90 天没更新", stalled: "近期没有新区块", unknown: "没读到", old: "超过 36 小时没查" },
     mig: { native: "无需迁移（原生）", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：暂无公开方案", unknown: "迁移：尚不明确" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "尚不明确", noscheme: "尚无方案" },
     agility_w: { yes: "以后想换签名算法，不用等全网升级。", fork: "以后想换签名算法，要等全网升级。", unknown: "读到的资料里没有写。" },
@@ -3516,7 +3516,7 @@ function renderHome() {
       </div>
       <div class="fs-bg" id="fsbg" hidden></div>
       <div class="list-h${activeHTML() ? "" : " no-filters"}"><div class="active-f" id="active">${activeHTML()}</div></div>
-      <p class="dot-key note-small"><span>${esc(L("dot_key")[0])}<span class="dk-l">${esc(L("dot_key")[1])}</span>${esc(L("dot_key")[2])}</span>${["ok", "quiet", "stalled", "unknown", "old"].filter((k) => D.chains.some((c) => c.net && c.net.status === k)).map((k) => `<span class="tk"><span class="sdot ${k}" aria-hidden="true"></span>${esc(L("dot_keys")[k])}</span>`).join("")}</p>
+      <p class="dot-key note-small"><span class="dk-l">${esc(L("dot_key")[0])}</span><span class="dk-s">${esc(L("dot_key")[1])}</span>${["ok", "quiet", "stalled", "unknown", "old"].filter((k) => D.chains.some((c) => c.net && c.net.status === k)).map((k) => `<span class="tk"><span class="sdot ${k}" aria-hidden="true"></span>${esc(L("dot_keys")[k])}</span>`).join("")}</p>
       <p class="dg-key" id="dgkey"${tb.key ? "" : " hidden"}>${esc(tb.keyT)}</p>
       <div class="tablebox"><table class="ledger">
         <thead><tr>${th("th_chain", "name", "c-chain")}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
@@ -6787,7 +6787,7 @@ const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
 function flashCard(items, withNames, fold) {
   /* a table: the rows are one template (chain, what moved, date, images), read across like the feed below it */
   return `<section class="card flash"${fold ? "" : ' aria-labelledby="fl-h"'}>${fold ? "" : `<h2 id="fl-h">${esc(L("fl_h"))}</h2>`}<p class="note-small">${esc(L("fl_d"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
-    <th scope="row">${withNames ? `${chainLink(chainById(f.id))}${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
+    <th scope="row">${withNames ? `${chainLink(chainById(f.id))}${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : f.news && T(f.news) ? `${fmtDate(f.date)}${CO()}${T(f.news)}` : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
     <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
 }
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */

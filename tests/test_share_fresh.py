@@ -178,11 +178,14 @@ class Fresh(unittest.TestCase):
         for v, h in self.rows():
             days = [t['date'] for t in v.get('timeline') or [] if t.get('date') and t.get('url') == h.get('url') and len(t['date']) == 10 and t['date'] <= h['date']]
             with self.subTest(chain=v['id'], rated=h['date']):
-                self.assertIn(S.event_day(v, h), days or [h['date']])
+                # an entry with the change's own address is the day; without one, a day the chain's own page gives, or the day we rated it
+                own = [r['date'] for r in v['steps'] if r.get('date')] + [t['date'] for t in v.get('timeline') or [] if t.get('date')]
+                self.assertIn(S.event_day(v, h), days or [d for d in own if d <= h['date']] + [h['date']])
                 seen += S.event_day(v, h) != h['date']
         self.assertGreater(seen, 5, 'the data still holds changes rated later than they happened')
         got = {(f['id'], f['to']): f['date'] for f in self.flash}
-        for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-23'}.items():  # the two the tester found, while they are in the window
+        # found by readers, while they are in the window; Zcash and Aptos: their entry has another address than the change
+        for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-23', ('zcash', 4): '2026-12-17', ('aptos', 4): '2026-12-21'}.items():
             self.assertIn(got.get(key, d), (d,), key)
 
     def test_our_own_corrected_mistake_is_never_news(self):
