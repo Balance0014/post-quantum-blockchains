@@ -131,6 +131,20 @@
      "zh": "关于 Carrot 的说明不再写「不计入阶段」：按本站规则，加密方面的工作在第 1、2 阶段是算的。"
     }
    ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "testnet date",
+    "zh": "测试网日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 July 2026: the public testnet turned on ML-DSA-65 keys at block 257,298,055. The page had no day for this step.",
+     "zh": "补上 2026-07-01：公开测试网在第 257,298,055 个区块启用 ML-DSA-65 密钥。此前这一步没有日期。"
+    }
+   ]
   }
  ]
 }

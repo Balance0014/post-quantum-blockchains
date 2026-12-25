@@ -716,6 +716,12 @@
      "url": "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
      "zh": "签名标准 NEP-645 以草案合并，2026 年 12 月定稿。",
      "en": "The signature standard NEP-645 was merged as a draft and made final in December 2026."
+    },
+    "3": {
+     "date": "2026-07-01",
+     "url": "https://testnet.neardata.xyz/v0/block/257298055",
+     "zh": "公开测试网启用 ML-DSA-65 账户密钥。",
+     "en": "The public testnet turned on ML-DSA-65 keys for accounts."
     }
    },
    "need": {

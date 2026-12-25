@@ -16281,6 +16281,28 @@
      }
     },
     {
+     "date": "2026-07-01",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "The public testnet moves to protocol version 85 at block 257,298,055 (19:11 UTC), which turns on ML-DSA-65 keys for accounts.",
+     "zh": "公开测试网在第 257,298,055 个区块（UTC 19:11）升级到协议版本 85，账户可以启用 ML-DSA-65 密钥。",
+     "status": {
+      "en": "Live on testnet",
+      "zh": "测试网已启用"
+     },
+     "source_url": "https://testnet.neardata.xyz/v0/block/257298055",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "NEAR's public testnet turned on quantum-resistant ML-DSA-65 keys for accounts.",
+      "zh": "NEAR 公开测试网开始支持抗量子的 ML-DSA-65 账户密钥。"
+     },
+     "extra_sources": [
+      "https://github.com/near/nearcore/releases/tag/2.13.0-rc.1"
+     ]
+    },
+    {
      "date": "2026-07-09",
      "type": "code",
      "grade": "primary",
