@@ -10,8 +10,8 @@
      letter wrong, so "Sei Network" and "Sei Netwrok" are Sei;
    - ranks: the ticker, name or id exactly (tier 0); an alias, Chinese name or pinyin exactly (1); the start of a name (2);
      inside a name (3); one or two letters wrong (5); the algorithm or a label (6; once a name matches, only a word at the start of a
-     label, never one its algorithm text mentions: "bitcoin" does not list Litecoin); pinyin initials such as "bk" and
-     "ggb", on Chinese pages only and after everything else (7). Within a tier: fewer letters wrong, then market-cap rank.
+     label, never one its algorithm text mentions: "bitcoin" does not list Litecoin); pinyin initials such as "bk"
+     and "mtl", on Chinese pages only and after everything else (7; "ggb", of a name ending in 币, is as good as the name). Within a tier: fewer letters wrong, then market-cap rank.
    - says when the text names a coin that is not a chain (USDT, 泰达币, Wrapped Bitcoin): .token, the coin itself, before any near miss.
    - decides Enter: open a chain only when exactly one chain matches exactly, or when nothing matches exactly and exactly
      one chain is one letter away from a whole name, both six Latin letters or more. Shorter names sit one letter from another
@@ -92,7 +92,8 @@
   }
 
   /* a chain's keys, by kind: 0 ticker, name, id; 1 aliases, Chinese name, pinyin, "name ticker"; 7 pinyin initials.
-     Initials (three letters or fewer: ggb, btb) match whole only, on Chinese pages, and open nothing: MTL and BAL are other coins' tickers too */
+     Initials (three letters or fewer: ggb, btb) match whole only, on Chinese pages. Those of a name ending in 币 open its chain; the rest
+     are listed and open nothing: MTL and BAL are other coins' tickers too */
   function keys(c) {
     if (c._sk) return c._sk;
     var out = [];
@@ -124,7 +125,7 @@
       keys(c).forEach(function (o) {
         qs.forEach(function (q, qi) {
           lo = qi > 0;
-          if (o.kind === 7) { if (zh && o.k === q) take(7, 0, 0); return; }
+          if (o.kind === 7) { if (zh && o.k === q) take(/^[a-z]{2}b$/.test(q) ? 1 : 7, 0, 0); return; } /* ggb, btb: a name ending in 币, as good as its name */
           if (o.k === q) return take(o.kind, 0, 0);
           if (q.length >= (o.ini ? 2 : 1) && o.k.indexOf(q) === 0) return take(2, 0, 0);
           if (o.ini) return;

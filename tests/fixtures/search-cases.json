@@ -467,6 +467,30 @@
     "litecoin"
    ],
    "note": "Litecoin's algorithm text names Bitcoin; its name does not"
+  },
+  {
+   "q": "ggb",
+   "lang": "zh",
+   "go": "dogecoin",
+   "first": "dogecoin"
+  },
+  {
+   "q": "ggb",
+   "lang": "en",
+   "go": null
+  },
+  {
+   "q": "BTB",
+   "lang": "zh",
+   "go": "bitcoin"
+  },
+  {
+   "q": "mtl",
+   "lang": "zh",
+   "go": null,
+   "has": [
+    "polygon"
+   ]
   }
  ]
 }

@@ -33,6 +33,7 @@
         "PQSearch": "readonly",
         "PQ_LEFT": "readonly",
         "pqE": "readonly",
+        "pqN": "readonly",
         "pqT": "readonly"
       }
     },
