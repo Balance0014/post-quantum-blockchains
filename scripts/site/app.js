@@ -6786,6 +6786,7 @@ function tableShareURL() {
    per arrival from X, Telegram, LinkedIn (0.7.38) or a letter we wrote (its links end in ?via=mail). The marker pages carry only the
    analytics beacon; nothing about the reader is sent */
 function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* on a page where an address is typed only its errors are counted, by kind (err.js) */ const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
+  f.referrerPolicy = "origin"; /* the page's own address, with its ?query, is no part of a count */
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
 /* one thing leaving the site (专页 12-10): what it is (a maker style, "flash" for a ready news image, "page" for a page's share
    menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
