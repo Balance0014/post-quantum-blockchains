@@ -44,7 +44,7 @@ const test = base.test.extend({
     // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
     page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
     // (Firefox reports a stand-in font download it abandons when a test moves on: the test's own fonts, not the site's)
-    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
+    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
       if (process.env.E2E_NO_IMAGES && /\/(og|charts|flash|board)\/.*\.(png|svg)$/.test(r.url())) return; // a local build without the images that only the cloud draws

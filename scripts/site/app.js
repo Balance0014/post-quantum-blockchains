@@ -127,7 +127,7 @@ const URL_BUG = tplZh(REPO + "/issues/new?template=site-problem.yml");
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
-const TIP = { pos: () => location.hash, copy: () => {} };
+const TIP = { pos: () => location.hash, copy: () => {}, say: () => {}, fit: () => {} };
 /* the button the reader pressed before this script came, read now: while the page is drawn the script presses buttons itself (what was open on Back,
    the choices in the address), and the script in the page's head noted those as well, so the last one was pressed twice and closed again */
 const EARLY = globalThis.pqC;
@@ -2422,7 +2422,7 @@ function fileDown(el, u, fn) { const a = document.createElement("a"); a.href = u
 const blobDown = (el, b, fn) => { const u = URL.createObjectURL(b); fileDown(el, u, fn); setTimeout(() => URL.revokeObjectURL(u), 1000); };
 function savePic(el, key, fn, get, down) {
   if (!PHOTOS) { down(); return; }
-  const p = picGet(key, fn, get), open = (late) => navigator.share({ files: [p.f] }).catch((e) => { if (/Abort|InvalidState/.test(e.name)) return; if (late && e.name === "NotAllowedError") { clearTimeout(flashT); pop.textContent = L("pic_again"); placeOn(el); flashT = setTimeout(() => { pop.hidden = true; }, 4000); } else down(); });
+  const p = picGet(key, fn, get), open = (late) => navigator.share({ files: [p.f] }).catch((e) => { if (/Abort|InvalidState/.test(e.name)) return; if (late && e.name === "NotAllowedError") TIP.say(el, L("pic_again")); else down(); });
   if (p.f) open(); else p.p.then(() => open(true), down);
 }
 const PIC_A = 'a[download][href$=".png"]', picName = (a) => a.download || a.href.split("/").pop();
@@ -2491,7 +2491,7 @@ const refit = () => {
   if (b) sharePlace(document.getElementById(b.getAttribute("aria-controls")), b);
   if (m && !m.querySelector("summary").offsetParent) m.open = false; /* the wide header has menus of its own */
   if (PK.cur && PK.at) PK.at();
-  if (!pop.hidden) { if (pinned && pinned.isConnected && pinned.getClientRects().length) showPop(pinned); else hidePop(); }
+  TIP.fit();
 };
 /* keep the panel on screen (a desktop): above its button when there is room, else below, else on the side with more room, and to the
    right or the left of the button; again each time a row inside it opens, which makes it taller. A phone's sheet is fixed */
@@ -3920,7 +3920,7 @@ function dsec(id, h, body, note, share) { return `<section class="dsec" id="${id
    what is missing and the date somebody gave for it. Steps with nothing of their own to say share one row, so no row stands empty and no
    step gets a check mark without a record */
 const stepNo = (r) => (r.lv.length > 1 ? `${r.lv[0]}\u2013${r.lv[r.lv.length - 1]}` : String(r.lv[0]));
-const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(L("source") + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
+const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(word + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
 /* two dates from one source say who set them, and link to it, once, after the second */
 /* the source stands once: at the last of a step's dates that share it, and a later step's date from the same record says "same source" (0.7.41) */
 const stepTarget = (t, i, all, up) => { const as = (n) => n && n.url === t.url && T(n.by) === T(t.by), again = up.some(as), same = again ? i < all.length - 1 : as(all[i + 1]);
@@ -6318,6 +6318,9 @@ function showPop(el, tapped) {
 }
 function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pinned"); undescribe(); }
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
+/* for the code outside this block (0.7.41: it named what is in here, and every turn of a phone was an error) */
+TIP.say = (el, text) => { clearTimeout(flashT); pop.textContent = text; pop.classList.remove("pinned"); pinned = null; placeOn(el); flashT = setTimeout(() => { pop.hidden = true; }, 4000); };
+TIP.fit = () => { if (pop.hidden) return; if (pinned && pinned.isConnected && pinned.getClientRects().length) showPop(pinned); else hidePop(); };
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
   const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; placeOn(el); document.querySelectorAll("button.done, a.done").forEach((x) => { if (x !== el) x.classList.remove("done"); }); /* a second copy within 1.6 s stopped the first one's timer, and that button kept its tick for good */ el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };

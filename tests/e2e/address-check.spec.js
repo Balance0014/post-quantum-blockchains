@@ -97,12 +97,13 @@ test.describe('The address check', () => {
     await box(page).fill('');
   });
 
-  test('Without a network: that is said, not "wait a minute"; it goes once the network is back (0.7.41)', async ({ page, u, lang }) => {
+  test('Without a network: that is said, not "wait a minute"; it goes once the network is back (0.7.41)', async ({ page, u, lang, browserName }) => {
     await page.goto(u('quantum-address-check/')); await page.waitForLoadState('load');
     await page.context().setOffline(true);
     await check(page, by('p2wpkh-spent-coins').input);
     await expect(msg(page)).toContainText(lang === 'zh' ? '现在没有网络' : 'You are offline'); await expect(title(page)).toHaveCount(0);
-    await page.context().setOffline(false); await expect(msg(page)).toHaveText('');
+    await page.context().setOffline(false); if (browserName === 'firefox') await page.evaluate(() => dispatchEvent(new Event('online'))); // Playwright's Firefox changes navigator.onLine and sends no event; the real one does
+    await expect(msg(page)).toHaveText('');
   });
 
   test('A 3… address whose keys could not be read is not a dead end: what to assume, what to do, where to go next (0.7.36)', async ({ page, u, lang }) => {
