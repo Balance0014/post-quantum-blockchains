@@ -1000,6 +1000,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                          'kind': {'en': s['source_type'], 'zh': KIND_ZH[s['source_type']]}})
     for s in c.get('extra_sources') or []:
         srcs.append({'url': s['url'], 'label': named.get(s['url']) or link_label(s['url'])})
+    for r in c.get('sig_sets') or []:  # the page that proves the day of a row of the signature table
+        if r.get('since_source'):
+            srcs.append({'url': r['since_source'], 'label': named.get(r['since_source']) or link_label(r['since_source'])})
     # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
     seen_u = set()
     srcs = [dict(s, arc=archived(s['url'])) for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]

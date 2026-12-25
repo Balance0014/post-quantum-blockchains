@@ -41,6 +41,7 @@ def source_urls(chains):
     for c in chains:
         for m in c.get('milestones', []):
             out.append(m.get('source_url'))
+        out += [r.get('since_source') for r in c.get('sig_sets') or []]
         for k in ('sources', 'extra_sources'):
             for s in c.get(k) or []:
                 out.append(s.get('url') if isinstance(s, dict) else s)
