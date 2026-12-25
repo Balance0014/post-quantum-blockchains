@@ -24,7 +24,7 @@ Three people who had not worked on the site read it page by page on 25 December 
 - Share images use the same stage names as the site, name the chains they count, and give every step its date.
 - /verify/ says which images carry a number and where it is.
 - Charts saved as PNG: in Chinese the words came out as empty boxes, and on the timeline the names of the first chains stood on each other. Both are fixed; a picture whose fonts are missing is no longer published.
-- Milestones page: where dots stand close together, the card is that of the nearest dot.
+- Milestones page: where dots stand close together, the card is that of the nearest dot, in every browser.
 
 **Added**
 

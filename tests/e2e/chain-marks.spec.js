@@ -181,3 +181,18 @@ for (const p of CARD_PAGES) {
     if (n > 8) expect(seen, 'cards seen').toBeGreaterThan(0);
   });
 }
+
+test('Timeline of mainnet launches: every dot shows its own card when the pointer stops on it', async ({ page, u, phone }) => {
+  // 0.7.39: dots that stand close showed the neighbour's card; in Firefox still so when the pointer stopped at once
+  test.skip(phone, 'a pointer; on a phone the tap is tested above');
+  await page.goto(u('milestones/'));
+  const pts = page.locator('#fig-since .pt'), n = await pts.count(), wrong = [];
+  await page.locator('#fig-since .cum').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  for (let i = 0; i < n; i++) {
+    const b = await pts.nth(i).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+    await page.mouse.move(x - 3, y + 40); await page.mouse.move(x, y, { steps: 3 }); await page.waitForTimeout(120);
+    const got = await page.evaluate((k) => { const w = JSON.parse(document.querySelectorAll('#fig-since .pt')[k].dataset.card).t, q = document.getElementById('pop'); return !q.hidden && q.innerText.includes(w) ? '' : `${w}: ${q.hidden ? 'no card' : q.innerText.replace(/\s+/g, ' ').slice(0, 40)}`; }, i);
+    if (got) wrong.push(got);
+  }
+  expect(n).toBeGreaterThan(30); expect(wrong).toEqual([]);
+});

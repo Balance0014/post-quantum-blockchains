@@ -6248,11 +6248,11 @@ const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]
 const nearMark = (e) => { const a = e.target.closest && e.target.closest(".cum .pt, .of-n"); if (!a) return null; let n = a, d = 1e9;
   for (const p of a.parentElement.children) if (p.classList[0] === a.classList[0]) { const r = p.getBoundingClientRect(), q = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (q < d) { d = q; n = p; } }
   return n; };
-const nearUp = (e) => { const n = nearMark(e); if (!n || n.classList.contains("near")) return; for (const p of n.parentElement.querySelectorAll(".near")) p.classList.remove("near"); n.classList.add("near"); };
+const nearUp = (e) => { const n = nearMark(e); if (!n || n.classList.contains("near")) return; for (const p of n.parentElement.querySelectorAll(".near")) p.classList.remove("near"); n.classList.add("near"); if (e.type === "pointermove" && !touch && !pinned && !pop.hidden) showPop(n); }; /* Firefox does not look again at what is under a pointer that has stopped, so the card is set here too */
 document.addEventListener("pointermove", nearUp, { passive: true }); document.addEventListener("pointerdown", nearUp, true);
 document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; }, true);
 let tipT; /* 0.7.24: while a chain's hover card is open, a tip the pointer crosses on its way to the card waits 300 ms and gives way if the pointer reaches the card */
-document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (!t || pinned || touch) return; clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) { tipT = setTimeout(() => { if (!pop.matches(":hover")) showPop(t); }, 300); return; } showPop(t); });
+document.addEventListener("mouseover", (e) => { const t = nearMark(e) || tipOf(e.target); if (!t || pinned || touch) return; clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) { tipT = setTimeout(() => { if (!pop.matches(":hover")) showPop(t); }, 300); return; } showPop(t); });
 document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) { clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) return; /* the chain card stays: only its own timer hides it */ pop.hidden = true; undescribe(); } });
 document.addEventListener("focusin", (e) => { const t = tipOf(e.target); if (t && !touch) showPop(t); });
 document.addEventListener("focusout", (e) => { if (tipOf(e.target) && !pinned) { pop.hidden = true; undescribe(); } });
