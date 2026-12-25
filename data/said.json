@@ -4,8 +4,8 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 9,
-   "checked": "2026-12-25",
+   "steps": 11,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -45,8 +45,8 @@
   "bnb-chain": {
    "stage": 2,
    "newest": "2026-12-24",
-   "steps": 12,
-   "checked": "2026-12-25",
+   "steps": 13,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -119,8 +119,8 @@
   "ethereum": {
    "stage": 3,
    "newest": "2026-12-23",
-   "steps": 22,
-   "checked": "2026-12-25",
+   "steps": 26,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -157,8 +157,8 @@
   "xrp-ledger": {
    "stage": 3,
    "newest": "2026-12-23",
-   "steps": 7,
-   "checked": "2026-12-25",
+   "steps": 9,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -231,8 +231,8 @@
   "zcash": {
    "stage": 4,
    "newest": "2026-12-23",
-   "steps": 17,
-   "checked": "2026-12-25",
+   "steps": 18,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -395,8 +395,8 @@
   "dash": {
    "stage": 1,
    "newest": "2026-12-24",
-   "steps": 10,
-   "checked": "2026-12-25",
+   "steps": 11,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -519,8 +519,8 @@
   "aztec": {
    "stage": 2,
    "newest": "2026-12-23",
-   "steps": 9,
-   "checked": "2026-12-25",
+   "steps": 10,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {

@@ -280,8 +280,8 @@
   {
    "chain": "bittorrent-chain",
    "short": {
-    "en": "maximum supply corrected",
-    "zh": "更正最大供应量"
+    "en": "BTT supply is fixed",
+    "zh": "BTT 总量是固定的"
    },
    "items": [
     {
@@ -346,8 +346,8 @@
   {
    "chain": "discrete",
    "short": {
-    "en": "a public testnet and two later steps",
-    "zh": "补上公开测试网等两步"
+    "en": "added: a testnet and a fallback plan",
+    "zh": "补上两条进展：测试网和备用方案"
    },
    "items": [
     {
@@ -500,8 +500,8 @@
   {
    "chain": "adi",
    "short": {
-    "en": "the research plan has an official source",
-    "zh": "研究计划有官方原文"
+    "en": "The Vault announced the research",
+    "zh": "合作研究有公告了"
    },
    "items": [
     {
@@ -1357,8 +1357,8 @@
   {
    "chain": "beam",
    "short": {
-    "en": "what the foundation does",
-    "zh": "基金会做什么"
+    "en": "how we describe the Beam Foundation",
+    "zh": "更正 Beam 基金会的介绍"
    },
    "items": [
     {
@@ -1433,8 +1433,8 @@
   {
    "chain": "filecoin",
    "short": {
-    "en": "two more discussions",
-    "zh": "又有两个讨论帖"
+    "en": "more quantum discussions",
+    "zh": "又有两个抗量子讨论帖"
    },
    "items": [
     {
@@ -1444,8 +1444,8 @@
     },
     {
      "field": "data",
-     "en": "The page said this was not stated; the project's own plan states it.",
-     "zh": "页面原来写未说明；项目自己的计划里写了。"
+     "en": "We had called the switch method unstated; Filecoin's own plan states it.",
+     "zh": "原写换签名的办法未说明；项目计划里写了。"
     },
     {
      "field": "timeline",
@@ -1487,7 +1487,7 @@
    "chain": "kaia",
    "short": {
     "en": "planned schemes and agility",
-    "zh": "计划采用的方案和可更换性"
+    "zh": "计划用哪种签名、以后能否更换"
    },
    "items": [
     {
@@ -2104,8 +2104,8 @@
   {
    "chain": "dilithion",
    "short": {
-    "en": "a wrong remark removed",
-    "zh": "删去一句错话"
+    "en": "block height note fixed",
+    "zh": "更正高度说法"
    },
    "items": [
     {
