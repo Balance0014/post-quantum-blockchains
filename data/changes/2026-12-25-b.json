@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-25",
+ "kind": "corrections",
+ "version": "0.7.37",
+ "about": "Found on 2026-12-25 while the pairs of the image maker were read against their sources, and confirmed on the test network.",
+ "title": {
+  "en": "Sui: the day its testnet switched on ML-DSA-65 accounts",
+  "zh": "Sui：测试网打开 ML-DSA-65 账户的日期"
+ },
+ "chains": [
+  {
+   "chain": "sui",
+   "short": {
+    "en": "testnet date",
+    "zh": "测试网日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Corrected: the testnet switched on ML-DSA-65 accounts on 26 November 2026; the page gave the day of the release, 24 November.",
+     "zh": "更正：测试网 2026-11-26 打开 ML-DSA-65 账户；页面原来写的 11-24 是软件发布日。"
+    }
+   ]
+  }
+ ]
+}

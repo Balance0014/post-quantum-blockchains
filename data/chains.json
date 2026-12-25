@@ -17460,20 +17460,23 @@
      "pq": "core"
     },
     {
-     "date": "2026-11-24",
+     "date": "2026-11-26",
      "type": "testnet",
      "grade": "primary",
-     "name": "Testnet release testnet-v1.85.1 (protocol 144): ML-DSA-65 account signatures are on for every network except mainnet.",
-     "zh": "测试网版本 testnet-v1.85.1（协议版本 144）：主网以外的所有网络已打开 ML-DSA-65 账户签名。",
+     "name": "The testnet switched on ML-DSA-65 account signatures at epoch 1296, with protocol 144 (read from the testnet). The release that carries it, testnet-v1.85.1, is dated 24 November.",
+     "zh": "测试网从第 1296 个周期起打开 ML-DSA-65 账户签名，协议版本 144（从测试网上读到）。带这个功能的版本 testnet-v1.85.1 是 11 月 24 日发布的。",
      "status": {
       "en": "Live on testnet",
       "zh": "测试网已上线"
      },
      "source_url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
      "verified": true,
+     "extra_sources": [
+      "https://www.sui.io/post-quantum"
+     ],
      "news": {
-      "en": "Sui's testnet release turned on quantum-resistant ML-DSA-65 accounts on every network except mainnet.",
-      "zh": "Sui 测试网版本在除主网外的所有网络打开了抗量子 ML-DSA-65 账户。"
+      "en": "Sui's testnet switched on quantum-resistant ML-DSA-65 accounts.",
+      "zh": "Sui 测试网打开了抗量子 ML-DSA-65 账户。"
      },
      "pq": "core"
     },
