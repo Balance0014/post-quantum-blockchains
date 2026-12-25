@@ -14553,8 +14553,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1. The signature code is merged but unused; the DIPs are open drafts.",
-    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型。签名代码已合入但还没有地方用到，相关提案（DIP）仍是未合并的草案。"
+    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1. The signature code is merged but switched off; the DIPs are open drafts.",
+    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型。签名代码已合入但没有启用，相关提案（DIP）仍是未合并的草案。"
    },
    "algo": {
     "en": "None in use; ML-DSA-65 and SLH-DSA-SHA2-128s code is merged. Draft plan: ML-DSA-65 masternode keys (Core 25.0 target), then ML-DSA-65 and SLH-DSA-SHA2-128s output scripts (25.1 target); a non-post-quantum BLS24-509 key is added for quorums.",
@@ -14597,13 +14597,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "Dash Platform v5.2.0-dev.1, a prerelease for devnets, contains its post-quantum identity keys and payment addresses. From protocol version 16 a new identity needs a post-quantum master key, and most classical keys can no longer be added (pull request #6552). Existing keys keep working.",
-    "zh": "Dash Platform 发布供开发网测试的预发布版 v5.2.0-dev.1，带上抗量子身份密钥和收款地址。从协议版本 16 起，新身份的主密钥必须是抗量子密钥，多数传统密钥不能再添加（PR #6552）；已有的密钥照常能用。",
+    "date": "2026-12-25",
+    "text": "Dash Core merged the rules for spending post-quantum outputs (pull request #8421): a coin can be locked to a script that checks an ML-DSA-65 or SLH-DSA-SHA2-128s signature. The rules sit behind a switch that nothing turns on yet.",
+    "zh": "Dash Core 合入抗量子输出的花费规则（PR #8421）：币可以锁在一段脚本里，花的时候验 ML-DSA-65 或 SLH-DSA-SHA2-128s 签名。规则由一个开关控制，目前还没有任何地方打开它。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
-     "zh": "达世币的 Platform 层在给开发者测试的版本里带上了抗量子身份密钥和地址。"
+     "en": "Dash merged the rules for spending with quantum-resistant signatures; they are switched off.",
+     "zh": "达世币合入用抗量子签名花币的规则；还没有启用。"
     }
    },
    "milestones": [
@@ -14753,19 +14754,19 @@
      "date": "2026-12-18",
      "type": "code",
      "grade": "primary",
-     "name": "Dash Core merged the code for two post-quantum signatures, ML-DSA-65 (pull request #8395) and SLH-DSA-SHA2-128s (#8419). No consensus rule or command uses them yet.",
-     "zh": "Dash Core 合入两种抗量子签名的代码：ML-DSA-65（PR #8395）和 SLH-DSA-SHA2-128s（#8419）。还没有共识规则或命令用到它们。",
+     "name": "Dash Core merged the code for two post-quantum signatures, ML-DSA-65 (pull request #8395) and SLH-DSA-SHA2-128s (#8419). On that day no consensus rule or command used them.",
+     "zh": "Dash Core 合入两种抗量子签名的代码：ML-DSA-65（PR #8395）和 SLH-DSA-SHA2-128s（#8419）。当时还没有共识规则或命令用到它们。",
      "status": {
-      "en": "Merged into develop; not used, not released",
-      "zh": "已合并进 develop；还没有用上，也没有发布"
+      "en": "Merged into develop; not released",
+      "zh": "已合并进 develop；没有发布"
      },
      "source_url": "https://github.com/dashpay/dash/pull/8419",
      "extra_sources": [
       "https://github.com/dashpay/dash/pull/8395"
      ],
      "news": {
-      "en": "Dash merged the code for two quantum-resistant signatures, ML-DSA-65 and SLH-DSA; nothing uses them yet.",
-      "zh": "达世币合入两种抗量子签名 ML-DSA-65 和 SLH-DSA 的代码；还没有地方用到。"
+      "en": "Dash merged the code for two quantum-resistant signatures, ML-DSA-65 and SLH-DSA.",
+      "zh": "达世币合入两种抗量子签名 ML-DSA-65 和 SLH-DSA 的代码。"
      },
      "verified": true,
      "pq": "core"
@@ -14792,8 +14793,8 @@
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
-     "name": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). Nothing calls this code yet.",
-     "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。目前还没有地方调用。",
+     "name": "Dash Core merged the script trees and signature message of post-quantum outputs and named the opcodes for ML-DSA-65 and SLH-DSA-SHA2-128s (pull request #8420). It is the groundwork for the spending rules.",
+     "zh": "Dash Core 合入抗量子输出的脚本树和签名消息代码，并给 ML-DSA-65 和 SLH-DSA-SHA2-128s 的操作码命名（PR #8420）。这是花费规则的基础。",
      "status": {
       "en": "Groundwork only; not in a release",
       "zh": "只是基础代码；没有进入发布版"
@@ -14802,8 +14803,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Dash merged groundwork code for quantum-resistant outputs; nothing uses it yet.",
-      "zh": "达世币合入抗量子输出的基础代码；还没有地方用到。"
+      "en": "Dash merged groundwork code for quantum-resistant outputs.",
+      "zh": "达世币合入抗量子输出的基础代码。"
      }
     },
     {
@@ -14826,6 +14827,25 @@
       "en": "Dash Platform put quantum-resistant identity keys and addresses into a test release for developers.",
       "zh": "达世币的 Platform 层在给开发者测试的版本里带上了抗量子身份密钥和地址。"
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "code",
+     "grade": "primary",
+     "name": "Dash Core merged the rules for spending post-quantum outputs (pull request #8421): a coin can be locked to a script that checks an ML-DSA-65 or SLH-DSA-SHA2-128s signature. The rules sit behind a switch that nothing turns on yet.",
+     "zh": "Dash Core 合入抗量子输出的花费规则（PR #8421）：币可以锁在一段脚本里，花的时候验 ML-DSA-65 或 SLH-DSA-SHA2-128s 签名。规则由一个开关控制，目前还没有任何地方打开它。",
+     "status": {
+      "en": "Merged into develop; switched off, not released",
+      "zh": "已合并进 develop；开关没打开，也没有发布"
+     },
+     "source_url": "https://github.com/dashpay/dash/pull/8421",
+     "verified": true,
+     "pq": "core",
+     "checked": false,
+     "news": {
+      "en": "Dash merged the rules for spending with quantum-resistant signatures; they are switched off.",
+      "zh": "达世币合入用抗量子签名花币的规则；还没有启用。"
+     }
     }
    ],
    "unverified": [],
@@ -14837,7 +14857,8 @@
     "Web search for a Dash Core Group post-quantum plan — none found",
     "2026-12-22: dashpay/dash #8395 and #8419 (merged 2026-12-18) and #8388 (merged 2026-12-16, deployments NEVER_ACTIVE) read; dashpay/dips #200, #202, #203, #204, #206 and #212 open, none merged. The 'no post-quantum DIP' check of 2026-11-27 is older than these drafts",
     "2026-12-24: dashpay/platform #6504, #6510, #6536, #6564, #6582, #6614 (merged 2026-12-05 to 12-07 into v5.2-dev), dashpay/dips #212 and dashpay/dash #8420, #8421, #8422, #8425 (open) read; latest Platform release v5.1.2",
-    "2026-12-25: dashpay/dips #208 (merged 2026-12-23) and dashpay/dash #8420 (merged 2026-12-24) read; dips #200, #202, #204 and dash #8421, #8422 still open. DIP-18 only reserves the address types and says it does not specify their payload formats, so the stage stays 1"
+    "2026-12-25: dashpay/dips #208 (merged 2026-12-23) and dashpay/dash #8420 (merged 2026-12-24) read; dips #200, #202, #204 and dash #8421, #8422 still open. DIP-18 only reserves the address types and says it does not specify their payload formats, so the stage stays 1",
+    "2026-12-26: dashpay/dash #8421 (merged 2026-12-25 17:58 UTC) read; its script flag SCRIPT_VERIFY_PQ_OUTPUTS is set by nothing. #8422 and dips #200, #202, #204 still open, so the stage stays 1"
    ],
    "sources": [
     "https://github.com/dashpay/dips",
@@ -14849,7 +14870,8 @@
     "https://github.com/dashpay/platform/pull/6536",
     "https://github.com/dashpay/dips/pull/212",
     "https://github.com/dashpay/platform/pull/6582",
-    "https://github.com/dashpay/dash/pull/8422"
+    "https://github.com/dashpay/dash/pull/8422",
+    "https://github.com/dashpay/dash/pull/8421"
    ],
    "network": {
     "probe": {
@@ -15039,14 +15061,14 @@
      "supports": "Dated 5 December 2026: \"Dash Core 25.0: PQAI keys for masternodes\"; \"Dash Core 25.1: quorums and funds\"."
     },
     {
-     "en": "The signature code is merged but unused;",
-     "zh": "签名代码已合入但还没有地方用到，",
-     "url": "https://github.com/dashpay/dash/pull/8419",
+     "en": "The signature code is merged but switched off;",
+     "zh": "签名代码已合入但没有启用，",
+     "url": "https://github.com/dashpay/dash/pull/8421",
      "label": {
-      "en": "Dash Core pull request #8419",
-      "zh": "Dash Core PR #8419"
+      "en": "Dash Core pull request #8421",
+      "zh": "Dash Core PR #8421"
      },
-     "supports": "Merged into develop on 18 December 2026: \"This PR adds one and nothing that uses it: no consensus code, no RPC, no change in behaviour.\""
+     "supports": "Merged into develop on 25 December 2026: script rules \"behind a new script flag SCRIPT_VERIFY_PQ_OUTPUTS that nothing sets yet: no behaviour changes\"."
     },
     {
      "en": "the DIPs are open drafts.",

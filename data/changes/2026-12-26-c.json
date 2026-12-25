@@ -286,6 +286,25 @@
      "zh": "2025-06-28 的代码分支一开始只是试用 Falcon；7 月 5 日才能签区块，7 月 23 日才能签投票。此前写得像第一天就都有了。"
     }
    ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "rules for post-quantum spends merged, switched off",
+    "zh": "抗量子花费规则已合入，没有启用"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: Dash Core merged the rules for spending post-quantum outputs (pull request #8421). Nothing turns them on yet.",
+     "zh": "补上 2026-12-25：Dash Core 合入抗量子输出的花费规则（PR #8421），还没有启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 25 December 2026.",
+     "zh": "现为 2026-12-25。"
+    }
+   ]
   }
  ]
 }
