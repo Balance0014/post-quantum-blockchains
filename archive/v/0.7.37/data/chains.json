@@ -3295,7 +3295,7 @@
       "zh": "Solana 开发包 Web3.js 的实验版能用抗量子 ML-DSA-44 签交易；供测试，主网还不能用。"
      },
      "extra_sources": [
-      "https://github.com/solana-foundation/solana-web3.js/pull/4182"
+      "https://github.com/solana-foundation/solana-web3.js/pull/4142"
      ]
     },
     {
@@ -40416,7 +40416,7 @@
      "verified": true,
      "extra_sources": [
       "https://docs.arc.io/arc/concepts/post-quantum-security",
-      "https://github.com/circlefin/arc-privacy/blob/main/arc-privacy/src/hpke.ts"
+      "https://github.com/circlefin/arc-privacy/blob/5341991cbf/arc-privacy/src/hpke.ts"
      ],
      "pq": "core",
      "news": {
