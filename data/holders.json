@@ -56,8 +56,8 @@
   },
   "stage": 3,
   "answer": {
-   "en": "Works on a developer network only, not on Sepolia, Hoodi or mainnet; nothing to do yet.",
-   "zh": "只在开发网络上能用；Sepolia、Hoodi 和主网都没有，持币人不用做什么。"
+   "en": "Only on a developer network (a test network for developers), not Sepolia, Hoodi or mainnet; nothing to do yet.",
+   "zh": "只在开发网络（开发者用的测试网）能用；Sepolia、Hoodi、主网没有，不用做什么。"
   },
   "signs": {
    "en": "secp256k1",
@@ -2527,8 +2527,8 @@
   },
   "stage": 3,
   "answer": {
-   "en": "Works only on net8888, a development network; mainnet accounts use secp256k1.",
-   "zh": "只在开发网络 net8888 上能用；主网账户用 secp256k1。"
+   "en": "Works only on net8888, a development network (a test network for developers); mainnet accounts use secp256k1.",
+   "zh": "只在开发网络 net8888（开发者用的测试网）上能用；主网账户用 secp256k1。"
   },
   "signs": {
    "en": "secp256k1",

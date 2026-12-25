@@ -424,6 +424,14 @@ test.describe('Data page', () => {
     }
   });
 
+  test('a developer network is said to be a test network where the page first names it', async ({ page, u, lang }) => {
+    for (const id of ['ethereum', 'conflux']) {
+      await page.goto(u(`chains/${id}/`));
+      const first = (await page.locator('main').innerText()).split('\n').find((l) => (lang === 'zh' ? /开发网络/ : /developer network|development network/i).test(l));
+      expect(first, id).toContain(lang === 'zh' ? '（开发者用的测试网）' : '(a test network for developers)');
+    }
+  });
+
   test('The API files answer, with the license in each chain file', async ({ page, request }) => {
     const idx = await request.get('data/chains/index.json');
     expect(idx.status()).toBe(200);
