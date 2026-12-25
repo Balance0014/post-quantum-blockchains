@@ -17,7 +17,7 @@
    "items": [
     {
      "field": "data",
-     "en": "Listed: mainnet has run for 90 days in a row since 26 September 2026, checked block by block in steps of 100. Block data still comes from a single source.",
+     "en": "Listed: mainnet has run for 90 days in a row since 26 September 2026, checked at every 100th block. Block data still comes from a single source.",
      "zh": "正式收录：主网自 2026-09-26 起连续运行满 90 天，每 100 个区块核一个。区块数据仍只有一个来源。"
     }
    ]

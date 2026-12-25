@@ -4,7 +4,7 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 10,
+   "steps": 11,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -119,7 +119,7 @@
   "ethereum": {
    "stage": 3,
    "newest": "2026-12-23",
-   "steps": 24,
+   "steps": 26,
    "checked": "2026-12-26",
    "rows": [
     {

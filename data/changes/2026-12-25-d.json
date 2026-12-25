@@ -63,8 +63,8 @@
   {
    "chain": "aere-network",
    "short": {
-    "en": "minimum number of seals",
-    "zh": "封印的最少个数"
+    "en": "validator seal minimum",
+    "zh": "验证者封印下限"
    },
    "items": [
     {
@@ -245,8 +245,8 @@
   {
    "chain": "neptune-cash",
    "short": {
-    "en": "the node already has the library",
-    "zh": "节点已经带上这个库"
+    "en": "node already has the ML-DSA-44 library",
+    "zh": "节点已带 ML-DSA 库"
    },
    "items": [
     {

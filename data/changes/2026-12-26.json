@@ -4,8 +4,8 @@
  "version": "0.7.41",
  "about": "The day shown for a stage is now the day the chain first met it: for stage 1 the day the core team opened the proposal or code, for stage 2 the day it was merged. Older records were looked for and read at the source. Written by hand, not by the patrol.",
  "title": {
-  "en": "The day each chain reached each stage, traced to its first record: 58 chains corrected",
-  "zh": "每条链走到每个阶段的日期，追到最早的记录：58 条链有更正"
+  "en": "The day each chain reached each stage, traced to its first record: 60 chains corrected",
+  "zh": "每条链走到每个阶段的日期，追到最早的记录：60 条链有更正"
  },
  "chains": [
   {
@@ -24,6 +24,11 @@
      "field": "timeline",
      "en": "The entry on BIP-360 no longer cites a Bitcoin Core pull request: a maintainer closed it as opened by mistake.",
      "zh": "BIP-360 那条不再引用 Bitcoin Core 的一份 PR：维护者认为它是误开的，已关闭。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 26 August 2026 row: a payment made with StarkWare's QSB method, mined on mainnet under today's rules.",
+     "zh": "补上 2026-08-26 一行：用 StarkWare 的 QSB 方法做成的一笔付款，按现有规则进了主网区块。"
     }
    ]
   },
@@ -43,6 +48,16 @@
      "field": "since",
      "en": "Stage 2 is now dated 3 October 2025, the day EIP-7619 (Falcon-512 checks for contracts) was merged as a draft. We had shown 29 January 2026.",
      "zh": "到阶段 2 的日期改为 2025-10-03：第一份草案 EIP-7619（供合约用的 Falcon-512 验签）合并的那天。此前写的是 2026-01-29。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 8 December 2026 row: the Ethereum Foundation makes post-quantum work the top priority of its whole staff.",
+     "zh": "补上 2026-12-08 一行：以太坊基金会把抗量子列为全员第一要务。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 25 February 2026 row: a consensus test network run by client teams finalized for almost 24 hours in a row.",
+     "zh": "补上 2026-02-25 一行：几家客户端合跑的共识测试网连续确认近 24 小时。"
     }
    ]
   },
@@ -123,6 +138,11 @@
      "field": "since",
      "en": "Stage 1 is now dated 2 March 2026, the day pull request #288 was opened in the Dogecoin Foundation's library. We had shown 6 December 2026.",
      "zh": "到阶段 1 的日期改为 2026-03-02：狗狗币基金会工具库的 PR #288 提出的那天。此前写的是 2026-12-06。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 20 April 2026 row: a mainnet test that carried a Falcon-512 signature, which nodes do not check.",
+     "zh": "补上 2026-04-20 一行：主网上的一次试验，交易里带了 Falcon-512 签名，节点不验证它。"
     }
    ]
   },
@@ -148,28 +168,38 @@
   {
    "chain": "starknet",
    "short": {
-    "en": "date of the research step",
-    "zh": "研究这一步的日期"
+    "en": "dates of the research and testnet steps",
+    "zh": "研究、测试网这几步的日期"
    },
    "items": [
     {
      "field": "since",
      "en": "Stage 1 is now dated 18 December 2024, the day StarkWare wrote what has to change for Starknet to resist quantum computers. We had shown no date.",
      "zh": "到阶段 1 的日期改为 2024-12-18：StarkWare 写明 Starknet 要抗量子得换什么的那天。此前没有日期。"
+    },
+    {
+     "field": "since",
+     "en": "Stage 3 is now dated 26 February 2026, the day the first Falcon account class was declared on the public testnet. We had shown no date.",
+     "zh": "到阶段 3 的日期改为 2026-02-26：第一个 Falcon 账户类在公开测试网声明的那天。此前没有日期。"
     }
    ]
   },
   {
    "chain": "algorand",
    "short": {
-    "en": "date of the research step",
-    "zh": "研究这一步的日期"
+    "en": "dates of the research and testnet steps",
+    "zh": "研究、测试网这几步的日期"
    },
    "items": [
     {
      "field": "since",
      "en": "Stage 1 is now dated 2 August 2021, the day pull request #2678 put Dilithium into a development branch of the node software. We had shown 18 June 2026.",
      "zh": "到阶段 1 的日期改为 2021-08-02：PR #2678 把 Dilithium 放进节点软件开发分支、提出的那天。此前写的是 2026-06-18。"
+    },
+    {
+     "field": "since",
+     "en": "Stage 3 is now dated 8 August 2026, the day the public network BetaNet allowed native Falcon accounts. We had shown no date.",
+     "zh": "到阶段 3 的日期改为 2026-08-08：公开测试网 BetaNet 开始支持原生 Falcon 账户的那天。此前没有日期。"
     }
    ]
   },
@@ -372,6 +402,11 @@
      "field": "timeline",
      "en": "The wallet prototype of 14 December 2026 is by XDC Innovation Labs. We had called it a third party.",
      "zh": "2026-12-14 的钱包原型由 XDC Innovation Labs 制作；此前写成了第三方。"
+    },
+    {
+     "field": "data",
+     "en": "The validator-signature code is now listed as an experimental build. We had listed it as proposed, but no proposal exists.",
+     "zh": "验证者签名的代码改列为实验版本；此前列成了提案，其实还没有提案。"
     }
    ]
   },
@@ -386,6 +421,20 @@
      "field": "since",
      "en": "Stage 1 is now dated 19 May 2026, the day the test with ML-DSA-65 appeared in the public code. We had shown 8 December 2026.",
      "zh": "到阶段 1 的日期改为 2026-05-19：公开代码里出现 ML-DSA-65 测试的那天。此前写的是 2026-12-08。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "date of the testnet step",
+    "zh": "测试网这一步的日期"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 3 is now dated 6 November 2026, the day the public testnet turned on accounts with post-quantum keys. We had shown no date.",
+     "zh": "到阶段 3 的日期改为 2026-11-06：公开测试网打开可用抗量子密钥的账户的那天。此前没有日期。"
     }
    ]
   },
@@ -907,6 +956,20 @@
      "field": "source",
      "en": "The algorithm now links to the whitepaper. The date of the switch comes from one article, which we could not reopen.",
      "zh": "算法的出处换成白皮书；改用日期只出自一篇文章，这次没能重读。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "which coins have to be moved",
+    "zh": "哪些币要转到新地址"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins at addresses from before 1 February 2023 have to be moved to a new address. One row had said that no coins need a move.",
+     "zh": "2023-02-01 升级前的旧地址里的币要转到新地址；页面有一格原来写着都不用动。"
     }
    ]
   }
