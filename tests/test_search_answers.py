@@ -140,7 +140,7 @@ class SearchAnswers(unittest.TestCase):
                     a = q['acceptedAnswer']['text']
                     self.assertIn(a, shown_lines(re.search(r'<h2>' + re.escape(q['name']) + r'</h2>\s*<div class="hs-b">(.*?)</div>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang, tight=True))
                     if c['stage']:  # stage 0 says that no public plan has been found instead
-                        self.assertIn(f"stage {c['stage']}", a)
+                        self.assertRegex(a, rf"stage (?:stays at )?{c['stage']} ?\(|stage {c['stage']}\b")
                     else:
                         self.assertIn('no public plan found', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
@@ -152,6 +152,13 @@ class SearchAnswers(unittest.TestCase):
         page = shown(read(self.site, 'chains/stellar'))
         self.assertIn("Ordinary transfers on Stellar's mainnet have no post-quantum signature yet", page)
         self.assertNotIn("No post-quantum signature on Stellar's mainnet", page)
+
+    def test_a_chain_that_says_it_is_live_and_could_not_be_confirmed_gets_neither_yes_nor_no(self):
+        # Canton, 12-26: the first sentence said "reports it live", this answer said its mainnet has none
+        page = shown(read(self.site, 'chains/canton-network'))
+        self.assertIn('Canton reports post-quantum signatures live on mainnet since 19 Dec 2026.', page)
+        self.assertIn('We could not confirm it, so the stage stays at 1 (Research).', page)
+        self.assertNotIn("Ordinary transfers on Canton Network's mainnet have no", page)
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
