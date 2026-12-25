@@ -167,7 +167,8 @@ class ShareText(unittest.TestCase):
             v = next(x for x in self.views if rel == f'chains/{x["id"]}')
             with self.subTest(lang=lang, page=rel):
                 ln = S.line_of(v, lang)
-                if ln:
+                # 0.7.39: with news on top, a chain whose contracts check signatures keeps the line on what holders still cannot do
+                if ln and not (v.get('cchk') and re.search(r"还不能用它转账|can't use them for transfers yet", o['post'])):
                     self.assertIn(ln, o['post'].replace('现在', '今天') if ln not in o['post'] else o['post'])
                 for src in ((v.get('hold') or {}).get('today'), (v.get('four') or {}).get('today'), v.get('holder')):
                     if isinstance(src, dict):

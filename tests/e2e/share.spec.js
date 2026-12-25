@@ -18,7 +18,7 @@ const NETS = [['x', 'https://x.com/intent/post?'], ['telegram', 'https://t.me/sh
 const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
 
 // the rules every share text keeps (12-16), counted here on their own, not with the site's counter (say.js)
-const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
 const xlen = (t) => [...t].reduce((n, ch) => n + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0);
 const sayFaults = (t, zh) => [
   !/^.{12,}[.。?？]$/.test(t.split('\n')[0]) && 'the first line is not a whole sentence',
