@@ -4,10 +4,12 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.38 — December 25, 2026
 
-Search results and link previews of the pending chains name their stage, three chains gain an entry, and the small faults found in a walk through 0.7.37 are fixed.
+Search results and link previews of the pending chains name their stage, three chains gain an entry, the launch chart can be read without a pointer, and the small faults found in a walk through 0.7.37 are fixed.
 
 **Changed**
 
+- Milestones page, first chart: both halves say what they show. Every chain before 2026 has its logo over its dot. The card of a dot keeps the logo and the launch date. Quantaureum is in the chart: its genesis block is dated 7 September 2026.
+- The small card on a chain's name starts with the chain's logo.
 - Pending chains: the description in search results and link previews names the stage the page shows. On all 18, in both languages, it said that there was no stage yet.
 - Updates page: a chain that moves from pending to listed counts as a new chain. xCoin was missing there in 0.7.36.
 - Ethereum layer 2s, read again on 25 December: ZKsync says that ZKsync Era now also checks a hash-based proof on mainnet for every batch; the page still called it a plan. Base announced a working group on 17 December. The other four are unchanged.

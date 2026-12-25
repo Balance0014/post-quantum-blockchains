@@ -757,6 +757,9 @@ def issuance_errors(te):
 
 CAP_SAID=re.compile(r'\b(?:capped at|hard cap of|maximum supply (?:of|is)|max supply (?:of|is)|(?:supply )?cap of)\s+[\d.,]*\d|[\d.,]*\d(?: (?:thousand|million|billion|trillion))? (?:ceiling|maximum|limit|cap)\b|\d% of the (?:maximum supply|ceiling|limit|cap)\b',re.I)
 
+GENESIS_ROW=re.compile(r'\bgenesis block\b|\bblock [01] is dated\b',re.I)
+
+
 def same_fact_errors(chains,te):
     """12-24: one page, one fact, one answer. Qbit's introduction said "capped at 210 million" while its Basics said the
     maximum supply was not verified; Minima's page said no date was on record while a correction on it named one."""
@@ -772,7 +775,8 @@ def same_fact_errors(chains,te):
                 parts=[p for p in re.split(r'(?<=[.。])\s*',t) if len(p)>12]
                 twice=next((p for p in parts if parts.count(p)>1),None)
                 if twice: out.append(f"{c['id']}: the same sentence stands twice in one text: {twice[:80]!r}")
-        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and m.get('pq')=='usability' and m.get('date')),None)
+        # 0.7.38: also a genesis block (Quantaureum, built on Dilithium, stood under the chart of /milestones/ as "no sourced date" while its own timeline had the block)
+        day=next((m['date'] for m in c.get('milestones') or [] if m['type']=='mainnet' and (m.get('pq')=='usability' or GENESIS_ROW.search(m.get('name') or '')) and m.get('date')),None)
         if c['stage']>=4 and day and not c.get('pq_mainnet_since'):
             out.append(f"{c['id']}: a mainnet milestone is dated {day}, but pq_mainnet_since is missing, so the page says no date is on record")
     return out

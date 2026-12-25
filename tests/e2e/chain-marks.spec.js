@@ -57,14 +57,39 @@ test('A bar of the years chart lists its chains with logo, name and month; the u
   await expect(page.locator('#fig-years .und .cic')).toHaveCount(want.no);
 });
 
-test('The chart of first usable dates on /milestones/ names the chains it cannot draw, and why; its rings carry the marks', async ({ page, u, lang }) => {
+test('The chart of first usable dates on /milestones/ names the chains it cannot draw, and why; its rings carry the marks', async ({ page, u, lang, phone }) => {
   await page.goto(u('milestones/'));
   const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4 && !c.since).map((c) => c.id).sort());
   const drawn = await page.locator('#fig-since .pt').count(), live = await page.evaluate(() => window.PQ.chains.filter((c) => c.stage >= 4).length);
   expect(drawn + want.length, 'drawn and named make the whole').toBe(live);
-  if (await page.locator('#fig-since .mf-b').isVisible()) await page.locator('#fig-since .mf-b').click(); // a phone opens a chart from its heading
-  const over = await page.locator('#fig-since .plot').evaluate((p) => [...p.querySelectorAll('.sl .chl')].filter((e) => e.getClientRects().length && e.getBoundingClientRect().left < p.getBoundingClientRect().left).map((e) => e.textContent));
-  expect(over, 'a name beside a dot stays inside the plot').toEqual([]);
+  await expect(page.locator('#fig-since .plot')).toBeVisible(); // (the first chart of the page is open on a phone: a press on its heading would close it)
+  // 0.7.38: names that found no room were left out with their marks: seven of the eleven chains before this year could not be told. Each mark is seen, on its own, inside the chart, over its own dot
+  await page.locator('#fig-since .cum').scrollIntoViewIfNeeded();
+  const m = () => page.locator('#fig-since .plot').evaluate((p) => {
+    const box = p.getBoundingClientRect(), y = String(new Date(window.PQ.checked).getUTCFullYear()), old = window.PQ.chains.filter((c) => c.stage >= 4 && c.since && c.since.date.slice(0, 4) < y).map((c) => c.id).sort();
+    const at = [...p.querySelectorAll('.sl')].map((e) => { const i = e.querySelector('.cic'), r = i.getBoundingClientRect(), n = e.getBoundingClientRect(), card = JSON.parse(e.dataset.card).ci, dot = p.querySelector(`.pt[href*="/chains/${card}/"]`).getBoundingClientRect();
+      return { id: card, seen: r.width >= 12 && getComputedStyle(e).visibility === 'visible' && n.left >= box.left - 8 && n.right <= box.right + 1 && n.top >= box.top - 1, over: n.bottom <= dot.top + 6 && n.left <= dot.right && n.right >= dot.left, r: [r.left, r.top, r.right, r.bottom] }; });
+    const hit = at.flatMap((a, i) => at.slice(i + 1).filter((b) => Math.min(a.r[2], b.r[2]) - Math.max(a.r[0], b.r[0]) > 1 && Math.min(a.r[3], b.r[3]) - Math.max(a.r[1], b.r[1]) > 1).map((b) => `${a.id}/${b.id}`));
+    return { old, ids: at.map((a) => a.id).sort(), bad: at.filter((a) => !a.seen || !a.over).map((a) => a.id), hit };
+  });
+  for (const w of phone ? [360, 390] : [1440, 1200]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await expect.poll(async () => { const r = await m(); return [r.ids.join() === r.old.join() && r.old.length > 5, ...r.bad, ...r.hit]; }, `${w} px: a mark for every chain before this year`).toEqual([true]);
+  }
+  // both halves say what they are, in the page's own numbers, side by side at the same height with one ground line; under each other on a phone
+  const h = page.locator('#fig-since .cum-h');
+  const n = await page.evaluate(() => { const c = window.PQ.chains, l = c.filter((x) => x.stage >= 4), nat = l.filter((x) => x.category === 'native').length, g = new Set(window.PQ.ahead.goals.map((x) => x.id)).size; return { all: c.length, live: l.length, nat, late: l.length - nat, goal: g, rest: window.PQ.ahead.plan.length + window.PQ.ahead.none.length }; });
+  const num = async (l) => ((await l.textContent()).match(/\d+/g) || []).map(Number);
+  expect(await num(page.locator('#fig-since figcaption > p'))).toEqual([n.all, n.live, n.goal, n.rest]);
+  expect(n.live + n.goal + n.rest).toBe(n.all);
+  expect(await num(h.nth(0).locator('h3'))).toEqual([n.live]);
+  expect((await num(h.nth(0).locator('p')))).toEqual([n.nat, n.late]);
+  expect(await num(h.nth(1).locator('h3'))).toEqual([n.goal]);
+  if (!phone) {
+    const [a, b, p, g] = await Promise.all([h.nth(0), h.nth(1), page.locator('#fig-since .plot'), page.locator('#fig-since .goal-s').first()].map((x) => x.boundingBox()));
+    expect(Math.abs(a.y - b.y), 'the two headings at one height').toBeLessThanOrEqual(1);
+    expect(Math.abs(p.y + p.height - g.y - g.height), 'one ground line').toBeLessThanOrEqual(1.5);
+  }
   expect(await page.locator('#fig-since .goal-d .cic').count(), 'a mark in every ring').toBe(await page.locator('#goal-rows > li').count());
   for (const f of ['#fig-since']) {
     const l = page.locator(`${f} .und`);
@@ -88,6 +113,12 @@ test('Lists that open: the search suggestions, the chain filter and the card of 
     await page.locator('#fig-since').scrollIntoViewIfNeeded();
     await page.locator('#fig-since .pt').last().hover();
     await expect(page.locator('#pop .pqc-t .cic')).toBeVisible();
+    // 0.7.38: after 0.3 s the card any chain's name has took the place of this one, without the mark and the day; the check above looked at the first moment only
+    const day = await page.locator('#fig-since .pt').last().evaluate((e) => JSON.parse(e.dataset.card).d);
+    await page.waitForTimeout(1000);
+    await expect(page.locator('#pop .pqc-t .cic')).toBeVisible();
+    await expect(page.locator('#pop .pqc-d')).toHaveText(day);
+    await expect(page.locator('#pop.hc')).toHaveCount(0);
     await page.goto(u('compare/'));
     await page.locator('#cmp-q').fill('s');
     const o = page.locator('.dd-combo [role=option]:visible');

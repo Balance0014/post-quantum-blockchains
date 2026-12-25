@@ -486,8 +486,8 @@ const UI = {
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
-    cum_note: (n, k, y, t) => `${k} of the ${n} dated chains arrived in ${y}${t > n ? ` (${n} of the ${t} have a known date)` : ""}.`,
-    cum_total: "chains",
+    cum_note: (n, a, b) => `${n} chains: ${a} already usable, ${b} with a target date they set themselves, ${n - a - b} with no date.`,
+    cum_h: (n) => [`Post-quantum signatures usable now: ${n}, added up by start date`, (a, b) => `${a} from day one, ${b} added later and opt-in`],
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
@@ -523,7 +523,7 @@ const UI = {
     mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => ({ all: "Dated milestones by year.", y2: "Dated milestones by month.", m3: "Dated milestones by week." })[r],
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
-    gz_side: "Dates the chains set themselves", gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `After ${y}, NIST stops recommending ECDSA, EdDSA and RSA`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
+    gz_side: (n) => [`Not there yet: target dates ${n} chains set themselves`, "Each logo is one target date; a chain can have several"], gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `NIST, the US standards body: ECDSA, EdDSA and RSA no longer recommended after ${y}`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
     gz_all: (n) => `Show all ${n} dates`, gz_sum: (n, a, b) => `${n} chains: ${a} usable on mainnet, ${b} with a target date, and:`, gz_plan: (n) => `${n} with a plan but no date`, gz_none: (n) => `${n} with no date on record`,
     am_title: (n) => `Which post-quantum signature the ${n} chains chose`, am_note2: (n, two) => `All ${n} chains are in the table.${two ? ` ${two} chose more than one family and count once in each.` : ""}`, am_fam: "Signature family", am_all: "Chains", am_c01: "Research or earlier", am_none: "Not named in code, proposals or roadmap", am_rest: "Other families", am_rest_n: "On NIST's list; no chain uses them", am_more: (t) => `${t} and others`, am_tot: (f, n) => `${f} · ${n} ${n === 1 ? "chain" : "chains"}`, am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.",
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
@@ -884,8 +884,8 @@ const UI = {
     keys_h: "图例",
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
-    cum_note: (n, k, y, t) => (t > n ? `${t} 条里 ${n} 条有日期，其中 ${k} 条在 ${y} 年上线。` : `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`),
-    cum_total: "条",
+    cum_note: (n, a, b) => `${n} 条链：${a} 条已经能用，${b} 条自己定了目标日，其余 ${n - a - b} 条没有日期。`,
+    cum_h: (n) => [`已经能用抗量子签名：${n} 条，按开始的日期往上加`, (a, b) => `${a} 条从第一天就是，${b} 条是后来加上、用户自己选用`],
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
@@ -921,7 +921,7 @@ const UI = {
     mo_title2: "抗量子里程碑数量", mo_note2: (n, r = "y2") => ({ all: "按年的带日期进展。", y2: "按月的带日期进展。", m3: "按周的带日期进展。" })[r],
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
-    gz_side: "各链自己定的目标日", gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `${y} 年后，NIST 不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
+    gz_side: (n) => [`还没做到：${n} 条自己定的目标日`, "一个图标是一个目标日，同一条链可以有几个"], gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `美国标准机构 NIST：${y} 年后不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
     gz_all: (n) => `显示全部 ${n} 个日子`, gz_sum: (n, a, b) => `${n} 条链：${a} 条主网已能用，${b} 条有目标日，另外：`, gz_plan: (n) => `${n} 条有计划，没给日期`, gz_none: (n) => `${n} 条没记录到日期`,
     am_title: (n) => `${n} 条链都选了哪种抗量子签名`, am_note2: (n, two) => `${n} 条链全在表里。${two ? `${two} 条选了不止一类，每类各算一次。` : ""}`, am_fam: "签名家族", am_all: "链数", am_c01: "研究或更早", am_none: "代码、提案和路线图里都没写明", am_rest: "其他家族", am_rest_n: "NIST 名单上有，目前没有链在用", am_more: (t) => `${t} 等`, am_tot: (f, n) => `${f} · ${n} 条链`, am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。",
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
@@ -2651,22 +2651,20 @@ function cumHTML() {
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${stageTitle(c.stage)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
     return `<a class="pt ${catCls(c)}" href="${chainURL(c.id)}" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-label="${esc(tip)}"${cardAttr(msDotCard(c, i, pts))}></a>`;
   }).join("");
-  /* steps before the current year are named on the chart; neighbours less than 6% apart share one label */
-  const early = pts.map((c, i) => ({ c, i })).filter(({ c }) => +c.since.date.slice(0, 4) < yc);
-  const labels = [];
-  for (const p of early) { const last = labels[labels.length - 1]; if (last && X(p.c.since.date) - X(last.at.c.since.date) < 6) { last.cs.push(p.c); last.at = p; } else labels.push({ cs: [p.c], at: p }); }
-  /* near the left edge there is no room on the left: the names stand to the right, under the line */
-  const lab = labels.map(({ cs, at }) => { const r = X(at.c.since.date) < 15; return `<span class="sl${r ? " r" : ""}" style="left:${X(at.c.since.date)}%;bottom:${Y(at.i + 1)}%" aria-hidden="true">${cs.map((c) => chainLab(c, 12)).join(" ")}</span>`; }).join("");
+  /* 0.7.38: every step before the current year has its own mark above its dot, with the name where there is room (placeMarks). A label that found no room was left out whole, and seven of eleven
+     chains could not be told. It carries the dot's card: a pointer goes to the mark first */
+  const lab = pts.map((c, i) => +c.since.date.slice(0, 4) < yc ? `<span class="sl" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-hidden="true"${cardAttr(msDotCard(c, i, pts))}>${chainLab(c, 14)}</span>` : "").join("");
   /* B14: with the current year zoomed in, a year label that would sit against it is left out (the break mark shows the gap) */
   const xl = []; for (let y = y0; y <= yc; y++) if (!(ZOOM && y < yc && X(`${yc}-01-01`) - X(`${y}-01-01`) < 9)) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}${ZOOM && y === yc ? ` <small>${esc(L("cum_zoom"))}</small>` : ""}</span>`);
   if (ZOOM) ["04", "07", "10"].filter((m) => `${yc}-${m}-01` < D.checked).forEach((m) => xl.push(`<span class="mt" style="left:${X(`${yc}-${m}-01`)}%">${lang === "zh" ? `${+m} 月` : MON[+m - 1]}</span>`));
   const yl = [0, top / 2, top].map((v) => `<span style="bottom:${Y(v)}%">${v}</span>`).join("");
-  const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length;
-  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="cum-2"><div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
+  const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length, nat = live.filter((c) => c.category === "native").length, set = new Set(D.ahead.goals.map((g) => g.id)).size;
+  const half = ([t, s]) => `<div class="cum-h"><h3>${esc(t)}</h3><p>${lang === "zh" ? s.split(/(?<=，)/).map((x) => `<span class="nb-w">${esc(x)}</span>`).join("") : esc(s)}</p></div>`, [lh, ls] = L("cum_h")(live.length);
+  return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(D.chains.length, live.length, set)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+    body: `<div class="cum-2">${half([lh, ls(nat, live.length - nat)])}<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
-      <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
-      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${goalsChart()}</div>${catKeys(live, true).replace("</div>", `<span class="goal-key"><i class="goal-d"></i>${esc(L("gz_key")[0])}</span><span class="goal-key"><i class="goal-d pre"></i>${esc(L("gz_key")[1])}</span></div>`)}${undLine()}${goalsList()}` });
+      </div>
+      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${half(L("gz_side")(set))}${goalsChart()}</div>${catKeys(live, true).replace("</div>", `<span class="goal-key"><i class="goal-d"></i>${esc(L("gz_key")[0])}</span><span class="goal-key"><i class="goal-d pre"></i>${esc(L("gz_key")[1])}</span></div>`)}${undLine()}${goalsList()}` });
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
@@ -2763,7 +2761,7 @@ function goalCols() {
 const goalChain = (g) => D.chains.find((c) => c.id === g.id);
 function goalsChart() {
   const cols = goalCols();
-  return `<div class="goal"><div class="goal-h" aria-hidden="true">${esc(L("gz_side"))}</div><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${Math.max(1, Math.ceil(c.g.length / 6))}"><div class="goal-s" style="--n:${Math.max(1, Math.ceil(c.g.length / 6))}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || !i) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
+  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div aria-hidden="true" class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${Math.max(1, Math.ceil(c.g.length / 6))}"><div class="goal-s" style="--n:${Math.max(1, Math.ceil(c.g.length / 6))}">${c.g.map((g) => `<span class="goal-d${g.due === "mainnet" ? "" : " pre"}"${cardAttr({ ci: g.id, t: name(goalChain(g)), d: T(g.when), evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] })}>${chainIcon(goalChain(g), 16)}</span>`).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;
 function goalsList() {
@@ -3157,7 +3155,29 @@ function fitLabels(root) {
     if (!hit) kept.push(r); else if (el.matches(".sl")) el.style.display = "none"; /* out of the flow: a label that is only made invisible still widens the page */ else el.style.visibility = "hidden"; };
   const ax = [...root.querySelectorAll(".xax span")], yrs = ax.filter((x) => !x.classList.contains("mt")).reverse(), mts = ax.filter((x) => x.classList.contains("mt"));
   if (ax.length) [yrs[0], ...mts, ...yrs.slice(1)].filter(Boolean).forEach(ok);
-  kept.length = 0; [...root.querySelectorAll(".sl")].reverse().forEach(ok);
+  placeMarks(root);
+}
+/* the marks of the first launches (0.7.38): each stands straight above its dot, on a thin stem, as low as it can without touching the line or another mark (chains of the same week make a column). From the left to the right: a name runs
+   to the left of its stem, over the chains before it, so no stem is ever crossed; at the left edge, where there is no room, to the right. No room for the name: the mark alone. On a narrow chart, marks only */
+function placeMarks(root) {
+  const plot = root.querySelector(".plot"), sl = plot ? [...plot.querySelectorAll(".sl")] : []; if (!sl.length) return;
+  const b = plot.getBoundingClientRect(), W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+  const pts = [...plot.querySelectorAll(".pt")].map((p) => ({ x: parseFloat(p.style.left) / 100 * W, y: parseFloat(p.style.bottom) / 100 * H })), kept = [], stems = [];
+  const line = (x) => pts.reduce((h, p) => (p.x <= x + 8 ? Math.max(h, p.y) : h), 0); /* how high the line has come at x */
+  const free = (q) => q.x0 >= (q.cls === "ic" ? -6 : 2) && !(q.cls === "r" && pts.some((p) => p.x > q.x + 6 && p.x < q.x1 - 3)) && q.x1 <= W && q.y1 <= H && q.y0 >= line(q.x1) + 8 && !kept.some((k) => q.x0 < k.x1 + 4 && q.x1 > k.x0 - 4 && q.y0 < k.y1 + 2 && q.y1 > k.y0 - 2) && !(q.cls !== "ic" && stems.some((s) => Math.abs(s.x - q.x) > 6 && q.x0 < s.x + 3 && q.x1 > s.x - 3 && q.y0 < s.y1 && q.y1 > s.y0));
+  sl.forEach((el, i) => {
+    el.classList.remove("ic", "r"); const { x, y } = pts[i], w = el.offsetWidth, h = el.offsetHeight;
+    el.classList.add("ic"); const wi = el.offsetWidth; let best = null;
+    for (const [cls, x0, x1] of [...(W < 420 ? [] : [["", x + 9 - w, x + 9], ["r", x - 9, x - 9 + w]]), ["ic", x - wi / 2, x + wi / 2]]) {
+      if (best && cls === "ic") break;
+      for (let up = 10; y + up + h <= H; up += 2) { const q = { x, x0, x1, y0: y + up, y1: y + up + h, cls, up };
+        if (free(q) && !kept.some((k) => k.x0 < x && k.x1 - 3 > x && k.y0 < q.y0 && k.y1 > y && !(k.cls !== "" && (cls === "ic" || Math.abs(k.x - x) <= 6)))) { if (!best || up < best.up - 24) best = q; break; } }
+    }
+    if (!best) best = { x, x0: x - wi / 2, x1: x + wi / 2, y0: y + 10, y1: y + 10 + h, cls: "ic", up: 10 };
+    el.classList.toggle("ic", best.cls === "ic"); el.classList.toggle("r", best.cls === "r"); el.style.setProperty("--up", best.up + "px"); el.style.zIndex = sl.length - i;
+    el.style.setProperty("--st", Math.max(0, best.y0 - 5 - pts.reduce((m, p) => (Math.abs(p.x - x) < 5 ? Math.max(m, p.y) : m), y)) + "px"); /* chains of the same week share one stem, above the highest of their dots */
+    kept.push(best); stems.push({ x, y0: y, y1: best.y0 });
+  });
 }
 function initFit() {
   document.querySelectorAll(".cum").forEach((c) => {
@@ -4911,7 +4931,7 @@ function cardHTML(o) {
   const tot = bar ? bar.reduce((n, b) => n + b[1], 0) : 0, pc = bar ? bar.map((b) => Math.round(b[1] / tot * 100)) : [];
   const up = hasChg && o.chg.p >= 0;
   return `<div class="pqc" data-pqc="${kinds}">
-    ${o.t ? `<div class="pqc-t">${o.ci ? chainLab(chainById(o.ci), 18) : esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
+    ${o.t ? `<div class="pqc-t">${o.c || o.ci ? chainLab(o.c || chainById(o.ci), 18) : esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
     ${o.v != null ? `<div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>` : ""}
     ${hasChg ? `<div class="pqc-c ${up ? "up" : "down"}">${cardArrow(up)}<b>${esc((up ? "+" : "−") + pctTxt(o.chg.p))}</b><span>${esc(o.chg.vs)}</span><span class="vh">${esc(L("at_c_ar")[up ? "up" : "down"])}</span></div>` : ""}
     ${o.rank ? `<div class="pqc-r">${esc(o.rank)}</div>` : ""}
@@ -6115,14 +6135,14 @@ document.addEventListener("pointerover", (e) => { hcPT = e.pointerType; }, true)
 const hcFine = () => hcPT === "mouse" || hcPT === "pen" || (hcPT !== "touch" && !(matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0))); /* a touch screen (nothing hovers, and the finger is coarse or there are touch points): no card. Before any pointer has moved, a browser that reports no pointer at all is a desktop (keyboard focus shows the card) */
 const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
 const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
-const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, nav, header.top") && hcId(el) ? el : null; };
+const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.dataset.card && !el.closest(".crumb, .toc, nav, header.top") && hcId(el) ? el : null; }; /* a mark of a chart (data-card) has a card of its own: after 0.3 s this one took its place (0.7.38) */
 function hcHide() { clearTimeout(HC.t); clearTimeout(HC.h); if (HC.el) { if (HC.el.dataset.hcT) { HC.el.setAttribute("title", HC.el.dataset.hcT); delete HC.el.dataset.hcT; } HC.el = null; } if (pop.classList.contains("hc")) { pop.hidden = true; pop.classList.remove("hc", "pqc-pop"); } }
 function hcShow(el) {
   fdChains().then((list) => {
     if (HC.el !== el) return;
     const c = list.find((x) => x.id === hcId(el)); if (!c) return;
     const rv = c.reviewed || c.rv, lt = (c.prog && c.prog.last) || c.lt, ltx = lt && (lt.news && T(lt.news) ? T(lt.news) : lang === "zh" ? lt.zh || lt.en : lt.en || lt.zh); /* the home table's "Latest milestone" */
-    const html = cardHTML({ t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : L("v_ns")}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
+    const html = cardHTML({ c, t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : L("v_ns")}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
     pop.classList.add("pqc-pop", "hc"); pop.classList.remove("pinned");
     setHTML(pop, html.replace(/(<div class="pqc-t">.*?<\/div>)/, `$1<div class="hc-st">${badge(c.stage)}${bar6(c.stage)}</div>`));
     placeCard(el);

@@ -42,6 +42,14 @@ class SameFact(unittest.TestCase):
         self.assertEqual(self.one(1, stage=5, ms=[m], since='2023-01-13'), [])
         self.assertEqual(self.one(1, stage=3, ms=[m]), [])
 
+    def test_a_genesis_block_in_the_timeline_and_no_first_day(self):
+        """0.7.38: Quantaureum's genesis block was in its timeline, and the page said its date had no source."""
+        m = {'type': 'mainnet', 'pq': 'core', 'date': '2026-09-07', 'name': 'Mainnet genesis block (chain ID 1668), read from the project\'s RPC.'}
+        self.assertEqual(len(self.one(1, stage=5, ms=[m])), 1)
+        self.assertEqual(self.one(1, stage=5, ms=[m], since='2026-09-07'), [])
+        self.assertEqual(self.one(1, stage=3, ms=[m]), [])
+        self.assertEqual(self.one(1, stage=5, ms=[{**m, 'type': 'testnet'}]), [])
+
 
 if __name__ == '__main__':
     unittest.main()
