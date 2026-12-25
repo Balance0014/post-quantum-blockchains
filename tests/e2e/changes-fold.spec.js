@@ -7,9 +7,16 @@ test.describe('/changes/: the stream first, the rest folded', () => {
   test('order, newest days, show all, folded images, every entry in the HTML', async ({ page, u, phone, request }) => {
     const html = await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}/post-quantum-blockchains/${u('changes/')}`)).text();
     await page.goto(u('changes/'));
-    const total = await page.locator('#stream .upd').count();
+    const total = +(await page.locator('#st-more').getAttribute('data-n'));
     expect(total).toBeGreaterThan(15);
-    expect((html.match(/<li class="upd /g) || []).length, 'every entry is in the HTML the server sends').toBe(total);
+    expect((html.match(/<li class="upd /g) || []).length, 'the page carries the newest days only').toBeLessThan(total);
+    expect(Buffer.byteLength(html), 'the page as the server sends it').toBeLessThan(500000);
+    // every entry is in the HTML of the month pages, which plain links reach without any script
+    const months = [...html.matchAll(/<nav class="st-months"[\s\S]*?<\/nav>/g)][0][0].match(/href="[^"]*changes\/\d{4}-\d{2}\/"/g).map((h) => h.slice(6, -1));
+    const ids = [];
+    for (const m of months) ids.push(...[...(await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}${m}`)).text()).matchAll(/<li class="upd [^"]*" id="(u-[^"]+)"/g)].map((x) => x[1]));
+    expect(ids.length, 'every entry is on a month page').toBe(total);
+    expect(new Set(ids).size).toBe(total);
     // the order: the stream, then the folded images, then the corrections
     const pos = await page.evaluate(() => ['#stream', 'details.fl-fold', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos[0]).toBeGreaterThan(-1); expect(pos[1]).toBeGreaterThan(pos[0]);
@@ -31,6 +38,34 @@ test.describe('/changes/: the stream first, the rest folded', () => {
     // opening the images shows the same rows as before, with their downloads
     await page.locator('details.fl-fold > summary').click();
     await expect(page.locator('.card.flash a.fl-dl').first()).toBeVisible();
+  });
+
+  test('an older entry is reached by its own address, after Back the list is as it was left, and a month page stands without script', async ({ page, u, browser }) => {
+    await page.goto(u('changes/'));
+    const month = await page.locator('.st-months a').last().getAttribute('href');
+    await page.goto(month);
+    const key = await page.locator('#stream .upd').last().getAttribute('id');
+    await page.goto(u(`changes/#${key}`));
+    await expect(page.locator(`#${key}`)).toBeInViewport();
+    await expect(page.locator('#st-more')).toHaveAttribute('aria-expanded', 'true');
+    await page.goto(u('changes/'));
+    await page.locator('#st-more').click();
+    await expect(page.locator(`#${key}`)).toBeVisible();
+    const link = page.locator(`#${key} a.upd-c`);
+    await link.scrollIntoViewIfNeeded();
+    const at = () => page.locator(`#${key}`).evaluate((e) => e.getBoundingClientRect().top);
+    const top = await at();
+    await link.click();
+    await expect(page).toHaveURL(/\/chains\//);
+    await page.goBack();
+    await expect(page.locator(`#${key}`)).toBeVisible();
+    await expect.poll(async () => Math.abs((await at()) - top), { message: 'the same place' }).toBeLessThan(60);
+    const plain = await browser.newContext({ javaScriptEnabled: false });
+    const p = await plain.newPage();
+    await p.goto(new URL(month, page.url()).href);
+    await expect(p.locator(`#${key}`)).toBeVisible();
+    await expect(p.locator('.st-months a[aria-current="page"]')).toHaveCount(1);
+    await plain.close();
   });
 
   test('on a phone the first screens are the newest entries: the page is far shorter than it was', async ({ page, u, phone }) => {

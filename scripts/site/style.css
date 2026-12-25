@@ -246,6 +246,7 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .upd-ck b{flex:none;font-weight:600;color:var(--accent-ink)}.upd-ck .badge{flex:none;margin-left:auto}.upd-ck .badge b{color:inherit}
 @media (min-width:641px){.upd-p>.badge{position:absolute;right:18px;top:15px}.upd-p>.upd-h{padding-right:150px}}
 html[data-app="ready"] .stream:not(.all)[data-v=""] .st-x,html[data-app="ready"] .stream:not(.all)[data-v="p"] .st-xp,.stream[data-v="p"] :is(.upd-x,.st-np){display:none}
+.st-months{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--t-sm);color:var(--ink-3)}.st-months .btn .n{margin-left:6px;color:var(--ink-3)}.st-months [aria-current]{border-color:var(--ink-3)}
 .st-f{display:grid;gap:var(--sp-3);justify-items:start}.st-f .note-small{margin:0}html:not([data-app="ready"]) .st-more{display:none}
 .upd-day[hidden]{display:none}.xmon .upd-day{display:grid;gap:0}
 @media (max-width:640px){.upd-tabs{display:flex;justify-self:stretch}.upd-tabs a{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 6px;font-size:14px}.upd-tabs{gap:0;padding:3px}

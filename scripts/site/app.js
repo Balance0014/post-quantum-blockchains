@@ -957,7 +957,7 @@ Object.assign(UI.en, {
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
   x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_k_share: (p) => `${p}% of all posts`, x_k_share2: (p, a, ch) => `${p}% of all posts · ${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
-  x_list_h: (d) => `Every post since ${d.replace(/ /g, "\u00a0")}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  x_list_h: (d) => `Every post since ${d.replace(/ /g, "\u00a0")}, newest first`, x_jump: "Jump to month", um_nav: "By month", um_h: (m) => `Post-quantum updates, ${m}`, um_d: (m, n) => `Every post-quantum update recorded in ${m}, newest first: what projects did and what they posted on X, each with its source. ${n} ${n === 1 ? "entry" : "entries"}.`, x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
@@ -984,7 +984,7 @@ Object.assign(UI.zh, {
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
   x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占总数 ${p}%`, x_k_share2: (p, a, ch) => `占总数 ${p}% · ${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
-  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
+  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", um_nav: "按月查看", um_h: (m) => `${m}的抗量子动态`, um_d: (m, n) => `${m}记下的抗量子动态，按天从新到旧排列：项目做了什么、在 X 上说了什么，每条都附出处链接，共 ${n} 条。`, x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
   cons_other: "其他 / 二层",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
@@ -2298,7 +2298,7 @@ const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "mile
 const pgPath = (view) => view in PG_SHARE ? PG_SHARE[view] : view === "designer" && D.person ? `designers/${D.person.slug}/` : view === "archive" && D.arch ? `v/${D.arch.version}/` : D.doc && view === D.doc.slug ? `${view}/` : null;
 /* what a Share button's Change-style link opens in the image maker, for the pages that have a style (0.7.13) */
 const pgMake = (view) => view === "home" ? "k=overview&s=top20" : view === "designer" && D.person ? `k=designer&p=${D.person.slug}` : view === "official" ? "k=gov" : "";
-const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, make: pgMake(view), url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : pgPath(view)) })}</div>`;
+const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, make: pgMake(view), url: D.site_url + (view === "changes" && (D.issue || D.month) ? `changes/${D.issue || D.month}/` : pgPath(view)) })}</div>`;
 /* the link-preview card of one of our pages (drawn at deploy by scripts/og_cards.py: og/<lang>/<page>.png): the image that goes
    out with its link on X, Telegram, Reddit and LinkedIn. The address is the page's own, so every card keeps the address it was
    first published at */
@@ -4152,11 +4152,14 @@ function updDays(rows) {
     const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
     return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${li.join("")}</ol></section>`; }).join("");
 }
+const ymLab = (m) => L("x_month")(+m.slice(0, 4), +m.slice(5, 7));
+/* the month pages: how the whole stream is reached without script, and by search engines */
+const monthsNav = (now) => ((D.months || []).length ? `<nav class="st-months" aria-label="${esc(L("um_nav"))}"><span>${esc(L("um_nav"))}</span>${D.months.map(([m, n]) => `<a class="btn sm" href="${href(`changes/${m}/`)}"${m === now ? ' aria-current="page"' : ""}>${esc(ymLab(m))}<span class="n mono">${n}</span></a>`).join("")}</nav>` : "");
 function streamHTML() {
-  const R = D.stream, np = R.filter((e) => !e.x).length;
+  const R = D.stream, [all, np] = D.stotal || [0, 0];
   if (!R.length) return `<p>${esc(L("lp_none"))}</p>`;
   return `<div class="stream" id="stream" data-v="">${updDays(R)}</div>
-    <div class="st-f">${R.length > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${R.length}" data-np="${np}">${esc(L("upd_more")(R.length))}</button>` : ""}<p class="note-small nt-in">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></div>`;
+    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(L("upd_more")(all))}</button>` : ""}${monthsNav()}<p class="note-small nt-in">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></div>`;
 }
 function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
@@ -4166,9 +4169,20 @@ function initStream() {
   /* All and Project progress are the same page: no reload, one step in the history each, the address says which */
   tabs.forEach((a) => a.addEventListener("click", (e) => { if (a.dataset.v === "x" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const h = hv[a.dataset.v]; if (HASH() !== h) setURL(h || location.pathname + location.search, true); show(); }));
   const tos = document.querySelector("[data-tos]"); if (tos) tos.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); setURL("#stages", true); show(); document.querySelector(".upd-tabs").scrollIntoView({ block: "start" }); });
-  if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); });
+  /* the days older than the ones the page came with, from the month pages: asked for once, added under the last day, all of them
+     past the first twelve. A failed ask is asked again the next time */
+  let older = null;
+  const loadOlder = () => older || (older = Promise.all((D.months || []).filter(([m]) => m <= D.from_day.slice(0, 7)).map(([m]) => fetch(href(`changes/${m}/`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))).then((pages) => {
+    for (const html of pages) for (const sec of new DOMParser().parseFromString(html, "text/html").querySelectorAll("#stream > .upd-day")) {
+      if (sec.querySelector("time").getAttribute("datetime") >= D.from_day) continue;
+      const add = document.importNode(sec, true); add.classList.add("st-x", "st-xp"); st.appendChild(add); glossify(add); }
+  }).catch((e) => { older = null; throw e; }));
+  const monthURL = (day) => href(`changes/${day.slice(0, 7)}/`);
+  if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); else loadOlder().catch(() => { location.href = monthURL(D.from_day); }); });
   /* an entry's own address (the home page's card links to it) opens the stream as far as that entry */
-  const at = () => { show(); const li = /^#u-/.test(HASH()) && document.getElementById(HASH().slice(1)); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); } li.scrollIntoView({ block: "center" }); };
+  const at = () => { show(); if (!/^#u-/.test(HASH())) return; const id = HASH().slice(1), day = (/-(\d{4}-\d{2}-\d{2})(?:-x)?(?:-\d+)?$/.exec(id) || [])[1];
+    const go = () => { const li = document.getElementById(id); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); loadOlder().catch(() => {}); } li.scrollIntoView({ block: "center" }); };
+    if (!document.getElementById(id) && day && day < D.from_day) loadOlder().then(go, () => location.replace(`${monthURL(day)}#${id}`)); else go(); };
   window.addEventListener("hashchange", at); window.addEventListener("popstate", show); at();
   PLACE.extra = () => (st.dataset.v ? { w: 1 } : {}); /* a tab is on: the page is shown once this script has drawn it */
 }
@@ -4313,8 +4327,18 @@ function renderX() {
 /* a small six-step bar beside "2 → 3": the lit step is the new stage (its colour), and it moves from the old one once when the row scrolls into view; a move down is neutral, not red.
    aria-hidden: the words say it. With no motion, or before it runs, the lit step is the new stage. */
 const stBar = (a, b) => `<span class="stbar${b < a ? " dn" : ""}" aria-hidden="true" style="--f:${a};--n:${b}">${[0, 1, 2, 3, 4, 5].map((n) => `<i></i>`).join("")}<b class="s${b}"></b></span>`;
+/* one month of the stream, every entry open: the address that needs no script */
+function renderMonth() {
+  const m = D.month;
+  put("app", () => `<div class="page"><div class="crumb"><a href="${href("changes/")}">← ${esc(L("nav_changes"))}</a></div>
+    <section class="issue"><h1>${esc(L("um_h")(ymLab(m)))}</h1><p data-desc>${esc(L("um_d")(ymLab(m), D.stream.length))}</p></section>
+    <div class="stream all" id="stream" data-v="">${updDays(D.stream)}</div>${monthsNav(m)}${submitBox()}</div>`);
+}
 function renderChanges() {
   chrome("changes");
+  /* built pages: the markup is all there, so only the controls are wired (the data for drawing it again is not sent) */
+  if (D.month) return renderMonth();
+  if (D.index && HYD) return wireChanges();
   const feedURL = D.origin + D.feed;
   const rss = `<section class="card rss" aria-labelledby="rss-h"><h2 id="rss-h">${esc(L("c_rss"))}</h2><div class="rss-row"><code class="mono" id="feed-url">${esc(feedURL)}</code><button type="button" class="btn" data-copy-feed>${esc(L("copy"))}</button><a class="btn" href="${esc(D.feed)}">RSS</a></div></section>`;
   if (!D.changes.length) {
@@ -4360,13 +4384,7 @@ function renderChanges() {
     ${rss}
     ${fixBox}
   </div>`);
-    if (!PRE) {
-      initFeedCopy(); initFlash(); initStream();
-      document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
-      /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
-      const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
-      openTo(); window.addEventListener("hashchange", openTo);
-    }
+    if (!PRE) wireChanges();
     return;
   }
   const items = C.items.map((it) => {
@@ -4388,6 +4406,13 @@ function renderChanges() {
     ${fixBox}
   </div>`);
   if (!PRE) initFeedCopy();
+}
+function wireChanges() {
+  initFeedCopy(); initFlash(); initStream();
+  document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
+  /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
+  const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+  openTo(); window.addEventListener("hashchange", openTo);
 }
 function initFeedCopy() {
   const b = document.querySelector("[data-copy-feed]");

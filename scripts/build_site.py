@@ -1882,6 +1882,27 @@ def stream(views, upto, lang):
     return out
 
 
+# /changes/ itself carries only the newest whole days of the stream (at least STREAM_INLINE entries, enough for the first screens of
+# both views); every entry is also on a page of its month (changes/<yyyy-mm>/), which "Show all" and an older entry's anchor read
+STREAM_INLINE = 60
+
+
+def stream_inline(rows):
+    out, progress = [], 0
+    for _, day in itertools.groupby(rows, key=lambda e: e['d']):
+        if len(out) >= STREAM_INLINE and progress >= 12:
+            break
+        day = list(day)
+        out += day
+        progress += sum(1 for e in day if not e.get('x'))
+    return out
+
+
+def stream_months(rows):
+    """[[yyyy-mm, entries]], newest first."""
+    return [[m, len(list(g))] for m, g in itertools.groupby(rows, key=lambda e: e['d'][:7])]
+
+
 def stream_chains(views, rows, lang):
     """What a card of the stream says of its chain: its stage now and, for a chain with a post, the newest step we verified."""
     posts = {e['id'] for e in rows if e.get('x')}
@@ -4060,9 +4081,14 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and always holds the stream; each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the stream
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=streams[lang], steps=stream_chains(views, streams[lang], lang), stage90=stage90, flash=[f for f in flash if f['fresh']],
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=(inline := stream_inline(streams[lang])), steps=stream_chains(views, inline, lang), stage90=stage90, flash=[f for f in flash if f['fresh']],
+                                             months=stream_months(streams[lang]), from_day=inline[-1]['d'] if inline else '', stotal=[len(streams[lang]), sum(1 for e in streams[lang] if not e.get('x'))],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
+        for m, _ in stream_months(streams[lang]):
+            rows = [e for e in streams[lang] if e['d'].startswith(m)]
+            pages.append((lang, f'changes/{m}/', dict(common, page='changes', chains=[], changes=[], month=m, months=stream_months(streams[lang]), stream=rows, steps=stream_chains(views, rows, lang), stage90=stage90,
+                                                     names=names, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'), '', t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
         # The release summary goes with the newest corrections issue, wherever a patrol issue sorts
         # the release summary goes with the corrections issue of this release (its `version`), else the newest one
@@ -4288,7 +4314,7 @@ def main():
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
-            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps')}),  # the stream is in the HTML; nothing in the browser draws it again
+            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps') and not (k in ('changes', 'flash') and (d.get('month') or (d.get('page') == 'changes' and d.get('index'))))}),  # the stream is in the HTML; nothing in the browser draws it again, nor the rest of /changes/ (its corrections and images are markup)
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics and not tool else '',
             'tool': TOOL_JS.replace('{src}', f'{base}assets/{tool}.js?v={version}') if tool else '',
