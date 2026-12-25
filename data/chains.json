@@ -10641,7 +10641,7 @@
    "code": {
     "repo": "SystemThreat/xCoin"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "migration": {
     "value": "native",
     "en": "xCoin spends can only go through ML-DSA-65 or SLH-DSA script leaves, with no ECDSA or Schnorr path; mainnet has run since September 2026, so there are no classical-key coins to move.",
@@ -10687,14 +10687,12 @@
     "status": "watch",
     "since": "2026-12-17",
     "missing": [
-     "mainnet_90d",
      "independent"
     ],
-    "eligible_on": "2026-12-25",
     "source": "https://github.com/SystemThreat/xCoin",
     "note": {
-     "en": "Mainnet started on 26 September 2026; only the project's own explorer was listed.",
-     "zh": "主网 2026 年 9 月 26 日上线；只列出项目方自己的区块浏览器。"
+     "en": "Mainnet has run since 26 September 2026; only the project's own explorer was found.",
+     "zh": "主网自 2026 年 9 月 26 日起运行；只找到项目方自己的区块浏览器。"
     }
    },
    "sig_sets": [
@@ -10749,6 +10747,21 @@
    "intro_sources": [
     "https://github.com/SystemThreat/xCoin/blob/main/README.md",
     "https://superknet.com"
+   ],
+   "checks": [
+    {
+     "date": "2026-12-25",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet has run for 90 days in a row: every 100th block from genesis (26 September 2026) to block 26,427 was read on the explorer, and no 100 blocks took longer than 11 hours",
+     "zh": "主网已连续运行满 90 天：从创世区块（2026-09-26）到第 26,427 个区块，在区块浏览器上每 100 个读一个，任意 100 个区块都没有超过 11 小时",
+     "status": {
+      "en": "Third listing test met",
+      "zh": "满足第三项收录检验"
+     },
+     "source_url": "https://superknet.com/api/block/26427",
+     "nothing_found": false
+    }
    ]
   },
   {

@@ -19,6 +19,7 @@ The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map]
 | [Neptune Cash (NPT)](#neptune-cash) | PoW | 2025 · Feb · First launch; Aug · Relaunch | Hash-based spending; STARK proofs |
 | [Nervos CKB (CKB)](#nervos-ckb) | PoW | 2026 · Jan · SPHINCS+ lock deployed on mainnet | Opt-in SPHINCS+ lock script |
 | [Quantus (QTC)](#quantus) | PoW | 2026 · Sep 9 · Mainnet launch | ML-DSA-87 / ML-DSA-65 signatures |
+| [xCoin (XID)](#xcoin) | PoW | 2026 · Sep 26 · Mainnet launch | ML-DSA-65; SLH-DSA fallback |
 | [Qbit (QBT)](#qbit) | PoW | 2026 · Jul 15 · Mainnet genesis | Bounded SLH-DSA spends (P2MR) |
 | [Discrete (XDS)](#discrete) | PoW | 2026 · Jul 15 · Mainnet launch | ML-DSA-65 spends; ML-KEM-768 delivery |
 | [Dilithion (DIL)](#dilithion) | PoW | 2026 · Jan 28 · Mainnet launch | ML-DSA-65 (Dilithium3) signatures |
@@ -300,6 +301,25 @@ Sources:
 - [quantus-launch](https://www.quantus.com/blog/weekly-update-09-16-2026/) — Mainnet launch date and signing progress. (project documentation)
 - [quantus-consensus](https://www.quantus.com/whitepaper/) — PoW consensus. (project documentation)
 - [quantus-runtime](https://github.com/Quantus-Network/quantus-wasm/blob/04174ffca2e385ca64d45ee0c9523cc1dd36707d/README.md) — ML-DSA parameter sets and spec 139 requirement. (pinned source documentation)
+
+## xCoin
+
+**XID · mainnet · reviewed 2026-11-28**
+
+**Milestone:** The project whitepaper dates mainnet genesis to September 26, 2026.
+
+**Consensus:** PoW, using MetalDAG.
+
+**Cryptographic use:** ML-DSA-65 primary signing; SLH-DSA-SHA2-128s fallback leaves.
+
+**Crypto-agility:** Cross-family fallback requires committing to the alternative spending leaf in advance.
+
+**Limits:** This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised.
+
+Sources:
+
+- [xid-whitepaper](https://xcoinproject.com/whitepaper) — Genesis date, PoW and signing/fallback design. (project documentation)
+- [xid-explorer](https://superknet.com/) — Public chain activity; not proof of adoption. (ecosystem block explorer)
 
 ## Qbit
 

@@ -2,7 +2,7 @@
 
 Each release opens with a short summary; the details follow.
 
-## 0.7.36 — December 26, 2026
+## 0.7.36 — December 25, 2026
 
 Small improvements from the walk through the site by someone who had not built it.
 
@@ -17,6 +17,7 @@ Small improvements from the walk through the site by someone who had not built i
 
 **Data**
 
+- xCoin moves from pending to listed: its mainnet has run for 90 days in a row. 115 chains are listed, 18 are pending.
 - QoreChain (pending listing): validators sign blocks with ML-DSA-65 beside Ed25519 since mainnet block 4,924,700 (24 December), read from the chain.
 - Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). The stage stays 1.
 - Mercatura: release v1.0.5 (24 December).

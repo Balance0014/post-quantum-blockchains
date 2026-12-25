@@ -4,10 +4,24 @@
  "version": "0.7.36",
  "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
  "title": {
-  "en": "QoreChain validators sign blocks with ML-DSA-65; Dash reserves an address prefix; Bittensor finality votes read on mainnet; Mercatura releases v1.0.5",
-  "zh": "QoreChain 验证者用 ML-DSA-65 签区块；Dash 预留抗量子地址开头；Bittensor 的终局投票在主网读到；Mercatura 发布 v1.0.5"
+  "en": "xCoin moves from pending to listed; QoreChain validators sign blocks with ML-DSA-65; Dash, Bittensor and Mercatura updated",
+  "zh": "xCoin 从待收录转为已收录；QoreChain 验证者用 ML-DSA-65 签区块；Dash、Bittensor、Mercatura 有更新"
  },
  "chains": [
+  {
+   "chain": "xcoin",
+   "short": {
+    "en": "listed: mainnet has run 90 days",
+    "zh": "正式收录：主网满 90 天"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed: mainnet has run for 90 days in a row since 26 September 2026, checked block by block in steps of 100. Block data still comes from a single source.",
+     "zh": "正式收录：主网自 2026-09-26 起连续运行满 90 天，每 100 个区块核一个。区块数据仍只有一个来源。"
+    }
+   ]
+  },
   {
    "chain": "qorechain",
    "short": {
