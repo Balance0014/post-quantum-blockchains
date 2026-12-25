@@ -41,8 +41,8 @@
     },
     {
      "p": {
-      "en": "Listing is free and cannot be bought. We review a submission only when it meets the bar below, and we make no promise to list it.",
-      "zh": "收录免费，也买不到。只有满足下面条件的提交才会进入审核，我们不承诺一定收录。"
+      "en": "Listing is free and cannot be bought. We answer every submission. It is listed only when it meets the conditions below; one that falls short on a test can go to the Pending listing block.",
+      "zh": "收录免费，也买不到。每份提交都会回复。满足下面的条件才正式收录；只差某项检验的，可以先进「待收录名单」。"
      }
     },
     {
@@ -151,7 +151,7 @@
    "body": [
     {
      "p": {
-      "en": "A project that hits no decline rule but fails one of the three tests is put pending listing. Its page stays up and is marked \"Pending listing\", with what is missing. It is not counted in the table, the charts or any total.",
+      "en": "A project that hits no decline rule but fails one of the three tests goes to the Pending listing block. Its page stays up and is marked \"Pending listing\", with what is missing. It is not counted in the table, the charts or any total.",
       "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项；不进主表、图表和任何数字。"
      }
     },

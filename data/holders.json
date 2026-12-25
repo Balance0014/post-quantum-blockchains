@@ -531,8 +531,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "The Bramble wallet offers post-quantum accounts, unaudited and, its docs say, “not for mainnet funds yet”.",
-   "zh": "Bramble 钱包提供抗量子账户，未经审计；它的文档写着还不要用于主网资金。"
+   "en": "The Bramble wallet has post-quantum accounts, but they are unaudited and its docs say “not for mainnet funds yet”.",
+   "zh": "Bramble 钱包有抗量子账户，但没经过审计，文档也写着还不要用于主网资金。"
   },
   "signs": {
    "en": "Stark-curve ECDSA; Falcon-512 or SLH-DSA if you deploy such an account",

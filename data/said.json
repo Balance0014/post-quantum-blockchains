@@ -231,7 +231,7 @@
   "zcash": {
    "stage": 4,
    "newest": "2026-12-23",
-   "steps": 18,
+   "steps": 19,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -355,8 +355,8 @@
   "sei": {
    "stage": 2,
    "newest": "2026-12-23",
-   "steps": 10,
-   "checked": "2026-12-25",
+   "steps": 11,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
