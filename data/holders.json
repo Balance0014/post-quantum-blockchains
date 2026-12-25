@@ -65,7 +65,7 @@
   },
   "when": {
    "en": "Favoured by the Foundation: Q1 2027. Ethlabs target: H1 2027. Core developers: no date.",
-   "zh": "基金会倾向 2027 Q1，Ethlabs 目标 2027 H1，开发者未定。"
+   "zh": "基金会倾向 2027 Q1，Ethlabs 目标 2027 H1，核心开发者未定。"
   }
  },
  "bnb-chain": {
@@ -973,16 +973,16 @@
  },
  "ethereum-classic": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
-   "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
+   "en": "Nothing post-quantum at the protocol level. skinnyCAT, an unaudited demo contract by the development team Classix, lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
+   "zh": "协议层没有。开发团队 Classix 做的演示合约 skinnyCAT 未经审计，允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
   "signal": {
    "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a client that implements ECIP-1133 on Ethereum Classic.",
    "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
-   "en": "Ethereum Classic itself has no post-quantum step to take yet. The skinnyCAT contract works on mainnet, but it is a third party's unaudited demo.",
-   "zh": "以太经典本身还没有可做的抗量子操作。skinnyCAT 合约在主网能用，但它是第三方的演示，没有审计。"
+   "en": "Ethereum Classic itself has no post-quantum step to take yet. The skinnyCAT contract works on mainnet, but it is an unaudited demo, not part of the protocol.",
+   "zh": "以太经典本身还没有可做的抗量子操作。skinnyCAT 合约在主网能用，但它只是演示，没有审计，也不属于协议。"
   },
   "stage": 2,
   "answer": {
@@ -1048,8 +1048,8 @@
    "zh": "Schnorr"
   },
   "when": {
-   "en": "Contributors' target: end of January 2027. Not decided.",
-   "zh": "贡献者的目标：2027 年 1 月底，还没有定。"
+   "en": "Core developer's target: end of January 2027. Not decided.",
+   "zh": "核心开发者的目标：2027 年 1 月底，还没有定。"
   },
   "asks": [
    {
@@ -1066,13 +1066,13 @@
    },
    {
     "k": "later",
-    "en": "The contributors' plan: after the fork, you would move your KAS to a hash-based address. That waits for a reliable implementation; existing addresses would keep working. Whether the old signatures are phased out is still to be discussed.",
-    "zh": "按贡献者的计划，分叉后等有了可靠的实现，要把 KAS 转进基于哈希的新地址。原有地址照常能用。旧签名以后停不停用，还没定。",
+    "en": "The core developer's plan: after the fork, you would move your KAS to a hash-based address. That waits for a reliable implementation; existing addresses would keep working. Whether the old signatures are phased out is still to be discussed.",
+    "zh": "按核心开发者的计划，分叉后等有了可靠的实现，要把 KAS 转进基于哈希的新地址。原有地址照常能用。旧签名以后停不停用，还没定。",
     "src": [
      {
       "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
-      "en": "Ori Newman, Kaspa contributor, 13 Dec 2026",
-      "zh": "Kaspa 贡献者 Ori Newman，2026-12-13"
+      "en": "Ori Newman, Kaspa core developer, 13 Dec 2026",
+      "zh": "Kaspa 核心开发者 Ori Newman，2026-12-13"
      }
     ]
    }
@@ -1416,8 +1416,8 @@
    "zh": "HIP-1594（ML-DSA-87 密钥类型）仍是未合并草案；目标 2027 年第一季度上测试网。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to SHA-384 hashing, not account keys or signatures.",
-   "zh": "现在没有需要采取的抗量子步骤；「Hedera 抗量子」的说法指的是 SHA-384 哈希，不是账户密钥或签名。"
+   "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
+   "zh": "现在没有需要采取的抗量子步骤；「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
   },
   "stage": 1,
   "answer": {
