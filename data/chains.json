@@ -18333,8 +18333,8 @@
      "date": "2026-12-18",
      "type": "research",
      "grade": "official",
-     "name": "Dominic Williams, founder of DFINITY, says on X that the key of the Network Nervous System and the keys of the subnets are being replaced with a double signature: a post-quantum threshold signature and the present classical one, so that both would have to be broken. He names no algorithm and no date. These keys sign the network's own answers, not holders' transfers.",
-     "zh": "DFINITY 创始人 Dominic Williams 在 X 上说，NNS 和各子网的密钥要换成双重签名：抗量子门限签名加上现在的传统门限签名，两样都破解才算破解。他没有说用哪种算法，也没有说哪天。这些密钥签的是网络自己给出的结果，不是持币人的转账。",
+     "name": "Dominic Williams, founder of DFINITY, says on X that the key of the Network Nervous System and the keys of the subnets are being replaced with a double signature: a post-quantum threshold signature and the present classical one, so that both would have to be broken. He names no algorithm and no date. These keys vouch for the results the network returns, not for holders' transfers.",
+     "zh": "DFINITY 创始人 Dominic Williams 在 X 上说，NNS 和各子网的密钥要换成双重签名：抗量子门限签名加上现在的传统门限签名，两样都破解才算破解。他没有说用哪种算法，也没有说哪天。这些密钥担保的是网络返回的结果，不是持币人的转账。",
      "status": {
       "en": "Plan; no algorithm or date",
       "zh": "计划；没有算法和日期"
@@ -18378,6 +18378,22 @@
      },
      "url": "https://x.com/dfinity/status/2134205062666969359",
      "checked": "2026-12-19"
+    },
+    {
+     "date": "2026-12-18",
+     "who": "Dominic Williams",
+     "relation": {
+      "zh": "DFINITY 创始人",
+      "en": "Founder of DFINITY"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "zh": "讲了做法：AI 可能削弱新旧两类密码，所以要让攻击者两样都得破解；平时的结果仍用传统密钥签，约 5 小时换一把，由带抗量子的双重签名担保。下一个轮到 Internet Identity。",
+      "en": "Explains the plan: AI may weaken old and new cryptography alike, so an attacker should have to break both. Results would be signed by a classical key renewed about every 5 hours, which the double signature vouches for. Internet Identity comes next."
+     },
+     "url": "https://x.com/dominic_w/status/2133958882758160823",
+     "checked": "2026-12-25"
     },
     {
      "date": "2026-11-30",
