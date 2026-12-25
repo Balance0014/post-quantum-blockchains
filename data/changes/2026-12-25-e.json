@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 48 chains corrected",
-  "zh": "日期、算法和代码状态重新核过：48 条链有更正"
+  "en": "Dates, algorithms and code states read again: {n} chains corrected",
+  "zh": "日期、算法和代码状态重新核过：{n} 条链有更正"
  },
  "chains": [
   {

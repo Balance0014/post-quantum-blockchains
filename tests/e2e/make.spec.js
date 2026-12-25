@@ -25,13 +25,15 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('No image cuts a sentence, leaves an empty band, uses our own stage words or goes under the smallest text size; its footer is one line, the address: every chain, number, view, comparison of the top 20, the timeline and every news item, in all three sizes', async ({ page, u, lang }) => {
+  test('No image cuts a sentence, prints one text over another, leaves an empty band, uses our own stage words or goes under the smallest text size; its footer is one line, the address: every chain, number, view, comparison of the top 20, the timeline and every news item, in all three sizes', async ({ page, u, lang }) => {
     // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
     // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
     test.setTimeout(480000);
     await page.goto(u('make/'));
     await drawn(page);
-    const r = await page.evaluate(async () => {
+    // 0.7.41: a Chinese word is never split between two lines (「115 条区块 / 链里」 stood on the home page's own image): our terms and the chains' Chinese names
+    const han = (re, l) => l.filter((w) => re.test(w || '')), zhWords = [...new Set(['区块链', '抗量子', '持币人', '基金会', '公钥', '私钥', '签名', ...han(/^[一-鿿]{2,3}$/, require('../../data/glossary.json').terms.flatMap((t) => t.match.zh)), ...han(/^[一-鿿]{2,}$/, require('../../data/chains.json').chains.map((c) => c.zh_name))])];
+    const r = await page.evaluate(async (zhWords) => {
       const P = window.PQCards, out = [], t20 = D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20).map((c) => c.id), root = D.site_url.replace(/^https?:\/\//, '');
       const qs = ['k=gov'];
       for (const c of D.chains) qs.push(`k=chain&c=${c.id}`);
@@ -40,7 +42,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       for (const f of D.flash || []) qs.push(`k=flash&e=${f.slug}`);
       for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`);
       for (let i = 1; i < t20.length; i++) qs.push(`k=compare&c=${t20[0]},${t20[i]}`);
-      for (const d of mkDz().slice(0, 12)) qs.push(`k=designer&p=${d[2]}`);
+      for (const d of mkDz()) qs.push(`k=designer&p=${d[2]}`);
       // 0.7.13: the attention chart, every range and interval
       for (const r of ['2y', '5y', 'all']) for (const i of ['w', 'm']) qs.push(`k=attention&r=${r}&i=${i}`);
       // a reader can compare any chains: 120 picks of 2 to 4 from all chains, a fixed seed, and the longest names
@@ -51,10 +53,13 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       // our own words for the stages, and "safe" (requirement 12-16): on no image
       const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
       let n = 0;
-      for (const q of qs) for (const size of ['x', 'tg', 'og']) {
-        const j = { ...window.PQMK.job(q), size }, id = `${q} ${size}`, floor = size === 'tg' ? 22 : 24; n++;
+      // the home page's own link preview: the maker has no style for it, the cloud draws it with the same words and code
+      const on = D.chains.filter((c) => c.stage >= 4).map((c) => c.id), home = { kind: 'page', path: '', f: { t: 'home', all: [D.chains.length, on.length], ids: on } };
+      for (const q of [...qs, 'home']) for (const size of ['x', 'tg', 'og']) {
+        const by = size === 'x' ? '@a_long_maker_name' : '', j = { ...(q === 'home' ? home : window.PQMK.job(q)), size, by }, id = `${q} ${size}`, floor = size === 'tg' ? 22 : 24; n++;
         await P.draw(j);
         for (const t of P.cuts) out.push(`${id}: ${t}`);
+        for (const [a, b] of lang === 'zh' ? P.breaks : []) for (const w of zhWords) for (let i = 1; i < w.length; i++) if (a.endsWith(w.slice(0, i)) && b.startsWith(w.slice(i))) out.push(`${id}: 「${w}」 is split: ${a} / ${b}`);
         // no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
         if (P.band > 0.22) out.push(`${id}: empty band ${P.band}`);
         if (P.minFont < floor) out.push(`${id}: text at ${P.minFont} px, under ${floor}`);
@@ -67,7 +72,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (new Set(nums).size !== nums.length) out.push(`${id}: a number appears twice: ${nums.join(' ')}`);
       }
       return { n, out };
-    });
+    }, zhWords);
     expect(r.n).toBeGreaterThan(900);
     expect(r.out).toEqual([]);
   });
@@ -345,6 +350,17 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-fl-n')).toBeVisible();
     await expect(page.locator('#mk-fl-n')).toContainText(nm);
     await choose(page, '#mk-fl', slugs[0]);
+    await expect(page.locator('#mk-fl-n')).toBeHidden();
+    // 0.7.41: the same when the address itself asks for a chain, or for an item that has gone since: its newest item, else the reason
+    for (const q of [`k=flash&c=${b}`, `k=flash&e=${b}-2026-01-02`]) {
+      await page.goto(u(`make/?${q}`));
+      await drawn(page);
+      await expect(page.locator('#mk-fl'), q).toHaveValue(slugs[0]);
+      await expect(page.locator('#mk-fl-n'), q).toContainText(nm);
+    }
+    await page.goto(u(`make/?k=flash&c=${a}`));
+    await drawn(page);
+    expect(idOf(await page.locator('#mk-fl').inputValue()), 'the chain the address asks for').toBe(a);
     await expect(page.locator('#mk-fl-n')).toBeHidden();
   });
 

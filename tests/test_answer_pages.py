@@ -178,12 +178,17 @@ class AnswerPages(unittest.TestCase):
         ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std' and not r.get('conformance')
         dil = lambda r: ('dilithium' in r['scheme'].lower() or 'ml-dsa' in r['scheme'].lower()) and not ml(r)
         live_roles = ('default', 'selectable', 'validators')
+        # 0.7.41: the groups agree with the chains' own pages. Canton (stage 1) stood under "on a testnet only"; Aptos stood under "planned" though its
+        # page has ML-DSA-44 on its developer network since 24 December
+        own_testnet = lambda c: c['stage'] >= 3 or STEPS.contract_checks(c['stage'], way.get(c['id'], {})) == 'testnet'
+        named_on_testnet = lambda c: any(re.search(r'\b(?:has|on|with) ML-DSA', x) and not re.search(r'\b(?:no|not)\b', x, re.I) for m in c['milestones'] if m['type'] == 'testnet' and m.get('pq') != 'none' for x in re.split(r'(?<=[.;:])\s', m['name']))
+        way = STEPS.load()['chains']
         want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'dilithium-family': set()}
         for c in self.chains:
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
                 want['mainnet'].add(c['id'])
-            elif any(ml(r) and r['role'] == 'testnet' for r in rs):
+            elif any(ml(r) and r['role'] == 'testnet' for r in rs) and own_testnet(c) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
                 want['testnet'].add(c['id'])
             elif any(ml(r) for r in rs):
                 want['proposals'].add(c['id'])
@@ -209,7 +214,7 @@ class AnswerPages(unittest.TestCase):
                 lede = self.lede(h)
                 if lang == 'en':
                     self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
-                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a testnet; on {P}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them).', lede)
+                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a test network; on {P}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them).', lede)
                     if D:
                         self.assertIn(f'{D} more, not counted in the {n}, sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
                 else:

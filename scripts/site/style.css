@@ -636,7 +636,8 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
 .wy-nx dt{font-weight:600;color:var(--accent-ink)}
 .wy-nx dd{margin:0;min-width:0}
-.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}
+.wy-s.later .wy-nx{padding:0;border:0;color:var(--ink-2)}.wy-s.later .wy-nx dt{color:inherit}
+.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
 .wy-past{color:var(--warn);font-size:var(--t-sm)}
 .answer .holder{padding-top:var(--sp-5);margin-top:var(--sp-1)}
 .answer .row-btns{margin-top:var(--sp-3)}
@@ -2850,7 +2851,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .holder{padding-top:24px}
 @media (max-width:640px){.layer + .layer{margin-top:16px;padding-top:24px}} /* 40 between sections on a phone, twice what it was: the home page stays within eight screens (home.spec.js) */
 /* a source link sits on the same line as its fact */
-.kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
+.kv .v > br{display:none}.kv .v > .note-small{display:inline}.kv .v > .note-small::before{content:" "} /* 0.7.41: a space, not a margin: a margin stayed as an indent where the source began a new line */
 /* the network row is several facts, one per line (status; latest block and where to check it; why it matters): its own line breaks stay,
    so it never reads 「运行中最新区块」 or leaves 「义。」 alone on a line (12-22 review) */
 .kv .v > .kv-stack{display:block}

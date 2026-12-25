@@ -114,11 +114,33 @@ class Steps(Built):
             r = DOC['chains'].get(c['id'], {})
             t = plain(next(b for cl, no, nm, b in rows if cl[0] == 'next'))
             self.assertIn((r.get('need') or S.NEED[c['stage']])[lang], t)
-            for x in r.get('targets') or []:
-                self.assertIn((x.get('say') or {lang: S.say_target(x['date'], lang)})[lang], t)
-                self.assertIn((x.get('by') or S.SET_BY[x['set_by']])[lang], t, 'who set the date')
             if not r.get('targets'):
-                self.assertRegex(t, r'without a date|没给日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+                self.assertRegex(t, r'No date announced|还没公布日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+
+    def test_a_date_stands_on_the_step_it_is_for(self):
+        """0.7.41: BNB Chain's "contracts on mainnet in January" stood under step 3, Testnet, and 31 other chains' mainnet dates under a step before
+        mainnet. The step of a date is its `due`, never the row that happens to come next; one for a step already reached stands on the next one."""
+        at = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+        for c, lang, h, head, rows in self.pages():
+            for x in DOC['chains'].get(c['id'], {}).get('targets') or []:
+                want = f"{(x.get('say') or {lang: S.say_target(x['date'], lang)})[lang]}{'：' if lang == 'zh' else ': '}{x[lang]}"
+                on = [int(plain(nm)[0]) for cl, no, nm, body in rows if want in plain(body)]
+                self.assertEqual(on, [max(at[x['due']], c['stage'] + 1)], want)
+                body = next(b for cl, no, nm, b in rows if want in plain(b))
+                self.assertIn((x.get('by') or S.SET_BY[x['set_by']])[lang], plain(body), 'who set the date')
+
+    def test_a_chain_without_signatures_claims_none(self):
+        """0.7.41: Neptune Cash, Neptune Privacy and Parano1d guard coins with a proof and say "no signature" in their own table, and the same pages said
+        "Post-quantum signatures are the default". Which chains: the data's own words (hold.signs), never a list of names."""
+        claim = {'en': r'(?i)(?:post-quantum|quantum-resistant) signatures (?:since launch|are the default|by default|from the start)|used? (?:post-quantum|quantum-resistant) signatures|signe?[sd]? with (?:post-quantum|quantum)',
+                 'zh': r'[就是]用?抗量子签名|默认.{0,8}抗量子签名'}
+        only = [v['id'] for v in B.site_all()[4] if 'no signature' in ((v.get('hold') or {}).get('signs') or {}).get('en', '')]
+        self.assertGreater(len(only), 1)
+        for i in only:
+            for lang, pre in LANGS.items():
+                h = self.html(f'{pre}chains/{i}/index.html')
+                self.at = f'/{pre}chains/{i}/'
+                self.assertNotRegex(plain(re.sub(r'<(script|style)\b.*?</\1>', '', h, flags=re.S)), claim[lang])
 
     def test_one_fact_is_said_once(self):
         clauses = lambda x: {re.sub(r'^(?:但|目前|but |and )', '', y).strip().lower() for y in re.split(r'[；。，：;,:]|\.(?=\s|$)', x)}

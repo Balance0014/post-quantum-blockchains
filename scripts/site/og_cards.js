@@ -42,7 +42,7 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
       const mine = jobs.filter((j) => j.lang === lang);
       for (const j of mine) {
         const url = await ev(`PQCards.png(${JSON.stringify(j.job)})`);
-        /* a shared image never cuts a sentence: cards.js records any text it could not fit whole */
+        /* a shared image never cuts a sentence nor prints one text over another: cards.js records both */
         for (const t of await ev("PQCards.cuts")) cuts.push(`${j.file}: ${t}`);
         /* and the text that goes with it: what the page's share buttons send (say.js) */
         if (j.job.f) for (const t of await ev(`PQSay.faults(PQSay.of(${JSON.stringify(j.job.f)}))`)) cuts.push(`${j.file}, share text: ${t}`);
@@ -55,5 +55,5 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
   } finally {
     await stop(c, srv, br);
   }
-  if (cuts.length) { console.error(`${cuts.length} fault(s) in share images or texts (a text that does not fit whole or is too small, our own stage words, a post over 280):\n  ${cuts.join("\n  ")}`); process.exit(1); }
+  if (cuts.length) { console.error(`${cuts.length} fault(s) in share images or texts (a text that does not fit whole, meets another or is too small, our own stage words, a post over 280):\n  ${cuts.join("\n  ")}`); process.exit(1); }
 })().catch((e) => { console.error(e.stack || String(e)); process.exit(1); });

@@ -28,6 +28,7 @@ WORDS = {'yes': {'en': 'Yes', 'zh': '能'}, 'partly': {'en': 'Partly', 'zh': '�
 PENDING = {'en': 'This chain is pending listing, and its evidence is incomplete.', 'zh': '这条链待收录，证据还不完整。'}
 # what each word means, as the pages explain it
 MEANS = {'yes': {'en': 'new accounts use a post-quantum signature by default, or every transfer needs one (stage 5).', 'zh': '新账户默认用抗量子签名，或每笔转账都必须用（阶段 5）。'},
+         'proof': {'en': 'coins here are protected by a quantum-resistant proof by default, not by a signature (stage 5).', 'zh': '这条链默认用抗量子证明保护币，不用签名（阶段 5）。'},
          'partly': {'en': 'mainnet lets holders choose a post-quantum signature, but it is not the default, and the tools may be limited (stage 4).',
                     'zh': '主网允许持币人自选抗量子签名，但不是默认，能用的工具也可能有限（阶段 4）。'},
          'partly5': {'en': 'new accounts use a post-quantum signature by default (stage 5), with the limit named here.', 'zh': '新账户默认用抗量子签名（阶段 5），但有这里写明的限制。'},

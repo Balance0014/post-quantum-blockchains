@@ -8,7 +8,7 @@ A row is one step, or several steps that have nothing of their own to say:
          timeline below holds entries of that kind, all of them later than the step after it
   now    the present step: its day and the sentence the stage rests on
   next   the step after it: what is missing, and the date somebody gave for it
-  later  the steps after that
+  later  the steps after that; a date somebody gave stands on the step it is for (0.7.41: "contracts on mainnet in January" stood under Testnet)
 `python3 -B scripts/steps.py` prints every chain's rows (TSV)."""
 import calendar
 import datetime as dt
@@ -60,7 +60,7 @@ def span(d):
 
 
 # 0.7.39: a date for a paper is not a date for a launch (Bitcoin's stood in the row of the testnet step)
-ONLY = {'proposal': {'en': 'a proposal only, not a launch', 'zh': '只到提案，不是上线'}, 'roadmap': {'en': 'a roadmap only, not a launch', 'zh': '只到路线图，不是上线'}}
+ONLY = {'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
 
 
 def say_target(d, lang):
@@ -82,6 +82,15 @@ def targets_of(rec, today):
         out.append({'when': t.get('say') or {l: say_target(t['date'], l) for l in ('en', 'zh')}, 'en': t['en'], 'zh': t['zh'], 'by': t.get('by') or SET_BY[t['set_by']],
                     'url': t['url'], 'due': t['due'], **({'only': ONLY[t['due']]} if t['due'] in ONLY else {}), 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
     return sorted(out, key=lambda t: (t['to'], t['from']))
+
+
+LEVEL = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+
+
+def step_of_target(due, stage):
+    """The step a published date stands on: the one it is for. A date for a step the chain has already reached (one more proposal, a vote)
+    is for what comes next, and says itself that it is no launch (ONLY)."""
+    return max(LEVEL[due], stage + 1)
 
 
 def undated(text, d, lang):
@@ -170,9 +179,21 @@ def rows_of(c, rec, native, basis_src, today):
                      {'url': day_src, 'label': None} if day_src and own.get('zh') else {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')})],
                  **({'day_url': day_src} if day_src and not own.get('zh') else {})})
     if s < 5:
-        rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': targets_of(rec, today), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url')})
-        if s < 4:
-            rows.append({'k': 'later', 'lv': list(range(s + 2, 6))})
+        at = {}
+        for t in targets_of(rec, today):
+            at.setdefault(step_of_target(t['due'], s), []).append(t)
+        rows.append({'k': 'next', 'lv': [s + 1], 'need': rec.get('need') or NEED[s], 'targets': at.get(s + 1, []), 'plan': 'plan' in rec, 'plan_url': (rec.get('plan') or {}).get('url'),
+                     **({'after': True} if at and s + 1 not in at else {})})
+        for lv in range(s + 2, 6):
+            if lv in at:
+                rows.append({'k': 'later', 'lv': [lv], 'targets': at[lv]})
+            elif rows[-1]['k'] == 'later' and 'targets' not in rows[-1]:
+                rows[-1]['lv'].append(lv)
+            else:
+                rows.append({'k': 'later', 'lv': [lv]})
+        for r in rows:  # a step alone with no date says what it takes (the last one has a line of its own); several share one row and are only named
+            if r['k'] == 'later' and 'targets' not in r and len(r['lv']) == 1 and r['lv'][0] < 5:
+                r['need'] = NEED[r['lv'][0] - 1]
     return rows
 
 
@@ -288,6 +309,8 @@ NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
 OTHER_CODE = {'en': 'None for signatures; other code on its page', 'zh': '没有管签名的；别的代码见链页'}
 NO_PROPOSAL = {'en': 'No formal proposal; drafts on its page', 'zh': '没有正式提案；相关文件见链页'}
 NO_DATE = {'en': 'No published date found', 'zh': '没查到公布的日期'}
+# 0.7.41: a chain that has said it is working on this and gave no day. Not "a plan without a date": some of them have no plan yet
+NO_ANNOUNCED = {'en': 'No date announced', 'zh': '还没公布日期'}
 
 
 def contract_checks(stage, rec, algo=None):
@@ -312,7 +335,7 @@ def goal_of(rec, lang, today):
     t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
     if t:
         return {'t': t['when'][lang], 's': t[lang] + ((f"（{t['only'][lang]}）" if lang == 'zh' else f" ({t['only'][lang]})") if t.get('only') else ''), 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
-    return {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
+    return {'t': NO_ANNOUNCED[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
 
 
 def ladder(rows, day=lambda r: r.get('date')):
