@@ -649,8 +649,8 @@
    "exposure": {
     "figure": "6.04 million BTC (30.2% of issued supply)",
     "figure_zh": "604 万枚 BTC（占已发行量的 30.2%）",
-    "en": "Bitcoin in outputs whose public key is already visible on chain. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30).",
-    "zh": "指公钥已在链上公开的那些输出里的比特币。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。",
+    "en": "Bitcoin in outputs whose public key is already visible on chain. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30). In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets (Glassnode).",
+    "zh": "指公钥已在链上公开的那些输出里的比特币。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包（Glassnode）。",
     "publisher": "Glassnode",
     "date": "2026-05-20",
     "source_url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
@@ -671,6 +671,10 @@
       "zh": "Delving Bitcoin 论坛：SHRINCS，324 字节的有状态抗量子签名"
      },
      "url": "https://delvingbitcoin.org/t/2158"
+    },
+    {
+     "label": "Glassnode, The Week Onchain, week 49, 2026: 341,000 BTC moved off exposed addresses",
+     "url": "https://research.glassnode.com/the-week-onchain-week-49-2026/"
     }
    ],
    "basis_cite": {
