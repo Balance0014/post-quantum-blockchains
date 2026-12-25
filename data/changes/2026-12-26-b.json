@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.42",
+ "about": "Events of 2022 to 2026 that outside outlets had reported and our timelines lacked; each was read at its source. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Events our timelines had missed: {n} chains",
+  "zh": "进展里漏记的事：补了 {n} 条链"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "four missing events added",
+    "zh": "补上 4 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 12 July 2025: Jameson Lopp first posted the plan that became BIP-361.",
+     "zh": "补上 2025-07-12：Jameson Lopp 第一次公开后来成为 BIP-361 的方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 8 December 2025: Blockstream Research's comparison of hash-based signatures for Bitcoin.",
+     "zh": "补上 2025-12-08：Blockstream Research 对比特币哈希签名的比较。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 16 February 2026: two spends signed with SHRINCS on Liquid, Blockstream's sidechain of Bitcoin.",
+     "zh": "补上 2026-02-16：在比特币侧链 Liquid 上，用 SHRINCS 签名花出的两笔币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 12 May 2026: Blockstream Research's sketch of OP_CHECKSHRINCS.",
+     "zh": "补上 2026-05-12：Blockstream Research 对操作码 OP_CHECKSHRINCS 的设想。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 July 2025: Justin Drake's \"lean Ethereum\", which names the quantum threat as a reason for hash-based cryptography.",
+     "zh": "补上 2025-07-31：Justin Drake 的「lean Ethereum」，写明改用哈希密码的理由之一是量子威胁。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "three missing events added",
+    "zh": "补上 3 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 January 2025: Blueshift's Winternitz Vault, a third-party contract.",
+     "zh": "补上 2025-01-03：第三方团队 Blueshift 的 Winternitz Vault 合约。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 16 December 2025: Project Eleven's prototype test network with post-quantum signatures.",
+     "zh": "补上 2025-12-16：Project Eleven 用抗量子签名的测试网原型。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 1 February 2026: SIMD-0461 (Falcon-512 checks for contracts), paused by its author on 17 June.",
+     "zh": "补上 2026-02-01：SIMD-0461（供合约用的 Falcon-512 验签），6 月 17 日由作者暂停。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2025: Dilithium account keys in the code for AlphaNet.",
+     "zh": "补上 2025-12-23：AlphaNet 的代码里有了 Dilithium 账户密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: Jeff Burdges on the state of Polkadot's post-quantum plan.",
+     "zh": "补上 2026-12-04：Jeff Burdges 谈 Polkadot 抗量子计划的现状。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "date of the research step, and three missing events",
+    "zh": "研究这一步的日期，和 3 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 8 September 2022, the day a core developer opened Research Lab issue #106. We had shown 24 October 2025.",
+     "zh": "到阶段 1 的日期改为 2022-09-08：核心开发者提出研究实验室议题 #106 的那天。此前写的是 2025-10-24。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 31 July 2024: the first draft of Carrot, which keeps payments private from an attacker who can break elliptic curves but does not know the address.",
+     "zh": "补上 2024-07-31：Carrot 第一版草案。攻击者就算能攻破椭圆曲线，不知道地址也看不出付款内容。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 30 March 2026: a change to Carrot that leaves room for a later post-quantum migration.",
+     "zh": "补上 2026-03-30：Carrot 的一处改动，为以后的抗量子迁移留了路。"
+    },
+    {
+     "field": "note",
+     "en": "The note on Carrot no longer says that its quantum property does not count toward the stage: under our rules, work on encryption counts for stages 1 and 2.",
+     "zh": "关于 Carrot 的说明不再写「不计入阶段」：按本站规则，加密方面的工作在第 1、2 阶段是算的。"
+    }
+   ]
+  }
+ ]
+}

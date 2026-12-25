@@ -115,6 +115,50 @@
      }
     },
     {
+     "date": "2025-07-12",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Jameson Lopp posts \"A Post Quantum Migration Proposal\" on the bitcoindev mailing list: once Bitcoin has a post-quantum output type, sending to vulnerable addresses would stop first; ECDSA and Schnorr spends would stop about five years after activation. It later became BIP-361.",
+     "zh": "Jameson Lopp 在 bitcoindev 邮件列表发出《A Post Quantum Migration Proposal》：等比特币有了抗量子输出类型，先禁止往易受攻击的地址转币，激活约五年后再停用 ECDSA 和 Schnorr 签名。它后来成为 BIP-361。",
+     "status": {
+      "en": "Mailing list proposal; numbered BIP-361 in February 2026",
+      "zh": "邮件列表上的提议；2026 年 2 月编号为 BIP-361"
+     },
+     "source_url": "https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Jameson Lopp proposed a timetable for retiring Bitcoin's quantum-vulnerable signatures once a quantum-resistant address type exists.",
+      "zh": "Jameson Lopp 提议：比特币有了抗量子地址之后，按时间表停用易被量子攻破的签名。"
+     },
+     "extra_sources": [
+      "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+     ]
+    },
+    {
+     "date": "2025-12-08",
+     "type": "research",
+     "grade": "primary",
+     "name": "Mikhail Kudinov and Jonas Nick of Blockstream Research publish an analysis of hash-based signatures for Bitcoin. A standard SPHINCS+ signature is almost 8 KB; with a limit of 2^40 signatures per key and known optimizations it falls to about 4 KB. They see no efficient way for a wallet to derive new addresses from a public key alone.",
+     "zh": "Blockstream Research 的 Mikhail Kudinov 和 Jonas Nick 发表比特币哈希签名分析。标准 SPHINCS+ 签名将近 8 KB；把每把密钥限在 2^40 次签名、加上已知的优化，可以降到约 4 KB。他们认为，钱包只凭公钥推出新地址这件事，看来没有高效的办法。",
+     "status": {
+      "en": "Research paper; not a proposal",
+      "zh": "研究论文；不是提案"
+     },
+     "source_url": "https://groups.google.com/g/bitcoindev/c/gOfL5ag_bDU",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Blockstream researchers compared quantum-resistant, hash-based signatures for Bitcoin and showed how to cut their size from almost 8 KB to about 4 KB.",
+      "zh": "Blockstream 研究员比较适合比特币的抗量子哈希签名，写明怎样从将近 8 KB 减到约 4 KB。"
+     },
+     "extra_sources": [
+      "https://eprint.iacr.org/2025/2203"
+     ]
+    },
+    {
      "date": "2026-02-11",
      "type": "proposal",
      "grade": "primary",
@@ -133,6 +177,29 @@
      },
      "extra_sources": [
       "https://github.com/bitcoin/bips/pull/1670"
+     ]
+    },
+    {
+     "date": "2026-02-16",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Blockstream spends coins on Liquid, a sidechain of Bitcoin with its own blocks, using the post-quantum signature SHRINCS (blocks 3,759,445 and 3,759,623; it reported them on 3 March). A contract checks the signature and no wallet supports it. Liquid's link to Bitcoin and its blocks still use classical cryptography. Bitcoin itself is unchanged.",
+     "zh": "Blockstream 在比特币侧链 Liquid（自己出块的另一条网络）上，用抗量子签名 SHRINCS 花出两笔币（区块 3,759,445 和 3,759,623，3 月 3 日公布）。签名由合约验证，还没有钱包支持；Liquid 和比特币之间的锚定、Liquid 的出块仍用传统密码。比特币本身没有变。",
+     "status": {
+      "en": "On Liquid, not on Bitcoin; the code still needs an audit",
+      "zh": "在 Liquid 上，不是比特币；代码还需审计"
+     },
+     "source_url": "https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Blockstream spent coins with quantum-resistant SHRINCS signatures on Liquid, a sidechain of Bitcoin; Bitcoin itself is unchanged.",
+      "zh": "Blockstream 在比特币侧链 Liquid 上用抗量子签名 SHRINCS 花出了币；比特币本身没有变。"
+     },
+     "extra_sources": [
+      "https://blockstream.info/liquid/tx/e079f31c58655e7b37477c6bb8f23aafaa942a86fe8c47f2970840a2c0829239",
+      "https://blockstream.info/liquid/tx/f4a108b362392f18627f008bd752010ee00bb215a83ccc2b59ca5b690e54d1c2"
      ]
     },
     {
@@ -155,6 +222,25 @@
      "extra_sources": [
       "https://github.com/bitcoin/bips/pull/1895"
      ]
+    },
+    {
+     "date": "2026-05-12",
+     "type": "research",
+     "grade": "primary",
+     "name": "Jonas Nick of Blockstream Research sketches OP_CHECKSHRINCS, an opcode for hash-based signatures in four variants for different uses: about 580 bytes from a hardware wallet's main device, about 4,500 from a phone or desktop wallet. He calls it a \"toy proposal\".",
+     "zh": "Blockstream Research 的 Jonas Nick 勾勒出操作码 OP_CHECKSHRINCS：按用途分四种哈希签名，硬件钱包的主设备约 580 字节，手机和电脑钱包约 4,500 字节。他自己称它是「toy proposal」（示意性的方案）。",
+     "status": {
+      "en": "Sketch in a blog post; not a BIP",
+      "zh": "博客里的设想；不是 BIP"
+     },
+     "source_url": "https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Blockstream Research sketched a new Bitcoin opcode, OP_CHECKSHRINCS, that would check quantum-resistant hash-based signatures.",
+      "zh": "Blockstream Research 勾勒出比特币的新操作码 OP_CHECKSHRINCS，用来验证抗量子的哈希签名。"
+     }
     },
     {
      "date": "2026-08-26",
@@ -918,6 +1004,25 @@
      "news": {
       "en": "Ethereum's co-founder described how a hard fork could save most users' funds in a quantum emergency.",
       "zh": "以太坊联合创始人写出抗量子应急办法：量子危机来临时，用硬分叉保住大多数人的资金。"
+     }
+    },
+    {
+     "date": "2025-07-31",
+     "type": "research",
+     "grade": "official",
+     "name": "Justin Drake sets out \"lean Ethereum\" on the Ethereum Foundation blog, a vision for the next ten years: hash-based cryptography would replace today's validator signatures (BLS) and data commitments (KZG), and \"the looming quantum threat\" is one of his two reasons. He marks it as his own view.",
+     "zh": "Justin Drake 在以太坊基金会博客提出「lean Ethereum」，今后十年的愿景：用基于哈希的密码技术换掉现在的验证者签名（BLS）和数据承诺（KZG）。他给出两条理由，其中一条是量子威胁正在逼近。他写明这是个人看法。",
+     "status": {
+      "en": "Vision; the author's own view",
+      "zh": "愿景；作者个人看法"
+     },
+     "source_url": "https://blog.ethereum.org/2025/07/31/lean-ethereum",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Justin Drake proposed rebuilding Ethereum's base layer on quantum-resistant, hash-based cryptography, a vision he calls \"lean Ethereum\".",
+      "zh": "Justin Drake 提出「lean Ethereum」愿景：以太坊底层改用抗量子的、基于哈希的密码技术。"
      }
     },
     {
@@ -2816,6 +2921,28 @@
      }
     },
     {
+     "date": "2025-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "Denis Angell, whom Ripple calls a core engineer, puts account keys of a third type, Dilithium, and the Quantum amendment that switches them on into the code branch for AlphaNet, an experimental test network. Ripple's article of April 2026 mentions his ML-DSA work on AlphaNet.",
+     "zh": "Denis Angell（Ripple 称他为核心工程师）把第三种账户密钥 Dilithium、以及打开它的 Quantum 修正案，放进实验测试网 AlphaNet 用的代码分支。Ripple 2026 年 4 月的文章提到他在 AlphaNet 上做的 ML-DSA。",
+     "status": {
+      "en": "Code for an experimental test network; not in a release",
+      "zh": "实验测试网用的代码；不在正式版本里"
+     },
+     "source_url": "https://github.com/Transia-RnD/rippled/commit/f5d78179c9d1fbaf8bff8b77a052e263df90faa1",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A core engineer added quantum-resistant Dilithium account keys to the code of AlphaNet, the XRP Ledger's experimental test network.",
+      "zh": "核心工程师把抗量子的 Dilithium 账户密钥加进 XRP Ledger 实验测试网 AlphaNet 的代码。"
+     },
+     "extra_sources": [
+      "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/"
+     ]
+    },
+    {
      "date": "2026-04-20",
      "type": "research",
      "grade": "official",
@@ -3294,6 +3421,47 @@
    },
    "milestones": [
     {
+     "date": "2025-01-03",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Dean Little of Blueshift, a third party, publishes the Winternitz Vault: a Solana contract that releases its SOL against a hash-based Winternitz signature. The protocol does not change, and holders have to move coins into a vault themselves.",
+     "zh": "第三方团队 Blueshift 的 Dean Little 公布 Winternitz Vault：一个 Solana 合约，要用基于哈希的 Winternitz 签名才能取出里面的 SOL。协议没有变，持币人要自己把币转进去。",
+     "status": {
+      "en": "Third-party contract; not part of Solana's protocol",
+      "zh": "第三方合约；不是 Solana 协议的一部分"
+     },
+     "source_url": "https://github.com/blueshift-gg/solana-winternitz-vault",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Blueshift, a third party, published a Solana vault contract that opens only with a quantum-resistant Winternitz signature.",
+      "zh": "第三方团队 Blueshift 公布一个 Solana 保险库合约，要用抗量子的 Winternitz 签名才能打开。"
+     },
+     "extra_sources": [
+      "https://blueshift.gg/research/quantum-proofing-solana"
+     ]
+    },
+    {
+     "date": "2025-12-16",
+     "type": "thirdparty",
+     "grade": "official",
+     "name": "Project Eleven, a third party working with the Solana Foundation, says it assessed Solana's quantum risks and built a prototype Solana test network that uses post-quantum signatures. Its press release names no signature scheme and does not say how to join.",
+     "zh": "第三方公司 Project Eleven 称：它和 Solana 基金会合作，评估了 Solana 的量子风险，并搭出一个使用抗量子签名的 Solana 测试网原型。新闻稿没有写用的哪种签名，也没有写怎么加入。",
+     "status": {
+      "en": "Company press release; prototype by a third party",
+      "zh": "公司新闻稿；第三方的原型"
+     },
+     "source_url": "https://www.prnewswire.com/apac/news-releases/project-eleven-to-advance-post-quantum-security-for-the-solana-network-302642878.html",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Project Eleven, working with the Solana Foundation, said it ran a prototype Solana test network with quantum-resistant signatures.",
+      "zh": "Project Eleven 称与 Solana 基金会合作，搭出用抗量子签名的 Solana 测试网原型。"
+     }
+    },
+    {
      "date": "2026-01-26",
      "type": "code",
      "grade": "primary",
@@ -3310,6 +3478,25 @@
      "news": {
       "en": "A regular contributor opened code adding quantum-resistant Falcon signatures to Anza's Solana software kit; still a draft.",
       "zh": "常驻贡献者为 Anza 的 Solana 开发包提交了抗量子 Falcon 签名的代码；仍是草稿。"
+     }
+    },
+    {
+     "date": "2026-02-01",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "SIMD-0461 is opened: a built-in function (syscall) with which Solana contracts could check Falcon-512 signatures; account signatures would stay Ed25519. On 17 June its author paused it until there is more demand, since a contract can already do the check on its own.",
+     "zh": "SIMD-0461 提出：加一个内置函数（syscall），让 Solana 合约能验证 Falcon-512 签名；账户签名仍是 Ed25519。6 月 17 日作者把它暂停，等需求多了再开，因为合约自己已经能做这种验证。",
+     "status": {
+      "en": "Paused by its author on 17 June 2026; not merged",
+      "zh": "作者 2026-06-17 暂停；未合并"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/461",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Solana proposal would let contracts check quantum-resistant Falcon-512 signatures more cheaply (SIMD-0461); its author later paused it.",
+      "zh": "Solana 提案 SIMD-0461：让合约能更省地验证抗量子签名 Falcon-512；作者后来把它暂停。"
      }
     },
     {
@@ -6128,8 +6315,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Carrot's quantum-related property concerns privacy (who paid whom), not protection of funds from theft, so it does not count toward the stage.",
-    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
+    "en": "Carrot's quantum-related property concerns privacy (who paid whom), not protection of funds from theft.",
+    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗。"
    },
    "latest_step": {
     "date": "2026-12-10",
@@ -6142,6 +6329,44 @@
     }
    },
    "milestones": [
+    {
+     "date": "2022-09-08",
+     "type": "research",
+     "grade": "primary",
+     "name": "Core developer tevador opens Research Lab issue #106: once elliptic curves can be broken, the key exchange in each payment is the weakest point for the privacy of past payments. Of two ways out he finds a post-quantum key exchange not viable (its keys are too large) and sketches payments with no key exchange on the chain.",
+     "zh": "核心开发者 tevador 开了门罗研究实验室议题 #106：椭圆曲线一旦能被攻破，每笔付款里的密钥交换就是过去付款隐私最弱的一环。他写了两条路：改用抗量子密钥交换，他认为行不通（密钥太大）；或者让链上不再出现密钥交换，他给出了设想。",
+     "status": {
+      "en": "Research discussion; not adopted",
+      "zh": "研究讨论；没有被采纳"
+     },
+     "source_url": "https://github.com/monero-project/research-lab/issues/106",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A core Monero developer asked how past payments could stay private once quantum computers break elliptic curves, and sketched one way.",
+      "zh": "门罗核心开发者发起讨论：怎样做到抗量子的隐私，让过去的付款在椭圆曲线被攻破后仍然保密。"
+     }
+    },
+    {
+     "date": "2024-07-31",
+     "type": "research",
+     "grade": "primary",
+     "name": "Core developer jeffro256 publishes the first draft of Carrot, an address format for Monero's planned FCMP++ upgrade. Even someone who can break elliptic curves, with a quantum computer for example, could not see sender, receiver or amount of a payment without knowing the receiver's address. It concerns privacy, not theft.",
+     "zh": "核心开发者 jeffro256 公布 Carrot 的第一版草案，它是为门罗计划中的 FCMP++ 升级设计的地址格式。就算有人能攻破椭圆曲线（比如用量子计算机），不知道收款人的地址，也看不出一笔付款的付款人、收款人和金额。它管的是隐私，不防盗。",
+     "status": {
+      "en": "First draft; not on mainnet",
+      "zh": "第一版草案；主网还没有用上"
+     },
+     "source_url": "https://github.com/jeffro256/carrot/blob/7cae92d0ae76646880dc20d5e0035b5d951be369/release/carrot_0.1.md",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Monero's planned Carrot addresses were drafted to keep payments private even from a quantum computer that does not know the address.",
+      "zh": "门罗计划中的地址格式 Carrot 公布草案，隐私上抗量子：不知道收款地址，就看不出付款内容。"
+     }
+    },
     {
      "date": "2025-10-24",
      "type": "research",
@@ -6162,6 +6387,28 @@
      },
      "extra_sources": [
       "https://github.com/monero-project/monero/blob/bb602b3a35ab039a5098a15f86b1836ff220af59/.gitmodules"
+     ]
+    },
+    {
+     "date": "2026-03-30",
+     "type": "research",
+     "grade": "primary",
+     "name": "A change by jeffro256 is merged into Carrot's specification: wallets derive one key differently, so that owners can later prove a key image in a post-quantum secure way. His funding report of February 2026 says it allows a post-quantum turnstile, a later way to move coins to new keys.",
+     "zh": "jeffro256 的一处改动合并进 Carrot 规范：钱包用新的办法推出其中一把密钥，持有人以后就能用抗量子的方式证明某个 key image 归自己。他 2026 年 2 月的资助报告写明，这样以后可以做抗量子转换池，把币迁到新密钥。",
+     "status": {
+      "en": "In the Carrot specification; not on mainnet",
+      "zh": "写进 Carrot 规范；主网还没有用上"
+     },
+     "source_url": "https://github.com/jeffro256/carrot/pull/6",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Monero's planned Carrot addresses were changed so that coins could later be moved to quantum-resistant keys.",
+      "zh": "门罗计划中的地址格式 Carrot 改了一处，为以后把币迁到抗量子密钥留了路。"
+     },
+     "extra_sources": [
+      "https://ccs.getmonero.org/proposals/jeffro256-full-time-2026Q1.html"
      ]
     },
     {
@@ -17071,6 +17318,25 @@
      "extra_sources": [
       "https://github.com/polkadot-fellows/RFCs/pull/165/commits/6a79ec6dbe929b4d4c26e224c3ed8364da324482"
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "type": "research",
+     "grade": "primary",
+     "name": "Jeff Burdges, a Web3 Foundation researcher writing in a personal capacity, says Polkadot's post-quantum plan is being updated and gets more weight. Accounts are the hardest part: users would create new hardware wallets and touch their funds. Validators' signing keys could change fairly quickly, first on testnets, then on Kusama; some upgrades wait for JAM or longer.",
+     "zh": "Web3 基金会研究员 Jeff Burdges 以个人身份发文：Polkadot 的抗量子过渡计划正在更新，会投入更多力量。最难的是账户，用户要新建硬件钱包、动到自己的钱；验证者的签名密钥可以比较快地换，先测试网、再 Kusama；有些升级要等 JAM 甚至更久。",
+     "status": {
+      "en": "Forum post, personal view; no dates",
+      "zh": "论坛发文，个人看法；没有日期"
+     },
+     "source_url": "https://forum.polkadot.network/t/19829",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Web3 Foundation researcher said Polkadot's plan for quantum-resistant signatures gets more weight now, with accounts the hardest part.",
+      "zh": "Web3 基金会研究员说，Polkadot 换抗量子签名的计划会投入更多力量，最难的是账户。"
+     }
     },
     {
      "date": "2026-12-09",
