@@ -226,12 +226,15 @@ COVERS = {'nodes_validators': {'en': 'nodes only', 'zh': '只管节点'}, 'contr
 NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
 
 
-def contract_checks(stage, rec):
+def contract_checks(stage, rec, algo=None):
     """Where contracts of a stage 2 chain can already check post-quantum signatures while its holders still cannot sign a transfer with
     them: 'mainnet', 'testnet' or None. Read from the chain's code record alone (data/steps.json): it covers contracts only and it runs.
+    'accounts' is mainnet too, where the chain's own scheme line (algo: algo_label.en of data/chains.json) says that contract accounts can
+    use them: there only ordinary accounts cannot (Stellar), and "holders cannot" would be untrue.
     Such a chain's news says "works on testnet" beside the step "Proposal", so every place that shows both adds half a sentence for it."""
     k = rec.get('code') or {}
-    return {'running_mainnet': 'mainnet', 'running_testnet': 'testnet'}.get(k.get('state')) if stage == 2 and k.get('covers') == 'contracts_only' else None
+    at = {'running_mainnet': 'mainnet', 'running_testnet': 'testnet'}.get(k.get('state')) if stage == 2 and k.get('covers') == 'contracts_only' else None
+    return 'accounts' if at == 'mainnet' and 'for contract accounts' in (algo or '') else at
 
 
 def audit_of(c, rec):

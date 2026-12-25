@@ -350,8 +350,8 @@
       for (let p = fl + 6; p >= fl; p -= 2) for (let k = 1.7; k >= 1.2; k -= 0.1) tiers.push([p, Math.round(p * k)]);
       let L2 = null, cut = boxes.map(() => 0);
       for (const [p, d] of tiers) { L2 = layout(p, d, cut, H); if (L2) break; }
-      /* too much for the smallest size: leave chains out, from the biggest box, down to a chain or two in each */
-      for (const [p, d, least] of [[fl, Math.round(fl * 1.2), 2], [fl, fl, 1]]) {
+      /* too much at the size a phone's feed can read (the card's smallest plus 2 px): leave chains out, from the biggest box, down to a chain or two in each */
+      for (const [p, d, least] of [[fl + 2, fl + 4, 2], [fl, Math.round(fl * 1.2), 2], [fl, fl, 1]]) {
         if (L2) break; cut = boxes.map(() => 0); tp = least === 1 ? fl : tp;
         for (let g = 0; g < 300 && !L2; g++) { let bi = 0; boxes.forEach((b, i) => { const v = b.ids.length - cut[i]; if (v >= boxes[bi].ids.length - cut[bi]) bi = i; }); if (boxes[bi].ids.length - cut[bi] <= least) break; cut[bi] = cut[bi] ? cut[bi] + 1 : 2; L2 = layout(p, d, cut, H); } }
       if (!L2) return false;
@@ -448,13 +448,13 @@
     },
     /* 0.7.39: a designer's schemes, a row each with how far it got: chosen as a standard, still being judged, or out */
     plans(x, B, f, tone, fl) {
-      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? 104 : 120);
+      const side = B.W < 700, R = f.rows, gap = side ? 10 : 14, most = Math.max(1, Math.floor((B.H + gap) / ((side ? 76 : 88) + gap))), n = Math.min(R.length, most), more = R.length > n, shown = more ? R.slice(0, n - 1) : R, h = Math.min((B.H - gap * (n - 1)) / n, side ? [0, 250, 170, 130][n] || 104 : [0, 190, 150][n] || 120), k = side ? Math.min(1.7, h / 104) : Math.min(1.35, h / 120); /* one or two schemes: larger tiles, not a strip in an empty half */
       let Y = B.Y + Math.max(0, (B.H - n * h - (n - 1) * gap) / 2);
       for (const r of shown) {
         const col = r.st === "yes" ? TONE.yes[0] : r.st === "on" ? TONE.v[0] : C.label; x.fillStyle = r.st === "yes" ? C.tileOn : C.tile; rr(x, B.X, Y, B.W, h, 16); x.fill();
         x.fillStyle = col; rr(x, B.X, Y + h * 0.2, 7, h * 0.6, 3); x.fill();
-        if (side) { label2(x, r.n, B.X + 28, Y + h / 2 - 8, B.W - 44, C.ink, 32, fl); label2(x, r.l, B.X + 28, Y + h / 2 + 28, B.W - 44, col, 26, fl, 500); }
-        else { label2(x, r.n, B.X + 32, Y + h / 2 + 13, B.W * 0.5, C.ink, 38, fl); fnt(x, 500, 32); x.fillStyle = col; x.textAlign = "right"; text(x, r.l, B.X + B.W - 28, Y + h / 2 + 11); x.textAlign = "left"; }
+        if (side) { label2(x, r.n, B.X + 28, Y + h / 2 - 8 * k, B.W - 44, C.ink, Math.round(32 * k), fl); label2(x, r.l, B.X + 28, Y + h / 2 + 28 * k, B.W - 44, col, Math.round(26 * Math.min(k, 1.3)), fl, 500); }
+        else { label2(x, r.n, B.X + 32, Y + h / 2 + 13, B.W * 0.5, C.ink, Math.round(38 * k), fl); fnt(x, 500, 32); x.fillStyle = col; x.textAlign = "right"; text(x, r.l, B.X + B.W - 28, Y + h / 2 + 11); x.textAlign = "left"; }
         Y += h + gap;
       }
       if (more) { fnt(x, 500, Math.max(fl, 27)); x.fillStyle = C.ink2; text(x, zh() ? `还有 ${R.length - shown.length} 套` : `+${R.length - shown.length} more`, B.X + 28, Y + h / 2); }

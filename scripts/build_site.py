@@ -2814,7 +2814,7 @@ def site_all():
     recs = STEPS.load()['chains']
     for v in views:
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
-        v['cchk'] = STEPS.contract_checks(v['stage'], recs.get(v['id'], {}))
+        v['cchk'] = STEPS.contract_checks(v['stage'], recs.get(v['id'], {}), (v['alab'] or {}).get('en'))
         for h in v['history']:
             if S.own_correction(v, h):
                 h['own'] = 1

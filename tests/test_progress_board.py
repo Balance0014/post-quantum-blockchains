@@ -20,7 +20,7 @@ import share as S  # noqa: E402
 import steps as STEPS  # noqa: E402
 
 # our own stage names and the words no picture carries (tests/test_share_words.py; 分阶段, "in phases", is an ordinary word)
-JARGON = re.compile(r'\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段\s*\d|主网可选|主网默认|原生抗量子|安全|后量子', re.I)
+JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段\s*\d|原生抗量子|安全|后量子', re.I)
 COUNT_ONLY = re.compile(r'^\W*(?:\d+ blockchains? changed|\d+ 条链有变化)', re.I)
 
 

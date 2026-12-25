@@ -1,5 +1,5 @@
-// 0.7.16: the ecosystem map, a style of the image maker (/make/?k=eco): every chain of the data, as its logo with its ticker, in six
-// titled boxes by how far it has got. What is checked: the boxes follow our own data and say nothing untrue (a chain whose main
+// 0.7.16: the ecosystem map, a style of the image maker (/make/?k=eco): every chain of the data, as its logo with its name (0.7.39;
+// tickers until then: GRAM, TON's new one, said nothing to a holder of TON), in six boxes titled with the site's own stage names. What is checked: the boxes follow our own data and say nothing untrue (a chain whose main
 // network is not live is never in a box that says usable now), the order inside a box, the count in each title, the picture at
 // every size in both languages (no cut text, no text under the smallest size, tickers at the size a phone's feed can read, one
 // footer line with the address only, "+N" adds up), the ready text, the address that opens the same image, and that the style is
@@ -9,12 +9,12 @@ const { test, expect } = require('./helpers');
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Ecosystem map image', () => {
-  test('The boxes follow the data: six, in order, each chain once, by rank then name, native and not-live chains placed truthfully', async ({ page, u, lang }) => {
+  test('The boxes follow the data: six stages, in order, each chain once, by rank then name, on the stage the site gives it', async ({ page, u, lang }) => {
     await page.goto(u('make/?k=eco'));
     await drawn(page);
     const r = await page.evaluate(() => {
       const f = window.PQMK.job('k=eco').f, by = (id) => D.chains.find((c) => c.id === id), out = [], keys = f.boxes.map((b) => b.k);
-      if (keys.join() !== 'day,use,test,prop,res,none') out.push(`boxes: ${keys}`);
+      if (keys.join() !== 'def,opt,test,prop,res,none') out.push(`boxes: ${keys}`);
       const all = f.boxes.flatMap((b) => b.ids);
       if (all.length !== D.chains.length || new Set(all).size !== all.length) out.push(`every chain once: ${all.length} of ${D.chains.length}`);
       for (const b of f.boxes) {
@@ -23,9 +23,8 @@ test.describe('Ecosystem map image', () => {
           if (ra > rc || (ra === rc && name(a).localeCompare(name(c), lang) > 0)) out.push(`${b.k}: ${a.id} before ${c.id}`); }
         for (const c of cs) {
           const live = c.category !== 'pre_mainnet';
-          if (b.k === 'day' && !(live && c.category === 'native' && c.stage >= 4)) out.push(`day: ${c.id} ${c.category} stage ${c.stage}`);
-          if (b.k === 'use' && !(live && c.category !== 'native' && c.stage >= 4)) out.push(`use: ${c.id} ${c.category} stage ${c.stage}`);
-          if ((b.k === 'day' || b.k === 'use') && !live) out.push(`${b.k}: ${c.id} has no live main network`);
+          if (b.k === 'def' && c.stage !== 5 || b.k === 'opt' && c.stage !== 4) out.push(`${b.k}: ${c.id} stage ${c.stage}`);
+          if ((b.k === 'def' || b.k === 'opt') && !live) out.push(`${b.k}: ${c.id} has no live main network`);
           const want = { test: 3, prop: 2, res: 1, none: 0 }[b.k];
           if (want != null && Math.min(c.stage, 3) !== want) out.push(`${b.k}: ${c.id} stage ${c.stage}`);
         }
@@ -41,12 +40,12 @@ test.describe('Ecosystem map image', () => {
     expect(r.sizes.reduce((a, b) => a + b, 0)).toBe(r.n);
   });
 
-  test('The picture at every size, in this language: whole text, legible tickers, a title with its count on each box, +N that adds up, the address alone in the footer', async ({ page, u, lang }) => {
+  test('The picture at every size, in this language: whole text, legible names, a title with its count on each box, +N that adds up, the address alone in the footer', async ({ page, u, lang }) => {
     test.setTimeout(240000);
     await page.goto(u('make/?k=eco'));
     await drawn(page);
     const r = await page.evaluate(async () => {
-      const P = window.PQCards, out = [], root = D.site_url.replace(/^https?:\/\//, ''), JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全|best|最佳|排名第|冠军/i, info = [];
+      const P = window.PQCards, out = [], root = D.site_url.replace(/^https?:\/\//, ''), JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全|best|最佳|排名第|冠军/i, info = [];
       for (const by of ['', '@a_creator_with_a_long_handle_x']) for (const size of ['x', 'tg', 'og']) {
         const j = { ...window.PQMK.job(`k=eco&z=${size}${by ? '&by=' + encodeURIComponent(by) : ''}`), size }, id = `${size}${by ? ' by' : ''}`, floor = size === 'tg' ? 22 : 24;
         await P.draw(j);
@@ -57,16 +56,18 @@ test.describe('Ecosystem map image', () => {
         for (const t of P.texts.filter((t) => t !== P.foot.text)) if (JARGON.test(t) || /…|CC BY|@balance0014|github|\d{4}-\d\d-\d\d/i.test(t)) out.push(`${id}: "${t}"`);
         const e = P.eco, say = PQSay.of(j.f);
         if (!e) { out.push(`${id}: no picture`); continue; }
-        // a phone shows a 1200-px image about 360 px wide: tickers are at least the smallest size of the card plus 2 px
+        // a phone shows a 1200-px image about 360 px wide: names are at least the smallest size of the card plus 2 px
         // (a long name on its own line, or the 1200 x 630 link card, may take the smallest size for it)
-        if (e.px < floor || (!by && size !== 'og' && e.px < floor + 2)) out.push(`${id}: tickers at ${e.px} px`);
+        if (e.px < floor || (!by && size !== 'og' && e.px < floor + 2)) out.push(`${id}: names at ${e.px} px`);
         for (const b of e.boxes) {
           const title = say.fig.boxes.find((x) => x.k === b.k).l;
           if (!P.texts.includes(title) || !P.texts.includes(String(b.n))) out.push(`${id}: no title with a count for ${b.k}`);
-          if (b.plus && !P.texts.includes(`+${b.plus}`)) out.push(`${id}: ${b.k} hides ${b.plus} without saying +${b.plus}`);
+          if (b.plus && !P.texts.includes(PQSay.moreOf(b.plus))) out.push(`${id}: ${b.k} hides ${b.plus} without saying "${PQSay.moreOf(b.plus)}"`);
           if (b.plus === 1) out.push(`${id}: ${b.k} says +1 (that chain could have been shown)`);
           if (b.shown + b.plus !== b.n) out.push(`${id}: ${b.k} ${b.shown}+${b.plus} != ${b.n}`);
         }
+        const bare = e.names.filter(([c, t]) => { const x = D.chains.find((y) => y.id === c); return !name(x).toLowerCase().startsWith(t.toLowerCase().split(' ')[0]); });
+        if (bare.length) out.push(`${id}: not a name: ${JSON.stringify(bare.slice(0, 5))}`);
         info.push([id, e.px, e.boxes.reduce((a, b) => a + b.shown, 0)]);
       }
       return { out, info };
@@ -129,8 +130,8 @@ test('A chain pending listing is not in the ecosystem image or the compare picke
   await expect(page.locator('#fd-l .fd-w').first()).toHaveText(lang === 'zh' ? '待收录' : 'Pending listing');
 });
 
-// two chains with one ticker (QTC: Quantus and QTC Chain) must not read as one project: each shows a short name, at every size
-test('Chains that share a ticker show a short name instead, at every size', async ({ page, u }) => {
+// two chains must not read as one project (two of them once shared the ticker QTC; two names could be cut to the same short one)
+test('No two chains of the map carry the same label, and those that share a ticker are told apart, at every size', async ({ page, u }) => {
   await page.goto(u('make/?k=eco'));
   const r = await page.evaluate(async () => {
     const out = [], same = {};
@@ -140,8 +141,8 @@ test('Chains that share a ticker show a short name instead, at every size', asyn
       const job = { ...window.PQMK.job(`k=eco&z=${size}`), size };
       await PQCards.draw(job);
       const seen = {};
-      for (const [id, t] of PQCards.eco.ticks) { (seen[t] = seen[t] || []).push(id); }
-      out.push({ size, dup: Object.entries(seen).filter(([, v]) => v.length > 1).map(([t]) => t), shown: dup.filter((id) => PQCards.eco.ticks.some(([i]) => i === id)).length });
+      for (const [id, t] of PQCards.eco.names) { (seen[t] = seen[t] || []).push(id); }
+      out.push({ size, dup: Object.entries(seen).filter(([, v]) => v.length > 1).map(([t]) => t), shown: dup.filter((id) => PQCards.eco.names.some(([i]) => i === id)).length });
     }
     return { out, dup };
   });

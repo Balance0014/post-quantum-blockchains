@@ -49,7 +49,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       const long = D.chains.slice().sort((a, b) => name(b).length - name(a).length).map((c) => c.id);
       qs.push(`k=compare&c=${long[0]},${long[1]}`, `k=compare&c=${long.slice(0, 4).join(',')}`);
       // our own words for the stages, and "safe" (requirement 12-16): on no image
-      const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+      const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
       let n = 0;
       for (const q of qs) for (const size of ['x', 'tg', 'og']) {
         const j = { ...window.PQMK.job(q), size }, id = `${q} ${size}`, floor = size === 'tg' ? 22 : 24; n++;
@@ -215,7 +215,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         const n = [...bare].reduce((k, ch) => k + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0) + url;
         if (cap !== 280 || url !== 23) out.push(`${q}: counts to ${cap}, a link as ${url}`);
         if (!/[.。?？]$/.test(first)) out.push(`${q}: does not start with a whole sentence: ${first}`);
-        if (/\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
+        if (/\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
         if (/…/.test(text) || /\$/.test(text.replace(/\$[A-Z]{1,6}\b/g, ''))) out.push(`${q}: cut or with a stray $: ${text}`);
         if (PQSay.of(window.PQMK.job(q).f).post !== bare.trimEnd()) out.push(`${q}: the text and the image are not from the same facts`);
         if (!text.includes(land)) out.push(`${q}: the link is missing`);
@@ -627,7 +627,7 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
       for (let k = 0; k < 100; k++) { const pick = new Set(); while (pick.size < 2 + (k % 4)) pick.add(all[Math.floor(rnd() * all.length)]); qs.push(`k=steps&c=${[...pick].join(',')}`); }
       const long = D.chains.slice().sort((a, b) => name(b).length - name(a).length).map((c) => c.id);
       qs.push(`k=steps&c=${long.slice(0, 5).join(',')}`, `k=steps&c=${long.slice(0, 2).join(',')}`);
-      const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+      const JARGON = /\bstages? ?\d|\bsafe|\bsecur|阶段|原生抗量子|安全/i;
       let n = 0;
       for (const q of qs) for (const size of ['x', 'tg']) for (const theme of ['dark', 'light']) {
         const j = { ...window.PQMK.job(q), size, theme }, id = `${q} ${size} ${theme}`; n++;
