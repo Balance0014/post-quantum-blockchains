@@ -22,8 +22,8 @@
    "zh": "2.107 亿是 ECIP-1017 给出的上界（假设每个区块都带两个叔块），不是代码里写死的数。"
   },
   "dash": {
-   "en": "No hard cap is stated: the docs project a total of 17.74 to 18.92 million, and the 21 million in the code is only a validity check.",
-   "zh": "没有找到明确的总量上限：文档预计总量在 1774 万到 1892 万之间，代码里的 2100 万只是校验用的界限。"
+   "en": "New coins shrink by 7.14% a year, so the total levels off: the docs project 17.74 to 18.92 million. The 21 million in the code is only a validity check.",
+   "zh": "新币每年减少 7.14%，总量会稳定下来：文档预计在 1774 万到 1892 万之间。代码里的 2100 万只是校验用的界限。"
   },
   "kaspa": {
    "en": "About 28.7 billion is the figure on the wiki at kaspa.org; the 29 billion KAS limit in the code applies to a single transaction amount.",

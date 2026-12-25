@@ -107,18 +107,18 @@
 <circle cx="268.5" cy="889.4" r="5.7" fill="#8f8d86" fill-opacity="0.85"><title>RSA-2048: public key 270 bytes, signature 256 bytes, 0 chains</title></circle>
 <circle cx="359.3" cy="845.2" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-512 (896-byte public key): public key 896 bytes, signature 666 bytes, 1 chains</title></circle>
 <circle cx="359.4" cy="845.2" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>FN-DSA-512: public key 897 bytes, signature 666 bytes, 1 chains</title></circle>
-<circle cx="359.4" cy="845.2" r="10.1" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-512: public key 897 bytes, signature 666 bytes, 9 chains</title></circle>
+<circle cx="359.4" cy="845.2" r="10.5" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-512: public key 897 bytes, signature 666 bytes, 10 chains</title></circle>
 <circle cx="359.4" cy="836.2" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-512 (compressed signature): public key 897 bytes, signature 809 bytes, 1 chains</title></circle>
 <circle cx="380.4" cy="793.3" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Dilithium (4,3,6,4,325,80) (Cellframe): public key 1,184 bytes, signature 2,044 bytes, 1 chains</title></circle>
-<circle cx="388.2" cy="785.5" r="13.6" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-44: public key 1,312 bytes, signature 2,420 bytes, 21 chains</title></circle>
-<text x="404.8" y="789.5" font-size="10" fill="#52514e">ML-DSA-44</text>
+<circle cx="388.2" cy="785.5" r="13.8" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-44: public key 1,312 bytes, signature 2,420 bytes, 22 chains</title></circle>
+<text x="405" y="789.5" font-size="10" fill="#52514e">ML-DSA-44</text>
 <circle cx="411.9" cy="814.9" r="7.9" fill="#2a78d6" fill-opacity="0.85"><title>Falcon-1024: public key 1,793 bytes, signature 1,280 bytes, 4 chains</title></circle>
 <circle cx="418.3" cy="771.2" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Dilithium3 (round 3): public key 1,952 bytes, signature 3,293 bytes, 1 chains</title></circle>
-<circle cx="418.3" cy="771" r="16.3" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-65: public key 1,952 bytes, signature 3,309 bytes, 34 chains</title></circle>
+<circle cx="418.3" cy="771" r="16.5" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-65: public key 1,952 bytes, signature 3,309 bytes, 35 chains</title></circle>
 <circle cx="425.4" cy="791.1" r="5.7" fill="#eb6834" fill-opacity="0.85"><title>LM-OTS (SHA-256, n=32, w=4): public key 2,144 bytes, signature 2,144 bytes, 1 chains</title></circle>
 <circle cx="425.4" cy="791.1" r="6.6" fill="#eb6834" fill-opacity="0.85"><title>WOTS+ (SHA-256, n=32, w=16): public key 2,144 bytes, signature 2,144 bytes, 2 chains</title></circle>
 <circle cx="439.8" cy="755.8" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Dilithium5 (round 3): public key 2,592 bytes, signature 4,595 bytes, 1 chains</title></circle>
-<circle cx="439.8" cy="755.5" r="11.1" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-87: public key 2,592 bytes, signature 4,627 bytes, 12 chains</title></circle>
+<circle cx="439.8" cy="755.5" r="11.4" fill="#2a78d6" fill-opacity="0.85"><title>ML-DSA-87: public key 2,592 bytes, signature 4,627 bytes, 13 chains</title></circle>
 <circle cx="578.3" cy="686.1" r="5.7" fill="#2a78d6" fill-opacity="0.85"><title>Raccoon-G-44: public key 16,144 bytes, signature 20,768 bytes, 1 chains</title></circle>
 <circle cx="653.5" cy="907.8" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>UOV(256,112,44): public key 43,598 bytes, signature 172 bytes, 1 chains</title></circle>
 <circle cx="658.5" cy="919" r="5.7" fill="#1baf7a" fill-opacity="0.85"><title>UOV-Ip, compact public key: public key 46,591 bytes, signature 135 bytes, 1 chains</title></circle>
