@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-02",
+ "checked_at": "2026-12-25",
  "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
  "entries": [
   {
@@ -366,6 +366,20 @@
    "quote_verified_in_fetched_source": true
   },
   {
+   "date": "2026-12-02",
+   "body": "UK National Cyber Security Centre (NCSC)",
+   "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+   "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+   "quote": "completing the highest priority actions by 1st January 2031",
+   "summary_en": "NCSC repeats its timelines: the highest-priority work should be done by 1 January 2031.",
+   "summary_zh": "NCSC 重申自己的时间表：最优先的工作 2031 年 1 月 1 日前完成。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read on ncsc.gov.uk on 2026-12-25. It repeats the 2031 date of the 2025 timelines and sets no new one.",
+   "quote_words": 9,
+   "quote_verified_in_fetched_source": true
+  },
+  {
    "date": "2026-12-03",
    "body": "NIST (U.S. Department of Commerce)",
    "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
@@ -377,6 +391,20 @@
    "deadline_years": [],
    "note": "Read on nist.gov on 2026-12-24; created 3 December 2026. It gives no new year, so the years of IR 8547 stand until the new timeline is out.",
    "quote_words": 25,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-03",
+   "body": "German Federal Office for Information Security (BSI)",
+   "title": "BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+   "quote": "den Umstieg auf quantensichere Kryptografie zügig und konsequent voranzutreiben",
+   "summary_en": "In German: move to post-quantum cryptography promptly; it sees no immediate, large-scale danger.",
+   "summary_zh": "德文：建议尽快换成抗量子密码；目前没有即时、大范围的危险。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read on bsi.bund.de on 2026-12-25; no English version found that day. It gives no new year. It adds that timelines may have to be shortened a lot if AI makes further major progress.",
+   "quote_words": 9,
    "quote_verified_in_fetched_source": true
   },
   {
@@ -541,6 +569,15 @@
    "official_source": "NIST statement, 3 December 2026",
    "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
    "quote": "NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment."
+  },
+  {
+   "milestone": "EU Quantum Act (proposal): new public contracts must support post-quantum cryptography",
+   "timing_as_stated": "6 months after it enters into force; not adopted yet",
+   "exact_date": null,
+   "official_source": "European Commission proposal COM(2026) 965, 25 November 2026",
+   "url": "https://ec.europa.eu/newsroom/dae/redirection/document/135324",
+   "quote": "contracts are awarded only for products and services that support post-quantum cryptography and crypto-agility.",
+   "note": "Article 21(1), with exceptions in 21(4) and 21(5); it covers the systems picked out by the criteria in 21(3). Parliament and Council have not adopted it."
   }
  ],
  "feeds": [

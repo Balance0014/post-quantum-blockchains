@@ -4,7 +4,8 @@ comparison show about the way ahead. Read from data/steps.json, data/chains.json
 
 A row is one step, or several steps that have nothing of their own to say:
   done   a step before the present one, with its day, one sentence and its source; `open` when that step's own condition is not met
-  none   earlier steps with no record of their own (or, on a chain that was post-quantum from the start, steps it never had)
+  none   earlier steps with no day of their own (or, on a chain that was post-quantum from the start, steps it never had); `more`: the
+         timeline below holds entries of that kind, all of them later than the step after it
   now    the present step: its day and the sentence the stage rests on
   next   the step after it: what is missing, and the date somebody gave for it
   later  the steps after that
@@ -58,6 +59,10 @@ def span(d):
     return dt.date(y, a, 1), dt.date(y, b, calendar.monthrange(y, b)[1])
 
 
+# 0.7.39: a date for a paper is not a date for a launch (Bitcoin's stood in the row of the testnet step)
+ONLY = {'proposal': {'en': 'a proposal only, not a launch', 'zh': '只到提案，不是上线'}, 'roadmap': {'en': 'a roadmap only, not a launch', 'zh': '只到路线图，不是上线'}}
+
+
 def say_target(d, lang):
     """A target date in words: 2027-Q1 -> 2027 年第一季度 / Q1 2027."""
     m = DATE.match(d)
@@ -75,7 +80,7 @@ def targets_of(rec, today):
     for t in rec.get('targets') or []:
         a, b = span(t['date'])
         out.append({'when': t.get('say') or {l: say_target(t['date'], l) for l in ('en', 'zh')}, 'en': t['en'], 'zh': t['zh'], 'by': t.get('by') or SET_BY[t['set_by']],
-                    'url': t['url'], 'due': t['due'], 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
+                    'url': t['url'], 'due': t['due'], **({'only': ONLY[t['due']]} if t['due'] in ONLY else {}), 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
     return sorted(out, key=lambda t: (t['to'], t['from']))
 
 
@@ -109,14 +114,42 @@ def basis_day(c, rec, basis_src):
     return max((m['date'] for m in c.get('milestones') or [] if m.get('date') and urls & {m.get('source_url'), *(x if isinstance(x, str) else x['url'] for x in m.get('extra_sources') or [])}), default=None)
 
 
+# the kind of timeline entry that is a step's own: what a step without a day in data/steps.json falls back on
+OF_STEP = {1: 'research', 2: 'proposal', 3: 'testnet'}
+
+
+def recorded(c, lv, before):
+    """The earliest dated timeline entry of a step's own kind, when it is not later than the step after it (0.7.39: a chain page said "no
+    record" for a step its own timeline dates)."""
+    # an unmerged proposal is not step 2 (docs/stages.md), so it is no day for it
+    ok = lambda m: lv != 2 or not re.search(r'not merged|\bopen\b', (m.get('status') or {}).get('en') or '', re.I)
+    ms = sorted((m for m in c.get('milestones') or [] if m['type'] == OF_STEP.get(lv) and m.get('date') and ok(m)), key=lambda m: m['date'])
+    return ms[0] if ms and before and ms[0]['date'] <= before else None
+
+
+def rated(cid, lv):
+    """The day this site rated a chain at a level (data/stage-history.json), or None: said for a step without a day of its own."""
+    return next((h['date'] for h in load(ROOT / 'data' / 'stage-history.json')['changes'].get(cid, []) if h['to'] == lv and h['from'] < lv), None)
+
+
 def rows_of(c, rec, native, basis_src, today):
-    s, path = c['stage'], rec.get('path') or {}
+    s, path = c['stage'], dict(rec.get('path') or {})
+    if not native:
+        after = basis_day(c, rec, basis_src)
+        for lv in range(s - 1, 0, -1):
+            m = None if str(lv) in path else recorded(c, lv, after)
+            if m:
+                say = m.get('news') or {'en': m['name'], 'zh': m.get('zh') or m['name']}
+                path[str(lv)] = {'date': m['date'], 'url': m['source_url'], **{l: undated(say[l], m['date'], l) for l in ('en', 'zh')}}
+            after = (path.get(str(lv)) or {}).get('date') or after
     kind = {(m.get('date'), m.get('source_url')): m['type'] for m in c.get('milestones') or []}
     rows, gap = [], []
 
     def close():
         if gap:
-            rows.append({'k': 'none', 'lv': list(gap), 'native': native})
+            more = not native and any(m['type'] in {OF_STEP.get(lv) for lv in gap} for m in c.get('milestones') or [])
+            ours = rated(c['id'], gap[0]) if len(gap) == 1 and not native else None
+            rows.append({'k': 'none', 'lv': list(gap), 'native': native, **({'more': True} if more else {}), **({'ours': ours} if ours else {})})
             gap.clear()
     for lv in range(1, s):
         p = path.get(str(lv))
@@ -212,7 +245,10 @@ def ahead(chains, today):
     recs = {c['id']: load()['chains'].get(c['id'], {}) for c in chains}
     ways = {c['id']: way(c, recs[c['id']]) for c in chains}
     goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past')}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
-    return {'goals': sorted(goals, key=lambda g: (g['to'], g['due'] != 'mainnet', next(c['name'] for c in chains if c['id'] == g['id']).lower())),
+    for g in goals:  # an early-in-the-year date ends with the year on record, but is read, and drawn, before the dates later in it
+        if g['when']['en'].startswith('Early '):
+            g['ord'] = g['to'][:4] + '-01-31'
+    return {'goals': sorted(goals, key=lambda g: (g.get('ord') or g['to'], g['due'] != 'mainnet', next(c['name'] for c in chains if c['id'] == g['id']).lower())),
             **{k: [c['id'] for c in sorted(chains, key=lambda c: c['name'].lower()) if ways[c['id']] == k] for k in ('plan', 'none')}}
 
 
@@ -224,6 +260,18 @@ CODE = {'no_core_code': {'en': 'Demo code only', 'zh': '只有演示代码'}, 'n
         'running_testnet': {'en': 'Running on testnet', 'zh': '测试网在用'}, 'running_mainnet': {'en': 'Running on mainnet', 'zh': '主网在用'}, 'running_mainnet_not_verified': None}
 COVERS = {'nodes_validators': {'en': 'nodes only', 'zh': '只管节点'}, 'contracts_only': {'en': 'contracts only', 'zh': '只管合约'}, 'credentials_only': {'en': 'credentials only', 'zh': '只管凭证'}}
 NO_RECORD = {'en': 'No record', 'zh': '没有记录'}
+# said instead of "no record" where the chain's page does hold something of the kind, or gives the reason
+OTHER_CODE = {'en': 'None for signatures; other code on its page', 'zh': '没有管签名的；别的代码见链页'}
+NO_PROPOSAL = {'en': 'No formal proposal; drafts on its page', 'zh': '没有正式提案；相关文件见链页'}
+NO_DATE = {'en': 'No published date found', 'zh': '没查到公布的日期'}
+
+
+def contract_checks(stage, rec):
+    """Where contracts of a stage 2 chain can already check post-quantum signatures while its holders still cannot sign a transfer with
+    them: 'mainnet', 'testnet' or None. Read from the chain's code record alone (data/steps.json): it covers contracts only and it runs.
+    Such a chain's news says "works on testnet" beside the step "Proposal", so every place that shows both adds half a sentence for it."""
+    k = rec.get('code') or {}
+    return {'running_mainnet': 'mainnet', 'running_testnet': 'testnet'}.get(k.get('state')) if stage == 2 and k.get('covers') == 'contracts_only' else None
 
 
 def audit_of(c, rec):
@@ -236,7 +284,7 @@ def goal_of(rec, lang, today):
     ts = targets_of(rec, today)
     t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
     if t:
-        return {'t': t['when'][lang], 's': t[lang], 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
+        return {'t': t['when'][lang], 's': t[lang] + ((f"（{t['only'][lang]}）" if lang == 'zh' else f" ({t['only'][lang]})") if t.get('only') else ''), 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
     return {'t': {'en': 'Planned, no date', 'zh': '有计划，没给日期'}[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
 
 
@@ -253,8 +301,11 @@ def early_of(c, rec, lang, today):
     """One row of the stage 1 and 2 groups: the proposal, how far the code is, the next date. A cell with nothing on record says so (k: 0)."""
     p, k = rec.get('proposal'), rec.get('code') or {'state': 'no_record'}
     none = {'t': NO_RECORD[lang], 'k': 0}
-    code = none if k['state'] == 'no_record' else {'t': k.get(lang) or CODE[k['state']][lang], **({'u': k['url']} if k.get('url') else {}), **({'g': COVERS[k['covers']][lang]} if k.get('covers') in COVERS else {})}
-    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else none, code, goal_of(rec, lang, today) or none]
+    types = {m['type'] for m in c.get('milestones') or c.get('timeline') or []}  # a view of the page data calls them its timeline
+    other = k['state'] == 'no_record' and bool(types & {'code', 'testnet'})
+    plain = {'t': NO_PROPOSAL[lang], 'k': 0} if 'proposal' in types else none
+    code = {'t': OTHER_CODE[lang], 'k': 0} if other else none if k['state'] == 'no_record' else {'t': k.get(lang) or CODE[k['state']][lang], **({'u': k['url']} if k.get('url') else {}), **({'g': COVERS[k['covers']][lang]} if k.get('covers') in COVERS else {})}
+    return [{'t': PROPOSAL[p['kind']][lang], 'u': p['url']} if p else plain, code, goal_of(rec, lang, today) or {'t': NO_DATE[lang], 'k': 0}]
 
 
 def way(c, rec):

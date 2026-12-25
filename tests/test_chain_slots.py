@@ -41,11 +41,11 @@ SLOTS = [
     ('card ha-sq', lambda c, lang: lang == 'en' and not LST.is_watch(c)),
     ('card row-btns', lambda c, lang: not LST.is_watch(c)),
     ('card corr-line', 'some'), ('card wy-foot', None),
-    ('stale', 'some'), ('flash', 'some'), ('d-algo', None), ('d-cov', 'some'),
+    ('stale', 'some'), ('d-algo', None), ('d-cov', None),
 ]
 # the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing,
 # and since 0.7.33 the stage badge beside the name (its number is the chain's stage)
-LABELS = {'newb', 'wtag', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
+LABELS = {'newb', 'wtag', 'pend', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
 PLAIN = {'catm', 'mono', 'nb', 'nb-w', 'term', 'vh'}
 
 
@@ -177,7 +177,7 @@ class SameSlots(Built):
             for c in self.chains:
                 with self.subTest(lang=lang, chain=c['id']):
                     head = re.search(r'<header class="dhead.*?</header>', self.html(f"{pre}chains/{c['id']}/index.html"), re.S)
-                    got = re.findall(r'class="badge[^"]*\bs([0-5])\b', head[0]) if head else None
+                    got = re.findall(r'class="badge[^"]*\bs([0-5])\b', head[0]) + re.findall(r'class="badge pend">[^<]*?·\s([0-5])\s', head[0]) if head else None
                     self.assertEqual(set(got or []), {str(c['stage'])})
 
     def test_the_question_headings_are_the_same_words(self):

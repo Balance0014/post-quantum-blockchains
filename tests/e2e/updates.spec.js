@@ -71,7 +71,7 @@ test.describe('The stream', () => {
   // 0.7.33: a reader who comes for "did anything move" gets it first: the changes of the last seven days of the data, each marked once in the stream
   test('The week\'s stage changes stand first, are those in the data, and mark one entry each', async ({ page, u }) => {
     await page.goto(u('changes/'));
-    const want = await page.evaluate(() => { const D = window.PQ, lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10); return D.stage90.filter((s) => (s.event || s.date) > lo).map((s) => [s.id, s.from, s.to]); });
+    const want = await page.evaluate(() => { const D = window.PQ, lo = new Date(Date.parse(D.checked) - 7 * 864e5).toISOString().slice(0, 10); return D.stage90.filter((s) => s.event && s.event > lo).map((s) => [s.id, s.from, s.to]); });
     const got = await page.locator('.week-c li').evaluateAll((l) => l.map((x) => [x.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), +x.querySelector('.wk-s b').textContent, +x.querySelector('.wk-s .badge').textContent.match(/\d/)[0]]));
     expect(got).toEqual(want.slice(0, 8));
     if (want.length) expect(+(await page.locator('.week-c h2').textContent()).match(/\d+/)[0] || 0).toBeGreaterThan(0);
@@ -84,21 +84,21 @@ test.describe('The stream', () => {
     await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 's');
   });
 
-  test('every post stands beside what we verified of its chain, with the stage it has everywhere else', async ({ page, u, lang, request }) => {
+  test('every post stands beside the latest step of its chain, with the stage it has everywhere else', async ({ page, u, lang, request }) => {
     const data = await (await request.get('data/chains.json')).json();
     const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
     await page.goto(u('changes/'));
     const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: x.querySelector('.upd-ck').textContent.trim(),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);
-    const label = lang === 'zh' ? '我们核到' : 'We verified', none = lang === 'zh' ? '还没有核到进展' : /./;
+    const label = lang === 'zh' ? '这条链最近一步' : 'Latest step on this chain', none = lang === 'zh' ? '这条链还没有进展记录' : 'No step on record for this chain yet';
     for (const r of rows) {
       expect(+r.st[0], r.id).toBe(stage[r.id]);
       expect(r.src).toMatch(/^https:\/\/(x|twitter)\.com\//);
       if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
     }
     // the progress entries carry the same stage, and no post is tagged as progress
-    const prog = await page.locator('#stream .upd-p:has(a.upd-c)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .badge').textContent.match(/\d/)[0]]));
+    const prog = await page.locator('#stream .upd-p:has(a.upd-c)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .upd-now .badge').textContent.match(/\d/)[0]]));
     expect(prog.filter(([id, s]) => stage[id] !== s)).toEqual([]);
     const tag = lang === 'zh' ? '项目进展' : 'Project progress';
     expect(rows.filter((r) => r.k.includes(tag))).toEqual([]);
