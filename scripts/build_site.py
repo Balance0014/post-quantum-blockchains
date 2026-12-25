@@ -157,9 +157,11 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
 if(res.hits.length){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
-if(res.token){var tt=res.token;r.appendChild(el("b",null,T.nf_token.replace("{n}",zh&&tt[1]?tt[1]:tt[0]).replace("{s}",tt[2]).replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].toLowerCase())))}
-else{r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
-if(PQ.test(q)){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else dym(r,suggest(n));
+function rules(){var a=el("a","nf-rules",T.nf_rules+" →");a.href=home+"listing/";r.appendChild(document.createTextNode(" "));r.appendChild(a)}
+if(res.token){var tt=res.token,w4=tt[4],nm=zh&&tt[1]?tt[1]:tt[0],sy=tt[2]?(zh?"（"+tt[2]+"）":" ("+tt[2]+")"):(zh&&/[A-Za-z0-9]$/.test(nm)?" ":"");
+r.appendChild(el("b",null,(w4?T.nf_closed.replace("{note}",w4[zh?1:0]):T.nf_token.replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].charAt(0).toLowerCase()+R[tt[3]][0].slice(1))).replace("{n}",nm).replace("{s}",sy)));rules()}
+else{var idea=PQ.test(q);r.appendChild(el("b",null,(idea?T.nf_none:T.nf_no).replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
+if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(n));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
 var tk=el("span","tok"),U=["ethereum","solana","bnb-chain"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
@@ -578,7 +580,8 @@ TEXT = {
            'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
-           'nf_token': '{n} ({s}) is a token, not a chain ({r}). What it can do about quantum attacks depends on the chain it is held on.',
+           'nf_token': '{n}{s} is a token, not a chain ({r}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.',
+           'nf_no': 'We have no page for “{q}”.', 'nf_why': 'If it is a chain, no one has submitted it yet.', 'nf_rules': 'Listing rules', 'nf_closed': '{n}{s} has no page yet. {note}',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About this tracker: who builds it and how stages are set',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
@@ -608,7 +611,8 @@ TEXT = {
            'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
-           'nf_token': '{n}（{s}）是代币，不是链（{r}）。它能不能应对量子攻击，取决于它放在哪条链上。',
+           'nf_token': '{n}{s}是代币，不是链（{r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。',
+           'nf_no': '本站没有「{q}」的页面。', 'nf_why': '如果它是一条链，那是还没有人提交过。', 'nf_rules': '收录规则', 'nf_closed': '{n}{s}暂时没有页面。{note}',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于本站：谁在做、阶段怎么定',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
@@ -3837,22 +3841,26 @@ def main():
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
-    # The best-known coins that are tokens, not chains (the data's own list of coins left out, by market rank): a search for one says so
-    # instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons]; the reasons are
-    # [English, Chinese] pairs, each once. Only the home page (its two search boxes) and the 404 page carry them.
-    TOKEN_N = 25
+    # Every coin the data leaves out (not_listed: tokens, and a network nobody outside can reach yet): a search for one says why it has no
+    # page instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons, and for
+    # a closed network its note as [English, Chinese]]; the reasons are [English, Chinese] pairs, each once. They travel in app.js
+    # (every page's search boxes) and inline in the 404 page.
     tok_reasons, tokens = [], []
-    for x in left_out[:TOKEN_N]:
-        nm = x['name'] if isinstance(x['name'], dict) else {'en': x['name'], 'zh': x['name']}
-        sy = x['symbol']['en'] or x['symbol']['zh'] if isinstance(x['symbol'], dict) else x['symbol']
-        r = [x['reason']['en'], x['reason']['zh']]
+    for x in sorted(data.get('not_listed', []), key=lambda x: mrank.get(x['coingecko_id']) or 9999):
+        en, zh = x.get('name_en') or x['name'], x['name']
+        sy = '' if CJK.search(x['symbol']) else x['symbol']  # an English page does not write a Chinese ticker; the name still finds it
+        r = [data['not_listed_reasons'][x['reason']]['en'], data['not_listed_reasons'][x['reason']]['zh']]
         if r not in tok_reasons:
             tok_reasons.append(r)
-        tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
+        row = [en, zh if zh != en else '', sy, tok_reasons.index(r)]
+        if x['reason'] == 'no_public_network' and x.get('note'):
+            row.append([x['note']['en'], x['note']['zh']])
+        tokens.append(row)
 
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
-    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
+    left_js = 'const PQ_LEFT=' + json.dumps([tokens, tok_reasons], ensure_ascii=False, separators=(',', ':')) + ';'
+    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + left_js.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')
     css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
@@ -3881,7 +3889,7 @@ def main():
         hq, ha = home_answer(views, head, asof, lang)
         ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
+        home = dict(common, page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['news'] = [{k: e[k] for k in ('k', 'id', 'd', 't', 'x', 'role') if k in e} for e in one_per_chain(streams[lang], NEWS_N)]
         steps = stream_chains(views, streams[lang], lang)
         for e in home['news']:
@@ -4427,7 +4435,7 @@ def main():
                                           *[FAM_WORDS.get(f, '') for f in v['fam']], *[SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records
     (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)
+    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_no', 'nf_why', 'nf_rules', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token', 'nf_closed')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
     # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
