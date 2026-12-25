@@ -2932,6 +2932,15 @@ def issue_title(c, lang):
     return TEXT[lang]['feed_item'](c['range']['from'], c['range']['to'], n, m)
 
 
+def issue_row(c):
+    """An earlier issue as another issue's page carries it: its address, day, version and title or range, and the items its row in "Earlier issues"
+    counts, in the same shape but without their words. (0.7.41: each page held every earlier issue in full, so a release added them all again.)"""
+    row = {k: c[k] for k in ('slug', 'date', 'day', 'version', 'kind', 'title', 'range') if k in c}
+    if c.get('kind') == 'corrections':
+        return {**row, 'chains': [{'items': [0] * sum(len(g['items']) for g in c['chains'])}]}
+    return {**row, 'items': [{'stage': x.get('stage')} for x in c['items']]}
+
+
 def write_feeds(out, changes, base, names):
     """RSS 2.0, one feed per language: an item per issue (weekly or corrections), newest first, linking to that issue's own page."""
     from email.utils import format_datetime
@@ -4209,7 +4218,7 @@ def main():
         for i, c in enumerate(changes):
             xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
                          key=lambda t: t['date'], reverse=True) if 'range' in c else []
-            pages.append((lang, f"changes/{c['slug']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['slug'], names=names, rel=rel if c is cr0 else None, pend=[v['id'] for v in watch],
+            pages.append((lang, f"changes/{c['slug']}/", dict(common, page='changes', chains=[], changes=[c, *map(issue_row, changes[i + 1:])], issue=c['slug'], names=names, rel=rel if c is cr0 else None, pend=[v['id'] for v in watch],
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
                           issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
     # what each page's share image and share text say (2026-12-16 design): the facts (share.facts) go into the page's data
