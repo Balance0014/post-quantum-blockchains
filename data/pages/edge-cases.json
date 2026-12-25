@@ -44,6 +44,9 @@
       "zh": "阶段 2 要求提案合并进提案库；打开的 PR 还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
      }
     }
+   ],
+   "marks": [
+    "kaspa"
    ]
   },
   {
@@ -73,13 +76,16 @@
       "zh": "问题陈述只描述问题、不提协议改动，所以那两份没有让 Cardano 升级。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响判定。到阶段 3 要等它在公开测试网上运行。"
      }
     }
+   ],
+   "marks": [
+    "cardano"
    ]
   },
   {
    "id": "bitcoin",
    "h": {
     "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
-    "zh": "Bitcoin：提案合并了，但只藏公钥 →阶段 2 封顶，到不了阶段 3"
+    "zh": "比特币：提案合并了，但只藏公钥 →阶段 2 封顶，到不了阶段 3"
    },
    "body": [
     {
@@ -102,13 +108,16 @@
       "zh": "有已合并的提案（仍是草案），所以是阶段 2。阶段 3 要求持币人能在公共测试网上用抗量子签名授权转账；隐藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
      }
     }
+   ],
+   "marks": [
+    "bitcoin"
    ]
   },
   {
    "id": "validators",
    "h": {
-    "en": "Cronos and XDC: only validator signatures change → holders' keys unchanged, stage 1",
-    "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，阶段 1"
+    "en": "XDC Network: only validator signatures change → holders' keys unchanged, stage 1",
+    "zh": "XDC Network：只改验证者签名 → 不算持币人的保护，阶段 1"
    },
    "body": [
     {
@@ -117,8 +126,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Cronos plans to add ML-DSA-65 validator consensus keys in v1.9. So far there is only an open, unmerged draft pull request (#2263), with no release and no testnet. XDC's Falcon prototype sits on an unmerged branch and signs blocks and votes.",
-      "zh": "Cronos 计划在 v1.9 给验证者共识密钥加 ML-DSA-65，目前只有一个未合并的草案 PR（#2263），没有发布版也没有测试网。XDC 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
+      "en": "XDC Network's Falcon prototype sits on an unmerged branch and signs blocks and votes.",
+      "zh": "XDC Network 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
      }
     },
     {
@@ -131,6 +140,9 @@
       "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1），也不计入「抗量子进展」。"
      }
     }
+   ],
+   "marks": [
+    "xdc-network"
    ]
   },
   {
@@ -150,8 +162,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Four post-quantum account classes are declared on mainnet: two Falcon-512 classes from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, S2morrow, published by an individual developer, and the class of the Bramble wallet. None has a published audit.",
-      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 4 个抗量子账户类：两个是 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版）的 Falcon-512 账户类，一个是个人开发者发布的 S2morrow，一个是 Bramble 钱包的账户类。4 个都没有公开的审计报告。"
+      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. We read 7 post-quantum account classes declared on mainnet, using Falcon-512 or SLH-DSA. Among them are two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, S2morrow, published by an individual developer, and the class of the Bramble wallet. None has a published audit.",
+      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。我们在主网上读到 7 个已声明的抗量子账户类（Falcon-512 或 SLH-DSA），其中有 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版）的两个、个人开发者发布的 S2morrow 和 Bramble 钱包的账户类。都没有公开审计。"
      }
     },
     {
@@ -174,6 +186,10 @@
       "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通账户（地址以 G 开头）能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不计入阶段判定），Stellar 才会往上走。"
      }
     }
+   ],
+   "marks": [
+    "starknet",
+    "stellar"
    ]
   },
   {
@@ -214,7 +230,12 @@
      }
     }
    ],
-   "faq": false
+   "faq": false,
+   "marks": [
+    "ethereum",
+    "solana",
+    "hyperliquid"
+   ]
   },
   {
    "id": "categories",

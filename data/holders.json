@@ -2032,8 +2032,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "The node accepts only Dilithium3, but all transactions we read came from one address.",
-   "zh": "节点只接受 Dilithium3 签名，但我们读到的交易都来自同一个地址。"
+   "en": "The node accepts only Dilithium3. Every transaction we have read so far came from one address, so perhaps only the project uses it.",
+   "zh": "节点只接受 Dilithium3 签名；目前读到的交易都来自同一个地址，可能只有项目方在用。"
   },
   "signs": {
    "en": "Dilithium3, the round-3 version, not ML-DSA-65",

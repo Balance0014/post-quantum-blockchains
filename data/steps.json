@@ -66,8 +66,8 @@
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "Hegotá 升级上主网",
-     "en": "Hegotá upgrade on mainnet",
+     "zh": "Hegotá 升级上主网，账户可用抗量子签名（EIP-8141）",
+     "en": "Hegotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141)",
      "set_by": "foundation",
      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
      "checked": true,
@@ -665,8 +665,8 @@
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "Quill 上 C 链，要先过审计",
-     "en": "Quill on the C-Chain, after an audit",
+     "zh": "抗量子多签 Quill 上 C 链，要先过审计",
+     "en": "Quill, a post-quantum signer for multisig accounts, on the C-Chain after an audit",
      "set_by": "team",
      "url": "https://www.avalanche.com/quill",
      "checked": true
@@ -992,8 +992,8 @@
     {
      "date": "2027-01-12",
      "due": "mainnet",
-     "zh": "Cronos POS 链主网升级到第 9 版",
-     "en": "Version 9 on Cronos POS Chain mainnet",
+     "zh": "账户可用 ML-DSA-65 密钥，随 Cronos POS 链第 9 版",
+     "en": "ML-DSA-65 keys for accounts, with version 9 of Cronos POS Chain",
      "set_by": "team",
      "url": "https://cronos-pos.org/explorer/proposal/38",
      "checked": true
@@ -1081,8 +1081,8 @@
     {
      "date": "2027-03-31",
      "due": "mainnet",
-     "zh": "网络升级",
-     "en": "Network upgrade",
+     "zh": "普通账户可用抗量子签名，随网络升级",
+     "en": "Post-quantum signatures for ordinary accounts, with a network upgrade",
      "set_by": "team",
      "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
      "checked": true
