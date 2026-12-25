@@ -4151,7 +4151,8 @@ function updDays(rows) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;
   return days.map((d) => { const es = rows.filter((e) => e.d === d), np = es.filter((e) => !e.x).length;
     const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" ");
-    const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter(Boolean).join(" "); return c && !cls ? " " + c : ""; };
+    /* an entry carries the cut its day does not: a day hidden from "All" still shows, in the progress view, only what is left of the twelve */
+    const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter((x) => x && !cls.split(" ").includes(x)).join(" "); return c ? " " + c : ""; };
     const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
     return `<section class="upd-day${cls ? " " + cls : ""}"><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${li.join("")}</ol></section>`; }).join("");
 }
