@@ -18,10 +18,16 @@ Small improvements from the walk through the site by someone who had not built i
 **Data**
 
 - xCoin moves from pending to listed: its mainnet has run for 90 days in a row. 115 chains are listed, 18 are pending.
-- QoreChain (pending listing): validators sign blocks with ML-DSA-65 beside Ed25519 since mainnet block 4,924,700 (24 December), read from the chain.
-- Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). The stage stays 1.
+- QoreChain (pending listing): validators sign blocks with ML-DSA-65 beside Ed25519 since mainnet block 4,924,700 (24 December), read from the chain. Corrected: the EVM window dates from 25 September, not 20 September. New in the timeline: the Quantum Vault on the testnet.
+- Algorand: the preview network FNet has native ML-DSA and Falcon-512 accounts since 24 December, read from the chain; mainnet does not. The stage stays 4.
+- Aptos: ML-DSA-44 accounts are on in devnet, off on testnet and mainnet. The stage stays 4.
+- Midnight (MPS-0058), Arc (encrypted private transactions on devnet) and Tempo (readiness group): one timeline row each. No stage changes.
+- BNB Chain: its own estimate from the testnet, about 700 transactions a second with ML-DSA-65 against about 8,000 with ECDSA (24 December). The stage stays 2.
+- Corrected: Firo (transparent addresses: two designs are under evaluation, and the source of the stage), Nexa (the date of the present step), Aere Network (an address in use cannot change its key yet), Bitcoin SV (its developer kit merged the newer WOTS+ script).
+- Dash: DIP-18 reserves the address prefix dash1x for post-quantum outputs (23 December), and Dash Core merged groundwork code for them (24 December). Dash Platform's prerelease v5.2.0-dev.1 is in the timeline too. The stage stays 1.
 - Mercatura: release v1.0.5 (24 December).
-- Bittensor: the finality votes are read on mainnet: Ed25519 at block 9,744,896, ML-DSA-44 from block 9,745,408 (17 December). The page said they were not read. The stage stays 4.
+- Blazar Bot Chain (pending): the page now says where each statement about the start comes from: no pre-mine and no team allocation from the README, no presale from the submission.
+- Bittensor: the finality votes are read on mainnet: Ed25519 at block 9,744,896, ML-DSA-44 from block 9,745,408 (17 December). The page said they were not read. The numbers of keys attached to accounts are counted again at block 9,796,938. The stage stays 4.
 
 **For developers**
 

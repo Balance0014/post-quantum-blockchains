@@ -1,0 +1,7 @@
+stage,stage_name,chains,chain_ids
+0,No public work,17,whitechain memecore gate-layer bitway pi-network bittorrent-chain vechain kcc adi stable beam fetch-ai gnosis kite-2 arweave plasma soon
+1,Research,29,dogecoin monero bitcoin-cash canton-network litecoin avalanche hedera polkadot internet-computer kaspa mantle polygon xdc-network beldex injective cosmos provenance filecoin dash stacks flare bitcoin-sv celestia terra-classic ozone-chain kaia thorchain decred iota
+2,Proposal,11,bitcoin bnb-chain hyperliquid cardano stellar ton x-layer ethereum-classic midnight monad sei
+3,Testnet,7,ethereum xrp-ledger solana tron cronos tezos conflux
+4,Mainnet opt-in,8,zcash near sui bittensor algorand pearl starknet aptos
+5,Mainnet default,0,
