@@ -6691,8 +6691,7 @@
      "source_url": "https://lora.algokit.io/mainnet/block/64318659",
      "verified": true,
      "extra_sources": [
-      "https://mainnet-api.algonode.cloud/v2/blocks/64318658",
-      "https://mainnet-api.algonode.cloud/v2/status"
+      "https://mainnet-api.algonode.cloud/v2/blocks/64318658"
      ],
      "pq": "core",
      "news": {
@@ -39513,8 +39512,8 @@
     "eligible_on": "2027-03-14",
     "source": "https://explorer.blazarforce.net/",
     "note": {
-     "en": "Mainnet started on 14 December 2026; only the project's own explorer was found. No responsible person or company is named; the project states no presale, no pre-mine and no team allocation.",
-     "zh": "主网 2026 年 12 月 14 日启动；只找到项目方自己的区块浏览器。没有写明负责人或公司；项目称没有预售、没有预挖、没有团队份额。"
+     "en": "Mainnet started on 14 December 2026; only the project's own explorer was found. No responsible person or company is named. The README states no pre-mine and no team allocation; the project's submission to this tracker also states no presale.",
+     "zh": "主网 2026 年 12 月 14 日启动；只找到项目方自己的区块浏览器。没有写明负责人或公司。仓库说明写明没有预挖、没有团队份额；项目方提交收录时还写明没有预售。"
     }
    }
   },
@@ -39526,7 +39525,7 @@
    "layer": "L1",
    "mcap_rank": 84,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "name": "Midnight",
    "aliases": [
     "NIGHT",
@@ -39646,6 +39645,27 @@
       "en": "Midnight set the quantum-resistant scheme in its draft: ML-KEM-768 combined with X25519.",
       "zh": "Midnight 在草案中定下抗量子方案：ML-KEM-768 与 X25519 组合。"
      }
+    },
+    {
+     "date": "2026-12-20",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "MPS-0058, a problem statement on contracts, merged as a Draft: they should not need rewriting when the network changes its signature scheme, for example for post-quantum migration. It proposes no scheme.",
+     "zh": "关于合约的问题陈述 MPS-0058 以草案合并：网络换签名方案时（例如抗量子迁移），合约不应需要重写。它没有提出具体方案。",
+     "status": {
+      "en": "Merged as a Draft; no scheme chosen",
+      "zh": "以草案合并；没有选定方案"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/mps/mps-0058-crypto-agile-auth.md",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/492"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Midnight accepted a problem statement on contracts that keep working after a move to quantum-resistant signatures.",
+      "zh": "Midnight 收录一份问题陈述：换成抗量子签名后，合约不应需要重写。"
+     }
     }
    ],
    "searched": [
@@ -39735,7 +39755,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "name": "Arc",
    "aliases": [
     "Circle Arc",
@@ -39840,6 +39860,28 @@
      "news": {
       "en": "Circle set out further quantum-resistant plans for Arc, including ML-DSA-65.",
       "zh": "Circle 公布 Arc 后续抗量子计划，包括 ML-DSA-65。"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "type": "code",
+     "grade": "primary",
+     "name": "Circle publishes the software kit for Arc Privacy Sector, Arc's private transactions. It encrypts them with X-Wing (X25519 with ML-KEM-768). Arc's documentation puts this layer on devnet. It is encryption; accounts still sign as before.",
+     "zh": "Circle 公开 Arc 隐私区（Arc 的私密交易功能）的开发工具包，用 X-Wing（X25519 加 ML-KEM-768）加密。Arc 文档写明这一层还在开发网。这是加密，账户的签名方式没有变。",
+     "status": {
+      "en": "On devnet; encryption only",
+      "zh": "在开发网；只是加密"
+     },
+     "source_url": "https://github.com/circlefin/arc-privacy/releases/tag/release-2026-12-15T204317",
+     "verified": true,
+     "extra_sources": [
+      "https://docs.arc.io/arc/concepts/post-quantum-security",
+      "https://github.com/circlefin/arc-privacy/blob/main/arc-privacy/src/hpke.ts"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Arc published code that encrypts private transactions with quantum-resistant ML-KEM-768; it is on devnet.",
+      "zh": "Arc 公开了用抗量子 ML-KEM-768 加密私密交易的代码，目前在开发网。"
      }
     },
     {
@@ -39963,7 +40005,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-25",
    "name": "Tempo",
    "aliases": [
     "Tempo Network"
@@ -40028,6 +40070,27 @@
      "news": {
       "en": "Tempo plans to finish its quantum-resistant upgrade of accounts, private deposits and consensus by the end of March 2027.",
       "zh": "Tempo 计划在 2027 年 3 月底前完成账户、私密存入和共识的抗量子升级。"
+     }
+    },
+    {
+     "date": "2026-12-07",
+     "type": "research",
+     "grade": "official",
+     "name": "Tempo launches a Post-Quantum Readiness Group with 28 members, Aave and Anchorage Digital among them, to prepare wallets, custodians and apps for the move.",
+     "zh": "Tempo 发起抗量子准备小组，成员 28 家，含 Aave 和 Anchorage Digital，让钱包、托管方和应用为迁移做准备。",
+     "status": {
+      "en": "Announced; a working group, no code",
+      "zh": "已公布；是工作小组，不是代码"
+     },
+     "source_url": "https://tempo.com/blog/post-quantum-readiness-group/",
+     "verified": true,
+     "extra_sources": [
+      "https://tempo.com/post-quantum/"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Tempo set up a group with 28 members to prepare for quantum-resistant signatures.",
+      "zh": "Tempo 组建有 28 家成员的小组，为抗量子签名做准备。"
      }
     },
     {

@@ -155,6 +155,48 @@
      "zh": "现为 2026-12-24。"
     }
    ]
+  },
+  {
+   "chain": "midnight",
+   "short": {
+    "en": "a problem statement added",
+    "zh": "补上一份问题陈述"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 20 December 2026: MPS-0058, on contracts that need no rewriting when signature schemes change.",
+     "zh": "补上 2026-12-20：MPS-0058，换签名方案时合约不应需要重写。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "encryption of private transactions added",
+    "zh": "补上私密交易的加密"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 15 December 2026: Arc Privacy Sector encrypts private transactions with X-Wing, on devnet.",
+     "zh": "补上 2026-12-15：Arc 隐私区用 X-Wing 加密私密交易，在开发网。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "readiness group added",
+    "zh": "补上准备小组"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 7 December 2026: the Post-Quantum Readiness Group with 28 members.",
+     "zh": "补上 2026-12-07：28 家成员的抗量子准备小组。"
+    }
+   ]
   }
  ]
 }
