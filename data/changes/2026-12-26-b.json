@@ -135,14 +135,174 @@
   {
    "chain": "near",
    "short": {
-    "en": "testnet date",
-    "zh": "测试网日期"
+    "en": "testnet date and roadmap",
+    "zh": "测试网日期和路线图"
    },
    "items": [
     {
      "field": "timeline",
      "en": "Added 1 July 2026: the public testnet turned on ML-DSA-65 keys at block 257,298,055. The page had no day for this step.",
      "zh": "补上 2026-07-01：公开测试网在第 257,298,055 个区块启用 ML-DSA-65 密钥。此前这一步没有日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 August 2026: Near One's post-quantum roadmap, with consensus expected by the end of 2027.",
+     "zh": "补上 2026-08-24：Near One 的抗量子路线图，共识预计 2027 年底前做到。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "two missing events added",
+    "zh": "补上 2 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 June 2026: StarkWare's post-quantum roadmap for Starknet.",
+     "zh": "补上 2026-06-30：StarkWare 的 Starknet 抗量子路线图。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 22 July 2026: a mainnet transfer from an account running OpenZeppelin's Falcon-512 code.",
+     "zh": "补上 2026-07-22：用 OpenZeppelin 的 Falcon-512 代码的账户在主网转出的一笔。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 September 2025: the first Falcon-signed payment on mainnet, from a contract account.",
+     "zh": "补上 2025-09-25：主网第一笔用 Falcon 签名的付款，来自合约账户。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 November 2026: the public testnet turned on ML-DSA checks for contracts, 20 days before mainnet.",
+     "zh": "补上 2026-11-03：公开测试网启用合约验证 ML-DSA，比主网早 20 天。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: the official TypeScript kit added SLH-DSA signatures.",
+     "zh": "补上 2026-12-04：官方 TypeScript 开发包加入 SLH-DSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 May 2026: TzEL, a layer 2 for private payments, on a Tezos testnet.",
+     "zh": "补上 2026-05-14：隐私支付二层 TzEL 在 Tezos 测试网上运行。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "two missing events added",
+    "zh": "补上 2 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 July 2025: the developer preview of Quantumroot, a contract vault.",
+     "zh": "补上 2025-07-01：合约金库 Quantumroot 的开发者预览。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: CHIP-2026-12_PQKM, on moving existing keys, was posted for discussion.",
+     "zh": "补上 2026-12-04：迁移现有密钥的 CHIP-2026-12_PQKM 贴出来讨论。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 December 2026: accounts on the developer network of New L1, a separate chain, can add a post-quantum key.",
+     "zh": "补上 2026-12-14：另一条链 New L1 的开发网上，账户可以加抗量子密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: Cosmos Labs plans a post-quantum release of its software for Q1 2027.",
+     "zh": "补上 2026-12-21：Cosmos Labs 计划 2027 年第一季度发布抗量子版软件。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "two audits added",
+    "zh": "补上 2 次审计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 April 2026: Halborn's audit of QRL's JavaScript signature library.",
+     "zh": "补上 2026-04-03：Halborn 对 QRL 的 JavaScript 签名库的审计。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 4 August 2026: the review by Trail of Bits of the signature library for QRL 2.0.",
+     "zh": "补上 2026-08-04：Trail of Bits 对 QRL 2.0 签名库的审查。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "an audit added",
+    "zh": "补上 1 次审计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 November 2025: ScaleBit's audit of the SPHINCS+ lock script.",
+     "zh": "补上 2025-11-21：ScaleBit 对 SPHINCS+ 锁定脚本的审计。"
     }
    ]
   }

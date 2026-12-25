@@ -348,7 +348,7 @@
     "to": 2,
     "en": "BEP-736 merged into the BEPs repository as a Draft.",
     "zh": "BEP-736 已以草案状态合并进 BEPs 库。",
-    "source_url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
+    "source_url": "https://github.com/bnb-chain/BEPs/pull/736"
    }
   ],
   "pearl": [
@@ -424,7 +424,7 @@
     "to": 2,
     "en": "Raised from 0 to 2: AEP-97, a Draft post-quantum specification, was merged into the AEP repository on 2026-12-03.",
     "zh": "由 0 升为 2：2026-12-03，抗量子规范草案 AEP-97 合并进 AEP 提案库。",
-    "source_url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md"
+    "source_url": "https://github.com/akash-network/AEP/pull/148"
    }
   ],
   "monad": [
@@ -434,7 +434,7 @@
     "to": 2,
     "en": "Raised from 1 to 2: MIP-24 (SLH-DSA) and MIP-27 (ML-DSA) verification precompiles were merged into the MIP repository. They are for contracts, not for holders' transfers.",
     "zh": "由 1 升为 2：MIP-24（SLH-DSA）和 MIP-27（ML-DSA）验证预编译已合并进 MIP 提案库。它们面向合约，不用于持币人的转账。",
-    "source_url": "https://github.com/monad-xyz/MIPs/blob/834838f53a14df0a2a83347621b66497ca5a4ee0/MIPs/MIP-24.md"
+    "source_url": "https://github.com/monad-xyz/MIPs/pull/118"
    }
   ],
   "x-layer": [

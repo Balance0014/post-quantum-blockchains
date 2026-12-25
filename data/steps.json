@@ -5,7 +5,7 @@
   "bitcoin": {
    "now": {
     "date": "2026-02-11",
-    "url": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki"
+    "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3"
    },
    "need": {
     "zh": "新签名提案 BIP 363 合并为草案，有代码和测试网",
@@ -124,7 +124,7 @@
    },
    "now": {
     "date": "2026-12-03",
-    "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
+    "url": "https://github.com/bnb-chain/BEPs/pull/736",
     "en": "BEP-736 (Draft) is merged: contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures, on the Chapel testnet since 21 December.",
     "zh": "BEP-736（草案）已合并：合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名，2026-12-21 起在 Chapel 测试网可用。"
    },
@@ -305,8 +305,8 @@
     "2": {
      "date": "2025-10-28",
      "url": "https://github.com/zcash/zips/commit/9bcb1acb176563878843c77b9cdeed2b6321cb8f",
-     "zh": "这份草案合并进提案库；透明支付的抗量子协议草案（ZIP 273）2026-12-09 跟上。",
-     "en": "That draft was merged into the proposal repository; a draft protocol for post-quantum transparent payments (ZIP 273) followed on 9 December 2026."
+     "zh": "一份「量子攻击后找回资金」的草案合并进提案库；透明支付的抗量子协议草案（ZIP 273）2026-12-09 跟上。",
+     "en": "A draft on recovering funds after a quantum attack was merged into the proposal repository; a draft protocol for post-quantum transparent payments (ZIP 273) followed on 9 December 2026."
     },
     "3": {
      "date": "2026-12-11",
@@ -713,7 +713,7 @@
     },
     "2": {
      "date": "2026-07-21",
-     "url": "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
+     "url": "https://github.com/near/NEPs/commit/d23a598ebbe82ff410e6d4f43b660378e4de89b0",
      "zh": "签名标准 NEP-645 以草案合并，2026 年 12 月定稿。",
      "en": "The signature standard NEP-645 was merged as a draft and made final in December 2026."
     },
@@ -1031,7 +1031,7 @@
    },
    "now": {
     "date": "2025-06-28",
-    "url": "https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/commit/35ea1ae65532ae25e8334001db6b3a5d70320a91",
     "en": "A prototype that signs blocks and votes with Falcon appeared on a code branch. It is not merged, and no account can sign with a post-quantum key.",
     "zh": "代码分支里出现用 Falcon 给区块和投票签名的原型。它没有合并，账户也还不能用抗量子密钥签名。"
    }
@@ -1322,8 +1322,8 @@
     "2": {
      "date": "2026-08-15",
      "url": "https://git.aere.network/aere-network/aere-research/src/commit/6cb0140faec34ec223eacdb515c7e46b946aaa0b/aips/AIP-7.md",
-     "zh": "最迟这天，这批验签功能的规范（AIP-7）已在自己公开的提案库里；ML-DSA 账户随后写进 AIP-20。",
-     "en": "The specification of those checks (AIP-7) was in its own public proposal repository by this day; ML-DSA accounts followed in AIP-20."
+     "zh": "最迟这天，抗量子验签功能的规范（AIP-7）已在自己公开的提案库里；ML-DSA 账户随后写进 AIP-20。",
+     "en": "The specification of its post-quantum signature checks (AIP-7) was in its own public proposal repository by this day; ML-DSA accounts followed in AIP-20."
     },
     "3": {
      "date": "2026-09-17",
@@ -1445,7 +1445,7 @@
     },
     "2": {
      "date": "2025-12-10",
-     "url": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+     "url": "https://github.com/aptos-foundation/AIPs/pull/642",
      "zh": "抗量子账户提案 AIP-137 合并，2026 年 4 月获接受。",
      "en": "AIP-137 for post-quantum accounts was merged, and accepted in April 2026."
     },
@@ -1670,7 +1670,7 @@
    },
    "now": {
     "date": "2026-07-27",
-    "url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
+    "url": "https://github.com/sei-protocol/sips/pull/14",
     "en": "SIP-5, ML-DSA-44 keys for accounts, was merged; it has been Final since 22 December 2026. The account code is only in the second client, Axion, not in sei-chain.",
     "zh": "SIP-5（账户可用 ML-DSA-44 密钥）合并，2026-12-22 定为终稿。账户代码只在第二个客户端 Axion 里，运行现在网络的 sei-chain 还没有。"
    }
@@ -1893,7 +1893,7 @@
    "path": {
     "1": {
      "date": "2026-12-03",
-     "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md",
+     "url": "https://github.com/akash-network/AEP/pull/148",
      "zh": "Akash 团队提出抗量子账户密钥（AEP-97），当天以草案合并。",
      "en": "The Akash team proposed quantum-resistant account keys (AEP-97), merged as a draft the same day."
     }
@@ -2350,7 +2350,7 @@
   "arc": {
    "now": {
     "date": "2026-04-08",
-    "url": "https://github.com/circlefin/arc-node/blob/ab6b9608e3f61128315b4ce6e10590d911057b9a/contracts/src/pq/IPQ.sol",
+    "url": "https://github.com/circlefin/arc-node/releases/tag/v0.6.0",
     "en": "Circle published node code that specifies SLH-DSA-SHA2-128s checks for contracts; Arc has no public proposal process. Mainnet has had them since 16 September 2026; accounts still sign with ECDSA.",
     "zh": "Circle 公开的节点代码写清了供合约用的 SLH-DSA-SHA2-128s 验签；Arc 没有公开的提案流程。主网 2026-09-16 起已启用；账户签名用的还是 ECDSA。"
    },
@@ -2641,8 +2641,8 @@
     "2": {
      "date": "2026-12-11",
      "url": "https://github.com/SilasEigen/neb/commit/48335b5e9e70aaa0a1ee80cb076ebc5883cbcb97",
-     "zh": "这种锁的规则同时公布（spec/pq-locks.md）；这条链没有单独的提案流程。",
-     "en": "The rule for that lock was published with it (spec/pq-locks.md); the chain has no separate proposal process."
+     "zh": "抗量子锁的规则和代码同时公布（spec/pq-locks.md）；这条链没有单独的提案流程。",
+     "en": "The rule for the post-quantum lock was published with its code (spec/pq-locks.md); the chain has no separate proposal process."
     }
    }
   },

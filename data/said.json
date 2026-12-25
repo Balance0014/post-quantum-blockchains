@@ -4,7 +4,7 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 11,
+   "steps": 12,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -45,7 +45,7 @@
   "bnb-chain": {
    "stage": 2,
    "newest": "2026-12-24",
-   "steps": 13,
+   "steps": 14,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -319,8 +319,8 @@
   "aptos": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 11,
-   "checked": "2026-12-25",
+   "steps": 12,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
