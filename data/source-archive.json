@@ -41,6 +41,10 @@
    "snapshot": "https://web.archive.org/web/20261121213502/https://aztec.network/blog/post-quantum-aztec",
    "date": "2026-11-21"
   },
+  "https://aztec.network/roadmap": {
+   "snapshot": "https://web.archive.org/web/20261121213457/https://aztec.network/roadmap",
+   "date": "2026-11-21"
+  },
   "https://aztec.network/token-regulatory-report": {
    "snapshot": "https://web.archive.org/web/20260720191604/https://aztec.network/token-regulatory-report",
    "date": "2026-07-20"
@@ -49,13 +53,25 @@
    "snapshot": "https://web.archive.org/web/20260519171627/https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804",
    "date": "2026-05-19"
   },
+  "https://blog.aragon.org/post-quantum-multisig/": {
+   "snapshot": "https://web.archive.org/web/20261223063213/https://blog.aragon.org/post-quantum-multisig/",
+   "date": "2026-12-23"
+  },
   "https://blog.bitjson.com/quantumroot-on-chipnet/": {
    "snapshot": "https://web.archive.org/web/20261204181135/https://blog.bitjson.com/quantumroot-on-chipnet/",
    "date": "2026-12-04"
   },
+  "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19": {
+   "snapshot": "https://web.archive.org/web/20261221073416/https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
+   "date": "2026-12-21"
+  },
   "https://blog.ethereum.org/2026/09/07/protocol-priorities": {
    "snapshot": "https://web.archive.org/web/20261207054950/https://blog.ethereum.org/2026/09/07/protocol-priorities",
    "date": "2026-12-07"
+  },
+  "https://blog.ethereum.org/en/2026/11/24/pqai-1": {
+   "snapshot": "https://web.archive.org/web/20261208031757/https://blog.ethereum.org/en/2026/11/24/pqai-1",
+   "date": "2026-12-08"
   },
   "https://blog.ethereum.org/en/2026/12/08/pqai-2": {
    "snapshot": "https://web.archive.org/web/20261216101858/https://blog.ethereum.org/en/2026/12/08/pqai-2",
@@ -873,7 +889,11 @@
   "https://aztec.network/blog/announcing-the-alpha-network": "2026-12-19",
   "https://aztec.network/blog/aztec-moving-to-a-zkvm": "2026-12-24",
   "https://aztec.network/blog/post-quantum-aztec-running-internally": "2026-12-23",
+  "https://beldex.io/blog/can-quantum-computers-break-beldex": "2026-12-25",
+  "https://beldex.io/roadmap": "2026-12-25",
   "https://bitcoincashresearch.org/t/2732": "2026-12-23",
+  "https://bitcoincashresearch.org/t/2745": "2026-12-25",
+  "https://bitcoincashresearch.org/t/2745/7": "2026-12-25",
   "https://bitcoincashresearch.org/t/2823": "2026-12-23",
   "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09",
   "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/": "2026-12-23",
@@ -881,6 +901,7 @@
   "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/": "2026-12-23",
   "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": "2026-12-23",
   "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/": "2026-12-24",
+  "https://blog.zano.org/zanos-post-quantum-plan/": "2026-12-25",
   "https://blog.zano.org/zanos-post-quantum-roadmap/": "2026-12-24",
   "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/": "2026-12-23",
   "https://btxscan.io/block/1": "2026-12-24",

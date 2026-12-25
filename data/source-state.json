@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-24",
+ "checked_on": "2026-12-25",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8425": "Draft",
@@ -47,6 +47,7 @@
   "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable": "2026-08-12T14:30:21Z|published|release|Algorand 5.0.0",
   "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable": "2026-11-19T21:41:31Z|published|release|Algorand 5.1.1",
   "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable": "2026-12-14T16:41:17Z|published|release|Algorand 5.1.2",
+  "https://github.com/anza-xyz/solana-sdk/pull/1142": "merged|ready|vote-interface: add SIMD-0772 instructions",
   "https://github.com/anza-xyz/solana-sdk/pull/537": "open|draft|implement falcon from liboqs",
   "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md": "Accepted",
   "https://github.com/aptos-labs/aptos-core/pull/18293": "merged|ready|Add SLH-DSA-SHA2-128s (FIPS 205) to `aptos-crypto`",
@@ -150,6 +151,7 @@
   "https://github.com/ethereum/EIPs/pull/12902": "open|draft|Add EIP: ML-DSA-44 Protocol Verifier",
   "https://github.com/ethereum/EIPs/pull/13011": "open|ready|Add EIP: leanSPHINCS Hash-Based Signature Scheme",
   "https://github.com/ethereum/EIPs/pull/13013": "open|ready|Add EIP: leanSPHINCS Protocol Verifier",
+  "https://github.com/ethereum/EIPs/pull/13015": "merged|ready|Add EIP: Minimal Ethereum Keystore",
   "https://github.com/ethereum/go-ethereum/pull/36137": "merged|ready|crypto/leansphincs: add leanSPHINCS key generation, signing and verification",
   "https://github.com/ethereum/go-ethereum/pull/36489": "merged|ready|crypto/leansphincs: move to the 160-bit parameters",
   "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md": "Draft",
@@ -239,6 +241,7 @@
   "https://github.com/tempoxyz/tempo/pull/10081": "merged|ready|feat(chainspec): schedule T15 activation",
   "https://github.com/tempoxyz/tempo/pull/9781": "merged|ready|feat(primitives): TIP-1190 SLH-DSA-SHAKE-128s owner approvals, standalone senders and access keys",
   "https://github.com/tempoxyz/tempo/pull/9795": "merged|ready|docs(tip-1193): ML-DSA-65",
+  "https://github.com/tempoxyz/tempo/pull/9817": "merged|ready|docs(tips): add symmetric encrypted deposits TIP for zones",
   "https://github.com/theQRL/QRL/releases/tag/v4.0.13": "2026-11-19T08:47:33Z|published|release|v4.0.13",
   "https://github.com/theQRL/go-qrl/pull/155": "merged|ready|p2p, core/vm: post-quantum p2p layer, 512-bit node IDs and deposit roots, upstream patches",
   "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0": "2026-12-08T23:27:59Z|published|release|Tidecoin v1.0.0",
@@ -277,9 +280,9 @@
   "https://monadscan.com/": "2026-12-17",
   "https://plasmascan.to/": "2026-12-17",
   "https://polygonscan.com/": "2026-12-17",
+  "https://scan.cellframe.net/": "2026-12-25",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
-  "https://www.oklink.com/x-layer": "2026-12-17",
-  "https://xmrchain.net/": "2026-12-24"
+  "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }
