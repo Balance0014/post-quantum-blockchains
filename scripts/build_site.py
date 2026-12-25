@@ -2575,7 +2575,14 @@ def people_view(P, lab):
     # later merger were counted before, so the page said 363 people for 60 submissions
     counted = {a['id'] for a in P['algorithms'] if 1 in a['rounds_listed'] and (a['call'] == 'additional' or a['id'] not in lab['kem_with_signature'])}
     authors = sum(1 for x in P['people'] if counted & set(x['algorithms']))
-    return {'counts': {'orig': orig, 'add': add, 'authors': authors, 'std': len(lab['standards'])},
+    # 0.7.39: the lists under the total hold more than it: the schemes that came inside an encryption submission and the later merger are
+    # named, so that standards + counted here + not counted = every row a reader can count
+    kem = [a['name'] for a in algos if a['id'] in lab['kem_with_signature']]
+    merged = [a['name'] for a in algos if a['id'] not in counted and a['id'] not in lab['kem_with_signature']]
+    stds = {a['id'] for a in algos if a['step'] == 'standard'}
+    if not stds <= counted or len(counted) != orig + add or len(counted) + len(kem) + len(merged) != len(algos):
+        sys.exit('nist-signature-people.json: the submissions counted, those that came with an encryption scheme and the later mergers do not add up to the list')
+    return {'counts': {'orig': orig, 'add': add, 'authors': authors, 'std': len(lab['standards']), 'rest': len(counted - stds), 'wd': sum(1 for a in algos if a['wd'] and a['id'] in counted), 'kem': kem, 'kem_wd': [a['name'] for a in algos if a['name'] in kem and a['wd']], 'merged': merged},
             'algos': algos, 'more_std': more, 'checked': P['checked_at'],
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
             # 0.7.8 §6: 'slug', each person's own page (designers/<slug>/); 'also', other spellings readers type (丁金泰)
@@ -2605,6 +2612,27 @@ def person_slugs(people):
         seen[s] = seen.get(s, 0) + 1
         out.append(s if seen[s] == 1 else f'{s}-{seen[s]}')
     return out
+
+
+def designer_uses(views, people):
+    """({NIST submission id: the chains that use, test or propose it}, {the same id: the chains whose set is named after it but not shown to be
+    it}), biggest first, as in the table. 0.7.39: the second list is said apart and never counted, so the ML-DSA card and /ml-dsa/ hold the same
+    chains (Q-BitX: its source says only that the sizes match)."""
+    uses, apart = {}, {}
+    mini = lambda v: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}
+    for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
+        # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
+        # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
+        aids = [(CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None), False) for k in v['chips']]
+        sets = v.get('sig_sets') or []
+        if any(r.get('conformance') for r in sets) and not any(SIG.is_mldsa(r) for r in sets):
+            aids = [a for a in aids if a[0] != 'crystals-dilithium']
+            apart.setdefault('crystals-dilithium', []).append(mini(v))
+        aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
+        for aid, var in aids:
+            if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
+                uses[aid].append(dict(mini(v), **({'var': True} if var else {})))
+    return uses, apart
 
 
 def person_algos(p, people, uses):
@@ -2681,6 +2709,22 @@ def same_doc(m):
         return {'en': 'Same source as above', 'zh': '同上'}
     return {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}
 
+MONTHS_EN = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+
+
+def deadline_day(m):
+    """{'at': the day a milestone is drawn on the ladder, 'says': how exactly the document puts it}. 0.7.39: every point used to stand in the
+    middle of its year, so a deadline at the end of 2026 was drawn as already past. 'day': the document gives the day; 'month': from a named
+    month, its first day; 'end': the end of, after or beyond the year, its last day; 'year': only the year, drawn at its end and said so."""
+    y, words = m['year'], f"{m['what_en']} {m['quote']}"
+    if m.get('date_if_exact'):
+        return {'at': m['date_if_exact'], 'says': 'day'}
+    mon = re.search(rf"\bfrom ({'|'.join(MONTHS_EN)}) {y}\b", words, re.I)
+    if mon:
+        return {'at': f'{y}-{MONTHS_EN.index(mon[1].capitalize()) + 1:02d}-01', 'says': 'month'}
+    return {'at': f'{y}-12-31', 'says': 'end' if re.search(rf'\b(?:after|beyond|end of) {y}\b', words, re.I) else 'year'}
+
+
 def deadline_ladder(F):
     """The deadline ladder on /official/: one row per country or region, each node a dated step with its verbatim quote.
 
@@ -2695,7 +2739,7 @@ def deadline_ladder(F):
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
                                           "doc_title_zh": "..." (optional; the English title shows when missing),
                                           "url": "https://...", "quote": "verbatim sentence", "verified": true}]}]}
-    Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'kind', 'what': {en, zh},
+    Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'at', 'says', 'kind', 'what': {en, zh},
     'body', 'doc', 'quote', 'url'}]}], 'checked', 'years': [first, last]}, or None when the file is missing."""
     if not F:
         return None
@@ -2711,11 +2755,11 @@ def deadline_ladder(F):
             d = m.get('date_if_exact')
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
-            nodes.append({'year': m['year'], 'date': d, 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
+            nodes.append({'year': m['year'], 'date': d, **deadline_day(m), 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
                           'body': m.get('body', ''), 'doc': same_doc(m), 'quote': m['quote'], 'url': m['url']})
         if not nodes:
             continue
-        nodes.sort(key=lambda n: (n['year'], LADDER_KINDS.index(n['kind'])))
+        nodes.sort(key=lambda n: (n['at'], LADDER_KINDS.index(n['kind'])))
         split = lambda s, o: (s.split(o, 1) + [''])[:2]
         (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
         rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
@@ -4039,19 +4083,8 @@ def main():
                           t['att_title'], t['att_desc'], ld))
         pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_DEPRECATED)), t['ms_title_t'], '', None))
         if people:
-            uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
-            for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
-                # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
-                # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
-                aids = [(CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None), False) for k in v['chips']]
-                # 0.7.32: a set named ML-DSA whose source does not show it to be FIPS 204 (sig_sets `conformance`: Q-BitX) is marked here too, as /ml-dsa/ lists it apart
-                if any(r.get('conformance') for r in v.get('sig_sets') or []) and not any('ML-DSA' in r['scheme'] and r.get('track') == 'std' and not r.get('conformance') for r in v['sig_sets']):
-                    aids = [(a, a == 'crystals-dilithium') for a, _ in aids]
-                aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
-                for aid, var in aids:
-                    if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
-                        uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}, **({'var': True} if var else {})))
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, scatter=scatter, names=names), t['dz_title_t'], '', None))
+            uses, apart = designer_uses(views, people)
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, apart=apart, scatter=scatter, names=names), t['dz_title_t'], '', None))
             # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
             # schemes and the chains using them), and its own link-preview card
             stage = {v['id']: (v['stage'], v['rank'] if v['rank'] is not None else 999) for v in views}
