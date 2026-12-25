@@ -109,7 +109,8 @@ test.describe('Chart cards', () => {
       if (phone) await page.touchscreen.tap(eb.x + eb.width / 2, eb.y + eb.height / 2); else await el.hover();
       const pop = page.locator('#pop');
       await expect(pop.locator('.pqc'), sel).toBeVisible();
-      const pb = await pop.boundingBox(), now = await el.boundingBox();
+      let pb, now; // Firefox can report no box for an instant while the card is being placed: both are read again until they are there
+      await expect(async () => { pb = await pop.boundingBox(); now = await el.boundingBox(); expect(pb && now, `${sel}: card and mark are on the page`).toBeTruthy(); }).toPass({ timeout: 4000 });
       expect(hit(pb, now), `${sel}: the card covers its mark`).toBe(false);
       expect(pb.x).toBeGreaterThanOrEqual(0); expect(pb.x + pb.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
       expect(await pop.locator('.pqc').getAttribute('data-pqc')).toMatch(KINDS);

@@ -40211,7 +40211,7 @@
      "verified": true,
      "extra_sources": [
       "https://docs.arc.io/arc/concepts/post-quantum-security",
-      "https://github.com/circlefin/arc-privacy/blob/main/arc-privacy/src/hpke.ts"
+      "https://github.com/circlefin/arc-privacy/blob/5341991cbf/arc-privacy/src/hpke.ts"
      ],
      "pq": "core",
      "news": {
