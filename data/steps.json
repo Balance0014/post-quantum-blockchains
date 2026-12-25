@@ -354,7 +354,7 @@
      "date": "2027",
      "due": "default",
      "zh": "全部改为抗量子",
-     "en": "Full post-quantum security",
+     "en": "Fully post-quantum",
      "set_by": "team",
      "url": "https://quantum.starkware.co/roadmap",
      "checked": true,

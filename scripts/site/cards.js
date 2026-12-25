@@ -660,10 +660,11 @@
     const yh = y + hp * 0.9; y += hp + (sq ? 16 : 9);
     const bottom = H - (sq ? 122 : 92), g = sq ? 16 : 10, room = bottom - y - g * (n - 1), col = { ok: TONE.yes[0], off: TONE.no[0], part: TONE.v[0], limit: TONE.v[0], plan: TONE.no[0], none: C.label }; /* green only where nothing is held back: what is not on mainnet is amber, what holds in part violet */
     let L2 = null;
-    for (const px of sizesFrom(sq ? 40 : 36, fl, 1)) { const tp = Math.max(fl, Math.min(px - 4, sq ? 30 : 27)), lh = Math.round(px * (en ? 1.24 : 1.34)), pv = sq ? 18 : px > fl + 2 ? 12 : 9, st = () => ({ wt: 500, px, sp: 0, fam: RUN, fill: C.ink });
+    for (const px of sizesFrom(sq ? 40 : 36, fl, 1)) { let tp = Math.max(fl, Math.min(px - 4, sq ? 30 : 27)); const lh = Math.round(px * (en ? 1.24 : 1.34)), pv = sq ? 18 : px > fl + 2 ? 12 : 9, st = () => ({ wt: 500, px, sp: 0, fam: RUN, fill: C.ink });
       for (const part of [0.5, 0.46, 0.42, 0.54]) { /* what was found usually takes more words: its column is wider where that makes the text larger */
       const w1 = Math.round((CW - gap) * part), w2 = CW - gap - w1; let hq = hp; for (; hq > fl; hq--) { fnt(x, 700, hq); if (x.measureText(o.fig.heads[0]).width <= w1 && x.measureText(o.fig.heads[1]).width <= w2) break; }
       fnt(x, 700, hq); if (part !== 0.5 && x.measureText(o.fig.heads[0]).width > w1) continue; const ts = R.map((r) => [evened(x, r.s, w1 - IX * 2, st), evened(x, r.f, w2 - IX * 2, st)]); if (ts.some((a) => a.some((l) => !l))) continue;
+      for (; tp > fl; tp--) { fnt(x, 700, tp, 0, RUN); if (R.every((r) => x.measureText(r.v).width <= w2 - IX * 2 - tp * 0.88 - 10)) break; }
       const hs = ts.map((a) => pv * 2 + tp + 6 + Math.max(a[0].length, a[1].length) * lh), tot = hs.reduce((a, b) => a + b, 0); if (tot > room) continue;
       L2 = { px, tp, lh, pv, ts, hs, w1, w2, hq, left: (room - tot) / n }; break; }
       if (L2) break; }
@@ -706,7 +707,9 @@
     const bottom = H - (sq ? 120 : 96), tk = sq ? 26 : fl, top = y, base = bottom - tk - 10, RH = (base - top) / n;
     /* the names: beside the row in the landscape, over it in the square */
     const sp = sq ? (n > 4 ? 25 : 28) : fl, mIc = 50, mp = 31; let LW = 0;
-    if (!sq) { for (const r of R) { fnt(x, 700, mp, -0.3); LW = Math.max(LW, x.measureText(r.n).width); fnt(x, 700, sp, 0, RUN); LW = Math.max(LW, x.measureText(r.w).width); } LW = Math.min(LW, 210) + mIc + 14 + 26; }
+    if (!sq) { for (const r of R) { fnt(x, 700, mp, -0.3); LW = Math.max(LW, x.measureText(r.n).width); fnt(x, 700, sp, 0, RUN); LW = Math.max(LW, x.measureText(r.w).width); } /* a name too long for one line takes two, at the smallest size; the column grows only when even that is too wide (a wider fallback font) */
+      const need = Math.max(...R.map((r) => { fnt(x, 700, fl, -0.3); const ws = r.n.split(" "); let best = x.measureText(r.n).width; for (let i = 1; i < ws.length; i++) best = Math.min(best, Math.max(x.measureText(ws.slice(0, i).join(" ")).width, x.measureText(ws.slice(i).join(" ")).width)); return best; }));
+      LW = Math.min(LW, Math.max(210, need - 12)) + mIc + 14 + 26; }
     const X0 = pad + LW + r0 + 4, X1 = W - pad - r0 - 4;
     /* the scale: from the first dot to the last day a goal can mean, with a little air */
     const N0 = ymd(now), T0 = Math.min(...R.flatMap((r) => r.m.map((m) => ymd(m[1]))), ymd(now) - 300), T1 = Math.max(ymd(now) + 40, ...R.map((r) => r.g && !r.g.p ? ymd(r.g.b) : 0));

@@ -26,6 +26,17 @@ ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('ok', 'off', 'part', 'limit', 'plan', 'none')
 MIN_PAIRS, MAX_PAIRS = 2, 4
 MAX = {'zh': 38, 'en': 84}  # characters: what the image holds at a size a phone shows (the browser test draws every one)
+# words that hold something back: beside them the green verdict would say more than the sentence does
+NO_MAIN = {'zh': re.compile(r'主网(?:上的开关)?(?:都|也|现在)?还?(?:没|不能|不行|关着)'), 'en': re.compile(r'not (?:yet )?(?:live )?on mainnet|mainnet (?:has not|does not|cannot|switch is still off)', re.I)}
+TEST_NET = {'zh': re.compile('测试网|开发网|预览网'), 'en': re.compile('testnet|test network|devnet|preview network', re.I)}
+ON_MAIN = {'zh': re.compile(r'主网 \d'), 'en': re.compile(r'mainnet (?:on|since) \d|on mainnet since', re.I)}  # "主网 12 月 9 日": it did reach mainnet
+
+
+def held_back(lang, s, f):
+    t = f'{s.get(lang) or ""} {f.get(lang) or ""}'
+    return bool(NO_MAIN[lang].search(t) or (TEST_NET[lang].search(t) and not ON_MAIN[lang].search(f.get(lang) or '')))
+
+
 DAY = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
 
 
@@ -116,6 +127,8 @@ def errors(doc, chains, steps=None):
                 out.append(f'{at}.said: the date and url of an entry on record (x_talk of the project, a milestone, unverified, or a target of data/steps.json)')
             if f.get('url') not in urls and not (re.match(r'^\d{4}-\d{2}-\d{2}$', (f.get('read') or {}).get('date') or '') and (f['read'].get('what') or '').strip()):
                 out.append(f'{at}.found.url: not a source of this chain in data/chains.json or data/steps.json; a source of its own needs read: {{date, what}}')
+            if f.get('k') == 'ok' and any(held_back(lang, s, f) for lang in MAX):
+                out.append(f'{at}.found.k: the words speak of a test network or of what mainnet does not have, so the verdict is off (or part, limit), never ok')
             if f.get('k') not in KINDS:
                 out.append(f'{at}.found.k: {", ".join(KINDS)}')
             if (f.get('k') == 'plan') != bool(re.match(r'^\d{4}-\d{2}-\d{2}$', f.get('until') or '')):
@@ -125,6 +138,8 @@ def errors(doc, chains, steps=None):
                     t = x.get(lang) or ''
                     if not t.strip() or len(t) > top:
                         out.append(f'{at}.{side}.{lang}: {len(t)} characters, 1 to {top}')
+                    if re.search(r'[「」『』【】→#“”]|——|……|…', t):
+                        out.append(f'{at}.{side}.{lang}: no quotation marks, dashes or arrows: the ready text carries the sentence as it is')
                     if not re.search(r'[。？]$' if lang == 'zh' else r'[.?]$', t):
                         out.append(f'{at}.{side}.{lang}: a whole sentence, with its full stop')
     return out

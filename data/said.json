@@ -736,7 +736,7 @@
      },
      "found": {
       "k": "ok",
-      "zh": "主网能用了；到 12 月 25 日，查到 3 个账户挂上了这种密钥。",
+      "zh": "主网能用了；12 月 25 日查到 3 个账户挂上了这种密钥。",
       "en": "It works on mainnet. By 25 December we counted three accounts with such a key.",
       "url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
      }
@@ -1118,8 +1118,8 @@
      },
      "found": {
       "k": "plan",
-      "zh": "还没有公开的规范或代码，页面上写着「即将推出」。",
-      "en": "No public spec or code yet. Its page still says “Coming soon”.",
+      "zh": "还没有公开的规范或代码，页面上只说即将推出。",
+      "en": "No public spec or code yet. Its page still says they are coming soon.",
       "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
       "until": "2027-03-31"
      }
