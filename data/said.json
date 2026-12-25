@@ -1,0 +1,593 @@
+{
+ "about": "What a project said in public beside what the original sources show, for one style of the image maker (/make/?k=said). said: a statement on record in data/chains.json (same date and address), as one short sentence; found: what the sources of that chain show, with the address it rests on (read: what we read there and when, where the address is not in the chain's record). k: ok confirmed with nothing held back, off confirmed and not on mainnet, part partly confirmed, limit true of something else or narrower than it can be read, plan announced and not live, none not confirmed. until: the last day a plan's date can mean. stage, newest, steps, checked: what the pairs were read against (the stage, the day of the newest step, the number of dated steps) and when; when the record moves, the check stops until they have been read again (python3 scripts/said.py). Checked by scripts/said.py in scripts/validate.py.",
+ "chains": {
+  "algorand": {
+   "stage": 4,
+   "newest": "2026-12-24",
+   "steps": 8,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "从 2022 年起就在部署抗量子密码。",
+      "en": "It has been deploying post-quantum cryptography since 2022.",
+      "url": "https://x.com/Algorand/status/2135794572089504073"
+     },
+     "found": {
+      "k": "limit",
+      "zh": "2022 年 9 月起用在网络的状态证明上，不是持币人的账户。",
+      "en": "Since September 2022, for State Proofs, not holders' own accounts.",
+      "url": "https://lora.algokit.io/mainnet/block/23592082",
+      "read": {
+       "date": "2026-12-25",
+       "what": "Read from a public node: consensus version 433d8e9 with State Proofs took effect on mainnet at block 23,591,443 (2022-09-21). Block 23,592,082, the same day, holds the first State Proof transaction: 43 participants with 1,793-byte Falcon-1024 public keys and signatures of about 1,233 bytes. We read them and did not verify them."
+      }
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-10",
+      "zh": "2027 年初推出 ML-DSA 账户。",
+      "en": "ML-DSA accounts will arrive in early 2027.",
+      "url": "https://algorand.co/blog/pq-matters-december-2026"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "预览网络 FNet 从 12 月 24 日起有了；主网还没有。",
+      "en": "On preview network FNet since 24 December, not on mainnet.",
+      "url": "https://fnet-api.4160.nodely.dev/v2/blocks/27796324",
+      "until": "2027-03-31"
+     }
+    }
+   ]
+  },
+  "bnb-chain": {
+   "stage": 2,
+   "newest": "2026-12-24",
+   "steps": 12,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-03",
+      "zh": "目标：4 到 8 周内让测试网用上抗量子功能。",
+      "en": "Target: post-quantum features on a testnet in 4 to 8 weeks.",
+      "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security"
+     },
+     "found": {
+      "k": "off",
+      "zh": "12 月 21 日就上了测试网，用了不到 3 周。",
+      "en": "On the testnet by 21 December, in under 3 weeks.",
+      "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-21",
+      "zh": "目标：主网 2027 年 1 月中下旬启用。",
+      "en": "Target: live on mainnet in mid to late January 2027.",
+      "url": "https://docs.bnbchain.org/announce/hooke-bsc/"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "主网还没有；12 月 24 日它说，不会急着上主网。",
+      "en": "Not on mainnet yet. On 24 December it said it will not rush.",
+      "url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet",
+      "until": "2027-01-31"
+     }
+    }
+   ]
+  },
+  "solana": {
+   "stage": 3,
+   "newest": "2026-12-24",
+   "steps": 13,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "2027 年 2 月就抗量子。",
+      "en": "Solana will be post-quantum in February 2027.",
+      "url": "https://x.com/solana/status/2135564675127591303"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "这是目标；协议自带的抗量子签名和共识，主网都还没启用。",
+      "en": "This is a target. Mainnet has no built-in post-quantum signatures or consensus yet.",
+      "url": "https://github.com/solana-foundation/solana-com/blob/248ae2165b1c3999f962915fa162bee1627abcc5/apps/media/content/upgrades/post-quantum-transaction-signing.mdx",
+      "until": "2027-02-28"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-20",
+      "zh": "抗量子的公开测试网已经上线。",
+      "en": "A public post-quantum testnet is live.",
+      "url": "https://x.com/solana/status/2134683681398612105"
+     },
+     "found": {
+      "k": "off",
+      "zh": "查到了，叫 Edgenet，12 月 17 日开放；它和常设测试网是分开的。",
+      "en": "Found: Edgenet, open since 17 Dec. It is not the usual testnet.",
+      "url": "https://github.com/solana-foundation/solana-com/blob/248ae2165b1c3999f962915fa162bee1627abcc5/apps/media/content/upgrades/post-quantum-transaction-signing.mdx"
+     }
+    }
+   ]
+  },
+  "ethereum": {
+   "stage": 3,
+   "newest": "2026-12-23",
+   "steps": 22,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-09-07",
+      "zh": "以太坊基金会协议团队的目标：2029 年 12 月前三个层面都抗量子。",
+      "en": "EF Protocol aims to make all three layers post-quantum by December 2029.",
+      "url": "https://blog.ethereum.org/2026/09/07/protocol-priorities"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "这是目标；主网现在还没有。",
+      "en": "This is a target. Mainnet has nothing yet.",
+      "url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+      "until": "2029-12-31"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-08",
+      "zh": "基金会倾向 2027 年第一季度让 Hegotá 升级上主网。",
+      "en": "The Ethereum Foundation favours Q1 2027 for the Hegotá upgrade on mainnet.",
+      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "核心开发者还没定日期；现在能试的只有开发网络。",
+      "en": "Core developers have set no date. Only a developer network runs it now.",
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md",
+      "until": "2027-03-31"
+     }
+    }
+   ]
+  },
+  "xrp-ledger": {
+   "stage": 3,
+   "newest": "2026-12-23",
+   "steps": 7,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-16",
+      "zh": "正在 AlphaNet 上测试多种抗量子账户密钥。",
+      "en": "Several post-quantum account keys are being tested on AlphaNet.",
+      "url": "https://pages.xrpl.foundation/quantum-migration/"
+     },
+     "found": {
+      "k": "off",
+      "zh": "有账户用这种密钥付过款；AlphaNet 是实验测试网。",
+      "en": "Accounts there have paid with such keys. It is a test network.",
+      "url": "https://pages.xrpl.foundation/quantum-migration/"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "目标：2027 年第一季度末前开始投票，年内完成过渡。",
+      "en": "Target: voting by the end of Q1 2027, the move through 2027.",
+      "url": "https://x.com/XRPLF/status/2135769821178413474"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "还没有选定用哪种签名。",
+      "en": "No signature scheme has been chosen yet.",
+      "url": "https://pages.xrpl.foundation/quantum-migration/",
+      "until": "2027-03-31"
+     }
+    }
+   ]
+  },
+  "hyperliquid": {
+   "stage": 2,
+   "newest": "2026-12-24",
+   "steps": 3,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-04",
+      "zh": "预计 2027 年第一季度给出抗量子技术方案。",
+      "en": "A post-quantum technical proposal is expected in Q1 2027.",
+      "url": "https://x.com/HyperliquidX/status/2128757622732197970"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "方案还没有发布。",
+      "en": "The proposal has not been published yet.",
+      "url": "https://t.me/hyperliquid_announcements/606",
+      "until": "2027-03-31"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-17",
+      "zh": "地址可以再加一把抗量子密钥，只限测试网。",
+      "en": "An address can add a post-quantum key, on the testnet only.",
+      "url": "https://github.com/hyperliquid-dex/slh-auth-example"
+     },
+     "found": {
+      "k": "part",
+      "zh": "测试网接受这个操作，但我们没找到已经加了的地址。",
+      "en": "The testnet accepts the action, but we found no address that has done it.",
+      "url": "https://github.com/hyperliquid-dex/slh-auth-example"
+     }
+    }
+   ]
+  },
+  "zcash": {
+   "stage": 4,
+   "newest": "2026-12-23",
+   "steps": 16,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-18",
+      "zh": "钱包 Zodl 加入了抗量子地址。",
+      "en": "The Zodl wallet has added post-quantum addresses.",
+      "url": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
+     },
+     "found": {
+      "k": "part",
+      "zh": "安卓版和 iPhone 版的更新说明里有写；我们没有试用。",
+      "en": "The release notes say so. We have not tried the apps.",
+      "url": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-10-01",
+      "zh": "Shielded Labs 的目标：2027 年底前做出抗量子密码实现。",
+      "en": "Shielded Labs targets a post-quantum implementation for Zcash by the end of 2027.",
+      "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "还在研究，没有启用。",
+      "en": "Still research. Nothing is switched on.",
+      "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+      "until": "2027-12-31"
+     }
+    }
+   ]
+  },
+  "sui": {
+   "stage": 4,
+   "newest": "2026-12-22",
+   "steps": 11,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "主网 12 月 9 日起接受抗量子签名。",
+      "en": "Mainnet has accepted post-quantum signatures since 9 December.",
+      "url": "https://x.com/SuiNetwork/status/2135887428649164817"
+     },
+     "found": {
+      "k": "ok",
+      "zh": "协议版本 145 开启了它；要持币人自己选用。",
+      "en": "On since protocol version 145. Holders have to choose it.",
+      "url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-08-06",
+      "zh": "目标：2026 年底上测试网，2027 年第一季度上主网。",
+      "en": "Target: testnet by the end of 2026, mainnet in Q1 2027.",
+      "url": "https://www.sui.io/blog/making-sui-quantum-ready"
+     },
+     "found": {
+      "k": "ok",
+      "zh": "都提前了：测试网 11 月 26 日，主网 12 月 9 日。",
+      "en": "Both came early: testnet on 26 November, mainnet on 9 December.",
+      "url": "https://www.sui.io/post-quantum"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-22",
+      "zh": "Slush 钱包正式版 2027 年初推出。",
+      "en": "The full Slush wallet release is due in early 2027.",
+      "url": "https://x.com/SuiNetwork/status/2135164164666761229"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "现在只有给开发者用的早期版本。",
+      "en": "For now there is only an early version for developers.",
+      "url": "https://www.sui.io/post-quantum",
+      "until": "2027-01-31"
+     }
+    }
+   ]
+  },
+  "aptos": {
+   "stage": 4,
+   "newest": "2026-12-24",
+   "steps": 11,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-21",
+      "zh": "主网已上线抗量子签名，地址和资产不变。",
+      "en": "Post-quantum signatures are live on mainnet, at the same address.",
+      "url": "https://x.com/Aptos/status/2135042651049398429"
+     },
+     "found": {
+      "k": "ok",
+      "zh": "12 月 21 日主网打开了；第一笔这样的交易，我们还没找到。",
+      "en": "On since 21 December. We have found no such transaction yet.",
+      "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-24",
+      "zh": "开发网打开了第二种抗量子账户。",
+      "en": "A second kind of post-quantum account is on its devnet.",
+      "url": "https://x.com/AptosLabs/status/2135963699496230962"
+     },
+     "found": {
+      "k": "off",
+      "zh": "查到了，是 ML-DSA-44；测试网和主网还没有打开。",
+      "en": "Found: ML-DSA-44. It is still off on the testnet and on mainnet.",
+      "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+     }
+    }
+   ]
+  },
+  "sei": {
+   "stage": 2,
+   "newest": "2026-12-23",
+   "steps": 10,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-21",
+      "zh": "抗量子账户提案 SIP-5 已通过链上投票。",
+      "en": "The post-quantum account proposal, SIP-5, passed its on-chain vote.",
+      "url": "https://x.com/SeiNetwork/status/2135018261293203964"
+     },
+     "found": {
+      "k": "off",
+      "zh": "12 月 20 日通过；现在网络用的软件里还没有它的代码。",
+      "en": "Passed on 20 December. The software the network runs has no code for it yet.",
+      "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "用抗量子签名跑出约每秒 80,000 笔。",
+      "en": "About 80,000 transactions a second with post-quantum signatures.",
+      "url": "https://x.com/SeiNetwork/status/2135800240603300011"
+     },
+     "found": {
+      "k": "limit",
+      "zh": "是自己跑的 40 个验证者测试，不是公开网络。",
+      "en": "A test it ran itself with 40 validators, not a public network.",
+      "url": "https://x.com/SeiNetwork/status/2135800240603300011",
+      "read": {
+       "date": "2026-12-25",
+       "what": "The full text of the same post: full post-quantum ML-DSA-44 at current mainnet scale, 40 validators in 5 regions, on Axion, the second client."
+      }
+     }
+    }
+   ]
+  },
+  "dash": {
+   "stage": 1,
+   "newest": "2026-12-24",
+   "steps": 10,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-05",
+      "zh": "目标：2027 年 1 月主节点用上抗量子密钥。",
+      "en": "Target: post-quantum keys for masternodes in January 2027.",
+      "url": "https://www.dash.org/blog/dash-post-quantum-cryptography/"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "开关已进候选版，仍是关着的；没有正式版。",
+      "en": "In a release candidate, switched off. No stable release has it.",
+      "url": "https://github.com/dashpay/dash/pull/8317",
+      "until": "2027-01-31"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-05",
+      "zh": "计划 2027 年 2 月让所有人能用新的抗量子地址。",
+      "en": "The plan: new post-quantum addresses for everyone in February 2027.",
+      "url": "https://www.dash.org/blog/dash-post-quantum-cryptography/"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "只预留了地址开头 dash1x；定义它的提案还没有合并。",
+      "en": "Only the prefix dash1x is reserved. The proposals are still open.",
+      "url": "https://github.com/dashpay/dips/pull/208",
+      "until": "2027-02-28"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-23",
+      "zh": "抗量子签名的代码库已经放进 Dash Core。",
+      "en": "The post-quantum signature libraries are now in Dash Core.",
+      "url": "https://x.com/Dashpay/status/2135831893878927756"
+     },
+     "found": {
+      "k": "off",
+      "zh": "12 月 18 日合入；还没有地方用到，也没有发布。",
+      "en": "Merged on 18 December. Nothing uses them, and none is released.",
+      "url": "https://github.com/dashpay/dash/pull/8419"
+     }
+    }
+   ]
+  },
+  "canton-network": {
+   "stage": 1,
+   "newest": "2026-12-21",
+   "steps": 10,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-20",
+      "zh": "抗量子签名已到 12 月 19 日的主网上线日。",
+      "en": "Post-quantum signing reached its MainNet date on 19 December.",
+      "url": "https://x.com/CantonNetwork/status/2134716463114326263"
+     },
+     "found": {
+      "k": "none",
+      "zh": "验证者投票定了这一天；有没有完成，没有公开接口能看出来。",
+      "en": "Validators voted for that day. No public interface shows whether it was done.",
+      "url": "https://api.cantonnodes.com/v0/dso"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-08",
+      "zh": "Canton 3.7.7 版支持抗量子签名。",
+      "en": "Canton 3.7.7 supports post-quantum signatures.",
+      "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7"
+     },
+     "found": {
+      "k": "ok",
+      "zh": "12 月 8 日发布的版本里有；是可选项，不是默认。",
+      "en": "It is in the release of 8 December, as an option and not the default.",
+      "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7"
+     }
+    }
+   ]
+  },
+  "polygon": {
+   "stage": 1,
+   "newest": "2026-12-22",
+   "steps": 3,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-22",
+      "zh": "Aragon 的抗量子保护已在 Polygon 上线。",
+      "en": "Post-quantum protection from Aragon is live on Polygon.",
+      "url": "https://x.com/0xPolygon/status/2135382030460580260"
+     },
+     "found": {
+      "k": "limit",
+      "zh": "这是第三方给团队用的多签；Polygon 自己的账户没有变。",
+      "en": "That is a third party's multisig for teams. Polygon's own accounts are unchanged.",
+      "url": "https://blog.aragon.org/post-quantum-multisig/"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-03",
+      "zh": "抗量子签名验证已在开发网上线。",
+      "en": "Post-quantum signature checks are live on a devnet.",
+      "url": "https://polygon.technology/blog/polygon-post-quantum-readiness"
+     },
+     "found": {
+      "k": "part",
+      "zh": "代码公开了，还没有合并；公开测试网和主网都没有。",
+      "en": "The code is public but not merged. No public testnet or mainnet has it.",
+      "url": "https://github.com/0xPolygon/bor/pull/2516"
+     }
+    }
+   ]
+  },
+  "aztec": {
+   "stage": 2,
+   "newest": "2026-12-23",
+   "steps": 9,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-12-07",
+      "zh": "抗量子版本已在内部测试网运行。",
+      "en": "A post-quantum version is running on an internal testnet.",
+      "url": "https://aztec.network/blog/post-quantum-aztec-running-internally"
+     },
+     "found": {
+      "k": "none",
+      "zh": "这个测试网不对外开放，我们核不到。",
+      "en": "That testnet is not open to the public, so we cannot check it.",
+      "url": "https://aztec.network/blog/post-quantum-aztec-running-internally"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-03",
+      "zh": "目标：2027 年底前全网抗量子。",
+      "en": "Target: a fully post-quantum network by the end of 2027.",
+      "url": "https://aztec.network/blog/accelerating-post-quantum-aztec"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "这是目标；协议自带的账户签名还没有抗量子选项。",
+      "en": "This is a target. The built-in account signatures have no post-quantum option yet.",
+      "url": "https://aztec.network/blog/accelerating-post-quantum-aztec",
+      "until": "2027-12-31"
+     }
+    }
+   ]
+  },
+  "cronos": {
+   "stage": 3,
+   "newest": "2026-12-21",
+   "steps": 5,
+   "checked": "2026-12-25",
+   "rows": [
+    {
+     "said": {
+      "date": "2026-11-25",
+      "zh": "下一次升级支持验证者用抗量子密钥；主网验证者仍用原密钥。",
+      "en": "The next upgrade supports post-quantum validator keys. Mainnet keeps its old keys.",
+      "url": "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19"
+     },
+     "found": {
+      "k": "part",
+      "zh": "说的是 Cronos（EVM）；代码已合并，还没有打开。",
+      "en": "This is about Cronos (EVM). The code is merged, but switched off.",
+      "url": "https://github.com/crypto-org-chain/cronos/commit/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8"
+     }
+    },
+    {
+     "said": {
+      "date": "2026-12-17",
+      "zh": "Cronos POS 链第 9 版，账户能用抗量子密钥。",
+      "en": "In version 9 of Cronos POS Chain, accounts can use post-quantum keys.",
+      "url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
+     },
+     "found": {
+      "k": "off",
+      "zh": "公开测试网 12 月 21 日换到了这一版；主网还没有。",
+      "en": "The public testnet moved to it on 21 December. Mainnet has not yet.",
+      "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params"
+     }
+    }
+   ]
+  }
+ }
+}

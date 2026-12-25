@@ -51,10 +51,21 @@ class Maths(unittest.TestCase):
         self.assertEqual((r['n'], r['days'], r['prev'], r['month'], r['q']), (21, 7, None, None, None))  # nothing before it: no comparison, never 0
         self.assertIsNone(X.of_chain(part, 'zzz'))
 
-    def test_the_week_ends_at_the_newest_date_of_the_file(self):
-        doc = {'chains': {'a': {'days': days('2026-12-21', [1] * 7)}, 'b': {'days': days('2026-12-20', [1] * 7)}}}
-        self.assertEqual(X.of_chain(doc, 'a')['end'], '2026-12-21')
-        self.assertIsNone(X.of_chain(doc, 'b'))  # b is a day behind the newest date: no run ends there
+    def test_a_few_chains_with_a_later_day_do_not_empty_the_others(self):
+        """0.7.36 live, 25 Dec 2026: 8 new chains had a count for the 24th, 97 only to the 23rd, and those 97 pages lost the block."""
+        old = {f'o{i}': {'days': days('2026-12-23', [2] * 8)} for i in range(97)}
+        new = {f'n{i}': {'days': days('2026-12-24', [3] * 6)} for i in range(8)}
+        doc = {'chains': {**old, **new}}
+        self.assertEqual(X.newest(doc), '2026-12-23')
+        self.assertTrue(all(X.of_chain(doc, c) for c in doc['chains']))
+        self.assertEqual((X.of_chain(doc, 'o1')['n'], X.of_chain(doc, 'n1')['n'], X.of_chain(doc, 'n1')['days']), (14, 15, 5))
+        full = {'chains': {c: {'days': days('2026-12-24', [1] * 7)} for c in 'abcde'}}
+        self.assertEqual(X.newest(full), '2026-12-24')  # every chain has the newer day: the week moves on
+        self.assertIsNone(X.newest({'chains': {}}))
+
+    def test_the_file_as_published_shows_every_chain_it_counts(self):
+        doc = X.load()
+        self.assertEqual([c for c in doc['chains'] if not X.of_chain(doc, c)], [])
 
 
 class Import(unittest.TestCase):

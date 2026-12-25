@@ -56,7 +56,9 @@ test.describe('The stream', () => {
     // no heading stands over an empty day
     const empty = await page.locator('#stream .upd-day:visible').evaluateAll((s) => s.filter((x) => ![...x.querySelectorAll('.upd')].some((e) => e.offsetParent)).length);
     expect(empty).toBe(0);
-    const n = await page.locator('#stream .upd-p').count();
+    // the button counts the whole stream's progress entries, more than the page came with
+    const n = +(await page.locator('#st-more').getAttribute('data-np'));
+    expect(n).toBeGreaterThan(await page.locator('#stream .upd-p').count());
     await expect(page.locator('#st-more')).toContainText(String(n));
     await page.goBack(); // the choices on one page are one step back
     await expect(on).toHaveAttribute('data-v', '');
@@ -118,12 +120,14 @@ test.describe('The stream', () => {
     await expect(page.locator(`#${id}`)).toBeInViewport();
   });
 
-  test('without script every entry and both kinds are there', async ({ browser, baseURL, u }) => {
+  test('without script the days on the page are all out, and the months lead to the rest', async ({ browser, baseURL, u }) => {
     const cx = await browser.newContext({ javaScriptEnabled: false, baseURL }), p = await cx.newPage();
     await p.goto(u('changes/'));
     const n = await p.locator('#stream .upd').count();
     await expect(p.locator('#stream .upd:visible')).toHaveCount(n);
     await expect(p.locator('#st-more')).toBeHidden();
+    await p.locator('.st-months a').first().click();
+    await expect(p.locator('#stream .upd').first()).toBeVisible();
     await cx.close();
   });
 });

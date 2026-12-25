@@ -5,7 +5,7 @@
 const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'attention/', 'milestones/', 'changes/', 'x/', 'compare/bitcoin-vs-ethereum/', 'make/', 'method/', 'designers/', 'view/',
-  'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html',
+  'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/near/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html',
   'listing/', 'chains/zetaphy/' /* 0.7.17: the listing bar: the rules page, and a chain pending listing (there is no removed project yet, so no removed page) */];
 
 const AUDIT = () => {
@@ -59,6 +59,8 @@ test.describe('Contrast: every text, both themes', () => {
         await page.goto(u(p));
         await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
         await page.waitForTimeout(500);
+        // a chain page's timeline shows six rows at first: the rest are measured too
+        if (await page.locator('#d-prog .tl-more button').count()) await page.locator('#d-prog .tl-more button').click();
         // the chart pages grow in when they scroll into view: scroll through so every drawn text is on the page
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); });
         const r = await page.evaluate(AUDIT);

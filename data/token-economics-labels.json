@@ -6,8 +6,8 @@
    "zh": "BNB Chain 官网写的总量是 202,000,000 BNB；常见的「2 亿」没有在官方页面上找到。"
   },
   "solana": {
-   "en": "Proposals to make inflation fall faster (SIMD-0550, in review; SIMD-0228, which did not reach quorum) have not taken effect; Solana's docs call the current schedule a proposed one.",
-   "zh": "加快通胀下降的提案（SIMD-0550 仍在评审；SIMD-0228 未达到法定票数）都还没有生效；Solana 文档把现行的发行计划标为「拟议」。"
+   "en": "SIMD-0550, which makes inflation fall twice as fast, passed a governance vote on 28 August 2026 but is not active yet; SIMD-0228 did not reach quorum. Solana's docs call the current schedule a proposed one.",
+   "zh": "让通胀下降速度翻倍的 SIMD-0550 已在 2026-08-28 的治理投票中通过，还没有启用；SIMD-0228 未达到法定票数。Solana 文档把现行的发行计划标为「拟议」。"
   },
   "dogecoin": {
    "en": "The code's MAX_MONEY constant is 10 billion DOGE (a code comment says at most about 100 billion coins in all and 10 billion in one transaction). It limits each output and each transaction's total output, not total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
@@ -38,8 +38,8 @@
    "zh": "7% 到 10% 的通胀范围取自链上当前参数。"
   },
   "stellar": {
-   "en": "Stellar's docs say about 50 billion; its official supply page lists 50,001,786,839.91, and CoinGecko shows 50,001,786,837.",
-   "zh": "Stellar 文档写的是约 500 亿；官方供应量页面列出 50,001,786,839.91，CoinGecko 显示 50,001,786,837。"
+   "en": "Stellar's docs say about 50 billion; its official supply page gave 50,001,786,699 on 25 December 2026. The figure falls slowly, because lumens sent to a locked account count as burned.",
+   "zh": "Stellar 文档写的是约 500 亿；官方供应量页面 2026-12-25 显示 50,001,786,699。转进锁死账户的币算销毁，所以这个数会慢慢变小。"
   },
   "mantle": {
    "en": "CoinGecko's 6.22 billion is not a cap: the project's docs state there is no hard cap, and the token contract lets its owner mint up to 2% a year (switched off for now).",
@@ -124,6 +124,10 @@
   "mochimo": {
    "en": "The maximum of 76,493,180 MCM was set under proof of work. The reward rule used since November 2026 states no end, so we do not repeat that number.",
    "zh": "76,493,180 MCM 的上限是工作量证明时期定的。2026 年 11 月起的出块奖励规则没有写终点，所以这里不再写这个数。"
+  },
+  "zcash": {
+   "en": "60% of transaction fees leave circulation and are paid out again later through block rewards (ZIP 235), so they do not count as burned.",
+   "zh": "交易手续费的 60% 会先移出流通，以后再通过区块奖励发出来（ZIP 235），所以不算销毁。"
   }
  }
 }

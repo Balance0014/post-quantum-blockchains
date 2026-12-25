@@ -37,6 +37,30 @@ test.describe('The post-quantum progress board', () => {
     await expect(page.locator('#mk-fix a')).toHaveAttribute('href', new RegExp(`/board/${lang}\\.png$`));
   });
 
+  test('The header menu has it: on a computer, a tablet and a phone, by pointer and by keyboard, and the menu still fits', async ({ page, u, lang, phone, browserName }) => {
+    const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'; // Safari steps through links with Option
+    const name = lang === 'zh' ? '进度榜' : 'Progress board';
+    for (const [w, h] of phone ? [[390, 844], [375, 560]] : [[1280, 800], [961, 700], [900, 600], [768, 1024], [844, 390]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(u('method/'));
+      const wide = w > 960;
+      const open = page.locator(wide ? '.ng-b[aria-controls="ng-tracker"]' : 'details.menu summary');
+      await open.focus();
+      await page.keyboard.press('Enter');
+      const list = page.locator(wide ? '#ng-tracker' : '#mnav');
+      const go = list.getByRole('link', { name, exact: true });
+      await expect(go, `${w}x${h}`).toBeVisible();
+      for (let i = 0; i < 12 && !(await go.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press(tab);
+      await expect(go, `${w}x${h}: the keyboard reaches it`).toBeFocused();
+      // every entry of the menu can be brought on screen: the longer list did not push any out
+      for (const a of await list.locator('a').all()) { await a.scrollIntoViewIfNeeded(); await expect(a, `${w}x${h}`).toBeInViewport({ ratio: 0.99 }); }
+    }
+    await page.locator(`#ng-tracker a, #mnav a`).filter({ hasText: name, visible: true }).first().click();
+    await expect(page).toHaveURL(/\/make\/\?k=board$/);
+    await drawn(page);
+    await expect(page.locator('[data-mk="kind"][data-v="board"]')).toHaveAttribute('aria-checked', 'true');
+  });
+
   test('Every chain has the same cells, all of the data, in letters a phone can show, with our address, the handle and the data date', async ({ page, u, lang }) => {
     await page.goto(u('make/?k=board'));
     await drawn(page);

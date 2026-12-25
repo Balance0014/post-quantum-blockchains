@@ -1,5 +1,5 @@
 {
- "about": "Posts on X per day naming a chain (days) and those that also talk about quantum (quantum_days), reposts left out; counted only, not read. History is kept and only appended (scripts/import_x_counts.py). The chain pages compare the 7 days ending at the newest date with the 7 days before and with 4 weeks earlier.",
+ "about": "Posts on X per day naming a chain (days) and those that also talk about quantum (quantum_days), reposts left out; counted only, not read. History is kept and only appended (scripts/import_x_counts.py). The chain pages compare the 7 days ending at the newest date most chains have a count for with the 7 days before and with 4 weeks earlier.",
  "source": "x/get_posts_counts_recent（公开 X 近7天按天计数，granularity=day）",
  "chains": {
   "raqcoin": {

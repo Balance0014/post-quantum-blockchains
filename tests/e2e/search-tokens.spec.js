@@ -33,4 +33,55 @@ test.describe('Search: tokens and near misses', () => {
     await box.press('Enter');
     await expect(page.locator('.nf-l:not([hidden]) .nf-r').first()).toContainText(lang === 'zh' ? '是代币，不是链' : 'is a token, not a chain');
   });
+
+  /* a name we have no page for: every box says so, gives the reason when the data has one, and links to the listing rules */
+  const CASES = [
+    ['Zzqx Coin', { en: 'We have no page for “Zzqx Coin”.', zh: '本站没有「Zzqx Coin」的页面。' }, { en: 'we have not listed it', zh: '本站还没有收录它' }],
+    ['lido dao', { en: 'Lido DAO (LDO) is a token, not a chain (governance token', zh: 'Lido DAO（LDO）是代币，不是链（治理代币' }, null], // outside the 25 biggest
+    ['vision', { en: 'Vision (VSN) has no page yet. Vision Chain is', zh: 'Vision（VSN）暂时没有页面。Vision Chain 是' }, null],
+  ];
+  const says = async (box, lang, [q, head, why]) => {
+    await expect(box, q).toContainText(head[lang]);
+    if (why) await expect(box, q).toContainText(why[lang]);
+    await expect(box.locator('a.nf-rules'), q).toHaveAttribute('href', new RegExp(`${lang === 'zh' ? '/zh' : ''}/listing/$`));
+  };
+  test('a pasted address is not repeated back, on the 404 page as in the other boxes', async ({ page, u, lang }) => {
+    const a = '0x' + 'ab12'.repeat(10);
+    await page.goto(u('no-such-page/'));
+    const nf = page.locator('.nf-l:not([hidden])');
+    await nf.locator('.nf-q input').fill(a);
+    await nf.locator('.nf-q input').press('Enter');
+    await expect(nf.locator('.nf-r')).toContainText(lang === 'zh' ? '这看起来是一个地址' : 'This looks like an address');
+    await expect(nf.locator('.nf-r')).not.toContainText('ab12');
+    await expect(nf.locator('.nf-r a')).toHaveAttribute('href', /quantum-address-check\/$/);
+  });
+
+  test('a name that is only near another coin\'s is said to have no page before the guess', async ({ page, u, lang }) => {
+    const no = lang === 'zh' ? '本站没有「QOM」的页面' : 'We have no page for “QOM”';
+    await page.goto(u(''));
+    await page.locator('#check-q').fill('QOM');
+    await expect(page.locator('#check-l .cl-none')).toContainText(no);
+    await expect(page.locator('#check-l [role="option"]').first()).toContainText('QoreChain');
+    await page.locator('#hd-check').click();
+    await page.locator('#fd-q').fill('QOM');
+    await expect(page.locator('#fd-l .cl-none')).toContainText(no);
+    await expect(page.locator('#fd-l [role="option"]').first()).toContainText('QoreChain');
+    await page.locator('#fd-q').fill('bitcion'); // a slip with one clear answer: just the answer
+    await expect(page.locator('#fd-l [role="option"]').first()).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
+    await expect(page.locator('#fd-l .cl-none')).toHaveCount(0);
+  });
+
+  test('the two home boxes, the header search and the 404 page say why there is no page', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    for (const k of CASES) { await page.locator('#q').fill(k[0]); await says(page.locator('#tbody tr.none'), lang, k); }
+    for (const k of CASES) { await page.locator('#check-q').fill(k[0]); await says(page.locator('#check-l .cl-none'), lang, k); }
+    await page.goto(u('chains/bitcoin/'));
+    await page.locator('#hd-check').click();
+    for (const k of CASES) { await page.locator('#fd-q').fill(k[0]); await says(page.locator('#fd-l .cl-none'), lang, k); }
+    await page.goto(u('no-such-page/'));
+    const nf = page.locator('.nf-l:not([hidden])');
+    for (const k of CASES) { await nf.locator('.nf-q input').fill(k[0]); await nf.locator('.nf-q input').press('Enter'); await says(nf.locator('.nf-r'), lang, k); }
+    await page.locator('.nf-l:not([hidden]) a.nf-rules').click();
+    await expect(page).toHaveURL(/\/listing\/$/);
+  });
 });

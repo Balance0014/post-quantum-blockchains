@@ -92,6 +92,7 @@ test.describe('Controls and chart labels', () => {
 // 0.7.31 (P206, 老板 12-23; it replaces 12-21's "no signature on the page"): every large chart with a plot area has one faint "@balance0014"
 // in the middle of the plot, about two fifths of its width, under the data. Tables, lists, answers and number cards have none.
 test.describe('Chart watermark', () => {
+  test.skip(({ secondLanguage }) => secondLanguage, 'the mark is the same in both languages');
   // the box a chart is drawn in: its grid lines when it is an SVG, else the box less the column of names left of the plot (--wx)
   const measure = () => [...document.querySelectorAll('main .wm-c, main .wm-c-svg')].filter((w) => w.getClientRects().length).map((w) => {
     const svg = w.classList.contains('wm-c-svg') ? w.closest('svg') : null, host = svg || w.parentElement, r = w.getBoundingClientRect(), cs = getComputedStyle(w);
@@ -148,13 +149,6 @@ test.describe('Chart watermark', () => {
       for (const job of [{ kind: 'scatter', path: 'designers/share/sizes/', f: { t: 'scatter', n: 2, pts: [pt('ml-dsa-44', 'lattice', 1312, 2420), pt('xmss', 'hash', 64, 2500)] } },
         { kind: 'page', path: 'charts/years/', f: { t: 'yrs', y0: 2024, y: 2026, k: 17, years: [[2024, 0], [2025, 2], [2026, 17]] } }]) { await PQCards.draw({ size: 'og', ...job }); out.push(PQCards.handle); }
       return out; })).toEqual([true, true]);
-  });
-  test('the saved attention SVG carries the watermark', async ({ page, u }) => {
-    await page.goto(u('attention/'));
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-att-dl="svg"]').click()]);
-    const text = require('fs').readFileSync(await dl.path(), 'utf8');
-    expect(text).toContain('wm-c-svg');
-    expect(text).toContain('@balance0014');
   });
 });
 

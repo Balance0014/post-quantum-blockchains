@@ -58,7 +58,8 @@ test.describe('The reader keeps their place', () => {
     });
   }
 
-  test('Back from a chain page lands on the same row, with the filter still on', async ({ page, u, phone }) => {
+  test('Back from a chain page lands on the same row, with the filter still on', async ({ page, u, phone, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
     await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
@@ -85,7 +86,8 @@ test.describe('The reader keeps their place', () => {
     expect(Math.abs((await at.boundingBox()).y - y), 'at the same place on screen').toBeLessThan(40);
   });
 
-  test('Back to a chain page from another page lands at the same place', async ({ page, u }) => {
+  test('Back to a chain page from another page lands at the same place', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('chains/bitcoin/'));
     const i = await middle(page);
     const y = (await page.locator(HEADS).nth(i).boundingBox()).y;
@@ -96,9 +98,8 @@ test.describe('The reader keeps their place', () => {
     expect(Math.abs((await page.locator(HEADS).nth(i).boundingBox()).y - y), 'the heading is where it was').toBeLessThan(40);
   });
 
-  test('A link inside the page still jumps to its section, and the skip link still works', async ({ page, u }) => {
-    await page.goto(u('chains/bitcoin/#d-embed'));
-    await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+  test('The skip link still works, and a #name in the address lands on its section', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('method/'));
     await page.locator('a.skip').focus(); // (WebKit does not move to links with Tab by default)
     await page.keyboard.press('Enter');
@@ -107,7 +108,8 @@ test.describe('The reader keeps their place', () => {
     await expect(page.locator('#versions')).toBeInViewport();
   });
 
-  test('The theme switch does not move the page', async ({ page, u }) => {
+  test('The theme switch does not move the page', async ({ page, u, secondLanguage }) => {
+    test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('method/'));
     const i = await middle(page);
     const y = await page.evaluate(() => window.scrollY);

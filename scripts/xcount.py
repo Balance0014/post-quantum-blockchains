@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Community talk on X, per chain (0.7.29): posts naming the coin (`days`) and those that also talk about quantum (`quantum_days`), one count a
 day, kept for ever in data/attention/x_community.json (only appended). The windows are the same for every chain: "this week" is the 7 days
-ending at the newest date in the file, "last week" the 7 days before, "a month ago" the 7 days ending 28 days before the newest date.
+ending at the newest date most chains have a count for (a few new chains counted a day further do not move it), "last week" the 7 days before, "a month ago" the 7 days ending 28 days before the newest date.
 A window counts only when all 7 of its days are on file; otherwise nothing is shown for it (never a 0)."""
 import datetime as dt
 import json
@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MOST = 0.8  # share of the chains on file that must have a count for a date before a window may end there
 MIN_DAYS = 5  # a run shorter than this is not shown
 MIN_BASE = 5  # last week needs at least this many posts before a percentage is shown
 
@@ -23,9 +24,12 @@ def load():
 
 
 def newest(doc):
-    """The newest date of any chain in the file, or None."""
-    ds = [x['date'] for c in doc.get('chains', {}).values() for k in ('days', 'quantum_days') for x in c.get(k, [])]
-    return max(ds) if ds else None
+    """The newest date for which at least MOST of the chains on file have a count, or None. Chains are counted twice a week, a newly listed
+    chain on its own day: when 8 chains had one day more (0.7.36), the window moved to that day and the other 97 chains lost their numbers."""
+    have = [{x['date'] for x in c.get('days', [])} for c in doc.get('chains', {}).values()]
+    have = [h for h in have if h]
+    full = [d for d in set().union(*have) if sum(d in h for h in have) >= MOST * len(have)] if have else []
+    return max(full) if full else None
 
 
 def window_sum(days, end, back=0):

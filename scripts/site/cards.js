@@ -13,16 +13,21 @@
 "use strict";
 (function () {
   const SIZES = { og: [1200, 630], x: [1200, 675], tg: [1080, 1080], board: [1080, 1440] }; /* board: 3:4, the tallest a post on X shows whole */
-  const C = { bg: "#0d0c15", ink: "#f3f2fa", ink2: "#cbc8dc", bold: "#ffffff", foot: "#b9b5cf", label: "#a19db8", dark: "#211f30", lit: ["#8d7cf0", "#5a4bb0"], idle: "#3a3658", tile: "#1b1928", tileOn: "#123527" };
-  const TONE = { no: ["#ffb066", "#b5651f"], yes: ["#54e0a0", "#1f8f5e"], v: ["#b9adff", "#6a5bd0"] };
-  const LOGO = [["#5a4d9c", 5], ["#6f5dc2", 9], ["#8873e0", 13], ["#a596f4", 17], ["#c5bcfd", 21], ["#ece8ff", 26]];
+  const DARK = { bg: "#0d0c15", ink: "#f3f2fa", ink2: "#cbc8dc", bold: "#ffffff", foot: "#b9b5cf", label: "#a19db8", dark: "#211f30", lit: ["#8d7cf0", "#5a4bb0"], idle: "#3a3658", tile: "#1b1928", tileOn: "#123527" };
+  const TONE_D = { no: ["#ffb066", "#b5651f"], yes: ["#54e0a0", "#1f8f5e"], v: ["#b9adff", "#6a5bd0"] };
+  const LOGO_D = [["#5a4d9c", 5], ["#6f5dc2", 9], ["#8873e0", 13], ["#a596f4", 17], ["#c5bcfd", 21], ["#ece8ff", 26]];
+  /* 0.7.37: the light card (the two styles that offer it: said, steps), from the site's own light colours (style.css :root) */
+  const LIGHT = { bg: "#ffffff", ink: "#14131f", ink2: "#363448", bold: "#14131f", foot: "#4d4c5f", label: "#4d4c5f", dark: "#e9e9f1", lit: ["#7561d1", "#5530be"], idle: "#c9c8d6", tile: "#f2f2f7", tileOn: "#dff3e8" };
+  const TONE_L = { no: ["#8a4b08", "#c9771f"], yes: ["#146c40", "#2f9d68"], v: ["#5935be", "#8f7ee6"] };
+  const LOGO_L = [["#d3ccf6", 5], ["#bcb3e9", 9], ["#9789df", 13], ["#7561d1", 17], ["#5530be", 21], ["#330e7d", 26]];
+  let C = DARK, TONE = TONE_D, LOGO = LOGO_D; /* set for each image (draw) */
   const FONT = '"Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
   const zh = () => lang === "zh";
   const byId = () => { if (!byId.m) byId.m = new Map((D.chains || []).map((c) => [c.id, c])); return byId.m; };
   const chainOf = (id) => byId().get(id) || (D.watch || []).find((c) => c.id === id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
-  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, BOARD = null, MARKED = false; /* BOARD: the rows a board or a list of changes shows, ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
+  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null, BOARD = null, MARKED = false, ALT = ""; /* ALT: the image in words, for a screen reader (said, steps); BOARD: the rows a board or a list of changes shows, ECO: what the ecosystem map showed, MARKED: a chart was drawn with the handle in it, for the tests */
   /* no text under 24 px on a 1200-px wide image, the same share of the width on the square */
   const floorOf = (W) => Math.round(24 * W / 1200);
   const RUN = FONT.replace('"Space Grotesk", ', ""); /* running text on the board: Noto Sans SC's Latin letters are narrower, so the text can be larger */
@@ -89,6 +94,8 @@
       best = nx; }
     return best[n] && best[n][1].map(([i, j]) => line(i, j));
   }
+  /* 「12 月 25 日」 stays on one line (the pairs of said) */
+  const wholeDays = (toks) => toks.reduce((o, t) => { const p = o[o.length - 1], end = p && p.map((q) => q[0]).join(""); if (p && /月\s*$/.test(end) && /^(?:\s+$|\d)/.test(t[0][0])) o[o.length - 1] = [...p, ...t]; else o.push(t); return o; }, []);
   /* the lines of a marked text at a width; null when a word is wider than the width */
   function flow(x, src, maxW, sty0, full) { /* full: running text, each line as full as it goes (a headline's lines are evened out) */
     const memo = new Map(), sty = (m) => { if (!memo.has(m)) memo.set(m, sty0(m)); return memo.get(m); };
@@ -97,7 +104,7 @@
       if (cur.length) ls.push(trimEnd(cur)); return ls; };
     const out = []; let open = "";
     for (const para of String(src).split("\n")) {
-      const toks = pieces(para, sty, open); open = toks.open; let ls = at(toks, maxW);
+      let toks = pieces(para, sty, open); open = toks.open; if (full === 2) toks = wholeDays(toks); let ls = at(toks, maxW);
       if (ls.some((l) => widthOf(x, l) > maxW + 0.5)) return null;
       if (ls.length > 1 && !full) ls = even(x, toks, maxW, ls.length) || ls;
       out.push(...ls);
@@ -124,12 +131,13 @@
   }
   const iconSrc = (c) => c && c.icon ? `${D.base}assets/icons/${c.id}.png` : null;
   /* a dark mark on a transparent ground (Ethereum, Algorand) would vanish on the dark card: it gets a light ground */
-  const DIM = new Map();
+  const DIM = new Map(), PALE = new Map(); /* PALE: the other way round, a white mark on a transparent ground, for the light card */
   function dim(id, i) {
     if (!i || DIM.has(id)) return; const n = 32, c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"); x.drawImage(i, 0, 0, n, n);
     const d = x.getImageData(0, 0, n, n).data; let a = 0, l = 0, r = 0;
     for (let k = 0; k < d.length; k += 4) { a += d[k + 3]; l += d[k + 3] * (0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]) / 255; const q = k / 4; if (d[k + 3] > 40) r = Math.max(r, Math.abs(q % n - n / 2 + 0.5), Math.abs(Math.floor(q / n) - n / 2 + 0.5)); }
     DIM.set(id, a < 0.75 * 255 * n * n && l / (a || 1) < 0.42 ? Math.max(0.5, (r + 0.5) * 2 / n) : 0); /* how much of the file the mark fills */
+    PALE.set(id, a < 0.75 * 255 * n * n && l / (a || 1) > 0.8 ? Math.max(0.5, (r + 0.5) * 2 / n) : 0);
   }
   const IC = new Map(); /* the icons this image needs, loaded before it is drawn */
   /* a chain's mark, round or as a rounded square; a chain without an icon shows its ticker, or its first letter when the
@@ -140,6 +148,7 @@
     if (grey && "filter" in x) x.filter = "grayscale(1)";
     if (grey) x.globalAlpha = 0.6;
     if (i && DIM.get(id)) { x.fillStyle = "#e6e3f5"; x.fillRect(X, Y, s, s); const k = s * 0.66 / DIM.get(id); x.drawImage(i, X + (s - k) / 2, Y + (s - k) / 2, k, k); }
+    else if (i && C === LIGHT && PALE.get(id)) { x.fillStyle = "#1c1630"; x.fillRect(X, Y, s, s); const k = s * 0.66 / PALE.get(id); x.drawImage(i, X + (s - k) / 2, Y + (s - k) / 2, k, k); }
     else if (i) x.drawImage(i, X, Y, s, s);
     else {
       x.fillStyle = "#39345c"; x.fillRect(X, Y, s, s); const tk = ((c && (c.ticker || c.name)) || nm || "?").toUpperCase();
@@ -620,6 +629,145 @@
       Y += RH + 8; });
     BOARD = { px: L2.px, rows: L2.rows.map((r, i) => ({ id: r.id, name: r.n, line: L2.ls[i].map((l) => l.map((p) => p[0]).join("")).join(" ") })) }; rest();
   }
+  /* ---------- 0.7.37: what the project said, and what the original sources show ----------
+     Each pair is one row: the project's words with their day on the left, what we found on the right under one of five short verdicts,
+     each with a sign of its own shape (never colour alone). One text size for all rows, the largest that fits */
+  const words = (l) => l.map((p) => p[0]).join("");
+  function sign(x, k, cx, cy, r, col) {
+    x.save(); x.lineWidth = r * 0.3; x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = col; x.fillStyle = col; x.beginPath();
+    if (k === "ok") { x.arc(cx, cy, r, 0, 7); x.fill(); x.strokeStyle = C.bg; x.beginPath(); x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.1, cy + r * 0.38); x.lineTo(cx + r * 0.48, cy - r * 0.34); x.stroke(); }
+    else if (k === "off") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx - r * 0.4, cy + r * 0.04); x.lineTo(cx - r * 0.08, cy + r * 0.34); x.lineTo(cx + r * 0.42, cy - r * 0.3); x.stroke(); }
+    else if (k === "limit") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.arc(cx, cy, r * 0.34, 0, 7); x.fill(); }
+    else if (k === "part") { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx, cy - r * 0.86); x.arc(cx, cy, r * 0.86, -Math.PI / 2, Math.PI / 2, true); x.fill(); }
+    else if (k === "plan") { x.setLineDash([r * 0.5, r * 0.62]); x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); }
+    else { x.arc(cx, cy, r * 0.86, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx - r * 0.36, cy); x.lineTo(cx + r * 0.36, cy); x.stroke(); }
+    x.restore();
+  }
+  const maker = (x, by, X, Y, px) => { fnt(x, 500, px); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(by, X, Y); x.textAlign = "left"; return x.measureText(by).width; };
+  /* a last line of a word or two is evened out: the same number of lines, a little narrower */
+  const evened = (x, src, w, st) => { let l = flow(x, src, w, st, 2); if (!l || l.length < 2) return l; for (let k = 0.95; k > 0.6 && widthOf(x, l[l.length - 1]) < 0.4 * Math.max(...l.map((q) => widthOf(x, q))); k -= 0.05) { const m = flow(x, src, w * k, st, 2); if (!m || m.length > l.length) break; l = m; } return l; };
+  function saidCard(x, W, H, job, o) {
+    const en = !zh(), sq = H >= W, pad = sq ? 56 : 52, CW = W - pad * 2, fl = floorOf(W), R = o.fig.rows, n = R.length;
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H); foot(x, W, H, pad, job.path);
+    let y = sq ? 56 : 30; const by = job.by ? maker(x, job.by, W - pad, y + 14, fl) : 0;
+    const ic = sq ? 92 : 64, TW = CW - ic - 22, h = fitText(x, o.h, TW, sizesFrom(sq ? 56 : 48, 34, 2), en ? 1.12 : 1.22, sq ? (en ? 3 : 2) : 1, sq ? (en ? 180 : 140) : 70, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE.v[0] : C.ink, keep: m === "[" }))
+      || fitText(x, o.h, TW, sizesFrom(sq ? 48 : 36, fl + 2, 1), en ? 1.12 : 1.22, 2, sq ? 140 : 84, (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE.v[0] : C.ink }));
+    if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
+    if (by && pad + ic + 22 + widthOf(x, h.ls[0]) + 24 > W - pad - by) y += sq ? 34 : 26; /* the maker's name stands beside the headline where there is room, over it where there is not */
+    const hH = Math.max(ic, h.h); mark(x, o.fig.id, pad, y + (hH - ic) / 2, ic, false); drawLines(x, h.ls, pad + ic + 22, y + (hH - h.h) / 2 + h.px * (en ? 0.88 : 0.96), h.lh); if ("letterSpacing" in x) x.letterSpacing = "0px";
+    y += hH + (sq ? 40 : 14);
+    const gap = sq ? 20 : 24, hp = sq ? 30 : 26, IX = sq ? 22 : 20;
+    const yh = y + hp * 0.9; y += hp + (sq ? 16 : 9);
+    const bottom = H - (sq ? 122 : 92), g = sq ? 16 : 10, room = bottom - y - g * (n - 1), col = { ok: TONE.yes[0], off: TONE.no[0], part: TONE.v[0], limit: TONE.v[0], plan: TONE.no[0], none: C.label }; /* green only where nothing is held back: what is not on mainnet is amber, what holds in part violet */
+    let L2 = null;
+    for (const px of sizesFrom(sq ? 40 : 36, fl, 1)) { let tp = Math.max(fl, Math.min(px - 4, sq ? 30 : 27)); const lh = Math.round(px * (en ? 1.24 : 1.34)), pv = sq ? 18 : px > fl + 2 ? 12 : 9, st = () => ({ wt: 500, px, sp: 0, fam: RUN, fill: C.ink });
+      for (const part of [0.5, 0.46, 0.42, 0.54]) { /* what was found usually takes more words: its column is wider where that makes the text larger */
+      const w1 = Math.round((CW - gap) * part), w2 = CW - gap - w1; let hq = hp; for (; hq > fl; hq--) { fnt(x, 700, hq); if (x.measureText(o.fig.heads[0]).width <= w1 && x.measureText(o.fig.heads[1]).width <= w2) break; }
+      fnt(x, 700, hq); if (part !== 0.5 && x.measureText(o.fig.heads[0]).width > w1) continue; const ts = R.map((r) => [evened(x, r.s, w1 - IX * 2, st), evened(x, r.f, w2 - IX * 2, st)]); if (ts.some((a) => a.some((l) => !l))) continue;
+      for (; tp > fl; tp--) { fnt(x, 700, tp, 0, RUN); if (R.every((r) => x.measureText(r.v).width <= w2 - IX * 2 - tp * 0.88 - 10)) break; }
+      const hs = ts.map((a) => pv * 2 + tp + 6 + Math.max(a[0].length, a[1].length) * lh), tot = hs.reduce((a, b) => a + b, 0); if (tot > room) continue;
+      L2 = { px, tp, lh, pv, ts, hs, w1, w2, hq, left: (room - tot) / n }; break; }
+      if (L2) break; }
+    if (!L2) { CUTS.push(`said: the rows do not fit (${o.fig.id})`); return; }
+    const { w1, w2 } = L2, X2 = pad + w1 + gap; fnt(x, 700, L2.hq); if (x.measureText(o.fig.heads[0]).width > w1 + gap) CUTS.push(o.fig.heads[0]); x.fillStyle = C.label; text(x, o.fig.heads[0], pad, yh); text(x, o.fig.heads[1], X2, yh);
+    const extra = Math.min(L2.left, sq ? 60 : 34); y += Math.max(0, (L2.left - extra) * n / 3);
+    R.forEach((r, i) => { const RH = L2.hs[i] + extra, ty = y + L2.pv + extra / 2, c1 = col[r.k];
+      x.fillStyle = C.tile; rr(x, pad, y, w1, RH, 14); x.fill(); rr(x, X2, y, w2, RH, 14); x.fill();
+      x.save(); rr(x, X2, y, w2, RH, 14); x.clip(); x.fillStyle = c1; x.fillRect(X2, y, 6, RH); x.restore();
+      fnt(x, 500, L2.tp, 0, RUN); x.fillStyle = C.label; text(x, r.d, pad + IX, ty + L2.tp * 0.9);
+      const sr = L2.tp * 0.44; sign(x, r.k, X2 + IX + sr, ty + L2.tp * 0.56, sr, c1); fnt(x, 700, L2.tp, 0, RUN); x.fillStyle = c1; const tx = X2 + IX + sr * 2 + 10; if (x.measureText(r.v).width > w2 - (tx - X2) - IX) CUTS.push(r.v); text(x, r.v, tx, ty + L2.tp * 0.9);
+      L2.ts[i].forEach((ls, k) => drawLines(x, ls, (k ? X2 : pad) + IX, ty + L2.tp + 6 + L2.px * (en ? 0.92 : 0.98), L2.lh));
+      y += RH + g; });
+    BOARD = { px: L2.px, rows: R.map((r, i) => ({ said: L2.ts[i][0].map(words).join(en ? " " : ""), found: L2.ts[i][1].map(words).join(en ? " " : ""), k: r.k })) };
+    ALT = `${PQSay.plain(en ? o.h : o.h.replace(/\n/g, "："))}${en ? ". " : "。"}${R.map((r) => (en ? `${o.fig.heads[0]}, ${r.d}: ${r.s} ${o.fig.heads[1]}: ${r.v}. ${r.f}` : `${o.fig.heads[0]}，${r.d}：${r.s}${o.fig.heads[1]}：${r.v}。${r.f}`)).join(en ? " " : "")}`;
+  }
+  /* ---------- 0.7.37: several chains on one time axis ----------
+     A row per chain. A full dot is a step it has reached, on its day, with the step's name; an outlined, dashed one is a date the project or a
+     draft has named, as long as the time that date can mean (Q1 2027 is three months); the vertical line is the day of the data. Names that
+     would run into each other move apart and keep a thin line to their dot. Only days on record are drawn; nothing is placed by guess */
+  const dayFull = (d, now) => (!zh() || (d.slice(0, 4) === now.slice(0, 4) && d.length === 10) ? dayOf(d, now) : `${+d.slice(0, 4)} 年${d.length > 4 ? ` ${+d.slice(5, 7)} 月` : ""}${d.length > 7 ? ` ${+d.slice(8, 10)} 日` : ""}`);
+  const ymd = (d, end) => { const m = /^(\d{4})(?:-(\d\d))?(?:-(\d\d))?$/.exec(d); return Date.UTC(+m[1], m[2] ? +m[2] - 1 + (end && !m[3] ? 1 : 0) : end ? 12 : 0, m[3] ? +m[3] : 1) / 864e5 - (end && !m[3] ? 1 : 0); };
+  function stepsCard(x, W, H, job, o) {
+    const en = !zh(), sq = H >= W, pad = sq ? 60 : 52, CW = W - pad * 2, fl = floorOf(W), R = o.fig.rows, n = R.length, now = o.fig.d, F = o.fig;
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H); foot(x, W, H, pad, job.path);
+    let y = sq ? 54 : 34; const by = job.by ? maker(x, job.by, W - pad, y + 14, fl) : 0;
+    const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.02 : 0, fill: m === "[" ? TONE[o.tone][0] : C.ink, keep: m === "[" }), src = sq ? o.h : F.one; /* one line where the picture is wide */
+    const h = fitText(x, src, CW, sizesFrom(sq ? 58 : 48, 36, 2), en ? 1.12 : 1.22, sq ? 3 : 1, sq ? 190 : 66, hs) || fitText(x, src, CW, sizesFrom(sq ? 48 : 40, fl + 4, 2), en ? 1.12 : 1.22, sq ? 4 : 2, sq ? 210 : 98, hs);
+    if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
+    if (by && pad + widthOf(x, h.ls[0]) + 24 > W - pad - by) y += sq ? 34 : 26;
+    drawLines(x, h.ls, pad, y + h.px * (en ? 0.88 : 0.96), h.lh); if ("letterSpacing" in x) x.letterSpacing = "0px"; y += h.h + (sq ? 24 : 12);
+    /* the key */
+    const kp = sq ? 27 : 26, r0 = sq ? 13 : 11, goal = TONE.v[0], done = C.lit[0], yes = TONE.yes[0];
+    let kx = pad; const ky = y + kp * 0.52; fnt(x, 500, kp, 0, RUN);
+    const keyW = () => F.key.reduce((s, k) => s + r0 * 2 + 10 + x.measureText(k).width + 30, 0); if (keyW() > CW + 30) { fnt(x, 500, fl, -0.4, RUN); if (keyW() > CW + 30) CUTS.push(F.key.join(" ")); }
+    F.key.forEach((k, i) => { if (!i) { x.fillStyle = done; x.beginPath(); x.arc(kx + r0, ky, r0, 0, 7); x.fill(); } else if (i === 1) ring(kx + r0, kx + r0, ky, r0); else { nowLine(kx + r0, ky - r0 - 3, ky + r0 + 3); } x.fillStyle = C.ink2; text(x, k, kx + r0 * 2 + 10, y + kp * 0.88); kx += r0 * 2 + 10 + x.measureText(k).width + 30; });
+    if ("letterSpacing" in x) x.letterSpacing = "0px"; y += kp + (sq ? 22 : 12);
+    function ring(a, b, cy, r) { x.save(); x.lineWidth = 3; x.strokeStyle = goal; x.fillStyle = C.bg; x.setLineDash([6, 5]); x.beginPath(); x.arc(a, cy, r - 1.5, Math.PI / 2, Math.PI * 1.5); x.arc(b, cy, r - 1.5, -Math.PI / 2, Math.PI / 2); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+    function nowLine(X, a, b) { x.save(); x.strokeStyle = C.label; x.lineWidth = 2; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(X, a); x.lineTo(X, b); x.stroke(); x.restore(); }
+    const bottom = H - (sq ? 120 : 96), tk = sq ? 26 : 25, top = y, base = bottom - tk - 10, RH = (base - top) / n;
+    /* the names: beside the row in the landscape, over it in the square */
+    const sp = sq ? (n > 4 ? 25 : 28) : 26, mIc = 50, mp = 31; let LW = 0;
+    if (!sq) { for (const r of R) { fnt(x, 700, mp, -0.3); LW = Math.max(LW, x.measureText(r.n).width); fnt(x, 700, sp, 0, RUN); LW = Math.max(LW, x.measureText(r.w).width); } /* a name too long for one line takes two, at the smallest size; the column grows only when even that is too wide (a wider fallback font) */
+      const need = Math.max(...R.map((r) => { fnt(x, 700, fl, -0.3); const ws = r.n.split(" "); let best = x.measureText(r.n).width; for (let i = 1; i < ws.length; i++) best = Math.min(best, Math.max(x.measureText(ws.slice(0, i).join(" ")).width, x.measureText(ws.slice(i).join(" ")).width)); return best; }));
+      LW = Math.min(LW, Math.max(210, need - 12)) + mIc + 14 + 26; }
+    const X0 = pad + LW + r0 + 4, X1 = W - pad - r0 - 4;
+    /* the scale: from the first dot to the last day a goal can mean, with a little air */
+    const N0 = ymd(now), T0 = Math.min(...R.flatMap((r) => r.m.map((m) => ymd(m[1]))), ymd(now) - 300), T1 = Math.max(ymd(now) + 40, ...R.map((r) => r.g && !r.g.p ? ymd(r.g.b) : 0));
+    /* a chain that started years before the rest: the years before the last one share a quarter of the width, and the axis shows a break there */
+    const K = Date.UTC(+now.slice(0, 4), 0, 1) / 864e5, brk = K - T0 > 700 ? X0 + (X1 - X0) * 0.27 : 0, at = (t) => (!brk ? X0 + (t - T0) / (T1 - T0) * (X1 - X0) : t < K ? X0 + (t - T0) / (K - T0) * (brk - X0) : brk + (t - K) / (T1 - K) * (X1 - brk));
+    /* the years (the quarters where the whole span is short) */
+    const y0 = +new Date(T0 * 864e5).getUTCFullYear(), y1 = +new Date(T1 * 864e5).getUTCFullYear(), marks = [];
+    for (let q = y0; q <= y1; q++) { const t = Date.UTC(q, 0, 1) / 864e5; if (t >= T0 && t <= T1) marks.push([t, String(q)]); if (y1 - y0 < 3 || (brk && q >= +now.slice(0, 4))) { const t2 = Date.UTC(q, 6, 1) / 864e5; if (t2 >= T0 && t2 <= T1) marks.push([t2, en ? `Jul ${q}` : `${q} 年 7 月`]); } }
+    fnt(x, 500, tk, 0, RUN); let edge = Infinity; const used = [];
+    marks.sort((a, b) => a[0] - b[0]);
+    for (const [t, l] of marks.slice().reverse()) { const tw = x.measureText(l).width, L0 = Math.max(X0 - r0, Math.min(at(t) - tw / 2, W - pad - tw)); used.push([t, l, L0, L0 + tw + 22 <= edge]); if (L0 + tw + 22 <= edge) edge = L0; }
+    used.forEach(([, l, L0, show]) => { if (show) { x.fillStyle = C.label; text(x, l, L0, bottom - 2); } });
+    const out = [], boxes = []; /* boxes: the words, dots and bars the lines of the years and of today go behind */
+    R.forEach((r, i) => {
+      const Y = top + i * RH, on = r.s >= 4, tone = on ? TONE.yes[0] : TONE.no[0]; if (i) { x.fillStyle = C.dark; x.fillRect(pad, Y, CW, 2); }
+      /* one step smaller where the row is low (five chains); what is left over is shared out between the lines */
+      const kinds = sq ? [[46, 34, 28, 27, 13], [42, 32, 26, 25, 12], [36, 29, 24, 23, 11], [32, 27, fl, fl, 10]] : [[0, 0, 28, 25, 12], [0, 0, 26, fl, 11], [0, 0, fl, fl, 9]], need = sq ? 5 : 4;
+      const [nIc, np, lp0, gp0, r0] = kinds.find((k) => RH - k[0] - k[2] * 0.95 - k[4] * 2 - k[3] >= need * (sq ? 8 : 6)) || kinds[kinds.length - 1]; let lp = lp0; const gp = gp0;
+      const over = RH - nIc - lp * 0.95 - r0 * 2 - gp, sl = Math.max(2, Math.min(over / need, sq ? 16 : 12)), nY = Y + sl + Math.max(0, (over - sl * need) / 2), ly = nY + (sq ? nIc + sl : 0) + lp * 0.86, cy = ly + lp * 0.09 + sl + r0, gy = cy + r0 + sl + gp * 0.84;
+      /* who it is, and where it stands now */
+      if (sq) { mark(x, r.id, pad, nY, nIc, false); fnt(x, 700, np, -0.3); x.fillStyle = C.ink; text(x, r.n, pad + nIc + 14, nY + nIc / 2 + np * 0.35); boxes.push([pad, pad + nIc + 14 + x.measureText(r.n).width, nY, nY + nIc]); fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; x.textAlign = "right"; text(x, r.w, W - pad, nY + nIc / 2 + sp * 0.35); boxes.push([W - pad - x.measureText(r.w).width, W - pad, nY, nY + nIc]); x.textAlign = "left"; }
+      else { const nIc = mIc, my = Y + (RH - nIc) / 2; mark(x, r.id, pad, my, nIc, false); let p = mp; for (; p > fl; p--) { fnt(x, 700, p, -0.3); if (x.measureText(r.n).width <= LW - nIc - 40) break; } 
+        /* a name longer than the column takes two lines, broken between words, never cut */
+        const room = LW - nIc - 28, ws = r.n.split(" "); let n1 = ws.length; while (n1 > 1 && x.measureText(ws.slice(0, n1).join(" ")).width > room) n1--; const nl = [ws.slice(0, n1).join(" "), ws.slice(n1).join(" ")].filter(Boolean); if (nl.some((l) => x.measureText(l).width > room + 14)) CUTS.push(r.n);
+        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2; nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? mid - 17 + k * 25 : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + 33 : mid + sp + 1); }
+      if ("letterSpacing" in x) x.letterSpacing = "0px";
+      x.fillStyle = C.dark; rr(x, X0 - r0, cy - 2, X1 - X0 + r0 * 2, 4, 2); x.fill();
+      const said = []; let lx = null;
+      if (r.m.length) {
+        const ds = r.m.map(([l, d, k]) => ({ l, d, k, X: at(ymd(d)) })), last = ds[ds.length - 1]; lx = last.X;
+        x.fillStyle = done; if (ds.length > 1) { rr(x, ds[0].X, cy - 4, last.X - ds[0].X, 8, 4); x.fill(); boxes.push([ds[0].X, last.X, cy - 4, cy + 4]); }
+        /* labels: over their dots, moved apart where they would meet */
+        const lay = () => { fnt(x, 500, lp, 0, RUN); ds.forEach((d) => { fnt(x, 700, lp, 0, RUN); d.a = x.measureText(d.l).width + lp * 0.32; fnt(x, 500, lp, 0, RUN); d.w = d.a + x.measureText(dayFull(d.d, now)).width; d.p = Math.max(X0 - r0, Math.min(d.X - d.w / 2, X1 + r0 - d.w)); }); const G = 26;
+          for (let t = 0; t < 40; t++) for (let q = 1; q < ds.length; q++) { const o2 = ds[q - 1].p + ds[q - 1].w + G - ds[q].p; if (o2 > 0.5) { ds[q - 1].p = Math.max(X0 - r0, ds[q - 1].p - o2 / 2); ds[q].p = Math.min(X1 + r0 - ds[q].w, ds[q].p + o2 / 2); } }
+          for (let q = 1; q < ds.length; q++) ds[q].p = Math.max(ds[q].p, ds[q - 1].p + ds[q - 1].w + G);
+          ds[ds.length - 1].p = Math.min(ds[ds.length - 1].p, X1 + r0 - ds[ds.length - 1].w); for (let q = ds.length - 2; q >= 0; q--) ds[q].p = Math.min(ds[q].p, ds[q + 1].p - ds[q].w - G); return ds[0].p >= X0 - r0 - 1; };
+        while (!lay() && lp > fl) lp--; if (ds[0].p < X0 - r0 - 1) CUTS.push(`${r.n}: the steps do not fit`);
+        ds.forEach((d) => { const c1 = d.k >= 4 ? yes : done, off = d.X < d.p ? d.p - d.X : Math.max(0, d.X - d.p - d.w); if (off > 4 && off < 34) { /* further away a line would run flat under the words: their order and the colour of a step in use tell which is which */ const ex = d.X < d.p ? d.p + 8 : d.p + d.w - 8; x.strokeStyle = C.label; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ex, ly + 6); x.lineTo(d.X, cy - r0); x.stroke(); }
+          x.fillStyle = C.bg; x.beginPath(); x.arc(d.X, cy, r0 + 3, 0, 7); x.fill(); x.fillStyle = c1; x.beginPath(); x.arc(d.X, cy, r0, 0, 7); x.fill();
+          fnt(x, 700, lp, 0, RUN); x.fillStyle = d.k >= 4 ? yes : C.ink; x.fillText(d.l, d.p, ly); fnt(x, 500, lp, 0, RUN); x.fillStyle = C.ink2; x.fillText(dayFull(d.d, now), d.p + d.a, ly); TEXTS.push(`${d.l} ${dayFull(d.d, now)}`); said.push(`${d.l} ${dayFull(d.d, now)}`); boxes.push([d.p, d.p + d.w, ly - lp, ly + lp * 0.3], [d.X - r0 - 3, d.X + r0 + 3, cy - r0 - 3, cy + r0 + 3]); });
+      } else if (r.z) { fnt(x, 500, lp, 0, RUN); x.fillStyle = C.label; text(x, r.z, X0 - r0, ly); boxes.push([X0 - r0, X0 - r0 + x.measureText(r.z).width, ly - lp, ly + lp * 0.3]); said.push(r.z); }
+      /* under the line: the date it has published */
+      let gx = X1 + r0;
+      if (r.g) { const g = r.g; if (g.a) { const a = at(ymd(g.a)), b = Math.max(a, at(ymd(g.b, true))), A = Math.min(a + r0, X1), Bx = Math.max(A, Math.min(b - r0, X1));
+          if (lx != null && A - r0 > lx + r0) { x.save(); x.strokeStyle = goal; x.lineWidth = 3; x.setLineDash([6, 7]); x.beginPath(); x.moveTo(lx + r0 + 3, cy); x.lineTo(A - r0, cy); x.stroke(); x.restore(); }
+          ring(A, Bx, cy, r0); boxes.push([A - r0, Bx + r0, cy - r0, cy + r0]); gx = (A + Bx) / 2; }
+        let ok = false; const lim = X1 + r0 - (X0 - r0);
+        for (const t of g.t) { for (let p = gp; p >= fl && !ok; p--) { const l = flow(x, t, 9999, (m) => ({ wt: m === "[" ? 700 : 500, px: p, sp: 0, fam: RUN, fill: m === "[" ? goal : C.ink2 }), true); const tw = l && widthOf(x, l[0]); if (tw <= lim) { ok = true; const tx = Math.max(X0 - r0, Math.min(gx - tw / 2, X1 + r0 - tw)); drawLines(x, l, tx, gy, gp); boxes.push([tx, tx + tw, gy - gp, gy + gp * 0.3]); said.push(words(l[0])); } } if (ok) break; }
+        if (!ok) CUTS.push(`${r.n}: ${PQSay.plain(g.t[g.t.length - 1])}`); }
+      out.push({ id: r.id, name: r.n, step: r.w, lines: said });
+    });
+    /* the years and today, only in the gaps the words, dots and bars leave: no line runs through a word */
+    const gaps = (X, line) => { let a = top; for (const [, , b0, b1] of boxes.filter((b) => b[0] - 8 < X && b[1] + 8 > X).sort((p, q) => p[2] - q[2]).concat([[0, 0, base + 3, base]])) { if (b0 - 3 > a + 4) line(X, a, b0 - 3); a = Math.max(a, b1 + 3); } };
+    used.forEach(([t, , , show]) => { if (!brk || show) gaps(at(t), (X, a, b) => { x.strokeStyle = C.dark; x.lineWidth = 2; x.beginPath(); x.moveTo(X, a); x.lineTo(X, b); x.stroke(); }); });
+    gaps(at(N0), nowLine);
+    if (brk) { const by2 = base; x.save(); x.strokeStyle = C.label; x.lineWidth = 2; for (const q of [-4, 4]) { x.beginPath(); x.moveTo(brk + q - 5, by2 + 6); x.lineTo(brk + q + 5, by2 - 10); x.stroke(); } x.restore(); }
+    BOARD = { rows: out }; ALT = `${PQSay.plain(o.h)}${en ? ". " : "。"}${out.map((r) => (en ? `${r.name}, ${r.step}: ${r.lines.join("; ")}.` : `${r.name}，${r.step}：${r.lines.join("；")}。`)).join(en ? " " : "")}`;
+  }
   function scatterCard(x, W, H, job, o) {
     const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
@@ -649,7 +797,7 @@
   }
   function card(x, W, H, job) {
     if (job.rows) return rowsCard(x, W, H, job);
-    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o); if (o.fig && o.fig.k === "board") return boardCard(x, W, H, job, o); if (o.fig && o.fig.k === "rows") return changesCard(x, W, H, job, o);
+    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o); if (o.fig && o.fig.k === "board") return boardCard(x, W, H, job, o); if (o.fig && o.fig.k === "rows") return changesCard(x, W, H, job, o); if (o.fig && o.fig.k === "said") return saidCard(x, W, H, job, o); if (o.fig && o.fig.k === "tl") return stepsCard(x, W, H, job, o);
     const tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
@@ -720,7 +868,7 @@
   /* the tallest empty band between the first and the last thing drawn, as a share of the height (专页 12-10; the browser tests
      keep it under a limit for every image) */
   function band(x, W, H) {
-    const d = x.getImageData(0, 0, W, H).data, b = [13, 12, 21]; let first = -1, run = 0, max = 0;
+    const d = x.getImageData(0, 0, W, H).data, b = C === LIGHT ? [255, 255, 255] : [13, 12, 21]; let first = -1, run = 0, max = 0;
     for (let r = 0; r < H; r++) {
       let empty = true;
       for (let c = 0, i = r * W * 4; c < W; c += 2, i += 8) if (Math.abs(d[i] - b[0]) + Math.abs(d[i + 1] - b[1]) + Math.abs(d[i + 2] - b[2]) > 24) { empty = false; break; }
@@ -753,6 +901,7 @@
     const ids = job.rows ? [job.rows.chain] : idsOf(PQSay.of(job.f));
     /* the icons are fetched together, before drawing: drawn one by one they were fetched one by one (20 chains took 4 s) */
     await Promise.all([fonts(), ...ids.map(chainOf).filter(iconSrc).map((c) => img(iconSrc(c)).then((i) => { IC.set(c.id, i); dim(c.id, i); }))]);
+    const lt = job.theme === "light"; C = lt ? LIGHT : DARK; TONE = lt ? TONE_L : TONE_D; LOGO = lt ? LOGO_L : LOGO_D;
     const [W, H] = SIZES[job.size] || SIZES.og, cv = canvas || document.createElement("canvas");
     /* the web fonts come in slices by character range (Noto Sans SC in about a hundred), and a slice loads only when a
        character from it is first drawn: until then the canvas draws that character in a fallback font (12-10: 14 of 788
@@ -761,7 +910,7 @@
     const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
     for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false;
+      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false; ALT = "";
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
       await within(document.fonts.ready, Math.max(0, until - Date.now()));
@@ -771,10 +920,10 @@
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
     const empty = band(x, W, H);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, board: BOARD, handle: MARKED });
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO, board: BOARD, handle: MARKED, alt: ALT });
     return cv;
   }
-  const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },
+  const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...DARK, TONE: TONE_D }, light: { ...LIGHT, TONE: TONE_L }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();

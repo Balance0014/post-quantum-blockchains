@@ -354,7 +354,7 @@
      "date": "2027",
      "due": "default",
      "zh": "全部改为抗量子",
-     "en": "Full post-quantum security",
+     "en": "Fully post-quantum",
      "set_by": "team",
      "url": "https://quantum.starkware.co/roadmap",
      "checked": true,
@@ -815,7 +815,7 @@
      "en": "Researchers published a way to move to post-quantum keys without changing address."
     },
     "3": {
-     "date": "2026-11-24",
+     "date": "2026-11-26",
      "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
      "zh": "测试网打开 ML-DSA-65 账户。",
      "en": "ML-DSA-65 accounts were switched on on testnet."
