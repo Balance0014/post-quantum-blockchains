@@ -186,7 +186,7 @@ test.describe('Updates (/changes/)', () => {
     expect(pos.every((x) => x >= 0)).toBe(true);
     expect(pos, 'the stream, then the stage changes, then the corrections').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
     await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
-    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
+    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站改动（\d+\s处）$/ : /^Changes to this site’s records \(\d+\)$/);
     // the menus call it by the new name too
     const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
     expect(nav).toContain(lang === 'zh' ? '动态' : 'Updates');
