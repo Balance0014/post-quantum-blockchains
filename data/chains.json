@@ -50160,6 +50160,227 @@
    },
    "pq_code": null,
    "x_talk": []
+  },
+  {
+   "id": "jetsam",
+   "name": "Jetsam",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "JTM",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "Hash-preimage ownership proofs (FROST-GKR, FRI-Binius, Poseidon2b); no signature scheme",
+    "zh": "哈希原像所有权证明（FROST-GKR、FRI-Binius、Poseidon2b）；没有签名算法"
+   },
+   "algo_chips": [
+    "custom"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · TowerWalk (CPU)",
+    "zh": "工作量证明（PoW）· TowerWalk（CPU）"
+   },
+   "holder_can_use_today": {
+    "en": "Jetsam is post-quantum by default: a coin belongs to whoever knows a secret, and a spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+    "zh": "Jetsam 默认抗量子：谁知道一个秘密值，币就归谁；花费时带一份基于哈希的零知识证明，不用公钥签名。"
+   },
+   "agility": "unknown",
+   "note": {
+    "en": "The proof system, FROST-GKR, was designed by the Parano1d project, whose code Jetsam started from in 2026. Neither it nor the Poseidon2b hash is a NIST or IETF standard; \"NIST PQC Category 1\" is the project's own calculation. The project's security page says no independent audit has been published. Nodes identify each other with Ed25519; that key cannot spend coins. The bridge to Base is not post-quantum, as the project says: coins come back from Base on BLS12-381 signatures, and since block 73,920 (26 December 2026) minting wJTM on Base takes a proof plus 3 of 5 keys held by the team. Coins in a Jetsam wallet do not depend on the bridge; wJTM is an ordinary Base token.",
+    "zh": "证明系统 FROST-GKR 是 Parano1d 项目设计的，Jetsam 2026 年从它的代码改出来。它和 Poseidon2b 哈希都不是 NIST 或 IETF 标准；「NIST PQC Category 1」是项目自己算的。项目官网的说明页写明还没有公开过独立审计。节点之间用 Ed25519 认身份，这把钥匙花不了币。项目自己写明，通往 Base 的跨链桥不抗量子：币从 Base 转回来时靠 BLS12-381 签名；从第 73,920 个区块（2026-12-26）起，在 Base 上铸 wJTM 要一份证明，再加团队 5 把钥匙里的 3 把签名。Jetsam 钱包里的币不依赖这座桥；wJTM 是普通的 Base 代币。"
+   },
+   "four": {
+    "today": {
+     "en": "Jetsam is post-quantum by default: a coin belongs to whoever knows a secret, and a spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+     "zh": "Jetsam 默认抗量子：谁知道一个秘密值，币就归谁；花费时带一份基于哈希的零知识证明，不用公钥签名。"
+    },
+    "watch": {
+     "en": "The proof system, FROST-GKR, was designed by the Parano1d project, whose code Jetsam started from in 2026. Neither it nor the Poseidon2b hash is a NIST or IETF standard; \"NIST PQC Category 1\" is the project's own calculation. The project's security page says no independent audit has been published. Nodes identify each other with Ed25519; that key cannot spend coins. The bridge to Base is not post-quantum, as the project says: coins come back from Base on BLS12-381 signatures, and since block 73,920 (26 December 2026) minting wJTM on Base takes a proof plus 3 of 5 keys held by the team. Coins in a Jetsam wallet do not depend on the bridge; wJTM is an ordinary Base token.",
+     "zh": "证明系统 FROST-GKR 是 Parano1d 项目设计的，Jetsam 2026 年从它的代码改出来。它和 Poseidon2b 哈希都不是 NIST 或 IETF 标准；「NIST PQC Category 1」是项目自己算的。项目官网的说明页写明还没有公开过独立审计。节点之间用 Ed25519 认身份，这把钥匙花不了币。项目自己写明，通往 Base 的跨链桥不抗量子：币从 Base 转回来时靠 BLS12-381 签名；从第 73,920 个区块（2026-12-26）起，在 Base 上铸 wJTM 要一份证明，再加团队 5 把钥匙里的 3 把签名。Jetsam 钱包里的币不依赖这座桥；wJTM 是普通的 Base 代币。"
+    },
+    "can": {
+     "en": "Nothing to move: every JTM has been protected this way since the first block. Back up the wallet's master secret; the project has no recovery service.",
+     "zh": "没有需要迁移的币：从第一个区块起，JTM 都是这样保护的。请备份钱包的主秘密，项目不提供找回。"
+    },
+    "next": {
+     "en": "An independent audit of the proof system.",
+     "zh": "证明系统的独立审计。"
+    }
+   },
+   "stage_basis": {
+    "en": "On the live mainnet a coin is owned through a secret, and a spend carries a fresh hash-based zero-knowledge proof of it, with no public-key signature.",
+    "zh": "在运行的主网上，币靠一个秘密值持有，花费时附带一份新的哈希型零知识证明，不用公钥签名。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-09-03",
+    "basis": "genesis",
+    "event": {
+     "en": "Mainnet's first block after genesis, 16:48 UTC.",
+     "zh": "主网创世后的第一个区块，16:48 UTC。"
+    },
+    "source_url": "https://explorer.jetsamchain.com/#/block/1",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-09-03",
+    "text": "Mainnet starts, with proof-based ownership and no signatures from the first block.",
+    "zh": "主网启动，从第一个区块起就用证明确认所有权，没有签名。",
+    "pq": "usability",
+    "news": {
+     "en": "Jetsam launched its mainnet, a chain that proves ownership with quantum-resistant hash proofs, not signatures.",
+     "zh": "Jetsam 主网上线，这条链用抗量子的哈希证明而非签名证明所有权。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-09-03",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with proof-based ownership and no signatures from the first block.",
+     "zh": "主网启动，从第一个区块起就用证明确认所有权，没有签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.jetsamchain.com/#/block/1",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L273-L286"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "Jetsam launched its mainnet, a chain that proves ownership with quantum-resistant hash proofs, not signatures.",
+      "zh": "Jetsam 主网上线，这条链用抗量子的哈希证明而非签名证明所有权。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "jetsam-chain/jetsam at v1.7.4: README, CHANGES-FROM-UPSTREAM, docs/concepts/signatureless-ownership, consensus code",
+    "jetsamchain.com: home, security, roadmap and the bridge post of 23 December 2026",
+    "rpc.jetsamchain.com: jetsam_getChainInfo and jetsam_getBlockHeader for blocks 73,900 to 73,931, before and after the hard fork at 73,920",
+    "docs/protocol/economics.md still describes the parent project's issuance; the figures here come from the consensus code"
+   ],
+   "sources": [
+    "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L273-L286",
+    "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/docs/concepts/signatureless-ownership.md",
+    "https://jetsamchain.com/security/",
+    "https://github.com/jetsam-chain/jetsam/releases/tag/v1.7.4",
+    "https://jetsamchain.com/blog/five-keys-on-the-bridge/",
+    "https://jetsamchain.com/blog/two-chains-that-read-each-other/",
+    "https://jetsamchain.com/blog/no-curve-to-break/",
+    "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/jetsam_chain/src/consensus/development_allocation.rs#L11-L20",
+    "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/CHANGES-FROM-UPSTREAM.md"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://rpc.jetsamchain.com",
+     "steps": [
+      {
+       "url": "https://rpc.jetsamchain.com",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "jetsam_getChainInfo",
+        "params": []
+       },
+       "extract": {
+        "height": "result.height"
+       }
+      },
+      {
+       "url": "https://rpc.jetsamchain.com",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "jetsam_getBlockHeader",
+        "params": [
+         "{height:int}"
+        ]
+       },
+       "extract": {
+        "time": "result.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 180,
+    "block_interval_source": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/jetsam_chain/src/consensus/params.rs#L49",
+    "source_kind": "project",
+    "view_url": "https://explorer.jetsamchain.com/"
+   },
+   "code": {
+    "repo": "jetsam-chain/jetsam"
+   },
+   "last_reviewed": "2026-12-27",
+   "migration": {
+    "value": "native",
+    "en": "Jetsam spends have used hash-based zero-knowledge proofs of a secret since its first block in September 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 9 月第一个区块起，Jetsam 的花费就用基于哈希的零知识证明来证明掌握秘密，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L273-L286",
+    "grade": "primary",
+    "date": "2026-09-03"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project's security page says no independent audit has been published.",
+    "zh": "项目官网的说明页写明还没有公开过独立审计。",
+    "source_url": "https://jetsamchain.com/security/",
+    "grade": "primary"
+   },
+   "algo_note": {
+    "en": "The owner of a coin is the Poseidon2b hash of a 256-bit secret, and a spend proves knowledge of that secret. 10% of each block reward goes to a network fund and the developers until block 369,600; there was no premine.",
+    "zh": "币的所有者是一个 256 位秘密值的 Poseidon2b 哈希，花费时证明知道这个秘密。在第 369,600 个区块之前，每个区块奖励的 10% 归网络基金和开发方；没有预挖。"
+   },
+   "intro": {
+    "en": "Jetsam (JTM) is a proof-of-work layer-1 chain mined on ordinary processors, with a cap of 21 million coins. Its mainnet started in September 2026, with code taken from Parano1d; it is a separate network.",
+    "zh": "Jetsam（JTM）是用普通处理器挖矿的工作量证明一层链，上限 2,100 万枚。主网 2026 年 9 月上线，代码从 Parano1d 改出来，是另一个独立网络。"
+   },
+   "intro_sources": [
+    "https://jetsamchain.com/",
+    "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/CHANGES-FROM-UPSTREAM.md"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L273-L286",
+    "label": {
+     "en": "Jetsam README",
+     "zh": "Jetsam README"
+    },
+    "supports": "README: an address is the hash of a secret; a spend is a zero-knowledge proof of it, with no public key or transaction signature on the wire."
+   },
+   "sig_sets": [
+    {
+     "scheme": "FROST-GKR",
+     "family": "notsig",
+     "params": "FRI-Binius, Poseidon2b, GF(2^128)",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "First mainnet block, 2026-09-03",
+      "zh": "主网第一个区块，2026-09-03"
+     },
+     "break": null,
+     "source": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L307-L320",
+     "note": {
+      "en": "Not a signature scheme: a spend carries a fresh proof of a 256-bit secret's preimage. The proof system comes from Parano1d. Ed25519 only identifies nodes to each other.",
+      "zh": "不是签名算法：花费时带一份新的 256 位秘密值原像证明。证明系统来自 Parano1d。Ed25519 只用来认节点。"
+     },
+     "since_source": "https://explorer.jetsamchain.com/#/block/1"
+    }
+   ],
+   "agility_note": null,
+   "pq_code": null,
+   "x_talk": []
   }
  ],
  "not_listed_reasons": {

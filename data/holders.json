@@ -4690,5 +4690,41 @@
    "en": "ML-DSA-65",
    "zh": "ML-DSA-65"
   }
+ },
+ "jetsam": {
+  "today": {
+   "en": "Jetsam is post-quantum by default: a coin belongs to whoever knows a secret, and a spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+   "zh": "Jetsam 默认抗量子：谁知道一个秘密值，币就归谁；花费时带一份基于哈希的零知识证明，不用公钥签名。"
+  },
+  "signal": {
+   "en": "Watch for an independent audit of the proof system.",
+   "zh": "关注证明系统的独立审计。"
+  },
+  "action": {
+   "en": "Nothing to move: every JTM has been protected this way since the first block. Back up the wallet's master secret; the project has no recovery service.",
+   "zh": "没有需要迁移的币：从第一个区块起，JTM 都是这样保护的。请备份钱包的主秘密，项目不提供找回。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "A spend carries a hash-based proof of a secret, not a signature; the proof design is Parano1d's.",
+   "zh": "花费时附带基于哈希的秘密证明，不是签名；证明的设计来自 Parano1d。"
+  },
+  "signs": {
+   "en": "Hash-based ownership proofs, no signature",
+   "zh": "基于哈希的所有权证明，没有数字签名"
+  },
+  "classic": null,
+  "calls": [
+   {
+    "date": "2026-12-24",
+    "by": {
+     "zh": "Jetsam 开发者",
+     "en": "The Jetsam developers"
+    },
+    "en": "wJTM on Base is moving to a new contract. They say holders have nothing to do, since balances are re-created at the same addresses, and ask them not to burn old wJTM until the switch is complete.",
+    "zh": "Base 上的 wJTM 正在换新合约。他们说持币人不用操作，余额会按原地址重新发到新合约；切换完成前，请大家不要销毁旧 wJTM。",
+    "url": "https://github.com/jetsam-chain/jetsam/releases/tag/v1.7.4"
+   }
+  ]
  }
 }

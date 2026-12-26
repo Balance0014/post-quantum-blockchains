@@ -4773,6 +4773,34 @@
      "quote": "Fees go to the miner of the block."
     }
    ]
+  },
+  "jetsam": {
+   "name": "Jetsam",
+   "basis": "fetched",
+   "checked_at": "2026-12-27",
+   "consensus": "PoW",
+   "consensus_detail": "TowerWalk proof of work for ordinary processors",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "Seven halvings by block height; the reward ends at block 3,467,664. The state-growth part of fees is burned.",
+   "evidence": [
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/CHANGES-FROM-UPSTREAM.md",
+     "quote": "21 000 000 JTM, hard-capped"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/jetsam_chain/src/consensus/fees.rs#L13-L14",
+     "quote": "scales with current occupancy and is burned by"
+    },
+    {
+     "field": "consensus",
+     "url": "https://jetsamchain.com/",
+     "quote": "Mined by ordinary computers, no special hardware"
+    }
+   ]
   }
  }
 }

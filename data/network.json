@@ -4460,6 +4460,33 @@
     "last_commit": "2026-12-26"
    },
    "status": "ok"
+  },
+  "jetsam": {
+   "threshold_min": 18,
+   "block": {
+    "ok": true,
+    "height": 73931,
+    "time_utc": "2026-12-26T23:23:40Z",
+    "queried_at_utc": "2026-12-26T23:29:20Z",
+    "age_minutes": 5.7,
+    "source": "https://rpc.jetsamchain.com",
+    "reads": 2,
+    "heights_seen": [
+     73931
+    ]
+   },
+   "code": {
+    "repo": "jetsam-chain/jetsam",
+    "release": "v1.7.4",
+    "release_date": "2026-12-24",
+    "prerelease": false,
+    "branch": "master",
+    "commits_90d": 604,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-26T23:29:41Z",
+    "last_commit": "2026-11-27"
+   },
+   "status": "ok"
   }
  }
 }
