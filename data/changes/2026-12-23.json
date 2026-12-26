@@ -2,7 +2,7 @@
  "date": "2026-12-23",
  "kind": "corrections",
  "version": "0.7.30",
- "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol. The chains added that day have one row each.",
+ "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Not written by the patrol. The chains added that day have one row each.",
  "title": {
   "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish; 7 chains added (Sonic, NEO, Zano, Mina, Kusama, BTX, Midstate), 97 to 104",
   "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，比特币 SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正；新增 Sonic、NEO、Zano、Mina、Kusama、BTX、Midstate 7 条链，链数由 97 变为 104"

@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "kind": "corrections",
  "version": "0.7.20",
- "about": "A project entering the pending-listing list, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
+ "about": "A project entering the pending-listing list, being listed or being removed is one row here, with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
  "title": {
   "en": "Listing rule changes to three tests: 8 projects are listed; the chain count goes from 88 to 96",
   "zh": "收录规则改为三项检验：8 个项目正式收录；链数由 88 变为 96"

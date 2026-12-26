@@ -6,8 +6,32 @@
   "en": "Corrections from a second reading: {n} chains",
   "zh": "重读后的更正：{n} 条链"
  },
- "about": "Thirty chains were read again, sentence by sentence, against their sources by a reader who had not written them; each point below was then opened at its source once more. Written by hand, not by the patrol.",
+ "about": "Thirty chains were read again, sentence by sentence, against their sources by a reader who had not written them; each point below was then opened at its source once more. Not written by the patrol.",
  "chains": [
+  {
+   "chain": "arweave",
+   "short": {
+    "en": "stage 0 to 1: a post-quantum hard fork is planned",
+    "zh": "阶段 0 升为 1：计划用硬分叉换抗量子签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: the founder set out the core team's plan on X on 12 December. We had missed the post.",
+     "zh": "阶段 0 升为 1：创始人 12 月 12 日在 X 上公布计划，我们此前漏看了。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 12 December 2026 row: a hard fork, hash-based signatures for wallets, no date.",
+     "zh": "补上 2026-12-12 一行：硬分叉，钱包用基于哈希的签名，没有日期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 12 December 2026.",
+     "zh": "现为 2026-12-12。"
+    }
+   ]
+  },
   {
    "chain": "sui",
    "short": {
@@ -243,10 +267,20 @@
   {
    "chain": "injective",
    "short": {
-    "en": "its website's page added",
-    "zh": "补上官网专页"
+    "en": "stage 1 dated from 4 December",
+    "zh": "阶段 1 提前到 12 月 4 日"
    },
    "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 4 December 2026, the day Injective's official account named ML-DSA-65 for accounts and consensus. We had shown 23 December.",
+     "zh": "到阶段 1 的日期改为 2026-12-04：Injective 官方号那天写明账户和共识打算用 ML-DSA-65。此前写的是 12-23。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: that statement.",
+     "zh": "补上 2026-12-04：这份声明。"
+    },
     {
      "field": "source",
      "en": "Added Injective's own page on its post-quantum work: ML-DSA-65 for accounts and validators, key changes that keep the address, no date.",
@@ -276,14 +310,19 @@
   {
    "chain": "xdc-network",
    "short": {
-    "en": "what the first prototype did, and when",
-    "zh": "最早的原型做了什么"
+    "en": "day of stage 1; what the first prototype did",
+    "zh": "到阶段 1 的日期；最早的原型做了什么"
    },
    "items": [
     {
+     "field": "since",
+     "en": "Stage 1 now dates from 5 July 2025, the day the Falcon branch became public. We had used 28 June, the date written in its first commit.",
+     "zh": "到阶段 1 的日期改为 2025-07-05，也就是 Falcon 代码分支公开的那天。此前用的 06-28 是第一次提交里写的日子。"
+    },
+    {
      "field": "note",
-     "en": "The branch of 28 June 2025 began with tests of Falcon; signing of blocks came on 5 July and of votes on 23 July. We had written as if all of it was there on the first day.",
-     "zh": "2025-06-28 的代码分支一开始只是试用 Falcon；7 月 5 日才能签区块，7 月 23 日才能签投票。此前写得像第一天就都有了。"
+     "en": "On that day the branch signed blocks; the signing of votes came on 28 July. We had written as if all of it was there from the start.",
+     "zh": "公开当天能签的是区块，投票的部分 7 月 28 日才加入。此前写得像一开始就都有了。"
     }
    ]
   },
@@ -315,8 +354,8 @@
    "items": [
     {
      "field": "note",
-     "en": "What holders can do now says what OKX's CEO said on 23 December 2026: anyone can create a post-quantum wallet on X Layer with OKX Wallet. We had written that we found nothing about such accounts. We have not confirmed one on chain, and the stage stays at 2.",
-     "zh": "「持币人能做什么」写明 OKX 的 CEO 2026-12-23 的说法：任何人都可以用 OKX 钱包在 X Layer 建抗量子钱包。此前写的是没有找到这类账户的消息。我们还没在链上核实到，阶段仍是 2。"
+     "en": "What holders can do now gives both statements from OKX: its CEO said on 23 December 2026 that OKX Wallet can create post-quantum wallets on X Layer, and the wallet's own account said on 24 December that it was still preparing this. We have found none on chain, and the stage stays at 2.",
+     "zh": "「持币人能做什么」把 OKX 的两种说法都写上：CEO 2026-12-23 说用 OKX 钱包能在 X Layer 建抗量子钱包，OKX 钱包官方号 12-24 说还在准备。我们在链上还没找到，阶段仍是 2。"
     },
     {
      "field": "timeline",
@@ -327,6 +366,25 @@
      "field": "stage",
      "en": "The reason for stage 1 now says that node release v0.0.8 of 11 December 2026 already carried the code.",
      "zh": "到阶段 1 的理由补上：2026-12-11 的节点版本 v0.0.8 已带代码。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "PQ Registry dated one day earlier",
+    "zh": "PQ Registry 的日期提前一天"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "PQ Registry now carries 17 December 2026, the day Arc and Circle announced on X that it was live. We had used the date on Circle's blog post, 18 December.",
+     "zh": "PQ Registry 上线的日期改为 2026-12-17，Arc 和 Circle 当天在 X 上宣布。此前用的是 Circle 博客上写的 12-18。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 December 2026.",
+     "zh": "现为 2026-12-17。"
     }
    ]
   }

@@ -2,7 +2,7 @@
  "date": "2026-12-26",
  "kind": "corrections",
  "version": "0.7.42",
- "about": "Events of 2022 to 2026 that outside outlets had reported and our timelines lacked; each was read at its source. Written by hand, not by the patrol.",
+ "about": "Events of 2022 to 2026 that outside outlets had reported and our timelines lacked; each was read at its source. Not written by the patrol.",
  "title": {
   "en": "Events our timelines had missed: {n} chains",
   "zh": "进展里漏记的事：补了 {n} 条链"
@@ -60,8 +60,8 @@
   {
    "chain": "ethereum",
    "short": {
-    "en": "three missing events added",
-    "zh": "补上 3 件漏记的事"
+    "en": "four missing events added",
+    "zh": "补上 4 件漏记的事"
    },
    "items": [
     {
@@ -83,6 +83,11 @@
      "field": "latest",
      "en": "The latest step is now that draft.",
      "zh": "最新一步改为这份草案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 23 January 2026: the Ethereum Foundation forms a Post Quantum team and makes the work a top strategic priority.",
+     "zh": "补上 2026-01-23：以太坊基金会成立抗量子团队，并列为最高战略重点。"
     }
    ]
   },
@@ -457,6 +462,34 @@
      "field": "latest",
      "en": "The latest step is now that wallet.",
      "zh": "最新一步改为这个钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "vechain",
+   "short": {
+    "en": "its official account on listing its cryptography",
+    "zh": "官方号说在清点用到的密码"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added what VeChain's official account said on 4 December 2026: the team is listing every place it uses cryptography. There is no plan or code, so the stage stays 0.",
+     "zh": "补上唯链官方号 2026-12-04 说的话：团队正在清点每一处用到密码的地方。没有计划和代码，阶段仍为 0。"
+    }
+   ]
+  },
+  {
+   "chain": "bitway",
+   "short": {
+    "en": "joined a joint statement",
+    "zh": "加入一份联合声明"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Added what Bitway's official account said on 5 December 2026: it joined YZi Labs' joint statement on cryptography in the quantum era. It is not a plan, so the stage stays 0.",
+     "zh": "补上 Bitway 官方号 2026-12-05 说的话：它加入了 YZi Labs 关于量子时代密码的联合声明。这不是计划，阶段仍为 0。"
     }
    ]
   }

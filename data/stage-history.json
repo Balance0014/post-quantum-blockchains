@@ -9,7 +9,7 @@
    "version": "1.0",
    "date": "2026-11-27",
    "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; no script changes a stage), with three evidence grades.",
-   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；程序不会自动改阶段），以及三级证据分级。",
+   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；程序不调整阶段），以及三级证据分级。",
    "rerated": []
   },
   {
@@ -711,6 +711,16 @@
     "en": "Raised from 1 to 2: a chain without a proposal process reaches stage 2 with its core team's specification. Its network rules, public since 16 December, name ML-DSA-87. We had not applied that rule here.",
     "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 16 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
+   }
+  ],
+  "arweave": [
+   {
+    "date": "2026-12-26",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: on 12 December the founder set out a plan for a post-quantum hard fork, with no date.",
+    "zh": "由 0 升为 1：创始人 12 月 12 日公布抗量子硬分叉计划，没给日期。",
+    "source_url": "https://x.com/samecwilliams/status/2131803251028697140"
    }
   ]
  }

@@ -1777,8 +1777,8 @@
  },
  "x-layer": {
   "today": {
-   "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
-   "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
+   "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO said on 23 December that OKX Wallet can create post-quantum wallets on X Layer; the wallet's own account said a day later that it was still preparing this. We have found none on chain.",
+   "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 12 月 23 日说，用 OKX 钱包能在 X Layer 建抗量子钱包；OKX 钱包官方号第二天说还在准备。我们在链上还没找到。"
   },
   "signal": {
    "en": "Watch for accounts that sign with a post-quantum key. OKX Wallet says the explorer will label them; we have found none yet.",
@@ -1798,8 +1798,8 @@
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX's CEO says you can make a post-quantum wallet now; we have not confirmed it. No date for existing accounts.",
-   "zh": "OKX 的 CEO 说现在能建抗量子钱包，我们还没核实到；现有账户升级没有日期。"
+   "en": "No date: OKX's CEO says post-quantum wallets can be made now, but OKX Wallet says it is still preparing them.",
+   "zh": "没有日期：OKX 的 CEO 说现在就能建抗量子钱包，OKX 钱包官方号说还在准备。"
   }
  },
  "bitway": {
@@ -2615,17 +2615,17 @@
    "zh": "钱包默认用 RSA 签名，也支持 ECDSA（secp256k1）密钥。"
   },
   "signal": {
-   "en": "Watch for an Arweave proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Arweave 提到抗量子签名的提案或新版本。"
+   "en": "Watch for a written proposal that names the signature, or code in the node repository.",
+   "zh": "关注写明用哪种签名的提案，或节点代码库里出现代码。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Wallets sign with RSA or ECDSA, and we found no public post-quantum work.",
-   "zh": "钱包用 RSA 或 ECDSA 签名，也没找到公开的抗量子工作。"
+   "en": "Wallets sign with RSA or ECDSA. A post-quantum hard fork is planned, with no date, proposal or code yet.",
+   "zh": "钱包用 RSA 或 ECDSA 签名。计划硬分叉换抗量子签名，没有日期、提案和代码。"
   },
   "signs": {
    "en": "RSA by default; ECDSA (secp256k1) also supported",

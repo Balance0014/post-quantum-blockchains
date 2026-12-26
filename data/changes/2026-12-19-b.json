@@ -2,7 +2,7 @@
  "date": "2026-12-19",
  "kind": "corrections",
  "version": "0.7.22",
- "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Not written by the patrol.",
  "title": {
   "en": "Quantum Bitcoin pending listing, Nimiq listed, Aere Network note corrected",
   "zh": "Quantum Bitcoin 列入待收录，Nimiq 正式收录，Aere Network 说明更正"

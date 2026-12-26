@@ -2,7 +2,7 @@
  "date": "2026-12-25",
  "kind": "corrections",
  "version": "0.7.36",
- "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Written by hand, not by the patrol.",
+ "about": "What the patrol of 2026-12-24 brought up and we confirmed at the source on 2026-12-25. Not written by the patrol.",
  "title": {
   "en": "xCoin moves from pending to listed; QoreChain validators sign blocks with ML-DSA-65; Dash, Bittensor and Mercatura updated",
   "zh": "xCoin 从待收录转为已收录；QoreChain 验证者用 ML-DSA-65 签区块；达世币、Bittensor、Mercatura 有更新"
