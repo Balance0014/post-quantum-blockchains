@@ -65,6 +65,8 @@ test('every chain with sig_sets shows its table (or the one line when the list i
   const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
   const text = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length, c.sig_sets.length > 0 && c.sig_sets.every((r) => ['proposed', 'experimental', 'testnet'].includes(r.role))]);
+  // a project says its main network uses them and we could not confirm it (Canton Network, 0.7.42): the page says so, not "not enabled"
+  const claims = Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/steps.json'), 'utf8')).chains).filter(([, c]) => c.code && c.code.state === 'running_mainnet_not_verified').map(([id]) => id);
   expect(ids.length).toBeGreaterThan(20);
   for (const [id, n, notLive] of ids) {
     const html = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8');
@@ -82,7 +84,7 @@ test('every chain with sig_sets shows its table (or the one line when the list i
     expect(/class="[^"]*\bsigtab\b/.test(html), `${id}: no table`).toBe(true);
     const rows = [...html.matchAll(/<tr class="sig-r[^"]*"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1])));
     expect(rows.length, id).toBe(n);
-    if (notLive) expect(sum, id).toContain(lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
+    if (notLive) expect(sum, id).toContain(claims.includes(id) ? (lang === 'zh' ? '项目称主网已启用，我们尚未核实' : 'Reported live on mainnet; not confirmed by us') : lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
     if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
     expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
     // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
