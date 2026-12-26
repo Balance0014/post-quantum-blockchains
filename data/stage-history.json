@@ -330,6 +330,10 @@
   "mantra": {
    "date": "2026-12-26",
    "version": "0.7.43"
+  },
+  "lmeow": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
   }
  },
  "changes": {

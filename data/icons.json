@@ -541,6 +541,10 @@
   "mantra": {
    "github": "MANTRA-Chain",
    "src": "https://github.com/MANTRA-Chain.png"
+  },
+  "lmeow": {
+   "github": "legendarymath",
+   "src": "https://github.com/legendarymath.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

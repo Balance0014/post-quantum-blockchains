@@ -3783,5 +3783,28 @@
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
   }
+ },
+ "lmeow": {
+  "today": {
+   "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
+   "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+  },
+  "signal": {
+   "en": "Watch for an outside audit, and for mainnet reaching 90 days in a row on 23 March 2027.",
+   "zh": "关注外部审计，以及主网 2027 年 3 月 23 日能否连续运行满 90 天。"
+  },
+  "action": {
+   "en": "Coins on the LMEOW chain: nothing to move, signed with ML-DSA-65 since the first block. The Solana token of the same name does not have this protection.",
+   "zh": "LMEOW 链上的币不用动，从第一个区块起就用 ML-DSA-65 签名。Solana 上的同名代币没有这层保护。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "Native transfers use ML-DSA-65; the Solana token of the same name does not.",
+   "zh": "原生转账用 ML-DSA-65；Solana 上的同名代币不是。"
+  },
+  "signs": {
+   "en": "ML-DSA-65",
+   "zh": "ML-DSA-65"
+  }
  }
 }

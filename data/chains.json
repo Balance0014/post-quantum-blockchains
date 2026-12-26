@@ -49353,6 +49353,248 @@
      "zh": "节点代码仓是公开的，但主网 2026 年 12 月 24 日起运行的 v8.11.0-pre.1 是修补漏洞的版本，只发了程序。升级提案写明，源代码以后再公开。"
     }
    }
+  },
+  {
+   "id": "lmeow",
+   "name": "LMEOW",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "LMEOW",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-26",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "eligible_on": "2027-03-23",
+    "source": "https://explorer.lmeow.org/explorer/block/0",
+    "note": {
+     "en": "Only the coin on its own chain is signed with quantum-resistant ML-DSA-65; the Solana token of the same name is not. Mainnet started on 23 December 2026. Block data comes only from the project's own node and explorer.",
+     "zh": "只有自己链上的币用抗量子的 ML-DSA-65 签名，Solana 上的同名代币不是。主网 2026 年 12 月 23 日上线。区块数据只来自项目自己的节点和浏览器。"
+    }
+   },
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204) for every native transfer; SLH-DSA-SHAKE-192s (FIPS 205) held as a backup, not switched on",
+    "zh": "原生转账都用 ML-DSA-65（FIPS 204）；备用的 SLH-DSA-SHAKE-192s（FIPS 205）还没启用"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · Scrypt",
+    "zh": "工作量证明（PoW）· Scrypt"
+   },
+   "holder_can_use_today": {
+    "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
+    "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The Solana token of the same name uses Solana's ordinary signatures, as the project says, and is not quantum-resistant. The project swaps the two both ways. Tokens to coins: 2 for 1 in month 1, 3 for 1 in month 2, 4 for 1 from month 3. Coins to tokens: from 2 for 1 in month 1 to 6 for 1 from month 5. Coins are paid out of a reserve, first come, first served, until it is empty. The reserve is 50 billion LMEOW, 54% of the cap, made in block 0. One key controls it, and the chain sets no time lock. For the first 259,200 blocks, about 180 days, the team signs checkpoints that fix the chain's history. Of 61 blocks we sampled up to 26 December, 59 came from the project's own mining pool. The project says it has had no outside audit. Several coins share this name; this page is only about the chain of lmeow.org, which has published nothing about the others.",
+    "zh": "项目自己写明，Solana 上的同名代币用 Solana 的普通签名，不抗量子。两种币可以双向兑换：代币换币，第 1 个月 2 换 1，第 2 个月 3 换 1，第 3 个月起 4 换 1；币换代币，从第 1 个月 2 换 1 涨到第 5 个月起 6 换 1。换出去的币由储备支付，先到先得，发完为止。储备是第 0 个区块造出的 500 亿枚 LMEOW，占上限的 54%，由一把密钥控制，链上没有时间锁。前 259,200 个区块（约 180 天）由团队签检查点，固定链的历史。到 12 月 26 日我们抽查的 61 个区块里，59 个出自项目自己的矿池。项目写明还没有做过外部审计。同名的币有好几个，这里只说 lmeow.org 这条链；和别的同名币有没有关系，项目没有公开说明。"
+   },
+   "four": {
+    "today": {
+     "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
+     "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+    },
+    "watch": {
+     "en": "The Solana token of the same name uses Solana's ordinary signatures, as the project says, and is not quantum-resistant. The project swaps the two both ways. Tokens to coins: 2 for 1 in month 1, 3 for 1 in month 2, 4 for 1 from month 3. Coins to tokens: from 2 for 1 in month 1 to 6 for 1 from month 5. Coins are paid out of a reserve, first come, first served, until it is empty. The reserve is 50 billion LMEOW, 54% of the cap, made in block 0. One key controls it, and the chain sets no time lock. For the first 259,200 blocks, about 180 days, the team signs checkpoints that fix the chain's history. Of 61 blocks we sampled up to 26 December, 59 came from the project's own mining pool. The project says it has had no outside audit. Several coins share this name; this page is only about the chain of lmeow.org, which has published nothing about the others.",
+     "zh": "项目自己写明，Solana 上的同名代币用 Solana 的普通签名，不抗量子。两种币可以双向兑换：代币换币，第 1 个月 2 换 1，第 2 个月 3 换 1，第 3 个月起 4 换 1；币换代币，从第 1 个月 2 换 1 涨到第 5 个月起 6 换 1。换出去的币由储备支付，先到先得，发完为止。储备是第 0 个区块造出的 500 亿枚 LMEOW，占上限的 54%，由一把密钥控制，链上没有时间锁。前 259,200 个区块（约 180 天）由团队签检查点，固定链的历史。到 12 月 26 日我们抽查的 61 个区块里，59 个出自项目自己的矿池。项目写明还没有做过外部审计。同名的币有好几个，这里只说 lmeow.org 这条链；和别的同名币有没有关系，项目没有公开说明。"
+    },
+    "can": {
+     "en": "Coins on the LMEOW chain: nothing to move, signed with ML-DSA-65 since the first block. The Solana token of the same name does not have this protection.",
+     "zh": "LMEOW 链上的币不用动，从第一个区块起就用 ML-DSA-65 签名。Solana 上的同名代币没有这层保护。"
+    },
+    "next": {
+     "en": "90 days in a row on mainnet, reached on 23 March 2027 at the earliest.",
+     "zh": "主网连续运行满 90 天，最早 2027 年 3 月 23 日。"
+    }
+   },
+   "stage_basis": {
+    "en": "On its mainnet, live since 23 December 2026, a native LMEOW transfer is valid only with an ML-DSA-65 signature.",
+    "zh": "主网 2026 年 12 月 23 日上线，原生 LMEOW 转账只有带 ML-DSA-65 签名才有效。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-23",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block, 00:59 UTC.",
+     "zh": "创世区块，00:59 UTC。"
+    },
+    "source_url": "https://explorer.lmeow.org/explorer/block/0",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-23",
+    "text": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
+    "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+    "pq": "usability",
+    "news": {
+     "en": "LMEOW, a meme coin on its own chain, launched its mainnet with quantum-resistant ML-DSA-65 signatures.",
+     "zh": "有自己公链的 meme 币 LMEOW 主网上线，转账用抗量子的 ML-DSA-65 签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-23",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
+     "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.lmeow.org/explorer/block/0",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "LMEOW, a meme coin on its own chain, launched its mainnet with quantum-resistant ML-DSA-65 signatures.",
+      "zh": "有自己公链的 meme 币 LMEOW 主网上线，转账用抗量子的 ML-DSA-65 签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "legendarymath/lmeow at bd64f7a1: README, docs/HOW_IT_WORKS.md, src/core keys, tx, params, state, checkpoint, reward",
+    "lmeow.org: all 19 pages that open, read for promises of returns or referral rewards: none found; the public Telegram page shows one post, the group itself was not read",
+    "node.lmeow.org: status, blocks 0, 1 and one in every 76 up to 4,581, and the transfer in block 4,345",
+    "no classical signature that can spend native coins was found in src/core; the running node software gives no version, so it could not be matched to a commit"
+   ],
+   "sources": [
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L123-L130",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L7-L34",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L88-L125",
+    "https://lmeow.org/",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L136-L137",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/state.ts#L42-L55",
+    "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2",
+    "https://www.coingecko.com/en/coins/lmeow-2"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://node.lmeow.org/status",
+     "steps": [
+      {
+       "url": "https://node.lmeow.org/status",
+       "extract": {
+        "height": "height"
+       }
+      },
+      {
+       "url": "https://node.lmeow.org/block/{height}",
+       "extract": {
+        "time": "timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L121",
+    "source_kind": "project",
+    "view_url": "https://explorer.lmeow.org/explorer"
+   },
+   "code": {
+    "repo": "legendarymath/lmeow"
+   },
+   "last_reviewed": "2026-12-26",
+   "migration": {
+    "value": "native",
+    "en": "Native LMEOW transfers have been signed with ML-DSA-65 since the first block in December 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 12 月第一个区块起，原生 LMEOW 转账就用 ML-DSA-65 签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L7-L34",
+    "grade": "primary",
+    "date": "2026-12-23"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says it has had no outside audit.",
+    "zh": "项目写明还没有做过外部审计。",
+    "source_url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L126",
+    "grade": "primary"
+   },
+   "algo_note": {
+    "en": "An address is made from the hashes of 2 public keys, one for ML-DSA-65 and one for SLH-DSA. The first transfer from an address shows its ML-DSA-65 key on the chain.",
+    "zh": "一个地址由 2 把公钥的哈希组成，一把是 ML-DSA-65，一把是 SLH-DSA。地址第一次转出时，ML-DSA-65 公钥才在链上露出来。"
+   },
+   "intro": {
+    "en": "LMEOW is a proof-of-work meme coin with its own chain, mined with the same Scrypt puzzle as Dogecoin. Its mainnet started on 23 December 2026. A Solana token of the same name can be swapped for it; that token is not quantum-resistant.",
+    "zh": "LMEOW 是有自己公链的工作量证明 meme 币，挖矿算法和狗狗币一样是 Scrypt。主网 2026 年 12 月 23 日上线。Solana 上另有同名代币可以和它兑换，那个代币不抗量子。"
+   },
+   "intro_sources": [
+    "https://lmeow.org/",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L23-L43"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324",
+    "label": {
+     "en": "LMEOW node code: how a transfer is checked",
+     "zh": "LMEOW 节点代码：怎样验证转账"
+    },
+    "supports": "verifyTxSignature accepts an ML-DSA-65 signature; the backup types use SLH-DSA and are not switched on (params.ts: backupSwitchHeight null). state.ts checks the signature of every transaction before it changes a balance; a release from the reserve needs an ML-DSA-65 signature from the reserve address itself."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis, 2026-12-23",
+      "zh": "主网创世，2026-12-23"
+     },
+     "since_date": "2026-12-23",
+     "since_tag": "genesis",
+     "source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/keys.ts#L126-L134",
+     "note": {
+      "en": "Every native transfer. Checkpoints are signed with it too.",
+      "zh": "用于每笔原生转账，检查点也用它签。"
+     },
+     "since_source": "https://explorer.lmeow.org/explorer/block/0"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-192s (48 B, 16224 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "In every address since genesis; not switched on",
+      "zh": "创世起写进每个地址；还没启用"
+     },
+     "source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L11-L17",
+     "note": {
+      "en": "A backup. It counts only after a new release names the block to switch at.",
+      "zh": "备用签名。要等新版本写明从哪个区块切换才生效。"
+     },
+     "since_source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L106"
+    }
+   ],
+   "agility_note": {
+    "en": "Every address already holds a backup key, SLH-DSA-SHAKE-192s. A new release has to name the block from which it replaces ML-DSA-65; no coins need to move.",
+    "zh": "每个地址都已带一把备用的 SLH-DSA-SHAKE-192s 公钥。要用它换掉 ML-DSA-65，得发新版本写明从哪个区块起切换；币不用动。"
+   },
+   "pq_code": null,
+   "x_talk": []
   }
  ],
  "not_listed_reasons": {
