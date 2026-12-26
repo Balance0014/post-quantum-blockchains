@@ -3010,6 +3010,59 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (hover:hover){.sst-k:hover{background:var(--sunk);color:var(--ink)}}
 /* fit: the labels of a chart */@media (max-width:640px){.sst{column-gap:2px}.sst-k{padding-inline:1px 0}.sst-n{gap:4px}.sst-l{font-size:12px;letter-spacing:-.01em}}/* end fit */
 @media (max-width:340px){.sst{grid-template-columns:repeat(3,minmax(0,1fr))}}html.bt .sst{grid-template-columns:repeat(2,minmax(0,1fr))}html.bt .sst-l{overflow-wrap:anywhere}@media (min-width:981px){html.bt .sst{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- 0.7.44: the first screen of a phone: the question, the box, one number ----------
+   The words are the ones a computer shows; here the number that matters is large, the marks between the parts are left out, and the six stages are a list of
+   rows under the first screen. Five sizes of type: 13, 14, 16, 30, 52 */
+.sst-h,.mk-chips,.v-bar,.mn-th{display:none}
+@media (min-width:641px){.v-kk,.v-big:lang(zh){white-space:nowrap}}
+@media (max-width:640px){
+  /* the theme switch is the last line of the menu, on every page: hidden on the home page alone, the language button beside it would stand elsewhere there */
+  #theme,body:has(#check):not(.q-past) #hd-check{display:none}
+  .mn-th{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 var(--sp-3);border:0;border-radius:var(--r-md);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  #overview{gap:0}.hero{display:contents}
+  #overview h1{margin:22px 0 18px;font-size:30px;line-height:1.12;letter-spacing:-.022em}
+  .check{gap:0}
+  .check .search input{min-height:56px;padding-inline:44px 60px;border-radius:16px;border-color:var(--line-2);background:var(--sunk)}
+  .check .search > svg{left:16px}
+  .check .check-go{right:6px;color:var(--bg)}.check-go::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--accent)}.check .check-go svg{position:relative;inset:auto;transform:none;color:var(--bg)}
+  .check-x{margin-top:8px}
+  .mk-chips{display:flex;gap:6px;margin:12px 0 0}
+  .hero .mk-chips a{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;gap:5px;min-width:0;height:44px;padding:0 4px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--surface);color:var(--ink);font:500 14px/1 var(--f-body);text-decoration:none;white-space:nowrap}
+  .hero .check-a{margin:14px 0 0}
+  .check-a a{display:flex;justify-content:space-between;gap:12px;min-height:52px;box-sizing:border-box;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);font-size:14px;line-height:1.4;text-decoration:none}
+  .check-a a::after,.v-big::after,.sst-n::after{content:"›";font-size:20px;line-height:1;color:var(--ink-3)}
+  .hero .hero-lede{max-width:none;margin:30px 0 0;font-size:16px}
+  .hero .hero-lede .v-m{display:grid;gap:10px}
+  .v-p{display:none}
+  .v-in{margin-bottom:-6px;font-size:13px;color:var(--ink-3)}
+  .v-big{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;line-height:1.35}
+  .v-w{min-width:0}.v-big::after{margin-left:auto}
+  .hero .hero-lede .v-k{color:var(--ink);text-decoration-thickness:1px;text-decoration-color:var(--line-3);text-underline-offset:.22em}
+  .hero .v-m .v-k{position:static;font-weight:600}
+  .hero .v-big .v-k{font:600 52px/1 var(--f-display);letter-spacing:-.03em;text-decoration:none}
+  .hero .v-m .v-k::after{left:0;top:0;width:100%;height:100%;transform:none}
+  /* fit: the bar is a chart, its parts 2 px apart */.v-bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}/* end fit */
+  .v-bar i{background:var(--sc,var(--line-2))}
+  .v-ks{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:-6px}
+  .v-kk{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px}
+  .v-kk::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--sc)}
+  .hero .hero-lede .v-m + p{font-size:14px;line-height:1.5}
+  .sst{display:block;max-width:none;margin:26px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+  .sst-b{display:none}
+  .sst-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px}.sst-h b{font:600 16px/1.3 var(--f-display);color:var(--ink)}
+  .sst-h a{display:inline-flex;align-items:center;flex:none;gap:6px;min-height:48px;color:var(--accent-ink);font-size:14px;text-decoration:none}
+  .sst-k{grid-template-columns:24px minmax(0,1fr) 84px 2em auto;align-items:center;align-content:center;gap:0 10px;min-height:48px;padding:0 14px;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-size:16px}
+  .sst-k > *,.sst-n > *,.sst-n::after{grid-row:1}
+  .sst-n{display:contents}.sst-n i{grid-column:1}.sst-l{grid-column:2;font-size:16px;letter-spacing:0}
+  .sst-n b{grid-column:4;font-size:16px;text-align:right}.sst-n::after{grid-column:5}
+  /* fit: a small bar, each stage against all the chains here */.sst-k::before,.sst-k::after{content:"";grid-area:1/3;height:6px;border-radius:3px;background:var(--sunk)}.sst-k::after{width:var(--w);background:var(--sc)}.sst-k.s0::after{background:var(--se)}/* end fit */
+  #overview > .news{margin-top:16px}.news-n{font-size:14px}
+  .hero > .pg-share{order:1;justify-content:center;margin-top:8px}.hero > .pg-share .share-b{border-color:transparent}
+  html.bt .mk-chips{flex-wrap:wrap}html.bt .mk-chips a{flex:1 0 auto;padding-inline:12px}
+  html.bt .sst-k{grid-template-columns:24px minmax(0,1fr) auto auto}html.bt .sst-k::before,html.bt .sst-k::after{display:none}html.bt .sst-n b{grid-column:3}html.bt .sst-n::after{grid-column:4}html.bt .sst-h{flex-wrap:wrap;gap:0 12px;padding-top:8px}
+}
+@media (max-width:350px){.sst-k{grid-template-columns:24px minmax(0,1fr) 2em auto}.sst-k::before,.sst-k::after{display:none}.sst-n b{grid-column:3}.sst-n::after{grid-column:4}
+  .hero .mk-chips a{gap:3px;padding:0;font-size:13px}.mk-chips .cic{width:16px;height:16px}}
 /* the list's head: name and tools on one line on a computer, name and the switch of the rows on one line where the rows are cards */
 .ch-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-2) var(--sp-4);min-width:0}
 .ch-top>.toolbar{grid-column:1/-1;order:1}

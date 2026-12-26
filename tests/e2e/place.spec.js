@@ -3,7 +3,7 @@
 // requestAnimationFrame, which runs before each paint): a frame that shows the page (body not hidden) while the reader was
 // mid-page must already be at the reader's place, never at the top. The same holds for Back and a reload, on every page type,
 // and the theme is right from the first rendered frame.
-const { test, expect } = require('./helpers');
+const { test, expect, flipTheme } = require('./helpers');
 
 const sample = () => {
   const fr = []; window.__fr = fr;
@@ -119,7 +119,7 @@ test.describe('The reader\'s place never flashes', () => {
     await page.goto(u('chains/bitcoin/'));
     let fr = await shownFrames(page);
     expect([...new Set(fr.map((f) => f.theme))]).toEqual(['dark']);
-    await page.locator('#theme').click();
+    await flipTheme(page);
     await page.reload();
     fr = await shownFrames(page);
     expect([...new Set(fr.map((f) => f.theme))]).toEqual(['light']);

@@ -1,5 +1,5 @@
 // A page is never left white (12-16; acceptance G.2: at no moment an entirely blank screen, whatever is slow or does not load).
-// One thing is held back at a time, by a small proxy in front of the site: the Google Fonts stylesheet and files, style.css,
+// One thing is held back at a time, by a small proxy in front of the site: the font files (the site's own since 0.7.44), style.css,
 // app.js, or the rest of the HTML (it stops 60% of the way and goes on 15 s later). On the home page, a chain page, the 404 page
 // and /make/, in English and Chinese, something readable must be painted while that one thing is still missing:
 // within 1.5 s on an ordinary computer, and within 8 s on GitHub's shared test machines, where four browsers run at once and
@@ -37,7 +37,7 @@ async function firstPaint(page, path, t0) {
 
 const PAGES = [['home', ''], ['chain', 'chains/bitcoin/'], ['404', 'no-such-page/'], ['make', 'make/']];
 const HOLDS = {
-  'the Google Fonts stylesheet': (r) => { r.fonts = HOLD; },
+  'the fonts': (r) => { r.delay.push({ match: 'assets/fonts/', ms: HOLD }); },
   'style.css': (r) => { r.delay.push({ match: 'assets/style.css', ms: HOLD }); },
   'app.js': (r) => { r.delay.push({ match: 'assets/app.js', ms: HOLD }); },
   'the rest of the HTML': (r) => { r.stall = HOLD; },

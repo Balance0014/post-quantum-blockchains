@@ -142,9 +142,10 @@ test.describe('The news card on the first screen', () => {
     expect(got.length).toBeGreaterThan(3);
     expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
     expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
-    // on the first screen, beside the question on a computer, under it on a phone
+    // on a computer on the first screen, beside the question; on a phone under the answer and the stages
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
-    expect(q.y + q.height).toBeLessThan(vh);
+    if (!phone) expect(q.y + q.height).toBeLessThan(vh);
+    else { const s = await page.locator('.sst').boundingBox(); expect(q.y, 'under the list of stages (0.7.44)').toBeGreaterThanOrEqual(s.y + s.height); }
     if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height, 'the chain, and its sentence on two lines, with a margin round them').toBeLessThan(90); }
     else { expect(q.x).toBeGreaterThanOrEqual(h.x + h.width); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/); }
     // one news block on the page
@@ -157,6 +158,7 @@ test.describe('The news card on the first screen', () => {
   test('it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it', async ({ page, u, phone }) => {
     await page.clock.install();
     await page.goto(u(''));
+    await page.locator('.news').scrollIntoViewIfNeeded(); // on a phone it stands under the list of stages, and it only moves while it is seen
     const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
     const tick = async () => { await page.clock.runFor(4500); return at(); }; // one step of the card (NEWS_MS): a longer run holds two steps when a slow machine has let real time pass in between
     expect(await at()).toBe(0);
@@ -190,6 +192,7 @@ test.describe('The news card on the first screen', () => {
   test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u }) => {
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
+    await page.locator('.news').scrollIntoViewIfNeeded();
     const box = () => page.evaluate(() => ['.hero', '.hero .shb, .hero [data-share]', '.news', '#chains'].map((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
     const a = await box();
     await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);

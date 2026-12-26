@@ -1,7 +1,7 @@
 // Things going wrong: odd input, a filter that matches nothing, a page or file that is not there, scripts that are off.
 // Each case must end in words a reader can use, never in a blank table, a white page or a script error
 // (the shared fixture already fails any test that raises a script error or a console error).
-const { test, expect, pathOf, brokenPage, SITE, ORIGIN } = require('./helpers');
+const { test, expect, pathOf, brokenPage, SITE, ORIGIN, flipTheme } = require('./helpers');
 
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
@@ -251,7 +251,7 @@ test.describe('A script error', () => {
       await p.goto(u('chains/bitcoin/')); // comes back when the page's own load event has come
       await expect.poll(() => sent.some((s) => s.includes('beacon.min.js')), { message: 'the counter was asked for' }).toBe(true);
       const was = await p.locator('html').getAttribute('data-theme');
-      await p.locator('#theme').click();
+      await flipTheme(p);
       await expect(p.locator('html')).not.toHaveAttribute('data-theme', was);
       expect(await p.evaluate(() => performance.getEntriesByType('navigation')[0].loadEventEnd > 0), 'loaded').toBe(true);
       expect(counts).toEqual([]);

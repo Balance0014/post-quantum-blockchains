@@ -28,7 +28,7 @@ image that no longer fit 16:9 on Firefox and WebKit, and the home page's coin li
 
 ## The same fonts as CI
 
-The tests never reach the internet, so the site's web fonts (Google Fonts) never load and every engine falls back to a system
+The tests never reach the internet, and the site's own font files are not answered either (helpers.js), so every engine falls back to a system
 font. On a Mac that is Helvetica. On the Ubuntu CI machines, Firefox and WebKit fall back to DejaVu Sans, which is wider.
 So that a Mac run lays text out as CI does, `helpers.js` answers the web fonts with DejaVu from `fonts/` (a Latin subset;
 its license is in `fonts/LICENSE.txt`) whenever `CI` is not set. In CI each engine falls back on its own, as before.

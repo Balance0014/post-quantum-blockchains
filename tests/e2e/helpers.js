@@ -18,7 +18,7 @@ const FB_CSS = [['Inter', 'DejaVuSans'], ['Space Grotesk', 'DejaVuSans'], ['JetB
   `@font-face{font-family:'${fam}';font-weight:100 550;src:url(https://${FB_HOST}${FB_DIR}${f}.ttf)}@font-face{font-family:'${fam}';font-weight:551 900;src:url(https://${FB_HOST}${FB_DIR}${f}-Bold.ttf)}`).join('');
 const outside = (route) => {
   const url = new URL(route.request().url());
-  if (FB && url.hostname === 'fonts.googleapis.com') return route.fulfill({ status: 200, contentType: 'text/css', body: FB_CSS });
+  if (FB && url.hostname === 'fonts.googleapis.com') return route.fulfill({ status: 200, contentType: 'text/css', body: FB_CSS }); // the images drawn in the browser (cards.js)
   if (FB && url.hostname === FB_HOST && url.pathname.startsWith(FB_DIR)) return route.fulfill({ status: 200, contentType: 'font/ttf', path: require('path').join(FB, url.pathname.slice(FB_DIR.length)) });
   return route.request().resourceType() === 'document'
     ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>outside</title>' })
@@ -41,13 +41,17 @@ const test = base.test.extend({
     // Firefox and WebKit have no clipboard permission to grant; their copy buttons are tested without reading it back
     try { await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN }); } catch (e) { /* not supported by this engine */ }
     await context.route((url) => url.origin !== ORIGIN, outside);
+    // 0.7.44: the site's fonts are its own files. Off CI the wide font takes their names (declared after them, it wins); in CI the engine falls
+    // back to it by itself. page.ownFonts = true, set before the first goto, keeps the real files (own-fonts.spec.js)
+    await context.route(/\/assets\/fonts\/[^/]+\.woff2$/, (route) => (page.ownFonts ? route.continue() : route.abort()));
+    if (FB) await page.addInitScript((css) => { document.addEventListener('DOMContentLoaded', () => { if (window.__ownFonts) return; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }); }, FB_CSS);
     // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
     // (WebKit on Linux writes "<address> due to access control checks" when the test opens the next page while the old one is just asking for a file
     // of our own, which needs no such check. Left out only between that step and the new page's arrival. 0.7.41's sixth cloud run: find.json)
     let leaving = false; page.on('framenavigated', (f) => { if (f === page.mainFrame()) leaving = false; });
     page.on('pageerror', (e) => { if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
-    // (Firefox reports a stand-in font download it abandons when a test moves on: the test's own fonts, not the site's)
-    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
+    // (Firefox reports a stand-in font download it abandons when a test moves on, and each of the site's font files kept from it above)
+    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
       if (process.env.E2E_NO_IMAGES && /\/(og|charts|flash|board)\/.*\.(png|svg)$/.test(r.url())) return; // a local build without the images that only the cloud draws
@@ -194,4 +198,11 @@ async function brokenPage(page, broken, how = '') {
 const SORTS = ':is(#sortdd .dd-list:not([hidden]), .dd-pop.dd-sheet:not([hidden]) [role=listbox])';
 async function pickSort(page, opt) { await page.locator('#sortdd .dd-btn').click(); await page.locator(`${SORTS} [role=option]${opt}`).first().click(); }
 
-module.exports = { SORTS, pickSort, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+// the theme switch: a button of the header on a computer, the last line of the menu on a phone (0.7.44)
+async function flipTheme(page) {
+  if (await page.locator('#theme').isVisible()) { await page.locator('#theme').click(); return; }
+  const menu = page.locator('header details.menu'); await menu.locator('> summary').click(); await page.locator('#theme-m').click();
+  await menu.locator('> summary').click(); await expect(menu).not.toHaveAttribute('open'); await page.waitForTimeout(100); // the menu's own step back is over
+}
+
+module.exports = { SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };

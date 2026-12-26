@@ -75,7 +75,7 @@ TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
 
 def csp_meta(page, analytics, connect=()):
     """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
-    hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
+    hosts (the images drawn in the browser: cards.js); inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
     event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
     Analytics script and its beacon address. (A meta policy cannot set frame-ancestors; GitHub Pages sends no headers.)"""
     def h(text):
@@ -85,7 +85,7 @@ def csp_meta(page, analytics, connect=()):
     scripts = ["'self'", "'unsafe-hashes'" if attrs else '', *sorted({h(b) for b in blocks} | {h(a) for a in attrs}),
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
-             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
+             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "'self' https://fonts.gstatic.com"),
              ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", ' '.join(["'self'", *(['https://cloudflareinsights.com'] if analytics else []), *connect])),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
@@ -93,6 +93,28 @@ def csp_meta(page, analytics, connect=()):
 
 def add_csp(page, analytics, connect=()):
     return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics, connect), 1)
+
+
+# 0.7.44: the three fonts are files of the site, named in the page itself. As a stylesheet of Google's that came after the first paint they
+# made an iPhone draw the page, take every word away for 0.1 to 0.2 s and draw it again (measured on video in WebKit; Chromium and Firefox did
+# not). "optional": a font that is not there at once is left for the next page, so no text moves. The ranges are those of Google's own cut.
+FONT_DIR = ROOT / 'scripts' / 'site' / 'fonts'
+FONT_FACES = [('Inter', 'Inter', '400 600'), ('JetBrains Mono', 'JetBrainsMono', '500 600'), ('Space Grotesk', 'SpaceGrotesk', '500 600')]
+FONT_RANGES = {'latin': 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+               'latin-ext': 'U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'}
+
+
+def font_files():
+    """{the name a font has on the site: its bytes}. The name changes with the bytes, so the service worker can keep a font for good (sw.js)."""
+    return {f'{p.stem}.{hashlib.sha256(p.read_bytes()).hexdigest()[:8]}.woff2': p.read_bytes() for p in sorted(FONT_DIR.glob('*.woff2'))}
+
+
+def font_css(base):
+    names = {n.split('.')[0]: n for n in font_files()}
+    return '<style>' + ''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:optional;src:url({base}assets/fonts/{names[f'{f}-{r}']}) format('woff2');unicode-range:{u}}}"
+                               for r, u in reversed(FONT_RANGES.items()) for fam, f, w in FONT_FACES) + '</style>'
+
+
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -179,13 +201,17 @@ def search_tokens(data, mrank):
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
 
+# the same switch as the last line of the menu: a phone shows it in place of the header's (0.7.44)
+THEME_M = ('<button type="button" class="mn-th" id="theme-m"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+           '<path d="M8 2.4a5.6 5.6 0 010 11.2z" fill="currentColor"/></svg><span>{}</span></button>')
+
 NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
 if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
-var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
+var t=e.target.closest("#theme,#theme-m");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
-function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync();
+function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l;document.getElementById("theme-m").lastElementChild.textContent=l}}sync();
 var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;visibility:hidden;font:10px/1 sans-serif;left:0;top:0";s.textContent="x";document.body.appendChild(s);
 function big(){var h=s.getBoundingClientRect().height;d.classList.toggle("bt",h>14||parseFloat(getComputedStyle(d).fontSize)>=24);d.classList.toggle("bx",h>12)}big();addEventListener("resize",big)})()"""
 NF_JS = r"""
@@ -4258,6 +4284,7 @@ def main():
     css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
     page_tpl = (SITE_SRC / 'page.html').read_text(encoding='utf-8')
+    fonts_css = font_css(base)
     page_tpl = re.sub(r'[ \t]*<!--.*?-->\n?', '', page_tpl, flags=re.S)  # our own notes stay in the source (0.7.32)
     page_tpl = re.sub(r'\n[ \t]+(?=<)', '\n', page_tpl)  # the template's indentation is not sent (the home page's size limit is tight)
 
@@ -4519,6 +4546,9 @@ def main():
     for og in OG_IMAGE.values():  # the share card, one per language
         shutil.copyfile(SITE_SRC / og, out / 'assets' / og)
     shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
+    (out / 'assets' / 'fonts').mkdir()
+    for name, b in {**font_files(), **{p.name: p.read_bytes() for p in FONT_DIR.glob('*-OFL.txt')}}.items():
+        (out / 'assets' / 'fonts' / name).write_bytes(b)
     copy_archive(out, archs)
     for a in [a for a in archs if not has_pictures(a)]:
         for lang in ('en', 'zh'):
@@ -4687,12 +4717,13 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
+            'fonts': fonts_css,
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else (d.get('doc') or {}).get('title') or title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'], 'other_s': f'<span class="lg-s" aria-hidden="true">{t["other_s"]}</span>' if t.get('other_s') else '',
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
-            'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
+            'logo': LOGO_SVG, 'theme_label': esc(t['theme']), 'theme_m': THEME_M.format(esc(t['theme'])),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps') and not (k in ('changes', 'flash') and (d.get('month') or (d.get('page') == 'changes' and d.get('index'))))}),  # the stream is in the HTML; nothing in the browser draws it again, nor the rest of /changes/ (its corrections and images are markup)
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
@@ -4846,8 +4877,8 @@ def main():
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_no', 'nf_why', 'nf_rules', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token', 'nf_closed', 'nf_addr', 'ac_go')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
-    # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
-    # until loaded, as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
+    # page for as long as either took): the first screen's rules are inline, the fonts never hold it (font_css,
+    # as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
     # 0.7.25: the site's own header (menu, language, theme, Star) and footer, taken from the home page of each language as built
     # above; the Chinese pair waits in a <template> (no repeated ids) and replaces the English one under /zh/
     def nf_chrome(l):
@@ -4868,8 +4899,7 @@ def main():
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
         + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
-        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=optional" media="print" onload="this.media=\'all\'">'
+        + font_css(base) +
         f'<style>{nf_crit}</style><noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
         f'<noscript><link rel="stylesheet" href="{nf_sheet}"></noscript></head><body>'
         + nf_head +

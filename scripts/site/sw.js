@@ -7,18 +7,19 @@
    copy of the page it is shown instead, as soon as both tries have failed or after 8 s without an answer, with one line on top
    that says it is a saved copy and from when. An old copy is never shown while the network works: the data changes daily.
    A normal 404 passes through unchanged. Every cache call fails soft: a cache that throws never turns into a browser error.
-   Files under assets/: network first, from the cache when the network fails.
+   Files under assets/: network first, from the cache when the network fails. The fonts (assets/fonts/): from the cache first, for good; their
+   names change with their bytes (0.7.44).
    The cache is small (PAGES pages, ASSETS files) and versioned with the build; older versions are deleted when this one starts.
    Switch it off: build with `python3 scripts/build_site.py --no-sw`; that ships scripts/site/sw-off.js as sw.js (it deletes every
    cache, unregisters itself and reloads the open pages) and no page registers a worker any more. If navigator.serviceWorker is
    missing or registration fails nothing changes: the page never depends on the worker. */
 const VERSION = "__VERSION__", PAGES = 40, ASSETS = 160, WAIT = 25000, WAIT_COPY = 8000, HEDGE = 2500;
-const PC = "pq-pages-" + VERSION, AC = "pq-assets-" + VERSION;
+const PC = "pq-pages-" + VERSION, AC = "pq-assets-" + VERSION, FC = "pq-fonts";
 const scope = new URL(self.registration.scope).pathname;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  try { for (const k of await caches.keys()) if (k.startsWith("pq-") && k !== PC && k !== AC) await caches.delete(k); } catch (x) { /* no cache: nothing to clean */ }
+  try { for (const k of await caches.keys()) if (k.startsWith("pq-") && k !== PC && k !== AC && k !== FC) await caches.delete(k); } catch (x) { /* no cache: nothing to clean */ }
   try { if (self.registration.navigationPreload) await self.registration.navigationPreload.enable(); } catch (x) { /* not supported */ }
   await self.clients.claim();
 })()));
@@ -95,6 +96,14 @@ async function asset(e) {
   }
 }
 
+async function font(e) {
+  const req = e.request, c = await open(FC), old = await find(c, req);
+  if (old) return old;
+  const r = await fetch(req);
+  if (c && r.status === 200) e.waitUntil(c.put(req, r.clone()).then(() => trim(c, 12)).catch(() => {}));
+  return r;
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== self.location.origin || !u.pathname.startsWith(scope)) return;
@@ -102,5 +111,6 @@ self.addEventListener("fetch", (e) => {
      never answered with the HTML error page or a saved copy; the browser asks the host every time */
   if (/\.(txt|xml|json|csv)$/.test(u.pathname)) return;
   if (req.mode === "navigate") e.respondWith(page(e));
+  else if (u.pathname.startsWith(scope + "assets/fonts/")) e.respondWith(font(e));
   else if (u.pathname.startsWith(scope + "assets/")) e.respondWith(asset(e));
 });

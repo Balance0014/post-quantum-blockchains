@@ -238,7 +238,7 @@ const UI = {
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
     lead: "lead",
     stage_names: ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"],
-    sst_l: (n) => `The ${n} chains by stage. Press a stage to list its chains.`, on_main: "On mainnet", dens: "Rows in the list", dens_c: "Compact", dens_f: "Details", lat_k: "Latest", cmp_with: "Compare", cmp_pick: (n) => `Compare ${n} with:`,
+    sst_l: (n) => `The ${n} chains by stage. Press a stage to list its chains.`, sst_h: (n) => `The ${n} chains by stage`, sst_all: "All chains", on_main: "On mainnet", dens: "Rows in the list", dens_c: "Compact", dens_f: "Details", lat_k: "Latest", cmp_with: "Compare", cmp_pick: (n) => `Compare ${n} with:`,
     wk_h: (n) => `${n} ${n === 1 ? "chain" : "chains"} moved a stage in the last 7 days`, wk_0: "No chain moved a stage in the last 7 days", wk_day: "Dated by the day it happened", wk_5: "The latest five.", wk_last: (d) => `Last one: ${d}`, wk_all: "All stage changes", upd_s: "Stage changes", upd_mv: (a, b) => `Stage ${a} → ${b}`,
     stage_word: "Stage",
     cn_prev: "Previous chain", cn_next: "Next chain", cn_rel: "Related chains", cn_label: "More chains", cn_dz: "Designers",
@@ -656,7 +656,7 @@ const UI = {
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
-    sst_l: (n) => `${n} 条链按阶段分布，点一个阶段看有哪些链。`, on_main: "主网可用", dens: "列表显示方式", dens_c: "紧凑", dens_f: "详细", lat_k: "最新", cmp_with: "对比", cmp_pick: (n) => `和${/^[A-Za-z0-9]/.test(n) ? " " : ""}${n}${/[A-Za-z0-9]$/.test(n) ? " " : ""}对比：`,
+    sst_l: (n) => `${n} 条链按阶段分布，点一个阶段看有哪些链。`, sst_h: (n) => `${n} 条链按阶段分布`, sst_all: "看全部", on_main: "主网可用", dens: "列表显示方式", dens_c: "紧凑", dens_f: "详细", lat_k: "最新", cmp_with: "对比", cmp_pick: (n) => `和${/^[A-Za-z0-9]/.test(n) ? " " : ""}${n}${/[A-Za-z0-9]$/.test(n) ? " " : ""}对比：`,
     wk_h: (n) => `近 7 天有 ${n} 条链的阶段变了`, wk_0: "近 7 天没有链的阶段变化", wk_day: "日期是事情发生那天", wk_5: "先列最近 5 条。", wk_last: (d) => `最近一次：${d}`, wk_all: "全部阶段变化", upd_s: "阶段变化", upd_mv: (a, b) => `阶段 ${a} → ${b}`,
     stage_word: "阶段",
     cn_prev: "上一条链", cn_next: "下一条链", cn_rel: "相关的链", cn_label: "更多链", cn_dz: "设计者",
@@ -3552,8 +3552,9 @@ function initMoreF() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk() && !e.target.closest("[role=dialog]")) { d.open = false; d.querySelector("summary").focus(); } });
 }
 /* 0.7.33: how the listed chains stand, in one bar under the answer. The bar is true to the counts; the six keys under it are all one width, so the smallest stage can be pressed too, and each opens the list at its stage */
+/* 0.7.44: on a phone the same six are a list of rows below the first screen (style.css, "the first screen of a phone") */
 const stageStrip = () => { const n = [0, 1, 2, 3, 4, 5].map((s) => D.chains.filter((c) => c.stage === s).length);
-  return `<div class="sst" role="group" aria-label="${esc(L("sst_l")(D.chains.length))}"><div class="sst-b" aria-hidden="true">${n.map((x, s) => (x ? `<i class="s${s}" style="flex-grow:${x}"></i>` : "")).join("")}</div>${n.map((x, s) => `<a class="sst-k" href="#chains?stage=${s}"><span class="sst-n"><i class="s${s}">${s}</i><b>${x}</b></span><span class="sst-l">${esc(stageName(s))}</span></a>`).join("")}</div>`; };
+  return `<div class="sst" role="group" aria-label="${esc(L("sst_l")(D.chains.length))}"><div class="sst-h"><b>${esc(L("sst_h")(D.chains.length))}</b><a href="#chains">${esc(L("sst_all"))}<span aria-hidden="true"> ›</span></a></div><div class="sst-b" aria-hidden="true">${n.map((x, s) => (x ? `<i class="s${s}" style="flex-grow:${x}"></i>` : "")).join("")}</div>${n.map((x, s) => `<a class="sst-k s${s}" style="--w:${(100 * x / D.chains.length).toFixed(1)}%" href="#chains?stage=${s}"><span class="sst-n"><i class="s${s}">${s}</i><b>${x}</b></span><span class="sst-l">${esc(stageName(s))}</span></a>`).join("")}</div>`; };
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
 function initSheet() {
   const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
@@ -3593,6 +3594,12 @@ function initSheet() {
   });
   phone.addEventListener("change", () => close(false));
 }
+/* 0.7.44: the first sentence of the answer in named parts, one text for both layouts: a sentence on a computer; on a phone the number that matters large,
+   the bar of the chains here, and the two ways under it, where the marks between the parts (.v-p) are not shown */
+const leadHTML = (x) => { const a = "(<a [^>]*>\\d+<\\/a>)", m = x.match(new RegExp(`^(?:([^<]*?)(，))?${a} ?([^<]*?)([：:] ?)${a} ?([^<]*?)([，,] ?)${a} ?([^<]*?)([。.] ?)$`));
+  if (!m) return `<p>${x}</p>`;
+  const p = (t) => `<span class="v-p">${t}</span>`, n = [4, 5].map((s) => D.chains.filter((c) => c.stage === s).length), way = (s, k, t) => `<span class="v-kk s${s}">${k} <span>${t}</span></span>`;
+  return `<p class="v-m">${m[1] ? `<span class="v-in">${m[1]}</span>${p(m[2])}` : ""}<span class="v-big">${m[3]} <span class="v-w">${m[4]}</span></span>${p(m[5])}<span class="v-bar" aria-hidden="true"><i class="s5" style="flex-grow:${n[1]}"></i><i class="s4" style="flex-grow:${n[0]}"></i><i style="flex-grow:${D.chains.length - n[0] - n[1]}"></i></span><span class="v-ks">${way(5, m[6], m[7])}${p(m[8])}${way(4, m[9], m[10])}</span>${p(m[11])}</p>`; };
 function renderHome() {
   chrome("home");
   const fromHash = !PRE && readHash();
@@ -3606,6 +3613,7 @@ function renderHome() {
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
   const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+    <p class="mk-chips">${[...top].sort((a, b) => a.rank - b.rank).slice(0, 5).map((c) => `<a href="${chainURL(c.id)}" aria-label="${esc(`${c.ticker} · ${name(c)}`)}">${chainIcon(c, 20)}${esc(c.ticker)}</a>`).join("")}</p>
     <p class="check-x" id="check-x" role="status" hidden></p><p class="check-a"><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}</a></p></form>`; /* 0.7.41: the way to the address check stands under the box where a holder looks for a coin */
   /* 0.7.8 §五.4 (专页 12-10): the "6" opens the six chains right there (it used to jump 1,100 px down to the table); the table
      is one link further, and a line under the answer says how the 70, the 24 and the 107 relate */
@@ -3617,7 +3625,7 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       ${"" /* the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share */}
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div>${stageStrip()}<!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => !i ? leadHTML(x) : `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div>${stageStrip()}<!--pg-share--></div>
       ${newsHTML()}
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
@@ -3661,6 +3669,7 @@ function renderHome() {
     ${q5HTML()}
     ${moreHTML()}</div>`);
   if (PRE) return;
+  { const box = document.getElementById("check"); if (box && window.IntersectionObserver) new IntersectionObserver((es) => document.body.classList.toggle("q-past", !es[es.length - 1].isIntersecting), { rootMargin: "-56px 0px 0px" }).observe(box); } /* a phone's header has its search only while the page's own box is out of sight */
   initNews();
   syncSort();
   const tbody = document.getElementById("tbody");
@@ -6529,8 +6538,9 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
 const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
-const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
-themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); });
+const themeM = document.getElementById("theme-m"); /* a phone has the switch at the end of the menu (0.7.44) */
+const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; if (themeM) themeM.lastElementChild.textContent = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
+[themeBtn, themeM].forEach((b) => b && b.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); }));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();
 /* the language switch opens the same page at the same place on screen (PLACE), with the same filters */

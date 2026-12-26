@@ -54,7 +54,7 @@ const lost = () => {
   const bad = all.filter((e) => { const q = e.getBoundingClientRect(), hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return q.left < -1 || q.right > W + 1 || !(hit && (e === hit || e.contains(hit))); }).map((e) => `${e.id || e.className}: out or covered`);
   const box = all.map((e) => [e.id || e.className, (e.querySelector('.bn') || e).getBoundingClientRect()]).filter(([, r]) => r.width > 2);
   box.forEach(([a, p], i) => box.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) bad.push(`${a} lies on ${b}`); }));
-  if (document.querySelector('#hd-check') && !on(document.querySelector('#hd-check'))) bad.push('the search button is gone');
+  if (document.querySelector('#hd-check') && !(innerWidth <= 640 && document.querySelector('#check')) && !on(document.querySelector('#hd-check'))) bad.push('the search button is gone');
   return bad;
 };
 
