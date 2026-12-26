@@ -111,8 +111,8 @@
    "items": [
     {
      "field": "data",
-     "en": "The table left out Falcon-1024, which the node also accepts. The notes now name the other parameters and the outdated signatures its code still reads.",
-     "zh": "签名表漏了节点也接受的 Falcon-1024，现已补上；备注写明代码里还收哪些别的参数和过时的签名。"
+     "en": "The table left out four signatures the node still accepts: Falcon-1024, and the older BLISS, qTESLA and Picnic, which its wallet marks as deprecated. They are listed now, with what we found on published attacks.",
+     "zh": "签名表漏了节点仍接受的四种：Falcon-1024，以及钱包标为已弃用的 BLISS、qTESLA 和 Picnic。现已补上，并写明查到的公开攻击。"
     }
    ]
   },

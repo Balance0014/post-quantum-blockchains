@@ -11813,8 +11813,8 @@
      "break": null,
      "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/sig_dilithium/dilithium_params.c#L29-L33",
      "note": {
-      "en": "NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204. The node sets this mode when it makes a key (public key 1184 B, signature 2044 B). Read on mainnet on 2026-12-24: 26 of 26 transfer signatures have these sizes, plus headers (1196 B and 2096 B). The verification code also accepts the three other round-2 modes, and still reads three signatures it marks as outdated: BLISS, TESLA and Picnic. Its wallet asks owners of such old wallets to move their funds to a new one.",
-      "zh": "NIST 第二轮（2019）参数，已被第三轮和 FIPS 204 取代。节点生成密钥时固定用这组参数（公钥 1184 字节，签名 2044 字节）。2026-12-24 在主网读了 26 笔转账签名，全部是这个大小（加上头部为 1196 和 2096 字节）。验签代码也接受第二轮的另外三组参数，还保留三种标为过时的签名：BLISS、TESLA 和 Picnic。它的钱包会提醒用这三种的旧钱包把币转到新钱包。"
+      "en": "NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204. The node sets this mode when it makes a key (public key 1184 B, signature 2044 B). Read on mainnet on 2026-12-24: 26 of 26 transfer signatures have these sizes, plus headers (1196 B and 2096 B). The verification code also accepts the three other round-2 modes.",
+      "zh": "NIST 第二轮（2019）参数，已被第三轮和 FIPS 204 取代。节点生成密钥时固定用这组参数（公钥 1184 字节，签名 2044 字节）。2026-12-24 在主网读了 26 笔转账签名，全部是这个大小（加上头部为 1196 和 2096 字节）。验签代码也接受第二轮的另外三组参数。"
      },
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
@@ -11884,6 +11884,91 @@
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/0b944197f30354f1190ee01ed3a751c4399d356f",
      "level": null
+    },
+    {
+     "param_std": false,
+     "role": "legacy",
+     "since": {
+      "en": "In the code since 2020-05; start on mainnet not found",
+      "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
+     },
+     "break": null,
+     "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/dap_sign.c#L497-L511",
+     "level": null,
+     "scheme": "BLISS",
+     "family": "lattice",
+     "params": "BLISS-B 0-4",
+     "track": "custom",
+     "attack": {
+      "state": "unchecked"
+     },
+     "note": {
+      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. We could not open the papers on attacks against it, so that part is not checked.",
+      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。针对它的攻击论文我们打不开，所以这一格没核实。"
+     },
+     "track_text": {
+      "en": "published in 2013, never in the NIST competition",
+      "zh": "2013 年公开发表，没有参加 NIST 评选"
+     }
+    },
+    {
+     "param_std": false,
+     "role": "legacy",
+     "since": {
+      "en": "In the code since 2020-05; start on mainnet not found",
+      "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
+     },
+     "break": null,
+     "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/dap_sign.c#L497-L511",
+     "level": null,
+     "scheme": "qTESLA",
+     "family": "lattice",
+     "params": "I, III-size, III-speed, p-I, p-III",
+     "track": "dropped",
+     "note": {
+      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. The June 2018 sets. The 2019 break hit other sets (names ending in -s). The authors later withdrew I, III-size and III-speed after questions about their security argument.",
+      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。这是 2018 年 6 月的五组参数。2019 年的破解针对另外几组（名字以 -s 结尾）。I、III-size、III-speed 的论证后来受到质疑，作者把它们撤回了。"
+     },
+     "track_text": {
+      "en": "NIST round 2 candidate, not advanced (2020)",
+      "zh": "NIST 第 2 轮候选，2020 年没有进入第 3 轮"
+     }
+    },
+    {
+     "param_std": false,
+     "role": "legacy",
+     "since": {
+      "en": "In the code since 2020-05; start on mainnet not found",
+      "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
+     },
+     "break": null,
+     "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/dap_sign.c#L497-L511",
+     "level": null,
+     "scheme": "Picnic",
+     "family": "hash",
+     "params": "Picnic 1.0: L1, L3, L5",
+     "track": "dropped",
+     "attack": {
+      "state": "weakened",
+      "date": "2018-12-05",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/official-comments/Picnic-official-comment.pdf",
+      "url2": "https://github.com/microsoft/Picnic/blob/master/spec/design-v2.2.pdf",
+      "note": {
+       "en": "A published attack makes key recovery cheaper the more signatures an attacker collects: with T signatures, about 128×T times fewer tries. Not a practical break. Version 2.0 fixed it with a random salt; this code has none.",
+       "zh": "攻击者收集的签名越多，找出私钥越省力：有 T 个签名时，要试的次数约降到原来的 128×T 分之一。没有实际攻破。Picnic 2.0 加随机盐修掉了，这份代码没有加。"
+      }
+     },
+     "note": {
+      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated.",
+      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。"
+     },
+     "track_text": {
+      "en": "NIST round 3 alternate, not selected (2022)",
+      "zh": "NIST 第 3 轮备选，2022 年未被选用"
+     }
     }
    ],
    "intro": {
