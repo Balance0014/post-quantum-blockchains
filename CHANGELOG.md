@@ -13,9 +13,10 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 **Changed: what could be misread**
 
 - "Crypto-agility: yes" says what we mean by it: a holder can switch to another signature the network already supports. It had said that a new signature can be added without a network upgrade.
-- Code merged only in a developer library is not called merged in the chain. This concerns the "Public audit" line of Dogecoin and others.
+- Code that is only a library so far is not called merged in the chain. This concerns the "Public audit" line of Dogecoin, Nexa and three others.
 - Canton Network: its parameter sets are "reported live on mainnet; not confirmed by us".
 - Where no date is known there is one way to say it: "No published date found".
+- "By a person" is gone from the pages that say who checks: no script changes a stage, and each change is checked against its primary source first. AI tools help to read the sources, as the About page says.
 
 **Changed: search**
 

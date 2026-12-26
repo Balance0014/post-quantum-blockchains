@@ -237,8 +237,8 @@
     },
     {
      "p": {
-      "en": "A stage changes only on a primary source, after a person has checked it.",
-      "zh": "阶段只按原始出处、经人核对后修改。"
+      "en": "A stage changes only on a primary source, checked first; no script changes it.",
+      "zh": "阶段只按原始出处修改，改之前先核对；程序不会自动改。"
      }
     },
     {
