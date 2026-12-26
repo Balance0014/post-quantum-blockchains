@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.42 — December 26, 2026
 
-Events that outside outlets had reported and our timelines lacked are in, each read at its source: 37 events on 23 chains. Thirty chains were read again, sentence by sentence, against their sources: 32 corrections on 18 chains. No chain changes stage.
+Events that outside outlets had reported and our timelines lacked are in, each read at its source: 40 events on 25 chains. Thirty chains were read again, sentence by sentence, against their sources: 40 corrections on 20 chains. One chain changes stage: Arweave, 0 to 1. Its founder set out the core team's plan for a post-quantum hard fork on 12 December, and we had missed the post. That makes 18 chains at stage 0 and 42 at stage 1.
 
 **Added**
 
@@ -16,11 +16,15 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 - Code that is only a library so far is not called merged in the chain. This concerns the "Public audit" line of Dogecoin, Nexa and three others.
 - Canton Network: its parameter sets are "reported live on mainnet; not confirmed by us".
 - Where no date is known there is one way to say it: "No published date found".
-- "By a person" is gone from the pages that say who checks: no script changes a stage, and each change is checked against its primary source first. AI tools help to read the sources, as the About page says.
+- "By a person" is gone from the pages that say who checks: no script changes a stage, and each change is checked against its primary source first. AI tools help to read the sources, as the About page says, and every stage follows the published rules and a primary source.
+- Counts say how many chains "offer post-quantum signatures on mainnet", not that holders "can use them today": on some of them no wallet or command for holders is confirmed.
+- The address page says that a bc1p… address shows its key from the start, and that one 0x… address is one key for an ordinary account.
+- The listing page names the option the form has, and the correction panel asks for work that is live or planned. The glossary says what a lattice is.
 
 **Changed: search**
 
 - A search for USDT names the four chains it is held on first, and the listing rules after them.
+- On the home page, the names a press on "Check" brings up stay on the screen until a press elsewhere. For a name typed in part they closed again a tenth of a second later, on a phone every time.
 
 **Fixed**
 
