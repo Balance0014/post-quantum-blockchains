@@ -6383,6 +6383,7 @@ function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pin
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
 /* for the code outside this block (0.7.41: it named what is in here, and every turn of a phone was an error) */
 TIP.say = (el, text) => { clearTimeout(flashT); pop.textContent = text; pop.classList.remove("pinned"); pinned = null; placeOn(el); flashT = setTimeout(() => { pop.hidden = true; }, 4000); };
+TIP.hide = hidePop;
 TIP.fit = () => { if (pop.hidden) return; if (pinned && pinned.isConnected && pinned.getClientRects().length) showPop(pinned); else hidePop(); };
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
@@ -7644,7 +7645,7 @@ function initSwipeBack() {
   const at = .33;
   dragOff(app, { x: true, k: 2, at, keep: true,
     can: (e) => { const t = e.touches[0]; return !away && t.clientX > 32 && !OVL.cur && !OVL.skip && !PK.cur && !FD.open && !(window.visualViewport && visualViewport.scale > 1.02) && !document.querySelector("dialog[open], [popover]:popover-open") && !own(e.target); },
-    start: () => { hidePop(); root.classList.add("sb-on"); mark.hidden = false; },
+    start: () => { TIP.hide(); root.classList.add("sb-on"); mark.hidden = false; },
     move: (d, s) => { if (s) mark.classList.toggle("sb-go", d > s.size * at); },
     back: () => setTimeout(() => { if (!away) clear(); }, reduced() ? 0 : 190),
     done: () => {
