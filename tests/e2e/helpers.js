@@ -206,4 +206,10 @@ async function flipTheme(page) {
   await menu.locator('> summary').click(); await expect(menu).not.toHaveAttribute('open'); await page.waitForTimeout(100); // the menu's own step back is over
 }
 
-module.exports = { SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+/* long enough for what a press starts, then until every panel has stood where it is for 8 frames in a row (5 s at most): on a busy cloud machine a sheet
+   had not begun to slide 300 ms after the press, so "no slide is running" was true too early (27 December). Everything that measures a panel waits with this */
+const settle = async (page) => { await page.waitForTimeout(300); await page.evaluate(() => new Promise((ok) => {
+  const end = performance.now() + 5000, at = () => [...document.querySelectorAll('#fsheet, .dd-pop, .dd-top, .menu-pop, .share-pop, .sp-top, #fd-l, main')].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.height)}`; }).join();
+  let was = '', n = 0; const look = () => { const x = at(); n = x === was ? n + 1 : 0; was = x; if (n >= 8 || performance.now() > end) ok(); else requestAnimationFrame(look); }; look(); })); };
+
+module.exports = { settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };

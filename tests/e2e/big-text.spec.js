@@ -3,7 +3,7 @@
 // only these two settings reach them. On a 390 px phone and a 1280 px desktop, on the home page (header, table, buttons, cards), a chain page and the
 // pages with cards and buttons: no text drawn over other text, no sideways scroll, no text cut by its box, no control cut off the screen's right edge.
 // The scaling is applied once more after each press, to what the press added.
-const { test, expect } = require('./helpers');
+const { test, expect, settle } = require('./helpers');
 const { layoutIssues } = require('./gaps');
 const { scale, problems } = require('./bigtext');
 
@@ -78,7 +78,7 @@ for (const [mode, m] of [['text as it is', null], ['text at 150%', { k: 1.5, min
         // the phone's menu lies over the header (0.7.43: a drawer from the right); its button stands clear on it and closes it, and the header is as before
         if (w === 390 && p !== 'no-such-page/') {
           await page.locator('details.menu summary').click();
-          await page.evaluate(() => Promise.all(document.querySelector('.menu-pop').getAnimations().map((a) => a.finished)));
+          await settle(page);
           const x = await page.evaluate(() => { const s = document.querySelector('.menu summary'), q = s.getBoundingClientRect(), hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return q.left < 0 || q.right > innerWidth || !(hit && s.contains(hit)); });
           if (x) bad.push(`/${p} ${w}, menu open: its button is out or covered`);
           await page.locator('details.menu summary').click();

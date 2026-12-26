@@ -21,6 +21,18 @@ test('every coin has the same cells in the home list: no † and no sentence of 
 });
 
 // 0.7.40: on a chain's page a finger on the mark went to the link or the word beside it, and nothing explained the mark
+// 0.7.45: the list has no dagger any more; that a step is the project's own word, not checked by us, is said in words on the chain's page
+test('The list has no dagger; a chain whose latest step is its own word says so on its page, in sight', async ({ page, u, lang }) => {
+  await page.goto(u(''));
+  await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+  await expect(page.locator('#chains .dg, .dg-key')).toHaveCount(0);
+  for (const id of ['mochimo', 'xrp-ledger', 'qrl']) {
+    await page.goto(u(`chains/${id}/`));
+    await expect(page.locator('.tl .own').first(), id).toBeVisible();
+    await expect(page.locator('.tl .own').first(), id).toContainText(lang === 'zh' ? '项目自己说的' : /project/i);
+  }
+});
+
 test('A finger on a dagger of a chain page opens its explanation', async ({ page, u }, info) => {
   test.skip(!/-i?phone$/.test(info.project.name), 'touch, on a phone');
   let seen = 0;

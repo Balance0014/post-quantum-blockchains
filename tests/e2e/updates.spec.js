@@ -101,7 +101,8 @@ test.describe('The stream', () => {
       if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
     }
     // the progress entries carry the same stage, and no post is tagged as progress
-    const prog = await page.locator('#stream .upd-p:has(a.upd-c)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .upd-now .badge').textContent.match(/\d/)[0]]));
+    const prog = await page.locator('#stream .upd-p:has(a.upd-c):has(> .upd-now)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .upd-now .badge').textContent.match(/\d/)[0]]));
+    expect(prog.length).toBeGreaterThan(0);
     expect(prog.filter(([id, s]) => stage[id] !== s)).toEqual([]);
     const tag = lang === 'zh' ? '项目进展' : 'Project progress';
     expect(rows.filter((r) => r.k.includes(tag))).toEqual([]);
@@ -149,7 +150,7 @@ test.describe('The news card on the first screen', () => {
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
     if (!phone) expect(q.y + q.height).toBeLessThan(vh);
     else { const s = await page.locator('.sst').boundingBox(); expect(q.y, 'under the list of stages (0.7.44)').toBeGreaterThanOrEqual(s.y + s.height); }
-    if (phone) { expect(q.height, 'its name, the chain, and the sentence on two lines').toBeLessThan(145); await expect(page.locator('.news-l > li:visible')).toHaveCount(1); }
+    if (phone) { expect(q.height, 'its name and three entries, each on two or three lines').toBeLessThan(330); await expect(page.locator('.news-l > li:visible')).toHaveCount(3); }
     else expect(q.x).toBeGreaterThanOrEqual(h.x + h.width);
     await expect(page.locator('.news-go')).toBeVisible(); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/);
     // one news block on the page

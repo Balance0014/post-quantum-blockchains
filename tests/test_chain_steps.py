@@ -48,6 +48,21 @@ class Steps(Built):
                 rows = [(cl.split(), no, nm, body) for cl, no, nm, body in re.findall(r'<li class="wy-s ([^"]*)"><span class="no" aria-hidden="true">(.*?)</span><b class="nm">(.*?)</b><div class="wy-b">(.*?)</div></li>', m[0][1] + (ahead[1] if ahead else ''), re.S)]
                 yield c, lang, h, plain(m[0][0]), rows
 
+    def test_a_step_only_the_project_vouches_for_says_so(self):
+        """0.7.45: the dagger left the list; the words that tell a project's claim from what we checked stay on the page of every chain that had it."""
+        seen = 0
+        for c in CH:
+            ms = [m for m in c.get('milestones') or [] if m.get('date')]
+            last = max(ms, key=lambda m: m['date']) if ms else {}
+            for lang in LANGS:
+                f = self.site / ('zh' if lang == 'zh' else '') / 'chains' / c['id'] / 'index.html'
+                if last.get('grade') != 'official' or not f.exists():
+                    continue
+                seen += 1
+                h = f.read_text(encoding='utf-8')
+                self.assertIn('项目自己说的' if lang == 'zh' else "the project's own word", plain(h[:h.find('window.PQ=')]), f'{c["id"]} {lang}')
+        self.assertGreater(seen, 40)
+
     def test_the_same_grid_on_every_page(self):
         for c, lang, h, head, rows in self.pages():
             s, name = c['stage'], B.STAGE_NAMES[lang]
