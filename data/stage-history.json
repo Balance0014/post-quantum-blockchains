@@ -580,8 +580,8 @@
     "date": "2026-12-22",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. His first public step was a page on quantum resistance in the node's documentation, 2026-07-17. There is no LIP, date or released code.",
-    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。最早的公开动作是他 2026-07-17 写进节点文档的抗量子一页。目前没有 LIP、日期或已发布的代码。",
+    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. His first public step was a page on quantum resistance in the node's documentation, public since 2026-08-14. There is no LIP, date or released code.",
+    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。最早的公开动作是节点文档里抗量子那一页，2026-08-14 起能公开看到。目前没有 LIP、日期或已发布的代码。",
     "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md"
    }
   ],

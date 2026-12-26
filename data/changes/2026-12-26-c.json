@@ -214,14 +214,14 @@
   {
    "chain": "litecoin",
    "short": {
-    "en": "stage 1 dated from July; emergency code merged",
-    "zh": "阶段 1 提前到 7 月；应急代码已并入"
+    "en": "stage 1 dated from August; emergency code merged",
+    "zh": "阶段 1 提前到 8 月；应急代码已并入"
    },
    "items": [
     {
      "field": "since",
-     "en": "Stage 1 is now dated 17 July 2026, the day a page on quantum resistance entered the node's documentation. We had shown 21 December.",
-     "zh": "到阶段 1 的日期改为 2026-07-17：节点文档加入抗量子一页的那天。此前写的是 12-21。"
+     "en": "Stage 1 is now dated 14 August 2026, the day a page on quantum resistance in the node's documentation became public. We had shown 21 December.",
+     "zh": "到阶段 1 的日期改为 2026-08-14：节点文档里抗量子那一页公开的那天。此前写的是 12-21。"
     },
     {
      "field": "timeline",

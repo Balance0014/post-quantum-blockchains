@@ -560,7 +560,7 @@
     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
    },
    "now": {
-    "date": "2026-07-17",
+    "date": "2026-08-14",
     "url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md",
     "en": "The node's documentation gained a page on how MWEB could be made quantum resistant. A plan for the whole chain followed on 21 December 2026; it is not an LIP.",
     "zh": "节点文档加了一页，讲 MWEB 怎么改成抗量子。2026-12-21 又公布了整条链的计划，它还不是 LIP。"

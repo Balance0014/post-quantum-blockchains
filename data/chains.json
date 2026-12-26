@@ -13944,7 +13944,7 @@
      ]
     },
     {
-     "date": "2026-07-17",
+     "date": "2026-08-14",
      "type": "research",
      "grade": "primary",
      "name": "David Burkett adds a page on quantum resistance to the node's documentation. MWEB's hidden amounts were built so that they can later be switched to another type of commitment, which would stop a quantum attacker from creating coins unseen. It names no signature scheme and no date.",
@@ -13955,7 +13955,8 @@
      },
      "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md",
      "extra_sources": [
-      "https://github.com/litecoin-project/litecoin/commit/cb2c94d12d7a8b755642dca438f1c215bffd4dfd"
+      "https://github.com/litecoin-project/litecoin/commit/cb2c94d12d7a8b755642dca438f1c215bffd4dfd",
+      "https://github.com/litecoin-project/litecoin/activity?ref=24.x"
      ],
      "verified": true,
      "progress": false,
