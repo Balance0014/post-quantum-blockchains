@@ -94,7 +94,7 @@ test.describe('Feel: one class, one check', () => {
         if (!e.offsetParent) return false;
         const b = e.getBoundingClientRect();
         if (b.width === 0 || b.height >= 40) return false;
-        if (e.matches('.pt, .of-n, .news-p')) return false; // .news-p: the news card's Pause button is off the screen on a phone until the keyboard reaches it (updates.spec.js)
+        if (e.matches('.pt, .of-n')) return false;
         // // marks on a dense chart: neighbours overlap by design, the table beside it holds the same rows
         const prose = e.closest('p,h1,h2,h3');
         if (e.tagName === 'A' && prose && prose.textContent.length > e.textContent.length * 2.2) return false;

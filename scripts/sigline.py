@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What a chain signs with, in one sentence, put together from its signature table (data/chains.json sig_sets) and the names of the
+"""What a chain signs with, one line per role, put together from its signature table (data/chains.json sig_sets) and the names of the
 classical signatures its mainnet uses (data/holders.json classic, or signs until a chain has it). Nobody writes this sentence by hand:
 every scheme mainnet accepts is in it, with its role (default, opt-in, old, validators only). errors() lists the chains whose
 sentence leaves one out, or speaks of "every", "each" or "all" payments. `python3 -B scripts/sigline.py` prints all of them.
@@ -31,23 +31,37 @@ def join(xs, lang):
     return ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else xs[0]
 
 
+def level(rs, lang):
+    """The strength levels the sets state ("1 级", "levels 3 and 5"), or nothing while one of them has none on record."""
+    ns = sorted({str(r['level']) for r in rs if r.get('level') is not None})
+    if not ns or any(r.get('level') is None for r in rs):
+        return ''
+    return '、'.join(ns) + ' 级' if lang == 'zh' else ('level ' if len(ns) == 1 else 'levels ') + join(ns, 'en')
+
+
 def names(rows, lang, default=()):
-    """The sets of one role: a scheme with more than two sets is named once, with their number; further sets of the default's own
+    """The sets of one role: a scheme with more than two sets is named once, with its levels or else their number; further sets of the default's own
     scheme that a reader cannot tell from it by name are "other parameter sets". The default's very set in a second place is not a second one."""
-    by, out, same = {}, [], {(r['scheme'], r.get('params')) for r in default}
+    by, out, same, zh = {}, [], {(r['scheme'], r.get('params')) for r in default}, lang == 'zh'
     for r in rows:
         if (r['scheme'], r.get('params')) not in same:
-            by.setdefault(r['scheme'], {}).setdefault(name(r) if FULL.match(r.get('params') or '') else r.get('params'), name(r))
+            by.setdefault(r['scheme'], {}).setdefault(name(r) if FULL.match(r.get('params') or '') else r.get('params'), r)
     known = {name(r) for r in default}
-    for s, ns in by.items():
-        ns = list(ns.values())
-        if any(s == r['scheme'] for r in default) and (s in known or any('(' in n for n in ns)):
-            out.append(f'{s} 的另外 {len(ns)} 组参数' if lang == 'zh' else f"{len(ns)} other {s} parameter set{'' if len(ns) == 1 else 's'}")
+    for s, sets in by.items():
+        rs = list(sets.values())
+        ns, lv = [name(r) for r in rs], level(rs, lang)
+        if ' + ' in s:
+            out.append(f'{s} 双签' if zh else f'{s} as a pair')
+        elif lv and not any(FULL.match(r.get('params') or '') for r in rs):
+            par = re.search(r'\([^)]*\)', ns[0]) if len(rs) == 1 else None
+            out.append(f"{s} {lv}{' ' + par[0] if par else ''}")
+        elif any(s == r['scheme'] for r in default) and (s in known or any('(' in n for n in ns)):
+            out.append(f'{s} 的另外 {len(ns)} 组参数' if zh else f"{len(ns)} other {s} parameter set{'' if len(ns) == 1 else 's'}")
         elif len(ns) > 2:
-            out.append(f'{s}（{len(ns)} 组参数）' if lang == 'zh' else f'{s} ({len(ns)} parameter sets)')
+            out.append(f'{s}（{lv or str(len(ns)) + " 组参数"}）' if zh else f'{s} ({lv or str(len(ns)) + " parameter sets"})')
         else:
-            out += [n for n in dict.fromkeys(ns) if n not in out]
-    return out
+            out += [n + ((f'（{level([r], lang)}）' if zh else f' ({level([r], lang)})') if lv else '') for n, r in zip(ns, rs)]
+    return list(dict.fromkeys(out))
 
 
 def classic(h, lang):
@@ -64,50 +78,44 @@ def rows(c, *roles):
     return [r for r in c.get('sig_sets') or [] if r['role'] in roles]
 
 
-def line(c, h, lang, say_date):
-    """The sentence. c: the chain's record (stage, kind, sig_sets), h: its entry of data/holders.json."""
+LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
+         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'verify': ('合约能验证', 'Contracts can check'), 'testnet': ('测试网', 'Testnet'),
+         'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed')}
+
+
+def items(c, h, lang):
+    """[(label, text)]: one line per role, in the order a reader asks. c: the chain's record (stage, kind, sig_sets), h: its entry of data/holders.json."""
     zh, J = lang == 'zh', lambda rs, d=(): join(names(rs, lang, d), lang)
     dft, sel, val, old = (rows(c, k) for k in ('default', 'selectable', 'validators', 'legacy'))
-    out = []
-    if c['stage'] >= 4 and dft and all(r.get('family') == 'notsig' for r in dft):
-        out.append(f'没有数字签名：花币时出示 {J(dft)} 证明' if zh else f'No digital signature: spending takes a {J(dft)} proof')
-    elif c['stage'] >= 4 and dft:
-        more = names(sel, lang, dft)
-        many = more or old
-        out.append((f'新密钥默认 {J(dft)}' if many else f'签名用 {J(dft)}') if zh else (f'New keys use {J(dft)} by default' if many else f'Signatures use {J(dft)}'))
-    elif c['stage'] >= 4:
-        a, b = classic(h, lang)
-        out.append(f'默认 {a}' if zh else f'{a[:1].upper()}{a[1:]} by default')
-        if b:
-            out.append(f'也接受 {b}' if zh else f'{b} accepted too')
-    elif classic(h, lang)[0]:
-        a = join([x for x in classic(h, lang) if x], lang)
-        out.append(f'主网用 {a}' if zh else f'Mainnet uses {a}')
+    out, a = [], classic(h, lang)
     if c['stage'] >= 4:
+        if dft and all(r.get('family') == 'notsig' for r in dft):
+            out.append(('default', f'{J(dft)} 证明，没有数字签名' if zh else f'{J(dft)} proof, no digital signature'))
+        elif dft:
+            out.append(('default', J(dft)))
+        else:
+            out += [(k, x) for k, x in zip(('default', 'also'), a) if x]
         if names(sel, lang, dft):
-            x = J(sel, dft)
-            out.append(f'可选 {x}' if zh else f'{x} can be chosen')
+            only = (h.get('optional_for') or {}).get(lang)  # where the option holds for one kind of address alone
+            out.append(('selectable', J(sel, dft) + ((f'，{only}' if zh else f', {only}') if only else '')))
         if val:
-            out.append(f'验证者用 {J(val)}' if zh else f'validators use {J(val)}')
+            out.append(('validators', J(val)))
         for r in old:
-            day = min((x['since_date'] for x in dft + sel if x.get('since_date')), default='')
             y = (r.get('break') or {}).get('date', '')[:4]
             hit = (f'，{y} 年已被公开攻破' if zh else f', publicly broken in {y}') if y else ''
-            out.append((f'{day} 前的旧密钥是 {name(r)}{hit}，链上仍接受' if day else f'旧密钥是 {name(r)}{hit}，链上仍接受') if zh else
-                       f"keys from before {say_date(day, 'en') if day else 'the change'} are {name(r)}{hit}, still accepted")
-        if sel and not dft:
-            out.append('旧地址还是传统签名' if zh else 'older addresses stay classical')
+            out.append(('legacy', f"{name(r)}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
     else:
-        for role, a, b in (('verify', '合约能验证 {}', 'contracts can check {}'), ('testnet', '测试网在试 {}', '{} on testnet'),
-                           ('experimental', '实验代码有 {}', '{} in experimental code'), ('proposed', '提案里有 {}', '{} proposed')):
-            rs = rows(c, role)
-            if rs:
-                out.append((a if zh else b).format(J(rs)))
-    text = ('；' if zh else '; ').join(out)
-    text = re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', text)
-    if zh:
-        text = re.sub(r' \(([^()]*)\)', r'（\1）', text)
-    return text and text[0].upper() + text[1:] + ('。' if zh else '.')
+        if a[0]:
+            out.append(('classic', join([x for x in a if x], lang)))
+        out += [(k, J(rows(c, k))) for k in ('verify', 'testnet', 'experimental', 'proposed') if rows(c, k)]
+    tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z]\w+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-', t) else t[:1].upper() + t[1:]
+    return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
+
+
+def line(c, h, lang, say_date=None):
+    """The same in one line of text, for the places without a table (search descriptions, llms.txt)."""
+    xs = items(c, h, lang)
+    return ('；'.join(f'{k}：{t}' for k, t in xs) + '。' if lang == 'zh' else '; '.join(f'{k}: {t}' for k, t in xs) + '.') if xs else ''
 
 
 def errors(c, h, say_date):

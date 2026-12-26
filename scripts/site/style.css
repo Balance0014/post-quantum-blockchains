@@ -213,19 +213,15 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .news{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
 .news-h{display:flex;align-items:center;gap:6px;padding:11px 16px 10px;border-bottom:1px solid var(--line)}
 .news-h h2{margin:0;font-size:var(--t-base);font-weight:600;line-height:1.5}.news-go{margin-left:auto;font-size:var(--t-sm);color:var(--accent-ink);text-decoration:none;white-space:nowrap}
-.news-p{font-size:var(--t-sm);margin-left:8px;opacity:0}.news-p:focus-visible,.news-p[aria-pressed="true"]{opacity:1}@media (hover:hover){.news:hover .news-p{opacity:1}}
-.news-w{position:relative;height:216px;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
-.news-l{list-style:none;margin:0;padding:0}.news-l li + li{border-top:1px solid var(--line)}.news-l .on{background:color-mix(in srgb,var(--accent-ink) 9%,transparent)}
+.news-l{list-style:none;margin:0;padding:0}.news-l li + li{border-top:1px solid var(--line)}
 .news-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 16px 9px 44px;color:inherit;text-decoration:none}.news-a:focus-visible{outline-offset:-3px}
 .news-n{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;min-width:0;font-weight:600;font-size:var(--t-md);color:var(--ink)}.news-n .chl{min-width:0}.news-n .cic{margin-left:-28px;margin-right:4px}.news-n .upd-k{padding:0 8px;font-size:var(--t-xs);font-weight:500}
 .news-a time{min-width:4em;text-align:right;font-size:var(--t-xs);line-height:21px;color:var(--ink-3);white-space:nowrap}
 .news-t,.news-ck{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.news-ck{white-space:nowrap;text-overflow:ellipsis}.news-ck b{font-weight:600;color:var(--accent-ink)}
-@media (prefers-reduced-motion:reduce){.news-w{overflow-y:auto}.news-p{display:none}}
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
-/* 0.7.44: where the card is one line wide (a phone) it holds the newest entry alone and stands still, with the way to the rest beside its name: it turned a page every 4.5 s, and "Pause" could not be seen there */
-@media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}.news-p,.news-l li:not(:first-child){display:none}
-  .news-w{height:auto;-webkit-mask:none;mask:none}.news-l .on{background:none}
-  .news-a{gap:2px 8px;padding:0 12px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}}
+/* on a phone the way to the rest stands beside the card's name */
+@media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}
+  .news-a{gap:2px 8px;padding:10px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}}
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -655,8 +651,7 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .wy-past{color:var(--warn);font-size:var(--t-sm)}
 .answer .row-btns{margin-top:var(--sp-3)}
 /* 0.7.32: the † of the home list: on a phone its meaning is written over the list, and a finger's width around the mark opens its tip */
-.dg-key{display:none;margin:0;font-size:var(--t-sm);color:var(--ink-3)}
-@media (max-width:640px){.dg-key:not([hidden]){display:block}.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
+@media (max-width:640px){.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
 .wy-foot{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ink-3);font-size:var(--t-sm);line-height:1.6}.wy-foot p{margin:0}
 @media (max-width:640px){
   .steps h2{font-size:20px}
@@ -2737,7 +2732,7 @@ html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
 html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
 html.bt .rel-rows .rel-r{white-space:normal}
 html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{width:auto}html.bt .cr-t :is(th,td){overflow-wrap:anywhere}html.bt .news-h{flex-wrap:wrap}
-html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}
+html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}
 @media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 .goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}

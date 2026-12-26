@@ -393,7 +393,11 @@
     "due": "2027-01-12",
     "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
    }
-  ]
+  ],
+  "optional_for": {
+   "en": "for new post-quantum transparent addresses",
+   "zh": "只用于新的抗量子透明地址"
+  }
  },
  "dogecoin": {
   "today": {

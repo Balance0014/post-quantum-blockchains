@@ -24,36 +24,9 @@ test('A chain page: what holders do today is on a phone\'s first screen, over th
   }
 });
 
-test('The home list on a phone says what † means over the first cards that carry it, in the words of the tip; a finger on the mark opens the card', async ({ page, u, phone }) => {
+test('every coin has the same cells in the home list: no † and no sentence of its own under a stage', async ({ page, u }) => {
   await page.goto(u(''));
-  if (!phone) { await expect(page.locator('.dg-key:visible'), 'a computer has the tip').toHaveCount(0); return; }
-  // the mark stands on stages and on dates: the line says what it means for the ones the list carries
-  const words = await page.evaluate(() => { const tips = [...document.querySelectorAll('#tbody .dg')].map((e) => e.dataset.tip), has = (k) => tips.some((t) => t.includes(L(k).replace(/^† /, '')));
-    return has('since_dagger') && has('dagger_key') ? L('dagger_both') : has('since_dagger') ? '† ' + L('since_dagger') : L('dagger_key'); });
-  const look = () => page.evaluate(() => { const seen = (e) => e.getClientRects().length > 0, m = [...document.querySelectorAll('#tbody .dg')].find(seen), k = [...document.querySelectorAll('.dg-key')].filter(seen);
-    return { mark: m && m.getBoundingClientRect().top, keys: k.map((e) => [e.textContent.replace(/\u00a0/g, ' '), e.getBoundingClientRect().top]), heads: [...document.querySelectorAll('#tbody tr.grp')].filter(seen).map((e) => e.getBoundingClientRect().top) }; });
-  const a = await look();
-  expect(a.mark, 'a card of the first ones carries the mark').toBeTruthy();
-  expect(a.keys.map((k) => k[0])).toEqual([words]);
-  expect(a.keys[0][1]).toBeLessThan(a.mark);
-  expect(a.heads.filter((y) => y > a.keys[0][1] && y < a.mark), 'no other group begins between the words and the mark').toEqual([]);
-  // a list with no groups says it over the list; a list whose cards carry no mark does not say it
-  const seen = new Set();
-  for (const q of ['sort=name', 'stage=0', 'stage=2', 'stage=4', 'stage=5']) {
-    await page.goto('about:blank');
-    await page.goto(u(`#chains?${q}`));
-    const b = await look();
-    expect(b.keys.length, q).toBe(b.mark === undefined ? 0 : 1);
-    if (b.mark !== undefined) expect(b.keys[0][1], q).toBeLessThan(b.mark);
-    seen.add(b.keys.length);
-  }
-  expect([...seen].sort(), 'both kinds of list were seen').toEqual([0, 1]);
-  // 0.7.43: the words stand over the list, so a finger on the mark is a finger on the card: it opens the chain's page, where the mark explains itself (next test)
-  await page.goto(u(''));
-  const m = page.locator('#tbody .dg:visible').first(); await m.scrollIntoViewIfNeeded();
-  const id = await m.evaluate((e) => e.closest('tr.row').dataset.id), r = await m.boundingBox();
-  await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
-  await page.waitForURL((x) => x.pathname.endsWith(`/chains/${id}/`));
+  await expect(page.locator('#tbody .dg, #tbody .con-n, .dg-key')).toHaveCount(0);
 });
 
 // 0.7.40: on a chain's page a finger on the mark went to the link or the word beside it, and nothing explained the mark

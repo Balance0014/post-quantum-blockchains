@@ -1167,7 +1167,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
         'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain pending listing is not newly listed
         'hold': holder_lines(c, holders) if holders is not None else None,
-        'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang, say_date) for lang in ('en', 'zh')},  # what it signs with, from its signature table
+        'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},  # what it signs with, from its signature table
+        'sigi': {lang: SGL.items(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
     }
 
 
@@ -1483,7 +1484,7 @@ def chain_card(app_html, where):
     zh = bool(re.search(r'[\u4e00-\u9fff]', q))
     stop = lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if zh else '.')
     # the day stands before its sentence as a mark of its own; read as one text it needs a colon
-    colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>', lambda m: m[1] + ('：' if zh else ':'),
+    colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>(?=\s*[^\s<])', lambda m: m[1] + ('：' if zh else ':'),
                              re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
     lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
     tidy = lambda x: re.sub(r'：\s+', '：', x)
@@ -2023,7 +2024,7 @@ STREAM_DAYS = 90
 # 0.7.41: a month's page holds its whole month and stays for good. The page of September 2026 was cut at the 90 days and showed 2 of its
 # 36 entries; one more week and its address would have been gone.
 MONTHS_FROM = '2026-09'
-NEWS_N = 8
+NEWS_N = 3
 # within one day: a step on mainnet before a testnet, code, a proposal, someone else's work, then plans and statements
 STREAM_TYPES = ('mainnet', 'testnet', 'wallet', 'code', 'proposal', 'thirdparty', 'research')
 

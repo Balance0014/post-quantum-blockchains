@@ -156,40 +156,19 @@ test.describe('The news card on the first screen', () => {
     await expect(page.locator(`#${got[0].k}`)).toBeInViewport();
   });
 
-  test('on a computer it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it; on a phone it stands still', async ({ page, u, phone }) => {
+  test('the three newest, each with its chain and its day, stand still', async ({ page, u }) => {
     await page.clock.install();
     await page.goto(u(''));
-    await page.locator('.news').scrollIntoViewIfNeeded();
-    const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
-    const tick = async () => { await page.clock.runFor(4500); return at(); }; // one step of the card (NEWS_MS): a longer run holds two steps when a slow machine has let real time pass in between
-    expect(await at()).toBe(0);
-    if (phone) { expect(await tick()).toBe(0); await expect(page.locator('.news-p')).toBeHidden(); return; }
-    expect(await tick()).toBe(1);
-    await page.locator('.news').hover();
-    expect(await tick(), 'under the pointer').toBe(1);
-    await page.mouse.move(2, 700);
-    await page.locator('.news-a').nth(1).focus();
-    expect(await tick(), 'while the keyboard is on an entry').toBe(1);
-    const b = page.locator('.news-p');
-    await b.focus();
-    await page.keyboard.press('Enter');
-    await expect(b).toHaveAttribute('aria-pressed', 'true');
-    await b.evaluate((e) => e.blur());
-    expect(await tick(), 'paused').toBe(1);
-    await b.focus(); await page.keyboard.press('Enter'); await b.evaluate((e) => e.blur());
-    expect(await tick()).toBe(2);
-  });
-
-  test('with less motion asked for it stands still; on a computer it can be scrolled by hand', async ({ page, u, phone }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.install();
-    await page.goto(u(''));
+    const look = () => page.locator('.news-l > li').evaluateAll((l) => l.map((x) => [x.querySelector('.news-n').textContent.trim(), x.querySelector('time').textContent.trim(), Math.round(x.getBoundingClientRect().top), x.getClientRects().length]));
+    const a = await look();
+    expect(a).toHaveLength(3);
+    for (const [name, day, , shown] of a) { expect(name).not.toBe(''); expect(day).toMatch(/\d/); expect(shown).toBe(1); }
     await page.clock.runFor(20000);
-    expect(await page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')))).toBe(0);
-    if (!phone) expect(await page.locator('.news-w').evaluate((e) => getComputedStyle(e).overflowY)).toBe('auto');
+    expect(await look()).toEqual(a);
+    await expect(page.locator('.news button')).toHaveCount(0);
   });
 
-  test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u, phone }) => {
+  test('nothing on the first screen shifts when the card appears; Share keeps its size', async ({ page, u, phone }) => {
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
     await page.locator('.news').scrollIntoViewIfNeeded();
