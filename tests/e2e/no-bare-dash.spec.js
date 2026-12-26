@@ -39,6 +39,13 @@ test('every listed chain has exactly one crypto-agility value, the filter row su
   expect(r.vals).toEqual(['yes', 'fork', 'unknown']);
   expect(r.bad).toEqual([]);
   expect(Object.values(r.per).reduce((a, b) => a + b, 0)).toBe(r.total);
-  await page.goto(u('chains/raqcoin/'));
-  await expect(page.locator('#d-algo .algo-summary .algo-fact', { hasText: lang === 'zh' ? '密码敏捷性' : 'Crypto-agility' }).locator('dd')).toContainText(lang === 'zh' ? '已具备' : 'Supported');
+  // 0.7.45: it stands in the fold with the signature details. On every page once, and with the chain's own value (the built HTML on disk)
+  const fs = require('fs'), path = require('path'), SAY = lang === 'zh' ? { yes: '已具备', fork: '需协议升级', unknown: '未说明' } : { yes: 'Supported', fork: 'Requires a protocol upgrade', unknown: 'Not stated' }, bad = [];
+  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains'), word = lang === 'zh' ? '密码敏捷性' : 'Crypto-agility';
+  for (const [id, v] of await page.evaluate(() => PQ.chains.map((c) => [c.id, c.agility || 'unknown']))) {
+    const t = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ');
+    const at = t.split(word).slice(1), ok = at.filter((x) => Object.values(SAY).some((w) => x.trim().startsWith(w))); // (a post quoted on the page may use the word too)
+    if (ok.length !== 1 || !ok[0].trim().startsWith(SAY[v])) bad.push(`${id}: ${ok.length} times, "${(ok[0] || at[0] || '').slice(0, 40)}", want ${SAY[v]}`);
+  }
+  expect(bad).toEqual([]);
 });

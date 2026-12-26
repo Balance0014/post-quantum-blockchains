@@ -39,6 +39,26 @@ class Sentence(unittest.TestCase):
         self.assertEqual(SGL.names([{'scheme': 'Rainbow', 'params': 'Rainbow(16,72,8,48)', 'level': 1}], 'zh'), ['Rainbow 1 级 (16,72,8,48)'])
         self.assertNotIn('级', SGL.names([rs[0], {**rs[1], 'level': None}], 'zh')[0], 'a level nobody recorded is not guessed')
 
+    def test_the_default_is_classical_below_stage_5_and_post_quantum_at_it(self):
+        # 0.7.45: Q-BitX (stage 4) said "Default: Dilithium3 in the desktop and Android wallets"
+        c = {'id': 'x', 'stage': 4, 'kind': 'upgrading', 'network_status': 'mainnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-65', 'role': 'selectable'}]}
+        h = {'signs': {'en': "Dilithium3 in the desktop wallet; ECDSA by default in the node's own wallet", 'zh': '桌面钱包用 Dilithium3；节点自带钱包默认 ECDSA'}}
+        self.assertEqual(SGL.items(c, h, 'zh')[0], ('默认', 'ECDSA'))
+        self.assertEqual(SGL.items(c, h, 'en')[0], ('Default', 'ECDSA'))
+        # a sentence that opens with the classical one keeps all of it
+        near = {'signs': {'en': 'Ed25519 or secp256k1; ML-DSA-65 can be chosen', 'zh': 'Ed25519 或 secp256k1；可选 ML-DSA-65'}}
+        self.assertEqual(SGL.items(c, near, 'en')[0], ('Default', 'Ed25519 or secp256k1'))
+        bad = {'classic': {'default': {'en': 'ML-DSA-65', 'zh': 'ML-DSA-65'}}}
+        self.assertEqual(len(SGL.swapped(c, bad)), 2)
+        five = {**c, 'stage': 5, 'sig_sets': [{'scheme': 'Ed25519', 'params': '', 'role': 'default'}]}
+        self.assertEqual(len(SGL.swapped(five, {})), 2)
+        pair = {**c, 'stage': 5, 'sig_sets': [{'scheme': 'Ed25519 + ML-DSA-44', 'params': '', 'role': 'default'}]}
+        self.assertEqual(SGL.swapped(pair, {}), [])
+        # no mainnet: the line says nothing of one (Retium, 0.7.45: "Mainnet: ML-DSA-44 in the SDK")
+        none = {'signs': {'en': 'ML-DSA-44 in the SDK; no mainnet', 'zh': 'SDK 用 ML-DSA-44；没有主网'}}
+        two = {**c, 'stage': 2, 'kind': 'native', 'network_status': 'testnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-44', 'role': 'testnet'}]}
+        self.assertEqual(SGL.items(two, none, 'zh'), [('测试网', 'ML-DSA-44')])
+
     def test_a_scheme_missing_from_the_sentence_is_red(self):
         c, real = BY['raqcoin'], SGL.line
         try:

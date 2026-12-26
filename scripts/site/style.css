@@ -642,6 +642,9 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .wy-here{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-xs);line-height:20px;white-space:nowrap}
 .wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
 .wy-a{white-space:nowrap}.wy-ss{display:block;margin-top:var(--sp-1)}.wy-a[data-n]{display:inline-block;max-width:100%;white-space:normal;margin-right:var(--sp-3)}
+@media (max-width:640px){.wy-ss .wy-a[data-n],.wy-ss~.wy-a,.solo-a{display:inline-flex;align-items:center;min-height:44px}} /* one source a line: each its own 44 px, or the second lies over the first */
+.tl-src>a:has(+.tl-d){display:inline-block;padding-right:32px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-32px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
+.prose li>.nb-w{display:inline-block;max-width:100%;white-space:normal} /* Safari let the closing bracket stick out of the column */
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
 .wy-nx dt{font-weight:600;color:var(--accent-ink)}

@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FULL = re.compile(r'^(?:(?:ML-DSA|Falcon|FN-DSA)-\d+|SLH-DSA(?:-\w+)*-\d+\w*|Dilithium\d)')
+PQ = re.compile(r'ML-DSA|Dilithium|Falcon|FN-DSA|SLH-DSA|SPHINCS|XMSS|WOTS|Winternitz|Rainbow|UOV|SQIsign|LM-OTS|LMS|SHRIN|Raccoon|HAWK|MAYO', re.I)
+CLASSICAL = re.compile(r'ECDSA|EdDSA|Ed25519|sr25519|secp256\w+|Schnorr|RedDSA|BLS|RSA|P-256')
 ABSOLUTE = {'zh': re.compile(r'每笔|所有转账|只能|都用'), 'en': re.compile(r'\b(?:every|each|all|only)\b', re.I)}
 
 
@@ -72,7 +74,12 @@ def classic(h, lang):
     if c:  # each {'default': {en, zh}, 'also': {en, zh} or null}
         return (c['default'] or {}).get(lang, ''), (c.get('also') or {}).get(lang, '')
     s = (h.get('signs') or {}).get(lang, '')
-    s = re.split('；' if lang == 'zh' else '; ', s)[0]
+    first = re.split('；' if lang == 'zh' else '; ', s)[0]
+    if PQ.search(first):  # the sentence opens with a post-quantum scheme: the default is what it says of the classical one (Q-BitX and Pearl, 0.7.45)
+        part = next((x for x in re.split('[；，]' if lang == 'zh' else '[;,] ', s) if not PQ.search(x) and re.search(CLASSICAL.pattern + '|传统|classical', x, re.I)), '')
+        m = CLASSICAL.search(part)
+        return (m[0] if m else part), ''
+    s = first
     return re.sub(r'^(?:默认|[Dd]efault(?:s to)?:?|by default)\s*|，(?:EVM|可).*$|\s*by default$', '', s).strip(), ''
 
 
@@ -81,7 +88,7 @@ def rows(c, *roles):
 
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
-         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
+         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
          'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed')}
 
 
@@ -116,6 +123,8 @@ def items(c, h, lang):
     else:
         if a[0]:
             out.append(('classic', join([x for x in a if x], lang)))
+        elif not c.get('sig_sets') and (h.get('signs') or {}).get(lang):  # only a post-quantum scheme, and none in the table: the project's word, not mainnet
+            out.append(('said', re.split('（|，' if zh else ', | \\(', h['signs'][lang])[0]))
         if rows(c, 'verify'):
             k = checks(c) or 'verify'
             out.append((k, J(rows(c, 'verify')) + ('' if k == 'verify' else '，只用来核对其他链的签名' if zh else ' for the signatures of other chains')))
@@ -130,6 +139,21 @@ def line(c, h, lang, say_date=None):
     return ('；'.join(f'{k}：{t}' for k, t in xs) + '。' if lang == 'zh' else '; '.join(f'{k}: {t}' for k, t in xs) + '.') if xs else ''
 
 
+def both(c):
+    """A stage 5 chain whose default itself is a classical and a post-quantum signature checked together, by its table."""
+    return any(CLASSICAL.search(r['scheme']) and PQ.search(r['scheme']) for r in rows(c, 'default'))
+
+
+def swapped(c, h):
+    """Stage 1 to 4: the default on mainnet is classical, so no post-quantum name stands there. Stage 5: the other way round, but for both()."""
+    out = []
+    for lang in ('zh', 'en'):
+        for k, t in items(c, h, lang):
+            if k in LABEL['default'] + LABEL['also'] + LABEL['classic'] and (PQ.search(t) if c['stage'] < 5 else CLASSICAL.search(t) and not both(c)):
+                out.append(f"{c['id']}.{lang}: stage {c['stage']}, and under {k}: {t}")
+    return out
+
+
 def errors(c, h, say_date):
     out = [f"{c['id']}: a 'verify' row's note names neither contracts nor other chains"] if rows(c, 'verify') and not checks(c) else []
     for lang in ('zh', 'en'):
@@ -141,7 +165,7 @@ def errors(c, h, say_date):
             out.append(f"{c['id']}.{lang}: says every, each, all or only: {t}")
         if c['kind'] == 'upgrading' and not classic(h, lang)[0]:
             out.append(f"{c['id']}.{lang}: no name for the classical signature")
-    return out
+    return out + swapped(c, h)
 
 
 if __name__ == '__main__':

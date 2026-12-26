@@ -75,6 +75,7 @@ test.describe('Contrast: every text, both themes', () => {
       await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
       const box = page.locator('#watchlist');
       await box.scrollIntoViewIfNeeded();
+      await box.locator('> summary').click(); // 0.7.45: the list itself is a fold
       await box.locator('[data-wf]').click();
       await expect(box.locator('.watch-i').first()).toBeVisible();
       expect(await box.locator('.watch-i').evaluateAll((r) => r.filter((e) => !e.getClientRects().length).length), 'every row shown').toBe(0);

@@ -1026,7 +1026,7 @@ Object.assign(UI.zh, {
   upd_lede: "各条链的进展和项目方在 X 上的发言，附日期和出处。", upd_how: "这一页怎么数",
   upd_tabs: "看哪一类动态", upd_all: "全部", upd_prog: "项目进展", upd_x: "X 上的发言", upd_post: "发言", upd_ck: "这条链最近一步", upd_none: "这条链还没有进展记录", upd_now: "现在：", upd_con: "合约能验证，持币人还不能用它转账", upd_con_t: "测试网的合约能验证，持币人还不能用它转账", upd_con_a: "合约账户能用，普通账户还不能",
   upd_more: (n) => `显示全部 ${n} 条`,
-  um_nd: (m) => `${m}，没有公布哪一天`, upd_note: (x) => `这里是 ${D.since} 以来的动态。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
+  um_nd: (m) => `${m}，没有公布哪一天`, upd_note: (x) => `动态的起始日期：${D.since}。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
 });
 /* the algorithm map: NIST families and statuses */
 Object.assign(UI.en, {
@@ -2390,6 +2390,7 @@ function shareRows(o, say0) {
     `<hr class="sp-div">`,
     `<details class="dsc sp-r sp-txt"><summary><b>${esc(L("sh_text"))}</b>${ICON_CHEV}</summary><div class="sp-l"><pre class="mono">${shown}</pre><button type="button" class="btn sm" data-shu="${esc(o.url)}" data-t="${esc(say)}">${esc(L("copy"))}</button></div></details>`,
     (o.img && hasShot(o.img)) || o.csv ? `<div class="sp-r sp-dlg"><b>${esc(L("sh_dl"))}</b><span class="sp-dl">${o.img && hasShot(o.img) ? ["png", "svg"].map((x) => `<a href="${shotURL(o.img, x)}" download="post-quantum-blockchains-${o.id.replace(/^fig-/, "")}-${D.asof}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("") : ""}${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>CSV</span></a>` : ""}</span></div>` : "",
+    `<details class="dsc sp-r sp-cite"><summary>${ICON_QUOTE}<b>${esc(L("cite_b"))}</b>${ICON_CHEV}</summary>${citeSet(o.cite || o.url, o.date).map(([h], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-shc>${esc(L("copy"))}</button></div>${citeCode(i, o.cite || o.url, o.date, `${pop}-c${i}`, "pre")}</div>`).join("")}</details>`,
     o.embed ? `<details class="dsc sp-r embx" id="d-embed"><summary>${esc(L("emb_btn"))}${ICON_CHEV}</summary><div class="embx-b">${o.embed}</div></details>` : "",
     o.foot || "",
     o.src ? `<p class="sp-src note-small">${o.src}</p>` : "",
@@ -4819,7 +4820,7 @@ function howHTML() {
   const raw = (f) => `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/${f}`;
   const H = (id, k) => `<h2 id="${id}">${esc(M[k])}</h2>`;
   const toc = [["stages", "scale_h"], ["rules", "rules_h"], ["stage-evidence", "ev_h"], ["categories", "cat_h"], ["groups", "groups_h"], ["network", "net_h"], ["algorithms", "algo_h"], ["evidence", "grades_h"], ["xtalk", "x_h"], ["numbers", "nums_h"], ["charts", "charts_h"], ["data", "dims_h"], ["coverage", "who_h"], ["updates", "cad_h"], ["limits", "open_h"], ["versions", "mv_h"], ["dates", "dates_h"], ["cite", "cite_h"]];
-  const cite = `${H("cite", "cite_h")}<p><a href="${href("data/")}#cite">${esc(L("dp_cite_h"))} →</a></p>
+  const cite = `${H("cite", "cite_h")}<p><a class="solo-a" href="${href("data/")}#cite">${esc(L("dp_cite_h"))} →</a></p>
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(lang === "zh" ? "、" : " · ")}${lang === "zh" ? "、" : " · "}<a href="${raw("projects.json")}" target="_blank" rel="noopener" class="mono">projects.json</a> ${esc(L("proj_old"))}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a>${lang === "zh" ? "、" : " · "}<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   /* O2: consensus and issuance are filters too (rule L), so they are explained here with the rest */
@@ -6109,7 +6110,7 @@ function renderOfficial() {
     <div class="of-filter" role="group" aria-label="${esc(L("of_list_h"))}">${["", ...cats].map((k) => `<button type="button" class="fbtn" data-ofc="${k}" aria-pressed="${!k}">${esc(k ? L("of_cat")[k] : L("of_all"))}</button>`).join("")}</div>
     <ol class="of-list">${items.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `<li id="of-${i}" data-cat="${esc(it.cat)}">${detail(it, tm)}</li>`).join("")}</ol>
     <p class="note-small">${esc(L("of_checked")(fmtDate(TL.checked)))}</p>
-    <p><a href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a>${LD ? `<br><a href="${D.base}data/authority-deadlines.json">${ICON_DL} ${esc(L("of_dl2"))}</a>` : ""}</p>
+    <p><a class="solo-a" href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a>${LD ? `<br><a class="solo-a" href="${D.base}data/authority-deadlines.json">${ICON_DL} ${esc(L("of_dl2"))}</a>` : ""}</p>
     </div></details>
   </article></section></div>`);
   if (PRE) return;
@@ -6385,6 +6386,8 @@ const barTheme = () => { const dark = isDark(), cs = document.querySelector('met
 const barDye = () => { const s = ["top", "bottom"].map((k) => { const e = document.createElement("i"); e.className = "bar-dye"; e.style[k] = "0"; e.setAttribute("aria-hidden", "true"); return document.body.appendChild(e); }); setTimeout(() => s.forEach((e) => e.remove()), 80); };
 const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; if (themeM) themeM.lastElementChild.textContent = lab; barTheme(); };
 [themeBtn, themeM].forEach((b) => b && b.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); barDye(); }));
+/* a tab left open takes the theme chosen in another one when the reader comes back to it (0.7.45, seen on an iPhone) */
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; let t = ""; try { t = localStorage.getItem("pq-theme"); } catch (e) { return; } if ((t !== "light" && t !== "dark") || t === (isDark() ? "dark" : "light")) return; document.documentElement.setAttribute("data-theme", t); syncTheme(); barDye(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();
 /* the language switch opens the same page at the same place on screen (PLACE), with the same filters */

@@ -72,9 +72,9 @@ test.describe('Phone and desktop: same content, order and filters', () => {
   // 改单 0.7.4 手机电脑 6: the key numbers show their final value from the first frame (no count-up)
   test('Home: the key numbers show their final value at once', async ({ page, u }) => {
     await page.goto(u(''));
-    const first = await page.locator('.en-n > b').first().textContent();
+    const first = await page.locator('.sst .sst-n b').allTextContents(); expect(first.length).toBe(6);
     await page.waitForTimeout(1200);
-    expect(await page.locator('.en-n > b').first().textContent()).toBe(first);
+    expect(await page.locator('.sst .sst-n b').allTextContents()).toEqual(first);
     await expect(page.locator('.cu')).toHaveCount(0);
   });
 });
@@ -115,14 +115,24 @@ test('No signature cell of the home table is over two lines', async ({ page, u }
   expect(tall).toEqual([]);
 });
 
-test('The first algorithm tag is a scheme the chain uses, on every chain page at stage 3 and up', async ({ page, u }) => {
-  test.setTimeout(240_000);
-  const bad = [];
+// 0.7.45: the page says it in lines, one a role. A scheme stands under a role only if a set of the chain has that role, and no role on mainnet is missing
+test('Every signature line of a chain page names only schemes of its role, and leaves out none that mainnet uses', async ({ lang }) => {
+  test.setTimeout(240_000); // the built HTML on disk, no browser
+  const fs = require('fs'), path = require('path'), bad = [], text = (h) => h.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const ROLE = lang === 'zh' ? { 默认: 'default', 可选: 'selectable', 验证者: 'validators', 测试网: 'testnet' } : { Default: 'default', Optional: 'selectable', Validators: 'validators', Testnet: 'testnet' };
+  let seen = 0;
   for (const c of RATED) {
-    await page.goto(u(`chains/${c.id}/`), { waitUntil: 'domcontentloaded' });
-    const tags = await page.locator('.algo-details .chip.ss').allTextContents();
-    if (!tags.length) { expect((await page.locator('#ha-sig .hs-b').textContent()).trim().length, `${c.id}: the page states what runs in its own words`).toBeGreaterThan(3); continue; }
-    bad.push(...badTags(c, tags.map((t) => t.trim())));
+    const m = fs.readFileSync(path.join(root, c.id, 'index.html'), 'utf8').match(/<section[^>]*id="ha-sig"[\s\S]*?<\/section>/), sets = c.sig_sets || [];
+    if (!m) { bad.push(`${c.id}: no signatures on the page`); continue; }
+    const said = Object.fromEntries([...m[0].matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)].map((x) => [ROLE[text(x[1])] || text(x[1]), text(x[2])]));
+    const keysOf = (t) => NAMES.filter(([re]) => re.test(t)).map(([, k]) => k), live = new Set(sets.filter((s) => s.role !== 'testnet' && s.role !== 'proposed' && s.role !== 'experimental').flatMap((s) => keysOf(s.scheme)));
+    for (const role of ['default', 'selectable', 'validators', 'testnet']) {
+      const want = new Set(sets.filter((s) => s.role === role).flatMap((s) => keysOf(s.scheme))), has = NAMES.filter(([re]) => re.test(said[role] || '')).map(([, k]) => k);
+      for (const k of has) { seen++; if (!want.has(k) && !(role === 'default' && live.has(k))) bad.push(`${c.id}: ${k} under ${role}, not in its table`); }
+      if (role !== 'testnet') for (const k of want) if (!Object.values(said).some((t) => (NAMES.find(([, x]) => x === k) || [/$^/])[0].test(t))) bad.push(`${c.id}: ${k} (${role}) is not said`);
+    }
   }
+  expect(seen, 'schemes read').toBeGreaterThan(30);
   expect(bad).toEqual([]);
 });

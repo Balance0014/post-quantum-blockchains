@@ -1505,10 +1505,10 @@ def major_errors(site):
         for k in ('major','coverage','post_quantum_mainnet_since'):
             if k not in c: out.append(f'index.json: {c["id"]} has no {k}')
     for rel in ('index.html','zh/index.html'):
-        # 0.7.26: the major chains' count is the number that opens exactly them (the lede names all chains first)
-        m=re.search(r'<a class="v-k" href="#chains\?cat=needs_upgrade&(?:amp;)?scope=top">(\d+)</a>',(site/rel).read_text(encoding='utf-8'))
+        # 0.7.45: the count stands in the title of the stage chart (the sentence under the question is gone)
+        m=re.search(r'<h2 id="fig-stages-h">(?:\d+ of )?(\d+)(?:\xa0|&nbsp;| )(?:major chains|条主流链)',(site/rel).read_text(encoding='utf-8'))
         got=int(m.group(1)) if m else None
-        if got!=n: out.append(f'{rel}: the sentence says {got} major chains, index.json flags {n}')
+        if got!=n: out.append(f'{rel}: the title of the chart says {got} major chains, index.json flags {n}')
     llms=(site/'llms.txt').read_text(encoding='utf-8')
     m=re.search(r'Of the (\d+) major chains',llms)
     if not m or int(m.group(1))!=n: out.append(f'llms.txt: major chains {m and m.group(1)}, index.json flags {n}')
@@ -1535,6 +1535,6 @@ if __name__=='__main__':
         print(f'OK: every source on the updates pages of {args.site} is named by its title, not a file name')
         bad=major_errors(args.site)
         require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
-        print('OK: index.json, the home sentence and llms.txt count the same major chains')
+        print('OK: index.json, the title of the stage chart and llms.txt count the same major chains')
     else:
         validate()
