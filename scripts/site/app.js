@@ -4626,7 +4626,6 @@ const METHOD = {
     title: "Method", lede: "How each stage is decided. The question: can a holder sign with a post-quantum key today?",
     scale_h: "The six stages", cols: ["Stage", "What it means", "Example"],
     s12_p: "Stages 1 and 2 count any post-quantum work on the chain's own protocol, encryption and node connections included.",
-    ans_p: "A chain page opens with one word from its stage: Yes at stage 5, Partly at stage 4, Not yet below that. At stage 5 the word is also Partly while the chain still accepts keys on publicly broken parameters.",
     rules_h: "Stage rules",
     rules: [
       "A chain gets the highest stage that primary sources support on the check date. Where one coin runs on two chains, the stage is the higher of the two and the basis sentence names the chain (Cronos). Where only some kinds of funds can use it, the page says which (Zcash).",
@@ -4710,7 +4709,6 @@ const METHOD = {
     title: "方法说明", lede: "每个阶段如何判定。评的是一个问题：持币人今天能不能用抗量子密钥签名？",
     scale_h: "六个阶段", cols: ["阶段", "含义", "例子"],
     s12_p: "阶段 1、2 算这条链自己协议上的任何抗量子工作，加密和节点连接也算。",
-    ans_p: "每条链的页面开头用一个词回答能不能抗量子，由阶段决定：阶段 5 是「能」，阶段 4 是「部分能」，更低是「还不能」。阶段 5 的链如果仍接受用已公开攻破的参数生成的密钥，也答「部分能」。",
     rules_h: "阶段判定规则",
     rules: [
       "按核对当日原始出处能支持的最高阶段评定。一个币有两条链的，按走得更远的那条算，依据里写明是哪条（Cronos）。只有一部分资金能用的，页面写明是哪些（Zcash）。",
@@ -4833,7 +4831,7 @@ function howHTML() {
   const raw = (f) => `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/${f}`;
   const H = (id, k) => `<h2 id="${id}">${esc(M[k])}</h2>`;
   const toc = [["stages", "scale_h"], ["rules", "rules_h"], ["stage-evidence", "ev_h"], ["categories", "cat_h"], ["groups", "groups_h"], ["network", "net_h"], ["algorithms", "algo_h"], ["evidence", "grades_h"], ["xtalk", "x_h"], ["numbers", "nums_h"], ["charts", "charts_h"], ["data", "dims_h"], ["coverage", "who_h"], ["updates", "cad_h"], ["limits", "open_h"], ["versions", "mv_h"], ["dates", "dates_h"], ["cite", "cite_h"]];
-  const cite = `${H("cite", "cite_h")}${citeSet(D.site_url, D.asof).map(([h], i) => `<p><b>${esc(h)}</b><br>${citeCode(i, D.site_url, D.asof)}</p>`).join("")}<p>${esc(M.cite_p)}</p>
+  const cite = `${H("cite", "cite_h")}<p><a href="${href("data/")}#cite">${esc(L("dp_cite_h"))} →</a></p>
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(lang === "zh" ? "、" : " · ")}${lang === "zh" ? "、" : " · "}<a href="${raw("projects.json")}" target="_blank" rel="noopener" class="mono">projects.json</a> ${esc(L("proj_old"))}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a>${lang === "zh" ? "、" : " · "}<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   /* O2: consensus and issuance are filters too (rule L), so they are explained here with the rest */
@@ -4847,7 +4845,7 @@ function howHTML() {
     <h1>${esc(M.title)}</h1>
     <p class="lede" data-desc>${esc(M.lede)}</p>
     ${tocNav(toc.map(([id, k]) => [id, M[k] || L(k)]))}
-    ${foldMethod(`${H("stages", "scale_h")}${table(M.cols, stages)}<p>${esc(M.s12_p)}</p><p>${esc(M.ans_p)}</p>
+    ${foldMethod(`${H("stages", "scale_h")}${table(M.cols, stages)}<p>${esc(M.s12_p)}</p>
     ${H("rules", "rules_h")}${ul(M.rules, "rule")}
     ${H("stage-evidence", "ev_h")}<p>${esc(M.ev_p)}</p>${table(M.ev_cols, M.ev_rows.map((r, i) => `<tr><td>${badge(i + 1)}</td>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join(""))}<p>${esc(M.ev_note)}</p>
     ${H("categories", "cat_h")}<p>${esc(M.cat_p)}</p>${table(M.cat_cols, CATS.map((k) => `<tr><td>${esc(L("cat")[k])}</td><td>${esc(DF.cat[k])}</td><td class="mono">${k === "needs_upgrade" ? "0–5" : k === "native" ? "5" : "0–3"}</td><td class="mono">${D.head ? D.head.cats[k] : ""}</td></tr>`).join(""))}

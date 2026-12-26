@@ -3346,34 +3346,11 @@ def privacy_coins():
 
 ADDRESS_PAGE = 'data/pages/quantum-address-check.json'
 ADDRESS_CHAINS = {x['id'] for x in (load(ADDRESS_PAGE) or {}).get('chains', {}).values()}  # the chains whose addresses /quantum-address-check/ can read (0.7.41: its "chains")
-# the address page answers "is my wallet quantum resistant?" with the verdict the chain's own page gives (scripts/answer.py), in the words of that question
-ADDRESS_SAYS = {'no': (ANS.WORDS['no']['en'], '还不抗'), 'partly': ('Only if you turn it on', '要自己启用才抗'), 'yes': ('Yes', '抗')}
-ADDRESS_WHICH = {'no': ('None today', '现在一种都没有'), 'partly': ('Only the kind you turn on yourself', '只有自己启用的那一种'), 'yes': ('Today’s default ones', '现在默认的就是')}
-
-
-def holder_step(act, action, lang):
-    """What "Do I need to do anything today?" says for one chain (0.7.41: the general sentence said "nothing to switch to" beside Dash's and TON's
-    own advice). "t" is always the chain's own record, word for word (data/holders.json, "action"); "yes" is for an address whose key is visible, "no"
-    for one whose key was not seen, "b" the short answer before it. When the record has changed and no longer holds the words picked from it, the
-    whole record is shown without a short answer, so the two pages cannot disagree; tests/test_address_today.py says so and asks for new words."""
-    texts = [act.get('t')] + [act[s]['t'] for s in ('yes', 'no') if 't' in act.get(s, {})]
-    if not all(t and t in action for t in texts):
-        return {'t': action, 'b': ''}
-
-    def full(t):
-        t = t[:1].upper() + t[1:]
-        return t if t[-1] in '.。' else t + ('。' if lang == 'zh' else '.')
-    out = {a: full(b) if a == 't' else b for a, b in act.items() if isinstance(b, str)}
-    out.update({s: {a: full(b) if a == 't' else b for a, b in act[s].items()} for s in ('yes', 'no') if s in act})
-    return out
-
-
 def address_page(d, views, lang):
     """The address page with the site's own records written in (0.7.41): nothing about a chain's progress is typed there. Tokens in its texts:
-    {v:id} the verdict as an answer, {l:id} the same inside a sentence, {n:id} for "which addresses", {w:id} what comes next (data/holders.json: the
-    date its developers give, or the reason when there is none), {opt} the chains with an optional signature, {evm} the EVM chains, {c} the row's own chain.
-    d['adr']: what a result says about the chain of the address: name, ticker, stage, verdict and that same line."""
-    i, by = 1 if lang == 'zh' else 0, {v['id']: v for v in views}
+    {evm} the EVM chains, {c} the row's own chain.
+    d['adr']: what a result says about the chain of the address: name, ticker and stage."""
+    by = {v['id']: v for v in views}
     # a chain taken off the list takes its rows, its questions and its answers with it; the page and the site go on (0.7.41)
     gone = {x['id'] for x in d['chains'].values() if x['id'] not in by} | {x for x in d['evm'] if x not in by}
     if gone:
@@ -3392,18 +3369,12 @@ def address_page(d, views, lang):
     if gone:
         d = {**d, 'sections': kept([x for x in d['sections'] if not about(x['body'][0])])}  # a question goes with its answer
     name = lambda v: (v['zh_name'] or v['name']) if lang == 'zh' else v['name']
-    k = lambda x: ANS.of_view(by[x])
-    line = lambda x: (by[x]['hold'].get('when') or by[x]['hold']['answer'] if k(x) == 'no' else by[x]['hold']['answer'])[lang]
-    d['adr'] = {a: {'n': name(by[x['id']]), 't': by[x['id']]['ticker'], 'id': x['id'], 's': by[x['id']]['stage'], 'v': k(x['id']), 'w': ANS.WORDS[k(x['id'])][lang], 'd': line(x['id']), 'r': x['rule']}
+    d['adr'] = {a: {'n': name(by[x['id']]), 't': by[x['id']]['ticker'], 'id': x['id'], 's': by[x['id']]['stage'], 'r': x['rule']}
                 for a, x in d['chains'].items()}
     # 0.7.41: chains with a way of their own to write an EVM address (xdc…, gno:0x…): their key follows Ethereum's rule, their rows are their own
     rule = d['chains'].get('eth', {}).get('rule', '')
-    d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'v': k(x), 'w': ANS.WORDS[k(x)][lang], 'd': line(x), 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
-    for a, x in d['adr'].items():
-        x['act'] = holder_step(d['act'].get(a) or {}, by[x['id']]['hold']['action'][lang], lang)
-    join = lambda xs: '、'.join(xs) if lang == 'zh' else ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
-    word = {'{opt}': join(sorted(name(by[x['id']]) for x in d['chains'].values() if k(x['id']) == 'partly')), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
-    say = {'v': lambda x: ADDRESS_SAYS[k(x)][i], 'l': lambda x: ADDRESS_SAYS[k(x)][i][:1].lower() + ADDRESS_SAYS[k(x)][i][1:], 'n': lambda x: ADDRESS_WHICH[k(x)][i], 'w': line}
+    d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
+    word = {'{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
 
     def walk(x, at=None):
         if isinstance(x, dict):
@@ -3416,11 +3387,10 @@ def address_page(d, views, lang):
             return [walk(b, at) for b in x]
         if not isinstance(x, str) or '{' not in x:
             return x
-        x = re.sub(r'\{([vlnw]):([a-z0-9-]+)\}', lambda m: say[m.group(1)](m.group(2)), x)
         for a, b in word.items():
             x = x.replace(a, b)
         return x.replace('{c}', name(at)) if at else x
-    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'own', 'act')}
+    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'own')}
 
 
 def ml_dsa_link(v):
@@ -3470,10 +3440,9 @@ def layer2_page(views):
         return {**x, 'chain': {'id': nid, 'name': v['name'] if v else x['text']['en'], 'icon': True}}
 
     def chain_item(v):
-        k, s = ANS.of_view(v), v['stage']
-        r = v['hold']['answer']
-        return of(item(f"{v['name']}: {ANS.WORDS[k]['en']}. {r['en']} Stage {s}, {STAGE_NAMES['en'][s]}.",
-                    f"{v['zh_name'] or v['name']}：{ANS.WORDS[k]['zh']}。{r['zh']}阶段 {s}，{STAGE_NAMES['zh'][s]}。",
+        s = v['stage']
+        return of(item(f"{v['name']}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {v['sigl']['en']}",
+                    f"{v['zh_name'] or v['name']}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{v['sigl']['zh']}",
                     {'href': f"{site}chains/{v['id']}/", 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}), v)
     arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
     op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
@@ -3482,16 +3451,16 @@ def layer2_page(views):
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Ethereum layer 2s', 'zh': '以太坊 layer 2'},
         'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}: each network's own posts and documents, linked below.",
                     'zh': f'核对日期 {LAYER2_CHECKED}：下面链接的各项目自己的文章和文档。'},
-        'nav': {'en': 'Are Ethereum layer 2s quantum resistant?', 'zh': '以太坊 layer 2 抗量子吗？'},
-        'title': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?',
-                  'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'},
-        'desc': {'en': 'Not today. What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
-                 'zh': '还不能。Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
-        'lede': {'en': 'Not today: ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
-                       'where holders cannot choose a post-quantum signature on mainnet yet. Arbitrum, OP Labs, ZKsync and Linea tie new account signatures to Ethereum’s upgrades; '
+        'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
+        'title': {'en': 'Quantum resistance on Arbitrum, Base, Optimism and other Ethereum layer 2s',
+                  'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 的抗量子进度'},
+        'desc': {'en': 'What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
+                 'zh': 'Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
+        'lede': {'en': 'Ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
+                       'whose mainnet has no post-quantum signature for accounts. Arbitrum, OP Labs, ZKsync and Linea tie new account signatures to Ethereum’s upgrades; '
                        'Base targets the first quarter of 2027.',
-                 'zh': '还不能：Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
-                       '而以太坊主网上，持币人还不能选用抗量子签名。Arbitrum、OP Labs、ZKsync 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+                 'zh': 'Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
+                       '以太坊主网的账户还没有抗量子签名。Arbitrum、OP Labs、ZKsync 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
              'body': [{'list': [of(x) for x in (
@@ -3546,7 +3515,7 @@ def layer2_page(views):
                       {'links': [{'href': site + 'chains/ethereum/', 'text': {lang: ANS.question(dict(by['ethereum'], ticker=''), lang) for lang in ('en', 'zh')}},
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}}]}]},
         ],
-        'qa': {'q': {'en': 'Are Arbitrum, Base, Optimism and other Ethereum layer 2s quantum resistant?', 'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 抗量子吗？'}, 'ids': []},
+        'qa': {'q': {'en': 'Where do Ethereum layer 2s stand on quantum resistance?', 'zh': '以太坊 layer 2 的抗量子走到哪一步？'}, 'ids': []},
         'sf': {},
     }
 
@@ -3676,17 +3645,17 @@ def answer_pages(views, head, asof, gov=None):
     rows = lambda vs: [row(v) for v in sorted(vs, key=lambda v: (STEPS.TOOLS.index(tool_of(v)['kind']), v['rank'] or 9999, v['name'].lower()))]
     # 0.7.32: the coins most readers hold come first (they were seven screens down on a phone), each with the answer its own page gives
     top = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:LARGEST]
-    says = lambda v: {lang: f"{ANS.WORDS[ANS.verdict(v['stage'], v.get('oldk'))][lang]} · {STAGE_NAMES[lang][v['stage']]}" for lang in ('en', 'zh')}
-    # 0.7.41: the number first. "Not yet: holders cannot ..." straight after the question read as the answer for all of them, above a Zcash that says "Partly"
+    says = lambda v: {lang: f"{'阶段' if lang == 'zh' else 'Stage'} {v['stage']} · {STAGE_NAMES[lang][v['stage']]}" for lang in ('en', 'zh')}
+    # 0.7.41: the number first
     def can_of(vs):
         on, opt = [v for v in vs if v['stage'] == 5], [v for v in vs if v['stage'] == 4]
         n, k = len(vs), len(on) + len(opt)
         if not k:
-            return {'en': f'None of the {n} lets you use a post-quantum signature on mainnet yet.', 'zh': f'这 {n} 条，主网上都还不能用抗量子签名。'}
-        who = {'en': '; '.join([f"{join([v['name'] for v in on], 'en')}, by default"] * bool(on) + [f"{join([v['name'] for v in opt], 'en')}, if you turn it on"] * bool(opt)),
-               'zh': '；'.join([f"{join([nm(v)['zh'] for v in on], 'zh')}（默认就用）"] * bool(on) + [f"{join([nm(v)['zh'] for v in opt], 'zh')}（要自己打开）"] * bool(opt))}
-        return {'en': f"{k} of the {n} {'lets' if k == 1 else 'let'} you use a post-quantum signature today: {who['en']}. The other {n - k} {'does' if n - k == 1 else 'do'} not yet.",
-                'zh': f"{n} 条里有 {k} 条今天能用抗量子签名：{who['zh']}。其余 {n - k} 条还不能。"}
+            return {'en': f'None of the {n} has a post-quantum signature on mainnet.', 'zh': f'这 {n} 条的主网都没有抗量子签名。'}
+        who = {'en': '; '.join([f"{join([v['name'] for v in on], 'en')}, by default"] * bool(on) + [f"{join([v['name'] for v in opt], 'en')}, opt-in"] * bool(opt)),
+               'zh': '；'.join([f"{join([nm(v)['zh'] for v in on], 'zh')}（默认）"] * bool(on) + [f"{join([nm(v)['zh'] for v in opt], 'zh')}（可选）"] * bool(opt))}
+        return {'en': f"{k} of the {n} {'has' if k == 1 else 'have'} post-quantum signatures on mainnet: {who['en']}.",
+                'zh': f"{n} 条里有 {k} 条的主网有抗量子签名：{who['zh']}。"}
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
     big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
               ' '.join(f"{v['name']} is at {stage_l(v['stage'])['en']}." for v in big))
@@ -3724,20 +3693,18 @@ def answer_pages(views, head, asof, gov=None):
                     ('opt-in', d4_use, {'en': 'You turn it on', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
                     ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'no tool confirmed', 'zh': '没核实到工具'})) if vs]},
         'sections': [
-            {'id': 'largest', 'h': {'en': f'Are the {len(top)} largest coins quantum resistant?', 'zh': f'市值最大的 {len(top)} 条链能抗量子吗？'},
+            {'id': 'largest', 'h': {'en': f'How far the {len(top)} largest coins have got', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
              'body': [{'p': can_of(top)},
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]},
-                      {'p': {'en': 'Partly: you can turn it on yourself. Not yet: you cannot use one on mainnet today. Then comes the step the chain has reached.', 'zh': '「部分能」：要自己打开。「还不能」：今天在主网上还用不了。后面是这条链走到的一步。'}},
                       {'links': [chain_l(v) for v in top[:4]]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
-             'body': [{'p': {'en': 'New wallets use post-quantum signatures; there is nothing to turn on.', 'zh': '新钱包默认就用抗量子签名，不用自己打开。'}}, {'cards': [card(v) for v in d5]}]},
+             'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
             *([{'id': 'opt-in', 'h': {'en': f'You turn it on · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
-                'body': [{'p': {'en': 'The default is still a classical signature; these tools switch you over.', 'zh': '默认还是传统签名，要用下面的工具换过去。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+                'body': [{'p': {'en': 'The default is still a classical signature; these tools have the post-quantum one.', 'zh': '默认还是传统签名，抗量子签名用下面的工具打开。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
             *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
-            {'id': 'how', 'h': {'en': 'What counts as quantum resistant here', 'zh': '这里怎样才算抗量子'},
-             'body': [{'list': [{lang: f"{ANS.WORDS[k][lang]}{'：' if lang == 'zh' else ': '}{ANS.MEANS[k][lang]}" for lang in ('en', 'zh')} for k in ('yes', 'partly', 'no')]},
-                      {'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
+            {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},
+             'body': [{'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
                              'zh': '主网支持抗量子签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
