@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.42 — December 26, 2026
 
-Events that outside outlets had reported and our timelines lacked are in, each read at its source: 31 entries on 18 chains. Thirty chains were read again, sentence by sentence, against their sources: 32 corrections on 18 chains. No chain changes stage.
+Events that outside outlets had reported and our timelines lacked are in, each read at its source: 37 events on 23 chains. Thirty chains were read again, sentence by sentence, against their sources: 32 corrections on 18 chains. No chain changes stage.
 
 **Added**
 
