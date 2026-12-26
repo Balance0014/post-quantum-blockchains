@@ -51,7 +51,7 @@
  "en /chains/algorand/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 6,
+  "long": 8,
   "phrases": 8,
   "repeated": 1,
   "src_alone": 3
@@ -131,7 +131,7 @@
  "en /chains/bittensor/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 7,
+  "long": 8,
   "phrases": 8,
   "repeated": 1,
   "src_alone": 3
@@ -1133,7 +1133,7 @@
   "ext_links": 40,
   "long": 6,
   "phrases": 10,
-  "repeated": 0,
+  "repeated": 1,
   "src_alone": 3
  },
  "zh /chains/arweave/": {
@@ -1203,7 +1203,7 @@
  "zh /chains/bittensor/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 7,
+  "long": 8,
   "phrases": 17,
   "repeated": 1,
   "src_alone": 3
