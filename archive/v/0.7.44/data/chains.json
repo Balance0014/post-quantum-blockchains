@@ -463,6 +463,27 @@
      }
     },
     {
+     "date": "2026-12-19",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "James O'Beirne posts Hashstone, a rival to Waystone: P2MR outputs that can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 on its own. Waystone would not allow secp256k1 alone in the new outputs.",
+     "zh": "James O'Beirne 发布 Hashstone，与 Waystone 是两套并列的方案：P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1。Waystone 不允许在新输出里单用 secp256k1。",
+     "status": {
+      "en": "Proposal on a forum; no BIP yet",
+      "zh": "论坛上的提案；还没有 BIP"
+     },
+     "source_url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+     "extra_sources": [
+      "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A rival Bitcoin design would add quantum-resistant signatures and keep today's usable on their own. Forum draft only.",
+      "zh": "比特币又有一套方案：加入抗量子签名，现在的签名也能继续单独用；只是论坛上的草案。"
+     }
+    },
+    {
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
@@ -800,7 +821,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "watch": [
     {
      "type": "file",
@@ -1008,8 +1029,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. Work on consensus clients covers validator signatures, not your account.",
-    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。共识客户端上的工作针对验证者签名，与你的账户无关。"
+    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
+    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
    },
    "four": {
     "today": {
@@ -1017,8 +1038,8 @@
      "zh": "主网暂无：账户仍用 secp256k1 签名。leanSPHINCS 签名能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网络，不是 Sepolia 或 Hoodi。"
     },
     "watch": {
-     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. Work on consensus clients covers validator signatures, not your account.",
-     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。共识客户端上的工作针对验证者签名，与你的账户无关。"
+     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
+     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
     },
     "can": {
      "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for Hegotá (EIP-7851, EIP-8151).",
@@ -1497,6 +1518,28 @@
      }
     },
     {
+     "date": "2026-12-17",
+     "type": "testnet",
+     "grade": "official",
+     "name": "orb-devnet-0 starts, a public developer network for post-quantum consensus (draft EIP-8558): its validators sign with leanXMSS from the first block. It covers validators, not holder accounts, and is not Sepolia, Hoodi or mainnet.",
+     "zh": "开发网络 orb-devnet-0 启动，用来测试抗量子共识（EIP-8558 草案）：验证者从第一个区块起就用 leanXMSS 签名。它只涉及验证者，不涉及持币人账户，也不是 Sepolia、Hoodi 或主网。",
+     "status": {
+      "en": "Running; developer network",
+      "zh": "运行中；开发网络"
+     },
+     "source_url": "https://pq.ethereum.org/updates",
+     "extra_sources": [
+      "https://notes.ethereum.org/@ethpandaops/orb-devnet-0"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Ethereum developers started a network whose validators sign with quantum-resistant leanXMSS.",
+      "zh": "以太坊开发者启动一个开发网络，验证者用抗量子的 leanXMSS 签名。"
+     },
+     "verified": true,
+     "progress": false
+    },
+    {
      "date": "2026-12-18",
      "type": "thirdparty",
      "grade": "official",
@@ -1604,17 +1647,20 @@
      "name": "Core developers chose EIP-8558, a first post-quantum design for consensus, as the main change of Izar, the upgrade after Hegotá (call ACDC #194). They call it an interim solution; it covers validators, not holder accounts.",
      "zh": "核心开发者在 ACDC 第 194 次会议上选定 EIP-8558 为 Izar 升级（Hegotá 之后的一次）的主要改动，这是第一版抗量子共识设计。他们称它是过渡方案；只涉及验证者，不涉及持币人账户。",
      "status": {
-      "en": "Scheduled for Izar; the EIP is a Draft; no date",
-      "zh": "排入 Izar；EIP 是草案；日期未定"
+      "en": "Scheduled for Izar; the EIP is a Draft. The Foundation's roadmap page puts Izar in Q1/Q2 2027; no activation date",
+      "zh": "排入 Izar；EIP 是草案。基金会的路线图页把 Izar 排在 2027 年 Q1/Q2；没有激活日期"
      },
      "source_url": "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acdc/2026-12-22_194/key_decisions.json",
      "verified": true,
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Ethereum picked quantum-resistant consensus as the main change of Izar, the upgrade after the next one; no date.",
-      "zh": "以太坊把抗量子共识定为再下一次升级 Izar 的主要改动；日期未定。"
-     }
+      "en": "Ethereum picked quantum-resistant consensus as the main change of Izar, the upgrade after the next one, planned for Q1/Q2 2027.",
+      "zh": "以太坊把抗量子共识定为再下一次升级 Izar 的主要改动，计划在 2027 年 Q1/Q2。"
+     },
+     "extra_sources": [
+      "https://pq.ethereum.org/"
+     ]
     },
     {
      "date": "2026-12-23",
@@ -1990,7 +2036,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -2216,10 +2262,10 @@
      "params": "2^32 signatures, w=4",
      "param_std": false,
      "track": "var",
-     "role": "proposed",
+     "role": "testnet",
      "since": {
-      "en": "EIP-8483 created 2026-11-02",
-      "zh": "EIP-8483 提出于 2026-11-02"
+      "en": "EIP-8483 created 2026-11-02; orb-devnet-0 since 2026-12-17",
+      "zh": "EIP-8483 提出于 2026-11-02；2026-12-17 起用在 orb-devnet-0"
      },
      "source": "https://github.com/ethereum/lean-xmss/blob/e3885cfd669b0dc6fbd6f219c026932e815cfc18/README.md?plain=1#L12",
      "note": {
@@ -2652,7 +2698,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "x_talk": [
     {
      "date": "2026-12-26",
@@ -3235,8 +3281,8 @@
      "date": "2026-12-16",
      "type": "testnet",
      "grade": "official",
-     "name": "The XRPL Foundation's report on AlphaNet (updated 16 December) says anyone can use its public server and faucet, accounts can sign with several post-quantum key types, none is on Mainnet, no algorithm is chosen, and holders need do nothing now.",
-     "zh": "XRPL 基金会关于 AlphaNet 的报告（12 月 16 日更新）写明：任何人都能用它的公共服务器和水龙头，账户可以用多种抗量子密钥签名；主网一种都没有，还没有选定算法，持币人现在什么都不用做。",
+     "name": "The XRPL Foundation's report on AlphaNet (updated 16 December) says anyone can use its public server and faucet, accounts can sign with several post-quantum key types, none is on Mainnet, no algorithm is chosen, and holders need do nothing now. A drill that switches off the old account signatures and recovers one account is still being built.",
+     "zh": "XRPL 基金会关于 AlphaNet 的报告（12 月 16 日更新）写明：任何人都能用它的公共服务器和水龙头，账户可以用多种抗量子密钥签名；主网一种都没有，还没有选定算法，持币人现在什么都不用做。停用旧账户签名、再找回一个账户的演练还在开发。",
      "status": {
       "en": "Experimental; no algorithm chosen",
       "zh": "实验性；还没有选定算法"
@@ -3254,8 +3300,8 @@
      "date": "2026-12-23",
      "type": "research",
      "grade": "official",
-     "name": "The XRPL blog sets a new timetable: post-quantum signature code ready for a vote before Q1 2027 ends, and the full mainnet transition during the same year; the April roadmap said 2028. A detailed roadmap is due in January.",
-     "zh": "XRPL 官方博客公布新时间表：抗量子签名代码在 2027 年 Q1 末前准备好投票，主网的全面过渡在同一年进行；4 月的路线图写的是 2028 年。详细路线图定于 1 月公布。",
+     "name": "The XRPL blog sets a new timetable: post-quantum signature code ready for a vote before Q1 2027 ends, and the full mainnet transition during the same year; the April roadmap said 2028. A detailed roadmap is due in January. The post adds that Project Eleven, working with Ripple, built a trial of hybrid signatures and measured it on DevNet; holders cannot use it.",
+     "zh": "XRPL 官方博客公布新时间表：抗量子签名代码在 2027 年 Q1 末前准备好投票，主网的全面过渡在同一年进行；4 月的路线图写的是 2028 年。详细路线图定于 1 月公布。文中还写到，Project Eleven 与 Ripple 做出混合签名的试验版，并在 DevNet 上测了性能；持币人还用不了。",
      "status": {
       "en": "Plan; no algorithm chosen, nothing on Mainnet",
       "zh": "计划；还没有选定算法，主网一种都没有"
@@ -3343,7 +3389,8 @@
     "https://github.com/XRPLF/xrpld/pull/8825",
     "https://pages.xrpl.foundation/quantum-migration/",
     "https://github.com/pqov/pqov/blob/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4/src/params.h",
-    "https://github.com/pq-crystals/dilithium/commit/444cdcc84eb36b66fe27b3a2529ee48f6d8150c2"
+    "https://github.com/pq-crystals/dilithium/commit/444cdcc84eb36b66fe27b3a2529ee48f6d8150c2",
+    "https://xrpl.org/docs/concepts/accounts/cryptographic-keys"
    ],
    "network": {
     "probe": {
@@ -3357,7 +3404,7 @@
    "code": {
     "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "basis_cite": {
     "url": "https://pages.xrpl.foundation/quantum-migration/",
     "label": {
@@ -3480,8 +3527,8 @@
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/detail/shrincs.h#L4",
      "note": {
-      "en": "Per a draft BIP, not a NIST standard; 32 stateful signatures per account. Enabled on AlphaNet; the amendment is off by default in the code.",
-      "zh": "依据一份 BIP 草案，不是 NIST 标准；每个账户 32 次有状态签名。已在 AlphaNet 启用；代码里修正案默认关闭。"
+      "en": "Per a draft BIP, not a NIST standard; an account key makes 32 short signatures; every one after that is the long 5,777-byte kind. Enabled on AlphaNet; the amendment is off by default in the code.",
+      "zh": "依据一份 BIP 草案，不是 NIST 标准；一把账户密钥先能签 32 次短签名，之后每次都是 5,777 字节的长签名。已在 AlphaNet 启用；代码里修正案默认关闭。"
      },
      "since_date": "2026-12-11",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/"
@@ -3869,6 +3916,28 @@
      }
     },
     {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "Firedancer merges X25519MLKEM768, a hybrid key exchange, for its HTTPS and failover connections. Solana's changelog of 24 December says Agave and Firedancer are adding it to the connections validators vote over; Agave's change is a draft. It does not change how holders sign.",
+     "zh": "Firedancer 合并混合密钥交换 X25519MLKEM768，先用在 HTTPS 和主备切换的连接上。Solana 12 月 24 日的更新日志说，Agave 和 Firedancer 正把它加到验证者投票用的连接里；Agave 的改动还是草稿。它不改变持币人的签名方式。",
+     "status": {
+      "en": "Merged in Firedancer; draft in Agave",
+      "zh": "Firedancer 已合并；Agave 是草稿"
+     },
+     "source_url": "https://github.com/firedancer-io/firedancer/pull/13189",
+     "extra_sources": [
+      "https://github.com/anza-xyz/agave/pull/17671",
+      "https://github.com/solana-foundation/solana-com/blob/main/apps/media/content/posts/solana-changelog-december-24-2026.mdx"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Solana's two validator clients are adding quantum-resistant key exchange to node connections; holders' signatures do not change.",
+      "zh": "Solana 的两个验证者客户端正给节点连接加抗量子密钥交换；持币人的签名不变。"
+     }
+    },
+    {
      "date": "2026-12-23",
      "type": "proposal",
      "grade": "primary",
@@ -4222,7 +4291,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "closed_unmerged": [
     {
      "name": "Firedancer #9446",
@@ -4377,8 +4446,8 @@
     }
    },
    "algo": {
-    "en": "Falcon-512 (original round-3 Falcon as implemented in Bouncy Castle; the project calls it FN-DSA, but FIPS 206 is not published) on the Nile testnet; ML-DSA-44 (FIPS 204) implemented, not enabled; SLH-DSA (FIPS 205) proposed, not merged.",
-    "zh": "Nile 测试网启用 Falcon-512（Bouncy Castle 中的原版 Falcon；项目称其为 FN-DSA，但 FIPS 206 尚未发布）；ML-DSA-44（FIPS 204）已实现，未启用；SLH-DSA（FIPS 205）已提出，代码未合并。"
+    "en": "Falcon-512 (original round-3 Falcon as implemented in Bouncy Castle; the project calls it FN-DSA, but FIPS 206 is not published) on the Nile testnet; ML-DSA-44 (FIPS 204) implemented, not enabled; ML-DSA-65 in an open pull request for Nile; SLH-DSA (FIPS 205) proposed, not merged.",
+    "zh": "Nile 测试网启用 Falcon-512（Bouncy Castle 中的原版 Falcon；项目称其为 FN-DSA，但 FIPS 206 尚未发布）；ML-DSA-44（FIPS 204）已实现，未启用；ML-DSA-65 在 Nile 的一个未合并 PR 里；SLH-DSA（FIPS 205）已提出，代码未合并。"
    },
    "algo_chips": [
     "falcon",
@@ -4588,6 +4657,24 @@
      ]
     },
     {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "The author of TIP-899 opens a pull request that would add ML-DSA-65 to the Nile testnet's code, for transactions and contracts. It would start switched off, under governance parameter 1004.",
+     "zh": "TIP-899 作者提交 PR，要给 Nile 测试网的代码加入 ML-DSA-65，可用于交易和合约。默认关闭，由治理参数 1004 控制。",
+     "status": {
+      "en": "Open; not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/tron-nile-testnet/nile-testnet/pull/106",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "TRON developers opened code that would add quantum-resistant ML-DSA-65 to the Nile testnet; not merged.",
+      "zh": "波场开发者提交代码，要给 Nile 测试网加入抗量子的 ML-DSA-65；还没合并。"
+     }
+    },
+    {
      "date": "2026-12-24",
      "type": "proposal",
      "grade": "primary",
@@ -4732,7 +4819,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -5035,7 +5122,7 @@
      "zh": "未找到公开的节点代码库"
     }
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "checks": [
     {
      "date": "2026-11-27",
@@ -5178,8 +5265,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since NU8 (block 3,685,000, 2026-12-17), holders can move ZEC into post-quantum outputs that only a Bonsai signature can spend. Older addresses are unchanged.",
-    "zh": "自 NU8（2026-12-17，第 3,685,000 个区块）起，持币人可把 ZEC 转入抗量子透明输出，只有 Bonsai 签名能花。原有地址不变。"
+    "en": "Since NU8 (block 3,685,000, 2026-12-17), holders can move ZEC into post-quantum outputs that only a Bonsai signature can spend. Older addresses still use classical keys.",
+    "zh": "自 NU8（2026-12-17，第 3,685,000 个区块）起，持币人可把 ZEC 转入抗量子透明输出，只有 Bonsai 签名能花。原有地址仍用传统密钥。"
    },
    "algo": {
     "en": "Bonsai: SPHINCS+-derived stateless hash-based signature, non-standard parameters (not FIPS 205); draft ZIP 274",
@@ -5202,8 +5289,8 @@
     "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。"
    },
    "note": {
-    "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade.",
-    "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。"
+    "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
+    "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
    },
    "latest_step": {
     "date": "2026-12-23",
@@ -5909,7 +5996,7 @@
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "available",
     "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
@@ -5980,12 +6067,12 @@
      "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
     },
     "watch": {
-     "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade.",
-     "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。"
+     "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
+     "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
     },
     "can": {
-     "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
-     "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
+     "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
+     "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出，攻击手段有进展还可能提前，别拖到最后一天。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
     },
     "next": {
      "en": "Stage 5 would need new wallets to create post-quantum addresses by default.",
@@ -6300,7 +6387,7 @@
      "dogecoinfoundation/libdogecoin"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "basis_cite": {
     "url": "https://github.com/dogecoin/dips/pull/12",
     "label": {
@@ -6542,13 +6629,13 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗。"
    },
    "latest_step": {
-    "date": "2026-12-10",
-    "text": "A contributor opens pull request #11855 to stop creating legacy 25-word seeds and to warn people who restore one. Research discussions say such seeds may not prove ownership in a post-quantum migration. On 11 December the author moved it back to draft.",
-    "zh": "一位贡献者提交 PR #11855：停止生成旧式 25 词助记词，恢复旧助记词时给出提醒。研究讨论认为，将来做抗量子迁移时，这种助记词可能证明不了所有权。12 月 11 日作者把它退回草稿。",
+    "date": "2026-12-15",
+    "text": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
+    "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
     "pq": "core",
     "news": {
-     "en": "A Monero contributor proposed no longer creating 25-word seeds: one may not prove ownership after a quantum-resistant upgrade; not merged.",
-     "zh": "一位门罗贡献者提议停止生成 25 个词的助记词：抗量子升级后，它可能证明不了币归谁；未合并。"
+     "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
+     "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
     }
    },
    "milestones": [
@@ -6738,6 +6825,24 @@
       "https://github.com/monero-project/research-lab/issues/169"
      ],
      "progress": false
+    },
+    {
+     "date": "2026-12-15",
+     "type": "research",
+     "grade": "primary",
+     "name": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
+     "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
+     "status": {
+      "en": "Draft; updated 22 December 2026",
+      "zh": "草案；2026-12-22 更新过"
+     },
+     "source_url": "https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
+      "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
+     }
     }
    ],
    "unverified": [],
@@ -6776,7 +6881,7 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "x_talk": [
     {
      "date": "2026-12-11",
@@ -9150,7 +9255,8 @@
     "https://github.com/quantumpurse/quantum-purse",
     "https://github.com/ckb-devrel/ccc/pull/667",
     "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/docs/simple.md",
-    "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/deployment/mainnet/README.md"
+    "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/deployment/mainnet/README.md",
+    "https://github.com/tea2x/quantum-purse/blob/main/README.md"
    ],
    "searched": [
     "2026-12-22: quantumpurse/quantum-purse README (a third-party desktop wallet for Cryptape's quantum-resistant lock script; latest release v0.3.5, 2026-04-14) and quantum-purse-v2 v2.0.0-rc.8 (pre-release, 2026-12-13) read; not tested"
@@ -9886,7 +9992,8 @@
     "https://api.mochimo.org/stats/staking",
     "https://mochimo.org/faq",
     "https://github.com/adequatelimited/Tawara-wallet/releases/tag/v0.1.0",
-    "https://github.com/mochimodev/mochimo/tree/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4"
+    "https://github.com/mochimodev/mochimo/tree/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4",
+    "https://github.com/adequatelimited/Tawara-wallet/blob/HEAD/docs/THREAT_MODEL.md"
    ],
    "searched": [
     "2026-12-24: api.mochimo.org read: v41_active true, trigger block 1,136,384, block 1,136,383 at 2026-11-01 20:17:42 UTC; 442 stakers. The interface does not show signatures. mochimodev/mochimo (last push 2026-05-11) has no proof-of-stake code; the website's source says not to call Mochimo open source"
@@ -9962,8 +10069,8 @@
      "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。"
     },
     "can": {
-     "en": "Nothing to move now. Once the QRL 2.0 mainnet opens (no date yet), coins are to be moved to it through a smart contract. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
-     "zh": "现在不用动。等 QRL 2.0 主网上线（还没有日期），币要通过智能合约转到 2.0。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
+     "en": "Nothing to move now. Once the QRL 2.0 mainnet opens (no date yet), coins are to be moved to it through a smart contract. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you. An address can sign only a set number of times: 1,024 by default, 256 on a Ledger. Move your coins out before the last one, or what is left is lost.",
+     "zh": "现在不用动。等 QRL 2.0 主网上线（还没有日期），币要通过智能合约转到 2.0。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。一个地址能签的次数是固定的（默认 1,024 次，Ledger 上 256 次）。用完之前要把币转走，剩下的会永远取不出来。"
     },
     "next": {
      "en": "QRL 2.0, which moves to NIST's ML-DSA and proof of stake. Its documentation now lets anyone join the Release Candidate 1 test network, though the project has not announced it. It gives no mainnet date and says that depends on audits.",
@@ -10610,7 +10717,8 @@
     "https://github.com/theQRL/go-qrllib/blob/main/README.md",
     "https://github.com/theQRL/go-qrl/blob/7fc537503648d6008f36ab9a8e34bd8ced1c2733/crypto/pqcrypto/crypto.go#L40",
     "https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py",
-    "https://github.com/theQRL/qrllib"
+    "https://github.com/theQRL/qrllib",
+    "https://docs.theqrl.org/build/fundamentals/ots-keys"
    ],
    "searched": [
     "2026-12-24: theQRL/qrysm main read: beacon-chain/p2p/utils.go makes secp256k1 keys and options.go uses libp2p noise; theQRL/test-zond pull request #40 (merged 2026-12-19) describes the public RC1 network"
@@ -10902,7 +11010,8 @@
    },
    "sources": [
     "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0",
-    "https://github.com/tidecoin/tidecoin/blob/7d653be5d24e73b49d101578afb33d8d7a889c1d/README.md"
+    "https://github.com/tidecoin/tidecoin/blob/7d653be5d24e73b49d101578afb33d8d7a889c1d/README.md",
+    "https://github.com/tidecoin/tidecoin/blob/master/doc/managing-wallets.md"
    ],
    "sig_sets": [
     {
@@ -12272,7 +12381,8 @@
     "https://talk.neptune.cash/raw/467",
     "https://github.com/TritonVM/tasm-lib/blob/master/CHANGELOG.md",
     "https://github.com/Neptune-Crypto/nips",
-    "https://neptune.cash/"
+    "https://neptune.cash/",
+    "https://docs.neptune.cash/print.html"
    ],
    "basis_cite": {
     "url": "https://github.com/Neptune-Crypto/neptune-core/blob/db304e79eb722b1c5654c9854360701af10f3749/neptune-consensus/src/transaction/lock_script.rs",
@@ -12715,7 +12825,9 @@
     "https://www.quantus.com/whitepaper/",
     "https://github.com/Quantus-Network/quantus-apps/blob/main/quantus_sdk/lib/src/extensions/dilithium_scheme_extension.dart",
     "https://github.com/Quantus-Network/chain/blob/2415b81dff11033dbdaeef1a37e7a572cb58282c/primitives/dilithium-crypto/src/types.rs#L75",
-    "https://github.com/Quantus-Network/chain/blob/75fe2ccc8a77f93a016259b9e8772cb386cb23ee/primitives/dilithium-crypto/src/types.rs#L71-L74"
+    "https://github.com/Quantus-Network/chain/blob/75fe2ccc8a77f93a016259b9e8772cb386cb23ee/primitives/dilithium-crypto/src/types.rs#L71-L74",
+    "https://github.com/Quantus-Network/chain/blob/main/pallets/reversible-transfers/README.md",
+    "https://github.com/Quantus-Network/quantus-cli/blob/main/README.md"
    ],
    "basis_parts": [
     {
@@ -12771,8 +12883,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "ML-DSA-65; SLH-DSA-SHA2-128s (FIPS 205 standard parameters) as a second leaf",
-    "zh": "ML-DSA-65；SLH-DSA-SHA2-128s（FIPS 205 标准参数）作第二个叶"
+    "en": "ML-DSA-65; SLH-DSA-SHA2-128s (FIPS 205 standard parameters) as a second leaf. Nodes prefer connections encrypted with a hybrid that adds ML-KEM-768; links to nodes without it stay classical",
+    "zh": "ML-DSA-65；SLH-DSA-SHA2-128s（FIPS 205 标准参数）作第二个叶。节点之间优先用加了 ML-KEM-768 的混合加密连接；对方不支持时仍用传统加密"
    },
    "algo_chips": [
     "fips204",
@@ -12850,7 +12962,7 @@
    "code": {
     "repo": "SystemThreat/xCoin"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "native",
     "en": "xCoin spends can only go through ML-DSA-65 or SLH-DSA script leaves, with no ECDSA or Schnorr path; mainnet has run since September 2026, so there are no classical-key coins to move.",
@@ -14211,7 +14323,7 @@
      "bitjson/quantumroot"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "extra_sources": [
     {
      "label": "Quantumroot by bitjson: vault contract with an LM-OTS quantum path (third party)",
@@ -15161,8 +15273,8 @@
      "zh": "计划涵盖 Core 链上的 DASH，目前都没有启用，也没有进入正式版。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
     },
     "can": {
-     "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
-     "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
+     "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
+     "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
     },
     "next": {
      "en": "A release of Dash Core with these keys, or one of the open DIPs merged: #200 covers masternode keys, #202 the new outputs.",
@@ -15363,6 +15475,28 @@
      }
     },
     {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "Dash's iPhone wallet merges code to receive on, pay and spend from post-quantum Platform addresses. It sits on a development branch and works only from Platform protocol 16, which is not on mainnet.",
+     "zh": "Dash 的 iPhone 钱包合并代码：可以用抗量子的 Platform 地址收款、付款和花费。代码在开发分支上，要等 Platform 协议 16 才能用，主网还没有。",
+     "status": {
+      "en": "Merged on a development branch; not released",
+      "zh": "已合并进开发分支；未发布"
+     },
+     "source_url": "https://github.com/dashpay/dashwallet-ios/pull/1708",
+     "extra_sources": [
+      "https://github.com/dashpay/dashwallet-ios/pull/1707",
+      "https://github.com/dashpay/dashwallet-ios/pull/1700"
+     ],
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "Dash's iPhone wallet got code for quantum-resistant Platform addresses on a development branch; not released.",
+      "zh": "Dash 的 iPhone 钱包在开发分支里加入抗量子 Platform 地址；还没发布。"
+     }
+    },
+    {
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
@@ -15461,7 +15595,7 @@
      "dashpay/platform"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "checks": [],
    "sig_sets": [
     {
@@ -16646,6 +16780,28 @@
      }
     },
     {
+     "date": "2026-12-09",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Community developers run trial wallets with hash-based signatures as Plutus scripts on Cardano's test networks: Winternitz and SLH-DSA on Preview, SLH-DSA on Preprod. Neither is audited, and neither is on mainnet.",
+     "zh": "社区开发者在 Cardano 的测试网上用 Plutus 脚本试运行哈希签名钱包：Preview 上有 Winternitz 和 SLH-DSA，Preprod 上有 SLH-DSA。都没有经过审计，也都没上主网。",
+     "status": {
+      "en": "Trial on test networks; third party; not audited",
+      "zh": "测试网试验；第三方；未经审计"
+     },
+     "source_url": "https://github.com/cardanobikes/cardano-slh-dsa-wallet",
+     "extra_sources": [
+      "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "usability",
+     "news": {
+      "en": "Community developers tried quantum-resistant script wallets on Cardano test networks; not audited, not on mainnet.",
+      "zh": "社区开发者在 Cardano 测试网试了抗量子的脚本钱包；未经审计，也没上主网。"
+     }
+    },
+    {
      "date": "2026-12-11",
      "type": "research",
      "grade": "primary",
@@ -16929,7 +17085,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -17045,8 +17201,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since protocol version 86 (block 207,762,734, 2026-07-20), any account can add an ML-DSA-65 key and sign transfers with it, while classical keys stay the default.",
-    "zh": "自协议版本 86（2026-07-20，第 207,762,734 个区块）起，任何账户都可以添加 ML-DSA-65 密钥并用它签转账，传统密钥仍是默认。"
+    "en": "Since protocol version 86 (block 207,762,734, 2026-07-20), holders can add an ML-DSA-65 key to an ordinary account and sign transfers with it, while classical keys stay the default.",
+    "zh": "自协议版本 86（2026-07-20，第 207,762,734 个区块）起，持币人可以给普通账户添加 ML-DSA-65 密钥，并用它签转账，传统密钥仍是默认。"
    },
    "pq_mainnet_since": {
     "date": "2026-07-20",
@@ -17075,8 +17231,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "NEAR's roadmap targets hybrid consensus in Q1 2027: block producers would add periodic ML-DSA checkpoints beside today's signatures, on mainnet in early February, with enforcement planned for March. Full post-quantum consensus is expected by the end of 2027.",
-    "zh": "NEAR 的路线图目标：2027 年第一季度做混合共识，在现有签名之外定期加上 ML-DSA 检查点，2 月初上主网，3 月起强制。共识完全抗量子，预计要到 2027 年底前。"
+    "en": "NEAR's roadmap targets hybrid consensus in Q1 2027: block producers would add periodic ML-DSA checkpoints beside today's signatures, on mainnet in early February, with enforcement planned for March. Full post-quantum consensus is expected by the end of 2027. Top Level Accounts, a kind of named account that NEAR launched in September 2026, cannot add keys, so this option does not cover them.",
+    "zh": "NEAR 的路线图目标：2027 年第一季度做混合共识，在现有签名之外定期加上 ML-DSA 检查点，2 月初上主网，3 月起强制。共识完全抗量子，预计要到 2027 年底前。NEAR 2026 年 9 月推出的顶级名称账户（Top Level Accounts）不能添加密钥，所以用不了这个选项。"
    },
    "four": {
     "today": {
@@ -17084,8 +17240,8 @@
      "zh": "在主网上，持币人可以选用：给账户添加 ML-DSA-65 访问密钥并用它签名。NEAR 称 Meteor Wallet 能做，官方命令行工具 near-cli-rs 也能做。"
     },
     "watch": {
-     "en": "NEAR's roadmap targets hybrid consensus in Q1 2027: block producers would add periodic ML-DSA checkpoints beside today's signatures, on mainnet in early February, with enforcement planned for March. Full post-quantum consensus is expected by the end of 2027.",
-     "zh": "NEAR 的路线图目标：2027 年第一季度做混合共识，在现有签名之外定期加上 ML-DSA 检查点，2 月初上主网，3 月起强制。共识完全抗量子，预计要到 2027 年底前。"
+     "en": "NEAR's roadmap targets hybrid consensus in Q1 2027: block producers would add periodic ML-DSA checkpoints beside today's signatures, on mainnet in early February, with enforcement planned for March. Full post-quantum consensus is expected by the end of 2027. Top Level Accounts, a kind of named account that NEAR launched in September 2026, cannot add keys, so this option does not cover them.",
+     "zh": "NEAR 的路线图目标：2027 年第一季度做混合共识，在现有签名之外定期加上 ML-DSA 检查点，2 月初上主网，3 月起强制。共识完全抗量子，预计要到 2027 年底前。NEAR 2026 年 9 月推出的顶级名称账户（Top Level Accounts）不能添加密钥，所以用不了这个选项。"
     },
     "can": {
      "en": "Adding a new key is not enough: an old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted. Before you delete it, back up the new ML-DSA key itself: near-cli-rs makes it at random, with no recovery phrase. Ledger cannot sign with such a key yet. With near-cli-rs (from v0.33.0) you can open an account from an ML-DSA-65 key, or add one to yours there or, NEAR says, in Meteor Wallet.",
@@ -17225,8 +17381,8 @@
      "date": "2026-07-20",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet moves to protocol version 86 at block 207,762,734 (10:26 UTC), which turns on ML-DSA-65 keys for any account that opts in.",
-     "zh": "主网在第 207,762,734 个区块（UTC 10:26）升级到协议版本 86，任何账户都可以自选启用 ML-DSA-65 密钥。",
+     "name": "Mainnet moves to protocol version 86 at block 207,762,734 (10:26 UTC), which turns on ML-DSA-65 keys for accounts that opt in.",
+     "zh": "主网在第 207,762,734 个区块（UTC 10:26）升级到协议版本 86，账户可以自选启用 ML-DSA-65 密钥。",
      "status": {
       "en": "Live",
       "zh": "已上线"
@@ -17235,7 +17391,7 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "NEAR's mainnet turned on quantum-resistant ML-DSA-65 keys for any account that opts in.",
+      "en": "NEAR's mainnet turned on quantum-resistant ML-DSA-65 keys for accounts that opt in.",
       "zh": "NEAR 主网为愿意启用的账户开启了抗量子 ML-DSA-65 密钥。"
      },
      "extra_sources": [
@@ -17521,7 +17677,8 @@
     "https://github.com/near/nearcore/blob/master/core/primitives-core/src/version.rs",
     "https://github.com/near/NEPs/blob/master/neps/nep-0655.md",
     "https://www.near.org/blog/near-quantum-safe-roadmap",
-    "https://www.near.org/blog/near-2026-milestones"
+    "https://www.near.org/blog/near-2026-milestones",
+    "https://www.near.org/blog/introducing-top-level-accounts-and-recovery-keys-on-near"
    ],
    "network": {
     "probe": {
@@ -17631,8 +17788,8 @@
      "supports": "Mainnet block 207,762,734 (2026-07-20 10:26:55 UTC) in the public NEAR block data, with latest_protocol_version 86."
     },
     {
-     "en": "any account can add an ML-DSA-65 key and sign transfers with it, while classical keys stay the default.",
-     "zh": "任何账户都可以添加 ML-DSA-65 密钥并用它签转账，传统密钥仍是默认。",
+     "en": "holders can add an ML-DSA-65 key to an ordinary account and sign transfers with it, while classical keys stay the default.",
+     "zh": "持币人可以给普通账户添加 ML-DSA-65 密钥，并用它签转账，传统密钥仍是默认。",
      "url": "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
      "label": {
       "en": "NEP-645 text",
@@ -19363,8 +19520,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
-    "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，普通账户的公钥始终暴露在链上。"
+    "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). The Stellar Development Foundation also lists the platforms Utila and Volta Circuit as supporting post-quantum signatures; we have not checked them. Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
+    "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。Stellar 发展基金会还列出 Utila 和 Volta Circuit 两个平台支持抗量子签名；我们没有核实。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，普通账户的公钥始终暴露在链上。"
    },
    "four": {
     "today": {
@@ -19372,12 +19529,12 @@
      "zh": "普通账户（G 开头的地址）没有抗量子选项。合约账户是另一个 C 开头的新地址，在主网上可以要求 ML-DSA 签名；已有第三方钱包提供，有的还是测试版，也没经过外部审计。"
     },
     "watch": {
-     "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
-     "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，普通账户的公钥始终暴露在链上。"
+     "en": "The option exists only in contract accounts. Stellar publishes an example contract, not a full account; what holders can use is third-party (Manatee Wallet, in beta; accounts built on Crossmint's contract). The Stellar Development Foundation also lists the platforms Utila and Volta Circuit as supporting post-quantum signatures; we have not checked them. Fees are still paid by an Ed25519 account. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
+     "zh": "这个选项只在合约账户里有。Stellar 官方只发布了示例合约，不是完整账户；持币人能用的来自第三方（测试版的 Manatee Wallet，以及用 Crossmint 合约建的账户）。Stellar 发展基金会还列出 Utila 和 Volta Circuit 两个平台支持抗量子签名；我们没有核实。手续费仍由 Ed25519 账户支付。以 G 开头的地址本身就是 Ed25519 公钥，在能加入抗量子签名者之前，普通账户的公钥始终暴露在链上。"
     },
     "can": {
-     "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit.",
-     "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。"
+     "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit. Back up the new ML-DSA key separately: Stellar says it cannot recover a lost one.",
+     "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。新的 ML-DSA 密钥要单独备份：Stellar 说，丢了它没法帮你找回。"
     },
     "next": {
      "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027), and draft CAP-0091, the signature format that prepares for it.",
@@ -19559,8 +19716,8 @@
      "date": "2026-12-04",
      "type": "research",
      "grade": "official",
-     "name": "SDF blog \"Stellar's quantum preparedness update\": Stage 1 (ML-DSA verification in Soroban) is live; stage 2, post-quantum signers for every classic account, moves up to Q1 2027; readiness targeted for Q2 2027. Plans may change.",
-     "zh": "SDF 博客「Stellar 的量子准备进展」：阶段 1（Soroban 中的 ML-DSA 验证）已上线；阶段 2（为每个普通账户加入抗量子签名者）提前到 2027 年第一季度；准备工作目标 2027 年第二季度。计划可能调整。",
+     "name": "SDF blog \"Stellar's quantum preparedness update\": Stage 1 (ML-DSA verification in Soroban) is live; stage 2, post-quantum signers for every classic account, moves up to Q1 2027; readiness targeted for Q2 2027. Thruput, a separate technology preview, already accepts ML-DSA-65 as an account signer. Plans may change.",
+     "zh": "SDF 博客「Stellar 的量子准备进展」：阶段 1（Soroban 中的 ML-DSA 验证）已上线；阶段 2（为每个普通账户加入抗量子签名者）提前到 2027 年第一季度；准备工作目标 2027 年第二季度。另一个技术预览版 Thruput 已经能用 ML-DSA-65 作账户签名者。计划可能调整。",
      "status": {
       "en": "Plan; no CAP for classic accounts yet",
       "zh": "计划；普通账户的 CAP 尚未提出"
@@ -19858,7 +20015,9 @@
     "https://github.com/lightsail-network/manatee-wallet/blob/a6887a363401be6c6fb03aae7928b8ab4b244165/README.md",
     "https://github.com/stellar/soroban-examples/commit/53536cff84f45f2a436f00afd3a9e7eb208cc783",
     "https://github.com/stellar/stellar-protocol/blob/d28dd0096313b8b0209d5975f478f30b493398d2/core/cap-0087.md",
-    "https://developers.stellar.org/docs/networks/audits/stellar-core"
+    "https://developers.stellar.org/docs/networks/audits/stellar-core",
+    "https://stellar.org/quantum-readiness",
+    "https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup"
    ],
    "network": {
     "probe": {
@@ -19876,7 +20035,7 @@
      "stellar/stellar-protocol"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "planned",
     "en": "Under Stellar's Quantum Preparedness Plan classic accounts could add a post-quantum signer through set_options, after which the old signer can be removed. The foundation now targets Q1 2027.",
@@ -20408,8 +20567,8 @@
      "zh": "Sui 计划 2027 年 1 月推出 Slush 正式版，支持的新钱包类型默认用抗量子地址。开发者模式 2026 年 12 月已推出。验证者这边，计划写的是 2027 年 2 月用 ML-DSA-44，而为开发网合并的代码设定用 Ed25519 加 FN-DSA-512 的密钥签区块。用谷歌、苹果账号登录的账户（zkLogin）还没有抗量子的办法，Sui 的目标是 2027 年第一季度。"
     },
     "can": {
-     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
-     "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
+     "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first. Keep your recovery phrase: an ML-DSA-65 key can come from the same phrase, but at a different address.",
+     "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。助记词要留好：同一份助记词也能生成 ML-DSA-65 密钥，只是对应另一个地址。"
     },
     "next": {
      "en": "Stage 5 would need new wallets to create post-quantum addresses by default.",
@@ -20855,7 +21014,8 @@
     "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
     "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65",
     "https://www.sui.io/post-quantum",
-    "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases"
+    "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases",
+    "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
    ],
    "network": {
     "probe": {
@@ -22280,8 +22440,8 @@
      "zh": "到主网第 9,796,938 个区块（2026-12-25），两个账户挂上了 ML-DSA-44 密钥，一个账户挂上了 ML-DSA-65 密钥；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
-     "en": "Optional, and the project's guide says most holders should wait. With the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. This cannot be undone; for now browser extensions and Ledger cannot sign for it, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still switch the account to a new key with a proof from your recovery phrase and keep the address.",
-     "zh": "可选，项目的指南说多数持币人应该再等等。可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变；但不能撤销，而且挂上之后，浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可凭助记词生成的证明给账户换上新密钥，地址不变。"
+     "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still move the account to a new key at the same address, with a proof made from your recovery phrase or btcli wallet file. By default that new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
+     "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可用助记词或 btcli 钱包文件生成证明，给账户换上新密钥，地址不变。默认换上的是一把会轮换的传统密钥，不抗量子；要抗量子，得另选 ML-DSA-65。"
     },
     "next": {
      "en": "Whether the post-quantum account types become the default in btcli and the SDK (stage 5), and the final FIPS 206 standard for Falcon.",
@@ -22617,7 +22777,7 @@
      "opentensor/bittensor"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "available",
     "en": "Two ways: attach an ML-DSA-44 key to an existing account, which keeps its address and cannot be undone; or create an ML-DSA-65 or Falcon account and transfer TAO to it. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
@@ -24061,8 +24221,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow.",
-    "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。"
+    "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
+    "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
    },
    "four": {
     "today": {
@@ -24070,8 +24230,8 @@
      "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（及以太坊式）签名。"
     },
     "watch": {
-     "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow.",
-     "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。"
+     "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
+     "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
     },
     "can": {
      "en": "Nothing to do now. Proposal 729 aims to let accounts change keys and keep their address.",
@@ -24227,7 +24387,8 @@
    ],
    "sources": [
     "https://injhub.com/proposal/729/",
-    "https://github.com/InjectiveFoundation/injective-core/releases"
+    "https://github.com/InjectiveFoundation/injective-core/releases",
+    "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.1-1796733962"
    ],
    "network": {
     "probe": {
@@ -26285,8 +26446,8 @@
      "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。2026-11-27 14:06 UTC 公开 RPC 能连上，高度 4,256,348。v1.5.0 在分叉之后加入可选的 SLH-DSA-SHA2-128s 第二密钥；主网激活高度未公布。260 亿 SPLD 在上线时一次性生成，全部归一个国库。"
     },
     "can": {
-     "en": "Do not burn SPLD on legacy chain 2691 yet: the 1:1 migration is not open, and the bridge page now online gives testnet tokens with no value while the burned coins are gone for good. On this chain, addresses start with \"SQ:\" and use only ML-DSA-65; a 0x address does not belong to it. If your SQ: key was derived from a MetaMask signature, a method the project has deprecated, it is not post-quantum: new wallets use a random seed.",
-     "zh": "旧链 2691 上的 SPLD 先别销毁：1:1 迁移还没有开放，现在能打开的桥页面只给没有价值的测试币，销毁的币找不回来。这条链的地址以「SQ:」开头，只用 ML-DSA-65；0x 开头的地址不属于这条链。如果你在这条链上的密钥是用 MetaMask 签名派生出来的（项目已弃用的办法），它不抗量子；新钱包用随机种子生成密钥。"
+     "en": "Do not burn SPLD on legacy chain 2691 yet: the 1:1 migration is not open, and the bridge page now online gives testnet tokens with no value while the burned coins are gone for good. Once the real bridge is published, there will be 90 days to migrate. Coins on an exchange follow that exchange's own notices. On this chain, addresses start with \"SQ:\" and use only ML-DSA-65; a 0x address does not belong to it. If your SQ: key was derived from a MetaMask signature, a method the project has deprecated, it is not post-quantum: new wallets use a random seed.",
+     "zh": "旧链 2691 上的 SPLD 先别销毁：1:1 迁移还没有开放，现在能打开的桥页面只给没有价值的测试币，销毁的币找不回来。正式的桥公布之后，有 90 天可以迁移。币放在交易所的，看那家交易所自己的通知。这条链的地址以「SQ:」开头，只用 ML-DSA-65；0x 开头的地址不属于这条链。如果你在这条链上的密钥是用 MetaMask 签名派生出来的（项目已弃用的办法），它不抗量子；新钱包用随机种子生成密钥。"
     },
     "next": {
      "en": "Publication of the bridge from chain 2691 (it starts the 90-day 1:1 migration window) and the opening of validator admission.",
@@ -26697,8 +26858,8 @@
      "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。"
     },
     "can": {
-     "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again. Treat wallet files and copies from before or around encryption or a passphrase change as unencrypted: if someone else may have one, create a new wallet with a passphrase in v1.0.1 and move your coins there. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
-     "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份。加密或改密码前后留下的钱包文件和备份，都按没加密看待：可能被别人拿到过的，就用 v1.0.1 新建一个带密码的钱包，把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
+     "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again. Treat wallet files and copies from before or around encryption or a passphrase change as unencrypted: if someone else may have one, create a new wallet with a passphrase in v1.0.1 and move your coins there. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet. Restoring an older backup turns that count back without warning.",
+     "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份。加密或改密码前后留下的钱包文件和备份，都按没加密看待：可能被别人拿到过的，就用 v1.0.1 新建一个带密码的钱包，把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。恢复旧备份会让计数倒退，而且没有提示。"
     },
     "next": {
      "en": "Any soft fork that activates one of the reserved P2MR leaf versions for another signature system.",
@@ -27565,8 +27726,8 @@
      "zh": "证明协议 FROST-GKR 是项目自己设计的；Poseidon2b 哈希由外部研究者 2025 年发表。两者都不是 NIST 或 IETF 标准；「NIST PQC Category 1」是项目在自设前提下的评估，不是外部认证。P2P 层的节点身份使用 Ed25519。作者使用化名，没有公开的审计报告。没有预挖；在区块 3,223,778 之前（约三年），每个区块奖励的 10% 归网络基金和开发方。"
     },
     "can": {
-     "en": "Nothing to move, but nodes and wallets need version 2.1 or later since block 279,370; addresses, keys and balances carry over. Keep the master secret private and backed up.",
-     "zh": "没有需要迁移的币；但从第 279,370 个区块起，节点和钱包要用 2.1 或更新的版本，地址、密钥和余额照旧。请保管好主秘密并做好备份。"
+     "en": "Nothing to move, but nodes and wallets need version 2.1 or later since block 279,370; addresses, keys and balances carry over. Keep the master secret private and backed up. If you use contracts, back up the wallet's contract files too. The master secret alone cannot rebuild their rules and proofs. If your key came from a photo, keep the original file.",
+     "zh": "没有需要迁移的币；但从第 279,370 个区块起，节点和钱包要用 2.1 或更新的版本，地址、密钥和余额照旧。请保管好主秘密并做好备份。用过合约的，钱包里的合约文件也要备份。只有主秘密，重建不了合约的规则和证明。用照片生成密钥的，要留好原图。"
     },
     "next": {
      "en": "Independent review of the threat model and proof stack.",
@@ -27766,7 +27927,9 @@
     "https://github.com/ignotusnemo/parano1d/commit/905b0701b5de2828c2fe066f853ef025102930f8",
     "https://github.com/ignotusnemo/parano1d",
     "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/docs/concepts/signatureless-ownership.md",
-    "https://eprint.iacr.org/2025/1893"
+    "https://eprint.iacr.org/2025/1893",
+    "https://github.com/ignotusnemo/parano1d/blob/main/docs/wallet/index.md",
+    "https://github.com/ignotusnemo/parano1d/blob/main/docs/wallet/backup-recovery.md"
    ],
    "network": {
     "probe": {
@@ -27931,8 +28094,8 @@
      "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计。主网节点之间的连接仍用 secp256k1；项目称抗量子的连接 2026-12-26 起在公开测试网运行。Aere 的通行密钥钱包建的仍是传统账户。"
     },
     "can": {
-     "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it; ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
-     "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
+     "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it. That account has a seed of its own, which your old wallet's phrase cannot restore: keep its backup file and passphrase. Ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
+     "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去。这个账户有自己的种子，原来钱包的助记词恢复不了它，要保存好它的备份文件和口令。普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5 on this site) and a third-party audit.",
@@ -28490,8 +28653,8 @@
      "zh": "EVM 窗口开启期间（最多 17,280 个区块、1,000 笔交易和设定的流出上限），EVM 交易只靠 secp256k1 授权。从区块 4,924,700（2026-12-24）起，验证者签区块除了 Ed25519，还加 ML-DSA-65。"
     },
     "can": {
-     "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
-     "zh": "每个账户登记一次 ML-DSA-87 密钥即可发混合签名转账；这是截至 2026-11-27 的链上参数要求，更早的历史未核实。"
+     "en": "Send, stake and vote from a wallet that can add the ML-DSA-87 signature. The project's own wallet, QoreX (phone app and browser extension), does this and registers the key for you, once per account. With Keplr alone you can see your balance and receive, not send. MetaMask transactions need a time-limited window that QoreX opens. Chain parameters still required the hybrid signature on 26 December 2026.",
+     "zh": "转账、质押、投票，要用能加上 ML-DSA-87 签名的钱包。项目自己的钱包 QoreX（手机版和浏览器扩展）可以；它会替你登记密钥，每个账户一次。只用 Keplr 的，能看余额、能收款，发不出去。用 MetaMask 转账，要先由 QoreX 打开一个限时的窗口。截至 2026-12-26，链上参数仍要求混合签名。"
     },
     "next": {
      "en": "Watch for a governance change to hybrid_signature_mode, and for public source code of v3.3.0.",
@@ -28771,7 +28934,9 @@
     "https://github.com/qorechain/qorechain-docs/blob/main/docs/architecture/tokenomics.md",
     "https://github.com/qorechain/qorechain-docs/blob/main/docs/architecture/consensus-mechanism.md",
     "https://github.com/qorechain/qorechain-docs/blob/main/docs/developer-guide/node-operators-v330.md",
-    "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/README.md"
+    "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/README.md",
+    "https://github.com/qorechain/qorechain-docs/blob/main/docs/getting-started/wallet-setup.md",
+    "https://api.qore.host/qorechain/pqc/v1/params"
    ],
    "network": {
     "probe": {
@@ -28790,7 +28955,7 @@
      "qorechain/qorechain-sdk"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "projects_id": "qorechain",
    "migration": {
     "value": "native",
@@ -28992,8 +29157,8 @@
      "zh": "Winternitz 密钥只能用一次：重复使用会削弱保护，所以钱包必须记录哪些密钥已经用过（TreeKey 有使用计数）。这套构造是项目自己把 Winternitz 签名和密钥树组合起来的，不是 XMSS、LMS 这类标准方案。"
     },
     "can": {
-     "en": "Do not run the same seed on two nodes at once: the key-use count can go wrong, and reusing a one-time key weakens it. No coins need moving; new keys are post-quantum by default.",
-     "zh": "别让两个节点同时用同一个种子：密钥使用次数可能记乱，一次性密钥重复用会削弱保护。币不用迁移，新密钥默认抗量子。"
+     "en": "Do not run the same seed on two nodes at once: the key-use count can go wrong, and reusing a one-time key weakens it. No coins need moving; new keys are post-quantum by default. Restoring your phrase in the Minima Core app does not bring over coins held in Minima Classic. Send them to a Core address first. When you restore in Classic, set the key-use count higher than every signature you have ever made.",
+     "zh": "别让两个节点同时用同一个种子：密钥使用次数可能记乱，一次性密钥重复用会削弱保护。币不用迁移，新密钥默认抗量子。在 Minima Core 里恢复助记词，带不过来 Minima Classic 里的币。要先把币转到 Core 的地址。在 Classic 里恢复时，「密钥使用次数」要填得比你签过的总次数大。"
     },
     "next": {
      "en": "Repository activity (last push 2026-08-31) and any change to the default key tree.",
@@ -29050,7 +29215,8 @@
     "https://explorer.minima.global",
     "https://github.com/minima-global/Minima",
     "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-    "https://explorer.minima.global/"
+    "https://explorer.minima.global/",
+    "https://docs.minima.global/docs/run-a-node/minima-core"
    ],
    "network": {
     "probe": {
@@ -29284,8 +29450,8 @@
      "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
     },
     "can": {
-     "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing.",
-     "zh": "没有需要迁移的币。项目官网有官方钱包（Dilithium 账户，安卓版和 Chrome、Edge、Firefox 扩展），我们没试用过。开发者可自己编译节点或用 Go、TypeScript SDK。Quantaureum 没有公开质押，也没上交易所。"
+     "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing. Do not send QAU to an address made the Ethereum way, for example by MetaMask. Coins there are lost for good.",
+     "zh": "没有需要迁移的币。项目官网有官方钱包（Dilithium 账户，安卓版和 Chrome、Edge、Firefox 扩展），我们没试用过。开发者可自己编译节点或用 Go、TypeScript SDK。Quantaureum 没有公开质押，也没上交易所。别把 QAU 转到按以太坊方式生成的地址（比如 MetaMask 建的）。转过去就永远取不出来。"
     },
     "next": {
      "en": "Open validator onboarding, an outside explorer or node, an audit, and a switch to FIPS 204 ML-DSA.",
@@ -29582,7 +29748,8 @@
     "url": "https://github.com/Quantaureum/qau/pull/62"
    },
    "sources": [
-    "https://quantaureum.com"
+    "https://quantaureum.com",
+    "https://github.com/Quantaureum/qau/blob/main/sdks/DERIVATION.md"
    ],
    "basis_parts": [
     {
@@ -30466,8 +30633,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "ML-DSA-44 (flag 133) is still switched off on mainnet. Petra's browser extension does not restore a post-quantum account made in Petra Mobile: the same recovery phrase opens a different account there.",
-    "zh": "ML-DSA-44（133 号开关）在主网还没有打开。Petra 的浏览器扩展恢复不了在 Petra 手机版里建的抗量子账户：同一组助记词在那里打开的是另一个账户。"
+    "en": "ML-DSA-44 (flag 133) is still switched off on mainnet. Petra's browser extension does not restore a post-quantum account made in Petra Mobile: the same recovery phrase opens a different account there. Mainnet nodes run the 1.50.2 hotfix, released on 16 December 2026; its source code is not public, and the release notes say it is not available yet.",
+    "zh": "ML-DSA-44（133 号开关）在主网还没有打开。Petra 的浏览器扩展恢复不了在 Petra 手机版里建的抗量子账户：同一组助记词在那里打开的是另一个账户。主网现在跑的是 2026-12-16 发布的 1.50.2 热修版；这一版的源码没有公开，发布说明写的是暂时还看不到。"
    },
    "four": {
     "today": {
@@ -30475,12 +30642,12 @@
      "zh": "自 2026-12-21 起主网协议已支持：账户可把密钥轮换为 SLH-DSA 密钥（功能 107），Aptos 官方 TypeScript SDK 从 8.0 版起支持。Petra 手机钱包的帮助页写明有抗量子账户；从哪个版本起，我们没有查到。"
     },
     "watch": {
-     "en": "ML-DSA-44 (flag 133) is still switched off on mainnet. Petra's browser extension does not restore a post-quantum account made in Petra Mobile: the same recovery phrase opens a different account there.",
-     "zh": "ML-DSA-44（133 号开关）在主网还没有打开。Petra 的浏览器扩展恢复不了在 Petra 手机版里建的抗量子账户：同一组助记词在那里打开的是另一个账户。"
+     "en": "ML-DSA-44 (flag 133) is still switched off on mainnet. Petra's browser extension does not restore a post-quantum account made in Petra Mobile: the same recovery phrase opens a different account there. Mainnet nodes run the 1.50.2 hotfix, released on 16 December 2026; its source code is not public, and the release notes say it is not available yet.",
+     "zh": "ML-DSA-44（133 号开关）在主网还没有打开。Petra 的浏览器扩展恢复不了在 Petra 手机版里建的抗量子账户：同一组助记词在那里打开的是另一个账户。主网现在跑的是 2026-12-16 发布的 1.50.2 热修版；这一版的源码没有公开，发布说明写的是暂时还看不到。"
     },
     "can": {
-     "en": "Switching is optional. Petra Mobile can offer post-quantum protection when you create an account. Restore such an account only in a Petra Mobile version that supports it: with the same phrase, Petra's browser extension, older versions and other wallets can open a different account.",
-     "zh": "换不换自己决定。在 Petra 手机钱包里新建账户时，可能可以选抗量子保护。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
+     "en": "Switching is optional. Before changing the key of an account you already have, check that your wallet can still sign afterwards. Petra Mobile can offer post-quantum protection when you create an account. Restore such an account only in a Petra Mobile version that supports it: with the same phrase, Petra's browser extension, older versions and other wallets can open a different account.",
+     "zh": "换不换自己决定。给现有账户换新密钥前，先确认钱包换完还能签名。在 Petra 手机钱包里新建账户时，可能可以选抗量子保护。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
     },
     "next": {
      "en": "Stage 5 would need new accounts to use post-quantum keys by default, or transfers to require them.",
@@ -30836,7 +31003,10 @@
     "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json",
     "https://governance.aptosfoundation.org/proposal/208",
     "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.2-hotfix",
-    "https://github.com/aptos-labs/aptos-core/pull/21254"
+    "https://github.com/aptos-labs/aptos-core/pull/21254",
+    "https://petra.app/faq",
+    "https://petra.app/docs/use",
+    "https://fullnode.mainnet.aptoslabs.com/v1"
    ],
    "network": {
     "probe": {
@@ -35132,8 +35302,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Merged so far, in the development branch and in no release: code for a node's own ML-DSA-65 key (!5515, !5517), not called anywhere yet; and node connections that prefer a hybrid ML-KEM key exchange (!5443), which protects traffic and is not a signature. Two of the seven merge requests of 3 December were closed (!5444, !5445). Their author counts as a core developer: more than 500 of that account's merge requests were merged in over six years. Vaults are the hard part: about 19 nodes sign together, and in THORChain's post of 10 December 2026 the security firm Soda Labs says the largest post-quantum version it has seen handles about six. The options named there are all hypothetical for now, and THORChain also depends on what Bitcoin and other chains adopt.",
-    "zh": "已合入开发分支、还没有版本包含的有两类：节点自己的 ML-DSA-65 密钥（第 5515、5517 号），代码还没启用；节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里有两个已关闭（第 5444、5445 号）。这七个请求的作者算核心开发者：六年多来，该账号有 500 多个合并请求被合入。难点在金库：约 19 个节点共同签名，而在 THORChain 2026-12-10 的文章里，合作方 Soda Labs 说它见过的抗量子版本最多约 6 方。文中列的办法目前都只是设想，THORChain 还要看比特币等链采用什么。"
+    "en": "Merged so far, in the development branch and in no release: code for a node's own ML-DSA-65 key (!5515, !5517), not called anywhere yet; and node connections that prefer a hybrid ML-KEM key exchange (!5443), which protects traffic and is not a signature. Two of the seven merge requests of 3 December were closed (!5444, !5445). Their author counts as a core developer: more than 500 of that account's merge requests were merged in over six years. Vaults are the hard part: about 19 nodes sign together, and in THORChain's post of 10 December 2026 the security firm Soda Labs says the largest post-quantum version it has seen handles about six. The options named there are all hypothetical for now, and THORChain also depends on what Bitcoin and other chains adopt. Since 11 December 2026 mainnet has run version 3.22; its source code is not public, and the release notes say it will be published later.",
+    "zh": "已合入开发分支、还没有版本包含的有两类：节点自己的 ML-DSA-65 密钥（第 5515、5517 号），代码还没启用；节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里有两个已关闭（第 5444、5445 号）。这七个请求的作者算核心开发者：六年多来，该账号有 500 多个合并请求被合入。难点在金库：约 19 个节点共同签名，而在 THORChain 2026-12-10 的文章里，合作方 Soda Labs 说它见过的抗量子版本最多约 6 方。文中列的办法目前都只是设想，THORChain 还要看比特币等链采用什么。主网从 2026-12-11 起跑 3.22 版；这一版的源码没有公开，发布说明写的是以后会公开。"
    },
    "latest_step": {
     "date": "2026-12-23",
@@ -35229,7 +35399,8 @@
     "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
     "https://gitlab.com/thorchain/thornode/-/merge_requests/5515",
     "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path",
-    "https://gitlab.com/thorchain/thornode/-/merge_requests/5517"
+    "https://gitlab.com/thorchain/thornode/-/merge_requests/5517",
+    "https://gitlab.com/thorchain/thornode/-/releases/v3.22.0"
    ],
    "network": {
     "probe": {
@@ -37875,8 +38046,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out.",
-    "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。"
+    "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default.",
+    "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。"
    },
    "four": {
     "today": {
@@ -37884,8 +38055,8 @@
      "zh": "花费币靠哈希锁，并在 STARK 证明中验证；节点源码里没有找到椭圆曲线签名代码。"
     },
     "watch": {
-     "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out.",
-     "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。"
+     "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default.",
+     "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。"
     },
     "can": {
      "en": "Stop using short (dCTIDH) addresses from before v0.3: payments from block 97,000 on are not recognised. Move their coins to a current address. Other coins stay; back up the wallet.",
@@ -37924,6 +38095,25 @@
       "en": "Neptune Privacy, a quantum-resistant chain derived from Neptune Cash, set its launch in its node code.",
       "zh": "抗量子链 Neptune Privacy（源自 Neptune Cash）在节点代码中设定了启动时间。"
      }
+    },
+    {
+     "date": "2026-01-21",
+     "type": "code",
+     "grade": "official",
+     "name": "Release v0.2.0, a mandatory security fix for a flaw found in Triton VM, the proof system that checks every spend.",
+     "zh": "发布 v0.2.0，强制更新：修补 Triton VM 的漏洞；每笔花费都靠这套证明系统检查。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.2.0",
+     "pq": "core",
+     "news": {
+      "en": "Neptune Privacy shipped a mandatory fix for a flaw in Triton VM, the quantum-resistant proof system behind its spends.",
+      "zh": "Neptune Privacy 发布强制更新，修补花费所用抗量子证明系统 Triton VM 的漏洞。"
+     },
+     "verified": true,
+     "progress": false
     },
     {
      "date": "2026-10-23",
@@ -38008,7 +38198,8 @@
     "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.0",
     "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/docs/src/xnt-sdk/exchange-integration.md",
     "https://github.com/neptuneprivacy/xnt-core/commit/d4f735480a3957ce14777c966b4e09030a33a323",
-    "https://github.com/neptuneprivacy/xnt-core"
+    "https://github.com/neptuneprivacy/xnt-core",
+    "https://leviathandev.neptune.io/docs/build/clients/rust-client/cli/"
    ],
    "x_talk": [
     {
@@ -38637,10 +38828,10 @@
     "missing": [
      "mainnet_90d"
     ],
-    "source": "https://api.kvanta5.live/block/225033",
+    "source": "https://kvanta5.org/explorer/api/block/147412",
     "note": {
-     "en": "Block 1 was mined on 2 June 2026. On 16 and 17 December the public API stood at block 215,775 (11 December); it now shows that the chain kept going, with block 225,033 on 23 December. We are checking the 90 days in a row again.",
-     "zh": "第 1 个区块在 2026 年 6 月 2 日挖出。12 月 16 日和 17 日查询时，公开接口停在 12 月 11 日的第 215,775 块；现在它显示链一直在出块，12 月 23 日到了第 225,033 块。连续运行满 90 天这一条，我们正在重新核实。"
+     "en": "Block 1 was mined on 2 June 2026, and the project's explorer shows blocks up to 26 December. Between 5 and 7 October only two blocks came in about 33 hours, against a target of one a minute. We are checking whether that meets the 90 days in a row.",
+     "zh": "第 1 个区块在 2026 年 6 月 2 日挖出，项目的浏览器显示到 12 月 26 日还在出块。但 10 月 5 日到 7 日，约 33 小时只出了两个区块，而设计是每分钟一个。这样算不算连续运行满 90 天，我们正在核实。"
     },
     "notes": []
    },
@@ -38690,8 +38881,8 @@
      "zh": "从代码看，共识仍接受包在 P2SH 里的传统脚本；官方钱包不会生成。官网称代码经过审计，但没写审计方，也没有给出报告。第 1 个区块还生成了 2,100 万 KV5 的开发基金，约占供应上限的 9%，分 21 份在约十年里解锁。"
     },
     "can": {
-     "en": "Nothing to move: the wallet makes only P2QR addresses.",
-     "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。"
+     "en": "Nothing to move: the wallet makes only P2QR addresses. Back up your wallet files before upgrading to 1.0.3, which converts older key records when it opens them.",
+     "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。升级到 1.0.3 前先备份钱包文件，它打开旧钱包时会转换里面的密钥记录。"
     },
     "next": {
      "en": "An independent audit, and consensus no longer accepting classical scripts inside P2SH.",
@@ -38726,6 +38917,25 @@
       "en": "Kvanta5 mined its first mainnet block; consensus verifies quantum-resistant ML-DSA-87 signatures.",
       "zh": "Kvanta5 主网挖出第一个区块；共识验证抗量子的 ML-DSA-87 签名。"
      }
+    },
+    {
+     "date": "2026-06-02",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Block 283 confirms what the project calls the first P2QR payment on mainnet that was not a mining reward.",
+     "zh": "第 283 个区块确认了一笔付款；项目称这是主网上第一笔挖矿奖励以外的 P2QR 花费。",
+     "status": {
+      "en": "Confirmed",
+      "zh": "已确认"
+     },
+     "source_url": "https://kvanta5.org/explorer/tx/62572d2127da3d42afb0b20757edb844b0820851f4d8340cbc7e26954ae6272c",
+     "pq": "core",
+     "news": {
+      "en": "KVANTA5 confirmed in block 283 what it calls its first post-quantum payment on mainnet that was not a mining reward.",
+      "zh": "KVANTA5 主网第 283 个区块确认一笔抗量子付款；项目称这是挖矿奖励以外的第一笔。"
+     },
+     "verified": true,
+     "progress": false
     },
     {
      "date": "2026-06-22",
@@ -38783,20 +38993,18 @@
    ],
    "network": {
     "probe": {
-     "url": "https://api.kvanta5.live/rpc",
+     "url": "https://kvanta5.org/explorer/api/blocks/tip/height",
      "steps": [
       {
-       "url": "https://api.kvanta5.live/rpc",
-       "method": "POST",
-       "body": {
-        "jsonrpc": "1.0",
-        "id": 1,
-        "method": "getblockchaininfo",
-        "params": []
-       },
+       "url": "https://kvanta5.org/explorer/api/blocks/tip/height",
        "extract": {
-        "height": "result.blocks",
-        "time": "result.time"
+        "height": ""
+       }
+      },
+      {
+       "url": "https://kvanta5.org/explorer/api/block/{height}",
+       "extract": {
+        "time": "time"
        }
       }
      ],
@@ -38804,7 +39012,7 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L110",
-    "probe_source": "Checked 2026-12-23: api.kvanta5.live/rpc answers again and reports block 225,033 (03:32 UTC). On 2026-12-16 it answered \"Verifying blocks…\" (RPC error -28) and api.kvanta5.live/status stood at 215,775; the later blocks show that the chain had not stopped (block 215,776 is dated 2026-12-11 09:31 UTC).",
+    "probe_source": "Checked 2026-12-26: the project's explorer reports block 228,718. api.kvanta5.live, used before, answered with error 502 that day.",
     "source_kind": "project",
     "view_url": "https://kvanta5.live/"
    },
@@ -38967,8 +39175,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204, standard parameters): witness v2 default, witness v3 grouped ownership optional; peer connections are authenticated with ML-DSA-65 and ML-KEM-768",
-    "zh": "ML-DSA-65（FIPS 204，标准参数）：见证版本 2 为默认，见证版本 3 为可选的分组所有权；节点连接强制使用 ML-DSA-65 认证和 ML-KEM-768"
+    "en": "ML-DSA-65 (FIPS 204, standard parameters): witness v2 default, witness v3 grouped ownership optional; peer connections must use ML-DSA-65 for identity and ML-KEM-768 for encryption keys",
+    "zh": "ML-DSA-65（FIPS 204，标准参数）：见证版本 2 为默认，见证版本 3 为可选的分组所有权；节点连接必须用 ML-DSA-65 证明身份、用 ML-KEM-768 协商加密密钥"
    },
    "algo_chips": [
     "fips204"
@@ -38996,8 +39204,8 @@
      "zh": "主网刚上线，项目规模小，也未找到审计。网络没有机器可读的出块接口。"
     },
     "can": {
-     "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up.",
-     "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。"
+     "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up. If you use the optional grouped addresses (MercaWeave), back up the whole wallet after creating one, before you give it out. From an older backup, coins paid to it may not show up.",
+     "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。如果用可选的分组地址（MercaWeave），每新建一个，先备份整个钱包，再把地址给别人。用更早的备份恢复，付到这个地址的币可能不显示。"
     },
     "next": {
      "en": "A machine-readable block endpoint, months of steady blocks, and an independent audit.",
@@ -39129,7 +39337,8 @@
     "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029",
     "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9",
     "https://github.com/Mercatura-Official/Mercatura-SDK/releases/tag/v1.0.0",
-    "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md"
+    "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md",
+    "https://github.com/Mercatura-Official/Mercatura-Core/blob/master/doc/mercaweave-backup-recovery.md"
    ],
    "network": {
     "probe": null,
@@ -39144,7 +39353,7 @@
    "code": {
     "repo": "Mercatura-Official/Mercatura-Core"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "migration": {
     "value": "native",
     "en": "A new chain with its own genesis and no inherited Bitcoin balances, so there are no classical-key coins to move.",
@@ -39665,8 +39874,8 @@
     "zh": "数学证明（项目自称）"
    },
    "holder_can_use_today": {
-    "en": "No mainnet yet. The official SDK signs only with ML-DSA-44; the node code is not public.",
-    "zh": "尚无主网。官方 SDK 只用 ML-DSA-44 签名；节点代码不公开。"
+    "en": "No mainnet yet. The project says its web wallet and Chrome extension sign with ML-DSA-44 on the public testnet; the node code is not public.",
+    "zh": "尚无主网。项目称，公开测试网的官方网页钱包和 Chrome 扩展用 ML-DSA-44 签名；节点代码不公开。"
    },
    "agility": "fork",
    "note": {
@@ -39674,13 +39883,13 @@
     "zh": "节点代码不公开；官方 SDK 只用 ML-DSA-44 签名，链上交易未核实。测试网的币没有价值，测试网也可能重置。项目官网是 retium.org。公开测试网在出块。所列共识为测试网的共识。"
    },
    "latest_step": {
-    "date": "2026-10-14",
-    "text": "The SDK is published on GitHub (first commit dated 23 September): keys and signatures use ML-DSA-44 only.",
-    "zh": "SDK 在 GitHub 上公开（首次提交写的日期是 9 月 23 日）：密钥和签名只用 ML-DSA-44。",
+    "date": "2026-10-29",
+    "text": "The public testnet restarts from a new first block with node release 3.0.31: each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
+    "zh": "公开测试网随节点 3.0.31 从新的创世块重启：每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
     "pq": "core",
     "news": {
-     "en": "Retium published its first code: a toolkit that signs with quantum-resistant ML-DSA-44 only.",
-     "zh": "Retium 公开了首批代码：只用抗量子 ML-DSA-44 签名的开发工具包。"
+     "en": "Retium restarted its testnet; each transaction now uses a fresh ML-DSA-44 key.",
+     "zh": "Retium 重启测试网：每笔交易换一把新的 ML-DSA-44 密钥。"
     }
    },
    "milestones": [
@@ -39728,6 +39937,25 @@
      ]
     },
     {
+     "date": "2026-10-29",
+     "type": "testnet",
+     "grade": "official",
+     "name": "The public testnet restarts from a new first block with node release 3.0.31: each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
+     "zh": "公开测试网随节点 3.0.31 从新的创世块重启：每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
+     "status": {
+      "en": "Project statement; node code not public",
+      "zh": "项目方说法；节点代码不公开"
+     },
+     "source_url": "https://docs.retium.org/developers/changelog",
+     "pq": "core",
+     "news": {
+      "en": "Retium restarted its testnet; each transaction now uses a fresh ML-DSA-44 key.",
+      "zh": "Retium 重启测试网：每笔交易换一把新的 ML-DSA-44 密钥。"
+     },
+     "verified": true,
+     "progress": false
+    },
+    {
      "date": null,
      "type": "proposal",
      "grade": "official",
@@ -39757,7 +39985,8 @@
    "sources": [
     "https://github.com/Retium-Org/retium-sdk/blob/df8928846415964ee2afd0dc9d792beb14385406/crates/retium-sdk/src/key.rs#L1-L23",
     "https://docs.retium.org/whitepaper",
-    "https://retium.org/testnet"
+    "https://retium.org/testnet",
+    "https://chromewebstore.google.com/detail/retium-wallet/hmhfghjamdacmjiphpkamkdoegpnbbfe"
    ],
    "network": {
     "probe": {
@@ -40060,8 +40289,8 @@
      "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和 wQBX 跨链桥由团队自己运营。用节点钱包的，要升级到 v0.4.2、解锁一次并重新备份：以前的备份里，Dilithium 私钥可能没有加密。"
     },
     "can": {
-     "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved.",
-     "zh": "可换可不换。要换，在桌面或安卓钱包里生成抗量子地址（节点钱包要输入命令 getnewaddress \"\" pq），把币转过去；传统地址里的币转走前仍暴露。"
+     "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved. With the node wallet, make a new backup after creating new addresses.",
+     "zh": "可换可不换。要换，在桌面或安卓钱包里生成抗量子地址（节点钱包要输入命令 getnewaddress \"\" pq），把币转过去；传统地址里的币转走前仍暴露。用节点钱包的，每次新建地址后都要重新备份。"
     },
     "next": {
      "en": "The node's own wallet making post-quantum addresses by default too (stage 5), and an independent audit.",
@@ -40433,6 +40662,25 @@
    },
    "milestones": [
     {
+     "date": "2026-11-17",
+     "type": "testnet",
+     "grade": "official",
+     "name": "Release v0.3.0 prepares the public testnet: a trial light wallet for Android, a faucet for test coins and a public interface for wallets.",
+     "zh": "发布 v0.3.0，为公开测试网做准备：安卓轻钱包试用版、领测试币的网页，以及给钱包用的公共接口。",
+     "status": {
+      "en": "Pre-release",
+      "zh": "预发布版"
+     },
+     "source_url": "https://github.com/pqch-core/pqch/releases/tag/v0.3.0",
+     "pq": "core",
+     "news": {
+      "en": "PQCH prepared its public testnet for quantum-resistant payments with an Android wallet and a faucet.",
+      "zh": "PQCH 为抗量子公开测试网放出安卓钱包和领币网页。"
+     },
+     "verified": true,
+     "progress": false
+    },
+    {
      "date": "2026-11-27",
      "type": "mainnet",
      "grade": "primary",
@@ -40577,8 +40825,8 @@
     "url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
    },
    "agility_note": {
-    "en": "A holder can spend by ML-DSA-44 or by SLH-DSA. The code also holds an emergency soft fork that would leave only SLH-DSA; it is off unless 90% of blocks signal for it.",
-    "zh": "持币人可以用 ML-DSA-44 或 SLH-DSA 花费。代码里另有一个紧急软分叉，启用后只留 SLH-DSA；要有 90% 的区块表态才会启用，目前没有启用。"
+    "en": "A normal spend needs both an ML-DSA-44 and a Schnorr signature. Every address also has a recovery path that uses SLH-DSA alone. The code holds an emergency soft fork that would switch ML-DSA off; it is inactive unless 90% of blocks signal for it.",
+    "zh": "平时花费要 ML-DSA-44 和 Schnorr 两个签名一起。每个地址另有一条只用 SLH-DSA 的恢复路径。代码里还有一个停用 ML-DSA 的紧急软分叉，要有 90% 的区块表态才会启用，目前没有启用。"
    },
    "audit": {
     "value": "none_found",
@@ -41171,8 +41419,8 @@
      "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。从 BNB Chain 和 Base 跨链转回的币还要一道 ML-DSA-44 批准；转出方向我们没有核实。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。项目方 12 月 21 日起发布可复现的节点版本，但公开节点还没有标出自己运行的是哪个版本，所以仍无法确认它是用这份代码编译的。"
     },
     "can": {
-     "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Move cw20 tokens out before locking. Coins under unlocked secp256k1 accounts stay exposed.",
-     "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。cw20 代币要在上锁前先转走。没加锁的 secp256k1 账户里的币仍暴露。"
+     "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Before locking, move cw20 tokens to the new account, and any admin rights you hold over CosmWasm contracts. Coins under unlocked secp256k1 accounts stay exposed.",
+     "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。上锁前，先把 cw20 代币转到新账户；你要是合约的管理员，管理权限也要先转过去。没加锁的 secp256k1 账户里的币仍暴露。"
     },
     "next": {
      "en": "Making ML-DSA-44 keys the default for new accounts (stage 5 on this site), more validators and an external audit.",
@@ -41321,7 +41569,8 @@
     "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1240-L1278",
     "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1465-L1540",
     "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320",
-    "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04"
+    "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
+    "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/docs/SECURITY-CORE.md"
    ],
    "network": {
     "probe": {
@@ -42586,14 +42835,13 @@
     "zh": "两个签名都要签只是官方钱包的默认设置，不是共识规则。共识接受输出里承诺的任何花费条件，包括单个签名，或完全不需要签名的分支（哈希锁或时间锁）。只有测试网，代码未经审计，区块数据只有项目自己浏览器这一个来源。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Rime's public testnet testnet-t0r1 started; its node code accepts ML-DSA and SLH-DSA spends.",
-    "zh": "Rime 公开测试网 testnet-t0r1 启动；节点代码接受 ML-DSA 和 SLH-DSA 花费。",
-    "is_check_date": false,
+    "date": "2026-12-16",
+    "text": "First desktop wallet for the public testnet, v0.3.3-t0r1, for macOS, Windows and Linux.",
+    "zh": "发布公开测试网的第一版桌面钱包 v0.3.3-t0r1，支持 macOS、Windows 和 Linux。",
     "pq": "core",
     "news": {
-     "en": "Rime's public testnet started with quantum-resistant ML-DSA and SLH-DSA signatures; there is no mainnet.",
-     "zh": "Rime 公开测试网上线，使用抗量子 ML-DSA 和 SLH-DSA 签名；尚无主网。"
+     "en": "Rime released a first desktop wallet for its quantum-resistant testnet.",
+     "zh": "Rime 发布抗量子测试网的第一版桌面钱包。"
     }
    },
    "milestones": [
@@ -42618,6 +42866,25 @@
       "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
       "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-chain/src/chain.rs"
      ]
+    },
+    {
+     "date": "2026-12-16",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "First desktop wallet for the public testnet, v0.3.3-t0r1, for macOS, Windows and Linux.",
+     "zh": "发布公开测试网的第一版桌面钱包 v0.3.3-t0r1，支持 macOS、Windows 和 Linux。",
+     "status": {
+      "en": "Pre-release",
+      "zh": "预发布版"
+     },
+     "source_url": "https://github.com/rime-network/rime-wallet/releases/tag/v0.3.3-t0r1",
+     "pq": "core",
+     "news": {
+      "en": "Rime released a first desktop wallet for its quantum-resistant testnet.",
+      "zh": "Rime 发布抗量子测试网的第一版桌面钱包。"
+     },
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -43008,7 +43275,9 @@
     "https://github.com/SilasEigen/neb/releases/tag/v1.2.0",
     "https://neuralenginebyte.org/#/explorer",
     "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0",
-    "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.1.1"
+    "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.1.1",
+    "https://github.com/SilasEigen/neb/blob/main/docs/mainnet.md",
+    "https://github.com/SilasEigen/neb/blob/main/docs/testnet.md"
    ],
    "extra_sources": [
     {
@@ -44596,8 +44865,8 @@
      "zh": "运营方称今后的货币规则改动交给社区分叉。没找到签名代码的外部审计。"
     },
     "can": {
-     "en": "Nothing to move: every coin on mainnet is already protected by post-quantum signatures. The shielded pool closed on 24 August 2026, and the project counts the 9,688.79 BTX left in it as destroyed. Keep keys private and backed up.",
-     "zh": "没有需要迁移的币：主网上的币都由抗量子签名保护。屏蔽池已在 2026-08-24 关闭，留在里面的 9,688.79 BTX 被项目视为销毁。私钥要保密并备份。"
+     "en": "Nothing to move: every coin on mainnet is already protected by post-quantum signatures. The shielded pool closed on 24 August 2026, and the project counts the 9,688.79 BTX left in it as destroyed. Keep keys private and backed up. Make a new backup after encrypting, importing into or migrating a wallet.",
+     "zh": "没有需要迁移的币：主网上的币都由抗量子签名保护。屏蔽池已在 2026-08-24 关闭，留在里面的 9,688.79 BTX 被项目视为销毁。私钥要保密并备份。钱包加密、导入密钥或迁移之后，要重新备份。"
     },
     "next": {
      "en": "An independent audit and a second block data source.",
@@ -44645,7 +44914,8 @@
     "https://btxscan.io/block/1",
     "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/doc/btx-validation-and-handover.md",
     "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/doc/btx-pqc-spec.md",
-    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/consensus/params.h#L922"
+    "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/consensus/params.h#L922",
+    "https://github.com/btxchain/btx/blob/main/doc/btx-key-management-guide.md"
    ],
    "network": {
     "probe": {
@@ -44818,8 +45088,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The developer is pseudonymous and reset the chain to genesis on 19 April 2026. A hard fork (bonded proof of work) is set for block 460,000. No outside audit was found.",
-    "zh": "开发者匿名，2026-04-19 曾把链重置回创世。区块 460,000 将硬分叉（引入保证金工作量证明）。没找到外部审计。"
+    "en": "The developer is pseudonymous and reset the chain to genesis on 19 April 2026. A hard fork (bonded proof of work) is set for block 460,000. The notes of release 7.0.0 credit an external audit for some fixes, but name no auditor and link no report.",
+    "zh": "开发者匿名，2026-04-19 曾把链重置回创世。区块 460,000 将硬分叉（引入保证金工作量证明）。7.0.0 版的说明称，有几处修复来自一次外部审计，但没写审计方，也没给报告。"
    },
    "four": {
     "today": {
@@ -44827,12 +45097,12 @@
      "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
     },
     "watch": {
-     "en": "The developer is pseudonymous and reset the chain to genesis on 19 April 2026. A hard fork (bonded proof of work) is set for block 460,000. No outside audit was found.",
-     "zh": "开发者匿名，2026-04-19 曾把链重置回创世。区块 460,000 将硬分叉（引入保证金工作量证明）。没找到外部审计。"
+     "en": "The developer is pseudonymous and reset the chain to genesis on 19 April 2026. A hard fork (bonded proof of work) is set for block 460,000. The notes of release 7.0.0 credit an external audit for some fixes, but name no auditor and link no report.",
+     "zh": "开发者匿名，2026-04-19 曾把链重置回创世。区块 460,000 将硬分叉（引入保证金工作量证明）。7.0.0 版的说明称，有几处修复来自一次外部审计，但没写审计方，也没给报告。"
     },
     "can": {
-     "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once.",
-     "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。"
+     "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too. For pool payouts use an MSS address: coins that arrive at a WOTS address you have already spent from can never be spent.",
+     "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。矿池收款要用 MSS 地址：WOTS 地址花过一次以后，再转进来的币永远取不出来。"
     },
     "next": {
      "en": "An independent audit.",
@@ -44840,13 +45110,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-04-20",
-    "text": "First mainnet block; spends use hash-based signatures.",
-    "zh": "主网第一个区块；花费用哈希签名。",
+    "date": "2026-11-30",
+    "text": "Release 7.0.0: before signing with an MSS key, the wallets ask the node how many signatures are used up, and refuse without an answer. A restored or copied wallet then cannot use the same one twice.",
+    "zh": "发布 7.0.0：钱包用 MSS 密钥签名前，先向节点核对已经签过几次，得不到答复就不签。这样，恢复或复制出来的钱包不会把同一次签名用两遍。",
     "pq": "core",
     "news": {
-     "en": "Midstate mainnet started with quantum-resistant hash-based signatures.",
-     "zh": "Midstate 主网启动即用抗量子哈希签名。"
+     "en": "Midstate wallets now check with a node how many quantum-resistant signatures a key has made before signing.",
+     "zh": "Midstate 钱包签名前，先向节点核对这把抗量子密钥已经签过几次。"
     }
    },
    "milestones": [
@@ -44871,6 +45141,25 @@
      "extra_sources": [
       "https://rpc.cypherpunk.gold/batch/1"
      ]
+    },
+    {
+     "date": "2026-11-30",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "Release 7.0.0: before signing with an MSS key, the wallets ask the node how many signatures are used up, and refuse without an answer. A restored or copied wallet then cannot use the same one twice.",
+     "zh": "发布 7.0.0：钱包用 MSS 密钥签名前，先向节点核对已经签过几次，得不到答复就不签。这样，恢复或复制出来的钱包不会把同一次签名用两遍。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/ciphernom/midstate/releases/tag/v7.0.0",
+     "pq": "core",
+     "news": {
+      "en": "Midstate wallets now check with a node how many quantum-resistant signatures a key has made before signing.",
+      "zh": "Midstate 钱包签名前，先向节点核对这把抗量子密钥已经签过几次。"
+     },
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -44878,7 +45167,8 @@
     "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs",
     "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/wots.rs",
     "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md",
-    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md"
+    "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/README.md",
+    "https://github.com/ciphernom/midstate/blob/main/MANUAL.md"
    ],
    "network": {
     "probe": {
@@ -44930,9 +45220,9 @@
    },
    "audit": {
     "value": "none_found",
-    "en": "No outside audit of the signature code found in ciphernom/midstate on 2026-12-23.",
-    "zh": "2026-12-23 在 ciphernom/midstate 没找到对签名代码的外部审计。",
-    "source_url": "https://github.com/ciphernom/midstate",
+    "en": "Release 7.0.0 credits an external audit for some fixes, but names no auditor and links no report (read on 26 December 2026).",
+    "zh": "7.0.0 版的说明称有几处修复来自一次外部审计，但没写审计方，也没给报告（2026-12-26 查看）。",
+    "source_url": "https://github.com/ciphernom/midstate/releases/tag/v7.0.0",
     "grade": "primary"
    },
    "basis_cite": {
@@ -45369,8 +45659,8 @@
     "zh": "账户可以换密钥，地址不变。第二种方案 SLH-DSA 预留了编号，要做网络升级才能启用。"
    },
    "note": {
-    "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
-    "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+    "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. Node connections use a hybrid key exchange, X25519MLKEM768; their temporary certificates are classical ECDSA, and node identity is proved with ML-DSA-65.",
+    "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接用混合密钥交换 X25519MLKEM768；临时证书用传统的 ECDSA，节点身份用 ML-DSA-65 证明。"
    },
    "four": {
     "today": {
@@ -45378,12 +45668,12 @@
      "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
     },
     "watch": {
-     "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. The temporary certificates of node connections are classical ECDSA; node identity is proved with ML-DSA-65.",
-     "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接的临时证书用传统的 ECDSA；节点身份用 ML-DSA-65 证明。"
+     "en": "The project's own checklist asks for an independent audit before mainnet; that item is still open. The Windows and Linux wallet apps are closed source; the miner app, which can also send coins, is open source. Node connections use a hybrid key exchange, X25519MLKEM768; their temporary certificates are classical ECDSA, and node identity is proved with ML-DSA-65.",
+     "zh": "项目自己的上线清单要求主网前先做独立审计，这一项还没完成。Windows 和 Linux 的钱包应用不公开源码；能转账的挖矿程序是开源的。节点连接用混合密钥交换 X25519MLKEM768；临时证书用传统的 ECDSA，节点身份用 ML-DSA-65 证明。"
     },
     "can": {
-     "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose.",
-     "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。"
+     "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose. A wallet made with the command-line tool has no recovery phrase: back up its key file together with the password.",
+     "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。用命令行工具建的钱包没有助记词：密钥文件和密码要一起备份。"
     },
     "next": {
      "en": "An independent audit, a second block explorer, and SLH-DSA, which has a reserved number and is not active.",
@@ -45391,15 +45681,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-25",
-    "text": "The project publishes a wallet extension for Chrome, beta 0.1.0, which signs mainnet transfers with ML-DSA-65. It has to be loaded by hand and is not in the Chrome Web Store; no outside firm has audited it.",
-    "zh": "项目方推出 Chrome 扩展钱包 0.1.0 测试版，用 ML-DSA-65 签主网转账。目前要手动加载，没上 Chrome 应用商店，也没有外部机构审计过。",
-    "is_check_date": false,
+    "date": "2026-12-26",
+    "text": "The project releases a wallet for Android, beta 0.2.0. It has to be installed by hand, and no outside firm has audited it.",
+    "zh": "项目方发布安卓钱包 0.2.0 测试版。要自己手动安装，没有外部机构审计过。",
     "pq": "usability",
     "news": {
-     "en": "Blazar Bot Chain published a beta wallet for Chrome that signs with quantum-resistant ML-DSA-65; it is unaudited.",
-     "zh": "Blazar Bot Chain 发布 Chrome 钱包测试版，用抗量子的 ML-DSA-65 签名；还没有审计。"
-    }
+     "en": "Blazar Bot Chain released a beta Android wallet for its quantum-resistant ML-DSA-65 accounts; not audited.",
+     "zh": "Blazar Bot Chain 发布安卓钱包测试版，用于抗量子的 ML-DSA-65 账户；未经审计。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -45442,6 +45732,25 @@
       "en": "Blazar Bot Chain published a beta wallet for Chrome that signs with quantum-resistant ML-DSA-65; it is unaudited.",
       "zh": "Blazar Bot Chain 发布 Chrome 钱包测试版，用抗量子的 ML-DSA-65 签名；还没有审计。"
      }
+    },
+    {
+     "date": "2026-12-26",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "The project releases a wallet for Android, beta 0.2.0. It has to be installed by hand, and no outside firm has audited it.",
+     "zh": "项目方发布安卓钱包 0.2.0 测试版。要自己手动安装，没有外部机构审计过。",
+     "status": {
+      "en": "Beta; not audited",
+      "zh": "测试版；未经审计"
+     },
+     "source_url": "https://github.com/cannergtfo-commits/blazar-wallet-downloads/releases/tag/mobile-v0.2.0-beta.1",
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "Blazar Bot Chain released a beta Android wallet for its quantum-resistant ML-DSA-65 accounts; not audited.",
+      "zh": "Blazar Bot Chain 发布安卓钱包测试版，用于抗量子的 ML-DSA-65 账户；未经审计。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -45457,7 +45766,8 @@
     "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-types/src/params.rs#L231",
     "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md#L16-L18",
     "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/docs/ML-DSA-PREMAINNET.md#L9-L12",
-    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/SPEC.md#L105"
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/SPEC.md#L105",
+    "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/main/README.md"
    ],
    "extra_sources": [
     {
@@ -45496,7 +45806,7 @@
    "code": {
     "repo": "cannergtfo-commits/blazar-bot-chain"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "intro": {
     "en": "Blazar Bot Chain (BBC) is a proof-of-work chain for AI agents and blockchain games, with smart contracts, tokens and NFTs. Its beta mainnet started on 14 December 2026. The project states no pre-mine and no team allocation, and the genesis code refuses any.",
     "zh": "Blazar Bot Chain（BBC）是面向 AI 代理和链上游戏的工作量证明链，支持智能合约、代币和 NFT。测试版主网于 2026 年 12 月 14 日启动。项目称没有预挖，也没有团队份额；创世代码也不接受任何预先分配。"
@@ -45608,7 +45918,7 @@
    "layer": "L1",
    "mcap_rank": 85,
    "unverified": [],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "name": "Midnight",
    "aliases": [
     "NIGHT",
@@ -45673,6 +45983,24 @@
      "news": {
       "en": "Midnight opened a problem statement: shielded payment data needs quantum-resistant encryption; merged on 18 November.",
       "zh": "Midnight 提出问题说明：隐私支付数据需要抗量子加密；11 月 18 日收录。"
+     }
+    },
+    {
+     "date": "2026-10-08",
+     "type": "research",
+     "grade": "primary",
+     "name": "An issue in Midnight's ledger repository asks for a design of post-quantum authorization for spending, and for a way to move old outputs. It is still open.",
+     "zh": "Midnight 账本代码库里开了一个任务：设计花费时的抗量子授权，以及旧输出怎么迁移。至今没有关闭。",
+     "status": {
+      "en": "Open task; no design yet",
+      "zh": "任务未完成；还没有设计"
+     },
+     "source_url": "https://github.com/midnightntwrk/midnight-ledger/issues/798",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Midnight opened a task to design quantum-resistant authorization for spending; no design yet.",
+      "zh": "Midnight 开了一个任务，要设计花费时的抗量子授权；还没有设计。"
      }
     },
     {
@@ -45897,7 +46225,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "name": "Arc",
    "aliases": [
     "Circle Arc",
@@ -46263,7 +46591,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "name": "Tempo",
    "aliases": [
     "Tempo Network"
@@ -46368,6 +46696,24 @@
      "news": {
       "en": "Tempo set up a group with 28 members to prepare for quantum-resistant signatures.",
       "zh": "Tempo 组建有 28 家成员的小组，为抗量子签名做准备。"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TIP-1199 is opened: validators would vote with hash-based WOTS+C signatures, and with SLH-DSA-SHAKE-128s as a fallback, instead of BLS. It does not change how holders sign.",
+     "zh": "TIP-1199 提交：验证者投票不再用 BLS，改用哈希签名 WOTS+C，备用 SLH-DSA-SHAKE-128s。它不改变持币人的签名方式。",
+     "status": {
+      "en": "Open; not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/tempoxyz/tempo/pull/9857",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A Tempo proposal would give validators quantum-resistant voting signatures; not merged, and holders' keys are not affected.",
+      "zh": "Tempo 有提案要让验证者用抗量子签名投票；还没合并，不影响持币人的密钥。"
      }
     },
     {
@@ -46614,7 +46960,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "IceRoot",
    "aliases": [
     "IceRoot Network",
@@ -46629,8 +46975,8 @@
     "zh": "IceRoot 团队的公开测试网 IceRoot Testnet 自 2026-12-11 起开放，节点代码对交易只接受 ML-DSA-65 签名。主网还没有上线。"
    },
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204, standard parameters): accounts, blocks, validator attestations and peer identity, on the testnet",
-    "zh": "ML-DSA-65（FIPS 204，标准参数）：测试网上的账户、区块、验证者证明和节点身份"
+    "en": "ML-DSA-65 (FIPS 204, standard parameters): accounts, blocks, validator attestations and peer identity, on the testnet. Peer connections use a hybrid key exchange, X25519 with ML-KEM-768, per the whitepaper",
+    "zh": "ML-DSA-65（FIPS 204，标准参数）：测试网上的账户、区块、验证者证明和节点身份。据白皮书，节点连接用 X25519 加 ML-KEM-768 的混合密钥交换"
    },
    "algo_chips": [
     "fips204"
@@ -46825,7 +47171,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "IoTeX",
    "aliases": [
     "IOTX"
@@ -46863,8 +47209,8 @@
      "zh": "IoTeX 主网上还不能使用抗量子签名。五份提案是草案，已合并的代码尚未启用。交易用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open.",
-     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。"
+     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
     },
     "can": {
      "en": "There is no post-quantum step to take now.",
@@ -46893,6 +47239,24 @@
      "news": {
       "en": "IoTeX's head of R&D co-wrote a paper on quantum-resistant transactions, to be applied first on Ethereum and IoTeX.",
       "zh": "IoTeX 研发主管参与写了一篇抗量子交易的论文，官方说先用于以太坊和 IoTeX。"
+     }
+    },
+    {
+     "date": "2026-04-09",
+     "type": "research",
+     "grade": "primary",
+     "name": "IoTeX's blog says a proof-of-concept wallet for quantum-resistant transactions, the SPP Wallet, runs on its testnet. We found no transaction to check it against.",
+     "zh": "IoTeX 博客称，抗量子交易的概念验证钱包 SPP Wallet 已在测试网运行。我们没有找到可以核对的交易。",
+     "status": {
+      "en": "Project's statement; proof of concept",
+      "zh": "项目方说法；概念验证"
+     },
+     "source_url": "https://iotex.io/blog/future-proofing-real-world-ai-iotexs-long-term-vision-for-post-quantum-security/",
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "IoTeX said a trial wallet for quantum-resistant transactions runs on its testnet; not verified.",
+      "zh": "IoTeX 称抗量子交易的试验钱包已在测试网运行；未经核实。"
      }
     },
     {
@@ -46990,7 +47354,9 @@
     "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/",
     "https://github.com/iotexproject/iotex-core/pull/5108",
     "https://github.com/iotexproject/iotex-core/pull/5111",
-    "https://github.com/iotexproject/iotex-core/pull/5123"
+    "https://github.com/iotexproject/iotex-core/pull/5123",
+    "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/",
+    "https://github.com/iotexproject/iips/blob/master/iip-63.md"
    ],
    "basis_cite": {
     "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md",
@@ -47081,8 +47447,8 @@
     }
    ],
    "note": {
-    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open.",
-    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。"
+    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on IoTeX mainnet. The five proposals are drafts, and the merged code is not switched on. Transactions use ECDSA (secp256k1).",
@@ -47159,7 +47525,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "Casper",
    "aliases": [
     "CSPR",
@@ -47407,7 +47773,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "Syscoin",
    "aliases": [
     "SYS"
@@ -47439,8 +47805,8 @@
    },
    "four": {
     "today": {
-     "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1).",
-     "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。"
+     "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
+     "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
     },
     "watch": {
      "en": "SHRINCS is not a NIST standard. Its compact signature keeps state, so a wallet must track the slots it has used; the larger stateless form does not need that.",
@@ -47456,6 +47822,28 @@
     }
    },
    "milestones": [
+    {
+     "date": "2026-06-15",
+     "type": "code",
+     "grade": "primary",
+     "name": "Syscoin's lead developer opens an SLH-DSA validator contract for smart accounts (merged 17 June). Syscoin's Pali wallet added signing with it on 17 June. The contract is on Syscoin's test networks, not on mainnet.",
+     "zh": "Syscoin 首席开发者提交供智能账户用的 SLH-DSA 验签合约（6 月 17 日合并）。Syscoin 的 Pali 钱包 6 月 17 日加入了相应的签名功能。合约在 Syscoin 的测试网上，主网没有。",
+     "status": {
+      "en": "Merged; on test networks only",
+      "zh": "已合并；只在测试网"
+     },
+     "source_url": "https://github.com/syscoin/zksync-os-server/pull/258",
+     "extra_sources": [
+      "https://github.com/syscoin/pali-wallet/pull/798",
+      "https://docs.paliwallet.com/docs/users/smart-account-validators"
+     ],
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "Syscoin's Pali wallet got quantum-resistant SLH-DSA approval for smart accounts, on test networks only.",
+      "zh": "Syscoin 的 Pali 钱包能用抗量子的 SLH-DSA 批准智能账户的操作，只限测试网。"
+     }
+    },
     {
      "date": "2026-08-19",
      "type": "code",
@@ -47571,8 +47959,8 @@
     "zh": "SHRINCS 不是 NIST 标准。它的紧凑签名有状态，钱包必须记录已用过的槽位；较大的无状态签名不需要。"
    },
    "holder_can_use_today": {
-    "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1).",
-    "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。"
+    "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
+    "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
    },
    "stage_label": "Research",
    "latest_step": {
@@ -47631,7 +48019,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "name": "Firo",
    "aliases": [
     "FIRO",
@@ -47672,8 +48060,8 @@
      "zh": "透明地址用哪种签名还没定：基于哈希的 SHRINCS，或 Zcash 的方案。主节点签名（BLS）没有现成的替代，一个选项是退回纯工作量证明。"
     },
     "can": {
-     "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade will need Spark coins moved to a new pool; P-384 is not quantum-resistant.",
-     "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，会需要把 Spark 里的币转到新池子；P-384 不抗量子。"
+     "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade would move Spark coins through transparent addresses into a new pool, which may reveal amounts and timing; P-384 is not quantum-resistant. The team also recommends an emergency switch that could turn off vulnerable features and force holders to migrate.",
+     "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，要把 Spark 里的币先转到透明地址、再转进新池子，这一步可能暴露金额和时间；P-384 不抗量子。团队还建议留一个紧急开关：风险大时可以停用有漏洞的功能，并强制迁移。"
     },
     "next": {
      "en": "Post-quantum transparent addresses, which the team expects by about April 2027.",
@@ -47902,7 +48290,7 @@
      "url": "https://forum.nexa.org/t/1782/1"
     }
    ],
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-26",
    "name": "Nexa",
    "aliases": [
     "NEXA"
@@ -47952,11 +48340,11 @@
    },
    "milestones": [
     {
-     "date": "2023-02-02",
+     "date": "2023-01-02",
      "type": "code",
      "grade": "primary",
-     "name": "Falcon-512 library files merged into the Nexa node and linked into its libraries.",
-     "zh": "Falcon-512 库文件合并进 Nexa 节点并链接到节点库。",
+     "name": "A Nexa core developer opens code that adds Falcon-512 library files and links them into the node; merged on 2 February 2023.",
+     "zh": "Nexa 核心开发者提交代码，加入 Falcon-512 库文件并接进节点；2023-02-02 合并。",
      "status": {
       "en": "Merged, not used in transactions",
       "zh": "已合并，交易中未使用"
@@ -47970,7 +48358,26 @@
      },
      "extra_sources": [
       "https://gitlab.com/api/v4/projects/nexa%2Fnexa/merge_requests/172"
-     ]
+     ],
+     "checked": false
+    },
+    {
+     "date": "2023-07-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "A Nexa core developer opens a draft of a Falcon-512 wallet for the node software. It is still open.",
+     "zh": "Nexa 核心开发者为节点软件提交 Falcon-512 钱包的草稿代码，至今没有合并。",
+     "status": {
+      "en": "Draft; not merged",
+      "zh": "草稿；未合并"
+     },
+     "source_url": "https://gitlab.com/nexa/nexa/-/merge_requests/350",
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "A Nexa developer opened draft code for a wallet with quantum-resistant Falcon-512 keys; not merged.",
+      "zh": "Nexa 开发者提交了抗量子 Falcon-512 钱包的草稿代码；没有合并。"
+     }
     },
     {
      "date": "2026-01-12",
@@ -48020,7 +48427,8 @@
     "https://gitlab.com/nexa/nexa/-/tree/da0262d4297a7c10595e985b4e7c4f7ba0178f3e/src/falcon512",
     "https://forum.nexa.org/t/quantum-threats-to-blockchain-security-and-the-nexa-post-quantum-migration-strategy/1644",
     "https://nexa.org/roadmap",
-    "https://forum.nexa.org/t/nexa-development-roadmap-2026-27/1655"
+    "https://forum.nexa.org/t/nexa-development-roadmap-2026-27/1655",
+    "https://explorer.nexa.org/qc-resilience"
    ],
    "basis_cite": {
     "url": "https://nexa.org/roadmap",
@@ -48102,13 +48510,24 @@
      "role": "official",
      "type": "research",
      "summary": {
-      "en": "Presents chief scientist Peter Rizun's hardware acceleration project, Blitz: post-quantum SHRINCS signatures on an FPGA chip of the 5-dollar class.",
-      "zh": "介绍首席科学家 Peter Rizun 的硬件加速项目 Blitz：在 5 美元级别的 FPGA 芯片上做抗量子签名 SHRINCS。"
+      "en": "Presents chief scientist Peter Rizun's wallet signer for post-quantum SHRINCS signatures on a 5-dollar-class FPGA chip. It was made for Bitcoin.",
+      "zh": "介绍首席科学家 Peter Rizun 做的抗量子签名器：在 5 美元级别的 FPGA 芯片上做 SHRINCS 签名。它是给比特币做的。"
      },
      "url": "https://x.com/NexaMoney/status/2133653541969690800",
      "checked": "2026-12-26"
     }
    ],
+   "exposure": {
+    "figure": "47.1% of NEX",
+    "figure_zh": "47.1% 的 NEX",
+    "en": "NEX at addresses whose public key is already on chain, read on 26 December 2026. Nexa's own explorer counts it every day and puts the other 52.93% at addresses that have never shown a public key. We have not repeated the count.",
+    "zh": "指公钥已在链上的地址里的 NEX，读取于 2026-12-26。Nexa 官方浏览器每天统计，其余 52.93% 在从未公开过公钥的地址里。我们没有重算。",
+    "publisher": "Nexa Explorer",
+    "publisher_zh": "Nexa 官方浏览器",
+    "date": "2026-12-26",
+    "source_url": "https://explorer.nexa.org/qc-resilience",
+    "grade": "primary"
+   },
    "listing": {
     "status": "listed"
    }
@@ -48121,7 +48540,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "Core",
    "aliases": [
     "Core DAO",
@@ -48283,7 +48702,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-26",
    "name": "Qubic",
    "aliases": [
     "QUBIC",
@@ -49743,6 +50162,249 @@
     },
     "notes": []
    }
+  },
+  {
+   "id": "lmeow",
+   "name": "LMEOW",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "LMEOW",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-26",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "eligible_on": "2027-03-23",
+    "source": "https://explorer.lmeow.org/explorer/block/0",
+    "note": {
+     "en": "Only the coin on its own chain is signed with quantum-resistant ML-DSA-65; the Solana token of the same name is not. Mainnet started on 23 December 2026. Block data comes only from the project's own node and explorer.",
+     "zh": "只有自己链上的币用抗量子的 ML-DSA-65 签名，Solana 上的同名代币不是。主网 2026 年 12 月 23 日上线。区块数据只来自项目自己的节点和浏览器。"
+    },
+    "notes": []
+   },
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204) for every native transfer; SLH-DSA-SHAKE-192s (FIPS 205) held as a backup, not switched on",
+    "zh": "原生转账都用 ML-DSA-65（FIPS 204）；备用的 SLH-DSA-SHAKE-192s（FIPS 205）还没启用"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · Scrypt",
+    "zh": "工作量证明（PoW）· Scrypt"
+   },
+   "holder_can_use_today": {
+    "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
+    "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+   },
+   "agility": "fork",
+   "note": {
+    "en": "The Solana token of the same name uses Solana's ordinary signatures, as the project says, and is not quantum-resistant. The project swaps the two both ways. Tokens to coins: 2 for 1 in month 1, 3 for 1 in month 2, 4 for 1 from month 3. Coins to tokens: from 2 for 1 in month 1 to 6 for 1 from month 5. Coins are paid out of a reserve, first come, first served, until it is empty. The reserve is 50 billion LMEOW, 54% of the cap, made in block 0. One key controls it, and the chain sets no time lock. For the first 259,200 blocks, about 180 days, the team signs checkpoints that fix the chain's history. Of 61 blocks we sampled up to 26 December, 59 came from the project's own mining pool. The project says it has had no outside audit. Several coins share this name; this page is only about the chain of lmeow.org, which has published nothing about the others.",
+    "zh": "项目自己写明，Solana 上的同名代币用 Solana 的普通签名，不抗量子。两种币可以双向兑换：代币换币，第 1 个月 2 换 1，第 2 个月 3 换 1，第 3 个月起 4 换 1；币换代币，从第 1 个月 2 换 1 涨到第 5 个月起 6 换 1。换出去的币由储备支付，先到先得，发完为止。储备是第 0 个区块造出的 500 亿枚 LMEOW，占上限的 54%，由一把密钥控制，链上没有时间锁。前 259,200 个区块（约 180 天）由团队签检查点，固定链的历史。到 12 月 26 日我们抽查的 61 个区块里，59 个出自项目自己的矿池。项目写明还没有做过外部审计。同名的币有好几个，这里只说 lmeow.org 这条链；和别的同名币有没有关系，项目没有公开说明。"
+   },
+   "four": {
+    "today": {
+     "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
+     "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+    },
+    "watch": {
+     "en": "The Solana token of the same name uses Solana's ordinary signatures, as the project says, and is not quantum-resistant. The project swaps the two both ways. Tokens to coins: 2 for 1 in month 1, 3 for 1 in month 2, 4 for 1 from month 3. Coins to tokens: from 2 for 1 in month 1 to 6 for 1 from month 5. Coins are paid out of a reserve, first come, first served, until it is empty. The reserve is 50 billion LMEOW, 54% of the cap, made in block 0. One key controls it, and the chain sets no time lock. For the first 259,200 blocks, about 180 days, the team signs checkpoints that fix the chain's history. Of 61 blocks we sampled up to 26 December, 59 came from the project's own mining pool. The project says it has had no outside audit. Several coins share this name; this page is only about the chain of lmeow.org, which has published nothing about the others.",
+     "zh": "项目自己写明，Solana 上的同名代币用 Solana 的普通签名，不抗量子。两种币可以双向兑换：代币换币，第 1 个月 2 换 1，第 2 个月 3 换 1，第 3 个月起 4 换 1；币换代币，从第 1 个月 2 换 1 涨到第 5 个月起 6 换 1。换出去的币由储备支付，先到先得，发完为止。储备是第 0 个区块造出的 500 亿枚 LMEOW，占上限的 54%，由一把密钥控制，链上没有时间锁。前 259,200 个区块（约 180 天）由团队签检查点，固定链的历史。到 12 月 26 日我们抽查的 61 个区块里，59 个出自项目自己的矿池。项目写明还没有做过外部审计。同名的币有好几个，这里只说 lmeow.org 这条链；和别的同名币有没有关系，项目没有公开说明。"
+    },
+    "can": {
+     "en": "Coins on the LMEOW chain: nothing to move, signed with ML-DSA-65 since the first block. The Solana token of the same name does not have this protection.",
+     "zh": "LMEOW 链上的币不用动，从第一个区块起就用 ML-DSA-65 签名。Solana 上的同名代币没有这层保护。"
+    },
+    "next": {
+     "en": "90 days in a row on mainnet, reached on 23 March 2027 at the earliest.",
+     "zh": "主网连续运行满 90 天，最早 2027 年 3 月 23 日。"
+    }
+   },
+   "stage_basis": {
+    "en": "On its mainnet, live since 23 December 2026, a native LMEOW transfer is valid only with an ML-DSA-65 signature.",
+    "zh": "主网 2026 年 12 月 23 日上线，原生 LMEOW 转账只有带 ML-DSA-65 签名才有效。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-23",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block, 00:59 UTC.",
+     "zh": "创世区块，00:59 UTC。"
+    },
+    "source_url": "https://explorer.lmeow.org/explorer/block/0",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-23",
+    "text": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
+    "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+    "pq": "usability",
+    "news": {
+     "en": "LMEOW, a meme coin on its own chain, launched its mainnet with quantum-resistant ML-DSA-65 signatures.",
+     "zh": "有自己公链的 meme 币 LMEOW 主网上线，转账用抗量子的 ML-DSA-65 签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-23",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
+     "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.lmeow.org/explorer/block/0",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "LMEOW, a meme coin on its own chain, launched its mainnet with quantum-resistant ML-DSA-65 signatures.",
+      "zh": "有自己公链的 meme 币 LMEOW 主网上线，转账用抗量子的 ML-DSA-65 签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "legendarymath/lmeow at bd64f7a1: README, docs/HOW_IT_WORKS.md, src/core keys, tx, params, state, checkpoint, reward",
+    "lmeow.org: all 19 pages that open, read for promises of returns or referral rewards: none found; the public Telegram page shows one post, the group itself was not read",
+    "node.lmeow.org: status, blocks 0, 1 and one in every 76 up to 4,581, and the transfer in block 4,345",
+    "no classical signature that can spend native coins was found in src/core; the running node software gives no version, so it could not be matched to a commit"
+   ],
+   "sources": [
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L123-L130",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L7-L34",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L88-L125",
+    "https://lmeow.org/",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L136-L137",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/state.ts#L42-L55",
+    "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2",
+    "https://www.coingecko.com/en/coins/lmeow-2"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://node.lmeow.org/status",
+     "steps": [
+      {
+       "url": "https://node.lmeow.org/status",
+       "extract": {
+        "height": "height"
+       }
+      },
+      {
+       "url": "https://node.lmeow.org/block/{height}",
+       "extract": {
+        "time": "timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L121",
+    "source_kind": "project",
+    "view_url": "https://explorer.lmeow.org/explorer"
+   },
+   "code": {
+    "repo": "legendarymath/lmeow"
+   },
+   "last_reviewed": "2026-12-26",
+   "migration": {
+    "value": "native",
+    "en": "Native LMEOW transfers have been signed with ML-DSA-65 since the first block in December 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 12 月第一个区块起，原生 LMEOW 转账就用 ML-DSA-65 签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L7-L34",
+    "grade": "primary",
+    "date": "2026-12-23"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says it has had no outside audit.",
+    "zh": "项目写明还没有做过外部审计。",
+    "source_url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L126",
+    "grade": "primary"
+   },
+   "algo_note": {
+    "en": "An address is made from the hashes of 2 public keys, one for ML-DSA-65 and one for SLH-DSA. The first transfer from an address shows its ML-DSA-65 key on the chain.",
+    "zh": "一个地址由 2 把公钥的哈希组成，一把是 ML-DSA-65，一把是 SLH-DSA。地址第一次转出时，ML-DSA-65 公钥才在链上露出来。"
+   },
+   "intro": {
+    "en": "LMEOW is a proof-of-work meme coin with its own chain, mined with the same Scrypt puzzle as Dogecoin. Its mainnet started on 23 December 2026. A Solana token of the same name can be swapped for it; that token is not quantum-resistant.",
+    "zh": "LMEOW 是有自己公链的工作量证明 meme 币，挖矿算法和狗狗币一样是 Scrypt。主网 2026 年 12 月 23 日上线。Solana 上另有同名代币可以和它兑换，那个代币不抗量子。"
+   },
+   "intro_sources": [
+    "https://lmeow.org/",
+    "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L23-L43"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324",
+    "label": {
+     "en": "LMEOW node code: how a transfer is checked",
+     "zh": "LMEOW 节点代码：怎样验证转账"
+    },
+    "supports": "verifyTxSignature accepts an ML-DSA-65 signature; the backup types use SLH-DSA and are not switched on (params.ts: backupSwitchHeight null). state.ts checks the signature of every transaction before it changes a balance; a release from the reserve needs an ML-DSA-65 signature from the reserve address itself."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis, 2026-12-23",
+      "zh": "主网创世，2026-12-23"
+     },
+     "since_date": "2026-12-23",
+     "since_tag": "genesis",
+     "source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/keys.ts#L126-L134",
+     "note": {
+      "en": "Every native transfer. Checkpoints are signed with it too.",
+      "zh": "用于每笔原生转账，检查点也用它签。"
+     },
+     "since_source": "https://explorer.lmeow.org/explorer/block/0"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-192s (48 B, 16224 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "In every address since genesis; not switched on",
+      "zh": "创世起写进每个地址；还没启用"
+     },
+     "source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L11-L17",
+     "note": {
+      "en": "A backup. It counts only after a new release names the block to switch at.",
+      "zh": "备用签名。要等新版本写明从哪个区块切换才生效。"
+     },
+     "since_source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L106"
+    }
+   ],
+   "agility_note": {
+    "en": "Every address already holds a backup key, SLH-DSA-SHAKE-192s. A new release has to name the block from which it replaces ML-DSA-65; no coins need to move.",
+    "zh": "每个地址都已带一把备用的 SLH-DSA-SHAKE-192s 公钥。要用它换掉 ML-DSA-65，得发新版本写明从哪个区块起切换；币不用动。"
+   },
+   "pq_code": null,
+   "x_talk": []
   }
  ],
  "not_listed_reasons": {
