@@ -792,15 +792,15 @@ test.describe('Lists of X posts say each thing once', () => {
 
 test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
-    test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: one credit line, no verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
       await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      /* 0.7.30: the answer under the title is the one sentence, at every stage; 0.7.31: the card opens with the steps */
-      await expect(page.locator('.dhead .ans')).toHaveCount(1);
+      /* 0.7.45: no sentence of verdict under the title; the card opens with the steps */
+      await expect(page.locator('.dhead .ans')).toHaveCount(0);
       expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
       await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
       const facts = await page.locator('.answer').innerText();
@@ -999,9 +999,9 @@ test.describe('Warning labels', () => {
   test('Raqcoin reads like every other coin: no line, label or colour of its own; the old set in the signature table; the old view address opens its page', async ({ page, u }) => {
     await page.goto(u('chains/raqcoin/'));
     await expect(page.locator('.answer .risk, .answer .facts-note, .answer .lims, .list-notes, .nteam, #watch-note')).toHaveCount(0);
-    // the one exception: why an old address should move, said once, in the slot on what holders can do
-    await expect(page.locator('#ha-act')).toContainText(/broken in 2022|2022\s*年已被攻破/);
-    const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-act').remove(); return document.querySelector('.dhead').textContent + a.textContent; }); // the slot stands first on a phone, so it is taken out, not cut from the text
+    // beside the signatures in use, once: the old keys, that they are broken, and that the chain still accepts them
+    await expect(page.locator('#ha-sig')).toContainText(/broken in 2022|2022\s*年已被公开攻破/);
+    const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-sig').remove(); return document.querySelector('.dhead').textContent + a.textContent; });
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
     await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
     await openEverything(page);
@@ -1164,10 +1164,9 @@ test.describe('Dates', () => {
   test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const ans = await page.locator('.dhead .ans').innerText(), meta = await page.locator('.dhead .meta').innerText();
-      expect(ans, `${id}: the check date`).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2}\s核对：/ : /, checked \d{1,2} \w{3} \d{4}:/);
-      expect(meta, `${id}: the date is said once`).not.toMatch(/\d{4}/);
-      expect(ans + meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
+      const meta = await page.locator('.dhead .meta').innerText();
+      expect(meta.match(lang === 'zh' ? /\d{4}-\d{2}-\d{2}/g : /\d{1,2} \w{3} \d{4}/g), `${id}: the check date, once`).toHaveLength(1);
+      expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
     await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
@@ -1176,8 +1175,8 @@ test.describe('Dates', () => {
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    // 0.7.30: the date is in the answer, once; its definition lists each part's own date
-    const day = page.locator('.dhead .ans .term').filter({ hasText: /^(checked \d|\d{4}-\d{2}-\d{2}\s核对)/ });
+    // the date is beside the stage, once; its definition lists each part's own date
+    const day = page.locator('.dhead .chk .term');
     await expect(day).toHaveCount(1);
     await expect(day).toHaveAttribute('data-def', /(Network and code data|网络和代码数据)[:：]/);
   });

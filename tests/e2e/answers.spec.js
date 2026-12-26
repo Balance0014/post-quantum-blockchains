@@ -79,22 +79,16 @@ test.describe('Search answers', () => {
     }
   });
 
-  // 0.7.30: whoever comes from a search sees the question and its answer before anything else, Share included
+  // 0.7.45: whoever comes from a search sees the coin's name, its stage and the day it was checked first, then how far it is and what it signs with
   for (const id of ['bitcoin', 'dogecoin', 'zcash', 'qrl', 'zetaphy']) {
-    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; the steps and short answers under their own headings`, { tag: '@fit' }, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: the name and the stage on the first screen, then how far it is and which signatures`, { tag: '@fit' }, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('h1')).toContainText(lang === 'zh' ? '能抗量子吗？' : 'quantum resistant?');
-      const ans = page.locator('.dhead .ans');
-      await expect(ans).toHaveText(lang === 'zh' ? /^(能|部分能|还不能|尚未确认)，\d{4}-\d{2}-\d{2}\s核对：.+/ : /^(Yes|Partly|Not yet|Not confirmed yet), checked \d{1,2} \w{3} \d{4}: .+/);
-      const at = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { h1: r('h1').bottom, top: r('.dhead .ans').top, bottom: r('.dhead .ans').bottom, share: r('.dhead .share-b').top, h: innerHeight }; });
-      expect(at.top).toBeGreaterThanOrEqual(at.h1 - 1);
-      expect(at.bottom, 'the whole answer is on the first screen').toBeLessThan(at.h);
-      expect(at.share, 'Share comes after the answer').toBeGreaterThanOrEqual(at.bottom - 1);
-      if (id !== 'zetaphy') { // a chain pending listing shows what is missing instead
-        await expect(page.locator('.holder .hs')).toHaveCount(lang === 'zh' ? 2 : 3);
-        await expect(page.locator('.answer .wy-s.now .wy-here')).toBeVisible();
-        for (const b of await page.locator('.holder .hs .hs-b').all()) expect((await b.innerText()).trim().length).toBeGreaterThan(4);
-      }
+      await expect(page.locator('.dhead .badge').first()).toBeInViewport();
+      await expect(page.locator('.dhead .meta')).toContainText(lang === 'zh' ? /\d{4}-\d{2}-\d{2}/ : /\d{1,2} \w{3} \d{4}/);
+      const at = await page.evaluate(() => { const t = (s) => document.querySelector(s).getBoundingClientRect().top; return [t('h1'), t('#ha-plan'), t('#ha-sig'), t('#d-prog')]; });
+      expect(at, 'in this order down the page').toEqual([...at].sort((a, b) => a - b));
+      await expect(page.locator('.answer .wy-s.now .wy-here')).toBeVisible();
+      for (const b of await page.locator('#ha-sig dd').all()) expect((await b.innerText()).trim().length).toBeGreaterThan(2);
       expect(await noSideScroll(page)).toBe(true);
     });
   }

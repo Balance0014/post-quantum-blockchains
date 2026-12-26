@@ -1,26 +1,17 @@
 // What a holder on a phone reads first and can find out by touch (0.7.32, the phone walk of 0.7.31):
-//  - a chain page opens its first card with what holders do today; the steps and the holder's further questions follow. A computer keeps the steps first;
-//  - the † of the home list is explained in words right over the first cards that carry it, in the sentence a computer shows in a tip, and
-//    a finger on the mark opens that tip;
+//  - a chain page opens with the steps, then the signatures; every coin has the same cells in the home list;
 //  - enlarged to 150%, the hint in the coin search is whole and a chart's title has the whole width of its card.
 const { test, expect } = require('./helpers');
 
 const CHAINS = ['bitcoin', 'ethereum', 'tron', 'algorand', 'starknet', 'litecoin', 'raqcoin', 'qrl', 'zcash', 'mochimo'];
 
-test('A chain page: what holders do today is on a phone\'s first screen, over the steps; on a computer it follows the steps', async ({ page, u, phone }) => {
+test('A chain page: the steps begin on a phone\'s first screen, then the signatures, then what comes next', async ({ page, u }) => {
   for (const c of CHAINS) {
     await page.goto(u(`chains/${c}/`));
-    const at = await page.evaluate(() => { const y = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; }; const card = y('.answer'), asks = [...document.querySelectorAll('#ha-act .ask')].map((e) => e.getBoundingClientRect().top);
-      return { card, h: y('#ha-act > h2'), act: y('#ha-act > .hs-b'), first: y('#ha-act > .hs-b p'), steps: y('#ha-plan'), sig: y('#ha-sig'), asks: asks.length ? Math.min(...asks) : null, H: innerHeight, w: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+    const at = await page.evaluate(() => ({ y: ['#ha-plan', '#ha-sig', '#ha-next', '#d-prog'].map((s) => document.querySelector(s)).filter(Boolean).map((e) => e.getBoundingClientRect().top), H: innerHeight, w: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     expect(at.w, `${c}: slides sideways`).toBeLessThanOrEqual(0);
-    expect(at.act.top, `${c}: the answer under its question`).toBeGreaterThanOrEqual(at.h.bottom - 1 - (phone ? 0 : 40));
-    if (at.asks !== null) expect(at.asks, `${c}: the further questions under the steps`).toBeGreaterThan(at.steps.bottom - 1);
-    if (phone) {
-      expect(at.h.top - at.card.top, `${c}: the card opens with it`).toBeLessThan(40);
-      expect(at.first.bottom, `${c}: on the first screen`).toBeLessThanOrEqual(at.H);
-      expect(at.act.bottom, `${c}: over the steps`).toBeLessThanOrEqual(at.steps.top);
-      expect(at.sig.top, `${c}: the signature used now under the steps`).toBeGreaterThanOrEqual(at.steps.bottom);
-    } else expect(at.h.top, `${c}: a computer keeps the steps first`).toBeGreaterThanOrEqual(at.steps.bottom);
+    expect(at.y[0], `${c}: the steps on the first screen`).toBeLessThan(at.H);
+    expect(at.y, `${c}: one order`).toEqual([...at.y].sort((a, b) => a - b));
   }
 });
 
