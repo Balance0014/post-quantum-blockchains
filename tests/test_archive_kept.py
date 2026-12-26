@@ -21,7 +21,7 @@ import shrink_archive as SA  # noqa: E402
 import site_size as SS  # noqa: E402
 
 LAST = ROOT / 'archive' / 'v' / SA.LAST_ON_SITE  # a whole version, with pictures as small as a new one's
-SITE_MB = 532  # the deployed site with 0.7.32, 23 December 2026: 160 MB of archive and 372 MB of everything else
+SITE_MB = 424  # the deployed site with 0.7.42, 26 December 2026: 569 MB, less the 145 MB of 12-10 card folders that go on 9 January 2027 (docs/archive.md)
 PAGES_MB = 0.4  # the two pages of a version with pictures and their two link-preview cards, 0.7.32's rounded up
 REPO_STEP_MB = 0.12  # what git adds for the data files of one version: 0.7.32's, the largest since 0.7.29
 
@@ -172,7 +172,7 @@ class OnTheSite(Folder):
             day += datetime.timedelta(days=1)
         print(f'one version on the site: {each[False] * 1024:.1f} KB, with pictures {each[True]:.2f} MB; after a year {sizes[364]:.0f} MB, after two {sizes[729]:.0f} MB')
         self.assertLess(sizes[364], SS.LIMIT_MB, 'a year of daily versions passes the limit')
-        self.assertLess(sizes[729], 600, 'two years of daily versions pass 600 MB')
+        self.assertLess(sizes[729], 500, 'two years of daily versions pass 500 MB')
         full = sum(B.has_pictures(a) for a in archs[1:366])
         self.assertEqual(full, 12)
         png = sum(p.stat().st_size for p in LAST.rglob('*.png')) / SS.MB  # git cannot make these smaller; it stores the rest as changes

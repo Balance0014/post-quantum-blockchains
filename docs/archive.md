@@ -40,17 +40,20 @@ was changed, added or removed, and when the first version of a month has no pict
 
 GitHub Pages stops at 1 GB, unpacked. `scripts/site_size.py <site>` measures the finished site. The preview of every pull
 request and the deploy fail at 800 MB or more. `tests/test_archive_kept.py` fails when a year of daily versions would pass
-800 MB, or two years 600 MB.
+800 MB, or two years 500 MB.
 
-With one version a day, from sizes measured on 23 December 2026:
+With one version a day, from sizes measured on 26 December 2026. "The site today" leaves out the 145 MB of preview cards that go
+on 9 January 2027 (see the table of the whole site):
 
 | | One version | One year | Two years |
 |---|---|---|---|
-| Site with 0.7.32 | | 532 MB | 532 MB |
+| The site today | | 424 MB | 424 MB |
 | Versions with pictures (12 a year) | 1.1 MB | 13 MB | 27 MB |
 | Versions with data only (353 a year) | 1.6 KB | 0.6 MB | 1.1 MB |
 | Charts of the newest version | 3 MB | 3 MB | 3 MB |
-| **The site then** | | **549 MB** | **563 MB** |
+| **The site then, if nothing but the archive grew** | | **441 MB** | **455 MB** |
+
+What the repository gets:
 
 | | One version | One year | Two years |
 |---|---|---|---|
@@ -63,17 +66,20 @@ the repository, because it holds every file in full: 2.2 MB for each version, 0.
 
 ### The whole site
 
-Measured on the site deployed on 25 December 2026 (data version 0.7.38), unpacked:
+Measured on the site deployed on 26 December 2026 (data version 0.7.42), unpacked:
 
 | Part | Size | What a release adds |
 |---|---|---|
-| Pages, without those of `/v/` | 183 MB | its own update page, and what is new on the others |
-| The archive, `/v/` (41 versions) | 160 MB | 2 KB; its charts too for the first version of a month |
-| Preview cards published on 10 December, six folders `/og/<fingerprint>/` | 139 MB | nothing: copies of today's cards, kept until 9 January 2027 (`data/og-published.json`) |
-| Preview cards of the pages, `/og/en/` and `/og/zh/` | 58 MB | the two of its update page |
-| Everything else: ready-made images, data files, charts, scripts | 20 MB | little |
-| **The whole site** | **560 MB** | |
+| Pages, without those of `/v/` | 180 MB | its own update page, and what is new on the others |
+| The archive, `/v/` (44 versions) | 160 MB | 2 KB; its charts too for the first version of a month |
+| Preview cards published on 10 December, six folders `/og/<fingerprint>/` | 145 MB | nothing: copies of today's cards, kept until 9 January 2027 (`data/og-published.json`) |
+| Preview cards of the pages, `/og/en/` and `/og/zh/` | 61 MB | the two of its update page |
+| Everything else: ready-made images, data files, charts, scripts | 23 MB | little |
+| **The whole site** | **569 MB** | |
 
+- **What grows is the cards and the pages, not the archive.** From the evening of 24 December to 26 December the site went from 554 to
+  569 MB: 0.1 MB in the archive, 9 MB in the cards, 6 MB in the pages. A card with more drawn on it counts seven times while the six folders
+  are there; they go by themselves on 9 January 2027 and take 145 MB with them.
 - **The archive cannot be smaller at the same addresses with the same bytes.** GitHub Pages stores one file for each address and takes no links
   or redirects, and of the 160 MB only 0.3 MB is in files that are the same as another.
 - **From 0.7.33 to 0.7.38 a release added 1.6 MB, none of it to the archive.** The largest part was its update page, `/changes/<day>/`: it carried
