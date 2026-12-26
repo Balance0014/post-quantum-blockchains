@@ -53,7 +53,8 @@ class FirstScreen(unittest.TestCase):
 
     def test_the_build_gives_critical_css_the_first_screen(self):
         src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
-        self.assertIn("+ first_screen(r['app']))", src)
+        self.assertIn("+ first_screen(r['app'] + r['foot'], d['page'] == 'home'))", src)
+        self.assertEqual(B.first_screen('x' * (B.CRITICAL_CHARS + 9), True), 'x' * (B.CRITICAL_CHARS + 9))  # the home page: all of it (0.7.44)
         self.assertNotIn("r['app'][:CRITICAL_CHARS]", src)
 
 

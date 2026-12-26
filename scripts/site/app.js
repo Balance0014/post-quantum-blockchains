@@ -164,7 +164,7 @@ const UI = {
     verdict_sub: (names, t3) => `${names ? `On mainnet today: ${names}. ` : ""}${t3 ? `Next closest, on a public test network: ${t3}.` : ""}`.trim(),
     kpi_top: (n) => `of the chains in the CoinGecko top ${n} that need upgrading offer post-quantum signatures on mainnet`,
     who: "For holders: which chains let you sign with post-quantum keys today.",
-    check_l: "Check a coin", check_ph: "Coin name or ticker, e.g. BTC", check_ph_s: "e.g. BTC", hero_q: "Can your coin withstand a quantum attack today?", check_go: "Check",
+    check_l: "Check a coin", check_ph: "Coin or ticker, e.g. BTC", check_ph_s: "e.g. BTC", hero_q: "Can your coin withstand a quantum attack today?", check_go: "Check",
     big: (names, s, sn) => s >= 4 ? `${names}: stage ${s} on the 0–5 scale (${sn}).` : `${names}: not yet. Stage ${s} on the 0–5 scale (${sn}).`,
     scope_eyebrow: (n, d) => `Scope: the ${n} chains in the CoinGecko top ${D.top_n} that need upgrading, each with a network of its own · market caps from ${d}`,
     recon: (all, c, top, use, def, opt, k) => `Listed: ${all} chains = ${c.needs_upgrade} that need upgrading (${top} of them in the CoinGecko top ${D.top_n}) + ${c.native} post-quantum native + ${c.pre_mainnet} pre-mainnet.`,
@@ -314,13 +314,13 @@ const UI = {
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", nav_board: "Progress board", ng_timeline: "Mainnet timeline", ng_data: "Data",
     ac_go: "Check a wallet address", ac_home: "Holding coins? Paste your address to see if its public key is on chain.", nf_addr: "This looks like an address, not a coin.",
-    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
+    fd_t: "Search chains and pages", fd_ph: "Coin, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", cap_label2: "Supply cap", burn_kv: {}, cap_none: "No maximum", cap_nocoin: "No coin of its own", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Note",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
     dz_title: "Signature standards and designers",
     dz_lede: "NIST signature standards, the chains that use or propose them, and their designers.",
-    dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a cryptographer", dz_q_ph: "Search a name", dz_q_go: "Look up",
+    dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a cryptographer", dz_q_ph: "Search designers", dz_q_go: "Look up",
     dz_found: (n) => n === 1 ? "Found in NIST's signature submissions:" : `${n} people in NIST's signature submissions match:`,
     dz_asked: (q) => `You looked up “${q}”.`,
     dz_none: "Not in NIST's signature submissions.",
@@ -1867,12 +1867,16 @@ function dragOff(el, o) {
   let s = null;
   const show = (d, ease) => { el.style.transition = ease && !reduced() ? "transform 180ms ease" : "none"; el.style.transform = d ? (o.x ? `translateX(${d}px)` : `translateY(${d}px)`) : ""; if (o.move) o.move(d, s); };
   const clean = () => { el.style.transition = el.style.transform = ""; };
-  const end = (go) => { const on = s && s.on; s = null; if (!on) return;
+  /* the finger's end can get lost (a call, a system window): the next touch anywhere, or coming back to the page, puts the panel in its place (0.7.44) */
+  let put = null;
+  const lost = (e) => { if (e.type === "touchstart" && e.touches.length > 1) return; put = e; end(false); };
+  const watch = (on) => [["touchstart", document], ["visibilitychange", document], ["pageshow", window]].forEach(([k, w]) => w[on ? "addEventListener" : "removeEventListener"](k, lost, { capture: true, passive: true }));
+  const end = (go) => { const on = s && s.on; s = null; if (!on) return; watch(false);
     if (!go) { show(0, true); setTimeout(() => { if (!s) el.style.transition = ""; }, 200); if (o.back) o.back(); }
     else if (o.keep) o.done(); /* it goes on by itself */
     else if (reduced()) { clean(); o.done(); } else { el.style.transition = "transform 160ms ease-out"; el.style.transform = o.x ? "translateX(100%)" : "translateY(100%)"; setTimeout(() => { clean(); o.done(); }, 160); } };
   const host = o.host || el;
-  host.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { end(false); return; } s = null; if (!o.can(e)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, on: false, size: o.x ? el.offsetWidth : el.offsetHeight, p: [] }; }, { passive: true });
+  host.addEventListener("touchstart", (e) => { if (e === put) { put = null; return; } if (e.touches.length > 1) { end(false); return; } s = null; if (!o.can(e)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, on: false, size: o.x ? el.offsetWidth : el.offsetHeight, p: [] }; }, { passive: true });
   host.addEventListener("touchmove", (e) => {
     if (!s) return;
     if (e.touches.length > 1) { end(false); return; }
@@ -1880,7 +1884,7 @@ function dragOff(el, o) {
     if (!s.on) {
       if (Math.hypot(dx, dy) < 10) return;
       if (a <= 0 || a < b * (o.k || 1) || e.timeStamp - s.t > 500 || e.cancelable === false || String(getSelection())) { s = null; return; }
-      s.on = true; if (o.start) o.start();
+      s.on = true; watch(true); if (o.start) o.start();
     }
     if (e.cancelable) e.preventDefault();
     s.d = Math.max(0, a); s.p.push([e.timeStamp, a]); while (s.p.length > 1 && e.timeStamp - s.p[0][0] > 100) s.p.shift();
@@ -3198,7 +3202,7 @@ function ddSelect(sel) {
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
       : opt(c, ++i)).join("");
     const many = sel.options.length > DD_FIND;
-    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="search" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
@@ -3436,7 +3440,7 @@ const TECH_TOK = /#?\d[\w.\-]*|[A-Za-z]*[A-Z0-9][A-Za-z0-9]*(?:[-\/.][A-Za-z0-9]
 const techSame = (e) => { if (!(e && e.news && T(e.news) && T(e.news) !== T(e))) return false; const norm = (t) => t.replace(/\u00a0/g, " ").toLowerCase(), n = norm(T(e.news)), toks = (T(e).replace(/\u00a0/g, " ").match(TECH_TOK) || []).map((x) => x.toLowerCase().replace(/[.\-\/]+$/, "")).filter(Boolean); return toks.length > 0 && toks.every((x) => n.includes(x)); };
 const lead = (e) => (e && e.news && T(e.news) ? T(e.news).replace(/^[a-z]+ /, (w) => w[0].toUpperCase() + w.slice(1)) : T(e)); /* a news line is written to stand after a date; on its own it begins with a capital */
 /* the news card of the home page's first screen (0.7.31, P208): the newest rows of the stream on /changes/ (D.news), one per chain. Beside the
-   question on a computer, three or so at a time; on a phone one line that shows one at a time. Each opens its card in the stream */
+   question on a computer, three or so at a time; on a phone the newest one alone (0.7.44). Each opens its card in the stream */
 const agoHTML = (d) => `<time datetime="${d}" data-ago>${esc(L("ago")(agoDays(d)))}</time>`;
 /* the card names who says it, so the sentence starts after "Says (that)"; what followed as ", and that …" then stands on its own too (0.7.43) */
 const noSays = (t) => /^Says /.test(t) ? t.replace(/^Says (?:that )?/, "").replace(/ and that (?=\S)/g, " and ") : t;
@@ -3444,18 +3448,18 @@ const newsHTML = () => !(D.news && D.news.length) ? "" : `<section class="news" 
   <div class="news-w"><ol class="news-l">${D.news.map((e, i) => { const c = chainById(e.id), t = noStop(e.x ? lang === "zh" ? e.t.replace(/^称\s*/, "") : noSays(e.t) : offName(e.t, c)), up = lang === "zh" ? t : t.charAt(0).toUpperCase() + t.slice(1); /* the tag already says who says it */
     return `<li${i ? "" : ' class="on"'}><a class="news-a" href="${href("changes/")}#u-${esc(e.k)}"><span class="news-n">${chainLab(c, 18)}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("x_says")[e.role] || L("x_says").community)}</span>` : ""}</span>${agoHTML(e.d)}<span class="news-t">${esc(up)}</span>${e.ck ? `<span class="news-ck"><b>${esc(L("upd_ck"))}</b> ${esc(noStop(offName(e.ck, c)))}</span>` : ""}</a></li>`; }).join("")}</ol></div></section>`;
 /* it moves one entry on every NEWS_MS while nobody is reading it: not under the pointer, not with the keyboard inside, not while the tab is hidden or
-   the card is off the screen, not after "Pause", and never when the system asks for less motion (the list can then be scrolled by hand) */
+   the card is off the screen, not after "Pause", never on a phone, and never when the system asks for less motion (the list can then be scrolled by hand) */
 const NEWS_MS = 4500;
 function initNews() {
   document.querySelectorAll("time[data-ago]").forEach((t) => { t.textContent = L("ago")(agoDays(t.dateTime)); }); /* the page was drawn on the build's day */
   document.querySelectorAll("[data-d90]").forEach((t) => { setHTML(t, w90(t.dataset.d90)); });
   const box = document.querySelector(".news"); if (!box) return;
-  const w = box.querySelector(".news-w"), li = [...box.querySelectorAll(".news-l > li")], b = box.querySelector(".news-p"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const w = box.querySelector(".news-w"), li = [...box.querySelectorAll(".news-l > li")], b = box.querySelector(".news-p"), calm = matchMedia("(prefers-reduced-motion: reduce)"), one = matchMedia("(max-width:999px)"); /* as in style.css */
   let i = 0, off = false, seen = true;
   b.addEventListener("click", () => { off = !off; b.setAttribute("aria-pressed", String(off)); b.textContent = L(off ? "news_run" : "news_stop"); });
   if (window.IntersectionObserver) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }).observe(box);
   if (li.length > 1) setInterval(() => {
-    if (off || calm.matches || !seen || document.hidden || box.matches(":hover") || box.contains(document.activeElement)) return;
+    if (off || one.matches || calm.matches || !seen || document.hidden || box.matches(":hover") || box.contains(document.activeElement)) return;
     li[i].classList.remove("on"); i = (i + 1) % li.length; li[i].classList.add("on");
     w.scrollTo({ top: li[i].offsetTop, behavior: i ? "smooth" : "instant" });
   }, NEWS_MS);
@@ -3488,7 +3492,7 @@ const heroQ = () => lang === "zh" ? splitAfter(L("hero_q"), "，").map((x) => `<
 const CL_MAX = 8;
 function initCheckList() {
   const inp = document.getElementById("check-q"), ul = document.getElementById("check-l");
-  /* the hint inside the field is whole or it is the short one (0.7.32: a page enlarged to 150% on a phone cut it to "Coin name or ticke"); the label says the rest */
+  /* the hint inside the field is whole or it is the short one (0.7.32: a page enlarged to 150% on a phone cut it in the middle of a word); the label says the rest */
   const full = inp.placeholder, pen = document.createElement("canvas").getContext("2d");
   const hint = () => { const cs = getComputedStyle(inp); pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     inp.placeholder = pen.measureText(full).width > inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) ? inp.dataset.phS : full; };
@@ -3612,7 +3616,7 @@ function renderHome() {
   const H = D.head; /* the three figures, counted at build time by headline() in build_site.py, the same numbers as the README */
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
-  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
     <p class="mk-chips">${[...top].sort((a, b) => a.rank - b.rank).slice(0, 5).map((c) => `<a href="${chainURL(c.id)}" aria-label="${esc(`${c.ticker} · ${name(c)}`)}">${chainIcon(c, 20)}${esc(c.ticker)}</a>`).join("")}</p>
     <p class="check-x" id="check-x" role="status" hidden></p><p class="check-a"><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}</a></p></form>`; /* 0.7.41: the way to the address check stands under the box where a holder looks for a coin */
   /* 0.7.8 §五.4 (专页 12-10): the "6" opens the six chains right there (it used to jump 1,100 px down to the table); the table
@@ -4155,7 +4159,7 @@ function renderChain() {
   const toc = [["ha-plan", "st_toc"], ["d-algo", "d_algo_h"], ["d-cov", "d_cov_h"], ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   if (HYD) { if (c.sig_sets && c.sig_sets.length) secShare(c, "d-sigs", L("sigs_h"), sigRowsOf(c)); if (tlRowsOf(c).length) secShare(c, "d-prog", L("d_prog_h"), tlRowsOf(c)); } /* a prerendered page is not drawn again: its two section panels still get their image jobs */
   put("app", () => dgKey(`<div class="page">
-    <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
+    <div class="crumb"><a href="${href("")}#chains">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(D.ans.q)}</span></h1>
     <p class="ans a-${D.ans.k}"><b>${D.ans.m ? term(esc(D.ans.w), D.ans.m, D.ans.w) : esc(D.ans.w)}</b>${chk}${esc(D.ans.r)}</p><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og${lang === "zh" ? "-zh" : ""}.png` } : {}) })}${D.wpage ? "" : `<a class="btn cmp-b" href="${href("compare/")}?c=${c.id}">${ICON_CMP}${esc(L("cmp_with"))}</a>`}</div></header>
     ${D.wpage ? watchNote(c) : ""}
@@ -4284,7 +4288,7 @@ function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice, c]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${c ? chainLab(c) : esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk-w"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <div class="pk-p" hidden><input type="search" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
+    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
     <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}" data-all="${all}"></ul>
     <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
 }
@@ -5087,8 +5091,8 @@ function renderDisclaimer() {
 /* a link to this site: a page opens in the reader's language, a file (openapi.json) at its one address */
 /* 0.7.31: the address check's form (/quantum-address-check/), written into the page so it is there before any script; address.js
    answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
-   can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it. 0.7.43: it is a search box: an iPhone took a text box that speaks of an address for a postal one and offered "AutoFill Contact" */
-const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="search" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+   can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it. An iPhone offers "AutoFill Contact" over any box whose words say name or address, whatever its type (0.7.44, on a real one): this one has to say address; no other box does */
+const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
     <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}${lang === "zh" ? "" : " "}<a href="#privacy">${esc(u.whol)}</a></p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 const QL_IC = Object.fromEntries(Object.entries({

@@ -222,9 +222,10 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .news-t,.news-ck{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.news-ck{white-space:nowrap;text-overflow:ellipsis}.news-ck b{font-weight:600;color:var(--accent-ink)}
 @media (prefers-reduced-motion:reduce){.news-w{overflow-y:auto}.news-p{display:none}}
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
-@media (max-width:999px){.news{display:flex;align-items:center;height:84px;border-radius:var(--r-lg)}.news-h{flex:none;padding:0 0 0 10px;border:0}.news-go{display:none}.news-h h2,.news-p:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .news-w{flex:1;min-width:0;height:82px;overflow:hidden;-webkit-mask:none;mask:none}.news-l li + li{border:0}.news-l .on{background:none}
-  .news-a{height:82px;align-content:center;gap:2px 8px;padding:0 12px 0 6px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}} /* 0.7.39: a phone names the chain and shows the sentence on two lines (it was a mark and half a sentence) */
+/* 0.7.44: where the card is one line wide (a phone) it holds the newest entry alone and stands still, with the way to the rest beside its name: it turned a page every 4.5 s, and "Pause" could not be seen there */
+@media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}.news-p,.news-l li:not(:first-child){display:none}
+  .news-w{height:auto;-webkit-mask:none;mask:none}.news-l .on{background:none}
+  .news-a{gap:2px 8px;padding:0 12px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}}
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2744,7 +2745,7 @@ html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
 html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
 html.bt .rel-rows .rel-r{white-space:normal}
 html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{width:auto}html.bt .cr-t :is(th,td){overflow-wrap:anywhere}html.bt .news-h{flex-wrap:wrap}
-html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}@media (max-width:999px){html.bt .news-p:not(:focus-visible){min-height:0}}
+html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}
 @media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 .goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}

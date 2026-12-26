@@ -1229,9 +1229,12 @@ CRITICAL_CHARS = 26000
 FIRST_ROWS = 8
 
 
-def first_screen(app_html):
+def first_screen(app_html, whole=False):
     """The part of a page's app HTML that is its first screen: CRITICAL_CHARS characters, and when those cut into the chain
-    list (#chains), on to the end of its first FIRST_ROWS rows."""
+    list (#chains), on to the end of its first FIRST_ROWS rows. whole: all of it. 0.7.44: the home page has its looks from the first paint to the last
+    line (5 KB more, compressed): without them its list stood there in full, 1,600 px longer, until the stylesheet came."""
+    if whole:
+        return app_html
     end = CRITICAL_CHARS
     i = app_html.find('id="chains"')
     if 0 <= i < end:
@@ -4738,7 +4741,7 @@ def main():
         fill['stray'] = STRAY_JS
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, None if tool else ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
+        crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app'] + r['foot'], d['page'] == 'home'))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
