@@ -80,6 +80,123 @@
      "field": "latest",
      "en": "Now 2026-12-26.",
      "zh": "现为 2026-12-26。"
+    },
+    {
+     "field": "data",
+     "en": "We had named only ECDSA. Mainnet also accepts Schnorr.",
+     "zh": "此前只写了 ECDSA；主网也接受 Schnorr。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The table left out three signatures the node accepts: the full mode of the default scheme, and both modes of the scheme before it. They are listed now.",
+     "zh": "签名表漏了节点仍接受的三种：默认方案的完整模式，以及更早那套方案的两种模式。现已补上。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The table left out Falcon-1024, which the node also accepts. The notes now name the other parameters and the outdated signatures its code still reads.",
+     "zh": "签名表漏了节点也接受的 Falcon-1024，现已补上；备注写明代码里还收哪些别的参数和过时的签名。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The table named only ML-DSA-87 as the default. A Cosmos-lane transaction needs a classical signature with it, and the table now says so.",
+     "zh": "签名表的默认一栏只写了 ML-DSA-87；Cosmos 通道的交易还要一起带传统签名，现已写明。"
+    }
+   ]
+  },
+  {
+   "chain": "neural-engine-byte",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The table named ML-DSA-65 alone. It is always checked together with an Ed25519 signature, and the table now says so.",
+     "zh": "签名表只写了 ML-DSA-65；它总是和 Ed25519 签名一起验，现已写明。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had named only Schnorr. Mainnet also accepts ECDSA.",
+     "zh": "此前只写了 Schnorr；主网也接受 ECDSA。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had named only Schnorr. Mainnet accepts ECDSA as well.",
+     "zh": "此前只写了 Schnorr；主网也接受 ECDSA。"
+    }
+   ]
+  },
+  {
+   "chain": "decred",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had left out Schnorr, which mainnet accepts beside ECDSA and Ed25519.",
+     "zh": "此前漏了 Schnorr；主网除 ECDSA 和 Ed25519 外也接受它。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had written Ed25519 for vaults only. The code accepts it from ordinary accounts too.",
+     "zh": "此前写的是只有金库用 Ed25519；代码也接受普通账户用它。"
     }
    ]
   }
