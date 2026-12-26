@@ -21,6 +21,15 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 
 - A search for USDT names the four chains it is held on first, and the listing rules after them.
 
+**Fixed**
+
+- On a slow connection, switching the language no longer shows the top of the page before going back to where the reader was.
+- One post is "1 post", not "1 posts".
+
+**The daily patrol**
+
+- A patrol issue nobody has looked at stays open when the next one is opened, and the new one names it.
+
 ## 0.7.41 — December 26, 2026
 
 The address check answers for 25 chains instead of 2. The day beside each stage is now the day the chain first met it: 64 chains are corrected, each traced to its first record. Readers' errors are counted by kind, so a page that breaks is found the same day. The rest is what a page-by-page read of the site turned up.

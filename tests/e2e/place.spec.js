@@ -10,7 +10,7 @@ const sample = () => {
   const tick = () => {
     const b = document.body, de = document.documentElement;
     fr.push({ y: Math.round(window.scrollY), vis: !!b && !!document.getElementById('app') && getComputedStyle(b).visibility !== 'hidden', theme: de ? de.getAttribute('data-theme') : null }); // Firefox runs this before the root element exists
-    if (fr.length < 90) requestAnimationFrame(tick);
+    if (fr.length < 240) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 };
@@ -90,6 +90,30 @@ test.describe('The reader\'s place never flashes', () => {
       await back(page, c);
     });
   }
+
+  // 0.7.42: after one second the page is shown whether or not all of it has arrived. On a slow line that was its top, then a jump; now it is the reader's
+  // place, when that part has come. Here all but the end of the page comes at once and the end 1.4 s later; and a page that never ends is shown all the same
+  for (const [wait, name] of [[1400, 'a slow line: the switch to the other language does not show the top'], [6000, 'a page that stops half way is shown all the same']]) test(name, async ({ page, u, lang }) => {
+    const http = require('http'), from = new URL(test.info().project.use.baseURL);
+    const srv = http.createServer((q, r) => http.get({ host: from.hostname, port: from.port, path: q.url, headers: { ...q.headers, host: from.host, 'accept-encoding': 'identity' } }, (x) => {
+      const all = []; x.on('data', (d) => all.push(d)); x.on('end', () => { const b = Buffer.concat(all), h = { ...x.headers }; delete h['content-length']; delete h['transfer-encoding']; r.writeHead(x.statusCode, h);
+        if (!srv.slow || !/html/.test(h['content-type'] || '')) return r.end(b);
+        const cut = wait > 3000 ? b.length >> 1 : b.indexOf('id="pq-end"') - 200; r.write(b.subarray(0, cut)); setTimeout(() => r.end(b.subarray(cut)), wait); }); }));
+    await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+    await page.context().route((url) => url.port === String(srv.address().port), (r) => r.continue()); // helpers.js answers every other host itself
+    try {
+      const at = (p) => new URL(u(p), `http://127.0.0.1:${srv.address().port}${from.pathname}`).href, c = CASES[0];
+      await goMid(page, at, c);
+      srv.slow = true;
+      await page.locator('#lang').click({ noWaitAfter: true });
+      await page.waitForURL((url) => url.pathname.includes('/zh/') !== (lang === 'zh'), { waitUntil: 'commit' });
+      if (wait > 3000) { await expect(page.locator('body')).toBeVisible({ timeout: 4500 }); return; }
+      const fr = await (async () => { await page.waitForLoadState('load'); return shownFrames(page); })();
+      expect(fr.length, 'frames sampled').toBeGreaterThan(0);
+      expect(fr.filter((f) => f.y < 300), 'frames that showed the top').toEqual([]);
+      await back(page, c);
+    } finally { srv.closeAllConnections(); srv.close(); }
+  });
 
   test('The theme is right from the first rendered frame: dark by default, light once chosen', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));

@@ -16,8 +16,8 @@ name: Daily patrol
 #   and new IACR ePrint papers naming a tracked signature scheme (scripts/eprint_watch.py).
 #   A chain page that says there is no post-quantum code, only a demo or nothing merged while the chain's own repository has
 #   it gets an issue of its own (scripts/code_claims.py), kept up to date every day and closed when the page is corrected.
-#   The patrol never changes a stage or the timeline. Only the newest of these issues stays
-#   open: opening one closes the earlier ones with a pointer to it.
+#   The patrol never changes a stage or the timeline. Opening one of these issues
+#   closes the earlier ones the owner has commented on, with a pointer to it; one nobody has looked at stays open (scripts/old_issues.py).
 # On the first Monday of a month it also opens the re-check issue for the monthly review of every row.
 # Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
 # milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
@@ -279,11 +279,9 @@ jobs:
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
           { echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } >> "$body"
-          # keep one of these open: the new issue replaces the earlier ones, which are closed with a pointer to it
-          old="$(gh issue list --state open --search 'in:title "for a person to check"' --json number,title --jq '.[] | select(.title | test("^Patrol [0-9-]+: for a person to check$")) | .number')"
-          if [ -n "$old" ]; then
-            { echo ""; echo "Replaces $(for n in $old; do printf '#%s ' "$n"; done)(closed). Problems that are still there, such as a broken link or an unclassified coin, are listed again above; a one-day change listed only in an earlier issue is not, so read those before acting on this one."; } >> "$body"
-          fi
+          # an earlier issue is closed once the owner has commented on it; one nobody has looked at stays open and is named in the new one (scripts/old_issues.py, 12-26)
+          gh issue list --state open --search 'in:title "for a person to check"' --limit 100 --json number,title,comments > "$r/open-issues.json" || echo '[]' > "$r/open-issues.json"
+          old="$(python3 scripts/old_issues.py "$r/open-issues.json" "$GITHUB_REPOSITORY_OWNER" "$body")" || old=""
           url="$(gh issue create --title "Patrol $(date -u +%F): for a person to check" --body-file "$body")"
           new="${url##*/}"
           for n in $old; do
