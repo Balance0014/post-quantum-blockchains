@@ -2,7 +2,7 @@
  "date": "2026-12-25",
  "kind": "corrections",
  "version": "0.7.38",
- "about": "Three additions checked at the source on 2026-12-25. Written by hand, not by the patrol.",
+ "about": "Three additions checked at the source on 2026-12-25. Not written by the patrol.",
  "title": {
   "en": "Algorand's first State Proof, Zcash's testnet date and an audit note for Stellar",
   "zh": "补上 Algorand 第一份状态证明、Zcash 测试网日期和 Stellar 的审计情况"

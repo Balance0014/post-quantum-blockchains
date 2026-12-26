@@ -1777,8 +1777,8 @@
  },
  "x-layer": {
   "today": {
-   "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
-   "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
+   "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO said on 23 December that OKX Wallet can create post-quantum wallets on X Layer; the wallet's own account said a day later that it was still preparing this. We have found none on chain.",
+   "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 12 月 23 日说，用 OKX 钱包能在 X Layer 建抗量子钱包；OKX 钱包官方号第二天说还在准备。我们在链上还没找到。"
   },
   "signal": {
    "en": "Watch for accounts that sign with a post-quantum key. OKX Wallet says the explorer will label them; we have found none yet.",
@@ -1798,8 +1798,8 @@
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX's CEO says you can make a post-quantum wallet now; we have not confirmed it. No date for existing accounts.",
-   "zh": "OKX 的 CEO 说现在能建抗量子钱包，我们还没核实到；现有账户升级没有日期。"
+   "en": "No date: OKX's CEO says post-quantum wallets can be made now, but OKX Wallet says it is still preparing them.",
+   "zh": "没有日期：OKX 的 CEO 说现在就能建抗量子钱包，OKX 钱包官方号说还在准备。"
   }
  },
  "bitway": {
@@ -2624,8 +2624,8 @@
   },
   "stage": 0,
   "answer": {
-   "en": "Wallets sign with RSA or ECDSA, and we found no public post-quantum work.",
-   "zh": "钱包用 RSA 或 ECDSA 签名，也没找到公开的抗量子工作。"
+   "en": "Wallets sign with RSA or ECDSA. The founder says a post-quantum hard fork is coming; there is no proposal yet.",
+   "zh": "钱包用 RSA 或 ECDSA 签名。创始人说会有一次抗量子硬分叉，但还没有提案和代码。"
   },
   "signs": {
    "en": "RSA by default; ECDSA (secp256k1) also supported",

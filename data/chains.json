@@ -1139,6 +1139,25 @@
      ]
     },
     {
+     "date": "2026-01-23",
+     "type": "research",
+     "grade": "official",
+     "name": "The Ethereum Foundation forms a Post Quantum team, led by Thomas Coratger, and makes post-quantum security a top strategic priority. Its researcher Justin Drake announces a developer call every two weeks from February, prizes for research and test networks run by several client teams.",
+     "zh": "以太坊基金会成立抗量子团队，由 Thomas Coratger 带领，并把抗量子列为最高战略重点。研究员 Justin Drake 宣布：2 月起每两周开一次开发者会议，另有研究奖金和多个客户端团队参加的测试网。",
+     "status": {
+      "en": "Team formed; no change to the network",
+      "zh": "团队已成立；网络没有变化"
+     },
+     "source_url": "https://x.com/drakefjustin/status/2014791629408784816",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "The Ethereum Foundation formed a post-quantum team and made the work a top priority.",
+      "zh": "以太坊基金会成立抗量子团队，把它列为最高重点。"
+     }
+    },
+    {
      "date": "2026-01-29",
      "type": "proposal",
      "grade": "primary",
@@ -2609,6 +2628,22 @@
    "last_reviewed": "2026-12-25",
    "x_talk": [
     {
+     "date": "2026-12-26",
+     "who": "BNB Chain",
+     "relation": {
+      "en": "Official BNB Chain account",
+      "zh": "BNB Chain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says that end-to-end post-quantum transfers now work on BSC Testnet, and that it is cutting their cost before the Hooke mainnet upgrade: larger signatures mean more data per transaction and bigger blocks.",
+      "zh": "称 BSC 测试网已能从头到尾走通抗量子转账，在 Hooke 主网升级前要先降低成本：签名变大，每笔交易的数据和区块都会变大。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2136612987452481748",
+     "checked": "2026-12-26"
+    },
+    {
      "date": "2026-12-24",
      "who": "BNB Chain",
      "relation": {
@@ -3253,6 +3288,22 @@
      },
      "url": "https://x.com/XRPLF/status/2056799801065574415",
      "checked": "2026-12-02"
+    },
+    {
+     "date": "2025-12-24",
+     "who": "Denis Angell",
+     "relation": {
+      "en": "Core developer of the XRP Ledger",
+      "zh": "XRP 账本核心开发者"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Says AlphaNet, the XRP Ledger's developer network, now uses Dilithium for consensus, accounts and transactions, and links a page for trying a post-quantum payment.",
+      "zh": "称 XRP 账本的开发者网络 AlphaNet 已用 Dilithium 做共识、账户和交易签名，并给出试用抗量子付款的网页。"
+     },
+     "url": "https://x.com/angell_denis/status/2003657560176373837",
+     "checked": "2026-12-26"
     }
    ],
    "sources": [
@@ -3881,6 +3932,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-26",
+     "who": "andrescorreia",
+     "relation": {
+      "en": "Works on developer education at the Solana Foundation",
+      "zh": "Solana 基金会，负责开发者教育"
+     },
+     "role": "community",
+     "type": "release",
+     "summary": {
+      "en": "Says a token swap ran on Solana's Edgenet with two post-quantum ML-DSA-44 signatures in one transaction; the program itself has no post-quantum code, because the validator does the checking.",
+      "zh": "称在 Solana 的 Edgenet 上完成一笔代币互换，一笔交易里有两个抗量子签名 ML-DSA-44；程序里没有抗量子代码，由验证节点验签。"
+     },
+     "url": "https://x.com/andrescorreia/status/2136644062585425930",
+     "checked": "2026-12-26"
+    },
     {
      "date": "2026-12-23",
      "who": "brimigs",
@@ -6992,6 +7059,24 @@
    },
    "searched": [
     "2026-12-24: branches merging and merging-lld read: key generation still offers brainpool and falcon, with brainpool the default; no newer release than 5.1.6"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-22",
+     "who": "Nexus",
+     "relation": {
+      "en": "Official Nexus account",
+      "zh": "Nexus 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says quantum resistance is already live on Nexus: a Signature Chain keeps the keys apart from the address and moves to a fresh key with every transaction, and users can switch to FALCON for a second layer.",
+      "zh": "称 Nexus 已经能抗量子：签名链把密钥和地址分开，每笔交易都换一把新密钥；想再加一层，可以切换到 FALCON 签名。"
+     },
+     "url": "https://x.com/NexusOfficial/status/2135522272756588977",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -9586,6 +9671,22 @@
     "zh": "交易使用 WOTS+ 签名。核查资料中只有这一种在用的签名方案。"
    },
    "x_talk": [
+    {
+     "date": "2026-12-25",
+     "who": "Mochimo",
+     "relation": {
+      "en": "Official Mochimo account",
+      "zh": "Mochimo 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Lists the parameters of its post-quantum WOTS+ signatures from the source code: SHA-256 hashes, signatures of 2,144 bytes, running since 25 June 2018.",
+      "zh": "列出代码里抗量子签名 WOTS+ 的参数：用 SHA-256，签名 2,144 字节，2018 年 6 月 25 日起运行。"
+     },
+     "url": "https://x.com/mochimocrypto/status/2136461989455041006",
+     "checked": "2026-12-26"
+    },
     {
      "date": "2026-12-01",
      "who": "Mochimo",
@@ -14190,6 +14291,22 @@
      },
      "url": "https://x.com/litecoin/status/2135020756623110165",
      "checked": "2026-12-22"
+    },
+    {
+     "date": "2026-12-06",
+     "who": "Litecoin",
+     "relation": {
+      "en": "Official Litecoin account",
+      "zh": "莱特币官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says it would be irresponsible to publish post-quantum timelines while so little is known, that the team is studying the way forward, and that holders can use a new SegWit address after each payment.",
+      "zh": "称情况还没弄清就公布抗量子时间表是不负责任的，团队正在研究怎么做；持币人现在能做的是每次付款后换一个新的 SegWit 地址。"
+     },
+     "url": "https://x.com/litecoin/status/2129617291813769494",
+     "checked": "2026-12-26"
     }
    ],
    "intro": {
@@ -14773,8 +14890,8 @@
      "name": "Draft DIPs for the plan opened on dashpay/dips: #200 for post-quantum masternode keys and #202 for post-quantum outputs, with related ones.",
      "zh": "计划对应的 DIP 草案在 dashpay/dips 提出：#200 是抗量子主节点密钥，#202 是抗量子输出，另有几份相关草案。",
      "status": {
-      "en": "Open drafts; a related change to DIP-18 (#208) merged on 23 December",
-      "zh": "仍是未合并的草案；相关的 DIP-18 改动（#208）12 月 23 日已合并"
+      "en": "Open drafts",
+      "zh": "草案，未合并"
      },
      "source_url": "https://github.com/dashpay/dips/pull/202",
      "extra_sources": [
@@ -17940,6 +18057,40 @@
      },
      "supports": "Open pull request \"Hash-based and hybrid post-quantum accounts (DRAFT)\"."
     }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-10",
+     "who": "Parity Technologies",
+     "relation": {
+      "en": "Parity, the company that develops Polkadot",
+      "zh": "开发 Polkadot 的公司 Parity"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says work on Polkadot's post-quantum transition is speeding up, from user accounts to the validator keys that keep the network running.",
+      "zh": "称 Polkadot 改用抗量子密码的工作正在加快，从用户账户到验证节点的密钥都包括在内。"
+     },
+     "url": "https://x.com/paritytech/status/2130991828321316872",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-08",
+     "who": "Web3 Foundation",
+     "relation": {
+      "en": "The foundation behind Polkadot",
+      "zh": "Polkadot 背后的基金会"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says its researchers published a post-quantum roadmap for Polkadot and JAM in June 2025, and announces a live talk on the subject for 9 December.",
+      "zh": "称其研究人员 2025 年 6 月就发布了 Polkadot 和 JAM 的抗量子路线图，并预告 12 月 9 日的线上讨论。"
+     },
+     "url": "https://x.com/Web3foundation/status/2130241434489893110",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -20955,11 +21106,11 @@
    },
    "milestones": [
     {
-     "date": "2025-06-28",
+     "date": "2025-07-05",
      "type": "code",
      "grade": "primary",
-     "name": "Falcon prototype branch poc_falcon in XinFinOrg/XDPoSChain: adds a Falcon dependency, signs and verifies blocks, votes, quorum certificates and timeouts with Falcon, with benchmarks (commits from 2025-06-28).",
-     "zh": "XinFinOrg/XDPoSChain 的 Falcon 原型分支 poc_falcon：引入 Falcon 依赖，用 Falcon 签名和验证区块、投票、法定人数证书和超时消息，并附性能测试（首次提交于 2025-06-28）。",
+     "name": "Falcon prototype branch poc_falcon in XinFinOrg/XDPoSChain: adds a Falcon dependency, signs and verifies blocks, votes, quorum certificates and timeouts with Falcon, with benchmarks (public since 5 July 2025; the votes followed on 28 July).",
+     "zh": "XinFinOrg/XDPoSChain 的 Falcon 原型分支 poc_falcon：引入 Falcon 依赖，用 Falcon 签名和验证区块、投票、法定人数证书和超时消息，并附性能测试（2025-07-05 公开；投票的部分 7 月 28 日加入）。",
      "status": {
       "en": "Unmerged prototype (validator signatures only); last commit 9 Aug 2025",
       "zh": "未合并的原型（仅验证者签名）；最后一次提交 2025-08-09"
@@ -21145,6 +21296,40 @@
       "zh": "xdc.dev 文章，2026-12-14"
      },
      "supports": "A smart-contract wallet on Apothem: \"One is classical ECDSA; the other is ML-DSA-65\"."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-14",
+     "who": "XDC Foundation",
+     "relation": {
+      "en": "Official XDC Foundation account",
+      "zh": "XDC Foundation 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Points out that CertiK's post-quantum tracker now covers XDC and its prototype of Falcon signatures for signing and checking blocks.",
+      "zh": "提到 CertiK 的抗量子追踪页已收录 XDC，介绍了它用 Falcon 给区块签名和验证的原型。"
+     },
+     "url": "https://x.com/XDCFoundation/status/2132593102405673148",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-07",
+     "who": "XDC Foundation",
+     "relation": {
+      "en": "Official XDC Foundation account",
+      "zh": "XDC Foundation 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says xOne, an independent client from the XDC ecosystem, takes part in the Ethereum post-quantum development network that launched on 27 November and has produced more than 1,100 blocks there.",
+      "zh": "称 XDC 生态的独立客户端 xOne 参加了以太坊 11 月 27 日启动的抗量子开发网，已在上面出了 1,100 多个区块。"
+     },
+     "url": "https://x.com/XDCFoundation/status/2130027395180794194",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -23460,8 +23645,8 @@
     }
    },
    "stage_basis": {
-    "en": "An Injective Labs team member put Frontier, a public ML-DSA-65 testnet, to an on-chain vote on 2026-12-23; nothing is live and the node code is not public.",
-    "zh": "Injective Labs 的团队成员 2026-12-23 把公开的 ML-DSA-65 测试网 Frontier 提交链上投票；目前没有上线，节点代码也不公开。"
+    "en": "Injective's official account named ML-DSA-65 for accounts and consensus on 2026-12-04; Frontier, a testnet for it, is in an on-chain vote, and no code is public.",
+    "zh": "Injective 官方号 2026-12-04 写明账户和共识打算用 ML-DSA-65；试用它的测试网 Frontier 正在链上投票，代码没有公开。"
    },
    "latest_step": {
     "date": "2026-12-23",
@@ -23475,6 +23660,26 @@
     }
    },
    "milestones": [
+    {
+     "date": "2026-12-04",
+     "type": "research",
+     "grade": "official",
+     "name": "Injective's official statement: accounts and consensus are to move to ML-DSA-65 signatures, with account addresses unchanged. Mainnet would follow testing, an external security review and a governance vote; no date given.",
+     "zh": "Injective 官方声明：账户和共识打算改用 ML-DSA-65 签名，账户地址不变。要先经过测试、外部审查和治理投票才上主网，没给日期。",
+     "status": {
+      "en": "Announced plan; no date",
+      "zh": "公布的计划；没有日期"
+     },
+     "source_url": "https://x.com/injective/status/2128854796216226150",
+     "extra_sources": [],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Injective said it plans quantum-resistant ML-DSA-65 signatures for accounts and consensus; no date.",
+      "zh": "Injective 公布计划：账户和共识改用抗量子的 ML-DSA-65；没给日期。"
+     }
+    },
     {
      "date": "2026-12-09",
      "type": "research",
@@ -24576,8 +24781,8 @@
     "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
-    "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
-    "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
+    "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO said on 23 December that OKX Wallet can create post-quantum wallets on X Layer; the wallet's own account said a day later that it was still preparing this. We have found none on chain.",
+    "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 12 月 23 日说，用 OKX 钱包能在 X Layer 建抗量子钱包；OKX 钱包官方号第二天说还在准备。我们在链上还没找到。"
    },
    "agility": "fork",
    "note": {
@@ -24586,8 +24791,8 @@
    },
    "four": {
     "today": {
-     "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
-     "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
+     "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO said on 23 December that OKX Wallet can create post-quantum wallets on X Layer; the wallet's own account said a day later that it was still preparing this. We have found none on chain.",
+     "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 12 月 23 日说，用 OKX 钱包能在 X Layer 建抗量子钱包；OKX 钱包官方号第二天说还在准备。我们在链上还没找到。"
     },
     "can": {
      "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
@@ -24854,6 +25059,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-24",
+     "who": "OKX Wallet",
+     "relation": {
+      "en": "Official OKX Wallet account",
+      "zh": "OKX 钱包官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says OKX Wallet is preparing to add post-quantum support after X Layer's mainnet began checking post-quantum signatures, and that existing wallets and assets need no action.",
+      "zh": "称 X Layer 主网能验抗量子签名之后，OKX 钱包正准备加入抗量子支持；现有钱包和资产不用做任何操作。"
+     },
+     "url": "https://x.com/wallet/status/2135950172928758088",
+     "checked": "2026-12-26"
+    },
+    {
      "date": "2026-12-23",
      "who": "X Layer",
      "relation": {
@@ -24868,6 +25089,22 @@
      },
      "url": "https://x.com/XLayerOfficial/status/2135683767448858902",
      "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "who": "Star Xu",
+     "relation": {
+      "en": "Founder and CEO of OKX",
+      "zh": "OKX 创始人兼 CEO"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Says anyone can now create a post-quantum wallet on X Layer with OKX Wallet, and that developers can start using post-quantum signatures in their apps there.",
+      "zh": "称现在任何人都能用 OKX 钱包在 X Layer 建抗量子钱包，开发者也可以开始在应用里接入抗量子签名。"
+     },
+     "url": "https://x.com/star_okx/status/2135745480038785067",
+     "checked": "2026-12-26"
     },
     {
      "date": "2026-12-12",
@@ -25031,9 +25268,9 @@
     "zh": "Bitway 的 GitHub 代码库中，没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "As of 2026-12-24, no public post-quantum work found.",
-    "zh": "截至 2026-12-24 未找到公开的抗量子工作。",
+    "date": "2026-12-26",
+    "text": "As of 2026-12-26, no public post-quantum work found in proposals or code. On 5 December Bitway's official account said it had joined YZi Labs' joint statement on cryptography in the quantum era.",
+    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 5 日 Bitway 官方号说，它加入了 YZi Labs 关于量子时代密码的联合声明。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -25058,7 +25295,8 @@
     "bitwaylabs org has 13 repos; none about PQ (listed via gh api)",
     "2026-12-16: bitwaylabs org (13 repositories, newest push 3 Jun 2026 to a fork) re-listed; bitwaylabs/bitway last commit 11 Mar 2026, latest release v2.0.1 (25 Sep 2025); gh search of issues, PRs and code for quantum, post-quantum, dilithium, ML-DSA, falcon and pqc across the org: nothing about signatures",
     "2026-12-16: docs.bitway.com (llms.txt index, 19 pages) and bitway.com/blog: no post-quantum item",
-    "2026-12-16: bitway.rpc.kjnodes.com/status: block 7,082,778 at 2026-08-16 09:39 UTC; the other nine RPC endpoints listed in the Cosmos chain registry (status live) did not answer, and the API hosts tried returned nothing"
+    "2026-12-16: bitway.rpc.kjnodes.com/status: block 7,082,778 at 2026-08-16 09:39 UTC; the other nine RPC endpoints listed in the Cosmos chain registry (status live) did not answer, and the API hosts tried returned nothing",
+    "2026-12-26: posts on X by @BitwayOfficial from 26 September to 25 December 2026, read for quantum terms: one post, of 5 December, on joining a joint statement; it names no scheme and no date"
    ],
    "sources": [
     "https://github.com/bitwaylabs/bitway"
@@ -25087,19 +25325,6 @@
    "last_reviewed": "2026-12-25",
    "checks": [
     {
-     "date": "2026-11-27",
-     "type": "research",
-     "grade": "primary",
-     "name": "bitwaylabs/bitway and networks: no quantum-related issue or PR",
-     "zh": "bitwaylabs/bitway 与 networks：没有与量子相关的议题或 PR",
-     "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
-     },
-     "source_url": "https://github.com/bitwaylabs/bitway",
-     "nothing_found": true
-    },
-    {
      "date": "2026-12-16",
      "type": "research",
      "grade": "primary",
@@ -25124,10 +25349,23 @@
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bitwaylabs/bitway"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "research",
+     "grade": "official",
+     "name": "Bitway's official X account, posts of 26 September to 25 December 2026: it joined a joint statement on quantum-era cryptography; no plan of its own",
+     "zh": "Bitway 官方 X 账号 2026-09-26 至 12-25 的帖子：加入一份关于量子时代密码的联合声明；没有自己的计划",
+     "status": {
+      "en": "No plan or code",
+      "zh": "没有计划和代码"
+     },
+     "source_url": "https://x.com/BitwayOfficial/status/2129121094888309135",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-26",
     "url": "https://github.com/bitwaylabs/bitway"
    },
    "intro": {
@@ -25137,6 +25375,24 @@
    "intro_sources": [
     "https://github.com/bitwaylabs/bitway/blob/main/README.md",
     "https://docs.bitway.com/"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-05",
+     "who": "Bitway",
+     "relation": {
+      "en": "Official Bitway account",
+      "zh": "Bitway 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says it joined YZi Labs and other projects in a joint statement on cryptography in the AI and quantum era, and will work with the community on practical post-quantum readiness.",
+      "zh": "称和 YZi Labs 等一起加入关于 AI 和量子时代密码的联合声明，会和社区一起做实际的抗量子准备。"
+     },
+     "url": "https://x.com/BitwayOfficial/status/2129121094888309135",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -28392,7 +28648,25 @@
     },
     "source_url": "https://explorer.minima.global/blocks/0x981DC715296DD2E6F7D9DCC15EFC008FB410FC21277D52400FE47FA004C1E389",
     "grade": "primary"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-10",
+     "who": "Minima",
+     "relation": {
+      "en": "Official Minima account",
+      "zh": "Minima 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says Minima has been quantum resistant since 2018 and has nothing to pledge or fix; its work now is putting full nodes into chips for connected devices.",
+      "zh": "称 Minima 从 2018 年起就抗量子，不需要再承诺补救；现在做的是把完整节点放进物联网设备的芯片。"
+     },
+     "url": "https://x.com/Minima_Global/status/2130960302879764895",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "quantaureum",
@@ -28754,6 +29028,40 @@
       "zh": "Quantaureum 白皮书（节点代码库）"
      },
      "supports": "Whitepaper in the node repository: all signatures are Dilithium3, with no classical fallback or hybrid mode."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-16",
+     "who": "ldf1570073",
+     "relation": {
+      "en": "Developer of Quantaureum; the project website links this account",
+      "zh": "Quantaureum 开发者，官网给出的就是这个账号"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says the browser extension signs with Dilithium3 compiled from the same code the node runs, and the mobile app calls the same library, so post-quantum signatures go from wallet to transaction to validator.",
+      "zh": "称浏览器插件用的 Dilithium3 和节点是同一份代码，手机钱包也调用同一个库；从钱包、交易到验证节点都用抗量子签名。"
+     },
+     "url": "https://x.com/ldf1570073/status/2133176293852336615",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-05",
+     "who": "ldf1570073",
+     "relation": {
+      "en": "Developer of Quantaureum; the project website links this account",
+      "zh": "Quantaureum 开发者，官网给出的就是这个账号"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says every transaction on its live mainnet must carry a post-quantum Dilithium3 signature, and that ECDSA transaction signing has been off since genesis.",
+      "zh": "称主网上每笔交易都必须用抗量子签名 Dilithium3，ECDSA 交易签名从创世起就停用。"
+     },
+     "url": "https://x.com/ldf1570073/status/2129175745931145564",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -29400,8 +29708,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "As of 2026-12-16, no public post-quantum work found. VIP-255 adds the BLS12-381 and secp256r1 precompiles; neither is a post-quantum scheme.",
-    "zh": "截至 2026-12-16 未找到公开的抗量子工作。VIP-255 加入 BLS12-381 和 secp256r1 预编译，两者都不是抗量子方案。",
+    "text": "As of 2026-12-26, no public post-quantum work found in proposals or code. On 4 December VeChain's official account said the team was listing every place it uses cryptography, so that it knows what to upgrade.",
+    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 4 日唯链官方号说，团队正在清点每一处用到密码的地方，好知道要升级什么。",
     "pq": "core"
    },
    "milestones": [],
@@ -29414,7 +29722,8 @@
     "2026-12-16: vechain/VIPs, vechain/thor and vechain/docs re-cloned and grepped with the same terms (adding post-quantum): no hits. VIPs: no merged VIP since 7 Aug 2026; open VIP-DRAFT #103 (on-chain agent identity) and #102 (VET buyback and burn) are not about signatures",
     "2026-12-16: vechain/thor pull requests and issues (newest 10 Nov 2026) and org-wide gh search of issues and PRs for quantum, post-quantum and dilithium: none",
     "2026-12-16: the live documentation site docs.vechain.org, which is separate from the old vechain/docs repository: all 196 pages listed in its llms.txt downloaded and grepped for quantum, ML-DSA, Dilithium, Falcon, SPHINCS and SLH-DSA: no hits",
-    "2026-12-16: Thor REST API (mainnet.vechain.org/blocks/best): block 26,689,202 at 2026-12-16 12:43 UTC, so the chain is producing blocks"
+    "2026-12-16: Thor REST API (mainnet.vechain.org/blocks/best): block 26,689,202 at 2026-12-16 12:43 UTC, so the chain is producing blocks",
+    "2026-12-26: posts on X by @vechainofficial from 26 September to 25 December 2026, read for quantum terms: the post of 4 December (an inventory of where cryptography is used, no scheme and no date) and a reply of 24 December; neither is a plan"
    ],
    "sources": [
     "https://github.com/vechain/VIPs",
@@ -29475,7 +29784,7 @@
      "nothing_found": true
     },
     {
-     "date": "2026-12-16",
+     "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
      "name": "vechain/VIPs (last commit 7 Aug 2026), vechain/thor (v2.5.1, 5 Nov 2026) and the live docs at docs.vechain.org (196 pages): no quantum or post-quantum text",
@@ -29488,21 +29797,21 @@
      "nothing_found": true
     },
     {
-     "date": "2026-12-24",
-     "type": "code",
-     "grade": "primary",
-     "name": "vechain/VIPs (last commit 7 Aug 2026), vechain/thor (v2.5.1, 5 Nov 2026) and the live docs at docs.vechain.org (196 pages): no quantum or post-quantum text",
-     "zh": "vechain/VIPs（最后提交 2026-08-07）、vechain/thor（v2.5.1，2026-11-05）和在线文档 docs.vechain.org（196 页）：都没有量子或抗量子相关文字",
+     "date": "2026-12-26",
+     "type": "research",
+     "grade": "official",
+     "name": "VeChain's official X account, posts of 26 September to 25 December 2026: the team is listing where it uses cryptography; no post-quantum plan",
+     "zh": "唯链官方 X 账号 2026-09-26 至 12-25 的帖子：团队在清点哪里用到密码；没有抗量子计划",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "No plan or code",
+      "zh": "没有计划和代码"
      },
-     "source_url": "https://docs.vechain.org/",
+     "source_url": "https://x.com/vechainofficial/status/2128659737667629209",
      "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-24"
+    "checked": "2026-12-26"
    },
    "extra_sources": [
     {
@@ -29516,6 +29825,24 @@
    },
    "intro_sources": [
     "https://docs.vechain.org/introduction-to-vechain/about-the-vechain-blockchain"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-04",
+     "who": "VeChain",
+     "relation": {
+      "en": "Official VeChain account",
+      "zh": "VeChain 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Explains the post-quantum headlines and says it is extending an internal tool, security-watchtower, to track every place VeChain uses cryptography, so that it knows what to upgrade.",
+      "zh": "解释近期的抗量子新闻，并称正在扩展内部工具 security-watchtower，记录唯链每一处用到密码的地方，好知道要升级什么。"
+     },
+     "url": "https://x.com/vechainofficial/status/2128659737667629209",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -30044,6 +30371,22 @@
      "checked": "2026-12-19"
     },
     {
+     "date": "2026-12-17",
+     "who": "Aptos",
+     "relation": {
+      "en": "Official Aptos account",
+      "zh": "Aptos 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Lays out the three stages planned for consensus: Falcon signatures first, then SLH-DSA to checkpoint committed state, then consensus with no signatures at all. Mainnet changes need a governance vote.",
+      "zh": "写明共识的三个阶段：先用 Falcon 签名，再用 SLH-DSA 给已提交的状态做检查点，最后共识完全不靠签名；上主网要治理投票。"
+     },
+     "url": "https://x.com/Aptos/status/2133608676636397664",
+     "checked": "2026-12-26"
+    },
+    {
      "date": "2026-12-11",
      "who": "Aptos Labs",
      "relation": {
@@ -30460,7 +30803,41 @@
      "zh": "Provenance 迁移计划（PDF）"
     },
     "supports": "Contents: \"Phase 1: Foundation (Q1 2027)\", \"Phase 2: Consensus migration (Q2 2027)\", \"Phase 3: Account migration (begins Q2 2027, ongoing)\"."
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-10",
+     "who": "Provenance Blockchain",
+     "relation": {
+      "en": "Official Provenance Blockchain account",
+      "zh": "Provenance Blockchain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says quantum exposure is not the same across a blockchain: each cryptographic tool in Provenance does a different job and needs its own response. Its threat model looks at three areas.",
+      "zh": "称区块链各部分面对的量子风险不一样：Provenance 里每种密码工具作用不同，应对也不同；它的风险分析列了三个方面。"
+     },
+     "url": "https://x.com/provenancefdn/status/2131074172369486095",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-09",
+     "who": "Provenance Blockchain",
+     "relation": {
+      "en": "Official Provenance Blockchain account",
+      "zh": "Provenance Blockchain 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says Figure and Provenance are coordinating a planned, phased move to post-quantum cryptography now rather than an emergency hard fork, because the chain records loans, securities and fund interests.",
+      "zh": "称 Figure 和 Provenance 现在就安排分阶段改用抗量子密码，不等到紧急硬分叉；链上记录的是贷款、证券和基金份额。"
+     },
+     "url": "https://x.com/provenancefdn/status/2130796974769147944",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "celestia",
@@ -30819,6 +31196,40 @@
       "zh": "celestia-app PR #8940"
      },
      "supports": "Merged 14 December 2026: the flag \"is `false` by default, and only `x/gov` can change it\"."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Celestia",
+     "relation": {
+      "en": "Official Celestia account",
+      "zh": "Celestia 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says post-quantum signatures are only half the problem for rollups: they take up more data space, and some data-availability designs cannot withstand a quantum computer either, which puts bridges at risk.",
+      "zh": "称抗量子签名只解决 rollup 一半的问题：它更占数据空间，而且有些数据可用性方案也挡不住量子计算机，会连累跨链桥。"
+     },
+     "url": "https://x.com/celestia/status/2133591638144634948",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-04",
+     "who": "Mustafa Al-Bassam",
+     "relation": {
+      "en": "Co-founder of Celestia",
+      "zh": "Celestia 联合创始人"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says the post-quantum move is also about data availability, not only signatures: Ethereum's PeerDAS uses KZG commitments, which rely on pairing-based cryptography, a kind the NSA named that week.",
+      "zh": "称改用抗量子密码不只是换签名，还有数据可用性：以太坊的 PeerDAS 用 KZG 承诺，依赖配对密码，正是 NSA 那周点名的一类。"
+     },
+     "url": "https://x.com/musalbas/status/2128941560498905225",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -31284,6 +31695,40 @@
     "https://github.com/bitcoin-sv/bitcoin-sv/blob/master/README.md",
     "https://bsvblockchain.org/",
     "https://bsvassociation.org/about/"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-22",
+     "who": "BSV Association",
+     "relation": {
+      "en": "Official BSV Association account",
+      "zh": "BSV Association 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Publishes its post-quantum roadmap: hardened scripts, signature templates, libraries, and an open-source wallet in which users can opt into post-quantum outputs.",
+      "zh": "发布抗量子路线图：加固的脚本、签名模板、代码库，以及可以选用抗量子输出的开源钱包。"
+     },
+     "url": "https://x.com/BSVAssociation/status/2135375364289442008",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-09",
+     "who": "BSV Association",
+     "relation": {
+      "en": "Official BSV Association account",
+      "zh": "BSV Association 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "On the quantum headlines: says Bitcoin's cryptography has not been broken, no attack on secp256k1 has been published, and the December warnings named no algorithm and no method; it won't act on claims without evidence.",
+      "zh": "回应量子新闻：称比特币的密码没有被攻破，secp256k1 没有公开的攻击，12 月的警告没说是哪种算法、什么方法；没有证据就不行动。"
+     },
+     "url": "https://x.com/BSVAssociation/status/2130698095302418621",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -33066,6 +33511,24 @@
    },
    "intro_sources": [
     "https://docs.gnosischain.com/about/"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-11-30",
+     "who": "Martin Köppelmann",
+     "relation": {
+      "en": "Co-founder of Gnosis",
+      "zh": "Gnosis 联合创始人"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says quantum risk was always understood to be real, with the timing still debated, and that recent AI research seems to affect some of the proposed solutions but not the ones Ethereum currently favors.",
+      "zh": "称量子风险一直是真实的，只是时间有争议；近期的 AI 研究似乎影响了一部分抗量子方案，但不包括以太坊目前倾向的那些。"
+     },
+     "url": "https://x.com/koeppelmann/status/2127431966794613155",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -34465,6 +34928,24 @@
    },
    "intro_sources": [
     "https://github.com/decred/dcrd/blob/master/README.md"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-03",
+     "who": "Decred",
+     "relation": {
+      "en": "Official Decred account",
+      "zh": "Decred 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says every chain will have to change its cryptography and that its governance was built for such changes. Its coin mixing combines a classical and a post-quantum key exchange, so one still holds if the other breaks.",
+      "zh": "称每条链迟早都要换密码，它的治理就是为此设计的；混币同时用传统和抗量子两种密钥交换，一种被攻破还有另一种。"
+     },
+     "url": "https://x.com/decredproject/status/2128620071320785122",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -35641,8 +36122,8 @@
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in Arweave's documentation or node repository.",
-    "zh": "Arweave 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。"
+    "en": "Arweave's documentation and node repository hold no post-quantum research, roadmap or proposal. Its founder has said on X that a post-quantum hard fork is coming.",
+    "zh": "Arweave 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。创始人在 X 上说过会有一次抗量子硬分叉。"
    },
    "algo": {
     "en": "None",
@@ -35666,8 +36147,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "As of 2026-12-02, no public post-quantum work found. The developer documentation has no mention of quantum, and the node repository has no related code.",
-    "zh": "截至 2026-12-02 未找到公开的抗量子工作。开发者文档未提及「量子」，节点代码库中也没有相关代码。",
+    "text": "As of 2026-12-26, no public post-quantum work found in the documentation or node code. On 12 December founder Sam Williams wrote that a post-quantum hard fork is coming and that he leans toward hash-based signatures for wallets.",
+    "zh": "截至 2026-12-26 未找到公开的抗量子工作（文档和节点代码里都没有）。12 月 12 日创始人 Sam Williams 写道，会有一次抗量子硬分叉，钱包签名倾向用基于哈希的方案。",
     "pq": "core"
    },
    "milestones": [],
@@ -35709,24 +36190,24 @@
    "last_reviewed": "2026-12-23",
    "checks": [
     {
-     "date": "2026-12-02",
+     "date": "2026-12-26",
      "type": "research",
      "grade": "official",
-     "name": "Arweave developer docs index and full text: no mention of quantum",
-     "zh": "Arweave 开发者文档索引和全文：没有提到量子",
+     "name": "Arweave developer docs, full text: no mention of quantum",
+     "zh": "Arweave 开发者文档全文：没有提到量子",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
      },
-     "source_url": "https://docs.arweave.org/developers/llms.txt",
+     "source_url": "https://docs.arweave.org/developers/llms-full.txt",
      "nothing_found": true
     },
     {
-     "date": "2026-12-02",
+     "date": "2026-12-26",
      "type": "code",
      "grade": "primary",
-     "name": "ArweaveTeam/arweave node repository: no post-quantum code or issues",
-     "zh": "ArweaveTeam/arweave 节点代码库：没有抗量子代码或议题",
+     "name": "ArweaveTeam/arweave node repository: no post-quantum code, issue or pull request",
+     "zh": "ArweaveTeam/arweave 节点代码库：没有抗量子代码、议题或 PR",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -35736,7 +36217,7 @@
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-02"
+    "checked": "2026-12-26"
    },
    "intro": {
     "en": "Arweave is an open network for storing data permanently, paying the nodes that keep it. It describes itself as a community-driven ecosystem.",
@@ -35744,6 +36225,24 @@
    },
    "intro_sources": [
     "https://arweave.org/"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-12",
+     "who": "Sam Williams",
+     "relation": {
+      "en": "Founder of Arweave",
+      "zh": "Arweave 创始人"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "Says Arweave needs post-quantum signatures soon, through a hard fork, and leans toward hash-based signatures for wallets over lattice-based ones. Keys have been RSA-4096 since 2018; 0.134% of recent transactions used elliptic curves.",
+      "zh": "称 Arweave 近期需要抗量子签名，会通过硬分叉来做，钱包倾向用基于哈希的签名，不用格密码；2018 年起密钥一直用 RSA-4096，近 5 天 0.134% 的交易用椭圆曲线。"
+     },
+     "url": "https://x.com/samecwilliams/status/2131803251028697140",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -35951,6 +36450,24 @@
    "intro_sources": [
     "https://github.com/akash-network/node/blob/main/README.md",
     "https://akash.network/docs/getting-started/what-is-akash/"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-03",
+     "who": "Greg Osuri",
+     "relation": {
+      "en": "Co-founder of Akash Network",
+      "zh": "Akash Network 联合创始人"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Expects all major crypto infrastructure to be post-quantum by the middle of 2027, and worries more about quantum risk outside crypto, such as in traditional banking.",
+      "zh": "预计到 2027 年年中，主要的加密基础设施都会改用抗量子密码；更担心加密行业以外的系统，比如传统银行。"
+     },
+     "url": "https://x.com/gregosuri/status/2128621694260826578",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -37058,6 +37575,24 @@
    "intro_sources": [
     "https://github.com/fetchai/fetchd/blob/master/README.md",
     "https://network.fetch.ai/docs"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-21",
+     "who": "ASI Alliance",
+     "relation": {
+      "en": "Official account of the ASI Alliance, whose token is FET",
+      "zh": "ASI 联盟官方号，FET 是它的代币"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says the mainnet of ASI Chain, a new chain, will launch with post-quantum protection of transactions, blocks and node connections from its first block, and presents the paper that explains the design.",
+      "zh": "称正在做的新链（ASI Chain）从主网第一个区块起就有抗量子保护，覆盖交易、区块和节点连接，并介绍讲这套设计的论文。"
+     },
+     "url": "https://x.com/ASI_Alliance/status/2135114657736097891",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -38882,6 +39417,24 @@
       "zh": "节点钱包：默认地址类型"
      },
      "supports": "wallet.h: the default address type is BECH32, a classical one."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-11-20",
+     "who": "Q-BitX",
+     "relation": {
+      "en": "Official Q-BitX account",
+      "zh": "Q-BitX 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says Q-BitX uses post-quantum Dilithium signatures and that Core v0.4.0 brings major wallet improvements after code audits and testing.",
+      "zh": "称 Q-BitX 用抗量子的 Dilithium 签名；Core v0.4.0 经过代码审计和测试，对钱包做了重要改进。"
+     },
+     "url": "https://x.com/qbxprotocol/status/2123881696147931211",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -40977,6 +41530,24 @@
      },
      "supports": "\"We're aiming to have the major pieces in place by 2029\"."
     }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-03",
+     "who": "Nimiq",
+     "relation": {
+      "en": "Official Nimiq account",
+      "zh": "Nimiq 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says it is giving post-quantum work a higher priority after recent advice from authorities and experts, and points to its blog series on the road to post-quantum security.",
+      "zh": "称在官方机构和专家近期的建议之后，提高了抗量子工作的优先级，并给出介绍抗量子路线的系列文章。"
+     },
+     "url": "https://x.com/nimiq/status/2128524029971607872",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -41845,7 +42416,25 @@
      "since_source": "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/"
     }
    ],
-   "pq_code": "none"
+   "pq_code": "none",
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Sonic Labs",
+     "relation": {
+      "en": "Official Sonic Labs account",
+      "zh": "Sonic Labs 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says Sonic can adopt quantum-resistant signatures without redesigning its consensus: validator signatures will change, stronger account protection is planned, and the consensus logic stays the same.",
+      "zh": "称 Sonic 换用抗量子签名不用重新设计共识：验证节点的签名会换，账户也计划加强保护，共识逻辑不变。"
+     },
+     "url": "https://x.com/SonicLabs/status/2133670682328441029",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "neo",
@@ -42668,6 +43257,24 @@
      },
      "supports": "The folder ends at MIP-0009 on 25 December 2026; none is about post-quantum cryptography."
     }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-11",
+     "who": "Mina Protocol",
+     "relation": {
+      "en": "Official Mina Protocol account",
+      "zh": "Mina Protocol 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says o1Labs has reordered Mina's development roadmap and brought forward the upgrades that prepare it for post-quantum security.",
+      "zh": "称 o1Labs 调整了 Mina 的开发顺序，把为抗量子做准备的升级提前。"
+     },
+     "url": "https://x.com/MinaProtocol/status/2131450139806204073",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -43124,7 +43731,25 @@
    "agility_note": {
     "en": "Each address can be spent by ML-DSA-44 or by its backup SLH-DSA key.",
     "zh": "每个地址可以用 ML-DSA-44 花费，也可以用备用的 SLH-DSA 密钥花费。"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-25",
+     "who": "easyBTX",
+     "relation": {
+      "en": "easyBTX, wallet and node software for BTX by another team",
+      "zh": "easyBTX：别的团队做的 BTX 钱包和节点软件"
+     },
+     "role": "community",
+     "type": "release",
+     "summary": {
+      "en": "Says shared BTX wallets with post-quantum signatures, for 2 to 8 people, are in version 0.8.0 of its key software qID: each person makes a key file, and the files together form one wallet with one address.",
+      "zh": "称自家密钥软件 qID 0.8.0 加入 BTX 多人钱包，用抗量子签名，2 到 8 人共用：每人生成一份密钥文件，合成一个钱包、一个地址。"
+     },
+     "url": "https://x.com/easybtx/status/2136479405408993555",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "midstate",
@@ -43344,7 +43969,25 @@
      "en": "Block data was found only on the project’s own node; the developer is pseudonymous.",
      "zh": "区块数据只在项目自己的节点上找到；开发者匿名。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-07",
+     "who": "Midstate",
+     "relation": {
+      "en": "Account named on Midstate's wallet page",
+      "zh": "Midstate 钱包网页上写的账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says Midstate has been quantum resistant from genesis and uses hash-based signatures only, which it calls the simplest assumptions.",
+      "zh": "称 Midstate 从创世起就抗量子，只用基于哈希的签名，并称这样依据的假设最简单。"
+     },
+     "url": "https://x.com/cypherpunkgold/status/2130074692220494323",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "naoris",
@@ -44110,8 +44753,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read by hand on 24 December 2026: block 4,004,406.",
-     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 人工读到第 4,004,406 个区块。"
+     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read there on 24 December 2026: block 4,004,406.",
+     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 在浏览器里读到第 4,004,406 个区块。"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://midnight.subscan.io/block",
@@ -44145,6 +44788,40 @@
       "zh": "MIP 的 PR #494"
      },
      "supports": "Merged 2026-12-20; it leaves unchanged \"the scope, which is note delivery only\"."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-05",
+     "who": "Midnight",
+     "relation": {
+      "en": "Official Midnight account",
+      "zh": "Midnight 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Moves its year-end keynote from 15 December to January, citing the NSA's post-quantum guidance, and names Nightstream, a post-quantum zero-knowledge proving system it is developing.",
+      "zh": "因 NSA 的抗量子指引，把年终发布会从 12 月 15 日推到 1 月；提到正在开发的抗量子零知识证明系统 Nightstream。"
+     },
+     "url": "https://x.com/MidnightNtwrk/status/2129276788261941579",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-04",
+     "who": "Midnight",
+     "relation": {
+      "en": "Official Midnight account",
+      "zh": "Midnight 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says ownership in Midnight's shielded ledger already rests on hash-based structures, and that work is underway to move note encryption, transaction signatures and proofs to post-quantum standards.",
+      "zh": "称隐私账本里的所有权本来就靠哈希结构；票据加密、交易签名和证明正在换成抗量子标准。"
+     },
+     "url": "https://x.com/MidnightNtwrk/status/2128902187082293635",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -44355,7 +45032,7 @@
      }
     },
     {
-     "date": "2026-12-18",
+     "date": "2026-12-17",
      "type": "mainnet",
      "grade": "official",
      "name": "Circle's PQ Registry went live on Arc mainnet: an account can record a post-quantum public key (we read the contract's code on mainnet on 2026-12-24). It does not change how a transaction is signed, and Circle says it does not protect funds.",
@@ -44371,7 +45048,10 @@
      "news": {
       "en": "Arc accounts can record a quantum-resistant public key in Circle's registry; signing is unchanged.",
       "zh": "Arc 账户可以在 Circle 的登记处登记抗量子公钥；签名方式不变。"
-     }
+     },
+     "extra_sources": [
+      "https://x.com/circle/status/2133636171234521216"
+     ]
     }
    ],
    "searched": [
@@ -44449,7 +45129,7 @@
    },
    "stage_label": "Proposal",
    "latest_step": {
-    "date": "2026-12-18",
+    "date": "2026-12-17",
     "text": "Circle's PQ Registry went live on Arc mainnet: an account can record a post-quantum public key (we read the contract's code on mainnet on 2026-12-24). It does not change how a transaction is signed, and Circle says it does not protect funds.",
     "zh": "Circle 的 PQ Registry 在 Arc 主网上线：账户可以登记一个抗量子公钥（2026-12-24 我们在主网上读到了合约代码）。它不改变交易的签名方式；Circle 写明它不保护资金。",
     "pq": "core",
@@ -44487,6 +45167,24 @@
       "zh": "抗量子验证预编译的接口"
      },
      "supports": "The SLH-DSA-SHA2-128s verification function that contracts can call. It is not a way to sign transactions."
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Arc",
+     "relation": {
+      "en": "Official Arc account",
+      "zh": "Arc 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Says PQ Registry is live on Arc: wallet and custody teams can link an existing address to a post-quantum key in a timestamped onchain record without moving funds. Circle and others may use it as evidence of ownership.",
+      "zh": "称 PQ Registry 已在 Arc 上线：钱包和托管方可以给现有地址登记一把抗量子密钥，不用转移资金；以后要找回时，Circle 等可以拿它当所有权的证据。"
+     },
+     "url": "https://x.com/arc/status/2133638767093354874",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -44801,6 +45499,40 @@
     {
      "label": "TIP-1190: today's key types are secp256k1, P-256 and WebAuthn (passkeys)",
      "url": "https://github.com/tempoxyz/tempo/blob/a1c1678f7df7dfa1865928280811ea83d3f7dc6b/tips/tip-1190.md"
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-23",
+     "who": "Tempo",
+     "relation": {
+      "en": "Official Tempo account",
+      "zh": "Tempo 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says users can already switch keys on Tempo with Configurable Accounts, and that post-quantum keys are scheduled to reach mainnet on 12 January.",
+      "zh": "称现在就能用可配置账户更换密钥；抗量子密钥定于 1 月 12 日上主网。"
+     },
+     "url": "https://x.com/tempo/status/2135797923766300821",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-21",
+     "who": "Tempo",
+     "relation": {
+      "en": "Official Tempo account",
+      "zh": "Tempo 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Opens a page that tracks its post-quantum roadmap: Configurable Accounts are on mainnet, post-quantum keys and private-zone deposits are due in January 2027, and consensus in Q1 2027.",
+      "zh": "上线抗量子进度页：可配置账户已在主网；抗量子密钥和隐私区存款定在 2027 年 1 月，共识定在第一季度。"
+     },
+     "url": "https://x.com/tempo/status/2135114106088861820",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -45325,6 +46057,24 @@
      },
      "supports": "Merged 2026-12-17: a post-quantum verification precompile at 0x64000B, \"behind ToBeEnabled\"."
     }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-19",
+     "who": "IoTeX",
+     "relation": {
+      "en": "Official IoTeX account",
+      "zh": "IoTeX 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Describes its post-quantum design, all hash-based: XMSS for signing blocks, SLH-DSA keys above it as the delegates' root keys, and an optional SLH-DSA shelter for staked IOTX.",
+      "zh": "介绍自己的抗量子设计，都基于哈希：出块用 XMSS 签名，代表节点的根密钥用 SLH-DSA；质押的 IOTX 可以选用 SLH-DSA 保护。"
+     },
+     "url": "https://x.com/iotex_io/status/2134145850255483377",
+     "checked": "2026-12-26"
+    }
    ]
   },
   {
@@ -45552,7 +46302,25 @@
      "en": "Casper showed quantum-resistant account migration on a devnet.",
      "zh": "Casper 在开发网演示抗量子账户迁移。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-21",
+     "who": "Casper Network",
+     "relation": {
+      "en": "Official Casper Network account",
+      "zh": "Casper Network 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says its Quantum DevNet already runs one-click post-quantum migration in Casper Wallet, and that mainnet is targeted for the first quarter of 2027.",
+      "zh": "称在 Quantum DevNet 上已能用 Casper Wallet 一键换成抗量子密钥，主网目标是 2027 年第一季度。"
+     },
+     "url": "https://x.com/Casper_Network/status/2135027525701058901",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "syscoin",
@@ -45739,7 +46507,41 @@
      "en": "Syscoin put quantum-resistant payments into a 6.0.0 pull request.",
      "zh": "Syscoin 把抗量子支付放进 6.0.0 版本的 PR。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-10-30",
+     "who": "Syscoin",
+     "relation": {
+      "en": "Official Syscoin account",
+      "zh": "Syscoin 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says its post-quantum work started early, and names hash-based data availability and finality signed by post-quantum Sentry Nodes.",
+      "zh": "称抗量子工作很早就开始了，提到基于哈希的数据可用性，以及由抗量子的 Sentry Nodes 给终局性签名。"
+     },
+     "url": "https://x.com/syscoin/status/2116035693369753606",
+     "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-10-08",
+     "who": "Syscoin",
+     "relation": {
+      "en": "Official Syscoin account",
+      "zh": "Syscoin 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says wallets on its UTXO side can use each address only once, and that its EVM layer, NEVM, will get precompiles that make post-quantum signatures fast enough for everyday users.",
+      "zh": "称 UTXO 这边的钱包可以让地址只用一次；EVM 层 NEVM 会加预编译合约，让抗量子签名快到普通用户日常能用。"
+     },
+     "url": "https://x.com/syscoin/status/2108262651411509340",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "firo",
@@ -45977,7 +46779,25 @@
      "en": "Firo's team estimates quantum-resistant transparent addresses in 3 to 4 months and a quantum-resistant Spark by the end of 2027.",
      "zh": "Firo 团队估计 3 至 4 个月内做出抗量子透明地址，2027 年底前换上抗量子版 Spark。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-21",
+     "who": "Firo",
+     "relation": {
+      "en": "Official Firo account",
+      "zh": "Firo 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Asks the community for feedback on Reuben Yap's forum post about Firo's post-quantum plans and a move to P-384 cryptography.",
+      "zh": "请社区讨论 Reuben Yap 在论坛发布的说明：Firo 的抗量子计划，以及换用 P-384 曲线。"
+     },
+     "url": "https://x.com/firoorg/status/2135103237221216284",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "nexa",
@@ -46187,7 +47007,25 @@
      "en": "Nexa's roadmap lists quantum-resistant signatures on testnet, then mainnet.",
      "zh": "Nexa 路线图列出抗量子签名先测试网后主网。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Nexa",
+     "relation": {
+      "en": "Official Nexa account",
+      "zh": "Nexa 官方号"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Presents chief scientist Peter Rizun's hardware acceleration project, Blitz: post-quantum SHRINCS signatures on an FPGA chip of the 5-dollar class.",
+      "zh": "介绍首席科学家 Peter Rizun 的硬件加速项目 Blitz：在 5 美元级别的 FPGA 芯片上做抗量子签名 SHRINCS。"
+     },
+     "url": "https://x.com/NexaMoney/status/2133653541969690800",
+     "checked": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "core-dao",
@@ -46517,7 +47355,25 @@
      "en": "Qubic announced a move to quantum-resistant cryptography.",
      "zh": "Qubic 宣布将转向抗量子密码。"
     }
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-06",
+     "who": "Qubic",
+     "relation": {
+      "en": "Official Qubic account",
+      "zh": "Qubic 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says it is preparing to move to post-quantum cryptography, and that every holder will have to migrate once full instructions are out.",
+      "zh": "称正在准备改用抗量子密码；完整说明发布后，所有持币人都要迁移。"
+     },
+     "url": "https://x.com/_Qubic_/status/2129583464261341536",
+     "checked": "2026-12-26"
+    }
+   ]
   }
  ],
  "not_listed_reasons": {

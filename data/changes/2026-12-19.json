@@ -2,7 +2,7 @@
  "date": "2026-12-19",
  "kind": "corrections",
  "version": "0.7.21",
- "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Not written by the patrol.",
  "title": {
   "en": "Kaspa, Solana, Cardano, Verona and XRP Ledger status; Bitcoin signature table",
   "zh": "Kaspa、Solana、Cardano、Verona 和 XRP Ledger 的状态；比特币签名明细"

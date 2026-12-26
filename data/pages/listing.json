@@ -157,8 +157,8 @@
     },
     {
      "p": {
-      "en": "When the tests are met and we have checked them, the project is listed. A project still short after 90 days pending listing is checked once more by a person; a project is not removed for being short, only for the reasons under Removal.",
-      "zh": "通过检验、复查过，转为正式收录。待收录满 90 天仍没通过，由人再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
+      "en": "When the tests are met and we have checked them, the project is listed. A project still short after 90 days pending listing is checked once more against the three tests; a project is not removed for being short, only for the reasons under Removal.",
+      "zh": "通过检验、复查过，转为正式收录。待收录满 90 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
      }
     }
    ]
@@ -178,8 +178,8 @@
     },
     {
      "p": {
-      "en": "A listed project leaves the main table only by a person's decision, recorded in data/removed.json with the date, the reason and the source, and only when: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) fraud is found. A project that hits a decline rule is removed the same day. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
-      "zh": "已收录的项目只有经人工决定才会移出主表，并记入 data/removed.json（日期、原因、出处），且只限三种情形：（a）连续 30 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）发现欺诈。触犯直接拒绝规则的项目当天移出。动态页记录事实和出处，旧地址显示一条简短说明，不报错。"
+      "en": "A listed project leaves the main table only when one of these is confirmed at its source, and data/removed.json records the date, the reason and the source: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) fraud is found. A project that hits a decline rule is removed the same day. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
+      "zh": "已收录的项目只有出现下面三种情形之一、并对照出处核实后，才会移出主表，并记入 data/removed.json（日期、原因、出处）：（a）连续 30 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）发现欺诈。触犯直接拒绝规则的项目当天移出。动态页记录事实和出处，旧地址显示一条简短说明，不报错。"
      }
     }
    ]
@@ -198,8 +198,8 @@
        "zh": "当场：机器人自动回复一次，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 90 天），并给出验证语。初查只写事实，不做结论。你编辑提交内容或追评补了新链接，更新的是这一条回复，不会重发。"
       },
       {
-       "en": "Every day we read new submissions. A person replies within 2 days, and a decision usually comes within 3 days.",
-       "zh": "每天我们都会看新的提交。2 天内有人回复，一般 3 天内出结果。"
+       "en": "Every day we read new submissions. You get a reply within 2 days, and a decision usually comes within 3 days.",
+       "zh": "每天我们都会看新的提交。2 天内回复，一般 3 天内出结果。"
       },
       {
        "en": "You get one reply with the result: listed, pending listing (with what is missing) or declined (with the rule and the page link). After that you hear from us again only if the status changes later: moved up to listed, or removed. We do not chase for missing material and we do not close an issue for waiting.",

@@ -2,7 +2,7 @@
  "date": "2026-12-24",
  "kind": "corrections",
  "version": "0.7.33",
- "about": "Seven chains added on 2026-12-24, each read at its source, and facts from that morning's news on seven chains. Written by hand, not by the patrol.",
+ "about": "Seven chains added on 2026-12-24, each read at its source, and facts from that morning's news on seven chains. Not written by the patrol.",
  "title": {
   "en": "Seven chains added: IoTeX at stage 2; Casper, Syscoin, Firo, Nexa, Core and Qubic at stage 1",
   "zh": "新增 7 条链：IoTeX 在阶段 2，Casper、Syscoin、Firo、Nexa、Core、Qubic 在阶段 1"

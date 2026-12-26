@@ -1,5 +1,5 @@
 {
- "about": "Daily probes of the signal that would move each chain at stage 2, 3 or 4 to its next stage, or switch its post-quantum option off (scripts/stage_triggers.py, run by the patrol). A probe that fires opens one issue for a person to re-read the chain under docs/stages.md; nothing changes on the site by itself. \"holds\" (every stage 3 chain) names the test network the rating rests on, with reads that must stay true; when one is false or the network does not answer three reads, the patrol opens an issue that day. After the data is updated, replace the probe with the next signal. Written 2026-12-22; every probe was read that day and none fired.",
+ "about": "Daily probes of the signal that would move each chain at stage 2, 3 or 4 to its next stage, or switch its post-quantum option off (scripts/stage_triggers.py, run by the patrol). A probe that fires opens one issue, and the chain is read again under docs/stages.md; nothing changes on the site by itself. \"holds\" (every stage 3 chain) names the test network the rating rests on, with reads that must stay true; when one is false or the network does not answer three reads, the patrol opens an issue that day. After the data is updated, replace the probe with the next signal. Written 2026-12-22; every probe was read that day and none fired.",
  "chains": {
   "aere-network": {
    "probes": [
@@ -1349,7 +1349,7 @@
    ]
   },
   "nexa": {
-   "none": "The node code is on GitLab, which the patrol cannot read; the roadmap page carries no field that marks the testnet item as done. Read by hand with the official news."
+   "none": "The node code is on GitLab, which the patrol cannot read; the roadmap page carries no field that marks the testnet item as done. Read with the official news."
   },
   "core-dao": {
    "probes": [

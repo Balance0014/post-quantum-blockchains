@@ -108,7 +108,7 @@ def main():
     args = ap.parse_args()
     timeline = json.loads(TIMELINE.read_text(encoding='utf-8'))
     cand = json.loads(CANDIDATES.read_text(encoding='utf-8')) if CANDIDATES.exists() else {
-        'about': 'New official documents the weekly watch (scripts/official_watch.py) found, waiting for a person to review. '
+        'about': 'New official documents the daily watch (scripts/official_watch.py) found, waiting to be checked against the original. '
                  'Nothing here is on the website. After checking a candidate against the original, add it to '
                  'data/authority-timeline.json (and its Chinese labels to data/authority-timeline-labels.json) or move its '
                  'url to dismissed, then delete it from candidates.',
