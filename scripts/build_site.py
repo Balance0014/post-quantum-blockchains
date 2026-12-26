@@ -97,11 +97,12 @@ def add_csp(page, analytics, connect=()):
 
 # 0.7.44: the three fonts are files of the site, named in the page itself. As a stylesheet of Google's that came after the first paint they
 # made an iPhone draw the page, take every word away for 0.1 to 0.2 s and draw it again (measured on video in WebKit; Chromium and Firefox did
-# not). "optional": a font that is not there at once is left for the next page, so no text moves. The ranges are those of Google's own cut.
+# not). "optional": a font that is not there at once is left for the next page, so no text moves. The ranges are those of Google's own cut,
+# less the dagger (U+2020): it stands on most pages, and for that one mark a phone fetched the 85 KB of latin-ext before its first paint.
 FONT_DIR = ROOT / 'scripts' / 'site' / 'fonts'
 FONT_FACES = [('Inter', 'Inter', '400 600'), ('JetBrains Mono', 'JetBrainsMono', '500 600'), ('Space Grotesk', 'SpaceGrotesk', '500 600')]
 FONT_RANGES = {'latin': 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
-               'latin-ext': 'U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'}
+               'latin-ext': 'U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'}
 
 
 def font_files():
