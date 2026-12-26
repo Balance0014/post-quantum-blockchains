@@ -4745,6 +4745,34 @@
      "quote": "// burn the default denom fees"
     }
    ]
+  },
+  "lmeow": {
+   "name": "LMEOW",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoW",
+   "consensus_detail": "Scrypt proof of work; merged mining with other Scrypt chains, such as Litecoin, since block 1,380",
+   "supply_cap": 91895015078,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "9,999 LMEOW per block, halving every 2,100,000 blocks; 50 billion were made in block 0.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L26",
+     "quote": "Mined with Scrypt."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L70",
+     "quote": "91,895,015,078.58393146 LMEOW"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L34",
+     "quote": "Fees go to the miner of the block."
+    }
+   ]
   }
  }
 }

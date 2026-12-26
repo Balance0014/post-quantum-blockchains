@@ -4,13 +4,23 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.44 — December 26, 2026
 
-Three chains join the list at stage 1: Waves, DigiByte and Ergo. Two more are pending listing, Secret Network and MANTRA Chain. Fifty-eight chains were read again against their sources: 101 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Fifty-eight chains were read again against their sources: 101 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+
+**The first screen of a phone**
+
+- The question, the search box and one large number: how many of the chains here offer post-quantum signatures on mainnet. Its whole line opens those chains.
+- Five coins stand under the search box, one press from their pages. The six stages are a list of rows under the first screen.
+- The switch between dark and light is the last line of the menu.
+
+**Fonts**
+
+- In Safari, every word of a page could vanish for a moment on a first visit, when the fonts arrived from Google. A page now takes its fonts from the site itself. Only a picture drawn in the browser still asks Google for them.
 
 **Chains**
 
 - Waves checks post-quantum signatures only on Stagenet, its developers' network, where we found no way to get test coins and no transaction since the rule was switched on. It is at stage 1.
 - DigiByte has a draft plan and a research blueprint. A core developer of Ergo proposed a hash-based signature. Neither has code for its main network.
-- Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code.
+- Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code, LMEOW because its mainnet is three days old.
 - Several pages now say what a holder can lose by switching too early or without a new backup, among them Nexus, ZETAPHY, Splendor Quantum, Algorand, Aptos and NEAR.
 - QuantumCoin's page said the reverse of how its two signatures protect an account: both must be broken to forge a transfer.
 

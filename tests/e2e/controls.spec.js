@@ -366,7 +366,7 @@ test('English headings never break inside "post-quantum"; the size chart\'s note
         for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.data.matchAll(/post-quantum/gi)) {
           const g = document.createRange();
           g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length);
-          if (new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size > 1) out.push(h.textContent.trim());
+          if ([...g.getClientRects()].map((q) => q.top).sort((x, y) => x - y).filter((y, i, a) => !i || y - a[i - 1] > 4).length > 1) out.push(h.textContent.trim());
         }
         return out;
       })), `/${p}`).toEqual([]);
