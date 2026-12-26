@@ -55,7 +55,19 @@
     "zh": "ECDSA 或 Schnorr（secp256k1）",
     "en": "ECDSA or Schnorr (secp256k1)"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-04-14",
+    "by": {
+     "zh": "BIP-361 的六位作者（草案）",
+     "en": "The six authors of BIP-361 (draft)"
+    },
+    "zh": "提议分两步停用旧签名：先禁止往量子计算机能攻破的地址转币，再过两年，只凭 ECDSA 或 Schnorr 签名就转不出币，要走救援办法。没有启用日期。",
+    "en": "They propose to retire the old signatures in two steps: first no payments to addresses a quantum computer could break, then, two years later, no spending with ECDSA or Schnorr alone, only through a rescue method. No activation date is set.",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+   }
+  ]
  },
  "ethereum": {
   "today": {
@@ -1182,7 +1194,19 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-12-17",
+    "by": {
+     "zh": "Dash Core 开发者（DIP 草案）",
+     "en": "Dash Core developers (draft DIP)"
+    },
+    "zh": "提议启用后，超过 100 DASH 的一笔币不能只凭 ECDSA 签名花费；部分主节点押金例外。没有启用日期。",
+    "en": "They propose that, once active, a coin of more than 100 DASH cannot be spent with an ECDSA signature alone; some masternode collateral is exempt. No activation date is set.",
+    "url": "https://github.com/dashpay/dips/pull/212"
+   }
+  ]
  },
  "kaspa": {
   "today": {
@@ -1337,7 +1361,19 @@
     "zh": "Ed25519",
     "en": "Ed25519"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-12-07",
+    "by": {
+     "zh": "CIP 草案「Legacy Signature Retirement」的作者",
+     "en": "Authors of the draft CIP \"Legacy Signature Retirement\""
+    },
+    "zh": "提议由链上治理定一个截止日，至少提前一年通知；截止后，只凭 Ed25519 签名转不出币，主人另有找回办法。草案没有定日期。",
+    "en": "They propose that on-chain governance set a deadline with at least one year of notice. After it, an Ed25519 signature alone would not spend; owners would have a recovery method. The draft sets no date.",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1347"
+   }
+  ]
  },
  "near": {
   "today": {
@@ -1587,7 +1623,19 @@
     "zh": "Ed25519",
     "en": "Ed25519"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-06-09",
+    "by": {
+     "zh": "Stellar 发展基金会",
+     "en": "Stellar Development Foundation"
+    },
+    "zh": "计划以后停止接受 Ed25519 签名；时间看量子计算的进展和生态准备情况，要征求社区意见。账户可以加抗量子签名者，地址不变。",
+    "en": "It plans to stop accepting Ed25519 signatures later; the date depends on quantum progress and readiness, with community input. Accounts would add a post-quantum signer and keep their address.",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+   }
+  ]
  },
  "ton": {
   "today": {
@@ -2037,7 +2085,19 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-12-12",
+    "by": {
+     "zh": "Stacks Labs 工程师（SIP 草案）",
+     "en": "Stacks Labs engineers (draft SIP)"
+    },
+    "zh": "草案写明：原有账户不会自动变成抗量子账户，用户应趁 ECDSA 密钥还安全时，把资产迁到新地址。草案还没有通过。",
+    "en": "The draft says that existing accounts do not become post-quantum by themselves, and that users should migrate to a new address while their ECDSA keys are still secure. It is not adopted.",
+    "url": "https://github.com/stacksgov/sips/pull/287"
+   }
+  ]
  },
  "whitechain": {
   "today": {
@@ -2213,7 +2273,19 @@
   "signs": {
    "en": "ML-DSA-65",
    "zh": "ML-DSA-65"
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-11-13",
+    "by": {
+     "zh": "Splendor Labs",
+     "en": "Splendor Labs"
+    },
+    "zh": "宣布旧链 2691 上的 SPLD 会按 1:1 换到 Splendor Quantum，从官方桥公布那天起有 90 天。桥还没有开放；它要求持币人在此之前不要销毁或转出代币。",
+    "en": "It announced that SPLD on the old chain 2691 will move 1:1 to Splendor Quantum within 90 days of the official bridge going live. The bridge is not open; until then it asks holders not to burn or send tokens.",
+    "url": "https://splendor.org/news/splendor-quantum-migration"
+   }
+  ]
  },
  "qbit": {
   "today": {
@@ -2605,7 +2677,19 @@
     "zh": "ECDSA（P-256）",
     "en": "ECDSA (P-256)"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-12-04",
+    "by": {
+     "zh": "Celestia 官方博客",
+     "en": "Celestia, on its blog"
+    },
+    "zh": "计划从 v14（2027 年第三季度）起不再新建 ECDSA 账户，并加入冻结现有 ECDSA 账户的功能；强制迁移暂不做，等有必要的指引再说。",
+    "en": "It plans to stop new ECDSA accounts from v14 (Q3 2027) and to add a way to freeze existing ones. A forced migration is put off until guidance says it is needed.",
+    "url": "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/"
+   }
+  ]
  },
  "bittorrent-chain": {
   "today": {
@@ -2770,7 +2854,19 @@
     "zh": "Sr25519 或 ECDSA（P-256）",
     "en": "Sr25519 or ECDSA (P-256)"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-07-27",
+    "by": {
+     "zh": "Sei 团队（SIP-5）",
+     "en": "The Sei team (SIP-5)"
+    },
+    "zh": "规定链上治理以后可以定一个区块：从那时起，EVM 账户不能再用传统签名发交易，没绑定抗量子密钥的账户也发不了。区块还没有定。",
+    "en": "It lets governance set a block after which EVM accounts can no longer send transactions with classical signatures; an account without a bound post-quantum key could not send any. No block is set.",
+    "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
+   }
+  ]
  },
  "plasma": {
   "today": {
@@ -4275,7 +4371,19 @@
     "zh": "ECDSA（secp256k1）；Spark 花费用零知识证明",
     "en": "ECDSA (secp256k1); Spark spends use zero-knowledge proofs"
    }
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-12-21",
+    "by": {
+     "zh": "Firo 团队",
+     "en": "The Firo team"
+    },
+    "zh": "计划 2027 年第一季度末前，把 Spark 里的币经透明地址迁到新的 P-384 池；P-384 不抗量子。团队还建议留一个紧急开关，风险大时可以强制迁移。",
+    "en": "It plans to move coins in Spark through transparent addresses into a new P-384 pool by the end of Q1 2027; P-384 is not quantum-resistant. It also recommends an emergency switch that could force a migration.",
+    "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597"
+   }
+  ]
  },
  "nexa": {
   "today": {
