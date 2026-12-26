@@ -9299,8 +9299,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Raqcoin's mainnet transfers are signed with multivariate Rainbow keys by default; UOV has been an option since 1 February 2023.",
-    "zh": "主网每笔转账默认用 Rainbow 签名；2023-02-01 起也可选 UOV。"
+    "en": "On Raqcoin's mainnet, new keys use Rainbow by default; UOV is optional since 1 February 2023. Keys with the older Rainbow parameters are still accepted.",
+    "zh": "主网上，新密钥默认用 Rainbow 签名，2023-02-01 起也可选 UOV；旧参数的 Rainbow 密钥仍被接受。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-18",
@@ -9695,7 +9695,7 @@
      "en": "Key parameter guide",
      "zh": "密钥参数说明"
     },
-    "supports": "Key parameter guide: Rainbow Compressed SL1 (configuration 274) is the default, with optional UOV configurations."
+    "supports": "Key parameter guide: Rainbow Compressed SL1 (configuration 274) is the default, with optional UOV configurations. src/key.cpp L112 at the same commit: a key with the old parameters is checked with no height condition."
    },
    "listing": {
     "status": "watch",
@@ -40386,8 +40386,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "PQCH is a Bitcoin Core fork with its own genesis on 2026-11-27, whose consensus rejects classical outputs and whose wallet creates only post-quantum P2MR addresses.",
-    "zh": "PQCH 是 Bitcoin Core 的分叉，2026-11-27 自己创世：共识层拒绝经典输出，钱包只生成抗量子 P2MR 地址。"
+    "en": "Since genesis on 27 November 2026, PQCH rejects classical outputs. A normal wallet spend needs ML-DSA-44 and Schnorr signatures together; a recovery path uses SLH-DSA alone.",
+    "zh": "2026-11-27 创世起，PQCH 的共识层拒绝经典输出。钱包平时花费要 ML-DSA-44 和 Schnorr 两个签名一起，恢复路径只用 SLH-DSA。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-27",
@@ -40523,6 +40523,14 @@
     {
      "label": "interpreter.cpp: the script interpreter verifies ML-DSA-44 and SLH-DSA-SHA2-128s signatures",
      "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1750-L1756"
+    },
+    {
+     "label": "p2mr.cpp: a normal wallet spend checks a Schnorr and an ML-DSA-44 signature",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/p2mr.cpp#L190-L193"
+    },
+    {
+     "label": "p2mr.cpp: the recovery path checks an SLH-DSA signature only",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/p2mr.cpp#L195-L200"
     }
    ],
    "algo_note": {
@@ -40607,8 +40615,8 @@
    },
    "basis_parts": [
     {
-     "en": "PQCH is a Bitcoin Core fork with its own genesis on 2026-11-27,",
-     "zh": "PQCH 是 Bitcoin Core 的分叉，2026-11-27 自己创世：",
+     "en": "Since genesis on 27 November 2026,",
+     "zh": "2026-11-27 创世起，",
      "url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
      "label": {
       "en": "PQCH release v1.0.0",
@@ -40617,8 +40625,8 @@
      "supports": "Release v1.0.0: mainnet genesis on 27 November 2026, 23:00 UTC."
     },
     {
-     "en": "whose consensus rejects classical outputs",
-     "zh": "共识层拒绝经典输出，",
+     "en": "PQCH rejects classical outputs.",
+     "zh": "PQCH 的共识层拒绝经典输出。",
      "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
      "label": {
       "en": "Mainnet parameters: PQRulesHeight",
@@ -40627,14 +40635,24 @@
      "supports": "Mainnet parameters: classical output types are rejected from height 0 (PQRulesHeight)."
     },
     {
-     "en": "and whose wallet creates only post-quantum P2MR addresses.",
-     "zh": "钱包只生成抗量子 P2MR 地址。",
-     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3831",
+     "en": "A normal wallet spend needs ML-DSA-44 and Schnorr signatures together;",
+     "zh": "钱包平时花费要 ML-DSA-44 和 Schnorr 两个签名一起，",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/p2mr.cpp#L190-L193",
      "label": {
-      "en": "Wallet code: new addresses",
-      "zh": "钱包代码：新地址"
+      "en": "Address code: normal spend",
+      "zh": "地址代码：平时花费"
      },
-     "supports": "Wallet code: new addresses are P2MR."
+     "supports": "HybridLeaf: the script checks a Schnorr signature and an ML-DSA-44 signature."
+    },
+    {
+     "en": "a recovery path uses SLH-DSA alone.",
+     "zh": "恢复路径只用 SLH-DSA。",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/p2mr.cpp#L195-L200",
+     "label": {
+      "en": "Address code: recovery path",
+      "zh": "地址代码：恢复路径"
+     },
+     "supports": "RecoveryLeaf: the script checks an SLH-DSA signature only."
     }
    ]
   },
