@@ -21164,8 +21164,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Claims that Hedera is \"quantum-resistant\" refer to its hash functions; account keys and transaction signatures are not post-quantum.",
-    "zh": "「Hedera 抗量子」的说法指的是它的哈希函数；账户密钥和交易签名并不抗量子。"
+    "en": "Statements about quantum resistance on Hedera refer to its hash functions; account keys and transaction signatures are not post-quantum.",
+    "zh": "关于 Hedera 抗量子的说法，指的是它的哈希函数；账户密钥和交易签名用的不是抗量子算法。"
    },
    "four": {
     "today": {
@@ -21173,12 +21173,12 @@
      "zh": "协议层没有：Hedera 账户用 Ed25519 或 ECDSA secp256k1 密钥，Hedera 官方也说两者都不抗量子。"
     },
     "watch": {
-     "en": "Claims that Hedera is \"quantum-resistant\" refer to its hash functions; account keys and transaction signatures are not post-quantum.",
-     "zh": "「Hedera 抗量子」的说法指的是它的哈希函数；账户密钥和交易签名并不抗量子。"
+     "en": "Statements about quantum resistance on Hedera refer to its hash functions; account keys and transaction signatures are not post-quantum.",
+     "zh": "关于 Hedera 抗量子的说法，指的是它的哈希函数；账户密钥和交易签名用的不是抗量子算法。"
     },
     "can": {
-     "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
-     "zh": "现在什么都不用做。「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
+     "en": "No post-quantum signature is available for accounts on mainnet. Statements about quantum resistance on Hedera refer to its hash functions, not to account keys or signatures.",
+     "zh": "主网账户还没有抗量子签名可用。关于 Hedera 抗量子的说法，指的是它的哈希函数，不是账户密钥或签名。"
     },
     "next": {
      "en": "HIP-1594 (ML-DSA-87 keys) merged into the HIP repository; the roadmap targets testnet account keys by the end of Q1 2027.",
@@ -47586,7 +47586,7 @@
      "source_url": "https://github.com/syscoin/zksync-os-server/pull/258",
      "extra_sources": [
       "https://github.com/syscoin/pali-wallet/pull/798",
-      "https://docs.paliwallet.com/docs/users/smart-account-validators"
+      "https://github.com/syscoin/pali-wallet/blob/fed31e8e22962add1c8428233e52f5be413003f4/docs/portal/docs/users/smart-account-validators.md"
      ],
      "verified": true,
      "pq": "usability",

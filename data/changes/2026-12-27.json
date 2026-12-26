@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-27",
+ "kind": "corrections",
+ "version": "0.7.45",
+ "title": {
+  "en": "Signature parameters and wording: {n} chains",
+  "zh": "改准签名参数和说法：{n} 条链"
+ },
+ "about": "The signature parameters of these chains were read again in their own code, and each point was opened at its source once more. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "We had written that every transfer is signed with Rainbow by default. That is the default for new keys; keys with older parameters are still accepted. The stage does not change.",
+     "zh": "此前写的是每笔转账默认用 Rainbow 签名；其实是新密钥默认用它，旧参数的密钥仍被接受。阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The stage sentence now names the signatures a spend needs. We had written only that classical outputs are rejected. The stage does not change.",
+     "zh": "阶段依据那句写明花费要哪几种签名。此前只写了拒绝经典输出。阶段不变。"
+    }
+   ]
+  }
+ ]
+}

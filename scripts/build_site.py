@@ -1443,7 +1443,9 @@ def chain_desc(v, lang, card):
            f'{name}: stage {s} (0–5), {STAGE_NAMES["en"][s].lower()} (last checked {d}).')
     by = lambda *roles: [r for r in v.get('sig_sets') or [] if r['role'] in roles]
     if s < 4:
-        more = ['主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.', sig]
+        none = '主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.'
+        now = next((t for k, t in v['sigi'][lang] if k == SGL.LABEL['classic'][0 if zh else 1]), '')  # what accounts sign with today, in the page's words
+        more = [none] + ([f'账户现用 {now}。' if zh else f'Accounts sign with {now}.'] if now else [])
     else:
         live = by('default', 'selectable')
         proof, xs = all(r.get('family') == 'notsig' for r in live), SGL.names(live, lang)
@@ -2292,11 +2294,11 @@ def llms_answers(views, head, asof, base, lang):
         lines.append(f'- {a["q"]}{"：" if zh else ": "}{stage_line(v, lang)}{"" if zh else " "}{v["sigl"][lang]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
     if zh:
         lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条的主网支持（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
-                     f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
+                     f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能不能用抗量子签名分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
     else:
         lines.append(f'- Which blockchains offer post-quantum signatures? Of {len(views)} chains, {use} offer them on mainnet '
                      f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public test network only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
-                     f'Grouped by what a holder can do, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
+                     f'Grouped by whether holders can use post-quantum signatures today, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
     a, b = two
     lines.append('- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
                  if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
@@ -3473,8 +3475,8 @@ def layer2_page(views):
         'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}: each network's own posts and documents, linked below.",
                     'zh': f'核对日期 {LAYER2_CHECKED}：下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
-        'title': {'en': 'Quantum resistance on Arbitrum, Base, Optimism and other Ethereum layer 2s',
-                  'zh': 'Arbitrum、Base、Optimism 等以太坊 layer 2 的抗量子进度'},
+        'title': {'en': 'Ethereum layer 2 quantum resistance: Arbitrum, Base, Optimism and others',
+                  'zh': '以太坊 layer 2 的抗量子进度：Arbitrum、Base、Optimism 等'},
         'desc': {'en': 'What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
                  'zh': 'Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
         'lede': {'en': 'Ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
@@ -3525,7 +3527,7 @@ def layer2_page(views):
                  item('Linea: its final proof also uses BN254. It plans BLS12-381, another elliptic curve, in February 2027, and hash-based proofs once Ethereum supports them.',
                       'Linea：最终证明同样用 BN254。计划 2027 年 2 月换成另一条椭圆曲线 BLS12-381，等以太坊支持后改用哈希证明。',
                       a(LINEA_PQ, 'source', '出处'))]}]},
-            {'id': 'what-to-do', 'h': {'en': 'What a holder can do now', 'zh': '持币人现在能做什么'},
+            {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
              'body': [{'list': [
                  item('Arbitrum, Base, OP Labs, ZKsync and Linea each write that users need to do nothing today.',
                       'Arbitrum、Base、OP Labs、ZKsync、Linea 都写明：用户今天不需要做任何事。', arb, base, op, zks, lin),
@@ -3613,7 +3615,7 @@ def ai_page(views):
                  of('monero', 'researchers discuss 384-bit curves for the next hard fork. No decision.', '研究人员在讨论下一次硬分叉改用 384 位曲线，还没有决定。', 'https://github.com/monero-project/research-lab/issues/170'),
                  of('firo', 'the team plans a move to P-384 by the end of the first quarter of 2027, and post-quantum transparent addresses separately.',
                     '团队计划在 2027 年第一季度末前换成 P-384，抗量子的透明地址另外做。', 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}]},
-            {'id': 'what-to-do', 'h': {'en': 'What a holder can do now', 'zh': '持币人现在能做什么'},
+            {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
              'body': [{'list': [
                  item('Bitcoin, Ethereum: there is no post-quantum signature to move to on mainnet yet, and no official advice to move coins.', '比特币、以太坊：主网上还没有可以换过去的抗量子签名，也没有官方建议转移币。'),
                  item('Tornado Cash users: the Ethereum Foundation’s researchers recommend withdrawing calmly.', 'Tornado Cash 用户：以太坊基金会研究员建议从容取出。', a(AI_BN254)),
@@ -3682,6 +3684,7 @@ def answer_pages(views, head, asof, gov=None):
               ' '.join(f"{v['name']} is at {stage_l(v['stage'])['en']}." for v in big))
     big_zh = (f"{nm(big[0])['zh']}、{nm(big[1])['zh']}处于{stage_l(big[0]['stage'])['zh']}。" if same_big else
               ''.join(f"{nm(v)['zh']}处于{stage_l(v['stage'])['zh']}。" for v in big))
+    top3 = lambda vs: '、'.join(nm(v)['zh'] if callable(nm) else v['name'] for v in sorted(vs, key=lambda v: v.get('rank') or 10 ** 6)[:3])  # the largest three, in the Chinese description
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
@@ -3690,7 +3693,7 @@ def answer_pages(views, head, asof, gov=None):
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
-                 'zh': f'{dflt} 条区块链默认用抗量子签名，另有 {optin} 条持币人可以自选。名单里每条都写明方案、起始日期和原始出处。'},
+                 'zh': f'{dflt} 条区块链默认用抗量子签名，如 {top3(d5)}；另有 {optin} 条可以自选，如 {top3(d4_use)}。每条都写明方案、起始日期和出处。'},
         # 0.7.30: people ask which coins, so the first sentence names them all, then the count (every coin the same way; what its page says after the
         # answer word stays on its page)
         'lede': {'en': f"{join([v['name'] for v in d5], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
@@ -3868,7 +3871,6 @@ def answer_pages(views, head, asof, gov=None):
     nist = next((j for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-nist'), None)
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
-    can = (btc or {}).get('four') and btc['four'].get('can')
     no_use = total - use  # chains whose own page says Not yet
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
     exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
@@ -3878,9 +3880,9 @@ def answer_pages(views, head, asof, gov=None):
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
-        'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
-        'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and what holders can do now.",
-                 'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
+        'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and where chains stand', 'zh': '量子计算机对持币人有什么威胁？'},
+        'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and how far chains have got.",
+                 'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币的公钥已经公开、各条链走到哪一步，都附出处。'},
         # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
         'lede': {'en': "Quantum computers cannot break Bitcoin's signatures today, because none powerful enough exists (NIST, October 2026), but a large enough future one could work out a private key from its public key and sign for the coins (BIP-360). "
                        f"On {'most' if 2 * no_use > total else 'many'} of the {total} chains we list, holders cannot use post-quantum signatures today: {no_use} do not accept them on mainnet (as of {say_date(asof, 'en')}). "
@@ -3920,10 +3922,10 @@ def answer_pages(views, head, asof, gov=None):
                              'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},
                       *([{'list': [{'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]} for x in sorted(nist_ms, key=lambda x: x['year'])]}] if nist_ms else []),
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
-            {'id': 'what-to-do', 'h': {'en': 'What a holder can do today', 'zh': '持币人今天能做什么'},
-             'body': [{'list': [{'en': f'On the {use} chains at stage 4 or 5: use the post-quantum signature; each chain page says how.', 'zh': f'阶段 4、5 的 {use} 条链：换用抗量子签名，每条链的页面写着怎么做。'},
-                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)], 'chain': mark(btc)}] if can else []),
-                                {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
+            {'id': 'what-to-do', 'h': {'en': 'Where the chains stand', 'zh': '各条链走到哪一步'},
+             'body': [{'list': [{'en': f'{use} chains, at stage 4 or 5, have post-quantum signatures on mainnet.', 'zh': f'{use} 条链在阶段 4、5，主网有抗量子签名。'},
+                                {'text': {'en': f"Bitcoin: stage {btc['stage']}, {STAGE_NAMES['en'][btc['stage']].lower()}.", 'zh': f"比特币：阶段 {btc['stage']}，{STAGE_NAMES['zh'][btc['stage']]}。"}, 'src': [chain_l(btc)], 'chain': mark(btc)},
+                                {'en': f'The other chains have none on mainnet; their pages give each step with its date and source.', 'zh': '其他链的主网还没有；链页面写明每一步的日期和出处。'}]},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a wallet address', 'zh': '查一个钱包地址'}},
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},

@@ -1470,8 +1470,8 @@
    "zh": "HIP-1594（ML-DSA-87 密钥类型）仍是未合并草案；目标 2027 年第一季度上测试网。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
-   "zh": "现在什么都不用做。「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
+   "en": "No post-quantum signature is available for accounts on mainnet. Statements about quantum resistance on Hedera refer to its hash functions, not to account keys or signatures.",
+   "zh": "主网账户还没有抗量子签名可用。关于 Hedera 抗量子的说法，指的是它的哈希函数，不是账户密钥或签名。"
   },
   "stage": 1,
   "answer": {

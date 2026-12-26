@@ -49,7 +49,8 @@ const test = base.test.extend({
     // (WebKit on Linux writes "<address> due to access control checks" when the test opens the next page while the old one is just asking for a file
     // of our own, which needs no such check. Left out only between that step and the new page's arrival. 0.7.41's sixth cloud run: find.json)
     let leaving = false; page.on('framenavigated', (f) => { if (f === page.mainFrame()) leaving = false; });
-    page.on('pageerror', (e) => { if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
+    // (0.7.44: and the same words for each font file kept from the page above, whichever port the test serves it on; own-fonts.spec.js keeps the real files)
+    page.on('pageerror', (e) => { if (!page.ownFonts && browserName === 'webkit' && /\/assets\/fonts\/[^/]+\.woff2 due to access control checks/.test(e.message)) return; if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
     // (Firefox reports a stand-in font download it abandons when a test moves on, and each of the site's font files kept from it above)
     page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
