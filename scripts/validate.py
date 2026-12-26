@@ -1201,6 +1201,19 @@ def dang_errors(text,where):
             out.append(f'{where}:{n}: write "阶段" (stage) instead of "档": …{line[max(0,m.start()-10):m.end()+10].strip()}…')
     return out
 
+def zh_quote_errors(root):
+    """0.7.43: a Chinese sentence quotes with 「」, never “ ”: every string with Chinese in it, in every data file."""
+    out=[]
+    def walk(x,at):
+        if isinstance(x,dict):
+            for k,v in x.items(): walk(v,f'{at}.{k}')
+        elif isinstance(x,list):
+            for i,v in enumerate(x): walk(v,f'{at}[{i}]')
+        elif isinstance(x,str) and re.search('[“”]',x) and re.search('[\u4e00-\u9fff]',x):
+            i=re.search('[“”]',x).start(); out.append(f'{at}: write 「」 instead of “ ” in Chinese: …{x[max(0,i-12):i+16]}…')
+    for p in sorted((root/'data').rglob('*.json')): walk(json.loads(p.read_text(encoding='utf-8')),p.relative_to(root).as_posix())
+    return out
+
 def retired_hits(strings,terms,where):
     """Retired words in a list of strings: "exact" matches a whole string, "contains" any part of one."""
     out=[]
@@ -1239,6 +1252,7 @@ def wording_errors(root=ROOT):
     for p in sorted((root/'data').rglob('*.json')):
         if p.name!='retired-terms.json':
             out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),terms,p.relative_to(root).as_posix())
+    out+=zh_quote_errors(root)
     return sorted(set(out))
 
 def validate():

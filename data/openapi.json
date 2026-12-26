@@ -409,7 +409,7 @@
           "testnet",
           "none"
          ],
-         "description": "Who can use post-quantum signatures today: default (new accounts get them), optin (by choice), testnet (testnet only), none."
+         "description": "How the chain offers post-quantum signatures: default (new accounts get them), optin (by choice), testnet (testnet only), none."
         },
         "post_quantum_mainnet_since": {
          "type": [

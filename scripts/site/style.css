@@ -270,18 +270,28 @@ html[data-app="ready"] .stream:not(.all)[data-v=""] .st-x,html[data-app="ready"]
 .mg + .mg{border-top:1px solid var(--line);padding-top:var(--sp-2);margin-top:var(--sp-1,4px)}
 .mg-h{padding:4px var(--sp-3) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .menu-pop{max-height:calc(100vh - 80px);overflow:auto}
-/* phones (0.7.24 P0-8): one column filling the screen under the header, the page behind covered; a filter on the header would make it, not the screen, the box the menu is fixed to */
-@media (max-width:640px){
-  .menu[open] .menu-pop{position:fixed;top:var(--hh);left:0;right:0;bottom:0;max-height:none;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:var(--sp-2) var(--sp-4)}
-  #mnav a,.menu-pop > a{min-height:48px;display:flex;align-items:center;padding-inline:var(--sp-2)}
-  .top:has(.menu[open]){backdrop-filter:none;-webkit-backdrop-filter:none}
+/* phones (0.7.43): a drawer of about half the screen that slides in from the right, under the thumb, with the page still seen dimmed on its left; × is where the
+   three lines were. A filter on the header would make it, not the screen, the box the menu is fixed to */
+@media (max-width:640px),(max-width:960px) and (max-height:500px){
+  .menu[open]{z-index:1;touch-action:none}
+  .menu[open]::before{content:"";position:fixed;inset:0;background:rgba(10,10,20,.45);cursor:pointer}
+  .menu[open] summary{position:relative;z-index:2}
+  .menu[open] .menu-pop{position:fixed;z-index:1;inset:0 0 0 auto;width:min(max(300px,17em),86vw);max-height:none;box-sizing:border-box;align-content:start;border-radius:0;border-width:0 0 0 1px;padding:calc(var(--hh) + var(--sp-1)) max(var(--sp-3),env(safe-area-inset-right,0px)) max(var(--sp-4),env(safe-area-inset-bottom,0px)) var(--sp-3);overscroll-behavior:contain;touch-action:pan-y}
+  #mnav a,.menu-pop > a{min-height:48px;display:flex;align-items:center;padding-inline:var(--sp-3)}
+  .top:has(.menu[open]){z-index:58;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+@media (max-width:640px) and (prefers-reduced-motion:no-preference),(max-width:960px) and (max-height:500px) and (prefers-reduced-motion:no-preference){.menu[open] .menu-pop{animation:mn-in 200ms ease-out}.menu[open]::before{animation:mn-dim 200ms ease-out}}
+@keyframes mn-in{from{transform:translateX(100%)}}@keyframes mn-dim{from{opacity:0}}
 .fver{color:var(--ink-3);font-size:var(--t-sm)}
+@media (max-width:640px) and (hover:none){#tbody tr.row :is(.term,.sdot,.dg,[data-tip]){pointer-events:none;border-bottom-color:transparent;text-decoration-color:transparent}} /* 0.7.43: under a finger a row is one target and opens the chain's page, where these are explained */
 @media (max-width:960px){
   nav.main{display:none}
   .menu{display:block}
 }
+/* the language button says the other language in its own words; a Chinese page's narrow header has the short form (0.7.43) */
+.lg-s{display:none}#lang{min-width:44px;justify-content:center}
 @media (max-width:760px){
+  .lg:has(+ .lg-s){display:none}.lg-s{display:inline}
   :root{--hh:57px}
   .brand{font-size:var(--t-md);gap:6px}
   .top{background:var(--surface)} /* C14: no page text showing through the phone header */
@@ -1549,8 +1559,8 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .toolbar .search input{min-height:44px;font-size:16px}
   .fopen{display:inline-flex;min-height:44px}
   .fsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform 220ms ease,visibility 0s linear 220ms}
-  .fsheet.open{transform:none;visibility:visible;transition:transform 220ms ease}
-  .fs-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line)}
+  .fsheet.open{transform:none;visibility:visible;transition:transform 220ms ease,max-height 180ms ease}.fsheet.open:not(.tall){max-height:50dvh}
+  .fs-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);touch-action:none}.fs-h::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line-2)}
   .fs-h b{font-family:var(--f-display);font-size:var(--t-lg)}
   .fs-x{min-width:44px;min-height:44px;font-size:22px;line-height:1}
   .fs-b{overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-3) var(--sp-4) var(--sp-4)}
@@ -2385,7 +2395,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .qls-bar{display:flex;gap:4px;border-radius:var(--r-md);overflow:hidden}
 .qls-bar a{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px;text-decoration:none;font-size:var(--t-sm);line-height:1.4}
 .qls-bar a.p0{background:var(--s5);color:var(--s5-ink)}.qls-bar a.p1{background:var(--s4);color:var(--s4-ink)}.qls-bar a.p2{border:2px solid var(--s4);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink)}
-.qls-bar b{font-size:32px;font-weight:600;line-height:1}.qls-bar small{display:block;font-size:inherit}
+.qls-bar b{font-size:32px;font-weight:600;line-height:1}.qls-bar span{font-weight:600}.qls-bar small{display:block;font-size:inherit;font-weight:400}
 .qls-r{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}.qls-r .pg-share{margin:0}.qls-txt[open]{flex-basis:100%}.qls-txt>.lede{margin:0 0 var(--sp-3);font-size:15px}.prose.qlist>.pg-date{margin:0}
 .prose.qlist h2+p{margin-top:-4px;color:var(--ink-3)}
 .prose.qlist :is(.qls-cards,.qls-t ul){list-style:none;padding:0;margin:0;max-width:none}.prose.qlist :is(.qls-cards,.qls-t) li{max-width:none}
@@ -2416,7 +2426,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 @media (max-width:640px){.nat-l>li:nth-child(n+5){display:none}}@media (max-width:760px){table.sigtab .v{font-size:var(--t-sm)}}html:not(.bt) .more-n .link-btn[data-fold]{white-space:nowrap}
 @media (max-width:400px){.prose .qls-cards .qls-c{--sz:24px;padding:10px 8px}.qls-cards .qls-c small{font-size:var(--t-xs)}} /* "Not yet · Proposal" on one line in two columns (0.7.32) */
 .prose .qa-coin ul{list-style:none;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.qa-coin .qls-c{align-self:start}
-.prose ul.by-coin{list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}.prose .by-coin li{position:relative;padding-left:32px}.prose .by-coin li>.cic{position:absolute;left:0;top:2px;margin:0}
+.prose ul.by-coin{list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}.prose .by-coin li{position:relative;padding-left:32px}.prose .by-coin li>.cic{position:absolute;left:0;top:2px;margin:0}.li-c{text-decoration:none}.li-c span{text-decoration:underline;text-underline-offset:inherit}.li-c .cic{margin-right:6px}.prose .by-coin .li-c .cic{margin:0 12px 0 -32px}
 @media (max-width:760px){.qa-coin{grid-template-columns:minmax(0,1fr);padding:12px}.prose .qa-coin ul{grid-template-columns:minmax(0,1fr);gap:8px}}
 .early{width:100%;border-collapse:collapse;font-size:var(--t-sm)}.early th,.early td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid var(--line);line-height:1.5}
 .early thead th{border-top:0;font-size:var(--t-xs);font-weight:500;color:var(--ink-3)}.early tbody th{font-weight:600;width:22%}.early td{width:26%}.early td.na{color:var(--ink-3)}
@@ -2806,6 +2816,8 @@ select.dd-nat{display:none!important}
 /* 0.7.28: on a phone a select's menu is a sheet from the bottom, in the site's own surface, over the dimmed page */
 .dd-pop.dd-sheet{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:min(72dvh,560px);padding:var(--sp-2) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;box-shadow:0 -8px 32px rgba(0,0,0,.35)}
 .dd-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:0 0 var(--sp-1) var(--sp-2)}.dd-top b{font-size:var(--t-md);min-width:0}.dd-top .dd-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}
+.dd-pop.dd-sheet .dd-top{touch-action:none}.dd-pop.dd-sheet .dd-top::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line-2)} /* 0.7.43: the title is what a finger drags down to close it, on every sheet */
+@media (prefers-reduced-motion:no-preference){.dd-pop.dd-sheet{animation:sh-in 220ms ease}}@keyframes sh-in{from{transform:translateY(100%)}}
 .dd-pop.dd-sheet .dd-list li:not(.dd-g){font-size:var(--t-md)}.dd-pop.dd-sheet .dd-list li.dd-g{padding-top:var(--sp-3)}
 .dd-scrim{position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.45)}.dd-scrim[hidden]{display:none}
 .dd-pop .dd-list{position:static;flex:1 1 auto;min-height:0;min-width:0;width:auto;max-width:none;overflow-y:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none}

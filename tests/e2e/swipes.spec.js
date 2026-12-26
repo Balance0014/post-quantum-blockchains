@@ -96,3 +96,109 @@ test.describe('a swipe to the right goes back', () => {
     for (const p of ['', 'method/', 'changes/']) { await page.goto(u(p)); const y = 400; const up = await finger(page, line(100, y, 300, y), { lift: false }); expect(await shift(page, '#app'), p).toBe(0); await up(); expect(pathOf(page)).toBe(ROOT + u(p)); }
   });
 });
+
+/* where a panel stands: its box, and whether the page behind can still be scrolled */
+const box = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; });
+const settle = (page) => page.waitForTimeout(300);
+
+test.describe('the menu is a drawer from the right', () => {
+  const openMenu = async (page) => { await page.locator('header details.menu > summary').tap(); await expect(page.locator('details.menu[open]')).toHaveCount(1); await settle(page); };
+  test('about half the screen, the page seen beside it, and four ways to close it that stay on the page', async ({ page, u }) => {
+    await page.goto(u('method/')); await page.goto(u('#chains?stage=4')); await settle(page);
+    const from = page.url(), y0 = await page.evaluate(() => scrollY);
+    const shut = async (how) => { await expect(page.locator('details.menu[open]'), how).toHaveCount(0); await settle(page); expect(page.url(), how).toBe(from); expect(Math.abs(await page.evaluate(() => scrollY) - y0), how).toBeLessThan(3); };
+    await openMenu(page);
+    const b = await box(page, '.menu-pop');
+    expect(b.w).toBeGreaterThanOrEqual(280); expect(b.w).toBeLessThanOrEqual(b.vw * .87); expect(b.x + b.w).toBe(b.vw); expect(b.y).toBe(0); expect(b.h).toBe(b.vh);
+    await page.touchscreen.tap(30, 400); await shut('a tap beside it');
+    await openMenu(page); await finger(page, line(b.x + 60, 400, b.vw - 10, 404)); await shut('a swipe to the right');
+    await openMenu(page); await page.goBack(); await shut('Back');
+    await openMenu(page); await page.locator('header details.menu > summary').tap(); await shut('×');
+    await openMenu(page); await finger(page, [...line(b.x + 60, 400, b.vw - 20, 404), ...line(b.vw - 20, 404, b.x + 70, 404)]); await settle(page); await expect(page.locator('details.menu[open]'), 'brought back it stays').toHaveCount(1);
+    expect((await box(page, '.menu-pop')).x).toBe(b.x);
+    await finger(page, line(b.x + 60, 600, b.x + 66, 300)); await settle(page); await expect(page.locator('details.menu[open]'), 'a scroll of the menu leaves it open').toHaveCount(1);
+    expect(Math.abs(await page.evaluate(() => scrollY) - y0), 'the page behind holds still').toBeLessThan(3);
+  });
+  test('on its side and with large text nothing is cut or folded onto another', async ({ page, u }) => {
+    for (const [w, h, big] of [[844, 390, 0], [393, 760, 1], [320, 568, 0]]) {
+      await page.setViewportSize({ width: w, height: h }); await page.goto(u(''));
+      if (big) await page.addStyleTag({ content: 'html{font-size:200%}:root{--t-base:30px;--t-xs:24px}' });
+      await openMenu(page);
+      const bad = await page.evaluate(() => { const p = document.querySelector('.menu-pop'), out = p.scrollWidth > p.clientWidth + 1 ? ['wider than the drawer'] : []; let last = -1;
+        for (const a of p.querySelectorAll('a')) { const r = a.getBoundingClientRect(); if (r.height < 44) out.push(`${a.textContent.trim()}: ${r.height}`); if (r.top < last - 1) out.push(`${a.textContent.trim()} over the one before`); last = r.bottom; } return out; });
+      expect(bad, `${w}×${h}${big ? ' large text' : ''}`).toEqual([]);
+      const last = page.locator('.menu-pop a').last(); await last.scrollIntoViewIfNeeded(); await expect(last).toBeInViewport();
+      const x = await page.locator('header details.menu > summary').boundingBox(); expect(x.width).toBeGreaterThanOrEqual(44); expect(await page.evaluate(([a, b]) => !!document.elementFromPoint(a, b).closest('summary'), [x.x + x.width / 2, x.y + x.height / 2])).toBe(true);
+    }
+  });
+});
+
+test.describe('the sheets from the bottom', () => {
+  test('the filters open at half the screen, are dragged away by their title and keep what was chosen', async ({ page, u }) => {
+    await page.goto(u('#chains')); await settle(page);
+    await page.locator('#fopen').tap(); await settle(page);
+    let b = await box(page, '#fsheet'); expect(b.h).toBeLessThanOrEqual(b.vh / 2 + 1); expect(Math.abs(b.y + b.h - b.vh)).toBeLessThan(2);
+    await page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]').tap(); await settle(page);
+    const t = await box(page, '#fsheet .fs-h'), mid = t.y + t.h / 2;
+    await finger(page, [...line(150, mid, 150, mid + 220), ...line(150, mid + 220, 150, mid + 6)]); await settle(page);
+    await expect(page.locator('#fsheet'), 'brought back it stays').toHaveClass(/open/); expect(await shift(page, '#fsheet')).toBe(0);
+    await finger(page, line(150, b.vh - 130, 150, b.vh - 330)); await settle(page);
+    await expect(page.locator('#fsheet'), 'a finger on the options scrolls them').toHaveClass(/open/);
+    const c = await box(page, '#fsheet .fs-h');
+    await finger(page, line(150, c.y + c.h / 2, 150, Math.min(c.y + 330, b.vh - 4))); await settle(page);
+    await expect(page.locator('#fsheet')).not.toHaveClass(/open/); await expect(page.locator('#fsbg')).toBeHidden();
+    await expect(page).toHaveURL(/stage=4/); await expect(page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).not.toHaveClass(/sheet-open/);
+  });
+  test('the order of the list is chosen in the same kind of sheet', async ({ page, u }) => {
+    await page.goto(u('#chains')); await settle(page);
+    const first = () => page.locator('#tbody tr.row').first().getAttribute('data-id'), was = await first(), sheet = page.locator('.dd-pop.dd-sheet');
+    const open = async () => { await page.locator('#sortdd .dd-btn').tap(); await expect(sheet).toBeVisible(); await settle(page); };
+    await open();
+    const b = await box(page, '.dd-pop.dd-sheet'); expect(b.x).toBe(0); expect(b.w).toBe(b.vw); expect(Math.abs(b.y + b.h - b.vh)).toBeLessThan(2);
+    await page.touchscreen.tap(150, 60); await expect(sheet).toHaveCount(0); expect(await first(), 'a tap outside changes nothing').toBe(was);
+    await open(); const t = await box(page, '.dd-top'); await finger(page, line(150, t.y + 20, 150, b.vh - 6)); await expect(sheet).toHaveCount(0);
+    await open(); await page.goBack(); await expect(sheet).toHaveCount(0); await expect(page.locator('#sortdd .dd-btn')).toBeVisible();
+    await open(); await sheet.locator('[role=option][data-v="name"]').tap(); await expect(sheet).toHaveCount(0);
+    await expect.poll(first).not.toBe(was); await expect(page).toHaveURL(/sort=name/);
+    await open(); await expect(sheet.locator('[aria-selected="true"]')).toHaveAttribute('data-v', 'name');
+    await expect(sheet.locator('[role=option]').first()).toBeInViewport();
+  });
+});
+
+test.describe('one touch, one thing', () => {
+  test('a row of the list opens its chain wherever it is touched', async ({ page, u }) => {
+    test.slow();
+    for (const n of [0, 3]) {
+      for (let i = 0; i < 7; i++) {
+        await page.goto(u('#chains')); await settle(page);
+        const row = page.locator('#tbody tr.row').nth(n), id = await row.getAttribute('data-id'); await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(150);
+        /* five places in the row, then its small marks: the rank, the consensus, the status dot */
+        const at = await row.evaluate((e, k) => { const r = e.getBoundingClientRect(), m = [e.querySelector('.rk'), e.querySelector('.sdot')]; if (k > 4) { const q = m[k - 5]; if (!q) return null; const s = q.getBoundingClientRect(); return [s.x + s.width / 2, s.y + s.height / 2]; } return [r.x + r.width * [.08, .3, .5, .75, .95][k], r.y + r.height * [.2, .5, .85, .5, .3][k]]; }, i);
+        if (!at) continue;
+        await page.touchscreen.tap(...at); await page.waitForURL(new RegExp(`/chains/${id}/`), { timeout: 5000 });
+      }
+    }
+  });
+  test('in the search window a finger on the results puts the keyboard away and keeps the words', async ({ page, u }) => {
+    await page.goto(u('')); await page.locator('#hd-check').tap(); const q = page.locator('#fd-q'); await expect(q).toBeFocused();
+    await q.fill('a'); await expect(page.locator('#fd-l [role=option]').first()).toBeVisible();
+    const b = await box(page, '#fd-l'); await finger(page, line(150, Math.min(b.y + b.h - 30, 600), 150, b.y + 60)); await settle(page);
+    await expect(q).not.toBeFocused(); await expect(page.locator('#fd')).toBeVisible(); await expect(q).toHaveValue('a');
+    await q.tap(); await expect(q).toBeFocused(); await page.keyboard.type('l'); await expect(q).toHaveValue('al');
+  });
+  test('the mark and the name of a line about a chain open its page', async ({ page, u }) => {
+    for (const p of ['ml-dsa/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'edge-cases/', 'quantum-threat/']) {
+      await page.goto(u(p)); await page.evaluate(() => document.querySelectorAll('details.fold-l').forEach((d) => { d.open = true; }));
+      const off = await page.evaluate(() => [...document.querySelectorAll('.prose :is(ul,ol) img.cic, .qa-coin img.cic')].filter((i) => !(i.closest('a') || { getAttribute: () => '' }).getAttribute('href').includes('/chains/')).map((i) => i.closest('li, .qa-coin').textContent.trim().slice(0, 50)));
+      expect(off, p).toEqual([]);
+    }
+    await page.goto(u('ml-dsa/')); const a = page.locator('.prose li a.li-c').first(), to = await a.getAttribute('href'); await a.locator('img').tap(); await page.waitForURL((x) => x.pathname === to);
+    expect((await page.goBack(), await page.locator('.prose li a.li-c').count())).toBeGreaterThan(40);
+    await expect(page.locator('.prose li').first().locator('a[href*="/chains/"]')).toHaveCount(2); // the question link stays
+  });
+  test('no phone takes a box of the site for a name or a postal address', async ({ page, u }) => {
+    for (const [p, sel] of [['', '#check-q'], ['quantum-address-check/', '#adr-in'], ['', '#q']]) { await page.goto(u(p)); await expect(page.locator(sel), sel).toHaveAttribute('type', 'search'); await expect(page.locator(sel)).toHaveAttribute('autocomplete', 'off'); }
+    await page.goto(u('quantum-address-check/')); await expect(page.locator('#adr-in')).not.toHaveAttribute('name', /./); await expect(page.locator('#adr-in')).toHaveAttribute('enterkeyhint', 'go');
+  });
+});

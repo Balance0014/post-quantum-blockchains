@@ -653,7 +653,7 @@ TEXT = {
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them',
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signatures and the chains using them',
            'of_title_t': 'Government deadlines'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
            'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
@@ -2188,7 +2188,7 @@ def level_csv(ap):
 
 
 def list_counts(views):
-    """How many chains are at each stage, and who can use post-quantum signatures on mainnet today (stage 4 or 5)."""
+    """How many chains are at each stage, and which offer post-quantum signatures on mainnet (stage 4 or 5)."""
     n = {st: sum(1 for v in views if v['stage'] == st) for st in range(6)}
     return n, n[4] + n[5]
 
@@ -2226,7 +2226,7 @@ def llms_answers(views, head, asof, base, lang):
         lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条的主网支持（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
                      f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
     else:
-        lines.append(f'- Which blockchains can use post-quantum signatures today? Of {len(views)} chains, {use} offer them on mainnet '
+        lines.append(f'- Which blockchains offer post-quantum signatures? Of {len(views)} chains, {use} offer them on mainnet '
                      f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public test network only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
                      f'Grouped by what a holder can do, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
     a, b = two
@@ -2330,7 +2330,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
-             f'- [Status list]({ORIGIN + base}view/): which chains can use post-quantum signatures today and which only have a proposal, grouped by what a holder can do (not a ranking)',
+             f'- [Status list]({ORIGIN + base}view/): which chains offer post-quantum signatures on mainnet and which only have a proposal, grouped by what a holder can do (not a ranking)',
              f'- [Compare]({ORIGIN + base}compare/): the largest chains side by side, with a page for each pair',
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
@@ -3288,7 +3288,7 @@ def home_answer(views, head, asof, lang):
     lines = [f'Of the {top} major chains that need upgrading, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
             [f'None of the {top} major chains that need upgrading offers post-quantum signatures on mainnet.']
     lines += [f'Counting all {n} chains, {use} {"does" if use == 1 else "do"}: {d} by default, {o} opt-in.']
-    return 'How many major chains can use post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
+    return 'How many major chains offer post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
 
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it
@@ -3770,7 +3770,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'largest', 'h': {'en': f'Are the {len(top)} largest coins quantum resistant?', 'zh': f'市值最大的 {len(top)} 条链能抗量子吗？'},
              'body': [{'p': can_of(top)},
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]},
-                      {'p': {'en': 'Partly: you can turn it on yourself. Not yet: you cannot use one on mainnet today. Then comes the step the chain has reached.', 'zh': '“部分能”：要自己打开。“还不能”：今天在主网上还用不了。后面是这条链走到的一步。'}},
+                      {'p': {'en': 'Partly: you can turn it on yourself. Not yet: you cannot use one on mainnet today. Then comes the step the chain has reached.', 'zh': '「部分能」：要自己打开。「还不能」：今天在主网上还用不了。后面是这条链走到的一步。'}},
                       {'links': [chain_l(v) for v in top[:4]]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures; there is nothing to turn on.', 'zh': '新钱包默认就用抗量子签名，不用自己打开。'}}, {'cards': [card(v) for v in d5]}]},
@@ -4355,7 +4355,8 @@ def main():
                 d = address_page(d, views, lang)
             # 0.7.39: a chain is its mark and its name wherever a page speaks of it: the headings that name their chains ("marks"),
             # and the lines of a list that open with a chain's name
-            by_name = {(v['zh_name'] or v['name']) if lang == 'zh' else v['name']: v for v in views}
+            local = lambda v: (v['zh_name'] or v['name']) if lang == 'zh' else v['name']
+            by_name, by_id = {local(v): v for v in views}, {v['id']: v for v in views}
             lead_chain = lambda x: by_name.get(re.split('[：:，,]', x, maxsplit=1)[0].strip()) if isinstance(x, str) else None
             for sec in d['sections']:
                 if sec.get('marks'):
@@ -4363,6 +4364,10 @@ def main():
                 for blk in sec['body']:
                     if isinstance(blk.get('list'), list):
                         blk['list'] = [{'text': x, 'src': [], 'chain': {k: lead_chain(x)[k] for k in ('id', 'name', 'icon')}} if lead_chain(x) else x for x in blk['list']]
+                        # 0.7.43: a row's mark and name lead to the chain's page wherever it has one here (a layer 2 network without a page has none)
+                        for x in blk['list']:
+                            if isinstance(x, dict) and x.get('chain') and x['chain']['id'] in by_id:
+                                x['chain'] = {**x['chain'], 'name': local(by_id[x['chain']['id']]), 'own': True}
             ld = None
             if d.get('faq'):  # a page of questions and answers: one Question per headed section (each has its own anchor)
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
@@ -4670,7 +4675,7 @@ def main():
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
-            'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
+            'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'], 'other_s': f'<span class="lg-s" aria-hidden="true">{t["other_s"]}</span>' if t.get('other_s') else '',
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
