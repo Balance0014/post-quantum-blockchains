@@ -3547,8 +3547,8 @@
     }
    },
    "algo": {
-    "en": "On Edgenet, a separate test cluster: ML-DSA-44 (FIPS 204), signing whole transactions and paying their fee (SIMD-0759). Not on testnet, devnet or mainnet.",
-    "zh": "在单独的测试集群 Edgenet 上：ML-DSA-44（FIPS 204），可签整笔交易并付手续费（SIMD-0759）。测试网、devnet、主网都还不能用。"
+    "en": "On Edgenet, a separate test cluster: ML-DSA-44 (FIPS 204), signing whole transactions and paying their fee (SIMD-0759). Not on Solana's standing testnet, devnet or mainnet.",
+    "zh": "在单独的测试集群 Edgenet 上：ML-DSA-44（FIPS 204），可签整笔交易并付手续费（SIMD-0759）。Solana 常设的测试网、devnet 和主网都还不能用。"
    },
    "algo_chips": [
     "fips204"
@@ -3801,8 +3801,8 @@
      "name": "Edgenet starts: a public post-quantum test cluster run by the Solana Foundation, with an open RPC and faucet. A feature active from its genesis accepts transactions signed with ML-DSA-44, fee included. An archived reply of 18 December, 03:08 UTC, shows it at slot 133,150, about seven hours after its start; it was restarted on 23 December. It runs a development build of Agave v5.0, apart from Solana's testnet and devnet.",
      "zh": "Edgenet 启动：Solana 基金会运行的公开抗量子测试集群，有公开的 RPC 和水龙头。从创世起就启用的功能接受用 ML-DSA-44 签名的交易，手续费也由它付。存档里 12 月 18 日 03:08 UTC 的一次应答显示它在第 133,150 个 slot，约为启动后七小时；12 月 23 日重启过一次。它运行 Agave v5.0 的开发版本，和 Solana 的测试网、devnet 分开。",
      "status": {
-      "en": "Separate test cluster, may be short-lived; not on testnet, devnet or mainnet",
-      "zh": "单独的测试集群，可能只开一段时间；不在测试网、devnet 或主网上"
+      "en": "Separate test cluster, may be short-lived; not on Solana's standing testnet, devnet or mainnet",
+      "zh": "单独的测试集群，可能只开一段时间；Solana 常设的测试网、devnet 和主网都没有"
      },
      "source_url": "https://edgenet.solana.com/",
      "verified": true,
@@ -24821,8 +24821,8 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
-    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
+    "text": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC). We read that second block number from the chain's settings ourselves; the linked code does not show it. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+    "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC）。后一个区块号是我们自己从链上的设置里读出来的，链接的代码里没有。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
     "pq": "core",
     "news": {
      "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
@@ -24946,8 +24946,8 @@
      "date": "2026-12-23",
      "type": "mainnet",
      "grade": "primary",
-     "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC, read from the chain's own settings). Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
-     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC，从链自己的设置里读到）。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
+     "name": "The v0.0.8.2 upgrade took effect on mainnet at block 79,227,000, and both signature checks were switched on at block 79,229,500 (04:02 UTC). We read that second block number from the chain's settings ourselves; the linked code does not show it. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+     "zh": "v0.0.8.2 的升级在主网区块 79,227,000 生效，两项验签功能在区块 79,229,500 打开（04:02 UTC）。后一个区块号是我们自己从链上的设置里读出来的，链接的代码里没有。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
       "zh": "主网已上线，仅限合约层（不提升阶段）"
@@ -24974,6 +24974,7 @@
     "2026-12-16: okx/xlayer-sdk README at the pinned commit read; eth_call on the testnet and mainnet RPC endpoints for both precompile addresses; the X Layer node release notes do not mention them",
     "2026-12-23: xlayer-reth releases up to v0.0.8.2 and the okx/optimism code it uses read; on mainnet (two endpoints) and testnet, eth_call to both precompile addresses and to the settings precompile 0x786c617965720000000000000000000000000000 (getConfig, getPendingConfig, getFeatureEnabled 3 and 4), before and after block 79,227,000; xlayer-sdk, xlayer-toolkit and OKX's plan page read for post-quantum accounts on the testnet: only a load-test contract, no account type",
     "2026-12-23: getPendingConfig on mainnet was empty at 03:23 UTC and at 03:46 UTC scheduled both checks for block 79,229,500; after that block (04:02 UTC) getFeatureEnabled(3) and (4) answer 1 on two endpoints, and both precompile addresses answer",
+    "2026-12-26: the transaction that scheduled this, 0x90e8fda62e6a73fc3812b2cdd0db8b6ba68bd6c850fc080c080ddc842390f80a in mainnet block 79,227,268 (03:25 UTC), read through the public RPC: its input sets the feature flags 0xff for block 0x4b8f23c, which is 79,229,500. The block explorers answered 403 to us, so the page links no transaction page",
     "2026-12-26: OKX's help centre, plan page and X Layer developer docs read for post-quantum accounts; on mainnet, smart accounts created in 122 samples of 100 blocks listed, and the transactions with the highest gas opened: none carried a post-quantum signature. The CEO's statement was read in press reports, not in the original post"
    ],
    "sources": [
@@ -25154,8 +25155,8 @@
      "since_date": "2026-12-23",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_ml_dsa.rs#L1-L16",
      "note": {
-      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026. The upgrade took effect at block 79,227,000, the height in the code; this check has a switch of its own, turned on at block 79,229,500.",
-      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。升级在第 79,227,000 个区块生效，这是代码里写的高度；这项验签另有开关，在第 79,229,500 个区块打开。"
+      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026. The upgrade took effect at block 79,227,000, the height in the code; this check has a switch of its own, turned on at block 79,229,500, a number we read from the chain ourselves.",
+      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。升级在第 79,227,000 个区块生效，这是代码里写的高度；这项验签另有开关，在第 79,229,500 个区块打开，这个数是我们自己从链上读出来的。"
      },
      "since_source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs"
     },
@@ -25174,8 +25175,8 @@
      "since_date": "2026-12-23",
      "source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_slh_dsa.rs#L1-L14",
      "note": {
-      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026. The upgrade took effect at block 79,227,000, the height in the code; this check has a switch of its own, turned on at block 79,229,500.",
-      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。升级在第 79,227,000 个区块生效，这是代码里写的高度；这项验签另有开关，在第 79,229,500 个区块打开。"
+      "en": "A verification precompile for contracts: on in the testnet since 12 December 2026, on mainnet since 23 December 2026. The upgrade took effect at block 79,227,000, the height in the code; this check has a switch of its own, turned on at block 79,229,500, a number we read from the chain ourselves.",
+      "zh": "供合约调用的验证预编译：测试网自 2026-12-12 起打开，主网自 2026-12-23 起打开。升级在第 79,227,000 个区块生效，这是代码里写的高度；这项验签另有开关，在第 79,229,500 个区块打开，这个数是我们自己从链上读出来的。"
      },
      "since_source": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs"
     }
@@ -29904,12 +29905,12 @@
    },
    "latest_step": {
     "date": "2026-12-24",
-    "text": "Aptos devnet has ML-DSA-44 accounts (flag 133) and the contract function that checks ML-DSA-44 signatures (flag 134) switched on. We read the flags on 25 December: 133 and 134 are on in devnet, off on testnet and mainnet.",
-    "zh": "Aptos 开发网打开了 ML-DSA-44 账户（133 号开关）和验证 ML-DSA-44 签名的合约函数（134 号开关）。我们 12 月 25 日读了开关：133 号和 134 号在开发网打开，测试网和主网没有打开。",
+    "text": "Aptos devnet (a test network for developers) has ML-DSA-44 accounts (flag 133) and the contract function that checks ML-DSA-44 signatures (flag 134) switched on. We read the flags on 25 December: 133 and 134 are on in devnet, off on testnet and mainnet.",
+    "zh": "Aptos 开发网（开发者用的测试网）打开了 ML-DSA-44 账户（133 号开关）和验证 ML-DSA-44 签名的合约函数（134 号开关）。我们 12 月 25 日读了开关：133 号和 134 号在开发网打开，测试网和主网没有打开。",
     "pq": "core",
     "news": {
-     "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on its developer network.",
-     "zh": "Aptos 在开发网打开了第二种抗量子账户（ML-DSA-44）。"
+     "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on devnet, a test network for developers.",
+     "zh": "Aptos 在开发网（开发者用的测试网）打开了第二种抗量子账户（ML-DSA-44）。"
     }
    },
    "milestones": [
@@ -30154,8 +30155,8 @@
      ],
      "pq": "core",
      "news": {
-      "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on its developer network.",
-      "zh": "Aptos 在开发网打开了第二种抗量子账户（ML-DSA-44）。"
+      "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on devnet, a test network for developers.",
+      "zh": "Aptos 在开发网（开发者用的测试网）打开了第二种抗量子账户（ML-DSA-44）。"
      }
     }
    ],

@@ -182,8 +182,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "Justin Sun's target: the first quarter of 2027. No mainnet proposal yet.",
-   "zh": "孙宇晨的目标：2027 年第一季度；主网还没有提案。"
+   "en": "Justin Sun's target: the first quarter of 2027. No mainnet vote has been called yet.",
+   "zh": "孙宇晨的目标：2027 年第一季度；还没有发起主网投票。"
   },
   "asks": [
    {
