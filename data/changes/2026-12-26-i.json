@@ -133,6 +133,20 @@
      "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
     }
    ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "which accounts cannot add a key",
+    "zh": "哪些账户加不了密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The advice for holders now says, next to how to add a key, that Top Level Accounts cannot. It stood in another section.",
+     "zh": "「持币人要做什么」里，在怎么加密钥的旁边写明顶级名称账户加不了。此前写在别的栏里。"
+    }
+   ]
   }
  ]
 }

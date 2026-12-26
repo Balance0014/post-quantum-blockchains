@@ -1183,8 +1183,8 @@
    "zh": "主网区块的混合签名，NEAR 的目标是 2027 年 2 月初。新账户默认使用抗量子密钥即到阶段 5。"
   },
   "action": {
-   "en": "Adding a new key is not enough: an old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted. Before you delete it, back up the new ML-DSA key itself: near-cli-rs makes it at random, with no recovery phrase. Ledger cannot sign with such a key yet. With near-cli-rs (from v0.33.0) you can open an account from an ML-DSA-65 key, or add one to yours there or, NEAR says, in Meteor Wallet.",
-   "zh": "只加新密钥不够：旧的 Ed25519 或 secp256k1 完全访问密钥没删掉，仍能转走资产。删旧密钥之前，先把新的 ML-DSA 密钥本身备份好：near-cli-rs 随机生成它，没有助记词。Ledger 还不能用这种密钥签名。可用 near-cli-rs（v0.33.0 起）直接用 ML-DSA-65 密钥开新账户，或给现有账户添加；NEAR 称 Meteor Wallet 也能添加。"
+   "en": "Adding a new key is not enough: an old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted. Before you delete it, back up the new ML-DSA key itself: near-cli-rs makes it at random, with no recovery phrase. Ledger cannot sign with such a key yet. With near-cli-rs (from v0.33.0) you can open an account from an ML-DSA-65 key, or add one to yours there or, NEAR says, in Meteor Wallet. The exception is Top Level Accounts, a kind of named account launched in September 2026: they cannot add or delete keys.",
+   "zh": "只加新密钥不够：旧的 Ed25519 或 secp256k1 完全访问密钥没删掉，仍能转走资产。删旧密钥之前，先把新的 ML-DSA 密钥本身备份好：near-cli-rs 随机生成它，没有助记词。Ledger 还不能用这种密钥签名。可用 near-cli-rs（v0.33.0 起）直接用 ML-DSA-65 密钥开新账户，或给现有账户添加；NEAR 称 Meteor Wallet 也能添加。例外：2026 年 9 月推出的顶级名称账户（Top Level Accounts）不能添加或删除密钥。"
   },
   "stage": 4,
   "answer": {

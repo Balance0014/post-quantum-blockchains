@@ -507,7 +507,7 @@
  "en /chains/near/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 5,
+  "long": 6,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 3
@@ -1579,7 +1579,7 @@
  "zh /chains/near/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 6,
+  "long": 7,
   "phrases": 13,
   "repeated": 0,
   "src_alone": 3
