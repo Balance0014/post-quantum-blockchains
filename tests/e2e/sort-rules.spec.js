@@ -66,7 +66,7 @@ test.describe('List order: the rules', () => {
 
   // one page, every option of every group in turn, by the address (0.7.35; until then a page was opened twice for each of three options of a group)
   for (let part = 0; part < 3; part++) test(`Every filter option: the groups stay, empty ones are not shown, the order does not change (part ${part + 1} of 3)`, async ({ page, u }) => {
-    test.setTimeout(150_000);
+    test.setTimeout(240_000);
     await page.goto(u(''));
     const list = await page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
     expect(new Set(list.map((o) => o.split('=')[0])).size, 'filter groups').toBeGreaterThan(8);
@@ -188,7 +188,7 @@ test.describe('List order: the rules', () => {
     if (r.classList.contains('grp')) out.push({ h: r.querySelector('.gt').textContent.trim(), o: r.querySelector('i').textContent.trim(), ids: [] });
     else if (r.classList.contains('row')) out[out.length - 1].ids.push(r.dataset.id); } return out; });
   test('Sorted by date, stage or milestone: a heading for each part with its count, the undated ones apart, the counts following a filter', async ({ page, u }) => {
-    test.slow(); // it opens the whole list anew for each order; Firefox in the cloud takes up to 9 s each (0.7.33)
+    test.setTimeout(270_000); // it opens the whole list anew for each order; Firefox in the cloud takes up to 9 s each (0.7.33)
     for (const s of ['since_d', 'since', 'stage_d', 'stage_a', 'prog', 'prog_a']) {
       for (const f of /_d$|^prog$/.test(s) ? ['', '&cons=PoW'] : ['']) {
         await page.goto(u('') + `#chains?sort=${s}${f}`);

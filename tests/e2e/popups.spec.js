@@ -5,7 +5,7 @@ const { test, expect } = require('./helpers');
 const PAGES = ['', 'changes/', 'x/', 'milestones/', 'attention/', 'designers/', 'official/', 'compare/', 'make/', 'data/', 'chains/bitcoin/', 'chains/solana/'];
 const OPENERS = 'header button[aria-haspopup], header [aria-expanded][aria-controls], #app button[aria-haspopup], #app details.att-menu > summary, #app details.moref > summary, #app details.fmore > summary, #app .term, #app button.i';
 for (const w of [1280, 1100, 1000, 820]) test(`Everything that opens stays inside the page, ${w} px wide`, async ({ page, u, phone, browserName }) => {
-  test.skip(browserName !== 'chromium', 'where a list opens is worked out by the page, the same in every browser'); test.skip(phone, 'a phone opens sheets as wide as its screen (menus.spec.js, back-rule.spec.js)'); test.slow();
+  test.skip(browserName !== 'chromium', 'where a list opens is worked out by the page, the same in every browser'); test.skip(phone, 'a phone opens sheets as wide as its screen (menus.spec.js, back-rule.spec.js)'); test.setTimeout(270_000);
   await page.setViewportSize({ width: w, height: 800 }); const bad = [];
   for (const path of PAGES) {
     await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');

@@ -116,7 +116,7 @@ test('No signature cell of the home table is over two lines', async ({ page, u }
 });
 
 test('The first algorithm tag is a scheme the chain uses, on every chain page at stage 3 and up', async ({ page, u }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   const bad = [];
   for (const c of RATED) {
     await page.goto(u(`chains/${c.id}/`), { waitUntil: 'domcontentloaded' });

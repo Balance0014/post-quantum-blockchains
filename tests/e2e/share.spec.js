@@ -287,7 +287,7 @@ const sitemapPaths = async (request, lang) => {
 for (let part = 0; part < SHARE_PARTS; part++) {
 test(`Every page people can share has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
-  test.setTimeout(180000);
+  test.setTimeout(240_000);
   let paths = await sitemapPaths(request, lang);
   expect(paths.length).toBeGreaterThan(100);
   const pre = lang === 'zh' ? 'zh/' : '';
@@ -669,7 +669,7 @@ const factsOn = async (request, path, bad) => {
 for (let part = 0; part < SHARE_PARTS; part++) {
 test(`The facts behind a page's image and behind its text are identical on every chain page, designer page and the official page, in both languages (0.7.13) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language');
-  test.setTimeout(180000);
+  test.setTimeout(240_000);
   await page.goto(lang === 'zh' ? 'zh/make/' : 'make/');
   await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
   const pre = lang === 'zh' ? 'zh/' : '';

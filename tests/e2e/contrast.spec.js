@@ -52,7 +52,7 @@ const AUDIT = () => {
 test.describe('Contrast: every text, both themes', () => {
   for (const theme of ['light', 'dark']) {
     test(`${theme}: every text reaches 4.5:1 (3:1 large)`, async ({ page, u }) => {
-      test.setTimeout(180000);
+      test.setTimeout(240_000);
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
       const bad = {};
       for (const p of PAGES) {

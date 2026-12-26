@@ -14,7 +14,7 @@ const reload = (page) => Promise.all([page.waitForNavigation(), page.evaluate(()
 
 for (const path of PAGES) {
   test(`At the top, with a #section still in the address, the language switch, a reload and Back stay at the top: /${path}`, async ({ page, u }) => {
-    test.slow(); await watch(page);
+    test.setTimeout(270_000); await watch(page);
     await page.goto(u(path)); await ready(page);
     // the section furthest down that a link on the page leads to; a page without one is opened at its last titled block
     const id = path === '' ? 'chains' : await page.evaluate(() => {
@@ -39,7 +39,7 @@ for (const path of PAGES) {
 }
 
 test('Home with a filter in the address: at the top the switch, a reload and Back stay at the top, and the filter stays on', async ({ page, u }) => {
-  test.slow(); await watch(page);
+  test.setTimeout(270_000); await watch(page);
   await page.goto(u('') + '#chains?stage=4'); await ready(page); await page.waitForTimeout(1200);
   const rows = await page.locator('#tbody tr.row').count(); expect(rows).toBeGreaterThan(3);
   for (const how of ['the switch', 'a reload', 'Back']) {

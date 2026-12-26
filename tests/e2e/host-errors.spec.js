@@ -18,7 +18,7 @@ const ready = (page) => page.evaluate(() => navigator.serviceWorker.ready.then((
 const logo = (page) => page.locator('a.brand').click({ noWaitAfter: true });
 
 test.describe('The host fails a page', () => {
-  test.setTimeout(150000);
+  test.setTimeout(240_000);
   for (const [mode, rule] of MODES) {
     test(`${mode}: a page visited before shows its last copy, then the live page once the host is back`, async ({ page, site, u }) => {
       const home = BASE + u('');
@@ -115,7 +115,7 @@ async function visit(page, site, u, stored) {
 }
 
 test.describe('A slow host is not a failed one', () => {
-  test.setTimeout(150000);
+  test.setTimeout(240_000);
   for (const slow of [6000, 12000]) for (const stored of [false, true]) {
     test(`an answer after ${slow / 1000} s, ${stored ? 'with' : 'without'} a saved copy: the live page or the labelled copy, never the built-in page`, async ({ page, site, u }) => {
       const home = await visit(page, site, u, stored);

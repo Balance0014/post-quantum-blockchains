@@ -57,7 +57,7 @@ test('the header stands still when the script takes over', async ({ page, u }) =
 
 test('no page is wider than the screen on a tablet either (641 to 1180 px)', async ({ page, u, isMobile }) => {
   test.skip(isMobile, 'the widths are set by the test');
-  test.setTimeout(120000);
+  test.setTimeout(240_000);
   const wide = [];
   for (const p of ['', 'milestones/', 'quantum-resistant-blockchains/', 'changes/#stages', 'compare/', 'official/', 'attention/', 'designers/', 'method/', 'chains/bitcoin/', 'data/', 'make/']) {
     await page.goto(u(p));

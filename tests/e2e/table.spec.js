@@ -188,7 +188,7 @@ test.describe('Chains table: filters', () => {
       const n = await page.locator(`#fsheet .fbtn[data-k="${group}"]:not([data-v=""])`).count();
       expect(n, `options in "${group}"`).toBeGreaterThan(0);
       // a filter click takes about 10 ms in every engine; the rest is the test driving the browser, slowest in WebKit on CI
-      test.setTimeout(60_000 + n * (browserName === 'webkit' ? 8_000 : 4_000)); // the same rate as the one test had; at most 116 s (7 options)
+      test.setTimeout(240_000 + n * (browserName === 'webkit' ? 8_000 : 4_000)); // the same rate as the one test had
       const bad = [];
       await checkGroup(page, group, bad);
       expect(bad).toEqual([]);

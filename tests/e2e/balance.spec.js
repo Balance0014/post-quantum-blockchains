@@ -50,7 +50,7 @@ const scan = (PILLS) => {
 test.describe('Balance', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'layout is the same in every engine; one is enough');
   test('Cards side by side are level, not mostly empty, keep their text inside; no container holds more than 20 pills', async ({ page, u, phone }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
     const bad = [];
     for (const p of PAGES) { await page.goto(u(p)); bad.push(...(await page.evaluate(scan, PILLS)).map((x) => `/${p} ${phone ? '375' : '1440'}: ${x}`)); }
     expect(bad).toEqual([]);

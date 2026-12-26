@@ -23,7 +23,7 @@ for (const [mode, m] of MODES) {
   for (const w of WIDTHS) {
     test(`${mode} at ${w} px: no overlap, no cut text, no sideways scroll`, async ({ page, u, phone }) => {
       test.skip(phone, 'sets its own widths');
-      test.setTimeout(120000);
+      test.setTimeout(240_000);
       await page.setViewportSize({ width: w, height: 900 });
       const bad = [];
       for (const p of PAGES) {
@@ -62,7 +62,7 @@ for (const [mode, m] of [['text as it is', null], ['text at 150%', { k: 1.5, min
   // a test for each page (12-26): all seven in one took the Firefox runner more than two minutes
   for (const p of HEADS) test(`the header keeps its buttons, ${mode}: /${p}`, async ({ page, u, phone }) => {
     test.skip(phone, 'sets its own widths');
-    test.setTimeout(120000);
+    test.setTimeout(240_000);
     const bad = [];
     {
       for (const w of [1280, 961, 768, 390, 320, 268]) {

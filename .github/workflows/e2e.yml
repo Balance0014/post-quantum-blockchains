@@ -60,7 +60,7 @@ jobs:
     name: e2e (${{ matrix.id }})
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45  # the Chinese desktop job takes 26 to 28 minutes and was cut off at 30 on a slow machine (22 December)
+    timeout-minutes: 75  # (26 Dec: 45 left no room for a cloud machine at half speed) the Chinese desktop job takes 26 to 28 minutes and was cut off at 30 on a slow machine (22 December)
     strategy:
       fail-fast: false
       matrix:

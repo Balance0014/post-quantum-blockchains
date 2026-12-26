@@ -162,7 +162,7 @@ for (const p of CARD_PAGES) {
   test(`/${p}: a card says the same after a second as at first`, async ({ page, u, phone, lang }) => {
     test.skip(phone, 'cards open under a resting pointer');
     test.skip(lang === 'zh', 'one language: the same script draws both');
-    test.setTimeout(60000);
+    test.setTimeout(240_000);
     await page.goto(u(p));
     await page.waitForTimeout(500);
     const T = page.locator(TIPS), n = await T.count(), step = Math.max(1, Math.floor(n / 8));

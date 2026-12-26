@@ -140,7 +140,7 @@ test.describe('Chain pages', () => {
   // 0.7.30: on the home list, "Not checked in the last 36 hours" + Share gave /view/net-old/, a page the build never made (404 in both
   // languages): a status no chain had at the build. Every status has its page now, and the page is worked out on the reader's clock
   test('Network status: at any clock, the filtered list shares an address that opens the same list, with its image', async ({ page, u, request }) => {
-    test.setTimeout(120000);
+    test.setTimeout(240_000);
     const net = await (await request.get('data/network.json')).json(), run = Date.parse(net.checked_at_utc);
     // a build whose cards are still to be drawn (scripts/og_cards.py) lists them in og/jobs.json
     const jobs = await request.get('og/jobs.json'), plan = jobs.ok() ? (await jobs.json()).jobs.map((j) => j.file) : null;

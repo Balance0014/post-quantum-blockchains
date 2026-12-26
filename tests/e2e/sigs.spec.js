@@ -60,7 +60,7 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
 
 test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ lang }) => {
   // the built HTML on disk, no browser: 96 pages in a browser ran past 90 s on a phone engine
-  test.setTimeout(180000);
+  test.setTimeout(240_000);
   const fs = require('fs'), path = require('path');
   const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
   const text = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();

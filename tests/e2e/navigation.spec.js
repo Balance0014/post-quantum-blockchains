@@ -144,7 +144,7 @@ test.describe('Fits the screen', () => {
   for (let part = 0; part < PARTS; part++) {
     test(`Every page fits a 375 px wide phone screen (part ${part + 1} of ${PARTS})`, async ({ page, request, lang, phone }) => {
       test.skip(!phone, 'phone runs only');
-      test.setTimeout(180000);
+      test.setTimeout(240_000);
       await page.setViewportSize({ width: 375, height: 812 });
       const xml = await (await request.get('sitemap.xml')).text();
       const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace('/post-quantum-blockchains/', ''))
@@ -187,7 +187,7 @@ test.describe('Fits the screen', () => {
   for (const width of [375, 400]) {
     test(`At ${width} px no link, button, menu or site name is cut off inside its box`, async ({ page, u, phone }) => {
       test.skip(!phone, 'phone runs only');
-      test.setTimeout(180000);
+      test.setTimeout(240_000);
       await page.setViewportSize({ width, height: 812 });
       const cut = [];
       for (const p of ['', '#filters', 'chains/bitcoin/', 'chains/quantus/', 'attention/', 'method/', 'data/', 'about/', 'x/', 'milestones/', 'official/', 'designers/',

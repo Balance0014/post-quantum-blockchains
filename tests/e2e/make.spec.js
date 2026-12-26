@@ -559,7 +559,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     const groups = await page.locator('#mk-fl optgroup').evaluateAll((gs) => gs.map((g) => [g.label, g.querySelectorAll('option').length]));
     expect(groups).toEqual([[zh ? '阶段变化' : 'Stage change', stage.length], [zh ? '新进展' : 'New progress', news.length]].filter(([, n]) => n));
     test.skip(!news.length, 'no new progress in the last 7 days of the data');
-    test.setTimeout(60_000 + news.length * 5_000); // a busy week has 20 and more: each is chosen, drawn and its two pictures asked for
+    test.setTimeout(240_000 + news.length * 5_000); // a busy week has 20 and more: each is chosen, drawn and its two pictures asked for
     for (const f of news) {
       await choose(page, '#mk-fl', f.slug);
       await drawn(page);
