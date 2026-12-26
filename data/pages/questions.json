@@ -25,8 +25,8 @@
    "body": [
     {
      "p": {
-      "en": "Holders can use post-quantum signatures today only on chains at stage 4 or 5; at stage 4 the holder has to opt in.",
-      "zh": "只有阶段 4、5 的链，持币人今天能用上抗量子签名；阶段 4 要持币人自己选用。"
+      "en": "Only chains at stage 4 or 5 offer post-quantum signatures on mainnet; at stage 4 the holder has to opt in.",
+      "zh": "只有阶段 4、5 的链，主网支持抗量子签名；阶段 4 要持币人自己选用。"
      }
     },
     {

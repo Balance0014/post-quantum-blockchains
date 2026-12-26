@@ -536,7 +536,7 @@ const PQSay = (() => {
       q: z("是哪几条、用哪组参数：", "Which ones, and with which parameter sets:") }),
     "quantum-threat": (f) => ({ tone: "no", h: z("量子计算机\n[威胁的是什么]", "What a quantum computer [threatens] for crypto holders"),
       sub: z(`${f.n} 条链里，${f.u} 条今天能换用抗量子签名`, `Holders can switch to post-quantum signatures on ${f.u} of ${f.n} chains today`), fig: logo("?"),
-      t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的持币人今天能换用抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. Holders can switch to post-quantum signatures on ${f.u} of the ${f.n} blockchains we track.`),
+      t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的主网支持抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet.`),
       q: z("哪些币已经暴露、今天能做什么：", "Which coins are exposed, and what to do today:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),

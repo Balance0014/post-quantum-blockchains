@@ -147,7 +147,7 @@ test.describe('Share', () => {
     await page.goto(u('milestones/'));
     const f = page.locator('figure#fig-since');
     const t = await f.locator('.share-pop [data-shu]').first().evaluate((x) => x.dataset.t);
-    const scope = (await f.locator('.goal-sum').textContent()).match(lang === 'zh' ? /(\d+)\s*条主网今天就能用/ : /(\d+) usable on mainnet/);
+    const scope = (await f.locator('.goal-sum').textContent()).match(lang === 'zh' ? /(\d+)\s*条主网支持抗量子签名/ : /(\d+) offer post-quantum signatures on mainnet/);
     expect(scope, 'the scope line').not.toBeNull();
     expect(t.match(/\d+/)[0], t).toBe(scope[1]);
   });

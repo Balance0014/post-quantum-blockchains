@@ -184,7 +184,7 @@ const UI = {
     kpi_date: "last checked · network and X daily, sources monthly",
     ov_seg: (s, nm, c) => `Stage ${s} · ${nm}: ${plural(c, "chain", "chains")}. Show them in the table`,
     /* 0.7.8: the home charts state their answer in the title; the line under it says what is counted */
-    st_title: (k, n) => k ? `${k} of ${n} major chains can already use post-quantum signatures on mainnet` : `None of ${n} major chains can use post-quantum signatures on mainnet yet`,
+    st_title: (k, n) => k ? `${k} of ${n} major chains offer post-quantum signatures on mainnet` : `None of ${n} major chains offers post-quantum signatures on mainnet yet`,
     st_scope: () => `CoinGecko top ${D.top_n} chains that need an upgrade (native chains counted apart).`,
     st_go: (n) => `See ${n === 1 ? "it" : `these ${n}`} in the table`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `Post-quantum signatures have been live on mainnet since ${y0}` : `Post-quantum signatures have been live on mainnet since ${y0}; ${most ? "most chains switched them on" : "more chains switched them on than in any other year"} in ${yb}`,
@@ -400,7 +400,7 @@ const UI = {
     dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the daily patrol last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X post checked: on each post on X, the day we opened the original post.", "Corrected: the day a fact on the page was corrected; the corrections page lists each one.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalization goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How stages are assigned", ab_how: (v) => `Stages 0 to 5 follow published rules (method v${v}).`, ab_go_fix: "How we handle a correction",
-    ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its stage history with the reason and the source. Each stage links its sources, or where we looked.",
+    ab_review_h: "Who checks the work", ab_review: "Every stage follows the published rules and a primary source. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its stage history with the reason and the source. Each stage links its sources, or where we looked.",
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author invests in post-quantum projects and holds tokens of some networks listed here. Stages are set only from public code, on-chain parameters and proposals under the published rules; holdings never change a stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer",
@@ -443,9 +443,9 @@ const UI = {
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum`,
     /* beside the big number: what it is counted out of (the sentence above it says what it means) */
-    nums: { top20: "of the 20 largest chains by market cap", use: (n) => `of the ${n} chains we track, on mainnet today`,
+    nums: { top20: "of the 20 largest chains by market cap", use: (n) => `of the ${n} chains we track, on mainnet`,
       native: (n) => `of the ${n} chains we track: built post-quantum`, zero: (n) => `of the ${n} chains we track: no public post-quantum plan`, up30: "chains, in the last 30 days" },
-    num_line: { use: (k, n) => `${k} of the ${n} chains we track let holders use post-quantum signatures on mainnet today`, zero: (k, n) => `${k} of the ${n} chains we track have no public post-quantum plan yet`,
+    num_line: { use: (k, n) => `${k} of the ${n} chains we track offer post-quantum signatures on mainnet`, zero: (k, n) => `${k} of the ${n} chains we track have no public post-quantum plan yet`,
       up30: (k) => `${k} ${k === 1 ? "chain" : "chains"} moved up a stage in the last 30 days` },
     vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_net_h: (lab) => `Chains by network status: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
@@ -466,7 +466,7 @@ const UI = {
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "the same", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us with a source. We reply within 2 days and usually decide within 3.",
-    fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
+    fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has live or planned.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
     share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", pic_again: "Ready. Press again to save.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
@@ -542,7 +542,7 @@ const UI = {
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
     gz_side: (n) => [`Not there yet: target dates ${n} chains set themselves`, "Each logo is one target date; a chain can have several"], gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `NIST, the US standards body: ECDSA, EdDSA and RSA no longer recommended after ${y}`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
-    gz_all: (n) => `Show all ${n} dates`, gz_kind: ["On mainnet", "Earlier step"], gz_sum: (n, a, b, m) => `${n} chains: ${a} usable on mainnet today; ${b} have set a date, ${m} of them for a step on mainnet and ${b - m} only for an earlier step. The rest:`, gz_plan: (n) => `${n} with no published date found`, gz_plan_p: "Their teams or developers have raised post-quantum signatures in public and named no date.", gz_work: (n) => `${n} at work, with no plan for mainnet yet`, gz_work_p: "There is research, a proposal or code, dated on the chain’s own page. None says whether or when it goes to mainnet.", gz_none: (n) => `${n} with no public work`, gz_none_p: "We found no public post-quantum proposal, code or plan.",
+    gz_all: (n) => `Show all ${n} dates`, gz_kind: ["On mainnet", "Earlier step"], gz_sum: (n, a, b, m) => `${n} chains: ${a} offer post-quantum signatures on mainnet; ${b} have set a date, ${m} of them for a step on mainnet and ${b - m} only for an earlier step. The rest:`, gz_plan: (n) => `${n} with no published date found`, gz_plan_p: "Their teams or developers have raised post-quantum signatures in public and named no date.", gz_work: (n) => `${n} at work, with no plan for mainnet yet`, gz_work_p: "There is research, a proposal or code, dated on the chain’s own page. None says whether or when it goes to mainnet.", gz_none: (n) => `${n} with no public work`, gz_none_p: "We found no public post-quantum proposal, code or plan.",
     am_title: (n) => `Which post-quantum signature the ${n} chains chose`, am_note2: (n, two) => `All ${n} chains are in the table.${two ? ` ${two} chose more than one family and count once in each.` : ""}`, am_fam: "Signature family", am_all: "Chains", am_c01: "Research or earlier", am_none: "Not named in code, proposals or roadmap", am_rest: "Other families", am_rest_n: "On NIST's list; no chain uses them", am_more: (t) => `${t} and others`, am_tot: (f, n) => `${f} · ${n} ${n === 1 ? "chain" : "chains"}`, am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Pick a number to list its chains.",
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
@@ -605,7 +605,7 @@ const UI = {
     kpi_all: "条链，每条评定 0–5 阶段",
     kpi_date: "最近核对 · 网络和 X 每天，出处每月",
     ov_seg: (s, nm, c) => `阶段 ${s} · ${nm}：${c} 条。在表格中只看这些`,
-    st_title: (k, n) => k ? `${n} 条主流链里，${k} 条已能在主网用抗量子签名` : `${n} 条主流链里，还没有一条能在主网用抗量子签名`,
+    st_title: (k, n) => k ? `${n} 条主流链里，${k} 条主网支持抗量子签名` : `${n} 条主流链里，还没有一条主网支持抗量子签名`,
     st_scope: () => `市值前 ${D.top_n} 里要升级的链（原生链另计）。`,
     st_go: (n) => `在表格里看这 ${n} 条`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `${y0} 年起就有链在主网用抗量子签名` : `${y0} 年起就有链在主网用抗量子签名，${most ? `多数是 ${yb} 年上的` : `${yb} 年上的最多`}`,
@@ -818,7 +818,7 @@ const UI = {
     dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每日巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖核对：每条 X 帖子上，我们打开原帖核对的日子。", "更正：页面上某条事实被更正的日子，更正页逐条列出。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取 PR 打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "阶段判定方法", ab_how: (v) => `阶段 0 到 5 按公开规则评定（方法 v${v}）。`, ab_go_fix: "我们如何处理纠错",
-    ab_review_h: "谁在复核", ab_review: "每个阶段由作者判定。调整阶段之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出阶段历史，附原因和出处。每个阶段都附出处；没有出处的写查过哪里。",
+    ab_review_h: "谁在复核", ab_review: "每个阶段都按公开规则和原始出处判定。调整阶段之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出阶段历史，附原因和出处。每个阶段都附出处；没有出处的写查过哪里。",
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。阶段只按公开代码、链上参数和提案依公开规则评定，持仓不影响任何阶段。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞，通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明",
@@ -859,9 +859,9 @@ const UI = {
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 从${stageName(a)}到${stageName(b)}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的原始出处都在链页上。`, t_native_l: (n) => `${n} 条链一开始就按抗量子设计`,
-    nums: { top20: "市值最大的 20 条链里", use: (n) => `收录的 ${n} 条链里，主网今天能用的`,
+    nums: { top20: "市值最大的 20 条链里", use: (n) => `收录的 ${n} 条链里，主网支持的`,
       native: (n) => `收录的 ${n} 条链里，一开始就按抗量子设计的`, zero: (n) => `收录的 ${n} 条链里，还没有公开抗量子计划的`, up30: "条链，近 30 天" },
-    num_line: { use: (k, n) => `收录的 ${n} 条链里，主网今天能用抗量子签名的有 ${k} 条`, zero: (k, n) => `收录的 ${n} 条链里，${k} 条还没有公开的抗量子计划`,
+    num_line: { use: (k, n) => `收录的 ${n} 条链里，主网支持抗量子签名的有 ${k} 条`, zero: (k, n) => `收录的 ${n} 条链里，${k} 条还没有公开的抗量子计划`,
       up30: (k) => `近 30 天有 ${k} 条链升了阶段` },
     vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_net_h: (lab) => `按网络状态看：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
@@ -882,7 +882,7 @@ const UI = {
     c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥暴露数据", c_goal: "目标日期", c_goal_on: "主网现在就能用", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", c_same: "都一样", lad: { now: "现在在这", next: "下一步", none: "没单独记日期", skip: "不用走", open: "" },
     fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
     fx_lede: "带出处告诉我们。2 天内回复，一般 3 天内定。",
-    fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
+    fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络，和已经上线或计划中的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
     share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", pic_again: "图备好了，再点一次保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
@@ -958,7 +958,7 @@ const UI = {
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
     gz_side: (n) => [`还没做到：${n} 条链自己定了目标日`, "一个图标是一个目标日，同一条链可以有几个"], gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `美国标准机构 NIST：${y} 年后不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
-    gz_all: (n) => `显示全部 ${n} 个日子`, gz_kind: ["上主网", "更早的一步"], gz_sum: (n, a, b, m) => `${n} 条链：${a} 条主网今天就能用；${b} 条自己定了日子，其中 ${m} 条有主网上的日子，${b - m} 条只定到更早的一步。其余：`, gz_plan: (n) => `${n} 条没查到公布的日期`, gz_plan_p: "团队或开发者公开提过抗量子签名，没说哪天。", gz_work: (n) => `${n} 条已经动手，还没说上主网`, gz_work_p: "有研究、提案或代码，日期在各链自己那页；没说要不要上主网、哪天上。", gz_none: (n) => `${n} 条暂无公开进展`, gz_none_p: "没有找到公开的抗量子提案、代码或计划。",
+    gz_all: (n) => `显示全部 ${n} 个日子`, gz_kind: ["上主网", "更早的一步"], gz_sum: (n, a, b, m) => `${n} 条链：${a} 条主网支持抗量子签名；${b} 条自己定了日子，其中 ${m} 条有主网上的日子，${b - m} 条只定到更早的一步。其余：`, gz_plan: (n) => `${n} 条没查到公布的日期`, gz_plan_p: "团队或开发者公开提过抗量子签名，没说哪天。", gz_work: (n) => `${n} 条已经动手，还没说上主网`, gz_work_p: "有研究、提案或代码，日期在各链自己那页；没说要不要上主网、哪天上。", gz_none: (n) => `${n} 条暂无公开进展`, gz_none_p: "没有找到公开的抗量子提案、代码或计划。",
     am_title: (n) => `${n} 条链都选了哪种抗量子签名`, am_note2: (n, two) => `${n} 条链全在表里。${two ? `${two} 条选了不止一类，每类各算一次。` : ""}`, am_fam: "签名家族", am_all: "链数", am_c01: "研究或更早", am_none: "代码、提案和路线图里都没写明", am_rest: "其他家族", am_rest_n: "NIST 名单上有，目前没有链在用", am_more: (t) => `${t} 等`, am_tot: (f, n) => `${f} · ${n} 条链`, am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。",
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
@@ -3440,9 +3440,9 @@ function initCheckList() {
   const hint = () => { const cs = getComputedStyle(inp); pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     inp.placeholder = pen.measureText(full).width > inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) ? inp.dataset.phS : full; };
   hint(); addEventListener("resize", hint); if (document.fonts) document.fonts.ready.then(hint);
-  let act = -1, hits = [], more = 0;
+  let act = -1, hits = [], more = 0, held = false, late = 0; /* held: the list answers a pressed "Check", and stays when the box loses the focus (0.7.42) */
   const opts = () => hits.length + (more ? 1 : 0);
-  const close = () => { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; };
+  const close = () => { clearTimeout(late); held = false; ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; };
   const mark = (i) => { act = i; ul.querySelectorAll("[role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === i))); if (i >= 0) inp.setAttribute("aria-activedescendant", `cl-${i}`); };
   /* the last row: every match, in the table */
   const all = () => { close(); inp.dataset.all = "1"; const f = document.getElementById("check"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); };
@@ -3451,6 +3451,7 @@ function initCheckList() {
   const show = (dym) => {
     const n = norm(inp.value);
     if (!n) return close();
+    clearTimeout(late); held = dym;
     /* a name or ticker matched exactly ("eth"): the chains matched only by algorithm or label are left out (12-09 review) */
     const r0 = find(inp.value), named = r0.hits.filter((h) => h.tier < 6);
     const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0, all = r.hits.map((h) => h.c);
@@ -3482,7 +3483,11 @@ function initCheckList() {
     if (e.target.closest("li[data-all]")) { e.preventDefault(); all(); return; }
     const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); location.href = chainURL(li.dataset.id); }
   });
-  inp.addEventListener("blur", () => setTimeout(close, 100));
+  /* left while typing: the list goes. A press on "Check" takes the focus first and draws the list after: that one must not go with it (0.7.42) */
+  inp.addEventListener("blur", () => { clearTimeout(late); if (!held) late = setTimeout(close, 100); });
+  const away = (e) => { if (held && !(e.target.closest && e.target.closest("#check"))) close(); };
+  document.addEventListener("pointerup", away); document.addEventListener("focusin", away); /* pointerup: a finger that scrolls the page sends none */
+  document.addEventListener("keydown", (e) => { if (held && e.key === "Escape") close(); });
 }
 /* 0.7.25: a desktop's "More filters" panel lies over the table; a press outside it or Escape closes it (Escape returns to its summary) */
 const moreDesk = () => !matchMedia("(max-width:640px)").matches;

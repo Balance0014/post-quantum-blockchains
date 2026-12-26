@@ -109,4 +109,30 @@ test.describe('Search: tokens and near misses', () => {
     await page.locator('.nf-l:not([hidden]) a.nf-rules').click();
     await expect(page).toHaveURL(/\/listing\/$/);
   });
+
+  /* 0.7.42: a press on "Check" takes the focus from the box first; the list drawn right after it was closed 0.1 s later by the box's own
+     "left" timer, so a name typed in part looked as if nothing had happened. A phone does it on every tap */
+  for (const gap of [0, 60, 200]) test(`a name typed in part, then "Check" ${gap} ms after the box loses the focus: the names stay on the screen until a press elsewhere`, async ({ page, u, lang }) => {
+    const list = page.locator('#check-l'), press = (ms) => page.evaluate((ms) => new Promise((ok) => {
+      const i = document.getElementById('check-q'), b = [...document.querySelectorAll('#check .check-go, #check .btn')].find((x) => x.offsetParent);
+      i.focus(); i.blur(); const go = () => { b.click(); ok(); }; if (ms) setTimeout(go, ms); else go(); }), ms);
+    for (const [q, id] of [['bitc', 'bitcoin'], ['ethe', 'ethereum']]) {
+      await page.goto(u('')); await page.locator('#check-q').fill(q); await press(gap); await page.waitForTimeout(400);
+      if (!/\/chains\//.test(page.url())) { await expect(list, q).toBeVisible(); await expect(list.locator(`[data-id="${id}"]`), q).toBeVisible(); }
+      else expect(page.url(), q).toContain(`/chains/${id}/`);
+    }
+    await page.goto(u('')); await page.locator('#check-q').fill('DOGS'); await press(gap); await page.waitForTimeout(400);
+    await expect(page.locator('#check-l .cl-none, #check-x .ei').filter({ visible: true }).first(), 'DOGS').toContainText(lang === 'zh' ? '本站没有' : 'We have no page');
+    /* the list of a pressed "Check" closes at a press elsewhere, at Escape, and when the name is typed on and left */
+    await page.locator('#check-q').fill('bitc'); await press(gap); await page.waitForTimeout(400);
+    if (await list.isVisible()) { await page.locator('main h1').first().click(); await expect(list).toBeHidden();
+      await page.locator('#check-q').fill('bitc'); await press(gap); await expect(list).toBeVisible(); await page.keyboard.press('Escape'); await expect(list).toBeHidden(); }
+    await page.locator('#check-q').fill('ethe'); await expect(list).toBeVisible(); await page.locator('#check-q').blur(); await expect(list, 'left while typing').toBeHidden();
+  });
+
+  test('the header search: its names stay when the phone keyboard is put away', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/')); await page.locator('#hd-check').click(); await page.locator('#fd-q').fill('ethe');
+    await expect(page.locator('#fd-l [role="option"]').first()).toBeVisible(); await page.locator('#fd-q').press('Enter'); if (/ethereum/.test(page.url())) return;
+    await page.locator('#fd-q').blur(); await page.waitForTimeout(400); await expect(page.locator('#fd-l [role="option"]').first()).toBeVisible();
+  });
 });

@@ -47,8 +47,8 @@
     },
     {
      "p": {
-      "en": "An older chain that launched with classical signatures and is now adding post-quantum ones can apply through the same form: choose category \"needs upgrade\". The 90-day test counts the mainnet's age, not the age of the post-quantum feature. A chain that is already listed reports progress or an error through the correction form instead.",
-      "zh": "早年以传统签名上线、现在正在加入抗量子签名的老链，可以用同一个表单申请：类别选「需要升级」。90 天检验算主网运行多久，不是抗量子功能上线多久。已收录的链要报进展或纠错，用纠错表单。"
+      "en": "An older chain that launched with classical signatures and is now adding post-quantum ones can apply through the same form: under \"What is it?\", choose \"Existing chain adding post-quantum signatures (launched with classical signatures)\". The 90-day test counts the mainnet's age, not the age of the post-quantum feature. A chain that is already listed reports progress or an error through the correction form instead.",
+      "zh": "早年以传统签名上线、现在正在加入抗量子签名的老链，可以用同一个表单申请：「这是什么？」一栏选「已上线的老链，正在加入抗量子签名（上线时用传统签名）」。90 天检验算主网运行多久，不是抗量子功能上线多久。已收录的链要报进展或纠错，用纠错表单。"
      }
     }
    ]

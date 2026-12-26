@@ -518,5 +518,29 @@ class Misc(unittest.TestCase):
         self.assertIsInstance(I.review_lines(), list)
 
 
+class PagesNameTheForm(unittest.TestCase):
+    """0.7.42: the listing page told an older chain to choose "needs upgrade", an option the form does not have. What a page puts in quotes
+    after "choose" (or 选) must be an option of a form in that language, and the field it names must be one of the form's own."""
+    def test_an_option_a_page_names_is_in_the_form(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        forms = {lang: [p.read_text(encoding='utf-8') for p in (root / '.github/ISSUE_TEMPLATE').glob('*.yml') if p.stem.endswith('-zh') == (lang == 'zh')] for lang in ('en', 'zh')}
+        asks = {'en': re.compile(r'(?:under "([^"]+)", )?[Cc]hoose "([^"]+)"'), 'zh': re.compile(r'(?:「([^」]+)」一栏)?选「([^」]+)」')}
+        seen = 0
+
+        def walk(x, where):
+            nonlocal seen
+            for k, v in (x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, list) else ()):
+                if isinstance(v, str) and k in asks:
+                    for field, option in asks[k].findall(v):
+                        seen += 1
+                        self.assertTrue(any(f'- {option}\n' in t and (not field or f'label: {field}\n' in t) for t in forms[k]), f'{where}: no form has the option "{option}" ({field or "any field"})')
+                else:
+                    walk(v, where)
+        for p in sorted((root / 'data/pages').glob('*.json')):
+            walk(json.loads(p.read_text(encoding='utf-8')), p.name)
+        self.assertGreaterEqual(seen, 2, 'the listing page names an option in both languages')
+
+
 if __name__ == '__main__':
     unittest.main()
