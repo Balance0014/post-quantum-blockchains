@@ -7,9 +7,11 @@ SERVE_DIR=<folder with the built site> npx playwright test
 runs the tests in eight projects: Chromium (desktop and Pixel 7, English and Chinese), WebKit (iPhone, English and
 Chinese) and Firefox (desktop, English and Chinese). CI runs the same projects on Ubuntu.
 
-A file whose result cannot differ by language (a press, a sort, Back, a download) is named in `ONE_LANGUAGE` in
+A file about what a page does or says (a press, a sort, Back, a search, a download) is named in `FOUR` in
 `playwright.config.js` and runs in four of the eight, which between them hold both languages, both screens and all three
-engines. `E2E_ALL=1` runs it in any project you name. A single test or group in another file that has no words to check
+engines. What only one of the other four finds is about room: a line that wraps, a page that slides sideways. So a test
+that measures room runs in all eight: in a file of `FOUR` it carries the tag `@fit` (`test('…', { tag: '@fit' }, …)`), and a
+file that is mostly about room is not named there. `E2E_ALL=1` runs a file in any project you name. A single test or group in another file that has no words to check
 (a press, Back, Tab) says `test.skip(secondLanguage, …)` and runs in the same four.
 
 One thing is checked once: before adding a test, look for the one that already looks at that page and control, and add to it.
