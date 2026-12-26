@@ -120,7 +120,7 @@ def items(c, h, lang):
             out.append(('legacy', f"{name(r)}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
     else:
         if a[0]:
-            out.append(('classic', join([x for x in a if x], lang)))
+            out += [(k, x) for k, x in zip(('classic', 'also'), a) if x]  # which one is the default stays clear (0.7.45)
         if h.get('said'):  # a chain with no mainnet and no table: only the project's word
             out.append(('said', h['said'][lang]))
         if rows(c, 'verify'):
