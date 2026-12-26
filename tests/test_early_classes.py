@@ -57,6 +57,11 @@ class EarlyClasses(unittest.TestCase):
                                f'style; add it to RUNTIME_CLASSES in scripts/build_site.py')
         self.assertEqual(missing, [], '\n'.join(missing))
 
+    def test_the_theme_is_set_by_the_first_script(self):
+        # Firefox may paint between two scripts of the head: one before it showed a light frame (0.7.44's cloud run)
+        first = re.search(r'<script>(.*?)</script>', (ROOT / 'scripts/site/page.html').read_text(encoding='utf-8'), re.S)[1]
+        self.assertIn('setAttribute("data-theme"', first)
+
     def test_the_hold_rule_is_inline(self):
         b = load_build()
         crit = b.critical_css(b.min_css((ROOT / 'scripts/site/style.css').read_text(encoding='utf-8')), first_screen())

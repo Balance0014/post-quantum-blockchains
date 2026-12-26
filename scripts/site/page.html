@@ -10,8 +10,9 @@
      The same line sets the canvas colour scheme and the browser's address-bar colour to the chosen theme, so a light page never
      opens with the dark bar and a dark page on a light system never opens on a white canvas (12-16) -->
 {{stray}}
-<script>(function(){var d=document.documentElement,w=function(){return !/ready|failed/.test(d.getAttribute("data-app"))},k=function(b,c){if(b&&w())pqC=[b,Date.now(),b.cloneNode(false).outerHTML,c]};addEventListener("click",function(e){k(e.target.closest&&e.target.closest("button"))},true);addEventListener("change",function(e){k(e.target,1)},true);["wheel","touchmove"].forEach(function(t){addEventListener(t,function(){if(w())pqC=null},{passive:true})})})()</script>
+<!-- first of all scripts: a browser may paint between two of them (0.7.44) -->
 <script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#f2f2f7"</script>
+<script>(function(){var d=document.documentElement,w=function(){return !/ready|failed/.test(d.getAttribute("data-app"))},k=function(b,c){if(b&&w())pqC=[b,Date.now(),b.cloneNode(false).outerHTML,c]};addEventListener("click",function(e){k(e.target.closest&&e.target.closest("button"))},true);addEventListener("change",function(e){k(e.target,1)},true);["wheel","touchmove"].forEach(function(t){addEventListener(t,function(){if(w())pqC=null},{passive:true})})})()</script>
 {{fail}}
 <!-- /compare/?c=…: the chains in the address, not the three of the built page, are the first thing shown (cmp-wait, 0.7.25).
      the reader's place (PLACE in app.js): a page opened by the language switch, Back/Forward or a reload is held from painting
