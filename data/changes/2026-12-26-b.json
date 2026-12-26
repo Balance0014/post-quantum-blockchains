@@ -40,14 +40,24 @@
   {
    "chain": "ethereum",
    "short": {
-    "en": "a missing event added",
-    "zh": "补上 1 件漏记的事"
+    "en": "two missing events added",
+    "zh": "补上 2 件漏记的事"
    },
    "items": [
     {
      "field": "timeline",
      "en": "Added 31 July 2025: Justin Drake's \"lean Ethereum\", which names the quantum threat as a reason for hash-based cryptography.",
      "zh": "补上 2025-07-31：Justin Drake 的「lean Ethereum」，写明改用哈希密码的理由之一是量子威胁。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: the draft EIP \"Codeless Post-Quantum EOAs\".",
+     "zh": "补上 2026-12-24：EIP 草案「Codeless Post-Quantum EOAs」。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that draft.",
+     "zh": "最新一步改为这份草案。"
     }
    ]
   },

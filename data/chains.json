@@ -978,13 +978,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "EIP-8571, Minimal Ethereum Keystore, merged as a Draft: a shared contract that holds each account's keys, so that an account can change its kind of key and keep its address. Its stated purpose is an orderly move to post-quantum keys. Not scheduled for an upgrade.",
-    "zh": "EIP-8571《Minimal Ethereum Keystore》以草案状态合并：一个共用合约存放各账户的密钥，账户可以换密钥种类而地址不变。提案写明的目的是有序换到抗量子密钥。还没有排进任何升级。",
+    "date": "2026-12-24",
+    "text": "Kushal Babel and Jan Camenisch open a draft EIP, \"Codeless Post-Quantum EOAs\" (#13034), built on EIP-8141. Someone could open an ordinary account with any signature scheme that has a verifier, and existing accounts could swap keys at the same address, with no code to deploy.",
+    "zh": "Kushal Babel 和 Jan Camenisch 提交 EIP 草案「Codeless Post-Quantum EOAs」（#13034），以 EIP-8141 为基础：新开普通账户时，可以选任何有验证器的签名方案；老账户在原地址上直接换密钥，不用部署代码。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Ethereum merged a draft key store that would let an account move to a quantum-resistant key and keep its address.",
-     "zh": "以太坊合并密钥库草案：账户可以换成抗量子密钥，地址不变。"
+     "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; not accepted yet.",
+     "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；尚未被收录。"
     }
    },
    "milestones": [
@@ -1541,6 +1542,26 @@
      "news": {
       "en": "Ethereum merged a draft key store that would let an account move to a quantum-resistant key and keep its address.",
       "zh": "以太坊合并密钥库草案：账户可以换成抗量子密钥，地址不变。"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Kushal Babel and Jan Camenisch open a draft EIP, \"Codeless Post-Quantum EOAs\" (#13034), built on EIP-8141. Someone could open an ordinary account with any signature scheme that has a verifier, and existing accounts could swap keys at the same address, with no code to deploy.",
+     "zh": "Kushal Babel 和 Jan Camenisch 提交 EIP 草案「Codeless Post-Quantum EOAs」（#13034），以 EIP-8141 为基础：新开普通账户时，可以选任何有验证器的签名方案；老账户在原地址上直接换密钥，不用部署代码。",
+     "status": {
+      "en": "Open pull request; not merged",
+      "zh": "未合并的 PR"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/pull/13034",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; not accepted yet.",
+      "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；尚未被收录。"
      }
     }
    ],
