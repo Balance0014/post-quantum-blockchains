@@ -2,6 +2,32 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.44 — December 26, 2026
+
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Two more are pending listing, Secret Network and MANTRA Chain. Fifty-eight chains were read again against their sources: 101 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+
+**Chains**
+
+- Waves checks post-quantum signatures only on Stagenet, its developers' network, where we found no way to get test coins and no transaction since the rule was switched on. It is at stage 1.
+- DigiByte has a draft plan and a research blueprint. A core developer of Ergo proposed a hash-based signature. Neither has code for its main network.
+- Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code.
+- Several pages now say what a holder can lose by switching too early or without a new backup, among them Nexus, ZETAPHY, Splendor Quantum, Algorand, Aptos and NEAR.
+- QuantumCoin's page said the reverse of how its two signatures protect an account: both must be broken to forge a transfer.
+
+**Authorities**
+
+- The press release of the US National Security Agency of 2 December, which asks for the move to start at once, is on the official timeline.
+
+**Search results**
+
+- Four English pages carry the words people search for in the title a search engine shows: the list of quantum-resistant coins, the privacy coins, the quantum threat and XRP Ledger. The headings on the pages are the same.
+
+**The checks behind the site**
+
+- The daily check for sentences that call a pull request open reads every sentence of a chain's page, not only its timeline and its table of signatures.
+- A change is tested in about half the time. A test about room on the screen runs in all eight browsers and any other in four, and a proposed change is asked only for the links it adds. The main branch still asks for every link.
+- The page on how much the site stores (docs/archive.md) has measured figures.
+
 ## 0.7.43 — December 26, 2026
 
 The site on a phone, gone through by hand on an iPhone. A swipe to the right goes back, the menu is a drawer, and everything that comes up from the bottom can be pulled down again.

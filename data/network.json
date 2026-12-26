@@ -733,12 +733,16 @@
   "neptune-cash": {
    "threshold_min": 59,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "No public block API found; explorer.neptune.cash returned HTTP 502 on 2026-12-02.",
-     "zh": "没有找到公开的出块接口；2026-12-02 访问 explorer.neptune.cash 返回 502 错误。"
-    }
+    "ok": true,
+    "height": 69033,
+    "time_utc": "2026-12-26T10:17:14Z",
+    "queried_at_utc": "2026-12-26T10:28:14Z",
+    "age_minutes": 11.0,
+    "source": "https://neptunefundamentals.org/rpc/block_info/tip",
+    "reads": 2,
+    "heights_seen": [
+     69033
+    ]
    },
    "code": {
     "repo": "Neptune-Crypto/neptune-core",
@@ -751,7 +755,7 @@
     "queried_at_utc": "2026-12-26T06:45:12Z",
     "last_commit": "2026-12-10"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "quantus": {
    "threshold_min": 10,
@@ -4300,6 +4304,136 @@
     "bot_commits_90d": 0,
     "queried_at_utc": "2026-12-26T07:19:56Z",
     "last_commit": "2026-12-23"
+   },
+   "status": "ok"
+  },
+  "waves": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 5548761,
+    "time_utc": "2026-12-26T08:02:48Z",
+    "queried_at_utc": "2026-12-26T08:03:19Z",
+    "age_minutes": 0.5,
+    "source": "https://nodes.wavesnodes.com/blocks/headers/last",
+    "reads": 2,
+    "heights_seen": [
+     5548761
+    ]
+   },
+   "code": {
+    "repo": "wavesplatform/Waves",
+    "release": "v1.6.7",
+    "release_date": "2026-12-15",
+    "prerelease": false,
+    "branch": "version-1.6.x",
+    "commits_90d": 44,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-26T08:03:28Z",
+    "last_commit": "2026-12-15"
+   },
+   "status": "ok"
+  },
+  "digibyte": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 24802925,
+    "time_utc": "2026-12-26T08:03:27Z",
+    "queried_at_utc": "2026-12-26T08:03:31Z",
+    "age_minutes": 0.1,
+    "source": "https://digiexplorer.info/api",
+    "reads": 2,
+    "heights_seen": [
+     24802925
+    ]
+   },
+   "code": {
+    "repo": "DigiByte-Core/digibyte",
+    "release": "v9.26.7",
+    "release_date": "2026-10-06",
+    "prerelease": false,
+    "branch": "develop",
+    "commits_90d": 27,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-26T08:03:43Z",
+    "last_commit": "2026-10-07"
+   },
+   "status": "ok"
+  },
+  "ergo": {
+   "threshold_min": 12,
+   "block": {
+    "ok": true,
+    "height": 1946469,
+    "time_utc": "2026-12-26T08:00:35Z",
+    "queried_at_utc": "2026-12-26T08:03:46Z",
+    "age_minutes": 3.2,
+    "source": "https://api.ergoplatform.com/api/v1/blocks?limit=1&sortBy=height&sortDirection=desc",
+    "reads": 2,
+    "heights_seen": [
+     1946469
+    ]
+   },
+   "code": {
+    "repo": "ergoplatform/ergo",
+    "release": "v6.0.8",
+    "release_date": "2026-10-13",
+    "prerelease": false,
+    "branch": "master",
+    "commits_90d": 96,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-26T08:03:56Z",
+    "last_commit": "2026-10-13"
+   },
+   "status": "ok"
+  },
+  "secret-network": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 28735718,
+    "time_utc": "2026-12-26T08:03:52Z",
+    "queried_at_utc": "2026-12-26T08:03:58Z",
+    "age_minutes": 0.1,
+    "source": "https://lcd.secret.mainnet.secret3.dev/cosmos/base/tendermint/v1beta1/blocks/latest",
+    "reads": 2,
+    "heights_seen": [
+     28735718
+    ]
+   },
+   "code": {
+    "repo": "Secret3dev/SecretNetwork",
+    "release": "v1.27.3",
+    "release_date": "2026-10-10",
+    "prerelease": false,
+    "branch": "secretcommunity-release-1",
+    "commits_90d": 1,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-26T08:04:06Z",
+    "last_commit": "2026-10-10"
+   },
+   "status": "ok"
+  },
+  "mantra": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 20789252,
+    "time_utc": "2026-12-26T08:19:07Z",
+    "queried_at_utc": "2026-12-26T08:19:12Z",
+    "age_minutes": 0.1,
+    "source": "https://api.mantrachain.io",
+    "reads": 3,
+    "heights_seen": [
+     20789249,
+     20789250,
+     20789252
+    ]
+   },
+   "code": {
+    "repo": "MANTRA-Chain/mantrachain",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
    },
    "status": "ok"
   }

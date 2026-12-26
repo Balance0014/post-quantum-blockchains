@@ -521,6 +521,26 @@
   "qubic": {
    "github": "qubic",
    "src": "https://github.com/qubic.png"
+  },
+  "waves": {
+   "github": "wavesplatform",
+   "src": "https://github.com/wavesplatform.png"
+  },
+  "digibyte": {
+   "github": "DigiByte-Core",
+   "src": "https://github.com/DigiByte-Core.png"
+  },
+  "ergo": {
+   "github": "ergoplatform",
+   "src": "https://github.com/ergoplatform.png"
+  },
+  "secret-network": {
+   "github": "Secret3dev",
+   "src": "https://scrt.network/assets/favicon.svg"
+  },
+  "mantra": {
+   "github": "MANTRA-Chain",
+   "src": "https://github.com/MANTRA-Chain.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

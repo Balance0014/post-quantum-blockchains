@@ -3607,7 +3607,7 @@ def layer2_page(views):
 
 # /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
 # on AI_CHECKED. A line changes only after that page is read again.
-AI_CHECKED = '2026-12-25'
+AI_CHECKED = '2026-12-26'
 AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
 AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
 AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
@@ -3615,6 +3615,7 @@ AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
 AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
 AI_BN254 = 'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
 AI_ETH = 'https://ethereum.org/roadmap/security/ai-resilience/'
+AI_NSA = 'https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF'  # refuses programs: linked for readers, not read or quoted
 AI_PAPER1, AI_PAPER2 = 'https://hexagonmath.org/abs/2612.02490', 'https://hexagonmath.org/abs/2612.03048'
 
 
@@ -3659,8 +3660,8 @@ def ai_page(views):
                       '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('No official statement we could read names secp256k1 or Ed25519. The NSA’s own advisory did not open for us, so we do not quote it.',
-                      '我们能读到的官方声明，都没有点名 secp256k1 或 Ed25519。NSA 自己的通告我们打不开，所以不引用。'),
+                 item('None of the official statements quoted on this page names secp256k1 or Ed25519. The NSA published its own advisory in December 2026. The full text is on its file site, which refuses programs, so we use nothing from it; you can open it yourself. ',
+                      '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。美国国安局 2026 年 12 月另外发过一份通告，全文在它的文件网站上，那里拒绝程序读取，所以这里没有用它的内容；你可以自己打开看。', a(AI_NSA, 'NSA advisory', '美国国安局通告')),
                  item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
                       '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',
@@ -3748,6 +3749,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
+        # 0.7.44: "tab" is the page's <title> where people search in other words than its heading asks (searches read on 26 December); English only
+        'tab': {'en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})", 'zh': ''},
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
@@ -3940,6 +3943,7 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
+        'tab': {'en': 'Will quantum computers break Bitcoin and crypto? What is exposed', 'zh': ''},
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
         'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and what holders can do now.",
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
@@ -4021,6 +4025,7 @@ def answer_pages(views, head, asof, gov=None):
         'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
                     'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
+        'tab': {'en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})", 'zh': ''},
         'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
                  'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
@@ -4397,7 +4402,8 @@ def main():
                     ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['title'], 'url': url, 'numberOfItems': len(items), 'itemListElement': items})
                 d = {k: x for k, x in d.items() if k not in ('qa', 'sf_ids')}
                 d['sf_ids'] = doc.get('sf_ids', [])
-            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], ld))
+            tab = d.pop('tab', '')
+            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), (tab or d['title']) + t['title_tail'], d['desc'], ld))
         if att:  # quantum attention: X post counts by week, with the peaks
             url = ORIGIN + path_for(lang, 'attention/')
             ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['att_title'].split(' · ')[0], 'description': t['att_desc'], 'url': url,
@@ -4680,7 +4686,7 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else (d.get('doc') or {}).get('title') or title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'], 'other_s': f'<span class="lg-s" aria-hidden="true">{t["other_s"]}</span>' if t.get('other_s') else '',
