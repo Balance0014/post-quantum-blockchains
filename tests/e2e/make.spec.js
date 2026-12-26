@@ -568,7 +568,8 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       const nm = await page.evaluate((id) => { const c = window.PQ.chains.find((x) => x.id === id); return document.documentElement.lang.startsWith('zh') && c.zh_name ? c.zh_name : c.name; }, f.id);
       // it opens with the chain and, in one plain sentence, what is new and when; the link carries the item and its source
       const short = nm.replace(/ (Protocol|Network)$/, ''), first = text.split('\n')[0], [, m, d] = f.date.split('-').map(Number);
-      expect(first.includes(short), first).toBe(true); // 0.7.16: the line opens with who it is for ("Holding ZEC?"), the chain's name follows in the same line
+      expect([short, await page.evaluate((id) => window.PQ.chains.find((x) => x.id === id).name, f.id)].some((w) => first.includes(w)), first).toBe(true); // a news sentence may use the name the project itself uses (Dash, not 达世币)
+      // 0.7.16: the line opens with who it is for ("Holding ZEC?"), the chain's name follows in the same line
       expect(first, f.slug).toContain(zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`);
       expect(text, `${f.slug}: no stage moved`).not.toMatch(/took a step|往前走了一步/);
       expect(await page.evaluate(() => window.PQCards.cuts.length), f.slug).toBe(0);

@@ -13,8 +13,8 @@
  },
  "aptos": {
   "stage": 4,
-  "en": "The official developer kit switches accounts to a quantum-resistant key. The Petra Mobile wallet documents such accounts.",
-  "zh": "用官方开发工具包就能把账户换成抗量子密钥。Petra 手机钱包也写明有这种账户。",
+  "en": "The official developer kit switches accounts to a quantum-resistant key. No wallet is confirmed yet.",
+  "zh": "用官方开发工具包就能把账户换成抗量子密钥。钱包能不能用，还没核实到。",
   "src": "hold.today"
  },
  "avalanche": {

@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.44",
+ "about": "A project being listed is one row here, with the fact its stage rests on (stage_basis in data/chains.json).",
+ "title": {
+  "en": "Waves, DigiByte and Ergo are listed",
+  "zh": "Waves、DigiByte、Ergo 正式收录"
+ },
+ "chains": [
+  {
+   "chain": "waves",
+   "short": {
+    "en": "listed at stage 1",
+    "zh": "收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 26 December 2026 at stage 1. Merged code lets an account require ML-DSA signatures, but it is on only in Stagenet, an experimental network. Mainnet does not accept them.",
+     "zh": "2026-12-26 起收录，阶段 1。已合并的代码让账户可以要求 ML-DSA 签名，但只在实验网 Stagenet 启用，主网还不接受。"
+    }
+   ]
+  },
+  {
+   "chain": "digibyte",
+   "short": {
+    "en": "listed at stage 1",
+    "zh": "收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 26 December 2026 at stage 1. The project's official repository holds a draft post-quantum plan and a research blueprint. We found no post-quantum code and no improvement proposal.",
+     "zh": "2026-12-26 起收录，阶段 1。官方代码仓里有一份抗量子计划草案和一份研究蓝图；没有找到抗量子代码，也没有改进提案。"
+    }
+   ]
+  },
+  {
+   "chain": "ergo",
+   "short": {
+    "en": "listed at stage 1",
+    "zh": "收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 26 December 2026 at stage 1. On 21 December a core developer proposed a hash-based signature on the official forum. There is no code and no formal proposal yet.",
+     "zh": "2026-12-26 起收录，阶段 1。12 月 21 日，核心开发者在官方论坛提议加入一种哈希签名；还没有代码和正式提案。"
+    }
+   ]
+  }
+ ]
+}
