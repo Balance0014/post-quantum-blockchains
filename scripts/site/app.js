@@ -999,7 +999,7 @@ Object.assign(UI.en, {
   news_h: "Post-quantum news", news_all: "All updates", news_stop: "Pause", news_run: "Resume",
   x_says: { official: "Project says", founder_core: "Core figure says", proposal_author: "Proposal author says", researcher: "Researcher says", kol: "Commentator says", community: "Contributor says" },
   x_rule_link: "How we collect posts on X", x_h1: "Updates: posts on X",
-  upd_lede: "How far each project has come, and what it says on X. Under every post: the latest step on that chain, and its stage now.",
+  upd_lede: "Each chain’s progress and what projects say on X, dated and sourced.", upd_how: "How this page counts",
   upd_tabs: "Which updates to show", upd_all: "All", upd_prog: "Progress", upd_x: "Posts on X", upd_post: "Post", upd_ck: "Latest step on this chain", upd_none: "No step on record for this chain yet", upd_now: "Now:", upd_con: "Contracts can verify it; holders cannot transfer with it yet", upd_con_t: "Contracts on the testnet can verify it; holders cannot transfer with it yet", upd_con_a: "Contract accounts can use these signatures; ordinary accounts cannot yet",
   upd_more: (n) => `Show all ${n} updates`,
   um_nd: (m) => `${m}, exact day not published`, upd_note: (x) => `Updates since ${fmtDate(D.since)}. Older progress is on each chain’s page, older posts under ${x}. Progress also lists plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage. “Latest step on this chain” is its newest entry on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more. It is not a check of the post above it. “Now” is the chain’s stage today, not the result of that entry.`,
@@ -1023,7 +1023,7 @@ Object.assign(UI.zh, {
   news_h: "抗量子快讯", news_all: "全部动态", news_stop: "暂停", news_run: "继续",
   x_says: { official: "官方说", founder_core: "核心人物说", proposal_author: "提案作者说", researcher: "研究者说", kol: "评论者说", community: "社区贡献者说" },
   x_rule_link: "X 上的发言怎么收录", x_h1: "动态：X 上的发言",
-  upd_lede: "项目做到了哪一步，项目方在 X 上说了什么。每条发言下面，都写着这条链最近一步和现在的阶段。",
+  upd_lede: "各条链的进展和项目方在 X 上的发言，附日期和出处。", upd_how: "这一页怎么数",
   upd_tabs: "看哪一类动态", upd_all: "全部", upd_prog: "项目进展", upd_x: "X 上的发言", upd_post: "发言", upd_ck: "这条链最近一步", upd_none: "这条链还没有进展记录", upd_now: "现在：", upd_con: "合约能验证，持币人还不能用它转账", upd_con_t: "测试网的合约能验证，持币人还不能用它转账", upd_con_a: "合约账户能用，普通账户还不能",
   upd_more: (n) => `显示全部 ${n} 条`,
   um_nd: (m) => `${m}，没有公布哪一天`, upd_note: (x) => `这里是 ${D.since} 以来的动态。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
@@ -4250,6 +4250,7 @@ const noStop = (t) => t.replace(/[。.]\s*$/, "");
 const conNote = (c, cls = "upd-con") => c && c.cchk && c.stage === 2 ? `<span class="${cls}">${esc(L({ accounts: "upd_con_a", testnet: "upd_con_t" }[c.cchk] || "upd_con"))}</span>` : "";
 /* one entry: the chain, what kind of entry it is, the sentence, its source; a post also carries the newest step on record of that chain and its stage now */
 const updCard = (e, o = {}) => {
+  const st = !e.id || o.st !== false; /* where the chain stands: once per chain per day (updSt) */
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const now = S.s == null ? "" : `<span class="upd-now"><span>${esc(L("upd_now"))}</span>${badge(S.s)}</span>`, con = conNote(S.c ? { stage: S.s, cchk: S.c } : c);
   const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(L(e.x ? "xt_post" : "source"))}\u00a0↗</a>` : "";
@@ -4257,8 +4258,10 @@ const updCard = (e, o = {}) => {
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
     <p class="upd-t">${src ? esc(txt).replace(/([。！？；])$|$/, (m, p) => p ? `<span class="upd-e">${p}</span>` : " ") : esc(txt)}${src}</p>${e.ids ? `<div class="upd-n">${chainList(e.ids.map(chainById).filter(Boolean), 16)}</div>` : ""}
-    ${e.x ? `<div class="upd-ck">${S.t ? `<b>${esc(L("upd_ck"))}</b><span>${esc(noStop(offName(S.t, c)))}${lang === "zh" ? `（${esc(dayShort(S.d))}）` : ` (${esc(dayShort(S.d))})`}</span>` : `<span>${esc(L("upd_none"))}</span>`}${now}</div>` : now}${con}</li>`;
+    ${e.x && st ? `<div class="upd-ck">${S.t && !o.told ? `<b>${esc(L("upd_ck"))}</b><span>${esc(noStop(offName(S.t, c)))}${lang === "zh" ? `（${esc(dayShort(S.d))}）` : ` (${esc(dayShort(S.d))})`}</span>` : S.t ? "" : `<span>${esc(L("upd_none"))}</span>`}${now}</div>` : st ? now : ""}${st ? con : ""}</li>`;
 };
+/* what the entries of one day say about where a chain stands: on its first entry of the day alone, and without the step itself where that step is an entry of the same day */
+const updSt = (es, i) => { const e = es[i], S = (e.id && (D.steps || {})[e.id]) || {}; return { st: es.findIndex((x) => x.id === e.id) === i, told: es.some((x) => !x.x && x.id === e.id && x.d === S.d) }; };
 /* the three views of the stream: all of it, the progress alone (both on /changes/), the posts alone with their whole history and filters (/x/) */
 const updTabs = (now) => `<nav class="upd-tabs"${now === "x" ? "" : ' id="progress"'} aria-label="${esc(L("upd_tabs"))}">${[["", href("changes/"), "upd_all"], ["s", href("changes/") + "#stages", "upd_s"], ["p", href("changes/") + "#progress", "upd_prog"], ["x", href("x/"), "upd_x"]].map(([v, u, k]) => `<a href="${u}" data-v="${v}"${v === now ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`).join("")}</nav>`;
 /* cards under a heading per day. Before "Show all", the first ST_N entries of the chosen view are out: st-x marks what comes after that in
@@ -4283,7 +4286,7 @@ function updDays(rows, ids) {
     const cls = [n >= ST_N && "st-x", p >= ST_N && "st-xp", !np && "st-np"].filter(Boolean).join(" ");
     /* an entry carries the cut its day does not: a day hidden from "All" still shows, in the progress view, only what is left of the twelve */
     const late = () => { const c = [n++ >= ST_N && "st-x", p >= ST_N && "st-xp"].filter((x) => x && !cls.split(" ").includes(x)).join(" "); return c ? " " + c : ""; };
-    const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
+    const li = es.map((e, i) => { const c = late(); if (!e.x) p++; return updCard(e, { ...updSt(es, i), again: again(es, i), mv: !e.x && mvOf(e), cls: c }); });
     return `<section class="upd-day${cls ? " " + cls : ""}"${ids ? ` id="d-${d}"` : ""}><h2 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h2><ol class="upds">${li.join("")}</ol></section>`; }).join("");
 }
 const ymLab = (m) => L("x_month")(+m.slice(0, 4), +m.slice(5, 7));
@@ -4293,7 +4296,7 @@ function streamHTML() {
   const R = D.stream, [all, np] = D.stotal || [0, 0];
   if (!R.length) return `<p>${esc(L("lp_none"))}</p>`;
   return `<div class="stream" id="stream" data-v="">${updDays(R)}</div>
-    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(L("upd_more")(all))}</button>` : ""}${monthsNav()}<p class="note-small nt-in">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></div>`;
+    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(L("upd_more")(all))}</button>` : ""}${monthsNav()}<details class="dsc nt-in"><summary>${esc(L("upd_how"))}${ICON_CHEV}</summary><p class="note-small">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></details></div>`;
 }
 function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
@@ -4332,7 +4335,7 @@ function renderX() {
   const ym = (m) => [+m.slice(0, 4), +m.slice(5, 7)];
   const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m);
     const day = (d) => { const es = ts.filter((t) => t.date === d).map((t) => ({ x: 1, type: t.type, id: t.chain, role: t.role, who: t.who, rel: T(t.relation), t: T(t.summary), url: t.url }));
-      return `<div class="upd-day"><h4 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h4><ol class="upds">${es.map((e, i) => updCard(e, { again: again(es, i), type: L("xt_type")[e.type], attrs: ` data-t="${e.type}" data-c="${e.id}"` })).join("")}</ol></div>`; };
+      return `<div class="upd-day"><h4 class="upd-d"><time datetime="${d}">${esc(dayHead(d))}</time></h4><ol class="upds">${es.map((e, i) => updCard(e, { ...updSt(es, i), again: again(es, i), type: L("xt_type")[e.type], attrs: ` data-t="${e.type}" data-c="${e.id}"` })).join("")}</ol></div>`; };
     return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3>${xChecked(ts).head}${[...new Set(ts.map((t) => t.date))].map(day).join("")}</section>`; };
   const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
   /* 0.7.4 (12-09, 改单 手机电脑 8): type, chain and month are rows of options like the home table's filters, each with its

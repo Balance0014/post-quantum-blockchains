@@ -1005,7 +1005,7 @@ def holder_lines(c, holders):
         if h.get(k):
             out[k] = h[k]
     if not (h.get('answer') or LST.is_watch(c)):
-        sys.exit(f"data/holders.json: {c['id']} is missing answer (the line after Yes / Partly / Not yet at the top of its page)")
+        sys.exit(f"data/holders.json: {c['id']} is missing answer (where a holder stands today)")
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
     # (not where post-quantum is already the default: "nothing to switch to yet" is wrong there)
     if c['stage'] < 5 and sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
@@ -3939,7 +3939,7 @@ def answer_pages(views, head, asof, gov=None):
                     'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
-        'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
+        'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
                  'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
         'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
@@ -3963,7 +3963,7 @@ def answer_pages(views, head, asof, gov=None):
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
                                  {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},
         ],
-        'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '隐私币抗量子吗？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
+        'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '哪些隐私币用抗量子密码？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
         'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })
     for p in pages:

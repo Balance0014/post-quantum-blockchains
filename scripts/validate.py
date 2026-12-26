@@ -13,6 +13,7 @@ from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
 import answer as ANS
+import sigline as SGL
 import said as SAID_PAIRS
 import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
@@ -917,9 +918,32 @@ def restage_errors(chains,history):
                 out.append(f"{cid}: the stage change of {h['date']} cites {h.get('source_url')}, which no timeline row has: the updates page cannot say when it happened")
     return out
 
-# 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
-# recorded tool; the reason after it (`answer`), the signature used now (`signs`) and the plan's timing (`when`) are the chain's own
-# data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
+# 0.7.45: a chain page's signature sentence is put together from the table (scripts/sigline.py): red when the table has a scheme the
+# sentence lacks, or it speaks of every payment. An official call (`calls`) carries its day, who made it, both languages and its source.
+CALL_KEYS={'date','by','en','zh','due','url'}
+def holder_facts_errors(chains,holders,last=None):
+    out=[]
+    for c in chains:
+        h=holders.get(c['id']) or {}
+        out+=[f'signature sentence, {x}' for x in SGL.errors(c,h,lambda d,l:d)]
+        for n,x in enumerate(h.get('calls') or []):
+            at=f"{c['id']}.calls[{n}]"
+            if set(x)-CALL_KEYS or not {'date','by','en','zh','url'}<=set(x):
+                out.append(f"{at}: needs date, by, en, zh and url (due where the call names a day), nothing else"); continue
+            for k in ('date','due'):
+                if k in x and not re.fullmatch(r'20\d\d-\d\d-\d\d',x[k]):
+                    out.append(f'{at}.{k}: a full day, YYYY-MM-DD: {x[k]}')
+            if last and x['date']>last:
+                out.append(f"{at}.date: later than the data: {x['date']}")
+            if not x['url'].startswith('https://') or not all((x['by'].get(l) or '').strip() and x[l].strip() for l in ('en','zh')):
+                out.append(f'{at}: who made the call and the sentence in both languages, and an https source')
+            if not x['en'].endswith('.') or not x['zh'].endswith('。'):
+                out.append(f'{at}: whole sentences')
+    return out
+
+
+# 0.7.30: the classical signature a chain uses now (`signs`), the plan's timing (`when`) and the line on where a holder stands (`answer`) are
+# the chain's own data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
 ANSWER_MAX={'en':115,'zh':46}
 SCHEMES=re.compile(r'ML-DSA(?:-\d+)?|SLH-DSA|ML-KEM|FN-DSA|Falcon(?:-\d+)?|SPHINCS\+|XMSS|WOTS\+|Dilithium\d?|HAWK|UOV|Rainbow|Lamport|Winternitz|ECDSA|Schnorr|[Ee]d25519|[Ss]r25519|secp256k1|BLS')
 OPENS_YES=re.compile(r'(?i)^(?:yes|no|partly|not yet)\b|^(?:能|不能|还不能|部分能)[，。：]')
@@ -932,7 +956,7 @@ def answer_errors(chains,holders):
             x=h.get(k)
             if x is None:
                 if k=='answer':
-                    out.append(f'{cid}.answer: missing: the reason that follows Yes, Partly or Not yet at the top of its page')
+                    out.append(f'{cid}.answer: missing: one sentence on where a holder stands today')
                 if k=='signs':  # 0.7.30: found in the node code or official documentation for every chain, with its source
                     out.append(f'{cid}.signs: missing: the signature ordinary accounts use today, from the node code or official documentation')
                 continue
@@ -944,8 +968,8 @@ def answer_errors(chains,holders):
                     out.append(f'{cid}.{k}.{lang}: {len(t)} characters, at most {ANSWER_MAX[lang]}: {t}')
                 if k=='answer' and (OPENS_YES.search(t) or not t.endswith('。' if lang=='zh' else '.')):
                     out.append(f'{cid}.answer.{lang}: give the reason as a sentence, without the word that comes before it: {t}')
-                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # "Partly" with a vague reason says nothing
-                    out.append(f'{cid}.answer: stage 4 answers "Partly", so the reason names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
+                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # a vague line says nothing
+                    out.append(f'{cid}.answer: at stage 4 it names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
                 new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()}|{y for y in re.findall(r'20\d\d',t) if y not in own})
                 if new:
                     out.append(f"{cid}.{k}.{lang}: names {', '.join(new)}, which the chain's own record does not: add the sourced fact there first")
@@ -1331,7 +1355,9 @@ def validate():
     bad=holder_copy_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'One text, two versions (0.7.32):\n'+'\n'.join('  data/chains.json '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
-    require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    require(not bad,'Where a holder stands, the signature now and the plan (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    bad=holder_facts_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'The signature sentence and the official calls of a chain page (0.7.45):\n'+'\n'.join('  '+x for x in bad))
     bad=asks_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'Holder questions and plan timing (0.7.31):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
