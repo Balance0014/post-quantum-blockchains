@@ -841,7 +841,7 @@
       else { const nIc = mIc, my = Y + (RH - nIc) / 2; mark(x, r.id, pad, my, nIc, false); let p = mp; for (; p > fl; p--) { fnt(x, 700, p, -0.3); if (x.measureText(r.n).width <= LW - nIc - 40) break; } 
         /* a name longer than the column takes two lines, broken between words, never cut */
         const room = LW - nIc - 28, ws = r.n.split(" "); let n1 = ws.length; while (n1 > 1 && x.measureText(ws.slice(0, n1).join(" ")).width > room) n1--; const nl = [ws.slice(0, n1).join(" "), ws.slice(n1).join(" ")].filter(Boolean); if (nl.some((l) => x.measureText(l).width > room + 14)) CUTS.push(r.n);
-        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2; nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? mid - 19 + k * 25 : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + 35 : mid + sp + 1); }
+        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2, low = RH < 92; /* five chains: two lines of name and the step share a low row, clear of the line under it (0.7.42) */ nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? (low ? mid - 21 + k * 22 : mid - 19 + k * 25) : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + (low ? 31 : 35) : mid + sp + 1); }
       if ("letterSpacing" in x) x.letterSpacing = "0px";
       x.fillStyle = C.dark; rr(x, X0 - r0, cy - 2, X1 - X0 + r0 * 2, 4, 2); x.fill();
       const said = []; let lx = null;

@@ -25,6 +25,7 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 
 - On a slow connection, switching the language no longer shows the top of the page before going back to where the reader was.
 - One post is "1 post", not "1 posts".
+- In the timeline picture of five chains, the step under a name of two lines no longer touches the line below it.
 
 **The daily patrol**
 
