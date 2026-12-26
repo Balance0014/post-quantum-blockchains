@@ -6391,7 +6391,11 @@ const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
 const themeM = document.getElementById("theme-m"); /* a phone has the switch at the end of the menu (0.7.44) */
-const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; if (themeM) themeM.lastElementChild.textContent = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
+/* Safari's bars follow these two at once only when both change and the element is a new one: with the old element, or with the page's
+   color-scheme left as it was, they kept the last theme's colour until the page was touched (0.7.45) */
+const barTheme = () => { const dark = isDark(), cs = document.querySelector('meta[name="color-scheme"]'), m = document.querySelector('meta[name="theme-color"]');
+  if (cs) cs.content = dark ? "dark" : "light"; if (m) { const n = m.cloneNode(); n.content = dark ? "#0d0c13" : "#f2f2f7"; m.replaceWith(n); } };
+const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; if (themeM) themeM.lastElementChild.textContent = lab; barTheme(); };
 [themeBtn, themeM].forEach((b) => b && b.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); }));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();

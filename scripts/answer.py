@@ -58,17 +58,15 @@ _ARIAL = {**dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (667, 667, 722, 722, 667, 611
           **dict(zip('abcdefghijklmnopqrstuvwxyz', (556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500))),
           **dict.fromkeys('0123456789?', 556), **dict.fromkeys('()-', 333), **dict.fromkeys(" ./,:'", 278)}
 TITLE_PX = 600
-# 0.7.44: the one coin whose ticker is the name people search for ("is xrp quantum resistant"); its English title asks for it and
-# names the chain with the answer. The heading keeps the pattern of every other chain.
-ASKED_AS = {'xrp-ledger': 'XRP'}
 
 
 def pixels(text):
     return sum(_ARIAL.get(ch, 1000 if ord(ch) > 0x2E7F else 667) for ch in text) * 20 / 1000
 
 
-STEP = {'en': ('no public work yet', 'research', 'proposal', 'on testnet', 'opt-in on mainnet', 'default on mainnet'),
-        'zh': ('还没有公开进展', '研究中', '已有提案', '测试网在试', '主网可选用', '主网默认')}
+# the site's own names of the stages (build_site.py STAGE_NAMES)
+STEP = {'en': ('no public work', 'research', 'proposal', 'testnet', 'mainnet opt-in', 'mainnet default'),
+        'zh': ('暂无公开进展', '研究', '提案', '测试网', '主网可选', '主网默认')}
 
 
 def title(c, lang):
@@ -78,10 +76,9 @@ def title(c, lang):
     if LST.is_watch(c):
         end = '：待收录' if lang == 'zh' else ': pending listing'
     else:
-        end = f"：第 {s} 阶段，{STEP['zh'][s]}" if lang == 'zh' else f": stage {s}, {STEP['en'][s]}"
-    x = dict(c, name=ASKED_AS[c['id']] + ' (' + c['name'] + ')', ticker='') if lang == 'en' and c.get('id') in ASKED_AS else c
-    t = heading(x, lang) + end
-    return t if pixels(t) <= TITLE_PX else heading(dict(x, ticker=''), lang) + end
+        end = f"：阶段 {s}，{STEP['zh'][s]}" if lang == 'zh' else f": stage {s}, {STEP['en'][s]}"
+    t = heading(c, lang) + end
+    return t if pixels(t) <= TITLE_PX else heading(dict(c, ticker=''), lang) + end
 
 
 if __name__ == '__main__':

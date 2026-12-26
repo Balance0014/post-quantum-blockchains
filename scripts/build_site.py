@@ -1435,18 +1435,40 @@ def stage_line(v, lang):
 
 
 def chain_desc(v, lang, card):
-    """A chain page's search description and link-preview text, in whole sentences only, each of them the page's own: the stage, the day it was
-    checked (scripts/lang_purity.py reads this "last checked" date), which signatures the chain uses, and what comes next while there is room."""
-    zh = lang == 'zh'
-    nm = v['zh_name'] if zh and v['zh_name'] else v['name']
-    d = chain_date(v)
-    out = f'{nm} 抗量子进度：{stage_line(v, lang)}最近核对 {d}。' if zh else f'{nm} quantum resistance (last checked {d}). {stage_line(v, lang)}'
-    for text in [v['sigl'][lang]] + [card['rows'][k][1] for k in ('ha-next', 'ha-plan') if k in card['rows']]:
-        more = fit_text(text, DESC_MAX[lang] - len(out) - (not zh), lang)
-        if more and not more.endswith('…'):
-            out += ('' if zh else ' ') + more
-        if len(out) >= META_RANGE[lang][0]:
+    """A chain page's search description and link-preview text (the SEO page's wording, 26 December 2026): the stage with the day it was checked
+    (scripts/lang_purity.py reads that date), whether mainnet has a quantum-resistant signature, which and since when, then what the chain signs
+    with. Keys on broken parameters that are still accepted are always named: "stage 5" alone would hide them."""
+    zh, s, d = lang == 'zh', v['stage'], chain_date(v)
+    name, gap = ANS.full_name(v, lang), '' if zh else ' '
+    sig = v['sigl'][lang]
+    if LST.is_watch_view(v):
+        out = f'{name} 抗量子进度：待收录，证据还不完整（最近核对 {d}）。' if zh else f'{name} quantum resistance: pending listing, evidence incomplete (last checked {d}).'
+        more = [sig]
+    else:
+        out = (f'{name}{"" if name[-1] == "）" else " "}在第 {s} 阶段（0–5），{STAGE_NAMES["zh"][s]}，最近核对 {d}。' if zh else
+               f'{name} is at stage {s} of 5, {STAGE_NAMES["en"][s].lower()} (last checked {d}).')
+        by = lambda *roles: [r for r in v.get('sig_sets') or [] if r['role'] in roles]
+        if s < 4:
+            more = ['主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.', sig]
+        else:
+            live = by('default', 'selectable')
+            proof, xs = all(r.get('family') == 'notsig' for r in live), SGL.names(live, lang)
+            day = (v['since'] or {}).get('date')
+            what = SGL.join(xs, lang)
+            if zh:
+                more = [f"抗量子{'证明' if proof else '签名'}：{what}{f'，{day} 起' if day else ''}。".replace(' (', '（').replace(')', '）')]
+            else:
+                more = [f"Quantum-resistant {'proof' if proof else 'signature'}{'' if len(xs) == 1 else 's'}: {what}{f', since {say_date(day, lang)}' if day else ''}."]
+            for r in by('legacy'):
+                y = (r.get('break') or {}).get('date', '')[:4]
+                if y:
+                    more.insert(0, f'链上仍接受 {SGL.name(r)} 旧密钥，{y} 年已被公开攻破。' if zh else f'Old {SGL.name(r)} keys, publicly broken in {y}, are still accepted.')
+    for n, text in enumerate(more + [card['rows'][k][1] for k in ('ha-next', 'ha-plan') if k in card['rows']]):
+        if n >= len(more) and len(out) >= META_RANGE[lang][0]:
             break
+        t = fit_text(text, DESC_MAX[lang] - len(out) - len(gap), lang)
+        if t and not t.endswith('…'):
+            out += gap + t
     return out
 
 
@@ -1483,15 +1505,15 @@ def chain_card(app_html, where):
 
 def chain_ld(v, nm, lang, card, url, home):
     """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions it answers (FAQPage),
-    each in the page's own words: is the chain quantum resistant (the answer sentence and the step it is on, citing the source of
-    its stage), which signature it uses now, what a holder can do, the holder's own questions, and in English "quantum safe?".
-    A heading of the card stands under the chain's name on the page; here the name goes before it."""
+    each answered in the page's own words: what stage it is at (citing the source of its stage), which signatures it uses, what comes next."""
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
-    colon = '：' if lang == 'zh' else ': '
-    qa = [(f"{nm}{colon}{h}", one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
+    ask = {'ha-plan': (f'What stage is {nm} at?', '抗量子走到第几阶段？'), 'ha-sig': (f'Which signatures does {nm} use?', '用什么签名？'),
+           'ha-next': (f'What comes next for {nm}?', '下一步是什么，官方给了什么日期？')}
+    q = lambda sid: ask[sid][0] if lang == 'en' else f"{nm}{' ' if nm[-1].isascii() else ''}{ask[sid][1]}"
+    qa = [(q(sid), one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}
