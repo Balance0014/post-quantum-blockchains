@@ -4,13 +4,25 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.44 — December 26, 2026
 
-Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Fifty-eight chains were read again against their sources: 101 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty chains were read again against their sources: 151 corrections, each with its source on the page of corrections. No chain already listed changes stage.
 
 **The first screen of a phone**
 
 - The question, the search box and one large number: how many of the chains here offer post-quantum signatures on mainnet. Its whole line opens those chains.
 - Five coins stand under the search box, one press from their pages. The six stages are a list of rows under the first screen.
 - The switch between dark and light is the last line of the menu.
+- The news card holds the newest entry and stands still. It turned a page every 4.5 seconds, and the button to stop it could not be seen there.
+
+**A page stands still once it is drawn**
+
+- A page has the looks of all of itself from the first moment. The part below the first screen used to stand there bare until the stylesheet came, and the page then changed its height: the home page by 1,600 pixels on a phone, Updates by 26,000.
+- On the attention page the two charts keep the height they are drawn in.
+
+**Going back on a phone**
+
+- "All chains" at the top of a chain's page, and a swipe to the right on a page opened from elsewhere, lead to the list and no longer to the top of the home page.
+- A page or a panel left halfway, because a call or a system window took the finger away, returns to its place at the next touch.
+- An iPhone no longer offers to fill in a contact over the search boxes. It did so for the word "name".
 
 **Fonts**
 
@@ -22,6 +34,7 @@ Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are 
 - DigiByte has a draft plan and a research blueprint. A core developer of Ergo proposed a hash-based signature. Neither has code for its main network.
 - Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code, LMEOW because its mainnet is three days old.
 - Several pages now say what a holder can lose by switching too early or without a new backup, among them Nexus, ZETAPHY, Splendor Quantum, Algorand, Aptos and NEAR.
+- Sixteen pages say more about what a backup brings back and what it does not. Bittensor's says never to attach a key to a multisig's own address, and Zcash's that the pause of Sapling withdrawals may come sooner than 12 January 2027.
 - QuantumCoin's page said the reverse of how its two signatures protect an account: both must be broken to forge a transfer.
 
 **Authorities**

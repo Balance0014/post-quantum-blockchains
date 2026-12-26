@@ -251,9 +251,9 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .upd-ck{display:flex;align-items:center;gap:4px 12px;margin-top:10px;padding:8px 14px;border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-md);line-height:1.55;color:var(--ink-2)}
 .upd-ck b{flex:none;font-weight:600;color:var(--accent-ink)}.upd-ck .upd-now{flex:none;margin-left:auto}.upd-now{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-sm);color:var(--ink-2)}.upd-now .badge b{color:inherit}@media (max-width:640px){.upd-now{flex-wrap:wrap;max-width:100%}.upd-now .badge{white-space:normal}}.upd-con{display:block;margin-top:6px;font-size:var(--t-sm);color:var(--ink-2)}
 @media (min-width:641px){.upd-p>.upd-now{position:absolute;right:18px;top:15px}.upd-p>.upd-h{padding-right:200px}}
-html[data-app="ready"] .stream:not(.all)[data-v=""] .st-x,html[data-app="ready"] .stream:not(.all)[data-v="p"] .st-xp,.stream[data-v="p"] :is(.upd-x,.st-np){display:none}
+html.js:not([data-app="failed"]) .stream:not(.all)[data-v=""] .st-x,html.js:not([data-app="failed"]) .stream:not(.all)[data-v="p"] .st-xp,.stream[data-v="p"] :is(.upd-x,.st-np){display:none}
 .st-months{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--t-sm);color:var(--ink-3)}.st-months .btn .n{margin-left:6px;color:var(--ink-3)}.st-months [aria-current]{border-color:var(--ink-3)}
-.st-f{display:grid;gap:var(--sp-3);justify-items:start}.st-f .note-small{margin:0}html:not([data-app="ready"]) .st-more{display:none}
+.st-f{display:grid;gap:var(--sp-3);justify-items:start}.st-f .note-small{margin:0}html:is(:not(.js),[data-app="failed"]) .st-more{display:none}
 .upd-day[hidden]{display:none}.xmon .upd-day{display:grid;gap:0}
 @media (max-width:640px){.upd-tabs{display:flex;justify-self:stretch}.upd-tabs a{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 6px;font-size:14px}.upd-tabs{gap:0;padding:3px}
   .upd{padding:13px 14px 14px 58px}.upd-c .cic{left:-44px;--sz:28px!important;width:28px;height:28px}a.upd-c::after{content:"";position:absolute;left:-44px;right:-6px;top:calc(50% - 22px);height:44px}.upd-p>.upd-now{margin-top:8px}
@@ -1694,6 +1694,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key span{display:inline-flex;align-items:center;gap:6px}.att-key b{font-weight:400}.att-key i{flex:none;width:12px;height:12px;border-radius:3px;display:inline-block}
 .att-chart{position:relative;min-width:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .att-chart svg{display:block;width:100%;height:auto}
+@media (max-width:480px){html.js #att-chart{min-height:min(364px,99.4vw)}html.js #att-wiki{min-height:min(254px,69.4vw)}} /* the height the script draws them in on a phone, kept from the first paint (0.7.44) */
 .att-tip{position:absolute;top:6px;z-index:2;width:268px;max-width:calc(100% - 8px);padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2)}
 .att-sec{display:grid;gap:var(--sp-3);min-width:0;max-width:860px}
 .att-sec h2{font-size:19px;margin:0}
@@ -2517,8 +2518,8 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 .rel-rows .rel-hd{display:grid;grid-template-areas:"d c t s r";grid-template-columns:7.5em minmax(7em,13em) 5em minmax(0,22em) minmax(0,1fr);column-gap:var(--sp-3);font-size:var(--t-sm);padding:4px 0}.rel-rows .rel-hd span{color:var(--ink-3);font-size:var(--t-xs)}.rel-rl{display:none}@media (min-width:641px) and (max-width:900px){.rel-rows .rel-hd{grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,1.6fr) 8em}}@media (max-width:640px){.rel-rows .rel-hd{display:none}.rel-rl{display:inline}}
 .iss-v{font-weight:400;color:var(--ink-3)}
 .rel-rows .rel-add{padding:6px 0;font-size:var(--t-sm)}
-html[data-app="ready"] .rel-days:not(.all) > .rel-d-x{display:none}
-html:not([data-app="ready"]) .rel-more{display:none}
+html.js:not([data-app="failed"]) .rel-days:not(.all) > .rel-d-x{display:none}
+html:is(:not(.js),[data-app="failed"]) .rel-more{display:none}
 .rel-more{justify-self:start}
 @media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c t" "s s r";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-t,.rel-rows .rel-c{align-self:center} .rel-rows .rel-s{color:var(--ink-2)} .rel-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
@@ -3138,9 +3139,9 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 .vf-all{display:inline-flex;align-items:center;min-height:44px}
 #stages{scroll-margin-top:164px} /* the views of the page stay in sight above it */
 .upd-mv{border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-html[data-app="ready"] .page[data-v="s"] :is(.stream,.st-f),html[data-app="ready"] .page[data-v]:not([data-v="s"]) .rel-rows{display:none}
-html[data-app="ready"] .page[data-v="s"] .rel-days>.rel-d-x{display:list-item}
-html[data-app="ready"] .page[data-v="s"] [data-rel]{display:none}
+html.js:not([data-app="failed"]) .page[data-v="s"] :is(.stream,.st-f),html.js:not([data-app="failed"]) .page[data-v]:not([data-v="s"]) .rel-rows{display:none}
+html.js:not([data-app="failed"]) .page[data-v="s"] .rel-days>.rel-d-x{display:list-item}
+html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 .cmp-b{border-radius:var(--r-full);font-weight:500;color:var(--ink-2);background:none;min-height:32px;padding:4px 12px}@media (max-width:640px){.cmp-b{min-height:44px;padding-inline:14px}}
 .cmp-one{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0}
 /* from page to page the head stays put: a back link only above a page that lies under another, then the title, the sentence under it and Share, one step (16 px) apart, the sentence in one size */

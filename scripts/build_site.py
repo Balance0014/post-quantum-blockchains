@@ -1219,40 +1219,13 @@ def split_top(sel):
 
 
 # how much of a page's HTML counts as its first screen (on the home page: the answer, the figures and the first two charts)
-CRITICAL_CHARS = 26000
-
-# 0.7.29 moved the chain list up to the first screen of the home page, under the answer; the 26000 characters then ended inside
-# the filter sheet (30 KB of chips, a closed sheet on a phone), so the list's own rules (its heading row, the table, the rows)
-# were missing from the inline style: the phone painted the list 12 px low and moved it when the stylesheet arrived (CLS 0.16
-# to 0.20 in CI Lighthouse, home 92 and zh home 89). When the window cuts into the list, it runs on through the list's first
-# FIRST_ROWS rows, so everything a reader sees in the first screen is drawn once, in its place.
-FIRST_ROWS = 8
-
-
-def first_screen(app_html, whole=False):
-    """The part of a page's app HTML that is its first screen: CRITICAL_CHARS characters, and when those cut into the chain
-    list (#chains), on to the end of its first FIRST_ROWS rows. whole: all of it. 0.7.44: the home page has its looks from the first paint to the last
-    line (5 KB more, compressed): without them its list stood there in full, 1,600 px longer, until the stylesheet came."""
-    if whole:
-        return app_html
-    end = CRITICAL_CHARS
-    i = app_html.find('id="chains"')
-    if 0 <= i < end:
-        t = app_html.find('<tbody id="tbody"', i)
-        if t >= 0:
-            for _ in range(FIRST_ROWS):
-                n = app_html.find('</tr>', t)
-                if n < 0:
-                    break
-                t = n + 5
-            end = max(end, t)
-    return app_html[:end]
-
-
+# 0.7.44: a page has the rules for all of itself in its head, not only for its first 26,000 characters: with those alone the part below stood there
+# without its looks until the stylesheet came, and the page then changed its height (the home page by 1,600 px, a chain's by 500). It costs 2 to 5 KB a page,
+# compressed. What the reader has to do something for first (SHUT, a pointer's looks) still waits for the stylesheet.
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
-RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
+RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
 
 
 def sel_needs(sel):
@@ -1276,10 +1249,10 @@ SHUT = re.compile(r'\.(?:share-pop|sp-[\w-]+|dd-list)\b')
 
 
 def critical_css(css, first_html):
-    """The rules the first screen can use: every selector whose classes, ids and elements all occur in first_html.
+    """The rules a page can use before anything is pressed: every selector whose classes, ids and elements all occur in first_html, the page's own.
     The full stylesheet still loads (without blocking the first paint) and covers everything else, the looks under a pointer among it
     (0.7.31: :hover and :active are 2.5 KB that nothing on the first paint can show)."""
-    have = {('.', c) for v in re.findall(r'class="([^"]*)"', first_html) for c in v.split()}
+    have = {('.', c) for v in re.findall(r'class="?((?<=")[^"]*|[^\s">]+)', first_html) for c in v.split()}  # class=grp too: the list's headings are written without quotes, and stood 14 px too high until 0.7.44
     have |= {('.', c) for c in RUNTIME_CLASSES}
     have |= {('#', i) for i in re.findall(r'id="([^"]*)"', first_html)}
     have |= {('t', t.lower()) for t in re.findall(r'<([a-zA-Z][a-zA-Z0-9]*)', first_html)} | {('t', 'html'), ('t', 'body')}
@@ -4741,7 +4714,7 @@ def main():
         fill['stray'] = STRAY_JS
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, None if tool else ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app'] + r['foot'], d['page'] == 'home'))
+        crit = critical_css(css_by[lang], re.sub(r'<script\b.*?</script>', '', page[page.index('<body>'):], flags=re.S))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
