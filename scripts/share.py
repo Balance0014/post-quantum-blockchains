@@ -232,7 +232,9 @@ def use_of(v):
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
 # a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
 # source, kept out of the share image and texts, which have no room for that
-FIG_PCT = re.compile(r'^[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts(?:, public key on chain)?|[A-Z]{2,6})$')
+# 0.7.44: so are a share with its amount in brackets (TRON, Cosmos), one that is a lower bound ("At least"), and a bare count of coins (Zcash):
+# the short form of the share words cannot say "at least" or what the count leaves out
+FIG_PCT = re.compile(r'^(?:(?:At least )?[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts(?:, public key on chain)?|[A-Z]{2,6}(?: \([\d.]+ (?:million|billion)\))?)|[\d,]+ [A-Z]{2,6})$')
 
 
 def expo_of(v, lang):
