@@ -115,8 +115,8 @@
    "zh": "关注 1 月的详细路线图、算法的选定，之后出现主网验证者可以投票的修正案。"
   },
   "action": {
-   "en": "Nothing to do now. The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds.",
-   "zh": "现在什么都不用做。XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。"
+   "en": "Nothing to do now. The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds. When that time comes, the old master key also has to be disabled: until then it can still move the funds.",
+   "zh": "现在什么都不用做。XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。到那时，还要把旧的主密钥停用；没停用之前，它仍能转走资产。"
   },
   "stage": 3,
   "answer": {
@@ -212,8 +212,8 @@
    },
    {
     "k": "enough",
-    "en": "No, says the draft: the old key must also lose the power to sign alone.",
-    "zh": "不够。草案写明，还要让旧密钥不能再单独签名。",
+    "en": "No, says the draft: the old key must also lose the power to sign alone. Contracts that check off-chain signatures (ecrecover) would still accept the old key.",
+    "zh": "不够。草案写明，还要让旧密钥不能再单独签名。有些合约自己核对链下签名，它们仍会认旧密钥。",
     "src": [
      {
       "url": "https://github.com/tronprotocol/tips/issues/899",
@@ -526,8 +526,8 @@
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place an upgradable OpenZeppelin account or one made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Accounts from Argent or Braavos cannot be upgraded where they are: they stay classical until you move the funds.",
-   "zh": "选用方式是部署抗量子账户并把资金转过去，或把可升级的 OpenZeppelin 账户、Bramble 里新建的账户原地升级（Bramble 自己写着先别用于主网资金）；都没有公开审计。Argent、Braavos 的账户不能原地升级，转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place an upgradable OpenZeppelin account or one made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Accounts from Argent or Braavos cannot be upgraded where they are: they stay classical until you move the funds. Before an in-place upgrade, back up the new key: afterwards the old one no longer controls the account.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或把可升级的 OpenZeppelin 账户、Bramble 里新建的账户原地升级（Bramble 自己写着先别用于主网资金）；都没有公开审计。Argent、Braavos 的账户不能原地升级，转走资金前仍用传统密钥。原地升级前，先备份好新生成的密钥：升级后，旧密钥就管不了这个账户了。"
   },
   "stage": 4,
   "answer": {
@@ -1310,8 +1310,8 @@
    "zh": "为普通账户（以 G 开头的地址）加入抗量子签名者类型的 CAP，以及为此铺路的签名格式讨论 #2057。"
   },
   "action": {
-   "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit.",
-   "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。"
+   "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit. Back up the new ML-DSA key separately: Stellar says it cannot recover a lost one.",
+   "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。新的 ML-DSA 密钥要单独备份：Stellar 说，丢了它没法帮你找回。"
   },
   "stage": 2,
   "answer": {
@@ -1408,8 +1408,8 @@
    "zh": "Slush 钱包的正式版，计划 2027 年 1 月发布，受支持类型的新钱包默认用抗量子地址。"
   },
   "action": {
-   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
-   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
+   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first. Keep your recovery phrase: an ML-DSA-65 key can come from the same phrase, but at a different address.",
+   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。助记词要留好：同一份助记词也能生成 ML-DSA-65 密钥，只是对应另一个地址。"
   },
   "stage": 4,
   "answer": {
@@ -2807,8 +2807,8 @@
    "zh": "关注独立审计，以及共识是否不再接受 P2SH 里的传统脚本。"
   },
   "action": {
-   "en": "Nothing to move: the wallet makes only P2QR addresses.",
-   "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。"
+   "en": "Nothing to move: the wallet makes only P2QR addresses. Back up your wallet files before upgrading to 1.0.3, which converts older key records when it opens them.",
+   "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。升级到 1.0.3 前先备份钱包文件，它打开旧钱包时会转换里面的密钥记录。"
   },
   "stage": 5,
   "answer": {
@@ -2868,8 +2868,8 @@
  },
  "retium": {
   "today": {
-   "en": "No mainnet yet. The official SDK signs only with ML-DSA-44; the node code is not public.",
-   "zh": "尚无主网。官方 SDK 只用 ML-DSA-44 签名；节点代码不公开。"
+   "en": "No mainnet yet. The project says its web wallet and Chrome extension sign with ML-DSA-44 on the public testnet; the node code is not public.",
+   "zh": "尚无主网。项目称，公开测试网的官方网页钱包和 Chrome 扩展用 ML-DSA-44 签名；节点代码不公开。"
   },
   "signal": {
    "en": "Watch for published node code and a mainnet launch.",
@@ -3141,8 +3141,8 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address.",
-   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。"
+   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address. Keep a copy of the wallet file and its password: nobody can recover either. Never run the attach command on a test network with a key that holds mainnet coins: it publishes that Ed25519 signing key.",
+   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。钱包文件和密码都要留好，丢了没人能找回。装着主网币的密钥，别拿到测试网上用「attach」命令：它会公开这把 Ed25519 签名密钥。"
   },
   "stage": 4,
   "answer": {
@@ -3306,12 +3306,12 @@
    "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
   },
   "signal": {
-   "en": "A pseudonymous developer; no outside audit found. A hard fork (bonded proof of work) is set for block 460,000.",
-   "zh": "开发者匿名；没找到外部审计。区块 460,000 将硬分叉（引入保证金工作量证明）。"
+   "en": "A pseudonymous developer; no audit report found. A hard fork (bonded proof of work) is set for block 460,000.",
+   "zh": "开发者匿名；没找到审计报告。区块 460,000 将硬分叉（引入保证金工作量证明）。"
   },
   "action": {
-   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too.",
-   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。"
+   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too. For pool payouts use an MSS address: coins that arrive at a WOTS address you have already spent from can never be spent.",
+   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。矿池收款要用 MSS 地址：WOTS 地址花过一次以后，再转进来的币永远取不出来。"
   },
   "answer": {
    "en": "Spends use hash-based signatures, with the project's own parameters.",
