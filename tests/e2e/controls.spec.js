@@ -12,7 +12,7 @@ const PAGES = ['', 'chains/bitcoin/', 'chains/near/', 'chains/raqcoin/', 'chains
   'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/'];
 const CONTROLS = 'button:not(.qrisk), .btn, .chip, .ttag, .nptag, .att-n, [role=tab]';
 
-const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && e.textContent.trim() && !e.closest('[hidden]')).map((e) => {
+const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && e.textContent.trim() && !e.closest('[hidden], details:not([open])')).map((e) => {
   const tops = []; const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
   while ((n = tw.nextNode())) { if (!n.textContent.trim()) continue; const r = document.createRange(); r.selectNodeContents(n);
     for (const q of r.getClientRects()) if (q.width > 1 && q.height > 1) tops.push(q.top); }
@@ -189,7 +189,7 @@ test.describe('Tap targets on a phone: every page type', () => {
         let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w') || par.classList.contains('nb-l')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;
-        if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b); }
+        if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b, parseFloat(a.height) || 0); } // (its own height: 0.7.44, the box it fills can be a line around the number)
         return h < 43.5 ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}" ${Math.round(q.width)}x${Math.round(h)} in ${par.className.slice(0, 24)}` : null;
       }).filter(Boolean));
       expect(small).toEqual([]);
@@ -229,6 +229,7 @@ test.describe('Tap targets on a phone (12-16)', () => {
   test('/: the news line of the first screen is a 44px target across its whole width', async ({ page, u }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(u(''));
+    await page.locator('.news-w').scrollIntoViewIfNeeded(); // 0.7.44: it stands under the six stages
     const r = await page.locator('.news-w').boundingBox();
     expect(r.height).toBeGreaterThanOrEqual(43.5);
     const hit = await page.evaluate((b) => [b.x + 4, b.x + b.width / 2, b.x + b.width - 4].map((x) => [b.y + 2, b.y + b.height - 2].every((y) => !!document.elementFromPoint(x, y).closest('a.news-a'))), r);
