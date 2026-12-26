@@ -148,8 +148,8 @@ class Steps(Built):
     def test_one_fact_is_said_once(self):
         clauses = lambda x: {re.sub(r'^(?:但|目前|but |and )', '', y).strip().lower() for y in re.split(r'[；。，：;,:]|\.(?=\s|$)', x)}
         for c, lang, h, head, rows in self.pages():
-            said = {'answer': plain(re.search(r'<p class="ans [^"]*">(.*?)</p>', h, re.S)[1]), 'now': plain(next(b for cl, no, nm, b in rows if cl[0] == 'now')),
-                    'next': ' '.join(plain(b) for cl, no, nm, b in rows if cl[0] == 'next'), 'do': plain(re.search(r'id="ha-act".*?<div class="hs-b">(.*?)</div>', h, re.S)[1])}
+            slot = lambda i: plain((re.search(rf'<section class="hs" id="{i}".*?</section>', h, re.S) or [''])[0])
+            said = {'now': plain(next(b for cl, no, nm, b in rows if cl[0] == 'now')), 'signs': slot('ha-sig'), 'next': slot('ha-next')}
             ks = list(said)
             for i, a in enumerate(ks):
                 for b in ks[i + 1:]:

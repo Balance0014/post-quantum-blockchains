@@ -156,12 +156,12 @@ class AnswerPages(unittest.TestCase):
                             old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
                             for k, w in old.items():
                                 self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
-                # 0.7.32: the coins most readers hold open the page, by market cap, each with the word its own page answers with
+                # 0.7.32: the coins most readers hold open the page, by market cap, each with the stage its own page has
                 top = sorted((c for c in self.chains if c.get('mcap_rank')), key=lambda c: c['mcap_rank'])[:B.LARGEST]
                 items = self.section_items(h, 'largest')
                 self.assertEqual([re.search(r'/chains/([a-z0-9-]+)/', li)[1] for li in items], [c['id'] for c in top])
                 for c, li in zip(top, items):
-                    self.assertIn(ANS.WORDS[ANS.verdict(c['stage'], 'broken' in c['algo_chips'])][lang], text_of(li), c['id'])
+                    self.assertIn(str(c['stage']), text_of(li), c['id'])
                 self.assertLess(h.index('id="largest"'), h.index('id="default"'))
                 # the bar: the same three groups, one number each, together the chains with these signatures on mainnet
                 parts = re.findall(r'<a href="#([a-z-]+)" class="p\d" style="flex-grow:(\d+)"><b>(\d+)</b>', h)

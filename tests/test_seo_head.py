@@ -186,16 +186,9 @@ class BuiltSite(unittest.TestCase):
             with self.subTest(chain=cid, lang=lang):
                 d = meta(page, 'description')
                 self.assertLessEqual(len(d), B.DESC_MAX[lang], d)
-                # 0.7.30: the page's own answer first (the word, the day, the reason), then the stage
-                head = re.match(r'.+?: (Yes|Partly|Not yet) \(last checked (\d{4}-\d{2}-\d{2})\)\. ' if lang == 'en' else r'.+?：(能|部分能|还不能)（最近核对 (\d{4}-\d{2}-\d{2})）：', d)
-                self.assertIsNotNone(head, f'the description starts with the answer and the check date: {d}')
-                rest = re.sub(r' ?Stage \d on the 0–5 scale: [^.]+\.|阶段 \d（0–5）：[^。]+。', '', d[head.end():]).strip()
-                self.assertTrue(rest, f'the description carries the reason too: {d}')
-                self.assertRegex(rest, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
-                text = shown(page)
-                self.assertTrue(text_after(text, f"{head.group(1)}{', checked' if lang == 'en' else '，'}"), f'the page does not open with the same answer: {d}')
-                for s in sentences(rest):
-                    self.assertIn(s.strip(), text, f'{d}: not on the page')
+                # 0.7.45: the stage and the day it was checked, then what the chain signs with (a chain pending listing says so instead)
+                self.assertRegex(d, r'(?:is at stage \d of 5, [^.]+|pending listing, evidence incomplete) \(last checked \d{4}-\d{2}-\d{2}\)\. ' if lang == 'en' else r'(?:在第 \d 阶段（0–5），[^，]+，最近核对 \d{4}-\d{2}-\d{2}|待收录，证据还不完整（最近核对 \d{4}-\d{2}-\d{2}）)。')
+                self.assertRegex(d, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
                 self.assertEqual(d, meta(page, 'og:description'))
 
     def test_a_description_names_the_stage_the_page_shows(self):

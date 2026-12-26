@@ -7,8 +7,8 @@
      on 4 of 113 pages, "No identified team" and a parameter note on one, a fourth card cell on one.
   2. A home row carries the name, the ticker line and the "New" tag, nothing else.
   3. What a record says about an older parameter set stands on that chain's own page: no list, label, card, share text, search text or
-     feed elsewhere says it, and no share text of that page. Above the progress list the page gives the reason to move once, in the
-     slot on what holders can do. The method page keeps the rule for "Partly", with no coin named.
+     feed elsewhere says it, and no share text of that page. Above the progress list the page says it once, beside the
+     signatures in use.
   4. The address of the category page that held one coin leads to that coin's page.
 
 Run: python3 -B tests/test_chain_slots.py   (PQ_SITE=<built site folder> reuses a build)"""
@@ -29,17 +29,15 @@ import listing as LST  # noqa: E402
 
 VOID = {'br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr'}
 LANGS = {'en': '', 'zh': 'zh/'}
-CELLS = {'en': ['Signature in use now', 'What holders do'], 'zh': ['现在用的签名', '持币人要做什么']}
 # the slots, in order; None: on every page. A state's rule is a function of the chain's own record, or 'some' for what only the build
 # knows (news and corrections are dated): then the block has to be there for several chains, never for one
 SLOTS = [
-    ('header h1', None), ('header ans', None), ('header meta', None), ('header pg-share', None),
+    ('header h1', None), ('header meta', None), ('header pg-share', None),
     ('watch-note', lambda c, lang: LST.is_watch(c)),
     ('toc', None), # 0.7.32: the contents lead the page, so a phone's row of chapters is there from the first screen
-    ('card ha-plan', None), ('card ha-sig', None), ('card ha-act', None),
-    ('card ha-sq', lambda c, lang: lang == 'en' and not LST.is_watch(c)),
-    ('card row-btns', lambda c, lang: not LST.is_watch(c)),
-    ('card corr-line', 'some'), ('card wy-foot', None),
+    ('card ha-plan', None), ('card ha-sig', None),
+    ('card ha-next', 'some'),  # what comes next: there when somebody official said something or a date stands ahead
+    ('card wy-foot', None),
     ('stale', 'some'), ('d-algo', None), ('d-cov', None),
 ]
 # the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing,
@@ -104,22 +102,15 @@ def name_of(n):
 
 
 def top_of(page):
-    """The blocks above the progress list, in order; the card's row names; the classes of small labels in the header and the card."""
+    """The blocks above the progress list, in order; the classes of small labels in the header and the card."""
     page = next(n for n in walk(Tree(page).root) if cls(n) == ['page'])
-    out, cells, labels = [], [], set()
+    out, labels = [], set()
     for n in kids(page):
         if n['tag'] == 'header':
             out += ['header ' + name_of(x) for x in kids(n)]
             labels |= {w for x in kids(n) if 'meta' in cls(x) for y in walk(x) for w in cls(y)}
         elif 'answer' in cls(n):
             for x in kids(n):
-                if x['a'].get('id') == 'holders':
-                    out += ['card ' + name_of(y) for y in kids(x)]
-                    cells = [text(kids(y)[0]).strip() for y in kids(x)][:2]
-                    # the holder's questions (asks in data/holders.json, nine chains) follow the holder's row, each a block of its own
-                    if any([w['tag'] for w in kids(y) if 'ask' not in cls(w)] != ['h2', 'div'] or any('ask' in cls(w) for w in kids(y)[:2]) for y in kids(x)):
-                        out.append('card holders: a row of another shape')
-                    continue
                 out.append('card ' + name_of(x))
         elif 'dmain' in cls(n):
             for x in kids(n):
@@ -130,7 +121,7 @@ def top_of(page):
             continue
         else:
             out.append('toc' if 'toc' in cls(n) else name_of(n))
-    return out, cells, labels
+    return out, labels
 
 
 class Built(unittest.TestCase):
@@ -150,10 +141,9 @@ class SameSlots(Built):
             on = defaultdict(set)
             for c in self.chains:
                 with self.subTest(lang=lang, chain=c['id']):
-                    blocks, cells, _ = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
+                    blocks, _ = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
                     self.assertEqual([b for b in blocks if b not in order], [], 'a block no other coin has a slot for')
                     self.assertEqual(blocks, sorted(set(blocks), key=order.index), 'each slot once, in the one order')
-                    self.assertEqual(cells, CELLS[lang], 'the first card has the same two rows')
                     for w, rule in SLOTS:
                         if rule is None or callable(rule):
                             self.assertEqual(w in blocks, rule is None or bool(rule(c, lang)), f'{w}: there for every chain in this state, and for no other')
@@ -167,7 +157,7 @@ class SameSlots(Built):
         for lang, pre in LANGS.items():
             for c in self.chains:
                 with self.subTest(lang=lang, chain=c['id']):
-                    _, _, labels = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
+                    _, labels = top_of(self.html(f"{pre}chains/{c['id']}/index.html"))
                     own = labels - LABELS - PLAIN
                     self.assertEqual(own, set(), 'a label no rule of the page gives')
 
@@ -185,9 +175,10 @@ class SameSlots(Built):
             for c in self.chains:
                 nm = c.get('zh_name') or c['name'] if lang == 'zh' else c['name']
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
-                got = tuple(re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', x))).replace('\xa0', ' ').replace(nm, '…').replace(' ', '') for x in re.findall(r'<section class="hs" id="ha-(?:sig|plan|act)"><h2>(.*?)</h2>', h, re.S))
-                heads[got].add(c['id'])
-            self.assertEqual(len(heads), 1, {k: sorted(v)[:4] for k, v in heads.items()})
+                got = tuple(re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', x))).replace('\xa0', ' ').replace(nm, '…').replace(' ', '') for x in re.findall(r'<section class="hs" id="ha-(?:sig|next)"><h2>(.*?)</h2>', h, re.S))
+                for x in got:
+                    heads[x].add(c['id'])
+            self.assertEqual(len(heads), 2, {k: sorted(v)[:4] for k, v in heads.items()})
 
     def test_a_home_row_has_the_name_the_ticker_line_and_the_new_tag_only(self):
         for lang, pre in LANGS.items():
@@ -287,21 +278,15 @@ class OwnPageOnly(Built):
                 self.assertIsNone(R['brk'], 'no tile about breaks: "None found" would be wrong, a count would be the matter itself')
             self.assertIsNone(OLD.search(json.dumps(job, ensure_ascii=False)), j['file'])
 
-    def test_the_page_says_why_an_old_address_should_move_once_in_the_holder_slot(self):
+    def test_the_page_says_once_that_the_old_keys_are_broken_and_still_accepted(self):
         for lang, pre in LANGS.items():
             h = self.html(pre + 'chains/raqcoin/index.html')
-            top = h[h.index('<header class="dhead'):h.index('id="d-prog"')]
-            top = re.sub(r'<script.*?</script>', '', top, flags=re.S)
-            slot = re.search(r'<section class="hs" id="ha-act"[^>]*>.*?</section>', top, re.S).group(0)
+            top = re.sub(r'<script.*?</script>', '', h[h.index('<header class="dhead'):h.index('id="d-prog"')], flags=re.S)
+            slot = re.search(r'<section class="hs" id="ha-sig"[^>]*>.*?</section>', top, re.S).group(0)
             said = lambda x: re.findall(r'(?i)\bbroken\b|攻破', re.sub(r'<[^>]+>', '', x))
-            card = top[:top.index(slot)] + top[top.index(slot) + len(slot):top.index('id="d-algo"')]
-            self.assertEqual(len(said(slot)), 1, f'{lang}: the reason, once')
-            self.assertEqual(said(card), [], f'{lang}: and in no other slot of the header or the card')
-
-    def test_the_rule_for_partly_is_said_once_on_the_method_page_with_no_coin(self):
-        for lang, pre, rx in (('en', '', r'still accepts keys on publicly broken parameters'), ('zh', 'zh/', r'仍接受用已公开攻破的参数生成的密钥')):
-            body = re.sub(r'<script.*?</script>', '', self.html(pre + 'method/index.html'), flags=re.S).replace('\xa0', ' ')
-            self.assertEqual(len(re.findall(rx, body)), 1)
+            self.assertEqual(len(said(slot)), 1, f'{lang}: beside the signatures, once')
+            self.assertEqual(said(top.replace(slot, '')), [], f'{lang}: and in no other slot of the header or the card')
+            self.assertRegex(slot, 'still accepted' if lang == 'en' else '链上仍接受')
 
     def test_the_old_category_address_leads_to_the_page(self):
         for lang, pre in LANGS.items():

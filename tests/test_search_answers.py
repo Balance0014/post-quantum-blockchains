@@ -176,19 +176,18 @@ class SearchAnswers(unittest.TestCase):
             self.assertEqual(len(re.findall(r'name="description"', page)), 1)
 
     def test_chain_snippets_answer_the_query_with_the_fact_and_its_date(self):
-        """0.7.30: the title is the question people type, in one pattern for every chain, with the answer and the month
-        (tests/test_chain_answer.py); the description opens with the page's own answer and the day it was checked."""
+        """0.7.45: the title states the stage; the description opens with the stage and the day it was checked, then names the signatures the page
+        shows (tests/test_chain_answer.py reads every chain)."""
         for cid in ('solana', 'bnb-chain', 'xrp-ledger', 'zcash'):
             for lang, pre in LANGS:
                 page = read(self.site, f'{pre}chains/{cid}')
                 title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
                 desc = meta(page, 'description')
-                text = shown(page)
-                claim = re.split(r'(?<=\d) ?: |核对 ?：', text_of(re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)), maxsplit=1)[1].strip()
-                self.assertIn(claim, desc, f'{cid} {lang}: the description gives the page\'s first sentence: {desc}')
+                stage = re.search(r'<header class="dhead.*?class="badge[^"]*\bs([0-5])\b', page, re.S).group(1)
+                for t in (title, desc):
+                    self.assertIn(f'阶段 {stage}' if lang == 'zh' and t is title else f'第 {stage} 阶段' if lang == 'zh' else f'stage {stage}', t)
                 self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
                 self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')
-                self.assertIn(claim, text)
                 if lang == 'zh':
                     self.assertFalse(re.search(r'[A-Za-z]{4,} (?:is|of) ', desc.replace('BNB Chain', '').replace('XRP Ledger', '')), desc)
 
