@@ -28354,8 +28354,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its published network settings list six validators and do not say who runs them. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
-    "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；公开的网络配置写有 6 个验证节点，没有写由谁运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
+    "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
+    "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
    },
    "four": {
     "today": {
@@ -28363,8 +28363,8 @@
      "zh": "每笔交易都用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
     },
     "watch": {
-     "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its published network settings list six validators and do not say who runs them. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
-     "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；公开的网络配置写有 6 个验证节点，没有写由谁运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
+     "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
+     "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
     },
     "can": {
      "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing.",
@@ -28380,13 +28380,14 @@
     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Mainnet transactions signed with Dilithium3: an approve call at block 535,876 and a 1,000 QAU deposit at block 535,877 (signature type dilithium3).",
-    "zh": "主网出现 Dilithium3 签名的交易：区块 535,876 的授权调用，以及区块 535,877 的 1,000 QAU 存入（签名类型 dilithium3）。",
+    "date": "2026-12-23",
+    "text": "One release brings together the security fixes merged since 15 December. The flaw rated critical: a node took a block's own word for which blocks were final; now it counts only validators' votes it has checked. Fixes that change the network's rules wait until the operators set a start height.",
+    "zh": "12 月 15 日以来合并的漏洞修复，合成一版发布。评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。会改动网络规则的修复，要等运营方设定启用高度才生效。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Quantaureum's mainnet showed transactions signed with quantum-resistant Dilithium3.",
-     "zh": "Quantaureum 主网出现了用抗量子 Dilithium3 签名的交易。"
+     "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
+     "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
     }
    },
    "milestones": [
@@ -28511,6 +28512,26 @@
      "extra_sources": [
       "https://quantaureum.com/explorer/tx/0xca1a45f464068db943dc750a1c35cea6fa581314a67d77725e75a6efe7fdf778"
      ]
+    },
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "One release brings together the security fixes merged since 15 December. The flaw rated critical: a node took a block's own word for which blocks were final; now it counts only validators' votes it has checked. Fixes that change the network's rules wait until the operators set a start height.",
+     "zh": "12 月 15 日以来合并的漏洞修复，合成一版发布。评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。会改动网络规则的修复，要等运营方设定启用高度才生效。",
+     "status": {
+      "en": "Released; rule changes wait for a start height",
+      "zh": "已发布；规则改动待设定启用高度"
+     },
+     "source_url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-23",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
+      "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
+     }
     }
    ],
    "unverified": [
@@ -28634,10 +28655,10 @@
     "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
    ],
    "recent_work": {
-    "date": "2026-12-23",
-    "en": "Released the fixes made since 15 December in one version, including a way to withdraw unstaked coins.",
-    "zh": "把 12 月 15 日以来的漏洞修复合成一版发布，并补上取回已解除质押的币的办法。",
-    "url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-23"
+    "date": "2026-12-25",
+    "en": "Merged another round of audit fixes across consensus, bridge and contracts; all nodes have to upgrade together.",
+    "zh": "又合并一轮审计修复，涉及共识、跨链桥和合约；所有节点要一起升级。",
+    "url": "https://github.com/Quantaureum/qau/pull/62"
    },
    "sources": [
     "https://quantaureum.com"
@@ -43597,13 +43618,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Blazar Bot Chain started its beta mainnet, where only ML-DSA-65 signatures can spend coins.",
-    "zh": "Blazar Bot Chain 启动测试版主网，只有 ML-DSA-65 签名能花费币。",
-    "pq": "core",
+    "date": "2026-12-25",
+    "text": "The project publishes a wallet extension for Chrome, beta 0.1.0, which signs mainnet transfers with ML-DSA-65. It has to be loaded by hand and is not in the Chrome Web Store; no outside firm has audited it.",
+    "zh": "项目方推出 Chrome 扩展钱包 0.1.0 测试版，用 ML-DSA-65 签主网转账。目前要手动加载，没上 Chrome 应用商店，也没有外部机构审计过。",
+    "is_check_date": false,
+    "pq": "usability",
     "news": {
-     "en": "Blazar Bot Chain started its beta mainnet, where only quantum-resistant ML-DSA-65 signatures can spend coins.",
-     "zh": "Blazar Bot Chain 启动测试版主网，只有抗量子的 ML-DSA-65 签名能花费币。"
+     "en": "Blazar Bot Chain published a beta wallet for Chrome that signs with quantum-resistant ML-DSA-65; it is unaudited.",
+     "zh": "Blazar Bot Chain 发布 Chrome 钱包测试版，用抗量子的 ML-DSA-65 签名；还没有审计。"
     }
    },
    "milestones": [
@@ -43628,6 +43650,25 @@
       "https://github.com/cannergtfo-commits/blazar-bot-chain/releases/tag/v0.1.0-beta.1",
       "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L47-L50"
      ]
+    },
+    {
+     "date": "2026-12-25",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "The project publishes a wallet extension for Chrome, beta 0.1.0, which signs mainnet transfers with ML-DSA-65. It has to be loaded by hand and is not in the Chrome Web Store; no outside firm has audited it.",
+     "zh": "项目方推出 Chrome 扩展钱包 0.1.0 测试版，用 ML-DSA-65 签主网转账。目前要手动加载，没上 Chrome 应用商店，也没有外部机构审计过。",
+     "status": {
+      "en": "Beta",
+      "zh": "测试版"
+     },
+     "source_url": "https://github.com/cannergtfo-commits/blazar-wallet-downloads/releases/tag/extension-v0.1.0-beta",
+     "verified": true,
+     "checked": false,
+     "pq": "usability",
+     "news": {
+      "en": "Blazar Bot Chain published a beta wallet for Chrome that signs with quantum-resistant ML-DSA-65; it is unaudited.",
+      "zh": "Blazar Bot Chain 发布 Chrome 钱包测试版，用抗量子的 ML-DSA-65 签名；还没有审计。"
+     }
     }
    ],
    "unverified": [],

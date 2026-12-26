@@ -391,6 +391,49 @@
      "zh": "最新一步改为这份计划。"
     }
    ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "a security release added; who runs the validators",
+    "zh": "补上漏洞修复，写明谁运行验证节点"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: a release of security fixes, one for a flaw rated critical.",
+     "zh": "补上 2026-12-23：一批漏洞修复发布，其中一处评为「严重」。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that release.",
+     "zh": "最新一步改为这次发布。"
+    },
+    {
+     "field": "note",
+     "en": "The notes now say that the team operates all six validators, by its README. We had written that this was not stated.",
+     "zh": "说明里写明 6 个验证节点都由团队运行，出自 README。此前写的是没有写由谁运行。"
+    }
+   ]
+  },
+  {
+   "chain": "blazar-bot-chain",
+   "short": {
+    "en": "a wallet extension added",
+    "zh": "补上钱包扩展"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: a beta wallet extension for Chrome.",
+     "zh": "补上 2026-12-25：Chrome 钱包扩展测试版。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that wallet.",
+     "zh": "最新一步改为这个钱包。"
+    }
+   ]
   }
  ]
 }
