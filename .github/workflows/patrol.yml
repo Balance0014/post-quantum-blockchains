@@ -183,7 +183,7 @@ jobs:
         run: |
           {
             if [ "${{ steps.netonly.outputs.published }}" = true ]; then
-              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh). The block data was published on its own; the rest (releases, commits, market-cap ranks, cards) keeps yesterday's data. Fix the cause in a pull request; the next patrol publishes it."
+              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh). The block data, with the releases and commit counts, was published on its own; the market-cap ranks and the link-preview cards keep yesterday's data. Fix the cause in a pull request; the next patrol publishes it."
             else
               echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh), and the block data could not be published on its own either, so main and the site keep yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
             fi

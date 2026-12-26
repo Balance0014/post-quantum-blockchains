@@ -190,4 +190,8 @@ async function brokenPage(page, broken, how = '') {
   return { p, sent, counts };
 }
 
-module.exports = { brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+// one order of the chain list: a menu under the button on a computer, a sheet from the bottom on a phone (0.7.43)
+const SORTS = ':is(#sortdd .dd-list:not([hidden]), .dd-pop.dd-sheet:not([hidden]) [role=listbox])';
+async function pickSort(page, opt) { await page.locator('#sortdd .dd-btn').click(); await page.locator(`${SORTS} [role=option]${opt}`).first().click(); }
+
+module.exports = { SORTS, pickSort, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };

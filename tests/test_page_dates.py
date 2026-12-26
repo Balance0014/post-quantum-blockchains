@@ -52,6 +52,7 @@ class Signature(unittest.TestCase):
         self.assertEqual(plain, sig('97\u00a0条链中，<span class="nb-w">274，没</span>有一条'))
         self.assertEqual(plain, sig('<span class="nb-w">97 条</span>链中\u2060，<span class="nb-w">274，没</span>有一条'))
         self.assertNotEqual(plain, sig('97 条链中，<span class="nb-w">275，没</span>有一条'))
+        self.assertEqual(sig('起〔<a href="/a">出处</a>〕'), sig('起<span class="nb-l">〔<a href="/a">出处</a>〕</span>'))  # 0.7.43: a bracketed link that goes to the next line whole
 
     def test_the_words_count(self):
         self.assertNotEqual(self.sig(), self.sig(why='a draft.'))

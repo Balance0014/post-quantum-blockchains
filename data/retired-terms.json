@@ -875,6 +875,16 @@
    "term": "运行中 · 代码 90 天无提交",
    "match": "contains",
    "now": "运行中 · 主分支 90 天无提交"
+  },
+  {
+   "term": "usable today",
+   "match": "contains",
+   "now": "offer post-quantum signatures on mainnet (some of these chains have no confirmed tool)"
+  },
+  {
+   "term": "usable now",
+   "match": "contains",
+   "now": "offer post-quantum signatures on mainnet (some of these chains have no confirmed tool)"
   }
  ]
 }

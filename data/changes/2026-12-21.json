@@ -36,7 +36,7 @@
    "chain": "solana",
    "short": {
     "en": "February 2027 mainnet target added; what to watch next follows the SIMD-0759 merge",
-    "zh": "补上 2027 年 2 月主网目标；“接下来看什么”跟上 SIMD-0759 已合并"
+    "zh": "补上 2027 年 2 月主网目标；「接下来看什么」跟上 SIMD-0759 已合并"
    },
    "items": [
     {
@@ -47,7 +47,7 @@
     {
      "field": "note",
      "en": "What to watch next said to wait for SIMD-0759 to merge, which happened on 17 Dec 2026. It now names the next steps: Review or Accepted status with a feature gate, and the public testnet.",
-     "zh": "“接下来看什么”原写等 SIMD-0759 合并，而它已于 2026-12-17 合并。现改为下一步：进入评审或获准阶段 并拿到功能开关，以及公开测试网。"
+     "zh": "「接下来看什么」原写等 SIMD-0759 合并，而它已于 2026-12-17 合并。现改为下一步：进入评审或获准阶段并拿到功能开关，以及公开测试网。"
     }
    ]
   }

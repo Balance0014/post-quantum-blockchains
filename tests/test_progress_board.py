@@ -21,7 +21,7 @@ import steps as STEPS  # noqa: E402
 
 # our own stage names and the words no picture carries (tests/test_share_words.py; 分阶段, "in phases", is an ordinary word)
 # 0.7.39: a step has one name everywhere, so an image may say Mainnet opt-in; a text that leaves the site says beside it what that means
-JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段\s*\d|原生抗量子|安全|后量子|opt[- ]?in\b(?!” \(usable now, if you turn it on\))|mainnet default(?!” \(used by default\))|主网可选(?!”（能用了，要自己开启）)|主网默认(?!”（默认就用）)', re.I)
+JARGON = re.compile(r'\bstages? ?\d|\bsafe|\bsecur|阶段\s*\d|原生抗量子|安全|后量子|opt[- ]?in\b(?!” \(mainnet supports it, off by default\))|mainnet default(?!” \(used by default\))|主网可选(?!”（主网已支持，要自己开启）)|主网默认(?!”（默认就用）)', re.I)
 COUNT_ONLY = re.compile(r'^\W*(?:\d+ blockchains? changed|\d+ 条链有变化)', re.I)
 
 

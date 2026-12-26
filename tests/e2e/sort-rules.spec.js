@@ -4,7 +4,7 @@
 // sort survives filters, clearing, language, Back and reload; a cut list shows the first few of each group. Every test runs
 // on en/zh, phone and desktop and expects the same order, which is computed here from the page's data, not copied from it. 0.7.31: a sort by date, stage or milestone has headings of its own (each
 // with its count and the order inside it), and every tie and every list by name goes by the English name in both languages.
-const { test, expect } = require('./helpers');
+const { test, expect, pickSort } = require('./helpers');
 
 const CATS = ['needs_upgrade', 'native', 'pre_mainnet'];
 const rowsOf = (page) => page.evaluate(() => [...document.querySelectorAll('#tbody tr')].map((r) => r.classList.contains('grp')
@@ -102,8 +102,7 @@ test.describe('List order: the rules', () => {
 
   test('The reader picks a sort: the category groups go, and the choice survives a filter, clearing it, the other language, Back and reload; "default" brings the groups back', async ({ page, u, phone }) => {
     await page.goto(u(''));
-    await page.locator('#sortdd .dd-btn').click();
-    await page.locator('#sortdd [role=option][data-v="stage_d"]').click();
+    await pickSort(page, '[data-v="stage_d"]');
     await expect.poll(() => page.url()).toContain('sort=stage_d');
     const catHeads = () => page.evaluate(() => { const cats = Object.values(L('cat')); return [...document.querySelectorAll('#tbody tr.grp .gt')].filter((g) => cats.includes(g.textContent.trim())).length; });
     expect(await catHeads()).toBe(0);
@@ -135,8 +134,7 @@ test.describe('List order: the rules', () => {
     await page.waitForURL((x) => x.toString().includes(new URL(alt, page.url()).pathname));
     expect(await sortOn()).toBe('stage_d');
     // "default" restores the groups
-    await page.locator('#sortdd .dd-btn').click();
-    await page.locator('#sortdd [role=option][data-v="default"]').click();
+    await pickSort(page, '[data-v="default"]');
     expect(await sortOn()).toBe('default');
     expect(await catHeads()).toBeGreaterThan(0);
   });

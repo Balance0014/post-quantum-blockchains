@@ -6,7 +6,7 @@
    and by cardFacts() in app.js for the image maker. No chain's stage, name or count is written here.
 
    Words: for someone who meets the subject for the first time. The six steps are called what the site calls them (STEPS below, 0.7.39:
-   one set of names everywhere; "usable today" is an explanation, never a name), no stage numbers (JARGON; the browser tests and
+   one set of names everywhere; what a holder can do with it is an explanation, never a name), no stage numbers (JARGON; the browser tests and
    scripts/site/og_cards.js hold every image and text to it), and never "safe" or "secure". A chain whose signatures work but whose
    official wallet does not support them says so in its headline.
 
@@ -259,7 +259,7 @@ const PQSay = (() => {
     "audit-audited": ["的抗量子代码[有审计报告]", "have [an audit] of their quantum-resistant code", "has [an audit] of its quantum-resistant code"],
     "burn-true": ["[会销毁]一部分币", "[burn] some of their coins", "[burns] some of its coins"],
     "cons-bft": CONS("[指定节点名单]", "a [list of trusted nodes]"), "cons-dpos": CONS("[投票选出的节点]", "[elected] block producers"), "cons-hybrid": ["[挖矿和质押]一起用", "combine [mining and staking]", "combines [mining and staking]"],
-    "cons-other": CONS("[别的办法]", "[another kind] of consensus"), "cons-poa": CONS("[授权节点]", "[approved] block producers"), "cons-pom": CONS("[自称的“数学证明”]", "what the project calls [Proof of Math]"),
+    "cons-other": CONS("[别的办法]", "[another kind] of consensus"), "cons-poa": CONS("[授权节点]", "[approved] block producers"), "cons-pom": CONS("[自称的「数学证明」]", "what the project calls [Proof of Math]"),
     "cons-pos": CONS("[质押]", "[staking]"), "cons-pow": ["靠[挖矿]出块", "run on [mining]", "runs on [mining]"], "cons-pox": CONS("[转移证明]", "[proof of transfer]"),
     "cons-rollup": ["是[二层网络]", "are [layer 2 networks]", "is [a layer 2 network]"], "cons-storageproof": CONS("[存储证明]", "[proof of storage]"), "cons-unverified": ["的出块方式[还没核实]", "have a consensus method [we have not verified]", "has a consensus method [we have not verified]"],
     /* NIST's names (app.js SFAMS): each has its words before a chain picks it */
@@ -650,7 +650,7 @@ const PQSay = (() => {
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
-    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`“${n}”`, `“${n}”`) + (i === 4 ? z("（能用了，要自己开启）", " (usable now, if you turn it on)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
+    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`“${n}”`, `“${n}”`) + (i === 4 ? z("（主网已支持，要自己开启）", " (mainnet supports it, off by default)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
     if (!r.length) return { h: o.t, m: [], e };
     const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
     if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从${S[x.m[0]]}到${S[x.m[1]]}。`, `${d} update: ${x.n} went from ${S[x.m[0]]} to ${S[x.m[1]]}.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }

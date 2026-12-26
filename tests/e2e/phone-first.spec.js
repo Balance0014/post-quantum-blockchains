@@ -24,7 +24,7 @@ test('A chain page: what holders do today is on a phone\'s first screen, over th
   }
 });
 
-test('The home list on a phone says what † means over the first cards that carry it, in the words of the tip; a finger on the mark opens the tip', async ({ page, u, phone }) => {
+test('The home list on a phone says what † means over the first cards that carry it, in the words of the tip; a finger on the mark opens the card', async ({ page, u, phone }) => {
   await page.goto(u(''));
   if (!phone) { await expect(page.locator('.dg-key:visible'), 'a computer has the tip').toHaveCount(0); return; }
   // the mark stands on stages and on dates: the line says what it means for the ones the list carries
@@ -48,20 +48,12 @@ test('The home list on a phone says what † means over the first cards that car
     seen.add(b.keys.length);
   }
   expect([...seen].sort(), 'both kinds of list were seen').toEqual([0, 1]);
-  // the tip, by touch: 44 px around a mark six pixels wide
+  // 0.7.43: the words stand over the list, so a finger on the mark is a finger on the card: it opens the chain's page, where the mark explains itself (next test)
   await page.goto(u(''));
-  // two rows in a row can carry a mark, 38 px apart: each then has its half of the space between, so the full 44 px are measured on a mark that stands alone
-  const alone = await page.locator('#tbody .dg:visible').evaluateAll((es) => { const c = es.map((e) => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
-    return c.findIndex(([x, y], i) => c.every(([a, b], j) => i === j || Math.abs(a - x) > 44 || Math.abs(b - y) > 44)); });
-  expect(alone, 'a mark with no other beside it').toBeGreaterThanOrEqual(0);
-  const m = page.locator('#tbody .dg:visible').nth(alone), tip = await m.getAttribute('data-tip');
-  await m.scrollIntoViewIfNeeded();
-  const r = await m.boundingBox();
-  for (const [dx, dy] of [[18, 0], [0, 18], [0, -18]]) expect(await m.evaluate((e, [x, y]) => { const q = e.getBoundingClientRect(); return document.elementFromPoint(Math.min(q.left + q.width / 2 + x, innerWidth - 2), q.top + q.height / 2 + y) === e; }, [dx, dy]), `${dx},${dy} px beside the mark`).toBe(true);
-  const url = page.url();
-  await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2 + 15);
-  await expect(page.getByText(tip, { exact: true }).last()).toBeVisible();
-  expect(page.url(), 'the card did not open instead').toBe(url);
+  const m = page.locator('#tbody .dg:visible').first(); await m.scrollIntoViewIfNeeded();
+  const id = await m.evaluate((e) => e.closest('tr.row').dataset.id), r = await m.boundingBox();
+  await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
+  await page.waitForURL((x) => x.pathname.endsWith(`/chains/${id}/`));
 });
 
 // 0.7.40: on a chain's page a finger on the mark went to the link or the word beside it, and nothing explained the mark

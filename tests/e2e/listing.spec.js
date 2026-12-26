@@ -60,7 +60,7 @@ test.describe('watchlist', () => {
 
   test('search finds a watch chain and tags it', async ({ page, u, lang }) => {
     await page.goto(u(''));
-    const q = page.locator('input[type=search], #q').first();
+    const q = page.locator('#q');
     await q.fill('zetaphy');
     await expect(page.locator('body')).toContainText(lang === 'zh' ? '待收录' : 'Pending listing');
   });

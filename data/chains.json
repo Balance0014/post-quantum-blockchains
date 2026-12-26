@@ -2147,7 +2147,7 @@
      "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8052.md#L50-L57",
      "note": {
       "en": "The hash step is replaced by a Keccak counter PRNG to cut gas (\"deviating from the standard\"). No outside analysis found.",
-      "zh": "哈希步骤换成 Keccak 计数器伪随机，以降低 gas（提案自称“偏离标准”）。没有找到外部分析。"
+      "zh": "哈希步骤换成 Keccak 计数器伪随机，以降低 gas（提案自称「偏离标准」）。没有找到外部分析。"
      }
     },
     {
@@ -2181,7 +2181,7 @@
      "source": "https://github.com/ethereum/lean-sphincs/blob/a6d1db60a25539857124079b45ddc0c08d9fca65/README.md",
      "note": {
       "en": "A built-in verifier in the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. These are the parameters hegota-devnet-0 runs: 36-byte keys, 5,646-byte signatures, at most 340,000 signing requests per standard key or 32,610,000 per automated key; not enforced by the protocol. The draft of 21 December moved to k=17, h=20+5+5 (40-byte keys, 6,772-byte signatures); no network runs it yet. The repository warns it is under audit and may change.",
-      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”。这里写的是 hegota-devnet-0 在跑的参数：公钥 36 字节，签名 5,646 字节，标准密钥最多 340,000 次签名请求，自动化密钥最多 32,610,000 次；协议不强制。12 月 21 日的草案改为 k=17、h=20+5+5（公钥 40 字节，签名 6,772 字节），还没有网络在跑。代码仓警告它仍在审计，可能修改。"
+      "zh": "内置在框架交易（EIP-8141，草案）里的验签；EIP-8081 把它列为 Hegotá 的「计划纳入」。这里写的是 hegota-devnet-0 在跑的参数：公钥 36 字节，签名 5,646 字节，标准密钥最多 340,000 次签名请求，自动化密钥最多 32,610,000 次；协议不强制。12 月 21 日的草案改为 k=17、h=20+5+5（公钥 40 字节，签名 6,772 字节），还没有网络在跑。代码仓警告它仍在审计，可能修改。"
      },
      "since_date": "2026-12-14",
      "since_source": "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml"
@@ -9490,7 +9490,7 @@
    },
    "intro": {
     "en": "Raqcoin is a payments coin that describes itself as an experimental digital currency. Its code is built on the ABCMint codebase, and the chain's first block dates from June 2018. It is a decentralized project with no publicly known company or team behind it.",
-    "zh": "Raqcoin 是一种支付型加密货币，自称“实验性数字货币”。其代码基于 ABCMint 代码库，链的创世区块出现于 2018 年 6 月。去中心化项目，没有公开的公司或团队。"
+    "zh": "Raqcoin 是一种支付型加密货币，自称「实验性数字货币」。其代码基于 ABCMint 代码库，链的创世区块出现于 2018 年 6 月。去中心化项目，没有公开的公司或团队。"
    },
    "intro_sources": [
     "https://github.com/RAQ-coin/Raqcoin/blob/main/README.md",
@@ -11994,7 +11994,7 @@
    ],
    "intro": {
     "en": "Neptune Cash is a privacy coin with built-in smart contracts, using zero-knowledge proofs on its own chain. Its mainnet relaunched from a new genesis block on 5 August 2025. The site credits 'Neptune Cash Developers'.",
-    "zh": "Neptune Cash 是带内置智能合约的隐私币，在自己的链上使用零知识证明。主网于 2025 年 8 月 5 日从新的创世区块重新启动。官网署名“Neptune Cash Developers”。"
+    "zh": "Neptune Cash 是带内置智能合约的隐私币，在自己的链上使用零知识证明。主网于 2025 年 8 月 5 日从新的创世区块重新启动。官网署名「Neptune Cash Developers」。"
    },
    "intro_sources": [
     "https://neptune.cash/",
@@ -24031,7 +24031,7 @@
    },
    "intro": {
     "en": "Pi Network is a cryptocurrency that people can mine on mobile phones, developed by the Pi Core Team. Its enclosed mainnet began in December 2021 and opened to outside connections on 20 February 2025.",
-    "zh": "Pi Network 是一种可在手机上“挖矿”的加密货币，由 Pi 核心团队开发。封闭主网 2021 年 12 月启动，2025 年 2 月 20 日对外开放。"
+    "zh": "Pi Network 是一种可在手机上「挖矿」的加密货币，由 Pi 核心团队开发。封闭主网 2021 年 12 月启动，2025 年 2 月 20 日对外开放。"
    },
    "intro_sources": [
     "https://minepi.com/about/",
@@ -24448,7 +24448,7 @@
    },
    "intro": {
     "en": "Stacks is a layer-2 blockchain that uses Bitcoin as its base layer and adds smart contracts and decentralised apps. It anchors to Bitcoin through a mechanism called Proof of Transfer.",
-    "zh": "Stacks 是以比特币为底层的二层区块链，为其增加智能合约和去中心化应用，通过名为“转移证明”（PoX）的机制锚定到比特币。"
+    "zh": "Stacks 是以比特币为底层的二层区块链，为其增加智能合约和去中心化应用，通过名为「转移证明」（PoX）的机制锚定到比特币。"
    },
    "intro_sources": [
     "https://github.com/stacks-network/stacks-core/blob/master/README.md"
@@ -27339,7 +27339,7 @@
    ],
    "intro": {
     "en": "Parano1d (NOID) is a proof-of-work layer-1 chain that proves ownership with proofs instead of signatures. Mainnet genesis was on 21 August 2026. The README credits its design to 'Ignotus Nemo'.",
-    "zh": "Parano1d（NOID）是工作量证明一层链，用证明代替签名来确认所有权。主网于 2026 年 8 月 21 日创世。代码库自述设计与开发者署名为 “Ignotus Nemo”。"
+    "zh": "Parano1d（NOID）是工作量证明一层链，用证明代替签名来确认所有权。主网于 2026 年 8 月 21 日创世。代码库自述设计与开发者署名为「Ignotus Nemo」。"
    },
    "intro_sources": [
     "https://github.com/ignotusnemo/parano1d/blob/main/README.md",
@@ -36941,7 +36941,7 @@
    ],
    "intro": {
     "en": "Genoryn Krypton (GNR) is a private proof-of-work cryptocurrency: every transfer is hidden with zero-knowledge proofs. Mainnet launched on 3 November 2026. The site says its creator, 'Zarazi Sokani', is a pseudonym.",
-    "zh": "Genoryn Krypton（GNR）是隐私型工作量证明加密货币，每笔转账都用零知识证明隐藏。主网于 2026 年 11 月 3 日上线。官网称创建者 “Zarazi Sokani” 是化名。"
+    "zh": "Genoryn Krypton（GNR）是隐私型工作量证明加密货币，每笔转账都用零知识证明隐藏。主网于 2026 年 11 月 3 日上线。官网称创建者「Zarazi Sokani」是化名。"
    },
    "intro_sources": [
     "https://genoryn.io",
@@ -40163,7 +40163,7 @@
    ],
    "intro": {
     "en": "Verona, formerly XION, is a blockchain built with the Cosmos SDK stack that describes itself as an \"intelligence layer for AI\", letting users own verified data and reuse it.",
-    "zh": "Verona（原名 XION）是基于 Cosmos SDK 体系的区块链，自称“AI 的智能层”，让用户拥有经过验证的数据并重复使用。"
+    "zh": "Verona（原名 XION）是基于 Cosmos SDK 体系的区块链，自称「AI 的智能层」，让用户拥有经过验证的数据并重复使用。"
    },
    "intro_sources": [
     "https://docs.burnt.com/llms.txt",
@@ -46693,7 +46693,7 @@
      "type": "research",
      "grade": "official",
      "name": "The team reports a co-authored paper on lattice one-out-of-many proofs, a building block for a Spark successor.",
-     "zh": "团队公布合著论文：格基“多选一”证明，是 Spark 后继协议的组件之一。",
+     "zh": "团队公布合著论文：格基「多选一」证明，是 Spark 后继协议的组件之一。",
      "status": {
       "en": "Research",
       "zh": "研究"
@@ -47359,7 +47359,7 @@
    },
    "intro": {
     "en": "Qubic is a layer 1 run by 676 Computors, chosen each weekly epoch by useful proof-of-work mining, that agree by a two-thirds quorum. Its mainnet has been live since April 2022.",
-    "zh": "Qubic 是由 676 个 Computor 运行的一层链，每个为期一周的 epoch 按“有用工作量证明”挖矿成绩选出，以三分之二法定多数达成一致。主网 2022 年 4 月上线。"
+    "zh": "Qubic 是由 676 个 Computor 运行的一层链，每个为期一周的 epoch 按「有用工作量证明」挖矿成绩选出，以三分之二法定多数达成一致。主网 2022 年 4 月上线。"
    },
    "intro_sources": [
     "https://docs.qubic.org/overview/consensus",

@@ -100,7 +100,7 @@ test.describe('Lists in motion', () => {
   test('M2: typing in the search box animates nothing', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(u(''));
-    const q = page.locator('#q, input[type="search"]').first();
+    const q = page.locator('#q');
     await q.fill('bit');
     const moved = await page.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].some((r) => r.style.transition || r.style.transform || r.style.opacity || getComputedStyle(r).animationName !== 'none'));
     expect(moved).toBe(false);

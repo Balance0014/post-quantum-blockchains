@@ -15,7 +15,9 @@ const PAGES = ['', 'x/', 'attention/', 'milestones/', 'official/', 'compare/?c=b
 // before any script of the page: counters for what happens outside the view
 const hooks = () => {
   window.__acts = 0;
-  const bump = () => { window.__acts++; };
+  const note = () => { window.__at = performance.now(); };
+  new MutationObserver(note).observe(document, { subtree: true, childList: true, attributes: true, characterData: true }); addEventListener('scroll', note, true);
+  const bump = () => { window.__acts++; note(); };
   window.open = () => { bump(); return null; };
   const c = navigator.clipboard;
   if (c) for (const m of ['writeText', 'write']) { const f = c[m] && c[m].bind(c); if (f) try { Object.defineProperty(c, m, { value: (...a) => { bump(); return f(...a).catch(() => {}); }, configurable: true }); } catch (e) { /* locked */ } }
@@ -61,6 +63,23 @@ const tag = () => {
   return list;
 };
 
+// Whether the page answers within 3 s of the press. A reading of the whole view is slow (3.8 s on the page of 677 updates with a busy Safari runner, longer
+// than the limit itself: in 0.7.42 a button that had answered at once was called silent), so the page is left alone while it works: it is read only once
+// something on it has changed (hooks: a note of the time, which costs nothing), and once more when the 3 s are over. The limit is as it was: what comes later is silent.
+const LIMIT = 3000;
+async function answered(page, el, before, mine) {
+  const t0 = Date.now(); let seen = 0;
+  for (;;) {
+    const at = await page.evaluate(() => window.__at || 0).catch(() => -1), over = Date.now() - t0 >= LIMIT;
+    if (at !== seen || over) {
+      seen = at;
+      if ((await page.evaluate(view).catch(() => 'gone')) !== before || (await el.evaluate(self).catch(() => 'gone')) !== mine) return true;
+      if (over) return false;
+    }
+    await page.waitForTimeout(50);
+  }
+}
+
 // the longest pages in two parts (12-26): more than two minutes in one test on the Firefox and Safari runners
 const PARTS = PAGES.flatMap((p) => (['', 'designers/', 'changes/'].includes(p) ? [[p, 0, 2], [p, 1, 2]] : [[p, 0, 1]]));
 for (const [path, part, of] of PARTS) {
@@ -93,11 +112,7 @@ for (const [path, part, of] of PARTS) {
         await el.selectOption(v);
       } else if (await el.evaluate((e) => e.getAttribute('role') === 'slider')) { await el.focus(); await page.keyboard.press('ArrowRight'); // a slider handle is moved by keys or drag, not pressed
       } else await el.click({ timeout: 8000 });
-      let changed = false;
-      try {
-        await expect.poll(async () => (await page.evaluate(view)) !== before || (await el.evaluate(self).catch(() => 'gone')) !== mine, { timeout: 3000 }).toBe(true);
-        changed = true;
-      } catch (e) { /* named below */ }
+      const changed = await answered(page, el, before, mine);
       if (!changed && !why) { silent.push(`${k.key} "${k.label}"`); }
       pressed.push(k.label);
       // back to a clean page when the press moved us or opened something
@@ -108,3 +123,17 @@ for (const [path, part, of] of PARTS) {
     expect(silent, 'pressed and nothing in view changed').toEqual([]);
   });
 }
+
+test('The measure itself: a button that answers after the limit is called silent, one on a page that is slow to read is not', async ({ page, u }) => {
+  await page.addInitScript(hooks);
+  await page.goto(u('disclaimer/'));
+  await page.evaluate(() => { document.body.insertAdjacentHTML('afterbegin', '<button id="late">late</button><button id="soon">soon</button><button id="busy">busy</button>');
+    const say = (id, ms) => { const b = document.getElementById(id); b.addEventListener('click', () => setTimeout(() => { b.textContent = 'done'; }, ms)); }; say('late', 4600); say('soon', 500); say('busy', 700);
+    document.getElementById('busy').addEventListener('click', () => { document.body.dataset.x = '1'; }); // something else on the page changes first
+    const w = document.createTreeWalker.bind(document); document.createTreeWalker = (...a) => { const t = performance.now(); while (performance.now() - t < 900) { /* every reading takes 0.9 s */ } return w(...a); }; });
+  for (const [id, right] of [['#soon', true], ['#busy', true], ['#late', false]]) {
+    const el = page.locator(id), before = await page.evaluate(view), mine = await el.evaluate(self);
+    await el.evaluate((e) => e.click());
+    expect(await answered(page, el, before, mine), id).toBe(right);
+  }
+});

@@ -39,7 +39,7 @@ test.describe('Offline', () => {
     if (await page.locator('.fs-x:visible').count()) await page.locator('.fs-x').click(); // the phone's filter drawer
 
     // the search box over the table
-    const q = page.locator('#q, input[type=search]').first();
+    const q = page.locator('#q');
     await q.fill('bitcoin');
     await expect.poll(() => rows(page).count(), { message: 'the search narrowed the table offline' }).toBeLessThan(all);
     await expect(rows(page).first()).toContainText(/Bitcoin|比特币/);
