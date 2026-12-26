@@ -47932,7 +47932,7 @@
      "source_url": "https://github.com/syscoin/zksync-os-server/pull/258",
      "extra_sources": [
       "https://github.com/syscoin/pali-wallet/pull/798",
-      "https://docs.paliwallet.com/docs/users/smart-account-validators"
+      "https://github.com/syscoin/pali-wallet/blob/fed31e8e22962add1c8428233e52f5be413003f4/docs/portal/docs/users/smart-account-validators.md"
      ],
      "verified": true,
      "pq": "usability",
