@@ -4161,7 +4161,7 @@ function xList(ts, who, nock) {
 const WCR = (c) => { const p = (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")); return lang === "zh" ? p.join("；") : p.map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join("; "); };
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
 /* one row a chain, its three tests side by side (0.7.31, P207; worked out in scripts/listing.py, gates()). How many of the 90 days have passed is
-   counted on the reader's day; the day they are complete is a date, not a promise: a person still checks. A phone shows each row as a card, with
+   counted on the reader's day; the day they are complete is a date, not a promise: it is still checked. A phone shows each row as a card, with
    the test's name in front of its answer */
 const WL_SHOW = [11, 4]; /* rows shown before "Show more": wide screen, phone (style.css .watchbox) */
 const w90 = (d) => { const n = Math.max(0, Math.min(90, 90 - Math.round((Date.parse(d) - (PRE ? Date.parse(D.checked) : Date.parse(new Date().toISOString().slice(0, 10)))) / 864e5)));
