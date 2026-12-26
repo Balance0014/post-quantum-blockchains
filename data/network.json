@@ -734,12 +734,16 @@
   "neptune-cash": {
    "threshold_min": 59,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "No public block API found; explorer.neptune.cash returned HTTP 502 on 2026-12-02.",
-     "zh": "没有找到公开的出块接口；2026-12-02 访问 explorer.neptune.cash 返回 502 错误。"
-    }
+    "ok": true,
+    "height": 69033,
+    "time_utc": "2026-12-26T10:17:14Z",
+    "queried_at_utc": "2026-12-26T10:28:14Z",
+    "age_minutes": 11.0,
+    "source": "https://neptunefundamentals.org/rpc/block_info/tip",
+    "reads": 2,
+    "heights_seen": [
+     69033
+    ]
    },
    "code": {
     "repo": "Neptune-Crypto/neptune-core",
@@ -749,10 +753,10 @@
     "branch": "master",
     "commits_90d": 321,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-26T02:43:36Z",
+    "queried_at_utc": "2026-12-26T10:28:36Z",
     "last_commit": "2026-12-10"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "quantus": {
    "threshold_min": 10,

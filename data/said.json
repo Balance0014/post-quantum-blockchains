@@ -4,7 +4,7 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 13,
+   "steps": 14,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -319,7 +319,7 @@
   "aptos": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 12,
+   "steps": 14,
    "checked": "2026-12-26",
    "rows": [
     {

@@ -675,7 +675,7 @@
   },
   "mochimo": {
    "consensus": "PoS",
-   "consensus_detail": "Proof of stake since block 1,136,384 (2026-11-01); proof of work before that",
+   "consensus_detail": "Proof of stake since block 1,105,920 (2026-10-11); proof of work before that",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": false,

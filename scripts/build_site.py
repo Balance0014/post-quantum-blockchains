@@ -3607,6 +3607,7 @@ AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
 AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
 AI_BN254 = 'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
 AI_ETH = 'https://ethereum.org/roadmap/security/ai-resilience/'
+AI_NSA = 'https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF'  # refuses programs: linked for readers, not read or quoted
 AI_PAPER1, AI_PAPER2 = 'https://hexagonmath.org/abs/2612.02490', 'https://hexagonmath.org/abs/2612.03048'
 
 
@@ -3651,8 +3652,8 @@ def ai_page(views):
                       '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('None of the official statements quoted on this page names secp256k1 or Ed25519. The NSA published its own advisory in December 2026; its site refuses programs, so we do not quote it here.',
-                      '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。美国国安局 2026 年 12 月另外发过一份通告，它的网站不让程序读取，所以这里不引用。'),
+                 item('None of the official statements quoted on this page names secp256k1 or Ed25519. The NSA published its own advisory in December 2026. The full text is on its file site, which refuses programs, so we use nothing from it; you can open it yourself. ',
+                      '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。美国国安局 2026 年 12 月另外发过一份通告，全文在它的文件网站上，那里拒绝程序读取，所以这里没有用它的内容；你可以自己打开看。', a(AI_NSA, 'NSA advisory', '美国国安局通告')),
                  item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
                       '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',

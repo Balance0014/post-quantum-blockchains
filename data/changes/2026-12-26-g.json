@@ -1,0 +1,483 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.43",
+ "title": {
+  "en": "Corrections after a full reread of 28 pages: {n} chains",
+  "zh": "整页重读 28 条链后的更正：{n} 条链"
+ },
+ "about": "28 chain pages were reread against their sources by models that had taken no part in writing them, and every chain whose accounts can switch was checked for what changes after the switch. Each point below was then opened at its source once more. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "both signatures must be broken",
+    "zh": "两种签名都攻破才能伪造"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "A forger would have to break both signatures. We had written the reverse, that protection needs both to hold.",
+     "zh": "要两种签名都攻破才能伪造。此前写反了，写成两边都不被攻破才有保护。"
+    },
+    {
+     "field": "since",
+     "en": "The second signature scheme is accepted from block 3,426,263, 3 February 2026. We had given no date.",
+     "zh": "第二种签名从第 3,426,263 个区块（2026-02-03）起接受。此前没有写日期。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "coins are to move to QRL 2.0",
+    "zh": "币以后要转到 QRL 2.0"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Once the QRL 2.0 mainnet opens, coins are to be moved to it through a smart contract; there is no date. We had not said so.",
+     "zh": "QRL 2.0 主网上线后，币要通过智能合约转过去，还没有日期。此前没有写。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two December entries added: contracts on QRL 2.0 can check its signatures, and its test network has wallets.",
+     "zh": "补上 12 月的两条：QRL 2.0 的合约能验证它的签名；测试网有了钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "the exported seed is not a full backup",
+    "zh": "导出的主种子不是完整备份"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The master seed is exported in plaintext and does not replace a wallet backup. We had called it a backup.",
+     "zh": "主种子以明文导出，不能代替钱包备份。此前写成了用来做备份。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 20 October pre-release, which changed signature rules on the test network, added; the 1.0.0 entry now names its new wallet type.",
+     "zh": "补上 10 月 20 日改测试网签名规则的预发布；1.0.0 那条写明新增的钱包类型。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "old wallet files after encryption",
+    "zh": "加密后旧钱包文件怎么办"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Wallet files from before or around encryption or a passphrase change count as unencrypted. If others may have one, coins should go to a new wallet.",
+     "zh": "加密或改密码前后留下的钱包文件按没加密看待；别人可能拿到过的，要把币转到新钱包。此前没有写全。"
+    }
+   ]
+  },
+  {
+   "chain": "genoryn",
+   "short": {
+    "en": "issuer signatures are not on mainnet",
+    "zh": "主网上没有发行方签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Tokens signed by their issuers with ML-DSA-87 are planned, not live. We had listed them as in use. The stage does not change.",
+     "zh": "由发行方用 ML-DSA-87 签名的代币还在计划中。此前写成已在使用。阶段不变。"
+    },
+    {
+     "field": "data",
+     "en": "Coins of the earlier GENORYN Mainnet 1.0 are not on today's mainnet, and release 1.0.82 added no version numbers.",
+     "zh": "更早的 GENORYN Mainnet 1.0 的币不在现在的主网上；1.0.82 版没有加版本号。"
+    }
+   ]
+  },
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "the quantum lock is permanent",
+    "zh": "量子锁解不开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Locking an account to a post-quantum key is permanent, and cw20 tokens must be moved out first. The project has its own web wallet. We had said none of this.",
+     "zh": "给账户加量子锁是永久的，cw20 代币要先转走；项目有自己的网页钱包。此前都没有写。"
+    },
+    {
+     "field": "data",
+     "en": "The chain has a rule to freeze accounts that have not moved, from a block that governance would set; none is set.",
+     "zh": "链上有一条规则：从治理定下的区块起冻结还没换的账户，目前没有定。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "what changes after a rekey",
+    "zh": "换密钥之后会变什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "After a rekey the old recovery phrase can no longer sign, and a payment costs at least 0.003 ALGO instead of 0.001. We had not said so.",
+     "zh": "换密钥以后，原来的助记词不能再签名，每笔手续费最低 0.003 ALGO，原来是 0.001。此前没有写。"
+    },
+    {
+     "field": "timeline",
+     "en": "The fee rules merged on 21 December added.",
+     "zh": "补上 12 月 21 日合并的手续费规则。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "the Petra wallet, and what the switch covers",
+    "zh": "Petra 钱包和应急开关"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The Petra Mobile wallet documents post-quantum accounts; its browser extension does not restore them. We had written that we had not checked wallets.",
+     "zh": "Petra 手机钱包写明支持抗量子账户，它的浏览器扩展恢复不了。此前写的是没有核对钱包。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 14 December draft includes an emergency proposal that would also turn off passkeys and some keyless logins. We had written that they would keep working.",
+     "zh": "12 月 14 日的草案里有一个应急提案，会把通行密钥和一部分无密钥登录也关掉。此前写成不受影响。"
+    }
+   ]
+  },
+  {
+   "chain": "nexus",
+   "short": {
+    "en": "Legacy wallets",
+    "zh": "旧版钱包里的币"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins still in an old Legacy wallet must first be migrated to a signature chain. We had written that all existing coins switch in place.",
+     "zh": "还在旧版（Legacy）钱包里的币要先迁到签名链。此前写成已有的币都在原地换。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "the 1:1 migration is not open",
+    "zh": "1:1 迁移还没有开放"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A bridge page is online, but it gives testnet tokens with no value and burned coins are gone. We had written that no bridge was published.",
+     "zh": "桥页面已经能打开，但只给没有价值的测试币，销毁的币找不回来。此前写的是桥还没有公布。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "which wallet makes which account",
+    "zh": "哪个钱包建哪种账户"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Aere's Quantum Wallet makes post-quantum accounts; its passkey wallet still makes classical ones. The page had not told them apart.",
+     "zh": "Aere 的 Quantum Wallet 建抗量子账户，它的通行密钥钱包建的仍是传统账户。此前没有分开写。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two entries added: the vote rule of 25 October and the testnet connections of 26 December.",
+     "zh": "补上两条：10 月 25 日的投票规则，12 月 26 日的测试网连接。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 26 Dec 2026.",
+     "zh": "现为 2026-12-26。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-cash",
+   "short": {
+    "en": "old wallet versions, and a block check",
+    "zh": "旧版钱包和区块核对"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Sending needs desktop wallet 4.3.0 or later since 24 September, and coins from before 18 June show their amount when spent. We had said neither.",
+     "zh": "9 月 24 日起要用电脑钱包 4.3.0 或更新的版本才能发送；6 月 18 日前的币花费时会公开金额。此前都没有写。"
+    },
+    {
+     "field": "data",
+     "en": "A second explorer gives block heights, so the page now shows the latest block. We had written that nothing could be read.",
+     "zh": "另一个浏览器能读到区块高度，页面现在显示最新区块。此前写的是读不到。"
+    }
+   ]
+  },
+  {
+   "chain": "mochimo",
+   "short": {
+    "en": "the day proof of stake began",
+    "zh": "改为权益证明的日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Proof of stake began at block 1,105,920 on 11 October 2026. We had given 1 November, when rewards for people who stake began.",
+     "zh": "权益证明从第 1,105,920 个区块（2026-10-11）开始。此前写的 11 月 1 日是质押者开始拿奖励的日子。"
+    },
+    {
+     "field": "data",
+     "en": "Adding another signature scheme needs a protocol upgrade; the whitepaper reserves space for three. We had marked it as unknown.",
+     "zh": "换签名算法要做协议升级，白皮书给三种签名留了位置。此前标的是不清楚。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "the wallet has its own phrase",
+    "zh": "钱包另有助记词"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Quantum Purse has its own backup phrase of 36 to 72 words, and its makers know of no proper hardware wallet yet.",
+     "zh": "Quantum Purse 另有一套 36 到 72 个词的助记词；它的说明里写，还没有合适的硬件钱包。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "back up the new key first",
+    "zh": "先备份新密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "An ML-DSA key made by near-cli-rs has no recovery phrase: back it up before deleting the old key. We had not said so.",
+     "zh": "near-cli-rs 生成的 ML-DSA 密钥没有助记词，删旧密钥前要先备份。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "no action needed today",
+    "zh": "现在不用做什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The project says later upgrades move accounts at the same address. We had only described moving coins by hand.",
+     "zh": "项目方说以后的升级会在原地址上换过去。此前只写了自己转币的办法。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "websites that sign you in",
+    "zh": "靠签名登录的网站"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Sites that sign people in by signature may reject a new key added as an alias. We had not said so.",
+     "zh": "靠签名登录的网站可能不认以别名加上的新密钥。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "what an attached account cannot do",
+    "zh": "换密钥后的账户不能做什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Such an account cannot sign the messages that some sites use to check ownership, and a key made with --generate-pq cannot be restored from a phrase.",
+     "zh": "这样的账户签不了有些网站用来核对归属的消息；用 --generate-pq 生成的密钥，助记词恢复不了。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "fees and a reused address",
+    "zh": "手续费和重复使用的地址"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Under the draft rules, spending from a post-quantum address costs more and its payments can be linked. We had not said so.",
+     "zh": "按草案的规则，从抗量子地址花钱手续费更高，收到的款项也能被串起来。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "which accounts upgrade in place",
+    "zh": "哪些账户能原地升级"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "An upgradable OpenZeppelin account can be upgraded where it is; accounts from Argent and Braavos cannot. We had named only the Bramble wallet.",
+     "zh": "可升级的 OpenZeppelin 账户能原地升级，Argent 和 Braavos 的账户不能。此前只写了 Bramble 钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "wallets restored from an old backup",
+    "zh": "从旧备份恢复的钱包"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A wallet restored from an old backup may have lost some of the slots already used.",
+     "zh": "从旧备份恢复的钱包，可能少了后来用过的名额记录。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "the project has a phone wallet",
+    "zh": "项目有手机钱包"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The project's phone wallet, SoquShield, signs with ML-DSA-44 on the phone. We had not listed it.",
+     "zh": "项目的手机钱包 SoquShield 在手机上用 ML-DSA-44 签名。此前没有列出。"
+    }
+   ]
+  },
+  {
+   "chain": "parano1d",
+   "short": {
+    "en": "the version that nodes and wallets need",
+    "zh": "节点和钱包要用的版本"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Nodes and wallets need version 2.1 or later since block 279,370. We had not said so.",
+     "zh": "从第 279,370 个区块起，节点和钱包要用 2.1 或更新的版本。此前没有写。"
+    },
+    {
+     "field": "timeline",
+     "en": "Two entries added: release v2.1.0 and the experimental vaults.",
+     "zh": "补上两条：v2.1.0 发布，以及实验性的保险库。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "the first testnet statement",
+    "zh": "第一次说测试网上线"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The project first said on 5 February 2026 that its testnet was open. We had started with a page of 30 March.",
+     "zh": "项目 2026-02-05 就称测试网上线。此前从 3 月 30 日的文档写起。"
+    },
+    {
+     "field": "source",
+     "en": "The 21 December entry now cites the post that gives its figures.",
+     "zh": "12 月 21 日那条改引写有这些数字的那篇。"
+    }
+   ]
+  },
+  {
+   "chain": "naoris",
+   "short": {
+    "en": "what was announced in April",
+    "zh": "4 月公布的是什么"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The project itself announced an invite-only pre-mainnet on 2 April 2026. We had credited only press reports.",
+     "zh": "项目自己在 2026-04-02 就公布了只限邀请的预主网。此前只写了媒体报道。"
+    }
+   ]
+  },
+  {
+   "chain": "quantum-bitcoin",
+   "short": {
+    "en": "the first public code",
+    "zh": "最早公开的代码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The first ML-DSA-87 code in the public repository is dated 6 December 2026. We had started with 16 December.",
+     "zh": "公开仓库里最早的 ML-DSA-87 代码是 2026-12-06 的。此前从 12 月 16 日写起。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "which accounts the Safu tool covers",
+    "zh": "Safu 用在哪种账户"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Safu upgrades existing accounts of the “Safe” wallet in place. We had written existing multi-signature wallets in general.",
+     "zh": "Safu 能原地升级的是现有的「Safe」多签账户。此前写成了所有现有的多签钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "gnosis",
+   "short": {
+    "en": "which accounts the Safu tool covers",
+    "zh": "Safu 用在哪种账户"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Safu upgrades existing accounts of the “Safe” wallet in place. We had written existing multi-signature wallets in general.",
+     "zh": "Safu 能原地升级的是现有的「Safe」多签账户。此前写成了所有现有的多签钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "discrete",
+   "short": {
+    "en": "payments that do not show",
+    "zh": "收款看不到怎么办"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Payments that outdated software sent to a subaddress may not show in v.0.9.11 until you rescan. We had written that there was nothing to do.",
+     "zh": "过时软件付到子地址的款，在 v.0.9.11 里可能要重新扫描才显示。此前写的是什么都不用做。"
+    }
+   ]
+  }
+ ]
+}

@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
+# SoquShield: Soqucoin's phone wallet, for the same reason (0.7.43).
 # libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
 # SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
 # Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
@@ -62,7 +63,7 @@ BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD M
 CoinGecko App Store
 Computor DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
-Purse
+Purse SoquShield
 KOL
 libevm ZKsync Era abewalletmlp
 SVM
