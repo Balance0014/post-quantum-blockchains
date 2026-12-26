@@ -4935,7 +4935,18 @@
      },
      "supports": "The parameter list of the release of 21 December 2026 names no Falcon, ML-DSA or SLH-DSA switch (read 2026-12-25)."
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "At least 75.7% of TRX (71.97 billion)",
+    "figure_zh": "至少 75.7% 的 TRX（719.7 亿枚）",
+    "en": "Castle Labs read only the largest accounts and counts an account as exposed once its key has signed, so the total may be higher: another 5.8% of the supply was not checked. We have not repeated the count.",
+    "zh": "Castle Labs 只读了余额最大的一批账户，签过名的算已暴露；还有 5.8% 没查到，所以总数可能更高。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-19",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "hyperliquid",
@@ -5214,7 +5225,18 @@
      "url": "https://x.com/HyperliquidX/status/2128757622732197970",
      "checked": "2026-12-24"
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "At least 75.8% of HYPE (446.77 million)",
+    "figure_zh": "至少 75.8% 的 HYPE（4.4677 亿枚）",
+    "en": "Castle Labs read only the largest accounts and counts an account as exposed once its key has signed, so the total may be higher: another 15.6% of the supply was not checked. We have not repeated the count.",
+    "zh": "Castle Labs 只读了余额最大的一批账户，签过名的算已暴露；还有 15.6% 没查到，所以总数可能更高。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-08",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "zcash",
@@ -6121,7 +6143,18 @@
     "https://z.cash/learn/what-is-zcash/",
     "https://electriccoin.co/blog/zcash-begins/",
     "https://z.cash/about/"
-   ]
+   ],
+   "exposure": {
+    "figure": "6,717,580 ZEC",
+    "figure_zh": "6,717,580 枚 ZEC",
+    "en": "The explorer ZecBlock counted the ZEC behind public keys that are already on chain, on 23 December 2026. We have not repeated the count.",
+    "zh": "区块浏览器 ZecBlock 在 2026-12-23 统计的公钥已上链的 ZEC。我们没有重算。",
+    "publisher": "ZecBlock",
+    "publisher_zh": "ZecBlock",
+    "date": "2026-12-23",
+    "source_url": "https://zecblock.com/research/is-zcash-quantum-safe",
+    "grade": "primary"
+   }
   },
   {
    "id": "dogecoin",
@@ -18959,7 +18992,18 @@
      },
      "supports": "gaia v29.2.1, the latest release on 25 December 2026, depends on github.com/cosmos/cosmos-sdk v0.53.9."
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "88.3% of ATOM (482.67 million)",
+    "figure_zh": "88.3% 的 ATOM（4.8267 亿枚）",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-08",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "internet-computer",
@@ -24332,7 +24376,18 @@
      },
      "url": "https://injective.com/quantum-security"
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "86.9% of INJ (107.67 million)",
+    "figure_zh": "86.9% 的 INJ（1.0767 亿枚）",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-08",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "pi-network",
@@ -31844,7 +31899,18 @@
      "url": "https://x.com/musalbas/status/2128941560498905225",
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "91.8% of TIA (1.09 billion)",
+    "figure_zh": "91.8% 的 TIA（10.9 亿枚）",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-08",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "bittorrent-chain",
@@ -33222,7 +33288,18 @@
      },
      "supports": "On tz5 accounts (ML-DSA-44): \"They're switched off on Mainnet and live on Quantumnet.\" 4 December 2026."
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "88.4% of XTZ (993.38 million)",
+    "figure_zh": "88.4% 的 XTZ（9.9338 亿枚）",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
+    "publisher": "Castle Labs",
+    "publisher_zh": "Castle Labs",
+    "date": "2026-12-19",
+    "source_url": "https://castlelabs.io/research/quantum-readiness",
+    "grade": "primary"
+   }
   },
   {
    "id": "sei",
@@ -42511,8 +42588,8 @@
     "zh": "仅测试网。旧节点放行未知的算法编号，为软分叉预留，所以新方案要靠协议升级引入。"
    },
    "note": {
-    "en": "The dual signature is the official wallet's default, not a consensus rule. Consensus accepts whatever spending rule an output commits to, including a single signature or a branch with no signature at all (a hash lock or time lock). Testnet only, unaudited, and block data comes from one source, the project's own explorer.",
-    "zh": "两个签名都要签只是官方钱包的默认设置，不是共识规则。共识接受输出里承诺的任何花费条件，包括单个签名，或完全不需要签名的分支（哈希锁或时间锁）。只有测试网，代码未经审计，区块数据只有项目自己浏览器这一个来源。"
+    "en": "The dual signature is the official wallet's default, not a consensus rule. Consensus accepts whatever spending rule an output commits to, including a single signature or a branch with no signature at all (a hash lock or time lock). Testnet only, unaudited, and block data comes from one source, the project's own explorer. The project says connections between nodes use a hybrid key exchange, X25519 with ML-KEM-768.",
+    "zh": "两个签名都要签只是官方钱包的默认设置，不是共识规则。共识接受输出里承诺的任何花费条件，包括单个签名，或完全不需要签名的分支（哈希锁或时间锁）。只有测试网，代码未经审计，区块数据只有项目自己浏览器这一个来源。项目称，节点之间的连接用 X25519 加 ML-KEM-768 的混合密钥交换。"
    },
    "latest_step": {
     "date": "2026-12-16",
@@ -42578,7 +42655,8 @@
     "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
     "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-chain/src/chain.rs",
     "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
-    "https://rime.network/explorer/"
+    "https://rime.network/explorer/",
+    "https://rime.network/llms.txt"
    ],
    "extra_sources": [
     {
@@ -44800,6 +44878,25 @@
      "extra_sources": [
       "https://rpc.cypherpunk.gold/batch/1"
      ]
+    },
+    {
+     "date": "2026-11-27",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "Release 6.7.0: for private payments to a name, wallets agree on fresh receiving addresses over a channel encrypted with ML-KEM. Transaction signatures do not change.",
+     "zh": "发布 6.7.0：向名称私密付款时，钱包用 ML-KEM 加密的通道商定新的收款地址。交易签名不变。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/ciphernom/midstate/releases/tag/v6.7.0",
+     "pq": "core",
+     "news": {
+      "en": "Midstate wallets now use quantum-resistant ML-KEM encryption to agree on receiving addresses.",
+      "zh": "Midstate 钱包用抗量子的 ML-KEM 加密来商定收款地址。"
+     },
+     "verified": true,
+     "progress": false
     },
     {
      "date": "2026-11-30",

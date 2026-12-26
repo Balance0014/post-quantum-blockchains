@@ -383,6 +383,10 @@
   "https://xrpl.org/docs/concepts/accounts/cryptographic-keys": "XRPL docs: cryptographic keys",
   "https://pq.ethereum.org/updates": "pq.ethereum.org: updates",
   "https://notes.ethereum.org/@ethpandaops/orb-devnet-0": "orb-devnet-0 specification",
-  "https://kvanta5.org/explorer/api/block/147412": "KVANTA5 explorer: block 147,412"
+  "https://kvanta5.org/explorer/api/block/147412": "KVANTA5 explorer: block 147,412",
+  "https://castlelabs.io/research/quantum-readiness": "Castle Labs: quantum readiness",
+  "https://zecblock.com/research/is-zcash-quantum-safe": "ZecBlock: Is Zcash quantum-safe?",
+  "https://github.com/ciphernom/midstate/releases/tag/v6.7.0": "Midstate v6.7.0 release",
+  "https://rime.network/llms.txt": "Rime: protocol facts"
  }
 }
