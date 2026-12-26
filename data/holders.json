@@ -2972,6 +2972,20 @@
   "signs": {
    "en": "Dilithium3 in the desktop and Android wallets; ECDSA by default in the node's own wallet",
    "zh": "桌面和安卓钱包用 Dilithium3；节点自带钱包默认 ECDSA"
+  },
+  "classic": {
+   "default": {
+    "en": "ECDSA (the node's own wallet)",
+    "zh": "ECDSA（节点自带钱包）"
+   },
+   "also": {
+    "en": "Schnorr (secp256k1)",
+    "zh": "Schnorr（secp256k1）"
+   }
+  },
+  "optional_for": {
+   "en": "the default in the desktop and Android wallets",
+   "zh": "桌面和安卓钱包默认用它"
   }
  },
  "pqch": {
@@ -3383,7 +3397,12 @@
   "signs": {
    "en": "ML-DSA-87, per the project’s site",
    "zh": "ML-DSA-87（据项目官网）"
-  }
+  },
+  "said": {
+   "en": "ML-DSA-87",
+   "zh": "ML-DSA-87"
+  },
+  "classic": null
  },
  "blazar-bot-chain": {
   "today": {

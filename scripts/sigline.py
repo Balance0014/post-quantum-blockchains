@@ -69,18 +69,16 @@ def names(rows, lang, default=()):
 
 
 def classic(h, lang):
-    """(the default, what else is accepted) of the classical signatures on mainnet."""
+    """(the default, what else is accepted) of the classical signatures on mainnet, from the chain's own field `classic` and nowhere else.
+    null: looked at, and there is none. The field missing: unfilled(), which says so on the page and turns the check red (0.7.45: it used to be
+    guessed from the first words of the free sentence `signs`, which gave Q-BitX a post-quantum default)."""
     c = h.get('classic')
-    if c:  # each {'default': {en, zh}, 'also': {en, zh} or null}
-        return (c['default'] or {}).get(lang, ''), (c.get('also') or {}).get(lang, '')
-    s = (h.get('signs') or {}).get(lang, '')
-    first = re.split('；' if lang == 'zh' else '; ', s)[0]
-    if PQ.search(first):  # the sentence opens with a post-quantum scheme: the default is what it says of the classical one (Q-BitX and Pearl, 0.7.45)
-        part = next((x for x in re.split('[；，]' if lang == 'zh' else '[;,] ', s) if not PQ.search(x) and re.search(CLASSICAL.pattern + '|传统|classical', x, re.I)), '')
-        m = CLASSICAL.search(part)
-        return (m[0] if m else part), ''
-    s = first
-    return re.sub(r'^(?:默认|[Dd]efault(?:s to)?:?|by default)\s*|，(?:EVM|可).*$|\s*by default$', '', s).strip(), ''
+    return ((c['default'] or {}).get(lang, ''), (c.get('also') or {}).get(lang, '')) if c else ('', '')
+
+
+def unfilled(c, h):
+    """No signature of the table is the default, and the field for the classical one is missing."""
+    return not rows(c, 'default') and 'classic' not in h
 
 
 def rows(c, *roles):
@@ -103,7 +101,7 @@ def items(c, h, lang):
     """[(label, text)]: one line per role, in the order a reader asks. c: the chain's record (stage, kind, sig_sets), h: its entry of data/holders.json."""
     zh, J = lang == 'zh', lambda rs, d=(): join(names(rs, lang, d), lang)
     dft, sel, val, old = (rows(c, k) for k in ('default', 'selectable', 'validators', 'legacy'))
-    out, a = [], classic(h, lang)
+    out, a = [], ('没填' if zh else 'Not filled in', '') if unfilled(c, h) else classic(h, lang)
     if c['stage'] >= 4:
         if dft and all(r.get('family') == 'notsig' for r in dft):
             out.append(('default', f'{J(dft)} 证明，没有数字签名' if zh else f'{J(dft)} proof, no digital signature'))
@@ -123,8 +121,8 @@ def items(c, h, lang):
     else:
         if a[0]:
             out.append(('classic', join([x for x in a if x], lang)))
-        elif not c.get('sig_sets') and (h.get('signs') or {}).get(lang):  # only a post-quantum scheme, and none in the table: the project's word, not mainnet
-            out.append(('said', re.split('（|，' if zh else ', | \\(', h['signs'][lang])[0]))
+        if h.get('said'):  # a chain with no mainnet and no table: only the project's word
+            out.append(('said', h['said'][lang]))
         if rows(c, 'verify'):
             k = checks(c) or 'verify'
             out.append((k, J(rows(c, 'verify')) + ('' if k == 'verify' else '，只用来核对其他链的签名' if zh else ' for the signatures of other chains')))
@@ -163,8 +161,10 @@ def errors(c, h, say_date):
                 out.append(f"{c['id']}.{lang}: the table has {name(r)} ({r['role']}), the sentence does not: {t}")
         if ABSOLUTE[lang].search(t):
             out.append(f"{c['id']}.{lang}: says every, each, all or only: {t}")
-        if c['kind'] == 'upgrading' and not classic(h, lang)[0]:
-            out.append(f"{c['id']}.{lang}: no name for the classical signature")
+    if unfilled(c, h):
+        out.append(f"{c['id']}: holders.json has no `classic` for it: the data page fills in the classical signature mainnet uses, or null where there is none")
+    elif c['kind'] == 'upgrading' and not all(classic(h, x)[0] for x in ('zh', 'en')) and not rows(c, 'default'):
+        out.append(f"{c['id']}: a chain that is upgrading has a classical signature, and `classic` names none")
     return out + swapped(c, h)
 
 
