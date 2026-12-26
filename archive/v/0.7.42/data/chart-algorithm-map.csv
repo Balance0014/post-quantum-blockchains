@@ -14,6 +14,6 @@ multivariate,3,1,xrp-ledger
 multivariate,5,1,raqcoin
 isogeny,1,1,neo
 proof_instead_of_signature,5,3,neptune-cash neptune-privacy parano1d
-not_chosen_yet,0,19,adi arweave beam bittorrent-chain bitway fetch-ai gate-layer gnosis kcc kite-2 memecore pi-network plasma ritual soon stable theta vechain whitechain
-not_chosen_yet,1,13,beldex core-dao decred filecoin firo iota litecoin mina monero nimiq ozone-chain qubic terra-classic
+not_chosen_yet,0,18,adi beam bittorrent-chain bitway fetch-ai gate-layer gnosis kcc kite-2 memecore pi-network plasma ritual soon stable theta vechain whitechain
+not_chosen_yet,1,14,arweave beldex core-dao decred filecoin firo iota litecoin mina monero nimiq ozone-chain qubic terra-classic
 not_chosen_yet,2,2,aztec midnight
