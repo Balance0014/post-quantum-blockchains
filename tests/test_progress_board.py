@@ -107,50 +107,5 @@ class ProgressBoard(unittest.TestCase):
             self.assertIn(f.replace('<', '\\u003c'), page.replace('": ', '":').replace(', "', ',"'), lang)
 
 
-class Updates(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.views = B.site_views()[4]
-        cls.by = {v['id']: v for v in cls.views}
-        cls.jobs = [j for j in json.loads((built.site() / 'og' / 'jobs.json').read_text(encoding='utf-8'))['jobs'] if j['job'].get('f', {}).get('t') == 'iss']
-        cls.log = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in (ROOT / 'data/changes').glob('*.json')}
-
-    def test_every_update_has_its_picture_and_names_what_changed(self):
-        self.assertEqual({(j['lang'], j['rel'].rstrip('/').split('/')[-1]) for j in self.jobs}, {(lang, s) for lang in ('en', 'zh') for s in self.log})
-        for lang in ('en', 'zh'):
-            jobs = [j for j in self.jobs if j['lang'] == lang]
-            for j, o in zip(jobs, say(lang, [j['job']['f'] for j in jobs])):
-                f, slug = j['job']['f'], j['rel'].rstrip('/').split('/')[-1]
-                who, c = f'{lang} {slug}', self.log[slug]
-                self.assertEqual(o['faults'], [], who)
-                self.assertEqual(f['n'], len(c['chains']), who)
-                self.assertEqual(len(f['rows']), min(f['n'], S.ISSUE_MAX), who)
-                self.assertFalse(COUNT_ONLY.search(o['plain']) or COUNT_ONLY.search(o['post']), f'{who}: only a count: {o["plain"]}')
-                self.assertIn(f['rows'][0]['n'], o['post'], f'{who}: the post names no chain')
-                for r in f['rows']:
-                    self.assertTrue(r.get('m') or r.get('x'), f'{who}: {r["id"]} does not say what changed')
-                    self.assertNotEqual(r['n'], r['id'] if r['id'] in self.by and self.by[r['id']]['name'] != r['id'] else None, who)
-                    self.assertFalse(JARGON.search(r.get('x', '')), f'{who}: {r.get("x")}')
-                self.assertFalse(JARGON.search(re.sub('Mainnet (?:opt-in|default)|主网(?:可选|默认)', '', o['plain'])), f'{who}: {o["plain"]}')  # an image may carry a step's name
-                self.assertFalse(JARGON.search(o['post']), f'{who}: {o["post"]}')
-                # the marks tests/e2e/share.spec.js keeps out of every post ("PR #1199" would be shown as a tag)
-                self.assertNotRegex(o['post'], r'[「」『』【】→#…]|——|https?:', who)
-
-    def test_a_stage_change_is_shown_as_the_two_steps_and_comes_first(self):
-        n = 0
-        for j in self.jobs:
-            f, slug = j['job']['f'], j['rel'].rstrip('/').split('/')[-1]
-            moved = [r for r in f['rows'] if r.get('m')]
-            self.assertEqual(f['rows'][:len(moved)], moved, slug)
-            for r in moved:
-                self.assertTrue(any([h.get('from'), h['to']] == r['m'] and h['date'] <= f['d'] for h in self.by[r['id']]['history']), f"{slug}: {r['id']} {r['m']} is not in its stage history")
-                n += 1
-            # an update that says a chain's stage changed shows it
-            said = {g['chain'] for g in self.log[slug]['chains'] if re.search(r'\bstage (\d) (?:to|→) (?!\1)\d', S._one(g.get('short'), 'en'), re.I)}
-            shown = {r['id'] for r in S.issue_rows(self.log[slug], {}, self.by, 'en') if r.get('m')}
-            self.assertLessEqual({i for i in said if i in self.by}, shown, slug)
-        self.assertGreater(n, 20)
-
-
 if __name__ == '__main__':
     unittest.main(verbosity=2)

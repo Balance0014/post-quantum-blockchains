@@ -20,6 +20,7 @@ import og_published as OGP
 import schema_check
 import listing as LST
 import answer as ANS
+import sigline as SGL
 import sig_scatter as SIG
 import page_dates as PD
 from rank import TOP_N
@@ -667,7 +668,6 @@ TEXT = {
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'Updates: latest post-quantum blockchain milestones',
            'feed_title': 'Changes in post-quantum blockchains',
-           'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X about quantum and crypto, week by week',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
@@ -699,7 +699,6 @@ TEXT = {
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '动态：最新抗量子进展',
            'feed_title': '变化记录',
-           'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
            'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子关注度：X 上谈量子和加密的帖子，按周',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
@@ -1002,7 +1001,7 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when', 'asks'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls'):
         if h.get(k):
             out[k] = h[k]
     if not (h.get('answer') or LST.is_watch(c)):
@@ -1168,6 +1167,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
         'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain pending listing is not newly listed
         'hold': holder_lines(c, holders) if holders is not None else None,
+        'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang, say_date) for lang in ('en', 'zh')},  # what it signs with, from its signature table
     }
 
 
@@ -1426,53 +1426,59 @@ def chain_date(v):
     return v['reviewed']
 
 
+def stage_line(v, lang):
+    """Where a chain stands, in one sentence: Stage 4 of 5: mainnet opt-in."""
+    s = v['stage']
+    if LST.is_watch_view(v):
+        return ANS.PENDING[lang]
+    return f'走到第 {s} 阶段（0–5）：{STAGE_NAMES["zh"][s]}。' if lang == 'zh' else f'Stage {s} on the 0–5 scale: {STAGE_NAMES["en"][s]}.'
+
+
 def chain_desc(v, lang, card):
-    """A chain page's search description and link-preview text, in whole sentences only: the page's own answer (the word and its
-    reason, as under the H1), the day it was checked (scripts/lang_purity.py reads this "last checked" date) and the stage. Under
-    META_RANGE it goes on with whole sentences of the page's next answer (which signature the chain uses now)."""
-    zh, s, a = lang == 'zh', v['stage'], page_answer(v, lang)
-    # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
-    name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
-    nm = v['zh_name'] if zh and v['zh_name'] else v['name']  # two chains may give the same reason: the name keeps each description its own
-    out = (f"{nm}：{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{nm}: {a['w']} (last checked {a['d']}). {a['r']} Stage {s} on the 0–5 scale: {name}.")
-    if len(out) > DESC_MAX[lang]:
-        out = out[:out.rindex('阶段 ' if zh else ' Stage ')]
-    lo, room = META_RANGE[lang][0], DESC_MAX[lang] - len(out) - (not zh)
-    if len(out) < lo:
-        for text in [card['rows'][k][1] for k in ('ha-sig', 'ha-plan')]:
-            more = fit_text(text, room, lang)
-            if more and not more.endswith('…') and len(out) + len(more) >= lo - 1:
-                return out + ('' if zh else ' ') + more
+    """A chain page's search description and link-preview text, in whole sentences only, each of them the page's own: the stage, the day it was
+    checked (scripts/lang_purity.py reads this "last checked" date), which signatures the chain uses, and what comes next while there is room."""
+    zh = lang == 'zh'
+    nm = v['zh_name'] if zh and v['zh_name'] else v['name']
+    d = chain_date(v)
+    out = f'{nm} 抗量子进度：{stage_line(v, lang)}最近核对 {d}。' if zh else f'{nm} quantum resistance (last checked {d}). {stage_line(v, lang)}'
+    for text in [v['sigl'][lang]] + [card['rows'][k][1] for k in ('ha-next', 'ha-plan') if k in card['rows']]:
+        more = fit_text(text, DESC_MAX[lang] - len(out) - (not zh), lang)
+        if more and not more.endswith('…'):
+            out += ('' if zh else ' ') + more
+        if len(out) >= META_RANGE[lang][0]:
+            break
     return out
 
 
 def chain_card(app_html, where):
-    """What a rendered chain page says at its top, as the reader sees it: the question (H1), the answer sentence under it, and each
-    short answer of the card as {id: (heading, text)}: the plan (the steps: where the chain is now, what is missing, the target), the
-    signature used now, what a holder does, the holder's own questions. The page's structured data and description are cut from
-    these, so they say only what the page shows. A source link is not part of an answer's text."""
+    """What a rendered chain page says at its top, as the reader sees it: the heading, and each of its sections as {id: (heading, text)}: where
+    it stands (ha-plan), the signatures it uses (ha-sig), what comes next (ha-next, only where there is something). The page's structured data
+    and description are cut from these, so they say only what the page shows. A source link is not part of a text."""
     part = lambda rx, x: (lambda m: m.group(1) if m else '')(re.search(rx, x, re.S))
-    clean = lambda x: shown_text(re.sub(r'<a class="wy-a"[^>]*>.*?</a>|<b class="wy-here">.*?</b>', '', x, flags=re.S))
-    q, ans = part(r'<h1[^>]*>(.*?)</h1>', app_html), part(r'<p class="ans [^"]*">(.*?)</p>', app_html)
-    rows, stop = {}, lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if re.search(r'[\u4e00-\u9fff]', shown_text(q)) else '.')
-    steps = part(r'<section class="steps" id="ha-plan">(.*?</ol>)</section>', app_html)
-    if steps:
-        # the day stands before its sentence as a mark of its own; read as one text it needs a colon
-        colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>', lambda m: m[1] + ('：' if stop('') == '。' else ':'),
-                                 re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
-        lines = lambda x: ('' if stop('') == '。' else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
-        now = clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', steps)))
-        ahead = [f"{shown_text(k)}{'：' if stop('') == '。' else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', steps, re.S)]
-        rows['ha-plan'] = (shown_text(part(r'<h2>(.*?)</h2>', steps)), '\n'.join([stop(re.sub(r'：\s+', '：', now)), *ahead]))
-    for sid, h, body in re.findall(r'<section class="hs" id="([^"]*)"><h2>(.*?)</h2><div class="hs-b">(.*?)</div>', app_html, re.S):
-        rows[sid] = (shown_text(h), '\n'.join(stop(x) for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x))
-    # a holder's questions (asks in data/holders.json), each a question of its own, without the arrows that open its sources
-    for i, (h, body) in enumerate(re.findall(r'<div class="ask"><h3>(.*?)</h3><div class="ask-a">(.*?)</div>', app_html, re.S)):
-        rows[f'ask-{i}'] = (shown_text(h), '\n'.join(shown_text(re.sub(r'<span class="ask-src">.*?</span>', '', b, flags=re.S)) for b in re.findall(r'<p>(.*?)</p>', body, re.S)))
-    if not (q and ans and {'ha-plan', 'ha-sig', 'ha-act'} <= set(rows)):
-        sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans), steps (section.steps) and two short answers (section.hs in '
-                 'renderChain, scripts/site/app.js); the page description and structured data are cut from them')
-    return {'q': shown_text(q), 'ans': shown_text(ans), 'rows': rows}
+    drop = lambda x: re.sub(r'<a class="wy-a"[^>]*>.*?</a>|<a href="[^"]*" target="_blank"[^>]*>.*?</a>|<b class="wy-here">.*?</b>', '', x, flags=re.S)
+    clean = lambda x: shown_text(drop(x))
+    q = shown_text(part(r'<h1[^>]*>(.*?)</h1>', app_html))
+    zh = bool(re.search(r'[\u4e00-\u9fff]', q))
+    stop = lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if zh else '.')
+    # the day stands before its sentence as a mark of its own; read as one text it needs a colon
+    colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>', lambda m: m[1] + ('：' if zh else ':'),
+                             re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
+    lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
+    tidy = lambda x: re.sub(r'：\s+', '：', x)
+    rows = {}
+    for sid, body in re.findall(r'<section class="(?:steps|hs)" id="([^"]*)">(.*?)</section>', app_html, re.S):
+        out = []
+        if sid == 'ha-plan':
+            out.append(stop(tidy(clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', body))))))
+        out += [stop(clean(x)) for x in re.findall(r'<p class="hs-k">(.*?)</p>', body, re.S)]
+        out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
+        out += [stop(tidy(clean(colon(x)))) for x in re.findall(r'<li>(.*?)</li>', part(r'<ul class="calls">(.*?)</ul>', body), re.S)]
+        out += [f"{shown_text(k)}{'：' if zh else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', part(r'<ol class="wys">(.*?)</ol>', body), re.S)] if sid == 'ha-next' else []
+        rows[sid] = (shown_text(re.sub(r'<span class="term i".*?</span>', '', part(r'<h2>(.*?)</h2>', body), flags=re.S)), '\n'.join(x for x in out if x.strip('。.')))
+    if not (q and {'ha-plan', 'ha-sig'} <= set(rows)):
+        sys.exit(f'/{where}: the rendered page has no heading (h1), steps (section.steps) and signatures (section.hs) in '
+                 'renderChain, scripts/site/app.js; the page description and structured data are cut from them')
+    return {'q': q, 'rows': rows}
 
 
 def chain_ld(v, nm, lang, card, url, home):
@@ -1484,8 +1490,8 @@ def chain_ld(v, nm, lang, card, url, home):
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
-    qa = [(card['q'], one(f"{card['ans']}\n{card['rows']['ha-plan'][1]}"), v['basis_src'])]
-    qa += [(q if sid == 'ha-sq' else f"{nm}{'：' if lang == 'zh' else ': '}{q}", one(a), None) for sid, (q, a) in card['rows'].items() if sid != 'ha-plan']
+    colon = '：' if lang == 'zh' else ': '
+    qa = [(f"{nm}{colon}{h}", one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}
@@ -2045,6 +2051,7 @@ def stream(views, upto, lang, since=None):
 # /changes/ itself carries only the newest whole days of the stream (at least STREAM_INLINE entries, enough for the first screens of
 # both views); every entry is also on a page of its month (changes/<yyyy-mm>/), which "Show all" and an older entry's anchor read
 STREAM_INLINE = 60
+FEED_N = 50  # rows of the feed
 
 
 def stream_inline(rows):
@@ -2122,6 +2129,8 @@ def home_view(v, lang):
     if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
         h['listing'] = {**LST.gates(v['listing'], v['netw'] == 'mainnet', v['net']['status'] == 'stalled'), 'on': v['listing'].get('eligible_on')}
     h['reviewed'] = v['reviewed']
+    if v['category'] == 'native':  # the day its present network started; '' while it is not live
+        h['up'] = (v.get('since') or {}).get('date') or ''
     h['mig'] = {'value': v['mig']['value']} if v['mig'] else None
     h['audit'] = v['audit']['value'] if v['audit'] else None
     h['next'] = one_lang((v['four'] or {}).get('next'), lang) if v['stage'] == 3 else None
@@ -2259,7 +2268,7 @@ def llms_answers(views, head, asof, base, lang):
     lines.append(f'- {hq}{"" if zh else " "}{flat(ha, lang)} [{"全部链" if zh else "All chains"}]({o}) · [{"进度清单" if zh else "Status list"}]({o}view/)')
     for v in two:
         a = page_answer(v, lang)
-        lines.append(f'- {a["q"]}{"" if zh else " "}{a["w"]}{"。" if zh else ". "}{a["r"]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
+        lines.append(f'- {a["q"]}{"：" if zh else ": "}{stage_line(v, lang)}{"" if zh else " "}{v["sigl"][lang]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
     if zh:
         lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条的主网支持（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
                      f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
@@ -3060,63 +3069,28 @@ def corrections(changes, ids):
     return out
 
 
-def issue_counts(changes):
-    """The number in a corrections title is counted from its chains ("{n}": the issue of 24 December said 8 and listed 9), and an issue that
-    shares its data version with others knows them: `same`, each with its counts, and `sum`, all of them together (0.7.40 went out with two records
-    and the updates page counted one). An address that is out never changes, so two records are never merged into one."""
-    count = lambda c: sum(len(g['items']) for g in c['chains'])
-    corr = [c for c in changes if c.get('kind') == 'corrections']
-    out = []
-    for c in changes:
-        if c.get('kind') == 'corrections':
-            c = dict(c, title={k: t.replace('{n}', str(len(c['chains']))) for k, t in c['title'].items()})
-            mates = [x for x in corr if c.get('version') and x.get('version') == c['version']]
-            if len(mates) > 1:
-                c['same'] = [{'slug': x['slug'], 'c': len(x['chains']), 'n': count(x)} for x in mates if x['slug'] != c['slug']]
-                c['sum'] = [len({g['chain'] for x in mates for g in x['chains']}), sum(count(x) for x in mates)]
-        out.append(c)
-    return out
-
-
-def issue_title(c, lang):
-    """An issue's headline: a corrections issue's title, or a weekly issue's range and counts."""
-    if c.get('kind') == 'corrections':
-        return c['title'][lang]
-    n, m = len(c['items']), sum(1 for x in c['items'] if x.get('stage') and x['stage'][0] != x['stage'][1])
-    return TEXT[lang]['feed_item'](c['range']['from'], c['range']['to'], n, m)
-
-
-def issue_row(c):
-    """An earlier issue as another issue's page carries it: its address, day, version and title or range, and the items its row in "Earlier issues"
-    counts, in the same shape but without their words. (0.7.41: each page held every earlier issue in full, so a release added them all again.)"""
-    row = {k: c[k] for k in ('slug', 'date', 'day', 'version', 'kind', 'title', 'range') if k in c}
-    if c.get('kind') == 'corrections':
-        return {**row, 'chains': [{'items': [0] * sum(len(g['items']) for g in c['chains'])}]}
-    return {**row, 'items': [{'stage': x.get('stage')} for x in c['items']]}
-
-
-def write_feeds(out, changes, base, names):
-    """RSS 2.0, one feed per language: an item per issue (weekly or corrections), newest first, linking to that issue's own page."""
+def write_feeds(out, streams, base, names):
+    """RSS 2.0, one feed per language: the newest FEED_N rows of the stream on /changes/, each with its chain, what happened and its source.
+    (Until 0.7.44 it carried the releases' lists of corrections to our own data.)"""
     from email.utils import format_datetime
     from datetime import datetime, timezone
     esc = lambda x: html.escape(x or '', quote=True)
     rfc = lambda d: format_datetime(datetime.strptime(d, '%Y-%m-%d').replace(hour=12, tzinfo=timezone.utc))
     for lang in ('en', 'zh'):
         t, page = TEXT[lang], ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'changes/'
+        rows = [e for e in streams[lang] if DATED.match(e['d']) and len(e['d']) == 10][:FEED_N]
         items = ''
-        for c in changes:
-            if c.get('kind') == 'corrections':
-                body = '\n'.join(f"{names[g['chain']][lang] or names[g['chain']]['en']} · {CORR_FIELDS[x['field']][lang]} · {x[lang]}"
-                                 for g in c['chains'] for x in g['items'])
-            else:
-                body = '\n'.join(f"{i['date']} · {i.get(lang) or i.get('en', '')}" for i in c['items'])
-            items += (f'<item><title>{esc(issue_title(c, lang))}</title><link>{page}{c["slug"]}/</link>'
-                      f'<guid isPermaLink="false">pq-weekly-{lang}-{c["slug"]}</guid><pubDate>{rfc(c["date"])}</pubDate><description>{esc(body)}</description></item>')
-        last = rfc(changes[0]['date']) if changes else ''
+        for e in rows:
+            ids = e.get('ids') or [e['id']]
+            who = ('、' if lang == 'zh' else ', ').join(names[i][lang] or names[i]['en'] for i in ids if i in names)
+            said = f"{e['who']}{'：' if lang == 'zh' else ': '}" if e.get('x') else ''
+            items += (f"<item><title>{esc(who + ('：' if lang == 'zh' else ': ') + said + e['t'])}</title><link>{page}{e['d'][:7]}/#u-{esc(e['k'])}</link>"
+                      f'<guid isPermaLink="false">pq-{lang}-{esc(e["k"])}</guid><pubDate>{rfc(e["d"])}</pubDate>'
+                      f"<description>{esc(e['t'])}{' ' + esc(e['url']) if e.get('url') else ''}</description></item>")
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
                f'<title>{esc(t["feed_title"])}</title><link>{page}</link><description>{esc(t["changes_desc"])}</description>'
                f'<language>{"zh-cn" if lang == "zh" else "en"}</language><atom:link href="{page}feed.xml" rel="self" type="application/rss+xml"/>'
-               + (f'<lastBuildDate>{last}</lastBuildDate>' if last else '') + items + '</channel></rss>\n')
+               + (f"<lastBuildDate>{rfc(rows[0]['d'])}</lastBuildDate>" if rows else '') + items + '</channel></rss>\n')
         d = out / ('zh/changes' if lang == 'zh' else 'changes')
         d.mkdir(parents=True, exist_ok=True)
         (d / 'feed.xml').write_text(xml, encoding='utf-8')
@@ -3333,66 +3307,8 @@ LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts
 
 
 def page_answer(v, lang):
-    """What a chain page opens with (scripts/answer.py): the question (its H1), the answer word, the one-line reason and the day
-    the chain was last checked."""
-    k = ANS.of_view(v)
-    r = ANS.PENDING if k == 'pending' else v['hold']['answer']
-    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v), 'm': ANS.MEANS.get('partly5' if k == 'partly' and v['stage'] == 5 else 'proof' if k == 'yes' and SIG.proof_only(v) else k, {}).get(lang)}
-
-
-def proof_kind(v):
-    """What stands in place of a signature, in the words of the page's own "signature in use" line (data/holders.json signs)."""
-    return 'hash-based proofs' if re.search(r'(?i)hash', ((v.get('hold') or {}).get('signs') or {}).get('en') or '') else 'quantum-resistant proofs'
-
-
-def safe_answer(v, nm):
-    """The question a searcher types for a chain ("Is Bitcoin quantum safe?") and an answer made of facts only, from the chain's
-    own data: whether a post-quantum signature is live on its mainnet, where the work stands (stage and name) or, at stage 0,
-    that no public plan has been found, and that this page is a record, not a rating. One short line per sentence, none longer
-    than LINE_MAX (the page shows each in a block of its own). Never says the chain is or is not safe. A name of 19 or more
-    characters would make the question and the page's own heading share a run of 30 characters (scripts/density.py), so its
-    question is worded the other way round. English only (0.7.30): Chinese pages do not use the word 安全 and nothing shows
-    that people ask it there."""
-    s, label = v['stage'], STAGE_NAMES['en'][v['stage']]
-    ps = nm + "'s"
-    # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
-    st = f' (stage {s}, {label})'
-    said = STEPS.load()['chains'].get(v['id'], {}).get('code') or {}
-    if s < 4 and said.get('state') == 'running_mainnet_not_verified':  # 0.7.41: its developers say it is live, nothing public shows it (Canton): neither yes nor no
-        since = f" since {say_date(said['since'], 'en')}" if said.get('since') else ''
-        return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [
-            f'{nm.replace(" Network", "")} reports post-quantum signatures live on mainnet{since}.', f'We could not confirm it, so the stage stays at {s} ({label}).', 'A record of what is live, not a security rating.']
-    first = (f'No post-quantum signature on {ps} mainnet yet; no public plan found.' if s == 0 else
-             # 0.7.30: contracts on this mainnet already check such signatures (Stellar), so only ordinary transfers have none
-             f'Ordinary transfers on {ps} mainnet have no post-quantum signature yet{st}.' if s < 3 and v.get('pqc') == 'running' and v.get('netw') == 'mainnet' else
-             f'No post-quantum signature on {ps} mainnet yet{st}.' if s < 3 else
-             # 0.7.30: the test network by name and kind (data/chains.json test_network): a developer network is not the chain's Sepolia
-             f"Post-quantum signatures are on {v['tnet']['name']}, {v['tnet']['kind']['en']}, not mainnet{st}." if s == 3 and v.get('tnet') else
-             f'Post-quantum signatures are on {ps} public testnet, not mainnet{st}.' if s == 3 else
-             f'Holders can opt in to post-quantum signatures on {ps} mainnet{st}.' if s == 4 else
-             # 0.7.41: three chains have no signature at all, and the same page said "no signature" two lines above "signatures are the default"
-             f'Coins on {nm} are protected by {proof_kind(v)} by default, not signatures{st}.' if SIG.proof_only(v) else
-             f'Post-quantum signatures are the default on {ps} mainnet{st}.')
-    if len(first) > LINE_MAX['en']:
-        first = first.replace(' public testnet,', ' testnet,')
-    if len(first) > LINE_MAX['en']:
-        first = first.replace(f'{st}.', '.'); lines = [first, f'That is stage {s} ({label}).']
-    else:
-        lines = [first]
-    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), lines + ['A record of what is live, not a security rating.']
-
-
-def home_card(lines):
-    """0.7.28 (老板 12-21: the home answer card was too dense): the card says the conclusion only, the sentence and the row of
-    the major chains' names that it introduces; the all-chains count is the hero's, and Bitcoin, Ethereum and the date are on the
-    list page the card links to. llms.txt keeps the whole answer (llms_answers)."""
-    k = next((i for i, x in enumerate(lines) if isinstance(x, list)), 0)
-    return lines[:k + 1]
-
-
-def home_faq_ld(q, a, asof, url, lang):
-    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
-            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}]}
+    """What a chain page opens with (scripts/answer.py): its heading and the day the chain was last checked."""
+    return {'q': ANS.heading(v, lang), 'd': chain_date(v)}
 
 
 def use_groups(views):
@@ -4207,12 +4123,10 @@ def main():
     # corrections issue is YYYY-MM-DD-patrol.json, so it gets changes/YYYY-MM-DD-patrol/ instead of taking the other's address
     changes = sorted(({**json.loads(p.read_text(encoding='utf-8')), 'slug': p.stem} for p in changes_dir.glob('*.json')),
                      key=lambda x: (x['date'], x['slug']), reverse=True) if changes_dir.exists() else []
-    out_on = release_days()  # day: what the page shows, the day the version went out; the address keeps the day in the file name
-    changes = sorted(({**c, 'day': out_on.get((c.get('version') or '').lstrip('v'), c['date'])} for c in issue_counts(changes)), key=lambda x: (x['day'], x['date'], x['slug']), reverse=True)
     for c in changes:
         if not re.fullmatch(re.escape(c['date']) + r'(-[a-z]+)?', c['slug']):
             sys.exit(f"{args.changes}/{c['slug']}.json: the file name is the issue's date (YYYY-MM-DD), optionally followed by -word, as in -patrol")
-    corr = corrections(changes, {v['id'] for v in views + watch} | {r['id'] for r in removed})  # the Changes page keeps what it said about a project that was later removed
+    corrections(changes, {v['id'] for v in views + watch} | {r['id'] for r in removed})  # the Changes page keeps what it said about a project that was later removed
     head = headline(views, checked)
     tpages = tpages + answer_pages(views, head, data_as_of(views, checked), load(DEADLINES, None))  # 0.7.27: the answer pages, counted from the data
     xs, xposts = head['x'], x_history(views)
@@ -4309,10 +4223,7 @@ def main():
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
                             'pages': [dict({'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)}, **({'menu': d['menu'] and page_text(d['menu'], lang)} if 'menu' in d else {})) for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        hq, ha = home_answer(views, head, asof, lang)
-        ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
-        home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, page='home', famn=SIG.family_schemes(views), ans={'q': hq, 'a': ha}, xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
+        home = dict(common, page='home', famn=SIG.family_schemes(views), xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['news'] = [{k: e[k] for k in ('k', 'id', 'd', 't', 'x', 'role') if k in e} for e in one_per_chain(streams[lang], NEWS_N)]
         steps = stream_chains(views, streams[lang], lang)
         for e in home['news']:
@@ -4329,7 +4240,7 @@ def main():
               'dateModified': asof,
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
-        pages.append((lang, '', home, t['home_title'].format(**seo), t['home_desc'].format(**seo), [site_ld, ld, home_faq]))
+        pages.append((lang, '', home, t['home_title'].format(**seo), t['home_desc'].format(**seo), [site_ld, ld]))
         # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
@@ -4369,9 +4280,9 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm))) if lang == 'en' else None, nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh'] and not f.get('old')), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, flash=next((f for f in flash if f['id'] == v['id'] and f['fresh'] and not f.get('old')), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
                                                                   more=chain_answer_links(v), ans=page_answer(v, lang)),
-                          ANS.title(v, lang, chain_date(v), ANS.of_view(v)), '', None))
+                          ANS.title(v, lang), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
         for v in watch:
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
@@ -4489,24 +4400,14 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and always holds the stream; each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the stream
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=(inline := stream_inline(streams[lang])), steps=stream_chains(views, inline, lang), stage90=stage90, flash=[f for f in flash if f['fresh'] and not f.get('old')],
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, index=True, stream=(inline := stream_inline(streams[lang])), steps=stream_chains(views, inline, lang), stage90=stage90, flash=[f for f in flash if f['fresh'] and not f.get('old')],
                                              months=stream_months(kept[lang]), since=stream_since(hi90), from_day=inline[-1]['d'] if inline else '', stotal=[len(streams[lang]), sum(1 for e in streams[lang] if not e.get('x'))],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         for m, _ in stream_months(kept[lang]):
             rows = [e for e in kept[lang] if e['d'].startswith(m)]
-            pages.append((lang, f'changes/{m}/', dict(common, page='changes', chains=[], changes=[], month=m, months=stream_months(kept[lang]), stream=rows, steps=stream_chains(views, rows, lang), stage90=stage90,
+            pages.append((lang, f'changes/{m}/', dict(common, page='changes', chains=[], month=m, months=stream_months(kept[lang]), stream=rows, steps=stream_chains(views, rows, lang), stage90=stage90,
                                                      names=names, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'), '', t['changes_desc'], None))
-        # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
-        # The release summary goes with the newest corrections issue, wherever a patrol issue sorts
-        # the release summary goes with the corrections issue of this release (its `version`), else the newest one
-        cr0 = next((x for x in changes if x.get('kind') == 'corrections' and x.get('version') == release['version']), None) or next((x for x in changes if x.get('kind') == 'corrections'), None)
-        for i, c in enumerate(changes):
-            xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
-                         key=lambda t: t['date'], reverse=True) if 'range' in c else []
-            pages.append((lang, f"changes/{c['slug']}/", dict(common, page='changes', chains=[], changes=[c, *map(issue_row, changes[i + 1:])], issue=c['slug'], names=names, rel=rel if c is cr0 else None, pend=[v['id'] for v in watch],
-                                                             xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
-                          issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
     # what each page's share image and share text say (2026-12-16 design): the facts (share.facts) go into the page's data
     # ("sf"), where scripts/site/say.js words them for the share menu, and into the page's link-preview job with what only
     # the drawing needs, so the image and the text always say the same
@@ -4610,6 +4511,14 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(
             moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
+    # 0.7.45: a page per record of what a release corrected (changes/<date>/) told readers of our own work, not of a chain. The records stay in
+    # data/changes/ on GitHub; the old addresses lead to /changes/ (noindex, out of the sitemap)
+    for c in changes:
+        for l in ('en', 'zh'):
+            to, name = path_for(l, 'changes/'), TEXT[l]['changes_title']
+            dest = out / ('zh' if l == 'zh' else '') / 'changes' / c['slug'] / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # the withdrawn /notes/ addresses: one redirect page each, in both languages, to the edge case that replaced them
     # (noindex, left out of the sitemap; scripts/validate.py allows nothing else under /notes/)
     ec = next((d for d in tpages if d['slug'] == 'edge-cases'), None)
@@ -4636,7 +4545,7 @@ def main():
                 moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
-    write_feeds(out, changes, base, names)
+    write_feeds(out, streams, base, names)
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN + base}sitemap.xml\n', encoding='utf-8')
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')

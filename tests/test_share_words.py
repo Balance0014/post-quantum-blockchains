@@ -74,7 +74,6 @@ for lang in ('en', 'zh'):
         facts += [{'t': 'home', 'n': 20, 'can': [made[6]] * (can - h) + [made[k]] * h, 'ids': []} for k in (4, 5) for h in (1, 2) if h <= can]
     for n in (0, 1, 6):
         facts.append({'t': 'ch', 'n': n, 'ids': []})
-        facts.append({'t': 'iss', 'd': '2026-12-09', 'n': n, 'ids': []})
         for g, k in (('fam', 'none'), ('cat', 'nat')):
             facts += [{'t': 'group', 'g': g, 'n': 6, k: n, 'cols': [], 'top': top} for top in (0, 1)]
     for f, o in zip(facts, say(lang, facts)):

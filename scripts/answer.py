@@ -78,9 +78,13 @@ def full_name(c, lang):
     return f'{n}（{t}）' if lang == 'zh' else f'{n} ({t})'
 
 
-def question(c, lang):
+def heading(c, lang):
+    """The page's heading: what it is about, never a verdict."""
     n = full_name(c, lang)
-    return f"{n}{' ' if n[-1].isascii() else ''}能抗量子吗？" if lang == 'zh' else f'Is {n} quantum resistant?'
+    return f"{n}{' ' if n[-1].isascii() else ''}抗量子进度" if lang == 'zh' else f'{n} quantum resistance'
+
+
+question = heading  # the links to a chain's page carry its heading
 
 
 def month(day, lang):
@@ -101,15 +105,21 @@ def pixels(text):
     return sum(_ARIAL.get(ch, 1000 if ord(ch) > 0x2E7F else 667) for ch in text) * 20 / 1000
 
 
-def title(c, lang, day, k):
-    """The page's title: the question, the answer and the month it was checked. The same pattern for every chain; only a name too
-    long for a search result leaves out its ticker, and ASKED_AS puts the name people search for in the question."""
-    if lang == 'en' and c.get('id') in ASKED_AS:
-        w = WORDS[k]['en']
-        return f"Is {ASKED_AS[c['id']]} quantum resistant? {c['name']}: {w[0].lower()}{w[1:]} ({month(day, 'en')})"
-    make = lambda x: f"{question(x, lang)}{'' if lang == 'zh' else ' '}{WORDS[k][lang]}" + (f'（{month(day, lang)}）' if lang == 'zh' else f' ({month(day, lang)})')
-    t = make(c)
-    return make(dict(c, ticker='')) if pixels(t) > TITLE_PX else t
+STEP = {'en': ('no public work yet', 'research', 'proposal', 'on testnet', 'opt-in on mainnet', 'default on mainnet'),
+        'zh': ('还没有公开进展', '研究中', '已有提案', '测试网在试', '主网可选用', '主网默认')}
+
+
+def title(c, lang, k=None):
+    """The page's title: the chain, "quantum resistance", and the stage it has reached. The same pattern for every
+    chain; a name too long for a search result leaves out its ticker."""
+    s = c['stage']
+    if LST.is_watch(c) or k == 'pending':
+        end = '：待收录' if lang == 'zh' else ': pending listing'
+    else:
+        end = f"：第 {s} 阶段，{STEP['zh'][s]}" if lang == 'zh' else f": stage {s}, {STEP['en'][s]}"
+    x = dict(c, name=ASKED_AS[c['id']] + ' (' + c['name'] + ')', ticker='') if lang == 'en' and c.get('id') in ASKED_AS else c
+    t = heading(x, lang) + end
+    return t if pixels(t) <= TITLE_PX else heading(dict(x, ticker=''), lang) + end
 
 
 def rows(pending=False):

@@ -173,7 +173,7 @@ const wide = () => {
   }
   return out.slice(0, 6);
 };
-const WIDE = ['', 'method/', 'designers/', 'changes/', 'changes/2026-12-25/', 'attention/', 'x/', 'chains/bitcoin/', 'chains/qbit/', 'chains/neptune-privacy/', 'chains/blazar-bot-chain/', 'ml-dsa/', 'official/', 'milestones/', 'data/'];
+const WIDE = ['', 'method/', 'designers/', 'changes/', 'changes/2026-11/', 'attention/', 'x/', 'chains/bitcoin/', 'chains/qbit/', 'chains/neptune-privacy/', 'chains/blazar-bot-chain/', 'ml-dsa/', 'official/', 'milestones/', 'data/'];
 test('With every fold open, nothing sticks out of its column at 320, 360 and 390 px', async ({ page, u, phone }) => {
   test.skip(!phone, 'phone widths');
   test.setTimeout(360000);

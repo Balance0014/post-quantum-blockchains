@@ -17,8 +17,8 @@ test.describe('/changes/: the stream first, the rest folded', () => {
     for (const m of months) ids.push(...[...(await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}${m}`)).text()).matchAll(/<li class="upd [^"]*" id="(u-[^"]+)"/g)].map((x) => x[1]));
     expect(ids.length, 'every entry is on a month page').toBe(total);
     expect(new Set(ids).size).toBe(total);
-    // the order: the stream, then the folded images, then the corrections
-    const pos = await page.evaluate(() => ['#stream', 'details.fl-fold', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
+    // the order: the stream, then the folded images
+    const pos = await page.evaluate(() => ['#stream', 'details.fl-fold'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos[0]).toBeGreaterThan(-1); expect(pos[1]).toBeGreaterThan(pos[0]);
     await expect(page.locator('details.fl-fold')).not.toHaveAttribute('open', '');
     await expect(page.locator('details.fl-fold > summary')).toBeVisible();

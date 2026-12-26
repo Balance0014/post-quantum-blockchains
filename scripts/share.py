@@ -512,45 +512,6 @@ def board_facts(views, lang, asof, steps=None):
     return {'t': 'board', 'd': asof, 'rows': rows}
 
 
-ISSUE_MAX = 8  # rows an update's picture can hold; the rest are counted under them
-_STAGE_MOVE = re.compile(r'\bstage (\d)\s*(?:to|→|->)\s*(\d)|阶段\s*(\d)\s*(?:→|升为|升到|降为|改为|到)\s*(\d)|\b(?:raised|lowered|moved) from (\d) to (\d)', re.I)
-# "; stage stays 2", "Stage 1 → 2: …", "stage 2 to 3, …": the picture shows the names of the steps, never our numbers
-_STAGE_SAID = (re.compile(r'\s*[;,]\s*stage (?:stays|unchanged)[^;,]*', re.I), re.compile(r'\s*[；，,;]\s*阶段(?:仍为|不变)[^；，]*'),
-               re.compile(r'^stage stays \d\s*[,;:]\s*', re.I), re.compile(r'^阶段仍为\s*\d\s*[，；：]\s*'),
-               re.compile(r'\s*[;,]?\s*\bstage \d\s*(?:to|→|->)\s*\d\s*[:,]?\s*', re.I), re.compile(r'\s*[；，,;]?\s*阶段\s*\d\s*(?:→|升为|升到|降为|改为|到)\s*\d\s*[：，,:]?\s*'),
-               re.compile(r'\s*,?\s*(?:at )?\bstage \d\b', re.I), re.compile(r'\s*[，,]?\s*(?:在)?阶段\s*\d'))
-
-
-def issue_short(t):
-    """An update's own short line for a chain, without our stage numbers; a pull request's number stands without "#", which a post would
-    show as a tag."""
-    for pat in _STAGE_SAID:
-        t = pat.sub('', t)
-    return re.sub(r'#(?=\d)', '', t).strip(' ;,，；：:')
-
-
-def issue_rows(c, names, by, lang):
-    """What one dated update changed, a row per chain: a stage change as the two steps ('m': [from, to]), checked against the chain's own
-    stage history of that day, else the update's own short line ('x'). Stage changes come first, the rest in the update's order."""
-    rows = []
-    for g in c.get('chains') or []:
-        if not isinstance(g, dict):
-            continue
-        cid = g.get('chain') or g.get('id')
-        nm = names.get(cid) or {}
-        r = {'id': cid, 'n': (nm.get('zh') if lang == 'zh' else None) or nm.get('en') or cid}
-        said = ' '.join([_one(g.get('short'), 'en')] + [i.get('en') or '' for i in g.get('items') or []])
-        pairs = {(int(a or e), int(b or f)) for a, b, _, _, e, f in _STAGE_MOVE.findall(said) if (a or e)}
-        mv = next(((h['from'], h['to']) for h in (by.get(cid) or {}).get('history') or [] if h.get('from') is not None and (h['from'], h['to']) in pairs and h['date'] <= c['date']), None)
-        if mv and mv[0] != mv[1]:
-            r['m'] = list(mv)
-        x = issue_short(_one(g.get('short'), lang))
-        if x:
-            r['x'] = x
-        rows.append(r)
-    return sorted(rows, key=lambda r: 'm' not in r)
-
-
 def facts(lang, rel, d, ctx):
     f, art = _facts(lang, rel, d, ctx)
     views = ctx['views']
@@ -611,12 +572,6 @@ def _facts(lang, rel, d, ctx):
         if dated:
             f['first'] = [m(dated[0])['n'], year(dated[0])]
         return f, {'years': [[y, sum(1 for v in dated if year(v) <= y)] for y in range(year(dated[0]), now + 1)] if dated else []}
-    if page == 'changes' and d.get('issue'):
-        c = next(x for x in d['changes'] if x['slug'] == d['issue'])
-        ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain pending listing has no card icon
-        # 0.7.32: the picture and the text say what changed, chain by chain (issue_rows), never only how many chains did
-        rows = issue_rows(c, d.get('names') or {}, by, lang)
-        return {'t': 'iss', 'd': c.get('day') or c['date'], 'v': c.get('version', ''), 'n': len(rows), 'rows': rows[:ISSUE_MAX]}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day; the data version tells their texts apart
     if page == 'changes' and d.get('month'):
         # 0.7.41: a month's page tells of its own month (October's told of 24 December): how many chains and entries it holds, and its
         # strongest step (the order of the stream's kinds: mainnet first), of the largest chain that has it

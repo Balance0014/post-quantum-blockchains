@@ -157,6 +157,12 @@
   "when": {
    "en": "Target: mainnet in February 2027, with Solana 3.0.",
    "zh": "目标：2027 年 2 月随 Solana 3.0 上主网。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "tron": {
@@ -357,6 +363,35 @@
       "zh": "ZIP 2005"
      }
     ]
+   }
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 RedDSA",
+    "en": "ECDSA or RedDSA"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-23",
+    "by": {
+     "zh": "Zcash 基金会",
+     "en": "Zcash Foundation"
+    },
+    "en": "It asked anyone holding ZEC in a FROST multisig to move it out now: the planned post-quantum recovery will not cover such funds.",
+    "zh": "要求把 ZEC 放在 FROST 多签里的人现在转出；计划中的抗量子恢复办法不包括这种资金。",
+    "url": "https://forum.zcashcommunity.com/t/60479"
+   },
+   {
+    "date": "2026-12-22",
+    "by": {
+     "zh": "十家 Zcash 机构（联名提案）",
+     "en": "Ten Zcash organizations (joint proposal)"
+    },
+    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live, or sooner if attacks improve. It is not decided.",
+    "zh": "提议暂停从旧 Sapling 池转出，直到抗量子的恢复办法上线；攻击手段有进展会提前。还没有定案。",
+    "due": "2027-01-12",
+    "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
    }
   ]
  },
