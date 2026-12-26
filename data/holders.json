@@ -710,8 +710,8 @@
    "zh": "关注节点 5.8：项目称之后的链上规则会让旧版节点不能参与共识。它还说可能为抗量子时代重做跨链桥，还没有定。"
   },
   "action": {
-   "en": "Nothing to move: new wallets are post-quantum by default, and no native coins sit under classical keys. This rests on the current code, not the code at genesis.",
-   "zh": "不用搬币：新钱包默认抗量子，原生币没有放在传统密钥下的。这是按现行代码看的，没有核对创世时的代码。"
+   "en": "Native CELL needs no move: new wallets are post-quantum by default, and no native coins sit under classical keys. This rests on the current code, not the code at genesis. ERC-20 and BEP-20 CELL is not covered.",
+   "zh": "原生 CELL 不用搬：新钱包默认抗量子，原生币没有放在传统密钥下的。这是按现行代码看的，没有核对创世时的代码。ERC-20 和 BEP-20 版的 CELL 不在此列。"
   },
   "stage": 5,
   "answer": {
@@ -1712,8 +1712,8 @@
    "zh": "关注 stacksgov/sips 合并 SIP #287 或后续 SIP，以及目标 2027 年 2 月上主网的、经过审计的保险库。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now. In the draft SIP, holders move funds to a new post-quantum address: first by choice, later as a requirement. No date is set for the requirement.",
-   "zh": "主网上现在没有可做的抗量子操作。按 SIP 草案，以后要把资产转到新的抗量子地址：先自愿，后强制，强制的日期未定。"
+   "en": "There is no post-quantum step to take on mainnet now. Under the draft SIP, holders would move funds to a new post-quantum address. A governance recap of 18 December says by choice at first, later required, with no date; Stacks Labs is still studying whether holders could keep their address.",
+   "zh": "主网上现在没有可做的抗量子操作。按 SIP 草案，持币人以后要把资产转到新的抗量子地址。12 月 18 日的治理纪要说先自愿、以后强制，日期未定；能不能保留原地址，Stacks Labs 还在研究。"
   },
   "stage": 1,
   "answer": {
@@ -2534,8 +2534,8 @@
  },
  "conflux": {
   "today": {
-   "en": "Nothing post-quantum on mainnet: accounts sign with secp256k1. ML-DSA-44 accounts work only on net8888, a public development network.",
-   "zh": "主网还没有：账户用 secp256k1 签名。ML-DSA-44 账户只在公开的开发网络 net8888 上能用。"
+   "en": "Nothing post-quantum on mainnet: accounts sign with secp256k1. Post-quantum accounts work only on net8888, a public development network.",
+   "zh": "主网还没有：账户用 secp256k1 签名。抗量子账户只在公开的开发网络 net8888 上能用。"
   },
   "signal": {
    "en": "Watch for the dedicated post-quantum testnet, whose start and way to join Conflux says it will announce, and for a CIP.",
@@ -3019,8 +3019,8 @@
   },
   "stage": 0,
   "answer": {
-   "en": "Accounts are signed with ECDSA, and we found no public post-quantum work.",
-   "zh": "账户用 ECDSA 签名，也没找到公开的抗量子工作。"
+   "en": "Accounts are signed with ECDSA. We found no post-quantum plan for the chain itself.",
+   "zh": "账户用 ECDSA 签名，没找到针对这条链本身的抗量子计划。"
   },
   "signs": {
    "en": "ECDSA",

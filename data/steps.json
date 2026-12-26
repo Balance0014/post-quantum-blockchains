@@ -1688,7 +1688,7 @@
      "date": "2026-08-21",
      "url": "https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526",
      "zh": "论坛上的草案提出账户可加 ML-DSA 密钥、地址不变；9 月公布路线图。",
-     "en": "A draft on its forum let accounts add an ML-DSA key and keep their address; the roadmap followed in September."
+     "en": "A draft on its forum would let accounts add an ML-DSA key and keep their address; the roadmap followed in September."
     }
    },
    "targets": [
@@ -1760,6 +1760,19 @@
    "targets": [
     {
      "date": "2027-Q1",
+     "due": "proposal",
+     "zh": "发布账户密钥规范",
+     "en": "Account key specification",
+     "set_by": "team",
+     "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+     "checked": true,
+     "say": {
+      "en": "Within Q1 2027",
+      "zh": "2027 年第一季度内"
+     }
+    },
+    {
+     "date": "2027-Q1",
      "due": "mainnet",
      "zh": "主网抗量子账户密钥",
      "en": "Post-quantum account keys on mainnet",
@@ -1768,7 +1781,7 @@
      "checked": true,
      "say": {
       "zh": "2027 年第一季度末前",
-      "en": "By the end of Q1 2027"
+      "en": "By end of Q1 2027"
      }
     }
    ],
@@ -1800,8 +1813,8 @@
     }
    },
    "now": {
-    "en": "Accounts can sign with ML-DSA-44, only on the development network net8888 (a test network for developers).",
-    "zh": "账户能用 ML-DSA-44 签名，只限开发网络 net8888（开发者用的测试网）。",
+    "en": "Accounts can sign with four post-quantum schemes, ML-DSA-44 among them, only on the development network net8888 (a test network for developers).",
+    "zh": "账户能用四种抗量子签名（包括 ML-DSA-44），只限开发网络 net8888（开发者用的测试网）。",
     "date": "2026-12-07"
    },
    "targets": [
@@ -1891,7 +1904,9 @@
     }
    ],
    "code": {
-    "state": "no_record"
+    "state": "merged",
+    "covers": "nodes_validators",
+    "url": "https://github.com/akash-network/cometbft/tree/v0.38.27-akash.0/crypto/mldsa65"
    },
    "proposal": {
     "kind": "merged",
@@ -2304,8 +2319,8 @@
    "now": {
     "date": "2023-09-21",
     "url": "https://web.archive.org/web/20230921221041/https://ozonechain.io/roadmap/",
-    "en": "A copy of the roadmap saved that day planned to explore new post-quantum signature schemes in Q3 2024. The item is now set for Q4 2026; we found no published code or named algorithm.",
-    "zh": "当天存下的路线图写着 2024 年第三季度探索新的抗量子签名方案。这一项现在排在 2026 年第四季度；没找到公开的代码，也没看到写明算法。"
+    "en": "A copy of the roadmap saved that day planned to explore new post-quantum signature schemes in Q3 2024. It has been moved since; we found no published code or named algorithm.",
+    "zh": "当天存下的路线图写着 2024 年第三季度探索新的抗量子签名方案。后来改过期；没找到公开的代码，也没看到写明算法。"
    }
   },
   "quantum-bitcoin": {
