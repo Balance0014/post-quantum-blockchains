@@ -549,8 +549,8 @@
    "zh": "关注计划 1 月发布的主网版本，它会带来 ML-DSA 和 Falcon-512 账户。"
   },
   "action": {
-   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the phone would sign in its place. Do not close out a rekeyed account: closing erases the change. If the address is funded again, the old Ed25519 key controls it.",
-   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词；每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由手机签名，Ledger 不再保护这个账户。换过密钥的账户不要清空关闭：一关闭，换密钥的记录就没了。以后再往这个地址转钱，又由原来的 Ed25519 密钥控制。"
+   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. Keep the old phrase too: if the account is ever closed and then funded again, the original Ed25519 key controls it. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the new Falcon account signs instead, so the Ledger no longer protects it.",
+   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词。旧助记词也别扔：账户要是关闭了、以后又有币转进来，控制权会回到原来的 Ed25519 密钥。每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由新的 Falcon 账户签名，Ledger 不再保护这个账户。"
   },
   "stage": 4,
   "answer": {
@@ -1512,8 +1512,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still switch the account to a new key with a proof from your recovery phrase and keep the address.",
-   "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可凭助记词生成的证明给账户换上新密钥，地址不变。"
+   "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still move the account to a new key at the same address, with a proof made from your recovery phrase or btcli wallet file. By default that new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
+   "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可用助记词或 btcli 钱包文件生成证明，给账户换上新密钥，地址不变。默认换上的是一把会轮换的传统密钥，不抗量子；要抗量子，得另选 ML-DSA-65。"
   },
   "stage": 4,
   "answer": {
@@ -2147,8 +2147,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts SLH-DSA keys and the Petra Mobile wallet documents them; the default is classical.",
-   "zh": "主网接受 SLH-DSA 密钥，Petra 手机钱包写明支持；默认仍是传统密钥。"
+   "en": "Mainnet accepts SLH-DSA keys; we confirmed only a developer kit (SDK), not a wallet. The default is classical.",
+   "zh": "主网接受 SLH-DSA 密钥；只核实到开发工具（SDK），没核实到能用的钱包。"
   },
   "signs": {
    "en": "Classical keys by default; SLH-DSA-SHA2-128s if you switch",
@@ -2991,8 +2991,8 @@
    "zh": "关注治理是否定下冻结未更换账户的区块（2026-12-26 还没有定）、验证者是否多于项目方自己的 1 个，以及外部审计。"
   },
   "action": {
-   "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Move cw20 tokens out before locking. Coins under unlocked secp256k1 accounts stay exposed.",
-   "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。cw20 代币要在上锁前先转走。没加锁的 secp256k1 账户里的币仍暴露。"
+   "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Before locking, move cw20 tokens to the new account, and any admin rights you hold over CosmWasm contracts. Coins under unlocked secp256k1 accounts stay exposed.",
+   "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。上锁前，先把 cw20 代币转到新账户；你要是合约的管理员，管理权限也要先转过去。没加锁的 secp256k1 账户里的币仍暴露。"
   },
   "stage": 4,
   "answer": {
