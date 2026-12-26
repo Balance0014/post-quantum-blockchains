@@ -38,6 +38,7 @@ The address check answers for 25 chains instead of 2. The day beside each stage 
 
 - No two texts meet on a share picture, and no Chinese word is cut at a line end.
 - Phones: the chapter being read is whole in its row, small controls are 44 px, and /designers/ no longer runs past a 360 px screen.
+- Turning a phone with the search open no longer slides the search in from the left. On iPhones a link at a line's end keeps inside its column.
 - /verify/ takes an ID in every spelling printed on a picture.
 - The code to embed on /data/ keeps the chain picked when a reader comes back.
 
