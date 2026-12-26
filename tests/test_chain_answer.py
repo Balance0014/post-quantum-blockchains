@@ -103,7 +103,7 @@ class Pages(unittest.TestCase):
         for c, lang, h in self.each(self.all):
             # what a team says on X stands under its name, as its own claim
             body = re.sub(r'<details class="[^"]*prog-x".*?</details>', '', h[h.index('<main'):h.index('</main>')], flags=re.S)
-            t = text_of(re.sub(r'“[^”]*”|「[^」]*」|"[^"]*"', '', body))
+            t = text_of(re.sub(r'“[^”]*”|「[^」]*」|&quot;(?:(?!&quot;)[^<])*&quot;|"[^"]*"', '', body))
             for rx in (VERDICT, re.compile(r'\bv?0\.7\.\d+\b(?=.{0,20}(?:release|version|版))|\bP\d{3}\b')):
                 m = rx.search(t)
                 self.assertIsNone(m, m and f"{c['id']} {lang}: …{t[max(0, m.start() - 40):m.end() + 40]}…")
@@ -188,7 +188,9 @@ class Pages(unittest.TestCase):
                     t = text_of(inner)
                     self.assertNotRegex(t, r'(?i)^(?:chain page|bitcoin page|details?|more|here|链页面|比特币页面|详情)$', f'{rel}: {cid}')
                     asks += bool(re.search(r'quantum resistance|抗量子进度', t))
-                if not rel.startswith('chains/'):
+                if rel == 'quantum-resistant-blockchains':  # its table of the largest coins links each by name; the row under it that repeated four of them is gone (0.7.45)
+                    self.assertLessEqual({'bitcoin', 'ethereum', 'bnb-chain', 'xrp-ledger'}, {c for c, _ in links}, f'{pre}{rel}')
+                elif not rel.startswith('chains/'):
                     self.assertGreaterEqual(asks, 3, f'{pre}{rel}: links in the text carry the heading of the page')
             # tables stay as they were: the name alone, no longer row on a phone
             home = (self.site / pre / 'index.html').read_text(encoding='utf-8')
