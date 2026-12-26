@@ -13,9 +13,9 @@ const bare = (page) => page.evaluate((NAMES) => {
     const m = (a.getAttribute('href') || '').match(/\/chains\/([a-z0-9-]+)\/$/), names = m && NAMES[m[1]];
     if (!names || !names.some((x) => said(a.textContent).includes(x))) continue;
     n++;
-    /* an answer list's entry starts with the mark and ends with a link that is a question ("Is Zcash quantum resistant?") */
+    /* an answer list's entry starts with the mark, inside the link that is the chain's name (0.7.43), and ends with a link that is a question ("Is Zcash quantum resistant?") */
     const li = a.closest('.prose li'), first = li && li.firstElementChild, prev = (a.closest('.nmt') || a).previousElementSibling; /* .nmt: the home table's name with its dot */
-    if (a.querySelector('.cic') || [first, prev].some((e) => e && e.matches('.cic'))) continue;
+    if (a.querySelector('.cic') || [first, prev].some((e) => e && (e.matches('.cic') || (e.matches('.li-c') && e.querySelector('.cic'))))) continue;
     out.push(`${m[1]}: "${said(a.textContent).slice(0, 60)}"`);
   }
   return { n, out };
