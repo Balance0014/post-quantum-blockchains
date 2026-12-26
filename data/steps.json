@@ -2667,6 +2667,18 @@
      "en": "The project added ML-DSA signature checks for contracts to its testnet software."
     }
    }
+  },
+  "arweave": {
+   "need": {
+    "en": "A written proposal that names the signature scheme",
+    "zh": "一份提案，写明用哪一种签名"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "plan": {
+    "url": "https://x.com/samecwilliams/status/2131803251028697140"
+   }
   }
  }
 }

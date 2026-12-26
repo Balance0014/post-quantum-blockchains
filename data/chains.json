@@ -36119,15 +36119,23 @@
    "layer": "L1",
    "coingecko_id": "arweave",
    "mcap_rank": 177,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "Arweave's documentation and node repository hold no post-quantum research, roadmap or proposal. Its founder has said on X that a post-quantum hard fork is coming.",
-    "zh": "Arweave 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。创始人在 X 上说过会有一次抗量子硬分叉。"
+    "en": "The founder wrote on 12 December 2026 that a post-quantum hard fork is coming and wallets would move to hash-based signatures. No date, proposal or code is public.",
+    "zh": "创始人 2026-12-12 写明会有一次抗量子硬分叉，钱包打算改用基于哈希的签名。没有公布日期、提案和代码。"
+   },
+   "basis_cite": {
+    "url": "https://x.com/samecwilliams/status/2131803251028697140",
+    "label": {
+     "en": "Founder's post on X",
+     "zh": "创始人在 X 上的帖子"
+    },
+    "supports": "The core team's plan for a post-quantum hard fork with hash-based wallet signatures."
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子签名方案"
+    "en": "None yet (planned: hash-based signatures, scheme not chosen)",
+    "zh": "尚无（打算用基于哈希的签名，还没选定哪一种）"
    },
    "algo_chips": [
     "none"
@@ -36142,16 +36150,39 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
+    "en": "The post describes engineering discussions, not a finished design. The team is also following Bitcoin's work on SHRINCS, to see whether both could share a standard.",
+    "zh": "这是工程讨论，设计没定稿；团队在看能否和比特币的 SHRINCS 共用标准。"
    },
    "latest_step": {
-    "date": null,
-    "text": "As of 2026-12-26, no public post-quantum work found in the documentation or node code. On 12 December founder Sam Williams wrote that a post-quantum hard fork is coming and that he leans toward hash-based signatures for wallets.",
-    "zh": "截至 2026-12-26 未找到公开的抗量子工作（文档和节点代码里都没有）。12 月 12 日创始人 Sam Williams 写道，会有一次抗量子硬分叉，钱包签名倾向用基于哈希的方案。",
-    "pq": "core"
+    "date": "2026-12-12",
+    "text": "Founder Sam Williams sets out the core team's plan: a post-quantum hard fork. Wallet signatures would be hash-based, not lattice-based, since addresses already rest on SHA-256. Signing speed, signature size and key state are still open.",
+    "zh": "创始人 Sam Williams 写出核心团队的打算：用一次硬分叉换上抗量子签名，走哈希路线，不走格密码路线，因为地址本来就靠 SHA-256。签名速度、大小和密钥状态怎么管还没定。",
+    "pq": "core",
+    "news": {
+     "en": "Arweave's founder set out a hard fork to quantum-resistant, hash-based wallet signatures.",
+     "zh": "Arweave 创始人公布计划：用硬分叉把钱包换成抗量子的哈希签名。"
+    }
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-12-12",
+     "type": "research",
+     "grade": "official",
+     "name": "Founder Sam Williams sets out the core team's plan: a post-quantum hard fork. Wallet signatures would be hash-based, not lattice-based, since addresses already rest on SHA-256. Signing speed, signature size and key state are still open.",
+     "zh": "创始人 Sam Williams 写出核心团队的打算：用一次硬分叉换上抗量子签名，走哈希路线，不走格密码路线，因为地址本来就靠 SHA-256。签名速度、大小和密钥状态怎么管还没定。",
+     "status": {
+      "en": "Announced plan; no date",
+      "zh": "已公布计划；没有日期"
+     },
+     "source_url": "https://x.com/samecwilliams/status/2131803251028697140",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Arweave's founder set out a hard fork to quantum-resistant, hash-based wallet signatures.",
+      "zh": "Arweave 创始人公布计划：用硬分叉把钱包换成抗量子的哈希签名。"
+     }
+    }
+   ],
    "unverified": [],
    "searched": [
     "ArweaveTeam/arweave (shallow clone 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — hits only a code comment about simulated clock 'quantum' and a data file",
@@ -36187,7 +36218,7 @@
    "code": {
     "repo": "ArweaveTeam/arweave"
    },
-   "last_reviewed": "2026-12-23",
+   "last_reviewed": "2026-12-26",
    "checks": [
     {
      "date": "2026-12-26",
@@ -36196,8 +36227,8 @@
      "name": "Arweave developer docs, full text: no mention of quantum",
      "zh": "Arweave 开发者文档全文：没有提到量子",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "Not in the docs",
+      "zh": "文档里没有"
      },
      "source_url": "https://docs.arweave.org/developers/llms-full.txt",
      "nothing_found": true
@@ -36209,16 +36240,13 @@
      "name": "ArweaveTeam/arweave node repository: no post-quantum code, issue or pull request",
      "zh": "ArweaveTeam/arweave 节点代码库：没有抗量子代码、议题或 PR",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "No code or proposal",
+      "zh": "没有代码和提案"
      },
      "source_url": "https://github.com/ArweaveTeam/arweave",
      "nothing_found": true
     }
    ],
-   "nothing_public": {
-    "checked": "2026-12-26"
-   },
    "intro": {
     "en": "Arweave is an open network for storing data permanently, paying the nodes that keep it. It describes itself as a community-driven ecosystem.",
     "zh": "Arweave 是一个用于永久保存数据的开放网络，向保存数据的节点支付报酬，自称是社区驱动的生态。"

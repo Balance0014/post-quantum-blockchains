@@ -712,6 +712,16 @@
     "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 16 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
    }
+  ],
+  "arweave": [
+   {
+    "date": "2026-12-26",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: on 12 December the founder set out a plan for a post-quantum hard fork, with no date.",
+    "zh": "由 0 升为 1：创始人 12 月 12 日公布抗量子硬分叉计划，没给日期。",
+    "source_url": "https://x.com/samecwilliams/status/2131803251028697140"
+   }
   ]
  }
 }

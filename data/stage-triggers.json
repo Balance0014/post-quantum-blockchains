@@ -1374,6 +1374,18 @@
      "next": "read what it changes: stage 2 candidate if it is code by the project"
     }
    ]
+  },
+  "arweave": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "ArweaveTeam/arweave",
+     "pattern": "(?i)post-quantum|quantum|SLH-?DSA|SPHINCS|SHRINCS|hash-based sign",
+     "since": "2026-12-26",
+     "label": "an Arweave node release whose notes name post-quantum work",
+     "next": "read what it changes: stage 2 candidate if the core team published a specification or proposal"
+    }
+   ]
   }
  }
 }

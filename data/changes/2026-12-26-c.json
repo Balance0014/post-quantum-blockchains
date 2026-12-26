@@ -9,6 +9,30 @@
  "about": "Thirty chains were read again, sentence by sentence, against their sources by a reader who had not written them; each point below was then opened at its source once more. Not written by the patrol.",
  "chains": [
   {
+   "chain": "arweave",
+   "short": {
+    "en": "stage 0 to 1: a post-quantum hard fork is planned",
+    "zh": "阶段 0 升为 1：计划用硬分叉换抗量子签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: the founder set out the core team's plan on X on 12 December. We had missed the post.",
+     "zh": "阶段 0 升为 1：创始人 12 月 12 日在 X 上公布计划，我们此前漏看了。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 12 December 2026 row: a hard fork, hash-based signatures for wallets, no date.",
+     "zh": "补上 2026-12-12 一行：硬分叉，钱包用基于哈希的签名，没有日期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 12 December 2026.",
+     "zh": "现为 2026-12-12。"
+    }
+   ]
+  },
+  {
    "chain": "sui",
    "short": {
     "en": "contracts: devnet only; tools that cannot sign yet",
