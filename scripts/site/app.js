@@ -605,7 +605,7 @@ const UI = {
     kpi_all: "条链，每条评定 0–5 阶段",
     kpi_date: "最近核对 · 网络和 X 每天，出处每月",
     ov_seg: (s, nm, c) => `阶段 ${s} · ${nm}：${c} 条。在表格中只看这些`,
-    st_title: (k, n) => k ? `${n} 条主流链里，${k} 条主网支持抗量子签名` : `${n} 条主流链里，还没有一条主网支持抗量子签名`,
+    st_title: (k, n) => k ? `${n} 条主流链里，${k} 条的主网支持抗量子签名` : `${n} 条主流链里，还没有一条主网支持抗量子签名`,
     st_scope: () => `市值前 ${D.top_n} 里要升级的链（原生链另计）。`,
     st_go: (n) => `在表格里看这 ${n} 条`, st_hint: "",
     yr_title: (y0, yb, most) => y0 === yb ? `${y0} 年起就有链在主网用抗量子签名` : `${y0} 年起就有链在主网用抗量子签名，${most ? `多数是 ${yb} 年上的` : `${yb} 年上的最多`}`,
@@ -6655,15 +6655,18 @@ const PLACE = (() => {
   const pinned = (el) => { for (let x = el; x && x.id !== "app"; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed" || p === "sticky") return true; } return false; };
   const ref = (el) => (el.id ? { id: el.id } : { row: el.dataset.id });
   const find = (a) => (a.row ? document.querySelector(`#tbody tr.row[data-id="${CSS.escape(a.row)}"]`) : a.id && document.getElementById(a.id));
+  /* 0.7.42: what stands in a closed <details> has a box of its own (Firefox and Chromium lay it out, unseen), at another height in the other
+     language: taken as the anchor, it put the method page two sections further down */
+  const seen = (el) => el.getClientRects().length > 0 && (!el.checkVisibility || el.checkVisibility());
   const now = () => {
     const vh = window.innerHeight, a = [];
     let box = null, boxH = Infinity;
     const els = [...document.querySelectorAll("#app [id], #tbody tr.row[data-id]")].filter((e) => e instanceof HTMLElement && !/^(INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(e.tagName));
     const vis = [];
     for (const el of els) {
-      if (!el.getClientRects().length) continue;
       const r = el.getBoundingClientRect();
-      if (r.top >= 0 && r.top < vh) vis.push([r.top, el]);
+      if (r.top >= vh || r.bottom < 0 || !seen(el)) continue;
+      if (r.top >= 0) vis.push([r.top, el]);
       else if (r.top < 0 && r.bottom > 0 && r.height < boxH && !pinned(el)) { box = [r, el]; boxH = r.height; } /* the smallest box across the top edge */
     }
     vis.sort((x, y) => x[0] - y[0]);
@@ -6710,7 +6713,7 @@ const PLACE = (() => {
     if (!(rec.y > 0)) { window.scrollTo(0, 0); return window.scrollY < 2; }
     for (const a of rec.a || []) {
       const el = find(a);
-      if (!el || !el.getClientRects().length) continue;
+      if (!el || !seen(el)) continue;
       const r = el.getBoundingClientRect(), want = rec.x && a.frac != null ? -a.frac * r.height : a.off;
       window.scrollBy(0, r.top - want);
       return Math.abs(el.getBoundingClientRect().top - want) < 40;

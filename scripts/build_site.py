@@ -1970,6 +1970,11 @@ def checked_step(v):
     return {'d': t['date'], 't': t.get('news') or {'en': t['en'], 'zh': t.get('zh') or t['en']}} if t else None
 
 
+def stream_upto(views, checked, released):
+    """The last day Updates shows: the site's data date, the release day or the newest dated stage change, whichever is later."""
+    return max([released, data_as_of(views, checked)] + [h['date'] for v in views for h in v['history'] if h.get('date')])
+
+
 def stream_since(upto):
     """The first day of the stream: the first of the month its STREAM_DAYS days begin in, so no month in it is cut."""
     return (date.fromisoformat(upto) - timedelta(days=STREAM_DAYS)).isoformat()[:7] + '-01'
@@ -4196,7 +4201,7 @@ def main():
     # 12-21, Beijing) is on the chain page and in the stage history, so it is in this table too
     # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
     # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
-    hi90 = max([release['date'], data_as_of(views, checked)] + [h['date'] for v in views for h in v['history'] if h.get('date')])
+    hi90 = stream_upto(views, checked, release['date'])
     # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': share.py event_date, or None) as well as the day we rated it ('date'); the page leads with the event's day
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
                        'event': S.event_date(v, h), **({'own': 1} if S.own_correction(v, h) else {})}

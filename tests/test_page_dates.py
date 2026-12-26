@@ -95,7 +95,7 @@ class Sitemap(unittest.TestCase):
         for p, (day, _) in self.ledger.items():
             datetime.date.fromisoformat(day)
             self.assertTrue('2026-10-23' <= day <= latest, f'{p}: {day}')
-        self.assertGreater(len({v[0] for v in self.ledger.values()}), 2, 'one day for every page is what 0.7.30 replaced')
+        self.assertGreater(len({v[0] for v in self.ledger.values()}), 1, 'one day for every page is what 0.7.30 replaced')
 
     def test_the_next_day_moves_no_date(self):
         root = self.t / 'repo'

@@ -29,6 +29,7 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 **Fixed**
 
 - On a slow connection, switching the language no longer shows the top of the page before going back to where the reader was.
+- Switching the language keeps the reader's place on pages with closed folds. From some places the method page opened two sections further down in the other language.
 - One post is "1 post", not "1 posts".
 - The English milestones chart has a space between the two sentences under its title.
 - In the timeline picture of five chains, the step under a name of two lines no longer touches the line below it.

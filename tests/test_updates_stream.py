@@ -19,7 +19,9 @@ import build_site as B  # noqa: E402
 class Stream(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        *_, cls.upto, cls.views = B.site_views()
+        *_, checked, cls.views = B.site_views()
+        # 0.7.42: the day the page itself goes up to; the network check alone is a day behind when posts of today are in
+        cls.upto = B.stream_upto(cls.views, checked, json.loads((ROOT / 'data/release.json').read_text(encoding='utf-8'))['published_on'])
         cls.lo = (date.fromisoformat(cls.upto) - timedelta(days=B.STREAM_DAYS)).isoformat()[:7]
         cls.rows = {l: B.stream(cls.views, cls.upto, l) for l in ('en', 'zh')}
 

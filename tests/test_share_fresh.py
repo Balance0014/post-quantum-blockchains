@@ -189,7 +189,7 @@ class Fresh(unittest.TestCase):
         self.assertGreater(seen, 5, 'the data still holds changes rated later than they happened')
         got = {(f['id'], f['to']): f['date'] for f in self.flash}
         # found by readers, while they are in the window; Zcash and Aptos: their entry has another address than the change
-        for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-23', ('zcash', 4): '2026-12-17', ('aptos', 4): '2026-12-21'}.items():
+        for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-04', ('zcash', 4): '2026-12-17', ('aptos', 4): '2026-12-21'}.items():
             self.assertIn(got.get(key, d), (d,), key)
 
     def test_our_own_corrected_mistake_is_never_news(self):

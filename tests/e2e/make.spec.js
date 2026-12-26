@@ -67,8 +67,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (/\/make\//.test((P.foot || {}).text)) out.push(`${id}: the image links to the maker`);
         // nothing but the address under the figure: no date, version, licence, source or call to action
         for (const t of P.texts.filter((t) => t !== P.foot.text)) if (JARGON.test(t) || /…|CC BY|@balance0014|\d{4}-\d\d-\d\d|github/i.test(t)) out.push(`${id}: "${t}"`);
-        // no number is printed twice (the steps' own names, "Round 2", are labels, not facts)
-        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, (Array.isArray(said.sub) ? said.sub[0] : said.sub) || ''].join(' ')).match(/\d[\d.,]*\d|\d{2,}/g) || [];
+        // no number is printed twice (the steps' own names, "Round 2", are labels, not facts; 12 月 12 日 is one date, not two numbers)
+        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, (Array.isArray(said.sub) ? said.sub[0] : said.sub) || ''].join(' ')).replace(/\d+\s*月\s*\d+\s*日/g, '').match(/\d[\d.,]*\d|\d{2,}/g) || [];
         if (new Set(nums).size !== nums.length) out.push(`${id}: a number appears twice: ${nums.join(' ')}`);
       }
       return { n, out };
