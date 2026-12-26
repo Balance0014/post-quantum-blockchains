@@ -732,7 +732,10 @@ test.describe('Phone first', () => {
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await expect(find).toBeHidden();
     const html = page.locator('html'), was = await html.getAttribute('data-theme'), sum = page.locator('header details.menu > summary');
     await sum.tap(); const sw = page.locator('#theme-m'), said = await sw.textContent(); expect(await sw.evaluate((e) => !e.nextElementSibling)).toBe(true);
-    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    // 0.7.45: Safari reads the colour of its bars again only when something new stands at both edges: two strips of the page's colour, gone at once
+    await page.evaluate(() => { window.dye = []; new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => { if (n.className === 'bar-dye') { const r = n.getBoundingClientRect(); window.dye.push([Math.round(r.top) === 0, Math.round(r.bottom) === innerHeight, r.height >= 12, getComputedStyle(n).backgroundColor === getComputedStyle(document.body).backgroundColor]); } }))).observe(document.body, { childList: true }); });
+    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said);
+    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 
   test('First screen: the question, the coin search and the first stages (no separate button)', async ({ page }) => {
