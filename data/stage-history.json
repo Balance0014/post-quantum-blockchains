@@ -310,6 +310,22 @@
   "qubic": {
    "date": "2026-12-24",
    "version": "0.7.33"
+  },
+  "waves": {
+   "date": "2026-12-26",
+   "version": "0.7.43"
+  },
+  "digibyte": {
+   "date": "2026-12-26",
+   "version": "0.7.43"
+  },
+  "ergo": {
+   "date": "2026-12-26",
+   "version": "0.7.43"
+  },
+  "secret-network": {
+   "date": "2026-12-26",
+   "version": "0.7.43"
   }
  },
  "changes": {

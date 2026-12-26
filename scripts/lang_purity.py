@@ -47,10 +47,11 @@ ROOT = Path(__file__).resolve().parent.parent
 # SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
 # Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
 # OpenAI, Tornado Cash: names on /did-ai-break-bitcoin/ (0.7.34).
+# JaredTate: the GitHub account of DigiByte's founder, shown as a source on its page (0.7.43).
 # The services the address check asks (SoChain to TzKT), Trezor, CashAddr and tz… (address forms): /quantum-address-check/ (0.7.41).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
-A Z AI API CSV LogicSig Balance Zhao ChenxingLi Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
+A Z AI API CSV LogicSig Balance Zhao ChenxingLi JaredTate Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
 OpenAI Tornado Cash ETHFALCON PRNG OV NIST FIPS SP CSWP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS CLSAG RedDSA
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic

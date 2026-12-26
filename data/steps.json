@@ -2695,6 +2695,106 @@
    "plan": {
     "url": "https://x.com/samecwilliams/status/2131803251028697140"
    }
+  },
+  "waves": {
+   "path": {
+    "1": {
+     "date": "2026-12-08",
+     "url": "https://github.com/wavesplatform/Waves/pull/4169",
+     "en": "A Waves developer opened and merged code that lets account scripts check ML-DSA signatures.",
+     "zh": "Waves 开发者提交并合并代码，让账户脚本能验证 ML-DSA 签名。"
+    }
+   },
+   "now": {
+    "date": "2026-12-25",
+    "url": "https://nodes-stagenet.wavesnodes.com/activation/status",
+    "en": "Account scripts can require ML-DSA signatures, only on Stagenet, Waves' experimental public test network.",
+    "zh": "账户脚本能要求 ML-DSA 签名，只限 Waves 的公开实验测试网 Stagenet。"
+   },
+   "need": {
+    "en": "A mainnet release with feature 27, then approval in a vote by block producers",
+    "zh": "带第 27 号功能的主网版本发布，再经出块节点投票通过"
+   },
+   "code": {
+    "state": "running_testnet",
+    "covers": "accounts",
+    "url": "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0"
+   }
+  },
+  "digibyte": {
+   "need": {
+    "en": "A post-quantum proposal merged into DigiByte-Core/dips",
+    "zh": "抗量子提案合并进 DigiByte-Core/dips"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://github.com/DigiByte-Core/digibyte/blob/c5449487c59e09171847255213d2d7b90122207b/doc/DGB_PQC_PLAN.md"
+   },
+   "plan": {
+    "url": "https://github.com/DigiByte-Core/digibyte/blob/52e046350d126071d2a06fd8bc3e89ae61c398a9/digiswarm/DIGIBYTE_POST_QUANTUM_COMPLETE_RESEARCH.md"
+   },
+   "planned": {
+    "status": "proposed_informally",
+    "schemes": [
+     "SLH-DSA",
+     "ML-DSA"
+    ],
+    "zh": "草稿里考虑：SLH-DSA、ML-DSA",
+    "en": "In drafts: SLH-DSA and ML-DSA",
+    "url": "https://github.com/DigiByte-Core/digibyte/blob/52e046350d126071d2a06fd8bc3e89ae61c398a9/digiswarm/DIGIBYTE_POST_QUANTUM_COMPLETE_RESEARCH.md"
+   },
+   "now": {
+    "date": "2026-04-01",
+    "url": "https://github.com/DigiByte-Core/digibyte/commit/eec83c39c02b8d440d87abdedd3ffcccf8bfb1ac",
+    "en": "Jared Tate, the founder, published a draft plan. A longer research blueprint followed on a research branch. Neither comes with code.",
+    "zh": "创始人 Jared Tate 公开了计划草案，后来又在研究分支放出更长的研究蓝图。两份都没有代码。"
+   }
+  },
+  "ergo": {
+   "need": {
+    "en": "A formal proposal merged into ergoplatform/eips",
+    "zh": "正式提案合并进 ergoplatform/eips"
+   },
+   "code": {
+    "state": "no_core_code",
+    "covers": "accounts",
+    "url": "https://github.com/a-shannon/ergo-quantum-vault"
+   },
+   "plan": {
+    "url": "https://www.ergoforum.org/t/5447/15"
+   },
+   "planned": {
+    "status": "evaluating",
+    "schemes": [
+     "leanSPHINCS",
+     "SHRINCS"
+    ],
+    "en": "Weighing leanSPHINCS and SHRINCS",
+    "zh": "在 leanSPHINCS 和 SHRINCS 间选",
+    "url": "https://www.ergoforum.org/t/5447/15"
+   },
+   "now": {
+    "date": "2026-12-21",
+    "url": "https://www.ergoforum.org/t/5447/15",
+    "en": "A core developer has proposed a hash-based signature. No code from the core developers yet.",
+    "zh": "核心开发者提议加入哈希签名，核心团队还没有公开代码。"
+   }
+  },
+  "secret-network": {
+   "need": {
+    "en": "A published specification or code for the ML-DSA-65 change in version 2.0",
+    "zh": "公开 2.0 版里 ML-DSA-65 改动的规范或代码"
+   },
+   "code": {
+    "state": "not_public",
+    "covers": "accounts"
+   },
+   "plan": {
+    "url": "https://secret.zone/blog/trinity-c-mainnet-state-rehearsal/"
+   }
   }
  }
 }
