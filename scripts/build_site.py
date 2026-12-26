@@ -1587,8 +1587,10 @@ def chart_files(names):
 # 0.7.44: a page that only leads on (a share address, an address that moved) hands over where the reader came from. The page it opens saw our own
 # site as the referrer and no ?via=, so a visit from a shared link was counted nowhere. The same places as arrivals() in scripts/site/app.js,
 # which counts the visit once and takes ?via= off the address again; tests/e2e/arrivals.spec.js opens every kind of these pages from each place.
+VIA = json.loads(re.search(r'^const VIA = (\[.*?\]);$', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'), re.M).group(1))  # the one list
 LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r='';try{r=new URL(document.referrer).hostname}catch(e){}"
-           "if(['x','tg','mail','linkedin'].indexOf(v)<0)v=/(^|\\.)(linkedin\\.com|lnkd\\.in|com\\.linkedin\\.android)$/.test(r)?'linkedin':"
+           f"if({json.dumps(VIA, separators=(',', ':'))}.indexOf(v)<0)v="
+           "/(^|\\.)(linkedin\\.com|lnkd\\.in|com\\.linkedin\\.android)$/.test(r)?'linkedin':"
            "/(^|\\.)(t\\.co|x\\.com|twitter\\.com)$/.test(r)?'x':/(^|\\.)(t\\.me|telegram\\.org|telegram\\.me)$/.test(r)?'tg':'';"
            "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
 
@@ -4164,7 +4166,7 @@ def in_search(d, rel):
 # its menu) and how it left: /_/made/<style>/<kind>/
 MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'designer', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
-MARKERS = ('err', 'from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+MARKERS = ('err',) + tuple(f'from/{v}' for v in VIA) + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():

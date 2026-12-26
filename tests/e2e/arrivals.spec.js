@@ -6,7 +6,27 @@ const LEADS = [['chains/zcash/share/progress/', /chains\/zcash\/#d-prog$/], ['ch
   ['use/', /data\/#license$/], ['notes/', /edge-cases\/#lattice-2026-11-30$/], ['notes/lattice-papers-2026-11-30/', /edge-cases\/#lattice-2026-11-30$/], ['v/0.7.33/', /verify\/\?id=v0\.7\.33$/]];
 const FROM = [['?via=x', null, 'x'], ['?via=mail', null, 'mail'], ['', 'https://t.co/abc', 'x'], ['', 'https://t.me/', 'tg'], ['', 'https://www.linkedin.com/', 'linkedin'], ['', null, null]];
 
+const CODES = ['x', 'tg', 'mail', 'linkedin', 'research', 'author', 'team', 'news', 'xtag', 'xreply'];
+
 test.describe('Where a reader came from', () => {
+  // 0.7.45: every letter and post has a word of its own, so the owner can tell which of them brings readers
+  test('Every ?via= word counts one visit to its own marker, from a chain page and from a share address; an unknown word counts none', async ({ page, u, request, baseURL }) => {
+    test.slow();
+    const hits = [];
+    page.on('request', (r) => { const m = r.url().match(/\/_\/from\/([a-z]+)\/$/); if (m) hits.push(m[1]); });
+    for (const p of ['chains/bitcoin/', 'chains/zcash/share/progress/']) for (const v of [...CODES, 'letter']) {
+      hits.length = 0;
+      await page.goto(u(p) + '?via=' + v).catch(() => {});
+      await expect(page, `${p} ${v}`).toHaveURL(/chains\/(bitcoin\/|zcash\/#d-prog)$/);
+      await page.waitForLoadState('load');
+      if (v !== 'letter') await expect.poll(() => hits.join(), `${p} ${v}`).toBe(v);
+      await page.waitForTimeout(250);
+      expect(hits, `${p} ${v}`).toEqual(v === 'letter' ? [] : [v]);
+    }
+    for (const v of CODES) expect((await request.get(baseURL.replace(/zh\/$/, '') + `_/from/${v}/`)).status(), v).toBe(200);
+  });
+
+
   for (const [p, to] of LEADS) test(`/${p} hands it on: counted once, and the reader lands where the address says`, async ({ page, u }) => {
     test.slow();
     const hits = [];

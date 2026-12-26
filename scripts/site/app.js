@@ -6955,11 +6955,16 @@ function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counte
    menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
    marker pages scripts/build_site.py writes (MADE_STYLES × MADE_KINDS) */
 const made = (style, kind) => hit(`made/${style}/${kind}`);
+/* 0.7.45: the one list of places a link can say it came from (?via=…). A new one is a word here and nothing else: scripts/build_site.py reads
+   this line for the marker pages (/_/from/<word>/) and for the pages that only lead on. x, tg, linkedin: where it was posted; mail: a letter
+   before 27 December 2026; research, author, team: letters to researchers, authors, small teams; news: newsletters; xtag, xreply: posts on X
+   that name an account, and replies */
+const VIA = ["x", "tg", "mail", "linkedin", "research", "author", "team", "news", "xtag", "xreply"];
 function arrivals() {
   if (PRE) return;
   const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
   let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) { r = ""; }
-  const from = ["x", "tg", "mail", "linkedin"].includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
+  const from = VIA.includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
   if (from) hit(`from/${from}`);
   if (s) { q.delete("via"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
 }
