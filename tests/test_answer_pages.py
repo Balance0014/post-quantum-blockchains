@@ -234,7 +234,8 @@ class AnswerPages(unittest.TestCase):
                     for li in items:
                         self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
                 qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
-                self.assertIn('Compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
+                why = next(r['conformance'][lang] for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if c['id'] == 'q-bitx' for r in c['sig_sets'] if r.get('conformance'))
+                self.assertIn(why.lower(), text_of(qb).lower(), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
                     li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')

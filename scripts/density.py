@@ -34,7 +34,8 @@ BLOCK = {'p', 'li', 'dd', 'dt', 'figcaption', 'blockquote', 'h1', 'h2', 'h3', 'h
          'header', 'footer', 'aside', 'details', 'figure', 'br'}
 EXPLAIN = {'p', 'li', 'dd', 'figcaption', 'blockquote'}  # blocks that count as explanations (not headings, labels or buttons)
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'table', 'nav', 'button', 'select', 'textarea', 'label', 'head', 'pre', 'code'}
-SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli'}
+SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli',
+              'own'}  # own: "(the project's own word)" after a row of the timeline, a label (0.7.45)
 WM_CLASS = {'crd', 'wm', 'svg-wm'}  # the credit/watermark line under a figure or card: left out of the phrase check
 MIN_PHRASE = {'zh': 10, 'en': 30}
 # A timeline row's fixed status line, "Status: <status> · Source ↗" (app.js tlItem), is the same template on every row, so
@@ -174,6 +175,10 @@ DATE_ONLY = re.compile(r'(?:(?:[于在]|截至)\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{
 # sentence written twice. Only a short name after the date is let through.
 DATE_NAME = re.compile(r'\d{4}-\d{2}-\d{2}\s*[^\s\d，。；：、,.;:]{1,6}')
 
+# 0.7.45: what opens the details of a timeline row ("Proposal (Not counted as a milestone) · Status: Draft;"), a row's two links, and the
+# signature that begins a chain's line on a page of many chains are labels: the same one on two rows is not a sentence written twice. Whole matches only.
+ROW_LABEL = re.compile(r"[^·；;。]{2,50} · (?:Status: |状态：)[^；;。]{1,50}[；;]|(?:Source|出处) ↗ (?:Archived|存档) ↗|(?:Mainnet: |主网：)[^；;。]{1,40}[；;]")
+
 
 def repeated_phrases(blocks, n, kinds=None):
     """Phrases of n or more characters that appear in two or more different blocks of the page (the same fact written
@@ -264,7 +269,7 @@ def check_page(path, lang):
     # the "who" line of a post is a label (see the note above), so it is left out here too
     sents = collections.Counter(s for _, t, _, kind in p.out if kind not in LABEL and not is_template_row(t, lang)
                                 for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
-    repeated = [(s, n) for s, n in sents.items() if n > 1 and not DATE_NAME.fullmatch(s.strip())]
+    repeated = [(s, n) for s, n in sents.items() if n > 1 and not DATE_NAME.fullmatch(s.strip()) and not ROW_LABEL.fullmatch(s.strip())]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
     words = JUDGE_ZH if lang == 'zh' else JUDGE_EN
     text = '\n'.join(blocks)
