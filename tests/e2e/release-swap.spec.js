@@ -14,7 +14,6 @@ const MODES = ['copy'].concat(OLD_PORT ? ['older build'] : []);
 const NEWV = 'e2e0new0v1';
 const EXTRA = 'Zzzquantumcoin';
 
-const appRan = (page) => page.waitForFunction(() => document.documentElement.getAttribute('data-app') === 'ready', null, { timeout: 30000 }); // a shortcut works once app.js has run
 const ready = (page) => page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
 const vOf = (html) => (html.match(/assets\/app\.js\?v=([0-9a-f]+)/) || [])[1];
 const ours = (e) => !/\/og\/|fonts\.g/.test(e);
@@ -66,7 +65,6 @@ for (const mode of MODES) {
       // the old page asks for its late file: it gets the new one and still works
       // (an older real build may not have the search dialog yet, so the late file is only checked with the copy)
       if (rel.extra) {
-        await appRan(page);
         await page.keyboard.press('ControlOrMeta+KeyK');
         await expect(page.locator('#fd')).toBeVisible();
         await page.locator('#fd-q').fill(EXTRA);
@@ -89,7 +87,6 @@ for (const mode of MODES) {
       await expect(page.locator('#pq-saved, button:has-text("Try again"), button:has-text("再试一次")')).toHaveCount(0);
       await page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached' });
       if (rel.extra) {
-        await appRan(page);
         await page.keyboard.press('ControlOrMeta+KeyK');
         await expect(page.locator('#fd')).toBeVisible();
         await page.keyboard.press('Escape');
