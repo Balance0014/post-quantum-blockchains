@@ -526,8 +526,8 @@
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place with Bramble (its docs say not for mainnet funds yet); none has a published audit. Other accounts stay classical until moved.",
-   "zh": "选用方式是部署抗量子账户并把资金转过去，或用 Bramble 钱包原地升级（它自己写着先别用于主网资金）；都没有公开审计。其他账户在转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading an account made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Other accounts stay classical until moved.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或把 Bramble 里新建的账户原地升级（它自己写着先别用于主网资金）；都没有公开审计。其他账户在转走资金前仍用传统密钥。"
   },
   "stage": 4,
   "answer": {
@@ -964,13 +964,18 @@
    },
    {
     "k": "past",
-    "en": "The plan makes MWEB exit-only if there is credible evidence of a quantum threat. Amounts sent before then stay hidden (draft LIP-0003); amounts moved out later become public.",
-    "zh": "按计划，有可信的量子威胁证据时，MWEB 改为只出不进。在那之前转过的金额仍然隐藏（LIP-0003 草案）。之后再转出 MWEB，金额会公开。",
+    "en": "On credible evidence of a threat, MWEB goes exit-only; amounts moved out become public. Draft LIP-0003 expects earlier amounts to stay hidden. But each is also under elliptic-curve encryption (LIP-0004), so that is not certain.",
+    "zh": "有可信的威胁证据时，MWEB 改为只出不进，转出的金额会公开。之前的金额，LIP-0003 草案认为仍然隐藏。但每笔金额还用椭圆曲线密钥加密存了一份（LIP-0004），所以说不准。",
     "src": [
      {
       "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki",
       "en": "LIP-0003 (draft)",
       "zh": "LIP-0003（草案）"
+     },
+     {
+      "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0004.mediawiki",
+      "en": "LIP-0004",
+      "zh": "LIP-0004"
      },
      {
       "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
@@ -991,8 +996,8 @@
    "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或有客户端在以太经典上实现 ECIP-1133。"
   },
   "action": {
-   "en": "Nothing to do now. A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
-   "zh": "现在不用做什么。第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+   "en": "Nothing to do now. skinnyCAT, a demo contract, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+   "zh": "现在不用做什么。演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
   },
   "stage": 2,
   "answer": {
@@ -1050,8 +1055,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Addresses carry Schnorr keys; post-quantum code is still in development, not on mainnet.",
-   "zh": "地址用 Schnorr 公钥；抗量子代码还在开发中，主网没有启用。"
+   "en": "Addresses carry Schnorr keys; post-quantum code is being tried on a public testnet, not on mainnet.",
+   "zh": "地址用 Schnorr 公钥；抗量子代码正在公开测试网上试，主网没有启用。"
   },
   "signs": {
    "en": "Schnorr",
@@ -1082,7 +1087,7 @@
      {
       "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
       "en": "Ori Newman, Kaspa core developer, 13 Dec 2026",
-      "zh": "Kaspa 核心开发者 Ori Newman，2026-12-13"
+      "zh": "Ori Newman 的路线图，2026-12-13"
      }
     ]
    }
@@ -1380,8 +1385,8 @@
    "zh": "关注 TON Core 称将公布的钱包合约和共识路线图，以及能校验抗量子签名的 TVM 指令：PR #2671 提出了 ML-DSA-44 的指令，尚未合并。"
   },
   "action": {
-   "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
-   "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
+   "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, in Gram Wallet or My Wallet. They cannot move or recover coins yet. Wallets never activated, and Telegram's own wallet, need nothing. The keys come from your recovery phrase, so keep it private.",
+   "zh": "如果你的 TON 钱包在链上用过，TON Core 建议在 Gram Wallet 或 My Wallet 里给每个账户登记备用密钥；现在还不能靠它转账或找回。没激活过的钱包和 Telegram 自带钱包不用做。密钥出自同一组助记词，要保管好。"
   },
   "stage": 2,
   "answer": {
@@ -1403,8 +1408,8 @@
    "zh": "Slush 钱包的正式版，计划 2027 年 1 月发布，受支持类型的新钱包默认用抗量子地址。"
   },
   "action": {
-   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Check that your tools can sign with ML-DSA-65.",
-   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；先确认工具支持 ML-DSA-65。"
+   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
+   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
   },
   "stage": 4,
   "answer": {
@@ -1772,12 +1777,12 @@
  },
  "x-layer": {
   "today": {
-   "en": "Accounts still sign with ECDSA. The post-quantum signature checks are for contracts; they are switched on in the testnet and, since 23 December 2026, on mainnet. A holder cannot sign a transfer with them.",
-   "zh": "账户仍用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。持币人不能用它给转账签名。"
+   "en": "Ordinary accounts sign with ECDSA. The post-quantum signature checks are for contracts; they are on in the testnet and, since 23 December 2026, on mainnet. OKX's CEO says anyone can now create a post-quantum wallet on X Layer with OKX Wallet; we have not confirmed one on chain.",
+   "zh": "普通账户用 ECDSA 签名。抗量子验签功能是给合约用的：测试网已打开，主网自 2026-12-23 起也已打开。OKX 的 CEO 说，现在可以用 OKX 钱包在 X Layer 建抗量子钱包；我们还没在链上核实到。"
   },
   "signal": {
-   "en": "Watch for accounts on the testnet that sign with a post-quantum key. OKX aimed to test them by 23 December 2026; we have found none yet.",
-   "zh": "关注测试网上能用抗量子密钥签名的账户。OKX 原定 2026-12-23 前测试，目前还没找到。"
+   "en": "Watch for accounts that sign with a post-quantum key. OKX Wallet says the explorer will label them; we have found none yet.",
+   "zh": "关注能用抗量子密钥签名的账户。OKX 钱包说区块浏览器会给它们打标签，目前还没找到。"
   },
   "action": {
    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
@@ -1785,16 +1790,16 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Contracts can check post-quantum signatures; accounts still sign with ECDSA.",
-   "zh": "合约能验证抗量子签名，账户仍用 ECDSA 签名。"
+   "en": "Contracts can check post-quantum signatures; ordinary accounts sign with ECDSA.",
+   "zh": "合约能验证抗量子签名，普通账户用 ECDSA 签名。"
   },
   "signs": {
    "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
    "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
   },
   "when": {
-   "en": "OKX's target for testnet account tests, 15 to 23 Dec 2026, passed with no public result. Mainnet: to be confirmed.",
-   "zh": "OKX 目标是 12 月 15 至 23 日在测试网试账户，时间已过，没公布结果；主网待定。"
+   "en": "OKX's CEO says you can make a post-quantum wallet now; we have not confirmed it. No date for existing accounts.",
+   "zh": "OKX 的 CEO 说现在能建抗量子钱包，我们还没核实到；现有账户升级没有日期。"
   }
  },
  "bitway": {

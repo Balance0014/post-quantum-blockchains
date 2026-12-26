@@ -42,8 +42,8 @@
    "Rollup": {
     "zh": "二层 Rollup",
     "en": "Layer 2 rollup",
-    "def_zh": "二层网络：排序器给交易排序，由底层链（多为以太坊）确认。",
-    "def_en": "A layer 2: a sequencer orders transactions and an underlying chain, usually Ethereum, confirms them."
+    "def_zh": "二层网络：排序器给交易排序，由它下面的那条链确认。",
+    "def_en": "A layer 2: a sequencer orders transactions and the chain beneath it confirms them."
    },
    "Hybrid": {
     "zh": "混合（PoW + PoS）",
@@ -2162,11 +2162,11 @@
   },
   "bitway": {
    "consensus": "PoS",
-   "consensus_detail": "Cosmos SDK / Tendermint (CometBFT) chain bitway-1 with delegated-stake validator set (staking module, max_validators 100)",
-   "supply_cap": null,
-   "issuance": "inflationary",
+   "consensus_detail": "Cosmos SDK / Tendermint (CometBFT) chain bitway-1 with delegated-stake validator set (staking module)",
+   "supply_cap": 10000000000,
+   "issuance": "fixed-supply",
    "burn": false,
-   "issuance_detail": "Mainnet genesis enables the Cosmos SDK mint module with annual inflation between 2% and 20% and no supply cap. Only penalties and deposits of vetoed proposals are burned.",
+   "issuance_detail": "BTW as people hold it is a token on BNB Chain: 10 billion were minted when the contract was created, and the contract has no way to mint more. Bitway's own chain, bitway-1, has a separate coin: its genesis sets 2% to 20% yearly inflation and no cap.",
    "evidence": [
     {
      "field": "consensus",
@@ -2179,31 +2179,36 @@
      "quote": "A validator's stake is slashed if they become unavailable or sign blocks at the same height."
     },
     {
-     "field": "consensus",
-     "url": "https://github.com/bitwaylabs/networks/raw/main/mainnet/bitway-1/genesis.tar.gz",
-     "quote": "\"max_validators\": 100"
+     "field": "burn",
+     "url": "https://github.com/bitwaylabs/bitway/blob/b754361198fc64fbecd4e7bb461213de5876d8fe/x/btcbridge/ante/fee_sponsorship.go#L93",
+     "quote": "err := authante.DeductFees(fsd.bankKeeper, ctx, sponsorAccount, fee)"
     },
     {
      "field": "supply_cap",
-     "url": "https://github.com/bitwaylabs/networks/raw/main/mainnet/bitway-1/genesis.tar.gz",
-     "quote": "\"inflation_min\": \"0.020000000000000000\""
+     "url": "https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+     "quote": "totalSupply() read from BNB Chain on 2026-12-25: 10,000,000,000 BTW"
+    },
+    {
+     "field": "issuance",
+     "url": "https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+     "quote": "totalSupply() read from BNB Chain on 2026-12-25: 10,000,000,000 BTW"
+    },
+    {
+     "field": "issuance",
+     "url": "https://sourcify.dev/server/v2/contract/56/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa?fields=sources",
+     "quote": "_mint(owner, totalSupply);"
     },
     {
      "field": "issuance",
      "url": "https://github.com/bitwaylabs/networks/raw/main/mainnet/bitway-1/genesis.tar.gz",
-     "quote": "\"inflation_max\": \"0.200000000000000000\""
-    },
-    {
-     "field": "burn",
-     "url": "https://github.com/bitwaylabs/bitway/blob/b754361198fc64fbecd4e7bb461213de5876d8fe/x/btcbridge/ante/fee_sponsorship.go#L93",
-     "quote": "err := authante.DeductFees(fsd.bankKeeper, ctx, sponsorAccount, fee)"
+     "quote": "\"inflation_min\": \"0.020000000000000000\", \"inflation_max\": \"0.200000000000000000\""
     }
    ],
-   "disagreement": "CoinGecko lists 10B total/max supply for BTW; the bitway-1 genesis holds about 1.04B ubtw-denominated coins and a live node reported about 1.12B, with inflation uncapped. docs.bitway.com BTW page states no supply figure and describes BTW as BEP20/ERC20 token, so the relation to the native coin is unclear.",
    "basis": "fetched",
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-25",
    "total_supply_coingecko": 10000000000.0,
-   "name": "Bitway"
+   "name": "Bitway",
+   "disagreement": "The BNB Chain contract and CoinGecko agree on 10B BTW, minted once. The bitway-1 genesis holds about 1.04B ubtw-denominated coins, with 2-20% yearly inflation and no cap: that is the coin of Bitway's own chain, not the token people hold."
   },
   "pearl": {
    "consensus": "PoW",
@@ -2681,8 +2686,8 @@
    "consensus_detail": "Proof-of-stake validators (Delivery layer and Bttc block producers) staking BTT",
    "supply_cap": 990000000000000,
    "issuance": "fixed-supply",
-   "burn": false,
-   "issuance_detail": "The BTTC whitepaper: BTT has a fixed issuance; after the 1:1,000 redenomination the total supply is 990,000,000,000,000.",
+   "burn": true,
+   "issuance_detail": "The BTTC whitepaper: BTT has a fixed issuance; after the 1:1,000 redenomination the total supply is 990,000,000,000,000. BitTorrent also buys BTT back with its revenue and burns it: about 21.6 trillion BTT, 2.18% of the supply, in the first round on 16 October 2026.",
    "evidence": [
     {
      "field": "consensus",
@@ -2706,12 +2711,17 @@
     },
     {
      "field": "burn",
-     "url": "https://github.com/bttcprotocol/bttc-docs/blob/2acf905929f55a267898198035923d9194138704/docs/validator/core-components/transaction-fees.md",
-     "quote": "The remaining transaction fees flow through the same funnel as the rewards which get shared among all validators working at the Delivery layer."
+     "url": "https://www.bittorrent.com/btt/buyback-burn/",
+     "quote": "BTT buybacks are funded by the overall revenue of the BTT decentralized system, repurchasing BTT continuously over the long term and completing burns on a regular schedule."
+    },
+    {
+     "field": "burn",
+     "url": "https://tronscan.org/#/transaction/4d9596617780e329bbd4e644ee0dffd780ec4cf3749f324d03eb98157eb04ae5",
+     "quote": "21,621,611,510,729.6 BTT"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-25",
    "name": "BitTorrent Chain"
   },
   "bitcoin-sv": {

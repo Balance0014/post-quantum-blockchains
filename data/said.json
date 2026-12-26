@@ -4,7 +4,7 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 11,
+   "steps": 12,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -45,7 +45,7 @@
   "bnb-chain": {
    "stage": 2,
    "newest": "2026-12-24",
-   "steps": 13,
+   "steps": 14,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -82,8 +82,8 @@
   "solana": {
    "stage": 3,
    "newest": "2026-12-24",
-   "steps": 13,
-   "checked": "2026-12-25",
+   "steps": 16,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -119,7 +119,7 @@
   "ethereum": {
    "stage": 3,
    "newest": "2026-12-23",
-   "steps": 26,
+   "steps": 27,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -157,7 +157,7 @@
   "xrp-ledger": {
    "stage": 3,
    "newest": "2026-12-23",
-   "steps": 9,
+   "steps": 10,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -269,7 +269,7 @@
    "stage": 4,
    "newest": "2026-12-22",
    "steps": 11,
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -319,8 +319,8 @@
   "aptos": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 11,
-   "checked": "2026-12-25",
+   "steps": 12,
+   "checked": "2026-12-26",
    "rows": [
     {
      "said": {
@@ -394,8 +394,8 @@
   },
   "dash": {
    "stage": 1,
-   "newest": "2026-12-24",
-   "steps": 11,
+   "newest": "2026-12-25",
+   "steps": 12,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -422,9 +422,9 @@
      },
      "found": {
       "k": "plan",
-      "zh": "只预留了地址开头 dash1x；定义它的提案还没有合并。",
-      "en": "Only the prefix dash1x is reserved. The proposals are still open.",
-      "url": "https://github.com/dashpay/dips/pull/208",
+      "zh": "花费规则已合入，没有启用；定义新地址的提案还没有合并。",
+      "en": "The spending rules are merged but switched off. The address proposal is still open.",
+      "url": "https://github.com/dashpay/dash/pull/8421",
       "until": "2027-02-28"
      }
     },
@@ -437,8 +437,8 @@
      },
      "found": {
       "k": "off",
-      "zh": "12 月 18 日合入；还没有地方用到，也没有发布。",
-      "en": "Merged on 18 December. Nothing uses them, and none is released.",
+      "zh": "12 月 18 日合入；没有启用，也没有发布。",
+      "en": "Merged on 18 December. Not switched on, and not in a release.",
       "url": "https://github.com/dashpay/dash/pull/8419"
      }
     }

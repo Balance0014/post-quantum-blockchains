@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.42",
+ "about": "Events of 2022 to 2026 that outside outlets had reported and our timelines lacked; each was read at its source. Written by hand, not by the patrol.",
+ "title": {
+  "en": "Events our timelines had missed: {n} chains",
+  "zh": "进展里漏记的事：补了 {n} 条链"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "four missing events added",
+    "zh": "补上 4 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 12 July 2025: Jameson Lopp first posted the plan that became BIP-361.",
+     "zh": "补上 2025-07-12：Jameson Lopp 第一次公开后来成为 BIP-361 的方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 8 December 2025: Blockstream Research's comparison of hash-based signatures for Bitcoin.",
+     "zh": "补上 2025-12-08：Blockstream Research 对比特币哈希签名的比较。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 16 February 2026: two spends signed with SHRINCS on Liquid, Blockstream's sidechain of Bitcoin.",
+     "zh": "补上 2026-02-16：在比特币侧链 Liquid 上，用 SHRINCS 签名花出的两笔币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 12 May 2026: Blockstream Research's sketch of OP_CHECKSHRINCS.",
+     "zh": "补上 2026-05-12：Blockstream Research 对操作码 OP_CHECKSHRINCS 的设想。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 July 2025: Justin Drake's \"lean Ethereum\", which names the quantum threat as a reason for hash-based cryptography.",
+     "zh": "补上 2025-07-31：Justin Drake 的「lean Ethereum」，写明改用哈希密码的理由之一是量子威胁。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "three missing events added",
+    "zh": "补上 3 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 January 2025: Blueshift's Winternitz Vault, a third-party contract.",
+     "zh": "补上 2025-01-03：第三方团队 Blueshift 的 Winternitz Vault 合约。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 16 December 2025: Project Eleven's prototype test network with post-quantum signatures.",
+     "zh": "补上 2025-12-16：Project Eleven 用抗量子签名的测试网原型。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 1 February 2026: SIMD-0461 (Falcon-512 checks for contracts), closed by its author on 17 June.",
+     "zh": "补上 2026-02-01：SIMD-0461（供合约用的 Falcon-512 验签），6 月 17 日由作者关闭。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2025: Dilithium account keys in the code for AlphaNet.",
+     "zh": "补上 2025-12-23：AlphaNet 的代码里有了 Dilithium 账户密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: Jeff Burdges on the state of Polkadot's post-quantum plan.",
+     "zh": "补上 2026-12-04：Jeff Burdges 谈 Polkadot 抗量子计划的现状。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "date of the research step, and three missing events",
+    "zh": "研究这一步的日期，和 3 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Stage 1 is now dated 8 September 2022, the day a core developer opened Research Lab issue #106. We had shown 24 October 2025.",
+     "zh": "到阶段 1 的日期改为 2022-09-08：核心开发者提出研究实验室议题 #106 的那天。此前写的是 2025-10-24。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 31 July 2024: the first draft of Carrot, which keeps payments private from an attacker who can break elliptic curves but does not know the address.",
+     "zh": "补上 2024-07-31：Carrot 第一版草案。攻击者就算能攻破椭圆曲线，不知道地址也看不出付款内容。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 30 March 2026: a change to Carrot that leaves room for a later post-quantum migration.",
+     "zh": "补上 2026-03-30：Carrot 的一处改动，为以后的抗量子迁移留了路。"
+    },
+    {
+     "field": "note",
+     "en": "The note on Carrot no longer says that its quantum property does not count toward the stage: under our rules, work on encryption counts for stages 1 and 2.",
+     "zh": "关于 Carrot 的说明不再写「不计入阶段」：按本站规则，加密方面的工作在第 1、2 阶段是算的。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "testnet date and roadmap",
+    "zh": "测试网日期和路线图"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 July 2026: the public testnet turned on ML-DSA-65 keys at block 257,298,055. The page had no day for this step.",
+     "zh": "补上 2026-07-01：公开测试网在第 257,298,055 个区块启用 ML-DSA-65 密钥。此前这一步没有日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 August 2026: Near One's post-quantum roadmap, with consensus expected by the end of 2027.",
+     "zh": "补上 2026-08-24：Near One 的抗量子路线图，共识预计 2027 年底前做到。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "two missing events added",
+    "zh": "补上 2 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 June 2026: StarkWare's post-quantum roadmap for Starknet.",
+     "zh": "补上 2026-06-30：StarkWare 的 Starknet 抗量子路线图。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 22 July 2026: a mainnet transfer from an account running OpenZeppelin's Falcon-512 code.",
+     "zh": "补上 2026-07-22：用 OpenZeppelin 的 Falcon-512 代码的账户在主网转出的一笔。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 September 2025: the first Falcon-signed payment on mainnet, from a contract account.",
+     "zh": "补上 2025-09-25：主网第一笔用 Falcon 签名的付款，来自合约账户。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 November 2026: the public testnet turned on ML-DSA checks for contracts, 20 days before mainnet.",
+     "zh": "补上 2026-11-03：公开测试网启用合约验证 ML-DSA，比主网早 20 天。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: the official TypeScript kit added SLH-DSA signatures.",
+     "zh": "补上 2026-12-04：官方 TypeScript 开发包加入 SLH-DSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 May 2026: TzEL, a layer 2 for private payments, on a Tezos testnet.",
+     "zh": "补上 2026-05-14：隐私支付二层 TzEL 在 Tezos 测试网上运行。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "two missing events added",
+    "zh": "补上 2 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 July 2025: the developer preview of Quantumroot, a contract vault.",
+     "zh": "补上 2025-07-01：合约金库 Quantumroot 的开发者预览。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 4 December 2026: CHIP-2026-12_PQKM, on moving existing keys, was posted for discussion.",
+     "zh": "补上 2026-12-04：迁移现有密钥的 CHIP-2026-12_PQKM 贴出来讨论。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 December 2026: accounts on the developer network of New L1, a separate chain, can add a post-quantum key.",
+     "zh": "补上 2026-12-14：另一条链 New L1 的开发网上，账户可以加抗量子密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "a missing event added",
+    "zh": "补上 1 件漏记的事"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: Cosmos Labs plans a post-quantum release of its software for Q1 2027.",
+     "zh": "补上 2026-12-21：Cosmos Labs 计划 2027 年第一季度发布抗量子版软件。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "two audits added",
+    "zh": "补上 2 次审计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 3 April 2026: Halborn's audit of QRL's JavaScript signature library.",
+     "zh": "补上 2026-04-03：Halborn 对 QRL 的 JavaScript 签名库的审计。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 4 August 2026: the review by Trail of Bits of the signature library for QRL 2.0.",
+     "zh": "补上 2026-08-04：Trail of Bits 对 QRL 2.0 签名库的审查。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "an audit added",
+    "zh": "补上 1 次审计"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 November 2025: ScaleBit's audit of the SPHINCS+ lock script.",
+     "zh": "补上 2025-11-21：ScaleBit 对 SPHINCS+ 锁定脚本的审计。"
+    }
+   ]
+  },
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "a missing plan added",
+    "zh": "补上 1 件漏记的计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 18 December 2026: DFINITY's founder says the network's own keys will move to a post-quantum plus classical double signature.",
+     "zh": "补上 2026-12-18：DFINITY 创始人说，网络自己的密钥要换成抗量子加传统的双重签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  }
+ ]
+}

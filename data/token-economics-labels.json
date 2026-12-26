@@ -54,8 +54,8 @@
    "zh": "销毁记为未核实：同一份 OKX 公告既说转到销毁地址的 OKB 会被销毁，又说销毁功能已移除；也没有找到关于二层手续费销毁的说法。"
   },
   "bitway": {
-   "en": "CoinGecko shows 10 billion BTW; the chain's genesis holds about 1.04 billion and the one node that answers, stuck since 16 August 2026, reports about 1.12 billion, with no cap on inflation. The official BTW page describes BTW as a BEP-20/ERC-20 token, so how it relates to the native coin is unclear.",
-   "zh": "CoinGecko 显示 100 亿 BTW；链的创世数据约 10.4 亿，唯一响应的节点（2026-08-16 起停住）报告约 11.2 亿，通胀没有上限。官方 BTW 页面把它写成 BEP-20/ERC-20 代币，它和原生币的关系不清楚。"
+   "en": "This is the BTW people hold, a token on BNB Chain. Bitway's own chain has a separate coin: about 1.04 billion at its start, 2% to 20% new coins a year and no cap.",
+   "zh": "这里写的是大家持有的 BTW，它是 BNB Chain 上的代币。Bitway 自己的链另有一种币：创世时约 10.4 亿枚，每年增发 2% 到 20%，没有上限。"
   },
   "minima": {
    "en": "Burning is left unverified: the whitepaper describes a burn that users choose to make, not a standing protocol rule.",
