@@ -19950,8 +19950,8 @@
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
-     "name": "The Sui Foundation puts dates on what is left: Slush with post-quantum addresses by default for new wallets of the supported types in January 2027, block and checkpoint signatures by validators in February, and accounts opened with a Google or Apple login in the first quarter.",
-     "zh": "Sui 基金会给剩下几步定了日期：2027 年 1 月，Slush 里受支持类型的新钱包默认用抗量子地址；2 月，换掉验证者给区块和检查点签的名；第一季度，处理用谷歌、苹果账号登录的账户。",
+     "name": "The Sui Foundation puts dates on what is left: the public Slush wallet in January 2027, validators' signatures on blocks and checkpoints in February, and accounts opened with a Google or Apple login in the first quarter.",
+     "zh": "Sui 基金会给剩下几步定了日期：Slush 钱包正式版2027 年 1 月出；验证者给区块和检查点签的名，2 月换掉；用谷歌、苹果账号登录的账户，第一季度处理。",
      "status": {
       "en": "Plan; the dates are the team's own targets",
       "zh": "计划；日期是团队自己的目标"
@@ -19962,7 +19962,7 @@
      "pq": "core",
      "news": {
       "en": "Sui dated its next quantum-resistant steps: new Slush wallets by default in January 2027, validators' signatures in February.",
-      "zh": "Sui 公布后面几步的日期：2027 年 1 月 Slush 新钱包默认抗量子，2 月换验证者签名。"
+      "zh": "Sui 公布后面几步的日期：Slush 新钱包 1 月起默认抗量子，验证者签名 2 月换掉。"
      }
     },
     {
@@ -25906,11 +25906,11 @@
    "latest_step": {
     "date": "2026-11-13",
     "text": "Qbit Core v1.0.1 repairs the encryption of wallets. A wallet encrypted with v1.0.0 may have kept some private keys unencrypted; after the update, unlocking it once encrypts them. Copies made before that can still be read without the passphrase.",
-    "zh": "Qbit Core v1.0.1 修复钱包加密：用 v1.0.0 加密的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
+    "zh": "Qbit Core v1.0.1 修复钱包加密：在 v1.0.0 里设过密码的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
     "pq": "usability",
     "news": {
-     "en": "Quantum-resistant Qbit fixed its wallet: one encrypted with v1.0.0 may hold unencrypted private keys. Update, unlock it once and back it up again.",
-     "zh": "抗量子链 Qbit 修复钱包：用 v1.0.0 加密的钱包可能留有未加密的私钥。请升级、解锁一次，再重新备份。"
+     "en": "Quantum-resistant Qbit repaired its wallet encryption: the first version could leave some private keys readable without the passphrase.",
+     "zh": "抗量子链 Qbit 修复钱包加密：第一版可能让一部分私钥不用密码就能读到。"
     }
    },
    "milestones": [
@@ -25976,7 +25976,7 @@
      "type": "wallet",
      "grade": "primary",
      "name": "Qbit Core v1.0.1 repairs the encryption of wallets. A wallet encrypted with v1.0.0 may have kept some private keys unencrypted; after the update, unlocking it once encrypts them. Copies made before that can still be read without the passphrase.",
-     "zh": "Qbit Core v1.0.1 修复钱包加密：用 v1.0.0 加密的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
+     "zh": "Qbit Core v1.0.1 修复钱包加密：在 v1.0.0 里设过密码的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
      "status": {
       "en": "Released; no consensus change",
       "zh": "已发布；共识规则没有改"
@@ -25985,8 +25985,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Quantum-resistant Qbit fixed its wallet: one encrypted with v1.0.0 may hold unencrypted private keys. Update, unlock it once and back it up again.",
-      "zh": "抗量子链 Qbit 修复钱包：用 v1.0.0 加密的钱包可能留有未加密的私钥。请升级、解锁一次，再重新备份。"
+      "en": "Quantum-resistant Qbit repaired its wallet encryption: the first version could leave some private keys readable without the passphrase.",
+      "zh": "抗量子链 Qbit 修复钱包加密：第一版可能让一部分私钥不用密码就能读到。"
      }
     }
    ],
