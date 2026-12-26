@@ -4790,9 +4790,9 @@ def main():
                + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a'], TEXT['en']['fail_old']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">' + STRAY_JS +
+        '<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'  # the theme's script first, as on page.html
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
-        + fail_script(nf_fail, base, '/404/') +
+        + STRAY_JS + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         + font_css(base) +
         f'<style>{nf_crit}</style><noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
