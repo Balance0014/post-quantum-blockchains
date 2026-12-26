@@ -2564,10 +2564,10 @@
     "url": "https://docs.syscoin.org/docs/architecture/post-quantum"
    },
    "now": {
-    "date": "2026-08-19",
-    "url": "https://github.com/syscoin/syscoin/pull/609",
-    "en": "Developers opened code for post-quantum ChainLocks; SHRINCS payments followed in a second pull request. Neither is merged or activated.",
-    "zh": "开发者提交抗量子 ChainLocks 的代码，后来又提交了 SHRINCS 支付。都没有合并，也没有启用。"
+    "date": "2026-06-15",
+    "url": "https://github.com/syscoin/zksync-os-server/pull/258",
+    "en": "Developers published an SLH-DSA validator contract for smart accounts, then code for post-quantum ChainLocks and SHRINCS payments. The contract is on test networks; the rest is not merged.",
+    "zh": "开发者先公开了供智能账户用的 SLH-DSA 验签合约，后来又提交抗量子 ChainLocks 和 SHRINCS 支付的代码。合约在测试网上，其余都没合并。"
    }
   },
   "firo": {
@@ -2607,10 +2607,10 @@
   },
   "nexa": {
    "now": {
-    "date": "2026-01-12",
-    "url": "https://forum.nexa.org/t/quantum-threats-to-blockchain-security-and-the-nexa-post-quantum-migration-strategy/1644",
-    "en": "Nexa published a migration strategy built around Falcon. Its roadmap plans testnet first, then mainnet in 2027; no transaction can use Falcon yet.",
-    "zh": "Nexa 公布以 Falcon 为主的迁移策略。路线图计划先上测试网，2027 年上主网；还没有交易能用 Falcon。"
+    "date": "2023-01-02",
+    "url": "https://gitlab.com/nexa/nexa/-/merge_requests/172",
+    "en": "A core developer opened code that links a Falcon-512 library into the node. A 2026 strategy plans Falcon on testnet first, then mainnet in 2027; no transaction can use it yet.",
+    "zh": "核心开发者提交代码，把 Falcon-512 库接进节点。2026 年的迁移策略计划先上测试网，2027 年上主网；还没有交易能用 Falcon。"
    },
    "need": {
     "en": "A published specification for transactions signed with Falcon",

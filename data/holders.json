@@ -287,8 +287,8 @@
    "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
   },
   "action": {
-   "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
-   "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
+   "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
+   "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出，攻击手段有进展还可能提前，别拖到最后一天。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
   },
   "stage": 4,
   "answer": {
@@ -442,8 +442,8 @@
   "asks": [
    {
     "k": "exposed",
-    "en": "To anyone who has your address, yes. A quantum computer could work out the wallet seed from it.",
-    "zh": "谁有你的地址，谁就看得到。量子计算机可以从地址算出钱包种子。",
+    "en": "To anyone who has your address, yes. A quantum computer could work out the wallet's private keys from it.",
+    "zh": "谁有你的地址，谁就看得到。量子计算机可以从地址算出钱包的私钥。",
     "src": [
      {
       "url": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
@@ -549,8 +549,8 @@
    "zh": "关注计划 1 月发布的主网版本，它会带来 ML-DSA 和 Falcon-512 账户。"
   },
   "action": {
-   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the phone would sign in its place.",
-   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词；每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由手机签名，Ledger 不再保护这个账户。"
+   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the phone would sign in its place. Do not close out a rekeyed account: closing erases the change. If the address is funded again, the old Ed25519 key controls it.",
+   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词；每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由手机签名，Ledger 不再保护这个账户。换过密钥的账户不要清空关闭：一关闭，换密钥的记录就没了。以后再往这个地址转钱，又由原来的 Ed25519 密钥控制。"
   },
   "stage": 4,
   "answer": {
@@ -572,8 +572,8 @@
    "zh": "关注抗量子锁定成为默认；目前普通 secp256k1 地址里的币不会自动切换。"
   },
   "action": {
-   "en": "Optional. To switch, send CKB to a SPHINCS+ (SLH-DSA) address, for example with Quantum Purse, a third-party wallet. It has its own backup phrase of 36 to 72 words, so back that up too. Its makers know of no proper hardware wallet for SPHINCS+ yet. Coins at ordinary secp256k1 addresses do not switch by themselves.",
-   "zh": "可换可不换。要换，就把 CKB 转到 SPHINCS+（即 SLH-DSA）地址，可用第三方钱包 Quantum Purse。它另有一套 36 到 72 个词的助记词，要单独备份；它的说明里写，还没有合适的 SPHINCS+ 硬件钱包。普通 secp256k1 地址里的币不会自动切换。"
+   "en": "Optional. To switch, send CKB to a SPHINCS+ (SLH-DSA) address, for example with Quantum Purse, a third-party wallet. It has its own backup phrase of 36 to 72 words, so back that up too. Restored on a new device, it shows only the first account; add the others by hand. Its makers know of no proper hardware wallet for SPHINCS+ yet. Coins at ordinary secp256k1 addresses do not switch by themselves.",
+   "zh": "可换可不换。要换，就把 CKB 转到 SPHINCS+（即 SLH-DSA）地址，可用第三方钱包 Quantum Purse。它另有一套 36 到 72 个词的助记词，要单独备份；在新设备上恢复，只会出现第一个账户，其余的要手动加回来；它的说明里写，还没有合适的 SPHINCS+ 硬件钱包。普通 secp256k1 地址里的币不会自动切换。"
   },
   "stage": 4,
   "answer": {
@@ -618,8 +618,8 @@
    "zh": "关注权益证明版节点的代码，目前还没有公开；Mochimo 说签名仍用 WOTS+。"
   },
   "action": {
-   "en": "Nothing to move: Mochimo has signed with WOTS+ since the 2018 launch, so there are no classical-key coins.",
-   "zh": "没有需要迁移的币：Mochimo 自 2018 年上线起就用 WOTS+ 签名，没有传统密钥下的币。"
+   "en": "Nothing to move: Mochimo has signed with WOTS+ since the 2018 launch, so there are no classical-key coins. Phrases are not shared between wallets. One from another Mochimo wallet can open an empty wallet with no error. Do not pay from two devices with the same phrase at once: a one-time key would sign twice.",
+   "zh": "没有需要迁移的币：Mochimo 自 2018 年上线起就用 WOTS+ 签名，没有传统密钥下的币。各个 Mochimo 钱包的助记词不通用。填了别的钱包的，可能打开一个空钱包，也不报错。同一组助记词装在两台设备上时，不要同时付款：一次性密钥会签两次。"
   },
   "stage": 5,
   "answer": {
@@ -641,8 +641,8 @@
    "zh": "关注 QRL 2.0 候选版 RC1 的正式宣布，以及之后的主网：它将改用 ML-DSA 和权益证明，项目方称上线取决于审计。"
   },
   "action": {
-   "en": "Nothing to move now. Once the QRL 2.0 mainnet opens (no date yet), coins are to be moved to it through a smart contract. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
-   "zh": "现在不用动。等 QRL 2.0 主网上线（还没有日期），币要通过智能合约转到 2.0。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
+   "en": "Nothing to move now. Once the QRL 2.0 mainnet opens (no date yet), coins are to be moved to it through a smart contract. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you. An address can sign only a set number of times: 1,024 by default, 256 on a Ledger. Move your coins out before the last one, or what is left is lost.",
+   "zh": "现在不用动。等 QRL 2.0 主网上线（还没有日期），币要通过智能合约转到 2.0。每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。一个地址能签的次数是固定的（默认 1,024 次，Ledger 上 256 次）。用完之前要把币转走，剩下的会永远取不出来。"
   },
   "stage": 5,
   "answer": {
@@ -664,8 +664,8 @@
    "zh": "1.0.0 稳定版已发布，升级代码里的 ML-DSA 仍未启用；关注是否启用。"
   },
   "action": {
-   "en": "Nothing to move: Tidecoin has signed with Falcon-512 since its 2020 genesis, so there are no classical-key coins. An exported master seed can spend its coins but is not a full backup: keep using the wallet backup. After restoring an encrypted backup, the first scan may miss payments, so rescan as the release notes say.",
-   "zh": "没有需要迁移的币：Tidecoin 自 2020 年创世起就用 Falcon-512 签名，没有传统密钥下的币。导出的主种子能动用它名下的币，但不是完整备份，钱包备份仍要照做。从加密备份恢复后，第一次扫描可能漏掉付款，要照发布说明重新扫描。"
+   "en": "Nothing to move: Tidecoin has signed with Falcon-512 since its 2020 genesis, so there are no classical-key coins. An exported master seed can spend its coins but is not a full backup: keep using the wallet backup. After restoring an encrypted backup, the first scan may miss payments, so rescan as the release notes say. Encrypting a wallet gives it a new seed, so make a new backup right after.",
+   "zh": "没有需要迁移的币：Tidecoin 自 2020 年创世起就用 Falcon-512 签名，没有传统密钥下的币。导出的主种子能动用它名下的币，但不是完整备份，钱包备份仍要照做。从加密备份恢复后，第一次扫描可能漏掉付款，要照发布说明重新扫描。给钱包加密会换上新种子，加密后要马上重新备份。"
   },
   "stage": 5,
   "answer": {
@@ -756,8 +756,8 @@
    "zh": "关注下一次硬分叉：它会换上新版 Triton VM，修复 2026-12-07 通报的可靠性漏洞。"
   },
   "action": {
-   "en": "No keys to change, but send with desktop wallet 4.3.0 or later: older versions cannot send since 24 September 2026. Coins from before the fork of 18 June 2026 show their amount when spent, and any left over could one day become unspendable. “Elliptic curve hybrid” addresses encrypt payment notifications with an elliptic-curve key: that affects privacy, not spending.",
-   "zh": "不用换密钥，但电脑钱包要用 4.3.0 或更新的版本：2026-09-24 起旧版本发不出币。2026-06-18 分叉之前的币，花费时会公开金额；一直不动的，以后可能花不出去。「椭圆曲线混合」地址用椭圆曲线密钥加密付款通知，这影响隐私，不影响花费。"
+   "en": "No keys to change, but send with desktop wallet 4.3.0 or later: older versions cannot send since 24 September 2026. Coins from before the fork of 18 June 2026 show their amount when spent, and any left over could one day become unspendable. “Elliptic curve hybrid” addresses encrypt payment notifications with an elliptic-curve key: that affects privacy, not spending. Payments can also be taken with the notice sent outside the chain (off by default). The phrase alone cannot restore those, so back up the wallet data too.",
+   "zh": "不用换密钥，但电脑钱包要用 4.3.0 或更新的版本：2026-09-24 起旧版本发不出币。2026-06-18 分叉之前的币，花费时会公开金额；一直不动的，以后可能花不出去。「椭圆曲线混合」地址用椭圆曲线密钥加密付款通知，这影响隐私，不影响花费。收款也可以选链下通知（默认不是）。这样收的币只靠助记词找不回来，钱包数据也要备份。"
   },
   "stage": 5,
   "answer": {
@@ -779,8 +779,8 @@
    "zh": "关注 Quantus 节点新版本：SLH-DSA 支持已于 2026-12-16 合并（PR #746），还没进入正式版本；路线图把哈希签名列在 2027 年第一季度。"
   },
   "action": {
-   "en": "Nothing to move: ML-DSA has been the default since launch. The command-line wallet creates ML-DSA-65 accounts; apps built with the Quantus app kit create ML-DSA-87 accounts.",
-   "zh": "没有需要迁移的币：ML-DSA 自上线起就是默认。命令行钱包默认建 ML-DSA-65 账户；App（用官方开发工具包做的）默认建 ML-DSA-87 账户。"
+   "en": "Nothing to move: ML-DSA has been the default since launch. The command-line wallet creates ML-DSA-65 accounts; apps built with the Quantus app kit create ML-DSA-87 accounts. The same recovery phrase opens a different address under each of the two. Restore with the type you started with. High-security mode, an option that names a guardian, can never be switched off; the guardian can take the whole balance.",
+   "zh": "没有需要迁移的币：ML-DSA 自上线起就是默认。命令行钱包默认建 ML-DSA-65 账户；App（用官方开发工具包做的）默认建 ML-DSA-87 账户。同一组助记词在这两种类型下是不同的地址。恢复时要选当初用的那种。可选的监护人功能一旦打开就关不掉，而且监护人能把余额全部转走。"
   },
   "stage": 5,
   "answer": {
@@ -825,8 +825,8 @@
    "zh": "已是阶段 5；可留意改动主网共识的版本（最新的 v0.2.5 没有改共识）。"
   },
   "action": {
-   "en": "New keys use ML-DSA-44 by default, and since the October 2026 v2 genesis there are no classical-key coins to move.",
-   "zh": "新密钥默认用 ML-DSA-44；自 2026 年 10 月 v2 创世起，没有传统密钥下的币需要迁移。"
+   "en": "New keys use ML-DSA-44 by default, and since the October 2026 v2 genesis there are no classical-key coins to move. Back up the wallet together with its descriptors, not only the database file.",
+   "zh": "新密钥默认用 ML-DSA-44；自 2026 年 10 月 v2 创世起，没有传统密钥下的币需要迁移。备份时要连同描述符一起导出，不能只拷钱包文件。"
   },
   "stage": 5,
   "answer": {
@@ -1023,8 +1023,8 @@
    "zh": "计划 2027 年 1 月发布的 Dash Core 25.0（含 ML-DSA 主节点密钥）；计划中的 25.1 才会给所有人加入新地址类型。"
   },
   "action": {
-   "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
-   "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
+   "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
+   "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
   },
   "stage": 1,
   "answer": {
@@ -1512,8 +1512,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "Optional, and the project's guide says most holders should wait. With the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. This cannot be undone; for now browser extensions and Ledger cannot sign for it, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still switch the account to a new key with a proof from your recovery phrase and keep the address.",
-   "zh": "可选，项目的指南说多数持币人应该再等等。可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变；但不能撤销，而且挂上之后，浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可凭助记词生成的证明给账户换上新密钥，地址不变。"
+   "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still switch the account to a new key with a proof from your recovery phrase and keep the address.",
+   "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可凭助记词生成的证明给账户换上新密钥，地址不变。"
   },
   "stage": 4,
   "answer": {
@@ -1858,8 +1858,8 @@
    "zh": "关注旧链 2691 的迁移桥公布（由此开始 90 天 1:1 迁移窗口），以及验证者准入开放。"
   },
   "action": {
-   "en": "Do not burn SPLD on legacy chain 2691 yet: the 1:1 migration is not open, and the bridge page now online gives testnet tokens with no value while the burned coins are gone for good. On this chain, addresses start with \"SQ:\" and use only ML-DSA-65; a 0x address does not belong to it. If your SQ: key was derived from a MetaMask signature, a method the project has deprecated, it is not post-quantum: new wallets use a random seed.",
-   "zh": "旧链 2691 上的 SPLD 先别销毁：1:1 迁移还没有开放，现在能打开的桥页面只给没有价值的测试币，销毁的币找不回来。这条链的地址以「SQ:」开头，只用 ML-DSA-65；0x 开头的地址不属于这条链。如果你在这条链上的密钥是用 MetaMask 签名派生出来的（项目已弃用的办法），它不抗量子；新钱包用随机种子生成密钥。"
+   "en": "Do not burn SPLD on legacy chain 2691 yet: the 1:1 migration is not open, and the bridge page now online gives testnet tokens with no value while the burned coins are gone for good. Once the real bridge is published, there will be 90 days to migrate. Coins on an exchange follow that exchange's own notices. On this chain, addresses start with \"SQ:\" and use only ML-DSA-65; a 0x address does not belong to it. If your SQ: key was derived from a MetaMask signature, a method the project has deprecated, it is not post-quantum: new wallets use a random seed.",
+   "zh": "旧链 2691 上的 SPLD 先别销毁：1:1 迁移还没有开放，现在能打开的桥页面只给没有价值的测试币，销毁的币找不回来。正式的桥公布之后，有 90 天可以迁移。币放在交易所的，看那家交易所自己的通知。这条链的地址以「SQ:」开头，只用 ML-DSA-65；0x 开头的地址不属于这条链。如果你在这条链上的密钥是用 MetaMask 签名派生出来的（项目已弃用的办法），它不抗量子；新钱包用随机种子生成密钥。"
   },
   "stage": 5,
   "answer": {
@@ -1881,8 +1881,8 @@
    "zh": "关注激活某个预留 P2MR 叶版本、引入另一种签名系统的软分叉。"
   },
   "action": {
-   "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again. Treat wallet files and copies from before or around encryption or a passphrase change as unencrypted: if someone else may have one, create a new wallet with a passphrase in v1.0.1 and move your coins there. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
-   "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份。加密或改密码前后留下的钱包文件和备份，都按没加密看待：可能被别人拿到过的，就用 v1.0.1 新建一个带密码的钱包，把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
+   "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again. Treat wallet files and copies from before or around encryption or a passphrase change as unencrypted: if someone else may have one, create a new wallet with a passphrase in v1.0.1 and move your coins there. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet. Restoring an older backup turns that count back without warning.",
+   "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份。加密或改密码前后留下的钱包文件和备份，都按没加密看待：可能被别人拿到过的，就用 v1.0.1 新建一个带密码的钱包，把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。恢复旧备份会让计数倒退，而且没有提示。"
   },
   "stage": 5,
   "answer": {
@@ -1950,8 +1950,8 @@
    "zh": "关注对威胁模型和证明方案的独立审查。"
   },
   "action": {
-   "en": "Nothing to move, but nodes and wallets need version 2.1 or later since block 279,370; addresses, keys and balances carry over. Keep the master secret private and backed up.",
-   "zh": "没有需要迁移的币；但从第 279,370 个区块起，节点和钱包要用 2.1 或更新的版本，地址、密钥和余额照旧。请保管好主秘密并做好备份。"
+   "en": "Nothing to move, but nodes and wallets need version 2.1 or later since block 279,370; addresses, keys and balances carry over. Keep the master secret private and backed up. If you use contracts, back up the wallet's contract files too. The master secret alone cannot rebuild their rules and proofs. If your key came from a photo, keep the original file.",
+   "zh": "没有需要迁移的币；但从第 279,370 个区块起，节点和钱包要用 2.1 或更新的版本，地址、密钥和余额照旧。请保管好主秘密并做好备份。用过合约的，钱包里的合约文件也要备份。只有主秘密，重建不了合约的规则和证明。用照片生成密钥的，要留好原图。"
   },
   "stage": 5,
   "answer": {
@@ -1973,8 +1973,8 @@
    "zh": "关注 ML-DSA 账户成为默认，以及第三方审计。"
   },
   "action": {
-   "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it; ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
-   "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去；普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
+   "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it. That account has a seed of its own, which your old wallet's phrase cannot restore: keep its backup file and passphrase. Ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
+   "zh": "在 Aere Quantum Wallet 里建一个 ML-DSA 账户，再把币转过去。这个账户有自己的种子，原来钱包的助记词恢复不了它，要保存好它的备份文件和口令。普通 secp256k1 账户在转移前仍暴露。正在使用的地址还不能换密钥（AIP-27 在测试）。"
   },
   "stage": 4,
   "answer": {
@@ -1996,8 +1996,8 @@
    "zh": "关注治理是否改动 hybrid_signature_mode，以及 v3.3.0 的源码是否公开。"
   },
   "action": {
-   "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
-   "zh": "每个账户登记一次 ML-DSA-87 密钥即可发混合签名转账；这是截至 2026-11-27 的链上参数要求，更早的历史未核实。"
+   "en": "Send, stake and vote from a wallet that can add the ML-DSA-87 signature. The project's own wallet, QoreX (phone app and browser extension), does this and registers the key for you, once per account. With Keplr alone you can see your balance and receive, not send. MetaMask transactions need a time-limited window that QoreX opens. Chain parameters still required the hybrid signature on 26 December 2026.",
+   "zh": "转账、质押、投票，要用能加上 ML-DSA-87 签名的钱包。项目自己的钱包 QoreX（手机版和浏览器扩展）可以；它会替你登记密钥，每个账户一次。只用 Keplr 的，能看余额、能收款，发不出去。用 MetaMask 转账，要先由 QoreX 打开一个限时的窗口。截至 2026-12-26，链上参数仍要求混合签名。"
   },
   "stage": 5,
   "answer": {
@@ -2019,8 +2019,8 @@
    "zh": "关注节点仓库的新动态，以及默认密钥树的任何变动。"
   },
   "action": {
-   "en": "Do not run the same seed on two nodes at once: the key-use count can go wrong, and reusing a one-time key weakens it. No coins need moving; new keys are post-quantum by default.",
-   "zh": "别让两个节点同时用同一个种子：密钥使用次数可能记乱，一次性密钥重复用会削弱保护。币不用迁移，新密钥默认抗量子。"
+   "en": "Do not run the same seed on two nodes at once: the key-use count can go wrong, and reusing a one-time key weakens it. No coins need moving; new keys are post-quantum by default. Restoring your phrase in the Minima Core app does not bring over coins held in Minima Classic. Send them to a Core address first. When you restore in Classic, set the key-use count higher than every signature you have ever made.",
+   "zh": "别让两个节点同时用同一个种子：密钥使用次数可能记乱，一次性密钥重复用会削弱保护。币不用迁移，新密钥默认抗量子。在 Minima Core 里恢复助记词，带不过来 Minima Classic 里的币。要先把币转到 Core 的地址。在 Classic 里恢复时，「密钥使用次数」要填得比你签过的总次数大。"
   },
   "stage": 5,
   "answer": {
@@ -2042,8 +2042,8 @@
    "zh": "关注是否开放验证节点、出现第三方浏览器或节点、外部审计，以及改用 FIPS 204 的 ML-DSA。"
   },
   "action": {
-   "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing.",
-   "zh": "没有需要迁移的币。项目官网有官方钱包（Dilithium 账户，安卓版和 Chrome、Edge、Firefox 扩展），我们没试用过。开发者可自己编译节点或用 Go、TypeScript SDK。Quantaureum 没有公开质押，也没上交易所。"
+   "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing. Do not send QAU to an address made the Ethereum way, for example by MetaMask. Coins there are lost for good.",
+   "zh": "没有需要迁移的币。项目官网有官方钱包（Dilithium 账户，安卓版和 Chrome、Edge、Firefox 扩展），我们没试用过。开发者可自己编译节点或用 Go、TypeScript SDK。Quantaureum 没有公开质押，也没上交易所。别把 QAU 转到按以太坊方式生成的地址（比如 MetaMask 建的）。转过去就永远取不出来。"
   },
   "stage": 5,
   "answer": {
@@ -2830,8 +2830,8 @@
    "zh": "主网 2026-12-01 才上线；关注能否稳定出块、提供机器可读的出块接口，以及审计。"
   },
   "action": {
-   "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up.",
-   "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。"
+   "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up. If you use the optional grouped addresses (MercaWeave), back up the whole wallet after creating one, before you give it out. From an older backup, coins paid to it may not show up.",
+   "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。如果用可选的分组地址（MercaWeave），每新建一个，先备份整个钱包，再把地址给别人。用更早的备份恢复，付到这个地址的币可能不显示。"
   },
   "stage": 5,
   "answer": {
@@ -2922,8 +2922,8 @@
    "zh": "关注节点自带钱包是否也默认生成抗量子地址，以及独立审计。"
   },
   "action": {
-   "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved.",
-   "zh": "可换可不换。要换，在桌面或安卓钱包里生成抗量子地址（节点钱包要输入命令 getnewaddress \"\" pq），把币转过去；传统地址里的币转走前仍暴露。"
+   "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved. With the node wallet, make a new backup after creating new addresses.",
+   "zh": "可换可不换。要换，在桌面或安卓钱包里生成抗量子地址（节点钱包要输入命令 getnewaddress \"\" pq），把币转过去；传统地址里的币转走前仍暴露。用节点钱包的，每次新建地址后都要重新备份。"
   },
   "stage": 4,
   "answer": {
@@ -3141,8 +3141,8 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited.",
-   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。"
+   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address.",
+   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。"
   },
   "stage": 4,
   "answer": {
@@ -3287,8 +3287,8 @@
    "zh": "运营方称今后的货币规则改动交给社区分叉；没找到签名代码的外部审计。"
   },
   "action": {
-   "en": "Nothing to move: every coin on mainnet is already protected by post-quantum signatures. The shielded pool closed on 24 August 2026, and the project counts the 9,688.79 BTX left in it as destroyed. Keep keys private and backed up.",
-   "zh": "没有需要迁移的币：主网上的币都由抗量子签名保护。屏蔽池已在 2026-08-24 关闭，留在里面的 9,688.79 BTX 被项目视为销毁。私钥要保密并备份。"
+   "en": "Nothing to move: every coin on mainnet is already protected by post-quantum signatures. The shielded pool closed on 24 August 2026, and the project counts the 9,688.79 BTX left in it as destroyed. Keep keys private and backed up. Make a new backup after encrypting, importing into or migrating a wallet.",
+   "zh": "没有需要迁移的币：主网上的币都由抗量子签名保护。屏蔽池已在 2026-08-24 关闭，留在里面的 9,688.79 BTX 被项目视为销毁。私钥要保密并备份。钱包加密、导入密钥或迁移之后，要重新备份。"
   },
   "answer": {
    "en": "BTX mainnet does not accept ECDSA or Schnorr signatures.",
@@ -3310,8 +3310,8 @@
    "zh": "开发者匿名；没找到外部审计。区块 460,000 将硬分叉（引入保证金工作量证明）。"
   },
   "action": {
-   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once.",
-   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。"
+   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too.",
+   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。"
   },
   "answer": {
    "en": "Spends use hash-based signatures, with the project's own parameters.",
@@ -3356,8 +3356,8 @@
    "zh": "独立审计、第二个区块浏览器，以及只预留了编号、还没有启用的 SLH-DSA。"
   },
   "action": {
-   "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose.",
-   "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。"
+   "en": "Nothing to move: no coins here are held by a classical key. The project calls its software beta and advises putting in no more than you can afford to lose. A wallet made with the command-line tool has no recovery phrase: back up its key file together with the password.",
+   "zh": "没有需要迁移的币：这里没有传统密钥下的币。项目称软件是测试版，并提醒不要投入超出自己承受能力的金额。用命令行工具建的钱包没有助记词：密钥文件和密码要一起备份。"
   },
   "stage": 5,
   "answer": {
@@ -3480,8 +3480,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "The post-quantum proposals are still drafts, with no test network yet.",
-   "zh": "抗量子提案还是草案，还没有测试网能试。"
+   "en": "The protocol proposals are still drafts; IoTeX says a trial wallet ran on its testnet.",
+   "zh": "协议提案还是草案；IoTeX 说测试网上试过一个钱包。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3513,8 +3513,8 @@
  },
  "syscoin": {
   "today": {
-   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1).",
-   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。"
+   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
+   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
   },
   "signal": {
    "en": "Merge of the 6.0.0 pull request, a public testnet release and an activation height.",
@@ -3544,8 +3544,8 @@
    "zh": "抗量子透明地址，团队预计 2027 年 4 月前后做好。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade will need Spark coins moved to a new pool; P-384 is not quantum-resistant.",
-   "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，会需要把 Spark 里的币转到新池子；P-384 不抗量子。"
+   "en": "There is no post-quantum step to take now. The team's draft advises against reusing transparent addresses. The planned P-384 upgrade would move Spark coins through transparent addresses into a new pool, which may reveal amounts and timing; P-384 is not quantum-resistant. The team also recommends an emergency switch that could turn off vulnerable features and force holders to migrate.",
+   "zh": "目前没有可做的抗量子操作。团队草案建议不要重复使用透明地址。计划中的 P-384 升级，要把 Spark 里的币先转到透明地址、再转进新池子，这一步可能暴露金额和时间；P-384 不抗量子。团队还建议留一个紧急开关：风险大时可以停用有漏洞的功能，并强制迁移。"
   },
   "stage": 1,
   "answer": {
