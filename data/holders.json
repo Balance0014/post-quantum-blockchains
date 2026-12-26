@@ -2953,8 +2953,8 @@
  },
  "q-bitx": {
   "today": {
-   "en": "On mainnet, the desktop and Android wallets make post-quantum (Dilithium) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-   "zh": "主网上，桌面钱包和安卓钱包生成抗量子（Dilithium）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+   "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
+   "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
   },
   "signal": {
    "en": "Watch for the node's own wallet to make post-quantum addresses by default too, and for an independent audit.",
@@ -2966,12 +2966,12 @@
   },
   "stage": 4,
   "answer": {
-   "en": "The desktop and Android wallets make Dilithium addresses; the node defaults to classical.",
-   "zh": "桌面和安卓钱包生成 Dilithium 地址；节点自带钱包默认仍是传统地址。"
+   "en": "The desktop and Android wallets make ML-DSA-65 addresses; the node defaults to classical.",
+   "zh": "桌面和安卓钱包生成 ML-DSA-65 地址；节点自带钱包默认仍是传统地址。"
   },
   "signs": {
-   "en": "Dilithium3 in the desktop and Android wallets; ECDSA by default in the node's own wallet",
-   "zh": "桌面和安卓钱包用 Dilithium3；节点自带钱包默认 ECDSA"
+   "en": "ECDSA by default in the node's own wallet; ML-DSA-65 in the desktop and Android wallets",
+   "zh": "节点自带钱包默认 ECDSA；桌面和安卓钱包用 ML-DSA-65"
   }
  },
  "pqch": {
@@ -3149,8 +3149,8 @@
    "zh": "尚无主网。公开测试网上，官方钱包默认地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名；这是钱包的默认设置，不是共识规则。"
   },
   "signs": {
-   "en": "ML-DSA-65 plus SLH-DSA on a testnet (wallet default)",
-   "zh": "测试网钱包默认：ML-DSA-65 加 SLH-DSA"
+   "en": "ML-DSA-65 plus SLH-DSA on a testnet; no mainnet",
+   "zh": "测试网用 ML-DSA-65 加 SLH-DSA；没有主网"
   },
   "signal": {
    "en": "Watch for a mainnet launch and an audit of the code.",
@@ -3552,8 +3552,8 @@
  },
  "syscoin": {
   "today": {
-   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
-   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
+   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA in the released version 4.0.121; code merged on 26 December for the next version drops this.",
+   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）已发布的 4.0.121 版里，智能账户可以要求 SLH-DSA 签名；12 月 26 日合并的下一版代码已撤掉这项。"
   },
   "signal": {
    "en": "Merge of the 6.0.0 pull request, a public testnet release and an activation height.",

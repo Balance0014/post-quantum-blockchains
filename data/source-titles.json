@@ -387,6 +387,7 @@
   "https://castlelabs.io/research/quantum-readiness": "Castle Labs: quantum readiness",
   "https://zecblock.com/research/is-zcash-quantum-safe": "ZecBlock: Is Zcash quantum-safe?",
   "https://github.com/ciphernom/midstate/releases/tag/v6.7.0": "Midstate v6.7.0 release",
-  "https://rime.network/llms.txt": "Rime: protocol facts"
+  "https://rime.network/llms.txt": "Rime: protocol facts",
+  "https://github.com/syscoin/pali-wallet/pull/1660": "feat(wallet): integrate SYS account recovery and prepaid 5757 Frames"
  }
 }

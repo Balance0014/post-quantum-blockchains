@@ -9739,8 +9739,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Every mainnet transfer is signed with WOTS+ one-time signatures.",
-    "zh": "主网每笔转账都使用 WOTS+ 一次性签名。"
+    "en": "Mainnet transfers are signed with WOTS+ one-time signatures.",
+    "zh": "主网转账用 WOTS+ 一次性签名。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-25",
@@ -10007,8 +10007,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Every QRL 1.x mainnet account signs with XMSS, as it has since launch in June 2018.",
-    "zh": "QRL 1.x 主网的所有账户都用 XMSS 签名，2018 年 6 月上线起就是这样。"
+    "en": "QRL 1.x mainnet accounts sign with XMSS, as they have since launch in June 2018.",
+    "zh": "QRL 1.x 主网账户用 XMSS 签名，2018 年 6 月上线起就是这样。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-26",
@@ -10066,8 +10066,8 @@
     "zh": "go-qrl PR #155 合并进 dev 分支：QRL 2.0 执行层节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024。共识层客户端 qrysm 仍用 secp256k1。",
     "pq": "core",
     "news": {
-     "en": "QRL's next version now protects some of the links between its nodes against quantum attack; it is not live yet.",
-     "zh": "QRL 下一版的部分节点通信已能抗量子攻击，尚未上线。"
+     "en": "In QRL's next version, execution-layer nodes identify each other with Falcon-1024 and agree keys with ML-KEM-1024; it is not live yet.",
+     "zh": "QRL 下一版的执行层节点之间改用 Falcon-1024 互认身份、ML-KEM-1024 协商密钥，尚未上线。"
     },
     "is_check_date": false
    },
@@ -10332,8 +10332,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "QRL's next version now protects some of the links between its nodes against quantum attack; it is not live yet.",
-      "zh": "QRL 下一版的部分节点通信已能抗量子攻击，尚未上线。"
+      "en": "In QRL's next version, execution-layer nodes identify each other with Falcon-1024 and agree keys with ML-KEM-1024; it is not live yet.",
+      "zh": "QRL 下一版的执行层节点之间改用 Falcon-1024 互认身份、ML-KEM-1024 协商密钥，尚未上线。"
      },
      "checked": false,
      "extra_sources": [
@@ -10712,8 +10712,8 @@
    },
    "basis_parts": [
     {
-     "en": "Every QRL 1.x mainnet account signs with XMSS,",
-     "zh": "QRL 1.x 主网的所有账户都用 XMSS 签名，",
+     "en": "QRL 1.x mainnet accounts sign with XMSS,",
+     "zh": "QRL 1.x 主网账户用 XMSS 签名，",
      "url": "https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py",
      "label": {
       "en": "Node code: XMSS",
@@ -10722,7 +10722,7 @@
      "supports": "XMSS implementation used by QRL 1.x accounts, with its hash choices."
     },
     {
-     "en": "as it has since launch in June 2018.",
+     "en": "as they have since launch in June 2018.",
      "zh": "2018 年 6 月上线起就是这样。",
      "url": "https://www.theqrl.org/2/",
      "label": {
@@ -10747,8 +10747,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Falcon-512 signs every mainnet transfer.",
-    "zh": "主网每笔转账都使用 Falcon-512 签名。"
+    "en": "Mainnet transfers are signed with Falcon-512.",
+    "zh": "主网转账用 Falcon-512 签名。"
    },
    "pq_mainnet_since": {
     "date": "2020-12-27",
@@ -11117,8 +11117,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Every mainnet transfer uses Abelian's lattice-based PQRingCT or PQRingCTX protocol.",
-    "zh": "主网每笔转账都使用 Abelian 基于格的 PQRingCT 或 PQRingCTX 协议。"
+    "en": "Mainnet transfers use Abelian's lattice-based PQRingCT or PQRingCTX protocol.",
+    "zh": "主网转账用 Abelian 基于格的 PQRingCT 或 PQRingCTX 协议。"
    },
    "pq_mainnet_since": {
     "date": "2022-04-17",
@@ -22361,8 +22361,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since 11 November 2026 (block 9,484,619), holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
-    "zh": "自 2026-11-11（第 9,484,619 个区块）起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。"
+    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44. These accounts started at block 9,484,619.",
+    "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。这类账户在第 9,484,619 个区块启用。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -22739,12 +22739,12 @@
     "use": "command"
    },
    "basis_cite": {
-    "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
     "label": {
-     "en": "Mainnet block 9,484,619 (archive node)",
-     "zh": "主网第 9,484,619 个区块（归档节点）"
+     "en": "Bittensor post-quantum guide",
+     "zh": "Bittensor 抗量子指南"
     },
-    "supports": "Archive node: the block of 2026-11-11 17:46 UTC in which mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys."
+    "supports": "Guide: new wallets can use ML-DSA-65 or Falcon keys, classical by default; blocks and finality votes signed with ML-DSA-44 since 17 December 2026."
    },
    "sig_sets": [
     {
@@ -22872,17 +22872,7 @@
    ],
    "basis_parts": [
     {
-     "en": "Since 11 November 2026 (block 9,484,619),",
-     "zh": "自 2026-11-11（第 9,484,619 个区块）起，",
-     "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
-     "label": {
-      "en": "Mainnet block 9,484,619 (archive node)",
-      "zh": "主网第 9,484,619 个区块（归档节点）"
-     },
-     "supports": "Archive node: the block of 2026-11-11 17:46 UTC in which mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys."
-    },
-    {
-     "en": "holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
+     "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
      "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。",
      "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
      "label": {
@@ -22890,6 +22880,16 @@
       "zh": "Bittensor 抗量子指南"
      },
      "supports": "Guide: new wallets can use ML-DSA-65 or Falcon keys, classical by default; blocks and finality votes signed with ML-DSA-44 since 17 December 2026."
+    },
+    {
+     "en": "These accounts started at block 9,484,619.",
+     "zh": "这类账户在第 9,484,619 个区块启用。",
+     "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
+     "label": {
+      "en": "Mainnet block 9,484,619 (archive node)",
+      "zh": "主网第 9,484,619 个区块（归档节点）"
+     },
+     "supports": "Archive node: the block of 2026-11-11 17:46 UTC in which mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys."
     }
    ]
   },
@@ -26334,8 +26334,8 @@
     }
    },
    "stage_basis": {
-    "en": "On the live mainnet, the node code signs every native transaction, block and validator vote with ML-DSA-65 and derives every address from an ML-DSA-65 key, with no ECDSA account type.",
-    "zh": "在运行中的主网上，节点代码用 ML-DSA-65 签署每笔原生交易、每个区块和每次验证者投票，所有地址都由 ML-DSA-65 密钥派生，没有 ECDSA 账户类型。"
+    "en": "On the live mainnet, the node code signs native transactions, blocks and validator votes with ML-DSA-65 and derives addresses from ML-DSA-65 keys; it has no ECDSA account type.",
+    "zh": "在运行中的主网上，节点代码用 ML-DSA-65 签原生交易、区块和验证者投票，地址由 ML-DSA-65 密钥派生，没有 ECDSA 账户类型。"
    },
    "latest_step": {
     "date": "2026-12-16",
@@ -26743,8 +26743,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since genesis, the live mainnet has required new outputs to be P2MR, spent with a non-standard SLH-DSA-family signature, and the old classical signature check fails inside P2MR.",
-    "zh": "在运行的主网自创世起要求新输出都是 P2MR，用非标准参数的 SLH-DSA 系签名花费；P2MR 内旧的传统签名检查会失败。"
+    "en": "Since genesis, the live mainnet has required new outputs to be P2MR, spent with a non-standard SLH-DSA-family signature; the old classical signature check fails inside P2MR.",
+    "zh": "在运行的主网自创世起要求新输出是 P2MR，用非标准参数的 SLH-DSA 系签名花费；P2MR 内旧的传统签名检查会失败。"
    },
    "pq_mainnet_since": {
     "date": "2026-07-15",
@@ -27057,8 +27057,8 @@
     }
    },
    "stage_basis": {
-    "en": "Node code makes ML-DSA-65 the only spend authorization, and mainnet has run since 15 July 2026.",
-    "zh": "节点代码把 ML-DSA-65 作为唯一的花费授权方式，主网自 2026-07-15 起运行。"
+    "en": "Node code authorizes spends with ML-DSA-65 and has no classical option, and mainnet has run since 15 July 2026.",
+    "zh": "节点代码用 ML-DSA-65 授权花费，没有传统签名选项，主网自 2026-07-15 起运行。"
    },
    "pq_mainnet_since": {
     "date": "2026-07-15",
@@ -27279,8 +27279,8 @@
    },
    "basis_parts": [
     {
-     "en": "Node code makes ML-DSA-65 the only spend authorization,",
-     "zh": "节点代码把 ML-DSA-65 作为唯一的花费授权方式，",
+     "en": "Node code authorizes spends with ML-DSA-65 and has no classical option,",
+     "zh": "节点代码用 ML-DSA-65 授权花费，没有传统签名选项，",
      "url": "https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/README.md",
      "label": {
       "en": "Discrete README: key table",
@@ -27604,8 +27604,8 @@
     }
    },
    "stage_basis": {
-    "en": "On the live mainnet, coins are owned through a secret, and each spend carries a fresh hash-based zero-knowledge proof of that secret, with no public-key signature.",
-    "zh": "在运行的主网上，币靠一个秘密值持有，每次花费都附带一份新的哈希型零知识证明，不用公钥签名。"
+    "en": "On the live mainnet, coins are owned through a secret, and a spend carries a fresh hash-based zero-knowledge proof of that secret, with no public-key signature.",
+    "zh": "在运行的主网上，币靠一个秘密值持有，花费时附带一份新的哈希型零知识证明，不用公钥签名。"
    },
    "pq_mainnet_since": {
     "date": "2026-08-21",
@@ -28524,8 +28524,8 @@
     }
    },
    "stage_basis": {
-    "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature. Since 25 September 2026, EVM transactions are accepted only in a window that a post-quantum-signed message opens.",
-    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；自 2026-09-25 起，EVM 交易只在抗量子签名消息打开的窗口内才被接受。"
+    "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature. Since 25 September 2026, EVM transactions need an open window, which a post-quantum-signed message opens.",
+    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；自 2026-09-25 起，EVM 交易要先由抗量子签名的消息打开窗口才被接受。"
    },
    "pq_mainnet_since": {
     "date": "2026-06-29",
@@ -28964,8 +28964,8 @@
      "supports": "README: hybrid ML-DSA-87 signatures, enforcement modes and EVM windows."
     },
     {
-     "en": "Since 25 September 2026, EVM transactions are accepted only in a window that a post-quantum-signed message opens.",
-     "zh": "自 2026-09-25 起，EVM 交易只在抗量子签名消息打开的窗口内才被接受。",
+     "en": "Since 25 September 2026, EVM transactions need an open window, which a post-quantum-signed message opens.",
+     "zh": "自 2026-09-25 起，EVM 交易要先由抗量子签名的消息打开窗口才被接受。",
      "url": "https://api.qore.host/cosmos/gov/v1/proposals/6",
      "label": {
       "en": "Mainnet proposal 6 (v3.2.0)",
@@ -29028,8 +29028,8 @@
     }
    },
    "stage_basis": {
-    "en": "Coins are locked by scripts checking Winternitz signatures from the owner's key tree; every transaction since mainnet launch is signed this way, and mainnet is running.",
-    "zh": "币由脚本锁定，脚本校验持币人密钥树中的 Winternitz 签名；主网上线以来每笔交易都这样签名，主网在运行。"
+    "en": "Coins are locked by scripts checking Winternitz signatures from the owner's key tree; transactions have been signed this way since mainnet launch, and mainnet is running.",
+    "zh": "币由脚本锁定，脚本校验持币人密钥树中的 Winternitz 签名；主网上线以来交易就这样签名，主网在运行。"
    },
    "latest_step": {
     "date": "2023-03",
@@ -29168,8 +29168,8 @@
      "supports": "Winternitz one-time signature code (BouncyCastle, SHA3-256, w = 8)."
     },
     {
-     "en": "every transaction since mainnet launch is signed this way,",
-     "zh": "主网上线以来每笔交易都这样签名，",
+     "en": "transactions have been signed this way since mainnet launch,",
+     "zh": "主网上线以来交易就这样签名，",
      "url": "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
      "label": {
       "en": "Minima blog: signed with WOTS since 2023",
@@ -30458,8 +30458,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since 2026-12-21 accounts can switch to an SLH-DSA-SHA2-128s key on mainnet (AIP-137).",
-    "zh": "自 2026-12-21 起主网账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）。"
+    "en": "Accounts can switch to an SLH-DSA-SHA2-128s key on mainnet (AIP-137).",
+    "zh": "主网账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）。"
    },
    "algo": {
     "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133): on in devnet since 24 Dec 2026 at the latest, off on testnet and mainnet.",
@@ -38622,8 +38622,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Since release 1.0.3, the wallet creates only post-quantum P2QR addresses, whose ML-DSA-87 signatures the consensus code verifies; the chain was producing blocks on 2026-12-23.",
-    "zh": "自 1.0.3 版起，钱包只生成抗量子 P2QR 地址；这类地址的 ML-DSA-87 签名由共识代码检查；2026-12-23 查到这条链在出块。"
+    "en": "Since release 1.0.3, the wallet creates post-quantum P2QR addresses, whose ML-DSA-87 signatures the consensus code verifies; the chain was producing blocks on 2026-12-23.",
+    "zh": "自 1.0.3 版起，钱包生成抗量子 P2QR 地址，这类地址的 ML-DSA-87 签名由共识代码检查；2026-12-23 查到这条链在出块。"
    },
    "pq_mainnet_since": {
     "date": "2026-06-02",
@@ -40014,8 +40014,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since block 230,000, consensus verifies Dilithium signatures. The desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default, so holders opt in.",
-    "zh": "自第 230,000 个区块起，共识层检查 Dilithium 签名。桌面钱包和安卓钱包生成抗量子地址，但节点自带钱包默认仍生成传统地址，所以持币人可自选。"
+    "en": "Since block 230,000, consensus verifies ML-DSA-65 signatures. The desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default, so holders opt in.",
+    "zh": "自第 230,000 个区块起，共识层检查 ML-DSA-65 签名。桌面钱包和安卓钱包生成抗量子地址，但节点自带钱包默认仍生成传统地址，所以持币人可自选。"
    },
    "pq_mainnet_since": {
     "date": "2026-09-24",
@@ -40028,8 +40028,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Opt-in Dilithium3 (pq-crystals reference code; ML-DSA-65-compatible by size and interface, conformance not tested)",
-    "zh": "可选用的 Dilithium3（pq-crystals 参考代码；签名和公钥长度及接口与 ML-DSA-65 相符，未做一致性测试）"
+    "en": "Opt-in ML-DSA-65 (the pq-crystals reference code, unchanged; standard test vectors were not run)",
+    "zh": "可选用的 ML-DSA-65（用的是 pq-crystals 参考代码，没有改动；没有另跑标准测试向量）"
    },
    "algo_chips": [
     "fips204"
@@ -40039,8 +40039,8 @@
     "zh": "工作量证明（PoW）· SHA256d"
    },
    "holder_can_use_today": {
-    "en": "On mainnet, the desktop and Android wallets make post-quantum (Dilithium) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-    "zh": "主网上，桌面钱包和安卓钱包生成抗量子（Dilithium）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+    "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
+    "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
    },
    "agility": "yes",
    "agility_note": {
@@ -40053,8 +40053,8 @@
    },
    "four": {
     "today": {
-     "en": "On mainnet, the desktop and Android wallets make post-quantum (Dilithium) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-     "zh": "主网上，桌面钱包和安卓钱包生成抗量子（Dilithium）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+     "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
+     "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
     },
     "watch": {
      "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and the wQBX bridge are run by the team. Node wallets should be upgraded to v0.4.2, unlocked once and backed up again: backups made before may hold Dilithium private keys unencrypted.",
@@ -40259,6 +40259,10 @@
     {
      "label": "Block 238,938 on the project explorer: 2026-10-22 07:14:01 UTC",
      "url": "https://explorer.qbitx.org/block/238938"
+    },
+    {
+     "label": "crypto/dilithium/sign.c: the signing code, with the context prefix of FIPS 204",
+     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/crypto/dilithium/sign.c#L206-L235"
     }
    ],
    "sig_sets": [
@@ -40274,14 +40278,14 @@
       "zh": "启用于第 230,000 个区块（2026-09-24）"
      },
      "break": null,
-     "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/crypto/dilithium.cpp",
+     "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/crypto/dilithium/sign.c#L206-L235",
      "note": {
-      "en": "Sizes and API match ML-DSA-65 (FIPS 204); byte-level conformance was not tested.",
-      "zh": "长度和接口与 ML-DSA-65（FIPS 204）一致；没有做逐字节的一致性测试。"
+      "en": "The code is the pq-crystals reference code, unchanged; standard test vectors were not run.",
+      "zh": "代码与 pq-crystals 参考代码相同；没有另跑标准测试向量。"
      },
      "conformance": {
-      "en": "compatible by size and interface; conformance not tested",
-      "zh": "长度和接口兼容，一致性未测试"
+      "en": "same code as the reference implementation; test vectors not run",
+      "zh": "与参考代码相同，未跑测试向量"
      },
      "since_source": "https://explorer.qbitx.org/block/230000"
     }
@@ -40295,8 +40299,8 @@
    ],
    "basis_parts": [
     {
-     "en": "Since block 230,000, consensus verifies Dilithium signatures.",
-     "zh": "自第 230,000 个区块起，共识层检查 Dilithium 签名。",
+     "en": "Since block 230,000, consensus verifies ML-DSA-65 signatures.",
+     "zh": "自第 230,000 个区块起，共识层检查 ML-DSA-65 签名。",
      "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
      "label": {
       "en": "Mainnet parameters: activation height",
@@ -40386,8 +40390,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Since genesis on 27 November 2026, PQCH rejects classical outputs. A normal wallet spend needs ML-DSA-44 and Schnorr signatures together; a recovery path uses SLH-DSA alone.",
-    "zh": "2026-11-27 创世起，PQCH 的共识层拒绝经典输出。钱包平时花费要 ML-DSA-44 和 Schnorr 两个签名一起，恢复路径只用 SLH-DSA。"
+    "en": "Since genesis on 27 November 2026, PQCH rejects classical outputs. A normal wallet spend needs ML-DSA-44 and Schnorr signatures together; a recovery path uses SLH-DSA.",
+    "zh": "2026-11-27 创世起，PQCH 的共识层拒绝经典输出。钱包平时花费要 ML-DSA-44 和 Schnorr 两个签名一起，恢复路径用 SLH-DSA。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-27",
@@ -40645,8 +40649,8 @@
      "supports": "HybridLeaf: the script checks a Schnorr signature and an ML-DSA-44 signature."
     },
     {
-     "en": "a recovery path uses SLH-DSA alone.",
-     "zh": "恢复路径只用 SLH-DSA。",
+     "en": "a recovery path uses SLH-DSA.",
+     "zh": "恢复路径用 SLH-DSA。",
      "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/p2mr.cpp#L195-L200",
      "label": {
       "en": "Address code: recovery path",
@@ -40674,8 +40678,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys, verified by node code, while secp256k1 stays the default, so holders opt in.",
-    "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥，由节点代码验证；默认仍是 secp256k1，持币人可自选。"
+    "en": "Mainnet accepts ML-DSA-65 account keys, verified by node code, while secp256k1 stays the default, so holders opt in. This came with the v32 upgrade at block 24,718,000.",
+    "zh": "主网接受 ML-DSA-65 账户密钥，由节点代码验证；默认仍是 secp256k1，持币人可自选。随 v32 升级在第 24,718,000 个区块启用。"
    },
    "pq_mainnet_since": {
     "date": "2026-10-28",
@@ -40995,12 +40999,12 @@
     "zh": "主网在高度 26,271,000（2026-12-01 13:57 UTC）应用 v34 升级；节点当时报告的 Cosmos SDK 版本为 v0.55.2-rc1-xion.1。公开的 v34.0.0 版本基于 burnt-labs/cosmos-sdk v0.55.2-xion.1，其签名检查（x/auth/ante/sigverify.go）仍验证 ML-DSA-65，链上 auth 参数里也仍有 sig_verify_cost_mldsa65 = 750。开启 ML-DSA-65 的 v32 升级在高度 24,718,000 生效。2026-12-22 应用的 v35 保留了这一参数；节点现报告 v35.0.1。"
    },
    "basis_cite": {
-    "url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
+    "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
     "label": {
-     "en": "Mainnet block 24,718,000",
-     "zh": "主网第 24,718,000 个区块"
+     "en": "Xion release v32.0.0",
+     "zh": "Xion 版本 v32.0.0"
     },
-    "supports": "Mainnet block 24,718,000, the v32 upgrade height, with block time 2026-10-28 13:21:51 UTC."
+    "supports": "Release v32.0.0, which adds ML-DSA-65 (FIPS 204) signatures for native account keys."
    },
    "searched": [
     "2026-12-16: xion-mainnet-1 RPC (rpc.xion-mainnet-1.burnt.com): block 27,014,818 at 2026-12-16 12:43 UTC, not catching up, so the chain is producing blocks; 25 validators, consensus key types allowed: ed25519 only",
@@ -41121,17 +41125,7 @@
    },
    "basis_parts": [
     {
-     "en": "Since the v32 upgrade on 2026-10-28,",
-     "zh": "2026-10-28 的 v32 升级之后，",
-     "url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
-     "label": {
-      "en": "Mainnet block 24,718,000",
-      "zh": "主网第 24,718,000 个区块"
-     },
-     "supports": "Mainnet block 24,718,000, the v32 upgrade height, with block time 2026-10-28 13:21:51 UTC."
-    },
-    {
-     "en": "mainnet accepts ML-DSA-65 account keys, verified by node code, while secp256k1 stays the default, so holders opt in.",
+     "en": "Mainnet accepts ML-DSA-65 account keys, verified by node code, while secp256k1 stays the default, so holders opt in.",
      "zh": "主网接受 ML-DSA-65 账户密钥，由节点代码验证；默认仍是 secp256k1，持币人可自选。",
      "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
      "label": {
@@ -41139,6 +41133,16 @@
       "zh": "Xion 版本 v32.0.0"
      },
      "supports": "Release v32.0.0, which adds ML-DSA-65 (FIPS 204) signatures for native account keys."
+    },
+    {
+     "en": "This came with the v32 upgrade at block 24,718,000.",
+     "zh": "随 v32 升级在第 24,718,000 个区块启用。",
+     "url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
+     "label": {
+      "en": "Mainnet block 24,718,000",
+      "zh": "主网第 24,718,000 个区块"
+     },
+     "supports": "Mainnet block 24,718,000, the v32 upgrade height, with block time 2026-10-28 13:21:51 UTC."
     }
    ]
   },
@@ -44590,8 +44594,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "BTX mainnet consensus rejects ECDSA and Schnorr and accepts only post-quantum outputs, signed with ML-DSA-44 or SLH-DSA-SHAKE-128s.",
-    "zh": "BTX 主网共识拒绝 ECDSA 和 Schnorr，只接受抗量子输出，用 ML-DSA-44 或 SLH-DSA-SHAKE-128s 签名。"
+    "en": "BTX mainnet consensus rejects ECDSA and Schnorr; it accepts post-quantum outputs, signed with ML-DSA-44 or SLH-DSA-SHAKE-128s.",
+    "zh": "BTX 主网共识拒绝 ECDSA 和 Schnorr，接受抗量子输出，用 ML-DSA-44 或 SLH-DSA-SHAKE-128s 签名。"
    },
    "algo": {
     "en": "ML-DSA-44 (FIPS 204), with SLH-DSA-SHAKE-128s as the backup",
@@ -44823,8 +44827,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "The only signatures mainnet consensus accepts are hash-based: WOTS or MSS.",
-    "zh": "主网共识接受的签名只有基于哈希的 WOTS 和 MSS。"
+    "en": "Mainnet consensus accepts two hash-based signatures, WOTS and MSS, and has no classical one.",
+    "zh": "主网共识接受两种基于哈希的签名，WOTS 和 MSS，没有传统签名。"
    },
    "algo": {
     "en": "WOTS and Merkle (MSS) hash-based signatures with BLAKE3, own parameters",
@@ -45404,8 +45408,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Blazar Bot Chain's beta mainnet started on 14 December 2026, and ML-DSA-65 is the only signature scheme its consensus code accepts.",
-    "zh": "Blazar Bot Chain 的测试版主网 2026-12-14 启动，共识代码只接受 ML-DSA-65 这一种签名。"
+    "en": "Blazar Bot Chain's beta mainnet started on 14 December 2026, and its consensus code accepts ML-DSA-65 signatures, with no classical option.",
+    "zh": "Blazar Bot Chain 的测试版主网 2026-12-14 启动，共识代码接受 ML-DSA-65 签名，没有传统签名选项。"
    },
    "algo": {
     "en": "ML-DSA-65 (FIPS 204, standard parameters): the only signature that can spend coins; two separate libraries must both accept it",
@@ -45666,8 +45670,8 @@
      "supports": "Release notes: mainnet genesis at 2026-12-14 00:00 UTC."
     },
     {
-     "en": "and ML-DSA-65 is the only signature scheme its consensus code accepts.",
-     "zh": "共识代码只接受 ML-DSA-65 这一种签名。",
+     "en": "and its consensus code accepts ML-DSA-65 signatures, with no classical option.",
+     "zh": "共识代码接受 ML-DSA-65 签名，没有传统签名选项。",
      "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L47-L50",
      "label": {
       "en": "Consensus code: ML-DSA-65 is the only active scheme",
@@ -47556,8 +47560,8 @@
    },
    "four": {
     "today": {
-     "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
-     "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
+     "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA in the released version 4.0.121; code merged on 26 December for the next version drops this.",
+     "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）已发布的 4.0.121 版里，智能账户可以要求 SLH-DSA 签名；12 月 26 日合并的下一版代码已撤掉这项。"
     },
     "watch": {
      "en": "SHRINCS is not a NIST standard. Its compact signature keeps state, so a wallet must track the slots it has used; the larger stateless form does not need that.",
@@ -47629,6 +47633,30 @@
      "news": {
       "en": "Syscoin put quantum-resistant payments into a 6.0.0 pull request.",
       "zh": "Syscoin 把抗量子支付放进 6.0.0 版本的 PR。"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "type": "code",
+     "grade": "primary",
+     "name": "Syscoin's Pali wallet merges the code of version 5.0.0: it removes the smart-account setup that offered SLH-DSA, and adds SHRINCS payment addresses. It is not released, and Syscoin mainnet does not accept SHRINCS yet.",
+     "zh": "Syscoin 的 Pali 钱包合并 5.0.0 版代码：撤掉能选 SLH-DSA 的智能账户设置，加入 SHRINCS 支付地址。这一版还没发布，Syscoin 主网也还不接受 SHRINCS。",
+     "status": {
+      "en": "Merged; not released",
+      "zh": "已合并；还没发布"
+     },
+     "source_url": "https://github.com/syscoin/pali-wallet/pull/1660",
+     "extra_sources": [
+      "https://github.com/syscoin/pali-wallet/blob/2c478a8bd78b37dd311d49124374b83f8b0cbcba/source/scripts/Background/controllers/message-handler/method-registry.retired-smart-account.spec.ts",
+      "https://github.com/syscoin/pali-wallet/blob/2c478a8bd78b37dd311d49124374b83f8b0cbcba/source/shared/p2mrPaymentAddress.ts"
+     ],
+     "verified": true,
+     "progress": false,
+     "checked": false,
+     "pq": "usability",
+     "news": {
+      "en": "Syscoin's Pali wallet dropped its SLH-DSA smart accounts and added quantum-resistant SHRINCS addresses in code that is not released yet.",
+      "zh": "Syscoin 的 Pali 钱包在还没发布的代码里撤掉 SLH-DSA 智能账户，加入抗量子的 SHRINCS 地址。"
      }
     }
    ],
@@ -47710,19 +47738,20 @@
     "zh": "SHRINCS 不是 NIST 标准。它的紧凑签名有状态，钱包必须记录已用过的槽位；较大的无状态签名不需要。"
    },
    "holder_can_use_today": {
-    "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
-    "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
+    "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA in the released version 4.0.121; code merged on 26 December for the next version drops this.",
+    "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）已发布的 4.0.121 版里，智能账户可以要求 SLH-DSA 签名；12 月 26 日合并的下一版代码已撤掉这项。"
    },
    "stage_label": "Research",
    "latest_step": {
-    "date": "2026-12-13",
-    "text": "Pull request #654 opened: 6.0.0 with SHRINCS payments and post-quantum ChainLocks.",
-    "zh": "PR #654 提交：6.0.0 版本，含 SHRINCS 支付和抗量子 ChainLocks。",
-    "pq": "core",
+    "date": "2026-12-26",
+    "text": "Syscoin's Pali wallet merges the code of version 5.0.0: it removes the smart-account setup that offered SLH-DSA, and adds SHRINCS payment addresses. It is not released, and Syscoin mainnet does not accept SHRINCS yet.",
+    "zh": "Syscoin 的 Pali 钱包合并 5.0.0 版代码：撤掉能选 SLH-DSA 的智能账户设置，加入 SHRINCS 支付地址。这一版还没发布，Syscoin 主网也还不接受 SHRINCS。",
+    "pq": "usability",
     "news": {
-     "en": "Syscoin put quantum-resistant payments into a 6.0.0 pull request.",
-     "zh": "Syscoin 把抗量子支付放进 6.0.0 版本的 PR。"
-    }
+     "en": "Syscoin's Pali wallet dropped its SLH-DSA smart accounts and added quantum-resistant SHRINCS addresses in code that is not released yet.",
+     "zh": "Syscoin 的 Pali 钱包在还没发布的代码里撤掉 SLH-DSA 智能账户，加入抗量子的 SHRINCS 地址。"
+    },
+    "is_check_date": false
    },
    "x_talk": [
     {
@@ -49955,8 +49984,8 @@
     }
    },
    "stage_basis": {
-    "en": "On its mainnet, live since 23 December 2026, a native LMEOW transfer is valid only with an ML-DSA-65 signature.",
-    "zh": "主网 2026 年 12 月 23 日上线，原生 LMEOW 转账只有带 ML-DSA-65 签名才有效。"
+    "en": "On its mainnet, live since 23 December 2026, a native LMEOW transfer without an ML-DSA-65 signature is invalid.",
+    "zh": "主网 2026 年 12 月 23 日上线，原生 LMEOW 转账没有 ML-DSA-65 签名就无效。"
    },
    "pq_mainnet_since": {
     "date": "2026-12-23",

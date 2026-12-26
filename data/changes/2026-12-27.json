@@ -3,8 +3,8 @@
  "kind": "corrections",
  "version": "0.7.45",
  "title": {
-  "en": "Signature parameters and wording: {n} chains",
-  "zh": "改准签名参数和说法：{n} 条链"
+  "en": "Signature names, parameters and wording: {n} chains",
+  "zh": "改准签名的名字、参数和说法：{n} 条链"
  },
  "about": "The signature parameters of these chains were read again in their own code, and each point was opened at its source once more. Not written by the patrol.",
  "chains": [
@@ -33,6 +33,53 @@
      "field": "stage",
      "en": "The stage sentence now names the signatures a spend needs. We had written only that classical outputs are rejected. The stage does not change.",
      "zh": "阶段依据那句写明花费要哪几种签名。此前只写了拒绝经典输出。阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "what the nodes use",
+    "zh": "节点之间用什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A news line gave a verdict on quantum attacks. It now names the algorithms in the merged code.",
+     "zh": "一条动态对能否抵御量子攻击下了结论，改成只写合并的代码用了哪些算法。"
+    }
+   ]
+  },
+  {
+   "chain": "q-bitx",
+   "short": {
+    "en": "the name of the signature",
+    "zh": "签名用哪个名字"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The signature is now named ML-DSA-65. We had written Dilithium3, not checked against the standard; the code is the reference code, unchanged.",
+     "zh": "签名的名字改为 ML-DSA-65。此前写的是 Dilithium3、没有和标准对过；它的代码与参考代码相同。"
+    }
+   ]
+  },
+  {
+   "chain": "syscoin",
+   "short": {
+    "en": "what the Pali wallet supports",
+    "zh": "Pali 钱包支持什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The page now says which version of the Pali wallet offers SLH-DSA, and that merged code for the next version drops it.",
+     "zh": "写明 Pali 钱包哪一版能用 SLH-DSA，以及合并的下一版代码已撤掉它。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 2026-12-26.",
+     "zh": "现为 2026-12-26。"
     }
    ]
   }
