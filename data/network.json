@@ -6,8 +6,8 @@
   "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
- "checked_at_utc": "2026-12-25T10:25:40Z",
- "window_start": "2026-09-26",
+ "checked_at_utc": "2026-12-26T02:35:40Z",
+ "window_start": "2026-09-27",
  "rule": {
   "stall_min_minutes": 10,
   "stall_multiple": 6,
@@ -18,14 +18,14 @@
    "threshold_min": 60,
    "block": {
     "ok": true,
-    "height": 981541,
-    "time_utc": "2026-12-25T10:05:23Z",
-    "queried_at_utc": "2026-12-25T10:25:41Z",
-    "age_minutes": 20.3,
+    "height": 981630,
+    "time_utc": "2026-12-26T02:20:03Z",
+    "queried_at_utc": "2026-12-26T02:35:41Z",
+    "age_minutes": 15.6,
     "source": "https://blockstream.info/api",
     "reads": 2,
     "heights_seen": [
-     981541
+     981630
     ]
    },
    "code": {
@@ -34,9 +34,9 @@
     "release_date": "2026-10-28",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 1190,
+    "commits_90d": 1187,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:25:52Z",
+    "queried_at_utc": "2026-12-26T02:35:53Z",
     "last_commit": "2026-12-23"
    },
    "watch": {
@@ -65,14 +65,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 26706770,
-    "time_utc": "2026-12-25T10:25:47Z",
-    "queried_at_utc": "2026-12-25T10:25:53Z",
+    "height": 26711583,
+    "time_utc": "2026-12-26T02:35:47Z",
+    "queried_at_utc": "2026-12-26T02:35:54Z",
     "age_minutes": 0.1,
     "source": "https://ethereum-rpc.publicnode.com",
     "reads": 2,
     "heights_seen": [
-     26706770
+     26711583
     ]
    },
    "code": {
@@ -83,7 +83,7 @@
     "branch": "master",
     "commits_90d": 268,
     "bot_commits_90d": 2,
-    "queried_at_utc": "2026-12-25T10:25:58Z",
+    "queried_at_utc": "2026-12-26T02:36:00Z",
     "last_commit": "2026-12-25"
    },
    "watch": {
@@ -112,16 +112,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 141392240,
-    "time_utc": "2026-12-25T10:26:06Z",
-    "queried_at_utc": "2026-12-25T10:26:06Z",
+    "height": 141521525,
+    "time_utc": "2026-12-26T02:36:07Z",
+    "queried_at_utc": "2026-12-26T02:36:08Z",
     "age_minutes": 0.0,
     "source": "https://bsc-dataseed.bnbchain.org",
     "reads": 3,
     "heights_seen": [
-     141392225,
-     141392233,
-     141392240
+     141521511,
+     141521518,
+     141521525
     ]
    },
    "code": {
@@ -132,7 +132,7 @@
     "branch": "master",
     "commits_90d": 16,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:26:07Z",
+    "queried_at_utc": "2026-12-26T02:36:09Z",
     "last_commit": "2026-12-17"
    },
    "watch": {
@@ -155,14 +155,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 109226583,
-    "time_utc": "2026-12-25T10:26:02Z",
-    "queried_at_utc": "2026-12-25T10:26:09Z",
-    "age_minutes": 0.1,
+    "height": 109241551,
+    "time_utc": "2026-12-26T02:36:10Z",
+    "queried_at_utc": "2026-12-26T02:36:10Z",
+    "age_minutes": 0.0,
     "source": "https://xrplcluster.com",
     "reads": 2,
     "heights_seen": [
-     109226583
+     109241551
     ]
    },
    "code": {
@@ -173,7 +173,7 @@
     "branch": "develop",
     "commits_90d": 419,
     "bot_commits_90d": 7,
-    "queried_at_utc": "2026-12-25T10:26:15Z",
+    "queried_at_utc": "2026-12-26T02:36:18Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -182,16 +182,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 485763323,
-    "time_utc": "2026-12-25T10:26:22Z",
-    "queried_at_utc": "2026-12-25T10:26:23Z",
+    "height": 486032585,
+    "time_utc": "2026-12-26T02:36:24Z",
+    "queried_at_utc": "2026-12-26T02:36:25Z",
     "age_minutes": 0.0,
     "source": "https://api.mainnet-beta.solana.com",
     "reads": 3,
     "heights_seen": [
-     485763294,
-     485763309,
-     485763323
+     486032557,
+     486032572,
+     486032585
     ]
    },
    "code": {
@@ -200,9 +200,9 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 1061,
+    "commits_90d": 1060,
     "bot_commits_90d": 123,
-    "queried_at_utc": "2026-12-25T10:26:31Z",
+    "queried_at_utc": "2026-12-26T02:36:35Z",
     "last_commit": "2026-12-24"
    },
    "watch": {
@@ -219,16 +219,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 89173126,
-    "time_utc": "2026-12-25T10:26:36Z",
-    "queried_at_utc": "2026-12-25T10:26:39Z",
+    "height": 89192521,
+    "time_utc": "2026-12-26T02:36:39Z",
+    "queried_at_utc": "2026-12-26T02:36:42Z",
     "age_minutes": 0.1,
     "source": "https://api.trongrid.io",
     "reads": 3,
     "heights_seen": [
-     89173123,
-     89173125,
-     89173126
+     89192519,
+     89192520,
+     89192521
     ]
    },
    "code": {
@@ -239,7 +239,7 @@
     "branch": "develop",
     "commits_90d": 151,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:26:41Z",
+    "queried_at_utc": "2026-12-26T02:36:44Z",
     "last_commit": "2026-12-22"
    },
    "watch": {
@@ -256,16 +256,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 54836077,
-    "time_utc": "2026-12-25T10:26:48Z",
-    "queried_at_utc": "2026-12-25T10:26:48Z",
+    "height": 54895250,
+    "time_utc": "2026-12-26T02:36:51Z",
+    "queried_at_utc": "2026-12-26T02:36:51Z",
     "age_minutes": 0.0,
     "source": "https://rpc.hyperliquid.xyz/evm",
     "reads": 3,
     "heights_seen": [
-     54836071,
-     54836074,
-     54836077
+     54895243,
+     54895246,
+     54895250
     ]
    },
    "status": "ok"
@@ -274,14 +274,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 3713657,
-    "time_utc": "2026-12-25T10:26:17Z",
-    "queried_at_utc": "2026-12-25T10:26:49Z",
-    "age_minutes": 0.5,
+    "height": 3715962,
+    "time_utc": "2026-12-26T02:36:15Z",
+    "queried_at_utc": "2026-12-26T02:36:51Z",
+    "age_minutes": 0.6,
     "source": "https://api.zecblock.com/v1/blocks?limit=1",
     "reads": 2,
     "heights_seen": [
-     3713657
+     3715962
     ]
    },
    "code": {
@@ -292,7 +292,7 @@
     "branch": "main",
     "commits_90d": 1676,
     "bot_commits_90d": 24,
-    "queried_at_utc": "2026-12-25T10:27:05Z",
+    "queried_at_utc": "2026-12-26T02:37:01Z",
     "last_commit": "2026-12-22"
    },
    "status": "ok"
@@ -301,14 +301,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 6513056,
-    "time_utc": "2026-12-25T10:19:06Z",
-    "queried_at_utc": "2026-12-25T10:27:06Z",
-    "age_minutes": 8.0,
+    "height": 6513977,
+    "time_utc": "2026-12-26T02:32:40Z",
+    "queried_at_utc": "2026-12-26T02:37:02Z",
+    "age_minutes": 4.4,
     "source": "https://api.blockchair.com/dogecoin/stats",
     "reads": 2,
     "heights_seen": [
-     6513056
+     6513977
     ]
    },
    "code": {
@@ -319,23 +319,36 @@
     "branch": "master",
     "commits_90d": 33,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:27:11Z",
+    "queried_at_utc": "2026-12-26T02:37:06Z",
     "last_commit": "2026-12-14"
    },
+   "code_also": [
+    {
+     "repo": "dogecoinfoundation/libdogecoin",
+     "release": "v0.1.4",
+     "release_date": "2025-04-11",
+     "prerelease": false,
+     "branch": "0.1.5-dev",
+     "commits_90d": 0,
+     "bot_commits_90d": 0,
+     "queried_at_utc": "2026-12-26T02:37:07Z",
+     "last_commit": "2026-08-29"
+    }
+   ],
    "status": "ok"
   },
   "monero": {
    "threshold_min": 12,
    "block": {
     "ok": true,
-    "height": 3835603,
-    "time_utc": "2026-12-25T10:26:32Z",
-    "queried_at_utc": "2026-12-25T10:27:12Z",
-    "age_minutes": 0.7,
+    "height": 3836107,
+    "time_utc": "2026-12-26T02:35:35Z",
+    "queried_at_utc": "2026-12-26T02:37:08Z",
+    "age_minutes": 1.6,
     "source": "https://xmrchain.net/api/transactions?page=0&limit=1",
     "reads": 2,
     "heights_seen": [
-     3835603
+     3836107
     ]
    },
    "code": {
@@ -344,9 +357,9 @@
     "release_date": "2026-12-07",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 644,
+    "commits_90d": 634,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:27:20Z",
+    "queried_at_utc": "2026-12-26T02:37:15Z",
     "last_commit": "2026-12-24"
    },
    "watch": {
@@ -363,14 +376,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 6990565,
-    "time_utc": "2026-12-25T10:27:11Z",
-    "queried_at_utc": "2026-12-25T10:27:21Z",
-    "age_minutes": 0.2,
+    "height": 6991438,
+    "time_utc": "2026-12-26T02:37:14Z",
+    "queried_at_utc": "2026-12-26T02:37:19Z",
+    "age_minutes": 0.1,
     "source": "https://explorer.nexus.io/api/v1/mainnet/ledger/list/blocks?limit=1&verbose=summary",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     6990565
+     6991437,
+     6991438
     ]
    },
    "code": {
@@ -381,7 +395,7 @@
     "branch": "merging",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:27:26Z",
+    "queried_at_utc": "2026-12-26T02:37:23Z",
     "last_commit": "2026-09-03"
    },
    "status": "quiet"
@@ -390,16 +404,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 20052679,
-    "time_utc": "2026-12-25T10:27:29Z",
-    "queried_at_utc": "2026-12-25T10:27:33Z",
+    "height": 20087502,
+    "time_utc": "2026-12-26T02:37:26Z",
+    "queried_at_utc": "2026-12-26T02:37:29Z",
     "age_minutes": 0.1,
     "source": "https://starknet-rpc.publicnode.com",
     "reads": 3,
     "heights_seen": [
-     20052674,
-     20052676,
-     20052679
+     20087498,
+     20087499,
+     20087502
     ]
    },
    "code": {
@@ -408,9 +422,9 @@
     "release_date": "2026-12-24",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 167,
+    "commits_90d": 166,
     "bot_commits_90d": 77,
-    "queried_at_utc": "2026-12-25T10:27:36Z",
+    "queried_at_utc": "2026-12-26T02:37:32Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -422,7 +436,7 @@
      "branch": "main",
      "commits_90d": 23,
      "bot_commits_90d": 2,
-     "queried_at_utc": "2026-12-25T10:27:39Z",
+     "queried_at_utc": "2026-12-26T02:37:33Z",
      "last_commit": "2026-12-17"
     }
    ],
@@ -432,16 +446,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 68209791,
-    "time_utc": "2026-12-25T10:27:42Z",
-    "queried_at_utc": "2026-12-25T10:27:47Z",
+    "height": 68230618,
+    "time_utc": "2026-12-26T02:37:37Z",
+    "queried_at_utc": "2026-12-26T02:37:41Z",
     "age_minutes": 0.1,
     "source": "https://mainnet-api.algonode.cloud",
     "reads": 3,
     "heights_seen": [
-     68209789,
-     68209790,
-     68209791
+     68230615,
+     68230617,
+     68230618
     ]
    },
    "code": {
@@ -452,7 +466,7 @@
     "branch": "master",
     "commits_90d": 115,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:27:49Z",
+    "queried_at_utc": "2026-12-26T02:37:42Z",
     "last_commit": "2026-12-21"
    },
    "status": "ok"
@@ -461,14 +475,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 21350355,
-    "time_utc": "2026-12-25T10:27:41Z",
-    "queried_at_utc": "2026-12-25T10:27:50Z",
-    "age_minutes": 0.1,
+    "height": 21356221,
+    "time_utc": "2026-12-26T02:37:43Z",
+    "queried_at_utc": "2026-12-26T02:37:46Z",
+    "age_minutes": 0.0,
     "source": "https://mainnet.ckb.dev/rpc",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     21350355
+     21356219,
+     21356221
     ]
    },
    "code": {
@@ -479,7 +494,7 @@
     "branch": "develop",
     "commits_90d": 37,
     "bot_commits_90d": 1,
-    "queried_at_utc": "2026-12-25T10:27:55Z",
+    "queried_at_utc": "2026-12-26T02:37:50Z",
     "last_commit": "2026-12-25"
    },
    "status": "ok"
@@ -488,14 +503,14 @@
    "threshold_min": 60,
    "block": {
     "ok": true,
-    "height": 513577,
-    "time_utc": "2026-12-25T10:17:11Z",
-    "queried_at_utc": "2026-12-25T10:27:56Z",
-    "age_minutes": 10.8,
+    "height": 513715,
+    "time_utc": "2026-12-26T02:20:42Z",
+    "queried_at_utc": "2026-12-26T02:37:51Z",
+    "age_minutes": 17.1,
     "source": "https://api.abcscan.io/api/abc/v1/latestblocknum",
     "reads": 2,
     "heights_seen": [
-     513577
+     513715
     ]
    },
    "code": {
@@ -506,7 +521,7 @@
     "branch": "main",
     "commits_90d": 1,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:28:01Z",
+    "queried_at_utc": "2026-12-26T02:37:56Z",
     "last_commit": "2026-12-05"
    },
    "code_also": [
@@ -515,7 +530,7 @@
      "branch": "master",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:28:13Z",
+     "queried_at_utc": "2026-12-26T02:38:06Z",
      "last_commit": "2025-10-13"
     }
    ],
@@ -525,14 +540,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 1213839,
-    "time_utc": "2026-12-25T10:27:19Z",
-    "queried_at_utc": "2026-12-25T10:28:13Z",
-    "age_minutes": 0.9,
+    "height": 1214813,
+    "time_utc": "2026-12-26T02:37:21Z",
+    "queried_at_utc": "2026-12-26T02:38:07Z",
+    "age_minutes": 0.8,
     "source": "https://api.mochimo.org/network/status",
     "reads": 2,
     "heights_seen": [
-     1213839
+     1214813
     ]
    },
    "code": {
@@ -543,7 +558,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:28:18Z",
+    "queried_at_utc": "2026-12-26T02:38:11Z",
     "last_commit": "2026-04-18"
    },
    "status": "quiet"
@@ -552,7 +567,7 @@
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-25T10:28:18Z",
+    "queried_at_utc": "2026-12-26T02:38:11Z",
     "source": "https://explorer.theqrl.org/api/status",
     "error": "HTTPError: HTTP Error 403: Forbidden"
    },
@@ -564,7 +579,7 @@
     "branch": "master",
     "commits_90d": 10,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:28:53Z",
+    "queried_at_utc": "2026-12-26T02:38:45Z",
     "last_commit": "2026-11-18"
    },
    "code_also": [
@@ -574,9 +589,9 @@
      "release_date": "2025-08-08",
      "prerelease": false,
      "branch": "main",
-     "commits_90d": 155,
+     "commits_90d": 145,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:28:56Z",
+     "queried_at_utc": "2026-12-26T02:38:48Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -587,8 +602,19 @@
      "branch": "main",
      "commits_90d": 306,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:28:59Z",
+     "queried_at_utc": "2026-12-26T02:38:53Z",
      "last_commit": "2026-12-17"
+    },
+    {
+     "repo": "theQRL/go-qrllib",
+     "release": "v0.11.1",
+     "release_date": "2026-12-08",
+     "prerelease": false,
+     "branch": "main",
+     "commits_90d": 36,
+     "bot_commits_90d": 5,
+     "queried_at_utc": "2026-12-26T02:38:55Z",
+     "last_commit": "2026-12-19"
     }
    ],
    "status": "unknown"
@@ -597,14 +623,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 2868955,
-    "time_utc": "2026-12-25T10:28:12Z",
-    "queried_at_utc": "2026-12-25T10:29:01Z",
+    "height": 2869997,
+    "time_utc": "2026-12-26T02:38:05Z",
+    "queried_at_utc": "2026-12-26T02:38:56Z",
     "age_minutes": 0.8,
     "source": "https://explorer.tidecoin.org/api/getblockcount",
     "reads": 2,
     "heights_seen": [
-     2868955
+     2869997
     ]
    },
    "code": {
@@ -615,7 +641,7 @@
     "branch": "master",
     "commits_90d": 79,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:29:06Z",
+    "queried_at_utc": "2026-12-26T02:39:02Z",
     "last_commit": "2026-12-16"
    },
    "status": "ok"
@@ -624,14 +650,14 @@
    "threshold_min": 25,
    "block": {
     "ok": true,
-    "height": 587614,
-    "time_utc": "2026-12-25T10:17:17Z",
-    "queried_at_utc": "2026-12-25T10:29:07Z",
-    "age_minutes": 11.8,
+    "height": 587813,
+    "time_utc": "2026-12-26T02:34:58Z",
+    "queried_at_utc": "2026-12-26T02:39:03Z",
+    "age_minutes": 4.1,
     "source": "https://api.pqabelian.io/v2/summary",
     "reads": 2,
     "heights_seen": [
-     587614
+     587813
     ]
    },
    "code": {
@@ -642,7 +668,7 @@
     "branch": "main",
     "commits_90d": 5,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:29:22Z",
+    "queried_at_utc": "2026-12-26T02:39:18Z",
     "last_commit": "2026-10-12"
    },
    "status": "ok"
@@ -651,7 +677,7 @@
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-25T10:29:22Z",
+    "queried_at_utc": "2026-12-26T02:39:18Z",
     "source": "https://rpc.cellframe.net/",
     "error": "URLError: <urlopen error timed out>"
    },
@@ -663,36 +689,45 @@
     "branch": "master",
     "commits_90d": 92,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:33:16Z",
+    "queried_at_utc": "2026-12-26T02:43:13Z",
     "last_commit": "2026-12-23"
    },
+   "code_also": [
+    {
+     "repo": "demlabs-cellframe/dap-sdk",
+     "branch": "master",
+     "commits_90d": 31,
+     "bot_commits_90d": 0,
+     "queried_at_utc": "2026-12-26T02:43:25Z",
+     "last_commit": "2026-12-21"
+    }
+   ],
    "status": "unknown"
   },
   "quantumcoin": {
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 5301633,
-    "time_utc": "2026-12-25T10:33:12Z",
-    "queried_at_utc": "2026-12-25T10:33:21Z",
-    "age_minutes": 0.1,
+    "height": 5306188,
+    "time_utc": "2026-12-26T02:43:06Z",
+    "queried_at_utc": "2026-12-26T02:43:26Z",
+    "age_minutes": 0.3,
     "source": "https://public.rpc.quantumcoinapi.com",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     5301632,
-     5301633
+     5306188
     ]
    },
    "code": {
     "repo": "quantumcoinproject/quantum-coin-go",
-    "release": "v2.0.84",
-    "release_date": "2026-12-13",
+    "release": "v2.0.86",
+    "release_date": "2026-12-25",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 14,
+    "commits_90d": 18,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:33:26Z",
-    "last_commit": "2026-12-13"
+    "queried_at_utc": "2026-12-26T02:43:31Z",
+    "last_commit": "2026-12-25"
    },
    "status": "ok"
   },
@@ -714,7 +749,7 @@
     "branch": "master",
     "commits_90d": 321,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:33:29Z",
+    "queried_at_utc": "2026-12-26T02:43:36Z",
     "last_commit": "2026-12-10"
    },
    "status": "unknown"
@@ -723,14 +758,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 649793,
-    "time_utc": "2026-12-25T10:32:31Z",
-    "queried_at_utc": "2026-12-25T10:33:30Z",
-    "age_minutes": 1.0,
+    "height": 653798,
+    "time_utc": "2026-12-26T02:43:34Z",
+    "queried_at_utc": "2026-12-26T02:43:43Z",
+    "age_minutes": 0.1,
     "source": "https://sqm.quantus.com/v1/graphql",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     649793
+     653796,
+     653797,
+     653798
     ]
    },
    "code": {
@@ -741,7 +778,7 @@
     "branch": "main",
     "commits_90d": 94,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:33:34Z",
+    "queried_at_utc": "2026-12-26T02:43:45Z",
     "last_commit": "2026-12-17"
    },
    "status": "ok"
@@ -750,14 +787,14 @@
    "threshold_min": 30,
    "block": {
     "ok": true,
-    "height": 26512,
-    "time_utc": "2026-12-25T10:30:05Z",
-    "queried_at_utc": "2026-12-25T10:33:34Z",
-    "age_minutes": 3.5,
+    "height": 26711,
+    "time_utc": "2026-12-26T02:34:08Z",
+    "queried_at_utc": "2026-12-26T02:43:45Z",
+    "age_minutes": 9.6,
     "source": "https://superknet.com/api/blocktimes.csv",
     "reads": 2,
     "heights_seen": [
-     26512
+     26711
     ]
    },
    "code": {
@@ -766,9 +803,9 @@
     "release_date": "2026-09-28",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 22,
+    "commits_90d": 21,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:33:38Z",
+    "queried_at_utc": "2026-12-26T02:43:50Z",
     "last_commit": "2026-10-25"
    },
    "status": "ok"
@@ -777,7 +814,7 @@
    "threshold_min": 45,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-25T10:33:39Z",
+    "queried_at_utc": "2026-12-26T02:43:50Z",
     "source": "https://qtc.events/blocks",
     "error": "HTTPError: HTTP Error 522: <none>"
    },
@@ -787,9 +824,9 @@
     "release_date": "2026-10-20",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 42,
+    "commits_90d": 37,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:37:09Z",
+    "queried_at_utc": "2026-12-26T02:47:21Z",
     "last_commit": "2026-10-20"
    },
    "status": "unknown"
@@ -798,14 +835,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 104601,
-    "time_utc": "2026-12-25T10:34:07Z",
-    "queried_at_utc": "2026-12-25T10:37:10Z",
-    "age_minutes": 3.0,
+    "height": 105528,
+    "time_utc": "2026-12-26T02:46:31Z",
+    "queried_at_utc": "2026-12-26T02:47:25Z",
+    "age_minutes": 0.9,
     "source": "https://explorer.soqu.org/api/blocks/tip",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     104601
+     105527,
+     105528
     ]
    },
    "code": {
@@ -816,7 +854,7 @@
     "branch": "main",
     "commits_90d": 687,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:37:19Z",
+    "queried_at_utc": "2026-12-26T02:47:34Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -825,14 +863,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 4535068,
-    "time_utc": "2026-12-25T10:37:20Z",
-    "queried_at_utc": "2026-12-25T10:37:20Z",
-    "age_minutes": 0.0,
+    "height": 4542344,
+    "time_utc": "2026-12-26T02:48:14Z",
+    "queried_at_utc": "2026-12-26T02:48:19Z",
+    "age_minutes": 0.1,
     "source": "https://rpc-testnet.qanplatform.com",
     "reads": 2,
     "heights_seen": [
-     4535068
+     4542344
     ]
    },
    "status": "ok"
@@ -841,14 +879,14 @@
    "threshold_min": 60,
    "block": {
     "ok": true,
-    "height": 983247,
-    "time_utc": "2026-12-25T10:36:18Z",
-    "queried_at_utc": "2026-12-25T10:37:24Z",
-    "age_minutes": 1.1,
+    "height": 983361,
+    "time_utc": "2026-12-26T02:47:35Z",
+    "queried_at_utc": "2026-12-26T02:48:24Z",
+    "age_minutes": 0.8,
     "source": "https://api.blockchair.com/bitcoin-cash/stats",
     "reads": 2,
     "heights_seen": [
-     983247
+     983361
     ]
    },
    "code": {
@@ -859,7 +897,7 @@
     "branch": "master",
     "commits_90d": 54,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:37:29Z",
+    "queried_at_utc": "2026-12-26T02:48:29Z",
     "last_commit": "2026-10-01"
    },
    "code_also": [
@@ -868,7 +906,7 @@
      "branch": "master",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:37:40Z",
+     "queried_at_utc": "2026-12-26T02:48:40Z",
      "last_commit": "2025-11-20"
     }
    ],
@@ -878,14 +916,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 3236073,
-    "time_utc": "2026-12-25T10:36:20Z",
-    "queried_at_utc": "2026-12-25T10:37:41Z",
-    "age_minutes": 1.4,
+    "height": 3236410,
+    "time_utc": "2026-12-26T02:46:23Z",
+    "queried_at_utc": "2026-12-26T02:48:41Z",
+    "age_minutes": 2.3,
     "source": "https://litecoinspace.org/api",
     "reads": 2,
     "heights_seen": [
-     3236073
+     3236410
     ]
    },
    "code": {
@@ -896,7 +934,7 @@
     "branch": "master",
     "commits_90d": 79,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:37:46Z",
+    "queried_at_utc": "2026-12-26T02:48:46Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -905,14 +943,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 25994259,
-    "time_utc": "2026-12-25T10:37:33Z",
-    "queried_at_utc": "2026-12-25T10:37:47Z",
-    "age_minutes": 0.2,
+    "height": 25998850,
+    "time_utc": "2026-12-26T02:48:39Z",
+    "queried_at_utc": "2026-12-26T02:48:46Z",
+    "age_minutes": 0.1,
     "source": "https://geth-at.etc-network.info",
     "reads": 2,
     "heights_seen": [
-     25994259
+     25998850
     ]
    },
    "code": {
@@ -923,7 +961,7 @@
     "branch": "master",
     "commits_90d": 45,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:37:52Z",
+    "queried_at_utc": "2026-12-26T02:48:52Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -935,7 +973,7 @@
      "branch": "main",
      "commits_90d": 22,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:38:04Z",
+     "queried_at_utc": "2026-12-26T02:49:04Z",
      "last_commit": "2026-10-12"
     }
    ],
@@ -959,14 +997,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 2594569,
-    "time_utc": "2026-12-25T10:30:28Z",
-    "queried_at_utc": "2026-12-25T10:38:06Z",
-    "age_minutes": 7.6,
+    "height": 2594941,
+    "time_utc": "2026-12-26T02:48:08Z",
+    "queried_at_utc": "2026-12-26T02:49:05Z",
+    "age_minutes": 0.9,
     "source": "https://api.blockchair.com/dash/stats",
     "reads": 2,
     "heights_seen": [
-     2594569
+     2594941
     ]
    },
    "code": {
@@ -975,9 +1013,9 @@
     "release_date": "2026-12-15",
     "prerelease": false,
     "branch": "develop",
-    "commits_90d": 2947,
+    "commits_90d": 2958,
     "bot_commits_90d": 1,
-    "queried_at_utc": "2026-12-25T10:38:31Z",
+    "queried_at_utc": "2026-12-26T02:49:28Z",
     "last_commit": "2026-12-25"
    },
    "code_also": [
@@ -987,10 +1025,10 @@
      "release_date": "2026-12-24",
      "prerelease": false,
      "branch": "v5.2-dev",
-     "commits_90d": 1708,
+     "commits_90d": 1785,
      "bot_commits_90d": 11,
-     "queried_at_utc": "2026-12-25T10:38:39Z",
-     "last_commit": "2026-12-25"
+     "queried_at_utc": "2026-12-26T02:49:35Z",
+     "last_commit": "2026-12-26"
     }
    ],
    "status": "ok"
@@ -999,15 +1037,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 627742113,
-    "time_utc": "2026-12-25T10:38:58Z",
-    "queried_at_utc": "2026-12-25T10:39:07Z",
+    "height": 628325874,
+    "time_utc": "2026-12-26T02:49:52Z",
+    "queried_at_utc": "2026-12-26T02:49:59Z",
     "age_minutes": 0.1,
     "source": "https://api.kaspa.org/info/blockdag",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     627741911,
-     627742113
+     628325677,
+     628325782,
+     628325874
     ]
    },
    "code": {
@@ -1018,7 +1057,7 @@
     "branch": "master",
     "commits_90d": 20,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:39:09Z",
+    "queried_at_utc": "2026-12-26T02:50:00Z",
     "last_commit": "2026-12-16"
    },
    "status": "ok"
@@ -1027,14 +1066,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 6043187,
-    "time_utc": "2026-12-25T10:38:47Z",
-    "queried_at_utc": "2026-12-25T10:39:10Z",
-    "age_minutes": 0.4,
+    "height": 6045129,
+    "time_utc": "2026-12-26T02:49:47Z",
+    "queried_at_utc": "2026-12-26T02:50:01Z",
+    "age_minutes": 0.2,
     "source": "https://explorer.beldex.io/api/networkinfo",
     "reads": 2,
     "heights_seen": [
-     6043187
+     6045129
     ]
    },
    "code": {
@@ -1045,7 +1084,7 @@
     "branch": "dev",
     "commits_90d": 17,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:39:15Z",
+    "queried_at_utc": "2026-12-26T02:50:05Z",
     "last_commit": "2026-12-22"
    },
    "status": "ok"
@@ -1054,15 +1093,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 14374698,
-    "time_utc": "2026-12-25T10:39:18Z",
-    "queried_at_utc": "2026-12-25T10:39:19Z",
-    "age_minutes": 0.0,
+    "height": 14377479,
+    "time_utc": "2026-12-26T02:49:44Z",
+    "queried_at_utc": "2026-12-26T02:50:06Z",
+    "age_minutes": 0.4,
     "source": "https://api.koios.rest/api/v1/tip",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     14374697,
-     14374698
+     14377479
     ]
    },
    "code": {
@@ -1073,7 +1111,7 @@
     "branch": "master",
     "commits_90d": 428,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:39:27Z",
+    "queried_at_utc": "2026-12-26T02:50:12Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -1085,7 +1123,7 @@
      "branch": "main",
      "commits_90d": 847,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:39:44Z",
+     "queried_at_utc": "2026-12-26T02:50:30Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -1094,9 +1132,9 @@
      "release_date": "2023-04-03",
      "prerelease": false,
      "branch": "master",
-     "commits_90d": 608,
+     "commits_90d": 602,
      "bot_commits_90d": 3,
-     "queried_at_utc": "2026-12-25T10:39:50Z",
+     "queried_at_utc": "2026-12-26T02:50:35Z",
      "last_commit": "2026-12-24"
     }
    ],
@@ -1126,16 +1164,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 230616904,
-    "time_utc": "2026-12-25T10:40:05Z",
-    "queried_at_utc": "2026-12-25T10:40:08Z",
+    "height": 230718225,
+    "time_utc": "2026-12-26T02:50:50Z",
+    "queried_at_utc": "2026-12-26T02:50:53Z",
     "age_minutes": 0.0,
     "source": "https://rpc.mainnet.near.org",
     "reads": 3,
     "heights_seen": [
-     230616883,
-     230616893,
-     230616904
+     230718205,
+     230718215,
+     230718225
     ]
    },
    "code": {
@@ -1146,7 +1184,7 @@
     "branch": "master",
     "commits_90d": 443,
     "bot_commits_90d": 9,
-    "queried_at_utc": "2026-12-25T10:40:12Z",
+    "queried_at_utc": "2026-12-26T02:50:56Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -1158,7 +1196,7 @@
      "branch": "main",
      "commits_90d": 44,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:40:14Z",
+     "queried_at_utc": "2026-12-26T02:50:59Z",
      "last_commit": "2026-12-22"
     }
    ],
@@ -1168,16 +1206,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 104054475,
-    "time_utc": "2026-12-25T10:40:19Z",
-    "queried_at_utc": "2026-12-25T10:40:21Z",
+    "height": 104107537,
+    "time_utc": "2026-12-26T02:51:04Z",
+    "queried_at_utc": "2026-12-26T02:51:05Z",
     "age_minutes": 0.0,
     "source": "https://api.avax.network/ext/bc/C/rpc",
     "reads": 3,
     "heights_seen": [
-     104054469,
-     104054473,
-     104054475
+     104107530,
+     104107533,
+     104107537
     ]
    },
    "code": {
@@ -1186,9 +1224,9 @@
     "release_date": "2026-12-23",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 330,
+    "commits_90d": 329,
     "bot_commits_90d": 1,
-    "queried_at_utc": "2026-12-25T10:40:24Z",
+    "queried_at_utc": "2026-12-26T02:51:08Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -1197,14 +1235,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 34462032,
-    "time_utc": "2026-12-25T10:40:24Z",
-    "queried_at_utc": "2026-12-25T10:40:25Z",
+    "height": 34471740,
+    "time_utc": "2026-12-26T02:51:12Z",
+    "queried_at_utc": "2026-12-26T02:51:14Z",
     "age_minutes": 0.0,
     "source": "https://rpc.polkadot.io",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     34462032
+     34471739,
+     34471740
     ]
    },
    "code": {
@@ -1215,7 +1254,7 @@
     "branch": "master",
     "commits_90d": 395,
     "bot_commits_90d": 11,
-    "queried_at_utc": "2026-12-25T10:40:34Z",
+    "queried_at_utc": "2026-12-26T02:51:22Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -1227,7 +1266,7 @@
      "branch": "main",
      "commits_90d": 54,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:40:36Z",
+     "queried_at_utc": "2026-12-26T02:51:24Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -1235,7 +1274,7 @@
      "branch": "main",
      "commits_90d": 2,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:40:48Z",
+     "queried_at_utc": "2026-12-26T02:51:35Z",
      "last_commit": "2026-11-18"
     }
    ],
@@ -1245,15 +1284,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 34493614,
-    "time_utc": "2026-12-25T10:40:45Z",
-    "queried_at_utc": "2026-12-25T10:40:51Z",
+    "height": 34503976,
+    "time_utc": "2026-12-26T02:51:35Z",
+    "queried_at_utc": "2026-12-26T02:51:42Z",
     "age_minutes": 0.1,
     "source": "https://cosmos-rest.publicnode.com",
     "reads": 3,
     "heights_seen": [
-     34493613,
-     34493614
+     34503974,
+     34503975,
+     34503976
     ]
    },
    "code": {
@@ -1264,7 +1304,7 @@
     "branch": "main",
     "commits_90d": 33,
     "bot_commits_90d": 19,
-    "queried_at_utc": "2026-12-25T10:40:56Z",
+    "queried_at_utc": "2026-12-26T02:51:44Z",
     "last_commit": "2026-12-21"
    },
    "code_also": [
@@ -1276,7 +1316,7 @@
      "branch": "main",
      "commits_90d": 48,
      "bot_commits_90d": 22,
-     "queried_at_utc": "2026-12-25T10:40:58Z",
+     "queried_at_utc": "2026-12-26T02:51:46Z",
      "last_commit": "2026-12-18"
     },
     {
@@ -1287,7 +1327,7 @@
      "branch": "main",
      "commits_90d": 24,
      "bot_commits_90d": 24,
-     "queried_at_utc": "2026-12-25T10:41:00Z",
+     "queried_at_utc": "2026-12-26T02:51:47Z",
      "last_commit": "2026-12-21"
     }
    ],
@@ -1297,14 +1337,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 41166027,
-    "time_utc": "2026-12-25T10:40:13Z",
-    "queried_at_utc": "2026-12-25T10:41:01Z",
-    "age_minutes": 0.8,
+    "height": 41170556,
+    "time_utc": "2026-12-26T02:51:05Z",
+    "queried_at_utc": "2026-12-26T02:51:48Z",
+    "age_minutes": 0.7,
     "source": "https://ledger-api.internetcomputer.org/v2/transactions?limit=1&sort_by=-block_height",
     "reads": 2,
     "heights_seen": [
-     41166027
+     41170556
     ]
    },
    "code": {
@@ -1315,7 +1355,7 @@
     "branch": "master",
     "commits_90d": 649,
     "bot_commits_90d": 83,
-    "queried_at_utc": "2026-12-25T10:41:10Z",
+    "queried_at_utc": "2026-12-26T02:51:57Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -1327,7 +1367,7 @@
      "branch": "main",
      "commits_90d": 93,
      "bot_commits_90d": 1,
-     "queried_at_utc": "2026-12-25T10:41:12Z",
+     "queried_at_utc": "2026-12-26T02:51:59Z",
      "last_commit": "2026-12-25"
     }
    ],
@@ -1337,14 +1377,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 66180766,
-    "time_utc": "2026-12-25T10:41:09Z",
-    "queried_at_utc": "2026-12-25T10:41:12Z",
+    "height": 66192413,
+    "time_utc": "2026-12-26T02:51:55Z",
+    "queried_at_utc": "2026-12-26T02:51:59Z",
     "age_minutes": 0.1,
     "source": "https://horizon.stellar.org",
     "reads": 2,
     "heights_seen": [
-     66180766
+     66192413
     ]
    },
    "code": {
@@ -1353,9 +1393,9 @@
     "release_date": "2026-10-16",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 92,
+    "commits_90d": 91,
     "bot_commits_90d": 3,
-    "queried_at_utc": "2026-12-25T10:41:17Z",
+    "queried_at_utc": "2026-12-26T02:52:04Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -1367,7 +1407,7 @@
      "branch": "main",
      "commits_90d": 15,
      "bot_commits_90d": 1,
-     "queried_at_utc": "2026-12-25T10:41:20Z",
+     "queried_at_utc": "2026-12-26T02:52:06Z",
      "last_commit": "2026-12-15"
     },
     {
@@ -1375,7 +1415,7 @@
      "branch": "master",
      "commits_90d": 26,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:41:31Z",
+     "queried_at_utc": "2026-12-26T02:52:17Z",
      "last_commit": "2026-12-24"
     }
    ],
@@ -1385,16 +1425,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 114095412,
-    "time_utc": "2026-12-25T10:41:38Z",
-    "queried_at_utc": "2026-12-25T10:41:38Z",
+    "height": 114238561,
+    "time_utc": "2026-12-26T02:52:24Z",
+    "queried_at_utc": "2026-12-26T02:52:24Z",
     "age_minutes": 0.0,
     "source": "https://toncenter.com/api/v3/masterchainInfo",
     "reads": 3,
     "heights_seen": [
-     114095396,
-     114095404,
-     114095412
+     114238544,
+     114238552,
+     114238561
     ]
    },
    "code": {
@@ -1405,7 +1445,7 @@
     "branch": "master",
     "commits_90d": 285,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:41:41Z",
+    "queried_at_utc": "2026-12-26T02:52:27Z",
     "last_commit": "2026-12-21"
    },
    "code_also": [
@@ -1414,7 +1454,7 @@
      "branch": "master",
      "commits_90d": 19,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:41:53Z",
+     "queried_at_utc": "2026-12-26T02:52:38Z",
      "last_commit": "2026-12-18"
     }
    ],
@@ -1424,16 +1464,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 359767319,
-    "time_utc": "2026-12-25T10:41:58Z",
-    "queried_at_utc": "2026-12-25T10:42:00Z",
+    "height": 360007509,
+    "time_utc": "2026-12-26T02:52:44Z",
+    "queried_at_utc": "2026-12-26T02:52:45Z",
     "age_minutes": 0.0,
     "source": "https://graphql.mainnet.sui.io/graphql",
     "reads": 3,
     "heights_seen": [
-     359767292,
-     359767307,
-     359767319
+     360007482,
+     360007495,
+     360007509
     ]
    },
    "code": {
@@ -1442,9 +1482,9 @@
     "release_date": "2026-12-16",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 454,
+    "commits_90d": 452,
     "bot_commits_90d": 14,
-    "queried_at_utc": "2026-12-25T10:42:04Z",
+    "queried_at_utc": "2026-12-26T02:52:49Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -1456,7 +1496,7 @@
      "branch": "main",
      "commits_90d": 106,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:42:06Z",
+     "queried_at_utc": "2026-12-26T02:52:51Z",
      "last_commit": "2026-12-22"
     },
     {
@@ -1464,7 +1504,7 @@
      "branch": "main",
      "commits_90d": 1,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:42:17Z",
+     "queried_at_utc": "2026-12-26T02:53:03Z",
      "last_commit": "2026-10-28"
     }
    ],
@@ -1474,16 +1514,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 103950547,
-    "time_utc": "2026-12-25T10:42:20Z",
-    "queried_at_utc": "2026-12-25T10:42:24Z",
+    "height": 103977731,
+    "time_utc": "2026-12-26T02:53:05Z",
+    "queried_at_utc": "2026-12-26T02:53:09Z",
     "age_minutes": 0.1,
     "source": "https://mainnet-public.mirrornode.hedera.com/api/v1/blocks?limit=1&order=desc",
     "reads": 3,
     "heights_seen": [
-     103950544,
-     103950546,
-     103950547
+     103977728,
+     103977730,
+     103977731
     ]
    },
    "code": {
@@ -1492,9 +1532,9 @@
     "release_date": "2026-11-24",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 627,
+    "commits_90d": 624,
     "bot_commits_90d": 3,
-    "queried_at_utc": "2026-12-25T10:42:29Z",
+    "queried_at_utc": "2026-12-26T02:53:14Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -1503,7 +1543,7 @@
      "branch": "main",
      "commits_90d": 23,
      "bot_commits_90d": 7,
-     "queried_at_utc": "2026-12-25T10:42:41Z",
+     "queried_at_utc": "2026-12-26T02:53:26Z",
      "last_commit": "2026-12-18"
     }
    ],
@@ -1513,16 +1553,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 110730290,
-    "time_utc": "2026-12-25T10:42:48Z",
-    "queried_at_utc": "2026-12-25T10:42:48Z",
-    "age_minutes": 0.0,
+    "height": 110750854,
+    "time_utc": "2026-12-26T03:37:38Z",
+    "queried_at_utc": "2026-12-26T03:38:35Z",
+    "age_minutes": 0.9,
     "source": "https://erpc.xinfin.network",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     110730286,
-     110730288,
-     110730290
+     110750854
     ]
    },
    "code": {
@@ -1531,9 +1569,9 @@
     "release_date": "2026-06-04",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 394,
+    "commits_90d": 392,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:42:51Z",
+    "queried_at_utc": "2026-12-26T02:54:05Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -1554,9 +1592,9 @@
     "release_date": "2026-12-10",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 15,
+    "commits_90d": 14,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:42:53Z",
+    "queried_at_utc": "2026-12-26T02:54:06Z",
     "last_commit": "2026-12-18"
    },
    "code_also": [
@@ -1568,7 +1606,7 @@
      "branch": "main",
      "commits_90d": 838,
      "bot_commits_90d": 130,
-     "queried_at_utc": "2026-12-25T10:43:12Z",
+     "queried_at_utc": "2026-12-26T02:54:24Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -1576,7 +1614,7 @@
      "branch": "main",
      "commits_90d": 29,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:43:24Z",
+     "queried_at_utc": "2026-12-26T02:54:36Z",
      "last_commit": "2026-12-14"
     }
    ],
@@ -1586,14 +1624,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 9799246,
-    "time_utc": "2026-12-25T10:43:24Z",
-    "queried_at_utc": "2026-12-25T10:43:25Z",
+    "height": 9804102,
+    "time_utc": "2026-12-26T02:54:36Z",
+    "queried_at_utc": "2026-12-26T02:54:37Z",
     "age_minutes": 0.0,
     "source": "https://lite.chain.opentensor.ai",
     "reads": 2,
     "heights_seen": [
-     9799246
+     9804102
     ]
    },
    "code": {
@@ -1602,10 +1640,10 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 1706,
+    "commits_90d": 1708,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:43:38Z",
-    "last_commit": "2026-12-24"
+    "queried_at_utc": "2026-12-26T02:54:50Z",
+    "last_commit": "2026-12-25"
    },
    "code_also": [
     {
@@ -1616,7 +1654,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:43:40Z",
+     "queried_at_utc": "2026-12-26T02:54:52Z",
      "last_commit": "2026-07-12"
     },
     {
@@ -1627,7 +1665,7 @@
      "branch": "master",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:43:43Z",
+     "queried_at_utc": "2026-12-26T02:54:54Z",
      "last_commit": "2026-07-10"
     }
    ],
@@ -1637,15 +1675,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 113939466,
-    "time_utc": "2026-12-25T10:43:44Z",
-    "queried_at_utc": "2026-12-25T10:43:47Z",
-    "age_minutes": 0.1,
+    "height": 114055179,
+    "time_utc": "2026-12-26T02:54:53Z",
+    "queried_at_utc": "2026-12-26T02:54:55Z",
+    "age_minutes": 0.0,
     "source": "https://evm.cronos.org",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     113939462,
-     113939466
+     114055179
     ]
    },
    "code": {
@@ -1656,7 +1693,7 @@
     "branch": "main",
     "commits_90d": 18,
     "bot_commits_90d": 27,
-    "queried_at_utc": "2026-12-25T10:43:51Z",
+    "queried_at_utc": "2026-12-26T02:54:59Z",
     "last_commit": "2026-12-17"
    },
    "code_also": [
@@ -1668,7 +1705,7 @@
      "branch": "master",
      "commits_90d": 19,
      "bot_commits_90d": 7,
-     "queried_at_utc": "2026-12-25T10:43:53Z",
+     "queried_at_utc": "2026-12-26T02:55:00Z",
      "last_commit": "2026-12-22"
     }
    ],
@@ -1678,16 +1715,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 105032563,
-    "time_utc": "2026-12-25T10:43:58Z",
-    "queried_at_utc": "2026-12-25T10:44:01Z",
-    "age_minutes": 0.1,
+    "height": 105061697,
+    "time_utc": "2026-12-26T02:55:06Z",
+    "queried_at_utc": "2026-12-26T02:55:08Z",
+    "age_minutes": 0.0,
     "source": "https://rpc.mantle.xyz",
     "reads": 3,
     "heights_seen": [
-     105032560,
-     105032562,
-     105032563
+     105061694,
+     105061695,
+     105061697
     ]
    },
    "code": {
@@ -1698,7 +1735,7 @@
     "branch": "main",
     "commits_90d": 83,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:44:02Z",
+    "queried_at_utc": "2026-12-26T02:55:09Z",
     "last_commit": "2026-12-22"
    },
    "code_also": [
@@ -1710,7 +1747,7 @@
      "branch": "main",
      "commits_90d": 10,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:44:04Z",
+     "queried_at_utc": "2026-12-26T02:55:10Z",
      "last_commit": "2026-11-06"
     }
    ],
@@ -1720,16 +1757,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 58549925,
-    "time_utc": "2026-12-25T10:44:10Z",
-    "queried_at_utc": "2026-12-25T10:44:12Z",
+    "height": 58569347,
+    "time_utc": "2026-12-26T02:55:16Z",
+    "queried_at_utc": "2026-12-26T02:55:17Z",
     "age_minutes": 0.0,
     "source": "https://rpc-mainnet.kcc.network",
     "reads": 3,
     "heights_seen": [
-     58549923,
-     58549924,
-     58549925
+     58569345,
+     58569346,
+     58569347
     ]
    },
    "code": {
@@ -1740,7 +1777,7 @@
     "branch": "kcc",
     "commits_90d": 3,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:44:13Z",
+    "queried_at_utc": "2026-12-26T02:55:18Z",
     "last_commit": "2026-12-03"
    },
    "code_also": [
@@ -1749,7 +1786,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:44:24Z",
+     "queried_at_utc": "2026-12-26T02:55:28Z",
      "last_commit": "2022-05-13"
     }
    ],
@@ -1759,16 +1796,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 99659959,
-    "time_utc": "2026-12-25T10:44:31Z",
-    "queried_at_utc": "2026-12-25T10:44:31Z",
+    "height": 99698801,
+    "time_utc": "2026-12-26T02:55:34Z",
+    "queried_at_utc": "2026-12-26T02:55:35Z",
     "age_minutes": 0.0,
     "source": "https://polygon-bor-rpc.publicnode.com",
     "reads": 3,
     "heights_seen": [
-     99659955,
-     99659957,
-     99659959
+     99698797,
+     99698799,
+     99698801
     ]
    },
    "code": {
@@ -1777,9 +1814,9 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "develop",
-    "commits_90d": 260,
+    "commits_90d": 259,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:44:35Z",
+    "queried_at_utc": "2026-12-26T02:55:37Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -1791,7 +1828,7 @@
      "branch": "develop",
      "commits_90d": 76,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:44:37Z",
+     "queried_at_utc": "2026-12-26T02:55:38Z",
      "last_commit": "2026-12-21"
     },
     {
@@ -1799,7 +1836,7 @@
      "branch": "main",
      "commits_90d": 36,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:44:49Z",
+     "queried_at_utc": "2026-12-26T02:55:49Z",
      "last_commit": "2026-12-08"
     }
    ],
@@ -1809,16 +1846,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 40112299,
-    "time_utc": "2026-12-25T10:44:56Z",
-    "queried_at_utc": "2026-12-25T10:44:56Z",
+    "height": 40170559,
+    "time_utc": "2026-12-26T02:55:56Z",
+    "queried_at_utc": "2026-12-26T02:55:56Z",
     "age_minutes": 0.0,
     "source": "https://gatelayer-mainnet.gatenode.cc",
     "reads": 3,
     "heights_seen": [
-     40112293,
-     40112296,
-     40112299
+     40170553,
+     40170556,
+     40170559
     ]
    },
    "code": {
@@ -1826,7 +1863,7 @@
     "branch": "master",
     "commits_90d": 1,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:45:07Z",
+    "queried_at_utc": "2026-12-26T02:56:07Z",
     "last_commit": "2026-11-05"
    },
    "code_also": [
@@ -1835,7 +1872,7 @@
      "branch": "master",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:45:18Z",
+     "queried_at_utc": "2026-12-26T02:56:18Z",
      "last_commit": "2025-03-26"
     }
    ],
@@ -1845,16 +1882,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 197543179,
-    "time_utc": "2026-12-25T10:45:25Z",
-    "queried_at_utc": "2026-12-25T10:45:26Z",
+    "height": 197639991,
+    "time_utc": "2026-12-26T02:56:24Z",
+    "queried_at_utc": "2026-12-26T02:56:25Z",
     "age_minutes": 0.0,
     "source": "https://sentry.tm.injective.network",
     "reads": 3,
     "heights_seen": [
-     197543168,
-     197543173,
-     197543179
+     197639979,
+     197639985,
+     197639991
     ]
    },
    "status": "ok"
@@ -1863,15 +1900,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 30452443,
-    "time_utc": "2026-12-25T10:45:29Z",
-    "queried_at_utc": "2026-12-25T10:45:29Z",
+    "height": 30464094,
+    "time_utc": "2026-12-26T02:56:24Z",
+    "queried_at_utc": "2026-12-26T02:56:25Z",
     "age_minutes": 0.0,
     "source": "https://api.mainnet.minepi.com",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     30452442,
-     30452443
+     30464094
     ]
    },
    "code": {
@@ -1879,7 +1915,7 @@
     "branch": "main",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:45:43Z",
+    "queried_at_utc": "2026-12-26T02:56:40Z",
     "last_commit": "2026-04-17"
    },
    "code_also": [
@@ -1888,7 +1924,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:45:53Z",
+     "queried_at_utc": "2026-12-26T02:56:51Z",
      "last_commit": "2026-04-17"
     }
    ],
@@ -1898,14 +1934,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 9817883,
-    "time_utc": "2026-12-25T10:45:44Z",
-    "queried_at_utc": "2026-12-25T10:45:54Z",
-    "age_minutes": 0.2,
+    "height": 9824509,
+    "time_utc": "2026-12-26T02:56:42Z",
+    "queried_at_utc": "2026-12-26T02:56:51Z",
+    "age_minutes": 0.1,
     "source": "https://api.hiro.so/extended/v2/blocks?limit=1",
     "reads": 2,
     "heights_seen": [
-     9817883
+     9824509
     ]
    },
    "code": {
@@ -1916,7 +1952,7 @@
     "branch": "main",
     "commits_90d": 206,
     "bot_commits_90d": 1,
-    "queried_at_utc": "2026-12-25T10:45:59Z",
+    "queried_at_utc": "2026-12-26T02:56:57Z",
     "last_commit": "2026-12-22"
    },
    "code_also": [
@@ -1925,7 +1961,7 @@
      "branch": "main",
      "commits_90d": 27,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:46:10Z",
+     "queried_at_utc": "2026-12-26T02:57:09Z",
      "last_commit": "2026-12-22"
     },
     {
@@ -1936,7 +1972,7 @@
      "branch": "main",
      "commits_90d": 19,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:46:21Z",
+     "queried_at_utc": "2026-12-26T02:57:20Z",
      "last_commit": "2026-10-16"
     }
    ],
@@ -1946,16 +1982,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 56173116,
-    "time_utc": "2026-12-25T10:46:29Z",
-    "queried_at_utc": "2026-12-25T10:46:29Z",
+    "height": 56231375,
+    "time_utc": "2026-12-26T02:57:28Z",
+    "queried_at_utc": "2026-12-26T02:57:28Z",
     "age_minutes": 0.0,
     "source": "https://rpc.whitechain.io",
     "reads": 3,
     "heights_seen": [
-     56173109,
-     56173113,
-     56173116
+     56231368,
+     56231372,
+     56231375
     ]
    },
    "code": {
@@ -1963,7 +1999,7 @@
     "branch": "main",
     "commits_90d": 5,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:46:40Z",
+    "queried_at_utc": "2026-12-26T02:57:39Z",
     "last_commit": "2026-11-10"
    },
    "code_also": [
@@ -1975,7 +2011,7 @@
      "branch": "main",
      "commits_90d": 1,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:46:42Z",
+     "queried_at_utc": "2026-12-26T02:57:41Z",
      "last_commit": "2026-10-23"
     }
    ],
@@ -1985,15 +2021,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 8818091,
-    "time_utc": "2026-12-25T10:46:46Z",
-    "queried_at_utc": "2026-12-25T10:46:47Z",
+    "height": 8826413,
+    "time_utc": "2026-12-26T02:57:40Z",
+    "queried_at_utc": "2026-12-26T02:57:42Z",
     "age_minutes": 0.0,
     "source": "https://rpc.memecore.net",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     8818090,
-     8818091
+     8826413
     ]
    },
    "code": {
@@ -2004,7 +2039,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:46:52Z",
+    "queried_at_utc": "2026-12-26T02:57:47Z",
     "last_commit": "2026-02-20"
    },
    "status": "quiet"
@@ -2013,16 +2048,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 79426582,
-    "time_utc": "2026-12-25T10:46:58Z",
-    "queried_at_utc": "2026-12-25T10:46:59Z",
+    "height": 79484838,
+    "time_utc": "2026-12-26T02:57:54Z",
+    "queried_at_utc": "2026-12-26T02:57:54Z",
     "age_minutes": 0.0,
     "source": "https://rpc.xlayer.tech",
     "reads": 3,
     "heights_seen": [
-     79426576,
-     79426579,
-     79426582
+     79484831,
+     79484834,
+     79484838
     ]
    },
    "code": {
@@ -2033,7 +2068,7 @@
     "branch": "main",
     "commits_90d": 24,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:47:00Z",
+    "queried_at_utc": "2026-12-26T02:57:55Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -2045,7 +2080,7 @@
      "branch": "main",
      "commits_90d": 42,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:47:11Z",
+     "queried_at_utc": "2026-12-26T02:58:07Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -2053,7 +2088,7 @@
      "branch": "main",
      "commits_90d": 3,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:47:22Z",
+     "queried_at_utc": "2026-12-26T02:58:18Z",
      "last_commit": "2026-11-25"
     }
    ],
@@ -2065,8 +2100,8 @@
     "ok": true,
     "height": 7082778,
     "time_utc": "2026-08-16T09:39:21Z",
-    "queried_at_utc": "2026-12-25T11:27:28Z",
-    "age_minutes": 188748.1,
+    "queried_at_utc": "2026-12-26T03:38:39Z",
+    "age_minutes": 189719.3,
     "source": "https://bitway.rpc.kjnodes.com",
     "reads": 2,
     "heights_seen": [
@@ -2081,7 +2116,7 @@
     "branch": "main",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:47:27Z",
+    "queried_at_utc": "2026-12-26T02:58:24Z",
     "last_commit": "2026-03-11"
    },
    "code_also": [
@@ -2090,7 +2125,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:47:38Z",
+     "queried_at_utc": "2026-12-26T02:58:35Z",
      "last_commit": "2025-11-20"
     }
    ],
@@ -2100,14 +2135,14 @@
    "threshold_min": 19,
    "block": {
     "ok": true,
-    "height": 161751,
-    "time_utc": "2026-12-25T10:44:02Z",
-    "queried_at_utc": "2026-12-25T10:47:38Z",
-    "age_minutes": 3.6,
+    "height": 162073,
+    "time_utc": "2026-12-26T02:57:45Z",
+    "queried_at_utc": "2026-12-26T02:58:36Z",
+    "age_minutes": 0.8,
     "source": "https://blockbook.pearlresearch.ai/api/v2",
     "reads": 2,
     "heights_seen": [
-     161751
+     162073
     ]
    },
    "code": {
@@ -2118,7 +2153,7 @@
     "branch": "master",
     "commits_90d": 51,
     "bot_commits_90d": 3,
-    "queried_at_utc": "2026-12-25T10:47:42Z",
+    "queried_at_utc": "2026-12-26T02:58:41Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -2127,7 +2162,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:47:53Z",
+     "queried_at_utc": "2026-12-26T02:58:52Z",
      "last_commit": "2026-07-30"
     }
    ],
@@ -2137,16 +2172,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 6662655,
-    "time_utc": "2026-12-25T10:48:00Z",
-    "queried_at_utc": "2026-12-25T10:48:00Z",
+    "height": 6720914,
+    "time_utc": "2026-12-26T02:58:59Z",
+    "queried_at_utc": "2026-12-26T02:58:59Z",
     "age_minutes": 0.0,
     "source": "https://quantum-rpc.splendor.org/status",
     "reads": 3,
     "heights_seen": [
-     6662649,
-     6662652,
-     6662655
+     6720907,
+     6720911,
+     6720914
     ]
    },
    "code": {
@@ -2157,7 +2192,7 @@
     "branch": "main",
     "commits_90d": 157,
     "bot_commits_90d": 2,
-    "queried_at_utc": "2026-12-25T10:48:02Z",
+    "queried_at_utc": "2026-12-26T02:59:01Z",
     "last_commit": "2026-12-17"
    },
    "status": "ok"
@@ -2166,15 +2201,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 234127,
-    "time_utc": "2026-12-25T10:47:34Z",
-    "queried_at_utc": "2026-12-25T10:48:06Z",
-    "age_minutes": 0.5,
+    "height": 235086,
+    "time_utc": "2026-12-26T02:58:08Z",
+    "queried_at_utc": "2026-12-26T02:59:05Z",
+    "age_minutes": 0.9,
     "source": "https://mempool.qbit.org/api",
     "reads": 3,
     "heights_seen": [
-     234126,
-     234127
+     235085,
+     235086
     ]
    },
    "code": {
@@ -2185,7 +2220,7 @@
     "branch": "main",
     "commits_90d": 4,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:48:10Z",
+    "queried_at_utc": "2026-12-26T02:59:10Z",
     "last_commit": "2026-11-17"
    },
    "status": "ok"
@@ -2194,14 +2229,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 144903,
-    "time_utc": "2026-12-25T10:46:52Z",
-    "queried_at_utc": "2026-12-25T10:48:11Z",
-    "age_minutes": 1.3,
+    "height": 145545,
+    "time_utc": "2026-12-26T02:57:56Z",
+    "queried_at_utc": "2026-12-26T02:59:11Z",
+    "age_minutes": 1.2,
     "source": "https://seed1.discrete.cash:9332/json_rpc",
     "reads": 2,
     "heights_seen": [
-     144903
+     145545
     ]
    },
    "code": {
@@ -2212,7 +2247,7 @@
     "branch": "master",
     "commits_90d": 53,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:48:16Z",
+    "queried_at_utc": "2026-12-26T02:59:16Z",
     "last_commit": "2026-12-20"
    },
    "code_also": [
@@ -2224,7 +2259,7 @@
      "branch": "main",
      "commits_90d": 11,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:48:17Z",
+     "queried_at_utc": "2026-12-26T02:59:18Z",
      "last_commit": "2026-12-20"
     },
     {
@@ -2232,7 +2267,7 @@
      "branch": "main",
      "commits_90d": 8,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:48:29Z",
+     "queried_at_utc": "2026-12-26T02:59:29Z",
      "last_commit": "2026-12-01"
     }
    ],
@@ -2242,14 +2277,14 @@
    "threshold_min": 24,
    "block": {
     "ok": true,
-    "height": 133638,
-    "time_utc": "2026-12-25T10:39:27Z",
-    "queried_at_utc": "2026-12-25T10:48:29Z",
-    "age_minutes": 9.0,
+    "height": 133849,
+    "time_utc": "2026-12-26T02:37:55Z",
+    "queried_at_utc": "2026-12-26T02:59:29Z",
+    "age_minutes": 21.6,
     "source": "https://explorer.dilithion.org/",
     "reads": 2,
     "heights_seen": [
-     133638
+     133849
     ]
    },
    "code": {
@@ -2260,7 +2295,7 @@
     "branch": "main",
     "commits_90d": 18,
     "bot_commits_90d": 3,
-    "queried_at_utc": "2026-12-25T10:48:34Z",
+    "queried_at_utc": "2026-12-26T02:59:34Z",
     "last_commit": "2026-12-23"
    },
    "code_also": [
@@ -2272,7 +2307,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:48:46Z",
+     "queried_at_utc": "2026-12-26T02:59:46Z",
      "last_commit": "2026-02-22"
     }
    ],
@@ -2282,7 +2317,7 @@
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-25T10:48:46Z",
+    "queried_at_utc": "2026-12-26T02:59:47Z",
     "source": "https://noidexplorer.org/",
     "error": "HTTPError: HTTP Error 403: Forbidden"
    },
@@ -2292,9 +2327,9 @@
     "release_date": "2026-10-23",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 58,
+    "commits_90d": 57,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:49:21Z",
+    "queried_at_utc": "2026-12-26T03:00:22Z",
     "last_commit": "2026-12-09"
    },
    "status": "unknown"
@@ -2303,16 +2338,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 33119519,
-    "time_utc": "2026-12-25T10:49:28Z",
-    "queried_at_utc": "2026-12-25T10:49:28Z",
+    "height": 33215367,
+    "time_utc": "2026-12-26T03:00:29Z",
+    "queried_at_utc": "2026-12-26T03:00:29Z",
     "age_minutes": 0.0,
     "source": "https://rpc.aere.network",
     "reads": 3,
     "heights_seen": [
-     33119508,
-     33119514,
-     33119519
+     33215357,
+     33215362,
+     33215367
     ]
    },
    "code": {
@@ -2326,16 +2361,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 4935621,
-    "time_utc": "2026-12-25T10:49:29Z",
-    "queried_at_utc": "2026-12-25T10:49:34Z",
+    "height": 4947219,
+    "time_utc": "2026-12-26T03:00:29Z",
+    "queried_at_utc": "2026-12-26T03:00:35Z",
     "age_minutes": 0.1,
     "source": "https://rpc.qore.host",
     "reads": 3,
     "heights_seen": [
-     4935619,
-     4935620,
-     4935621
+     4947217,
+     4947218,
+     4947219
     ]
    },
    "code": {
@@ -2346,7 +2381,7 @@
     "branch": "main",
     "commits_90d": 357,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:49:37Z",
+    "queried_at_utc": "2026-12-26T03:00:40Z",
     "last_commit": "2026-12-12"
    },
    "code_also": [
@@ -2358,7 +2393,7 @@
      "branch": "main",
      "commits_90d": 19,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:49:39Z",
+     "queried_at_utc": "2026-12-26T03:00:41Z",
      "last_commit": "2026-12-22"
     },
     {
@@ -2369,7 +2404,7 @@
      "branch": "main",
      "commits_90d": 259,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:49:41Z",
+     "queried_at_utc": "2026-12-26T03:00:45Z",
      "last_commit": "2026-12-23"
     }
    ],
@@ -2379,14 +2414,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 2490035,
-    "time_utc": "2026-12-25T10:48:22Z",
-    "queried_at_utc": "2026-12-25T10:49:42Z",
-    "age_minutes": 1.3,
+    "height": 2491221,
+    "time_utc": "2026-12-26T02:59:45Z",
+    "queried_at_utc": "2026-12-26T03:00:46Z",
+    "age_minutes": 1.0,
     "source": "https://explorer.minima.global/",
     "reads": 2,
     "heights_seen": [
-     2490035
+     2491221
     ]
    },
    "code": {
@@ -2397,7 +2432,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:49:46Z",
+    "queried_at_utc": "2026-12-26T03:00:51Z",
     "last_commit": "2026-08-17"
    },
    "status": "quiet"
@@ -2406,14 +2441,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 575552,
-    "time_utc": "2026-12-25T10:49:36Z",
-    "queried_at_utc": "2026-12-25T10:49:47Z",
-    "age_minutes": 0.2,
+    "height": 579810,
+    "time_utc": "2026-12-26T03:00:48Z",
+    "queried_at_utc": "2026-12-26T03:00:55Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.quantaureum.com",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     575552
+     579809,
+     579810
     ]
    },
    "code": {
@@ -2422,10 +2458,10 @@
     "release_date": "2026-12-23",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 342,
+    "commits_90d": 398,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:49:52Z",
-    "last_commit": "2026-12-23"
+    "queried_at_utc": "2026-12-26T03:01:03Z",
+    "last_commit": "2026-12-25"
    },
    "status": "ok"
   },
@@ -2433,14 +2469,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 6662978,
-    "time_utc": "2026-12-25T10:49:00Z",
-    "queried_at_utc": "2026-12-25T10:49:53Z",
-    "age_minutes": 0.9,
+    "height": 6664921,
+    "time_utc": "2026-12-26T03:00:30Z",
+    "queried_at_utc": "2026-12-26T03:01:03Z",
+    "age_minutes": 0.6,
     "source": "https://api.node.glif.io/rpc/v1",
     "reads": 2,
     "heights_seen": [
-     6662978
+     6664921
     ]
    },
    "code": {
@@ -2451,7 +2487,7 @@
     "branch": "master",
     "commits_90d": 170,
     "bot_commits_90d": 24,
-    "queried_at_utc": "2026-12-25T10:49:58Z",
+    "queried_at_utc": "2026-12-26T03:01:09Z",
     "last_commit": "2026-12-17"
    },
    "status": "ok"
@@ -2460,16 +2496,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 77633477,
-    "time_utc": "2026-12-25T10:50:03Z",
-    "queried_at_utc": "2026-12-25T10:50:05Z",
+    "height": 77685538,
+    "time_utc": "2026-12-26T03:01:14Z",
+    "queried_at_utc": "2026-12-26T03:01:16Z",
     "age_minutes": 0.0,
     "source": "https://flare-api.flare.network/ext/C/rpc",
     "reads": 3,
     "heights_seen": [
-     77633471,
-     77633474,
-     77633477
+     77685532,
+     77685535,
+     77685538
     ]
    },
    "code": {
@@ -2480,7 +2516,7 @@
     "branch": "main",
     "commits_90d": 71,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:50:06Z",
+    "queried_at_utc": "2026-12-26T03:01:17Z",
     "last_commit": "2026-12-21"
    },
    "status": "ok"
@@ -2489,14 +2525,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 26766285,
-    "time_utc": "2026-12-25T10:50:10Z",
-    "queried_at_utc": "2026-12-25T10:50:07Z",
+    "height": 26772112,
+    "time_utc": "2026-12-26T03:01:20Z",
+    "queried_at_utc": "2026-12-26T03:01:18Z",
     "age_minutes": 0.0,
     "source": "https://mainnet.vechain.org/blocks/best",
     "reads": 2,
     "heights_seen": [
-     26766285
+     26772112
     ]
    },
    "code": {
@@ -2507,7 +2543,7 @@
     "branch": "master",
     "commits_90d": 33,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:50:11Z",
+    "queried_at_utc": "2026-12-26T03:01:23Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -2516,16 +2552,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 1277727745,
-    "time_utc": "2026-12-25T10:50:18Z",
-    "queried_at_utc": "2026-12-25T10:50:18Z",
+    "height": 1279299691,
+    "time_utc": "2026-12-26T03:01:30Z",
+    "queried_at_utc": "2026-12-26T03:01:30Z",
     "age_minutes": 0.0,
     "source": "https://api.mainnet.aptoslabs.com/v1/",
     "reads": 3,
     "heights_seen": [
-     1277727555,
-     1277727648,
-     1277727745
+     1279299514,
+     1279299609,
+     1279299691
     ]
    },
    "code": {
@@ -2536,7 +2572,7 @@
     "branch": "main",
     "commits_90d": 444,
     "bot_commits_90d": 17,
-    "queried_at_utc": "2026-12-25T10:50:22Z",
+    "queried_at_utc": "2026-12-26T03:01:34Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -2545,16 +2581,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 35494426,
-    "time_utc": "2026-12-25T10:50:23Z",
-    "queried_at_utc": "2026-12-25T10:50:29Z",
+    "height": 35507887,
+    "time_utc": "2026-12-26T03:01:34Z",
+    "queried_at_utc": "2026-12-26T03:01:41Z",
     "age_minutes": 0.1,
     "source": "https://api.provenance.io",
     "reads": 3,
     "heights_seen": [
-     35494424,
-     35494425,
-     35494426
+     35507885,
+     35507886,
+     35507887
     ]
    },
    "code": {
@@ -2565,7 +2601,7 @@
     "branch": "main",
     "commits_90d": 43,
     "bot_commits_90d": 14,
-    "queried_at_utc": "2026-12-25T10:50:31Z",
+    "queried_at_utc": "2026-12-26T03:01:43Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -2574,16 +2610,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 17131431,
-    "time_utc": "2026-12-25T10:50:34Z",
-    "queried_at_utc": "2026-12-25T10:50:40Z",
+    "height": 17152031,
+    "time_utc": "2026-12-26T03:01:46Z",
+    "queried_at_utc": "2026-12-26T03:01:51Z",
     "age_minutes": 0.1,
     "source": "https://api.celestia.pops.one",
     "reads": 3,
     "heights_seen": [
-     17131429,
-     17131430,
-     17131431
+     17152028,
+     17152030,
+     17152031
     ]
    },
    "code": {
@@ -2592,10 +2628,10 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 571,
+    "commits_90d": 565,
     "bot_commits_90d": 38,
-    "queried_at_utc": "2026-12-25T10:50:46Z",
-    "last_commit": "2026-12-23"
+    "queried_at_utc": "2026-12-26T03:01:57Z",
+    "last_commit": "2026-12-26"
    },
    "code_also": [
     {
@@ -2604,10 +2640,10 @@
      "release_date": "2026-12-17",
      "prerelease": false,
      "branch": "main",
-     "commits_90d": 285,
+     "commits_90d": 287,
      "bot_commits_90d": 62,
-     "queried_at_utc": "2026-12-25T10:50:50Z",
-     "last_commit": "2026-12-23"
+     "queried_at_utc": "2026-12-26T03:02:00Z",
+     "last_commit": "2026-12-26"
     }
    ],
    "status": "ok"
@@ -2616,16 +2652,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 77061908,
-    "time_utc": "2026-12-25T10:50:56Z",
-    "queried_at_utc": "2026-12-25T10:50:57Z",
+    "height": 77090161,
+    "time_utc": "2026-12-26T03:02:06Z",
+    "queried_at_utc": "2026-12-26T03:02:07Z",
     "age_minutes": 0.0,
     "source": "https://rpc.bittorrentchain.io",
     "reads": 3,
     "heights_seen": [
-     77061905,
-     77061906,
-     77061908
+     77090158,
+     77090160,
+     77090161
     ]
    },
    "code": {
@@ -2636,7 +2672,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:50:58Z",
+    "queried_at_utc": "2026-12-26T03:02:09Z",
     "last_commit": "2024-04-19"
    },
    "code_also": [
@@ -2648,7 +2684,7 @@
      "branch": "master",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:51:00Z",
+     "queried_at_utc": "2026-12-26T03:02:10Z",
      "last_commit": "2026-07-14"
     }
    ],
@@ -2658,14 +2694,14 @@
    "threshold_min": 60,
    "block": {
     "ok": true,
-    "height": 981356,
-    "time_utc": "2026-12-25T10:31:59Z",
-    "queried_at_utc": "2026-12-25T10:51:00Z",
-    "age_minutes": 19.0,
+    "height": 981460,
+    "time_utc": "2026-12-26T03:00:07Z",
+    "queried_at_utc": "2026-12-26T03:02:11Z",
+    "age_minutes": 2.1,
     "source": "https://api.whatsonchain.com/v1/bsv/main/chain/info",
     "reads": 2,
     "heights_seen": [
-     981356
+     981460
     ]
    },
    "code": {
@@ -2676,16 +2712,16 @@
     "branch": "master",
     "commits_90d": 1,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:51:05Z",
+    "queried_at_utc": "2026-12-26T03:02:16Z",
     "last_commit": "2026-10-05"
    },
    "code_also": [
     {
      "repo": "bsv-blockchain/BRCs",
      "branch": "master",
-     "commits_90d": 559,
+     "commits_90d": 554,
      "bot_commits_90d": 2,
-     "queried_at_utc": "2026-12-25T10:51:19Z",
+     "queried_at_utc": "2026-12-26T03:02:29Z",
      "last_commit": "2026-12-19"
     },
     {
@@ -2694,9 +2730,9 @@
      "release_date": "2026-08-09",
      "tag_only": true,
      "branch": "main",
-     "commits_90d": 1807,
-     "bot_commits_90d": 24,
-     "queried_at_utc": "2026-12-25T10:51:38Z",
+     "commits_90d": 1798,
+     "bot_commits_90d": 23,
+     "queried_at_utc": "2026-12-26T03:02:49Z",
      "last_commit": "2026-12-24"
     },
     {
@@ -2705,9 +2741,9 @@
      "release_date": "2026-09-04",
      "tag_only": true,
      "branch": "master",
-     "commits_90d": 155,
+     "commits_90d": 147,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:51:51Z",
+     "queried_at_utc": "2026-12-26T03:03:01Z",
      "last_commit": "2026-12-25"
     }
    ],
@@ -2717,14 +2753,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 31873843,
-    "time_utc": "2026-12-25T10:51:42Z",
-    "queried_at_utc": "2026-12-25T10:51:53Z",
+    "height": 31883607,
+    "time_utc": "2026-12-26T03:02:52Z",
+    "queried_at_utc": "2026-12-26T03:03:05Z",
     "age_minutes": 0.2,
     "source": "https://api-lunc-lcd.binodes.com",
     "reads": 2,
     "heights_seen": [
-     31873843
+     31883607
     ]
    },
    "code": {
@@ -2735,7 +2771,7 @@
     "branch": "main",
     "commits_90d": 25,
     "bot_commits_90d": 3,
-    "queried_at_utc": "2026-12-25T10:51:58Z",
+    "queried_at_utc": "2026-12-26T03:03:09Z",
     "last_commit": "2026-12-07"
    },
    "status": "ok"
@@ -2744,15 +2780,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 16393292,
-    "time_utc": "2026-12-25T10:52:01Z",
-    "queried_at_utc": "2026-12-25T10:52:02Z",
+    "height": 16402897,
+    "time_utc": "2026-12-26T03:03:16Z",
+    "queried_at_utc": "2026-12-26T03:03:16Z",
     "age_minutes": 0.0,
     "source": "https://rpc.tzbeta.net/chains/main/blocks/head/header",
     "reads": 3,
     "heights_seen": [
-     16393291,
-     16393292
+     16402895,
+     16402896,
+     16402897
     ]
    },
    "code": {
@@ -2766,16 +2803,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 250750262,
-    "time_utc": "2026-12-25T10:52:11Z",
-    "queried_at_utc": "2026-12-25T10:52:12Z",
+    "height": 250874398,
+    "time_utc": "2026-12-26T03:03:22Z",
+    "queried_at_utc": "2026-12-26T03:03:23Z",
     "age_minutes": 0.0,
     "source": "https://evm-rpc.sei-apis.com",
     "reads": 3,
     "heights_seen": [
-     250750248,
-     250750255,
-     250750262
+     250874384,
+     250874392,
+     250874398
     ]
    },
    "code": {
@@ -2784,18 +2821,18 @@
     "release_date": "2026-12-25",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 592,
+    "commits_90d": 591,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:52:16Z",
+    "queried_at_utc": "2026-12-26T03:03:28Z",
     "last_commit": "2026-12-25"
    },
    "code_also": [
     {
      "repo": "sei-protocol/axion",
      "branch": "main",
-     "commits_90d": 566,
+     "commits_90d": 573,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:52:31Z",
+     "queried_at_utc": "2026-12-26T03:03:44Z",
      "last_commit": "2026-12-25"
     },
     {
@@ -2803,7 +2840,7 @@
      "branch": "main",
      "commits_90d": 19,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:52:43Z",
+     "queried_at_utc": "2026-12-26T03:03:56Z",
      "last_commit": "2026-12-24"
     }
    ],
@@ -2813,16 +2850,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 41219458,
-    "time_utc": "2026-12-25T10:52:49Z",
-    "queried_at_utc": "2026-12-25T10:52:49Z",
+    "height": 41277731,
+    "time_utc": "2026-12-26T03:04:02Z",
+    "queried_at_utc": "2026-12-26T03:04:02Z",
     "age_minutes": 0.0,
     "source": "https://rpc.plasma.to",
     "reads": 3,
     "heights_seen": [
-     41219452,
-     41219455,
-     41219458
+     41277725,
+     41277728,
+     41277731
     ]
    },
    "status": "ok"
@@ -2831,16 +2868,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 49969176,
-    "time_utc": "2026-12-25T10:52:55Z",
-    "queried_at_utc": "2026-12-25T10:52:56Z",
+    "height": 49980601,
+    "time_utc": "2026-12-26T03:04:05Z",
+    "queried_at_utc": "2026-12-26T03:04:06Z",
     "age_minutes": 0.0,
     "source": "https://rpc.gnosischain.com",
     "reads": 3,
     "heights_seen": [
-     49969174,
-     49969175,
-     49969176
+     49980600,
+     49980601
     ]
    },
    "code": {
@@ -2851,7 +2887,7 @@
     "branch": "master",
     "commits_90d": 3,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:52:57Z",
+    "queried_at_utc": "2026-12-26T03:04:11Z",
     "last_commit": "2026-12-24"
    },
    "code_also": [
@@ -2860,7 +2896,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:53:09Z",
+     "queried_at_utc": "2026-12-26T03:04:22Z",
      "last_commit": "2026-08-26"
     }
    ],
@@ -2870,16 +2906,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 133854132,
-    "time_utc": "2026-12-25T10:53:15Z",
-    "queried_at_utc": "2026-12-25T10:53:15Z",
+    "height": 134046725,
+    "time_utc": "2026-12-26T03:04:28Z",
+    "queried_at_utc": "2026-12-26T03:04:28Z",
     "age_minutes": 0.0,
     "source": "https://rpc.monad.xyz",
     "reads": 3,
     "heights_seen": [
-     133854112,
-     133854122,
-     133854132
+     134046704,
+     134046714,
+     134046725
     ]
    },
    "code": {
@@ -2890,7 +2926,7 @@
     "branch": "master",
     "commits_90d": 52,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:53:17Z",
+    "queried_at_utc": "2026-12-26T03:04:29Z",
     "last_commit": "2026-12-16"
    },
    "code_also": [
@@ -2902,7 +2938,7 @@
      "branch": "main",
      "commits_90d": 283,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:53:19Z",
+     "queried_at_utc": "2026-12-26T03:04:31Z",
      "last_commit": "2026-12-23"
     }
    ],
@@ -2912,16 +2948,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 1218816,
-    "time_utc": "2026-12-25T10:53:27Z",
-    "queried_at_utc": "2026-12-25T10:53:28Z",
+    "height": 1230467,
+    "time_utc": "2026-12-26T03:04:32Z",
+    "queried_at_utc": "2026-12-26T03:04:32Z",
     "age_minutes": 0.0,
     "source": "https://node1.ozonechain.io",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     1218814,
-     1218815,
-     1218816
+     1230467
     ]
    },
    "code": {
@@ -2932,7 +2966,7 @@
     "branch": "main",
     "commits_90d": 458,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:53:32Z",
+    "queried_at_utc": "2026-12-26T03:04:38Z",
     "last_commit": "2026-11-30"
    },
    "code_also": [
@@ -2941,7 +2975,7 @@
      "branch": "main",
      "commits_90d": 12,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:53:43Z",
+     "queried_at_utc": "2026-12-26T03:04:49Z",
      "last_commit": "2026-11-30"
     }
    ],
@@ -2951,15 +2985,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 9995728,
-    "time_utc": "2026-12-25T10:53:45Z",
-    "queried_at_utc": "2026-12-25T10:53:47Z",
-    "age_minutes": 0.0,
+    "height": 9996616,
+    "time_utc": "2026-12-26T03:02:44Z",
+    "queried_at_utc": "2026-12-26T03:04:49Z",
+    "age_minutes": 2.1,
     "source": "https://subnets.avax.network/beam/mainnet/rpc",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     9995727,
-     9995728
+     9996616
     ]
    },
    "status": "ok"
@@ -2968,15 +3001,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 29249851,
-    "time_utc": "2026-12-25T10:53:45Z",
-    "queried_at_utc": "2026-12-25T10:53:54Z",
+    "height": 29259642,
+    "time_utc": "2026-12-26T03:04:45Z",
+    "queried_at_utc": "2026-12-26T03:04:53Z",
     "age_minutes": 0.1,
     "source": "https://gateway.liquify.com/chain/thorchain_rpc/status",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     29249850,
-     29249851
+     29259642
     ]
    },
    "code": {
@@ -2990,14 +3022,14 @@
    "threshold_min": 30,
    "block": {
     "ok": true,
-    "height": 1144176,
-    "time_utc": "2026-12-25T10:50:59Z",
-    "queried_at_utc": "2026-12-25T10:53:59Z",
-    "age_minutes": 3.0,
+    "height": 1144355,
+    "time_utc": "2026-12-26T02:54:59Z",
+    "queried_at_utc": "2026-12-26T03:04:58Z",
+    "age_minutes": 10.0,
     "source": "https://dcrdata.decred.org/api/block/best",
     "reads": 2,
     "heights_seen": [
-     1144176
+     1144355
     ]
    },
    "code": {
@@ -3008,7 +3040,7 @@
     "branch": "master",
     "commits_90d": 111,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:54:04Z",
+    "queried_at_utc": "2026-12-26T03:05:02Z",
     "last_commit": "2026-12-15"
    },
    "code_also": [
@@ -3020,7 +3052,7 @@
      "branch": "master",
      "commits_90d": 8,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:54:06Z",
+     "queried_at_utc": "2026-12-26T03:05:03Z",
      "last_commit": "2026-11-05"
     }
    ],
@@ -3030,16 +3062,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 235987656,
-    "time_utc": "2026-12-25T10:54:12Z",
-    "queried_at_utc": "2026-12-25T10:54:13Z",
+    "height": 236045475,
+    "time_utc": "2026-12-26T03:05:10Z",
+    "queried_at_utc": "2026-12-26T03:05:10Z",
     "age_minutes": 0.0,
     "source": "https://public-en.node.kaia.io",
     "reads": 3,
     "heights_seen": [
-     235987649,
-     235987651,
-     235987656
+     236045468,
+     236045471,
+     236045475
     ]
    },
    "code": {
@@ -3048,9 +3080,9 @@
     "release_date": "2026-12-09",
     "prerelease": false,
     "branch": "dev",
-    "commits_90d": 244,
+    "commits_90d": 242,
     "bot_commits_90d": 7,
-    "queried_at_utc": "2026-12-25T10:54:15Z",
+    "queried_at_utc": "2026-12-26T03:05:13Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -3059,16 +3091,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 163275275,
-    "time_utc": "2026-12-25T10:54:18Z",
-    "queried_at_utc": "2026-12-25T10:54:24Z",
+    "height": 163337577,
+    "time_utc": "2026-12-26T03:05:17Z",
+    "queried_at_utc": "2026-12-26T03:05:22Z",
     "age_minutes": 0.1,
     "source": "https://evm.confluxrpc.com",
     "reads": 3,
     "heights_seen": [
-     163275268,
-     163275271,
-     163275275
+     163337567,
+     163337570,
+     163337577
     ]
    },
    "code": {
@@ -3079,7 +3111,7 @@
     "branch": "master",
     "commits_90d": 172,
     "bot_commits_90d": 10,
-    "queried_at_utc": "2026-12-25T10:54:26Z",
+    "queried_at_utc": "2026-12-26T03:05:24Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3088,15 +3120,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 7771730,
-    "time_utc": "2026-12-25T10:54:30Z",
-    "queried_at_utc": "2026-12-25T10:54:31Z",
-    "age_minutes": 0.0,
+    "height": 7776550,
+    "time_utc": "2026-12-26T03:05:26Z",
+    "queried_at_utc": "2026-12-26T03:05:29Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.mainnet.soo.network/rpc",
     "reads": 3,
     "heights_seen": [
-     7771729,
-     7771730
+     7776549,
+     7776550
     ]
    },
    "status": "ok"
@@ -3105,14 +3137,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 2333951,
-    "time_utc": "2026-12-25T10:51:22Z",
-    "queried_at_utc": "2026-12-25T10:54:35Z",
-    "age_minutes": 3.2,
+    "height": 2339120,
+    "time_utc": "2026-12-26T03:05:33Z",
+    "queried_at_utc": "2026-12-26T03:05:37Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.adifoundation.ai/",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     2333951
+     2339119,
+     2339120
     ]
    },
    "code": {
@@ -3123,7 +3156,7 @@
     "branch": "main",
     "commits_90d": 5,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:54:41Z",
+    "queried_at_utc": "2026-12-26T03:05:42Z",
     "last_commit": "2026-10-26"
    },
    "code_also": [
@@ -3135,7 +3168,7 @@
      "branch": "main",
      "commits_90d": 0,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T10:54:42Z",
+     "queried_at_utc": "2026-12-26T03:05:44Z",
      "last_commit": "2026-04-02"
     }
    ],
@@ -3145,16 +3178,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 234680571,
-    "time_utc": "2026-12-25T10:54:50Z",
-    "queried_at_utc": "2026-12-25T10:54:50Z",
+    "height": 234970742,
+    "time_utc": "2026-12-26T03:05:52Z",
+    "queried_at_utc": "2026-12-26T03:05:52Z",
     "age_minutes": 0.0,
     "source": "https://api.mainnet.iota.cafe",
     "reads": 3,
     "heights_seen": [
-     234680537,
-     234680555,
-     234680571
+     234970707,
+     234970726,
+     234970742
     ]
    },
    "code": {
@@ -3165,7 +3198,7 @@
     "branch": "develop",
     "commits_90d": 548,
     "bot_commits_90d": 8,
-    "queried_at_utc": "2026-12-25T10:54:55Z",
+    "queried_at_utc": "2026-12-26T03:05:58Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3174,14 +3207,14 @@
    "threshold_min": 12,
    "block": {
     "ok": true,
-    "height": 2069799,
-    "time_utc": "2026-12-25T10:53:41Z",
-    "queried_at_utc": "2026-12-25T10:54:56Z",
-    "age_minutes": 1.2,
+    "height": 2070257,
+    "time_utc": "2026-12-26T03:03:44Z",
+    "queried_at_utc": "2026-12-26T03:06:00Z",
+    "age_minutes": 2.3,
     "source": "https://arweave.net/block/current",
     "reads": 2,
     "heights_seen": [
-     2069799
+     2070257
     ]
    },
    "code": {
@@ -3190,9 +3223,9 @@
     "release_date": "2026-11-11",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 189,
+    "commits_90d": 188,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:02Z",
+    "queried_at_utc": "2026-12-26T03:06:07Z",
     "last_commit": "2026-11-25"
    },
    "status": "ok"
@@ -3201,16 +3234,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 30114070,
-    "time_utc": "2026-12-25T10:55:02Z",
-    "queried_at_utc": "2026-12-25T10:55:09Z",
+    "height": 30124068,
+    "time_utc": "2026-12-26T03:06:03Z",
+    "queried_at_utc": "2026-12-26T03:06:10Z",
     "age_minutes": 0.1,
     "source": "https://api.akashnet.net",
     "reads": 3,
     "heights_seen": [
-     30114068,
-     30114069,
-     30114070
+     30124067,
+     30124068
     ]
    },
    "code": {
@@ -3221,7 +3253,7 @@
     "branch": "main",
     "commits_90d": 138,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:11Z",
+    "queried_at_utc": "2026-12-26T03:06:16Z",
     "last_commit": "2026-12-16"
    },
    "status": "ok"
@@ -3230,15 +3262,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 37193752,
-    "time_utc": "2026-12-25T10:55:02Z",
-    "queried_at_utc": "2026-12-25T10:55:15Z",
+    "height": 37202052,
+    "time_utc": "2026-12-26T03:06:06Z",
+    "queried_at_utc": "2026-12-26T03:06:20Z",
     "age_minutes": 0.2,
     "source": "https://eth-rpc-api.thetatoken.org/rpc",
     "reads": 3,
     "heights_seen": [
-     37193751,
-     37193752
+     37202051,
+     37202052
     ]
    },
    "code": {
@@ -3249,7 +3281,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:20Z",
+    "queried_at_utc": "2026-12-26T03:06:24Z",
     "last_commit": "2026-09-17"
    },
    "status": "quiet"
@@ -3258,14 +3290,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 73801,
-    "time_utc": "2026-12-25T10:54:56Z",
-    "queried_at_utc": "2026-12-25T10:55:21Z",
-    "age_minutes": 0.4,
+    "height": 74743,
+    "time_utc": "2026-12-26T03:06:18Z",
+    "queried_at_utc": "2026-12-26T03:06:25Z",
+    "age_minutes": 0.1,
     "source": "https://genoryn.io/v1/blocks",
     "reads": 2,
     "heights_seen": [
-     73801
+     74743
     ]
    },
    "code": {
@@ -3276,7 +3308,7 @@
     "branch": "main",
     "commits_90d": 211,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:27Z",
+    "queried_at_utc": "2026-12-26T03:06:31Z",
     "last_commit": "2026-12-19"
    },
    "status": "ok"
@@ -3299,7 +3331,7 @@
     "branch": "main",
     "commits_90d": 8,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:28Z",
+    "queried_at_utc": "2026-12-26T03:06:32Z",
     "last_commit": "2026-12-01"
    },
    "status": "unknown"
@@ -3308,16 +3340,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 51898098,
-    "time_utc": "2026-12-25T10:55:34Z",
-    "queried_at_utc": "2026-12-25T10:55:35Z",
+    "height": 51981632,
+    "time_utc": "2026-12-26T03:06:37Z",
+    "queried_at_utc": "2026-12-26T03:06:39Z",
     "age_minutes": 0.0,
     "source": "https://rpc.stable.xyz",
     "reads": 3,
     "heights_seen": [
-     51898089,
-     51898093,
-     51898098
+     51981623,
+     51981628,
+     51981632
     ]
    },
    "status": "ok"
@@ -3326,15 +3358,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 30743868,
-    "time_utc": "2026-12-25T10:55:33Z",
-    "queried_at_utc": "2026-12-25T10:55:40Z",
+    "height": 30753992,
+    "time_utc": "2026-12-26T03:06:31Z",
+    "queried_at_utc": "2026-12-26T03:06:39Z",
     "age_minutes": 0.1,
     "source": "https://rest-fetchhub.fetch.ai",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     30743867,
-     30743868
+     30753992
     ]
    },
    "code": {
@@ -3345,7 +3376,7 @@
     "branch": "master",
     "commits_90d": 9,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:44Z",
+    "queried_at_utc": "2026-12-26T03:06:43Z",
     "last_commit": "2026-12-14"
    },
    "status": "ok"
@@ -3354,14 +3385,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 3779449,
-    "time_utc": "2026-12-25T10:08:06Z",
-    "queried_at_utc": "2026-12-25T11:28:06Z",
-    "age_minutes": 80.0,
+    "height": 3790701,
+    "time_utc": "2026-12-26T03:06:47Z",
+    "queried_at_utc": "2026-12-26T03:06:48Z",
+    "age_minutes": 0.0,
     "source": "https://rpc.gokite.ai",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     3779449
+     3790699,
+     3790701
     ]
    },
    "code": {
@@ -3372,16 +3404,16 @@
     "branch": "main",
     "commits_90d": 2,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:55:50Z",
+    "queried_at_utc": "2026-12-26T03:06:53Z",
     "last_commit": "2026-12-11"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "kvanta5": {
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-25T10:55:50Z",
+    "queried_at_utc": "2026-12-26T03:06:53Z",
     "source": "https://api.kvanta5.live/rpc",
     "error": "HTTPError: HTTP Error 502: Bad Gateway"
    },
@@ -3393,7 +3425,7 @@
     "branch": "main",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:56:26Z",
+    "queried_at_utc": "2026-12-26T03:07:29Z",
     "last_commit": "2026-07-30"
    },
    "status": "unknown"
@@ -3416,7 +3448,7 @@
     "branch": "v1.0.5",
     "commits_90d": 474,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:56:31Z",
+    "queried_at_utc": "2026-12-26T03:07:32Z",
     "last_commit": "2026-12-24"
    },
    "status": "unknown"
@@ -3425,14 +3457,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 2859114,
-    "time_utc": "2026-12-25T10:56:09Z",
-    "queried_at_utc": "2026-12-25T10:56:34Z",
-    "age_minutes": 0.4,
+    "height": 2880140,
+    "time_utc": "2026-12-26T03:06:19Z",
+    "queried_at_utc": "2026-12-26T03:07:33Z",
+    "age_minutes": 1.2,
     "source": "https://testnet.asentum.com",
     "reads": 2,
     "heights_seen": [
-     2859114
+     2880140
     ]
    },
    "status": "ok"
@@ -3441,15 +3473,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 46828,
-    "time_utc": "2026-12-25T10:56:38Z",
-    "queried_at_utc": "2026-12-25T10:58:39Z",
+    "height": 49055,
+    "time_utc": "2026-12-26T03:07:37Z",
+    "queried_at_utc": "2026-12-26T03:09:38Z",
     "age_minutes": 2.0,
     "source": "https://rpc.retium.org/api/stats",
     "reads": 2,
     "heights_seen": [
-     46823,
-     46828
+     49052,
+     49055
     ],
     "height_only": true
    },
@@ -3459,16 +3491,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 64020172,
-    "time_utc": "2026-12-25T10:58:45Z",
-    "queried_at_utc": "2026-12-25T10:58:45Z",
+    "height": 64397996,
+    "time_utc": "2026-12-26T03:09:44Z",
+    "queried_at_utc": "2026-12-26T03:09:44Z",
     "age_minutes": 0.0,
     "source": "https://rpc.ritualfoundation.org",
     "reads": 3,
     "heights_seen": [
-     64020131,
-     64020151,
-     64020172
+     64397954,
+     64397976,
+     64397996
     ]
    },
    "status": "ok"
@@ -3477,14 +3509,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 271010,
-    "time_utc": "2026-12-25T10:52:37Z",
-    "queried_at_utc": "2026-12-25T10:58:45Z",
-    "age_minutes": 6.1,
+    "height": 271227,
+    "time_utc": "2026-12-26T03:03:27Z",
+    "queried_at_utc": "2026-12-26T03:09:45Z",
+    "age_minutes": 6.3,
     "source": "https://explorer.qbitx.org/api/network",
     "reads": 2,
     "heights_seen": [
-     271010
+     271227
     ]
    },
    "code": {
@@ -3495,7 +3527,7 @@
     "branch": "main",
     "commits_90d": 32,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:58:50Z",
+    "queried_at_utc": "2026-12-26T03:09:49Z",
     "last_commit": "2026-12-07"
    },
    "status": "ok"
@@ -3504,16 +3536,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 40866,
-    "time_utc": "2026-12-25T10:58:52Z",
-    "queried_at_utc": "2026-12-25T10:58:58Z",
-    "age_minutes": 0.1,
+    "height": 41830,
+    "time_utc": "2026-12-26T03:09:14Z",
+    "queried_at_utc": "2026-12-26T03:09:50Z",
+    "age_minutes": 0.6,
     "source": "https://explorer.pqch.org/api/blocks",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     40864,
-     40865,
-     40866
+     41830
     ]
    },
    "code": {
@@ -3524,7 +3554,7 @@
     "branch": "main",
     "commits_90d": 250,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T10:59:01Z",
+    "queried_at_utc": "2026-12-26T03:09:56Z",
     "last_commit": "2026-12-03"
    },
    "status": "ok"
@@ -3533,16 +3563,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 27465106,
-    "time_utc": "2026-12-25T10:59:04Z",
-    "queried_at_utc": "2026-12-25T10:59:08Z",
+    "height": 27499295,
+    "time_utc": "2026-12-26T03:10:00Z",
+    "queried_at_utc": "2026-12-26T03:10:04Z",
     "age_minutes": 0.1,
     "source": "https://api.xion-mainnet-1.burnt.com",
     "reads": 3,
     "heights_seen": [
-     27465103,
-     27465105,
-     27465106
+     27499292,
+     27499293,
+     27499295
     ]
    },
    "code": {
@@ -3553,7 +3583,7 @@
     "branch": "main",
     "commits_90d": 258,
     "bot_commits_90d": 24,
-    "queried_at_utc": "2026-12-25T10:59:12Z",
+    "queried_at_utc": "2026-12-26T03:10:07Z",
     "last_commit": "2026-12-18"
    },
    "status": "ok"
@@ -3562,14 +3592,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 719323,
-    "time_utc": "2026-12-25T10:59:07Z",
-    "queried_at_utc": "2026-12-25T10:59:13Z",
+    "height": 730915,
+    "time_utc": "2026-12-26T03:10:10Z",
+    "queried_at_utc": "2026-12-26T03:10:16Z",
     "age_minutes": 0.1,
     "source": "https://129-221-199-191.sslip.io/rest",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     719323
+     730913,
+     730914,
+     730915
     ]
    },
    "code": {
@@ -3580,7 +3612,7 @@
     "branch": "main",
     "commits_90d": 372,
     "bot_commits_90d": 7,
-    "queried_at_utc": "2026-12-25T10:59:21Z",
+    "queried_at_utc": "2026-12-26T03:10:20Z",
     "last_commit": "2026-12-21"
    },
    "status": "ok"
@@ -3589,15 +3621,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 105720,
-    "time_utc": "2026-12-25T10:59:22Z",
-    "queried_at_utc": "2026-12-25T11:01:22Z",
+    "height": 106532,
+    "time_utc": "2026-12-26T03:10:21Z",
+    "queried_at_utc": "2026-12-26T03:12:21Z",
     "age_minutes": 2.0,
     "source": "https://aztec-mainnet.drpc.org",
     "reads": 2,
     "heights_seen": [
-     105719,
-     105720
+     106531,
+     106532
     ],
     "height_only": true
    },
@@ -3609,7 +3641,7 @@
     "branch": "main",
     "commits_90d": 453,
     "bot_commits_90d": 5,
-    "queried_at_utc": "2026-12-25T11:01:27Z",
+    "queried_at_utc": "2026-12-26T03:12:26Z",
     "last_commit": "2026-12-21"
    },
    "code_also": [
@@ -3619,9 +3651,9 @@
      "release_date": "2026-11-19",
      "prerelease": false,
      "branch": "next",
-     "commits_90d": 408,
+     "commits_90d": 406,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T11:01:32Z",
+     "queried_at_utc": "2026-12-26T03:12:31Z",
      "last_commit": "2026-12-23"
     },
     {
@@ -3629,7 +3661,7 @@
      "branch": "main",
      "commits_90d": 8,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T11:01:43Z",
+     "queried_at_utc": "2026-12-26T03:12:42Z",
      "last_commit": "2026-12-17"
     }
    ],
@@ -3641,8 +3673,8 @@
     "ok": true,
     "height": 4,
     "time_utc": "2026-12-16T02:37:17Z",
-    "queried_at_utc": "2026-12-25T11:28:45Z",
-    "age_minutes": 13491.5,
+    "queried_at_utc": "2026-12-26T03:39:51Z",
+    "age_minutes": 14462.6,
     "source": "https://explorer.qbxchain.org/chain.json",
     "reads": 2,
     "heights_seen": [
@@ -3652,10 +3684,10 @@
    "code": {
     "repo": "Rezamoradifar/Quantum-Bitcoin",
     "branch": "main",
-    "commits_90d": 16,
+    "commits_90d": 17,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:01:58Z",
-    "last_commit": "2026-12-18"
+    "queried_at_utc": "2026-12-26T03:12:57Z",
+    "last_commit": "2026-12-25"
    },
    "status": "unknown"
   },
@@ -3663,16 +3695,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 70426325,
-    "time_utc": "2026-12-25T11:02:04Z",
-    "queried_at_utc": "2026-12-25T11:02:05Z",
+    "height": 70484791,
+    "time_utc": "2026-12-26T03:13:04Z",
+    "queried_at_utc": "2026-12-26T03:13:05Z",
     "age_minutes": 0.0,
     "source": "https://rpc.nimiqwatch.com",
     "reads": 3,
     "heights_seen": [
-     70426318,
-     70426322,
-     70426325
+     70484784,
+     70484787,
+     70484791
     ]
    },
    "code": {
@@ -3683,7 +3715,7 @@
     "branch": "albatross",
     "commits_90d": 129,
     "bot_commits_90d": 14,
-    "queried_at_utc": "2026-12-25T11:02:08Z",
+    "queried_at_utc": "2026-12-26T03:13:07Z",
     "last_commit": "2026-12-18"
    },
    "status": "ok"
@@ -3692,14 +3724,14 @@
    "threshold_min": 12,
    "block": {
     "ok": true,
-    "height": 8313,
-    "time_utc": "2026-12-25T11:01:19Z",
-    "queried_at_utc": "2026-12-25T11:02:09Z",
-    "age_minutes": 0.8,
+    "height": 8820,
+    "time_utc": "2026-12-26T03:12:00Z",
+    "queried_at_utc": "2026-12-26T03:13:08Z",
+    "age_minutes": 1.1,
     "source": "https://faucet.rime.network",
     "reads": 2,
     "heights_seen": [
-     8313
+     8820
     ]
    },
    "code": {
@@ -3710,7 +3742,7 @@
     "branch": "main",
     "commits_90d": 48,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:02:24Z",
+    "queried_at_utc": "2026-12-26T03:13:22Z",
     "last_commit": "2026-12-25"
    },
    "code_also": [
@@ -3722,7 +3754,7 @@
      "branch": "main",
      "commits_90d": 5,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-25T11:02:36Z",
+     "queried_at_utc": "2026-12-26T03:13:33Z",
      "last_commit": "2026-12-23"
     }
    ],
@@ -3732,15 +3764,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 53241,
-    "time_utc": "2026-12-25T11:02:36Z",
-    "queried_at_utc": "2026-12-25T11:04:36Z",
+    "height": 54218,
+    "time_utc": "2026-12-26T03:13:33Z",
+    "queried_at_utc": "2026-12-26T03:15:33Z",
     "age_minutes": 2.0,
     "source": "https://neuralenginebyte.org/rpc",
     "reads": 2,
     "heights_seen": [
-     53239,
-     53241
+     54216,
+     54218
     ],
     "height_only": true
    },
@@ -3752,7 +3784,7 @@
     "branch": "main",
     "commits_90d": 148,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:04:39Z",
+    "queried_at_utc": "2026-12-26T03:15:36Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3761,14 +3793,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 84609194,
-    "time_utc": "2026-12-25T11:04:38Z",
-    "queried_at_utc": "2026-12-25T11:04:40Z",
-    "age_minutes": 0.0,
+    "height": 84637595,
+    "time_utc": "2026-12-26T03:15:40Z",
+    "queried_at_utc": "2026-12-26T03:15:44Z",
+    "age_minutes": 0.1,
     "source": "https://rpc.soniclabs.com",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     84609194
+     84637593,
+     84637594,
+     84637595
     ]
    },
    "code": {
@@ -3779,7 +3813,7 @@
     "branch": "main",
     "commits_90d": 137,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:04:45Z",
+    "queried_at_utc": "2026-12-26T03:15:46Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3788,16 +3822,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 16009251,
-    "time_utc": "2026-12-25T11:04:51Z",
-    "queried_at_utc": "2026-12-25T11:04:52Z",
+    "height": 16027410,
+    "time_utc": "2026-12-26T03:15:48Z",
+    "queried_at_utc": "2026-12-26T03:15:49Z",
     "age_minutes": 0.0,
     "source": "https://mainnet1.neo.coz.io:443",
     "reads": 3,
     "heights_seen": [
-     16009249,
-     16009250,
-     16009251
+     16027409,
+     16027410
     ]
    },
    "code": {
@@ -3806,9 +3839,9 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "master-n3",
-    "commits_90d": 201,
+    "commits_90d": 211,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:04:55Z",
+    "queried_at_utc": "2026-12-26T03:15:55Z",
     "last_commit": "2026-12-25"
    },
    "status": "ok"
@@ -3817,14 +3850,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 3961729,
-    "time_utc": "2026-12-25T11:02:44Z",
-    "queried_at_utc": "2026-12-25T11:04:55Z",
-    "age_minutes": 2.2,
+    "height": 3962782,
+    "time_utc": "2026-12-26T03:29:15Z",
+    "queried_at_utc": "2026-12-26T03:16:02Z",
+    "age_minutes": 0.0,
     "source": "https://explorer.zano.org/api/get_info/4294967295",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     3961729
+     3962780,
+     3962781,
+     3962782
     ]
    },
    "code": {
@@ -3833,9 +3868,9 @@
     "release_date": "2026-11-16",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 55,
+    "commits_90d": 44,
     "bot_commits_90d": 9,
-    "queried_at_utc": "2026-12-25T11:05:00Z",
+    "queried_at_utc": "2026-12-26T03:16:03Z",
     "last_commit": "2026-11-16"
    },
    "status": "ok"
@@ -3844,14 +3879,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 585091,
-    "time_utc": "2026-12-25T10:58:30Z",
-    "queried_at_utc": "2026-12-25T11:05:01Z",
-    "age_minutes": 6.5,
+    "height": 585307,
+    "time_utc": "2026-12-26T03:10:30Z",
+    "queried_at_utc": "2026-12-26T03:16:04Z",
+    "age_minutes": 5.6,
     "source": "https://api.minascan.io/node/mainnet/v1/graphql",
     "reads": 2,
     "heights_seen": [
-     585091
+     585307
     ]
    },
    "code": {
@@ -3862,7 +3897,7 @@
     "branch": "compatible",
     "commits_90d": 1808,
     "bot_commits_90d": 2,
-    "queried_at_utc": "2026-12-25T11:05:17Z",
+    "queried_at_utc": "2026-12-26T03:16:22Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3871,14 +3906,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 36663720,
-    "time_utc": "2026-12-25T11:05:18Z",
-    "queried_at_utc": "2026-12-25T11:05:19Z",
+    "height": 36673094,
+    "time_utc": "2026-12-26T03:16:30Z",
+    "queried_at_utc": "2026-12-26T03:16:30Z",
     "age_minutes": 0.0,
     "source": "https://kusama-rpc.polkadot.io",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     36663720
+     36673092,
+     36673093,
+     36673094
     ]
    },
    "code": {
@@ -3889,7 +3926,7 @@
     "branch": "main",
     "commits_90d": 54,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:05:25Z",
+    "queried_at_utc": "2026-12-26T03:16:32Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3898,14 +3935,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 317040,
-    "time_utc": "2026-12-25T11:04:30Z",
-    "queried_at_utc": "2026-12-25T11:05:26Z",
-    "age_minutes": 0.9,
+    "height": 317667,
+    "time_utc": "2026-12-26T03:14:01Z",
+    "queried_at_utc": "2026-12-26T03:16:33Z",
+    "age_minutes": 2.5,
     "source": "https://api.btxscan.io",
     "reads": 2,
     "heights_seen": [
-     317040
+     317667
     ]
    },
    "code": {
@@ -3914,9 +3951,9 @@
     "release_date": "2026-11-29",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 2103,
+    "commits_90d": 2100,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:05:44Z",
+    "queried_at_utc": "2026-12-26T03:16:51Z",
     "last_commit": "2026-12-15"
    },
    "status": "ok"
@@ -3925,15 +3962,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 437051,
-    "time_utc": "2026-12-25T11:05:45Z",
-    "queried_at_utc": "2026-12-25T11:07:46Z",
+    "height": 438049,
+    "time_utc": "2026-12-26T03:16:52Z",
+    "queried_at_utc": "2026-12-26T03:18:53Z",
     "age_minutes": 2.0,
     "source": "https://rpc.cypherpunk.gold/state",
     "reads": 2,
     "heights_seen": [
-     437048,
-     437051
+     438046,
+     438049
     ],
     "height_only": true
    },
@@ -3945,7 +3982,7 @@
     "branch": "main",
     "commits_90d": 180,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:07:48Z",
+    "queried_at_utc": "2026-12-26T03:18:55Z",
     "last_commit": "2026-12-23"
    },
    "status": "ok"
@@ -3966,14 +4003,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 28045,
-    "time_utc": "2026-12-25T11:07:36Z",
-    "queried_at_utc": "2026-12-25T11:07:49Z",
-    "age_minutes": 0.2,
+    "height": 30069,
+    "time_utc": "2026-12-26T03:18:56Z",
+    "queried_at_utc": "2026-12-26T03:18:59Z",
+    "age_minutes": 0.1,
     "source": "https://explorer.blazarforce.net/api/status",
-    "reads": 2,
+    "reads": 3,
     "heights_seen": [
-     28045
+     30068,
+     30069
     ]
    },
    "code": {
@@ -3982,9 +4020,9 @@
     "release_date": "2026-12-21",
     "tag_only": true,
     "branch": "main",
-    "commits_90d": 374,
+    "commits_90d": 375,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:08:06Z",
+    "queried_at_utc": "2026-12-26T03:19:16Z",
     "last_commit": "2026-12-25"
    },
    "status": "ok"
@@ -4007,7 +4045,7 @@
     "branch": "main",
     "commits_90d": 516,
     "bot_commits_90d": 40,
-    "queried_at_utc": "2026-12-25T11:08:13Z",
+    "queried_at_utc": "2026-12-26T03:19:23Z",
     "last_commit": "2026-12-23"
    },
    "status": "unknown"
@@ -4016,16 +4054,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 38207445,
-    "time_utc": "2026-12-25T11:08:19Z",
-    "queried_at_utc": "2026-12-25T11:08:20Z",
+    "height": 38323983,
+    "time_utc": "2026-12-26T03:19:29Z",
+    "queried_at_utc": "2026-12-26T03:19:29Z",
     "age_minutes": 0.0,
     "source": "https://rpc.mainnet.arc.io",
     "reads": 3,
     "heights_seen": [
-     38207433,
-     38207439,
-     38207445
+     38323971,
+     38323977,
+     38323983
     ]
    },
    "code": {
@@ -4036,7 +4074,7 @@
     "branch": "main",
     "commits_90d": 3,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:08:21Z",
+    "queried_at_utc": "2026-12-26T03:19:31Z",
     "last_commit": "2026-12-14"
    },
    "status": "ok"
@@ -4045,16 +4083,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 55568881,
-    "time_utc": "2026-12-25T11:08:27Z",
-    "queried_at_utc": "2026-12-25T11:08:28Z",
+    "height": 55677664,
+    "time_utc": "2026-12-26T03:19:37Z",
+    "queried_at_utc": "2026-12-26T03:19:37Z",
     "age_minutes": 0.0,
     "source": "https://rpc.tempo.xyz",
     "reads": 3,
     "heights_seen": [
-     55568870,
-     55568876,
-     55568881
+     55677652,
+     55677658,
+     55677664
     ]
    },
    "code": {
@@ -4063,9 +4101,9 @@
     "release_date": "2026-12-21",
     "prerelease": false,
     "branch": "main",
-    "commits_90d": 1054,
+    "commits_90d": 1051,
     "bot_commits_90d": 18,
-    "queried_at_utc": "2026-12-25T11:08:37Z",
+    "queried_at_utc": "2026-12-26T03:19:46Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -4074,14 +4112,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 147051,
-    "time_utc": "2026-12-25T11:08:32Z",
-    "queried_at_utc": "2026-12-25T11:08:38Z",
-    "age_minutes": 0.1,
+    "height": 154273,
+    "time_utc": "2026-12-26T03:19:44Z",
+    "queried_at_utc": "2026-12-26T03:19:46Z",
+    "age_minutes": 0.0,
     "source": "https://api-testnet.iceroot.com/api/network/status",
     "reads": 2,
     "heights_seen": [
-     147051
+     154273
     ]
    },
    "code": {
@@ -4092,7 +4130,7 @@
     "branch": "prod",
     "commits_90d": 745,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:08:51Z",
+    "queried_at_utc": "2026-12-26T03:19:57Z",
     "last_commit": "2026-12-24"
    },
    "status": "ok"
@@ -4101,16 +4139,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 55832350,
-    "time_utc": "2026-12-25T11:08:57Z",
-    "queried_at_utc": "2026-12-25T11:08:59Z",
+    "height": 55855412,
+    "time_utc": "2026-12-26T03:20:02Z",
+    "queried_at_utc": "2026-12-26T03:20:04Z",
     "age_minutes": 0.0,
     "source": "https://babel-api.mainnet.iotex.io",
     "reads": 3,
     "heights_seen": [
-     55832348,
-     55832349,
-     55832350
+     55855409,
+     55855411,
+     55855412
     ]
    },
    "code": {
@@ -4119,10 +4157,10 @@
     "release_date": "2026-12-07",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 196,
+    "commits_90d": 199,
     "bot_commits_90d": 10,
-    "queried_at_utc": "2026-12-25T11:09:01Z",
-    "last_commit": "2026-12-17"
+    "queried_at_utc": "2026-12-26T03:20:06Z",
+    "last_commit": "2026-12-25"
    },
    "status": "ok"
   },
@@ -4130,15 +4168,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 10027547,
-    "time_utc": "2026-12-25T11:09:02Z",
-    "queried_at_utc": "2026-12-25T11:09:05Z",
+    "height": 10034811,
+    "time_utc": "2026-12-26T03:20:06Z",
+    "queried_at_utc": "2026-12-26T03:20:07Z",
     "age_minutes": 0.0,
     "source": "https://node.mainnet.casper.network/rpc",
-    "reads": 3,
+    "reads": 2,
     "heights_seen": [
-     10027546,
-     10027547
+     10034811
     ]
    },
    "code": {
@@ -4149,7 +4186,7 @@
     "branch": "dev",
     "commits_90d": 198,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:09:11Z",
+    "queried_at_utc": "2026-12-26T03:20:12Z",
     "last_commit": "2026-12-18"
    },
    "status": "ok"
@@ -4158,14 +4195,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 2365955,
-    "time_utc": "2026-12-25T11:02:40Z",
-    "queried_at_utc": "2026-12-25T11:09:11Z",
-    "age_minutes": 6.5,
+    "height": 2366348,
+    "time_utc": "2026-12-26T03:20:08Z",
+    "queried_at_utc": "2026-12-26T03:20:13Z",
+    "age_minutes": 0.1,
     "source": "https://explorer-blockbook.syscoin.org/api/",
     "reads": 2,
     "heights_seen": [
-     2365955
+     2366348
     ]
    },
    "code": {
@@ -4176,7 +4213,7 @@
     "branch": "master",
     "commits_90d": 33,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:09:16Z",
+    "queried_at_utc": "2026-12-26T03:20:17Z",
     "last_commit": "2026-11-02"
    },
    "status": "ok"
@@ -4185,14 +4222,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 1435634,
-    "time_utc": "2026-12-25T11:02:47Z",
-    "queried_at_utc": "2026-12-25T11:09:17Z",
-    "age_minutes": 6.5,
+    "height": 1435987,
+    "time_utc": "2026-12-26T03:07:31Z",
+    "queried_at_utc": "2026-12-26T03:20:18Z",
+    "age_minutes": 12.8,
     "source": "https://explorer.firo.org/insight-api-zcoin/blocks?limit=1",
     "reads": 2,
     "heights_seen": [
-     1435634
+     1435987
     ]
    },
    "code": {
@@ -4203,7 +4240,7 @@
     "branch": "master",
     "commits_90d": 53,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:09:22Z",
+    "queried_at_utc": "2026-12-26T03:20:23Z",
     "last_commit": "2026-12-22"
    },
    "status": "ok"
@@ -4229,16 +4266,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 41627130,
-    "time_utc": "2026-12-25T11:09:27Z",
-    "queried_at_utc": "2026-12-25T11:09:29Z",
+    "height": 41646551,
+    "time_utc": "2026-12-26T03:20:30Z",
+    "queried_at_utc": "2026-12-26T03:20:30Z",
     "age_minutes": 0.0,
     "source": "https://rpc.coredao.org",
     "reads": 3,
     "heights_seen": [
-     41627128,
-     41627129,
-     41627130
+     41646549,
+     41646550,
+     41646551
     ]
    },
    "code": {
@@ -4249,7 +4286,7 @@
     "branch": "master",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:09:30Z",
+    "queried_at_utc": "2026-12-26T03:20:31Z",
     "last_commit": "2026-09-02"
    },
    "status": "quiet"
@@ -4258,16 +4295,16 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 94552638,
-    "time_utc": "2026-12-25T07:13:10Z",
-    "queried_at_utc": "2026-12-25T11:28:56Z",
-    "age_minutes": 255.8,
+    "height": 94593809,
+    "time_utc": "2026-12-26T03:20:29Z",
+    "queried_at_utc": "2026-12-26T03:20:41Z",
+    "age_minutes": 0.2,
     "source": "https://rpc.qubic.org",
     "reads": 3,
     "heights_seen": [
-     94552615,
-     94552625,
-     94552638
+     94593799,
+     94593805,
+     94593809
     ]
    },
    "code": {
@@ -4278,10 +4315,10 @@
     "branch": "main",
     "commits_90d": 147,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-25T11:09:40Z",
+    "queried_at_utc": "2026-12-26T03:20:43Z",
     "last_commit": "2026-12-23"
    },
-   "status": "unknown"
+   "status": "ok"
   }
  }
 }
