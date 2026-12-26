@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "kind": "corrections",
- "version": "0.7.45",
+ "version": "0.7.44",
  "title": {
   "en": "Corrections after rereading 60 pages and checking wallet guides: {n} chains",
   "zh": "重读 60 条链、核对官方钱包说明后的更正：{n} 条链"
@@ -90,11 +90,6 @@
      "field": "stage",
      "en": "Since NU8 no new ZEC can enter the Sapling pool. We had written that older addresses are unchanged. The stage does not change.",
      "zh": "NU8 之后，Sapling 池不能再转入。此前写的是原有地址不变。阶段不变。"
-    },
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
     }
    ]
   },
@@ -337,11 +332,6 @@
      "field": "data",
      "en": "Contracts that check off-chain signatures would still accept the old key. We had not said so.",
      "zh": "自己核对链下签名的合约仍会认旧密钥。此前没有写。"
-    },
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
     }
    ]
   },
@@ -544,11 +534,6 @@
      "field": "timeline",
      "en": "Release 7.0.0 of 30 November 2026 added.",
      "zh": "补上 2026-11-30 的 7.0.0 版。"
-    },
-    {
-     "field": "timeline",
-     "en": "Release 6.7.0 of 27 November 2026 added.",
-     "zh": "补上 2026-11-27 的 6.7.0 版。"
     }
    ]
   },
@@ -708,11 +693,6 @@
      "field": "note",
      "en": "The source code of version 1.21.1, which mainnet runs, is not public. We had not said so.",
      "zh": "主网在跑的 1.21.1 版没有公开源码。此前没有写。"
-    },
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
     }
    ]
   },
@@ -827,11 +807,6 @@
      "field": "timeline",
      "en": "The desktop wallet released on 16 December 2026 added.",
      "zh": "补上 2026-12-16 发布的桌面钱包。"
-    },
-    {
-     "field": "data",
-     "en": "Node connections use a hybrid key exchange with ML-KEM-768. We had not said so.",
-     "zh": "节点连接用加了 ML-KEM-768 的混合密钥交换。此前没有写。"
     }
    ]
   },
@@ -879,62 +854,6 @@
      "field": "data",
      "en": "The same recovery phrase can also give an ML-DSA-65 key, at a different address. We had not said so.",
      "zh": "同一份助记词也能生成 ML-DSA-65 密钥，对应另一个地址。此前没有写。"
-    }
-   ]
-  },
-  {
-   "chain": "hyperliquid",
-   "short": {
-    "en": "counts of exposed coins",
-    "zh": "公钥已暴露的币有多少"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
-    }
-   ]
-  },
-  {
-   "chain": "tezos",
-   "short": {
-    "en": "counts of exposed coins",
-    "zh": "公钥已暴露的币有多少"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
-    }
-   ]
-  },
-  {
-   "chain": "celestia",
-   "short": {
-    "en": "counts of exposed coins",
-    "zh": "公钥已暴露的币有多少"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
-    }
-   ]
-  },
-  {
-   "chain": "cosmos",
-   "short": {
-    "en": "counts of exposed coins",
-    "zh": "公钥已暴露的币有多少"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
-     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
     }
    ]
   }
