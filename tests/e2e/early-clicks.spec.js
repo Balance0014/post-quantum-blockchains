@@ -14,6 +14,15 @@ const tap = (page, sel) => page.locator(sel).first().evaluate((b) => b.click());
 const ready = (page) => expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 15000 });
 
 test.describe('A tap before app.js is not lost', () => {
+  // 0.7.45: the page's own jump to #chains counted as "the reader has scrolled away", and the first press did nothing
+  test('Show all pressed as soon as it shows, on an address that jumps to the list', async ({ page, u, phone }) => {
+    await holdApp(page, 1500);
+    await early(page, u, '#chains');
+    if (await page.locator('#showall').getAttribute('hidden') !== null) test.skip(true, 'nothing more to show');
+    await tap(page, '#showall button');
+    await ready(page);
+    await expect(page.locator('#showall button')).toHaveAttribute('aria-expanded', 'true');
+  });
   test('a filter pressed early is on, once, when the script is ready', async ({ page, u }) => {
     await holdApp(page, 3000);
     await early(page, u);
@@ -62,7 +71,7 @@ test.describe('A tap before app.js is not lost', () => {
     await holdApp(page, 3000);
     await early(page, u);
     await tap(page, '.fbtn[data-k="stage"][data-v="3"]');
-    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.evaluate(() => { dispatchEvent(new Event(navigator.maxTouchPoints ? 'touchmove' : 'wheel')); scrollTo(0, 1200); }); // the reader's finger or wheel, not the page's own jump
     await ready(page);
     await expect(page.locator('.fbtn[data-k="stage"][data-v="3"]').first()).toHaveAttribute('aria-pressed', 'false');
   });

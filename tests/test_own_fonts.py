@@ -47,6 +47,7 @@ class OwnFonts(unittest.TestCase):
                 continue
             head = h.split('<body', 1)[0]
             self.assertEqual(len(FACE.findall(head)), 6, p)
+            self.assertIn('<style id="ff" media="not all"', head, f'{p}: a first visit does not wait for them (0.7.45)')
             self.assertNotRegex(h, r'<link[^>]+fonts\.(?:googleapis|gstatic)', str(p))
             n += 1
         self.assertGreater(n, 300)

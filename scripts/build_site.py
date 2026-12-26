@@ -110,10 +110,17 @@ def font_files():
     return {f'{p.stem}.{hashlib.sha256(p.read_bytes()).hexdigest()[:8]}.woff2': p.read_bytes() for p in sorted(FONT_DIR.glob('*.woff2'))}
 
 
+FONT_JS = 'try{var f=document.getElementById("ff");if(localStorage.getItem("pq-ff")===f.getAttribute("data-h"))f.media="all"}catch(e){}'
+
+
 def font_css(base):
     names = {n.split('.')[0]: n for n in font_files()}
-    return '<style>' + ''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:optional;src:url({base}assets/fonts/{names[f'{f}-{r}']}) format('woff2');unicode-range:{u}}}"
-                               for r, u in reversed(FONT_RANGES.items()) for fam, f, w in FONT_FACES) + '</style>'
+    h = hashlib.sha256(''.join(names.values()).encode()).hexdigest()[:8]
+    # 0.7.45: named, and left alone until this browser has them: a first visit draws at once with the letters of its own system, app.js fetches the
+    # fonts when the page has loaded, and the next page has them from its first frame. Named outright they stood in the queue before the first paint
+    # (Lighthouse, phone: 1.1 s became 2.1 to 2.7 s); no page changes its letters while it is open.
+    return f'<style id="ff" media="not all" data-h="{h}">' + ''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:optional;src:url({base}assets/fonts/{names[f'{f}-{r}']}) format('woff2');unicode-range:{u}}}"
+                               for r, u in reversed(FONT_RANGES.items()) for fam, f, w in FONT_FACES) + '</style><script>' + FONT_JS + '</script>'
 
 
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE

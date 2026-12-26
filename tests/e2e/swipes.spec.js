@@ -205,6 +205,14 @@ test.describe('the sheets from the bottom', () => {
 });
 
 test.describe('one touch, one thing', () => {
+  // 0.7.45: held for half a second an iPhone sends no click: it picked the word nearest to the finger and the menu stayed
+  test('a finger that rests on the dimmed page closes the menu and the filters, and no word there can be picked', async ({ page, u }) => {
+    const rest = (sel) => page.locator(sel).evaluate((el) => { const cs = getComputedStyle(el), pick = cs.userSelect || cs.webkitUserSelect, t = { identifier: 1, target: el, clientX: 20, clientY: 400 }; for (const [k, on] of [['touchstart', [t]], ['touchend', []]]) { const e = new Event(k, { bubbles: true, cancelable: true }); Object.defineProperties(e, { touches: { value: on }, changedTouches: { value: [t] } }); el.dispatchEvent(e); } return pick; });
+    await page.goto(u('')); await page.locator('header details.menu > summary').tap(); await expect(page.locator('.menu-pop')).toBeVisible();
+    expect(await rest('header details.menu')).toBe('none'); await expect(page.locator('.menu-pop')).toBeHidden();
+    await page.goto(u('#chains')); await settle(page); await page.locator('#fopen').tap(); await expect(page.locator('#fsheet')).toHaveClass(/open/); await settle(page);
+    expect(await rest('#fsbg')).toBe('none'); await expect(page.locator('#fsheet')).not.toHaveClass(/open/);
+  });
   test('a row of the list opens its chain wherever it is touched', async ({ page, u }) => {
     test.slow();
     for (const n of [0, 3]) {

@@ -1863,6 +1863,13 @@ function writeHash(choice) {
 /* 0.7.43: a finger drags a panel away (x: to the right, else down). It follows the finger and never goes past its place, comes back when let
    go early or brought back, and is done when let go past o.at of its size or flicked. It starts only once the finger has gone 10 px clearly that way
    (o.k times more than across), within half a second and with one finger; o.can says whether this touch may drag at all. Nothing is done before the finger lifts */
+/* 0.7.45: the dimmed page beside a menu or a sheet closes it however long the finger rests: held for half a second an iPhone sends no click, it
+   picks the nearest word and offers to copy it (style.css keeps words there from being picked). A finger that moved is not a tap */
+function offTap(el, shut) {
+  let s = null;
+  el.addEventListener("touchstart", (e) => { const t = e.touches[0]; s = e.target === el && e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+  el.addEventListener("touchend", (e) => { const t = e.changedTouches[0]; if (s && e.target === el && Math.hypot(t.clientX - s[0], t.clientY - s[1]) < 10) { if (e.cancelable) e.preventDefault(); shut(); } s = null; });
+}
 function dragOff(el, o) {
   let s = null;
   const show = (d, ease) => { el.style.transition = ease && !reduced() ? "transform 180ms ease" : "none"; el.style.transform = d ? (o.x ? `translateX(${d}px)` : `translateY(${d}px)`) : ""; if (o.move) o.move(d, s); };
@@ -3578,6 +3585,7 @@ function initSheet() {
     sh.querySelector(".fs-x").focus({ preventScroll: true });
   });
   bg.addEventListener("click", () => close(true));
+  offTap(bg, () => close(true));
   /* 0.7.43: dragged down by its title it closes, with what was chosen kept; it opens at half the screen and is as tall as it needs once its list is scrolled or its title dragged up */
   dragOff(sh, { host: sh.querySelector(".fs-h"), can: () => sh.classList.contains("open") && !PK.cur, done: () => close(true) });
   const fb = sh.querySelector(".fs-b"); fb.addEventListener("scroll", () => { if (fb.scrollTop > 4 && phone.matches) sh.classList.add("tall"); }, { passive: true });
@@ -6491,7 +6499,7 @@ document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it. 0.7.43: it is a drawer from the right (style.css); a swipe to the right, a tap beside it and × close it too */
 const drawer = () => matchMedia("(max-width:640px), (max-width:960px) and (max-height:500px)").matches;
-{ const dm = document.querySelector("details.menu"), mp = dm && dm.querySelector(".menu-pop"); if (dm) dragOff(mp, { x: true, host: dm, k: 1.2, can: () => dm.open && drawer(), done: () => { dm.open = false; } }); if (dm) dm.addEventListener("click", (e) => { if (e.target === dm) dm.open = false; }); /* the dimmed page (a listener of its own: an iPhone sends no click to a box that has none) */ if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
+{ const dm = document.querySelector("details.menu"), mp = dm && dm.querySelector(".menu-pop"); if (dm) dragOff(mp, { x: true, host: dm, k: 1.2, can: () => dm.open && drawer(), done: () => { dm.open = false; } }); if (dm) dm.addEventListener("click", (e) => { if (e.target === dm) dm.open = false; }); if (dm) offTap(dm, () => { dm.open = false; }); /* the dimmed page (a listener of its own: an iPhone sends no click to a box that has none) */ if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
   document.addEventListener("keydown", (e) => { if (dm && dm.open) tabIn(e, dm); });
   let t = 0; addEventListener("resize", () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { const n = document.querySelector(".ng-b[aria-expanded='true']"); if (n && !n.offsetParent) ngClose(); refit(); }); }); }
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
@@ -7690,7 +7698,18 @@ if (!PRE) initSwipeBack();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
 if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
-  /* the last button pressed (or select changed) before the script came, kept by page.html: done now, once, unless it is over 5 s old, the
-     reader has scrolled away or it is gone; links are never held (they work without the script) */
-  const c = EARLY; delete window.pqC;
-  if (c && c[0].isConnected && Date.now() - c[1] < 5000 && Math.abs(scrollY - c[2]) < 150) { if (c[3]) c[0].dispatchEvent(new Event("change", { bubbles: true })); else c[0].click(); } }
+  /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
+     or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
+     by its words, so the first press counts there too; links are never held (they work without the script) */
+  const c = globalThis.pqC || EARLY; delete window.pqC;
+  if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
+    if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }
+  /* the fonts, for the next page (font_css in scripts/build_site.py): fetched once this one has loaded, into the store the service worker answers from */
+  const ff = document.getElementById("ff");
+  if (ff && ff.media !== "all" && window.caches && !(navigator.connection && navigator.connection.saveData)) { const get = () => setTimeout(async () => { try {
+    const box = await caches.open("pq-fonts"), us = [...ff.textContent.matchAll(/url\(([^)]+-latin\.[^)]+)\)/g)].map((m) => m[1]);
+    await Promise.all(us.map(async (u) => { if (await box.match(u)) return; const r = await fetch(u, { priority: "low" }); if (!r.ok) throw r.status; await box.put(u, r); }));
+    const sw = navigator.serviceWorker, done = () => localStorage.setItem("pq-ff", ff.dataset.h);
+    if (sw && sw.controller) done(); else if (sw) sw.addEventListener("controllerchange", done, { once: true });
+  } catch (e) { /* offline or no room: the system's letters again */ } }, 1500);
+    if (document.readyState === "complete") get(); else addEventListener("load", get); } }
