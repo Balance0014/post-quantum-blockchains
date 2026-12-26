@@ -88,11 +88,14 @@ test.describe('The stream', () => {
     const data = await (await request.get('data/chains.json')).json();
     const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
     await page.goto(u('changes/'));
-    const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: x.querySelector('.upd-ck').textContent.trim(),
+    const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: (x.querySelector('.upd-ck') || { textContent: '' }).textContent.trim(),
+      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);
     const label = lang === 'zh' ? '这条链最近一步' : 'Latest step on this chain', none = lang === 'zh' ? '这条链还没有进展记录' : 'No step on record for this chain yet';
     for (const r of rows) {
+      if (r.told) continue; // 0.7.45: where a chain stands is said once per chain and day
+      expect(r.st, `${r.id}: its stage is on none of its entries of that day`).toBeTruthy();
       expect(+r.st[0], r.id).toBe(stage[r.id]);
       expect(r.src).toMatch(/^https:\/\/(x|twitter)\.com\//);
       if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
@@ -139,7 +142,7 @@ test.describe('The news card on the first screen', () => {
     for (const e of await page.locator('#stream .upd').evaluateAll((l) => l.map((x) => ({ k: x.id, id: (x.querySelector('a.upd-c') || { getAttribute: () => '' }).getAttribute('href').split('/chains/')[1], x: x.classList.contains('upd-x') })))) if (e.id && !seen.has(e.id)) { seen.add(e.id); want.push(e); }
     await page.goto(u(''));
     const got = await page.locator('.news-l .news-a').evaluateAll((l) => l.map((a) => ({ k: a.hash.slice(1), x: !!a.querySelector('.upd-k') })));
-    expect(got.length).toBeGreaterThan(3);
+    expect(got.length).toBe(3); // 0.7.45: the three newest, and they stand still
     expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
     expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
     // on a computer on the first screen, beside the question; on a phone under the answer and the stages
@@ -174,7 +177,6 @@ test.describe('The news card on the first screen', () => {
     await page.locator('.news').scrollIntoViewIfNeeded();
     const box = () => page.evaluate(() => ['.hero', '.hero .shb, .hero [data-share]', '.news', '#chains'].map((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
     const a = await box();
-    if (!phone) await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);
     await page.waitForTimeout(700);
     expect(await box()).toEqual(a);
     expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);

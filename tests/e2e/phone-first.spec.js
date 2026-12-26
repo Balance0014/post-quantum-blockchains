@@ -24,9 +24,10 @@ test('every coin has the same cells in the home list: no † and no sentence of 
 test('A finger on a dagger of a chain page opens its explanation', async ({ page, u }, info) => {
   test.skip(!/-i?phone$/.test(info.project.name), 'touch, on a phone');
   let seen = 0;
-  for (const id of ['mochimo', 'neptune-privacy', 'quantaureum', 'cellframe']) {
+  for (const id of ['raqcoin', 'cellframe', 'xrp-ledger', 'splendor-quantum']) {
     await page.goto(u(`chains/${id}/`));
     await expect(page.locator('html[data-app="ready"]')).toBeAttached();
+    await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { d.open = true; })); // 0.7.45: the tables with the marks are folded
     for (const m of await page.locator('main .dg:visible').all()) {
       await m.evaluate((e) => e.scrollIntoView({ block: 'center' })); /* off the bars at the top */
       const tip = await m.getAttribute('data-tip'), r = await m.boundingBox(), url = page.url();
