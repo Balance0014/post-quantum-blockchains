@@ -17,6 +17,14 @@
    "snapshot": "https://web.archive.org/web/20261204173500/https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027",
    "date": "2026-12-04"
   },
+  "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777": {
+   "snapshot": "https://web.archive.org/web/20261226034030/https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
+   "date": "2026-12-26"
+  },
+  "https://arxiv.org/abs/2609.09582": {
+   "snapshot": "https://web.archive.org/web/20261204013903/https://arxiv.org/abs/2609.09582",
+   "date": "2026-12-04"
+  },
   "https://arxiv.org/abs/2610.32803": {
    "snapshot": "https://web.archive.org/web/20261204114935/https://arxiv.org/abs/2610.32803",
    "date": "2026-12-04"
@@ -61,13 +69,33 @@
    "snapshot": "https://web.archive.org/web/20261204181135/https://blog.bitjson.com/quantumroot-on-chipnet/",
    "date": "2026-12-04"
   },
+  "https://blog.bitjson.com/quantumroot/": {
+   "snapshot": "https://web.archive.org/web/20261214204029/https://blog.bitjson.com/quantumroot/",
+   "date": "2026-12-14"
+  },
+  "https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/": {
+   "snapshot": "https://web.archive.org/web/20261119055422/https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/",
+   "date": "2026-11-19"
+  },
+  "https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/": {
+   "snapshot": "https://web.archive.org/web/20261115054849/https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/",
+   "date": "2026-11-15"
+  },
   "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19": {
    "snapshot": "https://web.archive.org/web/20261221073416/https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
    "date": "2026-12-21"
   },
+  "https://blog.ethereum.org/2025/07/31/lean-ethereum": {
+   "snapshot": "https://web.archive.org/web/20261219004707/https://blog.ethereum.org/2025/07/31/lean-ethereum",
+   "date": "2026-12-19"
+  },
   "https://blog.ethereum.org/2026/09/07/protocol-priorities": {
    "snapshot": "https://web.archive.org/web/20261207054950/https://blog.ethereum.org/2026/09/07/protocol-priorities",
    "date": "2026-12-07"
+  },
+  "https://blog.ethereum.org/2026/12/08/pqai-2": {
+   "snapshot": "https://web.archive.org/web/20261221131909/https://blog.ethereum.org/2026/12/08/pqai-2",
+   "date": "2026-12-21"
   },
   "https://blog.ethereum.org/en/2026/11/24/pqai-1": {
    "snapshot": "https://web.archive.org/web/20261208031757/https://blog.ethereum.org/en/2026/11/24/pqai-1",
@@ -76,6 +104,14 @@
   "https://blog.ethereum.org/en/2026/12/08/pqai-2": {
    "snapshot": "https://web.archive.org/web/20261216101858/https://blog.ethereum.org/en/2026/12/08/pqai-2",
    "date": "2026-12-16"
+  },
+  "https://blog.iota.org/update-q2-2026/": {
+   "snapshot": "https://web.archive.org/web/20261111163118/https://blog.iota.org/update-q2-2026/",
+   "date": "2026-11-11"
+  },
+  "https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/": {
+   "snapshot": "https://web.archive.org/web/20261008185944/https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
+   "date": "2026-10-08"
   },
   "https://bsvblockchain.com/quantum": {
    "snapshot": "https://web.archive.org/web/20261223002419/https://bsvblockchain.com/quantum",
@@ -101,6 +137,22 @@
    "snapshot": "https://web.archive.org/web/20261223143117/https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026",
    "date": "2026-12-23"
   },
+  "https://community.iotex.io/t/iotex-xinxin-fan-icbc-iotex/12911": {
+   "snapshot": "https://web.archive.org/web/20241203181402/https://community.iotex.io/t/iotex-xinxin-fan-icbc-iotex/12911",
+   "date": "2024-12-03"
+  },
+  "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml": {
+   "snapshot": "https://web.archive.org/web/20261226034543/https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
+   "date": "2026-12-26"
+  },
+  "https://csrc.nist.gov/pubs/fips/205/final": {
+   "snapshot": "https://web.archive.org/web/20261222161917/https://csrc.nist.gov/pubs/fips/205/final",
+   "date": "2026-12-22"
+  },
+  "https://csrc.nist.gov/pubs/sp/800/230/ipd": {
+   "snapshot": "https://web.archive.org/web/20261214233518/https://csrc.nist.gov/pubs/sp/800/230/ipd",
+   "date": "2026-12-14"
+  },
   "https://dashboard.internetcomputer.org/proposal/145697": {
    "snapshot": "https://web.archive.org/web/20261221130946/https://dashboard.internetcomputer.org/proposal/145697",
    "date": "2026-12-21"
@@ -125,6 +177,10 @@
    "snapshot": "https://web.archive.org/web/20261221202206/https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
    "date": "2026-12-21"
   },
+  "https://dev.algorand.co/concepts/accounts/post-quantum/": {
+   "snapshot": "https://web.archive.org/web/20261103203429/https://dev.algorand.co/concepts/accounts/post-quantum/",
+   "date": "2026-11-03"
+  },
   "https://docs.adi.foundation/adi-networks/adi-mainnet": {
    "snapshot": "https://web.archive.org/web/20261014095159/https://docs.adi.foundation/adi-networks/adi-mainnet",
    "date": "2026-10-14"
@@ -144,6 +200,10 @@
   "https://docs.avax.network/explorer/mainnet/beam/details": {
    "snapshot": "https://web.archive.org/web/20260809095030/https://docs.avax.network/explorer/mainnet/beam/details",
    "date": "2026-08-09"
+  },
+  "https://docs.aztec.network/developers/docs/foundational-topics/accounts/keys": {
+   "snapshot": "https://web.archive.org/web/20260905182621/https://docs.aztec.network/developers/docs/foundational-topics/accounts/keys",
+   "date": "2026-09-05"
   },
   "https://docs.aztec.network/networks": {
    "snapshot": "https://web.archive.org/web/20260816171122/https://docs.aztec.network/networks",
@@ -268,10 +328,6 @@
   "https://explorer.minima.global/": {
    "snapshot": "https://web.archive.org/web/20260319084833/https://explorer.minima.global/",
    "date": "2026-03-19"
-  },
-  "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt": {
-   "snapshot": "https://web.archive.org/web/20261204033319/https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
-   "date": "2026-12-04"
   },
   "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a": {
    "snapshot": "https://web.archive.org/web/20261010050112/https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
@@ -556,10 +612,6 @@
   "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179": {
    "snapshot": "https://web.archive.org/web/20261204115325/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
    "date": "2026-12-04"
-  },
-  "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836": {
-   "snapshot": "https://web.archive.org/web/20261203154013/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
-   "date": "2026-12-03"
   },
   "https://github.com/akash-network/AEP": {
    "snapshot": "https://web.archive.org/web/20250120234110/https://github.com/akash-network/AEP",
@@ -917,7 +969,8 @@
   "https://algorand.co/blog/algorand-new-era-post-quantum-security-for-the-entire-digital-economy": "2026-12-24",
   "https://algorand.co/blog/is-q-day-the-new-y2k": "2026-12-24",
   "https://algorand.co/blog/pq-matters-december-2026": "2026-12-16",
-  "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439": "2026-12-24",
+  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618": "2026-12-26",
+  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862330278": "2026-12-26",
   "https://aztec.network/blog/announcing-the-alpha-network": "2026-12-19",
   "https://aztec.network/blog/aztec-moving-to-a-zkvm": "2026-12-24",
   "https://aztec.network/blog/post-quantum-aztec-running-internally": "2026-12-23",
@@ -942,15 +995,19 @@
   "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026": "2026-12-25",
   "https://community.pqabelian.io/en/learn/abel-tokenomics": "2026-12-25",
   "https://community.pqabelian.io/en/learn/cryptographic-agility": "2026-12-25",
+  "https://community.pqabelian.io/en/learn/post-quantum-cryptography.md": "2026-12-26",
   "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": "2026-12-23",
   "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": "2026-12-23",
+  "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys": "2026-12-26",
   "https://cronos-pos.org/explorer/proposal/38": "2026-12-25",
+  "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/": "2026-12-26",
   "https://delvingbitcoin.org/t/2158": "2026-12-09",
   "https://developers.stellar.org/docs/networks/audits/stellar-core": "2026-12-25",
   "https://discourse.luncgoblins.com/t/486": "2026-12-23",
   "https://discourse.luncgoblins.com/t/640": "2026-12-23",
   "https://discrete.cash/": "2026-12-09",
   "https://docs.arc.io/arc/concepts/post-quantum-security": "2026-12-25",
+  "https://docs.bnbchain.org/announce/hooke-bsc/": "2026-12-26",
   "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/": "2026-12-23",
   "https://docs.bnbchain.org/newl1/get-started/network-info/": "2026-12-23",
   "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7": "2026-12-16",
@@ -986,7 +1043,6 @@
   "https://github.com/PiNetwork/PiRC/issues?q=quantum": "2026-12-12",
   "https://github.com/Quantus-Network/chain/commit/948e61b72b5ed2851bdcf4e58736283602ca204f": "2026-12-17",
   "https://github.com/Quantus-Network/chain/pull/746": "2026-12-20",
-  "https://github.com/RAQ-coin/Raqcoin/commits/main": "2026-12-20",
   "https://github.com/RaoFoundation/subtensor/pull/3220": "2026-12-12",
   "https://github.com/RaoFoundation/subtensor/pull/3291": "2026-12-13",
   "https://github.com/RaoFoundation/subtensor/pull/3397": "2026-12-20",
