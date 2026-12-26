@@ -65,13 +65,13 @@ test.describe('List order: the rules', () => {
   });
 
   // one page, every option of every group in turn, by the address (0.7.35; until then a page was opened twice for each of three options of a group)
-  test('Every filter option: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
+  for (let part = 0; part < 3; part++) test(`Every filter option: the groups stay, empty ones are not shown, the order does not change (part ${part + 1} of 3)`, async ({ page, u }) => {
     test.setTimeout(150_000);
     await page.goto(u(''));
     const list = await page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
     expect(new Set(list.map((o) => o.split('=')[0])).size, 'filter groups').toBeGreaterThan(8);
     let seen = 0;
-    for (const o of list) {
+    for (const o of list.filter((x, i) => i % 3 === part)) { // in parts (12-26): more than two minutes in one test on the Firefox runner
       const n = +(await page.locator(`.filters .fbtn[data-k="${o.split('=')[0]}"][data-v="${o.split('=')[1]}"] .n`).first().textContent());
       await page.evaluate((h) => { location.hash = h; }, `chains?${o}`);
       if (!n) continue;
@@ -79,7 +79,7 @@ test.describe('List order: the rules', () => {
       await expectRule(page, o); seen++;
       await page.evaluate(() => { location.hash = 'chains'; });
     }
-    expect(seen, 'options with chains').toBeGreaterThan(20);
+    expect(seen, 'options with chains').toBeGreaterThan(7);
   });
   test('Filters stacked: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
     await page.goto(u('') + '#chains?stage=4&scope=top');

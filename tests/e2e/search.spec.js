@@ -108,14 +108,14 @@ test.describe('Search: the acceptance list in every box', () => {
 
 test.describe('Search: no wrong door where a chain is picked, and nothing hidden is called missing', () => {
   // compare and the image maker add the chain Enter names: the same one, or none and the reason
-  for (const [path, box, say] of [['compare/?c=ritual,kusama', '#cmp-q', '#cmp-full'], ['make/?k=compare&s=pick&c=ritual,kusama', '#mk-q', '#mk-q-n']]) {
-    test(`${path.split('?')[0]}: Enter adds the chain the list names, or none and says why`, async ({ page, u, lang }) => {
+  for (const [path, box, say] of [['compare/?c=ritual,kusama', '#cmp-q', '#cmp-full'], ['make/?k=compare&s=pick&c=ritual,kusama', '#mk-q', '#mk-q-n']]) for (let part = 0; part < 4; part++) {
+    test(`${path.split('?')[0]}: Enter adds the chain the list names, or none and says why (part ${part + 1} of 4)`, async ({ page, u, lang }) => {
       test.setTimeout(240_000);
       const bad = [], picked = () => page.evaluate(() => (new URL(location.href).searchParams.get('c') || '').split(',').map((x) => (typeof mkShort === 'object' ? mkShort.id(x) : x)).filter(Boolean));
       const open = async () => { await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); };
       await open();
       const was = await picked(), here = await page.evaluate(() => D.chains.filter(listed).map((c) => c.id));
-      for (const k of forLang(lang)) {
+      for (const k of forLang(lang).filter((x, i) => i % 4 === part)) { // in parts (12-26): 3.5 minutes in one test on the Firefox runner
         if (k.go && !here.includes(k.go)) continue; // pending listing: not to be picked here
         await page.locator(box).fill(k.q);
         const names = await page.evaluate((q) => find(q).hits.some((h) => h.tier < 4), k.q); // a start of a name: the reader sees the first option marked, and Enter takes it
