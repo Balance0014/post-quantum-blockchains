@@ -324,6 +324,63 @@
      "zh": "现为 2026-12-18。"
     }
    ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "a missing release added; advice corrected",
+    "zh": "补上 1 次发布，更正给持币人的提醒"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 13 November 2026: Qbit Core v1.0.1, which repairs the encryption of wallets.",
+     "zh": "补上 2026-11-13：Qbit Core v1.0.1，修复钱包加密。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that release.",
+     "zh": "最新一步改为这次发布。"
+    },
+    {
+     "field": "note",
+     "en": "What holders can do now says to move coins to a new wallet if someone else may have had an old wallet file, as the release notes advise. We had written that no coins need moving.",
+     "zh": "「持币人能做什么」写明：旧钱包文件若可能被别人拿到过，就新建钱包把币转过去，这是发布说明里的建议。此前写的是币不用迁移。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "a missing plan added",
+    "zh": "补上 1 件漏记的计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 9 December 2026: the Sui Foundation's dates for its next steps.",
+     "zh": "补上 2026-12-09：Sui 基金会给后面几步定的日期。"
+    }
+   ]
+  },
+  {
+   "chain": "fetch-ai",
+   "short": {
+    "en": "the plan for ASI Chain added",
+    "zh": "补上 ASI Chain 的计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: the ASI Alliance's design for ASI Chain, a separate chain. The page had it in the notes only; the stage stays 0.",
+     "zh": "补上 2026-12-21：ASI 联盟公布的 ASI Chain 设计，那是另一条链。此前只写在说明里；阶段仍为 0。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that plan.",
+     "zh": "最新一步改为这份计划。"
+    }
+   ]
   }
  ]
 }

@@ -1881,8 +1881,8 @@
    "zh": "关注激活某个预留 P2MR 叶版本、引入另一种签名系统的软分叉。"
   },
   "action": {
-   "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again: older files can hold unencrypted keys. No coins need moving. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
-   "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份，旧文件里可能还有未加密的私钥。币不用迁移。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
+   "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again: older files can hold unencrypted keys. If someone else may have had such a file, move your coins to a new wallet. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
+   "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份，旧文件里可能还有未加密的私钥。旧文件若可能被别人拿到过，就新建钱包把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
   },
   "stage": 5,
   "answer": {

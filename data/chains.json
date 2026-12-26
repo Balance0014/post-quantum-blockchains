@@ -19947,6 +19947,25 @@
      }
     },
     {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "The Sui Foundation puts dates on what is left: Slush with post-quantum addresses by default for new wallets of the supported types in January 2027, block and checkpoint signatures by validators in February, and accounts opened with a Google or Apple login in the first quarter.",
+     "zh": "Sui 基金会给剩下几步定了日期：2027 年 1 月，Slush 里受支持类型的新钱包默认用抗量子地址；2 月，换掉验证者给区块和检查点签的名；第一季度，处理用谷歌、苹果账号登录的账户。",
+     "status": {
+      "en": "Plan; the dates are the team's own targets",
+      "zh": "计划；日期是团队自己的目标"
+     },
+     "source_url": "https://www.sui.io/blog/post-quantum-signatures-mainnet",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sui dated its next quantum-resistant steps: new Slush wallets by default in January 2027, validators' signatures in February.",
+      "zh": "Sui 公布后面几步的日期：2027 年 1 月 Slush 新钱包默认抗量子，2 月换验证者签名。"
+     }
+    },
+    {
      "date": "2026-12-12",
      "type": "code",
      "grade": "primary",
@@ -25862,8 +25881,8 @@
      "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。"
     },
     "can": {
-     "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again: older files can hold unencrypted keys. No coins need moving. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
-     "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份，旧文件里可能还有未加密的私钥。币不用迁移。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
+     "en": "Encrypted a wallet with v1.0.0? Upgrade, unlock it once and back it up again: older files can hold unencrypted keys. If someone else may have had such a file, move your coins to a new wallet. Keep each key in one wallet: a key is designed for at most 2^30 signatures, counted per wallet.",
+     "zh": "用 v1.0.0 加密过钱包的先处理：升级、解锁一次、重新备份，旧文件里可能还有未加密的私钥。旧文件若可能被别人拿到过，就新建钱包把币转过去。每个密钥只放在一个钱包里：每把密钥最多签 2^30 次，各钱包分开计数。"
     },
     "next": {
      "en": "Any soft fork that activates one of the reserved P2MR leaf versions for another signature system.",
@@ -25885,13 +25904,13 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-07-16",
-    "text": "Qbit Core v1.0.0 launches mainnet; commands default to mainnet.",
-    "zh": "Qbit Core v1.0.0 启动主网，命令默认连主网。",
+    "date": "2026-11-13",
+    "text": "Qbit Core v1.0.1 repairs the encryption of wallets. A wallet encrypted with v1.0.0 may have kept some private keys unencrypted; after the update, unlocking it once encrypts them. Copies made before that can still be read without the passphrase.",
+    "zh": "Qbit Core v1.0.1 修复钱包加密：用 v1.0.0 加密的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
     "pq": "usability",
     "news": {
-     "en": "Qbit released Core v1.0.0, the node software for its new quantum-resistant mainnet.",
-     "zh": "Qbit 发布 Core v1.0.0，抗量子主网的第一版节点软件。"
+     "en": "Quantum-resistant Qbit fixed its wallet: one encrypted with v1.0.0 may hold unencrypted private keys. Update, unlock it once and back it up again.",
+     "zh": "抗量子链 Qbit 修复钱包：用 v1.0.0 加密的钱包可能留有未加密的私钥。请升级、解锁一次，再重新备份。"
     }
    },
    "milestones": [
@@ -25950,6 +25969,24 @@
      "news": {
       "en": "Qbit released Core v1.0.0, the node software for its new quantum-resistant mainnet.",
       "zh": "Qbit 发布 Core v1.0.0，抗量子主网的第一版节点软件。"
+     }
+    },
+    {
+     "date": "2026-11-13",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "Qbit Core v1.0.1 repairs the encryption of wallets. A wallet encrypted with v1.0.0 may have kept some private keys unencrypted; after the update, unlocking it once encrypts them. Copies made before that can still be read without the passphrase.",
+     "zh": "Qbit Core v1.0.1 修复钱包加密：用 v1.0.0 加密的钱包，可能有一部分私钥没有加密；升级后解锁一次就会补上。在那之前留下的副本，不用密码仍能读出私钥。",
+     "status": {
+      "en": "Released; no consensus change",
+      "zh": "已发布；共识规则没有改"
+     },
+     "source_url": "https://github.com/Qbit-Org/qbit/releases/tag/v1.0.1",
+     "verified": true,
+     "pq": "usability",
+     "news": {
+      "en": "Quantum-resistant Qbit fixed its wallet: one encrypted with v1.0.0 may hold unencrypted private keys. Update, unlock it once and back it up again.",
+      "zh": "抗量子链 Qbit 修复钱包：用 v1.0.0 加密的钱包可能留有未加密的私钥。请升级、解锁一次，再重新备份。"
      }
     }
    ],
@@ -36794,12 +36831,38 @@
     }
    },
    "latest_step": {
-    "date": null,
-    "text": "As of 2026-12-23, no public post-quantum work found for today's Fetch.ai network. The FIPs repositories and the fetchd code have no related text. The ASI Alliance's plan of 21 December is for ASI Chain, a separate future chain.",
-    "zh": "截至 2026-12-23 未找到公开的抗量子工作（Fetch.ai 现有网络）。FIPs 提案库和 fetchd 代码中没有相关内容。ASI 联盟 12 月 21 日公布的计划针对的是 ASI Chain，那是另一条还没上线的链。",
-    "pq": "core"
+    "date": "2026-12-21",
+    "text": "The ASI Alliance, whose token is FET, publishes a design for ASI Chain, a new chain that has not launched: ML-DSA signatures from its first block, no schedule given. Fetch.ai's present chain is not part of it.",
+    "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：从第一个区块起用 ML-DSA 签名，时间表没有公开。这条链还没上线；Fetch.ai 现有的链不在其中。",
+    "is_check_date": false,
+    "pq": "core",
+    "news": {
+     "en": "The ASI Alliance said its future ASI Chain will start with quantum-resistant signatures; Fetch.ai's present chain has no such plan.",
+     "zh": "ASI 联盟称还没上线的 ASI Chain 一开始就用抗量子签名；Fetch.ai 现有的链没有这样的计划。"
+    }
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "The ASI Alliance, whose token is FET, publishes a design for ASI Chain, a new chain that has not launched: ML-DSA signatures from its first block, no schedule given. Fetch.ai's present chain is not part of it.",
+     "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：从第一个区块起用 ML-DSA 签名，时间表没有公开。这条链还没上线；Fetch.ai 现有的链不在其中。",
+     "status": {
+      "en": "Plan for another chain; the stage stays 0",
+      "zh": "另一条链的计划；阶段仍为 0"
+     },
+     "source_url": "https://superintelligence.io/quantum-safe-by-design-how-asi-chain-will-launch-with-post-quantum-security/",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "The ASI Alliance said its future ASI Chain will start with quantum-resistant signatures; Fetch.ai's present chain has no such plan.",
+      "zh": "ASI 联盟称还没上线的 ASI Chain 一开始就用抗量子签名；Fetch.ai 现有的链没有这样的计划。"
+     }
+    }
+   ],
    "unverified": [],
    "searched": [
     "fetchai/FIPs, fetchai/improvement-proposals, fetchai/fetchd (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, SPHINCS, SLH-DSA, XMSS, Winternitz, lattice — no hits",
@@ -36810,8 +36873,7 @@
     "https://network.fetch.ai/docs/guides/ledger/references/active-networks",
     "https://github.com/fetchai/fetchd/blob/master/docs/docs/live-networks.md",
     "https://github.com/cosmos/chain-registry/blob/master/fetchhub/chain.json",
-    "https://github.com/fetchai/FIPs",
-    "https://superintelligence.io/quantum-safe-by-design-how-asi-chain-will-launch-with-post-quantum-security/"
+    "https://github.com/fetchai/FIPs"
    ],
    "network": {
     "probe": {
@@ -36870,9 +36932,6 @@
      "nothing_found": true
     }
    ],
-   "nothing_public": {
-    "checked": "2026-12-23"
-   },
    "extra_sources": [
     {
      "label": "Signature of ordinary accounts today: ECDSA (secp256k1), its Cosmos SDK fork",
