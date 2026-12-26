@@ -85,13 +85,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
-    "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
+    "date": "2026-12-25",
+    "text": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+    "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A revised Bitcoin design drops the rule that could switch off the classical signature, so the quantum-resistant one is optional. Draft only; mainnet unchanged.",
-     "zh": "比特币设计稿改了：传统签名不会再被停用，抗量子签名变成可选；只是草案，主网没变。"
+     "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
+     "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
     }
    },
    "milestones": [
@@ -323,6 +324,28 @@
      }
     },
     {
+     "date": "2026-12-01",
+     "type": "research",
+     "grade": "primary",
+     "name": "Fireblocks publishes PQB: coins are locked under today's rules by one-time hash secrets and an ordinary ECDSA signature together. It puts the GPU rental at about $3 per spend. One such vault was spent on mainnet on 14 November, in block 975,838. Fireblocks calls it research code, unaudited and not meant for holding mainnet assets.",
+     "zh": "Fireblocks 公开 PQB：在现有规则下，用一次性哈希秘密加普通 ECDSA 签名一起锁住比特币，每次花费租显卡约 3 美元。11 月 14 日已有一笔在主网花出（第 975,838 个区块）。Fireblocks 写明这是没审计过的研究代码，不是用来保管主网资产的。",
+     "status": {
+      "en": "Research code; spent once on mainnet by its makers",
+      "zh": "研究代码；作者在主网花过一笔"
+     },
+     "source_url": "https://github.com/fireblocks-labs/pqb/commit/e99da3d2ed5d7e248bfdadb6f935ca837214572d",
+     "extra_sources": [
+      "https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/SECURITY.md",
+      "https://mempool.space/tx/0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Fireblocks published a quantum-resistant way to lock bitcoin with no rule change; it is research code, not for real holdings.",
+      "zh": "出现一种锁比特币的抗量子办法，不用改网络规则，来自 Fireblocks；还是研究代码，不适合存真币。"
+     }
+    },
+    {
      "date": "2026-12-03",
      "type": "research",
      "grade": "primary",
@@ -435,6 +458,30 @@
      "news": {
       "en": "A revised Bitcoin design drops the rule that could switch off the classical signature, so the quantum-resistant one is optional. Draft only; mainnet unchanged.",
       "zh": "比特币设计稿改了：传统签名不会再被停用，抗量子签名变成可选；只是草案，主网没变。"
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+     "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+     "status": {
+      "en": "Open on mainnet; third party, no outside audit",
+      "zh": "主网可用；第三方，没有外部审计"
+     },
+     "source_url": "https://github.com/starknet-innovation/qsb-app/blob/c5b4e3ce4f18ee1551ed7f1605d8a092fd28a771/docs/STATUS.md",
+     "extra_sources": [
+      "https://qsbvault.app/v1/config",
+      "https://mempool.space/tx/5bea4bf97d1d74751296852434e7f3fda441c2f7a383da9a5928f59ff5d5efc9"
+     ],
+     "verified": true,
+     "progress": false,
+     "checked": false,
+     "pq": "core",
+     "news": {
+      "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
+      "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
      }
     }
    ],
@@ -1542,6 +1589,29 @@
      "news": {
       "en": "Ethereum merged a draft key store that would let an account move to a quantum-resistant key and keep its address.",
       "zh": "以太坊合并密钥库草案：账户可以换成抗量子密钥，地址不变。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8560 gets a mainnet start date, 7 January 2027, and enters Last Call. From that day until Izar, nodes refuse the proofs that penalize validators for conflicting votes. Whoever broke one combined BLS key, by quantum computer or otherwise, could use such a proof against up to 131,072 validators at once. It adds no post-quantum signature.",
+     "zh": "EIP-8560 定下主网启用日 2027-01-07，进入最后征求意见。从那天到 Izar 升级，节点不再接受「投了互相矛盾的票」这类处罚证据：谁用量子计算机或别的办法破解一把合并的 BLS 密钥，就能拿它一次罚掉多达 131,072 个验证者。这项改动不增加抗量子签名。",
+     "status": {
+      "en": "Last Call; set to start on mainnet on 7 January 2027",
+      "zh": "最后征求意见；定于 2027-01-07 在主网启用"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/commit/ac34b0a5761332f33805f910d6aab52ccc495954",
+     "extra_sources": [
+      "https://eips.ethereum.org/EIPS/eip-8560"
+     ],
+     "verified": true,
+     "progress": false,
+     "checked": false,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum set 7 January 2027 for a temporary mainnet rule against forged validator penalties; it adds no quantum-resistant signature.",
+      "zh": "以太坊主网 2027-01-07 起临时停用一种验证者处罚，防有人伪造证据；它不增加抗量子签名。"
      }
     },
     {

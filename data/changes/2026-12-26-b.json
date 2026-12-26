@@ -11,8 +11,8 @@
   {
    "chain": "bitcoin",
    "short": {
-    "en": "four missing events added",
-    "zh": "补上 4 件漏记的事"
+    "en": "six missing events added",
+    "zh": "补上 6 件漏记的事"
    },
    "items": [
     {
@@ -34,20 +34,45 @@
      "field": "timeline",
      "en": "Added 12 May 2026: Blockstream Research's sketch of OP_CHECKSHRINCS.",
      "zh": "补上 2026-05-12：Blockstream Research 对操作码 OP_CHECKSHRINCS 的设想。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 1 December 2026: Fireblocks' PQB, a hash-based lock under today's rules.",
+     "zh": "补上 2026-12-01：Fireblocks 的 PQB，在现有规则下用哈希锁币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: a third party's vault service, open on mainnet.",
+     "zh": "补上 2026-12-25：第三方的金库服务在主网开放。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that vault service.",
+     "zh": "最新一步改为这个金库服务。"
+    },
+    {
+     "field": "action",
+     "en": "The answer on what holders do later now names PQB too.",
+     "zh": "「以后要做什么」那格也写上 PQB。"
     }
    ]
   },
   {
    "chain": "ethereum",
    "short": {
-    "en": "two missing events added",
-    "zh": "补上 2 件漏记的事"
+    "en": "three missing events added",
+    "zh": "补上 3 件漏记的事"
    },
    "items": [
     {
      "field": "timeline",
      "en": "Added 31 July 2025: Justin Drake's \"lean Ethereum\", which names the quantum threat as a reason for hash-based cryptography.",
      "zh": "补上 2025-07-31：Justin Drake 的「lean Ethereum」，写明改用哈希密码的理由之一是量子威胁。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: EIP-8560, a mainnet rule set for 7 January 2027.",
+     "zh": "补上 2026-12-23：EIP-8560，定于 2027-01-07 在主网启用的规则。"
     },
     {
      "field": "timeline",

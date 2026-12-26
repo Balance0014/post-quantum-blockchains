@@ -29,8 +29,8 @@
   "asks": [
    {
     "k": "later",
-    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit old addresses. Experiments (QSB, PQSB) have paid without a soft fork; ordinary wallets cannot.",
-    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址。不用软分叉的试验（QSB、PQSB）做成过，普通钱包用不了。",
+    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit old addresses. Experiments (QSB, PQB, PQSB) have paid without a soft fork; ordinary wallets cannot.",
+    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址。不用软分叉的试验（QSB、PQB、PQSB）做成过，普通钱包用不了。",
     "src": [
      {
       "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
@@ -41,6 +41,11 @@
       "url": "https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/",
       "en": "QSB, StarkWare",
       "zh": "QSB（StarkWare）"
+     },
+     {
+      "url": "https://github.com/fireblocks-labs/pqb",
+      "en": "PQB, Fireblocks",
+      "zh": "PQB（Fireblocks）"
      },
      {
       "url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
