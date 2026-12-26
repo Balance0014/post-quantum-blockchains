@@ -4427,6 +4427,28 @@
     "last_commit": "2026-10-10"
    },
    "status": "ok"
+  },
+  "mantra": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 20789252,
+    "time_utc": "2026-12-26T08:19:07Z",
+    "queried_at_utc": "2026-12-26T08:19:12Z",
+    "age_minutes": 0.1,
+    "source": "https://api.mantrachain.io",
+    "reads": 3,
+    "heights_seen": [
+     20789249,
+     20789250,
+     20789252
+    ]
+   },
+   "code": {
+    "repo": "MANTRA-Chain/mantrachain",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "status": "ok"
   }
  }
 }

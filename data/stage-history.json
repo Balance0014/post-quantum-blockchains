@@ -326,6 +326,10 @@
   "secret-network": {
    "date": "2026-12-26",
    "version": "0.7.43"
+  },
+  "mantra": {
+   "date": "2026-12-26",
+   "version": "0.7.43"
   }
  },
  "changes": {

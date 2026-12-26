@@ -2795,6 +2795,23 @@
    "plan": {
     "url": "https://secret.zone/blog/trinity-c-mainnet-state-rehearsal/"
    }
+  },
+  "mantra": {
+   "need": {
+    "en": "The ML-DSA-65 account code running on a public testnet, or a published specification",
+    "zh": "ML-DSA-65 账户代码在公开测试网运行，或发布正式规范"
+   },
+   "code": {
+    "state": "test_branch",
+    "covers": "accounts",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/pull/720"
+   },
+   "now": {
+    "date": "2026-12-16",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+    "en": "A developer opened code for ML-DSA-65 accounts; it was merged into a development branch the next day. No release includes it.",
+    "zh": "开发者提交 ML-DSA-65 账户代码，次日合并进开发分支。还没有版本包含它。"
+   }
   }
  }
 }

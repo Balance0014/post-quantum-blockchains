@@ -537,6 +537,10 @@
   "secret-network": {
    "github": "Secret3dev",
    "src": "https://scrt.network/assets/favicon.svg"
+  },
+  "mantra": {
+   "github": "MANTRA-Chain",
+   "src": "https://github.com/MANTRA-Chain.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

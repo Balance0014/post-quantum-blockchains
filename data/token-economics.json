@@ -4707,6 +4707,44 @@
      "quote": "\"inflation_min\":\"0.050000000000000000\""
     }
    ]
+  },
+  "mantra": {
+   "name": "MANTRA Chain",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoS",
+   "consensus_detail": "Delegated proof of stake on CometBFT (Cosmos SDK); 38 active validators",
+   "supply_cap": 10000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "New MANTRA is minted every block at a rate of 16% a year, set by governance, until supply reaches 10 billion. 60% of it goes to the address set by the MCA tax. Transaction fees paid in MANTRA are burned at the end of each block.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.mantrachain.io/mantra-token-background",
+     "quote": "securing the network through delegated proof-of-stake."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.mantrachain.io/mantra-token-background",
+     "quote": "The maximum hard cap became 10,000,000,000 $MANTRA"
+    },
+    {
+     "field": "issuance",
+     "url": "https://api.mantrachain.io/cosmos/gov/v1/proposals/33",
+     "quote": "Increase annual inflation from 8% to 16%"
+    },
+    {
+     "field": "issuance_detail",
+     "url": "https://api.mantrachain.io/MANTRA-Chain/mantrachain/tax/v1/params",
+     "quote": "\"mca_tax\":\"0.600000000000000000\""
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/MANTRA-Chain/mantrachain/blob/43387ac141f96deec73f9104b832757f991375df/x/tax/keeper/keeper.go",
+     "quote": "// burn the default denom fees"
+    }
+   ]
   }
  }
 }

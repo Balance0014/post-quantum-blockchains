@@ -453,7 +453,7 @@
    "summary_zh": "美国国安局建议国家安全系统立即加快换成抗量子密码。先清点哪里在用易受量子攻击的算法，优先落实 CNSA 2.0。没有新期限。",
    "category": "risk-warning",
    "deadline_years": [],
-   "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). Its seven-page advisory, \"Immediate Actions to Push Toward Post-Quantum\", was read there too: steps to take, no new date. https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+   "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). This entry rests on the press release only; the advisory it announces is on a site that refuses programs and is not used here.",
    "quote_words": 13,
    "quote_verified_in_fetched_source": true
   }

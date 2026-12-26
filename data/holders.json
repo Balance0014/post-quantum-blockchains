@@ -3760,5 +3760,28 @@
    "en": "No mainnet date.",
    "zh": "主网日期未定。"
   }
+ },
+ "mantra": {
+  "today": {
+   "en": "No post-quantum signature is available on MANTRA Chain mainnet. The ML-DSA-65 code is on a development branch only. Accounts sign with ECDSA (secp256k1).",
+   "zh": "MANTRA Chain 主网上还不能使用抗量子签名。ML-DSA-65 代码只在开发分支里。账户用 ECDSA（secp256k1）签名。"
+  },
+  "signal": {
+   "en": "A release that includes the ML-DSA-65 code, on the public testnet first or on mainnet.",
+   "zh": "含 ML-DSA-65 代码的版本发布，并上公开测试网或主网。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take on mainnet now.",
+   "zh": "主网上目前没有可做的抗量子操作。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "MANTRA Chain's ML-DSA-65 code is on a development branch, not in a release.",
+   "zh": "MANTRA Chain 的 ML-DSA-65 代码只在开发分支里，没有进发布版。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1)",
+   "zh": "ECDSA（secp256k1）"
+  }
  }
 }

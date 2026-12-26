@@ -48646,6 +48646,190 @@
      "source_url": "https://lcd.secret.trinity-a.secret3.dev/cosmos/consensus/v1/params"
     }
    ]
+  },
+  {
+   "id": "mantra",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-26",
+   "name": "MANTRA Chain",
+   "aliases": [
+    "MANTRA",
+    "OM",
+    "Mantra"
+   ],
+   "ticker": "MANTRA",
+   "kind": "upgrading",
+   "coingecko_id": "mantra",
+   "stage": 1,
+   "stage_basis": {
+    "en": "A MANTRA Chain core developer wrote code that lets accounts sign with ML-DSA-65. It is on a development branch, not in a release or on the public testnet.",
+    "zh": "MANTRA Chain 核心开发者写了让账户用 ML-DSA-65 签名的代码。代码在开发分支里，没有进发布版，公开测试网也还没有。"
+   },
+   "algo": {
+    "en": "None yet (in development: ML-DSA-65 (FIPS 204) account keys)",
+    "zh": "尚无（开发中：ML-DSA-65（FIPS 204）账户密钥）"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "pq_code": "branch",
+   "consensus": {
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The new key type needs a network upgrade. No upgrade that includes it is scheduled.",
+    "zh": "新密钥类型要靠网络升级启用。目前没有排定包含它的升级。"
+   },
+   "four": {
+    "today": {
+     "en": "No post-quantum signature is available on MANTRA Chain mainnet. The ML-DSA-65 code is on a development branch only. Accounts sign with ECDSA (secp256k1).",
+     "zh": "MANTRA Chain 主网上还不能使用抗量子签名。ML-DSA-65 代码只在开发分支里。账户用 ECDSA（secp256k1）签名。"
+    },
+    "watch": {
+     "en": "The code adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
+     "zh": "这份代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
+    },
+    "can": {
+     "en": "There is no post-quantum step to take on mainnet now.",
+     "zh": "主网上目前没有可做的抗量子操作。"
+    },
+    "next": {
+     "en": "A release that includes the ML-DSA-65 code, on the public testnet first or on mainnet.",
+     "zh": "含 ML-DSA-65 代码的版本发布，并上公开测试网或主网。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #720 opened: MANTRA Chain accounts can sign Cosmos transactions with ML-DSA-65 keys, with tests.",
+     "zh": "PR #720 提交：MANTRA Chain 账户可用 ML-DSA-65 密钥给 Cosmos 类交易签名，附测试。",
+     "status": {
+      "en": "Opened; merged into a development branch on 2026-12-17",
+      "zh": "已提出；2026-12-17 合并进开发分支"
+     },
+     "source_url": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+     "extra_sources": [
+      "https://github.com/MANTRA-Chain/mantrachain/commit/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A MANTRA Chain developer opened code for quantum-resistant ML-DSA-65 accounts.",
+      "zh": "MANTRA Chain 开发者提交抗量子 ML-DSA-65 账户代码。"
+     }
+    }
+   ],
+   "searched": [
+    "MANTRA-Chain org pull requests, issues and default-branch commits: mldsa, ML-DSA, dilithium, quantum, falcon, slh-dsa; only #720 found (2026-12-26)",
+    "MANTRA-Chain/mantrachain releases: latest v8.10.1 (2026-12-22); compare v8.10.1...9e9d0f4b is 11 commits ahead, so the code is not in it",
+    "PR #719 (development branch bump_sdk55 into main): open draft",
+    "Mainnet and Dukong testnet node_info and auth params: v8.11.0-pre.1 on Cosmos SDK v0.53.9, no ML-DSA-65 setting",
+    "MANTRA's Medium feed (latest post 2025-03) and docs llms-full.txt: no post-quantum statement; discuss.mantrachain.io could not be read"
+   ],
+   "sources": [
+    "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+    "https://github.com/MANTRA-Chain/mantrachain/commit/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b",
+    "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/app/ante/sigverify.go",
+    "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/CHANGELOG.md",
+    "https://github.com/MANTRA-Chain/mantrachain/pull/719",
+    "https://github.com/MANTRA-Chain/mantrachain/releases/tag/v8.10.1",
+    "https://api.dukong.mantrachain.io/cosmos/auth/v1beta1/params",
+    "https://api.mantrachain.io/cosmos/gov/v1/proposals/45"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+    "label": {
+     "en": "Code merged into a development branch",
+     "zh": "合并进开发分支的代码"
+    },
+    "supports": "A core developer's code that lets accounts sign Cosmos transactions with ML-DSA-65, not in any release."
+   },
+   "code": {
+    "repo": "MANTRA-Chain/mantrachain"
+   },
+   "network": {
+    "probe": {
+     "preset": "cosmos-rest",
+     "url": "https://api.mantrachain.io",
+     "kind": "cosmos"
+    },
+    "block_interval_s": 3,
+    "block_interval_source": "https://docs.mantrachain.io/resources/chain-parameters",
+    "source_kind": "project",
+    "probe_source": "https://docs.mantrachain.io/resources/network-details",
+    "view_url": "https://mantrascan.io/mainnet"
+   },
+   "intro": {
+    "en": "MANTRA Chain is an Ethereum-compatible layer 1 built with the Cosmos SDK, aimed at real-world assets. Its mainnet's first block is dated 10 October 2024. Its coin, MANTRA, was called OM until a 1-for-4 split in March 2026.",
+    "zh": "MANTRA Chain 是用 Cosmos SDK 构建、兼容以太坊的一层链，面向现实世界资产。主网第一个区块的日期是 2024 年 10 月 10 日。代币 MANTRA 原名 OM，2026 年 3 月按 1 拆 4 改名。"
+   },
+   "intro_sources": [
+    "https://docs.mantrachain.io/mantra-token-background",
+    "https://rpc.archive.mantrachain.io/block?height=1",
+    "https://rpc.archive.mantrachain.io/block?height=13000000"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "PR #720 opened 2026-12-16",
+      "zh": "PR #720 于 2026-12-16 提交"
+     },
+     "since_date": "2026-12-16",
+     "source": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+     "note": {
+      "en": "Merged into a development branch only. Cosmos-style transactions, not EVM.",
+      "zh": "只合并进开发分支。用于 Cosmos 类交易，不含 EVM。"
+     },
+     "break": null
+    }
+   ],
+   "note": {
+    "en": "The code adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
+    "zh": "这份代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
+   },
+   "holder_can_use_today": {
+    "en": "No post-quantum signature is available on MANTRA Chain mainnet. The ML-DSA-65 code is on a development branch only. Accounts sign with ECDSA (secp256k1).",
+    "zh": "MANTRA Chain 主网上还不能使用抗量子签名。ML-DSA-65 代码只在开发分支里。账户用 ECDSA（secp256k1）签名。"
+   },
+   "stage_label": "Research",
+   "latest_step": {
+    "date": "2026-12-16",
+    "text": "Pull request #720 opened: MANTRA Chain accounts can sign Cosmos transactions with ML-DSA-65 keys, with tests.",
+    "zh": "PR #720 提交：MANTRA Chain 账户可用 ML-DSA-65 密钥给 Cosmos 类交易签名，附测试。",
+    "pq": "core",
+    "news": {
+     "en": "A MANTRA Chain developer opened code for quantum-resistant ML-DSA-65 accounts.",
+     "zh": "MANTRA Chain 开发者提交抗量子 ML-DSA-65 账户代码。"
+    }
+   },
+   "x_talk": [],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-26",
+    "missing": [
+     "code"
+    ],
+    "source": "https://api.mantrachain.io/cosmos/gov/v1/proposals/45",
+    "note": {
+     "en": "The node repository is public, but the version mainnet has run since 24 December 2026, v8.11.0-pre.1, is a security release published as programs only. The upgrade proposal says its source code will be published later.",
+     "zh": "节点代码仓是公开的，但主网 2026 年 12 月 24 日起运行的 v8.11.0-pre.1 是修补漏洞的版本，只发了程序。升级提案写明，源代码以后再公开。"
+    }
+   }
   }
  ],
  "not_listed_reasons": {
