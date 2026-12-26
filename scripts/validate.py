@@ -657,7 +657,7 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
@@ -684,6 +684,13 @@ def validate_chains():
                 if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
                 if r.get('track_text') is not None:
                     bilingual(r['track_text'],f'{w}.track_text'); require('或' not in r['track_text']['zh'] and ' or ' not in r['track_text']['en'],f'sig_sets track_text names one exact status, no either-or: {w}')
+                # 0.7.45: neither "none found" nor "publicly broken": nobody looked yet (unchecked), or an attack is published that breaks nothing in practice (weakened)
+                k=r.get('attack')
+                if k is not None:
+                    require(r.get('break') is None and k.get('state') in ('unchecked','weakened') and set(k)<=({'state'} if k.get('state')=='unchecked' else {'state','date','url','url2','note'}),f'sig_sets attack is {{state: unchecked}} or {{state: weakened, date, url, url2, note}}, and never beside break: {w}')
+                    if k['state']=='weakened':
+                        require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(k.get('date'))),f'sig_sets attack date: {w}'); https(k.get('url'),f'{w}.attack.url'); bilingual(k.get('note'),f'{w}.attack.note')
+                        if k.get('url2') is not None: https(k['url2'],f'{w}.attack.url2')
                 b=r.get('break')
                 if b is not None:
                     require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')

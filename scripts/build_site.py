@@ -2243,9 +2243,9 @@ def xc_csv(v):
 
 
 def sig_sets_csv(v):
-    """signature_sets column: `scheme params | standard or non-standard parameters | NIST track | role | published break date or none`, rows joined by ' ; '."""
+    """signature_sets column: `scheme params | standard or non-standard parameters | NIST track | role | published break date, `unchecked`, `weakened` (an attack is published, not a practical break) or none_found`, rows joined by ' ; '."""
     return ' ; '.join(f"{r['params']} | {'standard' if r['param_std'] else 'non_standard'}_parameters | {CSV_STATUS.get(r['track']) or {'pre2': 'pre_standard_round2', 'pre3': 'pre_standard_round3'}[r['track']]} | {r['role']} | "
-                      f"{(r.get('break') or {}).get('date', 'none_found')}" for r in v.get('sig_sets') or [])
+                      f"{(r.get('break') or {}).get('date') or (r.get('attack') or {}).get('state', 'none_found')}" for r in v.get('sig_sets') or [])
 
 
 def status_csv(v):

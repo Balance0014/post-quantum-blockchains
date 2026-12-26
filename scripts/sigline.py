@@ -58,7 +58,8 @@ def names(rows, lang, default=()):
             out.append(f"{s} {cn}个一起签" if zh and n == 2 else f"{s} {cn} 个一起签" if zh else f"{s} {'as a pair' if n == 2 else 'together'}")
         elif lv and not any(FULL.match(r.get('params') or '') for r in rs):
             par = re.search(r'\([^)]*\)', ns[0]) if len(rs) == 1 else None
-            out.append(f"{s} {lv}{' ' + par[0] if par else ''}")
+            par = par[0] if par else ''  # "Rainbow（3、5 级）": its own 、 kept apart from the one between schemes
+            out.append((f"{s} {lv}{par.replace('(', '（').replace(')', '）')}" if len(rs) == 1 else f'{s}（{lv}）') if zh else f"{s} {lv}{' ' + par if par else ''}")
         elif any(s == r['scheme'] for r in default) and (s in known or any('(' in n for n in ns)):
             out.append(f'{s} 的另外 {len(ns)} 组参数' if zh else f"{len(ns)} other {s} parameter set{'' if len(ns) == 1 else 's'}")
         elif len(ns) > 2:
@@ -114,10 +115,14 @@ def items(c, h, lang):
             out.append(('selectable', J(sel, dft) + ((f'，{only}' if zh else f', {only}') if only else '')))
         if val:
             out.append(('validators', J(val)))
-        for r in old:
+        hits = [r for r in old if r.get('break')]
+        for r in hits:
             y = (r.get('break') or {}).get('date', '')[:4]
             hit = (f'，{y} 年已被公开攻破' if zh else f', publicly broken in {y}') if y else ''
             out.append(('legacy', f"{name(r)}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
+        rest = [name(r) for r in old if r not in hits]  # one line for them all
+        if rest:
+            out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + ('，链上仍接受' if zh else ', still accepted')))
     else:
         if a[0]:
             out += [(k, x) for k, x in zip(('classic', 'also'), a) if x]  # which one is the default stays clear (0.7.45)
