@@ -213,13 +213,13 @@ var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
 if(res.hits.length&&!res.token){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
 function rules(){var a=el("a","nf-rules",T.nf_rules+" →");a.href=home+"listing/";r.appendChild(document.createTextNode(" "));r.appendChild(a)}
 if(res.token){var tt=res.token,w4=tt[4],nm=zh&&tt[1]?tt[1]:tt[0],sy=tt[2]?(zh?"（"+tt[2]+"）":" ("+tt[2]+")"):(zh&&/[A-Za-z0-9]$/.test(nm)?" ":"");
-r.appendChild(el("b",null,(w4?T.nf_closed.replace("{note}",w4[zh?1:0]):T.nf_token.replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].charAt(0).toLowerCase()+R[tt[3]][0].slice(1))).replace("{n}",nm).replace("{s}",sy)));rules()}
+r.appendChild(el("b",null,(w4?T.nf_closed.replace("{note}",w4[zh?1:0]):T.nf_token.replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].charAt(0).toLowerCase()+R[tt[3]][0].slice(1))).replace("{n}",nm).replace("{s}",sy)))}
 else{var idea=PQ.test(q);r.appendChild(el("b",null,(idea?T.nf_none:T.nf_no).replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
 if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(q));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
 var tk=el("span","tok"),U=["tron","ethereum","bnb-chain","solana"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
-else tk.appendChild(document.createTextNode(w))});r.appendChild(tk)})})
+else tk.appendChild(document.createTextNode(w))});r.appendChild(tk);if(res.token)rules()})})
 """
 
 
@@ -1077,6 +1077,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     bsrc = basis_source(c, projects, sources)
     bgrade = next((m.get('grade', 'primary') for m in c.get('milestones', []) if m.get('source_url') == bsrc), 'primary')
     since = c.get('pq_mainnet_since')
+    scode = (STEPS.load()['chains'].get(c['id'], {}).get('code') or {}).get('state')
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'listing': listing_view(c),  # scripts/listing.py decides what this means; never read it directly
@@ -1104,7 +1105,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(r'ha(?:ve|s) to be moved|must be moved', c['migration'].get('en') or '') else {}),
         **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked', (c.get('migration') or {}).get('en') or '') else {}),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': c.get('pq_code'), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': hybrid_of(c),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': 'library' if c.get('pq_code') == 'merged' and scode == 'merged_library_only' else c.get('pq_code'), **({'unv': True} if scode == 'running_mainnet_not_verified' and c['stage'] < 4 else {}), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': hybrid_of(c),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -3946,6 +3947,10 @@ def answer_pages(views, head, asof, gov=None):
                  {'text': {'en': "A large enough one could: BIP-360 says Shor's algorithm on it “allows the derivation of private keys from public keys”. It also says it is unclear when or if such a machine will come.",
                            'zh': '足够大的可以：BIP-360 写明，在这样的机器上运行 Shor 算法，能从公钥推出私钥；它也写明，这种机器什么时候出现、会不会出现，都还不清楚。'},
                   'src': [{'href': BIP360_URL, 'text': {'en': 'BIP-360, draft', 'zh': 'BIP-360（草案）'}}]},
+                 {'text': {'en': 'How large: Google researchers estimated in March 2026 that fewer than 500,000 physical qubits could do it in a few minutes, about 20 times fewer than earlier estimates.',
+                           'zh': '要多大：谷歌研究人员 2026 年 3 月估算，不到 50 万个物理量子比特，几分钟就能做到，约为以前估算的二十分之一。'},
+                  'src': [{'href': 'https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/', 'text': {'en': 'Google Research, March 2026', 'zh': '谷歌研究院，2026 年 3 月'}},
+                          {'href': 'https://arxiv.org/abs/2603.28846', 'text': {'en': 'the paper', 'zh': '论文'}}]},
                  {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]},
                       {'links': [{'href': site + 'did-ai-break-bitcoin/', 'text': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}}]}]},
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},

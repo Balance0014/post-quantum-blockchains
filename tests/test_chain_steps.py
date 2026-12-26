@@ -117,7 +117,7 @@ class Steps(Built):
             t = plain(next(b for cl, no, nm, b in rows if cl[0] == 'next'))
             self.assertIn((r.get('need') or S.NEED[c['stage']])[lang], t)
             if not r.get('targets'):
-                self.assertRegex(t, r'No date announced|还没公布日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+                self.assertRegex(t, r'No published date found|没查到公布的日期')
 
     def test_a_date_stands_on_the_step_it_is_for(self):
         """0.7.41: BNB Chain's "contracts on mainnet in January" stood under step 3, Testnet, and 31 other chains' mainnet dates under a step before

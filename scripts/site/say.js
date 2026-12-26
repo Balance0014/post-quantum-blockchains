@@ -403,7 +403,7 @@ const PQSay = (() => {
   function tlOf(f) {
     const o = compare(f.cs), S = STEPS(); /* a dot is named by the step it reached: "Code" is no step of ours */
     const low = (w) => w.replace(/^(By|Around|Mid|Early|Late|Before|End)\b/, (m) => m.toLowerCase()); /* "by the end of January 2027", inside a line */
-    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("还没公布日期", "No date announced")] }; 
+    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("没查到公布的日期", "No published date found")] }; 
       const w = g.w.replace(/(\d{4})-(\d\d)-(\d\d) ?/, (m, y, a, b) => (isZh() ? `${y} 年 ${+a} 月 ${+b} 日` : m)), L = g.p ? z(`目标 ${w}，日期已过`, `Target ${low(g.w)}, date passed`) : g.u ? z(`目标 [${w}]，还没定`, `Target [${low(g.w)}], not decided`) : z(`目标 [${w}]`, `Target [${low(g.w)}]`);
       /* 0.7.40: where the whole sentence does not fit, the line still says what is due then ("Target Q1 2027, not decided" said of what?) */
       const due = g.d === "mainnet" || g.d === "default", L1 = due ? (isZh() ? L.replace(/^目标/, "主网升级目标") : L.replace(/^Target/, "Mainnet upgrade targeted for").replace(/^(Mainnet upgrade targeted for) \[(?:in )?(end of )?/, (m, a, e) => `${a} [${e ? "the end of " : ""}`)) : L;

@@ -320,7 +320,7 @@ OTHER_CODE = {'en': 'None for signatures; other code on its page', 'zh': '没有
 NO_PROPOSAL = {'en': 'No formal proposal; drafts on its page', 'zh': '没有正式提案；相关文件见链页'}
 NO_DATE = {'en': 'No published date found', 'zh': '没查到公布的日期'}
 # 0.7.41: a chain that has said it is working on this and gave no day. Not "a plan without a date": some of them have no plan yet
-NO_ANNOUNCED = {'en': 'No date announced', 'zh': '还没公布日期'}
+NO_ANNOUNCED = NO_DATE  # 0.7.42: two ways to say it ("No date announced" for a plan) read as two findings; the plan's source stands beside it
 
 
 def contract_checks(stage, rec, algo=None):
