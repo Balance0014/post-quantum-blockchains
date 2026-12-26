@@ -139,7 +139,8 @@ test.describe('Search from anywhere', () => {
       expect(r.height).toBeGreaterThanOrEqual(44);
       await expect(btn).toHaveAccessibleName(/./);
     } else {
-      await expect(btn, 'the key is named in the tip: beside the words it took the room the menu needs (0.7.33)').toHaveAttribute('data-tip', /(⌘|Ctrl) K$/);
+      await expect(btn, '0.7.44: a button with words on it opens no tip; the key is named to a screen reader').toHaveAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+      await expect(btn).not.toHaveAttribute('data-tip', /./);
       expect(h.i, 'the search field keeps its magnifier on a desktop too (12-18 header restyle: a quiet field with the icon, the words and the key hint)').toBe('block');
     }
   });

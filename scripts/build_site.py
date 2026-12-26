@@ -1584,13 +1584,31 @@ def chart_files(names):
     return [f'charts/{n}{s}.{x}' for n in names if not n.startswith('cards/') for s in ('', '-zh') for x in ('png', 'svg')]
 
 
+# 0.7.44: a page that only leads on (a share address, an address that moved) hands over where the reader came from. The page it opens saw our own
+# site as the referrer and no ?via=, so a visit from a shared link was counted nowhere. The same places as arrivals() in scripts/site/app.js,
+# which counts the visit once and takes ?via= off the address again; tests/e2e/arrivals.spec.js opens every kind of these pages from each place.
+LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r='';try{r=new URL(document.referrer).hostname}catch(e){}"
+           "if(['x','tg','mail','linkedin'].indexOf(v)<0)v=/(^|\\.)(linkedin\\.com|lnkd\\.in|com\\.linkedin\\.android)$/.test(r)?'linkedin':"
+           "/(^|\\.)(t\\.co|x\\.com|twitter\\.com)$/.test(r)?'x':/(^|\\.)(t\\.me|telegram\\.org|telegram\\.me)$/.test(r)?'tg':'';"
+           "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
+
+
+def lead_on(to):
+    return f'<script>{LEAD_ON}({json.dumps(to)});</script>'
+
+
+def moved_page(lang, to, title, line, canonical=None):
+    """A page that only leads to another one: by script, so ?via= and the place the reader came from go along; without scripts by a refresh."""
+    return (f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript><link rel="canonical" href="{ORIGIN + (canonical or to)}"><title>{title}</title>{lead_on(to)}</head>'
+            f'<body><p>{line}</p></body></html>\n')
+
+
 def version_stub(lang, version, verify):
     """/v/<version>/ of a version without pictures: it leads to /verify/ (`verify`: its path), which names the version's data files."""
     to = f'{verify}?id=v{version}'
     line = f'数据版本 v{version} 的数据文件' if lang == 'zh' else f'The data files of data version v{version}'
-    return (f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + verify}"><title>v{version}</title></head>'
-            f'<body><p><a href="{to}">{line}</a></p></body></html>\n')
+    return moved_page(lang, to, f'v{version}', f'<a href="{to}">{line}</a>', verify)
 
 
 def verify_rows(archs):
@@ -4573,9 +4591,7 @@ def main():
     for sub, l in (('badges', 'en'), ('badges/zh', 'zh')):
         to = path_for(l, 'data/') + '#embed'
         (out / sub / 'index.html').write_text(
-            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(TEXT[l]["data_title"])}</title></head>'
-            f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
+            moved_page(l, to, esc(TEXT[l]["data_title"]), f'<a href="{to}">{esc(TEXT[l]["data_title"])}</a>'), encoding='utf-8')
     # 0.7.14: /use/ became the "Credit" section of the data page; the old address keeps working (noindex, out of the sitemap)
     for l in ('en', 'zh'):
         to = path_for(l, 'data/') + '#license'
@@ -4583,9 +4599,7 @@ def main():
         dest = out / ('zh' if l == 'zh' else '') / 'use' / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(
-            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-            f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
+            moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # the withdrawn /notes/ addresses: one redirect page each, in both languages, to the edge case that replaced them
     # (noindex, left out of the sitemap; scripts/validate.py allows nothing else under /notes/)
     ec = next((d for d in tpages if d['slug'] == 'edge-cases'), None)
@@ -4601,9 +4615,7 @@ def main():
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
-                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-                f'<body><p>{line}</p></body></html>\n', encoding='utf-8')
+                moved_page(l, to, esc(name), f'{line}'), encoding='utf-8')
     for rel, cid in CHAIN_REDIRECTS.items():
         v = next(x for x in views + watch if x['id'] == cid)
         for l in ('en', 'zh'):
@@ -4611,9 +4623,7 @@ def main():
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
-                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-                f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
+                moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
     write_feeds(out, changes, base, names)
@@ -4753,7 +4763,7 @@ def main():
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
             f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
             f'<meta name="twitter:image:alt" content="{esc(alt)}">'
-            f'<script>location.replace({json.dumps(to)});</script></head>'
+            f'{lead_on(to)}</head>'
             f'<body><p>{esc(desc)}</p><p><a href="{esc(to)}">{esc(title)}</a></p>'
             f'<footer class="site"><p>{esc(embeds.CREDIT_ZH if lang == "zh" else embeds.CREDIT_EN)}</p></footer></body></html>\n'
         )

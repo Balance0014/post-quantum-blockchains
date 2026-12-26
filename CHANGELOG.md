@@ -24,6 +24,14 @@ Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are 
 - A page or a panel left halfway, because a call or a system window took the finger away, returns to its place at the next touch.
 - An iPhone no longer offers to fill in a contact over the search boxes. It did so for the word "name".
 
+**Buttons and links with words on them**
+
+- They open no explanation when the pointer passes over them: Updates, the search button, the filters, the names in the list, "Report an error" and the links to sources. What a filter option means stands behind the "?" of its row. Icons, terms with a dotted line and the date of an archived source still answer the pointer.
+
+**Shared links**
+
+- A link to one section of a chain's page, or to an address that has moved, now counts where the reader came from (X, Telegram, LinkedIn or a letter) as a link to the page itself does. It was lost on the way.
+
 **Fonts**
 
 - In Safari, every word of a page could vanish for a moment on a first visit, when the fonts arrived from Google. A page now takes its fonts from the site itself. Only a picture drawn in the browser still asks Google for them.

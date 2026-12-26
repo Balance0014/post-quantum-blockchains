@@ -719,13 +719,11 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page).toHaveURL(/official\/$/);
   });
 
-  test('Token economics: rows carry no tags (one line per chain); the chain name\'s hover names them and the filters keep them', async ({ page, u, phone }) => {
+  test('Token economics: rows carry no tags (one line per chain); the filters keep them, and the name opens no explanation', async ({ page, u, phone }) => {
     test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
     await page.goto(u('#chains'));
     await expect(page.locator('#tbody .etags')).toHaveCount(0);
-    const nm = page.locator('#tbody tr.row a.nm[title]').first();
-    test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
-    expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
+    await expect(page.locator('#tbody tr.row a.nm[title]')).toHaveCount(0);
     await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
     const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
     for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);

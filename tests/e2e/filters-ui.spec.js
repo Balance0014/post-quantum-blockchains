@@ -114,7 +114,7 @@ test.describe('Home filters: look, place and behaviour', () => {
     for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(0);
     const other = page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]');
     await expect(other).toContainText(lang === 'zh' ? '其他 / 二层' : 'Other / L2');
-    const [tip, l2] = await Promise.all([other.getAttribute('data-tip0'), page.evaluate(() => evLab('consensus', 'Rollup'))]);
+    const [tip, l2] = await Promise.all([page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]').getAttribute('data-def'), page.evaluate(() => evLab('consensus', 'Rollup'))]);
     expect(tip).toContain(l2);
     await expect(page.locator('#count')).not.toContainText(lang === 'zh' ? '待收录' : 'pending');
     for (const [hash, k, v] of [['#chains?mig=native', 'cat', 'native'], ['#chains?mig=testnet', 'stage', 3], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5], ['#chains?ss=none', 'fam', 'none']]) {
@@ -133,7 +133,7 @@ test.describe('Titles and contents', () => {
   test('desktop: a title becomes the site\'s own tip on hover (no grey system bubble); the element keeps its name', async ({ page, u, phone }) => {
     test.skip(phone, 'a pointer that hovers');
     await page.goto(u('chains/bitcoin/'));
-    const a = page.locator('.wy-foot a[target]');
+    const a = page.locator('a.arc:visible').first(); // 0.7.44: a link with words has none; the archive's date is one that stays
     const [t, name] = [await a.getAttribute('title'), (await a.innerText()).trim()];
     expect(t).toBeTruthy();
     await a.scrollIntoViewIfNeeded();
