@@ -50,7 +50,7 @@ const quick = async (page) => { await page.clock.setFixedTime(new Date()); await
 
 test.describe('The address check', () => {
   test('Every kind of address gives its result in words, and the address stays in the box', async ({ page, u, lang }) => {
-    test.setTimeout(240000);
+    test.setTimeout(600000); // one page load for each of the cases: the Firefox runner needs more than four minutes (12-26)
     let now = '';
     await quick(page);
     const asked = await answer(page, () => now);
