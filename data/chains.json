@@ -16287,7 +16287,7 @@
    "unverified": [
     {
      "claim": {
-      "en": "Press release (2026-04-16): Beldex Research Labs lists \"quantum-safe cryptography\" among its research areas, alongside zero-knowledge identity verification and fully homomorphic encryption.",
+      "en": "Press release (2026-04-16): Beldex Research Labs lists post-quantum cryptography among its research areas, alongside zero-knowledge identity verification and fully homomorphic encryption.",
       "zh": "新闻稿（2026-04-16）称 Beldex Research Labs 在研究抗量子密码，同时研究零知识身份验证和全同态加密。"
      },
      "reason": {
@@ -28894,7 +28894,8 @@
       "en": "Required together with the classical signature. EVM transactions need it only since v3.2.0 (2026-09-25); before that the EVM lane did not check it.",
       "zh": "要和传统签名一起提供。EVM 交易自 v3.2.0（2026-09-25）起才要求；此前 EVM 通道不检查。"
      },
-     "since_source": "https://rpc.qore.host/block?height=1"
+     "since_source": "https://rpc.qore.host/block?height=1",
+     "combo": "and"
     },
     {
      "scheme": "ML-DSA",
@@ -40568,7 +40569,8 @@
       "en": "A script that checks a classical Schnorr signature is valid only if it also checks a post-quantum one.",
       "zh": "脚本里只要验传统的 Schnorr 签名，就必须同时验一个抗量子签名才有效。"
      },
-     "since_source": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
+     "since_source": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
+     "combo": "and"
     },
     {
      "scheme": "SLH-DSA",

@@ -1539,7 +1539,7 @@
     "en": "Ed25519 or ECDSA (secp256k1 or P-256)"
    },
    "also": {
-    "zh": "通行密钥（WebAuthn）、RSA 或 canister 签名（BLS）",
+    "zh": "通行密钥、RSA 或合约签名（BLS）",
     "en": "passkeys (WebAuthn), RSA or canister signatures (BLS)"
    }
   }
@@ -2093,8 +2093,8 @@
      "zh": "Stacks Labs 工程师（SIP 草案）",
      "en": "Stacks Labs engineers (draft SIP)"
     },
-    "zh": "草案写明：原有账户不会自动变成抗量子账户，用户应趁 ECDSA 密钥还安全时，把资产迁到新地址。草案还没有通过。",
-    "en": "The draft says that existing accounts do not become post-quantum by themselves, and that users should migrate to a new address while their ECDSA keys are still secure. It is not adopted.",
+    "zh": "草案写明：原有账户不会自动变成抗量子账户，用户应趁 ECDSA 还没被破解，把资产迁到新地址。草案还没有通过。",
+    "en": "The draft says that existing accounts do not become post-quantum by themselves, and that users should migrate to a new address before ECDSA keys can be broken. It is not adopted.",
     "url": "https://github.com/stacksgov/sips/pull/287"
    }
   ]
@@ -3761,7 +3761,7 @@
   },
   "classic": {
    "default": {
-    "zh": "Schnorr（Grumpkin）或 ECDSA（secp256k1 或 P-256）",
+    "zh": "Schnorr（Aztec 自己的曲线）或 ECDSA（secp256k1 或 P-256）",
     "en": "Schnorr (Grumpkin) or ECDSA (secp256k1 or P-256)"
    }
   }
@@ -3974,7 +3974,7 @@
     "en": "CLSAG ring signatures (Ed25519 curve)"
    },
    "also": {
-    "zh": "旧输入的 NLSAG 环签名",
+    "zh": "旧输入的旧式环签名",
     "en": "NLSAG ring signatures on older inputs"
    }
   }
