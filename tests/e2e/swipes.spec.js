@@ -99,7 +99,8 @@ test.describe('a swipe to the right goes back', () => {
 
 /* where a panel stands: its box, and whether the page behind can still be scrolled */
 const box = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; });
-const settle = (page) => page.waitForTimeout(300);
+/* long enough for what a press starts, then until every movement on the page has ended: a busy cloud machine was still sliding a sheet up after 300 ms (26 December) */
+const settle = async (page) => { await page.waitForTimeout(300); await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => { /* taken back */ })))); };
 
 test.describe('the menu is a drawer from the right', () => {
   const openMenu = async (page) => { await page.locator('header details.menu > summary').tap(); await expect(page.locator('details.menu[open]')).toHaveCount(1); await settle(page); };

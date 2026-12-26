@@ -3749,8 +3749,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
-        # 0.7.44: "tab" is the page's <title> where people search in other words than its heading asks (searches read on 26 December); English only
-        'tab': {'en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})", 'zh': ''},
+        # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
+        'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
@@ -3943,7 +3943,7 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
-        'tab': {'en': 'Will quantum computers break Bitcoin and crypto? What is exposed', 'zh': ''},
+        'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
         'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and what holders can do now.",
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
@@ -4025,7 +4025,7 @@ def answer_pages(views, head, asof, gov=None):
         'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
                     'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
-        'tab': {'en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})", 'zh': ''},
+        'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
                  'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
@@ -4402,7 +4402,8 @@ def main():
                     ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['title'], 'url': url, 'numberOfItems': len(items), 'itemListElement': items})
                 d = {k: x for k, x in d.items() if k not in ('qa', 'sf_ids')}
                 d['sf_ids'] = doc.get('sf_ids', [])
-            tab = d.pop('tab', '')
+            tab = d.pop('tab_en', '') if lang == 'en' else ''
+            d.pop('tab_en', None)
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), (tab or d['title']) + t['title_tail'], d['desc'], ld))
         if att:  # quantum attention: X post counts by week, with the peaks
             url = ORIGIN + path_for(lang, 'attention/')
