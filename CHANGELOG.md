@@ -37,6 +37,7 @@ Events that outside outlets had reported and our timelines lacked are in, each r
 **The daily patrol**
 
 - A patrol issue nobody has looked at stays open when the next one is opened, and the new one names it.
+- The check of the published site starts after every deployment, and a deployment that fails raises an alert, also when a release or the patrol started it.
 
 ## 0.7.41 — December 26, 2026
 

@@ -1,16 +1,23 @@
 name: Scheduled run alert
 # When a scheduled workflow fails, open an issue labelled "ops" for it, or comment on the one already open, so a
 # person sees it the same day. Each workflow has at most one open alert; the next successful run closes it.
-# Add a workflow's name to the list below to watch it too.
+# Add a workflow's name to the list below to watch it too. Website and Live site check are often started by another workflow, after which
+# `workflow_run` is silent: they start this one themselves, with their result (0.7.42).
 on:
   workflow_run:
-    workflows: ['Daily patrol', 'Live site check', 'Website', 'Release']
+    workflows: ['Daily patrol', 'Release']
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      name: { description: 'The workflow that ended', required: true }
+      conclusion: { description: 'success or failure', required: true }
+      run_url: { description: 'Address of its run', required: true }
+      event: { description: 'What started it', required: true }
 permissions:
   issues: write
   actions: read
 concurrency:
-  group: ops-alert-${{ github.event.workflow_run.name }}
+  group: ops-alert-${{ inputs.name || github.event.workflow_run.name }}
   cancel-in-progress: false
 jobs:
   alert:
@@ -21,11 +28,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          NAME: ${{ github.event.workflow_run.name }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          RUN_URL: ${{ github.event.workflow_run.html_url }}
-          EVENT: ${{ github.event.workflow_run.event }}
-          STARTED: ${{ github.event.workflow_run.run_started_at }}
+          NAME: ${{ inputs.name || github.event.workflow_run.name }}
+          CONCLUSION: ${{ inputs.conclusion || github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ inputs.run_url || github.event.workflow_run.html_url }}
+          EVENT: ${{ inputs.event || github.event.workflow_run.event }}
         run: |
           title="Scheduled run failing: $NAME"
           gh label create ops --color B60205 --description "A scheduled workflow failed" 2>/dev/null || true
@@ -33,11 +39,11 @@ jobs:
             --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
           if [ "$CONCLUSION" = "success" ]; then
             if [ -n "$open" ]; then
-              gh issue close "$open" --comment "The run of $STARTED succeeded: $RUN_URL"
+              gh issue close "$open" --comment "The next run succeeded: $RUN_URL"
             fi
             exit 0
           fi
-          body="The $EVENT run of **$NAME** started $STARTED ended with **$CONCLUSION**.
+          body="The $EVENT run of **$NAME** ended with **$CONCLUSION**.
 
           Run and logs: $RUN_URL
 

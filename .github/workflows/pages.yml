@@ -82,3 +82,23 @@ jobs:
       - name: Tell search engines which pages changed (IndexNow)
         continue-on-error: true
         run: python3 -B scripts/indexnow.py --before "$RUNNER_TEMP/before.json"
+  # 0.7.42: GitHub starts nothing after a run that another workflow started (a release or the patrol starts Website with the workflow's own token),
+  # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
+  after:
+    needs: [build, deploy]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+    steps:
+      - name: Check the published site (live-smoke.yml)
+        if: ${{ needs.deploy.result == 'success' }}
+        run: gh workflow run live-smoke.yml --ref main
+      - name: Open, update or close the alert issue
+        if: always()
+        run: gh workflow run ops-alert.yml --ref main -f name='Website' -f conclusion="$RESULT" -f run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f event="$GITHUB_EVENT_NAME"
