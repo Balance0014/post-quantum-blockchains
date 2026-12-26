@@ -100,7 +100,9 @@ class Steps(Built):
                     mine = [m for m in by[c['id']]['milestones'] if m['type'] == S.OF_STEP[lv] and m.get('date')]
                     early = [m['date'] for m in mine if after and m['date'] <= after and not (lv == 2 and re.search(r'not merged|open', (m.get('status') or {}).get('en') or '', re.I))]
                     self.assertEqual(early, [], f'step {lv} has a day on this page')
-                    if mine and not r.get('ours'):
+                    if r.get('say'):  # why it has no day, in a sentence of its own (data/steps.json undated)
+                        self.assertIn(r['say'][lang], plain(body))
+                    elif mine and not r.get('ours'):
                         self.assertIn('href="#d-prog"', body)
                 if len(r['lv']) == 1:
                     rated = [x['date'] for x in S.load(ROOT / 'data/stage-history.json')['changes'].get(c['id'], []) if x['to'] == r['lv'][0]]
@@ -114,11 +116,34 @@ class Steps(Built):
             r = DOC['chains'].get(c['id'], {})
             t = plain(next(b for cl, no, nm, b in rows if cl[0] == 'next'))
             self.assertIn((r.get('need') or S.NEED[c['stage']])[lang], t)
-            for x in r.get('targets') or []:
-                self.assertIn((x.get('say') or {lang: S.say_target(x['date'], lang)})[lang], t)
-                self.assertIn((x.get('by') or S.SET_BY[x['set_by']])[lang], t, 'who set the date')
             if not r.get('targets'):
-                self.assertRegex(t, r'without a date|没给日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+                self.assertRegex(t, r'No date announced|还没公布日期' if 'plan' in r else r'No published date found|没查到公布的日期')
+
+    def test_a_date_stands_on_the_step_it_is_for(self):
+        """0.7.41: BNB Chain's "contracts on mainnet in January" stood under step 3, Testnet, and 31 other chains' mainnet dates under a step before
+        mainnet. The step of a date is its `due`, never the row that happens to come next; one for a step already reached stands on the next one."""
+        at = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+        for c, lang, h, head, rows in self.pages():
+            for x in DOC['chains'].get(c['id'], {}).get('targets') or []:
+                want = f"{(x.get('say') or {lang: S.say_target(x['date'], lang)})[lang]}{'：' if lang == 'zh' else ': '}{x[lang]}"
+                on = [int(plain(nm)[0]) for cl, no, nm, body in rows if want in plain(body)]
+                self.assertEqual(on, [max(at[x['due']], c['stage'] + 1)], want)
+                body = next(b for cl, no, nm, b in rows if want in plain(b))
+                same = '（出处同上一步）' if lang == 'zh' else '(same source as the step above)'  # a later date of the same record names the step above, not its author again
+                self.assertTrue((x.get('by') or S.SET_BY[x['set_by']])[lang] in plain(body) or same in plain(body), 'who set the date: ' + plain(body))
+
+    def test_a_chain_without_signatures_claims_none(self):
+        """0.7.41: Neptune Cash, Neptune Privacy and Parano1d guard coins with a proof and say "no signature" in their own table, and the same pages said
+        "Post-quantum signatures are the default". Which chains: the data's own words (hold.signs), never a list of names."""
+        claim = {'en': r'(?i)(?:post-quantum|quantum-resistant) signatures (?:since launch|are the default|by default|from the start)|used? (?:post-quantum|quantum-resistant) signatures|signe?[sd]? with (?:post-quantum|quantum)',
+                 'zh': r'[就是]用?抗量子签名|默认.{0,8}抗量子签名'}
+        only = [v['id'] for v in B.site_all()[4] if 'no signature' in ((v.get('hold') or {}).get('signs') or {}).get('en', '')]
+        self.assertGreater(len(only), 1)
+        for i in only:
+            for lang, pre in LANGS.items():
+                h = self.html(f'{pre}chains/{i}/index.html')
+                self.at = f'/{pre}chains/{i}/'
+                self.assertNotRegex(plain(re.sub(r'<(script|style)\b.*?</\1>', '', h, flags=re.S)), claim[lang])
 
     def test_one_fact_is_said_once(self):
         clauses = lambda x: {re.sub(r'^(?:但|目前|but |and )', '', y).strip().lower() for y in re.split(r'[；。，：;,:]|\.(?=\s|$)', x)}
@@ -158,6 +183,22 @@ class Data(unittest.TestCase):
                          (stage(0), {'targets': [dict(t, date='soon')]}), (stage(0), {'targets': [t], 'plan': {}}), (stage(0), {'path': {'1': {'date': '2026-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}),
                          (some, {'path': {'1': {'date': '1999-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}), (stage(0), {'need': {'en': 'x', 'zh': '长' * 41}}), ('no-such-chain', {})):
             self.assertTrue(bad(cid, **put), (cid, put))
+
+    def test_the_source_beside_a_day_is_the_record_of_that_day(self):
+        """0.7.41: the present step of Kaspa said October and its source opened a roadmap of December. Drawn from made-up rows, so it holds
+        whatever the data says today; the check of the data refuses a day whose source shown is not a record of it."""
+        ms = [{'date': '2026-10-19', 'type': 'proposal', 'name': 'KIP', 'source_url': 'https://a.example/kip'}, {'date': '2026-12-13', 'type': 'research', 'name': 'Roadmap', 'source_url': 'https://b.example/road'}]
+        c = {'id': 'x', 'stage': 1, 'stage_basis': {'en': 'A roadmap.', 'zh': '路线图。'}, 'basis_cite': {'url': 'https://b.example/road'}, 'milestones': ms}
+        said = {'en': 'A draft.', 'zh': '草案。'}
+        now = lambda n: next(r for r in S.rows_of(c, {'now': n}, False, 'https://b.example/road', '2026-12-25') if r['k'] == 'now')
+        day = {'date': '2026-10-19', 'url': 'https://a.example/kip'}
+        self.assertEqual([p['url'] for p in now({**day, **said})['parts']], ['https://a.example/kip'], 'its own sentence cites the record of the day')
+        r = now(day)
+        self.assertEqual(([p['url'] for p in r['parts']], r.get('day_url')), (['https://b.example/road'], 'https://a.example/kip'), 'the stage sentence keeps its source, the day has one beside it')
+        self.assertEqual(S.day_errors(c, day), [])
+        self.assertEqual(S.day_errors(c, {'date': '2026-12-13'}), [], 'the source shown is a record of that day')
+        for n, why in (({'date': '2026-10-19'}, 'not a record of 2026-10-19'), ({'date': '2026-10-19', **said}, 'not a record'), ({'date': '2026-12-13', 'url': 'https://a.example/kip'}, 'same date'), ({'url': 'https://a.example/kip'}, 'with a date')):
+            self.assertIn(why, ' '.join(S.day_errors(c, n)))
 
     def test_a_target_date_and_the_day_it_is_past(self):
         for d, en, zh, last in (('2027', '2027', '2027 年', '2027-12-31'), ('2027-H1', 'First half of 2027', '2027 年上半年', '2027-06-30'), ('2027-Q1', 'Q1 2027', '2027 年第一季度', '2027-03-31'),

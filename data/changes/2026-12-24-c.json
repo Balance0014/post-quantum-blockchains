@@ -4,8 +4,8 @@
  "version": "0.7.34",
  "about": "What readers who had not written the pages found on 2026-12-24 in ten chain pages, each point read at its source before it was changed. Written by hand, not by the patrol.",
  "title": {
-  "en": "Eight chain pages corrected and completed after a second reading",
-  "zh": "复读之后更正、补全 8 条链的页面"
+  "en": "{n} chain pages corrected and completed after a second reading",
+  "zh": "复读之后更正、补全 {n} 条链的页面"
  },
  "chains": [
   {

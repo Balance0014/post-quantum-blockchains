@@ -1,7 +1,7 @@
 // Things going wrong: odd input, a filter that matches nothing, a page or file that is not there, scripts that are off.
 // Each case must end in words a reader can use, never in a blank table, a white page or a script error
 // (the shared fixture already fails any test that raises a script error or a console error).
-const { test, expect, pathOf } = require('./helpers');
+const { test, expect, pathOf, brokenPage, SITE, ORIGIN } = require('./helpers');
 
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
@@ -62,7 +62,7 @@ test.describe('Check a coin with input it cannot match', () => {
   }
 
   test('special characters in the table search (address hash) are shown as text and the page keeps working', async ({ page, u }) => {
-    for (const q of ['<b>x</b>', '%', '#', '"', '🚀', '%E0%A4%A']) {
+    for (const q of ['<b>x</b>', '%', '&', '"', '🚀', '%E0%A4%A']) {
       await page.goto(u('#chains?q=' + encodeURIComponent(q)));
       await expect(page.locator('#tbody tr.none .ei')).toBeVisible();
       expect(await page.locator('#tbody b').evaluateAll((bs) => bs.some((b) => b.textContent === 'x' && b.closest('.ei')))).toBe(false);
@@ -214,5 +214,68 @@ test.describe('A script error', () => {
     expect(Object.keys(kept.at(-1)).sort()).toEqual(['m', 'p', 't']);
     await bar.locator('button').click();
     await expect(bar).toHaveCount(0);
+  });
+
+  // 0.7.41 (P311): we hear of it too. A page is really broken here, not told that it is
+  const BUG = ['assets/app.js', 'setTimeout(function(){var a;a.b.c},50);setTimeout(function(){var a;a.b.c},80)'];
+  test('A broken page is counted once by page and kind; the error text, the query and the hash never go out', async ({ page, u, lang }) => {
+    const { p, sent, counts } = await brokenPage(page, BUG), at = u('chains/bitcoin/');
+    await p.goto(at + '?q=typed-by-reader#hash-of-reader');
+    const one = { location: `${SITE}_/err/type/${at}`, referrer: `${ORIGIN}/` };
+    await expect.poll(() => counts).toEqual([one]);
+    await p.reload();
+    await expect(p.locator('.errbar')).toBeVisible();
+    await p.waitForTimeout(800);
+    expect(counts, 'the same error on the same page again, the same day').toEqual([one]);
+    await p.goto(u('chains/ethereum/'));
+    await expect.poll(() => counts.length, { message: 'another page is another count' }).toBe(2);
+    expect(sent.some((s) => s.includes('/_/err/'))).toBe(true);
+    expect(sent.filter((s) => /typed-by|hash-of|undefined|a\.b/.test(s)), 'nothing of the address bar or the error').toEqual([]);
+    await p.close();
+  });
+
+  for (const [name, broken, path, kinds] of [['a script that does not arrive', ['assets/app.js', null], 'method/', ['no-js']], ['a style sheet that does not arrive, on the 404 page', ['assets/style.css', null], 'chains/typed-by-reader/', ['no-css']],
+    ['a script the browser cannot read', ['assets/app.js', 'var = 1'], 'method/', ['no-run', 'syntax']]]) {
+    test(`Counted by its kind: ${name}`, async ({ page, u }) => {
+      const { p, sent, counts } = await brokenPage(page, broken), is404 = path.includes('typed');
+      await p.goto(u(path));
+      await expect.poll(() => counts.map((c) => c.location).sort(), { timeout: 15000 }).toEqual(kinds.map((k) => `${SITE}_/err/${k}/${is404 ? '404/' : u(path)}`));
+      expect(sent.filter((s) => s.includes('typed-by')), 'an address that does not exist can be anything the reader typed').toEqual([]);
+      await p.close();
+    });
+  }
+
+  for (const how of ['blocked', 'hang']) {
+    test(`The counter is ${how === 'hang' ? 'never answered' : 'blocked'}: the page works as always`, async ({ page, u }) => {
+      const { p, sent, counts } = await brokenPage(page, BUG, how);
+      await p.goto(u('chains/bitcoin/')); // comes back when the page's own load event has come
+      await expect.poll(() => sent.some((s) => s.includes('beacon.min.js')), { message: 'the counter was asked for' }).toBe(true);
+      const was = await p.locator('html').getAttribute('data-theme');
+      await p.locator('#theme').click();
+      await expect(p.locator('html')).not.toHaveAttribute('data-theme', was);
+      expect(await p.evaluate(() => performance.getEntriesByType('navigation')[0].loadEventEnd > 0), 'loaded').toBe(true);
+      expect(counts).toEqual([]);
+      await p.close();
+    });
+  }
+
+  for (const [name, set] of [['Do Not Track', () => Object.defineProperty(Navigator.prototype, 'doNotTrack', { get: () => '1', configurable: true })], ['Global Privacy Control', () => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true, configurable: true })]]) {
+    test(`With ${name} on, a broken page sends nothing`, async ({ page, u }) => {
+      const { p, sent, counts } = await brokenPage(page, BUG);
+      await p.addInitScript(set);
+      await p.goto(u('chains/bitcoin/'));
+      await expect(p.locator('.errbar'), 'it did break').toBeVisible();
+      await p.waitForTimeout(1500);
+      expect(counts).toEqual([]);
+      expect(sent.filter((s) => s.includes('/_/err'))).toEqual([]);
+      expect(await p.evaluate(() => localStorage.getItem('pq-err'))).toBeNull();
+      await p.close();
+    });
+  }
+
+  test('The privacy note says what is counted, what is not and how to stay out of it', async ({ page, u }) => {
+    await page.goto(u('disclaimer/'));
+    const text = await page.locator('#d4 ~ p').evaluateAll((ps) => ps.filter((x) => { let e = x; while (e && e.tagName !== 'H2') e = e.previousElementSibling; return e.id === 'd4'; }).map((x) => x.textContent).join('\n'));
+    for (const w of [/Page errors|页面出错/, /error text|报错原文/, /what you type|输入的字/, /address check page counts nothing|地址自查页什么都不记/, /Do Not Track|不要跟踪/, /Global Privacy Control|全球隐私控制/, /cloudflareinsights\.com/]) expect(text).toMatch(w);
   });
 });

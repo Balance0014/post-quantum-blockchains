@@ -98,6 +98,7 @@ test('chain page, first card: the steps stand on one grid', async ({ page, u, ph
   for (const id of ['aere-network', 'algorand', 'raqcoin', 'solana', 'bitcoin', 'beldex', 'ethereum']) for (const w of phone ? [360, 390] : [1240, 760]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto(u(`chains/${id}/`));
+    await page.addStyleTag({ content: '.wy-a::after{display:none!important}' }); // a link's finger area may reach past its line: nothing that is seen
     const r = await page.locator('.answer').evaluate((card) => {
       const box = card.getBoundingClientRect(), R = (e) => e.getBoundingClientRect();
       const li = [...card.querySelectorAll('.wy-s')].map((x) => { const n = R(x.querySelector('.no')), nm = R(x.querySelector('.nm')), b = R(x.querySelector('.wy-b')); return { no: Math.round(n.left - box.left), size: [Math.round(n.width), Math.round(n.height)], nm: Math.round(nm.left - box.left), b: Math.round(b.left - box.left), under: b.top >= nm.bottom - 1, end: b.right, inner: x.querySelector('.wy-b').scrollWidth - x.querySelector('.wy-b').clientWidth }; });

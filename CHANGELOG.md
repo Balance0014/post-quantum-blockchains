@@ -2,6 +2,52 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.41 — December 26, 2026
+
+The address check answers for 25 chains instead of 2. The day beside each stage is now the day the chain first met it: 64 chains are corrected, each traced to its first record. Readers' errors are counted by kind, so a page that breaks is found the same day. The rest is what a page-by-page read of the site turned up.
+
+**Added**
+
+- Address check: 23 more chains. Fourteen are looked up on chain (Bitcoin, Ethereum, XRP Ledger, TRON, TON, Aptos, Tezos, Cosmos Hub, Dogecoin, Litecoin, Dash, Zcash, Algorand, NEAR), seven are answered from the address itself (Solana, Stellar, Polkadot, Kusama, Bittensor, Kaspa, QRL), and four get the rule only, and the page says that nothing was looked up (Hedera, Bitcoin Cash, Cardano, Sui). The rules cite the chains' own documents, and the page names every service an address is sent to.
+- An address that is valid on two chains asks which one is meant. A private key of any of these chains is cleared at once and sent nowhere.
+- "Do I need to do anything today?" is answered with each chain's own words from its page, so the two never disagree.
+- An address written in groups or over two lines is read. xdc… and "gno:0x…" are answered as XDC Network and Gnosis, not as Ethereum.
+- The home page links to the address check under its search box, and every search box recognises an address of these chains and points to that page.
+- A page that breaks for a reader is counted by page and kind of error, never with the error text or anything typed. The address check counts nothing: no visits, no errors. The privacy note says both.
+- When a page's script cannot load, the page says so and offers to load it again.
+
+**Changed: what could be misread**
+
+- A target date stands on the step it is for. A mainnet date no longer reads as the date of the testnet step above it. Where nobody has named a date, every page says "No date announced".
+- Neptune Cash, Neptune Privacy and Parano1d prove ownership without a signature. Their pages, pictures and texts say "proofs", and "classical signatures were never used".
+- The day of a check and the date in the sentence beside it agree on every chain page: 41 places on 16 chains did not.
+- The day beside a stage links to the record of that day.
+- ML-DSA page: Aptos is on a developer network since 24 December 2026, not only planned. The line on the rest says that a chain which can only check such signatures does not let holders sign with them.
+- Canton Network: "New accounts" and "Is Canton Network quantum safe?" say what the first sentence says, that the project reports it live and we have not confirmed it.
+- Months of the Updates page hold the whole month. The two corrections records of 0.7.40 link to each other.
+- Milestones: the text sent with a link counts chains and events apart: 62 chains, 141 events. It had called the events chains.
+
+**Changed: search**
+
+- A search never opens a chain for the name of a coin that is not one. 泰达币 (USDT) opened Cardano. Such a coin is named, with the reason it is not listed.
+- What is typed stays as typed. An English iPhone keyboard turned "usdt trc20" into "User trc20" in every box but the address check's.
+- Traditional Chinese characters, "$BTC" and "USDT TRC20" are understood: the second opens TRON, where that USDT is held. "bitcoin" no longer lists Litecoin.
+- A chain that a filter hides is said to be in the table, with a button that takes the filter off.
+
+**Changed: pictures and small screens**
+
+- No two texts meet on a share picture, and no Chinese word is cut at a line end.
+- Phones: the chapter being read is whole in its row, small controls are 44 px, and /designers/ no longer runs past a 360 px screen.
+- Turning a phone with the search open no longer slides the search in from the left. On iPhones a link at a line's end keeps inside its column.
+- /verify/ takes an ID in every spelling printed on a picture.
+- The code to embed on /data/ keeps the chain picked when a reader comes back.
+
+**Checks**
+
+- axe and the W3C checker read every type of page; two linters read the scripts.
+- One published address of each chain is pasted into the live address check every day, and the answer read.
+- A date later than our own rating, or steps out of order, stops a release.
+
 ## 0.7.40 — December 25, 2026
 
 Three people who had not worked on the site read it page by page and wrote down what they misunderstood; 40 more places were then checked at random. This release rewrites those places in both languages, corrects 61 chains against their sources, and tests what can come back. Version 0.7.39 was prepared the same day and is part of this one.

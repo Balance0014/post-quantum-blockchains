@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
 # Linea, Scroll, Offchain (Labs), BoLD, (Security) Council: names on /ethereum-layer-2/ (0.7.31).
 # OpenAI, Tornado Cash: names on /did-ai-break-bitcoin/ (0.7.34).
+# The services the address check asks (SoChain to TzKT), Trezor, CashAddr and tz… (address forms): /quantum-address-check/ (0.7.41).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao ChenxingLi Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
@@ -66,6 +67,7 @@ libevm ZKsync Era abewalletmlp
 SVM
 Linea Scroll Offchain BoLD Council
 PublicNode Allnodes Pocket Network Mainnet xpub IP Cookie
+SoChain Litecoin Space Cluster TronGrid Toncenter Chainz Nodely TzKT Trezor CashAddr tz
 '''.split())
 # Words no name on a Chinese page needs: an English sentence in the data's Chinese text let its own words through as names,
 # since each also stands in the data's English text (0.7.32; found by planting one).

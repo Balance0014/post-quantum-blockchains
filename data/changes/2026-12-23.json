@@ -5,7 +5,7 @@
  "about": "Facts changed in data on 2026-12-23 after the projects' own sites, blogs and channels were read against the pages, one row per change, grouped by chain. Written by hand, not by the patrol. The chains added that day have one row each.",
  "title": {
   "en": "Ethereum, Solana and XRP Ledger move to stage 3, Hyperliquid and X Layer to 2, Bitcoin SV, Mantle and Terra Classic to 1; about 30 chains checked against what the projects themselves publish; 7 chains added (Sonic, NEO, Zano, Mina, Kusama, BTX, Midstate), 97 to 104",
-  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，Bitcoin SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正；新增 Sonic、NEO、Zano、Mina、Kusama、BTX、Midstate 7 条链，链数由 97 变为 104"
+  "zh": "以太坊、Solana 和 XRP Ledger 升到阶段 3，Hyperliquid 和 X Layer 到 2，比特币 SV、Mantle 和 Terra Classic 到 1；约 30 条链对照项目方自己公布的内容改正；新增 Sonic、NEO、Zano、Mina、Kusama、BTX、Midstate 7 条链，链数由 97 变为 104"
  },
  "chains": [
   {
@@ -16,9 +16,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "hegota-devnet-0, a public developer network for the Hegotá upgrade, accepts transfers authorized only by a leanSPHINCS signature; we read one from the network. It is not on Sepolia, Hoodi or mainnet, and holders have nothing to do.",
-     "zh": "为 Hegotá 升级搭的公开开发网络 hegota-devnet-0，已接受只靠 leanSPHINCS 签名授权的转账；我们从该网络读到一笔。Sepolia、Hoodi 和主网都没有，持币人现在不用做什么。"
+     "field": "stage",
+     "en": "Stage 3 (testnet), was 2: hegota-devnet-0, a public developer network for the Hegotá upgrade, accepts transfers authorized only by a leanSPHINCS signature; we read one from the network. It is not on Sepolia, Hoodi or mainnet, and holders have nothing to do.",
+     "zh": "阶段 3（测试网），原为 2：为 Hegotá 升级搭的公开开发网络 hegota-devnet-0，已接受只靠 leanSPHINCS 签名授权的转账；我们从该网络读到一笔。Sepolia、Hoodi 和主网都没有，持币人现在不用做什么。"
     },
     {
      "field": "data",
@@ -40,9 +40,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "Edgenet, a separate test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included. It may be short-lived, and it is not Solana's regular testnet, devnet or mainnet. We had written that no public test network was confirmed.",
-     "zh": "Solana 基金会 12 月 17 日开放的单独测试集群 Edgenet，接受用 ML-DSA-44 签名的交易，手续费也由它付。它可能只运行一段时间，也不是 Solana 平时的测试网、devnet 或主网。此前页面写着没有核实到公开测试网。"
+     "field": "stage",
+     "en": "Stage 3 (testnet), was 1: Edgenet, a separate test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included. It may be short-lived, and it is not Solana's regular testnet, devnet or mainnet. We had written that no public test network was confirmed.",
+     "zh": "阶段 3（测试网），原为 1：Solana 基金会 12 月 17 日开放的单独测试集群 Edgenet，接受用 ML-DSA-44 签名的交易，手续费也由它付。它可能只运行一段时间，也不是 Solana 平时的测试网、devnet 或主网。此前页面写着没有核实到公开测试网。"
     },
     {
      "field": "data",
@@ -64,9 +64,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet, and no scheme has been chosen.",
-     "zh": "XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥；我们读了它的功能列表。此前把 AlphaNet 记为未核实。Testnet、Devnet 和主网都没有，也还没有选定用哪种方案。"
+     "field": "stage",
+     "en": "Stage 3 (testnet), was 1: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet, and no scheme has been chosen.",
+     "zh": "阶段 3（测试网），原为 1：XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥；我们读了它的功能列表。此前把 AlphaNet 记为未核实。Testnet、Devnet 和主网都没有，也还没有选定用哪种方案。"
     },
     {
      "field": "timeline",
@@ -88,9 +88,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "We had written that no proposal or code exists. That is out of date: the documentation and an example of 17 December specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. We found no address with such a key, and the node's code is not public.",
-     "zh": "此前写着还没有提案或代码，已经过时：官方文档和 12 月 17 日的示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。我们没找到已设置这种密钥的地址，节点代码也没有公开。"
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 1: We had written that no proposal or code exists. That is out of date: the documentation and an example of 17 December specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. We found no address with such a key, and the node's code is not public.",
+     "zh": "阶段 2（提案），原为 1：此前写着还没有提案或代码，已经过时：官方文档和 12 月 17 日的示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。我们没找到已设置这种密钥的地址，节点代码也没有公开。"
     },
     {
      "field": "timeline",
@@ -112,9 +112,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. On 23 December mainnet switched both signature checks on. They are for contracts; holders cannot sign a transfer with them.",
-     "zh": "此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。主网 12 月 23 日打开了两项验签功能。它们是给合约用的，持币人不能用它们给转账签名。"
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 1: Our page said the mainnet block was only in unreleased code. Node release v0.0.8.2 of 18 December set it, and by our rule that release means stage 2. On 23 December mainnet switched both signature checks on. They are for contracts; holders cannot sign a transfer with them.",
+     "zh": "阶段 2（提案），原为 1：此前写着主网区块只在未发布的代码里。12 月 18 日的节点版本 v0.0.8.2 已定下这个区块，按规则即到阶段 2。主网 12 月 23 日打开了两项验签功能。它们是给合约用的，持币人不能用它们给转账签名。"
     },
     {
      "field": "timeline",
@@ -136,9 +136,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "The BSV Association published a post-quantum roadmap on 22 December: hash-based scripts and an opt-in wallet by 31 March 2027, with no change to the protocol. The scripts are experimental and not audited.",
-     "zh": "BSV 协会 12 月 22 日公布抗量子路线图：到 2027-03-31 做好哈希签名脚本和可自选的钱包，协议不变。这些脚本是实验性的，没有审计。"
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: The BSV Association published a post-quantum roadmap on 22 December: hash-based scripts and an opt-in wallet by 31 March 2027, with no change to the protocol. The scripts are experimental and not audited.",
+     "zh": "阶段 1（研究），原为 0：BSV 协会 12 月 22 日公布抗量子路线图：到 2027-03-31 做好哈希签名脚本和可自选的钱包，协议不变。这些脚本是实验性的，没有审计。"
     },
     {
      "field": "timeline",
@@ -160,9 +160,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "Our page said there was no research, roadmap or proposal. That was wrong: a core developer opened an informal post-quantum roadmap on the forum on 5 May 2026. It has no vote, no date and no code. We had searched only the code repository.",
-     "zh": "此前写着没有研究、路线图或提案，这不对：一名核心开发者 2026-05-05 在论坛发起了非正式的抗量子路线图讨论，没有投票、日期和代码。我们此前只查了代码库。"
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Our page said there was no research, roadmap or proposal. That was wrong: a core developer opened an informal post-quantum roadmap on the forum on 5 May 2026. It has no vote, no date and no code. We had searched only the code repository.",
+     "zh": "阶段 1（研究），原为 0：此前写着没有研究、路线图或提案，这不对：一名核心开发者 2026-05-05 在论坛发起了非正式的抗量子路线图讨论，没有投票、日期和代码。我们此前只查了代码库。"
     },
     {
      "field": "timeline",
@@ -579,9 +579,9 @@
    },
    "items": [
     {
-     "field": "data",
-     "en": "Mantle's official X account published a post-quantum roadmap on 3 December: four steps for the multisig that controls contract upgrades, and experiments with three signature schemes, without dates. We had said there was no public work, because it is not on Mantle's site, docs, forum or repositories.",
-     "zh": "Mantle 官方 X 账号 12 月 3 日发布抗量子路线图：控制合约升级的多签分四步加固，并试验三种签名方案，没有给出日期。我们此前写着没有公开进展，因为它的官网、文档、论坛和代码库里都没有这份计划。"
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Mantle's official X account published a post-quantum roadmap on 3 December: four steps for the multisig that controls contract upgrades, and experiments with three signature schemes, without dates. We had said there was no public work, because it is not on Mantle's site, docs, forum or repositories.",
+     "zh": "阶段 1（研究），原为 0：Mantle 官方 X 账号 12 月 3 日发布抗量子路线图：控制合约升级的多签分四步加固，并试验三种签名方案，没有给出日期。我们此前写着没有公开进展，因为它的官网、文档、论坛和代码库里都没有这份计划。"
     },
     {
      "field": "timeline",

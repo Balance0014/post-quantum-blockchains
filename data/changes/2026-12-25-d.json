@@ -4,8 +4,8 @@
  "version": "0.7.40",
  "about": "The dated facts of the chains that holders can use today, read again at the source on 2026-12-25. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates and sources read again: 18 chains corrected",
-  "zh": "日期和出处重新核过：18 条链有更正"
+  "en": "Dates and sources read again: {n} chains corrected",
+  "zh": "日期和出处重新核过：{n} 条链有更正"
  },
  "chains": [
   {
@@ -63,8 +63,8 @@
   {
    "chain": "aere-network",
    "short": {
-    "en": "minimum number of seals",
-    "zh": "封印的最少个数"
+    "en": "validator seal minimum",
+    "zh": "验证者封印下限"
    },
    "items": [
     {
@@ -245,8 +245,8 @@
   {
    "chain": "neptune-cash",
    "short": {
-    "en": "the node already has the library",
-    "zh": "节点已经带上这个库"
+    "en": "node already has the ML-DSA-44 library",
+    "zh": "节点已带 ML-DSA 库"
    },
    "items": [
     {

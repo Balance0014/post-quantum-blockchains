@@ -127,7 +127,7 @@ const URL_BUG = tplZh(REPO + "/issues/new?template=site-problem.yml");
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
-const TIP = { pos: () => location.hash, copy: () => {} };
+const TIP = { pos: () => location.hash, copy: () => {}, say: () => {}, fit: () => {} };
 /* the button the reader pressed before this script came, read now: while the page is drawn the script presses buttons itself (what was open on Back,
    the choices in the address), and the script in the page's head noted those as well, so the last one was pressed twice and closed again */
 const EARLY = globalThis.pqC;
@@ -143,8 +143,8 @@ const UI = {
     eyebrow: (d) => `Post-quantum signatures · data as of ${d}`,
     /* 0.7.26 (A5): one count per claim: all listed chains first (the figure the table and the share card give), split into default and
        opt-in, then the major chains that need upgrading, each number saying what it counts */
-    verdict: (k, n, m, K = (x) => x, H = {}) => `${K(H.use, "all")} of the ${H.all} chains here offer post-quantum signatures on mainnet: ${K(H.default, "def")} by default, ${K(H.optin, "opt")} if you turn them on. Of the ${K(n, "top")} major chains that need upgrading, ${k === 0 ? "none does" : `${K(k, "use")} ${k === 1 ? "does" : "do"}`}.`, v_what: "What these terms mean",
-    major_def: (n) => `Major chains: the CoinGecko top ${n} by market cap that run their own network.`,
+    verdict: (k, n, m, K = (x) => x, H = {}) => `${K(H.use, "all")} of the ${H.all} chains here offer post-quantum signatures on mainnet: ${K(H.default, "def")} by default, ${K(H.optin, "opt")} as an option. Of the ${K(n, "top")} major chains that need upgrading, ${k === 0 ? "none offers them yet" : `${K(k, "use")} already ${k === 1 ? "offers" : "offer"} them`}.`, v_what: "What these terms mean",
+    pqsig_def: (d) => `Post-quantum signature: ${d.charAt(0).toLowerCase()}${d.slice(1)}`, major_def: (n) => `Major chains: the CoinGecko top ${n} by market cap that run their own network.`,
     values: ["Primary sources only", "Open data", "Stages cannot be paid for", "No prices or forecasts"],
     cat: { needs_upgrade: "Chains that need upgrading", native: "Post-quantum native", pre_mainnet: "Pre-mainnet" },
     cat_label: "Category", cat_done: "Upgraded",
@@ -157,7 +157,7 @@ const UI = {
     v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all}: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
     nf_token: (n, s, r) => `${n}${s} is a token, not a chain (${r.charAt(0).toLowerCase() + r.slice(1)}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.`,
     nf_no: (q) => `We have no page for “${q}”.`, nf_why: "If it is a chain, we have not listed it.", nf_rules: "Listing rules", nf_closed: (n, s, note) => `${n}${s} has no page yet. ${note}`,
-    nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], no_gh: "No GitHub account? Email", sub_gh: "Needs a GitHub account; include a primary source",
+    nf_tok: ["A token follows the chain it is held on: ", "TRON", " (TRC-20), ", "Ethereum", " (ERC-20), ", "BNB Chain", " (BEP-20) or ", "Solana", " (SPL)."], no_gh: "No GitHub account? Email", sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Opt-in on mainnet" },
@@ -227,9 +227,9 @@ const UI = {
     ql_h: ["Coin", "Turn it on with", "Coins you already hold"], ql_old_l: "Your coins", ql_old: ["Change the key, keep the address", "Move to a new address", "or"], ql_kind: { wallet: "Wallet", wallet3: "Third-party wallet", cli: "Command line", sdk: "Developer kit", none: "None confirmed" },
     st_toc: "Where it stands", st_h: (s, n) => (s === 5 ? "Stage 5 reached, the last step" : s === 0 ? "Stage 0 now, nothing public yet" : `Stage ${s} now, next step: ${n.toLowerCase()}`),
     st_now: "Here now", st_next: "next", st_done: "reached", st_since: (d) => `since ${d}`, st_launch: (d) => `since launch, ${d}`, st_open: (d) => `mainnet launched ${d}`, st_chk: (d) => `checked ${d}`,
-    st_miss: "Missing", st_target: "Target", st_none: "No published date found", tk: { on: "Milestone", off: "The project's own statement (†)", np: "News such as a roadmap, not a milestone", c: "The colour is the step it belongs to." }, nat_open: "The node accepts only post-quantum signatures today. Whether it did from the genesis block could not be checked.", st_pend: (s) => `By the project's own account this is stage ${s}; we have not confirmed it`, st_plan: "A plan is published, without a date", st_past: "Target date passed",
+    st_miss: "Missing", st_target: "Target", st_none: "No published date found", st_none_s: "No published date found for this step", tk: { on: "Milestone", off: "The project's own statement (†)", np: "News such as a roadmap, not a milestone", c: "The colour is the step it belongs to." }, nat_open: "The node accepts only post-quantum signatures today. Whether it did from the genesis block could not be checked.", st_pend: (s) => `By the project's own account this is stage ${s}; we have not confirmed it`, st_plan: "No date announced", st_past: "Target date passed",
     st_last: "New wallets use a post-quantum signature by default.", st_later: "After that", st_before: "Earlier steps", st_norec: "No separate date.", st_ours: (d, s) => `No separate date; we rated it stage ${s} on ${d}.`, st_more: (l) => `No separate date; related entries are under ${l("Progress")} below.`,
-    st_native_n: "Never needed", st_open_n: "No earlier steps on record", st_native: "Post-quantum signatures since launch day, so there was nothing to upgrade.", st_src: { code: "Code", proposal: "Proposal" }, st_date: "Date",
+    st_native_n: "Never needed", st_same: "(same source as the step above)", st_open_n: "No earlier steps on record", st_native: "Post-quantum signatures since launch day, so there was nothing to upgrade.", st_nosig: "Classical signatures were never used, so there was nothing to upgrade.", st_src: { code: "Code", proposal: "Proposal" }, st_date: "Date",
     st_sig: "Signature in use now", st_act: "What holders do", st_rule: "The stage is the furthest step reached. A step on the way that is not finished says so.", st_how: "How stages are set",
     today_lead: (s, tool, wal) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : wal ? "Possible on mainnet." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: (age, max) => `When we read it, this block was ${age} old, over the limit of ${max} minutes. This is the only source, so the network is marked “could not check”.`,
@@ -254,10 +254,10 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
-    cr_sub: (d, v, n, c) => `Data version ${v}${d ? ` (${d})` : ""}: ${n} ${n === 1 ? "change" : "changes"} in ${c} ${c === 1 ? "chain" : "chains"}, one row per change, by chain.`, cr_date: (d, v) => `${d} · data version ${v}`, wl_nc: "pending listing, not counted", s90_note: "Two dates a row: the day it happened, and the day we changed the stage.", s90_cols: ["Happened", "Chain", "Ticker", "Stage", "We rated it"], s90_nd: "No date given", s90_own: "No new step", s90_fix: "Corrected", s90_fix_t: "Our record was wrong; the chain took no step that day", s90_now: "New since the last release", rel_h: () => "For holders: stage changes and new chains", rated_on: (d) => `${d}`, lp_none: "Nothing in the last 90 days.", lp_n: (n) => `${n} chains`, rel_none: (p, d) => `Since the update before this one (${d ? `${d}, ` : ""}version ${p}), no chain changed stage and none was added.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Changes to this site’s records (${n})`, cr_one: (n) => `What changed in this issue (${n})`, cr_n: (n) => `${n} change${n === 1 ? "" : "s"}`,
+    cr_sub: (d, v, n, c) => `Data version ${v}${d ? ` (${d})` : ""}: ${n} ${n === 1 ? "change" : "changes"} in ${c} ${c === 1 ? "chain" : "chains"}, one row per change, by chain.`, cr_date: (d, v) => `${d} · data version ${v}`, wl_nc: "pending listing, not counted", s90_note: "Two dates a row: the day it happened, and the day we changed the stage.", s90_cols: ["Happened", "Chain", "Ticker", "Stage", "We rated it"], s90_nd: "No date given", s90_own: "No new step", s90_fix: "Corrected", s90_fix_t: "Our record was wrong; the chain took no step that day", s90_now: "New since the last release", rel_h: () => "For holders: stage changes and new chains", rated_on: (d) => `${d}`, lp_none: "Nothing in the last 90 days.", lp_n: (n) => `${n} chains`, rel_none: (p, d) => `Since the update before this one (${d ? `${d}, ` : ""}version ${p}), no chain changed stage and none was added.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_two: (v, k) => `Data version ${v} has ${k === 2 ? "two" : k} records of changes. The other${k === 2 ? "" : "s"}:`, cr_oth: (n, c) => `${n} ${n === 1 ? "change" : "changes"} in ${c} ${c === 1 ? "chain" : "chains"}`, cr_sum: (n, c) => `All together: ${n} changes in ${c} chains.`, cr_all: (n) => `Changes to this site’s records (${n})`, cr_one: (n) => `What changed in this issue (${n})`, cr_n: (n) => `${n} change${n === 1 ? "" : "s"}`,
     cr_line: (d, w, fix) => `${fix ? "Corrected" : "Updated"}${d ? ` ${d}` : ""}: ${w}`, e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (t, n, m) => `English article “${t}”: ${n} views in ${m}, people only.`, at_wk_zh: (t, n) => `Chinese article “${t}”: ${n} in the same month.`, at_wk_k: (t) => `The line: the English article “${t}”`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_h_comm: "Community talk on X", xc_how: "How we count", xc_week: (n, k, a, b) => `Last ${k} days (${a} to ${b}): ${n} posts`, xc_prev: (n) => `last week ${n}`, xc_vs: "vs last week", xc_month: (n) => `same week last month ${n} posts`, xc_q: (n, k) => `Of these, about quantum: ${n} posts`, xc_note: (d) => `Posts counted by the coin's name and ticker, not read, so some may be about something else with the same name. Reposts are not counted. Updated every Monday and Thursday. As of ${d}.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "First usable date", note: "Note", stage: "Stage", source: "Source", data: "Data" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
-    c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues", c_all: "Earlier update logs, one per check",
+    c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_older: "Earlier issues", c_all: "Earlier update logs, one per check",
     tracker: "Tracker",
     sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source.",
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
@@ -267,7 +267,7 @@ const UI = {
     at_h: (d) => `Quantum attention on X, 7 days to ${d}`, at_sc_h: "How many are on topic",
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `${a} to ${b}`,
     at_sub: "",
-    at_s1: "posts in those 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52 weeks before", at_s3s: (n) => `average ${n} a week`,
+    at_s1: "posts about quantum and crypto in those 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52 weeks before", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `Last complete week (week of ${w}): ${k === 1 ? "the highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: (d) => `7 days to ${d}`, at_run: (k) => `This week so far (day ${k} of 7)`,
     at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove. A chain that only hides public keys is capped at stage 2; one backed only by its own claims, at stage 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol supports. Wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r3m: "3 mo", at_r3m_l: "Last 3 months", at_r1y: "1 yr", at_r1y_l: "Last year", at_r5: "5 yr", at_r5_l: "Last 5 years", at_rall: "All", at_rall_l: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
     at_nv: "Time navigator, 2018 to now", at_nv_l: "Start of the period shown", at_nv_r: "End of the period shown", at_nv_m: "Move the period shown", at_reset: "Reset", at_scale: "Scale", at_zoom: "Drag the ends of the strip above to zoom; drag its middle to move.",
@@ -313,7 +313,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", nav_board: "Progress board", ng_timeline: "Mainnet timeline", ng_data: "Data",
-    ac_go: "Check a Bitcoin or Ethereum address", ac_home: "Is your address exposed?", nf_addr: "This looks like an address, not a coin.",
+    ac_go: "Check a wallet address", ac_home: "Holding coins? Paste your address to see if its public key is on chain.", nf_addr: "This looks like an address, not a coin.",
     fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", cap_label2: "Supply cap", burn_kv: {}, cap_none: "No maximum", cap_nocoin: "No coin of its own", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Note",
@@ -340,7 +340,7 @@ const UI = {
     dz_pub: "Published", dz_drafting: "Standard still being drafted",
     dz_other_h: "Every other submission, by round, newest first", dz_ann: (d) => `Announced ${d}`, dz_closed: (d) => `Call closed ${d}`, dz_gsrc: { on3: "NIST news, 2026", on2: "NIST IR 8528", on1: "NIST news, 2023", r3f: "NIST IR 8309", r3a: "NIST news, 2020", r2: "NIST news, 2019", r1: "NIST round 1 page" }, dz_people: (n) => `${n} people`,
     dz_step: { standard: "Chosen as a standard", on3: "Additional call: round 3, being evaluated now", r3f: "Original call: round 3 finalist", r3a: "Original call: round 3 alternate", on2: "Additional call: got as far as round 2", r2: "Original call: got as far as round 2", on1: "Additional call: round 1", r1: "Original call: round 1", wd: "Withdrawn" },
-    dz_kem: "Encryption submission with a signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
+    dz_kem: "Encryption submission, signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
     dz_src: "NIST page", dz_use: "Chains that use, test or propose it", dz_use0: "None listed yet", dz_dl: "Download the list (JSON)",
     sz_h: "Post-quantum signatures: how large are the public key and the signature",
     sz_note: "Post-quantum public key and signature sizes (not full transaction size).",
@@ -373,7 +373,7 @@ const UI = {
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
     of_lad_h: "Deadlines by country", of_chk: (d) => `Every quote checked against its original document on ${d}.`,
     of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
-    of_tick: "Vertical line: 1 January of that year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
+    of_tick: "Each column is one year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
     of_lg_doc: "A circle is the day a document came out:", of_lg_mixed: "Several kinds that day", of_lg_n: "Number: how many came out within two weeks", of_lg_y: "A year that documents set a deadline in; choose it to see which",
     of_mean_h: "What it means for your coins",
@@ -404,7 +404,7 @@ const UI = {
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author invests in post-quantum projects and holds tokens of some networks listed here. Stages are set only from public code, on-chain parameters and proposals under the published rules; holdings never change a stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer",
-    ds: [["Not investment advice", "Nothing here is advice to acquire, hold or dispose of any asset. The site says nothing about prices or returns."], ["Not a security rating", "A stage records which post-quantum signatures a chain offers on mainnet today and how far its work has gone. It does not rate a chain's overall security, its code quality or the risk of holding its coins."], ["Accuracy and dates", "Claims link to their sources and carry a check date. Sources change after that date, and we can make mistakes. Check the primary source before you act on a claim."], ["Privacy", "Visit statistics: we use Cloudflare Web Analytics to count visits and referring sites. It sets no cookies, does not identify you and does not track you across sites."], ["Links to other sites", "Links lead to sites we do not control. We are not responsible for their content or for changes made after we checked them."], ["No warranty", "The data and the site are provided as they are, without warranty of any kind. To the extent the law allows, the author is not liable for any loss from using them."]],
+    ds: [["Not investment advice", "Nothing here is advice to acquire, hold or dispose of any asset. The site says nothing about prices or returns."], ["Not a security rating", "A stage records which post-quantum signatures a chain offers on mainnet today and how far its work has gone. It does not rate a chain's overall security, its code quality or the risk of holding its coins."], ["Accuracy and dates", "Claims link to their sources and carry a check date. Sources change after that date, and we can make mistakes. Check the primary source before you act on a claim."], ["Privacy", ["Visit statistics: we use Cloudflare Web Analytics to count visits and referring sites. It sets no cookies, does not identify you and does not track you across sites.", "Page errors: the same tool counts the page and the kind of error, at most once a day.", "Images you make: the same tool counts the style and how it was shared, not which chain.", "We never record error text, what you type, or a link’s ? or # part.", "The address check page counts nothing: no visits, no errors.", "To stay out of this count, turn on Do Not Track or Global Privacy Control in your browser.", "Blocking cloudflareinsights.com also works, and stops the visit count as well."]], ["Links to other sites", "Links lead to sites we do not control. We are not responsible for their content or for changes made after we checked them."], ["No warranty", "The data and the site are provided as they are, without warranty of any kind. To the extent the law allows, the author is not liable for any loss from using them."]],
     grp_h: "Browse by group", grp_note: "Pick a group to list its chains in the table below.",
     grp_cta: (n) => `Show ${plural(n, "chain", "chains")}`,
     grp_mix: (a) => `Stage ${a.map(([s, n]) => `${s}: ${n}`).join(" · ")}`,
@@ -415,13 +415,13 @@ const UI = {
     since_title: "Post-quantum signatures on mainnet, by year",
     since_tip: (nm, d, b) => `${nm} · first usable ${d}, ${b}`,
     tl_changes: "Every change, week by week",
-    how_more: "Read the full method", st_tap: "Tap a stage to read what it means.",
+    how_more: "Read the full method", st_tap: "Pick a stage to read what it means.",
     data_h: "Open data for people and AI", data_lede: "Every number on this site comes from public files. Download them, reuse them and cite them.",
-    data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources", "x-posts-daily.csv": "Posts on X per chain and day, and those that also mention quantum; counts only" },
+    data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "What our daily on-chain check read for each chain, with the time", "sources.json": "Pinned primary sources", "x-posts-daily.csv": "Posts on X per chain and day, and those that also mention quantum; counts only" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
     /* 0.7.5 sharing */
-    sf_rule: "stage rule", sf_basis: (s) => s === 3 ? "post-quantum signatures work only on a testnet (stage 3)" : s === 4 ? "post-quantum signatures are opt-in (stage 4)" : s === 5 ? "post-quantum by default (stage 5)" : `no post-quantum signature on mainnet (stage ${s})`,
-    sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum signatures work only on a testnet", "Accounts that have not switched to post-quantum signatures", ""],
+    sf_rule: "stage rule", sf_basis: (s) => `What stage ${s} means`,
+    sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum signatures work only on a testnet", "Coins stay exposed until their account switches to post-quantum signatures", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
     mk_kind: "Style", mk_kinds: { board: "Progress board", chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", said: "Said and found", steps: "Timelines 2–5", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
@@ -433,7 +433,7 @@ const UI = {
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" }, mk_theme: "Background", mk_themes: { dark: "Dark", light: "Light" },
     mk_said_no: (nm, f) => `${nm} has no such comparison yet: this style needs two public statements or more that we have checked at the source.${f ? ` Showing ${f} instead.` : ""}`,
-    mk_pick: "Add a chain", mk_bad: (b, f) => `No listed chain matches “${b}”.${f ? ` Showing ${f} instead.` : ""}`, mk_go_pick: "Pick chains", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`, mk_empty: "No image yet", mk_empty_d: (n) => n === 1 ? "Add a chain under “Chains” and its image appears here." : `Add at least ${n} chains under “Chains” and their image appears here.`,
+    mk_pick: "Add a chain", mk_swap: "Change the chain", mk_bad: (b, f) => `No listed chain matches “${b}”.${f ? ` Showing ${f} instead.` : ""}`, mk_go_pick: "Pick chains", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`, mk_empty: "No image yet", mk_empty_d: (n) => n === 1 ? "Add a chain under “Chains” and its image appears here." : `Add at least ${n} chains under “Chains” and their image appears here.`,
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied", mk_copy_no: "This browser would not copy it", mk_hold: "Press and hold the image to save it", mk_hold_alt: "The finished image",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
@@ -461,7 +461,7 @@ const UI = {
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
-    lad_turned: "The dates are right: here a later step came first.",
+    lad_turned: (a, d, b, e) => `Reached out of order: ${a.toLowerCase()} (${d}) before ${b.toLowerCase()} (${e})`,
     cmp_note: "The chain pages say the same, with a source for each line.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "the same", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -469,7 +469,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", pic_again: "Ready. Press again to save.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -477,7 +477,8 @@ const UI = {
     arch_lede: (d, v) => `Every chart and share image we published with data version ${v} on ${d}, with its data files. What they show is never changed; newer data gets a new version.`,
     arch_data: "Data files of this version", arch_cards: "Archived chain cards", arch_far: "The cards of this version are kept in our GitHub repository. Each link opens the picture as we published it.", arch_charts: "Charts",
     vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Charts downloaded from this site print an ID on their last line. Enter it to open the original we published. Enter a chain's ID to see its stage and the reason for it. Same ID but different content means the screenshot was changed.",
-    vf_label: "ID", vf_go: "Check", vf_bad: (id, v) => `We have published nothing with the ID "${id}". An ID looks like v${v}-C03 (a chart) or v${v}-bitcoin (a chain).`, vf_list: "Versions with their pictures",
+    vf_label: "ID", vf_go: "Check", vf_bad: (id, v) => `We have published nothing with the ID "${id}". Check it against the image: v${v}-C03 is a chart, v${v}-bitcoin a chain.`,
+    vf_part: (id, v) => `"${id}" is not a complete ID. Copy all of it from the image, version number included, such as v${v}-C03 or v${v}-bitcoin.`, vf_empty: (v) => `Enter the ID first, for example v${v}-C03.`, vf_list: "Versions with their pictures",
     vf_rule: (v) => `Every version up to v${v}, then the first version of each month.`, vf_all: "Data files of every version, on GitHub",
     vf_from: (v, d) => `Data version ${v} is from ${d}.`, vf_none: (v) => `After v${v} we keep the pictures of only the first version of each month, so this version has its data files only. Compare your screenshot with them:`,
     vf_where: "Where to find the ID", vf_rows: (v) => [["A downloaded chart", `Share a chart, then download it: its last line reads "chart v${v}-C03". Enter that to open the original picture.`],
@@ -500,7 +501,7 @@ const UI = {
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
-    cum_note: (n, a, b, m) => `${a} chains usable; ${b} have a target date (${m} for mainnet, ${b - m} for an earlier step); ${n - a - b} none.`,
+    cum_note: (n, a, b, m) => `${a} chains usable today; ${b} have a target date (${m} for mainnet, ${b - m} earlier); ${n - a - b} have none.`,
     cum_h: (n) => [`Post-quantum signatures usable now: ${n}, added up by start date`, (a, b) => `${a} from day one, ${b} added later and opt-in`],
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: (q) => `“${q}” is in the algorithm or a label of`, cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
@@ -526,7 +527,7 @@ const UI = {
     more_filters: "More filters", more_bg: "",
     view: { use: "On mainnet (stage 4–5)", close: "On a public test network", move: "Milestone in 90 days", quiet: "No milestone in 12 months", custom: "Unpublished construction or non-standard parameters", claim: "Project statement only" },
     sort_prog: "Latest milestone: newest first", sort_n90: "Milestones in 90 days: most first", sort_by: "Sort",
-    q5_h: "Five questions for holders", q5_note: "",
+    q5_h: "Five things holders check", q5_note: "",
     q_risk_h: "What should holders watch for?", q_risk_r: "",
     risk: { custom: (n) => `${n} ${n === 1 ? "chain uses a signature of its" : "chains use a signature of their"} own design, or one that differs from the standard version`, claim: (n) => `For ${n} ${n === 1 ? "chain" : "chains"}, a key date or the stage rests only on the project's own statement` },
     use_tip: "chains whose mainnet accepts a post-quantum signature today, whether it is the default or you turn it on.", q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
@@ -537,16 +538,16 @@ const UI = {
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† The project says so; we have not confirmed it ourselves.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
-    mo_title2: "Post-quantum milestones over time", mo_from: "We started recording in late October 2026 and added earlier months later, so the months since cannot be compared with those before.", mo_note2: (n, r = "y2") => `Counts events ${{ all: "by year", y2: "by month", m3: "by week" }[r]}; one chain can have several, so it is not a count of chains.`,
+    mo_title2: "Post-quantum milestones over time", mo_from: "Milestones from before November were added afterwards, so there are fewer of them. Do not compare them with the months since.", mo_note2: (n, r = "y2") => `Counts events ${{ all: "by year", y2: "by month", m3: "by week" }[r]}; one chain can have several, so it is not a count of chains.`,
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
     gz_side: (n) => [`Not there yet: target dates ${n} chains set themselves`, "Each logo is one target date; a chain can have several"], gz_evh: "Target", gz_key: ["Target: on mainnet", "Target: an earlier step"], gz_nist: (y) => `NIST, the US standards body: ECDSA, EdDSA and RSA no longer recommended after ${y}`, gz_h: "Dates the chains set for themselves", gz_note: "Set by the chains or people named, not a forecast by us. A date that passes without a launch is marked.",
-    gz_all: (n) => `Show all ${n} dates`, gz_kind: ["On mainnet", "Earlier step"], gz_sum: (n, a, b, m) => `${n} chains: ${a} usable on mainnet today; ${b} have set a date, ${m} of them for a step on mainnet and ${b - m} only for an earlier step. The rest:`, gz_plan: (n) => `${n} with a plan but no date`, gz_plan_p: "They have said in public that they will add post-quantum signatures, but not when.", gz_work: (n) => `${n} at work, with no plan for mainnet yet`, gz_work_p: "There is research, a proposal or code, dated on the chain’s own page. None says whether or when it goes to mainnet.", gz_none: (n) => `${n} with no public work`, gz_none_p: "We found no public post-quantum proposal, code or plan.",
-    am_title: (n) => `Which post-quantum signature the ${n} chains chose`, am_note2: (n, two) => `All ${n} chains are in the table.${two ? ` ${two} chose more than one family and count once in each.` : ""}`, am_fam: "Signature family", am_all: "Chains", am_c01: "Research or earlier", am_none: "Not named in code, proposals or roadmap", am_rest: "Other families", am_rest_n: "On NIST's list; no chain uses them", am_more: (t) => `${t} and others`, am_tot: (f, n) => `${f} · ${n} ${n === 1 ? "chain" : "chains"}`, am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.",
+    gz_all: (n) => `Show all ${n} dates`, gz_kind: ["On mainnet", "Earlier step"], gz_sum: (n, a, b, m) => `${n} chains: ${a} usable on mainnet today; ${b} have set a date, ${m} of them for a step on mainnet and ${b - m} only for an earlier step. The rest:`, gz_plan: (n) => `${n} with no date announced`, gz_plan_p: "Their teams or developers have raised post-quantum signatures in public and named no date.", gz_work: (n) => `${n} at work, with no plan for mainnet yet`, gz_work_p: "There is research, a proposal or code, dated on the chain’s own page. None says whether or when it goes to mainnet.", gz_none: (n) => `${n} with no public work`, gz_none_p: "We found no public post-quantum proposal, code or plan.",
+    am_title: (n) => `Which post-quantum signature the ${n} chains chose`, am_note2: (n, two) => `All ${n} chains are in the table.${two ? ` ${two} chose more than one family and count once in each.` : ""}`, am_fam: "Signature family", am_all: "Chains", am_c01: "Research or earlier", am_none: "Not named in code, proposals or roadmap", am_rest: "Other families", am_rest_n: "On NIST's list; no chain uses them", am_more: (t) => `${t} and others`, am_tot: (f, n) => `${f} · ${n} ${n === 1 ? "chain" : "chains"}`, am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Pick a number to list its chains.",
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
-    sigs_h: "Signature algorithms", sigs_ds: "Source of the date", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
+    sigs_h: "Signature algorithms", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_conf: "not shown to be FIPS 204", sigs_std: { conf: "Standard sizes, conformance not tested", true: "Standard parameters", spec: "Parameters as published", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed, not enabled", experimental: "Experimental, not enabled", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", recent_l: "Recently", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
     d_bg_note: "",
@@ -554,7 +555,7 @@ const UI = {
     k_new: "New accounts", k_mig: "Existing coins", k_expo: "Coins with exposed public keys", k_n90: "Recorded milestones in the last 90 days", k_latest: "Latest milestone", k_mcap: "Market-cap rank",
     yes: "Yes", no: "No", size_row: (n, pk, sig) => `${n}: public key ${pk.toLocaleString("en-US")} B · signature ${sig.toLocaleString("en-US")} B`,
     size_ref: (r) => `Reference encoding of ${r}; a chain's own encoding can differ.`,
-    expo_none: "No published figure yet", expo_how: "We cite published research only and do not estimate this ourselves.", expo_native: "Not applicable: post-quantum from the first block",
+    expo_none: "No published figure yet", expo_how: "We cite published research only and do not estimate this ourselves.", expo_native: "Not applicable: post-quantum from the first block", expo_nosig: "Not applicable: this chain never had signatures",
     commits2: (n) => `${n.toLocaleString("en-US")} commit${n === 1 ? "" : "s"} in 90 days`,
     code_off_gh: (h) => `Code is hosted on ${h}, not GitHub, so commits are not counted.`, mirror: "Official mirror",
     commits_tip: (repo, br, q) => `Repository: github.com/${repo}${br ? `, branch ${br}` : ""}. Every commit on that branch in the 90 days before the check, whatever it changed; commits by bot accounts (logins ending in [bot]) are left out. Queried ${q}.`,
@@ -564,8 +565,8 @@ const UI = {
   zh: {
     nav_chains: "链列表", nav_changes: "动态", nav_x: "X 上的发言", nav_method: "方法说明", gh: "数据在 GitHub",
     eyebrow: (d) => `抗量子签名 · 数据截至 ${d}`,
-    verdict: (k, n, m, K = (x) => x, H = {}) => `${H.all} 条链里，${K(H.use, "all")} 条主网支持抗量子签名：${K(H.default, "def")} 条默认就用，${K(H.optin, "opt")} 条要自己开启。需要升级的 ${K(n, "top")} 条主流链里，${k === 0 ? "还没有一条能用" : `${K(k, "use")} 条已经能用`}。`, v_what: "这些词是什么意思",
-    major_def: (n) => `主流链：CoinGecko 市值前 ${n} 名中有自己网络的链。`,
+    verdict: (k, n, m, K = (x) => x, H = {}) => `${H.all} 条链里，${K(H.use, "all")} 条主网支持抗量子签名：${K(H.default, "def")} 条默认就用，${K(H.optin, "opt")} 条可选。需要升级的 ${K(n, "top")} 条主流链里，${k === 0 ? "还没有一条能用" : `${K(k, "use")} 条已经能用`}。`, v_what: "这些词是什么意思",
+    pqsig_def: (d) => `抗量子签名：${d}`, major_def: (n) => `主流链：CoinGecko 市值前 ${n} 名中有自己网络的链。`,
     values: ["仅采用原始出处", "数据开放", "阶段不接受付费", "不含价格与预测"],
     cat: { needs_upgrade: "需要升级的链", native: "原生抗量子链", pre_mainnet: "主网未上线" },
     cat_label: "类别", cat_done: "已升级",
@@ -574,11 +575,11 @@ const UI = {
       pre_mainnet: () => "还没有主网，按抗量子设计。" },
     scope_l: (t) => `范围：${t}`, sc_all: (n) => `收录的 ${n} 条`,
     en_up_h: "需要升级的链", en_up_p: () => "主网已提供", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "", en_up_cav: (n, none) => `Starknet 计入的是可选 Falcon-512 账户。${none ? `${n} 条都没找到独立审计。` : ""}`, nat_ord: "", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
-    gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在 NIST 标准中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`, v_six_l: (k) => `是哪 ${k} 条？展开`, q_empty_c: "先输入币名或代码，如 BTC。", q_empty_d: "先输入一个名字，如 Bernstein。",
+    gov_l: "NIST：ECDSA 类签名 2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`, v_six_l: (k) => `是哪 ${k} 条？展开`, q_empty_c: "先输入币名或代码，如 BTC。", q_empty_d: "先输入一个名字，如 Bernstein。",
     v_scope: (n, all, top, nat, small, pre) => [`主流链：CoinGecko 市值前 ${n} 名。`, `表格共 ${all} 条：主流 ${top}、原生 ${nat}、小市值 ${small}、未上线 ${pre}。`],
     nf_token: (n, s, r) => `${n}${s}是代币，不是链（${r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。`,
     nf_no: (q) => `本站没有「${q}」的页面。`, nf_why: "如果它是一条链，本站还没有收录它。", nf_rules: "收录规则", nf_closed: (n, s, note) => `${n}${s}暂时没有页面。${note}`,
-    nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], no_gh: "没有 GitHub 账号？发邮件到", sub_gh: "需要 GitHub 账号，附出处",
+    nf_tok: ["代币跟着所在的链走，看", "波场", "（TRC-20）、", "以太坊", "（ERC-20）、", "BNB Chain", "（BEP-20）或 ", "Solana", "（SPL）。"], no_gh: "没有 GitHub 账号？发邮件到", sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     tl_keys: { native: "原生抗量子", needs_upgrade: "主网可选" },
@@ -644,9 +645,9 @@ const UI = {
     ql_h: ["币", "用什么打开", "旧币要做什么"], ql_old_l: "旧币", ql_old: ["原地换密钥", "转到新地址", "或"], ql_kind: { wallet: "钱包", wallet3: "第三方钱包", cli: "命令行", sdk: "开发者工具", none: "没核实到" },
     st_toc: "走到哪一步", st_h: (s, n) => (s === 5 ? "已经走到最高的第 5 阶段" : s === 0 ? "现在是第 0 阶段，还没有公开进展" : `现在走到第 ${s} 阶段，下一步是${n}`),
     st_now: "现在在这", st_next: "下一步", st_done: "走到过", st_since: (d) => `${d} 起`, st_launch: (d) => `${d} 上线起`, st_open: (d) => `主网 ${d} 上线`, st_chk: (d) => `${d} 核对`,
-    st_miss: "还差", st_target: "目标", st_none: "没查到公布的日期", tk: { on: "里程碑", off: "项目方自己的说法（†）", np: "动态（如路线图），不算里程碑", c: "颜色是这件事属于哪一步。" }, nat_open: "节点现在只接受抗量子签名；创世起是否如此，没能核对。", st_pend: (s) => `照项目自己的说法是第 ${s} 阶段，本站还没确认`, st_plan: "公布了计划，没给日期", st_past: "目标日已过",
+    st_miss: "还差", st_target: "目标", st_none: "没查到公布的日期", st_none_s: "这一步没查到公布的日期", tk: { on: "里程碑", off: "项目方自己的说法（†）", np: "动态（如路线图），不算里程碑", c: "颜色是这件事属于哪一步。" }, nat_open: "节点现在只接受抗量子签名；创世起是否如此，没能核对。", st_pend: (s) => `照项目自己的说法是第 ${s} 阶段，本站还没确认`, st_plan: "还没公布日期", st_past: "目标日已过",
     st_last: "新钱包默认就用抗量子签名。", st_later: "再往后", st_before: "前面几步", st_norec: "没单独记日期。", st_ours: (d, s) => `没单独记日期；本站 ${d} 把它评为第 ${s} 阶段。`, st_more: (l) => `没单独记日期，相关动态见下面的${l("进展")}。`,
-    st_native_n: "没有这几步", st_open_n: "前面几步没有记录", st_native: "从上线第一天就是抗量子签名，不用升级。", st_src: { code: "代码", proposal: "提案" }, st_date: "日期",
+    st_native_n: "没有这几步", st_same: "（出处同上一步）", st_open_n: "前面几步没有记录", st_native: "从上线第一天就是抗量子签名，不用升级。", st_nosig: "从没用过传统签名，不用升级。", st_src: { code: "代码", proposal: "提案" }, st_date: "日期",
     st_sig: "现在用的签名", st_act: "持币人要做什么", st_rule: "阶段按走到的最远一步算，中间没走完的照实写。", st_how: "怎么定的",
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需自己启用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: (age, max) => `读取时这个区块已出了 ${age}，超过 ${max} 分钟的时限。只有这一个来源，没法印证，所以记为「暂时无法检查」。`,
@@ -671,10 +672,10 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
-    cr_sub: (d, v, n, c) => `数据版本 ${v}${d ? `（${d}）` : ""}：${c} 条链共 ${n} 处，一处一行，按链分组。`, cr_date: (d, v) => `${d} · 数据版本 ${v}`, wl_nc: "待收录，不计入数字", s90_note: "每行两个日期：左边是事情发生那天，右边是本站改阶段那天。", s90_cols: ["事情发生", "链", "代码", "阶段", "本站改阶段"], s90_nd: "出处没写日期", s90_own: "没有新动作", s90_fix: "更正", s90_fix_t: "是本站之前记错了，这条链那天没有动作", s90_now: "这次新增", rel_h: () => "对持币人：阶段变化和新增链", rated_on: (d) => `${d}`, lp_none: "最近 90 天没有新动态。", lp_n: (n) => `${n} 条链`, rel_none: (p, d) => `和上一次更新（${d ? `${d}，` : ""}${p} 版）相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站改动（${n} 处）`, cr_one: (n) => `这期改了什么（${n} 处）`, cr_n: (n) => `改动 ${n} 处`,
+    cr_sub: (d, v, n, c) => `数据版本 ${v}${d ? `（${d}）` : ""}：${c} 条链共 ${n} 处，一处一行，按链分组。`, cr_date: (d, v) => `${d} · 数据版本 ${v}`, wl_nc: "待收录，不计入数字", s90_note: "每行两个日期：左边是事情发生那天，右边是本站改阶段那天。", s90_cols: ["事情发生", "链", "代码", "阶段", "本站改阶段"], s90_nd: "出处没写日期", s90_own: "没有新动作", s90_fix: "更正", s90_fix_t: "是本站之前记错了，这条链那天没有动作", s90_now: "这次新增", rel_h: () => "对持币人：阶段变化和新增链", rated_on: (d) => `${d}`, lp_none: "最近 90 天没有新动态。", lp_n: (n) => `${n} 条链`, rel_none: (p, d) => `和上一次更新（${d ? `${d}，` : ""}${p} 版）相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_two: (v, k) => `数据版本 ${v} 有 ${k} 份改动记录。另${k === 2 ? "一" : ` ${k - 1} `}份：`, cr_oth: (n, c) => `${c} 条链 ${n} 处`, cr_sum: (n, c) => `合计 ${c} 条链、${n} 处。`, cr_all: (n) => `本站改动（${n} 处）`, cr_one: (n) => `这期改了什么（${n} 处）`, cr_n: (n) => `改动 ${n} 处`,
     cr_line: (d, w, fix) => `${d ? `${d} ` : ""}${fix ? "更正" : "更新"}：${w}`, e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (t, n, m) => `英文词条「${t}」${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (t, n) => `中文词条「${t}」同月 ${n} 次。`, at_wk_k: (t) => `图上的线：英文词条「${t}」`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_h_comm: "X 上的社区讨论量", xc_how: "怎么数的", xc_week: (n, k, a, b) => `近 ${k} 天（${a} 至 ${b}）${n} 帖`, xc_prev: (n) => `上周 ${n} 帖`, xc_vs: "比上周", xc_month: (n) => `上月同期 ${n} 帖`, xc_q: (n, k) => `其中谈量子 ${n} 帖`, xc_note: (d) => `按币名和代码数帖子，不读内容，可能含同名；不算转发。每周一、周四更新 · 截至 ${d}。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子首次可用日期", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
-    c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "以往的更新记录，每次核对一份",
+    c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_older: "往期", c_all: "以往的更新记录，每次核对一份",
     tracker: "本站",
     sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附原始出处。",
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "提交纠错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
@@ -684,7 +685,7 @@ const UI = {
     at_h: (d) => `X 上的量子讨论，截至 ${d} 的 7 天`, at_sc_h: "有多少切题",
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `${a} 至 ${a.slice(0, 5) === b.slice(0, 5) ? b.slice(5) : b}`,
     at_sub: "",
-    at_s1: "这 7 天的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比此前 52 周的周均", at_s3s: (n) => `平均每周 ${n} 条`,
+    at_s1: "这 7 天谈量子和加密的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比此前 52 周的周均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `上一个完整周（${w} 当周）：在 2018 年以来 ${n} 个完整周中排第 ${k}`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: (d) => `截至 ${d} 的 7 天`, at_run: (k) => `本周至今（第 ${k}/7 天）`,
     at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r3m: "3 个月", at_r3m_l: "近 3 个月", at_r1y: "1 年", at_r1y_l: "近 1 年", at_r5: "5 年", at_r5_l: "近 5 年", at_rall: "全部", at_rall_l: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
     at_nv: "时间轴，2018 年至今", at_nv_l: "所选时段的起点", at_nv_r: "所选时段的终点", at_nv_m: "平移所选时段", at_reset: "复原", at_scale: "刻度", at_zoom: "拖上面这条的两端放大，拖中间平移。",
@@ -730,7 +731,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名标准与设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, new_dot: "昨天或今天有新动态", ng_chains: "全部链", nav_board: "进度榜", ng_timeline: "主网时间线", ng_data: "数据",
-    ac_go: "查一个比特币或以太坊地址", ac_home: "你的地址公钥公开了吗？", nf_addr: "这看起来是一个地址，不是币。",
+    ac_go: "查一个钱包地址", ac_home: "手里有币？贴一下地址，看公钥公开了没有。", nf_addr: "这看起来是一个地址，不是币。",
     fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "待收录", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", cap_label2: "供应上限", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_nocoin: "没有自己的币", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "说明",
@@ -786,11 +787,11 @@ const UI = {
     of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；没公布日期的照实写，不猜日期。",
     of_quote: "文件原话", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
     of_open: "看原文", of_dl: "下载时间线（JSON）",
-    of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用，2035 年后在 NIST 标准中禁用。",
+    of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
     of_lad_h: "各国的期限", of_chk: (d) => `每条引文均已对照原文核对，核对日期 ${d}。`,
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
-    of_tick: "竖线 = 那一年的 1 月 1 日", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
+    of_tick: "两条竖线之间是一年", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
     of_lg_doc: "圆圈 = 文件发布的那天：", of_lg_mixed: "同一天有几类", of_lg_n: "圈里的数字 = 两周内发布了几份", of_lg_y: "有文件把期限定在那一年，点年份看是哪几份",
     of_mean_h: "和你的币有什么关系",
@@ -821,7 +822,7 @@ const UI = {
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。阶段只按公开代码、链上参数和提案依公开规则评定，持仓不影响任何阶段。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞，通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明",
-    ds: [["不是投资建议", "这里的任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "阶段只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["准确性和日期", "说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，先看出处。"], ["隐私", "访问统计：我们用 Cloudflare Web Analytics 统计访问量和来源网站。它不用 cookie，不记录你的身份，也不跨网站追踪。"], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
+    ds: [["不是投资建议", "这里的任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "阶段只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["准确性和日期", "说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，先看出处。"], ["隐私", ["访问统计：我们用 Cloudflare Web Analytics 统计访问量和来源网站。它不用 cookie，不记录你的身份，也不跨网站追踪。", "页面出错：用同一个工具记下是哪一页、哪一类错，同一种错一天只记一次。", "做图：用同一个工具记哪种样式、怎么发出去的，不记是哪条链。", "不记报错原文、你输入的字，也不记网址里问号和井号后面的部分。", "地址自查页什么都不记：不记访问，也不记出错。", "不想被记，就在浏览器里打开「不要跟踪」或「全球隐私控制」。", "拦截 cloudflareinsights.com 也行，访问统计会一起停。"]], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
     grp_h: "按分组浏览", grp_note: "选一个分组，下方表格只列这一组的链。",
     grp_cta: (n) => `查看这 ${n} 条链`,
     grp_mix: (a) => a.map(([s, n]) => `阶段 ${s} ${n}`).join(" · "),
@@ -834,11 +835,11 @@ const UI = {
     tl_changes: "变化记录",
     how_more: "阅读完整的方法说明", st_tap: "点一个阶段，看它的定义。",
     data_h: "开放数据，人和 AI 都能直接用", data_lede: "本站每个数字都来自公开文件，可以下载、复用和引用。",
-    data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处", "x-posts-daily.csv": "每条链每天在 X 上的帖数，以及其中提到量子的帖数；只有计数" },
+    data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "每天链上核对为每条链读到的内容，附读取时间", "sources.json": "固定版本的原始出处", "x-posts-daily.csv": "每条链每天在 X 上的帖数，以及其中提到量子的帖数；只有计数" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
-    sf_rule: "阶段规则", sf_basis: (s) => s === 3 ? "抗量子签名只在测试网上可用（阶段 3）" : s === 4 ? "可以选用抗量子签名（阶段 4）" : s === 5 ? "默认抗量子（阶段 5）" : `主网没有抗量子签名（阶段 ${s}）`,
-    sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子签名只在测试网上可用", "没有换成抗量子签名的账户", ""],
+    sf_rule: "阶段规则", sf_basis: (s) => `阶段 ${s} 的意思`,
+    sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子签名只在测试网上可用", "账户没换成抗量子签名之前，里面的币仍可能暴露", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
     mk_kind: "样式", mk_kinds: { board: "进度榜", chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", said: "说的和核到的", steps: "时间线 2–5 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
@@ -850,7 +851,7 @@ const UI = {
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" }, mk_theme: "底色", mk_themes: { dark: "深色", light: "浅色" },
     mk_said_no: (nm, f) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}还没有对照：公开说过、我们又对过出处的话，要有两句才做得出这种图。${f ? `先换成了${/^[\x00-\x7f]/.test(f) ? " " : ""}${f}。` : ""}`,
-    mk_pick: "加一条链", mk_bad: (b, f) => `没找到“${b}”这条链。${f ? `先换成了 ${f}。` : ""}`, mk_go_pick: "去选链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`, mk_empty: "还没有图", mk_empty_d: (n) => `在“选哪些链”里至少加 ${n} 条，图就会出现在这里。`,
+    mk_pick: "加一条链", mk_swap: "换一条链", mk_bad: (b, f) => `没找到“${b}”这条链。${f ? `先换成了 ${f}。` : ""}`, mk_go_pick: "去选链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`, mk_empty: "还没有图", mk_empty_d: (n) => `在“选哪些链”里至少加 ${n} 条，图就会出现在这里。`,
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
@@ -876,7 +877,7 @@ const UI = {
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
-    lad_turned: "日期没有写反：这条链是后一步先做到的。",
+    lad_turned: (a, d, b, e) => `${a}（${d}）比${b}（${e}）先做到`,
     cmp_note: "内容和各链页一致，每条的出处在链页。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥暴露数据", c_goal: "目标日期", c_goal_on: "主网现在就能用", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", c_same: "都一样", lad: { now: "现在在这", next: "下一步", none: "没单独记日期", skip: "不用走", open: "" },
     fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
@@ -884,7 +885,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", pic_again: "图备好了，再点一次保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对日期：${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -892,7 +893,8 @@ const UI = {
     arch_lede: (d, v) => `${d} 随数据版本 ${v} 发布的每张图和分享图，连同当时的数据文件。它们的内容不再改动；数据更新会换新的版本号。`,
     arch_data: "这个版本的数据文件", arch_cards: "存档的链卡片", arch_far: "这个版本的卡片存放在我们的 GitHub 仓库里，每个链接打开当时发布的原图。", arch_charts: "图表",
     vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "从这里下载的图表，最下面一行印着编号。填进来，就能打开我们发布的原图；填一条链的编号，直接看到它在哪个阶段、依据是什么。编号一样、内容不一样，就是截图被改过。",
-    vf_label: "编号", vf_go: "核对", vf_bad: (id, v) => `我们没有发布过编号「${id}」。编号的样子是 v${v}-C03（图表）或 v${v}-bitcoin（链）。`, vf_list: "保留了图的版本",
+    vf_label: "编号", vf_go: "核对", vf_bad: (id, v) => `我们没有发布过编号「${id}」。请对着图再看一遍：v${v}-C03 是图表，v${v}-bitcoin 是链。`,
+    vf_part: (id, v) => `「${id}」不是完整的编号。请照图上印的整个抄，连版本号一起，例如 v${v}-C03 或 v${v}-bitcoin。`, vf_empty: (v) => `请先填编号，例如 v${v}-C03。`, vf_list: "保留了图的版本",
     vf_rule: (v) => `v${v} 及以前的全部版本，之后每个月的第一个版本。`, vf_all: "每个版本的数据文件（在 GitHub）",
     vf_from: (v, d) => `数据版本 ${v}，日期 ${d}。`, vf_none: (v) => `v${v} 之后，每个月只保留第一个版本的图，所以这个版本只有数据文件。请用它们核对截图：`,
     vf_where: "编号在哪儿", vf_rows: (v) => [["下载的图表", `点图表的「分享」再点下载，图的最下面一行写着「图号 v${v}-C03」。填进来，打开那张图的原图。`],
@@ -941,7 +943,7 @@ const UI = {
     more_filters: "更多筛选", more_bg: "",
     view: { use: "主网已可用（阶段 4–5）", close: "仅公共测试网", move: "近 90 天有里程碑", quiet: "12 个月无里程碑", custom: "未经公开评估的自有构造或非标准参数", claim: "仅有项目自述" },
     sort_prog: "最新里程碑：新的在前", sort_n90: "近 90 天里程碑：多的在前", sort_by: "排序",
-    q5_h: "持币人关心的五个问题", q5_note: "",
+    q5_h: "持币人关心的五件事", q5_note: "",
     q_risk_h: "要留意什么？", q_risk_r: "",
     risk: { custom: (n) => `${n} 条链的签名是自己设计的，或和标准版本不一样`, claim: (n) => `${n} 条链的关键日期或阶段只以项目自述为依据` },
     use_tip: "主网今天就接受抗量子签名的链，默认就用的和要自己开启的都算。", q_use_h: "主网已可用", q_use_r: "阶段 4–5：主网可选或默认",
@@ -952,16 +954,16 @@ const UI = {
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自己说的，本站还没有核实。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
-    mo_title2: "抗量子里程碑数量", mo_from: "本站 2026 年 10 月底才开始记录，更早的是后来补的，所以 11 月起不能和以前比。", mo_note2: (n, r = "y2") => `${{ all: "按年", y2: "按月", m3: "按周" }[r]}数的是里程碑的件数：一条链可以有好几件，和上面「几条链上了主网」不是一回事。`,
+    mo_title2: "抗量子里程碑数量", mo_from: "11 月以前的是事后补的，数量会偏少，不要和 11 月以后比。", mo_note2: (n, r = "y2") => `${{ all: "按年", y2: "按月", m3: "按周" }[r]}数的是里程碑件数。一条链可以有好几件，所以不是链的条数。`,
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
-    gz_side: (n) => [`还没做到：${n} 条自己定的目标日`, "一个图标是一个目标日，同一条链可以有几个"], gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `美国标准机构 NIST：${y} 年后不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
-    gz_all: (n) => `显示全部 ${n} 个日子`, gz_kind: ["上主网", "更早的一步"], gz_sum: (n, a, b, m) => `${n} 条链：${a} 条主网今天就能用；${b} 条自己定了日子，其中 ${m} 条有主网上的日子，${b - m} 条只定到更早的一步。其余：`, gz_plan: (n) => `${n} 条有计划，没给日期`, gz_plan_p: "公开说过要上抗量子签名，没说哪天。", gz_work: (n) => `${n} 条已经动手，还没说上主网`, gz_work_p: "有研究、提案或代码，日期在各链自己那页；没说要不要上主网、哪天上。", gz_none: (n) => `${n} 条暂无公开进展`, gz_none_p: "没有找到公开的抗量子提案、代码或计划。",
+    gz_side: (n) => [`还没做到：${n} 条链自己定了目标日`, "一个图标是一个目标日，同一条链可以有几个"], gz_evh: "目标", gz_key: ["目标：上主网", "目标：更早的一步"], gz_nist: (y) => `美国标准机构 NIST：${y} 年后不再推荐 ECDSA、EdDSA、RSA`, gz_h: "各链自己定的日子", gz_note: "都是写明的那一方自己定的，不是本站的预测；到了日子没上线，会标出来。",
+    gz_all: (n) => `显示全部 ${n} 个日子`, gz_kind: ["上主网", "更早的一步"], gz_sum: (n, a, b, m) => `${n} 条链：${a} 条主网今天就能用；${b} 条自己定了日子，其中 ${m} 条有主网上的日子，${b - m} 条只定到更早的一步。其余：`, gz_plan: (n) => `${n} 条还没公布日期`, gz_plan_p: "团队或开发者公开提过抗量子签名，没说哪天。", gz_work: (n) => `${n} 条已经动手，还没说上主网`, gz_work_p: "有研究、提案或代码，日期在各链自己那页；没说要不要上主网、哪天上。", gz_none: (n) => `${n} 条暂无公开进展`, gz_none_p: "没有找到公开的抗量子提案、代码或计划。",
     am_title: (n) => `${n} 条链都选了哪种抗量子签名`, am_note2: (n, two) => `${n} 条链全在表里。${two ? `${two} 条选了不止一类，每类各算一次。` : ""}`, am_fam: "签名家族", am_all: "链数", am_c01: "研究或更早", am_none: "代码、提案和路线图里都没写明", am_rest: "其他家族", am_rest_n: "NIST 名单上有，目前没有链在用", am_more: (t) => `${t} 等`, am_tot: (f, n) => `${f} · ${n} 条链`, am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。",
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
-    sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
+    sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_conf: "没有证据表明就是 FIPS 204", sigs_std: { conf: "长度同标准参数，没做一致性测试", true: "标准参数", spec: "方案公布的参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提出，未启用", experimental: "实验版本，未启用", validators: "仅验证者", verify: "仅验证" }, sigs_none: "未发现公开攻击",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", recent_l: "最近在做什么", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
     d_bg_note: "",
@@ -969,7 +971,7 @@ const UI = {
     k_new: "新账户", k_mig: "已有的币", k_expo: "公钥已暴露的币", k_n90: "近 90 天已录入的里程碑", k_latest: "最新里程碑", k_mcap: "市值排名",
     yes: "是", no: "否", size_row: (n, pk, sig) => `${n}：公钥 ${pk.toLocaleString("en-US")} 字节 · 签名 ${sig.toLocaleString("en-US")} 字节`,
     size_ref: (r) => `${r} 的参考编码大小；各链自己的编码可能不同。`,
-    expo_none: "暂无已发表的数据", expo_how: "只引用已发表的研究，不自行估算。", expo_native: "不适用：创世起就用抗量子签名",
+    expo_none: "暂无已发表的数据", expo_how: "只引用已发表的研究，不自行估算。", expo_native: "不适用：从第一个区块起就抗量子", expo_nosig: "不适用：这条链从来不用签名",
     commits2: (n) => `90 天内 ${n.toLocaleString("en-US")} 次提交`,
     code_off_gh: (h) => `代码托管在 ${h}，不在 GitHub，没有统计提交次数。`, mirror: "官方镜像",
     commits_tip: (repo, br, q) => `代码库：github.com/${repo}${br ? `，${br} 分支` : ""}。核查日之前 90 天该分支上的每次提交，不论改了什么；机器人账户（用户名以 [bot] 结尾）的提交不计。查询时间 ${q}。`,
@@ -1005,7 +1007,7 @@ Object.assign(UI.en, {
   upd_lede: "How far each project has come, and what it says on X. Under every post: the latest step on that chain, and its stage now.",
   upd_tabs: "Which updates to show", upd_all: "All", upd_prog: "Progress", upd_x: "Posts on X", upd_post: "Post", upd_ck: "Latest step on this chain", upd_none: "No step on record for this chain yet", upd_now: "Now:", upd_con: "Contracts can verify it; holders cannot transfer with it yet", upd_con_t: "Contracts on the testnet can verify it; holders cannot transfer with it yet", upd_con_a: "Contract accounts can use these signatures; ordinary accounts cannot yet",
   upd_more: (n) => `Show all ${n} updates`,
-  upd_note: (x) => `Updates of the last 90 days. Older progress is on each chain’s page, older posts under ${x}. Progress also lists plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage. “Latest step on this chain” is its newest entry on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more. It is not a check of the post above it. “Now” is the chain’s stage today, not the result of that entry.`,
+  um_nd: (m) => `${m}, exact day not published`, upd_note: (x) => `Updates since ${fmtDate(D.since)}. Older progress is on each chain’s page, older posts under ${x}. Progress also lists plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage. “Latest step on this chain” is its newest entry on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more. It is not a check of the post above it. “Now” is the chain’s stage today, not the result of that entry.`,
   xt_new_h: "New on X", xt_new_p: "Posts by people with a public identity about a chain's quantum plans, checked against the original post. Claims only: a project's own roadmap can support stage 1, and no post more than that.",
 });
 Object.assign(UI.zh, {
@@ -1030,7 +1032,7 @@ Object.assign(UI.zh, {
   upd_lede: "项目做到了哪一步，项目方在 X 上说了什么。每条发言下面，都写着这条链最近一步和现在的阶段。",
   upd_tabs: "看哪一类动态", upd_all: "全部", upd_prog: "项目进展", upd_x: "X 上的发言", upd_post: "发言", upd_ck: "这条链最近一步", upd_none: "这条链还没有进展记录", upd_now: "现在：", upd_con: "合约能验证，持币人还不能用它转账", upd_con_t: "测试网的合约能验证，持币人还不能用它转账", upd_con_a: "合约账户能用，普通账户还不能",
   upd_more: (n) => `显示全部 ${n} 条`,
-  upd_note: (x) => `这里是最近 90 天的动态。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
+  um_nd: (m) => `${m}，没有公布哪一天`, upd_note: (x) => `这里是 ${D.since} 以来的动态。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
   xt_new_h: "X 上的新动态", xt_new_p: "有公开身份的人谈某条链量子计划的帖子，都已打开原帖核对。只算说法：项目自己发布的路线图最多支撑阶段 1，其余不影响阶段。",
 });
 /* the algorithm map: NIST families and statuses */
@@ -1072,7 +1074,7 @@ Object.assign(UI.en, {
   api_h: "API", api_p: "Plain JSON on GitHub Pages: no key, open to any website (CORS). Rebuilt on every update.",
   api_cols: ["Request", "Returns"],
   api_help: "Stuck on an endpoint, a field, a badge or a card? Open an integration help issue.",
-  api_rows: [["data/chains/index.json", "Every chain in one short list: `id`, `name`, `zh_name`, `ticker`, `stage`, `category`, `group`, `market_cap_rank`, `last_reviewed` and the links to its own file and page"], ["data/chains/{id}.json", "One chain: stage, algorithm and standard status per scheme, coverage, migration, audit, mainnet start date, the sentence its stage rests on with the source, page, badge and card links, credit and license"], ["data/chains.json", "The full dataset as we maintain it, with milestones and sources"], ["data/chains.csv", "One row per chain, for spreadsheets"], ["data/network.json", "The latest daily network check"], ["llms.txt", "A plain-text summary for AI assistants"], ["data/openapi.json", "OpenAPI 3.1 description of every endpoint above, for code generators and AI agents"], ["data/schema/chain-v1.json", "JSON Schema of `data/chains/{id}.json`; every build is checked against it"], ["data/SHA256SUMS", "SHA-256 of every file under `data/`, to check a download"]],
+  api_rows: [["data/chains/index.json", "Every chain in one short list: `id`, `name`, `zh_name`, `ticker`, `stage`, `category`, `group`, `market_cap_rank`, `last_reviewed` and the links to its own file and page"], ["data/chains/{id}.json", "One chain: stage, algorithm and standard status per scheme, coverage, migration, audit, mainnet start date, the sentence its stage rests on with the source, page, badge and card links, credit and license"], ["data/chains.json", "The full dataset as we maintain it, with milestones and sources"], ["data/chains.csv", "One row per chain, for spreadsheets"], ["data/network.json", "What our daily on-chain check read for each chain, with the time"], ["llms.txt", "A plain-text summary for AI assistants"], ["data/openapi.json", "OpenAPI 3.1 description of every endpoint above, for code generators and AI agents"], ["data/schema/chain-v1.json", "JSON Schema of `data/chains/{id}.json`; every build is checked against it"], ["data/SHA256SUMS", "SHA-256 of every file under `data/`, to check a download"]],
   api_ex: "Example", api_freq: (v) => `Network and X data daily, sources monthly. Every file carries version ${v} and its check date. Fields are only added, never renamed or removed (schema 1).`,
   fields_h: "Fields of data/chains/{id}.json", fields_cols: ["Field", "Meaning"],
   proj_old: "(old snapshot, 2026-10-23, kept for older tools)",
@@ -1113,7 +1115,7 @@ Object.assign(UI.zh, {
   api_h: "接口", api_p: "GitHub Pages 上的纯 JSON：不用密钥，任何网站都能读取（允许跨域）。每次更新重新生成。",
   api_cols: ["请求", "返回内容"],
   api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue。",
-  api_rows: [["data/chains/index.json", "全部链的简表：`id`、`name`、`zh_name`、`ticker`、`stage`、`category`、`group`、`market_cap_rank`、`last_reviewed`，以及单条文件和页面的链接"], ["data/chains/{id}.json", "单条链：阶段、算法和每个方案的标准状态、可用范围、迁移、审计、抗量子首次可用日期、阶段依据和出处、页面、徽章和卡片链接、署名和许可"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每日网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
+  api_rows: [["data/chains/index.json", "全部链的简表：`id`、`name`、`zh_name`、`ticker`、`stage`、`category`、`group`、`market_cap_rank`、`last_reviewed`，以及单条文件和页面的链接"], ["data/chains/{id}.json", "单条链：阶段、算法和每个方案的标准状态、可用范围、迁移、审计、抗量子首次可用日期、阶段依据和出处、页面、徽章和卡片链接、署名和许可"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "每天链上核对为每条链读到的内容，附读取时间"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
   api_ex: "示例", api_freq: (v) => `网络和 X 数据每天更新，出处每月重核。每个文件都带版本号 ${v} 和核对日期。字段只增加，不改名、不删除（结构第 1 版）。`,
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   proj_old: "（旧快照，2026-10-23，留给旧工具读）",
@@ -1432,6 +1434,8 @@ const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
 /* a "·" right after a closing bracket in Chinese text stays on that line (a word joiner), so no line starts with it */
 const T = (o) => { const t = o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || "")); return lang === "zh" ? t.replace(/([）」』】》)\]])·/g, "$1\u2060·") : t; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* every box a reader types into (0.7.41): an iPhone's keyboard turned "usdt trc20" into "User trc20" and "trx" into "Tex" (tests/test_inputs.py) */
+const RAW = 'autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"';
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 /* a source link with no label of its own gets a plain name from its address, never the bare site name, so two sources
    on one site read differently (0.7.4 B12): a release, pull request, issue, commit or file on GitHub; a transaction or
@@ -1535,7 +1539,7 @@ const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria
 /* 0.7.28 (老板 12-21: the card was too dense): the home answer ends on one link, the full list with sources; the other answer pages
    and the status list are linked from the footer, the chain pages and the list page itself */
 const ANS_LIST = "quantum-resistant-blockchains";
-const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}\u00a0→</a></p>` : "";
+const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a></p>` : "";
 /* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
 const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}"><span>${esc(x.nav)}${SEP(x.nav)}→</span></a>`).join("")}</nav>` : ""; };
 const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu === undefined); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
@@ -1728,7 +1732,7 @@ const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || 
 const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: "slh-dsa sphincs", hash: "hash xmss wots winternitz", other: "", none: "" };
 /* search: every box (the home "Check a coin" box, the table filter, the 404 page) uses PQSearch.find in search.js, which
    build_site.py puts in front of this file: the same words give the same chains in the same order on every page */
-const norm = PQSearch.norm, editDist = PQSearch.ed;
+const norm = PQSearch.norm, isAddr = PQSearch.isAddr;
 /* the coins with no page of their own and why (build_site.py puts them in front of this file): [rows, reasons] */
 const LEFT = typeof PQ_LEFT === "undefined" ? [[], []] : PQ_LEFT;
 /* the families by name, in both languages (格, 多变量, 哈希, lattice, multivariate), and the schemes a chain uses */
@@ -1744,18 +1748,11 @@ function find(q) {
 /* the listed chain a typed name means, by the same rule as Enter in the home box; null when it names none */
 const chainNamed = (t) => { const g = norm(t) && find(t).go; return (g && D.chains.find((c) => c.id === g.id && listed(c))) || null; };
 const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
-/* the keys a chain is known by, for "did you mean" when nothing matched */
-const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
 /* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
 /* the stage's name beside the number in a list of suggestions (it said "upgrading" even for a chain with nothing public) */
 const lineTag = (c) => `<span class="ln st">${esc(stageName(c.stage))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
-function suggest(q, cs) {
-  const n = norm(q);
-  if (n.length < 2) return [];
-  return (cs || D.chains.concat(D.watch || [])).map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
-    .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
-}
+const suggest = (q, cs) => PQSearch.suggest(cs || D.chains.concat(D.watch || []), q);
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
 const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
@@ -1848,7 +1845,8 @@ function readHash() {
 let urlT = 0;
 function setURL(u, choice) {
   clearTimeout(urlT);
-  if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); setURL(u, choice); }; return; } /* an overlay's entry is still going: after it */
+  const going = OVL.skip ? OVL : PK.skip ? PK : null; /* an overlay's or an open list's entry is still going: after it (0.7.41: a type pressed on the posts page while the chain list was open was undone by it) */
+  if (going) { const t = going.then; going.then = () => { if (t) t(); setURL(u, choice); }; return; }
   try {
     const s = history.state;
     if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); OVL.cur.url = location.href; } /* inside an open sheet: its entry carries the choice (OVL.end) */
@@ -1977,7 +1975,7 @@ if (!PRE) { const sync = () => { if (location.hash && !location.hash.startsWith(
 const dagger = (g, tip) => g === "official" ? `<span class="dg" role="img" aria-label="${esc(tip || L("dagger_key").replace(/^† /, ""))}" data-tip="${esc(tip || L("dagger_key").replace(/^† /, ""))}">†</span>` : "";
 /* background: a small status dot beside the name; its tooltip says what it counts */
 function dotHTML(c) {
-  const n = c.net, b = n.block, code = n.code;
+  const n = c.net, b = n.block;
   const parts = [stLab(c), b.ok ? (oldDays(c) ? L("blocks_old")(blkT(b.t), oldDays(c)) : L("blocks_short")(blkT(b.t))) : (b.url ? L("no_block") : L("no_probe")), L("checked_on")((n.q || "").slice(0, 10))];
   return `<span class="sdot ${n.status}" tabindex="0" role="img" aria-label="${esc(parts.join(" · "))}" data-tip="${esc(parts.join(" · ") + " — " + DF.bg_dot)}"></span>`;
 }
@@ -2010,8 +2008,10 @@ const isStd = (r) => !!r.param_std && !r.conformance && ["std", "hash"].includes
 /* some of its ML-DSA sets are the standard and some were never shown to be (XRP Ledger: ML-DSA-44): the label names those */
 const confSome = (c) => { const n = [...new Set((c.sig_sets || []).filter((r) => r.conformance && /^ML-DSA-\d+/.test(r.params || "")).map((r) => r.params.match(/^ML-DSA-\d+/)[0]))]; return n.length ? L("ss_conf_some")(n.join(L("and"))) : ""; };
 const confOnly = (c, k) => k === "mldsa" && ((rs) => rs.length > 0 && rs.every((r) => r.conformance))((c.sig_sets || []).filter((r) => /^ML-DSA/.test(r.scheme)));
+/* 0.7.41: a proof in place of a signature (sig_scatter.py proof_only): no text or image of such a chain says that it signs */
+const proofOnly = (c) => !!c.sfam && c.sfam.length === 1 && c.sfam[0] === "notsig";
 const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), use = sigUniq(cur.length ? cur : rows), def = rows.find((r) => r.role === "default") || use[0];
-  return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category, ...(c.econ && c.econ.nc ? { nc: 1 } : {}) }, n: use.length, std: use.filter(isStd).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c), cb: use.filter((r) => r.break).length, ...(use.length && use.every((r) => r.conformance) ? { cf: 1 } : {}), ...(use.some((r) => r.param_tag === "pre") ? { pre: use.filter((r) => r.param_tag === "pre").length } : {}),
+  return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category, ...(c.econ && c.econ.nc ? { nc: 1 } : {}), ...(proofOnly(c) ? { pf: 1 } : {}) }, n: use.length, std: use.filter(isStd).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c), cb: use.filter((r) => r.break).length, ...(use.length && use.every((r) => r.conformance) ? { cf: 1 } : {}), ...(use.some((r) => r.param_tag === "pre") ? { pre: use.filter((r) => r.param_tag === "pre").length } : {}),
     /* the page's own line (sigSummary): none live on mainnet, all proposals, every set in use default or selectable, nothing said about breaks (nb: an older set has one, so "none found" would be wrong; share.py sigs_facts) */
     ...(rows.length && rows.every((r) => ["proposed", "experimental", "testnet"].includes(r.role)) ? { nl: 1, ...(rows.every((r) => r.role === "proposed") ? { pr: 1 } : {}) } : {}),
     ...(rows.some((r) => r.role === "verify") && rows.every((r) => ["proposed", "experimental", "testnet", "verify"].includes(r.role)) ? { vf: 1 } : {}),
@@ -2052,11 +2052,13 @@ function sigSummary(c) {
       part = zh ? { testnet: (n) => `${n} 个在测试网`, experimental: (n) => `${n} 个是实验版本`, proposed: (n) => `${n} 个已提出` } : { testnet: (n) => `${n} on testnet`, experimental: (n) => `${n} experimental`, proposed: (n) => `${n} proposed` };
     return (zh ? "主网尚未启用。参数集：" : "Not enabled on mainnet. Parameter sets: ") + ["testnet", "experimental", "proposed"].filter(cnt).map((x) => tnSay(c, part[x](cnt(x)))).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
   if (sigUniq(rows).length === 1) return zh ? `只有 1 个参数集：${rows[0].conformance ? L("sigs_std").conf : rows[0].param_tag === "pre" ? "标准前版本" : std ? "标准参数" : "非标准参数"}，${brk ? "已有公开攻击" : "未发现公开攻击"}。` : `One parameter set: ${rows[0].conformance ? "standard sizes, conformance not tested" : rows[0].param_tag === "pre" ? "pre-standard version" : std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
-  if (n > 1 && cur.every((r) => r.param_tag === "pre")) return `${L("sigs_pre_sum")(n)}${zh ? "；" : "; "}${brk === 0 ? (zh ? "都没有公开攻击。" : "none has a published break.") : (zh ? `其中 ${brk} 个已有公开攻击。` : `${brk} have a published break.`)}`;
+  if (n > 1 && cur.every((r) => r.param_tag === "pre")) return `${L("sigs_pre_sum")(n)}${zh ? "；" : "; "}${brk === 0 ? (zh ? "没有已公开的攻击。" : "none has a published break.") : (zh ? `其中 ${brk} 个已有公开攻击。` : `${brk} have a published break.`)}`;
   const only = now.every((r) => ["default", "selectable"].includes(r.role)), p = [];
+  /* 0.7.41: with pre-standard sets among them, "non-standard parameters" above rows tagged "pre-standard" read as a mistake */
+  const notFinal = std === 0 && n > 1 && cur.some((r) => r.param_tag === "pre");
   if (def.length) p.push(zh ? `新密钥默认用 ${def.join("、").replace(/ \(([^)]*)\)/g, "（$1）")}。` : `Default: ${def.join(", ")}. `);
-  const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 个参数集${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 个是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `${n === 2 ? "Both" : `All ${n}`} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets ${std === 1 ? "is" : "are"} standard`);
-  const b = n === 1 ? (zh ? (brk ? "已有公开攻击" : "未发现公开攻击") : brk ? "it has a published break" : "it has no published break") : zh ? (brk === 0 ? "都没有公开攻击" : `其中 ${brk} 个已有公开攻击`) : (brk === 0 ? `${n === 2 ? "neither" : "none"} has a published break` : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
+  const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"} ${n} 个参数集${std === 0 ? (notFinal ? "都不是正式标准版本" : "都是非标准参数") : std === n ? "都是标准参数" : `里有 ${std} 个是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : notFinal ? `${n === 2 ? "Neither" : "None"} of the ${n} ${only ? "current" : "listed"} parameter sets is a final standard` : std === 0 || std === n ? `${n === 2 ? "Both" : `All ${n}`} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets ${std === 1 ? "is" : "are"} standard`);
+  const b = n === 1 ? (zh ? (brk ? "已有公开攻击" : "未发现公开攻击") : brk ? "it has a published break" : "it has no published break") : zh ? (brk === 0 ? "没有已公开的攻击" : `其中 ${brk} 个已有公开攻击`) : (brk === 0 ? `${n === 2 ? "neither" : "none"} has a published break` : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
   p.push(zh ? `${a}，${b}` : `${a}; ${b}`);
   p.push(zh ? "。" : "."); /* 0.7.30: the sentence is about the sets in use; an older set has its own row below, with its break and sources */
   return p.join("");
@@ -2066,15 +2068,16 @@ const tlRowsOf = (c) => (c.timeline || []).filter((m) => m.date).sort((a, b) => 
 const sigTable = (c) => {
   if (c.sig_sets && !c.sig_sets.length) return `<div class="sigs"><p class="sigs-sum">${esc(L("sigs_none_impl"))}</p></div>`;
   if (!c.sig_sets) return "";
-  const seen = new Set(), cols = L("sigs_cols"), td = (k, h) => `<td data-l="${esc(cols[k])}"><div class="v">${h}</div></td>`;
+  const seen = new Set(), cols = L("sigs_cols"), td = (k, h, label) => `<td data-l="${esc(label || cols[k])}"><div class="v">${h}</div></td>`;
   const rows = sigOrdered(c).map((r) => {
     const first = !seen.has(r.scheme), combo = sigComboWord(r); seen.add(r.scheme);
     const tipMv = r.family === "multivariate" ? ` tabindex="0" data-tip="${esc(L("sigs_tip_mv"))}"` : "", tipCo = combo && r.combo === "and" ? ` tabindex="0" data-tip="${esc(r.scheme.split(" + ").length > 2 ? L("sigs_tip_hy") : L("sigs_tip_and"))}"` : "";
     const name = combo ? `<b${tipCo}>${esc(combo)} · ${esc(r.scheme)}</b>` : `<b>${esc(sigName(r))}</b>`;
-    const trk = !combo && first ? `<br><span class="note-small"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}</span>` : "";
+    /* 0.7.41: on a phone each row is a card of its own, so each carries the family line; the wide table says it once per scheme */
+    const trk = !combo ? `<br><span class="note-small${first ? "" : " sig-again"}"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}</span>` : "";
     const since = `${esc(T(r.since))}${r.since_date && !T(r.since).includes(r.since_date.slice(0, 7)) ? `<br><span class="note-small">${esc(r.since_date)}</span>` : ""}${r.since_tag ? ` <span class="chip">${esc(L("sigs_tag")[r.since_tag])}</span>` : ""}${r.since_source ? `<br><span class="note-small sig-ds">${srcLink(r.since_source, L("sigs_ds"))}</span>` : ""}`; /* 0.7.39: the row's source is mostly the code, which does not prove the day */
     const brk = r.break ? `${r.break.nodate ? "" : `${esc(fmtDate(r.break.date))} · `}${esc(T(r.break.note))}${lang === "zh" ? "" : " "}${srcLink(r.break.url, L("sigs_src")[sigKind(r.break.url)])}${r.break.url2 ? ` ${srcLink(r.break.url2, L("sigs_src")[sigKind(r.break.url2)])}` : ""}` : esc(L("sigs_none"));
-    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r)).replace(/(\d) B\b/g, "$1\u00a0B")}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
+    return `<tr class="sig-r${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r)).replace(/(\d) B\b/g, "$1\u00a0B")}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since, r.role === "proposed" && L("sigs_prop"))}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
   }).join("");
   return `<div class="sigs"><p class="sigs-sum">${esc(sigSummary(c))}</p><div class="tscroll"><table class="scale sigtab"><thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 };
@@ -2148,26 +2151,30 @@ function tableBody() {
   for (const c of rows) {
     const i = nth[gk(c)] = (nth[gk(c)] == null ? 0 : nth[gk(c)] + 1);
     if (!expanded && i >= QD) continue; /* rows after the first ones are built only when the reader asks for them */
-    if (grouped && c.category !== last) { last = c.category; html += `<tr class=grp><td colspan=7><span class=gt>${term(esc(L("cat")[c.category]), DF.cat[c.category], L("cat")[c.category])}</span><span class=gs>${esc(L("cat_s")[c.category](D.top_n))}</span><i>${esc(L("ord_" + ORDER_KEY[c.category]))}</i></td></tr>`; }
+    if (grouped && c.category !== last) { last = c.category; html += `<tr class=grp><td colspan=6><span class=gt>${term(esc(L("cat")[c.category]), DF.cat[c.category], L("cat")[c.category])}</span><span class=gs>${esc(L("cat_s")[c.category](D.top_n))}</span><i>${esc(L("ord_" + ORDER_KEY[c.category]))}</i></td></tr>`; }
     const late = cut && i >= QM; /* past the first rows a phone shows: its heading waits with it */
-    if (sg) { const g = SGRP[sg[0]].of(c); if (g !== last) { last = g; const [h, o] = SGRP[sg[0]].head(g, sg[1]); html += `<tr class="grp${late ? " ml" : ""}"><td colspan=7><span class=gt>${esc(L("sg_n")(h, sn[g]))}</span><i>${esc(o)}</i></td></tr>`; } }
+    if (sg) { const g = SGRP[sg[0]].of(c); if (g !== last) { last = g; const [h, o] = SGRP[sg[0]].head(g, sg[1]); html += `<tr class="grp${late ? " ml" : ""}"><td colspan=6><span class=gt>${esc(L("sg_n")(h, sn[g]))}</span><i>${esc(o)}</i></td></tr>`; } }
     html += rowHTML(c, late);
   }
   /* a search Enter could not open (several exact matches, or only guesses): "Did you mean" and the first three, on top */
   if (rows.length && norm(state.q)) {
     const r = find(state.q);
-    if (state.dym || (!r.exact && !r.go && r.hits[0].tier === 5)) html = `<tr class="dymrow"><td colspan="7">${dymHTML(rows.slice(0, 3))}</td></tr>` + html;
+    if (r.token) html = `<tr class="dymrow"><td colspan="6"><b>${esc(leftText(r.token))}</b> ${rulesLink()}</td></tr>` + html;
+    else if (state.dym || (!r.exact && !r.go && r.hits[0].tier === 5)) html = `<tr class="dymrow"><td colspan="6">${dymHTML(rows.slice(0, 3))}</td></tr>` + html;
   }
   if (!rows.length) {
     const sug = state.q.trim() ? suggest(state.q) : [];
     const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<button type="button" class="link-btn" data-suggest="${esc(name(c))}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></button>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
     /* a search that only a project pending listing answers: the table never holds it, so say so and link to its page, not a bare "no results" */
-    const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
+    const fh = state.q.trim() ? find(state.q).hits : [];
+    let wh = fh.map((h) => h.c).filter((c) => c.listing).slice(0, 5);
     const wn = watchRows().length;
-    /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing */
-    const hid = state.q.trim() && !wh.length ? find(state.q).hits.filter((h) => h.tier < 5 && listed(h.c)).map((h) => h.c) : [];
+    /* 0.7.35: the name is in the table and another filter hides it: this said "No chain found", offered the same name, and pressing it changed nothing.
+       0.7.41: a project pending listing that shares a word of the name (Quantum Bitcoin for "bitcoin") does not speak for the chain in the table */
+    const hh = fh.filter((h) => h.tier < 5 && !h.c.listing), hid = hh.length && !fh.some((h) => h.c.listing && h.tier < hh[0].tier) ? hh.map((h) => h.c) : [];
+    if (hid.length) wh = [];
     const body = hid.length ? `<b>${esc(L("nf_hid")(hid.length))}</b><span class="hid">${hid.slice(0, 3).map((c) => chainLink(c)).join(" ")}</span>` : !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `${chainLink(c)} ${wTag()}`).join(" ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
-    html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}${hid.length ? `<button type="button" class="btn" data-unfilter>${esc(L("nf_unf"))}</button>` : `<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button>`}</div></td></tr>`;
+    html = `<tr class="none"><td colspan="6" class="empty"><div class="ei">${body}${hid.length ? `<button type="button" class="btn" data-unfilter>${esc(L("nf_unf"))}</button>` : `<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button>`}</div></td></tr>`;
   }
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
   /* 0.7.32: what a † means, in the words of a computer's tip, on a phone right over the first cards that carry one: under their group's
@@ -2251,7 +2258,7 @@ const ICON_CHEV = `<svg class="chev" width="12" height="12" viewBox="0 0 12 12" 
 function sortHTML() {
   /* the word "Sort" once: the visible key names the button and the list (双语审稿 Z16: a hidden copy beside it read "排序排序") */
   return `<div class="dd" id="sortdd">
-    <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-l sort-v"><span class="dd-k" id="sort-l">${esc(L("sort_by"))}</span><span class="dd-v" id="sort-v">${esc(L("sort_" + state.sort))}</span>${ICON_CHEV}</button>
+    <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-l sort-v"><span class="dd-k" id="sort-l">${esc(L("sort_by"))}</span> <span class="dd-v" id="sort-v">${esc(L("sort_" + state.sort))}</span>${ICON_CHEV}</button>
     <ul class="dd-list" role="listbox" tabindex="-1" aria-labelledby="sort-l" hidden>${SORTS.map((k) => `<li role="option" id="so-${k}" data-v="${k}" aria-selected="${state.sort === k}">${esc(L("sort_" + k))}</li>`).join("")}</ul></div>`;
 }
 /* charts: every one has a title, a one-line subtitle, the source and date, and its numbers as a CSV */
@@ -2271,7 +2278,7 @@ function fig(o) {
   const own = FIG_SHARE[o.id], url = own ? `${D.site_url}charts/${own}/` : `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`;
   const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${hT(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${hT(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<div class="fig-sh">${share}</div>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
 /* under every chart of first usable dates: the chains on mainnet it cannot draw, by name, and why */
 const undLine = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since).sort(byName); return u.length ? `<div class="und note-small"><span>${esc(L("yr_undated"))}</span>${chainList(u)}</div>` : ""; };
@@ -2299,7 +2306,7 @@ const crdLine = (c) => (hasShot(`cards/${c.id}`) ? `<p class="crd mono">${esc(L(
 const ICON_SHARE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* one "Share" button per chart or chain block; everything else lives in its menu: the link, the citation in three
    formats, the data and the embed code. The images in /v/{version}/ stay for /verify/ and for link previews (og:image). */
-const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s(){}<>]*/g, (w) => `<span class="nw">${w}</span>`)).join("/<wbr>");
+const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>\u3000-\u9fff\uff00-\uffef]*-[^\s(){}<>\u3000-\u9fff\uff00-\uffef]*/g, /* 0.7.41: a Chinese line has no spaces: all of it was one piece that could not break, and the panel slid sideways */ (w) => `<span class="nw">${w}</span>`)).join("/<wbr>");
 /* 12-03: one share menu everywhere: each network's official share address with the page address and title, then Copy link;
    on a touch screen the system share sheet too, where the browser has one */
 const SHARE_NETS = [["x", "X"], ["telegram", "Telegram"], ["reddit", "Reddit"], ["linkedin", "LinkedIn"]];
@@ -2402,6 +2409,32 @@ if (!PRE) addEventListener("hashchange", () => { const t = location.hash && docu
   for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !(HOPEN[i].el.contains(t) || (HOPEN[i].el.matches("details.ev-d") && t.contains(HOPEN[i].el)))) { const h = HOPEN.splice(i, 1)[0]; h.close(); } openFold(t); });
 /* the browsers that cannot download or copy (an app's own browser, as inside X or Telegram): the picture is shown as an image, which a long press can save */
 const inApp = () => /Twitter|Telegram|FBAN|FBAV|Instagram|MicroMessenger|Line\/|Snapchat|TikTok|musical_ly|Weibo/i.test(navigator.userAgent);
+/* 0.7.41: every "save this picture" goes through savePic. An iPhone or iPad puts a download in Files, after a question; its share sheet, opened with the file, has
+   "Save Image", which puts it in the photos. The sheet opens only from the press itself, so the file is got ready before (picGet): with the picture, or as its link
+   comes into view. Everywhere else, and where the sheet is refused, it is downloaded (on Android that is in the gallery already). A sheet closed again is no fault */
+const PHOTOS = !PRE && !!(navigator.canShare && navigator.share) && (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));
+const PIC = new Map(), blobAt = (u) => SH_BLOB.has(u) ? Promise.resolve(SH_BLOB.get(u)) : fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); });
+function picGet(key, fn, get) {
+  let p = PIC.get(key); if (p) return p;
+  PIC.set(key, p = {}); if (PIC.size > 12) PIC.delete(PIC.keys().next().value);
+  p.p = get().then((b) => { const f = new File([b], fn, { type: "image/png" }); if (!navigator.canShare({ files: [f] })) throw new Error("no files"); return (p.f = f); });
+  p.p.catch(() => PIC.delete(key)); return p;
+}
+function fileDown(el, u, fn) { const a = document.createElement("a"); a.href = u; a.download = fn; a.hidden = true; a.dataset.dn = ""; el.parentElement.append(a); a.click(); setTimeout(() => a.remove(), 1000); } /* beside its button: a click outside a panel would close it */
+const blobDown = (el, b, fn) => { const u = URL.createObjectURL(b); fileDown(el, u, fn); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+function savePic(el, key, fn, get, down) {
+  if (!PHOTOS) { down(); return; }
+  const p = picGet(key, fn, get), open = (late) => navigator.share({ files: [p.f] }).catch((e) => { if (/Abort|InvalidState/.test(e.name)) return; if (late && e.name === "NotAllowedError") TIP.say(el, L("pic_again")); else down(); });
+  if (p.f) open(); else p.p.then(() => open(true), down);
+}
+const PIC_A = 'a[download][href$=".png"]', picName = (a) => a.download || a.href.split("/").pop();
+let picOb = null, picN = 0; /* the first few links seen on a page; past them a file is got as the finger comes down */
+const picWatch = (root) => { if (PHOTOS && window.IntersectionObserver) { picOb = picOb || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && picN++ < 6) picGet(e.target.href, picName(e.target), () => blobAt(e.target.href)); if (e.isIntersecting) picOb.unobserve(e.target); })); root.querySelectorAll(PIC_A).forEach((a) => picOb.observe(a)); } };
+if (PHOTOS) {
+  const at = (e) => { const a = e.target.closest && e.target.closest(PIC_A); return a && a.dataset.dn == null ? a : null; };
+  document.addEventListener("pointerdown", (e) => { const a = at(e); if (a) picGet(a.href, picName(a), () => blobAt(a.href)); }, { passive: true });
+  document.addEventListener("click", (e) => { const a = at(e); if (a) { e.preventDefault(); savePic(a, a.href, picName(a), () => blobAt(a.href), () => fileDown(a, a.href, picName(a))); } });
+}
 const loadCards = () => window.PQCards ? Promise.resolve() : new Promise((res) => { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = res; s.onerror = res; document.body.appendChild(s); });
 const SH_BLOB = new Map(); /* a drawn image's file, by its blob address (the page's content policy does not let it fetch a blob: address) */
 const SH_DRAWN = new Map(); /* a view's drawn image, kept for the next time its panel opens */
@@ -2435,8 +2468,7 @@ async function shareImg(p) {
 /* the image as a file for the system share sheet, got ready while the panel is open (a share must start from the tap itself) */
 function shareFile(p, im) {
   p._file = null;
-  if (!(navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches)) return;
-  (SH_BLOB.has(im.src) ? Promise.resolve(SH_BLOB.get(im.src)) : fetch(im.src).then((r) => r.blob())).then((b) => { const f = new File([b], `${p.dataset.fn}.png`, { type: "image/png" }); if (navigator.canShare({ files: [f] })) p._file = f; }).catch(() => {});
+  if (navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches) picGet(im.src, `${p.dataset.fn}.png`, () => blobAt(im.src)).p.then((f) => { p._file = f; }).catch(() => {});
 }
 /* a panel that depends on the page's state is written again as it opens */
 function shareFill(p, o) {
@@ -2446,19 +2478,34 @@ function shareFill(p, o) {
 }
 let tmFrom = null; /* the badge button near the end of a chain page and where the page stood: the panel opens at the top, and × or Escape brings the reader back (0.7.35) */
 function shareClose(focus) {
-  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = true; p._me = (p._me || 0) + 1; if (focus) { if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus(); } });
+  document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")), in_ = p.contains(document.activeElement); p.hidden = true; p._me = (p._me || 0) + 1; if (focus || in_) { /* what had the focus is gone with the panel, however it was closed */ if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus({ preventScroll: !focus }); } });
   if (focus) tmFrom = null;
   OVL.end("share");
 }
+/* 0.7.41: Tab goes round inside an open dialog (the Share panel, the phone's menu), never to what lies under it. Moved by hand: Safari's own Tab passes over links and buttons */
+const tabIn = (e, box) => { if (e.key !== "Tab") return; e.preventDefault();
+  const f = [...box.querySelectorAll("a[href], button:not([disabled]), summary, input, select")].filter((x) => (x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.offsetParent)), i = f.indexOf(document.activeElement);
+  if (f.length) f[e.shiftKey ? (i <= 0 ? f.length : i) - 1 : (i + 1) % f.length].focus(); };
+/* 0.7.41: a window made smaller, or a phone turned round, puts what is open back on the screen: one place for all of them (the search dialog, the
+   filter sheet and a select's list keep to it by their own style and menuPlace) */
+const refit = () => {
+  const b = document.querySelector(".share-b[aria-expanded='true']"), m = document.querySelector("details.menu[open]");
+  if (b) sharePlace(document.getElementById(b.getAttribute("aria-controls")), b);
+  if (m && !m.querySelector("summary").offsetParent) m.open = false; /* the wide header has menus of its own */
+  if (PK.cur && PK.at) PK.at();
+  TIP.fit();
+};
 /* keep the panel on screen (a desktop): above its button when there is room, else below, else on the side with more room, and to the
    right or the left of the button; again each time a row inside it opens, which makes it taller. A phone's sheet is fixed */
 function sharePlace(p, b) {
-  if (getComputedStyle(p).position === "fixed") return;
   p.style.left = ""; p.style.right = ""; p.style.top = ""; p.style.bottom = ""; p.style.maxHeight = "";
-  const hh = (document.querySelector(".top") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom, br = b.getBoundingClientRect(), need = p.offsetHeight + 12;
+  if (getComputedStyle(p).position === "fixed") return;
+  const hh = (document.querySelector(".top") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom; let br = b.getBoundingClientRect();
+  if (br.top < hh || br.bottom > innerHeight) { b.scrollIntoView({ block: "center", behavior: "instant" }); br = b.getBoundingClientRect(); } /* a window made narrower has moved the button away */
+  const need = p.offsetHeight + 12;
   const above = br.top - hh - 12, below = innerHeight - br.bottom - 12, up = above >= need || above >= below;
   if (!up) { p.style.bottom = "auto"; p.style.top = "calc(100% + 6px)"; }
-  if (Math.min(up ? above : below, 640) < need) p.style.maxHeight = Math.max(240, Math.min(up ? above : below, 640)) + "px";
+  if (Math.min(up ? above : below, 640) < need) p.style.maxHeight = Math.min(up ? above : below, 640) + "px"; /* at least 200: a lower window has the sheet (style.css) */
   const r = p.getBoundingClientRect();
   if (r.right > innerWidth - 12) { p.style.left = "auto"; p.style.right = "0"; }
   if (p.getBoundingClientRect().left < 12) { p.style.right = "auto"; p.style.left = 12 - b.closest(".share").getBoundingClientRect().left + "px"; }
@@ -2484,7 +2531,7 @@ function shareOpen(b, viaLink) {
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
   sharePlace(p, b);
-  shareImg(p);
+  shareImg(p); picWatch(p);
   if (!viaLink) p.focus({ preventScroll: true }); /* focus goes in; it returns to the button when the panel closes (Escape, ×) */
 }
 function initShare() {
@@ -2505,7 +2552,7 @@ function initShare() {
     if (cl) { TIP.copy(cl, pp.dataset.u, L("copied"), null); made(ms, "link"); return; }
     const sv = e.target.closest("[data-sv]");
     if (sv) { const im = pp.querySelector(".sp-img img"); if (!im || !im.src) return;
-      const a = document.createElement("a"); a.href = im.src; a.download = `${pp.dataset.fn}.png`; a.hidden = true; pp.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); /* inside the panel: a click outside it would close it */
+      const fn = `${pp.dataset.fn}.png`; savePic(sv, im.src, fn, () => blobAt(im.src), () => fileDown(sv, im.src, fn));
       if (inApp()) { pp.querySelector(".sp-hold").hidden = false; im.scrollIntoView({ block: "nearest" }); } made(ms, "download"); return; }
     const u = e.target.closest("[data-shu]");
     if (u) { TIP.copy(u, sayLink(u.dataset.t, u.dataset.shu), L("copied"), u.previousElementSibling); made(ms, "text"); return; }
@@ -2514,7 +2561,7 @@ function initShare() {
     /* a tap outside closes it (on a phone, the dimmed page behind the sheet is the .share box itself) */
     if (!e.target.closest(".share") || e.target.classList.contains("share")) shareClose();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".share-b[aria-expanded='true']")) shareClose(true); });
+  document.addEventListener("keydown", (e) => { const b = document.querySelector(".share-b[aria-expanded='true']"); if (!b) return; if (e.key === "Escape") shareClose(true); else tabIn(e, document.getElementById(b.getAttribute("aria-controls"))); });
   document.addEventListener("toggle", (e) => { const p = e.target.closest && e.target.closest(".share-pop"), b = p && !p.hidden && document.querySelector(`.share-b[aria-controls="${p.id}"]`); if (b) sharePlace(p, b); }, true);
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
@@ -2611,8 +2658,7 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
 const tokenOf = (q) => (q.trim() ? find(q).token : null);
-/* 0.7.31: someone pastes an address (or a key) into a coin search: the search says where it can be checked, never repeats it and never puts it in a link */
-const isAddr = (q) => /^\s*(?:0x[0-9a-f]{40,}|bc1[a-z0-9]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{50,})\s*$/i.test(q);
+/* 0.7.31: someone pastes an address (or a key) into a coin search (isAddr): the search says where it can be checked, never repeats it and never puts it in a link */
 const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))} →</a></span>`;
 const rulesLink = () => `<a class="nf-rules" href="${href("listing/")}">${esc(L("nf_rules"))} →</a>`;
 /* a coin the data leaves out: why it has no page */
@@ -2620,6 +2666,10 @@ const leftText = (tk) => {
   const zh = lang === "zh", n = zh && tk[1] ? tk[1] : tk[0], s = tk[2] ? (zh ? `（${tk[2]}）` : ` (${tk[2]})`) : zh && /[A-Za-z0-9]$/.test(n) ? " " : "";
   return tk[4] ? L("nf_closed")(n, s, tk[4][zh ? 1 : 0]) : L("nf_token")(n, s, LEFT[1][tk[3]][zh ? 1 : 0]);
 };
+/* the same, above a list that also holds chains whose names start with it ("quant": Quant is a token, QuantumCoin a chain) */
+const leftRow = (tk) => `<li class="cl-none" role="presentation"><b>${esc(leftText(tk))}</b><span>${rulesLink()}</span></li>`;
+/* one line for a name typed where a chain is picked (compare, the image maker) that is no chain to pick */
+const pickSay = (t) => { const tk = tokenOf(t); return tk ? leftText(tk) : isAddr(t) ? L("nf_addr") : L("mk_bad")(t.slice(0, 40)); };
 const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(leftText(tk))}</b><span>${rulesLink()}</span>${tokHint()}` : notFoundPlain(q, dym); };
 /* every match is a guess, and none clear enough for Enter to open ("QOM" is one letter from QOR): say the name has no page before guessing */
 /* the words of a chain's algorithm or labels a search found it by: shown beside its name, so the row says why it is there */
@@ -2634,7 +2684,7 @@ const notFoundPlain = (q, dym) => {
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
 const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
-const TOK_CHAINS = ["ethereum", "solana", "bnb-chain"];
+const TOK_CHAINS = ["tron", "ethereum", "bnb-chain", "solana"];
 function tokHint() {
   if (!TOK_CHAINS.every((id) => D.chains.some((c) => c.id === id))) return "";
   /* the words in odd places are the three chain names, each linked to its page */
@@ -2761,7 +2811,7 @@ function monthsBody(range) {
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
   const keys = L("mo_types").map((t, j) => `<span class="s${j + 2}"><i></i>${esc(t)}</span>`).join("");
-  return fig({ id: "fig-months", say: { n: D.chain_count, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
+  return fig({ id: "fig-months", say: { n: new Set(D.events.map((e) => e[2])).size, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
 /* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running
@@ -2846,14 +2896,14 @@ const amList = (f, k) => { const cs = amCell(f, k);
 function algoMapHTML() {
   const J = lang === "zh" ? "、" : ", ", N = D.chains.length, zero = NFAMS.filter((f) => !amCell(f, "all").length), rows = [...NFAMS.filter((f) => !zero.includes(f)), "notsig", "none"].filter((f) => amCell(f, "all").length);
   const num = (f, k, cls) => { const n = amCell(f, k).length;
-    return `<td role="cell"${k === "all" ? ' class="am-t"' : ""}>${n ? `<button type="button" class="am-n${cls}" data-am="${f}-${k}" aria-expanded="false" aria-controls="am-list" aria-label="${esc(k === "all" ? L("am_tot")(L("nfam")[f], n) : L("am_cell")(n, L("nfam")[f], amCol(k)))}">${n}</button>` : `<span class="am-0" aria-label="0">·</span>`}</td>`; };
+    return `<td role="cell"${k === "all" ? ' class="am-t"' : ""}>${n ? `<button type="button" class="am-n${cls}" data-am="${f}-${k}" aria-expanded="false" aria-controls="am-list" aria-label="${esc(k === "all" ? L("am_tot")(L("nfam")[f], n) : L("am_cell")(n, L("nfam")[f], amCol(k)))}">${n}</button>` : `<span class="am-0"><span aria-hidden="true">·</span><span class="sr">0</span></span>`}</td>`; };
   const under = (f) => f === "none" ? esc(L("am_none")) : f === "notsig" ? amCell(f, "all").map((c) => chainLab(c, 14)).join("") : esc(((s) => s.includes("more") ? L("am_more")(s.slice(0, -1).join(J)) : s.join(J))(D.famn[f] || []));
   const head = `<tr role="row"><th scope="col" role="columnheader">${esc(L("am_fam"))}</th>${AM_COLS.map(([k, ss]) => `<th scope="col" role="columnheader"><span class="badge s${ss[ss.length - 1]}" title="${esc(amCol(k))}"><b${k === "01" ? ' class="w"' : ""}>${k === "01" ? "0–1" : k}</b><span class="hn">${esc(k === "01" ? L("am_c01") : stageName(+k)).replace("或更早", "或<wbr>更早")}</span></span></th>`).join("")}<th scope="col" role="columnheader">${esc(L("am_all"))}</th></tr>`;
   const body = rows.map((f) => `<tr role="row" data-fam="${f}"><th scope="row" role="rowheader"><span class="am-fn">${esc(L("nfam")[f])}</span>${f === "none" ? info(DF.sfam.none, L("nfam").none) : ""}<small>${under(f)}</small></th>${AM_COLS.map(([k, ss]) => num(f, k, ` s${ss[ss.length - 1]}`)).join("")}${num(f, "all", " all")}</tr>`).join("")
     + (zero.length ? `<tr role="row" class="am-rest"><th scope="row" role="rowheader"><span class="am-fn">${esc(L("am_rest"))}</span><small>${esc(zero.map((f) => L("nfam")[f]).join(J))}</small></th><td role="cell" colspan="${AM_COLS.length}">${esc(L("am_rest_n"))}</td><td class="am-t" role="cell">0</td></tr>` : "");
   const two = D.chains.filter((c) => c.sfam.length > 1).length, named = rows.filter((f) => f !== "none" && f !== "notsig"), lead = named.slice().sort((x, y) => amCell(y, "all").length - amCell(x, "all").length)[0];
   return fig({ id: "fig-algo", say: { n: N - amCell("none", "all").length, f: lead ? L("nfam")[lead] : "", k: lead ? amCell(lead, "all").length : 0 }, h: "h3", csv: "chart-algorithm-map.csv", title: L("am_title")(N), sub: esc(L("am_note2")(N, two)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
-    hint: L("am_key"), body: `<div class="amx-w"><table class="amx"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="am-list" id="am-list" hidden></div>` });
+    hint: L("am_key"), body: `<div class="amx-w"><table class="amx" role="table"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="am-list" id="am-list" hidden></div>` });
 }
 /* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
 function q5HTML() {
@@ -2863,7 +2913,7 @@ function q5HTML() {
   /* a long list shows its first entries and a button that unfolds the rest in place, and folds them again */
   const more = (n, max) => n > max ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${n - max}">${esc(L("list_more")(n - max))}</button></li>` : "";
   const items = (a, max, f) => a.map((c, i) => i < max ? f(c) : f(c).replace(/^<li/, "<li hidden data-x")).join("");
-  const card = (cls, h, rule, n, body, v) => `<div class="card qcard ${cls} mf"><div class="qh mf-h"><h3>${esc(h)}</h3><span class="qn">${n}</span>${mfB(h)}</div>${rule ? `<p class="qr">${esc(rule)}</p>` : ""}${body}${v ? show(v, n) : ""}</div>`;
+  const card = (cls, h, rule, n, body, v) => `<div class="card qcard ${cls} mf"><div class="qh mf-h"><h3>${esc(h)}</h3><span class="qn">${n}</span>${mfB(h)}</div>${rule ? `<p class="qr">${esc(rule).replace(/截至 [\d-]+/, '<span class="zh-keep">$&</span>')}</p>` : ""}${body}${v ? show(v, n) : ""}</div>`;
   const use = by("use").sort(bigFirst), close = by("close").sort(bigFirst);
   /* newest first by the date each row shows (prog.latest), not by the last counted step (双语审稿 P19: Tidecoin 14 Oct sat third) */
   const latestKey = (c) => (c.prog.latest ? sortKey(c.prog.latest.date) : "0000");
@@ -2991,7 +3041,7 @@ function initSort(onPick) {
   const opts = () => [...list.querySelectorAll("[role=option]")];
   let act = 0;
   const mark = (i) => { act = (i + opts().length) % opts().length; opts().forEach((o, j) => o.classList.toggle("act", j === act)); list.setAttribute("aria-activedescendant", opts()[act].id); opts()[act].scrollIntoView({ block: "nearest" }); };
-  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); OVL.open("sort", () => close(false)); };
+  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); OVL.open("sort", () => close(true)); };
   const close = (refocus) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open"); if (refocus) btn.focus(); OVL.end("sort"); };
   const pick = (i) => { onPick(opts()[i].dataset.v); close(true); };
   btn.addEventListener("click", () => (list.hidden ? open() : close(false)));
@@ -3025,8 +3075,8 @@ let DD_N = 0;
    when none is left; menuPlace fixes a list to the screen under its field (above it when there is more room there). */
 function menuNav(o) {
   let act = -1, typed = "", typedAt = 0;
-  const mark = (i, scroll = true) => { const os = o.opts(); act = os.length ? Math.max(0, Math.min(i, os.length - 1)) : -1;
-    o.all().forEach((x) => x.classList.remove("act")); o.field().setAttribute("aria-activedescendant", act < 0 ? "" : os[act].id);
+  const mark = (i, scroll = true) => { const os = o.opts(); act = os.length && i != null ? Math.max(0, Math.min(i, os.length - 1)) : -1;
+    o.all().forEach((x) => x.classList.remove("act")); if (act < 0) o.field().removeAttribute("aria-activedescendant"); else o.field().setAttribute("aria-activedescendant", os[act].id);
     if (act >= 0) { os[act].classList.add("act"); if (scroll) os[act].scrollIntoView({ block: "nearest" }); } };
   const key = (e) => {
     const k = e.key, os = o.opts(), find = o.find();
@@ -3050,10 +3100,13 @@ const optMark = (o) => { const c = o && o.dataset.c && chainById(o.dataset.c); r
    finds Bitcoin and "kas" puts Kaspa before Akash; anything else is matched by its words. cs: the chains with the words each is known by, on a
    page that does not carry the whole list */
 const menuFind = (os, raw, none, hay, of, cs) => { const t = PQSearch.norm(raw); let n = 0;
-  const pos = t && of && os.some((x) => of(x)) ? new Map((cs ? PQSearch.find(cs, raw, { lang }) : find(raw)).hits.filter((h) => h.tier < 6).map((h, i) => [h.c.id, i])) : null;
+  const r = t && of && os.some((x) => of(x)) ? (cs ? PQSearch.find(cs, raw, { lang, tokens: LEFT[0] }) : find(raw)) : null, pos = r && new Map(r.hits.filter((h) => h.tier !== 6).map((h, i) => [h.c.id, i]));
   os.forEach((x) => { const on = !t || (pos ? pos.has(of(x)) : hay(x).includes(t)); x.hidden = !on; n += on; });
   if (of && os.length) { const at = (x) => (pos && !x.hidden ? pos.get(of(x)) : 1e6); os.map((x, i) => [x, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).forEach(([x]) => x.parentNode.appendChild(x)); }
-  if (none) { none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(raw.trim()); } return n; };
+  const tk = r && r.token; /* 0.7.41: a token is said to be one, as in the home page's box */
+  if (none) { none.hidden = n > 0 && !tk; none.textContent = tk ? leftText(tk) : n ? "" : L("pk_none")(raw.trim()); }
+  /* sure: the first option may be taken by Enter; a list of near misses alone waits for the reader to choose (泰达币 + Enter added Cardano) */
+  return { n, sure: !r || !!r.go || (!tk && r.hits.some((h) => h.tier < 4)) }; };
 const menuPlace = (anchor, pop) => {
   const r = anchor.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
   pop.classList.toggle("dd-up", up);
@@ -3095,15 +3148,15 @@ function ddSelect(sel) {
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
       : opt(c, ++i)).join("");
     const many = sel.options.length > DD_FIND;
-    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" spellcheck="false">` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
   const place = () => menuPlace(btn, pop);
   const isOpen = () => !pop.hidden;
-  const narrow = () => { menuFind([...list.querySelectorAll("[role=option]")], q.value, none, (o) => PQSearch.norm(o.textContent));
+  const narrow = () => { const { sure } = menuFind([...list.querySelectorAll("[role=option]")].sort((a, b) => a.dataset.i - b.dataset.i), q.value, none, (o) => PQSearch.norm(o.textContent), ...(sel.hasAttribute("data-chains") ? [(o) => sel.options[+o.dataset.i].value, D.pick] : []));
     list.querySelectorAll("ul[role=group]").forEach((g) => { g.parentElement.hidden = !g.querySelector("[role=option]:not([hidden])"); });
-    mark(0); };
+    mark(sure ? 0 : null); };
   const onMove = () => { if (isOpen() && !sheet) place(); };
   const open = () => {
     if (isOpen()) return; sheet = ddSheet(); build(); pop.classList.toggle("dd-sheet", sheet); pop.style.cssText = "";
@@ -3112,7 +3165,7 @@ function ddSelect(sel) {
     const os = opts(), s = os.findIndex((o) => o.getAttribute("aria-selected") === "true"); mark(Math.max(0, s));
     (sheet || !ddFine() ? list : q || list).focus({ preventScroll: true }); /* a touch screen: the search box waits for a tap, so no keyboard covers the list */
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove);
-    OVL.open(id, () => close(false));
+    OVL.open(id, () => close(true));
   };
   const close = (refocus, then) => { if (!isOpen()) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open");
     if (sheet) { dd.appendChild(pop); ["role", "aria-modal", "aria-label"].forEach((k) => pop.removeAttribute(k)); ddScrim(false); }
@@ -3156,7 +3209,7 @@ function ddCombo(inp) {
   const list = pop.querySelector(".dd-list"), none = pop.querySelector(".dd-none"); let its = [];
   const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden && o.getAttribute("aria-disabled") !== "true"); /* the keys pass over a dimmed option */
   const isOpen = () => !pop.hidden;
-  const close = () => { if (!isOpen()) return; pop.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-activedescendant", "");
+  const close = () => { if (!isOpen()) return; pop.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant");
     removeEventListener("scroll", onMove, true); removeEventListener("resize", onMove); };
   const onMove = () => { if (isOpen()) menuPlace(inp, pop); };
   const nav = menuNav({ opts, all: () => list.querySelectorAll(".act"), field: () => inp, find: () => true, pick: (o) => pick(o), close });
@@ -3166,15 +3219,15 @@ function ddCombo(inp) {
       return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}"${o.dataset.c ? ` data-c="${esc(o.dataset.c)}"` : ""} aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}>${optMark(o)}<span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join("")); its = [...list.children];
     pop.hidden = false; inp.setAttribute("aria-expanded", "true"); menuPlace(inp, pop);
     addEventListener("scroll", onMove, true); addEventListener("resize", onMove); };
-  const narrow = () => { if (!isOpen()) open(); menuFind(its, inp.value, none, (o) => PQSearch.norm(o.textContent), (o) => o.dataset.c); menuPlace(inp, pop);
+  const narrow = () => { if (!isOpen()) open(); const { sure } = menuFind(its, inp.value, none, (o) => PQSearch.norm(o.textContent), (o) => o.dataset.c); menuPlace(inp, pop);
     const t = PQSearch.norm(inp.value), os = opts(), ex = os.findIndex((o) => PQSearch.norm(o.dataset.v) === t || PQSearch.norm(o.textContent) === t);
-    nav.mark(Math.max(0, ex), true); }; /* the option typed in full is the one Enter takes, else the first that matches */
+    nav.mark(ex >= 0 ? ex : sure ? 0 : null, true); }; /* the option typed in full is the one Enter takes, else the first that matches */
   /* the box is left (as Enter in the browser's own list does), which commits the value: the browser's change event when it fires,
      else one of ours; so a page that redraws itself on the change never redraws twice */
   const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; inp.value = o.dataset.v; close();
     let told = false; const f = () => { told = true; }; inp.addEventListener("change", f, true);
     if (document.activeElement === inp) inp.blur();
-    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); };
+    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); if (inp.isConnected && document.activeElement === document.body) inp.focus({ preventScroll: true }); };
   inp.addEventListener("input", () => (inp.value.trim() ? narrow() : close()));
   /* read before the page's own keys (its Enter commits what was typed): a key the list uses goes no further */
   host.parentElement.addEventListener("keydown", (e) => { if (e.target !== inp) return;
@@ -3213,7 +3266,7 @@ function fitLabels(root) {
    to the left of its stem, over the chains before it, so no stem is ever crossed; at the left edge, where there is no room, to the right. No room for the name: the mark alone. On a narrow chart, marks only */
 function placeMarks(root) {
   const plot = root.querySelector(".plot"), sl = plot ? [...plot.querySelectorAll(".sl")] : []; if (!sl.length) return;
-  const b = plot.getBoundingClientRect(), W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+  const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
   const pts = [...plot.querySelectorAll(".pt")].map((p) => ({ x: parseFloat(p.style.left) / 100 * W, y: parseFloat(p.style.bottom) / 100 * H })), kept = [], stems = [];
   const line = (x) => pts.reduce((h, p) => (p.x <= x + 8 ? Math.max(h, p.y) : h), 0); /* how high the line has come at x */
   const free = (q) => q.x0 >= (q.cls === "ic" ? -6 : 2) && !(q.cls === "r" && pts.some((p) => p.x > q.x + 6 && p.x < q.x1 - 3)) && q.x1 <= W && q.y1 <= H && q.y0 >= line(q.x1) + 8 && !kept.some((k) => q.x0 < k.x1 + 4 && q.x1 > k.x0 - 4 && q.y0 < k.y1 + 2 && q.y1 > k.y0 - 2) && !(q.cls !== "ic" && stems.some((s) => Math.abs(s.x - q.x) > 6 && q.x0 < s.x + 3 && q.x1 > s.x - 3 && q.y0 < s.y1 && q.y1 > s.y0));
@@ -3411,7 +3464,7 @@ function initCheckList() {
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    setHTML(ul, (onlyGuess(r) && !isAddr(inp.value) && !PQ_WORDS.test(inp.value) && !r.hits.some((h) => h.tier === 6) ? unlisted(inp.value) : "") + head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo")(inp.value.trim().slice(0, 20)))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${i >= nNamed && hayWord(c, inp.value) ? `<span class="cl-w">${esc(hayWord(c, inp.value))}</span>` : ""}${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
+    setHTML(ul, (r.token ? leftRow(r.token) : onlyGuess(r) && !isAddr(inp.value) && !PQ_WORDS.test(inp.value) && !r.hits.some((h) => h.tier === 6) ? unlisted(inp.value) : "") + head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo")(inp.value.trim().slice(0, 20)))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${i >= nNamed && hayWord(c, inp.value) ? `<span class="cl-w">${esc(hayWord(c, inp.value))}</span>` : ""}${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
@@ -3452,14 +3505,14 @@ function initSheet() {
     if (!sh.classList.contains("open")) return;
     if (PK.cur) { PK.shut(() => close(refocus)); return; } /* an open list first */
     sh.classList.remove("open"); bg.hidden = true; btn.setAttribute("aria-expanded", "false");
-    sh.removeAttribute("role"); sh.removeAttribute("aria-modal"); document.documentElement.classList.remove("sheet-open");
+    sh.setAttribute("role", "group"); sh.removeAttribute("aria-modal"); document.documentElement.classList.remove("sheet-open");
     if (refocus) btn.focus({ preventScroll: true });
     OVL.end("sheet");
   };
   btn.addEventListener("click", () => {
     sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); const mf = sh.querySelector(".moref"); if (mf) mf.open = true; /* the built page has it closed */
     sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
-    OVL.open("sheet", () => close(false));
+    OVL.open("sheet", () => close(true));
     sh.querySelector(".fs-x").focus({ preventScroll: true });
   });
   bg.addEventListener("click", () => close(true));
@@ -3488,19 +3541,17 @@ function renderHome() {
     ? `<th scope="col" class="${cls}"><button type="button" data-sort="${sortKeyName}">${esc(L(k))}<span class="ar" aria-hidden="true">↓</span></button>${info(DF[k], L(k))}</th>`
     : `<th scope="col" class="${cls}">${term(esc(L(k)), DF[k], L(k))}</th>`;
   const tb = tableBody();
-  const num = (n) => `<span data-n="${n}">${n}</span>`;
-  const kpi = (v, l, cls, ref, sc) => `<div class="card kpi${cls ? " " + cls : ""}">${infoRef(ref, l, sc)}<span class="v">${v}</span><span class="l">${esc(l)}</span></div>`;
   const H = D.head; /* the three figures, counted at build time by headline() in build_site.py, the same numbers as the README */
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
-  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><span class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}"><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></span><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
-    <p class="check-x" id="check-x" role="status" hidden></p></form>`;
+  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+    <p class="check-x" id="check-x" role="status" hidden></p><p class="check-a"><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}</a></p></form>`; /* 0.7.41: the way to the address check stands under the box where a holder looks for a coin */
   /* 0.7.8 §五.4 (专页 12-10): the "6" opens the six chains right there (it used to jump 1,100 px down to the table); the table
      is one link further, and a line under the answer says how the 70, the 24 and the 107 relate */
   /* 0.7.14 (A2): the three numbers of the sentence are links of one look; each opens the table filtered to exactly that set, so the
      count the table then shows is the number that was clicked. One "?" at the end holds the three definitions (no dotted words) */
   const vLink = (n, set) => `<a class="v-k" href="#chains?${esc({ top: "cat=needs_upgrade&scope=top", use: "cat=needs_upgrade&scope=top&view=use", nat: "cat=native", all: "view=use", def: "stage=5", opt: "stage=4" }[set])}">${n}</a>`;
-  const vAbout = info([L("major_def")(D.top_n), DF.pqsig, L("kpi_def_nat")(D.head.cats.native)].join("\n"), L("v_what"), ".sst");
+  const vAbout = info([L("major_def")(D.top_n), L("pqsig_def")(DF.pqsig), L("kpi_def_nat")(D.head.cats.native)].join("\n"), L("v_what"), ".sst");
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, vLink, D.head);
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
@@ -3512,12 +3563,12 @@ function renderHome() {
       <div class="ch-top">${secH("chains", "", L("nav_chains"), "", `<span class="count h-n mono" id="count" role="status">${esc(tb.count)}</span>`)}
       <div class="seg dens" role="group" aria-label="${esc(L("dens"))}">${["c", "f"].map((v) => `<button type="button" data-dens="${v}" aria-pressed="${v === "c"}">${esc(L("dens_" + v))}</button>`).join("")}</div>
       <div class="toolbar">
-        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
+        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}" ${RAW}><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
         <div class="tb-acts">${shareMenu({ ...tableShareOpts(), label: L("sh_page"), live: true })}</div>
       </div></div>
-      <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
+      <div class="fsheet" id="fsheet" role="group" aria-labelledby="fsheet-h">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
         <div class="fs-b">${filtersHTML()}</div>
         <div class="fs-f"><button type="button" class="btn" data-clear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done">${esc(L("fs_done")(tb.total))}</button></div>
@@ -3534,7 +3585,7 @@ function renderHome() {
       <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
       <div id="watchw">${watchHTML()}</div>
     </section>
-    ${D.ans ? `<section class="layer below-fold" aria-label="${esc(L("nav_overview") || "")}">
+    ${D.ans ? `<section class="layer below-fold">
       ${entryHTML(top)}
       ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}
       <div class="kpis">
@@ -3779,10 +3830,10 @@ function codeHTML(code) {
 const SAME_AS_TYPE = /^(code:(merged|released|public)|mainnet:(live|live on mainnet|released)|testnet:(testnet|live on testnet|running)|proposal:published|wallet:released)$/i;
 const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
 /* in a timeline row the row already says what the source is: the link reads "Source", its full name on hover and read out */
-const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))} ↗</a>`;
+const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))}\u00a0↗</a>`;
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
-const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
+const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc"))} · ${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))}\u00a0↗</a>` : "");
 /* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
 const srcShort = (u, brief) => {
@@ -3792,7 +3843,7 @@ const srcShort = (u, brief) => {
   try {
     const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     if (host(u) === "github.com" && seg.length >= 2) {
-      const [own, rp, kind, id] = seg, rest = seg.slice(4);
+      const [, rp, kind, id] = seg, rest = seg.slice(4);
       if (kind === "pull" && id) return `PR #${id}`;
       if (kind === "issues" && id) return zh ? `议题 #${id}` : `Issue #${id}`;
       if (kind === "commit" && id) return zh ? `提交 ${id.slice(0, 7)}` : `Commit ${id.slice(0, 7)}`;
@@ -3871,24 +3922,31 @@ function dsec(id, h, body, note, share) { return `<section class="dsec" id="${id
    what is missing and the date somebody gave for it. Steps with nothing of their own to say share one row, so no row stands empty and no
    step gets a check mark without a record */
 const stepNo = (r) => (r.lv.length > 1 ? `${r.lv[0]}\u2013${r.lv[r.lv.length - 1]}` : String(r.lv[0]));
-const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(L("source") + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
+const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(word + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
 /* two dates from one source say who set them, and link to it, once, after the second */
-const stepTarget = (t, i, all) => { const n = all[i + 1], same = n && n.url === t.url && T(n.by) === T(t.by);
-  return `<p class="wy-t">${esc(T(t.when))}${CO()}${esc(T(t))}${t.only ? esc(lang === "zh" ? `（${T(t.only)}）` : ` (${T(t.only)})`) : ""}${same ? "" : ` <span class="wy-by">${esc(T(t.by))}</span>`}${t.past ? ` <b class="wy-past">${esc(L("st_past"))}</b>` : ""}${same ? "" : ` ${stepSrc(t.url, L("source"))}`}</p>`; };
+/* the source stands once: at the last of a step's dates that share it, and a later step's date from the same record says "same source" (0.7.41) */
+const stepTarget = (t, i, all, up) => { const as = (n) => n && n.url === t.url && T(n.by) === T(t.by), again = up.some(as), same = again ? i < all.length - 1 : as(all[i + 1]);
+  return `<p class="wy-t">${esc(T(t.when))}${CO()}${esc(T(t))}${t.only ? esc(lang === "zh" ? `（${T(t.only)}）` : ` (${T(t.only)})`) : ""}${same ? "" : ` <span class="wy-by">${esc(again ? L("st_same") : T(t.by))}</span>`}${t.past ? ` <b class="wy-past">${esc(L("st_past"))}</b>` : ""}${same || again ? "" : ` ${stepSrc(t.url, L("source"))}`}</p>`; };
+/* 0.7.41: a chain that puts a proof where others put a signature never had a signature at all, post-quantum or classical */
+const noSig = (c) => String(c.sfam) === "notsig", natExpo = (c) => (noSig(c) ? "expo_nosig" : "expo_native");
 function stepBody(c, r) {
   const sp = lang === "zh" ? "" : " ", day = (x) => `<span class="wy-d">${esc(x)}</span>`;
   if (r.k === "done") return `${day(fmtDate(r.date))} ${esc(T(r))}${sp}${stepSrc(r.url, L("st_src")[r.t] || L("source"))}`;
   if (r.k === "none") {
-    if (r.native) return esc(L(c.gen_open ? "nat_open" : "st_native"));
+    if (r.native) return esc(L(c.gen_open ? "nat_open" : noSig(c) ? "st_nosig" : "st_native"));
     /* 0.7.39: the timeline below holds entries of the kind, only later ones: the step says where they are, not "no record" */
+    if (r.say) return esc(T(r.say));
     const say = r.ours ? esc(L("st_ours")(fmtDate(r.ours), r.lv[0])) : r.more ? L("st_more")((w) => `<a class="wy-a" href="#d-prog">${esc(w)}</a>`) : esc(L("st_norec"));
     return r.lv.length > 1 ? esc(r.lv.map(stageName).join(lang === "zh" ? "、" : ", ") + CO()) + (lang === "en" ? say.replace(/^N/, "n") : say) : say;
   }
-  if (r.k === "later") return esc(r.lv.length > 1 ? r.lv.map(stageName).join(" → ") : L("st_last"));
-  if (r.k === "next") return `<dl class="wy-nx"><div><dt>${esc(L("st_miss"))}</dt><dd>${esc(T(r.need))}</dd></div><div><dt>${esc(L("st_target"))}</dt><dd>${r.targets.length ? r.targets.map(stepTarget).join("") : r.plan ? `${esc(L("st_plan"))} ${stepSrc(r.plan_url, L("source"))}` : esc(L("st_none"))}</dd></div></dl>`;
-  /* now: at stages 4 and 5 the day has a source of its own when the sentence cites another one */
+  /* 0.7.41: a date stands on the step it is for (scripts/steps.py step_of_target), so a mainnet date never reads as the date of the testnet step above it */
+  const up = c.steps.slice(0, c.steps.indexOf(r)).flatMap((x) => x.targets || []);
+  const goals = () => `<div><dt>${esc(L("st_target"))}</dt><dd>${r.targets.map((t, i, all) => stepTarget(t, i, all, up)).join("")}</dd></div>`;
+  if (r.k === "later") return r.targets ? `<dl class="wy-nx">${goals()}</dl>` : esc(r.need ? T(r.need) : r.lv.length > 1 ? r.lv.map(stageName).join(" → ") : L("st_last"));
+  if (r.k === "next") return `<dl class="wy-nx"><div><dt>${esc(L("st_miss"))}</dt><dd>${esc(T(r.need))}</dd></div>${r.targets.length ? goals() : `<div><dt>${esc(L("st_target"))}</dt><dd>${r.plan ? `${esc(L("st_plan"))} ${stepSrc(r.plan_url, L("source"))}` : esc(L(r.after ? "st_none_s" : "st_none"))}</dd></div>`}</dl>`;
+  /* now: the day has a source of its own when the sentence cites another one (stages 4 and 5: since; 1 to 3: day_url, scripts/steps.py) */
   const d = !r.date ? L("ha_nodate") : r.looked ? L("st_chk")(fmtDate(r.date)) : !r.since ? fmtDate(r.date) : L(!["genesis", "relaunch"].includes(r.since) ? "st_since" : c.gen_open ? "st_open" : "st_launch")(fmtDate(r.date));
-  const own = r.since && c.since && c.since.source_url && !r.parts.some((p) => p.url === c.since.source_url) ? ` ${stepSrc(c.since.source_url, L("st_date"))}` : "";
+  const own = r.since && c.since && c.since.source_url && !r.parts.some((p) => p.url === c.since.source_url) ? ` ${stepSrc(c.since.source_url, L("st_date"))}` : r.day_url && !r.parts.some((p) => p.url === r.day_url) ? ` ${stepSrc(r.day_url, L("st_date"))}` : "";
   return `<b class="wy-here">${esc(L("st_now"))}</b> ${r.date && !r.since ? day(d) : `<span class="wy-d">${term(esc(d), r.date ? DF.th_since : L("since_missing"), d)}</span>`}${r.since && c.since ? dagger(c.since.grade) : ""} ${r.parts.map((p) => `${esc(T(p))}${sp}${stepSrc(p.url, L("source"), p.label && T(p.label))}`).join(" ")}${own}`;
 }
 const stepName = (r, c) => (r.k === "none" ? (r.native ? L(c && c.gen_open ? "st_open_n" : "st_native_n") : r.lv.length > 1 ? L("st_before") : stageName(r.lv[0])) : r.k === "later" && r.lv.length > 1 ? L("st_later") : stageName(r.lv[0]));
@@ -3957,9 +4015,9 @@ function renderChain() {
   </div></details>`;
   /* the figure, who published it and when stay in view; what it covers and how estimates differ sit in the label's info */
   const expoDef = c.expo ? [T(c.expo.explain), T(c.expo)].filter(Boolean).join("\n") : c.category === "native" ? "" : L("expo_how");
-  const expo = c.expo ? `<b>${esc((lang === "zh" && c.expo.figure_zh) || c.expo.figure || "")}</b><br><span class="note-small">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher || "")}${c.expo.date ? " · " + esc(fmtDate(c.expo.date)) : ""} · ${srcLink(c.expo.source_url)}</span>` : esc(L(c.gen_open ? "nat_open" : c.category === "native" ? "expo_native" : "expo_none"));
+  const expo = c.expo ? `<b>${esc((lang === "zh" && c.expo.figure_zh) || c.expo.figure || "")}</b><br><span class="note-small">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher || "")}${c.expo.date ? " · " + esc(fmtDate(c.expo.date)) : ""} · ${srcLink(c.expo.source_url)}</span>` : esc(L(c.gen_open ? "nat_open" : c.category === "native" ? natExpo(c) : "expo_none"));
   const cov = `<div class="card dcard kvgrid">
-    ${kv(L("k_new"), `<b>${esc(tnSay(c, L("cov_new")[c.cov] || L("cov")[c.cov]))}</b>`, DF.cov[c.cov])}
+    ${kv(L("k_new"), `<b>${esc(c.cov === "none" && c.snote ? T(c.snote) : tnSay(c, L("cov_new")[c.cov] || L("cov")[c.cov]))}</b>`, DF.cov[c.cov])}
     ${c.stage >= 2 ? kv(L("k_mig"), c.mig ? rfield(c.mig, { ...L("mig"), ...(c.mig_part ? { native: L("mig_part") } : {}), testnet: tnSay(c, L("mig").testnet) }) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"]) : ""}
     ${kv(L("k_expo"), expo, expoDef)}
 </div>`;
@@ -4156,7 +4214,7 @@ function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice, c]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${c ? chainLab(c) : esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk-w"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-activedescendant="" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
     <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}" data-all="${all}"></ul>
     <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
 }
@@ -4173,12 +4231,13 @@ function pickInit(root, onPick) {
   const vis = () => [...ul.children].filter((o) => !o.hidden);
   /* the site's one picker (menuNav, menuFind): the same keys and search as every other list the site opens */
   const nav = menuNav({ opts: vis, all: () => os, field: () => inp, find: () => true, pick: (o) => choose(o), close: (r) => close(r) }), mark = nav.mark;
-  const narrow = () => { const n = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent), k === "xc" ? (o) => o.dataset.xc : null, cs);
+  const narrow = () => { const { n, sure } = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent), k === "xc" ? (o) => o.dataset.xc : null, cs);
     sr.textContent = n ? L("pk_n")(n) : "";
-    mark(0); };
+    mark(sure ? 0 : null); };
   const isOpen = () => !p.hidden;
   /* the list stays inside the page: near the right edge it moves left (0.7.34: opening it slid the whole page sideways) */
-  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
+  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); PK.at = () => { fit(); p.scrollIntoView({ block: "nearest" }); }; fit(); };
+  const fit = () => { p.style.left = ""; if (getComputedStyle(p).position === "absolute") { const over = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) p.style.left = -over + "px"; } };
   const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; if (k === "xc") os.forEach((o) => ul.appendChild(o)); };
   const open = () => { if (isOpen()) return; if (PK.skip) { setTimeout(open, 80); return; } show(); PK.open(() => hide()); narrow();
     const sel = os.findIndex((o) => o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] === cur); mark(Math.max(0, sel)); inp.focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" }); };
@@ -4207,7 +4266,7 @@ const offName = (t, c) => { if (!c) return t;
   if (lang === "zh") return /^\s*[的称和与及、，：（(A-Za-z0-9]/.test(rest) ? t : rest.trim();
   const r = rest.replace(/^['’]s(?= )/, ""); return /^ (?!and |says |said |of |or |[A-Z])/.test(r) ? r.charAt(1).toUpperCase() + r.slice(2) : t; };
 /* a day as a heading (22 December, 12 月 22 日) and as a short date in brackets (22 Dec, 12-22); the year only when it is not the data's own */
-const dayHead = (d) => { const [y, m, n] = d.split("-").map(Number), yy = d.slice(0, 4) === D.checked.slice(0, 4) ? "" : y; return lang === "zh" ? `${yy ? yy + " 年 " : ""}${m} 月 ${n} 日` : `${n} ${MONTHS_EN[m - 1]}${yy ? " " + yy : ""}`; };
+const dayHead = (d) => { if (d.length === 7) return L("um_nd")(ymLab(d)); /* known by its month alone */ const [y, m, n] = d.split("-").map(Number), yy = d.slice(0, 4) === D.checked.slice(0, 4) ? "" : y; return lang === "zh" ? `${yy ? yy + " 年 " : ""}${m} 月 ${n} 日` : `${n} ${MONTHS_EN[m - 1]}${yy ? " " + yy : ""}`; };
 const dayShort = (d) => d.length === 10 && d.slice(0, 4) === D.checked.slice(0, 4) ? (lang === "zh" ? d.slice(5) : `${+d.slice(8)} ${MON[d.slice(5, 7) - 1]}`) : fmtDate(d);
 /* the entry before it on the same day is by the same person about the same chain: who they are is said once */
 const again = (a, i) => i > 0 && !!a[i].x && !!a[i - 1].x && a[i - 1].who === a[i].who && a[i - 1].id === a[i].id;
@@ -4218,7 +4277,7 @@ const conNote = (c, cls = "upd-con") => c && c.cchk && c.stage === 2 ? `<span cl
 const updCard = (e, o = {}) => {
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const now = S.s == null ? "" : `<span class="upd-now"><span>${esc(L("upd_now"))}</span>${badge(S.s)}</span>`, con = conNote(S.c ? { stage: S.s, cchk: S.c } : c);
-  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))} ↗</a>` : "";
+  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))}\u00a0↗</a>` : "";
   return `<li class="upd ${e.x ? "upd-x" : "upd-p"}${o.cls || ""}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
@@ -4242,7 +4301,7 @@ function weekHTML() {
   return `<section class="card week-c" aria-labelledby="wk-h"><h2 id="wk-h">${esc(W.length ? L("wk_h")(new Set(W.map((s) => s.id)).size) : L("wk_0"))}</h2>${W.length ? `<p class="note-small">${W.length > 5 ? `<span class="wk-5">${esc(L("wk_5"))}${lang === "en" ? " " : ""}</span>` : ""}${esc(L("wk_day"))}</p>` : ""}${W.length ? `<ul>${W.slice(0, WK_N).map((s) => `<li><span class="wk-c">${chainLink(chainById(s.id), 24)}<span class="wk-d">${esc(dayShort(day(s)))}</span></span><span class="wk-s"><b class="mono">${s.from}</b><i aria-hidden="true">→</i>${badge(s.to)}</span></li>`).join("")}</ul>` : `<p class="note-small">${esc(L("wk_last")(fmtDate(day(S9[0]))))}</p>`}<p class="wk-a"><a href="${href("changes/")}#stages" data-tos>${esc(L("wk_all"))}${lang === "zh" ? `（${S9.length}）` : ` (${S9.length})`} →</a></p></section>`;
 }
 /* a month is long (434 entries in December 2026): its days as links on top, each with how much it holds */
-const dayJumps = (rows) => { const n = new Map(); rows.forEach((e) => n.set(e.d, (n.get(e.d) || 0) + 1)); return n.size < 4 ? "" : `<nav class="day-j" aria-label="${esc(L("um_days"))}"><span class="day-jl">${esc(L("um_days"))}</span>${[...n].map(([d, k]) => `<a href="#d-${d}" aria-label="${esc(`${fmtDate(d)}, ${k}`)}">${+d.slice(8)}<small>${k}</small></a>`).join("")}</nav>`; };
+const dayJumps = (rows) => { const n = new Map(); rows.forEach((e) => e.d.length === 10 && n.set(e.d, (n.get(e.d) || 0) + 1)); return n.size < 4 ? "" : `<nav class="day-j" aria-label="${esc(L("um_days"))}"><span class="day-jl">${esc(L("um_days"))}</span>${[...n].map(([d, k]) => `<a href="#d-${d}" aria-label="${esc(`${fmtDate(d)}, ${k}`)}">${+d.slice(8)}<small>${k}</small></a>`).join("")}</nav>`; };
 function updDays(rows, ids) {
   const days = [...new Set(rows.map((e) => e.d))]; let n = 0, p = 0;
   return days.map((d) => { const es = rows.filter((e) => e.d === d), np = es.filter((e) => !e.x).length;
@@ -4272,7 +4331,7 @@ function initStream() {
   /* the days older than the ones the page came with, from the month pages: asked for once, added under the last day, all of them
      past the first twelve. A failed ask is asked again the next time */
   let older = null;
-  const loadOlder = () => older || (older = Promise.all((D.months || []).filter(([m]) => m <= D.from_day.slice(0, 7)).map(([m]) => fetch(href(`changes/${m}/`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))).then((pages) => {
+  const loadOlder = () => older || (older = Promise.all((D.months || []).filter(([m]) => m <= D.from_day.slice(0, 7) && m >= D.since.slice(0, 7)).map(([m]) => fetch(href(`changes/${m}/`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }))).then((pages) => {
     for (const html of pages) for (const sec of new DOMParser().parseFromString(html, "text/html").querySelectorAll("#stream > .upd-day")) {
       if (sec.querySelector("time").getAttribute("datetime") >= D.from_day) continue;
       const add = document.importNode(sec, true); add.classList.add("st-x", "st-xp"); st.appendChild(add); glossify(add); }
@@ -4280,7 +4339,7 @@ function initStream() {
   const monthURL = (day) => href(`changes/${day.slice(0, 7)}/`);
   if (more) more.addEventListener("click", () => { st.classList.toggle("all"); lab(); if (!st.classList.contains("all")) st.scrollIntoView({ block: "start" }); else loadOlder().catch(() => { location.href = monthURL(D.from_day); }); });
   /* an entry's own address (the home page's card links to it) opens the stream as far as that entry */
-  const at = () => { show(); if (!/^#u-/.test(HASH())) return; const id = HASH().slice(1), day = (/-(\d{4}-\d{2}-\d{2})(?:-x)?(?:-\d+)?$/.exec(id) || [])[1];
+  const at = () => { show(); if (!/^#u-/.test(HASH())) return; const id = HASH().slice(1), day = (/-(\d{4}-\d{2}(?:-\d{2})?)(?:-x)?(?:-\d+)?$/.exec(id) || [])[1];
     const go = () => { const li = document.getElementById(id); if (!li) return; if (li.closest(".st-x")) { st.classList.add("all"); lab(); loadOlder().catch(() => {}); } li.scrollIntoView({ block: "center" }); };
     if (!document.getElementById(id) && day && day < D.from_day) loadOlder().then(go, () => location.replace(`${monthURL(day)}#${id}`)); else go(); };
   window.addEventListener("hashchange", at); window.addEventListener("popstate", show); at();
@@ -4337,7 +4396,7 @@ function renderX() {
     ${updTabs("x")}
     <div class="h2row xsh-row"><h2 class="xsh">${esc(listH)}</h2><span class="count h-n mono" id="xcount" role="status">${esc(L("shown")(X.length, X.length))}</span></div>
     <div class="xbar"><div class="toolbar"><button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon"></span></button></div>
-      <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h" data-to="xlist">
+      <div class="fsheet" id="fsheet" role="group" aria-labelledby="fsheet-h" data-to="xlist">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
         <div class="fs-b">${filters}</div>
         <div class="fs-f"><button type="button" class="btn" data-xclear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done" id="xdone">${esc(L("x_fs_done")(X.length))}</button></div>
@@ -4462,7 +4521,8 @@ function renderChanges() {
     /* a corrections issue: one group per chain (its anchor is the chain id, which the chain page's "Corrected" line links to);
        /changes/ folds the newest corrections issue below the milestones */
     const nmL = (id) => { const c = chainById(id); return c ? chainLink(c) : esc(id); };
-    const CR = IDX ? D.changes.find((o) => o.kind === "corrections") : C;
+    /* 0.7.41: /changes/ shows everything the newest version changed: with two records in it (0.7.40), one group per chain out of both */
+    const CR = IDX ? D.changes.filter((o, i, a) => o.kind === "corrections" && (o.version || o.slug) === ((x) => x.version || x.slug)(a.find((y) => y.kind === "corrections"))).reduce((r, o) => r ? { ...r, chains: o.chains.reduce((gs, g) => { const at = gs.findIndex((x) => x.chain === g.chain); return at < 0 ? [...gs, g] : gs.map((x, i) => (i === at ? { ...x, items: [...x.items, ...g.items] } : x)); }, r.chains) } : o, null) : C;
     const groups = !CR ? "" : CR.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h3 id="cr-${esc(g.chain)}">${nmL(g.chain)}${(D.pend || []).includes(g.chain) && g.items.some((x) => x.field === "stage") ? ` <span class="note-small">${esc(L("wl_nc"))}</span>` : ""}</h3><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");
     /* first what changed for holders in this release (stage changes and new chains, from the data), then the corrections, folded */
     const R = D.rel;
@@ -4476,10 +4536,10 @@ function renderChanges() {
     const relTop = S9 && IDX ? (S9.length || added.length ? `<section class="rel rel-rows" id="stages" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><p class="note-small">${esc(L("s90_note"))}</p><div class="rel-hd" aria-hidden="true">${L("s90_cols").map((x, i) => `<span class="rel-${"dctsr"[i]}">${esc(x)}</span>`).join("")}</div><ul class="rel-days">${((days) => { let seen = 0; const dl = fmtDate, sr = (i, t) => `<span class="sr">${esc(L("s90_cols")[i] + CO())}</span>${t}`; return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d${s.event ? " mono" : ""}">${sr(0, esc(s.event ? dl(s.event) : L(s.own || s.to < s.from ? "s90_own" : "s90_nd")))}</span><span class="rel-c">${nmL(s.id)}</span><span class="rel-r"><span class="rel-rl">${esc(L("s90_cols")[4])} </span><span class="mono">${esc(dl(s.date))}</span></span><span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> <b class="mono">${s.to}</b> ${esc(stageName(s.to))}${s.from !== s.to ? stBar(s.from, s.to) : ""}${s.own ? ` <span class="chip" title="${esc(L("s90_fix_t"))}">${esc(L("s90_fix"))}</span><span class="sr">${esc(L("s90_fix_t"))}</span>` : ""}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
-    <section class="issue"><h1>${esc(IDX ? L("nav_changes") : T(C.title))}</h1>${IDX ? `<p data-desc>${esc(L("upd_lede"))}</p>` : `<p class="pg-date">${esc(L("cr_date")(fmtDate(C.day || C.date), C.version))}</p>`}</section>
+    <section class="issue"><h1>${esc(IDX ? L("nav_changes") : T(C.title))}</h1>${IDX ? `<p data-desc>${esc(L("upd_lede"))}</p>` : `<p class="pg-date">${esc(L("cr_date")(fmtDate(C.day || C.date), C.version))}</p>${C.same ? `<p class="note-small cr-same">${esc(L("cr_two")(C.version, C.same.length + 1))}${SEP(L("cr_two")(C.version, C.same.length + 1))}${C.same.map((x) => `<a href="${href(`changes/${x.slug}/`)}">${esc(L("cr_oth")(x.n, x.c))}</a>`).join(lang === "zh" ? "、" : ", ")}${lang === "zh" ? "。" : ". "}${esc(L("cr_sum")(C.sum[1], C.sum[0]))}</p>` : ""}`}</section>
     ${IDX ? weekHTML() + updTabs("") + streamHTML() : ""}${relTop}${!IDX && relTop ? "<!--pg-share-->" : ""}
     ${IDX && D.flash && D.flash.length ? `<details class="dsc fl-fold"><summary>${esc(L("fl_fold")(D.flash.length))}${ICON_CHEV}</summary>${flashCard(D.flash, true, true)}</details>` : ""}
-    ${CR ? `<details class="dsc cr-all"${IDX ? "" : " open"}><summary>${esc(L(IDX ? "cr_all" : "cr_one")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.day || CR.date), CR.version, nOf(CR), CR.chains.length))}</p><div class="cr-list">${groups}</div></details>` : ""}${!IDX && !relTop ? "<!--pg-share-->" : ""}
+    ${CR ? `<details class="dsc cr-all"${IDX ? "" : " open"}><summary>${esc(L(IDX ? "cr_all" : "cr_one")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.day || CR.date), CR.version, nOf(CR), CR.chains.length))}</p>${IDX ? "" : `<h2 class="sr">${esc(L("cr_one")(nOf(CR)))}</h2>`}<div class="cr-list">${groups}</div></details>` : ""}${!IDX && !relTop ? "<!--pg-share-->" : ""}
     ${olderHTML}
     ${rss}
     ${fixBox}
@@ -4614,7 +4674,7 @@ function renderData() {
     ${tocNav(L("dp_toc"))}
     ${credH}
     ${H("embed", L("emb_h"))}<p>${esc(L("emb_p"))}</p>
-    <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c">${opts}</select></label>
+    <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c" data-chains>${opts}</select></label>
       <div class="seg" role="group" aria-label="${esc(L("emb_lang"))}">${["en", "zh"].map((l) => `<button type="button" data-elang="${l}" lang="${l === "zh" ? "zh-Hans" : "en"}" aria-pressed="${l === lang}">${l === "zh" ? "中文" : "English"}</button>`).join("")}</div>
       <div class="seg" role="group" aria-label="${esc(L("emb_fmt"))}">${["md", "html"].map((f) => `<button type="button" data-efmt="${f}" aria-pressed="${f === "md"}">${f === "md" ? "Markdown" : "HTML"}</button>`).join("")}</div></div>
     <div id="emb-b">${embedOne(first, embURLs(first.id), lang, "md")}</div>
@@ -4623,12 +4683,17 @@ function renderData() {
   </article></div>`);
   if (PRE) return;
   initCopy();
-  let el = lang, fmt = "md";
-  const draw = () => { const id = document.getElementById("emb-c").value; document.getElementById("emb-b").innerHTML = embedOne(D.pick.find((c) => c.id === id), embURLs(id), el, fmt); /* html-ok: the code to copy is written as it is */ };
-  document.getElementById("emb-c").addEventListener("change", draw);
-  document.querySelectorAll("[data-elang]").forEach((b) => b.addEventListener("click", () => { el = b.dataset.elang; document.querySelectorAll("[data-elang]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
-  document.querySelectorAll("[data-efmt]").forEach((b) => b.addEventListener("click", () => { fmt = b.dataset.efmt; document.querySelectorAll("[data-efmt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
-  document.querySelectorAll("[data-cf-tab]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-cf-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); document.querySelectorAll("[data-cf-box]").forEach((x) => { x.hidden = x.dataset.cfBox !== b.dataset.cfTab; }); }));
+  /* 0.7.41: the choices here (chain, language, format, citation format) are in the address as on every page (VSTEP): on Back they were all at their start again */
+  const sel = document.getElementById("emb-c"), on = { elang: lang, efmt: "md", cfTab: "0" };
+  const show = (k, v) => { const bs = [...document.querySelectorAll(`[data-${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}]`)]; if (!bs.some((b) => b.dataset[k] === v)) return; on[k] = v; bs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[k] === v)));
+    if (k === "cfTab") document.querySelectorAll("[data-cf-box]").forEach((x) => { x.hidden = x.dataset.cfBox !== v; }); else draw(); };
+  const draw = () => { document.getElementById("emb-b").innerHTML = embedOne(D.pick.find((c) => c.id === sel.value), embURLs(sel.value), on.elang, on.efmt); /* html-ok: the code to copy is written as it is */ };
+  sel.addEventListener("change", () => { draw(); VSTEP.set("ec", sel.value, first.id); }); /* no event: the site's own menu announces a choice from code, and that one counts too */
+  for (const [q, k, def] of [["el", "elang", lang], ["ef", "efmt", "md"], ["cf", "cfTab", "0"]]) {
+    document.querySelectorAll(`[data-${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}]`).forEach((b) => b.addEventListener("click", (e) => { show(k, b.dataset[k]); VSTEP.set(q, on[k], def, e); }));
+    VSTEP.bind(q, def, (v) => show(k, v));
+  }
+  VSTEP.bind("ec", first.id, (v) => { if (D.pick.some((c) => c.id === v)) { sel.value = v; draw(); } });
   /* a link to a part of the reference (or the citation formats) opens the fold around it, and Back closes it again */
   const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); if (!t) return; let any = false; for (let d = t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; x.open = true; hashOpened(x, () => { x.open = false; }); any = true; } if (any) t.scrollIntoView(); };
   openTo(); addEventListener("hashchange", openTo);
@@ -4941,7 +5006,7 @@ function renderDisclaimer() {
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(L("ds_title"))}</h1>
     ${L("ds").length > 2 ? tocNav(L("ds").map(([h], i) => [`d${i + 1}`, h])) : ""}<!--pg-share-->
-    ${L("ds").map(([h, p], i) => `<h2 id="d${i + 1}">${esc(h)}</h2><p>${esc(p)}</p>`).join("")}
+    ${L("ds").map(([h, p], i) => `<h2 id="d${i + 1}">${esc(h)}</h2>${[].concat(p).map((x) => `<p>${esc(x)}</p>`).join("")}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
 }
@@ -4953,8 +5018,8 @@ function renderDisclaimer() {
 /* 0.7.31: the address check's form (/quantum-address-check/), written into the page so it is there before any script; address.js
    answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
    can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it */
-const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who"><button type="submit" class="btn primary">${esc(u.go)}</button></div>
-    <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}</p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
+const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+    <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}${lang === "zh" ? "" : " "}<a href="#privacy">${esc(u.whol)}</a></p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 const QL_IC = Object.fromEntries(Object.entries({
   wallet: '<rect x="2" y="4" width="12" height="9.5" rx="2"/><path d="M4 4V3.2A1.2 1.2 0 0 1 5.2 2H11v2M10.5 8.8h1"/>', cli: '<rect x="1.8" y="2.5" width="12.4" height="11" rx="2"/><path d="m4.5 6 2 2-2 2M8.5 10.2h3"/>',
@@ -4968,7 +5033,8 @@ function renderProse() {
   /* a list item may carry the sources of its one statement: bracketed links after it, as the data writes them */
   const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", "<wbr>"] : ["[", "]", " "]; /* <wbr>: Safari does not break a line between two pieces that each hold together */
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
-  const li = (x) => typeof x === "string" ? esc(x) : (x.chain ? chainIcon(x.chain, 20) + " " : "") + esc(x.text) + x.src.map((a) => `${sp}${a.text.length > (lang === "zh" ? 16 : 28) ? `${bo}${srcA(a)}${bc}` : `<span class="nb-w">${bo}${srcA(a)}${bc}</span>`}`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone); a long one breaks between its words, or it runs past the edge of a phone (0.7.31) */
+  const named = (x) => x.chain && x.chain.own && x.text.startsWith(x.chain.name) ? `<a href="${href(`chains/${x.chain.id}/`)}">${esc(x.chain.name)}</a>${esc(x.text.slice(x.chain.name.length))}` : esc(x.text); /* 0.7.41: a row about one chain leads to that chain's page by its name */
+  const li = (x) => typeof x === "string" ? esc(x) : (x.chain ? chainIcon(x.chain, 20) + " " : "") + named(x) + x.src.map((a) => `${sp}${a.text.length > (lang === "zh" ? 16 : 28) ? `${bo}${srcA(a)}${bc}` : `<span class="nb-w">${bo}${srcA(a)}${bc}</span>`}`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone); a long one breaks between its words, or it runs past the edge of a phone (0.7.31) */
   /* 0.7.31 (P215): the list page's cards (logo, name, signature) and rows (with what to turn it on, what to do with the coins already held) */
   const coin = (x) => `<a class="qls-c" href="${esc(siteLink(x.href))}">${chainIcon(x.chain, 32)}<span><b>${esc(x.name)}</b><small>${esc(x.sig)}</small></span></a>`;
   const rows = (b) => `<div class="qls-t"><div class="qls-h" aria-hidden="true">${L("ql_h").map((x) => `<span>${esc(x)}</span>`).join("")}</div><ul>${b.rows.map((x) => `<li>${coin(x)}<div class="qls-w"><span class="vh">${esc(L("ql_h")[1])}${CO()}</span><b class="qls-k k-${x.tool.kind}">${QL_IC[x.tool.kind]}${esc(L("ql_kind")[x.tool.kind])}</b><a href="${esc(x.tool.url)}" target="_blank" rel="noopener">${esc(x.tool.text)} ↗</a></div><div class="qls-o"><span class="qls-ol">${esc(L("ql_old_l"))}</span>${oldCoins(x.old)}</div></li>`).join("")}</ul></div>`;
@@ -4976,7 +5042,8 @@ function renderProse() {
   /* 0.7.31: a coin with the two answers about it side by side (the privacy coins); a list in which every line is about one chain has the marks for bullets */
   const coinRow = (b) => `<div class="qa-coin">${coin(b.coin)}<ul>${b.list.map((x) => `<li>${li(x).replace(/^[^：:<]+[：:]/, "<b>$&</b>")}</li>`).join("")}</ul></div>`;
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
-  const block = (b) => b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
+  /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
+  const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
@@ -5083,18 +5150,25 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, s
   /* the time axis: labels at month starts (or Mondays on a short stretch), as sparse as the width needs; the unit is named at the right end */
   const dnum = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +(d.slice(8, 10) || 1)) / 864e5, ym = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1;
   const pos = gran === "m" ? (d) => ym(d) - ym(rows[0][0]) + (+d.slice(8, 10) - 1) / 30 : (d) => (dnum(d) - dnum(rows[0][0])) / (gran === "w" ? 7 : 1);
-  const big = Wd >= 500;
   const lastD = gran === "m" ? rows[L1][0] + "-28" : gran === "w" ? addDays(rows[L1][0], 6) : rows[L1][0], firstD = gran === "m" ? rows[0][0] + "-01" : rows[0][0];
   const lab = (d, yr) => { const m = +d.slice(5, 7), y = d.slice(0, 4); return lang === "zh" ? (yr ? `${y} 年 ${m} 月` : `${m} 月`) : `${MON[m - 1]}${yr ? " " + y : ""}`; };
   let xt = [];
-  if (gran === "d" && rows.length <= 45) { for (let t = dnum(firstD); t <= dnum(lastD); t++) { const d = new Date(t * 864e5).toISOString().slice(0, 10); if (new Date(t * 864e5).getUTCDay() === 1) xt.push([d, lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`]); } }
+  const tpx = (t) => [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0), tx = (d) => ml + pos(d) / Math.max(rows.length - 1, 1) * iw;
+  const tfit = (d, t) => { const q = pos(d) / Math.max(rows.length - 1, 1), h = tpx(t) / 2; return q >= 0 && q <= 1 && tx(d) - h >= ml - 4 && tx(d) + h <= Wd - 2; }; /* a label centred near the left edge would run under the y-axis "0" (wider letters, as in Firefox's Chinese font): measured, not nudged */
+  if (gran === "d" && rows.length <= 45) {
+    const dl = (d, yr) => lang === "zh" ? `${yr ? d.slice(0, 4) + "年" : ""}${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}${yr ? " " + d.slice(0, 4) : ""}`, Y = (d) => d.slice(0, 4);
+    for (let t = dnum(firstD); t <= dnum(lastD); t++) if (new Date(t * 864e5).getUTCDay() === 1) { const d = new Date(t * 864e5).toISOString().slice(0, 10); xt.push([d, dl(d)]); }
+    /* 0.7.41: a stretch over the turn of a year, or in an earlier year, had no year on it ("29 Dec, 5 Jan"): it stands on the first Monday of the new year, else on the first one with room for it; a label it would run into is left out */
+    if (Y(firstD) !== Y(lastD) || Y(lastD) !== Y(D.checked)) { const nw = xt.find(([d]) => Y(d) !== Y(firstD)), y1 = [nw, ...xt].find((a) => a && tfit(a[0], dl(a[0], 1)));
+      if (y1) { const w = dl(y1[0], 1); xt = xt.filter(([d, t]) => d === y1[0] || Math.abs(tx(d) - tx(y1[0])) >= (tpx(t) + tpx(w)) / 2 + 8).map(([d, t]) => [d, d === y1[0] ? w : t]); } }
+  }
   else {
     const months = []; for (let k = ym(firstD) + (gran === "m" || firstD.slice(8, 10) === "01" ? 0 : 1); k <= ym(lastD); k++) months.push(`${Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, "0")}-01`);
-    const tw = (t) => [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0), need = Math.min(tw(lab("2025-01-01", true)) + 14, 68) /* 0.7.31: a year label and the month beside it fit in 68px; the Chinese one asked for more and lost its quarters on a phone */, step = [1, 2, 3, 6, 12, 24, 36].find((st) => months.length < 2 || (pos(months[Math.min(st, months.length - 1)]) - pos(months[0])) / Math.min(st, months.length - 1) * st / Math.max(rows.length - 1, 1) * iw >= (st >= 12 ? tw("2025") + 14 : need)) || 36;
+    const need = Math.min(tpx(lab("2025-01-01", true)) + 14, 68) /* 0.7.31: a year label and the month beside it fit in 68px; the Chinese one asked for more and lost its quarters on a phone */, step = [1, 2, 3, 6, 12, 24, 36].find((st) => months.length < 2 || (pos(months[Math.min(st, months.length - 1)]) - pos(months[0])) / Math.min(st, months.length - 1) * st / Math.max(rows.length - 1, 1) * iw >= (st >= 12 ? tpx("2025") + 14 : need)) || 36;
     const sel = months.filter((d) => step >= 12 ? +d.slice(5, 7) === 1 && (+d.slice(0, 4)) % (step / 12) === 0 : (ym(d) % step) === 0);
     xt = sel.map((d) => [d, step >= 12 ? d.slice(0, 4) : lab(d, +d.slice(5, 7) === 1 || (d === sel[0] && !(sel[1] && sel[1].slice(5, 7) === "01")))]);
   }
-  xt = xt.filter(([d, t]) => { const q = pos(d) / Math.max(rows.length - 1, 1), half = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0) / 2; return q >= 0 && q <= 1 && ml + q * iw - half >= ml - 4 && ml + q * iw + half <= Wd - 2; }); /* a label centred near the left edge would run under the y-axis "0" (wider letters, as in Firefox's Chinese font): measured, not nudged */
+  xt = xt.filter(([d, t]) => tfit(d, t));
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
   const fl = eps.filter((e) => ek(e) in idx).map((e) => ({ e, i: idx[ek(e)], X: x(idx[ek(e)]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
@@ -5134,7 +5208,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0, s
     const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
     return spots.find((q) => !score(q)) ?? spots.reduce((p, q) => (score(q) < score(p) ? q : p), mid);
   })();
-  const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" data-ys="${tot.map((v) => Math.round(y(v))).join(" ")}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
+  const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" data-ys="${tot.map((v) => Math.round(y(v))).join(" ")}" role="group" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1e6 ? N0(v / 1e6) + "M" : v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${wmText(wmAt[0], wmAt[1], iw, ih)}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
@@ -5203,9 +5277,8 @@ function wikiHTML() {
 }
 function renderAttention() {
   chrome("attention");
-  const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
+  const A = D.att, S = A.last7;
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
-  const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
   const st = { range: "1y", log: false }, st0 = { ...st };
   /* 0.7.15: the chart shows a window of days, not a range and an interval. A preset (2 years, 5 years, all) is a window; the strip
      under the chart moves and resizes it; the interval follows the window (days up to about 5 months, weeks up to 5 years, months
@@ -5221,7 +5294,7 @@ function renderAttention() {
   const g0 = granOf(win), rs0 = rowsOf(g0, win);
   /* the peaks that have a sourced event, numbered in order; a peak with none has no number (the line under the list names them) */
   const eps2 = eps.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 }));
-  const btn = (k, v, t, aria) => `<button type="button" class="btn sm" data-${k}="${v}"${aria ? ` aria-label="${esc(aria)}"` : ""} aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
+  const btn = (k, v, t, aria) => `<button type="button" class="btn sm" data-${k}="${v}"${aria ? ` aria-label="${esc(t)} · ${esc(aria)}"` : ""} aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
   const pctX = (d) => ((dn(d) - N0d) / SPAN * 100).toFixed(3);
   const navArea = (() => { const v = all.map((r) => [dn(r[0]), Math.sqrt(sum3(r))]), mx = Math.max(...v.map((x) => x[1]), 1);
     return `M0,40L${v.map(([t, x]) => `${((t - N0d) / SPAN * 1000).toFixed(1)},${(40 - x / mx * 37).toFixed(1)}`).join("L")}L1000,40Z`; })();
@@ -5265,9 +5338,9 @@ function renderAttention() {
   put("app", () => `<div class="page att">
     <section class="issue"><h1>${esc(L("at_h")(fmtDate(S.to)))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="card att-main">${stat1()}<div class="att-line">${`<div><b>${up ? "+" : "−"}${pc}%</b> ${esc(L("at_s2"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s2s")(N0(S.prev7)))}${lang === "zh" ? "）" : ")"}</span></div><div><b>${x52}×</b> ${esc(L("at_s3"))} <span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("at_s3s")(N0(S.avg52)))}${lang === "zh" ? "）" : ")"}</span></div>${rk ? `<div><b>#${rk}</b> ${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</div>` : ""}`}</div></div><!--pg-share-->
-    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "1y", win }), label: L("sh_page"), live: true })}</span></div>
+    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><div class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "1y", win }), label: L("sh_page"), live: true })}</div></div>
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "3m", L("at_r3m"), L("at_r3m_l"))}${btn("range", "1y", L("at_r1y"), L("at_r1y_l"))}${btn("range", "5y", L("at_r5"), L("at_r5_l"))}${btn("range", "all", L("at_rall"), L("at_rall_l"))}</span><button type="button" class="btn sm att-reset" data-reset hidden>${esc(L("at_reset"))}</button>
-        <details class="att-menu"><summary class="btn sm" aria-label="${esc(L("at_scale"))}">${esc(L("at_scale"))}<span class="att-co">${CO()}</span><span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
+        <details class="att-menu"><summary class="btn sm">${esc(L("at_scale"))}<span class="att-co">${CO()}</span><span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span class="att-k-flagw"${rs0.some((r) => r[6]) ? "" : " hidden"}><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-runl" hidden><i class="att-k-run"></i><span></span></span><span class="att-k-numl"><i class="att-k-num">1</i><b>${esc(L("at_k_num"))}</b></span></p>
       <div class="att-chart" id="att-chart" data-gran="${g0}" data-n="${rs0.length}">${attChart(rs0, eps2, false, 720, g0, true)}<div class="att-tip" id="att-tip" data-idle>${esc(L("at_c_idle")[g0])}</div></div>
       ${navHTML}
@@ -5305,7 +5378,7 @@ function renderAttention() {
   const loadDaily = () => dailyP || (dailyP = fetch(D.base + "data/attention/x_daily.json").then((r) => r.json()).then((j) => { const f = A.flags;
     daily = j.days.map((x) => { const mo = iso(dn(x.date) - (new Date(dn(x.date) * DAY).getUTCDay() + 6) % 7); return [x.date, x.en, x.zh, x.other, null, 1, f[mo] ? mo : 0]; });
     if (granOf(win) === "d") draw(); }).catch(() => { dailyP = null; }));
-  const navSet = () => { const a = +pctX(win[0]), b = +pctX(win[1]), W = nav.clientWidth;
+  const navSet = () => { const a = +pctX(win[0]), b = +pctX(win[1]);
     winEl.style.left = `min(${a}%, calc(100% - 10px))`; winEl.style.width = Math.max(b - a, .3) + "%"; nav.querySelector(".nv-dl").style.width = a + "%"; nav.querySelector(".nv-dr").style.width = 100 - b + "%";
         for (const [h, d] of [[hl, win[0]], [hr, win[1]]]) { h.setAttribute("aria-valuenow", dn(d) - N0d); h.setAttribute("aria-valuetext", fmtDate(d)); } };
   /* the tip: one card (cardHTML) for the week, month or day under the pointer, finger or arrow key */
@@ -5370,7 +5443,7 @@ function renderAttention() {
   const commit = (e, quiet) => { const k = presetOf(); VSTEP.setAll([["range", k || null, "1y"], ["win", k ? null : win[0] + "_" + win[1], null]], e, quiet); };
   ctl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.range) { loadDaily(); if (!setPreset(b.dataset.range)) draw(); commit(e); }
-    else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); ctl.querySelector(".att-menu").open = false; }
+    else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); const m = ctl.querySelector(".att-menu"); m.open = false; m.firstElementChild.focus({ preventScroll: true }); }
     else if (b.hasAttribute("data-reset")) { st.log = false; setPreset("1y"); draw(); VSTEP.setAll([["range", null], ["win", null], ["log", null]], e); } });
   /* the strip: drag an end to zoom, the middle to move, or press anywhere on it to centre the window there. touch-action pan-y keeps the page scrolling up and down */
   let drag = null, px0 = null, raf = 0, pushOk = true, pushT = 0;
@@ -5395,7 +5468,8 @@ function renderAttention() {
   VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
   const wkb = document.getElementById("att-wiki"); if (wkb) wikiTip(wkb);
   if (width() !== 720) { draw(); if (wkb) wkb.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = wikiChart(width()); } /* phones get a narrower drawing, so its text stays readable */
-  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END, b)));
+  document.querySelectorAll("[data-att-dl]").forEach((b) => { const go = (k) => attSave(k, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END, b); b.addEventListener("click", () => go(b.dataset.attDl));
+    if (PHOTOS && b.dataset.attDl === "png") { let t = 0; const rd = () => { clearTimeout(t); t = setTimeout(() => go("ready"), 600); }; rd(); new MutationObserver(rd).observe(document.getElementById("att-chart"), { childList: true }); } }); /* got ready again each time the chart is drawn */
 }
 /* 0.7.13: the chart as a share image. What the image draws is what the visitor has selected: the range (2 years, 5 years, since the
    first year of data) and the interval (week or month), the complete weeks or months only. The facts (say.js "attc") say the
@@ -5443,21 +5517,23 @@ function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   /* an app's own browser (X, Telegram, WeChat, Instagram) cannot download: the picture is shown under the buttons, with the line to press and hold it (as on /make/) */
   const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
-    if (!f) { f = document.createElement("figure"); f.className = "mk-hold"; f.id = "att-hold"; setHTML(f, `<img alt="${esc(L("mk_hold_alt"))}"><figcaption role="status">${esc(L("mk_hold"))}</figcaption>`); (from.closest(".fig-f") || from).insertAdjacentElement("afterend", f); }
+    if (!f) { f = document.createElement("figure"); f.className = "mk-hold"; f.id = "att-hold"; setHTML(f, `<img alt="${esc(L("mk_hold_alt"))}"><figcaption><span role="status">${esc(L("mk_hold"))}</span></figcaption>`); (from.closest(".fig-f") || from).insertAdjacentElement("afterend", f); }
     const im = f.querySelector("img"); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); f.hidden = false; im.scrollIntoView({ block: "nearest" }); };
-  const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hold(blob); };
+  const save = (b, ext) => { blobDown(from, b, `${name}.${ext}`); hold(b); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
-  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = H * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => save(b, "png"), "image/png"); };
-  img.src = URL.createObjectURL(blob);
+  const png = () => new Promise((ok, no) => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = H * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"); }; img.onerror = no; img.src = URL.createObjectURL(blob); });
+  if (kind === "ready") picGet(s, `${name}.png`, png); /* the drawing itself is the key: another range is another picture */
+  else savePic(from, s, `${name}.png`, png, () => png().then((b) => save(b, "png")));
 }
 
 /* a script error on the page: kept in this browser only (the last ten: time, page path and message; nothing about the
-   reader) and offered as a one-click report to a GitHub issue form, with the path and the message filled in */
+   reader) and offered as a one-click report to a GitHub issue form, with the path and the message filled in. On the page where an
+   address is typed the message could hold it, so there it is neither kept nor filled in. That it happened is counted by err.js, on every other page */
 function initErrors() {
   let shown = false;
   const note = (m) => {
-    m = String(m || "").slice(0, 300);
+    m = D.doc && D.doc.tool ? "" : String(m || "").slice(0, 300);
     try { const k = "pq-errors", a = JSON.parse(localStorage.getItem(k) || "[]"); a.push({ t: new Date().toISOString(), p: location.pathname, m }); localStorage.setItem(k, JSON.stringify(a.slice(-10))); } catch (e) { /* storage off: still offer the report */ }
     if (shown) return; shown = true;
     const u = `${URL_BUG}&page=${encodeURIComponent(location.pathname)}&error=${encodeURIComponent(m)}`;
@@ -5583,7 +5659,7 @@ function scatterSVG(mode, compact = false) {
       <circle class="sigsz-dot" cx="${x}" cy="${y}" r="${r}" data-vx="${x0}" data-vy="${y0}" style="--point:${SZ_COL[p.family] || "#888"}"/>
       ${n ? `<text class="sigsz-n" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${n}</text>` : ""}${p.own && n ? `<circle class="sigsz-own" cx="${x}" cy="${y}" r="${r - 2.2}"/>` : ""}</g>`;
   }).join("");
-  const cross = `<g class="sigsz-xh" hidden aria-hidden="true"><line class="sigsz-xh-x"/><line class="sigsz-xh-y"/></g>`;
+  const cross = `<g class="sigsz-xh" aria-hidden="true"><line class="sigsz-xh-x"/><line class="sigsz-xh-y"/></g>`;
   return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(L("sz_h"))}" data-lx="${Lx}" data-by="${By}" data-h="${H}">${grid}${axes}${wmText((Lx + W - Rx) / 2, (Ty + H - By) / 2, W - Lx - Rx, H - Ty - By)}
     <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 12}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
     <text class="sigsz-ax" transform="translate(${compact ? 24 : 18} ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig_ax"))}</text>
@@ -5633,7 +5709,7 @@ function bindScatter() {
   const dotOf = () => [...points()].find((g) => g.dataset.id === locked);
   const svgOf = () => plot.querySelector("svg");
   const hideTip = () => { const tip = tipEl(); if (tip) { tip.hidden = true; setHTML(tip, ""); } };
-  const hideCross = () => { const xh = plot.querySelector(".sigsz-xh"); if (xh) xh.setAttribute("hidden", ""); root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.remove("sigsz-hov")); };
+  const hideCross = () => { const xh = plot.querySelector(".sigsz-xh"); if (xh) xh.classList.remove("on"); root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.remove("sigsz-hov")); };
   const paintFam = () => {
     const on = fam || spot;
     root.querySelectorAll(".sigsz-pt").forEach((g) => {
@@ -5661,7 +5737,7 @@ function bindScatter() {
     const vx = xh.querySelector(".sigsz-xh-x"), hy = xh.querySelector(".sigsz-xh-y");
     vx.setAttribute("x1", cx); vx.setAttribute("x2", cx); vx.setAttribute("y1", cy); vx.setAttribute("y2", +h - +by);
     hy.setAttribute("x1", lx); hy.setAttribute("x2", cx); hy.setAttribute("y1", cy); hy.setAttribute("y2", cy);
-    xh.removeAttribute("hidden");
+    xh.classList.add("on");
     root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.toggle("sigsz-hov", g === pt));
   };
   const open = (id) => {
@@ -5849,7 +5925,7 @@ function bindScatter() {
 /* a name's search form: no accents or case, ß as ss, and ue/oe/ae folded to u/o/a so Hülsing, Huelsing and Hulsing meet */
 const deKey = (s) => String(s || "").replace(/ß/g, "ss").replace(/([AaOoUu])\u0308/g, "$1").replace(/[äÄ]/g, "a").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u");
 const wordDist = (w, t) => { const a = w.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u"), b = t.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
-  return Math.min(editDist(a, b, 3), b.length > a.length ? editDist(a, b.slice(0, a.length), 3) : 9); };
+  return Math.min(PQSearch.ed(a, b, 3), b.length > a.length ? PQSearch.ed(a, b.slice(0, a.length), 3) : 9); };
 const nameKey = (s) => deKey(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
 function renderDesigners() {
   chrome("designers");
@@ -5859,7 +5935,6 @@ function renderDesigners() {
   const chips = (a) => (a.kem ? `<span class="chip">${esc(L("dz_kem"))}</span>` : "") + (a.wd ? `<span class="chip">${esc(L("dz_wd")[a.wd])}</span>` : "");
   const note = (a) => a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : "";
   /* F5: each standard's card lists four names, then "Show all 18", so the three cards stand level */
-  const DZN = 4;
   /* §6.2 (12-09): a standard's card leads with its NIST status and the chains using it; the designers sit in a fold */
   /* a final standard with a NIST note shows only "Final standard": the note under it gives the date in NIST's words (build_site.py checks it does) */
   const stChip = (o) => `<span class="chip">${esc(L(o.status === "final" ? "dz_final_l" : "dz_indev_l"))}</span>`;
@@ -5868,14 +5943,13 @@ function renderDesigners() {
   const slugOf = new Map(P.people.map((p) => [p.n, p.slug]));
   const who = (n) => (slugOf.has(n) ? `<a class="dz-pl" href="${href(`designers/${slugOf.get(n)}/`)}" ${NO}><b>${esc(n)}</b></a>` : `<b ${NO}>${esc(n)}</b>`);
   const teamAll = (a) => `<ul class="authors">${a.team.map((p) => `<li hidden data-x>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
-  const team = (a) => `<ul class="authors">${a.team.map((p, i) => `<li${i >= DZN ? " hidden data-x" : ""}>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}${a.team.length > DZN ? `<li class="more-n"><button type="button" class="link-btn" data-fold data-more="dz_all" aria-expanded="false" data-n="${a.team.length}">${esc(L("dz_all")(a.team.length))}</button></li>` : ""}</ul>`;
   /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
   const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
     const sep = " ", link = (c) => `${chainLink(c, 16, " " + NO)}${c.var ? `<span class="note-small">${lang === "zh" ? "（" : " ("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span>` : ""}`;
     /* the first ten show; the rest sit behind "+n", so a scheme many chains use does not stretch its card */
     const more = u.length > 10 ? `<details class="dsc dz-more"><summary>+${u.length - 10}${ICON_CHEV}</summary>${u.slice(10).map(link).join(sep)}</details>` : "";
     const ap = (D.apart || {})[a.id] || []; /* named after the scheme, not shown to be it: said on a line of its own, never counted (0.7.39) */
-    return `<p class="dz-use"><span class="k">${esc(L("dz_use"))}${u.length ? ` · ${u.length}` : ""}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</p>${ap.length ? `<p class="dz-apart"><span class="k">${esc(L("dz_apart"))} · ${ap.length}</span>${ap.map(link).join(sep)}</p>` : ""}`; };
+    return `<div class="dz-use"><span class="k">${esc(L("dz_use"))}${u.length ? ` · ${u.length}` : ""}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</div>${ap.length ? `<p class="dz-apart"><span class="k">${esc(L("dz_apart"))} · ${ap.length}</span>${ap.map(link).join(sep)}</p>` : ""}`; };
   /* the three NIST signature standards of the post-quantum project in one row: final ones first (oldest publication first),
      then the one NIST is still writing; the older standard for stateful hash-based signatures (SP 800-208) runs the full
      width below, its few lines side by side, so no card in the row is half empty (12-09) */
@@ -5897,7 +5971,7 @@ function renderDesigners() {
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
     <h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc hidden>${esc(L("dz_lede"))}</p>
     ${"" /* 0.7.8 (专页 12-10): the name search is the page's first tool, in a phone's first screen; results show in place under it */}
-    <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
+    <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" placeholder="${esc(L("dz_q_ph"))}" ${RAW}></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
     <div class="dz-std">${std.map(stdCard).join("")}${(P.more_std || []).map(moreCard).join("")}</div>
@@ -6040,7 +6114,7 @@ function renderOfficial() {
   const dot = (g, k) => { const cat = catOf(g);
     return `<a class="of-n c-${cat}${g.ix.length > 1 ? " of-many" : ""}" href="#of-${g.ix[0]}" data-day="${k}" style="left:${x(g.date)}%;--g:${apart(k)}%${spot.has(k) ? `;--l:${spot.get(k).l}` : ""}" aria-label="${esc(`${fmtDate(g.date)}${g.end === g.date ? "" : ` – ${fmtDate(g.end)}`} · ${[...new Set(g.ix.map((i) => T(items[i].body)))].join(lang === "zh" ? "、" : ", ")}`)}"><i>${g.ix.length > 1 ? g.ix.length : ""}</i>${g.lab ? `<span class="of-lb ${spot.get(k).side}">${esc(T(g.lab))}</span>` : ""}</a>`; };
   const yr = (y) => `<button type="button" class="of-dy" data-year="${y}" style="left:${x(`${y}-01-01`)}%" aria-label="${esc(L("of_year")(y, docsFor(y).length))}">${y}</button>`;
-  const sched = (it) => it.sched.length ? `<div class="tscroll"><table class="of-sched"><caption>${esc(L("of_sched"))}</caption><thead><tr>${L("of_sched_cols").map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.sched.map((r) => `<tr><td>${esc(T(r.cat))}</td><td>${esc(T(r.say))}${lang === "zh" ? `<br><span class="note-small" lang="en">${esc(r.say.en)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const sched = (it) => it.sched.length ? `<div class="tscroll" tabindex="0" role="group" aria-label="${esc(L("of_sched"))}"><table class="of-sched"><caption>${esc(L("of_sched"))}</caption><thead><tr>${L("of_sched_cols").map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.sched.map((r) => `<tr><td>${esc(T(r.cat))}</td><td>${esc(T(r.say))}${lang === "zh" ? `<br><span class="note-small" lang="en">${esc(r.say.en)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "";
   /* rule C: a quote is printed once on the page, where it first appears */
   const shownQ = new Set(), once = (q) => !q || !shownQ.has(q) ? (q && shownQ.add(q), true) : false;
   const quoted = (q, tm) => tm === plain || once(q) ? `<blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(q)}”</blockquote>` : "";
@@ -6062,17 +6136,18 @@ function renderOfficial() {
   const LD = TL.ladder, KD = L("of_kind");
   let ladder = "";
   const nodes = [];
+  const rowName = (r) => `${T(r.name)}${T(r.sub) ? (lang === "zh" ? `（${T(r.sub)}）` : ` (${T(r.sub)})`) : ""}`;
   const when = (n) => L("of_day")[n.says](fmtDate(n.at), n.year, +n.at.slice(5, 7)); /* the whole date, and how exactly the document puts it */
   if (LD && LD.rows.length) {
     const [ya, yb] = LD.years, span = yb - ya + 1;
     /* 0.7.39: one scale for the year lines, the points and today: a year's line is its 1 January, a point is the day of its deadline */
     const tx = (d) => ((msUTC(d) - Date.UTC(ya, 0, 1)) / (Date.UTC(yb + 1, 0, 1) - Date.UTC(ya, 0, 1)) * 100).toFixed(2);
     LD.rows.forEach((r) => r.nodes.forEach((n) => nodes.push(Object.assign({ row: r, ix: nodes.length }, n))));
-    const lab = (n) => `${when(n)} · ${KD[n.kind]} · ${T(n.row.name)}${CO()}${T(n.what)}`;
+    const lab = (n) => `${when(n)} · ${KD[n.kind]} · ${rowName(n.row)}${CO()}${T(n.what)}`;
     const cap = (n) => L("of_cap")(n.year, +n.at.slice(5, 7), n.at.endsWith("-12-31"));
     const mk = (k) => `<i class="ld-mk k-${k}" aria-hidden="true"></i>`;
     /* .ld-lo: the caption of a point less than a year and a half after the one before it drops a line where the years stand close (a tablet) */
-    const dot = (n, i, k, lo) => `<button type="button" class="ld-n k-${n.kind}${lo ? " ld-lo" : ""}" data-ld="${i}" style="left:${tx(n.at)}%;--k:${k}" aria-label="${esc(lab(n))}" data-tip="" data-title="${esc(`${T(n.row.name)} · ${n.part ? T(n.part) : KD[n.kind]}`)}" data-def="${esc(`${when(n)}${CO()}${T(n.what)}`)}">${mk(n.kind)}<span class="ld-y">${esc(cap(n))}</span></button>`;
+    const dot = (n, i, k, lo) => `<button type="button" class="ld-n k-${n.kind}${lo ? " ld-lo" : ""}" data-ld="${i}" style="left:${tx(n.at)}%;--k:${k}" aria-label="${esc(lab(n))}" data-tip="" data-title="${esc(`${rowName(n.row)} · ${n.part ? T(n.part) : KD[n.kind]}`)}" data-def="${esc(`${when(n)}${CO()}${T(n.what)}`)}">${mk(n.kind)}<span class="ld-y">${esc(cap(n))}</span></button>`;
     const rowHTML = (r) => { const seen = {}; return `<div class="ld-row"><div class="ld-name"><b>${esc(T(r.name))}</b>${T(r.sub) ? `<span>${esc(T(r.sub))}</span>` : ""}</div><div class="ld-track">${nodes.filter((n) => n.row === r).map((n, i, all) => { const k = seen[n.at] = (seen[n.at] || 0) + 1, p = all[i - 1], lo = p && msUTC(n.at) - msUTC(p.at) < 550 * 864e5 && !(all[i - 2] && msUTC(p.at) - msUTC(all[i - 2].at) < 550 * 864e5); return dot(n, n.ix, k - 1, lo); }).join("")}</div></div>`; };
     const groups = [...new Set(LD.rows.map((r) => r.group))];
     const gname = (g) => T(LD.rows.find((r) => r.group === g).name);
@@ -6089,7 +6164,7 @@ function renderOfficial() {
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}
-        <div class="ld-ticks" aria-hidden="true">${Array.from({ length: span + 1 }, (_, k) => `<i style="left:${tx(`${ya + k}-01-01`)}%"><b>${ya + k}</b></i>`).join("")}</div>
+        <div class="ld-ticks" aria-hidden="true">${Array.from({ length: span + 1 }, (_, k) => `<i style="left:${tx(`${ya + k}-01-01`)}%${k < span ? `;width:${(100 / span).toFixed(2)}%"><b>${ya + k}</b>` : '">'}</i>`).join("")}</div>
         <div class="ld-row ld-head" aria-hidden="true"></div>
         ${LD.rows.map(rowHTML).join("")}
         <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>
@@ -6137,7 +6212,7 @@ function renderOfficial() {
     document.querySelector(".ld-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ld]"); if (!b) return; const n = nodes[+b.dataset.ld];
       document.querySelectorAll(".ld-n").forEach((z) => z.classList.toggle("on", z === b));
-      setHTML(lp, `<p class="of-meta">${esc(when(n))} · <b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`);
+      setHTML(lp, `<p class="of-meta">${esc(when(n))} · <b>${esc(rowName(n.row))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`);
     });
     document.querySelector(".ld-filter").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg; VSTEP.set("g", g, "", e);
@@ -6192,8 +6267,10 @@ function place(el) {
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, mid = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
   const cell = el.closest("td"), x0 = cell && innerWidth > 640 ? cell.getBoundingClientRect().right + 8 : null; /* in a table it starts past the column of names, as a chain's card does */
   /* 0.7.39: under the mark; a mark whose numbers stand right below it names their block (data-under), and the text opens under that, so both can be read */
+  /* 0.7.41: a mark in the signature table: under its whole row, or above it, so the row being explained stays readable */
+  const tr = el.closest(".sigtab tr"), box = tr ? tr.getBoundingClientRect() : r;
   const under = el.dataset.under && document.querySelector(el.dataset.under), low = under && under.getBoundingClientRect().bottom + 8, x = x0 != null && x0 + w <= innerWidth - 12 ? x0 : mid;
-  const y = low && low + h <= innerHeight - 4 ? low : r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
+  const y = low && low + h <= innerHeight - 4 ? low : box.bottom + 8 + h > innerHeight ? box.top - h - 8 : box.bottom + 8;
   pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
 }
 /* 0.7.38: the short "Copied" note stands on the control that was pressed and fills it, as if the button itself said so: it covers no words
@@ -6243,6 +6320,9 @@ function showPop(el, tapped) {
 }
 function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pinned"); undescribe(); }
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
+/* for the code outside this block (0.7.41: it named what is in here, and every turn of a phone was an error) */
+TIP.say = (el, text) => { clearTimeout(flashT); pop.textContent = text; pop.classList.remove("pinned"); pinned = null; placeOn(el); flashT = setTimeout(() => { pop.hidden = true; }, 4000); };
+TIP.fit = () => { if (pop.hidden) return; if (pinned && pinned.isConnected && pinned.getClientRects().length) showPop(pinned); else hidePop(); };
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
   const ok = () => { clearTimeout(flashT); pop.textContent = done; pop.classList.remove("pinned"); pinned = null; placeOn(el); document.querySelectorAll("button.done, a.done").forEach((x) => { if (x !== el) x.classList.remove("done"); }); /* a second copy within 1.6 s stopped the first one's timer, and that button kept its tick for good */ el.classList.add("done"); flashT = setTimeout(() => { pop.hidden = true; el.classList.remove("done"); }, 1600); };
@@ -6338,7 +6418,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); 
 document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it */
-{ const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { dm.open = false; }); else OVL.end("menu"); }); }
+{ const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
+  document.addEventListener("keydown", (e) => { if (dm && dm.open) tabIn(e, dm); });
+  let t = 0; addEventListener("resize", () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { const n = document.querySelector(".ng-b[aria-expanded='true']"); if (n && !n.offsetParent) ngClose(); refit(); }); }); }
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
 const ngClose = (except) => document.querySelectorAll(".ng-b[aria-expanded='true']").forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
 const ngOpen = (b, focusFirst) => { ngClose(b); b.setAttribute("aria-expanded", "true"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = false; if (focusFirst) p.querySelector("a").focus(); };
@@ -6367,6 +6449,8 @@ const toTopRest = () => { clearTimeout(toTopIdle); toTopIdle = setTimeout(() => 
 window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnimationFrame(() => {
   toTopRaf = 0; const up = scrollY < toTopY - 2, down = scrollY > toTopY + 2, auto = toTopPhone.matches || touchScreen();
   if (scrollY < innerHeight) toTop.hidden = true; else if (!auto) toTop.hidden = false; else if (up) { toTop.hidden = false; toTopRest(); } else if (down) toTop.hidden = true;
+  /* 0.7.41: beside a card's own round Share button the arrow read as the pair of it: it keeps out of sight until the button has passed */
+  toTop.style.visibility = ""; if (!toTop.hidden && auto) { const r = toTop.getBoundingClientRect(); if ([...document.querySelectorAll(".share-b")].some((b) => { const q = b.getBoundingClientRect(); return q.width && q.bottom > r.top - 8 && q.top < r.bottom + 8 && q.right > r.left - 24; })) toTop.style.visibility = "hidden"; }
   toTopY = scrollY; }); }, { passive: true });
 /* theme: follows the system until the reader picks one; the choice is remembered on this device */
 /* large text (a browser's minimum font size, or the root size raised): html.bt, so the wrapping rules for it apply then and never at normal size.
@@ -6429,7 +6513,7 @@ function renderVerify() {
   chrome("verify");
   put("app", () => `<div class="page"><article class="prose vf">
     <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
-    <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
+    <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" placeholder="v${esc(D.release.data_version)}-C03" ${RAW}>
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <div class="prose arch" id="vf-a" hidden></div>
     <h2 id="vf-w">${esc(L("vf_where"))}</h2><ul class="vf-w" aria-labelledby="vf-w">${L("vf_rows")(D.release.data_version).map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ul>
@@ -6439,14 +6523,18 @@ function renderVerify() {
   const box = document.getElementById("vf-q"), msg = document.getElementById("vf-m"), ans = document.getElementById("vf-a");
   /* typed: from the form, not from the address */
   const open = (raw, typed) => {
-    const m = /^v?(\d+(?:\.\d+){1,2})(?:[-\s#/]+([a-z0-9-]+))?$/i.exec(raw.replace(/^.*(?:\/v\/|[?&]id=)v?/, "v").replace(/\/+$/, ""));
+    /* 0.7.41: as it is printed: "chart v0.7.40-C03", "图号 v0.7.40-C03", or the whole last line of an image. The word in front, other dashes and
+       spaces are the image's, not a wrong ID ("we have published nothing with it" made a real picture look like a fake) */
+    const said = raw.normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/^.*(?:\/v\/|[?&]id=)v?/, "v").replace(/[\s\/.,;。]+$/, "").replace(/^\D*?(?=v?\d)/i, "");
+    const m = /^v?(\d+(?:\.\d+){1,2})(?:[-\s#/]+([a-z0-9-]+))?$/i.exec(said) || /v?(\d+(?:\.\d+){1,2})-([a-z0-9-]+)/i.exec(said);
+    if (typed && !raw) { msg.textContent = L("vf_empty")(D.release.data_version); msg.hidden = false; ans.hidden = true; return; }
     const a = m && D.archs.find((x) => x.v === m[1]), names = a ? D.lists[a.p] : [];
     const item = m && m[2] ? (/^c\d+$/i.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase()) : "", chart = names.includes(item);
     msg.hidden = ans.hidden = true;
     if (a && item === "attention") { /* 0.7.40: drawn by the reader's browser: answered with its numbers */
       setHTML(ans, `<h2 class="mono">v${esc(a.v)}-attention</h2><p>${esc(L("vf_att"))}</p><ul class="arch-d">${["x_daily.csv", "x_weekly.csv"].map((f) => `<li><a class="mono" href="${D.base}data/attention/${f}">${f}</a></li>`).join("")}</ul><p><a href="${href("attention/")}">${esc(L("vf_att_go"))}</a></p>`);
       ans.hidden = false; return; }
-    if (!a || (item && !chart && !names.includes("cards/" + item))) { msg.textContent = L("vf_bad")(raw.slice(0, 40), D.release.data_version); msg.hidden = false; return; }
+    if (!a || (item && !chart && !names.includes("cards/" + item))) { msg.textContent = L(m ? "vf_bad" : "vf_part")(raw.slice(0, 40), D.release.data_version); msg.hidden = false; return; }
     const id = `v${a.v}${item && "-" + item}`;
     const to = a.f == null ? href(`v/${a.v}/`) + (item && "#" + item) : typed ? `${href("verify/")}?id=${id}` : "";
     if (to) { location[typed ? "assign" : "replace"](to); return; }
@@ -6721,7 +6809,7 @@ const FACT = {
      "keep in mind" sentence (专页 12-10: Pearl showed its XMSS caveat here) */
   exposed: (c) => { const k = c.card || {};
     if (k.expo) return { big: T(k.expo.fig), text: T(k.expo.what), src: k.expo.url, srcL: k.expo.pub };
-    if (c.category === "native") return { text: L(c.gen_open ? "nat_open" : "expo_native") };
+    if (c.category === "native") return { text: L(c.gen_open ? "nat_open" : natExpo(c)) };
     return { text: c.stage === 5 ? L("cov")[c.cov] || "" : L("sf_exp")[c.stage], src: href("method/") + "#stages", srcL: L("sf_basis")(c.stage), basis: true }; },
 };
 /* the big numbers a reader can put on an image (requirement §2, style 2): each counted from data fields that have sources,
@@ -6778,6 +6866,7 @@ function tableShareURL() {
    per arrival from X, Telegram, LinkedIn (0.7.38) or a letter we wrote (its links end in ?via=mail). The marker pages carry only the
    analytics beacon; nothing about the reader is sent */
 function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counted on a page where an address is typed */ const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
+  f.referrerPolicy = "origin"; /* the page's own address, with its ?query, is no part of a count */
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
 /* one thing leaving the site (专页 12-10): what it is (a maker style, "flash" for a ready news image, "page" for a page's share
    menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
@@ -6918,16 +7007,17 @@ function renderCompare() {
   /* no chains in the address (not even "?c="): Bitcoin, Ethereum and Solana as an example, marked so; it is not written into the address until the reader changes something */
   const ex = !D.pick && (PRE || !new URLSearchParams(location.search).has("c"));
   const pick = () => { if (D.pick) return D.pick; if (ex) return ["bitcoin", "ethereum", "solana"].filter((id) => D.chains.some((c) => c.id === id)); const q = new URLSearchParams(location.search).get("c") || ""; return [...new Set(q.split(",").map((s) => mkShort.id(s.trim())).filter(Boolean))].slice(0, 4); /* ids or short ids */ };
-  const ids = pick();
+  const ids = pick(), lost = PRE || D.pick || ex ? [] : new URLSearchParams(location.search).get("c").split(",").map((s) => s.trim()).filter((s) => s && !mkShort.id(s)); /* what the address asks for and no chain here answers to: said, not dropped (0.7.41) */
   if (!PRE && !D.pick && !ex) HYD = false;
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
   const cell = (t, src, srcL) => `${esc(t || L("v_ns"))}${src ? `<span class="cmp-s">${srcLink(src, srcL)}</span>` : ""}`;
   /* 0.7.31 (P215): the steps of each chain side by side, one line a step, then what differs: a row that says the same for all is dimmed, and a cell that is not what most
      of the chains have is marked */
   const S = D.side || {};
-  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said */
-  const ladTurned = (l) => l.some(([, d], i) => d && l.slice(0, i).some(([, e]) => e && e > d));
-  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad) ? `<span class="cmp-s">${esc(L("lad_turned"))}</span>` : ""}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
+  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said, with both days (0.7.41) */
+  const day = (d, o) => d.slice(0, 4) !== o.slice(0, 4) ? fmtDate(d) : lang === "zh" ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "");
+  const ladTurned = (l) => l.flatMap(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; return j < 0 ? [] : [L("lad_turned")(stageName(i + 1), day(d, l[j][1]), stageName(j + 1), day(l[j][1], d))]; });
+  const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad).map((x) => `<span class="cmp-s">${esc(x)}</span>`).join("")}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
   const rows = [
     ["c_stage", lad, (c) => c.stage],
     ["c_goal", cmpGoal],
@@ -6938,13 +7028,13 @@ function renderCompare() {
   ].map(([k, f, by]) => { const h = cs.map((c) => (c && S[c.id] ? f(c) : "")), v = by ? cs.map(by) : h, n = v.map((x) => v.filter((y) => y === x).length), most = Math.max(...n), free = k === "c_exp", all = !free && most === cs.length;
     const tie = new Set(v.filter((x, i) => n[i] === most)).size > 1; return { k, h, all, odd: n.map((x) => !free && !all && (tie || x < most)) }; });
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary()}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+    <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}${r.all ? ` <small>${esc(L("c_same"))}</small>` : ""}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary()}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}`;
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
   const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
   const picker = D.pick ? ""
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" placeholder="${esc(L("cmp_add"))}" list="cmp-list" ${RAW}></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
-      <p class="note-small" id="cmp-full" role="status" hidden></p></div>`;
+      <p class="note-small" id="cmp-full" role="status"${lost.length ? "" : " hidden"}>${lost.length ? esc(pickSay(lost.join(", "))) : ""}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
   /* a page of its own menu entry has no back link, as its neighbours in the menu have none: the title stands where theirs does */
@@ -6973,11 +7063,12 @@ function renderCompare() {
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); }); }
   enterCommits(document.getElementById("cmp-q"));
   document.getElementById("cmp-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = document.getElementById("cmp-full"), more = c && !ids.includes(c.id);
-    if (more && ids.length < 4) { cmpNext = ddFine(); go([...cmpIds, c.id]); return; }
-    say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : L("mk_bad")(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
+    if (more && ids.length < 4) { cmpNext = ddFine() && NaN; go([...cmpIds, c.id]); return; }
+    say.textContent = !t || (c && !more) ? "" : more ? L("cmp_full") : pickSay(t); say.hidden = !say.textContent; if (c) e.target.value = ""; });
   document.getElementById("cmp-q").addEventListener("input", () => { document.getElementById("cmp-full").hidden = true; });
-  if (cmpNext) { cmpNext = false; document.getElementById("cmp-q").focus({ preventScroll: true }); } /* the next name can be typed at once */
-  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => cmpOut(b.dataset.rm, () => go(cmpIds.filter((x) => x !== b.dataset.rm)))));
+  const xs = [...document.querySelectorAll("[data-rm]")];
+  if (cmpNext !== false) { const f = xs[Math.min(cmpNext, xs.length - 1)] || (ddFine() && document.getElementById("cmp-q")); if (f) f.focus({ preventScroll: true }); cmpNext = false; }
+  xs.forEach((b, i) => b.addEventListener("click", () => { const at = document.activeElement === b; cmpOut(b.dataset.rm, () => { if (at) cmpNext = i; go(cmpIds.filter((x) => x !== b.dataset.rm)); }); }));
 }
 /* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
    others glide from where they were to where they are (transform, 180 ms) and the one that comes fades in (opacity, 180 ms).
@@ -7012,9 +7103,9 @@ function cmpFlip(draw) {
 /* a key that belongs to a Chinese, Japanese or Korean word still being typed is the input method's, not the page's: no box on the site sees it
    (12-24: Enter over unfinished pinyin added a chain to the comparison). 229 with "Enter": Safari ends the word before it sends the key */
 if (!PRE) window.addEventListener("keydown", (e) => { if (e.isComposing || (e.keyCode === 229 && e.key === "Enter")) e.stopImmediatePropagation(); }, true);
-function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); }
+function enterCommits(el) { if (el) el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); if (el.isConnected && ddFine() && document.activeElement === document.body) el.focus({ preventScroll: true }); } }); } /* 0.7.41: the box keeps the focus where there is no keyboard on the screen to put away */
 let cmpIds = []; /* the chains on the comparison now: two quick presses on × both count (the second reads this, not the list it was drawn with) */
-let cmpPop = false, cmpNext = false; /* cmpNext: a chain was just added from the box, which keeps the focus */
+let cmpPop = false, cmpNext = false; /* what has the focus once the page is drawn again: NaN the box a chain was just added from, a number the × that now stands where the pressed one did (0.7.41) */
 /* /fix/: the address printed on every image. Two ways in, both the existing issue forms */
 function renderFix() {
   chrome("fix");
@@ -7051,10 +7142,10 @@ const mkSaid1 = () => (D.chains.filter((c) => mkCan("said", c.id)).sort((a, b) =
 const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ticker || "").toLowerCase(); if (t) n[t] = (n[t] || 0) + 1; });
   const ok = (c) => { const t = (c.ticker || "").toLowerCase(); return t && n[t] === 1 && !D.chains.some((o) => o.id === t && o !== c) ? t : ""; };
   const by = {}; D.chains.forEach((c) => { const t = ok(c); if (t) by[t] = c.id; });
-  return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
+  return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => { t = t.toLowerCase(); return D.chains.some((c) => c.id === t) ? t : by[t]; } }; })();
 const mkFlash = () => D.flash || [], mkFresh = () => mkFlash().filter((f) => !f.old); /* old: opened by its own address only (share.py flash_items) */
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
-const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}), ...(c.cchk ? { cc: c.cchk } : {}) } : D.solo[c.id];
+const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x, ...(c.card.tk ? { tk: c.card.tk } : {}), ...(proofOnly(c) ? { pf: 1 } : {}), ...(c.cchk ? { cc: c.cchk } : {}) } : D.solo[c.id];
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
 /* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
 const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
@@ -7081,7 +7172,9 @@ function mkState(qs) {
   if (st.k === "chain" && !st.c.length) { st.c = [top20()[0].id]; st.fb = true; }
   if (st.k === "said") { st.no = st.c.find((id) => !mkCan("said", id)) || ""; st.c = st.c.filter((id) => mkCan("said", id)); if (!st.c.length) { st.c = [mkSaid1()].filter(Boolean); st.fb = true; } }
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
-  if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFresh()[0] || {}).slug || "";
+  /* 0.7.41: the address names a chain (c=, or an item that has gone since) and the news style has nothing of it: its newest item when it has one, else the page says why it shows another (st.ff) */
+  st.ff = "";
+  if (!mkFlash().some((f) => f.slug === st.e)) { const w = st.k === "flash" && (st.e ? mkShort.id(st.e.replace(/-\d{4}-\d\d.*$/, "")) : st.c[0]), f = w && mkFresh().find((x) => x.id === w); if (w && !f) st.ff = w; st.e = (f || mkFresh()[0] || {}).slug || ""; }
   st.p = mkDz().some((d) => d[2] === q.get("p")) ? q.get("p") : mkDzFirst();
   st.c = st.c.slice(0, MK.max[st.k] || 40);
   return st;
@@ -7181,21 +7274,21 @@ function renderMake() {
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
         <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${["stage", "event"].map((g) => { const fs = fl.filter((f) => f.kind === g); return fs.length ? `<optgroup label="${esc(L("mk_fl_g")[g])}">${fs.map((f) => { const c = D.chains.find((x) => x.id === f.id), nm = c ? name(c) : f.id, t = T(f);
           return `<option value="${esc(f.slug)}" data-c="${f.id}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date).replace(/ /g, "\u00a0")) : `${fmtDate(f.date)} · ${clipText(t, 68)}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
-        <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list"></label>
+        <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list" ${RAW}></label>
           <datalist id="mk-dz-list" lang="en">${mkDz().map((d) => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist><p class="note-small" id="mk-dz-n" role="status"></p></fieldset>
         <div id="mk-att-f" class="mk-two"><fieldset><legend>${esc(L("mk_range"))}</legend>${seg("range", ATT_RANGES, L("mk_ranges"), st.r)}</fieldset><fieldset><legend>${esc(L("mk_gran"))}</legend>${seg("gran", ATT_GRANS, L("mk_grans"), st.i)}</fieldset></div>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
-          <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
+          <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" placeholder="${esc(L("mk_pick"))}" list="mk-list" ${RAW}></label>
           <datalist id="mk-list">${mkOpts("")}</datalist><p class="note-small" id="mk-q-n" role="status"></p>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
         <fieldset id="mk-size-f"><legend>${esc(L("mk_size"))}</legend>${seg("size", MK.sizes, L("mk_sizes"), st.z)}</fieldset>
         <fieldset id="mk-theme-f" hidden><legend>${esc(L("mk_theme"))}</legend>${seg("theme", MK.themes, L("mk_themes"), st.t)}</fieldset>
-        <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
+        <label class="mk-by" id="mk-by-f"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" placeholder="@yourname" value="${esc(st.by)}" ${RAW}></label>
       </form>
       <div class="mk-out">
         <div class="mk-cv" id="mk-cv-box"><canvas id="mk-cv" width="1200" height="675" role="img" aria-label="${esc(L("mk_title"))}"></canvas><p class="mk-wait" id="mk-wait">${esc(L("mk_wait"))}</p><div class="mk-none" id="mk-none" role="status" hidden>${ICON_IMG}<b>${esc(L("mk_empty"))}</b><span id="mk-none-d"></span><button type="button" class="btn sm" id="mk-none-go">${esc(L("mk_go_pick"))} ↓</button></div></div>
-        <figure class="mk-hold" id="mk-hold" hidden><img id="mk-hold-i" alt="${esc(L("mk_hold_alt"))}"><figcaption role="status">${esc(L("mk_hold"))}</figcaption></figure>
+        <figure class="mk-hold" id="mk-hold" hidden><img id="mk-hold-i" alt="${esc(L("mk_hold_alt"))}"><figcaption><span role="status">${esc(L("mk_hold"))}</span></figcaption></figure>
         <div class="row-btns mk-act"><button type="button" class="btn primary" id="mk-dl" disabled>${ICON_DL}<span>${esc(L("mk_dl"))}</span></button><button type="button" class="btn" id="mk-copy" disabled hidden>${esc(L("mk_copy"))}</button><button type="button" class="btn" id="mk-share" disabled hidden>${esc(L("mk_share"))}</button></div>
         <label class="mk-t"><span>${esc(L("mk_text"))}</span><textarea id="mk-text" rows="6" readonly></textarea></label>
         <div class="row-btns"><button type="button" class="btn" id="mk-copy-t">${esc(L("mk_copy_t"))}</button><a class="btn" id="mk-x" target="_blank" rel="noopener" href="#">${esc(L("mk_post_x"))} ↗</a><a class="btn" id="mk-tg" target="_blank" rel="noopener" href="#">${esc(L("mk_post_tg"))} ↗</a></div>
@@ -7206,7 +7299,7 @@ function renderMake() {
     </div>
   </div>`);
   if (PRE) return;
-  const st2 = mkState(); let blob = null, drawing = 0, flFrom = "", listFor = "";
+  const st2 = mkState(); let blob = null, drawing = 0, flFrom = st2.ff, listFor = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
   if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
   /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
@@ -7216,7 +7309,7 @@ function renderMake() {
   const mkAddr = () => { const u = location.pathname + "?" + mkQS(st2), push = step; step = false;
     if (u === location.pathname + location.search) return;
     setURL(u, push); };
-  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = false; flFrom = ""; draw(); });
+  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = false; flFrom = st2.ff; draw(); });
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
   const $ = (id) => document.getElementById(id);
@@ -7236,7 +7329,7 @@ function renderMake() {
     const dz = st2.k === "designer" && mkDz().find((d) => d[2] === st2.p);
     $("mk-dz-f").hidden = st2.k !== "designer"; $("mk-dz-n").textContent = dz ? L("mk_dz_on")(dz[0], dz[1]) : "";
     if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
-    $("mk-pick").hidden = !picks;
+    $("mk-pick").hidden = !picks; { const t = L(MK.max[st2.k] === 1 && st2.c.length ? "mk_swap" : "mk_pick"); $("mk-q").placeholder = t; $("mk-pick").querySelector(".sr").textContent = t; }
     setHTML($("mk-on"), st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`; }).join(""));
     const need = picks && st2.c.length < MK.min[st2.k];
     $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
@@ -7271,7 +7364,7 @@ function renderMake() {
     $("mk-wait").hidden = true;
     blob = png;
     $("mk-dl").disabled = false;
-    const file = new File([blob], `${mkFile()}.png`, { type: "image/png" });
+    const file = new File([blob], `${mkFile()}.png`, { type: "image/png" }); if (PHOTOS) picGet(png, file.name, () => Promise.resolve(png));
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;
     $("mk-share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] })); $("mk-share").disabled = false;
     $("mk-share").onclick = () => navigator.share({ files: [file], text }).then(() => made(st2.k, "share")).catch(() => {});
@@ -7302,15 +7395,14 @@ function renderMake() {
   $("mk-none-go").addEventListener("click", () => { $("mk-scope").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); const q = $("mk-q"); if (q && q.offsetParent) q.focus({ preventScroll: true }); });
   enterCommits($("mk-q")); enterCommits($("mk-dz"));
   $("mk-q").addEventListener("input", () => { $("mk-q-n").textContent = ""; });
-  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? L("mk_bad")(t) : c && !mkCan(st2.k, c.id) ? L("mk_said_no")(name(c), "") : ""; if (!c || !mkCan(st2.k, c.id)) return;
+  $("mk-q").addEventListener("change", (e) => { const t = e.target.value.trim(), c = chainNamed(t), say = $("mk-q-n"); say.textContent = t && !c ? pickSay(t) : c && !mkCan(st2.k, c.id) ? L("mk_said_no")(name(c), "") : ""; if (!c || !mkCan(st2.k, c.id)) return;
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (MK.max[st2.k] === 1 ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); step = true; draw(); }, 350); });
   /* a browser that will not download or copy (an app's own browser, as inside X or Telegram, or a copy that was refused): the finished picture is shown as an image, which a long press can save */
   const IN_APP = inApp();
   let holdURL = "";
   const hold = () => { if (!blob) return; if (holdURL) URL.revokeObjectURL(holdURL); holdURL = URL.createObjectURL(blob); $("mk-hold-i").src = holdURL; $("mk-hold").hidden = false; };
-  const unhold = () => { $("mk-hold").hidden = true; };
-  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${mkFile()}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); if (IN_APP) hold(); made(st2.k, "download"); });
+  $("mk-dl").addEventListener("click", (e) => { if (!blob) return; const b = blob, fn = `${mkFile()}.png`; savePic(e.currentTarget, b, fn, () => Promise.resolve(b), () => blobDown($("mk-dl"), b, fn)); if (IN_APP) hold(); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); hold(); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
   $("mk-x").addEventListener("click", () => made(st2.k, "x"));
@@ -7358,12 +7450,12 @@ function fdFind(q) {
   const r0 = PQSearch.find(chains, q, { lang, hay: fdHay, tokens: LEFT[0] }), named = r0.hits.filter((h) => h.tier < 6);
   const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0;
   const pr = PQSearch.find(fdPages(), q, { lang }), guess = onlyGuess(r0) && !pr.exact && pr.hits.every((h) => h.tier >= 5) && !PQ_WORDS.test(q) && !isAddr(q);
-  const pages = guess ? [] : pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4); /* a page that is itself a guess is no answer to a coin's name */
+  const pages = guess || (r0.token && !pr.exact) ? [] : pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4); /* a page that is itself a guess is no answer to a coin's name */
   /* C12: a word that only turns up in chains' algorithm text (数据, 抗量子, changes) lists no coins when a page answers it or it is
      the subject of the whole site; a page that matches comes before chains that only half match */
   const loose = pages.length > 0 || PQ_WORDS.test(q), cs = (loose ? named.filter((h) => h.tier < 5) : r.hits).map((h) => h.c); /* and no "did you mean" coin */
   const pagesFirst = pages.length > 0 && !(r0.exact > 0) && (pr.exact > 0 || !named.length || named[0].tier >= 3);
-  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, guess, q };
+  return { chains: cs.slice(0, 7), pages, pagesFirst, go: pagesFirst ? null : r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !loose && !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, guess, token: r0.token, q };
 }
 const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
   : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}${watching(c) ? `<span class="fd-w">${esc(L("fd_watch"))}</span>` : ""}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
@@ -7377,7 +7469,7 @@ function fdDraw() {
   if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFound(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
   const pgs = () => { if (r.pages.length) { h += head(L("fd_pages")); r.pages.forEach((p) => { h += fdRow(rows.length, p, true); rows.push(p.url); }); } };
   if (r.pagesFirst) pgs();
-  if (r.guess) h += unlisted(q);
+  if (r.token) h += leftRow(r.token); else if (r.guess) h += unlisted(q);
   if (r.chains.length) { h += head(!norm(q) ? L("fd_big") : r.dym ? L("dym").replace(/[:：]\s*$/, "") : L("fd_chains")); r.chains.forEach((c) => { h += fdRow(rows.length, c, false); rows.push(chainURL(c.id)); }); }
   if (r.more) { const all = href("") + "#chains?q=" + encodeURIComponent(q.trim().slice(0, 80)); h += `<li id="fd-o${rows.length}" role="option" aria-selected="false" class="cl-all" data-url="${esc(all)}">${esc(L("cl_all")(r.more))} <span aria-hidden="true">→</span></li>`; rows.push(all); }
   if (!r.pagesFirst) pgs();
@@ -7394,7 +7486,7 @@ const fdGo = (u) => { if (!u) return; fdClose(false, () => { location.href = u; 
 function fdBuild() {
   const d = document.createElement("div"); d.id = "fd"; d.hidden = true;
   setHTML(d, `<div class="fd-bg"></div><div class="fd-box" role="dialog" aria-modal="true" aria-labelledby="fd-t"><h2 class="vh" id="fd-t">${esc(L("fd_t"))}</h2>
-    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}"></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
+    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}" ${RAW}></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
     <ul class="check-l fd-l" id="fd-l" role="listbox" aria-label="${esc(L("fd_t"))}"></ul><p class="fd-k" aria-hidden="true">${esc(L("fd_keys"))}</p><p class="vh" id="fd-s" role="status" aria-live="polite"></p></div>`);
   document.body.appendChild(d);
   const inp = d.querySelector("#fd-q"), ul = d.querySelector("#fd-l");
@@ -7430,7 +7522,7 @@ function fdOpen(text) {
   FD.el.hidden = false; document.documentElement.classList.add("fd-open");
   fdBehind().forEach((e) => { e.inert = true; });
   const inp = document.getElementById("fd-q"); inp.value = text || "";
-  OVL.open("find", () => fdClose(false));
+  OVL.open("find", () => fdClose(true));
   inp.focus({ preventScroll: true }); /* in the press that opened it: a phone raises its keyboard */
   requestAnimationFrame(() => FD.el.classList.add("on"));
   fdChains().then(() => { if (FD.open) fdDraw(); });
@@ -7468,7 +7560,7 @@ function initFind() {
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); PLACE.ready(PLACE.pending); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); picWatch(document); initMotion(); initFit(); initFind(); PLACE.ready(PLACE.pending); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 if (!PRE && D.doc && D.doc.tool && typeof initAddress === "function") initAddress();
 if (!PRE) initDDSel();

@@ -1344,8 +1344,26 @@ def validate():
     require(not bad,'A chain pending listing states an age that goes false by itself (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
     require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
+    from build_site import site_all
+    bad=check_day_errors([v for vs in site_all()[4:] for v in vs])
+    require(not bad,'Two days for one check on a page (0.7.41):\n'+'\n'.join('  '+x for x in bad))
     require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
+
+def check_day_errors(views):
+    """0.7.41: a page says once when it was checked. Every day a page gives for a check of ours ("We checked on ...: no post-quantum plan",
+    "no explorer found (checked ...)", "As of ..., no public work found") is the day in its header, read from the views the pages are made of."""
+    from build_site import OWN_DAY, chain_date
+    out=[]
+    for v in views:
+        said=[('nothing_public',(v.get('nothing') or {}).get('checked'))]
+        if v['latest']['checked'] or v.get('nothing'):
+            said+=[('latest_step',v['latest']['date'])] if v['latest']['checked'] else []
+            said+=[('latest_step text',d) for l in ('en','zh') for d in OWN_DAY.findall(v['latest'][l] or '')]
+        said+=[('network.view_none',d) for l in ('en','zh') for d in OWN_DAY.findall((v['net']['block'].get('noview') or {}).get(l) or '')]
+        out+=[f"{v['id']}: its page says checked on {d} ({k}), its header {chain_date(v)}" for k,d in said if d and d!=chain_date(v)]
+    return out
+
 
 def ever_top_ids():
     """The chains that had a market-cap rank in a released version (archive/v/*/data/chains.json): one that dropped out of the
@@ -1477,6 +1495,6 @@ if __name__=='__main__':
         print(f'OK: every source on the updates pages of {args.site} is named by its title, not a file name')
         bad=major_errors(args.site)
         require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
-        print(f'OK: index.json, the home sentence and llms.txt count the same major chains')
+        print('OK: index.json, the home sentence and llms.txt count the same major chains')
     else:
         validate()

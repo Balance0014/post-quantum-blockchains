@@ -182,7 +182,9 @@ class Fresh(unittest.TestCase):
                 own = [r['date'] for r in v['steps'] if r.get('date')] + [t['date'] for t in v.get('timeline') or [] if t.get('date')]
                 # the source of a step to stage 3 can be a release: the day is then the testnet's own (Cronos 21 December, its release the 17th)
                 nets = [t['date'] for t in v.get('timeline') or [] if t.get('type') == 'testnet' and h['to'] == 3 and t.get('date') and t['date'] <= h['date']]
-                self.assertIn(S.event_day(v, h), days + nets if days else [d for d in own if d <= h['date']] + [h['date']])
+                # the page may date the step by an entry older than the one the change names (Kaspa: 15 November 2025, its change names a proposal of October 2026)
+                step = [r['date'] for r in v['steps'] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')]
+                self.assertIn(S.event_day(v, h), days + nets + [d for d in step if d < min(days)] if days else [d for d in own if d <= h['date']] + [h['date']])
                 seen += S.event_day(v, h) != h['date']
         self.assertGreater(seen, 5, 'the data still holds changes rated later than they happened')
         got = {(f['id'], f['to']): f['date'] for f in self.flash}

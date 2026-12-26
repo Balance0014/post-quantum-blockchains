@@ -768,7 +768,7 @@ test.describe('404 page', () => {
     expect(r.status()).toBe(404);
     const form = page.locator(`#nfq-${lang}`);
     await expect(form).toBeVisible();
-    await expect(form).toHaveValue('no such chain');
+    await expect(form).toHaveValue(''); // nothing near it: the box waits empty (0.7.41)
     // a word that matches several chains opens the table filtered by it
     await form.fill('dilithium');
     await form.press('Enter');
@@ -947,7 +947,7 @@ test.describe('Sharing and citing', () => {
     await page.goto(u(`chains/${c.id}/`));
     const fold = page.locator('#d-prog [data-fold][aria-expanded="false"]'); if (await fold.count()) await fold.first().click();
     const a = page.locator('#d-prog a.arc').first();
-    await expect(a).toHaveText(/^(Archived|存档) ↗$/);
+    await expect(a).toHaveText(/^(Archived|存档)\s↗$/);
     await expect(a).toHaveAttribute('href', /^https:\/\/web\.archive\.org\/web\/\d{14}\//);
     await expect(a).toHaveAttribute('title', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
     await expect(a).toHaveAttribute('aria-label', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
@@ -959,10 +959,16 @@ test.describe('Sharing and citing', () => {
     await page.locator('#vf-q').fill('v0.5-not-a-chart');
     await page.locator('#vf-f button[type=submit]').click();
     await expect(page.locator('#vf-m')).toBeVisible();
-    await page.locator('#vf-q').fill('v0.5-c03');
-    await page.locator('#vf-f button[type=submit]').click();
-    await expect(page).toHaveURL(/\/v\/0\.5\/#C03$/);
-    await expect(page.locator('#C03 img')).toBeVisible();
+    /* 0.7.41: what is printed on the image is an ID too: the word before it, the whole line, another dash, any case; a part of one says what is missing */
+    const say = async (t) => { await page.locator('#vf-q').fill(t); await page.locator('#vf-f button[type=submit]').click(); };
+    const bad = await page.locator('#vf-m').textContent();
+    for (const t of ['', 'C03']) { await say(t); await expect(page.locator('#vf-m')).toBeVisible(); expect(await page.locator('#vf-m').textContent()).not.toBe(bad); await expect(page.locator('#vf-m')).toHaveText(t ? /complete ID|完整的编号/ : /Enter the ID first|请先填编号/); }
+    for (const t of ['v0.5-c03', 'chart v0.5-C03', 'CHART V0.5-C03', 'ID: v0.5-C03', '图 v0.5-C03', '图号：v0.5-C03', '图号v0.5-C03', ' v0.5 – C03 ', '0.5 C03', 'Data as of 1 Dec 2026 · data version 0.5 · chart v0.5-C03 · free to use with credit']) {
+      await page.goto(u('verify/')); // the one before opened the archive
+      await say(t);
+      await expect(page, t).toHaveURL(/\/v\/0\.5\/#C03$/);
+      await expect(page.locator('#C03 img'), t).toBeVisible();
+    }
     // the page says once that these are the original files; the items do not repeat it
     await expect(page.locator('.arch > .note-small a')).toHaveCount(1);
     await expect(page.locator('#C03 .note-small')).toHaveCount(0);

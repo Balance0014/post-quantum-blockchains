@@ -106,7 +106,7 @@ def shoot(info, lang, png, size="og", wh=(W, H)):
     w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
     if (w, h) != wh:
         sys.exit("unexpected image size %dx%d" % (w, h))
-    if os.path.getsize(png) < 15000:  # an empty page: the card did not draw, or a text did not fit whole
+    if os.path.getsize(png) < 15000:  # an empty page: the card did not draw, a text did not fit whole, or two texts met (cards.js, meet)
         sys.exit("%s came out empty" % png)
     print("%s (%d KB)" % (png, os.path.getsize(png) // 1024))
 

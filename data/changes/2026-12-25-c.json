@@ -39,8 +39,8 @@
   {
    "chain": "stellar",
    "short": {
-    "en": "library not independently audited",
-    "zh": "所用代码库没有独立审计"
+    "en": "ML-DSA library: no independent audit",
+    "zh": "验签库没有独立审计"
    },
    "items": [
     {

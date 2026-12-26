@@ -283,6 +283,23 @@ test.describe('Overlays on a phone', () => {
     await expect(page.locator('.att-ctl [data-range="5y"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
+  // 0.7.41: the code to embed (chain, language, format) was back at its start when a reader came back from another page
+  test('/data/: the embed code keeps its chain, language and format when a reader leaves and comes back', async ({ page, u, lang }) => {
+    await page.goto(u('data/'));
+    const other = lang === 'zh' ? 'en' : 'zh', sel = page.locator('#emb-c'), v = await sel.locator('option').nth(3).getAttribute('value');
+    await sel.evaluate((s, x) => { s.value = x; s.dispatchEvent(new Event('change', { bubbles: true })); }, v); // the select or the site's own menu: tested in pickers-charts.spec.js
+    await page.locator(`[data-elang="${other}"]`).click();
+    await page.locator('[data-efmt="html"]').click();
+    const code = await page.locator('#emb-b').textContent();
+    expect(code).toContain(v);
+    await page.goto(u('method/'));
+    await page.goBack();
+    await expect(sel).toHaveValue(v);
+    await expect(page.locator(`[data-elang="${other}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-efmt="html"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.locator('#emb-b').textContent()).toBe(code);
+  });
+
   test('The share sheet closes on Back; closed another way it leaves nothing behind', async ({ page, u }) => {
     await page.goto(u('method/'));
     await page.goto(u('chains/bitcoin/'));

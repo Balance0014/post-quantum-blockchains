@@ -41,7 +41,7 @@
      },
      "p": {
       "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
-      "zh": "阶段 2 要求提案合并进提案库；打开的 PR 还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
+      "zh": "阶段 2 要求提案合并进提案库；打开的 PR 还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是让公钥在花钱之前不露出来，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
      }
     }
    ],
@@ -136,8 +136,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1) and is left out of post-quantum progress.",
-      "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1），也不计入「抗量子进展」。"
+      "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1). Its page lists it, but our count of post-quantum steps in the last 90 days leaves it out.",
+      "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1）。链页的「进展」里照样列出，只是不算进近 90 天的进展条数。"
      }
     }
    ],
@@ -326,8 +326,8 @@
     "zh": "2026-11-30 的格密码论文，会不会让 ML-DSA 链失效？"
    },
    "tl": {
-    "en": "The papers change no stage and no NIST status.",
-    "zh": "这些论文不改变任何阶段，也不改变 NIST 状态。"
+    "en": "Not now: the authors call them impractical against ML-DSA. Stages and NIST status stay.",
+    "zh": "目前不会：作者写明，拿来对付 ML-DSA 不实用。阶段和 NIST 状态不变。"
    },
    "body": [
     {

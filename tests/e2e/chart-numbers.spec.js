@@ -28,5 +28,7 @@ test('The milestones and the chart Share texts agree with the data, in both lang
   const t = yrs[1];
   expect(t).toContain(String(y0)); expect(t).toContain(busyYear); expect(t).toContain(String(busy));
   // every chart text of the two pages keeps one count of live chains: no other count of "blockchains" next to these
-  expect(first(ms['sh-fig-months'])).toContain(String(RAW.length));
+  // 0.7.41: "141 steps by 115 blockchains" named the 115 listed chains; the steps are of the chains that have one
+  const steps = RAW.flatMap((c) => c.milestones.filter((t) => ['proposal', 'testnet', 'mainnet'].includes(t.type) && /^\d{4}-\d{2}/.test(t.date || '') && !t.checked && t.progress !== false).map(() => c.id));
+  expect(first(ms['sh-fig-months']), 'sh-fig-months').toMatch(new RegExp(`(^|\\D)${new Set(steps).size}\\D`));
 });

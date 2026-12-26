@@ -106,12 +106,12 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(nm(v), card)
                 self.assertNotIn('Counting all' if lang == 'en' else '全部', card, 'the home card is one sentence and the names')
                 if lang == 'en':
-                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:'), card)
+                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:'), card)
                 else:
-                    self.assertTrue(card.startswith(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
+                    self.assertTrue(card.startswith(f'需要升级的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
                     continue  # llms.txt is English
                 a = next(x for x in llms.split('\n') if x.startswith('- How many major chains can use post-quantum signatures today? '))
-                self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
+                self.assertIn(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:', a)
                 self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
                 self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
                 for v in usable:
@@ -140,7 +140,7 @@ class SearchAnswers(unittest.TestCase):
                     a = q['acceptedAnswer']['text']
                     self.assertIn(a, shown_lines(re.search(r'<h2>' + re.escape(q['name']) + r'</h2>\s*<div class="hs-b">(.*?)</div>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang, tight=True))
                     if c['stage']:  # stage 0 says that no public plan has been found instead
-                        self.assertIn(f"stage {c['stage']}", a)
+                        self.assertRegex(a, rf"stage (?:stays at )?{c['stage']} ?\(|stage {c['stage']}\b")
                     else:
                         self.assertIn('no public plan found', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
@@ -152,6 +152,13 @@ class SearchAnswers(unittest.TestCase):
         page = shown(read(self.site, 'chains/stellar'))
         self.assertIn("Ordinary transfers on Stellar's mainnet have no post-quantum signature yet", page)
         self.assertNotIn("No post-quantum signature on Stellar's mainnet", page)
+
+    def test_a_chain_that_says_it_is_live_and_could_not_be_confirmed_gets_neither_yes_nor_no(self):
+        # Canton, 12-26: the first sentence said "reports it live", this answer said its mainnet has none
+        page = shown(read(self.site, 'chains/canton-network'))
+        self.assertIn('Canton reports post-quantum signatures live on mainnet since 19 Dec 2026.', page)
+        self.assertIn('We could not confirm it, so the stage stays at 1 (Research).', page)
+        self.assertNotIn("Ordinary transfers on Canton Network's mainnet have no", page)
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))

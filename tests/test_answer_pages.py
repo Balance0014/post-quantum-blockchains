@@ -119,7 +119,7 @@ class AnswerPages(unittest.TestCase):
                             self.assertTrue((self.site / rel / 'index.html').is_file(), it['url'])
 
     def test_list_page_numbers(self):
-        use, d5, d4, total = self.n[4] + self.n[5], self.n[5], self.n[4], len(self.chains)
+        use, d5, total = self.n[4] + self.n[5], self.n[5], len(self.chains)
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-resistant-blockchains')
@@ -178,12 +178,17 @@ class AnswerPages(unittest.TestCase):
         ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std' and not r.get('conformance')
         dil = lambda r: ('dilithium' in r['scheme'].lower() or 'ml-dsa' in r['scheme'].lower()) and not ml(r)
         live_roles = ('default', 'selectable', 'validators')
+        # 0.7.41: the groups agree with the chains' own pages. Canton (stage 1) stood under "on a testnet only"; Aptos stood under "planned" though its
+        # page has ML-DSA-44 on its developer network since 24 December
+        own_testnet = lambda c: c['stage'] >= 3 or STEPS.contract_checks(c['stage'], way.get(c['id'], {})) == 'testnet'
+        named_on_testnet = lambda c: any(re.search(r'\b(?:has|on|with) ML-DSA', x) and not re.search(r'\b(?:no|not)\b', x, re.I) for m in c['milestones'] if m['type'] == 'testnet' and m.get('pq') != 'none' for x in re.split(r'(?<=[.;:])\s', m['name']))
+        way = STEPS.load()['chains']
         want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'dilithium-family': set()}
         for c in self.chains:
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
                 want['mainnet'].add(c['id'])
-            elif any(ml(r) and r['role'] == 'testnet' for r in rs):
+            elif any(ml(r) and r['role'] == 'testnet' for r in rs) and own_testnet(c) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
                 want['testnet'].add(c['id'])
             elif any(ml(r) for r in rs):
                 want['proposals'].add(c['id'])
@@ -209,14 +214,14 @@ class AnswerPages(unittest.TestCase):
                 lede = self.lede(h)
                 if lang == 'en':
                     self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
-                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a testnet; on {P}, it is proposed, in research or only verified.', lede)
+                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a test network; on {P}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them).', lede)
                     if D:
-                        self.assertIn(f'Another {D} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
+                        self.assertIn(f'{D} more, not counted in the {n}, sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
                 else:
                     self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {n} 条在用或提议用 ML-DSA'), lede)
-                    self.assertIn(f'其中 {L} 条的持币人今天能在主网上用 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段或只做验证。', lede)
+                    self.assertIn(f'其中 {L} 条的持币人今天能在主网上用 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段，或只能验这种签名（持币人不能用它签）。', lede)
                     if D:
-                        self.assertIn(f'另有 {D} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。', lede)
+                        self.assertIn(f'另有 {D} 条（不在这 {n} 条里）在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。', lede)
                 self.assertIn(f'{n} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)))
                 for sec, ids in want.items():
                     if not ids:

@@ -61,6 +61,25 @@ With one version a day, from sizes measured on 23 December 2026:
 This counts the archive only: the rest of the site grows with the number of chains and pages. A checkout grows faster than
 the repository, because it holds every file in full: 2.2 MB for each version, 0.8 GB a year.
 
+### The whole site
+
+Measured on the site deployed on 25 December 2026 (data version 0.7.38), unpacked:
+
+| Part | Size | What a release adds |
+|---|---|---|
+| Pages, without those of `/v/` | 183 MB | its own update page, and what is new on the others |
+| The archive, `/v/` (41 versions) | 160 MB | 2 KB; its charts too for the first version of a month |
+| Preview cards published on 10 December, six folders `/og/<fingerprint>/` | 139 MB | nothing: copies of today's cards, kept until 9 January 2027 (`data/og-published.json`) |
+| Preview cards of the pages, `/og/en/` and `/og/zh/` | 58 MB | the two of its update page |
+| Everything else: ready-made images, data files, charts, scripts | 20 MB | little |
+| **The whole site** | **560 MB** | |
+
+- **The archive cannot be smaller at the same addresses with the same bytes.** GitHub Pages stores one file for each address and takes no links
+  or redirects, and of the 160 MB only 0.3 MB is in files that are the same as another.
+- **From 0.7.33 to 0.7.38 a release added 1.6 MB, none of it to the archive.** The largest part was its update page, `/changes/<day>/`: it carried
+  the data of every earlier update, 0.8 MB in the two languages and more with each release. From 0.7.41 it carries its own only
+  (`issue_row` in `scripts/build_site.py`; `tests/test_changes_page.py` checks it), which also took 9 MB off the pages already there.
+
 ## The pictures of versions up to 0.7.32
 
 - Versions up to 0.7.30 are stored in the repository as full-colour PNGs (0.7.2 and earlier already with a palette). The

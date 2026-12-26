@@ -101,8 +101,8 @@
     "zh": "ML-DSA（Dilithium）"
    },
    "def": {
-    "en": "A lattice-based signature NIST made a standard in 2024 (FIPS 204), developed from CRYSTALS-Dilithium.",
-    "zh": "NIST 2024 年定为正式标准（FIPS 204）的格密码签名，由 CRYSTALS-Dilithium 演变而来。"
+    "en": "A lattice-based signature NIST made a standard in 2024 (FIPS 204), developed from CRYSTALS-Dilithium. Older Dilithium versions are not this standard.",
+    "zh": "NIST 2024 年定为正式标准（FIPS 204）的格密码签名，由 CRYSTALS-Dilithium 演变而来。旧版 Dilithium 不是这个标准。"
    },
    "match": {
     "en": [

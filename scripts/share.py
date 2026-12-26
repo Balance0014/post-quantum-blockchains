@@ -18,6 +18,7 @@ from pathlib import Path
 import answer as ANS
 import attention
 import steps as STEPS
+from sig_scatter import proof_only
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -62,8 +63,8 @@ def event_date(v, h):
     if t and t.get('type') != 'testnet' and h['to'] == 3 and (h.get('from') or 0) < 3 and step and step <= h['date'] and any(
             m.get('type') == 'testnet' and m.get('date') == step for m in v.get('timeline') or []):
         return step  # the source is a release, the step is the network: Cronos 17 and 21 December, Zcash 15 and 11
-    if t:
-        return t['date']
+    if t:  # the source names one entry; where the page dates the step by an earlier one, the step was reached that day
+        return min(t['date'], step) if step and h.get('from') is not None and h['to'] > h['from'] else t['date']
     if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
         return None
     if step and step <= h['date']:
@@ -231,7 +232,7 @@ def use_of(v):
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
 # a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
 # source, kept out of the share image and texts, which have no room for that
-FIG_PCT = re.compile(r'^[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts)$')
+FIG_PCT = re.compile(r'^[\d.]+% of (?:spendable [A-Z]{2,6}|[A-Z]{2,6} held in accounts(?:, public key on chain)?)$')
 
 
 def expo_of(v, lang):
@@ -269,6 +270,8 @@ def mini(v, lang):
         c['tk'] = test_kind(v, lang)
     if nobody_holds(v):
         c['nc'] = 1
+    if proof_only(v):  # a proof in place of a signature: no text says that it signs (say.js)
+        c['pf'] = 1
     if v.get('cchk'):  # steps.py contract_checks: said beside "Proposal" (say.js contractLine)
         c['cc'] = v['cchk']
     x = expo_of(v, lang)
@@ -574,7 +577,7 @@ def _facts(lang, rel, d, ctx):
     and what only the drawing needs (which icons, the bars), added for the link-preview job."""
     views, page = ctx['views'], d['page']
     by = {v['id']: v for v in views}
-    n, t20 = len(views), top20(views)
+    n = len(views)
     m = lambda v: mini(v, lang)
     # 0.7.14: the home card counts the same major chains as the page it links to (6 of 69), not the 20 largest of any kind
     maj = majors(views)
@@ -613,7 +616,18 @@ def _facts(lang, rel, d, ctx):
         ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain pending listing has no card icon
         # 0.7.32: the picture and the text say what changed, chain by chain (issue_rows), never only how many chains did
         rows = issue_rows(c, d.get('names') or {}, by, lang)
-        return {'t': 'iss', 'd': c['date'], 'v': c.get('version', ''), 'n': len(rows), 'rows': rows[:ISSUE_MAX]}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day; the data version tells their texts apart
+        return {'t': 'iss', 'd': c.get('day') or c['date'], 'v': c.get('version', ''), 'n': len(rows), 'rows': rows[:ISSUE_MAX]}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day; the data version tells their texts apart
+    if page == 'changes' and d.get('month'):
+        # 0.7.41: a month's page tells of its own month (October's told of 24 December): how many chains and entries it holds, and its
+        # strongest step (the order of the stream's kinds: mainnet first), of the largest chain that has it
+        ids = [i for i in dict.fromkeys(i for e in d['stream'] for i in e.get('ids') or [e['id']]) if i in by]
+        ids.sort(key=lambda i: by[i]['rank'] or 999)
+        order = ('mainnet', 'testnet', 'wallet', 'code', 'proposal', 'research')  # build_site.STREAM_TYPES without other people's work
+        steps = [(order.index(t['type']), by[i]['rank'] or 999, i, t) for i in ids for t in by[i]['timeline']
+                 if (t.get('date') or '').startswith(d['month']) and len(t['date']) == 10 and t['date'] <= ctx['asof'] and t.get('news') and t.get('url') and not t.get('np') and t['type'] in order]
+        top = min(steps, key=lambda x: x[:3], default=None)
+        return {'t': 'chm', 'm': d['month'], 'n': len(ids), 'k': len(d['stream']), **({'so': 1} if d['month'] == ctx['asof'][:7] else {}),
+                **({'lt': {'d': top[3]['date'], 'en': top[3]['news']['en'], 'zh': top[3]['news']['zh'], 'n': m(by[top[2]])['n']}} if top else {})}, {'ids': ids[:GRID_MAX]}
     if page == 'changes':
         # the image maker's figure for the last 30 days (n=up30) is this count: one function, one number
         ids = [i for i in dict.fromkeys(x['id'] for x in ctx['stage90']) if i in by and up30(by[i], ctx['asof'])]
@@ -682,7 +696,7 @@ def _day(d, lang):
 
 
 def chain_mini(v, lang):
-    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}), **({'nc': 1} if nobody_holds(v) else {})}
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category'], **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}), **({'nc': 1} if nobody_holds(v) else {}), **({'pf': 1} if proof_only(v) else {})}
     if v.get('ticker'):
         c['k'] = v['ticker']
     return c

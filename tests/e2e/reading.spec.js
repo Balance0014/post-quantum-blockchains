@@ -151,3 +151,57 @@ test('No sideways scroll on a page with contents, 320 to 1920 px', async ({ page
     }
   }
 });
+
+// 0.7.41: the widths used to be measured with every fold shut, so what only a fold holds ran off a phone unseen (the designers' labels, a
+// table of changes, links on the method page). Every fold and "show more" is opened first, then everything is held to its column.
+const wide = () => {
+  const skip = 'nav.toc, .anchor, .term.i, td a, th a, .menu, .att-menu, .moref, .share, .ddsel, .ng, #pop, .totop, #fd';
+  document.querySelectorAll('main details').forEach((d) => { if (!d.closest(skip)) d.open = true; });
+  document.querySelectorAll('main button[aria-expanded="false"]:not([aria-haspopup]):not([role=combobox])').forEach((b) => { if (!b.closest(skip) && b.getClientRects().length) b.click(); });
+  const d = document.documentElement, W = d.clientWidth, out = [];
+  if (d.scrollWidth > W) { // say which one: a part under 2 px out, or the unseen finger area of a link, is not in the list below
+    const far = []; for (const e of document.querySelectorAll('body *')) { if (!e.checkVisibility()) continue; const r = e.getBoundingClientRect(); if (r.right > W + 0.2) far.push([r.right, e, '']); for (const q of ['::before', '::after']) { const s = getComputedStyle(e, q), x = r.right - parseFloat(s.right); if (!/none|normal/.test(s.content) && s.position === 'absolute' && x > W + 0.2) far.push([x, e, q]); } }
+    out.push(`the page is ${d.scrollWidth} px wide in ${W}: ${far.sort((a, b) => b[0] - a[0]).slice(0, 3).map(([x, e, q]) => `${e.tagName.toLowerCase()}.${e.getAttribute('class')}${q} "${e.textContent.trim().slice(0, 24)}" to ${x.toFixed(1)}`).join(', ')}`);
+  }
+  for (const e of document.querySelectorAll('main *')) {
+    if (e.closest(skip) || (e.closest('svg') && e.tagName !== 'svg') || !e.checkVisibility({ visibilityProperty: true })) continue;
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    let box = e.parentElement; while (box.tagName !== 'MAIN' && !(box.matches('.card, .fig, .dcard, details, article, section, .page') && box.getClientRects().length)) box = box.parentElement;
+    let held = false; for (let p = e; p && p !== box; p = p.parentElement) { const s = getComputedStyle(p); if ((p !== e && s.overflowX !== 'visible') || /fixed|absolute/.test(s.position)) { held = true; break; } }
+    const c = box.getBoundingClientRect(), by = Math.round(Math.max(r.right - Math.min(c.right, W), Math.max(c.left, 0) - r.left));
+    if (!held && by > 1) out.push(`${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${e.textContent.trim().slice(0, 30)}" out by ${by}`);
+  }
+  return out.slice(0, 6);
+};
+const WIDE = ['', 'method/', 'designers/', 'changes/', 'changes/2026-12-25/', 'attention/', 'x/', 'chains/bitcoin/', 'chains/qbit/', 'chains/neptune-privacy/', 'chains/blazar-bot-chain/', 'ml-dsa/', 'official/', 'milestones/', 'data/'];
+test('With every fold open, nothing sticks out of its column at 320, 360 and 390 px', async ({ page, u, phone }) => {
+  test.skip(!phone, 'phone widths');
+  test.setTimeout(360000);
+  const bad = [];
+  for (const p of WIDE) {
+    await page.setViewportSize({ width: 320, height: 800 });
+    const res = await page.goto(u(p)); if (res && res.status() === 404) continue; // a chain that has since been listed or moved
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    for (const w of [320, 360, 390]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.evaluate(wide); // opens what is shut; measured once the layout has settled
+      await page.waitForTimeout(150);
+      let out = await page.evaluate(wide);
+      for (let k = 0; k < 6 && out.length; k++) { await page.waitForTimeout(250); out = await page.evaluate(wide); } // on a busy machine the layout settles later; a real overflow stays
+      if (out.length) bad.push(`/${p} at ${w}: ${out.join(' | ')}`);
+    }
+  }
+  expect(bad).toEqual([]);
+});
+
+test('The scale menu of the attention chart: its choices are a finger wide and on the screen', async ({ page, u, phone }) => {
+  test.skip(!phone, 'the narrow screen is where they shrank');
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(u('attention/'));
+  await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const m = page.locator('#app details.att-menu').first();
+  await m.locator('summary').click();
+  const bs = await m.locator('.att-menu-b button').evaluateAll((es) => es.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.width, r.right]; }));
+  expect(bs.length).toBeGreaterThan(1);
+  for (const [left, width, right] of bs) { expect(width).toBeGreaterThanOrEqual(44); expect(left).toBeGreaterThanOrEqual(0); expect(right).toBeLessThanOrEqual(320); }
+});

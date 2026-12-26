@@ -2,32 +2,32 @@
  "slug": "quantum-address-check",
  "group": "research",
  "foot": "data",
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "tool": "address",
  "nav": {
   "en": "Quantum address check",
   "zh": "地址公钥自查"
  },
  "title": {
-  "en": "Is my Bitcoin or Ethereum address exposed to quantum computers?",
-  "zh": "我的比特币、以太坊地址暴露公钥了吗？"
+  "en": "Quantum address checker: is my wallet's public key exposed?",
+  "zh": "量子风险自查：我的钱包地址公开公钥了吗？"
  },
  "desc": {
-  "en": "Paste a Bitcoin or Ethereum address to see whether its public key is already on chain, what that means and what to do. No sign-up, no seed phrase; we never receive the address.",
-  "zh": "粘贴比特币或以太坊地址，看它的公钥是否已经公开在链上、这意味着什么、能做什么。不用注册，不要助记词，本站收不到你的地址。"
+  "en": "Paste a Bitcoin, Ethereum, Solana, XRP, TRON, Dogecoin or TON address to see if its public key is already on chain. No sign-up and no seed phrase.",
+  "zh": "粘贴比特币、以太坊、Solana、XRP、波场、狗狗币或 TON 地址，看公钥是否已公开在链上，以及这条链能不能换抗量子签名。不用注册，不要助记词。"
  },
  "lede": {
-  "en": "An address is exposed to a future quantum computer once its public key is on chain. For Bitcoin that is after the first spend, or from the start if the address begins with bc1p; for Ethereum, after the first transaction it sends. No publicly known quantum computer can work out a private key from a public one today.",
-  "zh": "公钥一旦公开在链上，这个地址就暴露给了将来的量子计算机。比特币地址花过第一笔就会公开公钥，bc1p 开头的从一开始就公开；以太坊地址发出第一笔交易后公开。目前已知的量子计算机，都还不能靠公开的公钥算出私钥。"
+  "en": "A future quantum computer would start from your public key. On Bitcoin, Ethereum, XRP and TRON it goes on chain when you first send. On Solana, Stellar and Kaspa the address itself is the key, so it is public from the start. No publicly known quantum computer can work out a private key from a public one today.",
+  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币、以太坊、XRP、波场，第一次转出时公钥才上链；Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
  },
  "ui": {
   "label": {
-   "en": "Bitcoin or Ethereum address",
-   "zh": "比特币或以太坊地址"
+   "en": "Wallet address",
+   "zh": "钱包地址"
   },
   "ph": {
-   "en": "1…, 3…, bc1… or 0x…",
-   "zh": "1…、3…、bc1… 或 0x…"
+   "en": "bc1…, 0x…, r…, T…",
+   "zh": "bc1…、0x…、r…、T…"
   },
   "go": {
    "en": "Check",
@@ -38,8 +38,12 @@
    "zh": "不要粘贴助记词或私钥，这里用不到。"
   },
   "who": {
-   "en": "Pressing Check sends the address from your browser to public services, never to us. Bitcoin: mempool.space and blockstream.info. Ethereum: PublicNode and Pocket Network.",
-   "zh": "点「查询」后，你的浏览器会把地址直接发给公开的查询服务，不经过本站。比特币：mempool.space、blockstream.info。以太坊：PublicNode、Pocket Network。"
+   "en": "Your browser asks the public services for that chain directly. The address never reaches us.",
+   "zh": "你的浏览器直接去问那条链的公开查询服务，地址不经过本站。"
+  },
+  "whol": {
+   "en": "Who receives it",
+   "zh": "会发给谁"
   },
   "nojs": {
    "en": "The check needs JavaScript. Without it, the list below tells you by the type of address.",
@@ -53,26 +57,66 @@
    "en": "Still waiting for an answer…",
    "zh": "还在等查询服务回应…"
   },
+  "slowdash": {
+   "en": "Dash’s service takes one question every ten seconds, so this can need half a minute…",
+   "zh": "达世币的查询服务每十秒只回答一个问题，可能要等半分钟…"
+  },
   "v": {
    "yes": {
     "en": "Public key is visible on chain",
     "zh": "公钥已经公开在链上"
    },
+   "self": {
+    "en": "Public key is visible: the address holds it",
+    "zh": "公钥是公开的：地址里就有"
+   },
+   "selfsub": {
+    "en": "Public key is visible if this is an ordinary account",
+    "zh": "只要是普通账户，公钥就是公开的"
+   },
    "no": {
     "en": "Public key not visible in what we checked",
     "zh": "查过的范围里，没有看到公钥"
    },
+   "early": {
+    "en": "Not seen, but payments from 2009–2010 may have shown it",
+    "zh": "没有看到；但 2009–2010 年收过币的，可能已经公开"
+   },
+   "rule": {
+    "en": "Public key is visible if it has ever sent",
+    "zh": "只要转出过，公钥就已经公开"
+   },
+   "ruleyes": {
+    "en": "Hedera accounts keep their public key on record",
+    "zh": "Hedera 账户的公钥，一般就在公开记录里"
+   },
    "contract": {
     "en": "A contract has no public key of its own",
     "zh": "合约账户本身没有公钥"
+   },
+   "prog": {
+    "en": "Nobody has a private key for this address",
+    "zh": "没有人有这个地址的私钥"
+   },
+   "hash": {
+    "en": "This address does not contain a public key",
+    "zh": "这个地址里没有公钥"
+   },
+   "pq": {
+    "en": "This address uses post-quantum signatures",
+    "zh": "这个地址用的就是抗量子签名"
    },
    "nokey": {
     "en": "No public key found in its script",
     "zh": "它的脚本里没有找到公钥"
    },
    "unread": {
-    "en": "Its script is public; we could not read the keys",
-    "zh": "脚本已经公开，但没能读出里面的公钥"
+    "en": "Its script is public; we did not read the keys",
+    "zh": "脚本已经公开，但没有读出里面的公钥"
+   },
+   "unsure": {
+    "en": "Could not find out whether the key is visible",
+    "zh": "没查到：不能确定公钥有没有公开"
    },
    "down": {
     "en": "Could not check this address",
@@ -101,12 +145,16 @@
     "zh": "这个地址花过币，它的脚本随之公开，里面能读到 {keys} 个公钥。"
    },
    "tap": {
-    "en": "An address that starts with bc1p is itself a public key. Anyone who has the address has the key, spent from or not.",
-    "zh": "bc1p 开头的地址本身就是公钥。有没有花过都一样，谁有这个地址，谁就有公钥。"
+    "en": "An address that starts with {pre} is itself a public key. Anyone who has the address has the key, spent from or not.",
+    "zh": "{pre} 开头的地址本身就是公钥。有没有花过都一样，谁有这个地址，谁就有公钥。"
    },
    "p2pk": {
     "en": "Nothing has been spent from this address, but an early type of payment to it wrote the full public key on chain, in block {b}.",
     "zh": "这个地址没有花过币，但区块 {b} 里有一笔早期类型的付款，把完整的公钥写在了链上。"
+   },
+   "p2pks": {
+    "en": "A type of payment common in 2009 and 2010 wrote the full public key of this address on chain.",
+    "zh": "这个地址收过 2009、2010 年常见的一种付款，那种付款把完整的公钥写在了链上。"
    },
    "twin": {
     "en": "This address has not been spent from, but the same key has: its {form} address was spent from, which made the key public.",
@@ -124,6 +172,34 @@
     "en": "This account has sent transactions ({n} so far). Its public key can be worked out from the signature on any one of them.",
     "zh": "这个账户发过交易（目前 {n} 笔），从其中任何一笔的签名都能算出公钥。"
    },
+   "out": {
+    "en": "This account has sent a transaction, and that is what shows its public key.",
+    "zh": "这个账户发过交易，公钥随之公开。"
+   },
+   "stored": {
+    "en": "{c} keeps this account’s public key where anyone can read it.",
+    "zh": "{c} 把这个账户的公钥存在链上，谁都能读到。"
+   },
+   "selfsub": {
+    "en": "An ordinary {c} address is its public key. Anyone who has the address has the key, used or not.",
+    "zh": "{c} 的普通地址本身就是公钥。有没有用过都一样，谁有地址，谁就有公钥。"
+   },
+   "self": {
+    "en": "On {c} the address itself holds the public key. Anyone who has the address has the key, used or not.",
+    "zh": "在 {c} 上，地址本身就是公钥。有没有用过都一样，谁有地址，谁就有公钥。"
+   },
+   "handed": {
+    "en": "This account’s own public key is visible, but another key signs for it now. Check that address too.",
+    "zh": "这个账户自己的公钥已经公开，但现在改由另一把密钥签名。请把那个地址也查一下。"
+   },
+   "rekey": {
+    "en": "This account has changed its key, which takes a signed transaction, so its first public key is visible. We did not check what the new key is.",
+    "zh": "这个账户换过密钥，换的时候要签名，所以最初的公钥已经公开。新密钥是什么类型，本页没有查。"
+   },
+   "members": {
+    "en": "This is a multisig account that has signed, so its members’ public keys are visible.",
+    "zh": "这是一个签过名的多签账户，成员的公钥已经公开。"
+   },
    "deleg": {
     "en": "This account has signed on chain and delegates to a contract (EIP-7702). Its original key still controls it, and that public key can be worked out from its signatures.",
     "zh": "这个账户在链上签过名，并且委托给了一个合约（EIP-7702）。原来的私钥仍然能控制它，从签名就能算出公钥。"
@@ -135,6 +211,10 @@
    "contract": {
     "en": "This address is a smart contract, so its code decides who can move what it holds. If it is your smart wallet, check the owner addresses that control it.",
     "zh": "这个地址是智能合约，由代码决定谁能动用里面的资产。如果它是你的智能钱包，请改查控制它的所有者地址。"
+   },
+   "code": {
+    "en": "This address is a smart contract. Its code decides who can move what it holds.",
+    "zh": "这个地址是智能合约，由代码决定谁能动用里面的资产。"
    },
    "netcode": {
     "en": "Nothing has been sent from it on Ethereum, and on {net} the same address is a smart contract. If it is your smart wallet, check the owner addresses that control it.",
@@ -148,17 +228,29 @@
     "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. We could not read this one just now.",
     "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。这次没能读出来。"
    },
-   "btcold": {
-    "en": "The sources list no spend from this address. Spending is what usually puts the key on chain.",
-    "zh": "查询服务里没有这个地址花币的记录。公钥通常是在花币时上链的。"
+   "unreads": {
+    "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. This page does not read scripts on {c}.",
+    "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。{c} 的脚本，本页不读。"
    },
-   "btcno": {
-    "en": "Nothing has been spent from this address, so it has not published its key on Bitcoin.",
-    "zh": "这个地址没有花过币，所以没有在比特币链上公开过公钥。"
+   "early": {
+    "en": "Nothing has been spent from it. Early payments could write the full key on chain, and the service that lists them did not answer.",
+    "zh": "这个地址没有花过币。但早期有一类付款会把完整公钥写在链上，能查这类付款的服务这次没有回应。"
+   },
+   "utxono": {
+    "en": "Nothing has been spent from this address, so it has not published its key on {c}.",
+    "zh": "这个地址没有花过币，所以没有在 {c} 上公开过公钥。"
    },
    "unused": {
-    "en": "The sources list no payments to or from this address.",
-    "zh": "查询服务里没有这个地址的收付款记录。"
+    "en": "No payment to or from this address is on record.",
+    "zh": "没有查到这个地址的收付款记录。"
+   },
+   "acct": {
+    "en": "This account has sent nothing, so it has not published its key on {c}.",
+    "zh": "这个账户没有发过交易，所以没有在 {c} 上公开过公钥。"
+   },
+   "acct0": {
+    "en": "{c} has no record of this address.",
+    "zh": "{c} 上没有这个地址的记录。"
    },
    "ethno": {
     "en": "This account has sent nothing on Ethereum, nor on {nets}.",
@@ -167,6 +259,62 @@
    "ethno1": {
     "en": "This account has sent nothing on Ethereum.",
     "zh": "这个账户在以太坊上没有发过交易。"
+   },
+   "prog": {
+    "en": "It belongs to a program or to the network itself, not to a wallet.",
+    "zh": "它归程序或网络本身管，不是谁的钱包。"
+   },
+   "progsol": {
+    "en": "This is a program’s address, such as a token account. Check your wallet’s own address, the one you receive on.",
+    "zh": "这是程序的地址，比如代币账户。请改查你钱包自己的收款地址。"
+   },
+   "burn": {
+    "en": "Coins sent here cannot be moved again. It is not a wallet.",
+    "zh": "转到这里的币再也动不了，它不是谁的钱包。"
+   },
+   "hash": {
+    "en": "It stands for something else: often an ECDSA account, a multisig or a proxy. An ECDSA key shows with its first transaction.",
+    "zh": "它代表别的东西，常见的是 ECDSA 账户、多签或代理。ECDSA 账户发出第一笔交易时公开公钥。"
+   },
+   "hashtao": {
+    "en": "It may be a post-quantum wallet, an ECDSA account or a multisig. The address alone does not say which.",
+    "zh": "它可能是抗量子钱包、ECDSA 账户或多签，只看地址分不出是哪一种。"
+   },
+   "hashalgo": {
+    "en": "It belongs to an app, a multisig, or an account whose key is not in the address. That key shows with its first transaction.",
+    "zh": "它属于应用、多签，或者公钥不在地址里的账户。那把公钥在发出第一笔交易时公开。"
+   },
+   "scr": {
+    "en": "It stands for a script. The keys in a script become visible when it is first spent from.",
+    "zh": "它代表一段脚本。第一次从它转出时，脚本里的公钥才会公开。"
+   },
+   "pq": {
+    "en": "{c} has used post-quantum signatures from the start.",
+    "zh": "{c} 这条链本来就用抗量子签名。"
+   },
+   "pqacct": {
+    "en": "Algorand’s records show that this account signs with Falcon, a post-quantum scheme.",
+    "zh": "Algorand 的记录显示，这个账户用抗量子的 Falcon 签名。"
+   },
+   "tz5": {
+    "en": "tz5… addresses are for ML-DSA-44, a post-quantum scheme that Tezos mainnet has not switched on.",
+    "zh": "tz5… 地址用于抗量子的 ML-DSA-44，Tezos 主网还没有启用。"
+   },
+   "rule": {
+    "en": "We found no public service to look this up on {c}, so this is the rule, not a finding. Receiving alone does not show the key.",
+    "zh": "{c} 没有本页能用的公开查询服务，所以这里只讲规则，没有查过这个地址。只收款不会公开公钥。"
+   },
+   "own": {
+    "en": "We did not check {c}. If this wallet has ever sent there, its public key is already visible.",
+    "zh": "我们没有查 {c}。这个钱包只要在那边转出过，公钥就已经公开。"
+   },
+   "ruleyes": {
+    "en": "Hedera keeps each account’s public key in its public record. This is the rule; we did not look the account up.",
+    "zh": "Hedera 把每个账户的公钥存在公开记录里。这里只讲规则，没有查过这个账户。"
+   },
+   "unsure": {
+    "en": "Aptos counts no transactions from it, but some kinds are not counted. If you have ever sent from it, the key is visible.",
+    "zh": "Aptos 没有记到它发过交易，但有一类交易不计数。只要你从它转出过，公钥就已经公开。"
    },
    "down": {
     "en": "This says nothing about your address. Wait a minute, then try again.",
@@ -177,44 +325,72 @@
     "zh": "两个来源对这个地址的说法不一样，可能刚刚发生变化。请过一分钟再试。"
    }
   },
-  "form": {
-   "p2pkh": {
-    "en": "1…",
-    "zh": "1… 开头的"
+  "maybe": {
+   "sol": {
+    "en": "A token account can look the same. Check the wallet address you receive on.",
+    "zh": "代币账户可能长得一样，请用你钱包的收款地址来查。"
    },
-   "p2wpkh": {
-    "en": "bc1q…",
-    "zh": "bc1q… 开头的"
+   "dot": {
+    "en": "An ECDSA, multisig or proxy account can look the same. Its address holds no public key.",
+    "zh": "ECDSA、多签和代理账户可能长得一样，它们的地址里没有公钥。"
    },
-   "p2sh": {
-    "en": "3…",
-    "zh": "3… 开头的"
+   "tao": {
+    "en": "We did not look it up. Multisig, proxy and rotating-key accounts can look the same, and so does one that added a post-quantum key.",
+    "zh": "这里没有查链。多签、代理、轮换密钥的账户可能长得一样，加过抗量子密钥的也看不出来。"
+   },
+   "algo": {
+    "en": "An app or multisig that has never signed can look the same.",
+    "zh": "从没签过名的应用账户、多签账户可能长得一样。"
+   },
+   "hbar": {
+    "en": "A contract, or an account that has only received since its first deposit, may have no key on record.",
+    "zh": "合约账户，或靠第一笔入账自动生成、还没转出过的账户，记录里可能没有公钥。"
    }
   },
-  "mean": {
-   "en": "What it means",
-   "zh": "这意味着什么"
+  "q": {
+   "can": {
+    "en": "Can {c} switch to post-quantum signatures?",
+    "zh": "{c} 能换成抗量子签名了吗？"
+   },
+   "stage": {
+    "en": "Stage {s}",
+    "zh": "阶段 {s}"
+   },
+   "today": {
+    "en": "Do I need to do anything today?",
+    "zh": "今天要不要动？"
+   }
+  },
+  "today": {
+   "b": {
+    "en": "No.",
+    "zh": "不用。"
+   },
+   "yes": {
+    "en": "It already uses them.",
+    "zh": "它本来就在用。"
+   }
+  },
+  "scam": {
+   "en": "Anyone who sends a link or asks for your recovery phrase to \"migrate\" your coins is most likely a scammer. For the project’s real advice, go to its own site or wallet.",
+   "zh": "有人发链接或要助记词，让你「迁移」资产，多半是骗局。官方有没有建议，只看它的官网和钱包。"
   },
   "m": {
-   "unread": {
-    "en": "Until you have checked, treat its public key as visible.",
-    "zh": "确认之前，请当作公钥已经公开来看待。"
-   },
    "yes": {
     "en": "A future quantum computer strong enough to work out private keys could start from this key. No publicly known one can today.",
     "zh": "将来足够强的量子计算机，可以从这个公钥推算私钥。目前已知的量子计算机都还做不到。"
    },
-   "empty": {
-    "en": "Nothing is on this address now, so there is nothing here to take.",
-    "zh": "这个地址现在是空的，没有币可以被转走。"
-   },
-   "early": {
-    "en": "A quantum computer needs the public key to start from, and we did not find this one. If it is not visible yet, the first spend will show it.",
-    "zh": "量子计算机要先有公钥才能下手，而我们没有找到它。如果它还没有公开，第一次花费之后就会公开。"
-   },
    "no": {
     "en": "A quantum computer needs the public key to start from, and we did not find this one. It becomes visible the first time you spend or send.",
     "zh": "量子计算机要先有公钥才能下手，而我们没有找到它。第一次花费或转出之后，它就会公开。"
+   },
+   "early": {
+    "en": "If it is not visible yet, the first spend will show it.",
+    "zh": "如果它还没有公开，第一次花费之后就会公开。"
+   },
+   "unread": {
+    "en": "Until you have checked, treat its public key as visible.",
+    "zh": "确认之前，请当作公钥已经公开来看待。"
    }
   },
   "do": {
@@ -222,66 +398,26 @@
    "zh": "你可以做什么"
   },
   "d": {
-   "btcyes": [
-    {
-     "en": "There is no deadline today, and no post-quantum Bitcoin address to move to yet.",
-     "zh": "现在没有必须完成的期限，比特币也还没有可以转去的抗量子地址。"
-    },
-    {
-     "en": "Receive on a new address each time instead of reusing this one.",
-     "zh": "以后每次收款都用新地址，不再重复使用这个。"
-    },
-    {
-     "en": "If you move coins anyway, a new 1…, 3… or bc1q… address keeps its key hidden until you spend from it; bc1p… does not.",
-     "zh": "如果你本来就要转币：新的 1…、3… 或 bc1q… 地址在花费之前不公开公钥，bc1p… 会公开。"
-    }
-   ],
-   "btcempty": [
-    {
-     "en": "Do not receive on it again: use a new address each time.",
-     "zh": "不要再用它收款，每次都用新地址。"
-    }
-   ],
-   "btcno": [
-    {
-     "en": "Nothing needs to change today. Receive on a new address each time.",
-     "zh": "今天不用做什么。以后每次收款都用新地址。"
-    },
-    {
-     "en": "Once you have spent from this address, stop receiving on it.",
-     "zh": "从这个地址花过币之后，就不要再用它收款。"
-    }
-   ],
-   "ethyes": [
-    {
-     "en": "ethereum.org says most holders do not need to do anything today.",
-     "zh": "ethereum.org 写明：大多数持币人今天什么都不用做。"
-    },
-    {
-     "en": "The key cannot be hidden again. Ethereum’s planned upgrades would let accounts change the kind of signature they use.",
-     "zh": "公钥公开后无法再藏起来。以太坊计划中的升级会让账户换用新的签名方式。"
-    }
-   ],
-   "ethno": [
-    {
-     "en": "Nothing needs to change today. ethereum.org says the same for most holders.",
-     "zh": "今天不用做什么，ethereum.org 对大多数持币人也这么说。"
-    }
-   ]
-  },
-  "scam": {
-   "en": "Treat any message that urges you to migrate your coins as a likely scam.",
-   "zh": "凡是催你「迁移」资产的消息，都很可能是骗局。"
-  },
-  "where": {
-   "btc": {
-    "en": "Where Bitcoin stands",
-    "zh": "比特币做到哪一步了"
+   "fresh": {
+    "en": "Receive on a new address each time instead of reusing this one.",
+    "zh": "以后每次收款都用新地址，不再重复使用这个。"
+   },
+   "tap": {
+    "en": "If you move coins anyway, a new {hid} address keeps its key hidden until you spend from it; {tap} does not.",
+    "zh": "如果你本来就要转币：新的 {hid} 地址在花费之前不公开公钥，{tap} 会公开。"
    },
    "eth": {
-    "en": "Where Ethereum stands",
-    "zh": "以太坊做到哪一步了"
+    "en": "ethereum.org says most holders do not need to do anything today.",
+    "zh": "ethereum.org 写明：大多数持币人今天什么都不用做。"
+   },
+   "ethyes": {
+    "en": "The key cannot be hidden again. Ethereum’s planned upgrades would let accounts change the kind of signature they use.",
+    "zh": "公钥公开后无法再藏起来。以太坊计划中的升级会让账户换用新的签名方式。"
    }
+  },
+  "evm": {
+   "en": "One key, every EVM network: what is visible on one counts on all of them, {evm} included.",
+   "zh": "所有 EVM 网络用的是同一把密钥：在一个网络上公开，就等于在全部网络上公开，包括 {evm}。"
   },
   "holds": {
    "en": "Holds {x}",
@@ -295,8 +431,12 @@
    "en": "Checked {t} (your time), up to block {b}",
    "zh": "查询时间 {t}（你的时区），查到区块 {b}"
   },
+  "at0": {
+   "en": "Checked {t} (your time)",
+   "zh": "查询时间 {t}（你的时区）"
+  },
   "lim": {
-   "btc": {
+   "all": {
     "en": "“Not visible” covers only what we checked, at that time. The same key may be visible elsewhere: on another chain, or in a message you signed.",
     "zh": "「没有看到」只代表当时查过的范围。同一把密钥仍可能在别处公开，比如另一条链，或你签过的消息。"
    },
@@ -306,12 +446,8 @@
    }
   },
   "one": {
-   "en": "Only one source answered: {src}.",
-   "zh": "只有一个来源作了回应：{src}。"
-  },
-  "early": {
-   "en": "If it received coins in Bitcoin’s first years (mostly 2009–2010), its key may already be visible: an early type of payment wrote the full key on chain, and this page cannot see that type or the coins in it.",
-   "zh": "如果这个地址在比特币最早几年（主要是 2009–2010 年）收过币，公钥可能已经公开：当时有一类付款会把完整公钥直接写在链上，本页查不到这类付款，也看不到里面的币。"
+   "en": "This rests on one service alone: {src}.",
+   "zh": "这个结果只来自一家查询服务：{src}。"
   },
   "skip": {
    "forms": {
@@ -321,9 +457,17 @@
    "nets": {
     "en": "Not checked: {nets}.",
     "zh": "没有查到：{nets}。"
+   },
+   "acct": {
+    "en": "Not checked: which key signs for this account now.",
+    "zh": "没有查到：这个账户现在由哪把密钥签名。"
    }
   },
   "how": {
+   "en": "More about this answer",
+   "zh": "这个结果的更多说明"
+  },
+  "from": {
    "en": "How we got this",
    "zh": "这个结果怎么来的"
   },
@@ -359,40 +503,32 @@
    "old": {
     "en": "could not show its data is current, so not used",
     "zh": "无法确认数据是最新的，没有采用"
+   },
+   "local": {
+    "en": "Read from the address alone. Nothing was sent.",
+    "zh": "只看地址就能答，没有发出任何内容。"
    }
   },
   "tx": {
    "en": "The transaction that shows it",
    "zh": "公开它的那笔交易"
   },
-  "types": {
-   "p2pkh": {
-    "en": "Bitcoin, 1… (P2PKH)",
-    "zh": "比特币，1…（P2PKH）"
+  "rule": {
+   "en": "Where {c}’s rule is written",
+   "zh": "{c} 的规则出处"
+  },
+  "keyt": {
+   "en": "Bitcoin public key",
+   "zh": "比特币公钥"
+  },
+  "pick": {
+   "two": {
+    "en": "This is a valid address on two chains. Which one is yours?",
+    "zh": "这个地址在两条链上都成立，你的是哪一条？"
    },
-   "p2sh": {
-    "en": "Bitcoin, 3… (P2SH)",
-    "zh": "比特币，3…（P2SH）"
-   },
-   "p2wpkh": {
-    "en": "Bitcoin, bc1q… (P2WPKH)",
-    "zh": "比特币，bc1q…（P2WPKH）"
-   },
-   "p2wsh": {
-    "en": "Bitcoin, long bc1q… (P2WSH)",
-    "zh": "比特币，长的 bc1q…（P2WSH）"
-   },
-   "p2tr": {
-    "en": "Bitcoin, bc1p… (Taproot)",
-    "zh": "比特币，bc1p…（Taproot）"
-   },
-   "key": {
-    "en": "Bitcoin public key",
-    "zh": "比特币公钥"
-   },
-   "eth": {
-    "en": "Ethereum",
-    "zh": "以太坊"
+   "may": {
+    "en": "Only if you are sure it is an address, not a private key: which chain is it on?",
+    "zh": "只有确定它是地址、不是私钥时才选：它是哪条链的？"
    }
   },
   "e": {
@@ -412,21 +548,29 @@
     "en": "This address is incomplete or has a typo. Copy it from your wallet again. Nothing was sent.",
     "zh": "这个地址不完整或有错字。请从钱包里重新复制。没有发出任何内容。"
    },
+   "space": {
+    "en": "This address has a space in it or is incomplete. Copy it from your wallet again. Nothing was sent.",
+    "zh": "地址中间有空格或不完整，请从钱包里重新复制。没有发出任何内容。"
+   },
    "testnet": {
     "en": "This is a test network address. Paste a mainnet address. Nothing was sent.",
     "zh": "这是测试网地址。请粘贴主网地址。没有发出任何内容。"
    },
    "future": {
-    "en": "This kind of Bitcoin address is not in use yet, so there is no key to look for. Nothing was sent.",
-    "zh": "这种比特币地址还没有启用，没有公钥可查。没有发出任何内容。"
+    "en": "This kind of address is not in use yet, so there is no key to look for. Nothing was sent.",
+    "zh": "这种地址还没有启用，没有公钥可查。没有发出任何内容。"
    },
    "name": {
-    "en": "Paste the 0x… address behind this name. We do not look names up, and nothing was sent.",
-    "zh": "请粘贴这个名字对应的 0x… 地址。本站不查域名，没有发出任何内容。"
+    "en": "Paste the address behind this name. We do not look names up, and nothing was sent.",
+    "zh": "请粘贴这个名字对应的地址。本站不查域名，没有发出任何内容。"
+   },
+   "shield": {
+    "en": "This is a shielded Zcash address. This page reads only Zcash’s t… addresses. Nothing was sent.",
+    "zh": "这是 Zcash 的隐私地址，本页只看 t… 开头的地址。没有发出任何内容。"
    },
    "other": {
-    "en": "We can check Bitcoin (1…, 3…, bc1…) and Ethereum (0x…) addresses. Nothing was sent.",
-    "zh": "这里能查比特币地址（1…、3…、bc1…）和以太坊地址（0x…）。没有发出任何内容。"
+    "en": "We do not recognise this as an address on a chain we cover; they are listed below. Nothing was sent.",
+    "zh": "认不出这是哪条链的地址，能查的链都列在下面。没有发出任何内容。"
    }
   },
   "share": {
@@ -442,9 +586,10 @@
   {
    "id": "types",
    "h": {
-    "en": "When does an address show its public key?",
-    "zh": "什么样的地址会公开公钥？"
+    "en": "When is a public key exposed?",
+    "zh": "什么时候会公开公钥？"
    },
+   "faq": false,
    "body": [
     {
      "label": {
@@ -454,39 +599,25 @@
      "list": [
       {
        "text": {
-        "en": "1… and short bc1q… addresses: after the first spend, which has to include the key.",
-        "zh": "1… 和短的 bc1q… 地址：第一次花费之后，因为花费时必须附上公钥。"
+        "en": "1… and short bc1q…: after the first spend, which has to include the key.",
+        "zh": "1… 和短的 bc1q…：第一次花费之后，花费时必须附上公钥。"
        },
        "src": [
         {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+         "href": "https://developer.bitcoin.org/devguide/transactions.html",
          "text": {
-          "en": "BIP-360, draft",
-          "zh": "BIP-360（草案）"
-         }
-        },
-        {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0141.mediawiki?plain=1#L96-L97",
-         "text": {
-          "en": "BIP-141",
-          "zh": "BIP-141"
+          "en": "Bitcoin guide",
+          "zh": "比特币指南"
          }
         }
        ]
       },
       {
        "text": {
-        "en": "3… and long bc1q… addresses: after the first spend, which publishes the script and the keys written in it.",
-        "zh": "3… 和长的 bc1q… 地址：第一次花费之后，脚本和写在里面的公钥一起公开。"
+        "en": "3… and long bc1q…: after the first spend, which publishes the script and its keys.",
+        "zh": "3… 和长的 bc1q…：第一次花费之后，脚本和公钥一起公开。"
        },
        "src": [
-        {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
-         "text": {
-          "en": "BIP-360, draft",
-          "zh": "BIP-360（草案）"
-         }
-        },
         {
          "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0016.mediawiki?plain=1#L29-L38",
          "text": {
@@ -498,8 +629,8 @@
       },
       {
        "text": {
-        "en": "bc1p… (Taproot) addresses: from the start. The address is itself a public key.",
-        "zh": "bc1p…（Taproot）地址：从一开始就公开，地址本身就是公钥。"
+        "en": "bc1p… (Taproot): from the start. The address is itself a public key.",
+        "zh": "bc1p…（Taproot）：从一开始就公开，地址就是公钥。"
        },
        "src": [
         {
@@ -513,8 +644,8 @@
       },
       {
        "text": {
-        "en": "Bitcoin’s earliest outputs (P2PK), including the one in the first block: from the start. Explorers often list them under a 1… address.",
-        "zh": "比特币最早的一类输出（P2PK），包括第一个区块里的那笔：从一开始就公开。区块浏览器常把它们归在 1… 地址下。"
+        "en": "The earliest payments (P2PK), 2009–2010 mostly: from the start, under a 1… address.",
+        "zh": "最早的付款（P2PK，多在 2009–2010 年）：一开始就公开。"
        },
        "src": [
         {
@@ -523,13 +654,6 @@
           "en": "BIP-360, draft",
           "zh": "BIP-360（草案）"
          }
-        },
-        {
-         "href": "https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/kernel/chainparams.cpp#L72",
-         "text": {
-          "en": "Bitcoin Core",
-          "zh": "Bitcoin Core"
-         }
         }
        ]
       }
@@ -537,29 +661,29 @@
     },
     {
      "label": {
-      "en": "Ethereum",
-      "zh": "以太坊"
+      "en": "Ethereum and other EVM networks",
+      "zh": "以太坊和其他 EVM 网络"
      },
      "list": [
       {
        "text": {
-        "en": "An ordinary account: after the first transaction it sends. Receiving does not show the key.",
-        "zh": "普通账户：发出第一笔交易之后。只收款不会公开公钥。"
+        "en": "An ordinary account: after the first transaction it sends. Receiving shows nothing.",
+        "zh": "普通账户：发出第一笔交易之后。只收款不会公开。"
        },
        "src": [
         {
          "href": "https://pq.ethereum.org/faq/",
          "text": {
-          "en": "Ethereum’s post-quantum FAQ",
-          "zh": "以太坊抗量子问答"
+          "en": "Ethereum FAQ",
+          "zh": "以太坊问答"
          }
         }
        ]
       },
       {
        "text": {
-        "en": "An account that delegates to a contract (EIP-7702): already shown. The delegation is signed with the key, which keeps control of the account.",
-        "zh": "委托给合约的账户（EIP-7702）：已经公开。委托本身就要用这把私钥签名，它也仍然控制账户。"
+        "en": "An account that delegates to a contract (EIP-7702): already shown.",
+        "zh": "委托给合约的账户（EIP-7702）：已经公开。"
        },
        "src": [
         {
@@ -572,19 +696,455 @@
        ]
       },
       {
+       "en": "A contract account, such as a multisig wallet, has no key. Its owners’ keys count.",
+       "zh": "合约账户（比如多签钱包）没有公钥，要看所有者的密钥。"
+      },
+      {
        "text": {
-        "en": "A contract account, such as a multisig wallet: it has no key of its own. The keys of its owners count.",
-        "zh": "合约账户，比如多签钱包：本身没有公钥，要看所有者的密钥。"
+        "en": "One 0x… address is one key on every EVM network: {evm}, and others.",
+        "zh": "同一个 0x… 地址在所有 EVM 网络上是同一把密钥：{evm} 等。"
        },
        "src": [
         {
-         "href": "https://pq.ethereum.org/faq/",
+         "href": "https://github.com/ethereum-lists/chains",
          "text": {
-          "en": "Ethereum’s post-quantum FAQ",
-          "zh": "以太坊抗量子问答"
+          "en": "EVM chain list",
+          "zh": "EVM 网络名录"
+         }
+        },
+        {
+         "href": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
+         "text": {
+          "en": "HyperEVM docs",
+          "zh": "HyperEVM 文档"
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "When the account first sends",
+      "zh": "账户第一次发出交易时"
+     },
+     "fold": true,
+     "list": [
+      {
+       "text": {
+        "en": "{c}: r… addresses.",
+        "zh": "{c}：r… 地址。"
+       },
+       "src": [
+        {
+         "href": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+         "text": {
+          "en": "XRPL docs",
+          "zh": "XRPL 文档"
+         }
+        }
+       ],
+       "chain": "xrp-ledger"
+      },
+      {
+       "text": {
+        "en": "{c}: T… addresses. TRX and USDT there are moved by the same key.",
+        "zh": "{c}：T… 地址。TRX 和上面的 USDT 是同一把密钥。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/tronprotocol/tips/issues/899",
+         "text": {
+          "en": "TRON proposal",
+          "zh": "TRON 提案"
+         }
+        }
+       ],
+       "chain": "tron"
+      },
+      {
+       "text": {
+        "en": "{c}: when the wallet’s contract goes live, which its first transfer does.",
+        "zh": "{c}：钱包合约上链时，通常就是第一次转出。"
+       },
+       "src": [
+        {
+         "href": "https://docs.ton.org/contracts/standard/wallets/how-it-works",
+         "text": {
+          "en": "TON docs",
+          "zh": "TON 文档"
+         }
+        }
+       ],
+       "chain": "ton"
+      },
+      {
+       "text": {
+        "en": "{c}: 0x… with 64 digits.",
+        "zh": "{c}：0x… 加 64 位的地址。"
+       },
+       "src": [
+        {
+         "href": "https://aptos.dev/network/blockchain/accounts",
+         "text": {
+          "en": "Aptos docs",
+          "zh": "Aptos 文档"
+         }
+        }
+       ],
+       "chain": "aptos"
+      },
+      {
+       "text": {
+        "en": "{c}: tz… addresses. A “reveal” writes the key on chain.",
+        "zh": "{c}：tz… 地址，用「reveal」把公钥写上链。"
+       },
+       "src": [
+        {
+         "href": "https://docs.tezos.com/architecture/accounts",
+         "text": {
+          "en": "Tezos docs",
+          "zh": "Tezos 文档"
+         }
+        }
+       ],
+       "chain": "tezos"
+      },
+      {
+       "text": {
+        "en": "{c}: cosmos1… addresses. The account record then keeps the key.",
+        "zh": "{c}：cosmos1… 地址，之后存进账户记录。"
+       },
+       "src": [
+        {
+         "href": "https://docs.cosmos.network/sdk/latest/learn/concepts/accounts",
+         "text": {
+          "en": "Cosmos docs",
+          "zh": "Cosmos 文档"
+         }
+        }
+       ],
+       "chain": "cosmos"
+      },
+      {
+       "text": {
+        "en": "{c}: 0x… with 64 digits. We give the rule and do not look it up.",
+        "zh": "{c}：0x… 加 64 位。只讲规则，不查链上。"
+       },
+       "src": [
+        {
+         "href": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures",
+         "text": {
+          "en": "Sui docs",
+          "zh": "Sui 文档"
+         }
+        }
+       ],
+       "chain": "sui"
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "When coins are first spent",
+      "zh": "第一次花费时"
+     },
+     "fold": true,
+     "list": [
+      {
+       "text": {
+        "en": "{c}: D… addresses. 9… and A… stand for a script.",
+        "zh": "{c}：D… 地址。9… 和 A… 是脚本。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp",
+         "text": {
+          "en": "Dogecoin code",
+          "zh": "狗狗币源码"
+         }
+        },
+        {
+         "href": "https://developer.bitcoin.org/devguide/transactions.html",
+         "text": {
+          "en": "Bitcoin guide",
+          "zh": "比特币指南"
+         }
+        }
+       ],
+       "chain": "dogecoin"
+      },
+      {
+       "text": {
+        "en": "{c}: L…, M… and ltc1q…. But ltc1p… and ltcmweb1… hold the key.",
+        "zh": "{c}：L…、M…、ltc1q…。ltc1p… 一直公开。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/litecoin-project/litecoin/blob/master/src/key_io.cpp",
+         "text": {
+          "en": "Litecoin code",
+          "zh": "莱特币源码"
+         }
+        }
+       ],
+       "chain": "litecoin"
+      },
+      {
+       "text": {
+        "en": "{c}: X… addresses. 7… stands for a script.",
+        "zh": "{c}：X… 地址。7… 是脚本。"
+       },
+       "src": [
+        {
+         "href": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html",
+         "text": {
+          "en": "Dash docs",
+          "zh": "达世币文档"
+         }
+        }
+       ],
+       "chain": "dash"
+      },
+      {
+       "text": {
+        "en": "{c}: t1… addresses. t3… stands for a script.",
+        "zh": "{c}：t1… 地址。t3… 是脚本。"
+       },
+       "src": [
+        {
+         "href": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html",
+         "text": {
+          "en": "Zcash docs",
+          "zh": "Zcash 文档"
+         }
+        }
+       ],
+       "chain": "zcash"
+      },
+      {
+       "text": {
+        "en": "{c}: q… addresses. The rule only; not looked up.",
+        "zh": "{c}：q… 地址。只讲规则。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md",
+         "text": {
+          "en": "CashAddr spec",
+          "zh": "CashAddr 规范"
+         }
+        }
+       ],
+       "chain": "bitcoin-cash"
+      },
+      {
+       "text": {
+        "en": "{c}: addr1… addresses. We give only the rule here.",
+        "zh": "{c}：addr1… 开头的，也只讲规则。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0019/README.md",
+         "text": {
+          "en": "CIP-19",
+          "zh": "CIP-19"
+         }
+        },
+        {
+         "href": "https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/conway/impl/cddl/data/conway.cddl",
+         "text": {
+          "en": "ledger rules",
+          "zh": "账本规则"
+         }
+        }
+       ],
+       "chain": "cardano"
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "From the start",
+      "zh": "从一开始就公开"
+     },
+     "fold": true,
+     "list": [
+      {
+       "text": {
+        "en": "{c}: a wallet’s address is its key.",
+        "zh": "{c}：钱包地址就是公钥。程序地址没有私钥。"
+       },
+       "src": [
+        {
+         "href": "https://solana.com/docs/core/wallets",
+         "text": {
+          "en": "Solana docs",
+          "zh": "Solana 文档"
+         }
+        },
+        {
+         "href": "https://solana.com/docs/core/pda",
+         "text": {
+          "en": "program addresses",
+          "zh": "程序地址"
+         }
+        }
+       ],
+       "chain": "solana"
+      },
+      {
+       "text": {
+        "en": "{c}: G… holds the key. C… is a contract without one.",
+        "zh": "{c}：G… 里就有公钥。C… 是合约，没有。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md",
+         "text": {
+          "en": "SEP-23",
+          "zh": "SEP-23"
+         }
+        }
+       ],
+       "chain": "stellar"
+      },
+      {
+       "text": {
+        "en": "{c}: most accounts. ECDSA accounts and multisigs are a hash.",
+        "zh": "{c}：多数账户。ECDSA 和多签账户是哈希。"
+       },
+       "src": [
+        {
+         "href": "https://docs.polkadot.com/reference/parachains/accounts/",
+         "text": {
+          "en": "Polkadot docs",
+          "zh": "波卡文档"
+         }
+        }
+       ],
+       "chain": "polkadot"
+      },
+      {
+       "text": {
+        "en": "{c}: the same rules as Polkadot.",
+        "zh": "{c}：规则和波卡一样。"
+       },
+       "src": [
+        {
+         "href": "https://docs.polkadot.com/reference/parachains/accounts/",
+         "text": {
+          "en": "Polkadot docs",
+          "zh": "波卡文档"
+         }
+        }
+       ],
+       "chain": "kusama"
+      },
+      {
+       "text": {
+        "en": "{c}: most accounts. A post-quantum wallet’s address is a hash.",
+        "zh": "{c}：多数账户。抗量子钱包的地址是哈希。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/opentensor/subtensor/blob/main/docs/guides/post-quantum.mdx",
+         "text": {
+          "en": "Bittensor docs",
+          "zh": "Bittensor 文档"
+         }
+        }
+       ],
+       "chain": "bittensor"
+      },
+      {
+       "text": {
+        "en": "{c}: q… holds the key. p… stands for a script.",
+        "zh": "{c}：q… 里就有公钥。p… 是脚本。"
+       },
+       "src": [
+        {
+         "href": "https://github.com/kaspanet/rusty-kaspa/blob/master/crypto/addresses/src/lib.rs",
+         "text": {
+          "en": "Kaspa code",
+          "zh": "Kaspa 源码"
+         }
+        }
+       ],
+       "chain": "kaspa"
+      },
+      {
+       "text": {
+        "en": "{c}: ordinary accounts. Falcon accounts and apps are a hash.",
+        "zh": "{c}：普通账户。Falcon 和应用账户是哈希。"
+       },
+       "src": [
+        {
+         "href": "https://dev.algorand.co/concepts/accounts/post-quantum",
+         "text": {
+          "en": "Algorand docs",
+          "zh": "Algorand 文档"
+         }
+        }
+       ],
+       "chain": "algorand"
+      },
+      {
+       "text": {
+        "en": "{c}: an account lists its public keys for anyone to read.",
+        "zh": "{c}：账户列出自己的公钥，谁都能读。"
+       },
+       "src": [
+        {
+         "href": "https://docs.near.org/protocol/accounts-contracts/access-keys",
+         "text": {
+          "en": "NEAR docs",
+          "zh": "NEAR 文档"
+         }
+        }
+       ],
+       "chain": "near"
+      },
+      {
+       "text": {
+        "en": "{c}: the account record keeps the key, once it has signed.",
+        "zh": "{c}：账户签过名后，公钥存在公开记录里。"
+       },
+       "src": [
+        {
+         "href": "https://docs.hedera.com/learn/core-concepts/accounts/auto-account-creation",
+         "text": {
+          "en": "Hedera docs",
+          "zh": "Hedera 文档"
+         }
+        }
+       ],
+       "chain": "hedera"
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Post-quantum from the start",
+      "zh": "本来就用抗量子签名"
+     },
+     "fold": true,
+     "list": [
+      {
+       "text": {
+        "en": "{c}: Q… addresses sign with XMSS.",
+        "zh": "{c}：Q… 地址用 XMSS 签名。"
+       },
+       "src": [
+        {
+         "href": "https://docs.theqrl.org/build/address/address-scheme/",
+         "text": {
+          "en": "QRL docs",
+          "zh": "QRL 文档"
+         }
+        }
+       ],
+       "chain": "qrl"
       }
      ]
     }
@@ -593,58 +1153,87 @@
   {
    "id": "move",
    "h": {
-    "en": "Do I need to move my coins?",
-    "zh": "需要把币转走吗？"
+    "en": "How do I protect my crypto from quantum computing?",
+    "zh": "量子计算机来之前，我需要把币转走吗？"
    },
+   "faq": true,
    "body": [
+    {
+     "p": {
+      "en": "Most holders have nothing to do today. A link sent to you to move coins is likely a scam.",
+      "zh": "今天大多数人不用动。发链接、要助记词让你转币的，多半是骗局。"
+     }
+    },
     {
      "list": [
       {
        "text": {
-        "en": "Ethereum: not today, for most holders. Accounts are expected to change their signatures through an upgrade.",
-        "zh": "以太坊：对大多数持币人来说，今天不需要。将来通过升级换用新的签名。"
-       },
-       "src": [
-        {
-         "href": "https://pq.ethereum.org/faq/",
-         "text": {
-          "en": "Ethereum’s post-quantum FAQ",
-          "zh": "以太坊抗量子问答"
-         }
-        }
-       ]
-      },
-      {
-       "text": {
-        "en": "Bitcoin: there is no post-quantum address to move to yet. A draft (BIP-360) proposes one that keeps the key off the chain until you spend, and tells users not to reuse keys.",
-        "zh": "比特币：现在还没有抗量子地址可以转。BIP-360 草案提议了一种花费前不公开公钥的地址，并提醒不要重复使用公钥。"
-       },
-       "src": [
-        {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L307-L309",
-         "text": {
-          "en": "BIP-360, draft",
-          "zh": "BIP-360（草案）"
-         }
-        }
-       ]
-      },
-      {
-       "text": {
-        "en": "On Bitcoin, use a new address for each payment you receive. It is long-standing advice for privacy, and it also keeps each key hidden until you spend.",
-        "zh": "用比特币收款时，每笔都用新地址。这本来就是保护隐私的老建议，也让公钥在花费之前不公开。"
+        "en": "On Bitcoin-type chains, use a new address for each payment you receive.",
+        "zh": "比特币这类链，每次收款都用新地址。"
        },
        "src": [
         {
          "href": "https://bitcoin.org/en/protect-your-privacy",
          "text": {
-          "en": "bitcoin.org guide",
-          "zh": "bitcoin.org 指南"
+          "en": "Bitcoin privacy guide",
+          "zh": "比特币隐私指南"
          }
         }
        ]
+      },
+      {
+       "text": {
+        "en": "On Ethereum, accounts are expected to change their signatures through an upgrade.",
+        "zh": "以太坊账户将来通过升级换用新的签名。"
+       },
+       "src": [
+        {
+         "href": "https://pq.ethereum.org/faq/",
+         "text": {
+          "en": "Ethereum FAQ",
+          "zh": "以太坊问答"
+         }
+        }
+       ]
+      },
+      {
+       "en": "{opt} already let you turn on a post-quantum signature. It is optional.",
+       "zh": "{opt} 已经可以自己启用抗量子签名，不强制。"
       }
      ]
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-blockchains/",
+       "text": {
+        "en": "Chains with post-quantum signatures",
+        "zh": "能用抗量子签名的链"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bitcoin",
+   "h": {
+    "en": "Which Bitcoin addresses are quantum resistant?",
+    "zh": "哪些比特币地址抗量子？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "{n:bitcoin}. 1…, 3… and bc1q… hide the key until the first spend; bc1p… shows it from the start.",
+      "zh": "{n:bitcoin}。1…、3…、bc1q… 花第一笔之前不露公钥，bc1p… 从一开始就公开。"
+     }
+    },
+    {
+     "p": {
+      "en": "{w:bitcoin}",
+      "zh": "{w:bitcoin}"
+     }
     },
     {
      "links": [
@@ -654,7 +1243,33 @@
         "en": "Where Bitcoin stands",
         "zh": "比特币做到哪一步了"
        }
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethereum",
+   "h": {
+    "en": "Is my Ethereum wallet quantum resistant?",
+    "zh": "我的以太坊钱包抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "{v:ethereum}. Its key is public once it has sent a transaction, on Ethereum or any EVM network.",
+      "zh": "{v:ethereum}。发出第一笔交易后公钥就公开，只收款不会；在其他 EVM 网络发过也算。"
+     }
+    },
+    {
+     "p": {
+      "en": "{w:ethereum}",
+      "zh": "{w:ethereum}"
+     }
+    },
+    {
+     "links": [
       {
        "href": "https://balance0014.github.io/post-quantum-blockchains/chains/ethereum/",
        "text": {
@@ -667,62 +1282,239 @@
    ]
   },
   {
+   "id": "solana",
+   "h": {
+    "en": "Is my Solana wallet quantum resistant?",
+    "zh": "我的 Solana 钱包抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "{v:solana}. The address of an ordinary wallet is its public key, so it was never hidden.",
+      "zh": "{v:solana}。普通钱包的地址本身就是公钥，从一开始就公开；程序地址除外。"
+     }
+    },
+    {
+     "p": {
+      "en": "{w:solana}",
+      "zh": "{w:solana}"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/solana/",
+       "text": {
+        "en": "Where Solana stands",
+        "zh": "Solana 做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xrp",
+   "h": {
+    "en": "Is my XRP wallet quantum resistant?",
+    "zh": "我的 XRP 钱包抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "{v:xrp-ledger}. Its public key is part of every transaction it sends, so one is enough.",
+      "zh": "{v:xrp-ledger}。每笔发出的交易都带着公钥，发过一笔就公开了。"
+     }
+    },
+    {
+     "p": {
+      "en": "{w:xrp-ledger}",
+      "zh": "{w:xrp-ledger}"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/xrp-ledger/",
+       "text": {
+        "en": "Where the XRP Ledger stands",
+        "zh": "XRP Ledger 做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tron",
+   "h": {
+    "en": "Is my TRON wallet quantum resistant, and the USDT in it?",
+    "zh": "我的波场钱包和里面的 USDT 抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "{v:tron}, for both. One key moves TRX and USDT, and any transfer out makes it public.",
+      "zh": "{v:tron}，两样都是。TRX 和 USDT 由同一把钥匙管，转出过一笔就公开。"
+     }
+    },
+    {
+     "p": {
+      "en": "{w:tron}",
+      "zh": "{w:tron}"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/tron/",
+       "text": {
+        "en": "Where TRON stands",
+        "zh": "波场做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dogecoin",
+   "h": {
+    "en": "Is my Dogecoin or Litecoin wallet quantum resistant?",
+    "zh": "我的狗狗币、莱特币钱包抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "Dogecoin: {l:dogecoin}. Litecoin: {l:litecoin}. Until the first spend, the key stays hidden.",
+      "zh": "狗狗币{v:dogecoin}，莱特币{v:litecoin}。花第一笔之前不露公钥。"
+     }
+    },
+    {
+     "p": {
+      "en": "The exception is a Litecoin address that starts with ltc1p…: it is a public key itself.",
+      "zh": "例外是 ltc1p… 开头的莱特币地址，它本身就是公钥。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/dogecoin/",
+       "text": {
+        "en": "Where Dogecoin stands",
+        "zh": "狗狗币做到哪一步了"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/litecoin/",
+       "text": {
+        "en": "Where Litecoin stands",
+        "zh": "莱特币做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ton-wallet",
+   "h": {
+    "en": "Does my TON wallet show its public key?",
+    "zh": "我的 TON 钱包公开公钥了吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "Yes, once it has sent anything. That puts the wallet’s contract on chain, with the key in it.",
+      "zh": "转出过就公开了。第一次转出时，钱包合约上链，公钥就在合约里。"
+     }
+    },
+    {
+     "p": {
+      "en": "A wallet that has only received keeps it hidden.",
+      "zh": "只收过款、没转出过的，还没有公开。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/chains/ton/",
+       "text": {
+        "en": "Where TON stands",
+        "zh": "TON 做到哪一步了"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "h": {
+    "en": "Is my Ledger or Trezor quantum resistant?",
+    "zh": "Ledger、Trezor 这类冷钱包抗量子吗？"
+   },
+   "faq": true,
+   "body": [
+    {
+     "p": {
+      "en": "It depends on the chain, not the wallet: that chain has to support post-quantum signatures.",
+      "zh": "看链，不看钱包：要等那条链支持抗量子签名。"
+     }
+    },
+    {
+     "p": {
+      "en": "A hardware wallet keeps the private key in the device. It cannot keep the public key off chain.",
+      "zh": "冷钱包把私钥留在设备里，但挡不住公钥写到链上。"
+     }
+    }
+   ]
+  },
+  {
    "id": "limits",
    "h": {
     "en": "What this check cannot see",
     "zh": "这里查不到什么"
    },
+   "faq": false,
    "body": [
     {
      "list": [
       {
        "text": {
-        "en": "Messages signed off chain: app sign-ins, token permits and trading orders. Any of them can reveal the key.",
-        "zh": "链下签过的消息：登录应用、代币授权、交易挂单，都可能泄露公钥。"
+        "en": "Messages signed off chain: app sign-ins, token permits, trading orders.",
+        "zh": "链下签过的消息：登录应用、代币授权、交易挂单。"
        },
        "src": [
         {
          "href": "https://pq.ethereum.org/faq/",
          "text": {
-          "en": "Ethereum’s post-quantum FAQ",
-          "zh": "以太坊抗量子问答"
+          "en": "Ethereum FAQ",
+          "zh": "以太坊问答"
          }
         }
        ]
       },
       {
-       "text": {
-        "en": "Early Bitcoin payments made straight to a public key (P2PK), mostly from 2009–2010. The sources do not list them under a 1… address. The page knows only the one in the first block.",
-        "zh": "比特币早期直接付给公钥的付款（P2PK），主要在 2009–2010 年。查询服务不会把它们归到 1… 地址下，本页只认得第一个区块里的那一笔。"
-       },
-       "src": [
-        {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
-         "text": {
-          "en": "BIP-360, draft",
-          "zh": "BIP-360（草案）"
-         }
-        }
-       ]
+       "en": "The same key used on a chain we did not ask, or shared as an xpub.",
+       "zh": "在没查的链上用过、或当作 xpub 给过别人的同一把密钥。"
       },
       {
-       "text": {
-        "en": "Bitcoin keys used on other chains, such as Bitcoin Cash, or shared as an extended public key (xpub).",
-        "zh": "在比特币现金等其他链上用过的比特币密钥，以及当作扩展公钥（xpub）给过别人的密钥。"
-       },
-       "src": [
-        {
-         "href": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
-         "text": {
-          "en": "BIP-360, draft",
-          "zh": "BIP-360（草案）"
-         }
-        }
-       ]
+       "en": "For 0x… we also ask BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche.",
+       "zh": "0x… 地址还会查 BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。"
       },
       {
-       "en": "For Ethereum we also look at the same address on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche. Other networks are not checked.",
-       "zh": "以太坊地址会顺带查 BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet 和 Avalanche 上的同一地址，其他网络不查。"
+       "en": "On Hedera, Sui, Cardano and Bitcoin Cash we give the rule; your address is not looked up.",
+       "zh": "Hedera、Sui、Cardano、比特币现金只讲规则，不查你的地址。"
+      },
+      {
+       "en": "On Aptos, a counter of 0 does not prove that nothing was sent, so we say we could not tell.",
+       "zh": "Aptos 的计数为 0 不能证明没发过，所以会说没查到。"
       }
      ]
     }
@@ -734,63 +1526,156 @@
     "en": "Who receives the address?",
     "zh": "谁会收到这个地址？"
    },
+   "faq": false,
    "body": [
     {
      "list": [
       {
        "text": {
-        "en": "Bitcoin: mempool.space and blockstream.info.",
-        "zh": "比特币：mempool.space 和 blockstream.info。"
+        "en": "Bitcoin: mempool.space and blockstream.info; SoChain for 1… addresses.",
+        "zh": "比特币：mempool.space、blockstream.info；1… 地址还有 SoChain。"
        },
        "src": [
         {
          "href": "https://mempool.space/privacy-policy",
          "text": {
           "en": "mempool.space privacy policy",
-          "zh": "mempool.space 隐私政策"
+          "zh": "mempool.space 隐私说明"
          }
         },
         {
          "href": "https://blockstream.com/privacy/",
          "text": {
-          "en": "Blockstream privacy policy",
-          "zh": "Blockstream 隐私政策"
+          "en": "Blockstream",
+          "zh": "Blockstream"
+         }
+        },
+        {
+         "href": "https://sochain.com/privacy",
+         "text": {
+          "en": "SoChain",
+          "zh": "SoChain"
          }
         }
        ]
       },
       {
        "text": {
-        "en": "Ethereum: PublicNode (run by Allnodes) and Pocket Network, which passes the question to one of its independent node operators. If nothing was sent on Ethereum, PublicNode is also asked about the six other networks.",
-        "zh": "以太坊：PublicNode（由 Allnodes 运营）和 Pocket Network；后者会把查询转给它网络里的一家独立节点运营商。如果在以太坊上没有发过交易，还会通过 PublicNode 查另外六个网络。"
+        "en": "Ethereum: PublicNode and Pocket Network, which passes it to a node operator.",
+        "zh": "以太坊：PublicNode、Pocket Network（会转给一家节点运营商）。"
        },
        "src": [
         {
          "href": "https://www.publicnode.com/",
          "text": {
-          "en": "About PublicNode",
-          "zh": "PublicNode 介绍"
-         }
-        },
-        {
-         "href": "https://docs.pocket.network/foundation/api-portal/",
-         "text": {
-          "en": "How Pocket Network’s endpoint works",
-          "zh": "Pocket Network 节点说明"
+          "en": "PublicNode",
+          "zh": "PublicNode"
          }
         },
         {
          "href": "https://pocket.network/privacy-policy/",
          "text": {
-          "en": "Pocket Network privacy policy",
-          "zh": "Pocket Network 隐私政策"
+          "en": "Pocket Network",
+          "zh": "Pocket Network"
          }
         }
        ]
       },
       {
+       "text": {
+        "en": "Litecoin: Litecoin Space and SoChain. Dogecoin and Zcash: SoChain.",
+        "zh": "莱特币：Litecoin Space、SoChain。狗狗币、Zcash：SoChain。"
+       },
+       "src": [
+        {
+         "href": "https://litecoinspace.org/about",
+         "text": {
+          "en": "Litecoin Space",
+          "zh": "Litecoin Space"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "XRP: XRPL Cluster. TRON: TronGrid and PublicNode. TON: Toncenter.",
+        "zh": "XRP：XRPL Cluster。波场：TronGrid、PublicNode。TON：Toncenter。"
+       },
+       "src": [
+        {
+         "href": "https://xrplcluster.com/",
+         "text": {
+          "en": "XRPL Cluster",
+          "zh": "XRPL Cluster"
+         }
+        },
+        {
+         "href": "https://www.trongrid.io/",
+         "text": {
+          "en": "TronGrid",
+          "zh": "TronGrid"
+         }
+        },
+        {
+         "href": "https://toncenter.com/",
+         "text": {
+          "en": "Toncenter",
+          "zh": "Toncenter"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Aptos: Aptos Labs and PublicNode. Cosmos Hub: PublicNode. Dash: Chainz.",
+        "zh": "Aptos：Aptos Labs、PublicNode。Cosmos Hub：PublicNode。达世币：Chainz。"
+       },
+       "src": [
+        {
+         "href": "https://aptoslabs.com/privacy",
+         "text": {
+          "en": "Aptos Labs",
+          "zh": "Aptos Labs"
+         }
+        },
+        {
+         "href": "https://chainz.cryptoid.info/api.dws",
+         "text": {
+          "en": "Chainz",
+          "zh": "Chainz"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Algorand: Nodely. NEAR: Pocket Network. Tezos: TzKT.",
+        "zh": "Algorand：Nodely。NEAR：Pocket Network。Tezos：TzKT。"
+       },
+       "src": [
+        {
+         "href": "https://nodely.io/docs/free/policy/",
+         "text": {
+          "en": "Nodely",
+          "zh": "Nodely"
+         }
+        },
+        {
+         "href": "https://tzkt.io",
+         "text": {
+          "en": "Data provided by TzKT API",
+          "zh": "Data provided by TzKT API"
+         }
+        }
+       ]
+      },
+      {
+       "en": "Any other address is answered in your browser, and nothing is sent.",
+       "zh": "其他链的地址只在你的浏览器里判断，什么都不发出。"
+      },
+      {
        "en": "They also see your IP address, as any website does. Their own privacy policies apply.",
-       "zh": "和访问任何网站一样，它们也会看到你的 IP 地址，适用它们各自的隐私政策。"
+       "zh": "和访问任何网站一样，它们也会看到你的 IP 地址。"
       },
       {
        "en": "This page keeps nothing: no analytics, no cookies, no address in links or shared images.",
@@ -806,28 +1691,25 @@
     "en": "How the answer is reached",
     "zh": "结论是怎么得出的"
    },
+   "faq": false,
    "body": [
     {
      "list": [
       {
-       "en": "Two sources are asked at the same time. For Bitcoin, one that shows the key is enough, because a key on chain stays there.",
-       "zh": "同时问两个来源。查比特币时，只要有一个显示公钥已公开就够了，因为上了链就撤不回来。"
+       "en": "One service that shows the key is enough, because a key on chain stays there.",
+       "zh": "只要有一家显示公钥已公开就够了，上了链就撤不回来。"
       },
       {
-       "en": "For Ethereum, PublicNode leads. If Pocket Network says something different, the result is “could not check”. If only Pocket Network answers, it can show a visible key, but never “not visible”.",
-       "zh": "查以太坊时，以 PublicNode 为主。Pocket Network 说法不同，就显示「没有查到结果」。只有 Pocket Network 回应时，它能说明公钥已公开，但不会据此说「没有看到」。"
+       "en": "“Not visible” needs a service whose data is current. Where we ask two, they must agree.",
+       "zh": "「没有看到」要求数据是最新的；问两家的，两家要一致。"
       },
       {
-       "en": "“Not visible” needs both to agree, or one that proves its data is current (for Ethereum, only PublicNode counts). Otherwise the result is “could not check”.",
-       "zh": "「没有看到」要两个来源一致，或者单个来源能证明数据是最新的（以太坊只认 PublicNode）。否则就显示「没有查到结果」。"
+       "en": "No answer, or two that differ, is always “could not check”, never “not visible”.",
+       "zh": "没有回应或说法不一，都写「没有查到」，不会写「没有看到」。"
       },
       {
-       "en": "For scripts, the page reads the key itself and checks that it matches the address.",
-       "zh": "对脚本，页面会读出公钥本身，核对它和地址对得上。"
-      },
-      {
-       "en": "For an unspent 1… or bc1q… address, it also checks the other addresses the same key can have.",
-       "zh": "没有花过币的 1… 或 bc1q… 地址，还会查同一把密钥的其他地址。"
+       "en": "For Bitcoin scripts, the page reads the key itself and checks that it fits the address.",
+       "zh": "比特币的脚本，页面会读出公钥，核对它和地址对得上。"
       }
      ]
     },
@@ -847,9 +1729,372 @@
  ],
  "qa": {
   "q": {
-   "en": "Is my Bitcoin or Ethereum address exposed to quantum computers?",
-   "zh": "怎么查比特币、以太坊地址的公钥有没有暴露？"
+   "en": "Is my wallet’s public key exposed?",
+   "zh": "我的钱包地址公开公钥了吗？"
   },
   "ids": []
- }
+ },
+ "chains": {
+  "btc": {
+   "id": "bitcoin",
+   "rule": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+  },
+  "eth": {
+   "id": "ethereum",
+   "rule": "https://pq.ethereum.org/faq/"
+  },
+  "xrp": {
+   "id": "xrp-ledger",
+   "rule": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys"
+  },
+  "trx": {
+   "id": "tron",
+   "rule": "https://github.com/tronprotocol/tips/issues/899"
+  },
+  "ton": {
+   "id": "ton",
+   "rule": "https://docs.ton.org/contracts/standard/wallets/how-it-works"
+  },
+  "apt": {
+   "id": "aptos",
+   "rule": "https://aptos.dev/network/blockchain/accounts"
+  },
+  "xtz": {
+   "id": "tezos",
+   "rule": "https://docs.tezos.com/architecture/accounts"
+  },
+  "atom": {
+   "id": "cosmos",
+   "rule": "https://docs.cosmos.network/sdk/latest/learn/concepts/accounts"
+  },
+  "sui": {
+   "id": "sui",
+   "rule": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
+  },
+  "doge": {
+   "id": "dogecoin",
+   "rule": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+  },
+  "ltc": {
+   "id": "litecoin",
+   "rule": "https://github.com/litecoin-project/litecoin/blob/master/src/key_io.cpp"
+  },
+  "dash": {
+   "id": "dash",
+   "rule": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html"
+  },
+  "zec": {
+   "id": "zcash",
+   "rule": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html"
+  },
+  "bch": {
+   "id": "bitcoin-cash",
+   "rule": "https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md"
+  },
+  "ada": {
+   "id": "cardano",
+   "rule": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0019/README.md"
+  },
+  "sol": {
+   "id": "solana",
+   "rule": "https://solana.com/docs/core/wallets"
+  },
+  "xlm": {
+   "id": "stellar",
+   "rule": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+  },
+  "dot": {
+   "id": "polkadot",
+   "rule": "https://docs.polkadot.com/reference/parachains/accounts/"
+  },
+  "ksm": {
+   "id": "kusama",
+   "rule": "https://docs.polkadot.com/reference/parachains/accounts/"
+  },
+  "tao": {
+   "id": "bittensor",
+   "rule": "https://github.com/opentensor/subtensor/blob/main/docs/guides/post-quantum.mdx"
+  },
+  "kas": {
+   "id": "kaspa",
+   "rule": "https://github.com/kaspanet/rusty-kaspa/blob/master/crypto/addresses/src/lib.rs"
+  },
+  "algo": {
+   "id": "algorand",
+   "rule": "https://dev.algorand.co/concepts/accounts/post-quantum"
+  },
+  "near": {
+   "id": "near",
+   "rule": "https://docs.near.org/protocol/accounts-contracts/access-keys"
+  },
+  "hbar": {
+   "id": "hedera",
+   "rule": "https://docs.hedera.com/learn/core-concepts/accounts/auto-account-creation"
+  },
+  "qrl": {
+   "id": "qrl",
+   "rule": "https://docs.theqrl.org/build/address/address-scheme/"
+  }
+ },
+ "evm": [
+  "bnb-chain",
+  "polygon",
+  "avalanche",
+  "hyperliquid",
+  "cronos",
+  "mantle",
+  "x-layer",
+  "flare",
+  "sei",
+  "gnosis",
+  "monad",
+  "sonic",
+  "core-dao",
+  "plasma",
+  "stable",
+  "arc",
+  "xdc-network",
+  "ethereum-classic",
+  "iotex",
+  "bittorrent-chain",
+  "kcc",
+  "gate-layer",
+  "whitechain",
+  "memecore",
+  "adi",
+  "theta",
+  "beam"
+ ],
+ "own": {
+  "xdc": "xdc-network",
+  "gno": "gnosis",
+  "sei": "sei",
+  "etc": "ethereum-classic",
+  "cro": "cronos",
+  "mantle": "mantle",
+  "okb": "x-layer"
+ },
+ "act": {
+  "btc": {
+   "t": {
+    "en": "There is no post-quantum signature to move to yet.",
+    "zh": "尚无可以换过去的抗量子签名。"
+   }
+  },
+  "eth": {
+   "t": {
+    "en": "ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired.",
+    "zh": "ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。"
+   }
+  },
+  "xrp": {
+   "t": {
+    "en": "The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds.",
+    "zh": "XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。"
+   }
+  },
+  "trx": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ton": {
+   "t": {
+    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet.",
+    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。"
+   },
+   "b": {
+    "en": "Optional.",
+    "zh": "可做可不做。"
+   },
+   "no": {
+    "b": {
+     "en": "No.",
+     "zh": "不用。"
+    },
+    "t": {
+     "en": "Wallets never activated, and Telegram's own wallet, need nothing.",
+     "zh": "没激活过的钱包和 Telegram 自带钱包不用做。"
+    }
+   }
+  },
+  "apt": {
+   "t": {
+    "en": "Switching is optional; we confirmed no wallet for it. Before changing keys, check your wallet can still sign afterwards.",
+    "zh": "不换也行，不会自动迁移。没核实到支持的钱包；换新密钥前，先确认钱包换完还能签名。"
+   }
+  },
+  "xtz": {
+   "t": {
+    "en": "There is no post-quantum step to take on mainnet now; accounts with post-quantum keys work only on test networks.",
+    "zh": "带抗量子密钥的账户目前只能在测试网上用。"
+   }
+  },
+  "atom": {
+   "t": {
+    "en": "In the draft plan each account changes its key later and keeps its address; nothing is unstaked or moved.",
+    "zh": "按草案，以后每个账户自己换密钥、保留地址，不用解除质押，也不用转移资金。"
+   }
+  },
+  "sui": {
+   "t": {
+    "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it.",
+    "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效"
+   }
+  },
+  "doge": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ltc": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "dash": {
+   "t": {
+    "en": "Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one.",
+    "zh": "地址不要重复使用；花过币的地址，把剩下的币转到新地址。"
+   },
+   "yes": {
+    "b": {
+     "en": "Dash advises it.",
+     "zh": "官方建议转。"
+    }
+   }
+  },
+  "zec": {
+   "b": {
+    "en": "Optional for this address.",
+    "zh": "这个地址可换可不换。"
+   },
+   "t": {
+    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
+    "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
+   }
+  },
+  "bch": {
+   "t": {
+    "en": "Some third parties offer quantum-resistant vault contracts; none has a published audit.",
+    "zh": "有第三方做了抗量子保管合约，都没有公布过外部审计"
+   }
+  },
+  "ada": {
+   "t": {
+    "en": "there is nothing post-quantum to switch to on mainnet yet.",
+    "zh": "主网上还没有可切换的抗量子方案。"
+   }
+  },
+  "sol": {
+   "t": {
+    "en": "Solana's upgrade page says an existing address will not become post-quantum by itself: once your wallet supports it, you move funds to a new address with an ML-DSA-44 key.",
+    "zh": "Solana 的升级说明写明：现有地址不会自动变成抗量子地址，等钱包支持后，要把资产转到由 ML-DSA-44 密钥控制的新地址。"
+   }
+  },
+  "xlm": {
+   "t": {
+    "en": "An ordinary account cannot add a post-quantum signer yet.",
+    "zh": "普通账户暂时还加不了抗量子签名者。"
+   }
+  },
+  "dot": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "ksm": {
+   "t": {
+    "en": "there is nothing to switch to yet.",
+    "zh": "还没有可切换的抗量子方案。"
+   }
+  },
+  "tao": {
+   "t": {
+    "en": "the project's guide says most holders should wait.",
+    "zh": "项目的指南说多数持币人应该再等等。"
+   }
+  },
+  "kas": {
+   "t": {
+    "en": "Nothing is asked of holders today.",
+    "zh": "现在不需要持币人做什么。"
+   }
+  },
+  "algo": {
+   "t": {
+    "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon.",
+    "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。"
+   }
+  },
+  "near": {
+   "b": {
+    "en": "No, switching is optional.",
+    "zh": "不用，换不换由你决定。"
+   },
+   "t": {
+    "en": "Adding a new key is not enough: an old Ed25519 or secp256k1 full-access key can still move the funds until it is deleted.",
+    "zh": "只加新密钥不够：旧的 Ed25519 或 secp256k1 完全访问密钥没删掉，仍能转走资产。"
+   }
+  },
+  "hbar": {
+   "t": {
+    "en": "claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
+    "zh": "「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
+   }
+  },
+  "qrl": {
+   "t": {
+    "en": "Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you.",
+    "zh": "每签一次就用掉一把一次性密钥，用过的绝不能再用，所以要选会自动记录用到第几把的钱包。"
+   }
+  },
+  "xdc": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "gno": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "sei": {
+   "t": {
+    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+   }
+  },
+  "etc": {
+   "t": {
+    "en": "A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+    "zh": "第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+   }
+  },
+  "cro": {
+   "t": {
+    "en": "Existing Cronos POS Chain accounts are not affected; new keys need a new account.",
+    "zh": "Cronos POS 链的现有账户不受影响；要用新密钥，得开新账户。"
+   }
+  },
+  "mantle": {
+   "t": {
+    "en": "Mantle says nothing changes for holders today, and that it will publish clear guidance well in advance if accounts ever need to migrate.",
+    "zh": "Mantle 说持币人现在不用做什么；如果账户将来需要迁移，它会提前发布清楚的说明。"
+   }
+  },
+  "okb": {
+   "t": {
+    "en": "OKX says you do not need to move funds, change wallets or upgrade your account today. It asks you to ignore unsolicited migration links.",
+    "zh": "OKX 说你现在不需要转移资金、换钱包或升级账户，并提醒不要理会主动发来的迁移链接。"
+   }
+  }
+ },
+ "faq": true
 }

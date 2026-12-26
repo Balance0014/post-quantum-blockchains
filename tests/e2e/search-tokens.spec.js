@@ -16,6 +16,17 @@ test.describe('Search: tokens and near misses', () => {
     });
   }
 
+  test('USDT: TRON is named first; "usdt trc20" finds TRON itself, in the table and in the box that Enter opens (0.7.41)', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    await page.locator('#q').fill('usdt');
+    await expect(page.locator('#tbody tr.none .tok a').first()).toHaveAttribute('href', /\/chains\/tron\/$/);
+    await page.locator('#q').fill(lang === 'zh' ? '泰达币 trc20' : 'USDT-TRC20');
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1); await expect(page.locator('#tbody tr.row[data-id="tron"]')).toHaveCount(1);
+    await page.locator('#q').fill(''); await page.goto(u(''));
+    const box = page.locator('.check input').first(); await box.fill('usdt trc20'); await box.press('Enter');
+    await expect(page).toHaveURL(/\/chains\/tron\/$/);
+  });
+
   test('"shib" finds nothing in a chain list (it was inside the pinyin of Dash); a real prefix and a real ticker still find their chain', async ({ page, u }) => {
     await page.goto(u(''));
     await page.locator('#q').fill('dash');
@@ -32,6 +43,20 @@ test.describe('Search: tokens and near misses', () => {
     await box.fill('usdt');
     await box.press('Enter');
     await expect(page.locator('.nf-l:not([hidden]) .nf-r').first()).toContainText(lang === 'zh' ? '是代币，不是链' : 'is a token, not a chain');
+  });
+
+  /* 0.7.41: the box held the end of the address, unselected: what was typed ran on from it ("nothing比特币") and Enter did nothing; /en/ was read as Ethereum, BNB Chain and NEAR */
+  test('the 404 box: empty when the address says no chain, else its guess, selected; a name typed and Enter opens the chain', async ({ page, u, lang }) => {
+    const nf = page.locator('.nf-l:not([hidden])'), q = nf.locator('.nf-q input'), name = lang === 'zh' ? '比特币' : 'bitcoin';
+    for (const p of ['nothing/', 'en/', 'chains/abc/', 'usdt-price/']) { await page.goto(u(p)); await expect(q, p).toHaveValue(''); await expect(nf.locator('.nf-r a[href*="chains/"]'), p).toHaveCount(0); }
+    await page.goto(u('chains/bitcion/')); await expect(q).toHaveValue('bitcion'); await expect(nf.locator('.nf-r a[href*="chains/bitcoin/"]').first()).toBeVisible();
+    await q.click(); await page.keyboard.type(name); await expect(q).toHaveValue(name);
+    await q.press('Enter'); await expect(page).toHaveURL(/chains\/bitcoin\/$/);
+  });
+
+  test('a long run of one letter is not taken for an address', async ({ page, u, lang }) => {
+    await page.goto(u('')); await page.locator('#check-q').fill('a'.repeat(300));
+    await expect(page.locator('#check-l, #check-x').locator('visible=true').first()).toBeVisible(); await expect(page.locator('.check')).not.toContainText(lang === 'zh' ? '像是一个地址' : 'looks like an address'); await expect(page.locator('.check')).not.toContainText(lang === 'zh' ? '看起来是一个地址' : 'looks like an address');
   });
 
   /* a name we have no page for: every box says so, gives the reason when the data has one, and links to the listing rules */

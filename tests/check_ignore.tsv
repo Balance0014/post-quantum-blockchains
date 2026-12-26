@@ -1,0 +1,15 @@
+# What the page checks report and we leave as it is. Columns, tab-separated: check, what to match, why.
+# axe: the start of "rule-id css-selector". w3c: a regular expression on the message (the whole message).
+axe	target-size .cum a.pt	Dots placed by their date on the milestones chart; the same chains are full-size rows and a table on the same pages, and a bigger dot would cover its neighbours.
+axe	target-size a.of-n	Dots placed by their date on the official timeline; every one is a full-size entry in the list below it.
+axe	label-content-name-mismatch a.of-n	The dot shows a count and a short tag; its name says the date and who issued it, which the dot has no room for.
+axe	label-content-name-mismatch button.ld-n	The timeline mark shows "End 2030"; its name says the whole deadline and whose it is.
+axe	label-content-name-mismatch g.sigsz-pt	The number in the chart dot is a key to the list beside it; the name says the scheme and its sizes.
+axe	label-content-name-mismatch .day-j a	A calendar day shows the day and a count; its name says the full date and the count.
+w3c	.*Element “img” is missing one or more of the following attributes: “src”, “srcset”.*	The share picture has only data-src on purpose: it is fetched when the Share panel opens. Readers never see an empty frame.
+w3c	CSS: Unrecognized at-rule “@view-transition”.*	A newer CSS rule the checker does not know.
+w3c	CSS: “view-transition-name”: Property “view-transition-name” doesn't exist.*	A newer CSS property the checker does not know.
+w3c	CSS: “vector-effect”: Property “vector-effect” doesn't exist.*	An SVG property the checker does not know.
+w3c	CSS: “mask”: .*gradient.* is not a “mask” value.*	Gradient masks are valid; the checker does not know them.
+w3c	Attribute “pathLength” not allowed on element “polyline”.*	Valid SVG 2; the checker does not know it on polyline.
+w3c	The “role” attribute must not be used on a “(tr|th|td)” element which has a “table” ancestor.*	The signature-family table repeats its roles on purpose: a phone lays its rows out as a grid, which strips the table meaning a screen reader needs.

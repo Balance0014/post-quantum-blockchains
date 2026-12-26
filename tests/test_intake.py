@@ -166,7 +166,7 @@ class Hostile(unittest.TestCase):
         return t
 
     def test_script_and_html(self):
-        t = self.check_clean(form(name='<script>alert(1)</script> Chain', responsible='<img src=x onerror=alert(1)>'))
+        self.check_clean(form(name='<script>alert(1)</script> Chain', responsible='<img src=x onerror=alert(1)>'))
         pass
 
     def test_mentions_are_not_active(self):

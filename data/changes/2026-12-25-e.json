@@ -4,15 +4,15 @@
  "version": "0.7.40",
  "about": "The other chains, read again at the source on 2026-12-25: dates, algorithms, state of the code. Written by hand, not by the patrol.",
  "title": {
-  "en": "Dates, algorithms and code states read again: 48 chains corrected",
-  "zh": "日期、算法和代码状态重新核过：48 条链有更正"
+  "en": "Dates, algorithms and code states read again: {n} chains corrected",
+  "zh": "日期、算法和代码状态重新核过：{n} 条链有更正"
  },
  "chains": [
   {
    "chain": "conflux",
    "short": {
-    "en": "one statement removed",
-    "zh": "删去一句"
+    "en": "faucet statement dropped",
+    "zh": "删去水龙头那句"
    },
    "items": [
     {
@@ -88,7 +88,7 @@
    "chain": "hyperliquid",
    "short": {
     "en": "17 December is the day the repository was created",
-    "zh": "12 月 17 日是建仓的日期"
+    "zh": "12 月 17 日是建代码仓的日期"
    },
    "items": [
     {
@@ -120,8 +120,8 @@
   {
    "chain": "monero",
    "short": {
-    "en": "what the meeting log says",
-    "zh": "会议记录里的说法"
+    "en": "fork work has priority",
+    "zh": "硬分叉没定，但准备工作优先"
    },
    "items": [
     {
@@ -158,8 +158,8 @@
   {
    "chain": "xrp-ledger",
    "short": {
-    "en": "ML-DSA-44: visible since 13 September",
-    "zh": "ML-DSA-44：9 月 13 日起能看到"
+    "en": "ML-DSA-44 in test code since 13 September",
+    "zh": "ML-DSA-44 在实验代码里始于 9 月 13 日"
    },
    "items": [
     {
@@ -177,8 +177,8 @@
   {
    "chain": "cardano",
    "short": {
-    "en": "four authors",
-    "zh": "四位作者"
+    "en": "who wrote the draft",
+    "zh": "草案的作者人数"
    },
    "items": [
     {
@@ -238,8 +238,8 @@
   {
    "chain": "polygon",
    "short": {
-    "en": "Aragon: an optional slower path",
-    "zh": "Aragon：可选的较慢通道"
+    "en": "Aragon team multisig: a slower path",
+    "zh": "团队多签 Aragon：可另开慢通道"
    },
    "items": [
     {
@@ -316,7 +316,7 @@
     {
      "field": "since",
      "en": "The documentation first names ML-DSA-65 on 30 March 2026, with beta 0.47. We had 17 April, with beta 0.48.",
-     "zh": "文档最早写明 ML-DSA-65 是 2026-03-30 的 0.47 测试版；此前写的是 04-17 的 0.48 测试版。"
+     "zh": "ML-DSA-65 最早见于 0.47 测试版的文档（2026-03-30）；此前写的是 0.48 测试版（04-17）。"
     }
    ]
   },
@@ -337,8 +337,8 @@
   {
    "chain": "internet-computer",
    "short": {
-    "en": "one statement removed",
-    "zh": "删去一句"
+    "en": "node certificate line removed",
+    "zh": "删去节点证书那句"
    },
    "items": [
     {
@@ -459,8 +459,8 @@
   {
    "chain": "qrl",
    "short": {
-    "en": "RC1 open since 14 December",
-    "zh": "RC1 从 12 月 14 日起开放"
+    "en": "QRL 2.0 RC1 open since 14 Dec",
+    "zh": "QRL 2.0 RC1 已于 12-14 开放"
    },
    "items": [
     {
@@ -624,8 +624,8 @@
   {
    "chain": "akash",
    "short": {
-    "en": "validator keys are the third phase of four",
-    "zh": "验证者密钥是四步里的第 3 步"
+    "en": "where validator keys sit in the plan",
+    "zh": "更正验证者密钥在提案里的顺序"
    },
    "items": [
     {
@@ -652,8 +652,8 @@
   {
    "chain": "tezos",
    "short": {
-    "en": "where tz5 accounts are switched on",
-    "zh": "tz5 账户在哪些网络打开"
+    "en": "which networks have tz5 accounts on",
+    "zh": "抗量子 tz5 账户在哪开了"
    },
    "items": [
     {
@@ -708,8 +708,8 @@
   {
    "chain": "iotex",
    "short": {
-    "en": "IoTeX dropped its own account code",
-    "zh": "IoTeX 不再用自己写的账户代码"
+    "en": "IoTeX to follow Ethereum's account plan",
+    "zh": "IoTeX 账户方案改跟以太坊"
    },
    "items": [
     {
@@ -764,8 +764,8 @@
   {
    "chain": "mochimo",
    "short": {
-    "en": "source of a date",
-    "zh": "一个日期的出处"
+    "en": "a source we cited wrongly",
+    "zh": "更正一处引用的出处"
    },
    "items": [
     {

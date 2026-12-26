@@ -151,3 +151,47 @@ test.describe('Downloads and copies', () => {
     });
   }
 });
+
+// 0.7.41: "Save image" on an iPhone asked "download?" and put the picture in Files. There every button and link that saves a picture opens the share
+// sheet with the file (its "Save Image" puts it in the photos), from the press itself: a sheet asked for later is refused by Safari. The browser's own
+// sheet cannot be driven from here, so the two calls are answered by the test; on every other device the same controls download, as the tests above press.
+test.describe('On an iPhone a picture goes to the share sheet, from the press itself', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1' });
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  const SHARE = (how) => {
+    let tap = false; addEventListener('click', () => { tap = true; setTimeout(() => { tap = false; }, 0); }, true); window.__sent = [];
+    const put = (k, value) => Object.defineProperty(navigator, k, { value, configurable: true });
+    put('canShare', () => how !== 'no files'); put('share', (d) => { window.__sent.push([(d.files || []).map((f) => [f.type, f.size > 0, f.name]), tap, d.text || '']); return how === 'ok' ? Promise.resolve() : Promise.reject(new DOMException('x', how)); });
+  };
+  test.beforeEach(({ phone }) => { test.skip(!phone, 'a phone\'s'); });
+  const PLACES = [
+    ['the share panel', 'chains/bitcoin/', '.dhead .share-b', '[data-sv]'], ['the share panel on the home page', '', '.toolbar .share-b', '[data-sv]'], ['a drawn picture', 'compare/?c=bitcoin,qrl', '.pg-share .share-b', '[data-sv]'],
+    ['a chart\'s PNG', 'milestones/', '.fig-sh .share-b, figure .share-b', '.sp-dl a[href$=".png"]'], ['the attention chart\'s PNG', 'attention/', '', '[data-att-dl="png"]'],
+    ['the image maker', 'make/?k=chain&c=zcash', '', '#mk-dl'], ['a stage change\'s image', 'changes/', '', '.fl-dl'], ['an archived chart', 'v/0.7/', '', 'a[download][href$=".png"]'],
+  ];
+  const at = async (page, u, [, path, open, sel], how) => {
+    await page.addInitScript(SHARE, how); await page.route(/\.png(\?|$)/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+    await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    if (open) await page.locator(open).locator('visible=true').first().click();
+    const b = page.locator((open ? '.share-pop:not([hidden]) ' : '') + sel).first(); await b.evaluate((e) => { for (let d = e.closest('details:not([open])'); d; d = d.parentElement.closest('details:not([open])')) d.open = true; });
+    await expect(b).toBeEnabled({ timeout: 15_000 }); await b.scrollIntoViewIfNeeded(); await expect(b).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(1500); return b;
+  };
+  for (const place of PLACES) test(`${place[0]}: the picture is ready, and the press opens the sheet with it`, async ({ page, u }) => {
+    let down = 0; page.on('download', () => { down++; });
+    const b = await at(page, u, place, 'ok'); await b.click(); await page.waitForTimeout(600);
+    const sent = await page.evaluate(() => window.__sent); expect(sent.length, 'the sheet opened once').toBe(1);
+    expect(sent[0][0].length, 'one file').toBe(1); expect(sent[0][0][0].slice(0, 2)).toEqual(['image/png', true]); expect(sent[0][0][0][2]).toMatch(/^[\w.-]+\.png$/);
+    expect(sent[0][1], 'asked for in the press itself, not after a wait').toBe(true); expect(sent[0][2], 'the picture alone').toBe(''); expect(down, 'and nothing was downloaded').toBe(0);
+  });
+  for (const [how, falls] of [['AbortError', false], ['NotAllowedError', true], ['no files', true]]) test(`The sheet ${how === 'AbortError' ? 'closed again: nothing more happens' : `cannot be used (${how}): the picture is downloaded as before`}`, async ({ page, u }) => {
+    const errs = []; page.on('pageerror', (e) => errs.push(e.message)); let down = 0; page.on('download', () => { down++; });
+    for (const place of [PLACES[0], PLACES[4], PLACES[5], PLACES[7]]) { down = 0; const b = await at(page, u, place, how); await b.click(); await page.waitForTimeout(900); expect(down, place[0]).toBe(falls ? 1 : 0); }
+    expect(errs).toEqual([]);
+  });
+  test('A picture that is not ready at the press: it is said, and the next press opens the sheet', async ({ page, u, lang }) => {
+    const b = await at(page, u, PLACES[7], 'NotAllowedError');
+    await page.evaluate(() => { PIC.clear(); }); await b.click();
+    await expect(page.locator('#pop')).toContainText(lang === 'zh' ? '再点一次' : 'Press again');
+    await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: () => { window.__again = 1; return Promise.resolve(); }, configurable: true }); }); await b.click(); await expect.poll(() => page.evaluate(() => window.__again)).toBe(1);
+  });
+});

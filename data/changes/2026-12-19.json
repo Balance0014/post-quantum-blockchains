@@ -88,8 +88,8 @@
    "items": [
     {
      "field": "note",
-     "en": "The holder text now names ML-DSA-65 and bsc v1.8.3. The Chinese page wording was tightened where the Hooke date and precompile addresses were repeated.",
-     "zh": "持币人文字现写明 ML-DSA-65 和 bsc v1.8.3。中文页里重复的 Hooke 日期和预编译地址已收紧。"
+     "en": "The holder text now names ML-DSA-65 and bsc v1.8.3. The Chinese page no longer repeats the Hooke date and the contract addresses.",
+     "zh": "持币人文字现写明 ML-DSA-65 和 bsc v1.8.3。中文页删掉了重复写的 Hooke 日期和合约地址。"
     }
    ]
   },
