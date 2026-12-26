@@ -81,7 +81,7 @@ test.describe('Search answers', () => {
 
   // 0.7.30: whoever comes from a search sees the question and its answer before anything else, Share included
   for (const id of ['bitcoin', 'dogecoin', 'zcash', 'qrl', 'zetaphy']) {
-    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; the steps and short answers under their own headings`, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: the question, then its answer, on the first screen and before Share; the steps and short answers under their own headings`, { tag: '@fit' }, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('h1')).toContainText(lang === 'zh' ? '能抗量子吗？' : 'quantum resistant?');
       const ans = page.locator('.dhead .ans');

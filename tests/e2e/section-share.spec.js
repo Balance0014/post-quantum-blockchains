@@ -47,7 +47,7 @@ test('a chain page without a table has no signature-table button', async ({ page
 test('Phones: the image buttons under "Images to share" stand clear of their date line and of each other', async ({ page, u, phone }) => {
   test.skip(!phone, 'the rule is for touch screens');
   // the card is there for seven days after a step: take the chains that have it today, newest step first (25 December: TRON's had gone)
-  const newest = [...require('../../data/chains.json').chains].filter((c) => c.latest_step).sort((x, y) => (x.latest_step.date < y.latest_step.date ? 1 : -1)).slice(0, 8);
+  const newest = [...require('../../data/chains.json').chains].filter((c) => c.latest_step && c.latest_step.date).sort((x, y) => (x.latest_step.date < y.latest_step.date ? 1 : -1)).slice(0, 20);
   let seen = 0;
   for (const c of newest) {
     if (seen === 2) break;

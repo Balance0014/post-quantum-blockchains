@@ -92,6 +92,9 @@ _ARIAL = {**dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (667, 667, 722, 722, 667, 611
           **dict(zip('abcdefghijklmnopqrstuvwxyz', (556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500))),
           **dict.fromkeys('0123456789?', 556), **dict.fromkeys('()-', 333), **dict.fromkeys(" ./,:'", 278)}
 TITLE_PX = 600
+# 0.7.44: the one coin whose ticker is the name people search for ("is xrp quantum resistant"); its English title asks for it and
+# names the chain with the answer. The heading keeps the pattern of every other chain.
+ASKED_AS = {'xrp-ledger': 'XRP'}
 
 
 def pixels(text):
@@ -100,7 +103,10 @@ def pixels(text):
 
 def title(c, lang, day, k):
     """The page's title: the question, the answer and the month it was checked. The same pattern for every chain; only a name too
-    long for a search result leaves out its ticker."""
+    long for a search result leaves out its ticker, and ASKED_AS puts the name people search for in the question."""
+    if lang == 'en' and c.get('id') in ASKED_AS:
+        w = WORDS[k]['en']
+        return f"Is {ASKED_AS[c['id']]} quantum resistant? {c['name']}: {w[0].lower()}{w[1:]} ({month(day, 'en')})"
     make = lambda x: f"{question(x, lang)}{'' if lang == 'zh' else ' '}{WORDS[k][lang]}" + (f'（{month(day, lang)}）' if lang == 'zh' else f' ({month(day, lang)})')
     t = make(c)
     return make(dict(c, ticker='')) if pixels(t) > TITLE_PX else t

@@ -142,11 +142,13 @@ test.describe('The news card on the first screen', () => {
     expect(got.length).toBeGreaterThan(3);
     expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
     expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
-    // on the first screen, beside the question on a computer, under it on a phone
+    // on a computer on the first screen, beside the question; on a phone under the answer and the stages
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
-    expect(q.y + q.height).toBeLessThan(vh);
-    if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height, 'the chain, and its sentence on two lines, with a margin round them').toBeLessThan(90); }
-    else { expect(q.x).toBeGreaterThanOrEqual(h.x + h.width); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/); }
+    if (!phone) expect(q.y + q.height).toBeLessThan(vh);
+    else { const s = await page.locator('.sst').boundingBox(); expect(q.y, 'under the list of stages (0.7.44)').toBeGreaterThanOrEqual(s.y + s.height); }
+    if (phone) { expect(q.height, 'its name, the chain, and the sentence on two lines').toBeLessThan(145); await expect(page.locator('.news-l > li:visible')).toHaveCount(1); }
+    else expect(q.x).toBeGreaterThanOrEqual(h.x + h.width);
+    await expect(page.locator('.news-go')).toBeVisible(); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/);
     // one news block on the page
     await expect(page.locator('.lp-strip')).toHaveCount(0);
     await page.locator('.news-a').first().click();
@@ -154,18 +156,18 @@ test.describe('The news card on the first screen', () => {
     await expect(page.locator(`#${got[0].k}`)).toBeInViewport();
   });
 
-  test('it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it', async ({ page, u, phone }) => {
+  test('on a computer it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it; on a phone it stands still', async ({ page, u, phone }) => {
     await page.clock.install();
     await page.goto(u(''));
+    await page.locator('.news').scrollIntoViewIfNeeded();
     const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
     const tick = async () => { await page.clock.runFor(4500); return at(); }; // one step of the card (NEWS_MS): a longer run holds two steps when a slow machine has let real time pass in between
     expect(await at()).toBe(0);
+    if (phone) { expect(await tick()).toBe(0); await expect(page.locator('.news-p')).toBeHidden(); return; }
     expect(await tick()).toBe(1);
-    if (!phone) {
-      await page.locator('.news').hover();
-      expect(await tick(), 'under the pointer').toBe(1);
-      await page.mouse.move(2, 700);
-    }
+    await page.locator('.news').hover();
+    expect(await tick(), 'under the pointer').toBe(1);
+    await page.mouse.move(2, 700);
     await page.locator('.news-a').nth(1).focus();
     expect(await tick(), 'while the keyboard is on an entry').toBe(1);
     const b = page.locator('.news-p');
@@ -187,12 +189,13 @@ test.describe('The news card on the first screen', () => {
     if (!phone) expect(await page.locator('.news-w').evaluate((e) => getComputedStyle(e).overflowY)).toBe('auto');
   });
 
-  test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u }) => {
+  test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u, phone }) => {
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
+    await page.locator('.news').scrollIntoViewIfNeeded();
     const box = () => page.evaluate(() => ['.hero', '.hero .shb, .hero [data-share]', '.news', '#chains'].map((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
     const a = await box();
-    await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);
+    if (!phone) await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);
     await page.waitForTimeout(700);
     expect(await box()).toEqual(a);
     expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);

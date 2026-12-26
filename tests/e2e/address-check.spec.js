@@ -195,7 +195,7 @@ test.describe('The address check', () => {
     expect(asked).toEqual([]);
   });
 
-  test('A text that is an address on two chains: the reader chooses, and 64 digits are cleared before that (0.7.41)', async ({ page, u, lang }) => {
+  test('A text that is an address on two chains: the reader chooses, and 64 digits are cleared before that (0.7.41)', { tag: '@fit' }, async ({ page, u, lang }) => {
     const asked = await answer(page, '');
     await page.goto(u('quantum-address-check/'));
     const pick = page.locator('.adr-p');
@@ -220,7 +220,7 @@ test.describe('The address check', () => {
     await expect(pick).toHaveCount(0);
   });
 
-  test('On a phone the three answers are on one screen (0.7.41)', async ({ page, u, phone }) => {
+  test('On a phone the three answers are on one screen (0.7.41)', { tag: '@fit' }, async ({ page, u, phone }) => {
     test.skip(!phone, 'a phone’s question');
     await page.setViewportSize({ width: 390, height: 664 }); // Safari with its toolbars
     let now = ''; await answer(page, () => now); await quick(page);
@@ -316,7 +316,7 @@ test.describe('The address check', () => {
     await expect(msg(page)).toHaveAttribute('role', 'status');
   });
 
-  test('It fits the screen: the button is in reach, nothing runs off the side, targets are big enough', async ({ page, u, phone }) => {
+  test('It fits the screen: the button is in reach, nothing runs off the side, targets are big enough', { tag: '@fit' }, async ({ page, u, phone }) => {
     await answer(page, 'p2wsh-spent-coins');
     await page.goto(u('quantum-address-check/'));
     const size = page.viewportSize(), b = await go(page).boundingBox(), i = await box(page).boundingBox();

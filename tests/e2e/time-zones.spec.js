@@ -23,6 +23,9 @@ async function text(browser, o, tz, at, path) {
   // this test is about dates, and with reduced motion every figure shows its final value at once
   const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.route((url) => url.origin !== ORIGIN, (r) => r.fulfill({ status: 200, contentType: r.request().resourceType() === 'document' ? 'text/html' : 'text/plain', body: '' }));
+  // 0.7.44: no font files. A font that is late is left out for that page (font-display: optional), and which names find room on a chart goes by
+  // the letters' width: of two openings one had a name more, and the test about dates failed
+  await ctx.route(/\/assets\/fonts\//, (r) => r.abort());
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

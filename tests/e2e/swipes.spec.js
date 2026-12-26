@@ -58,6 +58,7 @@ test.describe('a swipe to the right goes back', () => {
     const y = await plain(page);
     await finger(page, line(100, y, 320, y));
     await expect.poll(() => pathOf(page)).toBe(ROOT + (lang === 'en' ? 'zh/' : ''));
+    await expect(page.locator('#chains h2').first(), 'at the list, which the link names').toBeInViewport();
   });
   test('the page follows the finger, and brought back or let go early it stays', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
@@ -65,10 +66,21 @@ test.describe('a swipe to the right goes back', () => {
     let up = await finger(page, line(100, y, 200, y), { lift: false });
     expect(await shift(page, '#app')).toBeGreaterThan(80);
     await page.waitForTimeout(120); await up(); await page.waitForTimeout(400); // held still, then let go: 100 of 393 px is not far enough
-    expect(page.url()).toBe(from); expect(await shift(page, '#app')).toBe(0);
+    expect(page.url()).toBe(from); await expect.poll(() => shift(page, '#app'), { timeout: 2000 }).toBe(0);
     await finger(page, [...line(100, y, 330, y), ...line(330, y, 120, y)]); await page.waitForTimeout(400);
-    expect(page.url()).toBe(from); expect(await shift(page, '#app')).toBe(0);
+    expect(page.url()).toBe(from); await expect.poll(() => shift(page, '#app'), { timeout: 2000 }).toBe(0);
     await expect(page.locator('.sb-m')).toBeHidden();
+  });
+  test('a finger whose end never came (a call, a system window) does not leave the page halfway', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const from = page.url(), gone = async (then) => {
+      const at = await page.evaluate(() => { const e = document.querySelector('#app h1'), send = (n, x) => { const v = new Event(n, { bubbles: true, cancelable: true }); v.touches = v.changedTouches = [{ clientX: x, clientY: 200, identifier: 1, target: e }]; e.dispatchEvent(v); };
+        send('touchstart', 100); for (let x = 110; x <= 190; x += 10) send('touchmove', x); return new DOMMatrix(getComputedStyle(document.getElementById('app')).transform).m41; });
+      expect(at).toBeGreaterThan(60);
+      await page.evaluate(then); await page.waitForTimeout(450);
+      expect(await shift(page, '#app')).toBe(0); await expect(page.locator('.sb-m')).toBeHidden(); expect(page.url()).toBe(from); };
+    await gone(() => { const e = document.querySelector('footer.site'), v = new Event('touchstart', { bubbles: true }); v.touches = v.changedTouches = [{ clientX: 60, clientY: 500, identifier: 2, target: e }]; e.dispatchEvent(v); }); // the next touch, anywhere
+    await gone(() => document.dispatchEvent(new Event('visibilitychange'))); // or coming back to the page
   });
   test('never from a scroll, a slanted move, a move to the left, the very edge or a long press', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
@@ -99,7 +111,10 @@ test.describe('a swipe to the right goes back', () => {
 
 /* where a panel stands: its box, and whether the page behind can still be scrolled */
 const box = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; });
-const settle = (page) => page.waitForTimeout(300);
+/* long enough for what a press starts, then until every slide has ended (3 s at most): a busy cloud machine was still sliding a sheet up after 300 ms (26 December).
+   What a scroll drives and what never ends are left out */
+const settle = async (page) => { await page.waitForTimeout(300); await page.evaluate(() => Promise.race([new Promise((ok) => setTimeout(ok, 3000)),
+  Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && a.timeline === document.timeline && a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => { /* taken back */ })))])); };
 
 test.describe('the menu is a drawer from the right', () => {
   const openMenu = async (page) => { await page.locator('header details.menu > summary').tap(); await expect(page.locator('details.menu[open]')).toHaveCount(1); await settle(page); };
@@ -190,21 +205,32 @@ test.describe('the sheets from the bottom', () => {
 });
 
 test.describe('one touch, one thing', () => {
+  /* opened at #chains, the page goes back to the head of the list once, up to 0.6 s after a script has scrolled it (a finger's scroll is left alone):
+     the row is brought to the middle again until it has stayed there for 0.7 s, then its place is read */
+  const still = async (row) => { for (let k = 0; k < 8; k++) { await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); const y = () => row.evaluate((e) => Math.round(e.getBoundingClientRect().y)); const a = await y(); await row.page().waitForTimeout(700); if (await y() === a) return; } throw new Error('the row never stayed where it was scrolled to'); };
+  // 0.7.45: held for half a second an iPhone sends no click: it picked the word nearest to the finger and the menu stayed
+  test('a finger that rests on the dimmed page closes the menu and the filters, and no word there can be picked', async ({ page, u }) => {
+    const rest = (sel) => page.locator(sel).evaluate((el) => { const cs = getComputedStyle(el), pick = cs.userSelect || cs.webkitUserSelect, t = { identifier: 1, target: el, clientX: 20, clientY: 400 }; for (const [k, on] of [['touchstart', [t]], ['touchend', []]]) { const e = new Event(k, { bubbles: true, cancelable: true }); Object.defineProperties(e, { touches: { value: on }, changedTouches: { value: [t] } }); el.dispatchEvent(e); } return pick; });
+    await page.goto(u('')); await page.locator('header details.menu > summary').tap(); await expect(page.locator('.menu-pop')).toBeVisible();
+    expect(await rest('header details.menu')).toBe('none'); await expect(page.locator('.menu-pop')).toBeHidden();
+    await page.goto(u('#chains')); await settle(page); await page.locator('#fopen').tap(); await expect(page.locator('#fsheet')).toHaveClass(/open/); await settle(page);
+    expect(await rest('#fsbg')).toBe('none'); await expect(page.locator('#fsheet')).not.toHaveClass(/open/);
+  });
   test('a row of the list opens its chain wherever it is touched', async ({ page, u }) => {
     test.slow();
     for (const n of [0, 3]) {
       for (let i = 0; i < 7; i++) {
         await page.goto(u('#chains')); await settle(page);
-        const row = page.locator('#tbody tr.row').nth(n), id = await row.getAttribute('data-id'); await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(150);
+        const row = page.locator('#tbody tr.row').nth(n), id = await row.getAttribute('data-id'); await still(row);
         /* five places in the row, then its small marks: the rank, the consensus, the status dot */
         const at = await row.evaluate((e, k) => { const r = e.getBoundingClientRect(), m = [e.querySelector('.rk'), e.querySelector('.sdot')]; if (k > 4) { const q = m[k - 5]; if (!q) return null; const s = q.getBoundingClientRect(); return [s.x + s.width / 2, s.y + s.height / 2]; } return [r.x + r.width * [.08, .3, .5, .75, .95][k], r.y + r.height * [.2, .5, .85, .5, .3][k]]; }, i);
         if (!at) continue;
-        await page.touchscreen.tap(...at); await page.waitForURL(new RegExp(`/chains/${id}/`), { waitUntil: 'commit' }); /* that it opens, not how fast it loads */
+        await page.touchscreen.tap(...at); await expect(page).toHaveURL(new RegExp(`/chains/${id}/`), { timeout: 60000 }); /* that it opens, not how fast it loads. Not waitForURL with "commit": when that signal comes before the wait begins, it waits for ever */
       }
     }
   });
   test('in the search window a finger on the results puts the keyboard away and keeps the words', async ({ page, u }) => {
-    await page.goto(u('')); await page.locator('#hd-check').tap(); const q = page.locator('#fd-q'); await expect(q).toBeFocused();
+    await page.goto(u('method/')); await page.locator('#hd-check').tap(); const q = page.locator('#fd-q'); await expect(q).toBeFocused();
     await q.fill('a'); await expect(page.locator('#fd-l [role=option]').first()).toBeVisible();
     const b = await box(page, '#fd-l'); await finger(page, line(150, Math.min(b.y + b.h - 30, 600), 150, b.y + 60)); await settle(page);
     await expect(q).not.toBeFocused(); await expect(page.locator('#fd')).toBeVisible(); await expect(q).toHaveValue('a');
@@ -220,9 +246,10 @@ test.describe('one touch, one thing', () => {
     expect((await page.goBack(), await page.locator('.prose li a.li-c').count())).toBeGreaterThan(40);
     await expect(page.locator('.prose li').first().locator('a[href*="/chains/"]')).toHaveCount(2); // the question link stays
   });
-  test('no phone takes a box of the site for a name or a postal address', async ({ page, u }) => {
-    for (const [p, sel] of [['', '#check-q'], ['quantum-address-check/', '#adr-in'], ['', '#q']]) { await page.goto(u(p)); await expect(page.locator(sel), sel).toHaveAttribute('type', 'search'); await expect(page.locator(sel)).toHaveAttribute('autocomplete', 'off'); }
-    await page.goto(u('quantum-address-check/')); await expect(page.locator('#adr-in')).not.toHaveAttribute('name', /./); await expect(page.locator('#adr-in')).toHaveAttribute('enterkeyhint', 'go');
+  test('no box but the address one speaks of a name or an address: an iPhone would offer to fill in a contact', async ({ page, u }) => { // tried on a real one, 26 December: the words decide it, not the kind of box
+    for (const p of ['', 'compare/', 'designers/', 'quantum-address-check/']) { await page.goto(u(p));
+      const said = await page.locator('input:not([type=checkbox]):not([type=radio]):not([type=hidden])').evaluateAll((l) => l.filter((i) => i.id !== 'adr-in').map((i) => [i.id, i.placeholder, i.dataset.phS, i.getAttribute('aria-label'), i.name, ...[...(i.labels || [])].map((x) => x.textContent)].join(' ')));
+      expect(said.filter((t) => /\b(?:name|address|email|phone)\b/i.test(t)), p || 'home').toEqual([]); }
   });
 });
 

@@ -128,6 +128,10 @@
   "zcash": {
    "en": "60% of transaction fees leave circulation and are paid out again later through block rewards (ZIP 235), so they do not count as burned.",
    "zh": "交易手续费的 60% 会先移出流通，以后再通过区块奖励发出来（ZIP 235），所以不算销毁。"
+  },
+  "digibyte": {
+   "en": "The README and digibyte.org say supply is capped at 21 billion DGB. The reward schedule in the code adds up to about 22.39 billion, and we found no check that stops it at 21 billion.",
+   "zh": "README 和 digibyte.org 说总量上限是 210 亿 DGB。代码里的奖励规则加起来约 223.9 亿，没有找到到 210 亿就停的检查。"
   }
  }
 }

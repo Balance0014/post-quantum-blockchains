@@ -7,9 +7,11 @@ SERVE_DIR=<folder with the built site> npx playwright test
 runs the tests in eight projects: Chromium (desktop and Pixel 7, English and Chinese), WebKit (iPhone, English and
 Chinese) and Firefox (desktop, English and Chinese). CI runs the same projects on Ubuntu.
 
-A file whose result cannot differ by language (a press, a sort, Back, a download) is named in `ONE_LANGUAGE` in
+A file about what a page does or says (a press, a sort, Back, a search, a download) is named in `FOUR` in
 `playwright.config.js` and runs in four of the eight, which between them hold both languages, both screens and all three
-engines. `E2E_ALL=1` runs it in any project you name. A single test or group in another file that has no words to check
+engines. What only one of the other four finds is about room: a line that wraps, a page that slides sideways. So a test
+that measures room runs in all eight: in a file of `FOUR` it carries the tag `@fit` (`test('…', { tag: '@fit' }, …)`), and a
+file that is mostly about room is not named there. `E2E_ALL=1` runs a file in any project you name. A single test or group in another file that has no words to check
 (a press, Back, Tab) says `test.skip(secondLanguage, …)` and runs in the same four.
 
 One thing is checked once: before adding a test, look for the one that already looks at that page and control, and add to it.
@@ -26,7 +28,7 @@ image that no longer fit 16:9 on Firefox and WebKit, and the home page's coin li
 
 ## The same fonts as CI
 
-The tests never reach the internet, so the site's web fonts (Google Fonts) never load and every engine falls back to a system
+The tests never reach the internet, and the site's own font files are not answered either (helpers.js), so every engine falls back to a system
 font. On a Mac that is Helvetica. On the Ubuntu CI machines, Firefox and WebKit fall back to DejaVu Sans, which is wider.
 So that a Mac run lays text out as CI does, `helpers.js` answers the web fonts with DejaVu from `fonts/` (a Latin subset;
 its license is in `fonts/LICENSE.txt`) whenever `CI` is not set. In CI each engine falls back on its own, as before.

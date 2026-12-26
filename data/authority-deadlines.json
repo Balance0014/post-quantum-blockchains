@@ -274,7 +274,7 @@
      "what_en": "Under the ISM, RSA will not be approved beyond 2030 for Australian government systems that follow the ISM (same wording for DH, ECDH and ECDSA).",
      "what_zh": "按 ISM，遵循 ISM 的澳大利亚政府系统在 2030 年后不再批准使用 RSA（DH、ECDH、ECDSA 同样表述）。",
      "body": "Australian Signals Directorate (ACSC)",
-     "doc_title": "ASD Information Security Manual (ISM), Guidelines for cryptography (web edition titled 'Information security manual (September 2026)')",
+     "doc_title": "ASD Information Security Manual (ISM), Guidelines for cryptography (web edition titled 'Information security manual (December 2026)')",
      "url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
      "quote": "Taking into account projected technological advances in quantum computing, RSA will not be approved beyond 2030.",
      "verified": true

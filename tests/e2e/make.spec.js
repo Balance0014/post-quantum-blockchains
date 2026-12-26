@@ -25,7 +25,7 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('No image cuts a sentence, prints one text over another, leaves an empty band, uses our own stage words or goes under the smallest text size; its footer is one line, the address: every chain, number, view, comparison of the top 20, the timeline and every news item, in all three sizes', async ({ page, u, lang }) => {
+  test('No image cuts a sentence, prints one text over another, leaves an empty band, uses our own stage words or goes under the smallest text size; its footer is one line, the address: every chain, number, view, comparison of the top 20, the timeline and every news item, in all three sizes', { tag: '@fit' }, async ({ page, u, lang }) => {
     // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
     // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
     test.setTimeout(480000);
@@ -364,7 +364,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-fl-n')).toBeHidden();
   });
 
-  test('/make/ on a phone: changing the size moves neither the page nor the button under the finger (12-10 audit)', async ({ page, u, isMobile }) => {
+  test('/make/ on a phone: changing the size moves neither the page nor the button under the finger (12-10 audit)', { tag: '@fit' }, async ({ page, u, isMobile }) => {
     test.skip(!isMobile, 'phones: the image sits above the choices');
     await page.goto(u('make/?k=chain&c=bitcoin'));
     await drawn(page);
@@ -381,7 +381,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     }
   });
 
-  test('/make/ on a phone: the image stays in view while a style is chosen, covers no choice, and lets go while something is typed (0.7.36)', async ({ page, u, isMobile }) => {
+  test('/make/ on a phone: the image stays in view while a style is chosen, covers no choice, and lets go while something is typed (0.7.36)', { tag: '@fit' }, async ({ page, u, isMobile }) => {
     test.skip(!isMobile, 'phones: the choices are under the image');
     await page.goto(u('make/?k=chain&c=bitcoin'));
     await drawn(page);
@@ -423,7 +423,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     for (const k of ['property="og:title"', 'name="twitter:title"']) expect(served.match(new RegExp(`<meta ${k} content="([^"]+)"`))[1]).not.toMatch(/\d|All |全部/);
   });
 
-  test('Lines break only between Chinese words, never between a number and its unit or a label and its number (专页 12-10)', async ({ page, u }) => {
+  test('Lines break only between Chinese words, never between a number and its unit or a label and its number (专页 12-10)', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
     const bad = await page.evaluate(() => {
@@ -444,7 +444,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     expect(bad).toEqual([]);
   });
 
-  test('A comparison of 2 to 4 chains, long names too, fits 16:9 as well as the square (12-16 design)', async ({ page, u }) => {
+  test('A comparison of 2 to 4 chains, long names too, fits 16:9 as well as the square (12-16 design)', { tag: '@fit' }, async ({ page, u }) => {
     for (const c of ['dash,xcoin,kcc', 'bitcoin,ethereum,solana,xrp-ledger', 'kcc,gate-layer']) {
       await page.goto(u(`make/?k=compare&c=${c}&z=x`));
       await drawn(page);
@@ -568,7 +568,8 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       const nm = await page.evaluate((id) => { const c = window.PQ.chains.find((x) => x.id === id); return document.documentElement.lang.startsWith('zh') && c.zh_name ? c.zh_name : c.name; }, f.id);
       // it opens with the chain and, in one plain sentence, what is new and when; the link carries the item and its source
       const short = nm.replace(/ (Protocol|Network)$/, ''), first = text.split('\n')[0], [, m, d] = f.date.split('-').map(Number);
-      expect(first.includes(short), first).toBe(true); // 0.7.16: the line opens with who it is for ("Holding ZEC?"), the chain's name follows in the same line
+      expect([short, await page.evaluate((id) => window.PQ.chains.find((x) => x.id === id).name, f.id)].some((w) => first.includes(w)), first).toBe(true); // a news sentence may use the name the project itself uses (Dash, not 达世币)
+      // 0.7.16: the line opens with who it is for ("Holding ZEC?"), the chain's name follows in the same line
       expect(first, f.slug).toContain(zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`);
       expect(text, `${f.slug}: no stage moved`).not.toMatch(/took a step|往前走了一步/);
       expect(await page.evaluate(() => window.PQCards.cuts.length), f.slug).toBe(0);
@@ -840,7 +841,7 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
     await expect(page.locator('#mk-text')).toHaveValue(text);
   });
 
-  test('Timelines: no line of a year or of the day of the data runs through a word', async ({ page, u }) => {
+  test('Timelines: no line of a year or of the day of the data runs through a word', { tag: '@fit' }, async ({ page, u }) => {
     // every upright line and every word of the drawing is caught; a line may stand beside a word, never in it
     test.setTimeout(240000);
     await page.goto(u('make/'));

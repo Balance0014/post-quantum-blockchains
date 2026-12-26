@@ -152,6 +152,10 @@
   {
    "host": "nexus-wiki.org",
    "reason": "Answered 403 to GitHub Actions runners on 2026-12-24 (bot protection) and 200 to a plain request from another network the same day."
+  },
+  {
+   "host": "bitcointalk.org",
+   "reason": "The forum answers 403 to GitHub Actions runners; the cited topic opened with plain curl when checked on 2026-12-26 (UTC)."
   }
  ]
 }

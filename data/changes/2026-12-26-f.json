@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.44",
+ "title": {
+  "en": "Corrections after a check of 100 sentences: {n} chains",
+  "zh": "抽查 100 句后的更正：{n} 条链"
+ },
+ "about": "One sentence from each of 100 chains was compared with its source by a model that had taken no part in writing them; each point below was then opened at its source once more. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "which connections are covered",
+    "zh": "写清是哪两种连接"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 11 December line now says QUIC and TLS connections. We had written as if every connection used the hybrid key exchange.",
+     "zh": "12 月 11 日那条写清是 QUIC 和 TLS 连接。此前写得像所有连接都已用混合密钥交换。"
+    }
+   ]
+  },
+  {
+   "chain": "fetch-ai",
+   "short": {
+    "en": "ASI Chain's testnet is already open",
+    "zh": "ASI Chain 的测试网已经开放"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "ASI Chain has an open testnet, which signs with secp256k1; only its mainnet has not launched. We had written that the chain had not launched.",
+     "zh": "ASI Chain 的测试网已经开放，用 secp256k1 签名；没上线的是主网。此前写成整条链还没上线。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "what was submitted as BIP 363",
+    "zh": "BIP 363 提交的是哪一部分"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 7 December line now says that only the SHRINCS signature of the design was submitted as a draft, not the whole design.",
+     "zh": "12 月 7 日那条写清：提交成草案的只有设计里的 SHRINCS 签名，不是整套设计。"
+    }
+   ]
+  },
+  {
+   "chain": "avalanche",
+   "short": {
+    "en": "whether assets must be moved to use Quill",
+    "zh": "用 Quill 要不要转移资产"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The multisig accounts are those of the “Safe” wallet.",
+     "zh": "写清是「Safe」钱包的多签账户。"
+    },
+    {
+     "field": "note",
+     "en": "Quill's page says in one place that funds do not move and in another that they must be moved into a new “Safe” account. We now report both.",
+     "zh": "Quill 的页面一处说资产不用动，另一处说要转进新的「Safe」账户。现在两种说法都写上。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "the start of the new rules can move",
+    "zh": "新规则的启用可能推迟"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 8 December line now says that the start moves later if fewer than 90% of the last 1,000 blocks at block 121,000 come from 2.7.0.",
+     "zh": "12 月 8 日那条补上：到第 121,000 个区块，最近 1,000 个区块里出自 2.7.0 的不到 90%，就推迟启用。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "merged mining is off on mainnet",
+    "zh": "合并挖矿是主网上不开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 8 December line now says that merged mining stays off on mainnet; on testnet it starts at block 1,000.",
+     "zh": "12 月 8 日那条写清：主网上不开合并挖矿；测试网从第 1,000 个区块起开。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "upgrading is the user’s choice",
+    "zh": "升级由用户自己决定"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 13 April line now says that a user could choose to add a Falcon-512 key. We had written that each account would have one.",
+     "zh": "4 月 13 日那条写清：用户自己选择加一把 Falcon-512 密钥。此前写成每个账户都配。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "the day its testnet opened",
+    "zh": "测试网哪天开放"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 7 October line now rests on the testnet's first block and the forum thread of that day. We had cited only the date written in the code, which became public on 12 December.",
+     "zh": "10 月 7 日那条改用测试网第 1 个区块和当天的论坛帖作出处。此前只引了代码里写的日期，而代码 12 月 12 日才公开。"
+    }
+   ]
+  }
+ ]
+}

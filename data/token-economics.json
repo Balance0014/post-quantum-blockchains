@@ -675,7 +675,7 @@
   },
   "mochimo": {
    "consensus": "PoS",
-   "consensus_detail": "Proof of stake since block 1,136,384 (2026-11-01); proof of work before that",
+   "consensus_detail": "Proof of stake since block 1,105,920 (2026-10-11); proof of work before that",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": false,
@@ -4555,6 +4555,222 @@
      "field": "burn",
      "url": "https://docs.qubic.org/learn/tokenomics",
      "quote": "is burned when used"
+    }
+   ]
+  },
+  "waves": {
+   "name": "Waves",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoS",
+   "consensus_detail": "Leased Proof of Stake (LPoS) with Waves-NG",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": false,
+   "issuance_detail": "100 million WAVES were issued in April 2016. Each block adds new WAVES, 20 per mainnet block on 2026-12-26, and block producers can vote the amount up or down. There is no cap. Transaction fees go to block producers.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.waves.tech/en/blockchain/waves-protocol/leased-proof-of-stake-lpos",
+     "quote": "The Waves protocol uses the Leased Proof of Stake (LPoS) consensus algorithm, which is a variation of Proof of Stake (PoS)."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.waves.tech/en/blockchain/token/waves",
+     "quote": "Since that moment, the total supply of WAVES increases."
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.waves.tech/en/blockchain/mining/mining-reward",
+     "quote": "Block reward is an additional issue of WAVES token with each new block on the blockchain."
+    },
+    {
+     "field": "issuance_detail",
+     "url": "https://docs.waves.tech/en/blockchain/token/waves",
+     "quote": "In April 2016, 100 million WAVES were issued."
+    },
+    {
+     "field": "burn",
+     "url": "https://docs.waves.tech/en/blockchain/token/",
+     "quote": "It is impossible to burning WAVES"
+    }
+   ],
+   "total_supply_coingecko": null
+  },
+  "digibyte": {
+   "name": "DigiByte",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoW",
+   "consensus_detail": "Five Proof of Work algorithms: SHA-256d, Scrypt, Skein, Qubit and Odocrypt",
+   "supply_cap": "unverified",
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "The block reward is cut by about 1.1% each month and stops once it would fall below 1 DGB. Transaction fees go to the miner.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/README.md#L66",
+     "quote": "**Mining Algorithms**: Five individual: SHA256, Scrypt, Odocrypt, Skein & Qubit"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/README.md#L58",
+     "quote": "**Max Total Supply**: 21 Billion DigiBytes in 21 Years (2035)"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/validation.cpp#L2451",
+     "quote": "// Monthly Decay Factor: 98884/100000"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/validation.cpp#L3654",
+     "quote": "CAmount blockReward = nFees + subsidy;"
+    }
+   ],
+   "sources": [
+    "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/validation.cpp#L2398-L2474",
+    "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/consensus/amount.h#L17-L27",
+    "https://www.digibyte.org/"
+   ],
+   "disagreement": "The README and digibyte.org say supply is capped at 21 billion DGB. The reward code has no running total: adding up its schedule gives about 22.39 billion. MAX_MONEY (21 billion) only limits single amounts. The team's December 2026 blueprint reports the same overshoot."
+  },
+  "ergo": {
+   "name": "Ergo",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoW",
+   "consensus_detail": "Autolykos Proof of Work",
+   "supply_cap": 97739925,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "Emission follows a fixed schedule. Under EIP-27 part of the block reward is set aside, and from block 2,080,800 a re-emission contract pays 3 ERG per block; the total supply is unchanged.",
+   "total_supply_coingecko": 97739924.0,
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/ergoplatform/ergo/blob/c1a69f65df2228ce26b7d1c2360b472ef79fc55c/papers/whitepaper/autolykos.tex",
+     "quote": "unique Proof of Work (PoW) consensus protocol called"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.ergoplatform.com/faq/",
+     "quote": "Ergo has a maximum supply of 97,739,925 ERG"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/ergoplatform/ergo/blob/c1a69f65df2228ce26b7d1c2360b472ef79fc55c/papers/emission.md",
+     "quote": "pay 3 ERG each block from the re-emission contract"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/ergoplatform/ergo/blob/c1a69f65df2228ce26b7d1c2360b472ef79fc55c/papers/whitepaper/money.tex#L45",
+     "quote": "requires that the total amount of Ergs in the inputs and outputs must be the same"
+    }
+   ]
+  },
+  "secret-network": {
+   "name": "Secret Network",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoS",
+   "consensus_detail": "Proof of stake with CometBFT; up to 80 active validators",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "On-chain mint parameters set inflation at 5% a year (minimum and maximum are both 5%) with no supply limit. Governance can change the parameters.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/Secret3dev/SecretNetwork/blob/bcc9e888db875dfe7c07d588fe44099dd677fc38/README.md",
+     "quote": "SCRT which is used for fees, Proof Of Stake security and Governance."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://lcd.secret.mainnet.secret3.dev/cosmos/staking/v1beta1/params",
+     "quote": "\"max_validators\":80"
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://github.com/Secret3dev/SecretNetwork/blob/bcc9e888db875dfe7c07d588fe44099dd677fc38/go.mod",
+     "quote": "github.com/cometbft/cometbft v0.38.12"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://lcd.secret.mainnet.secret3.dev/cosmos/mint/v1beta1/params",
+     "quote": "\"inflation_max\":\"0.050000000000000000\""
+    },
+    {
+     "field": "issuance",
+     "url": "https://lcd.secret.mainnet.secret3.dev/cosmos/mint/v1beta1/params",
+     "quote": "\"inflation_min\":\"0.050000000000000000\""
+    }
+   ]
+  },
+  "mantra": {
+   "name": "MANTRA Chain",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoS",
+   "consensus_detail": "Delegated proof of stake on CometBFT (Cosmos SDK); 38 active validators",
+   "supply_cap": 10000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "New MANTRA is minted every block at a rate of 16% a year, set by governance, until supply reaches 10 billion. 60% of it goes to the address set by the MCA tax. Transaction fees paid in MANTRA are burned at the end of each block.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.mantrachain.io/mantra-token-background",
+     "quote": "securing the network through delegated proof-of-stake."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.mantrachain.io/mantra-token-background",
+     "quote": "The maximum hard cap became 10,000,000,000 $MANTRA"
+    },
+    {
+     "field": "issuance",
+     "url": "https://api.mantrachain.io/cosmos/gov/v1/proposals/33",
+     "quote": "Increase annual inflation from 8% to 16%"
+    },
+    {
+     "field": "issuance_detail",
+     "url": "https://api.mantrachain.io/MANTRA-Chain/mantrachain/tax/v1/params",
+     "quote": "\"mca_tax\":\"0.600000000000000000\""
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/MANTRA-Chain/mantrachain/blob/43387ac141f96deec73f9104b832757f991375df/x/tax/keeper/keeper.go",
+     "quote": "// burn the default denom fees"
+    }
+   ]
+  },
+  "lmeow": {
+   "name": "LMEOW",
+   "basis": "fetched",
+   "checked_at": "2026-12-26",
+   "consensus": "PoW",
+   "consensus_detail": "Scrypt proof of work; merged mining with other Scrypt chains, such as Litecoin, since block 1,380",
+   "supply_cap": 91895015078,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "9,999 LMEOW per block, halving every 2,100,000 blocks; 50 billion were made in block 0.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L26",
+     "quote": "Mined with Scrypt."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L70",
+     "quote": "91,895,015,078.58393146 LMEOW"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/docs/HOW_IT_WORKS.md#L34",
+     "quote": "Fees go to the miner of the block."
     }
    ]
   }

@@ -102,7 +102,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   }
 });
 
-test('Lists that open: the search suggestions, the chain filter and the card of a chart dot carry the mark', async ({ page, u, phone }) => {
+test('Lists that open: the search suggestions, the chain filter and the card of a chart dot carry the mark', { tag: '@fit' }, async ({ page, u, phone }) => {
   await page.goto(u(''));
   await page.locator('#check-q').fill('co');
   const li = page.locator('#check-l [role=option][data-id]');
@@ -136,7 +136,7 @@ test('The 404 page\'s "Did you mean" names chains with their marks', async ({ pa
   await expect(page.locator('.nf-r:visible .dym a .cic')).toHaveCount(n);
 });
 
-test('The home table: the dot stands right after the last word of the name, in every row; from 1200px on every name takes one line', async ({ page, u, phone }) => {
+test('The home table: the dot stands right after the last word of the name, in every row; from 1200px on every name takes one line', { tag: '@fit' }, async ({ page, u, phone }) => {
   await page.goto(u(''));
   const all = page.locator('#showall button');
   if (await all.isVisible()) await all.click();

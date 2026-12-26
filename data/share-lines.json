@@ -13,8 +13,8 @@
  },
  "aptos": {
   "stage": 4,
-  "en": "The official developer kit switches accounts to a quantum-resistant key. Wallet support is not checked yet.",
-  "zh": "用官方开发工具包就能把账户换成抗量子密钥。钱包是否支持还没核实。",
+  "en": "The official developer kit switches accounts to a quantum-resistant key. No wallet is confirmed yet.",
+  "zh": "用官方开发工具包就能把账户换成抗量子密钥。钱包能不能用，还没核实到。",
   "src": "hold.today"
  },
  "avalanche": {

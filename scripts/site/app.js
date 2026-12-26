@@ -164,7 +164,7 @@ const UI = {
     verdict_sub: (names, t3) => `${names ? `On mainnet today: ${names}. ` : ""}${t3 ? `Next closest, on a public test network: ${t3}.` : ""}`.trim(),
     kpi_top: (n) => `of the chains in the CoinGecko top ${n} that need upgrading offer post-quantum signatures on mainnet`,
     who: "For holders: which chains let you sign with post-quantum keys today.",
-    check_l: "Check a coin", check_ph: "Coin name or ticker, e.g. BTC", check_ph_s: "e.g. BTC", hero_q: "Can your coin withstand a quantum attack today?", check_go: "Check",
+    check_l: "Check a coin", check_ph: "Coin or ticker, e.g. BTC", check_ph_s: "e.g. BTC", hero_q: "Can your coin withstand a quantum attack today?", check_go: "Check",
     big: (names, s, sn) => s >= 4 ? `${names}: stage ${s} on the 0–5 scale (${sn}).` : `${names}: not yet. Stage ${s} on the 0–5 scale (${sn}).`,
     scope_eyebrow: (n, d) => `Scope: the ${n} chains in the CoinGecko top ${D.top_n} that need upgrading, each with a network of its own · market caps from ${d}`,
     recon: (all, c, top, use, def, opt, k) => `Listed: ${all} chains = ${c.needs_upgrade} that need upgrading (${top} of them in the CoinGecko top ${D.top_n}) + ${c.native} post-quantum native + ${c.pre_mainnet} pre-mainnet.`,
@@ -238,7 +238,7 @@ const UI = {
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
     lead: "lead",
     stage_names: ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"],
-    sst_l: (n) => `The ${n} chains by stage. Press a stage to list its chains.`, on_main: "On mainnet", dens: "Rows in the list", dens_c: "Compact", dens_f: "Details", lat_k: "Latest", cmp_with: "Compare", cmp_pick: (n) => `Compare ${n} with:`,
+    sst_l: (n) => `The ${n} chains by stage. Press a stage to list its chains.`, sst_h: (n) => `The ${n} chains by stage`, sst_all: "All chains", on_main: "On mainnet", dens: "Rows in the list", dens_c: "Compact", dens_f: "Details", lat_k: "Latest", cmp_with: "Compare", cmp_pick: (n) => `Compare ${n} with:`,
     wk_h: (n) => `${n} ${n === 1 ? "chain" : "chains"} moved a stage in the last 7 days`, wk_0: "No chain moved a stage in the last 7 days", wk_day: "Dated by the day it happened", wk_5: "The latest five.", wk_last: (d) => `Last one: ${d}`, wk_all: "All stage changes", upd_s: "Stage changes", upd_mv: (a, b) => `Stage ${a} → ${b}`,
     stage_word: "Stage",
     cn_prev: "Previous chain", cn_next: "Next chain", cn_rel: "Related chains", cn_label: "More chains", cn_dz: "Designers",
@@ -314,13 +314,13 @@ const UI = {
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, new_dot: "New since yesterday", ng_chains: "All chains", nav_board: "Progress board", ng_timeline: "Mainnet timeline", ng_data: "Data",
     ac_go: "Check a wallet address", ac_home: "Holding coins? Paste your address to see if its public key is on chain.", nf_addr: "This looks like an address, not a coin.",
-    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
+    fd_t: "Search chains and pages", fd_ph: "Coin, ticker or page", fd_close: "Close", fd_watch: "Pending listing", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => (n === 1 ? "1 result" : `${n} results`),
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", cap_label2: "Supply cap", burn_kv: {}, cap_none: "No maximum", cap_nocoin: "No coin of its own", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Note",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
     dz_title: "Signature standards and designers",
     dz_lede: "NIST signature standards, the chains that use or propose them, and their designers.",
-    dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a cryptographer", dz_q_ph: "Search a name", dz_q_go: "Look up",
+    dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a cryptographer", dz_q_ph: "Search designers", dz_q_go: "Look up",
     dz_found: (n) => n === 1 ? "Found in NIST's signature submissions:" : `${n} people in NIST's signature submissions match:`,
     dz_asked: (q) => `You looked up “${q}”.`,
     dz_none: "Not in NIST's signature submissions.",
@@ -656,7 +656,7 @@ const UI = {
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
-    sst_l: (n) => `${n} 条链按阶段分布，点一个阶段看有哪些链。`, on_main: "主网可用", dens: "列表显示方式", dens_c: "紧凑", dens_f: "详细", lat_k: "最新", cmp_with: "对比", cmp_pick: (n) => `和${/^[A-Za-z0-9]/.test(n) ? " " : ""}${n}${/[A-Za-z0-9]$/.test(n) ? " " : ""}对比：`,
+    sst_l: (n) => `${n} 条链按阶段分布，点一个阶段看有哪些链。`, sst_h: (n) => `${n} 条链按阶段分布`, sst_all: "看全部", on_main: "主网可用", dens: "列表显示方式", dens_c: "紧凑", dens_f: "详细", lat_k: "最新", cmp_with: "对比", cmp_pick: (n) => `和${/^[A-Za-z0-9]/.test(n) ? " " : ""}${n}${/[A-Za-z0-9]$/.test(n) ? " " : ""}对比：`,
     wk_h: (n) => `近 7 天有 ${n} 条链的阶段变了`, wk_0: "近 7 天没有链的阶段变化", wk_day: "日期是事情发生那天", wk_5: "先列最近 5 条。", wk_last: (d) => `最近一次：${d}`, wk_all: "全部阶段变化", upd_s: "阶段变化", upd_mv: (a, b) => `阶段 ${a} → ${b}`,
     stage_word: "阶段",
     cn_prev: "上一条链", cn_next: "下一条链", cn_rel: "相关的链", cn_label: "更多链", cn_dz: "设计者",
@@ -1564,9 +1564,9 @@ function chrome(view) {
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
   const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M12 23c-4 0-7-3-7-7 0-3 2-5 3-7 1-2 2-3 2-6 3 1 5 4 5 7 1-1 2-2 2-3 2 2 3 4 3 7 0 5-4 9-8 9z"/></g><g class="fl-i"><path d="M12 23c-3 0-4-2-4-4 0-2 2-3 2-5 0-1 1-2 1-3 2 1 3 3 3 5 1-1 1-1 2-2 1 1 2 3 2 5 0 3-3 4-6 4z"/></g></svg>` : "";
-  const att = ex.attention ? `<a class="ng-a"${D.att_x >= HOT_X ? ` title="${esc(L("flame_t")(D.att_x))}"` : ""} href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
+  const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   /* what the posts on X say is one view of Updates, so both addresses light this entry */
-  const upd = D.has_changes ? `<a class="ng-a"${hasNew() ? ` title="${esc(L("new_dot"))}"` : ""} href="${href("changes/")}"${view === "x" ? ' aria-current="true"' : here("changes/") ? ' aria-current="page"' : ""}><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span>${esc(L("nav_changes"))}</a>` : "";
+  const upd = D.has_changes ? `<a class="ng-a" href="${href("changes/")}"${view === "x" ? ' aria-current="true"' : here("changes/") ? ' aria-current="page"' : ""}><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span>${esc(L("nav_changes"))}</a>` : "";
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   const top = [upd, att].filter(Boolean);
   put("nav", navG[0] + top.map((x) => `<div class="ng">${x}</div>`).join("") + navG.slice(1).join(""));
@@ -1863,16 +1863,27 @@ function writeHash(choice) {
 /* 0.7.43: a finger drags a panel away (x: to the right, else down). It follows the finger and never goes past its place, comes back when let
    go early or brought back, and is done when let go past o.at of its size or flicked. It starts only once the finger has gone 10 px clearly that way
    (o.k times more than across), within half a second and with one finger; o.can says whether this touch may drag at all. Nothing is done before the finger lifts */
+/* 0.7.45: the dimmed page beside a menu or a sheet closes it however long the finger rests: held for half a second an iPhone sends no click, it
+   picks the nearest word and offers to copy it (style.css keeps words there from being picked). A finger that moved is not a tap */
+function offTap(el, shut) {
+  let s = null;
+  el.addEventListener("touchstart", (e) => { const t = e.touches[0]; s = e.target === el && e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+  el.addEventListener("touchend", (e) => { const t = e.changedTouches[0]; if (s && e.target === el && Math.hypot(t.clientX - s[0], t.clientY - s[1]) < 10) { if (e.cancelable) e.preventDefault(); shut(); } s = null; });
+}
 function dragOff(el, o) {
   let s = null;
   const show = (d, ease) => { el.style.transition = ease && !reduced() ? "transform 180ms ease" : "none"; el.style.transform = d ? (o.x ? `translateX(${d}px)` : `translateY(${d}px)`) : ""; if (o.move) o.move(d, s); };
   const clean = () => { el.style.transition = el.style.transform = ""; };
-  const end = (go) => { const on = s && s.on; s = null; if (!on) return;
+  /* the finger's end can get lost (a call, a system window): the next touch anywhere, or coming back to the page, puts the panel in its place (0.7.44) */
+  let put = null;
+  const lost = (e) => { if (e.type === "touchstart" && e.touches.length > 1) return; put = e; end(false); };
+  const watch = (on) => [["touchstart", document], ["visibilitychange", document], ["pageshow", window]].forEach(([k, w]) => w[on ? "addEventListener" : "removeEventListener"](k, lost, { capture: true, passive: true }));
+  const end = (go) => { const on = s && s.on; s = null; if (!on) return; watch(false);
     if (!go) { show(0, true); setTimeout(() => { if (!s) el.style.transition = ""; }, 200); if (o.back) o.back(); }
     else if (o.keep) o.done(); /* it goes on by itself */
     else if (reduced()) { clean(); o.done(); } else { el.style.transition = "transform 160ms ease-out"; el.style.transform = o.x ? "translateX(100%)" : "translateY(100%)"; setTimeout(() => { clean(); o.done(); }, 160); } };
   const host = o.host || el;
-  host.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { end(false); return; } s = null; if (!o.can(e)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, on: false, size: o.x ? el.offsetWidth : el.offsetHeight, p: [] }; }, { passive: true });
+  host.addEventListener("touchstart", (e) => { if (e === put) { put = null; return; } if (e.touches.length > 1) { end(false); return; } s = null; if (!o.can(e)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, on: false, size: o.x ? el.offsetWidth : el.offsetHeight, p: [] }; }, { passive: true });
   host.addEventListener("touchmove", (e) => {
     if (!s) return;
     if (e.touches.length > 1) { end(false); return; }
@@ -1880,7 +1891,7 @@ function dragOff(el, o) {
     if (!s.on) {
       if (Math.hypot(dx, dy) < 10) return;
       if (a <= 0 || a < b * (o.k || 1) || e.timeStamp - s.t > 500 || e.cancelable === false || String(getSelection())) { s = null; return; }
-      s.on = true; if (o.start) o.start();
+      s.on = true; watch(true); if (o.start) o.start();
     }
     if (e.cancelable) e.preventDefault();
     s.d = Math.max(0, a); s.p.push([e.timeStamp, a]); while (s.p.length > 1 && e.timeStamp - s.p[0][0] > 100) s.p.shift();
@@ -2163,7 +2174,7 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   /* the rank and the dot before it never split (12-09: "#10 by / market cap", then "HYPE · PoS ·" left hanging) */
   const sub = [esc(c.ticker), cons].filter(Boolean).join(" · ") + (c.rank ? ` <span class="rk">· ${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
-    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<span class="nmt${/\s/.test(name(c)) ? "" : " one"}"><a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => x.v === "unverified" ? `${L(g === "consensus" ? "cons_label" : c.econ.cap.v === "unverified" ? "cap_label2" : "issue_label")}${lang === "zh" ? "" : ": "}${evLab(g, x.v).toLowerCase()}` : evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span></span><span class="sub">${sub}</span></div></td>
+    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<span class="nmt${/\s/.test(name(c)) ? "" : " one"}"><a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span></span><span class="sub">${sub}</span></div></td>
     <td class="c-stage">${stageTd(c)}</td>
     <td class="c-algo">${sigTags(c.tags)}</td>
     <td class="c-cov">${covCell(c)}</td>
@@ -2220,19 +2231,19 @@ function tableBody() {
   if (marked >= 0 && !key) parts[marked] = parts[marked].replace("</td></tr>", `${KEY}</td></tr>`);
   return { html: parts.join(""), key, keyT, count: countText(rows.length), total: rows.length, capD, capM };
 }
-/* filter rows; each button shows how many chains it would list, and its definition on hover */
+/* filter rows; each button shows how many chains it would list. 0.7.44: what an option means stands behind the row's "?" alone; a button with words on it opens nothing on hover */
 const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", agility: "agility_label", net: "net_label2", view: "view_label", q: "search_label" };
 /* 0.7.43: words quoted on a page: “ ” in English, 「」 in Chinese, whatever language the words themselves are in */
 const QT = (t) => (lang === "zh" ? `「${t}」` : `“${t}”`);
 const fLabel = (k, v) => k === "q" ? QT(v) : F[k].lab(v);
-/* 欠账总表 §6.8: an option with no chain keeps its definition and says why it is empty */
-const zTip = (tip, zero) => [tip, zero ? L(nOn() ? "f_zero_f" : "f_zero") : ""].filter(Boolean).join("\n");
+/* 欠账总表 §6.8: an option with no chain says why it is empty when it is pressed */
+const zTip = () => L(nOn() ? "f_zero_f" : "f_zero");
 /* the number is the listed chains; the chains pending listing that the same press would show are counted under the table (countText), not on the chip */
 const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; };
 const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
-function fbtn(k, v, inner, tip) {
+function fbtn(k, v, inner) {
   const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}${tip ? ` data-tip0="${esc(tip)}"` : ""}${tip || off ? ` data-tip="${esc(zTip(tip, off))}"` : ""}>${inner}<span class="n">${n}</span></button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner}<span class="n">${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
    stage 4): the cards count the CoinGecko top 200 only. The option's note says how the two numbers split, from the data */
@@ -2247,8 +2258,8 @@ function frow(k) {
     : k === "net" ? `<span class="dot ${v}" aria-hidden="true"></span>${esc(f.lab(v))}` : k === "ss" ? `<i class="ssw ${v}" aria-hidden="true"></i>${esc(f.lab(v))}` : esc(f.lab(v));
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
-  const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`, `${F.view.lab("use")}${CO()}${L("use_tip")}`) : ""}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
+  const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + (k === "stage" ? `4–5 · ${L("on_main")}${CO()}${L("use_tip")}\n` : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? (lang === "zh" ? "" : " ") + catSplit() : ""}`).join("\n");
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`) : ""}${vals.map((v) => fbtn(k, v, inner(v))).join("")}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_CMP = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3v11h3M10 2.5h3v11h-3M8 1v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2263,10 +2274,10 @@ const consMain = () => CONS_MAIN || (CONS_MAIN = CONS.filter((v) => v !== "unver
 const consOther = () => [...CONS.filter((v) => !consMain().includes(v)), ...CONS_OFF].filter((v) => consN(v));
 const consOtherDef = () => { const o = consOther(), J = lang === "zh" ? "、" : ", ";
   return [o.filter((v) => !CONS_OFF.includes(v)).map((v) => evLab("consensus", v)).join(J), ...o.filter((v) => CONS_OFF.includes(v)).map((v) => `${evLab("consensus", v)}${CO()}${evDef("consensus", v)}`)].filter(Boolean).join("\n"); };
-const consShort = (v) => v === "other" ? L("cons_other") : v === "Hybrid" ? "PoW + PoS" : v; /* the chip shows the short form (PoS); its tip the full name and meaning */
+const consShort = (v) => v === "other" ? L("cons_other") : v === "Hybrid" ? "PoW + PoS" : v; /* the chip shows the short form (PoS); the row's "?" the full name and meaning */
 function consSel() {
-  const vals = [...consMain(), "other"], all = vals.map((v) => `${F.cons.lab(v)}${CO()}${v === "other" ? consOther().map((x) => evLab("consensus", x)).join(lang === "zh" ? "、" : ", ") : F.cons.def(v)}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB.cons))}"><span class="lab">${esc(L(LAB.cons))}${info(all, L(LAB.cons))}</span><div class="fopts">${fbtn("cons", null, esc(L("any")))}${vals.map((v) => fbtn("cons", v, esc(consShort(v)), `${F.cons.lab(v)}${CO()}${F.cons.def(v)}`)).join("")}</div></div>`;
+  const vals = [...consMain(), "other"], all = vals.map((v) => `${F.cons.lab(v)}${CO()}${F.cons.def(v)}`).join("\n");
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB.cons))}"><span class="lab">${esc(L(LAB.cons))}${info(all, L(LAB.cons))}</span><div class="fopts">${fbtn("cons", null, esc(L("any")))}${vals.map((v) => fbtn("cons", v, esc(consShort(v)))).join("")}</div></div>`;
 }
 /* 0.7.25: "More filters" is a panel over the table on a desktop (it never pushes the results down; its summary line names the
    filters set in it) and a section of the filter sheet on a phone, open there while one of its filters is set */
@@ -2719,10 +2730,10 @@ const unlisted = (q) => `<li class="cl-none" role="presentation"><b>${esc(L("nf_
 const notFoundPlain = (q, dym) => {
   if (isAddr(q)) return addrHint();
   const idea = PQ_WORDS.test(q), head = L(idea ? "nf_q" : "nf_no")(q.trim().slice(0, 40));
-  return `<b>${esc(head)}</b>${idea ? pqHint(q) : `${dym}<span>${esc(L("nf_why"))}${lang === "zh" ? "" : " "}${rulesLink()}</span>`}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a> · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
+  return `<b>${esc(head)}</b>${idea ? pqHint(q) : `${dym}<span>${esc(L("nf_why"))}${lang === "zh" ? "" : " "}${rulesLink()}</span>`}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a>${info(L("sub_gh"), L("foot_btn_submit"))} · <a href="${URL_MAIL}">${esc(L("f_mail"))}</a></span>`;
 };
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
-const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
+const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a></div>${noGh()}</div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
 const TOK_CHAINS = ["tron", "ethereum", "bnb-chain", "solana"];
 function tokHint() {
@@ -3051,7 +3062,6 @@ function renderTable(write, motion) {
     b.setAttribute("aria-pressed", String(on)); b.hidden = !on && ratedNone(k, v);
     /* 欠账总表 §6.8: an option with no chain stays tappable (greyed); a tap says why instead of doing nothing */
     b.setAttribute("aria-disabled", String(off));
-    const t = zTip(b.dataset.tip0 || "", off); if (t) b.dataset.tip = t; else delete b.dataset.tip;
   });
   document.querySelectorAll(".fsel[data-k]").forEach((sl) => { const k = sl.dataset.k; sl.value = state[k] == null ? "" : state[k];
     sl.querySelectorAll("option[value]:not([value=''])").forEach((o) => { const n = countWith(k, o.value); o.textContent = `${F[k].lab(o.value)}${NPAR(n)}`; o.disabled = state[k] !== o.value && !n; }); });
@@ -3198,7 +3208,7 @@ function ddSelect(sel) {
       ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
       : opt(c, ++i)).join("");
     const many = sel.options.length > DD_FIND;
-    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="search" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    setHTML(pop, `${sheet ? `<div class="dd-top"><b>${esc(name())}</b><button type="button" class="btn icon sm dd-x" aria-label="${esc(L("sh_close"))}">×</button></div>` : ""}${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" ${RAW}>` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
@@ -3436,7 +3446,7 @@ const TECH_TOK = /#?\d[\w.\-]*|[A-Za-z]*[A-Z0-9][A-Za-z0-9]*(?:[-\/.][A-Za-z0-9]
 const techSame = (e) => { if (!(e && e.news && T(e.news) && T(e.news) !== T(e))) return false; const norm = (t) => t.replace(/\u00a0/g, " ").toLowerCase(), n = norm(T(e.news)), toks = (T(e).replace(/\u00a0/g, " ").match(TECH_TOK) || []).map((x) => x.toLowerCase().replace(/[.\-\/]+$/, "")).filter(Boolean); return toks.length > 0 && toks.every((x) => n.includes(x)); };
 const lead = (e) => (e && e.news && T(e.news) ? T(e.news).replace(/^[a-z]+ /, (w) => w[0].toUpperCase() + w.slice(1)) : T(e)); /* a news line is written to stand after a date; on its own it begins with a capital */
 /* the news card of the home page's first screen (0.7.31, P208): the newest rows of the stream on /changes/ (D.news), one per chain. Beside the
-   question on a computer, three or so at a time; on a phone one line that shows one at a time. Each opens its card in the stream */
+   question on a computer, three or so at a time; on a phone the newest one alone (0.7.44). Each opens its card in the stream */
 const agoHTML = (d) => `<time datetime="${d}" data-ago>${esc(L("ago")(agoDays(d)))}</time>`;
 /* the card names who says it, so the sentence starts after "Says (that)"; what followed as ", and that …" then stands on its own too (0.7.43) */
 const noSays = (t) => /^Says /.test(t) ? t.replace(/^Says (?:that )?/, "").replace(/ and that (?=\S)/g, " and ") : t;
@@ -3444,18 +3454,18 @@ const newsHTML = () => !(D.news && D.news.length) ? "" : `<section class="news" 
   <div class="news-w"><ol class="news-l">${D.news.map((e, i) => { const c = chainById(e.id), t = noStop(e.x ? lang === "zh" ? e.t.replace(/^称\s*/, "") : noSays(e.t) : offName(e.t, c)), up = lang === "zh" ? t : t.charAt(0).toUpperCase() + t.slice(1); /* the tag already says who says it */
     return `<li${i ? "" : ' class="on"'}><a class="news-a" href="${href("changes/")}#u-${esc(e.k)}"><span class="news-n">${chainLab(c, 18)}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("x_says")[e.role] || L("x_says").community)}</span>` : ""}</span>${agoHTML(e.d)}<span class="news-t">${esc(up)}</span>${e.ck ? `<span class="news-ck"><b>${esc(L("upd_ck"))}</b> ${esc(noStop(offName(e.ck, c)))}</span>` : ""}</a></li>`; }).join("")}</ol></div></section>`;
 /* it moves one entry on every NEWS_MS while nobody is reading it: not under the pointer, not with the keyboard inside, not while the tab is hidden or
-   the card is off the screen, not after "Pause", and never when the system asks for less motion (the list can then be scrolled by hand) */
+   the card is off the screen, not after "Pause", never on a phone, and never when the system asks for less motion (the list can then be scrolled by hand) */
 const NEWS_MS = 4500;
 function initNews() {
   document.querySelectorAll("time[data-ago]").forEach((t) => { t.textContent = L("ago")(agoDays(t.dateTime)); }); /* the page was drawn on the build's day */
   document.querySelectorAll("[data-d90]").forEach((t) => { setHTML(t, w90(t.dataset.d90)); });
   const box = document.querySelector(".news"); if (!box) return;
-  const w = box.querySelector(".news-w"), li = [...box.querySelectorAll(".news-l > li")], b = box.querySelector(".news-p"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const w = box.querySelector(".news-w"), li = [...box.querySelectorAll(".news-l > li")], b = box.querySelector(".news-p"), calm = matchMedia("(prefers-reduced-motion: reduce)"), one = matchMedia("(max-width:999px)"); /* as in style.css */
   let i = 0, off = false, seen = true;
   b.addEventListener("click", () => { off = !off; b.setAttribute("aria-pressed", String(off)); b.textContent = L(off ? "news_run" : "news_stop"); });
   if (window.IntersectionObserver) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }).observe(box);
   if (li.length > 1) setInterval(() => {
-    if (off || calm.matches || !seen || document.hidden || box.matches(":hover") || box.contains(document.activeElement)) return;
+    if (off || one.matches || calm.matches || !seen || document.hidden || box.matches(":hover") || box.contains(document.activeElement)) return;
     li[i].classList.remove("on"); i = (i + 1) % li.length; li[i].classList.add("on");
     w.scrollTo({ top: li[i].offsetTop, behavior: i ? "smooth" : "instant" });
   }, NEWS_MS);
@@ -3488,7 +3498,7 @@ const heroQ = () => lang === "zh" ? splitAfter(L("hero_q"), "，").map((x) => `<
 const CL_MAX = 8;
 function initCheckList() {
   const inp = document.getElementById("check-q"), ul = document.getElementById("check-l");
-  /* the hint inside the field is whole or it is the short one (0.7.32: a page enlarged to 150% on a phone cut it to "Coin name or ticke"); the label says the rest */
+  /* the hint inside the field is whole or it is the short one (0.7.32: a page enlarged to 150% on a phone cut it in the middle of a word); the label says the rest */
   const full = inp.placeholder, pen = document.createElement("canvas").getContext("2d");
   const hint = () => { const cs = getComputedStyle(inp); pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     inp.placeholder = pen.measureText(full).width > inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) ? inp.dataset.phS : full; };
@@ -3552,8 +3562,9 @@ function initMoreF() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk() && !e.target.closest("[role=dialog]")) { d.open = false; d.querySelector("summary").focus(); } });
 }
 /* 0.7.33: how the listed chains stand, in one bar under the answer. The bar is true to the counts; the six keys under it are all one width, so the smallest stage can be pressed too, and each opens the list at its stage */
+/* 0.7.44: on a phone the same six are a list of rows below the first screen (style.css, "the first screen of a phone") */
 const stageStrip = () => { const n = [0, 1, 2, 3, 4, 5].map((s) => D.chains.filter((c) => c.stage === s).length);
-  return `<div class="sst" role="group" aria-label="${esc(L("sst_l")(D.chains.length))}"><div class="sst-b" aria-hidden="true">${n.map((x, s) => (x ? `<i class="s${s}" style="flex-grow:${x}"></i>` : "")).join("")}</div>${n.map((x, s) => `<a class="sst-k" href="#chains?stage=${s}"><span class="sst-n"><i class="s${s}">${s}</i><b>${x}</b></span><span class="sst-l">${esc(stageName(s))}</span></a>`).join("")}</div>`; };
+  return `<div class="sst" role="group" aria-label="${esc(L("sst_l")(D.chains.length))}"><div class="sst-h"><b>${esc(L("sst_h")(D.chains.length))}</b><a href="#chains">${esc(L("sst_all"))}<span aria-hidden="true"> ›</span></a></div><div class="sst-b" aria-hidden="true">${n.map((x, s) => (x ? `<i class="s${s}" style="flex-grow:${x}"></i>` : "")).join("")}</div>${n.map((x, s) => `<a class="sst-k s${s}" style="--w:${(100 * x / D.chains.length).toFixed(1)}%" href="#chains?stage=${s}"><span class="sst-n"><i class="s${s}">${s}</i><b>${x}</b></span><span class="sst-l">${esc(stageName(s))}</span></a>`).join("")}</div>`; };
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
 function initSheet() {
   const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
@@ -3574,6 +3585,7 @@ function initSheet() {
     sh.querySelector(".fs-x").focus({ preventScroll: true });
   });
   bg.addEventListener("click", () => close(true));
+  offTap(bg, () => close(true));
   /* 0.7.43: dragged down by its title it closes, with what was chosen kept; it opens at half the screen and is as tall as it needs once its list is scrolled or its title dragged up */
   dragOff(sh, { host: sh.querySelector(".fs-h"), can: () => sh.classList.contains("open") && !PK.cur, done: () => close(true) });
   const fb = sh.querySelector(".fs-b"); fb.addEventListener("scroll", () => { if (fb.scrollTop > 4 && phone.matches) sh.classList.add("tall"); }, { passive: true });
@@ -3593,6 +3605,12 @@ function initSheet() {
   });
   phone.addEventListener("change", () => close(false));
 }
+/* 0.7.44: the first sentence of the answer in named parts, one text for both layouts: a sentence on a computer; on a phone the number that matters large,
+   the bar of the chains here, and the two ways under it, where the marks between the parts (.v-p) are not shown */
+const leadHTML = (x) => { const a = "(<a [^>]*>\\d+<\\/a>)", m = x.match(new RegExp(`^(?:([^<]*?)(，))?${a} ?([^<]*?)([：:] ?)${a} ?([^<]*?)([，,] ?)${a} ?([^<]*?)([。.] ?)$`));
+  if (!m) return `<p>${x}</p>`;
+  const p = (t) => `<span class="v-p">${t}</span>`, n = [4, 5].map((s) => D.chains.filter((c) => c.stage === s).length), way = (s, k, t) => `<span class="v-kk s${s}">${k} <span>${t}</span></span>`;
+  return `<p class="v-m">${m[1] ? `<span class="v-in">${m[1]}</span>${p(m[2])}` : ""}<span class="v-big">${m[3]} <span class="v-w">${m[4]}</span></span>${p(m[5])}<span class="v-bar" aria-hidden="true"><i class="s5" style="flex-grow:${n[1]}"></i><i class="s4" style="flex-grow:${n[0]}"></i><i style="flex-grow:${D.chains.length - n[0] - n[1]}"></i></span><span class="v-ks">${way(5, m[6], m[7])}${p(m[8])}${way(4, m[9], m[10])}</span>${p(m[11])}</p>`; };
 function renderHome() {
   chrome("home");
   const fromHash = !PRE && readHash();
@@ -3605,7 +3623,8 @@ function renderHome() {
   const H = D.head; /* the three figures, counted at build time by headline() in build_site.py, the same numbers as the README */
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
-  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+  const check = `<form class="check" id="check" role="search"><label class="vh" for="check-q">${esc(L("check_l"))}</label><div class="search">${ICON_SEARCH}<input id="check-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" enterkeyhint="search" placeholder="${esc(L("check_ph"))}" data-ph-s="${esc(L("check_ph_s"))}" ${RAW}><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></div><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+    <p class="mk-chips">${[...top].sort((a, b) => a.rank - b.rank).slice(0, 5).map((c) => `<a href="${chainURL(c.id)}" aria-label="${esc(`${c.ticker} · ${name(c)}`)}">${chainIcon(c, 20)}${esc(c.ticker)}</a>`).join("")}</p>
     <p class="check-x" id="check-x" role="status" hidden></p><p class="check-a"><a href="${href("quantum-address-check/")}">${esc(L("ac_home"))}</a></p></form>`; /* 0.7.41: the way to the address check stands under the box where a holder looks for a coin */
   /* 0.7.8 §五.4 (专页 12-10): the "6" opens the six chains right there (it used to jump 1,100 px down to the table); the table
      is one link further, and a line under the answer says how the 70, the 24 and the 107 relate */
@@ -3617,7 +3636,7 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       ${"" /* the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share */}
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div>${stageStrip()}<!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x, i, a) => !i ? leadHTML(x) : `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}${i === a.length - 1 ? vAbout : ""}</p>`).join("")}</div>${stageStrip()}<!--pg-share--></div>
       ${newsHTML()}
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
@@ -3661,6 +3680,7 @@ function renderHome() {
     ${q5HTML()}
     ${moreHTML()}</div>`);
   if (PRE) return;
+  { const box = document.getElementById("check"); if (box && window.IntersectionObserver) new IntersectionObserver((es) => document.body.classList.toggle("q-past", !es[es.length - 1].isIntersecting), { rootMargin: "-56px 0px 0px" }).observe(box); } /* a phone's header has its search only while the page's own box is out of sight */
   initNews();
   syncSort();
   const tbody = document.getElementById("tbody");
@@ -3712,7 +3732,7 @@ function renderHome() {
   app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true, true); } });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
-    if (f && f.getAttribute("aria-disabled") === "true") { pin(f, true); return; }
+    if (f && f.getAttribute("aria-disabled") === "true") { const own = f.dataset.tip; if (!own) f.dataset.tip = zTip(); pin(f, true); if (!own) delete f.dataset.tip; return; }
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); if (k === "stage" && state.view === "use") state.view = null; if (k === "view" && v === "use") state.stage = null; state[k] = state[k] === v ? null : v; renderTable(true, true);
       /* 0.7.33: on a computer the panel closes after a choice, so the list it made is in view; the choice stands over the list as a chip */
       const mf = f.closest(".moref"); if (mf && moreDesk()) { mf.open = false; mf.querySelector("summary").focus({ preventScroll: true }); }
@@ -3866,7 +3886,7 @@ function renderHome() {
 /* the readable page behind a reading (an explorer, not the API); with none, only the source's name */
 /* no explorer link: the source read, and (12-10) why there is no link, from the data (view_none) */
 const noView = (r) => r.noview ? `<span class="note-small">${esc(T(r.noview))}</span>` : "";
-const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="noopener" title="${esc(host(r.view))}">${esc(L("net_view"))} ↗</a>` : `<span class="note-small">${esc(L("net_src"))}${CO()}${esc(host(r.url))}</span>${r.noview ? "<br>" + noView(r) : ""}`;
+const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="noopener">${esc(L("net_view"))} ↗</a>` : `<span class="note-small">${esc(L("net_src"))}${CO()}${esc(host(r.url))}</span>${r.noview ? "<br>" + noView(r) : ""}`;
 function xchkHTML(c) {
   const x = c.net.check;
   if (x) return `<br><span class="note-small">${((t) => esc(t) + SEP(t))(x.ok ? L("xchk_ok")(x.h.toLocaleString("en-US"), blkT(x.t)) : L("xchk_no"))}${netLink(x)}</span>`;
@@ -3875,7 +3895,7 @@ function xchkHTML(c) {
 function blockHTML(c) {
   const b = c.net.block;
   if (b.ok) return `${esc(oldDays(c) ? L("blk_old") : L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${oldDays(c) ? " · " + esc(L("blk_ago")(oldDays(c))) : ""}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
-  if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${b.view ? `<br><a href="${esc(b.view)}" target="_blank" rel="noopener" title="${esc(host(b.view))}">${esc(L("net_view"))} ↗</a>` : b.noview ? "<br>" + noView(b) : ""}`;
+  if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${b.view ? `<br><a href="${esc(b.view)}" target="_blank" rel="noopener">${esc(L("net_view"))} ↗</a>` : b.noview ? "<br>" + noView(b) : ""}`;
   return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}`;
 }
 function codeHTML(code) {
@@ -3884,14 +3904,14 @@ function codeHTML(code) {
   /* one line: this repository's commits, then any other repository the project uses, in brackets */
   const also = (code.also || []).filter((a) => a.c90 != null).map((a) => esc(L("also_n")(`github.com/${a.repo}`, a.c90))).join("");
   const c90 = code.c90 == null ? "" : term(esc(L("commits2")(code.c90)), tip, L("e_code")) + also + (code.rel && T(code.note) ? PAR(esc(T(code.note))) : "") + "<br>";
-  if (code.host) return `${esc(L("e_release"))}${CO()}—<br>${esc(L("code_off_gh")(code.host_name || code.host))}<br><a href="https://${esc(code.host)}/${esc(code.repo)}" target="_blank" rel="noopener" title="${esc(code.host)}/${esc(code.repo)}">${esc(lang === "zh" ? `${code.host_name || code.host} 代码库 ${code.repo}` : `${code.repo} on ${code.host_name || code.host}`)} ↗</a>`;
-  return `${esc(L("e_release"))}${CO()}${rel}<br>${c90}${code.repo ? `<a href="https://github.com/${esc(code.repo)}" target="_blank" rel="noopener" title="github.com/${esc(code.repo)}">${esc(lang === "zh" ? `GitHub 代码库 ${code.repo}` : `${code.repo} on GitHub`)} ↗</a>` : ""}${(code.mirrors || []).map((u) => `<br>${esc(L("mirror"))}${CO()}<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u.replace(/^https?:\/\//, ""))}">${esc(srcShort(u))} ↗</a>`).join("")}`;
+  if (code.host) return `${esc(L("e_release"))}${CO()}—<br>${esc(L("code_off_gh")(code.host_name || code.host))}<br><a href="https://${esc(code.host)}/${esc(code.repo)}" target="_blank" rel="noopener">${esc(lang === "zh" ? `${code.host_name || code.host} 代码库 ${code.repo}` : `${code.repo} on ${code.host_name || code.host}`)} ↗</a>`;
+  return `${esc(L("e_release"))}${CO()}${rel}<br>${c90}${code.repo ? `<a href="https://github.com/${esc(code.repo)}" target="_blank" rel="noopener">${esc(lang === "zh" ? `GitHub 代码库 ${code.repo}` : `${code.repo} on GitHub`)} ↗</a>` : ""}${(code.mirrors || []).map((u) => `<br>${esc(L("mirror"))}${CO()}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(srcShort(u))} ↗</a>`).join("")}`;
 }
 /* a status that only repeats the type label ("Code" and "Merged", "Mainnet" and "Live") is not written again */
 const SAME_AS_TYPE = /^(code:(merged|released|public)|mainnet:(live|live on mainnet|released)|testnet:(testnet|live on testnet|running)|proposal:published|wallet:released)$/i;
 const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
 /* in a timeline row the row already says what the source is: the link reads "Source", its full name on hover and read out */
-const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))}\u00a0↗</a>`;
+const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))}\u00a0↗</a>`;
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
 const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc"))} · ${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))}\u00a0↗</a>` : "");
@@ -3939,17 +3959,15 @@ const srcShort = (u, brief) => {
   } catch (e) { return u; }
 };
 /* a link's address as its tooltip, without the scheme (what the link opens, for a link named by srcShort()) */
-const addr = (u) => String(u).replace(/^https?:\/\//, "");
 /* the tooltip attribute for such a link; an address carrying a verdict word ("quantum-safe") gets none, since the page
    would read as saying it */
-const addrTip = (u) => /safe|safety|guarantee|quantum-proof|unhackable|unbreakable/i.test(u) ? "" : ` title="${esc(addr(u))}"`;
 /* where a transaction or block id sits in an address: the last "tx"/"block" part followed by digits or a hash, so an API
    path such as /cosmos/tx/v1beta1/txs/<hash> names the hash, not the version */
 const txAt = (seg) => { for (let k = seg.length - 2; k >= 0; k--) if (/^(tx|transaction|txs|block|blocks)$/i.test(seg[k]) && /^(0x)?[0-9a-f]{8,}$|^\d+$/i.test(seg[k + 1])) return k; return -1; };
 /* a source page's title as link words: a headline's verdict words are not ours to repeat (the site's banned words), so such a
    title is left out and the site alone names the link; a long title is cut at a word */
 const titleOk = (t) => !t || /\b(safe|safety|secure|security|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b|安全/i.test(t) ? "" : t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, "") + "…" : t;
-const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : addrTip(u)}>${esc(label || srcShort(u, true))}\u00a0↗</a>` : ""; /* the arrow stays with its last word */
+const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label || srcShort(u, true))}\u00a0↗</a>` : ""; /* the arrow stays with its last word */
 function tlItem(m, plain = false) {
   /* two lines: type and what happened; then status and source. A milestone that does not count toward the stage is the
      same row in grey (its reason is on hover and read out), and only an official claim carries a grade mark */
@@ -4024,7 +4042,7 @@ function renderChain() {
   /* every dated list is newest first (boss rule): the latest event leads, the oldest fold under "Show N earlier" at the end */
   const tl = c.timeline.filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))), nodate = c.timeline.filter((m) => !m.date);
   const four = c.four || { today: c.holder, watch: c.note };
-  const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener"${addrTip(u.url)} style="font-size:13px">${esc(L("lead"))}${CO()}${esc(srcShort(u.url))} ↗</a></div>`).join("")}</section>` : "";
+  const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener" style="font-size:13px">${esc(L("lead"))}${CO()}${esc(srcShort(u.url))} ↗</a></div>`).join("")}</section>` : "";
   const hid = Math.max(0, tl.length - TL_SHOW);
   const earlier = hid ? `<li class="more-n tl-more"><button type="button" class="link-btn" data-fold data-more="tl_earlier" aria-expanded="false" data-n="${hid}">${esc(L("tl_earlier")(hid))}</button></li>` : "";
   const closed = (c.closed || []).length ? `<p class="note-small tl-closed">${esc(L("tl_closed"))}${CO()}${c.closed.map((x) => `${esc(T(x))}${x.date ? esc(PAR(fmtDate(x.date))) : ""}${x.url ? (lang === "zh" ? "" : " ") + srcLink(x.url) : ""}`).join(lang === "zh" ? "；" : "; ")}</p>` : "";
@@ -4042,7 +4060,7 @@ function renderChain() {
   const archName = (s) => { const k = T(s.kind), n = L("archived")(k); if (archKinds.filter((x) => x === k).length < 2) return n;
     const m = s.url.match(/\/web\/(\d{4})(\d{2})(\d{2})/); /* two copies of the same kind: told apart by the date they were archived */
     return m ? `${n} · ${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)}` : n; };
-  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"${s.label && s.label.title ? ` title="${esc(s.label.title)}"` : s.label ? "" : addrTip(s.url)}>${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url))}</a>${s.kind && !arch(s) ? `<span class="sk"><span class="vh"> · </span>${esc(T(s.kind))}</span>` : ""}${s.arc ? `<div class="arc-c">${arcLink(s.arc)}</div>` : ""}</li>`).join("")}</ul>` : "";
+  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url))}</a>${s.kind && !arch(s) ? `<span class="sk"><span class="vh"> · </span>${esc(T(s.kind))}</span>` : ""}${s.arc ? `<div class="arc-c">${arcLink(s.arc)}</div>` : ""}</li>`).join("")}</ul>` : "";
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const statusLabel = (st) => ({ std204: "FIPS 204", std205: "FIPS 205" })[st] || L("ss_s")[st];
@@ -4146,7 +4164,7 @@ function renderChain() {
   const toc = [["ha-plan", "st_toc"], ["d-algo", "d_algo_h"], ["d-cov", "d_cov_h"], ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   if (HYD) { if (c.sig_sets && c.sig_sets.length) secShare(c, "d-sigs", L("sigs_h"), sigRowsOf(c)); if (tlRowsOf(c).length) secShare(c, "d-prog", L("d_prog_h"), tlRowsOf(c)); } /* a prerendered page is not drawn again: its two section panels still get their image jobs */
   put("app", () => dgKey(`<div class="page">
-    <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
+    <div class="crumb"><a href="${href("")}#chains">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(D.ans.q)}</span></h1>
     <p class="ans a-${D.ans.k}"><b>${D.ans.m ? term(esc(D.ans.w), D.ans.m, D.ans.w) : esc(D.ans.w)}</b>${chk}${esc(D.ans.r)}</p><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og${lang === "zh" ? "-zh" : ""}.png` } : {}) })}${D.wpage ? "" : `<a class="btn cmp-b" href="${href("compare/")}?c=${c.id}">${ICON_CMP}${esc(L("cmp_with"))}</a>`}</div></header>
     ${D.wpage ? watchNote(c) : ""}
@@ -4156,7 +4174,7 @@ function renderChain() {
       ${stepsCard(c)}
       ${holder}${ansMore()}
       ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.slug || D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(D.corr.date === c.reviewed ? "" : fmtDate(D.corr.date), T(D.corr.short), D.corr.fix))} →</a></p>` : ""}${"" /* 0.7.24 (设计走查 P0-7): the correction sits with the answer it corrects, beside "Report an error" */}
-      <div class="wy-foot"><p>${esc(L("st_rule"))}</p><a href="${href("method/")}">${esc(L("st_how"))} →</a> <a href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div>
+      <div class="wy-foot"><p>${esc(L("st_rule"))}</p><a href="${href("method/")}">${esc(L("st_how"))} →</a> <a href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))} ↗</a>${info(L("appeal_def"), L("appeal"))}</div>
 </section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     <div class="dmain">
@@ -4275,7 +4293,7 @@ function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details class="dsc"><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice, c]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${c ? chainLab(c) : esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk-w"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <div class="pk-p" hidden><input type="search" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
+    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" enterkeyhint="done" ${RAW}>
     <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}" data-all="${all}"></ul>
     <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
 }
@@ -4338,7 +4356,7 @@ const conNote = (c, cls = "upd-con") => c && c.cchk && c.stage === 2 ? `<span cl
 const updCard = (e, o = {}) => {
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const now = S.s == null ? "" : `<span class="upd-now"><span>${esc(L("upd_now"))}</span>${badge(S.s)}</span>`, con = conNote(S.c ? { stage: S.s, cchk: S.c } : c);
-  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))}\u00a0↗</a>` : "";
+  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(L(e.x ? "xt_post" : "source"))}\u00a0↗</a>` : "";
   return `<li class="upd ${e.x ? "upd-x" : "upd-p"}${o.cls || ""}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
@@ -4596,7 +4614,7 @@ function renderChanges() {
     const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
     const relTop = S9 && IDX ? (S9.length || added.length ? `<section class="rel rel-rows" id="stages" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><p class="note-small">${esc(L("s90_note"))}</p><div class="rel-hd" aria-hidden="true">${L("s90_cols").map((x, i) => `<span class="rel-${"dctsr"[i]}">${esc(x)}</span>`).join("")}</div><ul class="rel-days">${((days) => { let seen = 0; const dl = fmtDate, sr = (i, t) => `<span class="sr">${esc(L("s90_cols")[i] + CO())}</span>${t}`; return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d${s.event ? " mono" : ""}">${sr(0, esc(s.event ? dl(s.event) : L(s.own || s.to < s.from ? "s90_own" : "s90_nd")))}</span><span class="rel-c">${nmL(s.id)}</span><span class="rel-r"><span class="rel-rl">${esc(L("s90_cols")[4])} </span><span class="mono">${esc(dl(s.date))}</span></span><span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> <b class="mono">${s.to}</b> ${esc(stageName(s.to))}${s.from !== s.to ? stBar(s.from, s.to) : ""}${s.own ? ` <span class="chip" title="${esc(L("s90_fix_t"))}">${esc(L("s90_fix"))}</span><span class="sr">${esc(L("s90_fix_t"))}</span>` : ""}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
-    put("app", () => `<div class="page">
+    put("app", () => `<div class="page"${IDX ? ' data-v=""' : ""}>
     <section class="issue"><h1>${esc(IDX ? L("nav_changes") : T(C.title))}</h1>${IDX ? `<p data-desc>${esc(L("upd_lede"))}</p>` : `<p class="pg-date">${esc(L("cr_date")(fmtDate(C.day || C.date), C.version))}</p>${C.same ? `<p class="note-small cr-same">${esc(L("cr_two")(C.version, C.same.length + 1))}${SEP(L("cr_two")(C.version, C.same.length + 1))}${C.same.map((x) => `<a href="${href(`changes/${x.slug}/`)}">${esc(L("cr_oth")(x.n, x.c))}</a>`).join(lang === "zh" ? "、" : ", ")}${lang === "zh" ? "。" : ". "}${esc(L("cr_sum")(C.sum[1], C.sum[0]))}</p>` : ""}`}</section>
     ${IDX ? weekHTML() + updTabs("") + streamHTML() : ""}${relTop}${!IDX && relTop ? "<!--pg-share-->" : ""}
     ${IDX && D.flash && D.flash.length ? `<details class="dsc fl-fold"><summary>${esc(L("fl_fold")(D.flash.length))}${ICON_CHEV}</summary>${flashCard(D.flash, true, true)}</details>` : ""}
@@ -4613,7 +4631,7 @@ function renderChanges() {
     const who = nm ? chainLink(chainById(it.chain)) : esc(L("tracker"));
     const ts = TYPE_STAGE[it.type] ?? 0;
     const stg = it.stage ? `<span class="stg">${esc(L("c_stage"))} <span class="mono">${it.stage[0]} → ${it.stage[1]}</span> ${badge(it.stage[1])}</span>` : "";
-    return `<li class="ci"><span class="when">${esc(fmtDate(it.date))}</span><div class="body"><div class="head"><span class="who">${who}</span>${term(`<span class="ttag s${ts}">${esc(L("types")[it.type])}</span>`, DF.types[typeKey(it)], L("types")[it.type], "plain")}${stg}</div><p>${esc(T(it))}</p>${it.url ? `<span class="src">${esc(L("source"))}${CO()}<a href="${esc(it.url)}" target="_blank" rel="noopener"${addrTip(it.url)}>${esc(srcShort(it.url))} ↗</a></span>` : ""}</div></li>`;
+    return `<li class="ci"><span class="when">${esc(fmtDate(it.date))}</span><div class="body"><div class="head"><span class="who">${who}</span>${term(`<span class="ttag s${ts}">${esc(L("types")[it.type])}</span>`, DF.types[typeKey(it)], L("types")[it.type], "plain")}${stg}</div><p>${esc(T(it))}</p>${it.url ? `<span class="src">${esc(L("source"))}${CO()}<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(srcShort(it.url))} ↗</a></span>` : ""}</div></li>`;
   }).join("");
   const changed = C.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length;
   const range = `${fmtDate(C.range.from)} – ${fmtDate(C.range.to)}`;
@@ -5078,8 +5096,8 @@ function renderDisclaimer() {
 /* a link to this site: a page opens in the reader's language, a file (openapi.json) at its one address */
 /* 0.7.31: the address check's form (/quantum-address-check/), written into the page so it is there before any script; address.js
    answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
-   can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it. 0.7.43: it is a search box: an iPhone took a text box that speaks of an address for a postal one and offered "AutoFill Contact" */
-const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="search" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+   can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it. An iPhone offers "AutoFill Contact" over any box whose words say name or address, whatever its type (0.7.44, on a real one): this one has to say address; no other box does */
+const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
     <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}${lang === "zh" ? "" : " "}<a href="#privacy">${esc(u.whol)}</a></p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 const QL_IC = Object.fromEntries(Object.entries({
@@ -6017,7 +6035,7 @@ function renderDesigners() {
   const stdCard = (a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(a.std.name)}</h3><span class="chip std" ${NO}>${esc(a.std.fips)}</span>${stChip(a.std)}</div>
       ${stLine(a.std, !!a.note)}${usedBy(a, true)}${note(a)}<details class="dsc dz-who"><summary>${esc(L("dz_team")(a.team.length))}${ICON_CHEV}</summary>${teamAll(a)}</details><p class="note-small"><a href="${esc(a.std.url)}" target="_blank" rel="noopener"${a.std.status === "final" ? ` ${NO}>${esc(a.std.fips)}` : `>${esc(L("dz_proj"))}`} ↗</a> · ${src(a)}</p></div>`;
   const moreCard = (o) => `<div class="card dz-card dz-wide" id="a-${esc(o.id)}"><div class="dz-h"><h3 ${NO}>${esc(o.name)}</h3><span class="chip std" ${NO}>${esc(o.doc)}</span>${stChip(o)}</div>
-      ${stLine(o)}${usedBy(o, true)}<p class="note-small"><a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.title)}" ${NO}>${esc(o.doc)} ↗</a></p></div>`;
+      ${stLine(o)}${usedBy(o, true)}<p class="note-small"><a href="${esc(o.url)}" target="_blank" rel="noopener" ${NO}>${esc(o.doc)} ↗</a> <span lang="en">${esc(o.title)}</span></p></div>`;
   const std = algos.filter((a) => a.step === "standard").sort((x, y) => (x.std.status === "final" ? 0 : 1) - (y.std.status === "final" ? 0 : 1) || (x.std.date || "").localeCompare(y.std.date || "") || x.std.fips.localeCompare(y.std.fips)), rest = algos.filter((a) => a.step !== "standard");
   /* each group carries the day NIST announced that round (round 1 of the original call: the day the call closed; NIST's page
      gives no announcement day), from NIST's own pages; groups run newest first, withdrawn submissions last */
@@ -6087,7 +6105,7 @@ function renderDesigners() {
       setHTML(res, asked + `<p class="dz-none">${esc(L("dz_none"))}</p>` + dym);
       return;
     }
-    setHTML(res, asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><div class="dz-hn"><a class="dz-pl" href="${href(`designers/${p.slug}/`)}" title="${esc(L("dz_open")(p.n))}" ${NO}><b>${esc(p.n)}</b></a>${lang === "zh" && p.z ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}${shareMenu({ id: `dz-${p.slug}`, make: `k=designer&p=${p.slug}`, url: `${D.site_url}designers/${p.slug}/`, say: PQSay.of(dzFacts(p.n, p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => [a.std ? a.std.name : a.name, a.step, a.std && a.std.fips, !!(a.std && a.std.published), a.team.length]), p.g.some((id) => (D.uses || {})[id]))).post, date: D.asof })}</div>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`);
+    setHTML(res, asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><div class="dz-hn"><a class="dz-pl" href="${href(`designers/${p.slug}/`)}" aria-label="${esc(L("dz_open")(p.n))}" ${NO}><b>${esc(p.n)}</b></a>${lang === "zh" && p.z ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}${shareMenu({ id: `dz-${p.slug}`, make: `k=designer&p=${p.slug}`, url: `${D.site_url}designers/${p.slug}/`, say: PQSay.of(dzFacts(p.n, p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => [a.std ? a.std.name : a.name, a.step, a.std && a.std.fips, !!(a.std && a.std.published), a.team.length]), p.g.some((id) => (D.uses || {})[id]))).post, date: D.asof })}</div>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`);
   });
   const dzFromAddr = (e) => { const v = (new URLSearchParams(location.search).get("q") || "").slice(0, 80); if (v === inp.value.trim() || (!e && !v)) return; /* on arrival, a name typed before this script ran stays */
     inp.value = v; if (v) { dzAddr = true; document.getElementById("dzq").requestSubmit(); } else setHTML(res, ""); };
@@ -6481,7 +6499,7 @@ document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it. 0.7.43: it is a drawer from the right (style.css); a swipe to the right, a tap beside it and × close it too */
 const drawer = () => matchMedia("(max-width:640px), (max-width:960px) and (max-height:500px)").matches;
-{ const dm = document.querySelector("details.menu"), mp = dm && dm.querySelector(".menu-pop"); if (dm) dragOff(mp, { x: true, host: dm, k: 1.2, can: () => dm.open && drawer(), done: () => { dm.open = false; } }); if (dm) dm.addEventListener("click", (e) => { if (e.target === dm) dm.open = false; }); /* the dimmed page (a listener of its own: an iPhone sends no click to a box that has none) */ if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
+{ const dm = document.querySelector("details.menu"), mp = dm && dm.querySelector(".menu-pop"); if (dm) dragOff(mp, { x: true, host: dm, k: 1.2, can: () => dm.open && drawer(), done: () => { dm.open = false; } }); if (dm) dm.addEventListener("click", (e) => { if (e.target === dm) dm.open = false; }); if (dm) offTap(dm, () => { dm.open = false; }); /* the dimmed page (a listener of its own: an iPhone sends no click to a box that has none) */ if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { const back = dm.contains(document.activeElement); dm.open = false; if (back) dm.querySelector("summary").focus({ preventScroll: true }); }); else OVL.end("menu"); });
   document.addEventListener("keydown", (e) => { if (dm && dm.open) tabIn(e, dm); });
   let t = 0; addEventListener("resize", () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { const n = document.querySelector(".ng-b[aria-expanded='true']"); if (n && !n.offsetParent) ngClose(); refit(); }); }); }
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
@@ -6529,8 +6547,9 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
 const themeBtn = document.getElementById("theme");
 function isDark() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
-const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
-themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); });
+const themeM = document.getElementById("theme-m"); /* a phone has the switch at the end of the menu (0.7.44) */
+const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; if (themeM) themeM.lastElementChild.textContent = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f2f2f7"; };
+[themeBtn, themeM].forEach((b) => b && b.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); }));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();
 /* the language switch opens the same page at the same place on screen (PLACE), with the same filters */
@@ -6944,11 +6963,16 @@ function hit(p) { if (PRE || (D.doc && D.doc.tool)) return; /* nothing is counte
    menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
    marker pages scripts/build_site.py writes (MADE_STYLES × MADE_KINDS) */
 const made = (style, kind) => hit(`made/${style}/${kind}`);
+/* 0.7.45: the one list of places a link can say it came from (?via=…). A new one is a word here and nothing else: scripts/build_site.py reads
+   this line for the marker pages (/_/from/<word>/) and for the pages that only lead on. x, tg, linkedin: where it was posted; mail: a letter
+   before 27 December 2026; research, author, team: letters to researchers, authors, small teams; news: newsletters; xtag, xreply: posts on X
+   that name an account, and replies */
+const VIA = ["x", "tg", "mail", "linkedin", "research", "author", "team", "news", "xtag", "xreply"];
 function arrivals() {
   if (PRE) return;
   const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
   let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) { r = ""; }
-  const from = ["x", "tg", "mail", "linkedin"].includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
+  const from = VIA.includes(s) ? s : /(^|\.)(linkedin\.com|lnkd\.in|com\.linkedin\.android)$/.test(r) ? "linkedin" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
   if (from) hit(`from/${from}`);
   if (s) { q.delete("via"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
 }
@@ -7611,7 +7635,7 @@ function fdClose(refocus, then) {
 }
 function initFind() {
   const rt = document.documentElement; rt.setAttribute("data-k", /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "m" : "p"); rt.classList.add("fk"); /* the header's icon and key hint (style.css .gh::before and ::after) */
-  const hb = document.getElementById("hd-check"); if (hb) { hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K"); hb.title = hb.textContent.trim() + " · " + (rt.getAttribute("data-k") === "m" ? "⌘ K" : "Ctrl K"); }
+  const hb = document.getElementById("hd-check"); if (hb) { hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K"); }
   const btn = document.getElementById("hd-check");
   const warm = () => { fdChains(); };
   if (btn) {
@@ -7674,7 +7698,18 @@ if (!PRE) initSwipeBack();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
 if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
-  /* the last button pressed (or select changed) before the script came, kept by page.html: done now, once, unless it is over 5 s old, the
-     reader has scrolled away or it is gone; links are never held (they work without the script) */
-  const c = EARLY; delete window.pqC;
-  if (c && c[0].isConnected && Date.now() - c[1] < 5000 && Math.abs(scrollY - c[2]) < 150) { if (c[3]) c[0].dispatchEvent(new Event("change", { bubbles: true })); else c[0].click(); } }
+  /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
+     or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
+     by its words, so the first press counts there too; links are never held (they work without the script) */
+  const c = EARLY; delete window.pqC; /* read at the first line of this file: a button this script itself pressed since (a list opened again on Back) is not the reader's */
+  if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
+    if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }
+  /* the fonts, for the next page (font_css in scripts/build_site.py): fetched once this one has loaded, into the store the service worker answers from */
+  const ff = document.getElementById("ff");
+  if (ff && ff.media !== "all" && window.caches && !(navigator.connection && navigator.connection.saveData)) { const get = () => setTimeout(async () => { try {
+    const box = await caches.open("pq-fonts"), us = [...ff.textContent.matchAll(/url\(([^)]+-latin\.[^)]+)\)/g)].map((m) => m[1]);
+    await Promise.all(us.map(async (u) => { if (await box.match(u)) return; const r = await fetch(u, { priority: "low" }); if (!r.ok) throw r.status; await box.put(u, r); }));
+    const sw = navigator.serviceWorker, done = () => localStorage.setItem("pq-ff", ff.dataset.h);
+    if (sw && sw.controller) done(); else if (sw) sw.addEventListener("controllerchange", done, { once: true });
+  } catch (e) { /* offline or no room: the system's letters again */ } }, 1500);
+    if (document.readyState === "complete") get(); else addEventListener("load", get); } }

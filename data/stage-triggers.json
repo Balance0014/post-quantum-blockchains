@@ -1386,6 +1386,50 @@
      "next": "read what it changes: stage 2 candidate if the core team published a specification or proposal"
     }
    ]
+  },
+  "waves": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://nodes-testnet.wavesnodes.com/activation/status",
+     "method": "GET",
+     "path": "features.26.blockchainStatus",
+     "op": "equals",
+     "value": "ACTIVATED",
+     "label": "feature 27 (RIDE V10, ML-DSA checks) is active on Waves Testnet",
+     "next": "stage 3 candidate: check that anyone can get test WAVES and read a transfer signed with ML-DSA; rewrite the sentences that say only Stagenet"
+    },
+    {
+     "type": "json",
+     "url": "https://nodes.wavesnodes.com/activation/status",
+     "method": "GET",
+     "path": "features.26.id",
+     "op": "exists",
+     "label": "the public mainnet node lists feature 27, so it runs a release that contains it",
+     "next": "stage 4 path: block producers can vote; stage 4 when feature 27 is ACTIVATED on mainnet"
+    }
+   ]
+  },
+  "mantra": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://api.dukong.mantrachain.io/cosmos/auth/v1beta1/params",
+     "method": "GET",
+     "path": "params.sig_verify_cost_mldsa65",
+     "op": "exists",
+     "label": "MANTRA's Dukong testnet settings carry an ML-DSA-65 account signature cost",
+     "next": "stage 3 candidate; confirm the node version and code, then check mainnet"
+    },
+    {
+     "type": "github_pr",
+     "repo": "MANTRA-Chain/mantrachain",
+     "number": 719,
+     "fires_when": "merged",
+     "label": "MANTRA pull request #719 (Cosmos SDK v0.55, with the ML-DSA-65 account code) merged into main",
+     "next": "watch for a release and a testnet upgrade"
+    }
+   ]
   }
  }
 }

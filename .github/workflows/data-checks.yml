@@ -39,9 +39,9 @@ jobs:
         if: matrix.python-version == '3.12'
         run: pip install --quiet Pillow==12.3.0
       # once, on 3.12: on 3.9 (the Python of older Macs) every script above and below still runs, the whole build among them (0.7.31)
-      - name: Every unit test in tests/ (a new test file runs without being listed here)
+      - name: Every unit test in tests/, the first half (a new test file runs without being listed here; the other half runs beside this job)
         if: matrix.python-version == '3.12'
-        run: python3 -B scripts/run_tests.py
+        run: python3 -B scripts/run_tests.py --part 1/2
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
         run: python3 -B scripts/lang_purity.py --site _site
       - name: Every outlet (license, READMEs, citation, llms.txt, each chains.csv row, each API file, badges, cards, page footers, this version's archived images) names the repository and @balance0014 (scripts/credit_check.py says which)
@@ -67,6 +67,16 @@ jobs:
           git status --short
           git diff --exit-code
           test -z "$(git status --porcelain)"
+  tests:
+    # the other half of the unit tests, on a machine of its own (0.7.44: all of them on one took 21 of the data checks' 26 minutes)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet Pillow==12.3.0
+      - run: python3 -B scripts/run_tests.py --part 2/2
   links:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
@@ -79,8 +89,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # On a pull request, a link the pull request adds or changes must open; a link that is already broken on the base commit
-      # is listed as a warning and does not fail it. Pushes to main and the weekly patrol have no base: every broken link fails.
+      # On a pull request only the links it adds or changes are asked for, and they must open. Pushes to main and the weekly patrol have
+      # no base: every link is asked for and every broken one fails.
       - name: Every source link opens (a pull request is judged only on the links it adds or changes)
         run: |
           if [ -n "$BASE_SHA" ]; then

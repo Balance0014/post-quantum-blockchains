@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort, flipTheme } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -34,8 +34,8 @@ test.describe('Home', () => {
     expect(strip.map((x) => x[0])).toEqual([0, 1, 2, 3, 4, 5].map((s) => `#chains?stage=${s}`));
     expect(strip.map((x) => x[1])).toEqual(byStage);
     for (const x of strip) { expect(x[2], 'a finger can press it').toBeGreaterThanOrEqual(44); expect(x[3]).toMatch(/\S/); }
-    const seg = await page.locator('.hero .sst-b i').evaluateAll((is) => is.map((i) => i.getBoundingClientRect().width)), sum = seg.reduce((a, x) => a + x, 0), all = byStage.reduce((a, x) => a + x, 0);
-    byStage.filter((n) => n).forEach((n, i) => expect(Math.abs(seg[i] / sum - n / all), 'the bar is true to the counts').toBeLessThan(0.02));
+    if (!phone) { const seg = await page.locator('.hero .sst-b i').evaluateAll((is) => is.map((i) => i.getBoundingClientRect().width)), sum = seg.reduce((a, x) => a + x, 0), all = byStage.reduce((a, x) => a + x, 0);
+    byStage.filter((n) => n).forEach((n, i) => expect(Math.abs(seg[i] / sum - n / all), 'the bar is true to the counts').toBeLessThan(0.02)); }
     await page.locator('.hero .sst-k').nth(3).click();
     await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(byStage[3]);
     await expectAtTable(page);
@@ -808,6 +808,36 @@ test.describe('Back to top', () => {
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
+  // 0.7.44: the question, the box, five coins, the address check and one large number; the six stages are a list under it
+  test('First screen: one large number whose whole line opens its chains, the two ways under it, five coins, and a bar true to the counts', async ({ page, lang }) => {
+    const n = await page.evaluate(() => { const c = window.PQ.chains; return { all: c.length, s4: c.filter((x) => x.stage === 4).length, s5: c.filter((x) => x.stage === 5).length, top: c.filter((x) => x.rank != null && x.category === 'needs_upgrade').sort((a, b) => a.rank - b.rank).slice(0, 5).map((x) => x.id) }; });
+    const vh = page.viewportSize().height, big = page.locator('.v-big .v-k');
+    await expect(big).toHaveText(String(n.s4 + n.s5)); expect(await big.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(52);
+    const row = await page.locator('.v-big').boundingBox(); expect(row.y + row.height, 'the number stands on the first screen').toBeLessThan(vh); expect(row.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).className, [row.x + row.width - 8, row.y + row.height / 2]), 'the whole line is the link').toBe('v-k');
+    const bar = await page.locator('.v-bar i').evaluateAll((is) => is.map((i) => i.getBoundingClientRect().width)), sum = bar.reduce((a, x) => a + x, 0);
+    [n.s5, n.s4, n.all - n.s4 - n.s5].forEach((x, i) => expect(Math.abs(bar[i] / sum - x / n.all), 'the bar is true to the counts').toBeLessThan(0.02));
+    for (const [i, s] of [5, 4].entries()) { const k = page.locator('.v-kk').nth(i), b = await k.boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44); await expect(k).toContainText(String(n[`s${s}`])); expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).getAttribute('href'), [b.x + b.width - 4, b.y + b.height / 2])).toBe(`#chains?stage=${s}`); }
+    expect(await page.locator('.mk-chips a').evaluateAll((as) => as.map((a) => a.getAttribute('href').split('/').slice(-2)[0]))).toEqual(n.top);
+    for (const w of [320, 360, 393]) { await page.setViewportSize({ width: w, height: vh });
+      const bad = await page.locator('.mk-chips a').evaluateAll((as) => as.filter((a) => { const r = a.getBoundingClientRect(); return r.height < 44 || a.scrollWidth > a.clientWidth + 1 || r.right > innerWidth - 15; }).map((a) => a.textContent)); expect(bad, `${w} px: a coin does not fit its button`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); }
+    const rows = await page.locator('.sst-k').evaluateAll((as) => as.map((a) => { const r = a.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.top)]; }));
+    rows.forEach(([h, y], i) => { expect(h).toBeGreaterThanOrEqual(48); if (i) expect(y).toBeGreaterThan(rows[i - 1][1]); });
+    await expect(page.locator('.v-p').first(), 'the marks between the parts are for a sentence').toBeHidden();
+    await expect(page.locator('.sst-h a')).toHaveText(lang === 'zh' ? /^看全部/ : /^All chains/); await page.locator('.sst-h a').tap(); await expectAtTable(page);
+  });
+
+  test('The header has its search once the page’s own box is out of sight; the theme switch is the last line of the menu', async ({ page }) => {
+    const find = page.locator('#hd-check'), lang = () => page.locator('#lang').boundingBox(), at = await lang();
+    await expect(find).toBeHidden(); await expect(page.locator('#theme')).toBeHidden();
+    await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' })); await expect(find).toBeVisible(); expect((await lang()).x, 'nothing beside it moves').toBe(at.x);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await expect(find).toBeHidden();
+    const html = page.locator('html'), was = await html.getAttribute('data-theme'), sum = page.locator('header details.menu > summary');
+    await sum.tap(); const sw = page.locator('#theme-m'), said = await sw.textContent(); expect(await sw.evaluate((e) => !e.nextElementSibling)).toBe(true);
+    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  });
+
   test('First screen: the question, the coin search and the answer (no separate button)', async ({ page }) => {
     for (const sel of ['h1', '#check-q', '.hero .hero-lede']) await expect(page.locator(sel)).toBeInViewport();
     await expect(page.locator('#check button[type=submit]')).toBeHidden();
@@ -886,7 +916,9 @@ test.describe('Phone first', () => {
     await expect(card.locator('.mf-b')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  test('The home page is at most eight screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
+  // 0.7.44: 8.8: the news card has its name and the way to the rest on a line of its own, and the six stages are a list of rows a finger can press (they were six small numbers side by side).
+  // 8.4 with the site's own letters; a phone whose first visit shows its system's wider ones has 8.7
+  test('The home page is at most 8.8 screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.reload();
     const r = await page.evaluate(async () => {
@@ -898,8 +930,8 @@ test.describe('Phone first', () => {
       return { before, h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
     expect(r.wide).toBe(false);
-    expect(r.h).toBeLessThanOrEqual(8);
-    expect(r.before, 'placeholders of sections not yet drawn keep the page about its real length').toBeLessThanOrEqual(8);
+    expect(r.h).toBeLessThanOrEqual(8.8);
+    expect(r.before, 'placeholders of sections not yet drawn keep the page about its real length').toBeLessThanOrEqual(8.8);
   });
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {
@@ -1112,11 +1144,11 @@ test.describe('All pages', () => {
     const html = page.locator('html');
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     const after = before === 'dark' ? 'light' : 'dark';
-    await page.locator('#theme').click();
+    await flipTheme(page);
     await expect(html).toHaveAttribute('data-theme', after);
     await page.reload();
     await expect(html).toHaveAttribute('data-theme', after);
-    await page.locator('#theme').click();
+    await flipTheme(page);
     await expect(html).toHaveAttribute('data-theme', before);
   });
 });
@@ -1331,6 +1363,8 @@ test('No silent controls (§5.6): a filter that is on shows ×, a greyed option 
   const off = page.locator('.fbtn[data-k="cat"][aria-disabled="true"]').first(); /* at stage 4: no post-quantum native chain */
   await expect(off).toHaveCount(1);
   await off.scrollIntoViewIfNeeded();
+  /* a forced press does not wait for the sheet to stop sliding: on a slow machine it landed on whatever passed under it (0.7.44) */
+  let at; await expect.poll(async () => { const was = at; at = (await off.boundingBox()).y; return at === was; }, { intervals: [150] }).toBe(true);
   await off.click({ force: true }); /* aria-disabled only greys it: a reader can still press it, and should learn why */
   await expect(page.locator('#pop')).toBeVisible();
   expect((await page.locator('#pop').textContent()).trim().length).toBeGreaterThan(5);

@@ -243,13 +243,13 @@
       const cs = f.cols, n = cs.length, gap = Math.round(B.W * 0.013), w = (B.W - gap * (n - 1)) / n, lp = 28, np = 28;
       const lines = cs.map((c) => { fnt(x, 700, Math.max(fl, lp - 3), -1); return x.measureText(c.l).width > w + gap - 6 && / /.test(c.l) ? split2(c.l) : [c.l]; }), deep = Math.max(...lines.map((l) => l.length));
       const base = B.Y + B.H - lp * (0.7 + (deep + 1) * 1.16), room = base - B.Y, lo = 50;
-      const own = (id) => { const t = shortName(id); fnt(x, 700, fl, 0); return x.measureText(t).width > w + gap - 6 && / /.test(t) ? split2(t) : [t]; }; /* a chain alone on its step: a long name on two lines */
+      const own = (id) => { const t = shortName(id); fnt(x, 700, fl, 0); return x.measureText(t).width > w + gap - 12 && / /.test(t) ? split2(t) : [t]; }; /* a chain alone on its step: a long name on two lines */
       const beside = (c) => c.ids.length > 1, rowOf = (d) => Math.max(d * 0.62, np + 8), need = (c, d) => (c.ids.length ? (beside(c) ? c.ids.length * rowOf(d) : d + np * 1.1 * own(c.ids[0]).length + 13) + 10 : 0);
       const rise = (d) => cs.reduce((hi, c, i) => (i ? Math.min(hi, lo + (room - need(c, d) - lo) * (n - 1) / i) : room - need(c, d) < lo ? 0 : hi), room * 0.82);
       /* the largest logos that still leave a staircase one sees climbing; with none, the steepest there is */
       const sizes = [96, 88, 80, 72, 64, 56, 48, 42], d = sizes.find((v) => rise(v) - lo >= Math.min(150, room * 0.5)) || sizes[sizes.length - 1], hi = rise(d), rowH = rowOf(d);
       /* two on one step stand beside their logos: where the ticker would have to take a name's place, the rows are used, which have the room */
-      const named = cs.every((c) => !beside(c) || c.ids.every((id) => [nameOf(id), shortName(id)].includes(fitName(x, id, w + gap - 42, fl + 1, fl).t)));
+      const named = cs.every((c) => !beside(c) || c.ids.every((id) => [nameOf(id), shortName(id)].includes(fitName(x, id, w + gap - 50, fl + 1, fl).t)));
       if (named && hi - lo >= (n - 1) * 9) {
         cs.forEach((c, i) => {
           const X = B.X + i * (w + gap), h = lo + (hi - lo) * i / (n - 1), cx = X + w / 2;
@@ -259,8 +259,8 @@
           label(x, c.n, cx, base + lp * (1.24 + deep * 1.16), w + gap - 4, C.label, fl + 1, fl, 500);
           let Y = base - h - 12;
           c.ids.slice().reverse().forEach((id) => {
-            if (beside(c)) { const m = fitName(x, id, w + gap - 42, fl + 1, fl), k = Math.min(rowH - 8, w + gap - 14 - m.w), L0 = cx - (k + 8 + m.w) / 2; mark(x, id, L0, Y - k, k, true); putName(x, m, L0 + k + 8, Y - k / 2 + m.px * 0.35, C.ink2); Y -= rowH; return; }
-            const nl = own(id); nl.forEach((t, k) => label(x, t, cx, Y - 4 - (nl.length - 1 - k) * np * 1.1, w + gap - 6, C.ink2, np, fl)); mark(x, id, cx - d / 2, Y - np * 1.1 * nl.length - 9 - d, d, true); });
+            if (beside(c)) { const m = fitName(x, id, w + gap - 50, fl + 1, fl), k = Math.min(rowH - 8, w + gap - 22 - m.w), L0 = cx - (k + 8 + m.w) / 2; mark(x, id, L0, Y - k, k, true); putName(x, m, L0 + k + 8, Y - k / 2 + m.px * 0.35, C.ink2); Y -= rowH; return; }
+            const nl = own(id); nl.forEach((t, k) => label(x, t, cx, Y - 4 - (nl.length - 1 - k) * np * 1.1, w + gap - 12, C.ink2, np, fl)); mark(x, id, cx - d / 2, Y - np * 1.1 * nl.length - 9 - d, d, true); });
         });
         return true;
       }
@@ -841,7 +841,7 @@
       else { const nIc = mIc, my = Y + (RH - nIc) / 2; mark(x, r.id, pad, my, nIc, false); let p = mp; for (; p > fl; p--) { fnt(x, 700, p, -0.3); if (x.measureText(r.n).width <= LW - nIc - 40) break; } 
         /* a name longer than the column takes two lines, broken between words, never cut */
         const room = LW - nIc - 28, ws = r.n.split(" "); let n1 = ws.length; while (n1 > 1 && x.measureText(ws.slice(0, n1).join(" ")).width > room) n1--; const nl = [ws.slice(0, n1).join(" "), ws.slice(n1).join(" ")].filter(Boolean); if (nl.some((l) => x.measureText(l).width > room + 14)) CUTS.push(r.n);
-        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2, low = RH < 92; /* five chains: two lines of name and the step share a low row, clear of the line under it (0.7.42) */ nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? (low ? mid - 21 + k * 22 : mid - 19 + k * 25) : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + (low ? 31 : 35) : mid + sp + 1); }
+        x.fillStyle = C.ink; const two = nl.length > 1, mid = my + nIc / 2, low = RH < 92; /* five chains: two lines of name and the step share a low row, clear of the line under it (0.7.42) */ nl.forEach((l, k) => text(x, l, pad + nIc + 14, two ? (low ? mid - 23 + k * 24 : mid - 19 + k * 25) : mid - 3)); if ("letterSpacing" in x) x.letterSpacing = "0px"; fnt(x, 700, sp, 0, RUN); x.fillStyle = tone; text(x, r.w, pad + nIc + 14, two ? mid + (low ? 31 : 35) : mid + sp + 1); }
       if ("letterSpacing" in x) x.letterSpacing = "0px";
       x.fillStyle = C.dark; rr(x, X0 - r0, cy - 2, X1 - X0 + r0 * 2, 4, 2); x.fill();
       const said = []; let lx = null;

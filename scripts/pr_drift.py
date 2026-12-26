@@ -7,7 +7,9 @@ status text gives (merged, closed or open, and draft when the text says so) and 
 (GET /repos/{owner}/{repo}/pulls/{n}). A difference is drift: the site says "not merged" about a merged pull request,
 "closed" about one that was merged, "draft" about one that is ready for review, and so on. A table row that lists a scheme as proposed is also out of date when the pull
 request behind it was closed without merging, whatever its note says (THORChain's !5445, closed on 12-21, was still listed as
-a proposal on 12-22). Nothing is changed here;
+a proposal on 12-22). Since 12-26 it also reads the chain's other English sentences: where one says a pull request is open or not merged
+and GitHub says it was merged or closed, that is drift too (Neo's algorithm note still said #4950 was open while its timeline, on the same
+page, said merged). The dated search log (searched) is left out: it says what was true on its day. Nothing is changed here;
 the patrol workflow opens (or updates) one issue that lists the drifted pull requests, and a person fixes the text.
 
     python3 scripts/pr_drift.py                        # print the comparison
@@ -85,6 +87,53 @@ def linked_prs(chains):
                 yield c, m, f'{lab.group(1)}/{lab.group(2)}', int(lab.group(3))
 
 
+ANY_PR = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/pull/(\d+)')
+OPEN_NOW = re.compile(r'\b(?:is|are) (?:still )?open\b|\bstill open\b|\bopen (?:draft )?pull requests?\b|\(open\b|\bnot (?:yet )?merged\b|\bunmerged\b', re.I)
+SETTLED = re.compile(r'\bclosed\b|\b(?<!not )(?<!not yet )(?<!un)merged\b', re.I)
+DATED = re.compile(r'\bon \d{4}-\d{2}-\d{2}\b|\bon \d{1,2} [A-Z][a-z]+ \d{4}\b')  # "open on 28 November 2026" stays true
+
+
+def said_open(text):
+    """(number, word before it) of every "#123" that a sentence calls open or not merged today. The words after a number, up to
+    the next number, speak of it; when they give no state, the words before the first number do ("in open pull requests (a #1, b #2)")."""
+    for s in re.split(r'(?<=[.;])\s+', QUOTED.sub('', text)):
+        hits = list(re.finditer(r'(?:([\w.-]+) )?#(\d+)\b', s))
+        if DATED.search(s):
+            continue
+        for i, h in enumerate(hits):
+            rest = [s[a.end():b.start() if b else len(s)] for a, b in zip(hits[i:], hits[i + 1:] + [None])]
+            own = next((x for x in rest if OPEN_NOW.search(x) or SETTLED.search(x)), None) or s[:hits[0].start()]
+            o, c = OPEN_NOW.search(own), SETTLED.search(own)
+            if o and not (c and c.start() < o.start()):
+                yield int(h.group(2)), h.group(1) or ''
+
+
+def sentences(o, path=''):
+    """(path, text) of a chain's English texts, the dated search log left out."""
+    for k, v in (o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ()):
+        if k in ('searched', 'zh') or str(k).endswith('_zh'):
+            continue
+        if isinstance(v, str):
+            yield f'{path}.{k}', v
+        else:
+            yield from sentences(v, f'{path}.{k}')
+
+
+def open_claims(chains):
+    """(chain, path, text, repo, number, sure) for every sentence that calls a pull request open. The repo is the one the chain links that
+    number in, or the one of its linked repos that the sentence names; else the repo of a nearby number in the same text (sure is then
+    False: "#7150 and #7152 are open", with only #7150 linked; IoTeX's #98 beside #5125 is in another repository). With none of these the sentence is not judged (repo None)."""
+    for c in chains:
+        texts = list(sentences(c))
+        links = {(r, int(n)) for _, t in texts for r, n in ANY_PR.findall(t)}
+        for path, text in texts:
+            for num, word in ([] if text.startswith('http') else said_open(text)):
+                repos = {r for r, n in links if n == num} or {r for r, _ in links if r.split('/')[1].lower() == word.lower()}
+                near = set() if repos else {r for r, n in links if abs(n - num) <= 100 and n in {int(x) for x in re.findall(r'#(\d+)\b', text)}}
+                found = repos or near
+                yield c, path, text, next(iter(found)) if len(found) == 1 else None, num, bool(repos)
+
+
 def row_drift(m, actual):
     """Why a signature table row is out of date, or None: it lists as proposed what was closed, or says "not merged" of what was merged."""
     if m['row'] != 'proposed':
@@ -139,6 +188,30 @@ def main():
         print(f"{c['id']:<20} {repo}#{num:<7} site: {stored[0] or 'no state'}{' (draft)' if stored[1] else '':<8} github: {describe(actual):<13} {'DRIFT: ' + why if why else 'ok'}")
         if why:
             rows.append((c, m, repo, num, actual, why))
+    told = {(c['id'], repo, num) for c, _, repo, num, _, _ in rows}  # reported above by its status text
+    claims = unjudged = 0
+    for c, path, text, repo, num, sure in open_claims(chains):
+        claims += 1
+        if repo is None:
+            unjudged += 1
+            print(f"{c['id']:<20} #{num}: no repository found for this sentence, not judged ({path})")
+            continue
+        try:
+            if (repo, num) not in cache:
+                cache[repo, num] = look_up(repo, num)
+            actual = github_state(cache[repo, num])
+        except Exception as e:
+            if sure:
+                failed.append((c, repo, num, str(e)[:120]))
+            else:  # a discussion or an issue, or another repository
+                unjudged += 1
+                print(f"{c['id']:<20} #{num}: not a pull request in {repo}, not judged ({path})")
+            continue
+        if actual[0] != 'open' and (c['id'], repo, num) not in told:
+            why = f'a sentence on the page ({path.lstrip(".")}) calls it open, GitHub says {actual[0]}'
+            print(f"{c['id']:<20} {repo}#{num:<7} DRIFT: {why}")
+            rows.append((c, {'source_url': f'https://github.com/{repo}/pull/{num}', 'status': {'en': text.replace('|', '/')[:300]}}, repo, num, actual, why))
+    print(f'{claims} sentences call a pull request open, {unjudged} not judged')
     print(f'{n} linked pull requests, {len(rows)} drifted, {len(failed)} lookups failed, {len(unread)} status texts without a state')
     if args.report and rows:
         lines = ['The daily check found milestones whose status text no longer matches the pull request on GitHub. '

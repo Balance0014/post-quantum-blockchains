@@ -100,7 +100,7 @@ test.describe('/x/: the counts follow the other choices; an empty combination sa
 });
 
 test.describe('Charts: crowding, readout, scale break, hover after a pick', () => {
-  test('/designers/ dots never cover each other, and a dot moved off its value is joined to it', async ({ page, u }) => {
+  test('/designers/ dots never cover each other, and a dot moved off its value is joined to it', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u('designers/#v?sizes=all'));
     await expect(page.locator('[data-sigszm="all"]')).toHaveAttribute('aria-pressed', 'true');
     const r = await page.evaluate(() => [...document.querySelectorAll('.sigsz-dot')].map((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r'), vx: +c.dataset.vx, vy: +c.dataset.vy })));
@@ -130,7 +130,7 @@ test.describe('Charts: crowding, readout, scale break, hover after a pick', () =
     await expect(page.locator('#sigsz-sheet')).toBeVisible();
   });
 
-  test('/attention/ on a log scale: the last-7-days label is above the plot, off the data', async ({ page, u }) => {
+  test('/attention/ on a log scale: the last-7-days label is above the plot, off the data', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u('attention/#v?log=true'));
     const g = await page.evaluate(() => { const s = document.querySelector('#att-chart svg'), t = s.querySelector('.att-l7 text'), grid = [...s.querySelectorAll('line')].filter((l) => l.getAttribute('x1') !== l.getAttribute('x2')).map((l) => +l.getAttribute('y1')).filter(Number.isFinite);
       const bb = t && t.getBBox(); return { b: bb ? { y: bb.y, height: bb.height } : null, top: Math.min(...grid) }; });
@@ -146,7 +146,7 @@ test.describe('Charts: crowding, readout, scale break, hover after a pick', () =
     if (zoom) await expect(page.locator('#fig-since .xbrk')).toBeVisible();
   });
 
-  test('/official/ on a phone: the deadline years are a row of buttons, none on another', async ({ page, u, phone }) => {
+  test('/official/ on a phone: the deadline years are a row of buttons, none on another', { tag: '@fit' }, async ({ page, u, phone }) => {
     test.skip(!phone, 'the phone layout');
     await page.goto(u('official/'));
     await page.evaluate(() => { document.getElementById('all').open = true; });

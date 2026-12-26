@@ -4,7 +4,7 @@
 1. its H1 is the question people type, the first text after it is the answer (Yes, Partly or Not yet) with the day and the reason,
    and no share button, card text or badge comes before that answer in the HTML; the facts the page showed before are all there;
 2. every title has one pattern, "Is X (TICKER) quantum resistant? <answer> (Mon YYYY)", with no stage name and no day, fits a search
-   result, and gives the same answer as the page;
+   result, and gives the same answer as the page (XRP Ledger's asks for XRP, the name people type: ANS.ASKED_AS);
 3. three short answers under their own headings: which signature it uses now, the plan and its timing, what a holder can do now.
    What the page says there is the chain's own; where the data has nothing, one short line says so;
 4. (tests/test_search_answers.py, test_one_page_owns_each_question)
@@ -141,6 +141,10 @@ class Pages(unittest.TestCase):
             t = unescape(re.search(r'<title>(.*?)</title>', h).group(1))
             seen[t] += 1
             d, k = c['last_reviewed'], ANS.of_chain(c)
+            if lang == 'en' and c['id'] in ANS.ASKED_AS:  # 0.7.44: the question as people search for it, the chain's name with the answer
+                self.assertEqual(t, f"Is {ANS.ASKED_AS[c['id']]} quantum resistant? {c['name']}: {ANS.WORDS[k]['en'][0].lower()}{ANS.WORDS[k]['en'][1:]} ({ANS.month(d, 'en')})")
+                self.assertLess(ANS.pixels(t), ANS.TITLE_PX + 5, 'it fits a search result')
+                continue
             pat = (r'^Is (.+?) quantum resistant\? (Yes|Partly|Not yet) \(([A-Z][a-z]{2} \d{4})\)$' if lang == 'en' else r'^(.+?) ?能抗量子吗？(能|部分能|还不能)（(\d{4} 年 \d{1,2} 月)）$')
             m = re.match(pat, t)
             self.assertIsNotNone(m, t)

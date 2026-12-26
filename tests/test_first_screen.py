@@ -1,6 +1,5 @@
-"""The inline style covers what a reader sees first (12-22: 0.7.29 moved the chain list into the home page's first screen; the
-first 26000 characters ended inside the filter sheet, so the list's own rules arrived with the full stylesheet and the phone
-moved the list 12 px after its first paint: CLS 0.16 on the home page and 0.20 on the Chinese one in CI Lighthouse)."""
+"""The inline style in a page's head covers the whole page (0.7.44). Until then it covered the first 26,000 characters, and twice something moved for that:
+the chain list 12 px on a phone (0.7.29), and the height of a page by hundreds of pixels while the stylesheet was on its way."""
 import importlib.util
 import os
 import sys
@@ -19,42 +18,26 @@ def build():
 
 
 B = build()
-ROW = '<tr class="row"><td class="c-chain"><div class="chain">x</div></td><td><div class="latest np">y</div></td></tr>'
 
 
-def page(chips, rows=20, lead=1000):
-    return ('<p class="lede">' + 'a' * lead + '</p><section id="chains"><div class="toolbar"></div><div class="fsheet">'
-            + '<button class="chip">f</button>' * chips + '</div><div class="list-h no-filters"></div><div class="tablebox">'
-            + '<table class="ledger"><tbody id="tbody">' + ROW * rows + '</tbody></table></div></section><section class="below"></section>')
+class WholePage(unittest.TestCase):
+    """0.7.44: the inline style covers the whole page, so nothing stands there without its looks and changes its height when the stylesheet comes."""
 
+    def test_a_class_written_without_quotes_counts(self):
+        crit = B.critical_css('.grp .gt{color:red}.gs{color:blue}#tb{margin:0}.not-here{margin:0}', '<body><table id="tb"><tr class=grp><td><span class=gt>x</span><i class="gs a">')
+        for x in ('.grp .gt{', '.gs{', '#tb{'):
+            self.assertIn(x, crit)
+        self.assertNotIn('not-here', crit)
 
-class FirstScreen(unittest.TestCase):
-    def test_a_list_that_starts_in_the_first_screen_runs_through_its_first_rows(self):
-        html = page(chips=2000)  # the filter sheet alone is longer than CRITICAL_CHARS
-        self.assertGreater(html.index('class="tablebox"'), B.CRITICAL_CHARS)
-        first = B.first_screen(html)
-        for c in ('list-h', 'tablebox', 'ledger', 'latest np'):
-            self.assertIn(c, first)
-        self.assertEqual(first.count('<tr class="row"'), B.FIRST_ROWS)
-        self.assertNotIn('class="below"', first)
-        css = '.list-h.no-filters{position:absolute}.tablebox{border:1px solid}.below{color:red}'
-        crit = B.critical_css(css, first)
-        self.assertIn('.list-h.no-filters', crit)
-        self.assertIn('.tablebox', crit)
-        self.assertNotIn('.below', crit)
-
-    def test_a_page_whose_list_starts_below_the_window_keeps_the_plain_window(self):
-        html = page(chips=10, lead=B.CRITICAL_CHARS + 10)
-        self.assertEqual(B.first_screen(html), html[:B.CRITICAL_CHARS])
-
-    def test_a_short_page_is_whole(self):
-        html = page(chips=1, rows=3)
-        self.assertEqual(B.first_screen(html), html)
-
-    def test_the_build_gives_critical_css_the_first_screen(self):
+    def test_the_build_gives_critical_css_the_whole_page(self):
         src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
-        self.assertIn("+ first_screen(r['app']))", src)
-        self.assertNotIn("r['app'][:CRITICAL_CHARS]", src)
+        self.assertIn("crit = critical_css(css_by[lang], re.sub(r'<script\\b.*?</script>', '', page[page.index('<body>'):], flags=re.S))", src)
+
+    @unittest.skipUnless(os.environ.get('PQ_SITE'), 'no built site')
+    def test_the_last_line_of_a_built_page_has_its_looks(self):
+        for rel in ('', 'zh/', 'chains/bitcoin/', 'changes/', 'ml-dsa/'):
+            page = (Path(os.environ['PQ_SITE']) / rel / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('footer.site', page[:page.index('<body>')], rel or 'home')
 
 
 if __name__ == '__main__':

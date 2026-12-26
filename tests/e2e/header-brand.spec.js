@@ -11,7 +11,7 @@ for (const width of [320, 375, 393, 430]) {
         const b = document.querySelector('.brand .bn');
         const s = getComputedStyle(b);
         const g = document.createRange(); g.selectNodeContents(b); // the rows the words themselves take: the box may be taller than its one line
-        const rows = new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
+        const rows = [...g.getClientRects()].map((q) => q.top).sort((x, y) => x - y).filter((y, i, a) => !i || y - a[i - 1] > 4).length /* Firefox gives a word and the box round it tops a pixel apart */;
         const br = b.getBoundingClientRect(), hd = document.querySelector('.top').getBoundingClientRect(), nx = [...document.querySelectorAll('.top .tools > *')].find((e) => e.getClientRects().length).getBoundingClientRect();
         return { logoOnly: s.position === 'absolute', rows, inside: br.top >= hd.top && br.bottom <= hd.bottom, free: nx.left - g.getBoundingClientRect().right, cut: b.scrollWidth - b.clientWidth, wide: document.documentElement.scrollWidth - innerWidth };
       });
@@ -62,7 +62,7 @@ for (const width of [961, 1000, 1100, 1199, 1200, 1280, 1440]) {
         const mid = shown.map((e) => { const b = e.getBoundingClientRect(); return (b.top + b.bottom) / 2; });
         const n = document.querySelector('.brand .bn'), g = document.createRange(); g.selectNodeContents(n);
         return { gap: q('.tools').left - q('#nav').right, left: q('#nav').left - q('.brand').right, x: Math.round(q('#nav').left), off: Math.abs((q('#nav').left + q('#nav').right) / 2 - document.documentElement.clientWidth / 2), right: Math.max(...shown.map((e) => e.getBoundingClientRect().right)), W: document.documentElement.clientWidth, boxed: boxed.map((e) => e.id || e.className), h: q('.top').height,
-          rows: Math.max(...mid) - Math.min(...mid), name: new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size, unnamed: shown.filter((e) => !(e.getAttribute('aria-label') || e.textContent.trim())).length };
+          rows: Math.max(...mid) - Math.min(...mid), name: [...g.getClientRects()].map((x) => x.top).sort((x, y) => x - y).filter((y, i, q) => !i || y - q[i - 1] > 4).length, unnamed: shown.filter((e) => !(e.getAttribute('aria-label') || e.textContent.trim())).length };
       });
       const room = width < 1000 ? 24 : 40; // the tests draw every letter wider than readers see: with our own letters it is 60 px and more
       expect(r.left, `/${path}: open space between the name and the menu`).toBeGreaterThanOrEqual(room);

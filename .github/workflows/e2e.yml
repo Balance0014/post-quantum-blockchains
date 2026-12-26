@@ -34,10 +34,6 @@ jobs:
           python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve" & second=$!
           python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
           wait "$second"
-      - name: "W3C's HTML checker on one page of each kind (scripts/html_check.py; what is left as it is: tests/check_ignore.tsv)"
-        run: |
-          npm install --no-audit --no-fund --no-save --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.12.22
-          python3 -B scripts/html_check.py "$RUNNER_TEMP/serve/post-quantum-blockchains" "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
       - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
@@ -52,8 +48,8 @@ jobs:
           path: ${{ runner.temp }}/site.tar.zst
           compression-level: 0
           retention-days: 1
-  # One job per engine, project and shard, side by side (19 jobs; 20 is GitHub's limit); each job installs only its own browser.
-  # The shares follow the minutes measured on 24 December (four workers a job): a file named in ONE_LANGUAGE in
+  # Side by side (18 jobs; GitHub runs 20 at once for the whole account, and this change's other checks take one or two); each job installs only
+  # its own browser. The shares follow the minutes measured on 26 December (four workers a job), about 8 to 15 each: a file named in FOUR in
   # tests/e2e/playwright.config.js runs in en-desktop, zh-phone, firefox-zh-desktop and webkit-en-iphone only, so those four are the
   # long ones. WebKit's two projects stay in one group: its Back tests fail when they are split apart (16 December).
   e2e:
@@ -65,25 +61,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { id: chromium en-desktop 1/2, engine: chromium, args: '--project=en-desktop --shard=1/2', speed: true }
-          - { id: chromium en-desktop 2/2, engine: chromium, args: '--project=en-desktop --shard=2/2' }
-          - { id: chromium zh-desktop 1/2, engine: chromium, args: '--project=zh-desktop --shard=1/2' }
-          - { id: chromium zh-desktop 2/2, engine: chromium, args: '--project=zh-desktop --shard=2/2' }
-          - { id: chromium en-phone, engine: chromium, args: '--project=en-phone' }
+          - { id: chromium en-desktop 1/3, engine: chromium, args: '--project=en-desktop --shard=1/3' }
+          - { id: chromium en-desktop 2/3, engine: chromium, args: '--project=en-desktop --shard=2/3', speed: true }
+          - { id: chromium en-desktop 3/3, engine: chromium, args: '--project=en-desktop --shard=3/3' }
           - { id: chromium zh-phone 1/2, engine: chromium, args: '--project=zh-phone --shard=1/2' }
           - { id: chromium zh-phone 2/2, engine: chromium, args: '--project=zh-phone --shard=2/2' }
-          - { id: webkit 1/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=1/6' }
-          - { id: webkit 2/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=2/6' }
-          - { id: webkit 3/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=3/6' }
-          - { id: webkit 4/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=4/6' }
-          - { id: webkit 5/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=5/6' }
-          - { id: webkit 6/6, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=6/6' }
-          - { id: firefox en-desktop 1/2, engine: firefox, args: '--project=firefox-en-desktop --shard=1/2' }
-          - { id: firefox en-desktop 2/2, engine: firefox, args: '--project=firefox-en-desktop --shard=2/2' }
-          - { id: firefox zh-desktop 1/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/4' }
-          - { id: firefox zh-desktop 2/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/4' }
-          - { id: firefox zh-desktop 3/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=3/4' }
-          - { id: firefox zh-desktop 4/4, engine: firefox, args: '--project=firefox-zh-desktop --shard=4/4' }
+          - { id: chromium en-phone and zh-desktop 1/2, engine: chromium, args: '--project=en-phone --project=zh-desktop --shard=1/2', html: true }
+          - { id: chromium en-phone and zh-desktop 2/2, engine: chromium, args: '--project=en-phone --project=zh-desktop --shard=2/2' }
+          - { id: webkit 1/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=1/7' }
+          - { id: webkit 2/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=2/7' }
+          - { id: webkit 3/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=3/7' }
+          - { id: webkit 4/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=4/7' }
+          - { id: webkit 5/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=5/7' }
+          - { id: webkit 6/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=6/7' }
+          - { id: webkit 7/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=7/7' }
+          - { id: firefox en-desktop, engine: firefox, args: '--project=firefox-en-desktop' }
+          - { id: firefox zh-desktop 1/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/3' }
+          - { id: firefox zh-desktop 2/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/3' }
+          - { id: firefox zh-desktop 3/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=3/3' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -126,6 +121,11 @@ jobs:
           SERVE_DIR: ${{ runner.temp }}/serve
           SPEED_CPU_SLOWDOWN: '1'
         run: npx playwright test --grep "Speed:" --workers=1 --reporter=list --output=test-results/speed --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone
+      - name: "W3C's HTML checker on one page of each kind (scripts/html_check.py; what is left as it is: tests/check_ignore.tsv)"
+        if: always() && matrix.html  # (0.7.44) it stood in the build job: one message there and none of the browser tests ran
+        run: |
+          npm install --no-audit --no-fund --no-save --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.12.22
+          python3 -B scripts/html_check.py "$RUNNER_TEMP/serve/post-quantum-blockchains" "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

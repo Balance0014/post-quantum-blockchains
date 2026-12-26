@@ -12,14 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def pr_commands():
-    """Each command the "validate" job runs, one per line (git lines left out: the script checks the same with git status)."""
+    """Each command the "validate" and "tests" jobs run, one per line (git lines left out: the script checks the same with git status)."""
     y = (ROOT / '.github' / 'workflows' / 'data-checks.yml').read_text(encoding='utf-8')
     job = y.split('\n  validate:\n', 1)[1].split('\n  links:\n', 1)[0]
     out = []
     for line in job.splitlines():
         s = re.sub(r'^\s*(- )?(run: )?', '', line).strip()
         if s.startswith(('python3 ', 'for t in ')):
-            out.append(s)
+            out.append(re.sub(r' --part \d/\d$', '', s))  # 0.7.44: the pull request runs the unit tests in two halves, the patrol all of them
     return out
 
 

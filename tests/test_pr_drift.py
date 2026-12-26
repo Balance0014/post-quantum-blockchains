@@ -84,5 +84,37 @@ class SignatureTableRows(unittest.TestCase):
         self.assertEqual(asked, ['https://gitlab.com/api/v4/projects/thorchain%2Fthornode/merge_requests/5445'])
 
 
+class PageSentences(unittest.TestCase):
+    """12-26: Neo's algorithm note still said #4950 was open, on a page whose timeline said it was merged."""
+    NEO = ('Neo\'s own notes say a key is too large; the pull request that widens those limits (#4950) is open and the one that let witnesses '
+           'carry post-quantum keys (#4944) was closed unmerged.')
+
+    def said(self, text):
+        return [n for n, _ in P.said_open(text)]
+
+    def test_each_number_gets_its_own_state(self):
+        self.assertEqual(self.said(self.NEO), [4950])
+        self.assertEqual(self.said('Other code is in open pull requests (solana-sdk #1137, firedancer #13202).'), [1137, 13202])
+        self.assertEqual(self.said('The DIPs that define the outputs (#202, #204) are still open.'), [202, 204])
+        self.assertEqual(self.said('The fix is in PR #569, not merged yet.'), [569])
+
+    def test_what_is_settled_dated_or_a_condition_is_not_a_claim(self):
+        for t in ('Pull request #4950 widens both. It was merged on 25 December 2026.', 'RFC #165 being merged into the repository.',
+                  'Pull requests #200, #202 and #204 are open on 25 December 2026.', 'A post-quantum DIP merged (#200 or #202).',
+                  'IoTeX closed its own account code unmerged (#5123 to #5125).', 'MIP-27 moved from Draft to Review (pull request #138).'):
+            self.assertEqual(self.said(t), [], t)
+
+    def test_the_repository_comes_from_the_chain_and_the_log_is_left_out(self):
+        link = 'https://github.com/neo-project/neo/pull/4950'
+        c = {'id': 'neo', 'algo_note': {'en': self.NEO, 'zh': '#4950'}, 'milestones': [{'source_url': link}], 'searched': ['2026-12-20: #4950 is open']}
+        self.assertEqual([(path, repo, n, sure) for _, path, _, repo, n, sure in P.open_claims([c])], [('.algo_note.en', 'neo-project/neo', 4950, True)])
+        c = {'id': 'x', 'note': {'en': 'Code is in open pull requests (sdk #7, #8).'}, 'milestones': [{'source_url': 'https://github.com/a/sdk/pull/1'}]}
+        self.assertEqual([x[3:] for x in P.open_claims([c])], [('a/sdk', 7, True), (None, 8, False)])
+        c = {'id': 'x', 'note': {'en': 'Follow-ups #7 and #8 are open.'}, 'milestones': [{'source_url': 'https://github.com/a/sdk/pull/7'}]}
+        self.assertEqual([x[3:] for x in P.open_claims([c])], [('a/sdk', 7, True), ('a/sdk', 8, False)])
+        c = {'id': 'x', 'note': {'en': 'It closed #5125; the change to the proposal (#98) is open.'}, 'milestones': [{'source_url': 'https://github.com/a/sdk/pull/5125'}]}
+        self.assertEqual([x[3:] for x in P.open_claims([c])], [(None, 98, False)])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

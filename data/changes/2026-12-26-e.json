@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.44",
+ "title": {
+  "en": "Corrections from a further reading: {n} chains",
+  "zh": "又一批重读后的更正：{n} 条链"
+ },
+ "about": "Twenty chains that had waited longest were read again, sentence by sentence, against their sources by a reader who had not written them, and two links were corrected; each point below was then opened at its source once more. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "Pera Wallet has had Falcon accounts since 20 August",
+    "zh": "Pera 钱包 8 月 20 日起有 Falcon 账户"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 20 August 2026: Pera Wallet 7.1.0 lets holders create a Falcon account or move an existing account to one.",
+     "zh": "补上 2026-08-20：Pera 钱包 7.1.0 可以新建 Falcon 账户，也可以把现有账户换过去。"
+    },
+    {
+     "field": "note",
+     "en": "A multisig account can protect its money by handing its signing to a Falcon address; it then stops being a multisig. We had written that it was exposed whatever its owners did.",
+     "zh": "多签账户可以改由 Falcon 地址签名来护住钱，代价是不再是多签。此前写成不管所有者怎么做都有风险。"
+    },
+    {
+     "field": "timeline",
+     "en": "The August 2021 line now says the Dilithium code was proposed on 2 August and merged on 11 August.",
+     "zh": "2021 年 8 月那条写清：Dilithium 代码 8 月 2 日提出，8 月 11 日合并。"
+    },
+    {
+     "field": "source",
+     "en": "The wallets for institutions being in private sandboxes now has its own source.",
+     "zh": "机构钱包「只在私有沙盒里」补上出处。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "three more developer kits",
+    "zh": "另有三种语言的开发包"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 4 December line now names the Python, Java and Go kits next to TypeScript.",
+     "zh": "12 月 4 日那条补上 Python、Java 和 Go 开发包，此前只写了 TypeScript。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "a research grant we had missed",
+    "zh": "补上一笔研究资助"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 15 October 2026: QRL funds signature research at the University of Manchester.",
+     "zh": "补上 2026-10-15：QRL 资助曼彻斯特大学研究签名。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "what version 1.0.10 fixes",
+    "zh": "v1.0.10 修了什么"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Version 1.0.10 closes several ways to exhaust a node and is recommended for every node. We had said it was only for nodes still catching up.",
+     "zh": "v1.0.10 堵住几种耗尽节点资源的办法，建议所有节点升级。此前只说是修追赶进度的节点。"
+    },
+    {
+     "field": "timeline",
+     "en": "The cold wallet: first build in August, announced as live in November.",
+     "zh": "冷钱包写清：8 月放出首个版本，11 月宣布正式可用。"
+    },
+    {
+     "field": "data",
+     "en": "The entry for SLH-DSA now gives the time in the roadmap, Q1 2027.",
+     "zh": "SLH-DSA 那一项补上路线图写的时间：2027 年第一季度。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "a draft for regular accounts",
+    "zh": "普通账户的草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: a draft lets regular accounts sign with ML-DSA keys at the same address. Not merged.",
+     "zh": "补上 2026-12-24：一份草案让普通账户用 ML-DSA 密钥签名，地址不变；未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 24 Dec 2026.",
+     "zh": "现为 2026-12-24。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "the command-line tool, not merged",
+    "zh": "命令行工具的改动，未合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 December 2026: a pull request adds the SPHINCS+ lock to ckb-cli. Not merged.",
+     "zh": "补上 2026-12-14：有人提交代码，给 ckb-cli 加上 SPHINCS+ 锁定脚本；未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "neo",
+   "short": {
+    "en": "accounts that keep their address, not merged",
+    "zh": "换签名不换地址的账户，未合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 26 December 2026: a pull request for accounts that change signature scheme and keep their address. Not merged.",
+     "zh": "补上 2026-12-26：一份待合并的代码让账户换签名方案而地址不变。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 26 Dec 2026.",
+     "zh": "现为 2026-12-26。"
+    },
+    {
+     "field": "data",
+     "en": "ML-DSA-65 is now listed as proposed: it is the default in the draft proposals.",
+     "zh": "签名表补上 ML-DSA-65（提议中）：它是提案草案里的默认方案。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-cash",
+   "short": {
+    "en": "it has an explorer; it is down",
+    "zh": "有区块浏览器，只是打不开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The project has its own block explorer, which does not open. We had written that we found none.",
+     "zh": "项目有自己的区块浏览器，目前打不开。此前写成没找到。"
+    }
+   ]
+  },
+  {
+   "chain": "fetch-ai",
+   "short": {
+    "en": "the link under the stage",
+    "zh": "阶段那句的链接"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The sentence on the stage now links to the list of proposals we searched, not to an unrelated page.",
+     "zh": "阶段那句改为链接到我们查过的提案库，此前链到了不相关的页面。"
+    }
+   ]
+  },
+  {
+   "chain": "gnosis",
+   "short": {
+    "en": "the link under the stage",
+    "zh": "阶段那句的链接"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The sentence on the stage now links to the code we searched, not to an unrelated page.",
+     "zh": "阶段那句改为链接到我们查过的代码库，此前链到了不相关的页面。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "the emergency switch in its roadmap",
+    "zh": "路线图里的紧急开关"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The page now says that the team is building an emergency switch for the day elliptic curves break. Not released.",
+     "zh": "补上：团队在做紧急开关，椭圆曲线被攻破时启用；还没发布。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 22 December line now says what the roadmap contains.",
+     "zh": "12 月 22 日那条写出路线图的内容。"
+    }
+   ]
+  }
+ ]
+}

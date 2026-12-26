@@ -1,5 +1,5 @@
 // The reader's place: the language switch, Back and the theme switch keep the reader where they were on the page.
-const { test, expect, pathOf } = require('./helpers');
+const { test, expect, pathOf, flipTheme } = require('./helpers');
 
 const other = (lang, path) => (lang === 'zh' ? path.replace('/zh/', '/') : path.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/'));
 // On /x/ a month can be longer than the first page of posts, so its posts count as places too.
@@ -127,7 +127,7 @@ test.describe('The reader keeps their place', () => {
     const i = await middle(page);
     const y = await page.evaluate(() => window.scrollY);
     const top = (await page.locator(HEADS).nth(i).boundingBox()).y;
-    await page.locator('#theme').click();
+    await flipTheme(page);
     await page.waitForTimeout(300);
     expect(Math.abs((await page.evaluate(() => window.scrollY)) - y)).toBeLessThan(2);
     expect(Math.abs((await page.locator(HEADS).nth(i).boundingBox()).y - top)).toBeLessThan(2);

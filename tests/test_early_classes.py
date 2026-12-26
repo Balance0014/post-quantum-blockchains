@@ -26,7 +26,8 @@ def load_build():
 def first_screen():
     """The page template's body, as the build gives critical_css the first screen of every page."""
     page = (ROOT / 'scripts/site/page.html').read_text(encoding='utf-8')
-    return page[page.index('<body'):]
+    # with the parts of /changes/ that .js shortens before its script is there (0.7.44)
+    return page[page.index('<body'):] + '<div class="page st-f"><div class="stream"><p class="st-x st-xp"></p></div><button class="st-more rel-more"></button><ul class="rel-days rel-rows"><li class="rel-d-x"></li></ul></div>'
 
 
 def head_classes():
@@ -55,6 +56,11 @@ class EarlyClasses(unittest.TestCase):
                 missing.append(f'.{c}: the head script sets it before the first paint, but its rules are not in the inline '
                                f'style; add it to RUNTIME_CLASSES in scripts/build_site.py')
         self.assertEqual(missing, [], '\n'.join(missing))
+
+    def test_the_theme_is_set_by_the_first_script(self):
+        # Firefox may paint between two scripts of the head: one before it showed a light frame (0.7.44's cloud run)
+        first = re.search(r'<script>(.*?)</script>', (ROOT / 'scripts/site/page.html').read_text(encoding='utf-8'), re.S)[1]
+        self.assertIn('setAttribute("data-theme"', first)
 
     def test_the_hold_rule_is_inline(self):
         b = load_build()

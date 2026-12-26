@@ -52,9 +52,8 @@ const test = base.extend({
   u: async ({ lang }, use) => use((p = '') => (lang === 'zh' ? 'zh/' : '') + p),
   site: async ({ context, page }, use) => {
     const p = await startProxy();
-    // the fonts: nothing outside reaches the internet; the stylesheet answers (empty) at once, unless this test holds it
+    // nothing outside reaches the internet: the stylesheet of the drawn images' fonts answers (empty) at once
     await context.route((url) => url.origin !== p.origin, async (route) => {
-      if (p.rules.fonts) await new Promise((ok) => setTimeout(ok, p.rules.fonts));
       await route.fulfill({ status: 200, contentType: route.request().resourceType() === 'stylesheet' ? 'text/css' : 'text/plain', body: '' }).catch(() => {});
     });
     await use(p);

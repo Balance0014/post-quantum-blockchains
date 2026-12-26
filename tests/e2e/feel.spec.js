@@ -6,10 +6,11 @@ const PAGES = ['', 'chains/bitcoin/', 'changes/', 'view/', 'compare/', 'method/'
 
 test.describe('Feel: one class, one check', () => {
   // 0.7.33: the header search was on every page but the home page, where it came in on scrolling: from the home page to any other, every item beside it moved
-  test('A1: the header is the same on every page: the same items on the same spots, the home page included', async ({ page, u }) => {
+  test('A1: the header is the same on every page: the same items on the same spots, the home page included', async ({ page, u, phone }) => {
     const look = () => page.evaluate(() => [...document.querySelectorAll('.top a, .top button')].filter((e) => e.getClientRects().length && !e.closest('.ng-pop, .menu-pop')).map((e) => { const r = e.getBoundingClientRect(); return [e.id || e.className.split(' ')[0] + ':' + e.textContent.trim(), Math.round(r.left), Math.round(r.right)]; }));
     await page.goto(u('')); await page.evaluate(() => document.fonts.ready);
-    const home = await look();
+    let home = await look();
+    if (phone) { expect(home.map((x) => x[0]), 'a phone’s home page has its own box').not.toContain('hd-check'); await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' })); await expect(page.locator('#hd-check')).toBeVisible(); const all = await look(); expect(all.filter((x) => x[0] !== 'hd-check'), 'nothing moves when the search comes in').toEqual(home); home = all; }
     expect(home.map((x) => x[0])).toContain('hd-check');
     for (const p of ['compare/', 'chains/bitcoin/', 'changes/', 'method/', 'quantum-resistant-blockchains/']) {
       await page.goto(u(p)); await page.evaluate(() => document.fonts.ready);

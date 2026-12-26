@@ -78,7 +78,7 @@ test.describe('watchlist', () => {
     if ((page.viewportSize() || {}).width >= 1000) expect((await row.boundingBox()).height).toBeLessThan(80);
   });
 
-  test('chain page of a watch project: the facts card opens with its first row, no empty strip or divider', async ({ page, u }) => {
+  test('chain page of a watch project: the facts card opens with its first row, no empty strip or divider', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u('chains/zetaphy/'));
     const first = page.locator('#watch-note tr').first();
     await expect(first.locator('th')).toContainText(/Status|状态/);
@@ -166,7 +166,7 @@ test.describe('watchlist', () => {
     await expect(box.locator('.watch-i:visible')).toHaveCount(first);
   });
 
-  test('narrow screens: 320 and 390 wide, light and dark', async ({ page, u }) => {
+  test('narrow screens: 320 and 390 wide, light and dark', { tag: '@fit' }, async ({ page, u }) => {
     for (const w of [320, 390]) {
       for (const scheme of ['light', 'dark']) {
         await page.setViewportSize({ width: w, height: 800 });

@@ -270,11 +270,12 @@ test.describe('Chain pages', () => {
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
   });
 
-  test('"All chains" goes back to the home page', async ({ page, u, secondLanguage }) => {
+  test('"All chains" goes to the list on the home page', async ({ page, u, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('chains/bitcoin/'));
     await page.locator('.crumb a').click();
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
+    await expect(page.locator('#chains h2').first()).toBeInViewport();
   });
 
   test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u, secondLanguage }) => {
@@ -648,7 +649,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
   });
 
   // 0.7.31 (P215): the dates the chains set themselves, in place of the bars of how long each has run
-  test('Milestones: the dates ahead stand beside the line on a desktop and under it on a phone; the list shows eight, then all; nothing runs over', async ({ page, u, phone }) => {
+  test('Milestones: the dates ahead stand beside the line on a desktop and under it on a phone; the list shows eight, then all; nothing runs over', { tag: '@fit' }, async ({ page, u, phone }) => {
     await page.goto(u('milestones/'));
     await expect(page.locator('#fig-years, #run-rows')).toHaveCount(0);
     const line = await page.locator('#fig-since .cum .plot').boundingBox(), ahead = await page.locator('#fig-since .goal-p').boundingBox();
@@ -718,13 +719,11 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page).toHaveURL(/official\/$/);
   });
 
-  test('Token economics: rows carry no tags (one line per chain); the chain name\'s hover names them and the filters keep them', async ({ page, u, phone }) => {
+  test('Token economics: rows carry no tags (one line per chain); the filters keep them, and the name opens no explanation', async ({ page, u, phone }) => {
     test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
     await page.goto(u('#chains'));
     await expect(page.locator('#tbody .etags')).toHaveCount(0);
-    const nm = page.locator('#tbody tr.row a.nm[title]').first();
-    test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
-    expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
+    await expect(page.locator('#tbody tr.row a.nm[title]')).toHaveCount(0);
     await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
     const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
     for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);
@@ -1047,7 +1046,7 @@ test.describe('Warning labels', () => {
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
-  test('The native-chain card on the home page: four chains on a phone, one per row, with a link to all; from 641px every chain it names, side by side', async ({ page, u }) => {
+  test('The native-chain card on the home page: four chains on a phone, one per row, with a link to all; from 641px every chain it names, side by side', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u(''));
     const li = page.locator('.en-nat .en-l li');
     const n = await li.count();
@@ -1068,7 +1067,7 @@ test.describe('Warning labels', () => {
   });
 });
 
-test.describe('Side-by-side blocks', () => {
+test.describe('Side-by-side blocks', { tag: '@fit' }, () => {
   /* Blocks laid out next to each other in one row must look like a pair: neither may be far taller than its
      neighbour, or the shorter one sits on a large empty area. Each block is measured at its natural height (not
      stretched to the row). Fails when, in one row, the taller is more than 1.5 times and more than 200 px taller than
@@ -1249,7 +1248,7 @@ test.describe('Each thing said once', () => {
     expect(t).toMatch(lang === 'zh' ? /(\d{4}-\d{2}-\d{2} |[^\d\s-]\s*)\d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   });
   // 12-03: the rules above and below the designers' count line run the full width of the column
-  test('The designers count line spans its column', async ({ page, u }) => {
+  test('The designers count line spans its column', { tag: '@fit' }, async ({ page, u }) => {
     await page.goto(u('designers/'));
     const [w, pw] = await page.locator('.dz-counts').evaluate((e) => [e.getBoundingClientRect().width, document.getElementById('standards').getBoundingClientRect().width]);
     expect(w).toBeGreaterThan(pw * 0.97);
@@ -1266,7 +1265,7 @@ test('The method versions table shows version, date and what changed, and no re-
 // 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
 // past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
 for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
-  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile, secondLanguage }) => {
+  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, { tag: '@fit' }, async ({ page, u, isMobile, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(p));
     const b = page.locator('.totop'), vh = page.viewportSize().height;

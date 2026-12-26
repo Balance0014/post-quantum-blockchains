@@ -310,6 +310,30 @@
   "qubic": {
    "date": "2026-12-24",
    "version": "0.7.33"
+  },
+  "waves": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
+  },
+  "digibyte": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
+  },
+  "ergo": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
+  },
+  "secret-network": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
+  },
+  "mantra": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
+  },
+  "lmeow": {
+   "date": "2026-12-26",
+   "version": "0.7.44"
   }
  },
  "changes": {
@@ -526,8 +550,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: seven open thornode merge requests from core developer son-of-odin add ML-DSA-65 accounts. None is merged.",
-    "zh": "由 0 升为 1：核心开发者 son-of-odin 在 thornode 上提交了七个开放的合并请求，加入 ML-DSA-65 账户。均未合并。",
+    "en": "Raised from 0 to 1: core developer son-of-odin opened seven post-quantum merge requests in thornode, one of them for ML-DSA-65 accounts (!5449). None was merged then.",
+    "zh": "由 0 升为 1：核心开发者 son-of-odin 在 thornode 提交了七个抗量子合并请求，其中一个是 ML-DSA-65 账户（第 5449 号）。当时都没有合并。",
     "source_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443"
    }
   ],
@@ -562,8 +586,8 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 3,
-    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and two ML-DSA-44 transfers are on it. We had read the prototype branch, not the network's own branch.",
-    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有两笔 ML-DSA-44 转账。此前我们只读了原型分支，没有读这个网络自己的分支。",
+    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and transfers signed with all four of its post-quantum schemes are on it. We had read the prototype branch, not the network's own branch.",
+    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有用它四种抗量子签名签的转账。此前我们只读了原型分支，没有读这个网络自己的分支。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
    }
   ],
@@ -658,8 +682,8 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: the BSV Association published a post-quantum roadmap on 22 December. It is a plan; the protocol does not change.",
-    "zh": "由 0 升为 1：BSV 协会 12 月 22 日发布抗量子路线图。这是计划，协议不变。",
+    "en": "Raised from 0 to 1 when the BSV Association published its post-quantum roadmap on 22 December. The first step that counts is its own prototype scripts of 7 December (pull request #1858). The protocol does not change.",
+    "zh": "由 0 升为 1：BSV 协会 12 月 22 日发布抗量子路线图。算数的第一步是它自己 12 月 7 日公开的脚本原型（PR #1858）。协议不变。",
     "source_url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
    }
   ],

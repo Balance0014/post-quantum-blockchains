@@ -272,13 +272,11 @@ test.describe('Chains table: filters', () => {
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
     expect(opts.slice(1).reduce((a, o) => a + o[2], 0), 'the options add up to All').toBe(TOTAL);
-    // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning
-    await expect(page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]')).toHaveAttribute('data-def', /Hybrid|混合/);
-    const ot = await page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]').getAttribute('data-tip');
-    // 0.7.25: two lines, one per group: the rarer mechanisms by name, then the layer 2s with what a rollup is
-    expect(ot.split('\n').length, 'Other / L2 names its two groups').toBe(2);
-    expect(ot, 'the kinds under 5 chains, by name (Hybrid has an option of its own since 0.7.33)').toMatch(/Proof of (Storage|Transfer)|存储证明|转移证明/);
-    expect(ot.split('\n')[1]).toMatch(/rollup|Rollup/);
+    // the row's ? names what Other holds and says what a rollup is (0.7.44: the chip itself opens nothing)
+    const q = page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]');
+    await expect(q).toHaveAttribute('data-def', /Hybrid|混合/);
+    await expect(q, 'the kinds under 5 chains, by name').toHaveAttribute('data-def', /Proof of (Storage|Transfer)|存储证明|转移证明/);
+    await expect(q).toHaveAttribute('data-def', /rollup|Rollup/);
     for (const [v, , n] of opts) {
       await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); // a computer's panel closes after a choice
       await page.locator(`#fsheet .fbtn[data-k="cons"][data-v="${v}"]`).click();

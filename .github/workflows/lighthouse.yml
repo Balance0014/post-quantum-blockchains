@@ -21,12 +21,19 @@ jobs:
           node-version: '22'
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
+      - name: On a pull request, build the site of the main branch too
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth 1 origin "$GITHUB_BASE_REF"
+          git worktree add -q "$RUNNER_TEMP/base" FETCH_HEAD
+          cd "$RUNNER_TEMP/base" && python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve-base/post-quantum-blockchains"
       - name: Audit five pages, three runs each
         run: |
           # served compressed and cacheable, as GitHub Pages serves it (scripts/serve_site.py says why)
           python3 scripts/serve_site.py "$RUNNER_TEMP/serve" 8080 &
+          [ -d "$RUNNER_TEMP/serve-base" ] && python3 scripts/serve_site.py "$RUNNER_TEMP/serve-base" 8081 &
           sleep 2
-          mkdir -p lighthouse
+          mkdir -p lighthouse lighthouse-base
           for run in 1 2 3; do
             for page in home:/ zh-home:/zh/ chain-bitcoin:/chains/bitcoin/ chain-qrl:/chains/qrl/ method:/method/; do
               name="${page%%:*}"; path="${page#*:}"
@@ -34,6 +41,12 @@ jobs:
                 --chrome-flags="--headless=new --no-sandbox" \
                 --only-categories=performance,accessibility,best-practices,seo \
                 --output=json --output=html --output-path="lighthouse/$name-$run"
+              # the same page of the main branch, on the same machine a moment later: its first paint is what ours is held against
+              if [ -d "$RUNNER_TEMP/serve-base" ]; then
+                npx --yes lighthouse@12.6.1 "http://localhost:8081/post-quantum-blockchains$path" --quiet \
+                  --chrome-flags="--headless=new --no-sandbox" --only-categories=performance \
+                  --output=json --output-path="lighthouse-base/$name-$run.report.json"
+              fi
             done
           done
       - name: Every category's median scores 95 or more
@@ -59,6 +72,24 @@ jobs:
               out.write('## Lighthouse, mobile\n\n' + table + '\n')
           if len(runs) != 5 or any(len(rs) != 3 for rs in runs.values()) or low:
               sys.exit('Below 95: ' + ', '.join(low) if low else f'expected 5 pages with 3 runs each, found {[(k, len(v)) for k, v in runs.items()]}')
+          EOF
+      - name: No page is a fifth slower to its first words than on the main branch
+        if: github.event_name == 'pull_request'
+        run: |
+          # 0.7.44: 95 let a home page pass whose first words came at 2.3 s instead of 1.4 s
+          python3 - <<'EOF'
+          import glob, json, os, statistics, sys
+          def first(d):
+              t = {}
+              for f in glob.glob(d + '/*.report.json'):
+                  t.setdefault(os.path.basename(f).split('.')[0].rsplit('-', 1)[0], []).append(json.load(open(f))['audits']['first-contentful-paint']['numericValue'])
+              return {k: statistics.median(v) for k, v in t.items()}
+          new, old = first('lighthouse'), first('lighthouse-base')
+          for k in sorted(new):
+              print(f'{k}: {old.get(k, 0):.0f} ms on main, {new[k]:.0f} ms here')
+          slow = [k for k in new if k in old and new[k] > old[k] * 1.2]
+          if len(old) != 5 or slow:
+              sys.exit('Slower by more than a fifth: ' + ', '.join(slow) if slow else f'expected 5 pages of the main branch, found {len(old)}')
           EOF
       - if: always()
         uses: actions/upload-artifact@v4
