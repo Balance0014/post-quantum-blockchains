@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "kind": "corrections",
- "version": "0.7.45",
+ "version": "0.7.44",
  "title": {
   "en": "Published counts of exposed coins, and two missed items: {n} chains",
   "zh": "补上已发表的公钥暴露统计和两处漏收：{n} 条链"

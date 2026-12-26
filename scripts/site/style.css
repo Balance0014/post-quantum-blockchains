@@ -1917,7 +1917,7 @@ body:has(.fsheet.open) .totop{display:none}
 .qcard{display:flex;flex-direction:column}
 .qcard>.qcta{margin-top:auto;align-self:flex-start}
 /* F3: the next step under a chain stays inside the card: at most two lines, then an ellipsis (full text on hover) */
-.qcard .qx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.qcard .qx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 /* the home page's lower half: one entry card per page that holds the full text */
 .more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .more-c{position:relative;display:grid;gap:4px;align-content:start;padding:var(--sp-4) var(--sp-5);padding-right:calc(var(--sp-5) + 18px);color:var(--ink);text-decoration:none;transition:border-color var(--ease),background-color var(--ease)}

@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.44 — December 26, 2026
 
-Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty-six chains were corrected after another reading of their sources: 179 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty-nine chains were corrected after another reading of their sources: 189 corrections, each with its source on the page of corrections. No chain already listed changes stage.
 
 **The first screen of a phone**
 
@@ -22,6 +22,7 @@ Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are 
 
 - "All chains" at the top of a chain's page, and a swipe to the right on a page opened from elsewhere, lead to the list and no longer to the top of the home page.
 - A page or a panel left halfway, because a call or a system window took the finger away, returns to its place at the next touch.
+- The first press on a button right after a page opens is no longer lost, and a finger resting on the empty part of the menu closes it when it lifts.
 - An iPhone no longer offers to fill in a contact over the search boxes. It did so for the word "name".
 
 **Buttons and links with words on them**
@@ -34,7 +35,7 @@ Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are 
 
 **Fonts**
 
-- In Safari, every word of a page could vanish for a moment on a first visit, when the fonts arrived from Google. A page now takes its fonts from the site itself. Only a picture drawn in the browser still asks Google for them.
+- In Safari, every word of a page could vanish for a moment on a first visit, when the fonts arrived from Google. A page now takes its fonts from the site itself. Only a picture drawn in the browser still asks Google for them. The first words show as early as they did before.
 
 **Chains**
 

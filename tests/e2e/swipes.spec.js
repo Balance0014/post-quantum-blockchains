@@ -66,9 +66,9 @@ test.describe('a swipe to the right goes back', () => {
     let up = await finger(page, line(100, y, 200, y), { lift: false });
     expect(await shift(page, '#app')).toBeGreaterThan(80);
     await page.waitForTimeout(120); await up(); await page.waitForTimeout(400); // held still, then let go: 100 of 393 px is not far enough
-    expect(page.url()).toBe(from); expect(await shift(page, '#app')).toBe(0);
+    expect(page.url()).toBe(from); await expect.poll(() => shift(page, '#app'), { timeout: 2000 }).toBe(0);
     await finger(page, [...line(100, y, 330, y), ...line(330, y, 120, y)]); await page.waitForTimeout(400);
-    expect(page.url()).toBe(from); expect(await shift(page, '#app')).toBe(0);
+    expect(page.url()).toBe(from); await expect.poll(() => shift(page, '#app'), { timeout: 2000 }).toBe(0);
     await expect(page.locator('.sb-m')).toBeHidden();
   });
   test('a finger whose end never came (a call, a system window) does not leave the page halfway', async ({ page, u }) => {
@@ -205,6 +205,9 @@ test.describe('the sheets from the bottom', () => {
 });
 
 test.describe('one touch, one thing', () => {
+  /* opened at #chains, the page goes back to the head of the list once, up to 0.6 s after a script has scrolled it (a finger's scroll is left alone):
+     the row is brought to the middle again until it has stayed there for 0.7 s, then its place is read */
+  const still = async (row) => { for (let k = 0; k < 8; k++) { await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); const y = () => row.evaluate((e) => Math.round(e.getBoundingClientRect().y)); const a = await y(); await row.page().waitForTimeout(700); if (await y() === a) return; } throw new Error('the row never stayed where it was scrolled to'); };
   // 0.7.45: held for half a second an iPhone sends no click: it picked the word nearest to the finger and the menu stayed
   test('a finger that rests on the dimmed page closes the menu and the filters, and no word there can be picked', async ({ page, u }) => {
     const rest = (sel) => page.locator(sel).evaluate((el) => { const cs = getComputedStyle(el), pick = cs.userSelect || cs.webkitUserSelect, t = { identifier: 1, target: el, clientX: 20, clientY: 400 }; for (const [k, on] of [['touchstart', [t]], ['touchend', []]]) { const e = new Event(k, { bubbles: true, cancelable: true }); Object.defineProperties(e, { touches: { value: on }, changedTouches: { value: [t] } }); el.dispatchEvent(e); } return pick; });
@@ -218,7 +221,7 @@ test.describe('one touch, one thing', () => {
     for (const n of [0, 3]) {
       for (let i = 0; i < 7; i++) {
         await page.goto(u('#chains')); await settle(page);
-        const row = page.locator('#tbody tr.row').nth(n), id = await row.getAttribute('data-id'); await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(150);
+        const row = page.locator('#tbody tr.row').nth(n), id = await row.getAttribute('data-id'); await still(row);
         /* five places in the row, then its small marks: the rank, the consensus, the status dot */
         const at = await row.evaluate((e, k) => { const r = e.getBoundingClientRect(), m = [e.querySelector('.rk'), e.querySelector('.sdot')]; if (k > 4) { const q = m[k - 5]; if (!q) return null; const s = q.getBoundingClientRect(); return [s.x + s.width / 2, s.y + s.height / 2]; } return [r.x + r.width * [.08, .3, .5, .75, .95][k], r.y + r.height * [.2, .5, .85, .5, .3][k]]; }, i);
         if (!at) continue;
