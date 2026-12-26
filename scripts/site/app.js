@@ -2811,7 +2811,7 @@ function monthsBody(range) {
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
   const keys = L("mo_types").map((t, j) => `<span class="s${j + 2}"><i></i>${esc(t)}</span>`).join("");
-  return fig({ id: "fig-months", say: { n: new Set(D.events.map((e) => e[2])).size, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
+  return fig({ id: "fig-months", say: { n: new Set(D.events.map((e) => e[2])).size, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `${lang === "zh" ? "" : " "}<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
 /* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running

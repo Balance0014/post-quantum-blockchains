@@ -42,7 +42,7 @@ PROPOSALS = {r.lower() for r in new_proposals.PROPOSAL_REPOS}
 
 DENIES = re.compile('|'.join((
     r'\b(?:none|nothing)\b[^.;]{0,30}\b(?:merged|implemented)\b',
-    r'\bno (?:post-quantum |such |matching )?(?:signature )?(?:XIP or merged )?code\b',
+    r'\bno (?:post-quantum |such |matching )?(?:signature )?(?:XIP or merged )?code\b(?! to (?:deploy|write|run)\b)',  # 12-26: "with no code to deploy" says what holders are spared, not that code is missing
     r'\bno post-quantum sign\w+ has been merged\b',
     r'\bimplements none\b',
     r'\b(?:accounts?|keys?|signatures?|code)\b[^.;]{0,30}\b(?:is|are) not (?:yet )?merged\b',

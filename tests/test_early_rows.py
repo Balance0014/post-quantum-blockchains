@@ -45,7 +45,7 @@ class Early(Built):
                     none, types = S.NO_RECORD[lang], {m['type'] for m in self.early[i]['milestones']}
                     self.assertEqual(any(x in plain(p) for x in (none, S.NO_PROPOSAL[lang])), 'proposal' not in r)
                     self.assertEqual(any(x in plain(k) for x in (none, S.OTHER_CODE[lang])), r['code']['state'] == 'no_record')
-                    self.assertEqual(S.NO_DATE[lang] in plain(t), S.way(self.early[i], r) == 'none')
+                    self.assertEqual(S.NO_DATE[lang] in plain(t), S.way(self.early[i], r) in ('none', 'plan'))  # 0.7.42: a plan without a date is said in the same words
                     self.assertFalse(none in plain(p) and 'proposal' in types, 'its page has a proposal')
                     self.assertFalse(none in plain(k) and 'code' in types, 'its page has code')
                     for td, u in ((p, (r.get('proposal') or {}).get('url')), (k, r['code'].get('url'))):
