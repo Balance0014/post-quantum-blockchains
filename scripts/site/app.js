@@ -7701,7 +7701,7 @@ if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], 
   /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
      or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
      by its words, so the first press counts there too; links are never held (they work without the script) */
-  const c = globalThis.pqC || EARLY; delete window.pqC;
+  const c = EARLY; delete window.pqC; /* read at the first line of this file: a button this script itself pressed since (a list opened again on Back) is not the reader's */
   if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
     if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }
   /* the fonts, for the next page (font_css in scripts/build_site.py): fetched once this one has loaded, into the store the service worker answers from */

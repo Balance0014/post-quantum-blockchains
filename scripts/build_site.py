@@ -1597,7 +1597,7 @@ def chart_files(names):
 # which counts the visit once and takes ?via= off the address again; tests/e2e/arrivals.spec.js opens every kind of these pages from each place.
 VIA = json.loads(re.search(r'^const VIA = (\[.*?\]);$', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'), re.M).group(1))  # the one list
 LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r='';try{r=new URL(document.referrer).hostname}catch(e){}"
-           f"if({json.dumps(VIA, separators=(',', ':'))}.indexOf(v)<0)v="
+           f"if(!/^({'|'.join(VIA)})$/.test(v))v="
            "/(^|\\.)(linkedin\\.com|lnkd\\.in|com\\.linkedin\\.android)$/.test(r)?'linkedin':"
            "/(^|\\.)(t\\.co|x\\.com|twitter\\.com)$/.test(r)?'x':/(^|\\.)(t\\.me|telegram\\.org|telegram\\.me)$/.test(r)?'tg':'';"
            "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
