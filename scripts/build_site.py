@@ -3599,9 +3599,10 @@ def layer2_page(views):
 
 # /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
 # on AI_CHECKED. A line changes only after that page is read again.
-AI_CHECKED = '2026-12-25'
+AI_CHECKED = '2026-12-26'
 AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
 AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
+AI_NSA = 'https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF'  # refuses programs; read in a browser
 AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
 AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
 AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
@@ -3651,8 +3652,10 @@ def ai_page(views):
                       '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('No official statement we could read names secp256k1 or Ed25519. The NSA’s own advisory did not open for us, so we do not quote it.',
-                      '我们能读到的官方声明，都没有点名 secp256k1 或 Ed25519。NSA 自己的通告我们打不开，所以不引用。'),
+                 item('No official statement we have read names secp256k1 or Ed25519, or says either is broken. NSA’s advisory of December 2026 asks organisations to look for algorithms outside its approved suites. '
+                      'Its examples include EdDSA, and ECDSA on curves other than P-384 and P-521, so both fall under it. It describes no attack on them.',
+                      '我们读过的官方声明，都没有点名 secp256k1 或 Ed25519，也没有说它们已被攻破。美国国安局 2026 年 12 月的通告要求各机构找出不在它批准名单里的算法，'
+                      '例子有 EdDSA，也有 P-384、P-521 以外曲线上的 ECDSA，所以两种都算在内。通告没有写针对它们的攻击。', a(AI_NSA, 'NSA', '美国国安局')),
                  item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
                       '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',

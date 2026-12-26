@@ -3925,10 +3925,10 @@
       "zh": "Project Eleven 与 Solana 基金会合作，在一个 Solana 测试网上部署了抗量子签名（2025 年 12 月）。"
      },
      "reason": {
-      "en": "The Project Eleven page blocked automated access, and press coverage says the signature scheme was not disclosed, so we could not confirm which network that was. It is separate from Edgenet, the public test cluster that accepts ML-DSA-44.",
-      "zh": "Project Eleven 的页面拦截了自动访问，媒体报道称签名方案未公开，所以无法确认那是哪个网络。它和已接受 ML-DSA-44 的公开测试集群 Edgenet 是两回事。"
+      "en": "Project Eleven's own announcement of 16 December 2025 names neither the signature scheme nor the test network, so we could not confirm which network that was. It is separate from Edgenet, the public test cluster that accepts ML-DSA-44.",
+      "zh": "Project Eleven 自己 2025-12-16 的公告没写用哪种签名，也没写是哪个测试网，所以无法确认。它和已接受 ML-DSA-44 的公开测试集群 Edgenet 是两回事。"
      },
-     "url": "https://cointelegraph.com/news/solana-bids-for-quantum-resistance-testnet-goes-post-quantum"
+     "url": "https://www.projecteleven.com/blog/project-eleven-to-advance-post-quantum-security-for-the-solana-network"
     }
    ],
    "x_talk": [
@@ -17510,12 +17510,12 @@
    "unverified": [
     {
      "claim": {
-      "en": "Crypto Briefing (2026-10-09): an internal Ava Labs group is exploring hash-based approaches, and Ava Labs is weighing a \"cryptographic recovery mode\" proposal.",
-      "zh": "Crypto Briefing（2026-10-09）称 Ava Labs 内部小组在研究基于哈希的方案，并在考虑一个「密码学恢复模式」提案。"
+      "en": "Crypto Briefing (2026-10-09): Ava Labs' founder says an internal group is exploring hash-based approaches, and Ava Labs is weighing a \"cryptographic recovery mode\" proposed by Haseeb Qureshi.",
+      "zh": "Crypto Briefing（2026-10-09）转述 Ava Labs 创始人的话：内部小组在研究基于哈希的方案，并在考虑 Haseeb Qureshi 提出的「密码学恢复模式」。"
      },
      "reason": {
-      "en": "The article returned HTTP 403 and was seen only in a search summary; no Ava Labs or Avalanche Foundation source found.",
-      "zh": "文章页面返回 403，只在搜索摘要中看到；未找到 Ava Labs 或 Avalanche 基金会的原始出处。"
+      "en": "The article reports his words second-hand; we found no Ava Labs or Avalanche Foundation page that says this. The roadmap Ava Labs published itself, on 7 December 2026, is on the timeline.",
+      "zh": "这是媒体转述，没有找到 Ava Labs 或 Avalanche 基金会自己的出处。Ava Labs 自己 2026-12-07 发的路线图已写进「进展」。"
      },
      "url": "https://cryptobriefing.com/?p=391243"
     }
@@ -42744,8 +42744,8 @@
     }
    ],
    "algo_note": {
-    "en": "Neo's own notes say a Falcon-1024 signature (1,280 bytes) is larger than a witness invocation script allows and a UOV public key is larger than a storage value; the pull request that widens those limits (#4950) is open and the one that let witnesses carry post-quantum keys (#4944) was closed unmerged. SQIsign-I is accepted only with direct basis hints (a Neo-specific consensus rule). The code is in core releases 3.11.5 and 3.11.6 and in node 3.11.6 (all 22 December 2026).",
-    "zh": "Neo 自己的说明写道：Falcon-1024 签名（1,280 字节）超过见证调用脚本的上限，UOV 公钥超过存储值上限；放宽这些限制的 PR（#4950）未合并，让见证携带抗量子密钥的 PR（#4944）已关闭、未合并。SQIsign-I 只接受直接基点提示（Neo 专属的共识规则）。代码已包含在核心库 3.11.5、3.11.6 和节点 3.11.6 中（均为 2026-12-22）。"
+    "en": "Neo's limits today are too small for two of these schemes: a Falcon-1024 signature (1,280 bytes) does not fit a witness invocation script, and a UOV public key does not fit a storage value. Pull request #4950 widens both from the hard fork HF_Iara. It was merged on 25 December 2026 and is in no release yet. SQIsign-I is accepted only with direct basis hints (a Neo-specific consensus rule). The verification code is in core releases 3.11.5 and 3.11.6 and in node 3.11.6 (all 22 December 2026).",
+    "zh": "Neo 现在的长度上限放不下其中两种：Falcon-1024 签名（1,280 字节）超过见证调用脚本的上限，UOV 公钥超过存储值上限。PR #4950 从 Iara 硬分叉起放宽这两处，2026-12-25 已合并，还没进任何发布版。SQIsign-I 只接受直接基点提示（Neo 专属的共识规则）。验签代码已包含在核心库 3.11.5、3.11.6 和节点 3.11.6 中（均为 2026-12-22）。"
    },
    "pq_code": "merged",
    "intro": {

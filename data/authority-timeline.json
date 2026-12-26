@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25",
+ "checked_at": "2026-12-26",
  "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
  "entries": [
   {
@@ -441,6 +441,20 @@
    ],
    "note": "Roadmap document of the NIS Cooperation Group's PQC Workstream, 11 June 2025; the news page of 23 June 2025 in the entry above announces it.",
    "quote_words": 14,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-02",
+   "body": "National Security Agency (NSA)",
+   "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "quote": "Organizations must prioritize the transition to PQC before outdated systems can be exploited.",
+   "summary_en": "NSA tells those who run or supply US national security systems to speed up the move now. First steps: list where quantum-vulnerable algorithms are used, and adopt CNSA 2.0. No new deadline.",
+   "summary_zh": "美国国安局建议国家安全系统立即加快换成抗量子密码。先清点哪里在用易受量子攻击的算法，优先落实 CNSA 2.0。没有新期限。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). Its seven-page advisory, \"Immediate Actions to Push Toward Post-Quantum\", was read there too: steps to take, no new date. https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+   "quote_words": 13,
    "quote_verified_in_fetched_source": true
   }
  ],
