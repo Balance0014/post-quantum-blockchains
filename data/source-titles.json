@@ -329,5 +329,10 @@
   "https://github.com/dashpay/platform/pull/6614": "Dash Platform: ML-DSA-44 identity keys (#6614)",
   "https://github.com/dashpay/platform/pull/6510": "Dash Platform: SLH-DSA identity keys (#6510)",
   "https://github.com/aptos-labs/aptos-core/pull/21234": "Aptos: ML-DSA-44 in aptos-crypto (#21234)"
- }
+ },
+ "https://petra.app/faq": "Petra wallet: FAQ",
+ "https://petra.app/docs/use": "Petra wallet guide",
+ "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/docs/SECURITY-CORE.md": "Zetaphy: security core",
+ "https://dev.algorand.co/concepts/accounts/post-quantum/": "Algorand docs: post-quantum accounts",
+ "https://www.bittensor.com/docs/guides/post-quantum": "Bittensor: post-quantum guide"
 }
