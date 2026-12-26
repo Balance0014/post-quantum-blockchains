@@ -106,7 +106,7 @@ test.describe('The reader\'s place never flashes', () => {
       await goMid(page, at, c);
       srv.slow = true;
       await page.locator('#lang').click({ noWaitAfter: true });
-      await page.waitForURL((url) => url.pathname.includes('/zh/') !== (lang === 'zh'), { waitUntil: 'commit' });
+      await expect.poll(() => new URL(page.url()).pathname.includes('/zh/'), { timeout: 60000 }).toBe(lang !== 'zh');
       if (wait > 3000) { await expect(page.locator('body')).toBeVisible({ timeout: 4500 }); return; }
       const fr = await (async () => { await page.waitForLoadState('load'); return shownFrames(page); })();
       expect(fr.length, 'frames sampled').toBeGreaterThan(0);

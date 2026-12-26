@@ -214,7 +214,7 @@ test.describe('one touch, one thing', () => {
         /* five places in the row, then its small marks: the rank, the consensus, the status dot */
         const at = await row.evaluate((e, k) => { const r = e.getBoundingClientRect(), m = [e.querySelector('.rk'), e.querySelector('.sdot')]; if (k > 4) { const q = m[k - 5]; if (!q) return null; const s = q.getBoundingClientRect(); return [s.x + s.width / 2, s.y + s.height / 2]; } return [r.x + r.width * [.08, .3, .5, .75, .95][k], r.y + r.height * [.2, .5, .85, .5, .3][k]]; }, i);
         if (!at) continue;
-        await page.touchscreen.tap(...at); await page.waitForURL(new RegExp(`/chains/${id}/`), { waitUntil: 'commit', timeout: 60000 }); /* that it opens, not how fast it loads; now and then the browser never says it has, and twelve minutes went by */
+        await page.touchscreen.tap(...at); await expect(page).toHaveURL(new RegExp(`/chains/${id}/`), { timeout: 60000 }); /* that it opens, not how fast it loads. Not waitForURL with "commit": when that signal comes before the wait begins, it waits for ever */
       }
     }
   });
