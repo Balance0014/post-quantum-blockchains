@@ -641,13 +641,13 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .wy-d{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--ink-3);margin-inline-end:4px;white-space:nowrap}
 .wy-here{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-xs);line-height:20px;white-space:nowrap}
 .wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
-.wy-a{white-space:nowrap}
+.wy-a{white-space:nowrap}.wy-ss{display:block;margin-top:var(--sp-1)}.wy-a[data-n]{white-space:normal;margin-right:var(--sp-3)}
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
 .wy-nx dt{font-weight:600;color:var(--accent-ink)}
 .wy-nx dd{margin:0;min-width:0}
 .wy-s.later .wy-nx{padding:0;border:0;color:var(--ink-2)}.wy-s.later .wy-nx dt{color:inherit}
-.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
+.wy-t{margin:0}.wy-t .zh-keep{display:inline-block;max-width:100%;white-space:normal}/* whole on one line while there is room for it: at doubled text "2027 年第一季度：" is wider than a phone's column */.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
 .wy-past{color:var(--warn);font-size:var(--t-sm)}
 .answer .row-btns{margin-top:var(--sp-3)}
 /* 0.7.32: the † of the home list: on a phone its meaning is written over the list, and a finger's width around the mark opens its tip */
@@ -1089,7 +1089,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1380px}
-@media (max-width:640px){#chains{contain-intrinsic-size:auto 2300px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
+@media (max-width:640px){#chains{contain-intrinsic-size:auto 1385px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
@@ -1098,10 +1098,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .figs{contain-intrinsic-size:auto 570px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 660px}
-.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 380px} /* the home answer card: 330 to 455 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
-.layer.below-fold{contain-intrinsic-size:auto 730px} /* the progress strip, the native-chains card with each recent-work line whole, the X card: 620 to 920 px on a phone (0.7.32: four chains there) */
+.layer.below-fold{contain-intrinsic-size:auto 260px} /* the attention card: 235 to 300 px on a phone (0.7.45) */
 @media (min-width:641px){
-  #chains{contain-intrinsic-size:auto 2640px}
+  #chains{contain-intrinsic-size:auto 1750px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
   #chains .fs-b>.filters>.frow{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
   #chains .fs-b>.filters>.moref{grid-column:1/-1}
@@ -1109,8 +1108,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 880px}
   #fig-algo{contain-intrinsic-size:auto 750px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
-  .layer.below-fold{contain-intrinsic-size:auto 880px} /* 710 to 1060 px from 641 to 900 */
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 255px} /* 245 to 295 px from 641 to 900 */
+  .layer.below-fold{contain-intrinsic-size:auto 240px}
   footer.site{contain-intrinsic-size:auto 126px}
 }
 @media (min-width:900px){
@@ -1119,16 +1117,15 @@ footer.site{contain-intrinsic-size:auto 280px}
   #data,#contact,#how{contain-intrinsic-size:auto 700px}
 }
 @media (min-width:901px){
-  #chains{contain-intrinsic-size:auto 3000px}
+  #chains{contain-intrinsic-size:auto 2310px}
   #charts{contain-intrinsic-size:auto 1480px}
   .figs{contain-intrinsic-size:auto 840px}
   #fig-algo{contain-intrinsic-size:auto 655px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
-  .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
+  .layer.below-fold{contain-intrinsic-size:auto 210px}
 }
 @media (min-width:1000px){
-  #chains{contain-intrinsic-size:auto 2200px}
+  #chains{contain-intrinsic-size:auto 1650px}
 }
 }
 
@@ -2889,7 +2886,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .calls li{max-width:75ch;overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
 .calls+.wys{margin-top:var(--sp-4)}section.hs>h2+.wys{margin-top:0}
 .tl .own{color:var(--ink-3)}
-.tl:has(.tl-d) .body{display:block}.tl:has(.tl-d) :is(.l1,.txt),.tl-d{display:inline}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
+.tl .body{max-width:var(--read)}.tl .l1{display:block}.tl .txt,.tl-src,.tl-d{display:inline}.tl-src{white-space:nowrap}.tl-d p{white-space:normal;word-break:normal}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
 .folds{display:grid;border-top:1px solid var(--line)}.folds>.dsec{border-bottom:1px solid var(--line);margin:0;padding:0}.folds>.dsec>details>summary{min-height:56px;display:flex;align-items:center}.folds>.dsec>details>summary h2{font-size:18px}.folds .ev-b{padding-bottom:var(--sp-5)}
 .sig-more{margin-top:var(--sp-2)}
 @media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}

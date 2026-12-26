@@ -3475,8 +3475,8 @@ def layer2_page(views):
     lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
     return {
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Ethereum layer 2s', 'zh': '以太坊 layer 2'},
-        'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}: each network's own posts and documents, linked below.",
-                    'zh': f'核对日期 {LAYER2_CHECKED}：下面链接的各项目自己的文章和文档。'},
+        'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'核对于 {LAYER2_CHECKED}'},
+        'checked_def': {'en': "Each network's own posts and documents, linked below.", 'zh': '下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
         'title': {'en': 'Ethereum layer 2 quantum resistance: Arbitrum, Base, Optimism and others',
                   'zh': '以太坊 layer 2 的抗量子进度：Arbitrum、Base、Optimism 等'},
@@ -3573,7 +3573,8 @@ def ai_page(views):
                 'chain': {'id': cid, 'name': v['name'], 'icon': v['icon']}}
     return {
         'slug': 'did-ai-break-bitcoin', 'group': 'research', 'foot': 'data', 'menu': False,
-        'checked': {'en': f"Checked on {say_date(AI_CHECKED, 'en')}: each statement read at the address linked beside it.", 'zh': f'核对日期 {AI_CHECKED}：每条说法都在旁边链接的原文读过。'},
+        'checked': {'en': f"Checked on {say_date(AI_CHECKED, 'en')}", 'zh': f'核对于 {AI_CHECKED}'},
+        'checked_def': {'en': 'Each statement was read at the address linked beside it.', 'zh': '每条说法都在旁边链接的原文读过。'},
         'nav': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'},
         'title': {'en': "Did AI break Bitcoin's signatures? What was disclosed in December 2026", 'zh': 'AI 攻破比特币的签名了吗？2026 年 12 月公布了什么'},
         'desc': {'en': 'No published method breaks the curve behind Bitcoin and Ethereum signatures. What AI labs and governments said in December 2026, with sources.',
@@ -3650,8 +3651,9 @@ def answer_pages(views, head, asof, gov=None):
     major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
     major_use = [v for v in major if v['stage'] >= 4]
     big = major[:2]
-    checked_note = {'en': f"Checked on {say_date(asof, 'en')}: the newest review in the data. Each chain page shows the day its own sources were last checked.",
-                    'zh': f'核对日期 {asof}：数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
+    checked_note = {'en': f"Checked on {say_date(asof, 'en')}", 'zh': f'核对于 {asof}'}
+    checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
+                   'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
     not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
                   'zh': '这里只记录已上线、有出处的内容；不是安全评级，也不是投资建议。'}
     join = lambda xs, lang: ('、' if lang == 'zh' else ', ').join(xs) if lang == 'zh' or len(xs) < 3 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
@@ -3689,7 +3691,7 @@ def answer_pages(views, head, asof, gov=None):
               ''.join(f"{nm(v)['zh']}处于{stage_l(v['stage'])['zh']}。" for v in big))
     top3 = lambda vs: '、'.join(nm(v)['zh'] if callable(nm) else v['name'] for v in sorted(vs, key=lambda v: v.get('rank') or 10 ** 6)[:3])  # the largest three, in the Chinese description
     pages.append({
-        'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note,
+        'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note, 'checked_def': checked_def,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
         'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
@@ -3722,8 +3724,7 @@ def answer_pages(views, head, asof, gov=None):
         'sections': [
             {'id': 'largest', 'h': {'en': f'How far the {len(top)} largest coins have got', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
              'body': [{'p': can_of(top)},
-                      {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]},
-                      {'links': [chain_l(v) for v in top[:4]]}]},
+                      {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
             *([{'id': 'opt-in', 'h': {'en': f'You turn it on · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
@@ -3834,7 +3835,7 @@ def answer_pages(views, head, asof, gov=None):
             src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
         return {'text': text, 'src': src, 'chain': mark(v)}
     pages.append({
-        'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
+        'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note, 'checked_def': checked_def,
         'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
         'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml)} chains ({month['en']})",
                   'zh': f"哪些区块链用 ML-DSA 签名？{len(ml)} 条链（{month['zh']}）"},
@@ -3880,7 +3881,7 @@ def answer_pages(views, head, asof, gov=None):
                                    'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
                           'src': [chain_l(v), {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}], 'chain': mark(v)}
     pages.append({
-        'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
+        'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note, 'checked_def': checked_def,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and where chains stand', 'zh': '量子计算机对持币人有什么威胁？'},
@@ -3962,7 +3963,7 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Privacy coins', 'zh': '隐私币'},
         'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
-                    'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
+                    'zh': f"核对于 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},

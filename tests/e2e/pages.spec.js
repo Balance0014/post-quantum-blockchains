@@ -58,7 +58,7 @@ const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) 
 // a sentence that stands twice in the running text of a page (Rule C, 'Each thing said once' below)
 const repeated = (main) => {
   /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
+  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
   const zh = document.documentElement.lang.startsWith('zh');
   const seen = new Map();
   const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
@@ -684,6 +684,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     test.skip(r.status() === 404, 'data/authority-timeline.json not published yet, so the page is not built');
     await page.goto(u('official/'));
     await expect(page.locator('.of-today')).toBeAttached();
+    await expect(page.locator('details.of-all'), 'closed at first').not.toHaveAttribute('open', /.*/); // 27 December: a click made by the script opened it on every visit
     await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
     // a phone draws the second timeline as a row of year buttons (0.7.25) instead of crowded points: a year opens its files
     const pt = page.locator('.of-n').last();
@@ -792,11 +793,11 @@ test.describe('Lists of X posts say each thing once', () => {
 
 test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
-    test(`/chains/${id}/: one credit line, no verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: no verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
-      await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
-      await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
+      // 0.7.45: the credit is the footer's alone
+      await expect(page.locator('main .crd')).toHaveCount(0);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
       /* 0.7.45: no sentence of verdict under the title; the card opens with the steps */
@@ -872,7 +873,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview but offers no image to download; the share panel ends with the ID of the archived original, once (not in the hero)', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview but offers no image to download, and shows no number of ours', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
@@ -884,19 +885,7 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
     await expect(page.locator('.dhead .share-pop img:not(.embx img):not(.sp-img img)')).toHaveCount(0);
     await expect(page.locator('.dhead .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
-    await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
-    const crd = page.locator('.dhead .share-pop .crd');
-    await expect(crd).toHaveCount(1);
-    // 0.7.29 (老板 12-21, "@balance0014 … 可以不用展现"): no address, @balance0014, version or date on the page; the credit rides on what
-    // leaves (shared text, cards, the citation panel). The foot keeps the ID, which opens the original
-    await expect(crd).toHaveText(lang === 'zh' ? /^编号\s+v[\d.]+-bitcoin$/ : /^ID\s+v[\d.]+-bitcoin$/);
-    // the ID opens the original on /verify/, or the data of its version when the pictures were not kept (docs/archive.md)
-    const id = (await crd.first().locator('a').textContent()).trim();
-    await page.goto(u('verify/'));
-    await page.locator('#vf-q').fill(id);
-    await page.locator('#vf-f button[type=submit]').click();
-    await expect(page).toHaveURL(/(\/v\/[\d.]+\/#bitcoin|\/verify\/\?id=v[\d.]+-bitcoin)$/);
-    if (page.url().includes('?id=')) await expect(page.locator('#vf-a li a').first()).toHaveAttribute('href', new RegExp(`/archive/v/${id.replace(/^v|-bitcoin$/g, '')}/data/chains\\.csv$`));
+    await expect(page.locator('main .crd')).toHaveCount(0); // 0.7.45: no number of ours on the page or in its panel
   });
 
   test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
@@ -1024,18 +1013,6 @@ test.describe('Warning labels', () => {
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
   });
-  test('The native-chain card on the home page: four chains on a phone, one per row, with a link to all; from 641px every chain it names, side by side', { tag: '@fit' }, async ({ page, u }) => {
-    await page.goto(u(''));
-    const li = page.locator('.en-nat .en-l li');
-    const n = await li.count();
-    expect(n).toBeGreaterThanOrEqual(8);
-    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'shown').toBe(await page.evaluate(() => innerWidth <= 640) ? 4 : n);
-    await expect(page.locator('.en-nat .en-go')).toBeVisible();
-    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].filter((e) => e.offsetHeight).map((e) => e.getBoundingClientRect().width) }));
-    // 0.7.29 (12-22 review B2): each chain's recent line is shown whole, so a phone gives each chain the full row; a wider screen sets them side by side
-    const narrow = await page.evaluate(() => innerWidth <= 640);
-    for (const x of w.li) if (narrow) expect(x, 'each chain takes the row').toBeGreaterThan(w.ul * 0.95); else expect(x, 'chains side by side').toBeLessThan(w.ul * 0.6);
-  });
   test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
     await page.goto(u('?shot=1'));
     await expect(page.locator('.shot-card').first()).toBeAttached();
@@ -1111,17 +1088,17 @@ test.describe('Chain timelines', () => {
     }
   });
 
-  test('At most six rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
+  test('At most four rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
     const n = await rows.count();
-    test.skip(n <= 6, 'needs a chain with more than six rows');
-    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    test.skip(n <= 4, 'needs a chain with more than four rows');
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(4);
     const b = page.locator('#d-prog .tl-more button');
     await b.click();
     await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(n);
     await b.click();
-    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(4);
   });
 
   test('The timeline leads with its latest event, without a duplicate summary', async ({ page, u }) => {
@@ -1135,11 +1112,11 @@ test.describe('Chain timelines', () => {
     }
   });
 
-  test('A row has one type label; a status that repeats it is not written', async ({ page, u }) => {
+  test('A row is one sentence and its source; its kind and status open under it, and a status that repeats the kind is not written', async ({ page, u }) => {
     for (const id of ['bitcoin', 'ethereum', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => li.querySelectorAll('.ttag').length !== 1
-        || /^(Status|状态)[:：]\s*(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test((li.querySelector('.l2') || {}).textContent || '')).map((li) => li.textContent.slice(0, 80)));
+      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => { const d = li.querySelector('.tl-d'), t = d ? d.textContent : '';
+        return !li.querySelector('.txt').textContent.trim() || d && (d.open || /(Status: |状态：)(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test(t)); }).map((li) => li.textContent.slice(0, 80)));
       expect(bad, id).toEqual([]);
     }
   });

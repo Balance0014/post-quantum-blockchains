@@ -7,56 +7,29 @@ const ld = (page) => page.locator('script[type="application/ld+json"]').allTextC
 const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
 test.describe('Search answers', () => {
-  test('Home: one answer block under the first screen, and its FAQ says the same', async ({ page, u, lang }) => {
+  test('Home: the address check is under the coin search, the list by stage in the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    const block = page.locator('.hq-ans');
-    await expect(block).toHaveCount(1);
-    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '主流链里，今天有几条能用抗量子签名？' : 'How many major chains offer post-quantum signatures today?');
-    const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
-    expect(faq.mainEntity).toHaveLength(1);
-    expect((await block.evaluate((el, zh) => [...el.querySelectorAll('.fig-b > p:not(.hq-go), .fig-b > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), lang === 'zh')).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
-    // the first screen is as it was: the block starts below it
-    const top = await block.evaluate((el) => el.getBoundingClientRect().top);
-    expect(top).toBeGreaterThan(page.viewportSize().height);
-    // 0.7.28 (老板 12-21 "做减法"): one sentence, the names and one "Full list" link to the answer page; the other links moved to the footer
-    await expect(block.locator('.hq-go a')).toHaveCount(1);
-    // 0.7.41: the address check is under the coin search, where a holder looks first
-    await expect(page.locator('#check .check-a a')).toHaveAttribute('href', /\/quantum-address-check\/$/);
+    // 0.7.45: the block that said the list page's answer once more is gone
+    await expect(page.locator('.hq-ans')).toHaveCount(0);
     await expect(page.locator('footer a[href$="/view/"]')).toHaveCount(1);
-    await block.locator('.hq-go a').first().click();
-    await expect(page).toHaveURL(/\/quantum-resistant-blockchains\/$/);
     expect(await noSideScroll(page)).toBe(true);
+    await page.locator('#check .check-a a').first().click(); // 0.7.41: where a holder looks first
+    await expect(page).toHaveURL(/\/quantum-address-check\/$/);
   });
 
-  test('Chain page: the searcher\'s question is answered with facts, in the page and in its FAQ', async ({ page, u, lang }) => {
-    await page.goto(u('chains/bitcoin/'));
-    // 0.7.30: "quantum safe?" is asked in English only; in Chinese the last question is what a holder can do
-    const h = lang === 'zh' ? '持币人要做什么' : 'Is Bitcoin quantum safe?', q = lang === 'zh' ? `比特币：${h}` : h; // 0.7.31: a heading that stands under the chain's name on the page has the name before it in the FAQ
-    if (lang === 'zh') await expect(page.locator('main')).not.toContainText('量子安全');
-    const dt = page.locator('.holder .hs h2', { hasText: h });
-    await expect(dt).toBeVisible();
-    // the FAQ has the answer's words; the link to the source of a figure (0.7.30: the count of coins with an exposed key) is the page's
-    const dd = (await dt.locator('xpath=following-sibling::div[1]').evaluate((el) => { const src = [...el.querySelectorAll('a.bp-src')]; src.forEach((a) => { a.style.display = 'none'; }); const t = el.innerText; src.forEach((a) => { a.style.display = ''; }); return t; })).replace(/\s+/g, ' ').trim();
-    const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
-    const item = faq.mainEntity.find((x) => x.name === q);
-    expect(item.acceptedAnswer.text.replace(/\s+/g, '')).toBe(dd.replace(/\s+/g, ''));
-    expect(dd).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|(?<!不)是安全/i); // "不是安全评级" (not a safety rating) is the allowed disclaimer (0.7.25 wording)
-    expect(await noSideScroll(page)).toBe(true);
-  });
-
-  // 0.7.31: the questions a holder asks, each with its answer and a source to open; and the privacy-coin page
-  for (const id of ['tron', 'monero', 'zcash']) {
-    test(`/chains/${id}/: a holder's questions, each answered with a source`, async ({ page, u, lang }) => {
+  // 0.7.45: a chain page answers four questions (which stage, which signatures, what next, what happened), facts with a source; its FAQ asks the same
+  for (const id of ['bitcoin', 'tron', 'monero', 'zcash']) {
+    test(`/chains/${id}/: the four questions are answered with facts, in the page and in its FAQ`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
-      const asks = page.locator('.holder .hs .ask');
-      expect(await asks.count()).toBeGreaterThanOrEqual(3);
-      for (const a of await asks.all()) {
-        await expect(a.locator('h3')).toHaveText(lang === 'zh' ? /？$/ : /\?$/);
-        await expect(a.locator('p').first()).toBeVisible();
-        expect(await a.locator('.ask-src a[href^="https://"]').count()).toBeGreaterThan(0);
-        const s = a.locator('.ask-src a').first();
-        expect((await s.getAttribute('aria-label')).length, 'the arrow says which source it opens').toBeGreaterThan(5);
-      }
+      for (const s of ['#ha-plan', '#ha-sig', '#ha-next', '#d-prog']) await expect(page.locator(`${s} h2`).first(), s).toBeVisible();
+      expect(await page.locator('#ha-plan a[target="_blank"]').count(), 'the stage has a source').toBeGreaterThan(0);
+      const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage').mainEntity;
+      expect(faq.map((x) => x.name).filter((q) => (lang === 'zh' ? /？$/ : /\?$/).test(q))).toHaveLength(3);
+      const words = (await page.locator('.answer').innerText()).replace(/[\s\u2060↗]+/g, '');
+      // each value the FAQ names is on the page: the signature in use, word for word
+      const sig = await page.locator('#ha-sig dd').first().innerText();
+      expect(faq[1].acceptedAnswer.text.replace(/[\s\u2060]+/g, '')).toContain(sig.replace(/[\s\u2060↗]+/g, ''));
+      expect(words).not.toMatch(/\b(is|are)(quantum-?)?safe\b|不安全|(?<!不)是安全|量子安全/i);
       expect(await noSideScroll(page)).toBe(true);
     });
   }

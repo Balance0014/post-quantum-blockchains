@@ -98,7 +98,7 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对日期 ' + self.day(slug)), pd.group(1))
+                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对于 ' + self.day(slug)), pd.group(1))
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 
     def test_structured_data(self):

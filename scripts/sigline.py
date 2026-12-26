@@ -81,8 +81,15 @@ def rows(c, *roles):
 
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
-         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'verify': ('合约能验证', 'Contracts can check'), 'testnet': ('测试网', 'Testnet'),
+         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
          'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed')}
+
+
+def checks(c):
+    """What mainnet's check of these signatures is for, by the note of its rows: 'verify' (contracts call it) or 'peers' (Cosmos Hub reads other
+    chains' signed headers with it); None when the notes say neither, which errors() reports."""
+    t = ' '.join((r.get('note') or {}).get('en', '') for r in rows(c, 'verify')).lower()
+    return 'verify' if 'contract' in t else 'peers' if 'other chains' in t else None
 
 
 def items(c, h, lang):
@@ -109,7 +116,10 @@ def items(c, h, lang):
     else:
         if a[0]:
             out.append(('classic', join([x for x in a if x], lang)))
-        out += [(k, J(rows(c, k))) for k in ('verify', 'testnet', 'experimental', 'proposed') if rows(c, k)]
+        if rows(c, 'verify'):
+            k = checks(c) or 'verify'
+            out.append((k, J(rows(c, 'verify')) + ('' if k == 'verify' else '，只用来核对其他链的签名' if zh else ' for the signatures of other chains')))
+        out += [(k, J(rows(c, k))) for k in ('testnet', 'experimental', 'proposed') if rows(c, k)]
     tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
 
@@ -121,7 +131,7 @@ def line(c, h, lang, say_date=None):
 
 
 def errors(c, h, say_date):
-    out = []
+    out = [f"{c['id']}: a 'verify' row's note names neither contracts nor other chains"] if rows(c, 'verify') and not checks(c) else []
     for lang in ('zh', 'en'):
         t = line(c, h, lang, say_date)
         for r in rows(c, 'default', 'selectable', 'validators', 'legacy') if c['stage'] >= 4 else []:
