@@ -118,8 +118,8 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-23",
-   "steps": 27,
+   "newest": "2026-12-24",
+   "steps": 29,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -268,7 +268,7 @@
   "sui": {
    "stage": 4,
    "newest": "2026-12-22",
-   "steps": 11,
+   "steps": 12,
    "checked": "2026-12-26",
    "rows": [
     {

@@ -11,8 +11,8 @@
   {
    "chain": "bitcoin",
    "short": {
-    "en": "four missing events added",
-    "zh": "补上 4 件漏记的事"
+    "en": "six missing events added",
+    "zh": "补上 6 件漏记的事"
    },
    "items": [
     {
@@ -34,20 +34,55 @@
      "field": "timeline",
      "en": "Added 12 May 2026: Blockstream Research's sketch of OP_CHECKSHRINCS.",
      "zh": "补上 2026-05-12：Blockstream Research 对操作码 OP_CHECKSHRINCS 的设想。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 1 December 2026: Fireblocks' PQB, a hash-based lock under today's rules.",
+     "zh": "补上 2026-12-01：Fireblocks 的 PQB，在现有规则下用哈希锁币。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: a third party's vault service, open on mainnet.",
+     "zh": "补上 2026-12-25：第三方的金库服务在主网开放。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that vault service.",
+     "zh": "最新一步改为这个金库服务。"
+    },
+    {
+     "field": "note",
+     "en": "The answer on what holders do later no longer names two experiments as if they were all; the timeline lists each.",
+     "zh": "「以后要做什么」那格不再只点名两种试验；有哪些看时间线。"
     }
    ]
   },
   {
    "chain": "ethereum",
    "short": {
-    "en": "a missing event added",
-    "zh": "补上 1 件漏记的事"
+    "en": "three missing events added",
+    "zh": "补上 3 件漏记的事"
    },
    "items": [
     {
      "field": "timeline",
      "en": "Added 31 July 2025: Justin Drake's \"lean Ethereum\", which names the quantum threat as a reason for hash-based cryptography.",
      "zh": "补上 2025-07-31：Justin Drake 的「lean Ethereum」，写明改用哈希密码的理由之一是量子威胁。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: EIP-8560, a mainnet rule set for 7 January 2027.",
+     "zh": "补上 2026-12-23：EIP-8560，定于 2027-01-07 在主网启用的规则。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 24 December 2026: the draft EIP \"Codeless Post-Quantum EOAs\".",
+     "zh": "补上 2026-12-24：EIP 草案「Codeless Post-Quantum EOAs」。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that draft.",
+     "zh": "最新一步改为这份草案。"
     }
    ]
   },
@@ -322,6 +357,106 @@
      "field": "latest",
      "en": "Now 18 Dec 2026.",
      "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "a missing release added; advice corrected",
+    "zh": "补上 1 次发布，更正给持币人的提醒"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 13 November 2026: Qbit Core v1.0.1, which repairs the encryption of wallets.",
+     "zh": "补上 2026-11-13：Qbit Core v1.0.1，修复钱包加密。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that release.",
+     "zh": "最新一步改为这次发布。"
+    },
+    {
+     "field": "note",
+     "en": "What holders can do now says to move coins to a new wallet if someone else may have had an old wallet file, as the release notes advise. We had written that no coins need moving.",
+     "zh": "「持币人能做什么」写明：旧钱包文件若可能被别人拿到过，就新建钱包把币转过去，这是发布说明里的建议。此前写的是币不用迁移。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "a missing plan added",
+    "zh": "补上 1 件漏记的计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 9 December 2026: the Sui Foundation's dates for its next steps.",
+     "zh": "补上 2026-12-09：Sui 基金会给后面几步定的日期。"
+    }
+   ]
+  },
+  {
+   "chain": "fetch-ai",
+   "short": {
+    "en": "the plan for ASI Chain added",
+    "zh": "补上 ASI Chain 上线计划"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: the ASI Alliance's design for ASI Chain, a separate chain. The page had it in the notes only; the stage stays 0.",
+     "zh": "补上 2026-12-21：ASI 联盟公布的 ASI Chain 设计，那是另一条链。此前只写在说明里；阶段仍为 0。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that plan.",
+     "zh": "最新一步改为这份计划。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "a security release added; who runs the validators",
+    "zh": "补上漏洞修复，写明谁运行验证节点"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 23 December 2026: a release of security fixes, one for a flaw rated critical.",
+     "zh": "补上 2026-12-23：一批漏洞修复发布，其中一处评为「严重」。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that release.",
+     "zh": "最新一步改为这次发布。"
+    },
+    {
+     "field": "note",
+     "en": "The notes now say that the team operates all six validators, by its README. We had written that this was not stated.",
+     "zh": "说明里写明 6 个验证节点都由团队运行，出自 README。此前写的是没有写由谁运行。"
+    }
+   ]
+  },
+  {
+   "chain": "blazar-bot-chain",
+   "short": {
+    "en": "a wallet extension added",
+    "zh": "补上钱包扩展"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 25 December 2026: a beta wallet extension for Chrome.",
+     "zh": "补上 2026-12-25：Chrome 钱包扩展测试版。"
+    },
+    {
+     "field": "latest",
+     "en": "The latest step is now that wallet.",
+     "zh": "最新一步改为这个钱包。"
     }
    ]
   }
