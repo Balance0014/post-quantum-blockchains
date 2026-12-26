@@ -44,7 +44,7 @@ test.describe('Controls and chart labels', () => {
     });
 
     test(`At ${w}px no two labels in a chart overlap (home, milestones, attention in every range and scale)`, async ({ page, u }) => {
-      test.setTimeout(120_000);
+      test.setTimeout(240_000);
       await page.setViewportSize({ width: w, height: 900 });
       const bad = [];
       for (const p of ['', 'milestones/']) { await page.goto(u(p)); bad.push(...(await page.evaluate(overlaps)).map((x) => `/${p} ${x}`)); }

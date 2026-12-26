@@ -2,7 +2,7 @@
  "date": "2026-12-17",
  "kind": "corrections",
  "version": "0.7.17",
- "about": "A project entering the pending-listing list, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
+ "about": "A project entering the pending-listing list, being listed or being removed is one row here, with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
  "title": {
   "en": "21 projects move to the pending-listing list and Aztec is added; the chain count goes from 108 to 88",
   "zh": "21 个项目移入待收录名单，新增 Aztec；链数由 108 变为 88"

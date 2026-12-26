@@ -2,7 +2,7 @@
  "date": "2026-12-16",
  "kind": "corrections",
  "version": "0.7.9",
- "about": "Facts corrected in data version 0.7.9, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "about": "Facts corrected in data version 0.7.9, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Not written by the patrol.",
  "title": {
   "en": "Zcash and Aptos move to stage 3, Akash and Monad to stage 2, and nine chains to stage 1; Litecoin and Ozone Chain back to stage 0",
   "zh": "Zcash、Aptos 升到阶段 3，Akash、Monad 升到阶段 2，另有 9 条链升到阶段 1；莱特币、Ozone Chain 降到阶段 0"

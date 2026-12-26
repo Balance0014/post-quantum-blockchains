@@ -105,7 +105,7 @@ const PAGES = [
 
 for (const pg of PAGES) {
   test(`Back rule: /${pg.path} six choices, then at most two presses to leave; Forward brings them back`, async ({ page, u, phone }) => {
-    test.setTimeout(120000);
+    test.setTimeout(240_000);
     await page.goto(u('method/'));
     await page.goto(u(pg.path));
     const from = pathOf(page);

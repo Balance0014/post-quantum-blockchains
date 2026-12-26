@@ -8,8 +8,8 @@
   {
    "version": "1.0",
    "date": "2026-11-27",
-   "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",
-   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；只有人能调整阶段），以及三级证据分级。",
+   "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; no script changes a stage), with three evidence grades.",
+   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；程序不调整阶段），以及三级证据分级。",
    "rerated": []
   },
   {
@@ -318,9 +318,9 @@
     "date": "2026-11-28",
     "from": 0,
     "to": 1,
-    "en": "A Kaspa core developer opened KIP-22 as a Draft pull request; it hides keys only and is not merged.",
-    "zh": "Kaspa 核心开发者提交 KIP-22 的草稿 PR；只做公钥隐藏，尚未合并。",
-    "source_url": "https://github.com/kaspanet/kips/pull/48"
+    "en": "Raised from 0 to 1. The first step that counts is a core developer's prototype code for Falcon-512 signatures (pull request #761, 2025-11-15); it is not merged. KIP-22, which we cited first, only hides keys.",
+    "zh": "由 0 升为 1。算数的第一步是核心开发者 2025-11-15 提交的 Falcon-512 签名原型代码（PR #761），尚未合并。我们最初引用的 KIP-22 只做公钥隐藏。",
+    "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/761"
    }
   ],
   "cronos": [
@@ -348,7 +348,7 @@
     "to": 2,
     "en": "BEP-736 merged into the BEPs repository as a Draft.",
     "zh": "BEP-736 已以草案状态合并进 BEPs 库。",
-    "source_url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
+    "source_url": "https://github.com/bnb-chain/BEPs/pull/736"
    }
   ],
   "pearl": [
@@ -424,7 +424,7 @@
     "to": 2,
     "en": "Raised from 0 to 2: AEP-97, a Draft post-quantum specification, was merged into the AEP repository on 2026-12-03.",
     "zh": "由 0 升为 2：2026-12-03，抗量子规范草案 AEP-97 合并进 AEP 提案库。",
-    "source_url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md"
+    "source_url": "https://github.com/akash-network/AEP/pull/148"
    }
   ],
   "monad": [
@@ -434,7 +434,7 @@
     "to": 2,
     "en": "Raised from 1 to 2: MIP-24 (SLH-DSA) and MIP-27 (ML-DSA) verification precompiles were merged into the MIP repository. They are for contracts, not for holders' transfers.",
     "zh": "由 1 升为 2：MIP-24（SLH-DSA）和 MIP-27（ML-DSA）验证预编译已合并进 MIP 提案库。它们面向合约，不用于持币人的转账。",
-    "source_url": "https://github.com/monad-xyz/MIPs/blob/834838f53a14df0a2a83347621b66497ca5a4ee0/MIPs/MIP-24.md"
+    "source_url": "https://github.com/monad-xyz/MIPs/pull/118"
    }
   ],
   "x-layer": [
@@ -442,8 +442,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. No node release or proposal confirms them.",
-    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。节点版本或提案里尚无确认。",
+    "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. When rated we had only the README; node release v0.0.8 of 11 December was later found to carry the code.",
+    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。评定时只查到自述文件；后来查明，12 月 11 日的节点版本 v0.0.8 里就有这些代码。",
     "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
    },
    {
@@ -470,9 +470,9 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
-    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，以及一份没有日期的路线图。当时还没有 ACP 或版本。",
-    "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
+    "en": "Raised from 0 to 1: an Ava Labs developer opened prototype code for post-quantum signatures (avalanchego #6480) on 2026-12-04. Ava Labs published a working proof of concept and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
+    "zh": "由 0 升为 1：Ava Labs 开发者 2026-12-04 提交抗量子签名的原型代码（avalanchego #6480），Ava Labs 2026-12-07 又发布可运行的概念验证和一份没有日期的路线图。当时还没有 ACP 或版本。",
+    "source_url": "https://github.com/ava-labs/avalanchego/pull/6480"
    }
   ],
   "ton": [
@@ -580,9 +580,9 @@
     "date": "2026-12-22",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. There is no LIP, date or released code.",
-    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。目前没有 LIP、日期或已发布的代码。",
-    "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
+    "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. His first public step was a page on quantum resistance in the node's documentation, public since 2026-08-14. There is no LIP, date or released code.",
+    "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。最早的公开动作是节点文档里抗量子那一页，2026-08-14 起能公开看到。目前没有 LIP、日期或已发布的代码。",
+    "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md"
    }
   ],
   "ozone-chain": [
@@ -711,6 +711,16 @@
     "en": "Raised from 1 to 2: a chain without a proposal process reaches stage 2 with its core team's specification. Its network rules, public since 16 December, name ML-DSA-87. We had not applied that rule here.",
     "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 16 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
+   }
+  ],
+  "arweave": [
+   {
+    "date": "2026-12-26",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: on 12 December the founder set out a plan for a post-quantum hard fork, with no date.",
+    "zh": "由 0 升为 1：创始人 12 月 12 日公布抗量子硬分叉计划，没给日期。",
+    "source_url": "https://x.com/samecwilliams/status/2131803251028697140"
    }
   ]
  }

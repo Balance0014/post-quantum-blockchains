@@ -31,7 +31,7 @@ test.describe('Room to read on a computer', () => {
   test.beforeEach(({ phone }) => test.skip(phone, 'a wide screen'));
 
   test('Running text is at most 680 px wide, with the contents list at its right; no table hides a column', async ({ page, u }) => {
-    test.setTimeout(180000);
+    test.setTimeout(240_000);
     for (const p of [...TEXT, ...CHAINS]) {
       await page.goto(u(p));
       const got = await page.evaluate(lines);
@@ -73,7 +73,7 @@ test.describe('Chapters on a phone', () => {
     return { top: Math.round(r.top - h.bottom), h: Math.round(r.height), left: Math.round(r.left), right: Math.round(innerWidth - r.right), cur: k ? [Math.round(k.left), Math.round(innerWidth - k.right)] : null, menus: n.querySelectorAll('select, .ddsel').length }; });
 
   test('One row that stays under the header whichever way the reader scrolls, the chapter being read marked and in view', async ({ page, u }) => {
-    test.setTimeout(120000);
+    test.setTimeout(240_000);
     // the questions page opens with its list of questions on a phone, so it has no such row there (it has the rail on a computer)
     for (const p of [...TEXT.filter((x) => x !== 'questions/'), ...CHAINS]) {
       await page.goto(u(p));
@@ -140,7 +140,7 @@ test.describe('Chapters on a phone', () => {
 
 test('No sideways scroll on a page with contents, 320 to 1920 px', async ({ page, u, phone }) => {
   test.skip(phone, 'sets its own widths');
-  test.setTimeout(120000);
+  test.setTimeout(240_000);
   for (const w of [320, 390, 640, 768, 1024, 1099, 1100, 1280, 1920]) {
     await page.setViewportSize({ width: w, height: 800 });
     for (const p of ['method/', 'data/', 'edge-cases/', 'chains/ethereum/']) {

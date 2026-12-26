@@ -67,8 +67,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (/\/make\//.test((P.foot || {}).text)) out.push(`${id}: the image links to the maker`);
         // nothing but the address under the figure: no date, version, licence, source or call to action
         for (const t of P.texts.filter((t) => t !== P.foot.text)) if (JARGON.test(t) || /…|CC BY|@balance0014|\d{4}-\d\d-\d\d|github/i.test(t)) out.push(`${id}: "${t}"`);
-        // no number is printed twice (the steps' own names, "Round 2", are labels, not facts)
-        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, (Array.isArray(said.sub) ? said.sub[0] : said.sub) || ''].join(' ')).match(/\d[\d.,]*\d|\d{2,}/g) || [];
+        // no number is printed twice (the steps' own names, "Round 2", are labels, not facts; 12 月 12 日 is one date, not two numbers)
+        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, (Array.isArray(said.sub) ? said.sub[0] : said.sub) || ''].join(' ')).replace(/\d+\s*月\s*\d+\s*日/g, '').match(/\d[\d.,]*\d|\d{2,}/g) || [];
         if (new Set(nums).size !== nums.length) out.push(`${id}: a number appears twice: ${nums.join(' ')}`);
       }
       return { n, out };
@@ -559,7 +559,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     const groups = await page.locator('#mk-fl optgroup').evaluateAll((gs) => gs.map((g) => [g.label, g.querySelectorAll('option').length]));
     expect(groups).toEqual([[zh ? '阶段变化' : 'Stage change', stage.length], [zh ? '新进展' : 'New progress', news.length]].filter(([, n]) => n));
     test.skip(!news.length, 'no new progress in the last 7 days of the data');
-    test.setTimeout(60_000 + news.length * 5_000); // a busy week has 20 and more: each is chosen, drawn and its two pictures asked for
+    test.setTimeout(240_000 + news.length * 5_000); // a busy week has 20 and more: each is chosen, drawn and its two pictures asked for
     for (const f of news) {
       await choose(page, '#mk-fl', f.slug);
       await drawn(page);

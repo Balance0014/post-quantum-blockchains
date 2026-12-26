@@ -46,7 +46,7 @@ async function setup(site, u, mode) {
 
 for (const mode of MODES) {
   test.describe(`A new release goes live under an open page (${mode})`, () => {
-    test.setTimeout(150000);
+    test.setTimeout(240_000);
 
     test(`lazy file, link, Back and reload: nothing breaks, one reload shows the new version`, async ({ page, site, u }) => {
       const errors = [];

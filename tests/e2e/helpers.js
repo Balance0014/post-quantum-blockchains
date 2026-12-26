@@ -42,7 +42,10 @@ const test = base.test.extend({
     try { await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN }); } catch (e) { /* not supported by this engine */ }
     await context.route((url) => url.origin !== ORIGIN, outside);
     // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
-    page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
+    // (WebKit on Linux writes "<address> due to access control checks" when the test opens the next page while the old one is just asking for a file
+    // of our own, which needs no such check. Left out only between that step and the new page's arrival. 0.7.41's sixth cloud run: find.json)
+    let leaving = false; page.on('framenavigated', (f) => { if (f === page.mainFrame()) leaving = false; });
+    page.on('pageerror', (e) => { if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
     // (Firefox reports a stand-in font download it abandons when a test moves on: the test's own fonts, not the site's)
     page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
@@ -58,7 +61,7 @@ const test = base.test.extend({
     const ready = () => (page.noReadyWait ? null : page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 30000 }).catch(() => {}));
     for (const m of ['goto', 'reload', 'goBack', 'goForward', 'waitForURL', 'waitForLoadState']) {
       const f = page[m].bind(page);
-      page[m] = async (...a) => { const r = await f(...a); await ready(); return r; };
+      page[m] = async (...a) => { leaving = true; const r = await f(...a).finally(() => { leaving = false; }); await ready(); return r; };
     }
     await use(page);
     base.expect(errors, `no errors on ${info.title}`).toEqual([]);

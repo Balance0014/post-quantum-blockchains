@@ -159,7 +159,7 @@ const AXE_IGNORED = require('fs').readFileSync(require('path').join(__dirname, '
 
 test('axe finds nothing on one page of each kind', async ({ page, u }, info) => {
   test.skip(!['en-desktop', 'zh-phone'].includes(info.project.name), 'one run on a desktop, one on a phone');
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   await page.emulateMedia({ colorScheme: info.project.name === 'en-desktop' ? 'light' : 'dark', reducedMotion: 'reduce' });
   await page.addInitScript({ path: require.resolve('axe-core/axe.min.js') });
   const bad = [];

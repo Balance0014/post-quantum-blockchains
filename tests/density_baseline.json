@@ -66,7 +66,7 @@
  },
  "en /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 14,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -1138,7 +1138,7 @@
  },
  "zh /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 12,
+  "ext_links": 14,
   "long": 1,
   "phrases": 0,
   "repeated": 0,
@@ -2011,8 +2011,8 @@
  "zh /changes/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 33,
-  "phrases": 30,
+  "long": 34,
+  "phrases": 31,
   "repeated": 0,
   "src_alone": 0
  },

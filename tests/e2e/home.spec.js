@@ -410,7 +410,7 @@ test.describe('Home', () => {
     const want = await page.evaluate(() => { const t = window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade'); return { k: t.filter((c) => c.stage >= 4).length, n: t.length, ids: t.filter((c) => c.stage === 4).map((c) => c.id) }; });
     /* the Chinese page keeps a number and its measure word together with a no-break space */
     const title = (await page.locator('#fig-stages-h').textContent()).replace(/\s+/g, ' ').trim();
-    expect(title).toBe(lang === 'zh' ? `${want.n} 条主流链里，${want.k} 条已能在主网用抗量子签名` : `${want.k} of ${want.n} major chains can already use post-quantum signatures on mainnet`);
+    expect(title).toBe(lang === 'zh' ? `${want.n} 条主流链里，${want.k} 条的主网支持抗量子签名` : `${want.k} of ${want.n} major chains offer post-quantum signatures on mainnet`);
     await unfold(page, phone, '#fig-stages');
     // each stage once: a badge, a bar and its count; no legend and no second list repeating them
     await expect(page.locator('#fig-stages .legend6, #fig-stages .who, #fig-stages .stack')).toHaveCount(0);

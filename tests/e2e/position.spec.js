@@ -58,6 +58,19 @@ test.describe('The reader keeps their place', () => {
     });
   }
 
+  /* 0.7.42: at one place in twenty the method page took a rule inside a closed fold as its anchor, and the other language opened two sections
+     further down. The place is noted here at every step down the page: what it holds on to must be something the reader can see */
+  test('What the place is held by is never inside a closed fold', async ({ page, u }) => {
+    for (const path of ['method/', 'chains/bitcoin/', 'questions/']) {
+      await page.goto(u(path)); await settled(page);
+      const { n, bad } = await page.evaluate(async () => { const bad = []; let n = 0;
+        for (let y = 40; y < Math.min(document.documentElement.scrollHeight - innerHeight, 9000); y += 37) { window.scrollTo(0, y); if (n++ % 8 === 0) await new Promise((ok) => requestAnimationFrame(ok));
+          for (const a of PLACE.snap().a) { const e = a.id && document.getElementById(a.id); if (e && !e.checkVisibility()) bad.push(`${y}: #${a.id}`); } }
+        return { n, bad }; });
+      expect(n, path).toBeGreaterThan(20); expect(bad, path).toEqual([]);
+    }
+  });
+
   test('Back from a chain page lands on the same row, with the filter still on', async ({ page, u, phone, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(''));

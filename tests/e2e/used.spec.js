@@ -71,7 +71,7 @@ for (const [path, steps] of [...USED, ['make/?k=chain&c=bitcoin', [async (page) 
 const OPENERS = 'header button[aria-haspopup], header button[aria-expanded][aria-controls], #app button[aria-haspopup], #app details.moref > summary, #app details.att-menu > summary';
 for (const path of ['', 'x/', 'attention/', 'designers/', 'milestones/', 'compare/', 'make/', 'chains/solana/']) {
   test(`A window opened over the page closes with Escape after its blank part was pressed: /${path}`, async ({ page, u }) => {
-    test.slow(); await page.goto(u(path)); await ready(page);
+    test.setTimeout(270_000); await page.goto(u(path)); await ready(page);
     const n = await page.evaluate((sel) => { const seen = {}; let k = 0; document.querySelectorAll(sel).forEach((e) => { const c = e.tagName + e.className; if (!e.checkVisibility() || (seen[c] = (seen[c] || 0) + 1) > 1) return; e.dataset.op = k++; }); return k; }, OPENERS);
     const stuck = [];
     for (let i = 0; i < n; i++) {

@@ -3319,8 +3319,8 @@
     "ok": false,
     "source": null,
     "error": {
-     "en": "The official explorer shows blocks only in a browser, and no public node interface is documented. Read by hand on 24 December 2026: block 113,135.",
-     "zh": "官方区块浏览器只能用浏览器打开看，也没有公开的节点接口文档。2026-12-24 人工读到第 113,135 个区块。"
+     "en": "The official explorer shows blocks only in a browser, and no public node interface is documented. Read there on 24 December 2026: block 113,135.",
+     "zh": "官方区块浏览器只能用浏览器打开看，也没有公开的节点接口文档。2026-12-24 在浏览器里读到第 113,135 个区块。"
     }
    },
    "code": {
@@ -4033,8 +4033,8 @@
     "ok": false,
     "source": null,
     "error": {
-     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read by hand on 24 December 2026: block 4,004,406.",
-     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 人工读到第 4,004,406 个区块。"
+     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read there on 24 December 2026: block 4,004,406.",
+     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 在浏览器里读到第 4,004,406 个区块。"
     }
    },
    "code": {

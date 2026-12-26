@@ -181,8 +181,8 @@
     "zh": "格密码"
    },
    "def": {
-    "en": "Cryptography whose security rests on hard problems in mathematical lattices; ML-DSA and Falcon are lattice-based.",
-    "zh": "建立在「格」上的数学难题之上的一类密码，ML-DSA 和 Falcon 属于这一类。"
+    "en": "A family of post-quantum cryptography. Its hard problem: finding a very short step in a regular grid of points with hundreds of dimensions (a lattice). ML-DSA and Falcon belong to it.",
+    "zh": "一类抗量子密码。它靠的难题是：在几百维、排得很规则的点阵（数学上叫「格」）里找出很短的一段。ML-DSA 和 Falcon 都属于这一类。"
    },
    "match": {
     "en": [

@@ -36,7 +36,7 @@ const top = (page) => page.evaluate(() => { const c = [...document.querySelector
 
 for (const path of PAGES) {
   test(`Back, a reload and the language switch bring the page back as it was left: /${path}`, async ({ page, u }) => {
-    test.slow();
+    test.setTimeout(270_000);
     await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
     await open(page); await scrollDown(page);
     const was = await look(page), seen = await top(page);

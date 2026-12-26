@@ -7400,7 +7400,567 @@
      "count": 9
     }
    ]
+  },
+  "qubic": {
+   "query": "(\"Qubic\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR mining OR defi OR Aigarth)) -is:retweet",
+   "quantum_query": "(\"Qubic\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR mining OR defi OR Aigarth)) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 21
+    },
+    {
+     "date": "2026-12-21",
+     "count": 36
+    },
+    {
+     "date": "2026-12-22",
+     "count": 91
+    },
+    {
+     "date": "2026-12-23",
+     "count": 76
+    },
+    {
+     "date": "2026-12-24",
+     "count": 41
+    },
+    {
+     "date": "2026-12-25",
+     "count": 38
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 2
+    },
+    {
+     "date": "2026-12-22",
+     "count": 2
+    },
+    {
+     "date": "2026-12-23",
+     "count": 1
+    },
+    {
+     "date": "2026-12-24",
+     "count": 2
+    },
+    {
+     "date": "2026-12-25",
+     "count": 1
+    }
+   ]
+  },
+  "iotex": {
+   "query": "(\"IoTeX\" OR iotex_io) -is:retweet",
+   "quantum_query": "(\"IoTeX\" OR iotex_io) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 2
+    },
+    {
+     "date": "2026-12-21",
+     "count": 13
+    },
+    {
+     "date": "2026-12-22",
+     "count": 49
+    },
+    {
+     "date": "2026-12-23",
+     "count": 6
+    },
+    {
+     "date": "2026-12-24",
+     "count": 14
+    },
+    {
+     "date": "2026-12-25",
+     "count": 68
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 4
+    },
+    {
+     "date": "2026-12-22",
+     "count": 1
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 4
+    },
+    {
+     "date": "2026-12-25",
+     "count": 8
+    }
+   ]
+  },
+  "casper": {
+   "query": "(\"Casper Network\" OR Casper_Network OR (\"Casper\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR staking OR defi OR CSPR))) -is:retweet",
+   "quantum_query": "(\"Casper Network\" OR Casper_Network OR (\"Casper\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR staking OR defi OR CSPR))) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 22
+    },
+    {
+     "date": "2026-12-21",
+     "count": 32
+    },
+    {
+     "date": "2026-12-22",
+     "count": 31
+    },
+    {
+     "date": "2026-12-23",
+     "count": 28
+    },
+    {
+     "date": "2026-12-24",
+     "count": 19
+    },
+    {
+     "date": "2026-12-25",
+     "count": 11
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 2
+    },
+    {
+     "date": "2026-12-21",
+     "count": 3
+    },
+    {
+     "date": "2026-12-22",
+     "count": 2
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    },
+    {
+     "date": "2026-12-25",
+     "count": 2
+    }
+   ]
+  },
+  "syscoin": {
+   "query": "(\"Syscoin\" OR syscoin) -is:retweet",
+   "quantum_query": "(\"Syscoin\" OR syscoin) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 12
+    },
+    {
+     "date": "2026-12-21",
+     "count": 7
+    },
+    {
+     "date": "2026-12-22",
+     "count": 18
+    },
+    {
+     "date": "2026-12-23",
+     "count": 26
+    },
+    {
+     "date": "2026-12-24",
+     "count": 29
+    },
+    {
+     "date": "2026-12-25",
+     "count": 19
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 1
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 0
+    },
+    {
+     "date": "2026-12-25",
+     "count": 0
+    }
+   ]
+  },
+  "firo": {
+   "query": "(\"Firo\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR privacy OR mining OR masternode OR Lelantus OR Spark)) -is:retweet",
+   "quantum_query": "(\"Firo\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR privacy OR mining OR masternode OR Lelantus OR Spark)) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 10
+    },
+    {
+     "date": "2026-12-21",
+     "count": 5
+    },
+    {
+     "date": "2026-12-22",
+     "count": 8
+    },
+    {
+     "date": "2026-12-23",
+     "count": 10
+    },
+    {
+     "date": "2026-12-24",
+     "count": 12
+    },
+    {
+     "date": "2026-12-25",
+     "count": 11
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 1
+    },
+    {
+     "date": "2026-12-21",
+     "count": 1
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 1
+    },
+    {
+     "date": "2026-12-24",
+     "count": 0
+    },
+    {
+     "date": "2026-12-25",
+     "count": 1
+    }
+   ]
+  },
+  "nexa": {
+   "query": "(\"Nexa\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR mining OR PoW OR UTXO)) -is:retweet",
+   "quantum_query": "(\"Nexa\" (crypto OR blockchain OR token OR coin OR mainnet OR testnet OR wallet OR mining OR PoW OR UTXO)) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 9
+    },
+    {
+     "date": "2026-12-21",
+     "count": 3
+    },
+    {
+     "date": "2026-12-22",
+     "count": 13
+    },
+    {
+     "date": "2026-12-23",
+     "count": 2
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    },
+    {
+     "date": "2026-12-25",
+     "count": 2
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 2
+    },
+    {
+     "date": "2026-12-21",
+     "count": 0
+    },
+    {
+     "date": "2026-12-22",
+     "count": 1
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    },
+    {
+     "date": "2026-12-25",
+     "count": 0
+    }
+   ]
+  },
+  "xcoin": {
+   "query": "(\"xCoin\" (XID OR \"xcoinproject\" OR \"superknet\" OR \"ML-DSA\" OR \"SLH-DSA\" OR \"post-quantum\" OR \"quantum-resistant\" OR \"SystemThreat\" OR \"minedifferent\")) -is:retweet",
+   "quantum_query": "(\"xCoin\" (XID OR \"xcoinproject\" OR \"superknet\" OR \"ML-DSA\" OR \"SLH-DSA\" OR \"post-quantum\" OR \"quantum-resistant\" OR \"SystemThreat\" OR \"minedifferent\")) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 0
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 1
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    },
+    {
+     "date": "2026-12-25",
+     "count": 0
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 0
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 1
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    },
+    {
+     "date": "2026-12-25",
+     "count": 0
+    }
+   ]
+  },
+  "core-dao": {
+   "query": "(\"Core DAO\" OR CoreDAO OR Coredao_Org OR \"Core Chain\" OR (\"Core\" (\"Satoshi Plus\" OR BTCfi OR stCORE OR lstBTC))) -is:retweet",
+   "quantum_query": "(\"Core DAO\" OR CoreDAO OR Coredao_Org OR \"Core Chain\" OR (\"Core\" (\"Satoshi Plus\" OR BTCfi OR stCORE OR lstBTC))) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 139
+    },
+    {
+     "date": "2026-12-21",
+     "count": 154
+    },
+    {
+     "date": "2026-12-22",
+     "count": 150
+    },
+    {
+     "date": "2026-12-23",
+     "count": 163
+    },
+    {
+     "date": "2026-12-24",
+     "count": 187
+    },
+    {
+     "date": "2026-12-25",
+     "count": 245
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 2
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 4
+    },
+    {
+     "date": "2026-12-24",
+     "count": 6
+    },
+    {
+     "date": "2026-12-25",
+     "count": 2
+    }
+   ]
+  },
+  "btx": {
+   "query": "(btxchain OR btxscan OR (\"BTX\" (\"post-quantum\" OR \"quantum-resistant\" OR \"ML-DSA\" OR \"SLH-DSA\" OR \"Dilithium\" OR \"SPHINCS\" OR \"btx-pqc\"))) -is:retweet",
+   "quantum_query": "(btxchain OR btxscan OR (\"BTX\" (\"post-quantum\" OR \"quantum-resistant\" OR \"ML-DSA\" OR \"SLH-DSA\" OR \"Dilithium\" OR \"SPHINCS\" OR \"btx-pqc\"))) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 3
+    },
+    {
+     "date": "2026-12-22",
+     "count": 3
+    },
+    {
+     "date": "2026-12-23",
+     "count": 5
+    },
+    {
+     "date": "2026-12-24",
+     "count": 4
+    },
+    {
+     "date": "2026-12-25",
+     "count": 1
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 0
+    },
+    {
+     "date": "2026-12-21",
+     "count": 3
+    },
+    {
+     "date": "2026-12-22",
+     "count": 3
+    },
+    {
+     "date": "2026-12-23",
+     "count": 5
+    },
+    {
+     "date": "2026-12-24",
+     "count": 4
+    },
+    {
+     "date": "2026-12-25",
+     "count": 1
+    }
+   ]
+  },
+  "midstate": {
+   "query": "(\"Midstate\" (crypto OR blockchain OR token OR coin OR mainnet OR MDS OR \"hash-based\" OR \"post-quantum\" OR \"quantum-resistant\" OR PoW OR wallet)) -is:retweet",
+   "quantum_query": "(\"Midstate\" (crypto OR blockchain OR token OR coin OR mainnet OR MDS OR \"hash-based\" OR \"post-quantum\" OR \"quantum-resistant\" OR PoW OR wallet)) (quantum OR \"post-quantum\" OR 量子 OR 抗量子) -is:retweet",
+   "days": [
+    {
+     "date": "2026-12-20",
+     "count": 2
+    },
+    {
+     "date": "2026-12-21",
+     "count": 1
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 0
+    },
+    {
+     "date": "2026-12-25",
+     "count": 2
+    }
+   ],
+   "quantum_days": [
+    {
+     "date": "2026-12-20",
+     "count": 2
+    },
+    {
+     "date": "2026-12-21",
+     "count": 1
+    },
+    {
+     "date": "2026-12-22",
+     "count": 0
+    },
+    {
+     "date": "2026-12-23",
+     "count": 0
+    },
+    {
+     "date": "2026-12-24",
+     "count": 0
+    },
+    {
+     "date": "2026-12-25",
+     "count": 0
+    }
+   ]
   }
  },
- "run_at": "2026-12-25T02:36:10.857Z"
+ "run_at": "2026-12-26T02:31:38.321Z"
 }

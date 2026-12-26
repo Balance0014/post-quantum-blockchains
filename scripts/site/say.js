@@ -403,7 +403,7 @@ const PQSay = (() => {
   function tlOf(f) {
     const o = compare(f.cs), S = STEPS(); /* a dot is named by the step it reached: "Code" is no step of ours */
     const low = (w) => w.replace(/^(By|Around|Mid|Early|Late|Before|End)\b/, (m) => m.toLowerCase()); /* "by the end of January 2027", inside a line */
-    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("还没公布日期", "No date announced")] }; 
+    const goal = (g) => { if (!g) return null; if (g.k === "plan") return { p: 1, t: [z("没查到公布的日期", "No published date found")] }; 
       const w = g.w.replace(/(\d{4})-(\d\d)-(\d\d) ?/, (m, y, a, b) => (isZh() ? `${y} 年 ${+a} 月 ${+b} 日` : m)), L = g.p ? z(`目标 ${w}，日期已过`, `Target ${low(g.w)}, date passed`) : g.u ? z(`目标 [${w}]，还没定`, `Target [${low(g.w)}], not decided`) : z(`目标 [${w}]`, `Target [${low(g.w)}]`);
       /* 0.7.40: where the whole sentence does not fit, the line still says what is due then ("Target Q1 2027, not decided" said of what?) */
       const due = g.d === "mainnet" || g.d === "default", L1 = due ? (isZh() ? L.replace(/^目标/, "主网升级目标") : L.replace(/^Target/, "Mainnet upgrade targeted for").replace(/^(Mainnet upgrade targeted for) \[(?:in )?(end of )?/, (m, a, e) => `${a} [${e ? "the end of " : ""}`)) : L;
@@ -536,7 +536,7 @@ const PQSay = (() => {
       q: z("是哪几条、用哪组参数：", "Which ones, and with which parameter sets:") }),
     "quantum-threat": (f) => ({ tone: "no", h: z("量子计算机\n[威胁的是什么]", "What a quantum computer [threatens] for crypto holders"),
       sub: z(`${f.n} 条链里，${f.u} 条今天能换用抗量子签名`, `Holders can switch to post-quantum signatures on ${f.u} of ${f.n} chains today`), fig: logo("?"),
-      t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的持币人今天能换用抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. Holders can switch to post-quantum signatures on ${f.u} of the ${f.n} blockchains we track.`),
+      t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的主网支持抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet.`),
       q: z("哪些币已经暴露、今天能做什么：", "Which coins are exposed, and what to do today:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),

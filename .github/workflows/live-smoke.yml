@@ -9,12 +9,7 @@ on:
     # 12-22: GitHub drops or delays scheduled runs (12-14 and 12-22 06:37Z never started; others ran 6 to 17 hours late). A second start
     # twelve hours later means one dropped run leaves a gap of about a day, not two. Same job, same concurrency group.
     - cron: '47 18 * * *'
-  # 12-22: and by itself after each deployment. GitHub sometimes drops a scheduled run, and a deployment is when the site
-  # changes; the daily patrol deploys, so a day with no scheduled run still has a check. A failed deployment changed
-  # nothing, so its jobs are skipped (ops-alert.yml ignores a skipped run and already reports the failed Website run).
-  workflow_run:
-    workflows: ['Website']
-    types: [completed]
+  # and after each deployment: pages.yml starts it by name (its `after` job), whoever started the deployment
   workflow_dispatch:
     inputs:
       base_url:
@@ -24,12 +19,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  # a run that will be skipped waits in a group of its own, so it can't push a real one out of the queue
-  group: live-smoke-${{ github.event.workflow_run.conclusion || 'success' }}
+  group: live-smoke
   cancel-in-progress: false
 jobs:
   live:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -60,7 +53,6 @@ jobs:
   # and fails when one answers in another form, a result is wrong, or a chain has no source left (scripts/address_live.js). One source
   # that is down or busy is a warning: the page works with the other.
   address:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -73,7 +65,6 @@ jobs:
   # Full share-page coverage: pull-request CI samples one page of each type (P105); this daily job walks every
   # sitemap page against the published site, in six parts, in English and Chinese.
   share-full:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -100,3 +91,20 @@ jobs:
             tests/e2e/report
             tests/e2e/test-results
           retention-days: 7
+  # 0.7.42: GitHub starts nothing after a run that another workflow started (a release or the patrol starts Website with the workflow's own token),
+  # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
+  after:
+    needs: [live, address, share-full]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+    steps:
+      - name: Open, update or close the alert issue
+        if: always()
+        run: gh workflow run ops-alert.yml --ref main -f name='Live site check' -f conclusion="$RESULT" -f run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f event="$GITHUB_EVENT_NAME"

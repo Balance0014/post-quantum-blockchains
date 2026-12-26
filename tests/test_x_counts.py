@@ -15,6 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'tests'))
+import built  # noqa: E402
 import embeds  # noqa: E402
 import import_x_counts as IMP  # noqa: E402
 import xcount as X  # noqa: E402
@@ -63,9 +65,21 @@ class Maths(unittest.TestCase):
         self.assertEqual(X.newest(full), '2026-12-24')  # every chain has the newer day: the week moves on
         self.assertIsNone(X.newest({'chains': {}}))
 
-    def test_the_file_as_published_shows_every_chain_it_counts(self):
+    def test_the_file_as_published_shows_every_chain_counted_long_enough(self):
+        """A chain first counted MIN_DAYS days or more before the week ends is shown; a newer one is not, and nowhere as a 0. Ten chains counted from
+        20 December were on file on the 26th, when the week still ended on the 23rd: four days each. Both days are worked out here, not asked of xcount.py."""
         doc = X.load()
-        self.assertEqual([c for c in doc['chains'] if not X.of_chain(doc, c)], [])
+        have = {c: {x['date'] for x in v['days']} for c, v in doc['chains'].items() if v['days']}
+        end = max(d for d in set().union(*have.values()) if sum(d in h for h in have.values()) >= .8 * len(have))
+        by = lambda n: {c for c in have if min(have[c]) <= (dt.date.fromisoformat(end) - dt.timedelta(days=n - 1)).isoformat()}  # counted for n days when the week ends
+        due = by(5)
+        self.assertGreaterEqual(len(due), .8 * len(have))
+        self.assertEqual({c for c in doc['chains'] if X.of_chain(doc, c)}, due)
+        pages = {c: (built.site() / f'chains/{c}/index.html') for c in have}
+        self.assertEqual({c for c, p in pages.items() if p.exists() and 'Community talk on X' in p.read_text(encoding='utf-8')}, {c for c in due if pages[c].exists()})
+        with open(built.site() / 'data/chains.csv', encoding='utf-8') as f:
+            cells = {r['id']: r['x_posts_7d'] for r in csv.DictReader(f)}
+        self.assertEqual({c for c in have if cells.get(c)}, {c for c in by(7) if c in cells}, 'the column of 7 days holds full weeks only')
 
 
 class Import(unittest.TestCase):

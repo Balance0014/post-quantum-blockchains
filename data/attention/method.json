@@ -1,5 +1,5 @@
 {
- "about": "Method notes shown at the foot of /attention/. spot_check: posts read by hand to see whether they are on topic, as one sentence per language.",
+ "about": "Method notes shown at the foot of /attention/. spot_check: posts read one by one to see whether they are on topic, as one sentence per language.",
  "spot_check": {
   "en": "Spot check, 2 Dec 2026: of 30 posts drawn evenly over the last 7 days, 25 were about the quantum threat to crypto or post-quantum cryptography and 5 were promotion or mentioned quantum only in passing; of 20 Chinese-language posts, 15 were on topic.",
   "zh": "抽检（2026-12-02）：最近 7 天按时间均匀抽 30 条，25 条在谈量子对加密货币的威胁或抗量子密码，5 条是推广或只是顺带提到量子；中文帖抽 20 条，15 条切题。"

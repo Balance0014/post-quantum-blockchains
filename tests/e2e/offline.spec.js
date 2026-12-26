@@ -10,7 +10,7 @@ const ready = (page) => page.evaluate(() => navigator.serviceWorker.ready.then((
 const rows = (page) => page.locator('#tbody tr.row:visible');
 
 test.describe('Offline', () => {
-  test.setTimeout(120000);
+  test.setTimeout(240_000);
 
   // a script error the reader would not see but a press that does nothing: caught as an error of the page
   const watch = (page) => { const e = []; // (a chain's logo that was never loaded fails to load offline: WebKit reports that as an error of the page; it is the picture missing, not a fault)

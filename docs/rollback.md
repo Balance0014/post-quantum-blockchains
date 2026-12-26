@@ -17,7 +17,7 @@ when the earlier build is no longer the right one to restore, or the first is no
    `_site` and deploys it, so the live site returns to exactly that version.
 3. Wait for the **deploy** job to finish (about two to three minutes), then check the live site (see "Check afterwards").
 4. Leave `main` as it is for now. A merge no longer deploys, but the next daily patrol publishes the newest `main` with its data
-   (02:30 and 04:30 UTC), so revert on `main` (way B) before then.
+   (scheduled for 01:47 and 03:13 UTC; GitHub often starts it hours later), so revert on `main` (way B) before then.
 
 Notes: a re-run uses the actions and the build script as they were in that run, and its **Re-run** button disappears after
 GitHub's retention window for runs (90 days by default). The `concurrency: pages` group makes it queue behind a deploy in progress.

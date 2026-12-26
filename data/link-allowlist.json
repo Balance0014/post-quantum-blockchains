@@ -31,27 +31,27 @@
   },
   {
    "host": "neptune.cash",
-   "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); every cited article opened with plain curl and in a browser when checked by hand on 2026-11-27 (UTC)."
+   "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); every cited article opened with plain curl and in a browser when checked on 2026-11-27 (UTC)."
   },
   {
    "host": "docs.neptune.cash",
-   "reason": "Same protection as neptune.cash: 403 from GitHub Actions runners; both cited pages opened with plain curl when checked by hand on 2026-11-27 (UTC)."
+   "reason": "Same protection as neptune.cash: 403 from GitHub Actions runners; both cited pages opened with plain curl when checked on 2026-11-27 (UTC)."
   },
   {
    "host": "explorer.theqrl.org",
-   "reason": "Answers 403 to requests from GitHub Actions runners; the cited block page opened with plain curl when checked by hand on 2026-11-27 (UTC)."
+   "reason": "Answers 403 to requests from GitHub Actions runners; the cited block page opened with plain curl when checked on 2026-11-27 (UTC)."
   },
   {
    "host": "hacken.io",
-   "reason": "Answers 403 to automated requests (bot protection); the Minima audit page and its report opened in a browser when checked by hand on 2026-11-27 (UTC)."
+   "reason": "Answers 403 to automated requests (bot protection); the Minima audit page and its report opened in a browser when checked on 2026-11-27 (UTC)."
   },
   {
    "host": "blockonomi.com",
-   "reason": "Blockonomi intermittently answers 403 to CI runners (bot protection); the article returned 200 three times from a normal connection, checked by hand on 2026-11-27 (UTC). Cited only as an unverified lead."
+   "reason": "Blockonomi intermittently answers 403 to CI runners (bot protection); the article returned 200 three times from a normal connection, checked on 2026-11-27 (UTC). Cited only as an unverified lead."
   },
   {
    "host": "quantumzeitgeist.com",
-   "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); the cited article opened with plain curl when checked by hand on 2026-12-02 (UTC). Cited only as an unverified lead."
+   "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); the cited article opened with plain curl when checked on 2026-12-02 (UTC). Cited only as an unverified lead."
   },
   {
    "host": "sepolia.voyager.online",
@@ -135,7 +135,7 @@
   },
   {
    "host": "cryptoslate.com",
-   "reason": "CryptoSlate answers 403 to automated requests (bot protection); the article opened in a browser when checked by hand on 2026-12-16. Cited only as an unverified lead."
+   "reason": "CryptoSlate answers 403 to automated requests (bot protection); the article opened in a browser when checked on 2026-12-16. Cited only as an unverified lead."
   },
   {
    "host": "explorer.adifoundation.ai",
@@ -143,7 +143,7 @@
   },
   {
    "host": "docs.bitway.com",
-   "reason": "Answered 403 to a request from a GitHub Actions runner on 2026-12-23; the page opened with plain curl (200) when checked by hand the same day."
+   "reason": "Answered 403 to a request from a GitHub Actions runner on 2026-12-23; the page opened with plain curl (200) when checked the same day."
   },
   {
    "host": "whatsonchain.com",

@@ -2,7 +2,7 @@
  "date": "2026-12-22",
  "kind": "corrections",
  "version": "0.7.30",
- "about": "Facts changed in data on 2026-12-22 after the second read, one row per change, grouped by chain. Written by hand, not by the patrol.",
+ "about": "Facts changed in data on 2026-12-22 after the second read, one row per change, grouped by chain. Not written by the patrol.",
  "title": {
   "en": "Rime Network and Neural Engine Byte pending listing; Dogecoin draft DIPs; a fourth Starknet account class; code we had missed at eight chains",
   "zh": "补上八条链漏记的代码；Rime Network 和 Neural Engine Byte 待收录；狗狗币 DIP 草案；Starknet 第 4 个账户类"

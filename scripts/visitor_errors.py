@@ -48,12 +48,12 @@ def report(day, real, own, show_own=False):
 
 
 def counting():
-    """Is the marker page on the site, with the counting script in it?"""
+    """Why the marker page cannot be trusted to count, or an empty string when it is on the site with the counting script in it."""
     try:
         with urllib.request.urlopen(MARKER, timeout=30) as r:
-            return b'data-cf-beacon' in r.read()
-    except OSError:
-        return False
+            return '' if b'data-cf-beacon' in r.read() else '里面没有统计脚本'
+    except OSError as e:
+        return f'从这台电脑打不开（{e}）'
 
 
 def main():
@@ -69,8 +69,8 @@ def main():
     for i in [0] if a.today else range(1, a.days + 1):
         day = (today - timedelta(days=i)).isoformat()
         print(report(day, *rows(V.q('requestPath userAgentBrowser', day, ',requestPath_like:"%/_/err/%"'), V.is_test), show_own=a.today))
-    if not counting():
-        sys.exit('计数页打不开，或者里面没有统计脚本：上面的数不可信。先看 ' + MARKER)
+    if (why := counting()):
+        sys.exit(f'计数页{why}：上面的数不可信。先看 ' + MARKER)
 
 
 if __name__ == '__main__':

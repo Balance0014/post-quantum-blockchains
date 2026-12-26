@@ -129,8 +129,8 @@
  },
  "litecoin": {
   "stage": 1,
-  "en": "Its developers published a post-quantum plan on 21 Dec 2026. There is no code yet.",
-  "zh": "开发者在 2026 年 12 月 21 日发布了抗量子计划，还没有代码。",
+  "en": "Its developers published a post-quantum plan on 21 Dec 2026. There is no post-quantum signature for holders yet.",
+  "zh": "开发者在 2026 年 12 月 21 日发布了抗量子计划，持币人还没有能用的抗量子签名。",
   "src": "hold.signal"
  },
  "memecore": {

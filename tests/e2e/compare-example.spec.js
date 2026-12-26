@@ -61,12 +61,13 @@ test.describe('/compare/: an example when nothing is picked', () => {
     const turned = await page.evaluate(() => Object.entries(D.side).filter(([, v]) => v.lad.some(([, d], i) => d && v.lad.slice(0, i).some(([, e]) => e && e > d))).map(([id, v]) => [id, v.lad]));
     test.skip(!turned.length, 'no chain has one now');
     for (const [id, lad] of turned) {
-      const i = lad.findIndex(([, d], n) => d && lad.slice(0, n).some(([, e]) => e && e > d)), j = lad.findIndex(([, e], n) => n < i && e && e > lad[i][1]), day = (d) => (lang === 'zh' ? d.slice(5) : String(+d.slice(8)));
       await page.goto(u(`compare/?c=bitcoin,${id}`));
-      const t = await page.locator(`table.cmp td[data-c="${id}"]`).first().innerText();
-      const a = t.lastIndexOf(day(lad[i][1])), b = t.lastIndexOf(day(lad[j][1]));
-      expect(t, id).toMatch(lang === 'zh' ? /（[\d-]+）比.+（[\d-]+）先做到/ : /Reached out of order: .+ \(.+\) before .+ \(.+\)/);
-      expect(a > 0 && b > a, `${id}: ${t}`).toBe(true);
+      const t = await page.locator(`table.cmp td[data-c="${id}"]`).first().innerText(), n0 = (d) => (lang === 'zh' ? `（(?:\\d{4}-)?${d.slice(5)}）` : `\\(${+d.slice(8)} [A-Z][a-z]{2}[^)]*\\)`);
+      // every such pair (NEAR has two: testnet and mainnet, both before the proposal was merged)
+      for (const [i, [, d]] of lad.entries()) {
+        const j = d ? lad.findIndex(([, e], n) => n < i && e && e > d) : -1; if (j < 0) continue;
+        expect(t, `${id}: step ${i + 1}`).toMatch(new RegExp(lang === 'zh' ? `${n0(d)}比.+${n0(lad[j][1])}先做到` : `Reached out of order: .+ ${n0(d)} before .+ ${n0(lad[j][1])}`));
+      }
     }
   });
 });

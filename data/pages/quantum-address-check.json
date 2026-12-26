@@ -17,8 +17,8 @@
   "zh": "粘贴比特币、以太坊、Solana、XRP、波场、狗狗币或 TON 地址，看公钥是否已公开在链上，以及这条链能不能换抗量子签名。不用注册，不要助记词。"
  },
  "lede": {
-  "en": "A future quantum computer would start from your public key. On Bitcoin, Ethereum, XRP and TRON it goes on chain when you first send. On Solana, Stellar and Kaspa the address itself is the key, so it is public from the start. No publicly known quantum computer can work out a private key from a public one today.",
-  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币、以太坊、XRP、波场，第一次转出时公钥才上链；Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
+  "en": "A future quantum computer would start from your public key. On Bitcoin (except bc1p… addresses), Ethereum, XRP and TRON it goes on chain when you first send. With bc1p… addresses, and on Solana, Stellar and Kaspa, the address itself is the key, so it is public from the start. No publicly known quantum computer can work out a private key from a public one today.",
+  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币（bc1p 开头的地址除外）、以太坊、XRP、波场，第一次转出时公钥才上链；bc1p 地址和 Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
  },
  "ui": {
   "label": {
@@ -701,8 +701,8 @@
       },
       {
        "text": {
-        "en": "One 0x… address is one key on every EVM network: {evm}, and others.",
-        "zh": "同一个 0x… 地址在所有 EVM 网络上是同一把密钥：{evm} 等。"
+        "en": "An ordinary account: one 0x… address is one key on every EVM network: {evm}, and others.",
+        "zh": "普通账户：同一个 0x… 地址在所有 EVM 网络上是同一把密钥：{evm} 等。"
        },
        "src": [
         {
@@ -1901,8 +1901,8 @@
   },
   "ton": {
    "t": {
-    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet.",
-    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。"
+    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, in Gram Wallet or My Wallet. They cannot move or recover coins yet.",
+    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议在 Gram Wallet 或 My Wallet 里给每个账户登记备用密钥；现在还不能靠它转账或找回。"
    },
    "b": {
     "en": "Optional.",
@@ -2073,8 +2073,8 @@
   },
   "etc": {
    "t": {
-    "en": "A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
-    "zh": "第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+    "en": "skinnyCAT, a demo contract, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+    "zh": "演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
    }
   },
   "cro": {

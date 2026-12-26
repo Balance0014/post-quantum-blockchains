@@ -20,7 +20,9 @@ module.exports = defineConfig({
   testDir: '.',
   // against a deployed site only the small live check runs, unless FULL_SHARE=1 (the daily full share walk)
   testMatch: live ? (process.env.FULL_SHARE === '1' ? /(live|share)\.spec\.js$/ : /live\.spec\.js$/) : /\.spec\.js$/,
-  timeout: 90_000,
+  // for a page that hangs, not a measure of speed: the same 312 Firefox tests took 7.3 minutes on one cloud machine and 16.7 on the next
+  // (26 Dec), and 35 tests that usually take 45 to 60 s stood too near 90. How fast a page is: Lighthouse
+  timeout: process.env.CI ? 240_000 : 90_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,
   workers: process.env.CI ? 4 : 2,

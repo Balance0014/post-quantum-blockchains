@@ -1,5 +1,5 @@
 {
- "about": "Ten facts checked by hand against primary sources. scripts/golden.py fails CI if data/chains.json stops stating one of them, and (with --online) if the pinned source no longer shows it. When a fact really changes, update it here in the same pull request, with a new pinned source.",
+ "about": "Ten facts checked against primary sources. scripts/golden.py fails CI if data/chains.json stops stating one of them, and (with --online) if the pinned source no longer shows it. When a fact really changes, update it here in the same pull request, with a new pinned source.",
  "facts": [
   {
    "id": "algorand-v42-falcon",
