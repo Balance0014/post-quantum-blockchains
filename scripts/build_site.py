@@ -653,7 +653,7 @@ TEXT = {
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them',
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signatures and the chains using them',
            'of_title_t': 'Government deadlines'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'Switch to English (EN)', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'EN: Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
            'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',

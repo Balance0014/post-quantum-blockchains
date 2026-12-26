@@ -7639,16 +7639,16 @@ function initSwipeBack() {
     if (x.matches("input, textarea, select, canvas, [role=slider], [contenteditable]") || (x.tagName.toLowerCase() === "svg" && x.getBoundingClientRect().width > 120)) return true;
     const c = getComputedStyle(x); if (/pan-y|none/.test(c.touchAction) || (/auto|scroll/.test(c.overflowX) && x.scrollWidth > x.clientWidth + 1)) return true;
   } return false; };
-  const clear = () => { root.classList.remove("sb-on"); mark.hidden = true; mark.classList.remove("go"); app.style.transform = app.style.transition = ""; };
+  const clear = () => { root.classList.remove("sb-on"); mark.hidden = true; mark.classList.remove("sb-go"); app.style.transform = app.style.transition = ""; };
   let away = false;
   const at = .33;
   dragOff(app, { x: true, k: 2, at, keep: true,
     can: (e) => { const t = e.touches[0]; return !away && t.clientX > 32 && !OVL.cur && !OVL.skip && !PK.cur && !FD.open && !(window.visualViewport && visualViewport.scale > 1.02) && !document.querySelector("dialog[open], [popover]:popover-open") && !own(e.target); },
     start: () => { hidePop(); root.classList.add("sb-on"); mark.hidden = false; },
-    move: (d, s) => { if (s) mark.classList.toggle("go", d > s.size * at); },
+    move: (d, s) => { if (s) mark.classList.toggle("sb-go", d > s.size * at); },
     back: () => setTimeout(() => { if (!away) clear(); }, reduced() ? 0 : 190),
     done: () => {
-      away = true; mark.classList.add("go");
+      away = true; mark.classList.add("sb-go");
       app.style.transition = reduced() ? "none" : "transform 160ms ease-out"; app.style.transform = "translateX(100%)";
       const here = location.pathname; let n = 0;
       /* choices made and sections opened on this page have entries of their own: they are passed over, so one swipe leaves the page */
