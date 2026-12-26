@@ -1860,6 +1860,34 @@ function writeHash(choice) {
   /* only when the address changes (Firefox refuses History calls past 200 in 10 s) */
   if (to && location.hash !== to) setURL(to, choice);
 }
+/* 0.7.43: a finger drags a panel away (x: to the right, else down). It follows the finger and never goes past its place, comes back when let
+   go early or brought back, and is done when let go past o.at of its size or flicked. It starts only once the finger has gone 10 px clearly that way
+   (o.k times more than across), within half a second and with one finger; o.can says whether this touch may drag at all. Nothing is done before the finger lifts */
+function dragOff(el, o) {
+  let s = null;
+  const show = (d, ease) => { el.style.transition = ease && !reduced() ? "transform 180ms ease" : "none"; el.style.transform = d ? (o.x ? `translateX(${d}px)` : `translateY(${d}px)`) : ""; if (o.move) o.move(d, s); };
+  const end = (go) => { const on = s && s.on, d = on ? s.d : 0; if (on && go) { s = null; o.done(d); } else { if (on) { show(0, true); if (o.back) o.back(); } s = null; } };
+  el.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { end(false); return; } s = null; if (!o.can(e)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, on: false, size: o.x ? el.offsetWidth : el.offsetHeight, p: [] }; }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (!s) return;
+    if (e.touches.length > 1) { end(false); return; }
+    const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y, a = o.x ? dx : dy, b = Math.abs(o.x ? dy : dx);
+    if (!s.on) {
+      if (Math.hypot(dx, dy) < 10) return;
+      if (a <= 0 || a < b * (o.k || 1) || e.timeStamp - s.t > 500 || e.cancelable === false || String(getSelection())) { s = null; return; }
+      s.on = true; if (o.start) o.start();
+    }
+    if (e.cancelable) e.preventDefault();
+    s.d = Math.max(0, a); s.p.push([e.timeStamp, a]); while (s.p.length > 1 && e.timeStamp - s.p[0][0] > 100) s.p.shift();
+    show(s.d);
+  }, { passive: false });
+  el.addEventListener("touchend", (e) => {
+    if (!s || !s.on) { s = null; return; }
+    const p = s.p, l = p[p.length - 1], dt = l[0] - p[0][0], v = e.timeStamp - l[0] < 80 && dt > 0 ? (l[1] - p[0][1]) / dt : 0; /* px per ms at the end */
+    end(v > -.2 && s.d > s.size * (o.at || .33) || s.d > 48 && v > .5);
+  });
+  el.addEventListener("touchcancel", () => end(false));
+}
 /* An open overlay (the phone's menu, the filter sheet, the share sheet) takes one history entry while it is open, so Back
    closes it; closed any other way (×, Escape, a tap outside, a link in it) the entry is taken away again with history.back(),
    and a link in it is followed once that has happened, so nothing is left behind. Choices made inside the filter sheet are
@@ -6786,8 +6814,14 @@ const PLACE = (() => {
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* back from the browser's memory nothing is loaded again, so the part above that puts the place back does not run */
   window.addEventListener("pageshow", (e) => { if (!e.persisted) return; clearTimeout(st); const r = (get(KEY) || {})[here()]; if (r) P.restore({ y: r.y, f: r.f, a: r.a || [] }, true); });
+  /* 0.7.43: whether the page before this one is a page of ours (the swipe back goes there; opened from elsewhere it goes to the list). Kept per address, as the
+     language switch stands in for the entry it replaces: opened from a search engine and switched, the page before is still the search engine's */
+  { const IN = "pq-in", all = get(IN) || {}, l = get("pq-in-lang"), k = location.pathname; del("pq-in-lang");
+    let r = ""; try { const u = new URL(document.referrer); if (u.origin === location.origin && u.pathname.startsWith(new URL(D.base, location.href).pathname)) r = u.pathname; } catch (e) { /* opened from nowhere */ }
+    if (!nav || nav.type === "navigate" || !(k in all)) { delete all[k]; all[k] = l && l.to === k && Date.now() - l.at < 60000 ? l.v : r ? 1 : 0; const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]); set(IN, all); }
+    P.inside = () => history.length > 1 && !!(get(IN) || all)[k]; }
   /* the language switch: the other page reads the anchors once it has been drawn */
-  P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
+  P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); set("pq-in-lang", { to, at: Date.now(), v: P.inside() ? 1 : 0 }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
   /* the page the switch opened is the same page with the same choices: it stands for that entry (a choice made on it replaces, as it did) */
   { const v = get("pq-view-lang"); if (v) { del("pq-view-lang"); if (v.to === location.pathname && Date.now() - v.at < 60000 && !(history.state && history.state.pqv)) try { history.replaceState({ pqv: 1 }, "", location.href); } catch (e) { /* refused */ } } }
   /* the first choice on a page, one new entry in its history (setURL): the place being left is saved under its address first, so Back finds it */
@@ -7562,6 +7596,39 @@ function initFind() {
   });
 }
 
+/* 0.7.43: on a phone, a page below another (it says "← All chains" at its top) goes back when it is swiped to the right: to the page before, or to the one its
+   link names when it was opened from elsewhere. The page follows the finger; let go early it comes back. The link stays: the swipe is only a second way.
+   The browser's own swipe from the edge is left alone (nothing here starts within 32 px of it), and so is every place that moves sideways itself */
+function initSwipeBack() {
+  const app = document.getElementById("app"), up = app && app.querySelector(".crumb a[href]"), root = document.documentElement;
+  if (!up || !touchScreen() || !matchMedia("(max-width:640px), (max-height:500px)").matches) return;
+  root.classList.add("sb");
+  const mark = document.createElement("div"); mark.className = "sb-m"; mark.hidden = true; mark.setAttribute("aria-hidden", "true"); mark.textContent = "←"; document.body.appendChild(mark);
+  /* a table, a row of buttons or a chart under the finger that moves sideways, a drawing, a box to type in */
+  const own = (t) => { for (let x = t; x && x !== app; x = x.parentElement) {
+    if (x.matches("input, textarea, select, canvas, [role=slider], [contenteditable]") || (x.tagName.toLowerCase() === "svg" && x.getBoundingClientRect().width > 120)) return true;
+    const c = getComputedStyle(x); if (/pan-y|none/.test(c.touchAction) || (/auto|scroll/.test(c.overflowX) && x.scrollWidth > x.clientWidth + 1)) return true;
+  } return false; };
+  const clear = () => { root.classList.remove("sb-on"); mark.hidden = true; mark.classList.remove("go"); app.style.transform = app.style.transition = ""; };
+  let away = false;
+  const at = .33;
+  dragOff(app, { x: true, k: 2, at,
+    can: (e) => { const t = e.touches[0]; return !away && t.clientX > 32 && !OVL.cur && !OVL.skip && !PK.cur && !FD.open && !(window.visualViewport && visualViewport.scale > 1.02) && !document.querySelector("dialog[open], [popover]:popover-open") && !own(e.target); },
+    start: () => { hidePop(); root.classList.add("sb-on"); mark.hidden = false; },
+    move: (d, s) => { if (s) mark.classList.toggle("go", d > s.size * at); },
+    back: () => setTimeout(() => { if (!away) clear(); }, reduced() ? 0 : 190),
+    done: () => {
+      away = true; mark.classList.add("go");
+      app.style.transition = reduced() ? "none" : "transform 160ms ease-out"; app.style.transform = "translateX(100%)";
+      const here = location.pathname; let n = 0;
+      /* choices made and sections opened on this page have entries of their own: they are passed over, so one swipe leaves the page */
+      const on = () => { if (location.pathname === here && n++ < 30) setTimeout(() => history.back(), 0); };
+      if (PLACE.inside()) { addEventListener("popstate", on); history.back(); } else location.href = up.href;
+      setTimeout(() => { removeEventListener("popstate", on); away = false; clear(); }, 2500); /* the browser refused, or the other page is slow to come: this one is shown again */
+    } });
+  addEventListener("pageshow", (e) => { if (e.persisted) { away = false; clear(); } });
+}
+
 /* ---------- start ---------- */
 ({ views: () => { OUT.views = viewIndex(); }, view: renderView, compare: renderCompare, make: renderMake, fix: renderFix, home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, designer: renderDesigner, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 /* what the share image of the page says, for its alternative text (og:image:alt) */
@@ -7572,6 +7639,7 @@ else { glossify(document.getElementById("app")); initFeel(); initCite(); initSha
 if (!PRE) initErrors();
 if (!PRE && D.doc && D.doc.tool && typeof initAddress === "function") initAddress();
 if (!PRE) initDDSel();
+if (!PRE) initSwipeBack();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
 if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
