@@ -80,7 +80,7 @@ jobs:
   links:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
-    # with the reason. The weekly patrol runs the same check and opens an issue when a link breaks.
+    # with the reason. The daily patrol runs the same check and opens an issue when a link breaks.
     # A block explorer page for readers (network.view_url) that times out or answers 401/403/429/5xx only warns, on a pull request and on main;
     # a 404, a 410 or a host that does not exist still fails. The daily patrol lists such a page in its issue only after a second day in a row.
     runs-on: ubuntu-24.04
@@ -89,19 +89,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # On a pull request only the links it adds or changes are asked for, and they must open. Pushes to main and the weekly patrol have
-      # no base: every link is asked for and every broken one fails.
+      # On a pull request only the links it adds or changes are asked for, and they must open; one that opened on an earlier run of the same
+      # pull request and was taken down since only warns (12-27). Main asks for every link and only warns; the daily patrol opens the issue.
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: ${{ runner.temp }}/links-seen.json
+          key: links-seen-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: links-seen-${{ github.event.pull_request.number }}-
       - name: Every source link opens (a pull request is judged only on the links it adds or changes)
         run: |
           if [ -n "$BASE_SHA" ]; then
             git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            python3 -B scripts/check_links.py --base-rev "$BASE_SHA"
+            python3 -B scripts/check_links.py --base-rev "$BASE_SHA" --seen "$RUNNER_TEMP/links-seen.json"
           else
-            python3 -B scripts/check_links.py
+            python3 -B scripts/check_links.py --warn
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+      - uses: actions/cache/save@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          path: ${{ runner.temp }}/links-seen.json
+          key: links-seen-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: The pinned source of each golden fact still shows it
         run: python3 -B scripts/golden.py --online
         env:
