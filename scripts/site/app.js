@@ -3830,10 +3830,10 @@ function codeHTML(code) {
 const SAME_AS_TYPE = /^(code:(merged|released|public)|mainnet:(live|live on mainnet|released)|testnet:(testnet|live on testnet|running)|proposal:published|wallet:released)$/i;
 const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
 /* in a timeline row the row already says what the source is: the link reads "Source", its full name on hover and read out */
-const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))} ↗</a>`;
+const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))}\u00a0↗</a>`;
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
-const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc"))} · ${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
+const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc"))} · ${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))}\u00a0↗</a>` : "");
 /* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
 const srcShort = (u, brief) => {
@@ -4277,7 +4277,7 @@ const conNote = (c, cls = "upd-con") => c && c.cchk && c.stage === 2 ? `<span cl
 const updCard = (e, o = {}) => {
   const c = e.id && chainById(e.id), S = (e.id && (D.steps || {})[e.id]) || {}, off = e.role === "official", txt = e.x || !c ? e.t : offName(e.t, c); /* no space after Chinese punctuation: the gap before the link is the full stop's (.upd-e), so a link on a line of its own starts at the edge */
   const now = S.s == null ? "" : `<span class="upd-now"><span>${esc(L("upd_now"))}</span>${badge(S.s)}</span>`, con = conNote(S.c ? { stage: S.s, cchk: S.c } : c);
-  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))} ↗</a>` : "";
+  const src = e.url ? `<a class="upd-src" href="${esc(e.url)}" target="_blank" rel="noopener"${e.x ? "" : addrTip(e.url)}>${esc(L(e.x ? "xt_post" : "source"))}\u00a0↗</a>` : "";
   return `<li class="upd ${e.x ? "upd-x" : "upd-p"}${o.cls || ""}"${e.k ? ` id="u-${esc(e.k)}"` : ""}${o.attrs || ""}>
     <div class="upd-h">${c ? chainLink(c, 30, ' class="upd-c"') : `<b class="upd-c"><span class="cic nic" style="--sz:30px" data-l="${e.ids.length}" aria-hidden="true"></span>${esc(L("lp_n")(e.ids.length))}</b>`}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("upd_post"))} · ${esc(L("x_role")[e.role] || L("x_role").community)}</span>` : ""}${o.mv ? `<span class="upd-k upd-mv">${esc(L("upd_mv")(o.mv.from, o.mv.to))}</span>` : ""}${o.type ? `<span class="upd-k">${esc(o.type)}</span>` : ""}</div>
     ${e.x && !off ? `<p class="upd-w"><b>${esc(e.who)}</b>${e.rel && !o.again ? ` · ${esc(PAR(e.rel).trim().replace(/^[（(]|[）)]$/g, ""))}` : ""}</p>` : ""}
