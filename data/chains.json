@@ -19950,7 +19950,7 @@
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
-     "name": "The Sui Foundation puts dates on what is left: the public Slush wallet in January 2027, validators' signatures on blocks and checkpoints in February, and accounts opened with a Google or Apple login in the first quarter.",
+     "name": "The Sui Foundation puts dates on what is left: the public Slush wallet in January 2027, validators' signatures on blocks and checkpoints in February, and accounts that sign in through Google or Apple in the first quarter.",
      "zh": "Sui 基金会给剩下几步定了日期：Slush 钱包正式版2027 年 1 月出；验证者给区块和检查点签的名，2 月换掉；用谷歌、苹果账号登录的账户，第一季度处理。",
      "status": {
       "en": "Plan; the dates are the team's own targets",
@@ -19961,8 +19961,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Sui dated its next quantum-resistant steps: new Slush wallets by default in January 2027, validators' signatures in February.",
-      "zh": "Sui 公布后面几步的日期：Slush 新钱包 1 月起默认抗量子，验证者签名 2 月换掉。"
+      "en": "Sui put dates on its next quantum-resistant steps: its public wallet first, then the signatures of validators.",
+      "zh": "Sui 给后面几步抗量子升级定了日期：先是钱包正式版，再是验证者签名。"
      }
     },
     {
