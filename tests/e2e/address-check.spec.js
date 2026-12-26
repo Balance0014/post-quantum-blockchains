@@ -49,12 +49,14 @@ const headOf = (c) => U.v[PQAddr.words({ chain: asked1(c).chain, type: asked1(c)
 const quick = async (page) => { await page.clock.setFixedTime(new Date()); await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...x) => st(f, ms === 10000 || ms === 1200 ? 5 : ms, ...x); }); }; // after the clock, which brings its own setTimeout
 
 test.describe('The address check', () => {
-  test('Every kind of address gives its result in words, and the address stays in the box', async ({ page, u, lang }) => {
-    test.setTimeout(600000); // one page load for each of the cases: the Firefox runner needs more than four minutes (12-26)
+  // in parts (12-26): one page load for each case, and the Firefox runner needed more than four minutes for all of them in one test
+  const SAID = CASES.filter((x) => !x.expect.k.startsWith('err:')), EACH = 11;
+  for (let part = 0; part * EACH < SAID.length; part++) test(`Every kind of address gives its result in words, and the address stays in the box (part ${part + 1})`, async ({ page, u, lang }) => {
+    test.setTimeout(240000);
     let now = '';
     await quick(page);
     const asked = await answer(page, () => now);
-    for (const c of CASES.filter((x) => !x.expect.k.startsWith('err:'))) {
+    for (const c of SAID.slice(part * EACH, part * EACH + EACH)) {
       now = c.id; asked.length = 0;
       await page.clock.setFixedTime(REC[c.id] ? new Date(REC[c.id].at) : new Date()); // "not visible" needs data that is current: the page's clock stands where the recording was made
       await page.goto(u('quantum-address-check/'));

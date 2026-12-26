@@ -61,8 +61,10 @@ const tag = () => {
   return list;
 };
 
-for (const path of PAGES) {
-  test(`Every kind of button answers on screen: /${path}`, async ({ page, u }) => {
+// the longest pages in two parts (12-26): more than two minutes in one test on the Firefox and Safari runners
+const PARTS = PAGES.flatMap((p) => (['', 'designers/', 'changes/'].includes(p) ? [[p, 0, 2], [p, 1, 2]] : [[p, 0, 1]]));
+for (const [path, part, of] of PARTS) {
+  test(`Every kind of button answers on screen: /${path}${of > 1 ? ` (part ${part + 1} of ${of})` : ''}`, async ({ page, u }) => {
     test.setTimeout(path === 'changes/' ? 300000 : 150000); // the longest page: Safari's engine needed 2.6 minutes for it on the test machine (0.7.32)
     await page.addInitScript(hooks);
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -76,7 +78,7 @@ for (const path of PAGES) {
     const kinds = await open();
     expect(kinds.length, 'the page has controls').toBeGreaterThan(3);
     const silent = [], pressed = [];
-    for (const k of kinds) {
+    for (const k of kinds.filter((x, i) => i % of === part)) {
       const why = EXCEPT.find((re) => re.test(k.key));
       if (k.on) { pressed.push(`${k.label} (already selected)`); continue; }
       const el = page.locator(`[data-e2e-b="${k.i}"]`);
