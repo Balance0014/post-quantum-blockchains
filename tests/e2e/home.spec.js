@@ -916,8 +916,8 @@ test.describe('Phone first', () => {
     await expect(card.locator('.mf-b')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  // 0.7.44: eight and a half: the six stages are a list of rows a finger can press (they were six small numbers side by side)
-  test('The home page is at most eight and a half screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
+  // 0.7.44: 8.6: the news card has its name and the way to the rest on a line of its own, and the six stages are a list of rows a finger can press (they were six small numbers side by side)
+  test('The home page is at most 8.6 screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.reload();
     const r = await page.evaluate(async () => {
@@ -929,8 +929,8 @@ test.describe('Phone first', () => {
       return { before, h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
     expect(r.wide).toBe(false);
-    expect(r.h).toBeLessThanOrEqual(8.5);
-    expect(r.before, 'placeholders of sections not yet drawn keep the page about its real length').toBeLessThanOrEqual(8.5);
+    expect(r.h).toBeLessThanOrEqual(8.6);
+    expect(r.before, 'placeholders of sections not yet drawn keep the page about its real length').toBeLessThanOrEqual(8.6);
   });
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {

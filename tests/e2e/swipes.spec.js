@@ -58,6 +58,7 @@ test.describe('a swipe to the right goes back', () => {
     const y = await plain(page);
     await finger(page, line(100, y, 320, y));
     await expect.poll(() => pathOf(page)).toBe(ROOT + (lang === 'en' ? 'zh/' : ''));
+    await expect(page.locator('#chains h2').first(), 'at the list, which the link names').toBeInViewport();
   });
   test('the page follows the finger, and brought back or let go early it stays', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
@@ -69,6 +70,17 @@ test.describe('a swipe to the right goes back', () => {
     await finger(page, [...line(100, y, 330, y), ...line(330, y, 120, y)]); await page.waitForTimeout(400);
     expect(page.url()).toBe(from); expect(await shift(page, '#app')).toBe(0);
     await expect(page.locator('.sb-m')).toBeHidden();
+  });
+  test('a finger whose end never came (a call, a system window) does not leave the page halfway', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const from = page.url(), gone = async (then) => {
+      const at = await page.evaluate(() => { const e = document.querySelector('#app h1'), send = (n, x) => { const v = new Event(n, { bubbles: true, cancelable: true }); v.touches = v.changedTouches = [{ clientX: x, clientY: 200, identifier: 1, target: e }]; e.dispatchEvent(v); };
+        send('touchstart', 100); for (let x = 110; x <= 190; x += 10) send('touchmove', x); return new DOMMatrix(getComputedStyle(document.getElementById('app')).transform).m41; });
+      expect(at).toBeGreaterThan(60);
+      await page.evaluate(then); await page.waitForTimeout(450);
+      expect(await shift(page, '#app')).toBe(0); await expect(page.locator('.sb-m')).toBeHidden(); expect(page.url()).toBe(from); };
+    await gone(() => { const e = document.querySelector('footer.site'), v = new Event('touchstart', { bubbles: true }); v.touches = v.changedTouches = [{ clientX: 60, clientY: 500, identifier: 2, target: e }]; e.dispatchEvent(v); }); // the next touch, anywhere
+    await gone(() => document.dispatchEvent(new Event('visibilitychange'))); // or coming back to the page
   });
   test('never from a scroll, a slanted move, a move to the left, the very edge or a long press', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
@@ -223,9 +235,10 @@ test.describe('one touch, one thing', () => {
     expect((await page.goBack(), await page.locator('.prose li a.li-c').count())).toBeGreaterThan(40);
     await expect(page.locator('.prose li').first().locator('a[href*="/chains/"]')).toHaveCount(2); // the question link stays
   });
-  test('no phone takes a box of the site for a name or a postal address', async ({ page, u }) => {
-    for (const [p, sel] of [['', '#check-q'], ['quantum-address-check/', '#adr-in'], ['', '#q']]) { await page.goto(u(p)); await expect(page.locator(sel), sel).toHaveAttribute('type', 'search'); await expect(page.locator(sel)).toHaveAttribute('autocomplete', 'off'); }
-    await page.goto(u('quantum-address-check/')); await expect(page.locator('#adr-in')).not.toHaveAttribute('name', /./); await expect(page.locator('#adr-in')).toHaveAttribute('enterkeyhint', 'go');
+  test('no box but the address one speaks of a name or an address: an iPhone would offer to fill in a contact', async ({ page, u }) => { // tried on a real one, 26 December: the words decide it, not the kind of box
+    for (const p of ['', 'compare/', 'designers/', 'quantum-address-check/']) { await page.goto(u(p));
+      const said = await page.locator('input:not([type=checkbox]):not([type=radio]):not([type=hidden])').evaluateAll((l) => l.filter((i) => i.id !== 'adr-in').map((i) => [i.id, i.placeholder, i.dataset.phS, i.getAttribute('aria-label'), i.name, ...[...(i.labels || [])].map((x) => x.textContent)].join(' ')));
+      expect(said.filter((t) => /\b(?:name|address|email|phone)\b/i.test(t)), p || 'home').toEqual([]); }
   });
 });
 

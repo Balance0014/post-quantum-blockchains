@@ -270,11 +270,12 @@ test.describe('Chain pages', () => {
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
   });
 
-  test('"All chains" goes back to the home page', async ({ page, u, secondLanguage }) => {
+  test('"All chains" goes to the list on the home page', async ({ page, u, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u('chains/bitcoin/'));
     await page.locator('.crumb a').click();
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
+    await expect(page.locator('#chains h2').first()).toBeInViewport();
   });
 
   test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u, secondLanguage }) => {

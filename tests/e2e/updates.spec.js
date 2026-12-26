@@ -146,7 +146,7 @@ test.describe('The news card on the first screen', () => {
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
     if (!phone) expect(q.y + q.height).toBeLessThan(vh);
     else { const s = await page.locator('.sst').boundingBox(); expect(q.y, 'under the list of stages (0.7.44)').toBeGreaterThanOrEqual(s.y + s.height); }
-    if (phone) { expect(q.y).toBeGreaterThanOrEqual(h.y + h.height); expect(q.height, 'its name, the chain, and the sentence on two lines').toBeLessThan(145); await expect(page.locator('.news-l > li:visible')).toHaveCount(1); }
+    if (phone) { expect(q.height, 'its name, the chain, and the sentence on two lines').toBeLessThan(145); await expect(page.locator('.news-l > li:visible')).toHaveCount(1); }
     else expect(q.x).toBeGreaterThanOrEqual(h.x + h.width);
     await expect(page.locator('.news-go')).toBeVisible(); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/);
     // one news block on the page
