@@ -3,8 +3,8 @@
  "kind": "corrections",
  "version": "0.7.45",
  "title": {
-  "en": "Published counts of exposed coins, and two missed items: {n} chains",
-  "zh": "补上已发表的公钥暴露统计和两处漏收：{n} 条链"
+  "en": "Published counts of exposed coins, two missed items and clearer wording: {n} chains",
+  "zh": "补上已发表的公钥暴露统计、两处漏收，并改准几句话：{n} 条链"
  },
  "about": "A search for published counts of coins behind exposed public keys, and a second read of eight pages by a model that had taken no part in writing them. Each point below was then opened at its source once more. Not written by the patrol.",
  "chains": [
@@ -145,6 +145,34 @@
      "field": "data",
      "en": "The advice for holders now says, next to how to add a key, that Top Level Accounts cannot. It stood in another section.",
      "zh": "「持币人要做什么」里，在怎么加密钥的旁边写明顶级名称账户加不了。此前写在别的栏里。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "We had written that every transfer is signed with Rainbow by default. That is the default for new keys; keys with older parameters are still accepted. The stage does not change.",
+     "zh": "此前写的是每笔转账默认用 Rainbow 签名；其实是新密钥默认用它，旧参数的密钥仍被接受。阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "which signatures mainnet accepts",
+    "zh": "主网接受哪几种签名"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The stage sentence now names the signatures a spend needs. We had written only that classical outputs are rejected. The stage does not change.",
+     "zh": "阶段依据那句写明花费要哪几种签名。此前只写了拒绝经典输出。阶段不变。"
     }
    ]
   }

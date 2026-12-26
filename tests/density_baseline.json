@@ -610,7 +610,7 @@
  },
  "en /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 27,
   "long": 3,
   "phrases": 4,
   "repeated": 0,
@@ -700,7 +700,7 @@
   "chips_card": 0,
   "ext_links": 44,
   "long": 4,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 1,
   "src_alone": 3
  },
@@ -1682,9 +1682,9 @@
  },
  "zh /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 27,
   "long": 3,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
