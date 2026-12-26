@@ -4591,8 +4591,8 @@
     },
     {
      "field": "burn",
-     "url": "https://docs.waves.tech/en/blockchain/node",
-     "quote": "The node receives 40% of the total fees for transactions in the current block and 60% of the total fees"
+     "url": "https://docs.waves.tech/en/blockchain/token/",
+     "quote": "It is impossible to burning WAVES"
     }
    ],
    "total_supply_coingecko": null

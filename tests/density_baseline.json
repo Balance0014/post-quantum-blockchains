@@ -924,7 +924,7 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 3,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1123,7 +1123,7 @@
  "zh /chains/algorand/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 6,
+  "long": 7,
   "phrases": 19,
   "repeated": 0,
   "src_alone": 3
@@ -1356,7 +1356,7 @@
   "chips_card": 0,
   "ext_links": 17,
   "long": 2,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1996,7 +1996,7 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 6,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },

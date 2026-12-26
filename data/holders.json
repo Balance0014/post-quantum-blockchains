@@ -549,8 +549,8 @@
    "zh": "关注计划 1 月发布的主网版本，它会带来 ML-DSA 和 Falcon-512 账户。"
   },
   "action": {
-   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519.",
-   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。"
+   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. Using a Ledger? Pera advises against rekeying: the phone would sign in its place.",
+   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。用 Ledger 的不适合换：Pera 提醒，换了以后由手机签名，Ledger 不再保护这个账户。"
   },
   "stage": 4,
   "answer": {
@@ -2767,7 +2767,7 @@
   "stage": 0,
   "answer": {
    "en": "Today's network has no published post-quantum plan; the plan announced is for ASI Chain, a future chain.",
-   "zh": "现有网络没有公布抗量子计划；公布的计划针对还没上线的 ASI Chain。"
+   "zh": "现有网络没有公布抗量子计划；公布的计划针对主网还没上线的 ASI Chain。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3632,17 +3632,17 @@
    "zh": "主网还没有抗量子签名：账户用 Curve25519 签名，以太坊式交易用 secp256k1。"
   },
   "signal": {
-   "en": "Feature 27 switched on in Testnet, then a mainnet release that carries it and a vote by block producers.",
-   "zh": "Testnet 启用第 27 号功能，之后发布带这项功能的主网版本，再由出块节点投票通过。"
+   "en": "Feature 27 switched on in Testnet, where anyone can try it, then a mainnet release that carries it and a vote by block producers.",
+   "zh": "先在 Testnet 启用第 27 号功能，让谁都能试；之后发布带这项功能的主网版本，再由出块节点投票通过。"
   },
   "action": {
-   "en": "Nothing to do now. To try it you need developer tools and Stagenet test WAVES.",
-   "zh": "现在什么都不用做。要试用，得有开发者工具和 Stagenet 测试 WAVES。"
+   "en": "Nothing to do now. Mainnet has no post-quantum option.",
+   "zh": "现在什么都不用做，主网还没有抗量子选项。"
   },
-  "stage": 3,
+  "stage": 1,
   "answer": {
-   "en": "ML-DSA works only on the Stagenet test network, through an account script; mainnet does not have it.",
-   "zh": "ML-DSA 只能在测试网 Stagenet 上靠账户脚本使用，主网没有。"
+   "en": "Mainnet has no ML-DSA yet; the code is on only in the experimental Stagenet.",
+   "zh": "主网还没有 ML-DSA，代码只在实验网 Stagenet 启用。"
   },
   "signs": {
    "en": "Curve25519; secp256k1 for Ethereum-style transactions",
@@ -3721,8 +3721,8 @@
    "zh": "在 leanSPHINCS 和 SHRINCS 中选定一种、核心开发者公开代码、提案合并进 ergoplatform/eips。"
   },
   "action": {
-   "en": "There is no official post-quantum step to take now. Community contributors have published hash-based vault scripts that need no fork; they are experimental.",
-   "zh": "目前没有官方的抗量子操作可做。社区贡献者发布过不需要分叉的哈希签名金库脚本，还在实验阶段。"
+   "en": "There is no official post-quantum step to take now. Community contributors have published hash-based vault scripts that need no fork; they are experimental and have no audit.",
+   "zh": "目前没有官方的抗量子操作可做。社区贡献者发布过不需要分叉的哈希签名金库脚本，还在实验阶段，也没有审计。"
   },
   "stage": 1,
   "answer": {

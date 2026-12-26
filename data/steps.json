@@ -2697,14 +2697,6 @@
    }
   },
   "waves": {
-   "path": {
-    "1": {
-     "date": "2026-12-08",
-     "url": "https://github.com/wavesplatform/Waves/pull/4169",
-     "en": "A Waves developer opened and merged code that lets account scripts check ML-DSA signatures.",
-     "zh": "Waves 开发者提交并合并代码，让账户脚本能验证 ML-DSA 签名。"
-    }
-   },
    "now": {
     "date": "2026-12-25",
     "url": "https://nodes-stagenet.wavesnodes.com/activation/status",
@@ -2712,8 +2704,8 @@
     "zh": "账户脚本能要求 ML-DSA 签名，只限 Waves 的公开实验测试网 Stagenet。"
    },
    "need": {
-    "en": "A mainnet release with feature 27, then approval in a vote by block producers",
-    "zh": "带第 27 号功能的主网版本发布，再经出块节点投票通过"
+    "en": "A technical specification from the Waves team, or ML-DSA transfers on a test network where anyone can get coins",
+    "zh": "Waves 团队发布技术规范，或在谁都能领币的测试网上用 ML-DSA 转账"
    },
    "code": {
     "state": "running_testnet",
