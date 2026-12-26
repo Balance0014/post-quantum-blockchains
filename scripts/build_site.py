@@ -1445,7 +1445,10 @@ def chain_desc(v, lang, card):
     if s < 4:
         none = '主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.'
         now = next((t for k, t in v['sigi'][lang] if k == SGL.LABEL['classic'][0 if zh else 1]), '')  # what accounts sign with today, in the page's words
-        more = [none] + ([f'账户现用 {now}。' if zh else f'Accounts sign with {now}.'] if now else [])
+        now = [now, re.sub(r'\s*[(（][^)）]*[)）]', '', now)]  # whole, or without the curves where the whole has no room
+        ways = [f'账户现用 {x}。' for x in now] if zh else [f'{w} {x}.' for x in now for w in ('Accounts sign with', 'Signed with')]
+        room = DESC_MAX[lang] - len(out) - len(none) - 2 * len(gap)
+        more = [none] + ([next((t for t in ways if len(t) <= room), ways[-1])] if now[0] else [])
     else:
         live = by('default', 'selectable')
         proof, xs = all(r.get('family') == 'notsig' for r in live), SGL.names(live, lang)
