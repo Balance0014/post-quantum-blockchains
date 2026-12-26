@@ -51,9 +51,9 @@
      "zh": "最新一步改为这个金库服务。"
     },
     {
-     "field": "action",
-     "en": "The answer on what holders do later now names PQB too.",
-     "zh": "「以后要做什么」那格也写上 PQB。"
+     "field": "note",
+     "en": "The answer on what holders do later no longer names two experiments as if they were all; the timeline lists each.",
+     "zh": "「以后要做什么」那格不再只点名两种试验；有哪些看时间线。"
     }
    ]
   },
@@ -402,7 +402,7 @@
    "chain": "fetch-ai",
    "short": {
     "en": "the plan for ASI Chain added",
-    "zh": "补上 ASI Chain 的计划"
+    "zh": "补上 ASI Chain 上线计划"
    },
    "items": [
     {

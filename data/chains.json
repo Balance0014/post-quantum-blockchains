@@ -36946,7 +36946,7 @@
    "latest_step": {
     "date": "2026-12-21",
     "text": "The ASI Alliance, whose token is FET, publishes a design for ASI Chain, a new chain that has not launched: ML-DSA signatures from its first block, no schedule given. Fetch.ai's present chain is not part of it.",
-    "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：从第一个区块起用 ML-DSA 签名，时间表没有公开。这条链还没上线；Fetch.ai 现有的链不在其中。",
+    "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：签名从第一个区块起就用 ML-DSA；没给时间表。新链还没上线，和 FET 现在所在的链是两条。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -36960,7 +36960,7 @@
      "type": "research",
      "grade": "official",
      "name": "The ASI Alliance, whose token is FET, publishes a design for ASI Chain, a new chain that has not launched: ML-DSA signatures from its first block, no schedule given. Fetch.ai's present chain is not part of it.",
-     "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：从第一个区块起用 ML-DSA 签名，时间表没有公开。这条链还没上线；Fetch.ai 现有的链不在其中。",
+     "zh": "FET 所属的 ASI 联盟公布新链 ASI Chain 的设计：签名从第一个区块起就用 ML-DSA；没给时间表。新链还没上线，和 FET 现在所在的链是两条。",
      "status": {
       "en": "Plan for another chain; the stage stays 0",
       "zh": "另一条链的计划；阶段仍为 0"
