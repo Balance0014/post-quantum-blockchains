@@ -3,10 +3,10 @@
  "kind": "corrections",
  "version": "0.7.44",
  "title": {
-  "en": "Corrections after rereading 30 pages and checking wallet guides: {n} chains",
-  "zh": "重读 30 条链、核对官方钱包说明后的更正：{n} 条链"
+  "en": "Corrections after rereading 60 pages and checking wallet guides: {n} chains",
+  "zh": "重读 60 条链、核对官方钱包说明后的更正：{n} 条链"
  },
- "about": "30 more chain pages were reread against their sources by models that had taken no part in writing them; for the other chains where holders can already use post-quantum signatures, the official wallet and backup guides were checked for warnings we had left out. Each point below was then opened at its source once more. Not written by the patrol.",
+ "about": "60 more chain pages were reread against their sources by models that had taken no part in writing them; for the other chains where holders can already use post-quantum signatures, the official wallet and backup guides were checked for warnings we had left out. Each point below was then opened at its source once more. Not written by the patrol.",
  "chains": [
   {
    "chain": "bittensor",
@@ -85,6 +85,11 @@
      "field": "data",
      "en": "The proposal to pause Sapling withdrawals on 12 January 2027 says the pause could come sooner if attacks improve. We had given only the date.",
      "zh": "提案写明，攻击手段有进展时，Sapling 转出可能早于 2027-01-12 暂停。此前只写了日期。"
+    },
+    {
+     "field": "stage",
+     "en": "Since NU8 no new ZEC can enter the Sapling pool. We had written that older addresses are unchanged. The stage does not change.",
+     "zh": "NU8 之后，Sapling 池不能再转入。此前写的是原有地址不变。阶段不变。"
     }
    ]
   },
@@ -118,6 +123,11 @@
      "field": "timeline",
      "en": "Two entries now also name the hybrid trial with Project Eleven and the drill that switches off old signatures.",
      "zh": "两条进展补上：与 Project Eleven 做的混合签名试验，以及停用旧签名的演练。"
+    },
+    {
+     "field": "data",
+     "en": "After a move to a new key, the old master key still works until it is disabled. We had not said so.",
+     "zh": "换了新密钥以后，旧的主密钥没停用就仍然有效。此前没有写。"
     }
    ]
   },
@@ -251,6 +261,11 @@
      "field": "timeline",
      "en": "The 4 December entry now says that the Thruput preview accepts ML-DSA-65 as an account signer.",
      "zh": "12 月 4 日那条补上：Thruput 预览版能用 ML-DSA-65 作账户签名者。"
+    },
+    {
+     "field": "data",
+     "en": "A lost ML-DSA key of a contract account cannot be recovered by Stellar. We had not said so.",
+     "zh": "合约账户的 ML-DSA 密钥丢了，Stellar 没法帮忙找回。此前没有写。"
     }
    ]
   },
@@ -265,6 +280,11 @@
      "field": "timeline",
      "en": "The Foundation's roadmap page puts Izar, the upgrade with post-quantum consensus, in Q1/Q2 2027. We had written no date.",
      "zh": "基金会的路线图页把 Izar（含抗量子共识的升级）排在 2027 年 Q1/Q2。此前写的是没有日期。"
+    },
+    {
+     "field": "timeline",
+     "en": "orb-devnet-0 added: since 17 December its validators sign with leanXMSS.",
+     "zh": "补上 orb-devnet-0：12 月 17 日起，上面的验证者用 leanXMSS 签名。"
     }
    ]
   },
@@ -307,6 +327,11 @@
      "field": "timeline",
      "en": "The pull request of 22 December that would add ML-DSA-65 to the Nile testnet added.",
      "zh": "补上 12 月 22 日的 PR，它要给 Nile 测试网加入 ML-DSA-65。"
+    },
+    {
+     "field": "data",
+     "en": "Contracts that check off-chain signatures would still accept the old key. We had not said so.",
+     "zh": "自己核对链下签名的合约仍会认旧密钥。此前没有写。"
     }
    ]
   },
@@ -489,6 +514,26 @@
      "field": "data",
      "en": "A solo miner's rewards belong to a key file of the node, not to the wallet's phrase. We had not said so.",
      "zh": "单独挖矿挖到的币，归节点的密钥文件管，不归钱包的助记词管。此前没有写。"
+    },
+    {
+     "field": "data",
+     "en": "Coins sent to a WOTS address that has already been spent from are lost, so pool payouts need an MSS address. We had not said so.",
+     "zh": "WOTS 地址花过一次后，再转进来的币取不出来，所以矿池收款要用 MSS 地址。此前没有写。"
+    },
+    {
+     "field": "data",
+     "en": "Release 7.0.0 credits an external audit but links no report. We had written that no audit was found.",
+     "zh": "7.0.0 版的说明提到外部审计，但没给报告。此前写的是没找到审计。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 November 2026.",
+     "zh": "现为 2026-11-30。"
+    },
+    {
+     "field": "timeline",
+     "en": "Release 7.0.0 of 30 November 2026 added.",
+     "zh": "补上 2026-11-30 的 7.0.0 版。"
     }
    ]
   },
@@ -615,6 +660,200 @@
      "field": "data",
      "en": "Only wallets from release 1.2.0 on can pay a neb1q address. We had not said so.",
      "zh": "只有 1.2.0 及以后版本的钱包能往 neb1q 地址付款。此前没有写。"
+    },
+    {
+     "field": "data",
+     "en": "The wallet file and its password cannot be recovered, and the attach command publishes the Ed25519 key. We had said neither.",
+     "zh": "钱包文件和密码丢了找不回来，「attach」命令会公开 Ed25519 密钥。此前都没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "the version mainnet runs",
+    "zh": "主网在跑的版本"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Mainnet runs a hotfix whose source code is not public yet. We had not said so.",
+     "zh": "主网在跑的热修版还没有公开源码。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "the version mainnet runs",
+    "zh": "主网在跑的版本"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The source code of version 1.21.1, which mainnet runs, is not public. We had not said so.",
+     "zh": "主网在跑的 1.21.1 版没有公开源码。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "the version mainnet runs",
+    "zh": "主网在跑的版本"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The source code of version 3.22, which mainnet runs, is not public yet. We had not said so.",
+     "zh": "主网在跑的 3.22 版还没有公开源码。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "back up the new key",
+    "zh": "备份新密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Before an in-place upgrade, the new key has to be backed up: the old one no longer controls the account afterwards. We had not said so.",
+     "zh": "原地升级前要先备份新密钥：升级后旧密钥就管不了账户了。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-privacy",
+   "short": {
+    "en": "a mandatory fix and a layer 2",
+    "zh": "一次强制更新和一个二层"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The mandatory Triton VM fix of 21 January 2026 added.",
+     "zh": "补上 2026-01-21 修补 Triton VM 漏洞的强制更新。"
+    },
+    {
+     "field": "note",
+     "en": "The Leviathan layer 2 testnet, whose wallet signs with Falcon-512, added.",
+     "zh": "补上二层 Leviathan 的测试网，它的钱包用 Falcon-512 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "backup, first payment and slow blocks",
+    "zh": "备份、第一笔付款和出块变慢"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Wallet files should be backed up before the upgrade to 1.0.3. We had not said so.",
+     "zh": "升级到 1.0.3 之前要备份钱包文件。此前没有写。"
+    },
+    {
+     "field": "timeline",
+     "en": "The first P2QR payment on mainnet, in block 283, added.",
+     "zh": "补上主网第 283 个区块里的第一笔 P2QR 付款。"
+    },
+    {
+     "field": "data",
+     "en": "In October 2026 only two blocks came in about 33 hours; the listing note now says so.",
+     "zh": "2026 年 10 月有约 33 小时只出了两个区块，收录说明里补上了。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "official test wallets",
+    "zh": "官方测试钱包"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The official web wallet and Chrome extension sign with ML-DSA-44 on the testnet. We had not said so.",
+     "zh": "官方网页钱包和 Chrome 扩展在测试网上用 ML-DSA-44 签名。此前没有写。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 October 2026.",
+     "zh": "现为 2026-10-29。"
+    },
+    {
+     "field": "timeline",
+     "en": "The testnet restart of 29 October 2026 added.",
+     "zh": "补上 2026-10-29 的测试网重启。"
+    }
+   ]
+  },
+  {
+   "chain": "rime-network",
+   "short": {
+    "en": "the desktop wallet",
+    "zh": "桌面钱包"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 16 December 2026.",
+     "zh": "现为 2026-12-16。"
+    },
+    {
+     "field": "timeline",
+     "en": "The desktop wallet released on 16 December 2026 added.",
+     "zh": "补上 2026-12-16 发布的桌面钱包。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "which signatures a payment needs",
+    "zh": "花费要哪几种签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A normal payment needs both an ML-DSA-44 and a Schnorr signature; SLH-DSA is only for recovery. We had written ML-DSA-44 or SLH-DSA.",
+     "zh": "平常花费要 ML-DSA-44 和 Schnorr 两个签名都有，SLH-DSA 只用于恢复。此前写成 ML-DSA-44 或 SLH-DSA。"
+    },
+    {
+     "field": "timeline",
+     "en": "Release v0.3.0 of 17 November 2026, which prepares the public testnet, added.",
+     "zh": "补上 2026-11-17 为公开测试网做准备的 v0.3.0。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "accounts that cannot add a key",
+    "zh": "加不了密钥的账户"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Top Level Accounts cannot add keys. We had written that any account can add an ML-DSA-65 key. The stage does not change.",
+     "zh": "顶级名称账户不能添加密钥。此前写的是任何账户都能添加 ML-DSA-65 密钥。阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "the recovery phrase",
+    "zh": "助记词"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The same recovery phrase can also give an ML-DSA-65 key, at a different address. We had not said so.",
+     "zh": "同一份助记词也能生成 ML-DSA-65 密钥，对应另一个地址。此前没有写。"
     }
    ]
   }

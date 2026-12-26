@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.44 — December 26, 2026
 
-Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty chains were read again against their sources: 151 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty-six chains were corrected after another reading of their sources: 179 corrections, each with its source on the page of corrections. No chain already listed changes stage.
 
 **The first screen of a phone**
 
@@ -34,7 +34,7 @@ Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are 
 - DigiByte has a draft plan and a research blueprint. A core developer of Ergo proposed a hash-based signature. Neither has code for its main network.
 - Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code, LMEOW because its mainnet is three days old.
 - Several pages now say what a holder can lose by switching too early or without a new backup, among them Nexus, ZETAPHY, Splendor Quantum, Algorand, Aptos and NEAR.
-- Sixteen pages say more about what a backup brings back and what it does not. Bittensor's says never to attach a key to a multisig's own address, and Zcash's that the pause of Sapling withdrawals may come sooner than 12 January 2027.
+- Eighteen pages say more about what a backup brings back and what it does not. Bittensor's says never to attach a key to a multisig's own address, and Zcash's that the pause of Sapling withdrawals may come sooner than 12 January 2027.
 - QuantumCoin's page said the reverse of how its two signatures protect an account: both must be broken to forge a transfer.
 
 **Authorities**

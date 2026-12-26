@@ -51,7 +51,7 @@
  "en /chains/algorand/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 6,
+  "long": 8,
   "phrases": 8,
   "repeated": 1,
   "src_alone": 3
@@ -131,7 +131,7 @@
  "en /chains/bittensor/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 10,
+  "long": 11,
   "phrases": 8,
   "repeated": 1,
   "src_alone": 3
@@ -346,7 +346,7 @@
  },
  "en /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 17,
   "long": 3,
   "phrases": 1,
   "repeated": 0,
@@ -411,8 +411,8 @@
  "en /chains/kvanta5/": {
   "chips_card": 0,
   "ext_links": 20,
-  "long": 2,
-  "phrases": 3,
+  "long": 3,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 3
  },
@@ -451,8 +451,8 @@
  "en /chains/midstate/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 5,
-  "phrases": 0,
+  "long": 6,
+  "phrases": 1,
   "repeated": 1,
   "src_alone": 3
  },
@@ -530,7 +530,7 @@
  },
  "en /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 3,
   "phrases": 1,
   "repeated": 1,
@@ -706,9 +706,9 @@
  },
  "en /chains/retium/": {
   "chips_card": 0,
-  "ext_links": 14,
-  "long": 2,
-  "phrases": 2,
+  "ext_links": 15,
+  "long": 3,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 2
  },
@@ -787,7 +787,7 @@
  "en /chains/starknet/": {
   "chips_card": 0,
   "ext_links": 45,
-  "long": 7,
+  "long": 8,
   "phrases": 9,
   "repeated": 1,
   "src_alone": 3
@@ -803,7 +803,7 @@
  "en /chains/sui/": {
   "chips_card": 0,
   "ext_links": 39,
-  "long": 4,
+  "long": 5,
   "phrases": 3,
   "repeated": 2,
   "src_alone": 3
@@ -914,7 +914,7 @@
  },
  "en /chains/xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 36,
+  "ext_links": 37,
   "long": 6,
   "phrases": 6,
   "repeated": 0,
@@ -1131,7 +1131,7 @@
  "zh /chains/aptos/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 6,
+  "long": 7,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 3
@@ -1203,7 +1203,7 @@
  "zh /chains/bittensor/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 8,
+  "long": 9,
   "phrases": 17,
   "repeated": 1,
   "src_alone": 3
@@ -1418,7 +1418,7 @@
  },
  "zh /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 17,
   "long": 3,
   "phrases": 4,
   "repeated": 0,
@@ -1484,7 +1484,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 2,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1523,8 +1523,8 @@
  "zh /chains/midstate/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 6,
-  "phrases": 1,
+  "long": 7,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1579,7 +1579,7 @@
  "zh /chains/near/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 5,
+  "long": 6,
   "phrases": 13,
   "repeated": 0,
   "src_alone": 3
@@ -1602,9 +1602,9 @@
  },
  "zh /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 26,
-  "long": 3,
-  "phrases": 8,
+  "ext_links": 27,
+  "long": 4,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
@@ -1778,9 +1778,9 @@
  },
  "zh /chains/retium/": {
   "chips_card": 0,
-  "ext_links": 14,
-  "long": 3,
-  "phrases": 2,
+  "ext_links": 15,
+  "long": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1867,7 +1867,7 @@
  "zh /chains/stellar/": {
   "chips_card": 0,
   "ext_links": 41,
-  "long": 6,
+  "long": 7,
   "phrases": 19,
   "repeated": 0,
   "src_alone": 3
@@ -1875,7 +1875,7 @@
  "zh /chains/sui/": {
   "chips_card": 0,
   "ext_links": 39,
-  "long": 6,
+  "long": 7,
   "phrases": 13,
   "repeated": 0,
   "src_alone": 3
@@ -1986,7 +1986,7 @@
  },
  "zh /chains/xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 36,
+  "ext_links": 37,
   "long": 6,
   "phrases": 13,
   "repeated": 0,

@@ -115,8 +115,8 @@
    "zh": "关注 1 月的详细路线图、算法的选定，之后出现主网验证者可以投票的修正案。"
   },
   "action": {
-   "en": "Nothing to do now. The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds.",
-   "zh": "现在什么都不用做。XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。"
+   "en": "Nothing to do now. The XRPL Foundation says you can move to a new key and keep your address when it's time, and that nobody from the Foundation, Ripple or a wallet will ask you to migrate funds. When that time comes, the old master key also has to be disabled: until then it can still move the funds.",
+   "zh": "现在什么都不用做。XRPL 基金会说，到时可以换新密钥、地址不变；基金会、Ripple、钱包方都不会要你迁移资产。到那时，还要把旧的主密钥停用；没停用之前，它仍能转走资产。"
   },
   "stage": 3,
   "answer": {
@@ -212,8 +212,8 @@
    },
    {
     "k": "enough",
-    "en": "No, says the draft: the old key must also lose the power to sign alone.",
-    "zh": "不够。草案写明，还要让旧密钥不能再单独签名。",
+    "en": "No, says the draft: the old key must also lose the power to sign alone. Contracts that check off-chain signatures (ecrecover) would still accept the old key.",
+    "zh": "不够。草案写明，还要让旧密钥不能再单独签名。有些合约自己核对链下签名，它们仍会认旧密钥。",
     "src": [
      {
       "url": "https://github.com/tronprotocol/tips/issues/899",
@@ -526,8 +526,8 @@
    "zh": "这些账户类中有公开的审计报告、OpenZeppelin 的 Falcon-512 账户结束预发布，以及 StarkWare 定在 2027 年全部改为抗量子的目标。"
   },
   "action": {
-   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place an upgradable OpenZeppelin account or one made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Accounts from Argent or Braavos cannot be upgraded where they are: they stay classical until you move the funds.",
-   "zh": "选用方式是部署抗量子账户并把资金转过去，或把可升级的 OpenZeppelin 账户、Bramble 里新建的账户原地升级（Bramble 自己写着先别用于主网资金）；都没有公开审计。Argent、Braavos 的账户不能原地升级，转走资金前仍用传统密钥。"
+   "en": "Opting in means deploying a post-quantum account and moving funds to it, or upgrading in place an upgradable OpenZeppelin account or one made in Bramble (its docs say not for mainnet funds yet); none has a published audit. Accounts from Argent or Braavos cannot be upgraded where they are: they stay classical until you move the funds. Before an in-place upgrade, back up the new key: afterwards the old one no longer controls the account.",
+   "zh": "选用方式是部署抗量子账户并把资金转过去，或把可升级的 OpenZeppelin 账户、Bramble 里新建的账户原地升级（Bramble 自己写着先别用于主网资金）；都没有公开审计。Argent、Braavos 的账户不能原地升级，转走资金前仍用传统密钥。原地升级前，先备份好新生成的密钥：升级后，旧密钥就管不了这个账户了。"
   },
   "stage": 4,
   "answer": {
@@ -549,8 +549,8 @@
    "zh": "关注计划 1 月发布的主网版本，它会带来 ML-DSA 和 Falcon-512 账户。"
   },
   "action": {
-   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the phone would sign in its place. Do not close out a rekeyed account: closing erases the change. If the address is funded again, the old Ed25519 key controls it.",
-   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词；每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由手机签名，Ledger 不再保护这个账户。换过密钥的账户不要清空关闭：一关闭，换密钥的记录就没了。以后再往这个地址转钱，又由原来的 Ed25519 密钥控制。"
+   "en": "Switching is optional and possible now: move ALGO to a Falcon-1024 account, or rekey your account to Falcon. If you do nothing, it stays on Ed25519. After rekeying, your old recovery phrase can no longer sign, so back up the new account's 25 words. Keep the old phrase too: if the account is ever closed and then funded again, the original Ed25519 key controls it. A payment costs at least 0.003 ALGO instead of 0.001, and some apps may not work with it yet. Using a Ledger? Pera advises against rekeying: the new Falcon account signs instead, so the Ledger no longer protects it.",
+   "zh": "想用抗量子签名，现在就能开启：把 ALGO 转到 Falcon-1024 账户，或把账户的签名密钥换成 Falcon。不开启，账户仍用 Ed25519。换了以后，原来的助记词不能再签名，要备份新账户的 25 个词。旧助记词也别扔：账户要是关闭了、以后又有币转进来，控制权会回到原来的 Ed25519 密钥。每笔手续费最低 0.003 ALGO（原来 0.001），有些应用可能还用不了。用 Ledger 的不适合换：Pera 提醒，换了以后由新的 Falcon 账户签名，Ledger 不再保护这个账户。"
   },
   "stage": 4,
   "answer": {
@@ -1310,8 +1310,8 @@
    "zh": "为普通账户（以 G 开头的地址）加入抗量子签名者类型的 CAP，以及为此铺路的签名格式讨论 #2057。"
   },
   "action": {
-   "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit.",
-   "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。"
+   "en": "An ordinary account cannot add a post-quantum signer yet. A contract account is a new address starting with C: you move your balance there, and some services do not support it yet. First check the wallet has had an outside audit. Back up the new ML-DSA key separately: Stellar says it cannot recover a lost one.",
+   "zh": "普通账户暂时还加不了抗量子签名者。改用合约账户要换 C 开头的新地址、把余额转过去，有些服务还不支持这种地址；先看钱包有没有经过外部审计。新的 ML-DSA 密钥要单独备份：Stellar 说，丢了它没法帮你找回。"
   },
   "stage": 2,
   "answer": {
@@ -1408,8 +1408,8 @@
    "zh": "Slush 钱包的正式版，计划 2027 年 1 月发布，受支持类型的新钱包默认用抗量子地址。"
   },
   "action": {
-   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first.",
-   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。"
+   "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases. Ledger's Sui app and the YubiKey signer cannot use ML-DSA-65 yet; check your tools first. Keep your recovery phrase: an ML-DSA-65 key can come from the same phrase, but at a different address.",
+   "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。Ledger 上的 Sui 应用和 YubiKey 还不能用 ML-DSA-65 签名，换之前先确认工具支持。助记词要留好：同一份助记词也能生成 ML-DSA-65 密钥，只是对应另一个地址。"
   },
   "stage": 4,
   "answer": {
@@ -1512,8 +1512,8 @@
    "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
-   "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still switch the account to a new key with a proof from your recovery phrase and keep the address.",
-   "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可凭助记词生成的证明给账户换上新密钥，地址不变。"
+   "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it; note its signature type and mode, because the phrase alone opens a different account under another. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still move the account to a new key at the same address, with a proof made from your recovery phrase or btcli wallet file. By default that new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
+   "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可用助记词或 btcli 钱包文件生成证明，给账户换上新密钥，地址不变。默认换上的是一把会轮换的传统密钥，不抗量子；要抗量子，得另选 ML-DSA-65。"
   },
   "stage": 4,
   "answer": {
@@ -2147,8 +2147,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts SLH-DSA keys and the Petra Mobile wallet documents them; the default is classical.",
-   "zh": "主网接受 SLH-DSA 密钥，Petra 手机钱包写明支持；默认仍是传统密钥。"
+   "en": "Mainnet accepts SLH-DSA keys; we confirmed only a developer kit (SDK), not a wallet. The default is classical.",
+   "zh": "主网接受 SLH-DSA 密钥；只核实到开发工具（SDK），没核实到能用的钱包。"
   },
   "signs": {
    "en": "Classical keys by default; SLH-DSA-SHA2-128s if you switch",
@@ -2807,8 +2807,8 @@
    "zh": "关注独立审计，以及共识是否不再接受 P2SH 里的传统脚本。"
   },
   "action": {
-   "en": "Nothing to move: the wallet makes only P2QR addresses.",
-   "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。"
+   "en": "Nothing to move: the wallet makes only P2QR addresses. Back up your wallet files before upgrading to 1.0.3, which converts older key records when it opens them.",
+   "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。升级到 1.0.3 前先备份钱包文件，它打开旧钱包时会转换里面的密钥记录。"
   },
   "stage": 5,
   "answer": {
@@ -2868,8 +2868,8 @@
  },
  "retium": {
   "today": {
-   "en": "No mainnet yet. The official SDK signs only with ML-DSA-44; the node code is not public.",
-   "zh": "尚无主网。官方 SDK 只用 ML-DSA-44 签名；节点代码不公开。"
+   "en": "No mainnet yet. The project says its web wallet and Chrome extension sign with ML-DSA-44 on the public testnet; the node code is not public.",
+   "zh": "尚无主网。项目称，公开测试网的官方网页钱包和 Chrome 扩展用 ML-DSA-44 签名；节点代码不公开。"
   },
   "signal": {
    "en": "Watch for published node code and a mainnet launch.",
@@ -2991,8 +2991,8 @@
    "zh": "关注治理是否定下冻结未更换账户的区块（2026-12-26 还没有定）、验证者是否多于项目方自己的 1 个，以及外部审计。"
   },
   "action": {
-   "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Move cw20 tokens out before locking. Coins under unlocked secp256k1 accounts stay exposed.",
-   "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。cw20 代币要在上锁前先转走。没加锁的 secp256k1 账户里的币仍暴露。"
+   "en": "To opt in, move coins to an ML-DSA-44 account, for example in the project's own web wallet, or quantum-lock your account to one. The lock is permanent: your MetaMask key can never sign there again, and losing the new wallet's seed loses the account. Before locking, move cw20 tokens to the new account, and any admin rights you hold over CosmWasm contracts. Coins under unlocked secp256k1 accounts stay exposed.",
+   "zh": "选用方式是把币转到 ML-DSA-44 账户（比如用项目自己的网页钱包），或给账户加量子锁。量子锁是永久的：锁上后，原来的 MetaMask 密钥在这条链上再也不能签名；新钱包的种子丢了，账户也就丢了。上锁前，先把 cw20 代币转到新账户；你要是合约的管理员，管理权限也要先转过去。没加锁的 secp256k1 账户里的币仍暴露。"
   },
   "stage": 4,
   "answer": {
@@ -3141,8 +3141,8 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address.",
-   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。"
+   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address. Keep a copy of the wallet file and its password: nobody can recover either. Never run the attach command on a test network with a key that holds mainnet coins: it publishes that Ed25519 signing key.",
+   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。钱包文件和密码都要留好，丢了没人能找回。装着主网币的密钥，别拿到测试网上用「attach」命令：它会公开这把 Ed25519 签名密钥。"
   },
   "stage": 4,
   "answer": {
@@ -3306,12 +3306,12 @@
    "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
   },
   "signal": {
-   "en": "A pseudonymous developer; no outside audit found. A hard fork (bonded proof of work) is set for block 460,000.",
-   "zh": "开发者匿名；没找到外部审计。区块 460,000 将硬分叉（引入保证金工作量证明）。"
+   "en": "A pseudonymous developer; no audit report found. A hard fork (bonded proof of work) is set for block 460,000.",
+   "zh": "开发者匿名；没找到审计报告。区块 460,000 将硬分叉（引入保证金工作量证明）。"
   },
   "action": {
-   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too.",
-   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。"
+   "en": "Nothing to move: only hash-based signatures have ever been accepted. The desktop wallet’s MSS addresses sign up to 1,024 times by default; a command-line WOTS address only once. Solo miners: block rewards belong to the node's key file, mining_seed.key, not to the wallet's phrase. Back that file up too. For pool payouts use an MSS address: coins that arrive at a WOTS address you have already spent from can never be spent.",
+   "zh": "没有需要迁移的币：这条链只接受过哈希签名。桌面钱包的 MSS 地址默认最多签 1,024 次；命令行的 WOTS 地址只能用一次。自己单独挖矿的：挖到的币归节点的密钥文件 mining_seed.key 管，不归钱包的助记词管。这个文件也要备份。矿池收款要用 MSS 地址：WOTS 地址花过一次以后，再转进来的币永远取不出来。"
   },
   "answer": {
    "en": "Spends use hash-based signatures, with the project's own parameters.",
