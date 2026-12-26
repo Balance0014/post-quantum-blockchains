@@ -26,6 +26,7 @@ test.describe('pending list', () => {
     await page.goto(u(''));
     const zh = lang === 'zh', at = Date.parse('2027-01-05'), day = (d) => (zh ? d : `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`);
     await expect.poll(async () => (await rowsOf(page)).length).toBe(WAIT.length);
+    await page.locator('#watchlist > summary').click(); // 0.7.45: the list itself is a fold
     for (const r of await rowsOf(page)) {
       const c = WAIT.find((x) => x.id === r.id), miss = c.listing.missing, live = c.network_status === 'mainnet', on = c.listing.eligible_on;
       expect(r.icon, `${c.id}: its mark`).toBe(true);
@@ -44,6 +45,7 @@ test.describe('pending list', () => {
     await page.goto(u(''));
     const first = phone ? 4 : 11, b = page.locator('#watchlist [data-wf]'), shown = async () => (await rowsOf(page)).filter((r) => r.shown).length;
     test.skip(WAIT.length <= first, 'every row fits');
+    await page.locator('#watchlist > summary').click();
     expect(await shown()).toBe(first);
     expect((await b.innerText()).match(/\d+/)[0]).toBe(String(WAIT.length - first));
     await b.scrollIntoViewIfNeeded();
@@ -60,6 +62,7 @@ test.describe('pending list', () => {
     for (const w of phone ? [320, 390] : [1240, 700]) {
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto(u(''));
+      await page.locator('#watchlist > summary').click();
       const r = await page.locator('#watchlist').evaluate((b) => ({ cut: [...b.querySelectorAll('.watch-i :is(th, td, .w-d)')].filter((e) => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent),
         wide: b.getBoundingClientRect().right > innerWidth + 0.5 || document.documentElement.scrollWidth > innerWidth + 1, tall: [...b.querySelectorAll('.watch-i')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)) }));
       expect(r.cut, `${w}px`).toEqual([]);

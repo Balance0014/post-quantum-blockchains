@@ -39,6 +39,28 @@ class Sentence(unittest.TestCase):
         self.assertEqual(SGL.names([{'scheme': 'Rainbow', 'params': 'Rainbow(16,72,8,48)', 'level': 1}], 'zh'), ['Rainbow 1 级 (16,72,8,48)'])
         self.assertNotIn('级', SGL.names([rs[0], {**rs[1], 'level': None}], 'zh')[0], 'a level nobody recorded is not guessed')
 
+    def test_the_default_is_classical_below_stage_5_and_post_quantum_at_it(self):
+        # 0.7.45: Q-BitX (stage 4) said "Default: Dilithium3 in the desktop and Android wallets"
+        c = {'id': 'x', 'stage': 4, 'kind': 'upgrading', 'network_status': 'mainnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-65', 'role': 'selectable'}]}
+        h = {'classic': {'default': {'en': "ECDSA (the node's own wallet)", 'zh': 'ECDSA（节点自带钱包）'}}, 'optional_for': {'en': 'the default in the desktop wallet', 'zh': '桌面钱包默认用它'}}
+        self.assertEqual(SGL.items(c, h, 'zh'), [('默认', 'ECDSA（节点自带钱包）'), ('可选', 'ML-DSA-65，桌面钱包默认用它')])
+        self.assertEqual(SGL.swapped(c, h), [])
+        # nothing is guessed from the free sentence any more: a missing field is said and red
+        no = {'signs': {'en': "Dilithium3 in the desktop wallet; ECDSA by default in the node's own wallet", 'zh': '桌面钱包用 Dilithium3；节点自带钱包默认 ECDSA'}}
+        self.assertEqual(SGL.items(c, no, 'zh')[0], ('默认', '没填'))
+        self.assertTrue(any('has no `classic`' in e for e in SGL.errors(c, no, None)))
+        bad = {'classic': {'default': {'en': 'ML-DSA-65', 'zh': 'ML-DSA-65'}}}
+        self.assertEqual(len(SGL.swapped(c, bad)), 2)
+        five = {**c, 'stage': 5, 'sig_sets': [{'scheme': 'Ed25519', 'params': '', 'role': 'default'}]}
+        self.assertEqual(len(SGL.swapped(five, {})), 2)
+        pair = {**c, 'stage': 5, 'sig_sets': [{'scheme': 'Ed25519 + ML-DSA-44', 'params': '', 'role': 'default'}]}
+        self.assertEqual(SGL.swapped(pair, {}), [])
+        # no mainnet: the line says nothing of one (Retium, 0.7.45: "Mainnet: ML-DSA-44 in the SDK")
+        none = {'classic': None, 'signs': {'en': 'ML-DSA-44 in the SDK; no mainnet', 'zh': 'SDK 用 ML-DSA-44；没有主网'}}
+        two = {**c, 'stage': 2, 'kind': 'native', 'network_status': 'testnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-44', 'role': 'testnet'}]}
+        self.assertEqual(SGL.items(two, none, 'zh'), [('测试网', 'ML-DSA-44')])
+        self.assertEqual(SGL.errors(two, none, None), [])
+
     def test_a_scheme_missing_from_the_sentence_is_red(self):
         c, real = BY['raqcoin'], SGL.line
         try:

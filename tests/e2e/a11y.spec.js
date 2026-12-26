@@ -179,8 +179,8 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
     for (const f of found) bad.push(`/${u(p)}: ${f}`);
   };
   for (const p of AXE_PAGES) await look(p);
-  // and one day's changes and one designer's page, whose addresses move with the data
-  for (const [from, to] of [['changes/', /\/changes\/(\d{4}-\d\d-\d\d[^/"#]*\/)/], ['designers/', /\/(designers\/[a-z0-9-]+\/)/]]) {
+  // and one month's changes (0.7.45: no page of a single day any more) and one designer's page, whose addresses move with the data
+  for (const [from, to] of [['changes/', /\/changes\/(\d{4}-\d\d\/)/], ['designers/', /\/(designers\/[a-z0-9-]+\/)/]]) {
     await page.goto(u(from));
     const found = (await page.locator('main').innerHTML()).match(to);
     expect(found, `a page to look at under /${from}`).not.toBeNull();

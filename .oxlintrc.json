@@ -63,6 +63,7 @@
         "href": "readonly",
         "esc": "readonly",
         "fmtDate": "readonly",
+        "stageName": "readonly",
         "setHTML": "readonly",
         "shareMenu": "readonly",
         "SHARE_LIVE": "readonly",

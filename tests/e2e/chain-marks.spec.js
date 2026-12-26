@@ -1,6 +1,6 @@
 // 0.7.31 (P203): wherever a chain is named, its mark stands with its name: the project's logo, or a circle with its first letter
 // at the same size and place when the site has no file for it. Never a stage digit in place of the mark.
-const { test, expect } = require('./helpers');
+const { test, expect, openEverything } = require('./helpers');
 const fs = require('fs'), path = require('path');
 const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/chains.json'), 'utf8'));
 const NAMES = Object.fromEntries((raw.chains || raw).map((c) => [c.id, [c.name, c.zh_name].filter(Boolean)]));
@@ -21,11 +21,12 @@ const bare = (page) => page.evaluate((NAMES) => {
   return { n, out };
 }, NAMES);
 
-for (const [p, least] of [['', 90], ['changes/', 60], ['milestones/', 25], ['designers/', 50], ['method/', 6], ['view/', 97], ['view/stage-4/', 5], ['compare/', 5],
+for (const [p, least] of [['', 110], ['changes/', 60], ['milestones/', 25], ['designers/', 50], ['method/', 6], ['view/', 97], ['view/stage-4/', 5], ['compare/', 5],
   ['quantum-resistant-blockchains/', 25], ['ml-dsa/', 20], ['quantum-threat/', 3], ['chains/zcash/', 4], ['x/', 30]]) {
   test(`/${p}: every chain named carries its mark`, async ({ page, u, phone, lang }) => {
     test.skip(phone && lang === 'zh', 'the same page as the desktop\'s: the marks do not depend on the width');
     await page.goto(u(p));
+    if (p === '') await openEverything(page); // 0.7.45: the six stages no longer list their chains, so the whole table is opened
     const { n, out } = await bare(page);
     expect(n, 'chains named').toBeGreaterThanOrEqual(least);
     expect(out).toEqual([]);

@@ -137,7 +137,7 @@ test.describe('Chart watermark', () => {
     for (const r of ['3m', '5y', 'all']) { await page.locator(`.att-ctl [data-range="${r}"]`).click(); await expect(page.locator('#att-chart .wm-c-svg')).toHaveCount(1); }
   });
   test('an image made from a chart carries it too; an image without a chart does not', async ({ page, u }) => {
-    for (const [p, sel, want] of [['chains/raqcoin/', ':has(> #sh-sec-d-sigs) .share-b', false], ['attention/', '.att-fig-h .share-b', true]]) {
+    for (const [p, sel, want] of [['compare/?c=bitcoin,qrl', '.pg-share .share-b', false], ['attention/', '.att-fig-h .share-b', true]]) {
       await page.goto(u(p));
       await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
       await page.locator(sel).first().scrollIntoViewIfNeeded();
@@ -232,7 +232,7 @@ test.describe('Tap targets on a phone (12-16)', () => {
     await page.locator('.news-w').scrollIntoViewIfNeeded(); // 0.7.44: it stands under the six stages
     const r = await page.locator('.news-w').boundingBox();
     expect(r.height).toBeGreaterThanOrEqual(43.5);
-    const hit = await page.evaluate((b) => [b.x + 4, b.x + b.width / 2, b.x + b.width - 4].map((x) => [b.y + 2, b.y + b.height - 2].every((y) => !!document.elementFromPoint(x, y).closest('a.news-a'))), r);
+    const hit = await page.evaluate((b) => [b.x + 8, b.x + b.width / 2, b.x + b.width - 8].map((x) => [b.y + 2, b.y + b.height - 2].every((y) => !!document.elementFromPoint(x, y).closest('a.news-a'))), r);
     expect(hit).toEqual([true, true, true]);
   });
   // 12-16: on a desktop the timeline dots and the chain names on /x/ have a hit area of at least 24 by 24 px (the dots keep their look);

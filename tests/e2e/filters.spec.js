@@ -9,7 +9,7 @@
 //  (c) every chain, listed or pending listing, is found by its name, its Chinese name and its ticker in the table's search box and in the header finder;
 //  (d) the old addresses (fam=mldsa, netw=testnet) still open a filter; RAQ is reachable from "Not selected by NIST" and "Multivariate".
 // Chromium only: the page and the matcher are the same script in every engine.
-const { test, expect } = require('./helpers');
+const { test, expect, openEverything } = require('./helpers');
 
 test.describe('Filters and search: partitions, empty options, words', () => {
   test.beforeEach(async ({ browserName, page, phone, u }) => {
@@ -91,8 +91,9 @@ test.describe('Filters and search: partitions, empty options, words', () => {
 
   test('one status vocabulary: Raqcoin\'s page and a row say the NIST-track words, never the retired "not a NIST or IETF standard"', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
+    await openEverything(page); // the table of its sets stands in a fold (0.7.45)
     const t = await page.locator('main').innerText();
-    expect(t).toMatch(lang === 'zh' ? /NIST 未入选/ : /not selected by NIST/i);
+    expect(t).toMatch(lang === 'zh' ? /NIST 第\s3\s轮入围方案（决赛名单），2022\s年未被选用/ : /NIST round 3 finalist, not selected/i);
     expect(t).not.toMatch(/非 NIST\/IETF 标准|Not a NIST or IETF standard/i);
     // every status label on the page is the algorithm map's word for it
     await page.goto(u(''));

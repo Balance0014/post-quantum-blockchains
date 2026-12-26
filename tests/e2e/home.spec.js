@@ -1023,6 +1023,15 @@ test.describe('All pages', () => {
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0d0c13');
   });
 
+  test('Home: a tab left open takes the theme chosen in another tab when it is looked at again', async ({ page, u }) => {
+    await page.goto(u('')); const html = page.locator('html');
+    for (const t of ['light', 'dark']) {
+      await page.evaluate((v) => { localStorage.setItem('pq-theme', v); document.dispatchEvent(new Event('visibilitychange')); }, t);
+      await expect(html).toHaveAttribute('data-theme', t);
+      await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', t);
+    }
+  });
+
   test('Home: a visitor who chose light gets light', async ({ page, u }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(u(''));

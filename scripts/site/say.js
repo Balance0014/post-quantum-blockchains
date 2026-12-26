@@ -578,7 +578,7 @@ const PQSay = (() => {
     fix: () => ({ tone: "v", h: z("发现写错了？\n[告诉我们]", "Spotted a mistake?\n[Tell us]"), sub: z("带上出处，2 天内回复", "Bring a source, we reply within 2 days"), fig: logo("!"),
       t: z("发现哪条链写错了？带上出处告诉我们，2 天内回复。", "Spotted a mistake about a blockchain? Send us the source and we reply within 2 days."), q: z("在这里提交：", "Report it here:") }),
     views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按阶段分组]`, `${f.n} blockchains, [grouped by stage]`), sub: z("你的币走到哪一步了？", "Where is your coin?"), fig: logo(),
-      t: z(`${f.n} 条区块链，按阶段分了组。`, `${f.n} blockchains, grouped by stage.`), q: z("你的币走到哪一步了：", "Find where yours stands:") }),
+      t: z(`${f.n} 条区块链，按抗量子进度分了组。`, `${f.n} blockchains, grouped by stage.`), q: z("你的币走到哪一步了：", "Find where yours stands:") }),
     /* a published number on its own (the maker's "Number" style): coins whose public key is visible */
     expo: (f) => { const x = f.c.x; return { tone: "no", who: f.c.id, h: z(`[${x.b}]\n公钥已经公开`, `[${x.a}]\nhave public keys\nexposed on chain`), sub: x.top ? z(`只算余额最大的 ${x.top} 个账户`, `Counting only the ${x.top} largest accounts`) : x.p ? z(`占已发行的 ${x.p}`, `That is ${x.p} of the supply issued`) : "", fig: stairs(f.c),
       t: plain(expoT(x)).trim(), q: z("哪些地址已经公开：", "Which addresses are exposed:") }; },
