@@ -1901,8 +1901,8 @@
   },
   "ton": {
    "t": {
-    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, with a TEP-911 wallet. They cannot move or recover coins yet.",
-    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议用支持 TEP-911 的钱包登记备用密钥；现在还不能靠它转账或找回。"
+    "en": "If your TON wallet has been used on chain, TON Core recommends registering backup keys for each account, in Gram Wallet or My Wallet. They cannot move or recover coins yet.",
+    "zh": "如果你的 TON 钱包在链上用过，TON Core 建议在 Gram Wallet 或 My Wallet 里给每个账户登记备用密钥；现在还不能靠它转账或找回。"
    },
    "b": {
     "en": "Optional.",
@@ -2073,8 +2073,8 @@
   },
   "etc": {
    "t": {
-    "en": "A third-party demo contract, skinnyCAT, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
-    "zh": "第三方演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
+    "en": "skinnyCAT, a demo contract, can lock ETC to a post-quantum key on mainnet, but it is unaudited and not part of Ethereum Classic.",
+    "zh": "演示合约 skinnyCAT 能在主网把 ETC 锁到抗量子密钥下，但没有审计，也不属于以太经典协议。"
    }
   },
   "cro": {

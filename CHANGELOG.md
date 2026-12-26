@@ -2,6 +2,25 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.42 — December 26, 2026
+
+Events that outside outlets had reported and our timelines lacked are in, each read at its source: 31 entries on 18 chains. Thirty chains were read again, sentence by sentence, against their sources: 32 corrections on 18 chains. No chain changes stage.
+
+**Added**
+
+- The quantum threat page says how large a machine it would take: fewer than 500,000 physical qubits, by the estimate Google researchers published in March 2026.
+
+**Changed: what could be misread**
+
+- "Crypto-agility: yes" says what we mean by it: a holder can switch to another signature the network already supports. It had said that a new signature can be added without a network upgrade.
+- Code merged only in a developer library is not called merged in the chain. This concerns the "Public audit" line of Dogecoin and others.
+- Canton Network: its parameter sets are "reported live on mainnet; not confirmed by us".
+- Where no date is known there is one way to say it: "No published date found".
+
+**Changed: search**
+
+- A search for USDT names the four chains it is held on first, and the listing rules after them.
+
 ## 0.7.41 — December 26, 2026
 
 The address check answers for 25 chains instead of 2. The day beside each stage is now the day the chain first met it: 64 chains are corrected, each traced to its first record. Readers' errors are counted by kind, so a page that breaks is found the same day. The rest is what a page-by-page read of the site turned up.
