@@ -2142,8 +2142,8 @@
    "zh": "关注有没有钱包能把现有账户换成 SLH-DSA，以及 ML-DSA-44（133 号开关）是否打开。"
   },
   "action": {
-   "en": "Switching is optional. Petra Mobile can offer post-quantum protection when you create an account. Restore such an account only in a Petra Mobile version that supports it: with the same phrase, Petra's browser extension, older versions and other wallets can open a different account.",
-   "zh": "换不换自己决定。在 Petra 手机钱包里新建账户时，可能可以选抗量子保护。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
+   "en": "Switching is optional. Before changing the key of an account you already have, check that your wallet can still sign afterwards. Petra Mobile can offer post-quantum protection when you create an account. Restore such an account only in a Petra Mobile version that supports it: with the same phrase, Petra's browser extension, older versions and other wallets can open a different account.",
+   "zh": "换不换自己决定。给现有账户换新密钥前，先确认钱包换完还能签名。在 Petra 手机钱包里新建账户时，可能可以选抗量子保护。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
   },
   "stage": 4,
   "answer": {
