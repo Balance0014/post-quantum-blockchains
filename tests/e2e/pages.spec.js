@@ -947,7 +947,7 @@ test.describe('Sharing and citing', () => {
     await page.goto(u(`chains/${c.id}/`));
     const fold = page.locator('#d-prog [data-fold][aria-expanded="false"]'); if (await fold.count()) await fold.first().click();
     const a = page.locator('#d-prog a.arc').first();
-    await expect(a).toHaveText(/^(Archived|存档) ↗$/);
+    await expect(a).toHaveText(/^(Archived|存档)\s↗$/);
     await expect(a).toHaveAttribute('href', /^https:\/\/web\.archive\.org\/web\/\d{14}\//);
     await expect(a).toHaveAttribute('title', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
     await expect(a).toHaveAttribute('aria-label', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
