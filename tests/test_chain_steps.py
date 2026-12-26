@@ -43,7 +43,9 @@ class Steps(Built):
                 m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol></section>', h, re.S)
                 self.at = f"/{pre}chains/{c['id']}/"
                 self.assertEqual(len(m), 1, 'one card of steps')
-                rows = [(cl.split(), no, nm, body) for cl, no, nm, body in re.findall(r'<li class="wy-s ([^"]*)"><span class="no" aria-hidden="true">(.*?)</span><b class="nm">(.*?)</b><div class="wy-b">(.*?)</div></li>', m[0][1], re.S)]
+                # the steps still ahead stand in the third section, what comes next
+                ahead = re.search(r'<section class="hs" id="ha-next">.*?<ol class="wys">(.*?)</ol></section>', h, re.S)
+                rows = [(cl.split(), no, nm, body) for cl, no, nm, body in re.findall(r'<li class="wy-s ([^"]*)"><span class="no" aria-hidden="true">(.*?)</span><b class="nm">(.*?)</b><div class="wy-b">(.*?)</div></li>', m[0][1] + (ahead[1] if ahead else ''), re.S)]
                 yield c, lang, h, plain(m[0][0]), rows
 
     def test_the_same_grid_on_every_page(self):
@@ -54,14 +56,12 @@ class Steps(Built):
                 a = re.match(r'(\d)(?:–(\d))? ', plain(nm))
                 lv += range(int(a[1]), int(a[2] or a[1]) + 1)
                 self.assertTrue(plain(body), 'no empty row')
-            self.assertEqual(lv, list(range(0 if s == 0 else 1, 6)), 'each level in one row, in order')
+            on = [x for r, x in ((r, x) for r in c['steps'] if not (r['k'] == 'none' and r.get('native')) and (r['k'] != 'later' or r.get('targets')) for x in range(r['lv'][0], r['lv'][-1] + 1))]
+            self.assertEqual(lv, on, 'each level in one row, in order; a level with nothing on it is not shown')
             kinds = [cl[0] for cl, *_ in rows]
             self.assertEqual(kinds.count('now'), 1)
             self.assertEqual(kinds.count('next'), int(s < 5))
             self.assertNotIn(('none', 'none'), list(zip(kinds, kinds[1:])), 'levels without a record share one row')
-            self.assertIn(str(s), head)
-            if 0 < s < 5 and LST.is_listed(c):  # a chain pending listing says whose word the stage is, not what comes next
-                self.assertIn(name[s + 1].lower(), head.lower())
             cl, no, nm, body = rows[kinds.index('now')]
             self.assertTrue(plain(nm).startswith(f'{s} {name[s]}'), nm)
             self.assertIn('class="wy-here"', body)

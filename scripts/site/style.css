@@ -217,11 +217,11 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .news-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 16px 9px 44px;color:inherit;text-decoration:none}.news-a:focus-visible{outline-offset:-3px}
 .news-n{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;min-width:0;font-weight:600;font-size:var(--t-md);color:var(--ink)}.news-n .chl{min-width:0}.news-n .cic{margin-left:-28px;margin-right:4px}.news-n .upd-k{padding:0 8px;font-size:var(--t-xs);font-weight:500}
 .news-a time{min-width:4em;text-align:right;font-size:var(--t-xs);line-height:21px;color:var(--ink-3);white-space:nowrap}
-.news-t,.news-ck{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.news-ck{white-space:nowrap;text-overflow:ellipsis}.news-ck b{font-weight:600;color:var(--accent-ink)}
+.news-t{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
 /* on a phone the way to the rest stands beside the card's name */
 @media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}
-  .news-a{gap:2px 8px;padding:10px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}}
+  .news-a{gap:2px 8px;padding:10px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-a time{min-width:0}}
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2881,19 +2881,19 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .dhead .ans b{font-weight:700}
 /* 0.7.45: the chain page's questions, one section each in the first card, all built alike: heading, then its lines */
 .answer>.hs{border-top:1px solid var(--line);padding-top:var(--sp-5);margin-top:var(--sp-2);min-width:0}
-.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
+section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .hs-k{margin:0;max-width:75ch;font-size:16px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
-.hs-f{margin:var(--sp-3) 0 0;display:grid;gap:6px;font-size:15px;line-height:1.6}
+.hs-f{margin:var(--sp-3) 0 0;display:grid;gap:8px;font-size:15px;line-height:1.6}
 .hs-f>div{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:0 var(--sp-4)}
 .hs-f dt{color:var(--ink-3)}.hs-f dd{margin:0;color:var(--ink-2)}
 .calls{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);font-size:15px;line-height:1.65;color:var(--ink-2)}
 .calls li{max-width:75ch;overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
-.calls+.wys{margin-top:var(--sp-4)}.hs>h2+.wys{margin-top:0}
-.tl .own{color:var(--ink-3);font-size:var(--t-sm)}
-.tl:has(.tl-d) .body{display:block}.tl:has(.tl-d) :is(.l1,.txt),.tl-d{display:inline}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:28px;margin:-8px 0;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}.tl-d p{margin:6px 0 0;color:var(--ink-3);font-size:var(--t-sm)}
+.calls+.wys{margin-top:var(--sp-4)}section.hs>h2+.wys{margin-top:0}
+.tl .own{color:var(--ink-3)}
+.tl:has(.tl-d) .body{display:block}.tl:has(.tl-d) :is(.l1,.txt),.tl-d{display:inline}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
 .folds{display:grid;border-top:1px solid var(--line)}.folds>.dsec{border-bottom:1px solid var(--line);margin:0;padding:0}.folds>.dsec>details>summary{min-height:56px;display:flex;align-items:center}.folds>.dsec>details>summary h2{font-size:18px}.folds .ev-b{padding-bottom:var(--sp-5)}
 .sig-more{margin-top:var(--sp-2)}
-@media (max-width:640px){.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}
 
 /* 0.7.31: text at 150% on a phone (a page 268px wide) and the narrowest phones: one rule for the whole site. Nothing holds its line any more, nothing in a row or a grid keeps
    more room than the page has; a box that scrolls sideways by itself (a wide table, code) goes on doing so. tests/e2e/large-text.spec.js looks at every page type */
@@ -2943,9 +2943,6 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 /* 0.7.41: a result is one sentence, its reason, two answers about the chain; the rest is folded. A choice only the reader can make has two buttons */
 .adr-q{display:grid;gap:var(--sp-2);margin:0;padding-top:var(--sp-3);border-top:1px solid var(--line)}
-.adr-q dt{font-weight:600;color:var(--ink-2)}
-.adr-q dd{margin:0}
-.adr-q dd a{white-space:nowrap}
 .prose .adr-r :is(p,ul,dl){margin-top:0;margin-bottom:0}
 .adr-r .dsc>:not(summary){margin-top:var(--sp-2)}
 .adr-p{display:grid;gap:var(--sp-2);max-width:76ch}

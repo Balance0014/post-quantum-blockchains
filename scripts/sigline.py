@@ -51,7 +51,9 @@ def names(rows, lang, default=()):
         rs = list(sets.values())
         ns, lv = [name(r) for r in rs], level(rs, lang)
         if ' + ' in s:
-            out.append(f'{s} 双签' if zh else f'{s} as a pair')
+            n = s.count(' + ') + 1  # signatures checked together
+            cn = '两' if n == 2 else n
+            out.append(f"{s} {cn}个一起签" if zh and n == 2 else f"{s} {cn} 个一起签" if zh else f"{s} {'as a pair' if n == 2 else 'together'}")
         elif lv and not any(FULL.match(r.get('params') or '') for r in rs):
             par = re.search(r'\([^)]*\)', ns[0]) if len(rs) == 1 else None
             out.append(f"{s} {lv}{' ' + par[0] if par else ''}")
@@ -108,7 +110,7 @@ def items(c, h, lang):
         if a[0]:
             out.append(('classic', join([x for x in a if x], lang)))
         out += [(k, J(rows(c, k))) for k in ('verify', 'testnet', 'experimental', 'proposed') if rows(c, k)]
-    tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z]\w+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-', t) else t[:1].upper() + t[1:]
+    tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
 
 

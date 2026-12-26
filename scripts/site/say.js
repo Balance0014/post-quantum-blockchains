@@ -64,7 +64,7 @@ const PQSay = (() => {
     const who = (cn, en) => { hw = true; return z(`${hd(c)}${cn}`, `${hd(c)}${en}`); };
     const x = c.x ? plain(expoT(c.x)).trim() : "";
     let h, e, m = [c.v], hm = null;
-    const seeTodo = z("看看它用什么签名、下一步是什么。", "See which signatures it uses and what comes next."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
+    const seeTodo = z("看看它的下一步。", "See what comes next."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
     if (c.u === "default") {
       if (native && c.ns) { /* no sourced start date (share.py ns): the page says so, and the post claims no start */
         h = c.ns === 2 ? who(`${n} 现在只接受抗量子签名。`, `${n} accepts only quantum-resistant signatures today.`) : who(`${n} 默认就用抗量子签名。`, `${n} uses quantum-resistant signatures by default.`);
@@ -609,7 +609,7 @@ const PQSay = (() => {
     const left = (st) => [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，主网还用不上。", "Its developers are studying it; nothing is live on mainnet yet."),
       !c.cc ? z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet.") : /合约|contract/i.test(c.v || "") ? "" : `${contractLine(c)}${z("。", ".")}`,
       z(`已经在${c.tk || "测试网"}上跑，真币还用不上。`, `It runs on ${c.tk || "a testnet"}, but not yet for real coins.`), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][st];
-    if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看它用什么签名、下一步是什么。", "See which signatures it uses and what comes next.") }; }
+    if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看它的下一步。", "See what comes next.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: the text leads with what happened (f.nw: the sentence of the entry behind it, or the change's own reason), then says where that leaves the chain. No day in it where the source gives none */
       const own = f.nw && f.nw[isZh() ? "zh" : "en"], fr = own ? (f.nd ? own : freshOf(f.nw)) : freshOf(c.nw);
       return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };

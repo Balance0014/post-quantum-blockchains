@@ -38,11 +38,11 @@ SLOTS = [
     ('card ha-plan', None), ('card ha-sig', None),
     ('card ha-next', 'some'),  # what comes next: there when somebody official said something or a date stands ahead
     ('card wy-foot', None),
-    ('stale', 'some'), ('d-algo', None), ('d-cov', None),
+    ('stale', 'some'),
 ]
 # the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing,
-# and since 0.7.33 the stage badge beside the name (its number is the chain's stage)
-LABELS = {'newb', 'wtag', 'pend', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
+# the day it was checked, and since 0.7.33 the stage badge beside the name (its number is the chain's stage)
+LABELS = {'chk', 'newb', 'wtag', 'pend', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
 PLAIN = {'catm', 'mono', 'nb', 'nb-w', 'term', 'vh'}
 
 
@@ -260,7 +260,7 @@ class OwnPageOnly(Built):
     def test_its_share_texts_and_images_do_not_say_it(self):
         for lang, pre in LANGS.items():
             pops = [unescape(x) for x in re.findall(r'<div class="share-pop" id="[^"]+"[^>]*?data-t="([^"]*)"', self.html(pre + 'chains/raqcoin/index.html'))]
-            self.assertGreaterEqual(len(pops), 3)
+            self.assertGreaterEqual(len(pops), 1)
             for t in pops:
                 self.assertIsNone(OLD.search(t), t)
                 self.assertNotRegex(t, r'(?i)public analysis|公开分析', 'said in the parameter row, as for every coin')

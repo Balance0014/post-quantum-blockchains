@@ -45,6 +45,13 @@
        }
       },
       {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-address-check/",
+       "text": {
+        "en": "See if an address has shown its public key",
+        "zh": "查一个地址的公钥公开了没有"
+       }
+      },
+      {
        "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-blockchains/",
        "text": {
         "en": "The chains that offer them",

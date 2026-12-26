@@ -184,7 +184,7 @@ class Page(unittest.TestCase):
             self.assertLess(home.index('class="check-a"'), home.index('</form>', home.index('id="check"')))
 
     def test_each_chain_answers_from_our_own_data(self):
-        """The second and third answers: stage, verdict and line of a chain are the ones its own page and the holders' list have."""
+        """The second and third answers: the stage of a chain is the one its own page has."""
         chains = {c['id']: c for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']}
         for lang, pre in (('en', ''), ('zh', 'zh/')):
             h = self.page(pre + SLUG)
@@ -193,10 +193,8 @@ class Page(unittest.TestCase):
             self.assertEqual(set(adr), set(DOC['chains']) | set(DOC['own']))
             for k, a in adr.items():
                 self.assertEqual(a['s'], chains[a['id']]['stage'], k)
-                self.assertTrue(a['n'] and a['w'] and a['d'] and a['r'].startswith('https://'), k)
-                self.assertIn(a['v'], ('yes', 'partly', 'no'), k)
-                if a['s'] >= 4:
-                    self.assertNotEqual(a['v'], 'no', f'{k} is at stage {a["s"]}: holders can switch')
+                self.assertTrue(a['n'] and a['r'].startswith('https://'), k)
+                self.assertFalse({'w', 'v', 'd'} & set(a), f'{k}: the page says what the chain shows of the key and its stage, no verdict and no advice')
 
 
 if __name__ == '__main__':

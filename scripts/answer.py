@@ -78,7 +78,9 @@ def title(c, lang):
     else:
         end = f"：阶段 {s}，{STEP['zh'][s]}" if lang == 'zh' else f": stage {s}, {STEP['en'][s]}"
     t = heading(c, lang) + end
-    return t if pixels(t) <= TITLE_PX else heading(dict(c, ticker=''), lang) + end
+    if pixels(t) > TITLE_PX:
+        t = heading(dict(c, ticker=''), lang) + end
+    return t if pixels(t) <= TITLE_PX else t.rsplit('，' if lang == 'zh' else ', ', 1)[0]  # a very long name: the stage without its words
 
 
 if __name__ == '__main__':

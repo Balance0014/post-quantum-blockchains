@@ -93,7 +93,7 @@ class Pages(unittest.TestCase):
             d = unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
             self.assertIn(c['last_reviewed'], d)
             if not LST.is_watch(c):
-                self.assertIn(f"stage {c['stage']} of 5" if lang == 'en' else f"第 {c['stage']} 阶段", d)
+                self.assertIn(f"stage {c['stage']} (0–5)" if lang == 'en' else f"第 {c['stage']} 阶段", d)
                 if any((r.get('break') or {}).get('date') and r['role'] == 'legacy' for r in c.get('sig_sets') or []):
                     self.assertRegex(d, r'publicly broken in \d{4}, are still accepted' if lang == 'en' else r'链上仍接受.*已被公开攻破')
             self.assertEqual(B.banned_words(d), [], d)
@@ -101,7 +101,9 @@ class Pages(unittest.TestCase):
 
     def test_3_no_verdict_no_advice_no_internal_numbers(self):
         for c, lang, h in self.each(self.all):
-            t = text_of(re.sub(r'“[^”]*”|「[^」]*」|"[^"]*"', '', h[h.index('<main'):h.index('</main>')]))
+            # what a team says on X stands under its name, as its own claim
+            body = re.sub(r'<details class="[^"]*prog-x".*?</details>', '', h[h.index('<main'):h.index('</main>')], flags=re.S)
+            t = text_of(re.sub(r'“[^”]*”|「[^」]*」|"[^"]*"', '', body))
             for rx in (VERDICT, re.compile(r'\bv?0\.7\.\d+\b(?=.{0,20}(?:release|version|版))|\bP\d{3}\b')):
                 m = rx.search(t)
                 self.assertIsNone(m, m and f"{c['id']} {lang}: …{t[max(0, m.start() - 40):m.end() + 40]}…")

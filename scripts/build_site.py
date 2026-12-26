@@ -659,7 +659,6 @@ TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: {total} chains rated 0 to 5, with sources',
            'home_desc': '{live} of {total} blockchains offer post-quantum signatures on mainnet: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
-           'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided',
            'data_title': 'Data, API and embeds',
@@ -690,7 +689,6 @@ TEXT = {
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'EN: Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
            'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
-           'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定',
            'data_title': '数据、接口和嵌入',
@@ -1378,8 +1376,7 @@ META_RANGE = {'en': (110, 160), 'zh': (50, 90)}
 META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data date
     'designers/': ('Every submission links to its source.', '每项提交都附出处链接。'),
     'designers/*': ('Rounds and sources are listed, checked {d}.', '页面列出各项提交的轮次和出处，核对于 {d}。'),
-    'changes/': ("The daily patrol's new releases, proposal and network status changes and stage changes, each with its source.",
-                 '每日巡查发现的新发布版本、提案和网络状态变化、阶段调整，每条都附出处。'),
+    'changes/': ('Newest first, by chain.', '新的在前，写明是哪条链。'),
     'changes/*': ('Each row names the chain and the change.', '每行写明是哪条链、改了什么。'),
     'compare/': ('Pick chains to compare their stage, whether holders can use post-quantum signatures today, and the scheme.',
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
@@ -1428,7 +1425,7 @@ def chain_date(v):
 
 
 def stage_line(v, lang):
-    """Where a chain stands, in one sentence: Stage 4 of 5: mainnet opt-in."""
+    """Where a chain stands, in one sentence: the number and the name of its stage."""
     s = v['stage']
     if LST.is_watch_view(v):
         return ANS.PENDING[lang]
@@ -1442,34 +1439,34 @@ def chain_desc(v, lang, card):
     zh, s, d = lang == 'zh', v['stage'], chain_date(v)
     name, gap = ANS.full_name(v, lang), '' if zh else ' '
     sig = v['sigl'][lang]
-    if LST.is_watch_view(v):
-        out = f'{name} 抗量子进度：待收录，证据还不完整（最近核对 {d}）。' if zh else f'{name} quantum resistance: pending listing, evidence incomplete (last checked {d}).'
-        more = [sig]
+    out = (f'{name}{"" if name[-1] == "）" else " "}在第 {s} 阶段（0–5），{STAGE_NAMES["zh"][s]}，最近核对 {d}。' if zh else
+           f'{name}: stage {s} (0–5), {STAGE_NAMES["en"][s].lower()} (last checked {d}).')
+    by = lambda *roles: [r for r in v.get('sig_sets') or [] if r['role'] in roles]
+    if s < 4:
+        more = ['主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.', sig]
     else:
-        out = (f'{name}{"" if name[-1] == "）" else " "}在第 {s} 阶段（0–5），{STAGE_NAMES["zh"][s]}，最近核对 {d}。' if zh else
-               f'{name} is at stage {s} of 5, {STAGE_NAMES["en"][s].lower()} (last checked {d}).')
-        by = lambda *roles: [r for r in v.get('sig_sets') or [] if r['role'] in roles]
-        if s < 4:
-            more = ['主网上的抗量子签名：没有。' if zh else 'Quantum-resistant signatures on mainnet: none.', sig]
-        else:
-            live = by('default', 'selectable')
-            proof, xs = all(r.get('family') == 'notsig' for r in live), SGL.names(live, lang)
-            day = (v['since'] or {}).get('date')
-            what = SGL.join(xs, lang)
-            if zh:
-                more = [f"抗量子{'证明' if proof else '签名'}：{what}{f'，{day} 起' if day else ''}。".replace(' (', '（').replace(')', '）')]
-            else:
-                more = [f"Quantum-resistant {'proof' if proof else 'signature'}{'' if len(xs) == 1 else 's'}: {what}{f', since {say_date(day, lang)}' if day else ''}."]
-            for r in by('legacy'):
-                y = (r.get('break') or {}).get('date', '')[:4]
-                if y:
-                    more.insert(0, f'链上仍接受 {SGL.name(r)} 旧密钥，{y} 年已被公开攻破。' if zh else f'Old {SGL.name(r)} keys, publicly broken in {y}, are still accepted.')
+        live = by('default', 'selectable')
+        proof, xs = all(r.get('family') == 'notsig' for r in live), SGL.names(live, lang)
+        day = (v['since'] or {}).get('date')
+        def says(k, bare=False, day=day):  # the first k signatures by name and how many more there are
+            ys = [re.sub(r'\s*\(.*?\)| as a pair| together| [两\d] ?个一起签', '', x) for x in xs[:k]] if bare else xs[:k]
+            what = SGL.join(ys + ([f'另外 {len(xs) - k} 种' if zh else f'{len(xs) - k} more'] if k < len(xs) else []), lang)
+            return (f"抗量子{'证明' if proof else '签名'}：{what}{f'，{day} 起' if day else ''}。".replace(' (', '（').replace(')', '）') if zh else
+                    f"Quantum-resistant {'proof' if proof else 'signature'}{'' if len(xs) == 1 else 's'}: {what}{f', since {say_date(day, lang)}' if day else ''}.")
+        room = DESC_MAX[lang] - len(out) - len(gap)
+        more = [next((t for t in (says(k, b) for b in (False, True) for k in range(len(xs), 0, -1)) if len(t) <= room), says(len(xs) if len(xs) < 3 else 1, True, None))]  # a row too long to fit whole is shortened, never left out
+        for r in by('legacy'):
+            y = (r.get('break') or {}).get('date', '')[:4]
+            if y:
+                more.insert(0, f'链上仍接受 {SGL.name(r)} 旧密钥，{y} 年已被公开攻破。' if zh else f'Old {SGL.name(r)} keys, publicly broken in {y}, are still accepted.')
     for n, text in enumerate(more + [card['rows'][k][1] for k in ('ha-next', 'ha-plan') if k in card['rows']]):
         if n >= len(more) and len(out) >= META_RANGE[lang][0]:
             break
         t = fit_text(text, DESC_MAX[lang] - len(out) - len(gap), lang)
         if t and not t.endswith('…'):
             out += gap + t
+    if len(out) < META_RANGE[lang][0]:
+        out += gap + ('每条都附日期和出处。' if zh else 'Every entry has its date and source.')
     return out
 
 
@@ -1491,8 +1488,9 @@ def chain_card(app_html, where):
     rows = {}
     for sid, body in re.findall(r'<section class="(?:steps|hs)" id="([^"]*)">(.*?)</section>', app_html, re.S):
         out = []
-        if sid == 'ha-plan':
-            out.append(stop(tidy(clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', body))))))
+        if sid == 'ha-plan':  # "since launch, 18 Jun 2018" begins a sentence here
+            now = stop(tidy(clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', body)))))
+            out.append(now[:1].upper() + now[1:])
         out += [stop(clean(x)) for x in re.findall(r'<p class="hs-k">(.*?)</p>', body, re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
         out += [stop(tidy(clean(colon(x)))) for x in re.findall(r'<li>(.*?)</li>', part(r'<ul class="calls">(.*?)</ul>', body), re.S)]
@@ -4277,7 +4275,7 @@ def main():
         for v in watch:
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], wpage=True, ans=page_answer(v, lang)), t['chain_title_watch'].format(name=nm, sp=sp), '', None))
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], wpage=True, ans=page_answer(v, lang)), ANS.title(v, lang), '', None))
         # a project moved out for good (data/removed.json): its old address answers with a page that says so, never a 404
         for r in removed:
             rd = {'slug': 'removed', 'title': {'en': f"{r['name']} was removed from the tracker", 'zh': f"{r['name']} 已移出本站"},
@@ -4599,8 +4597,8 @@ def main():
             # 0.7.24: its description said "stage 5 … Yes, by default" from the template; 0.7.38: it said "has no stage yet" while the page
             # shows our reading of the public record, so it names that stage and says that it is not counted
             nw, st = nm_of(d, lang), d['chains'][0]['stage']
-            desc = (f"{nw} 待收录，还没有计入本站总数。按公开记录，它在阶段 {st}（0–5）：{STAGE_NAMES['zh'][st]}。本页列出依据，和收录前还缺什么。" if lang == 'zh' else
-                    f"{nw} is pending listing and is not in our totals yet. By the public record it is at stage {st} on the 0–5 scale: {STAGE_NAMES['en'][st].lower()}. This page lists the evidence and what is still missing.")
+            desc = (f"{nw} 待收录（最近核对 {chain_date(d['chains'][0])}），还没有计入本站总数。按公开记录，它在阶段 {st}（0–5）：{STAGE_NAMES['zh'][st]}。本页列出依据，和收录前还缺什么。" if lang == 'zh' else
+                    f"{nw} is pending listing (last checked {chain_date(d['chains'][0])}) and is not in our totals yet. By the public record it is at stage {st} on the 0–5 scale: {STAGE_NAMES['en'][st].lower()}. This page lists the evidence and what is still missing.")
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its

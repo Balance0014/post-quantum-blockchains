@@ -140,7 +140,7 @@ class TheTable(unittest.TestCase):
         """The lists under /view/ show that column for every chain at stage 0 or 3 to 5; stages 1 and 2 have a table of their own there."""
         shown = {}
         for p in [self.site / 'zh/index.html', *(self.site / 'zh/view').glob('*/index.html')]:
-            for k, d in re.findall(r'<tr class="row" data-id="([\w-]+)">(?:(?!</tr>).)*?<td class="c-latest"><div class="latest[^"]*"><span class="d">(?:<span class="lk">[^<]*</span>)?([\d-]+)', p.read_text(encoding='utf-8'), re.S):
+            for k, d in re.findall(r'<tr class="row" data-id="([\w-]+)">(?:(?!</tr>).)*?<td class="c-latest"><div class="latest[^"]*">(?:<span class="dl">(?:[^<]|<span[^>]*>[^<]*</span>)*</span>)?<span class="d">([\d-]+)', p.read_text(encoding='utf-8'), re.S):
                 shown.setdefault(k, set()).add(d)
         self.assertGreater(len(shown), 90)
         self.assertEqual({k: {self.rows[k]['latest_milestone']} for k in shown}, shown)
