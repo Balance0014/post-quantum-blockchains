@@ -28877,7 +28877,7 @@
    ],
    "sig_sets": [
     {
-     "scheme": "ML-DSA",
+     "scheme": "ECDSA + ML-DSA-87",
      "family": "lattice",
      "params": "ML-DSA-87 (2592 B, 4627 B)",
      "param_std": true,
@@ -40551,7 +40551,7 @@
    },
    "sig_sets": [
     {
-     "scheme": "ML-DSA",
+     "scheme": "ML-DSA-44 + Schnorr",
      "family": "lattice",
      "params": "ML-DSA-44 (1312 B, 2420 B)",
      "param_std": true,
