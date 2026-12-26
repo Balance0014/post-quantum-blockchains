@@ -1,6 +1,6 @@
 // The filter picker (a field with a search box and a list, used where a filter has more than 15 options), Back on every overlay
 // at every width, the milestones chart's labels and the search box's placeholder on a phone.
-const { test, expect } = require('./helpers');
+const { test, expect, SORTS } = require('./helpers');
 
 const openFilters = async (page, phone) => { if (phone) await page.locator('#fopen').click(); };
 const field = (page, k) => page.locator(`#pk-${k}-b`);
@@ -130,7 +130,7 @@ test.describe('Back closes an open overlay, on a desktop as on a phone', () => {
     { name: 'the share menu', path: 'chains/bitcoin/', open: async (page) => { await page.locator('.share-b').first().click(); }, shown: (page) => page.locator('.share-pop').first() },
     { name: 'the list\'s share panel (0.7.13)', path: '', open: async (page) => { await page.locator('.toolbar .share-b').click(); }, shown: (page) => page.locator('#sh-tb') },
     { name: 'the attention chart\'s share panel (0.7.13)', path: 'attention/', open: async (page) => { await page.locator('.att-fig-h .share-b').click(); }, shown: (page) => page.locator('#sh-att') },
-    { name: 'the sort menu', path: '', open: async (page, phone) => { if (phone) { /* the sort sits in the toolbar */ } await page.locator('#sortdd .dd-btn').click(); }, shown: (page) => page.locator('#sortdd .dd-list') },
+    { name: 'the sort menu', path: '', open: async (page, phone) => { if (phone) { /* the sort sits in the toolbar */ } await page.locator('#sortdd .dd-btn').click(); }, shown: (page) => page.locator(SORTS) },
   ];
   for (const c of cases) {
     test(`${c.name}: Back closes it and the page stays; ten opens and closes leave no extra step`, async ({ page, u, phone }) => {

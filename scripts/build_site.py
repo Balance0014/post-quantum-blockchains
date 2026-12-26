@@ -653,7 +653,7 @@ TEXT = {
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them',
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signatures and the chains using them',
            'of_title_t': 'Government deadlines'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'Switch to English (EN)', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
            'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
@@ -1241,6 +1241,11 @@ def sel_needs(sel):
     return need
 
 
+# What the page holds closed until a reader presses something (the Share panel and the sort list, both `hidden`): no first paint shows them, so their
+# looks wait for the full stylesheet, as the search window's do (0.7.43: 3.5 KB of the home page's inline style).
+SHUT = re.compile(r'\.(?:share-pop|sp-[\w-]+|dd-list)\b')
+
+
 def critical_css(css, first_html):
     """The rules the first screen can use: every selector whose classes, ids and elements all occur in first_html.
     The full stylesheet still loads (without blocking the first paint) and covers everything else, the looks under a pointer among it
@@ -1260,11 +1265,14 @@ def critical_css(css, first_html):
             elif pre.startswith('@'):
                 out.append(f'{pre}{{{body}}}')
             else:
-                keep = [x for x in split_top(pre) if not re.search(r':(?:hover|active)\b', x) and sel_needs(x) <= have]
+                keep = [x for x in split_top(pre) if not re.search(r':(?:hover|active)\b', x) and not SHUT.search(x) and sel_needs(x) <= have]
                 if keep:
                     out.append(f'{",".join(keep)}{{{body}}}')
         return ''.join(out)
     crit = walk(css)
+    for name in set(re.findall(r'@keyframes ([\w-]+)\{', crit)):  # a movement that no rule kept here names
+        if not re.search(r'animation[\w-]*:[^;}]*(?<![\w-])' + re.escape(name) + r'(?![\w-])', crit):
+            crit = ''.join(f'{pre}{{{body}}}' for pre, body in css_blocks(crit) if pre != f'@keyframes {name}')
     while True:  # a color or size named (--x) that no rule kept here and nothing in the first screen asks for waits for the full stylesheet too (0.7.32)
         used = set(re.findall(r'var\((--[\w-]+)', crit + first_html))
         less = re.sub(r'(?<=[{;])(--[\w-]+):[^;{}]*(;|(?=\}))', lambda m: m.group(0) if m.group(1) in used else '', crit)

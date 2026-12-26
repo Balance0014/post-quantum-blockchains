@@ -75,11 +75,14 @@ for (const [mode, m] of [['text as it is', null], ['text at 150%', { k: 1.5, min
         if (m && m.min && w <= 960) await page.evaluate(() => document.querySelectorAll('#hd-check, #hd-check *').forEach((e) => e.style.removeProperty('font-size')));
         await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
         for (const x of await page.evaluate(lost)) bad.push(`/${p} ${w}: ${x}`);
-        // a header that took a second row: the phone menu opens under it, and its button still closes it
+        // the phone's menu lies over the header (0.7.43: a drawer from the right); its button stands clear on it and closes it, and the header is as before
         if (w === 390 && p !== 'no-such-page/') {
           await page.locator('details.menu summary').click();
-          for (const x of await page.evaluate(lost)) bad.push(`/${p} ${w}, menu open: ${x}`);
+          await page.evaluate(() => Promise.all(document.querySelector('.menu-pop').getAnimations().map((a) => a.finished)));
+          const x = await page.evaluate(() => { const s = document.querySelector('.menu summary'), q = s.getBoundingClientRect(), hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return q.left < 0 || q.right > innerWidth || !(hit && s.contains(hit)); });
+          if (x) bad.push(`/${p} ${w}, menu open: its button is out or covered`);
           await page.locator('details.menu summary').click();
+          for (const y of await page.evaluate(lost)) bad.push(`/${p} ${w}, menu closed again: ${y}`);
         }
       }
     }

@@ -2,6 +2,34 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.43 — December 26, 2026
+
+The site on a phone, gone through by hand on an iPhone. A swipe to the right goes back, the menu is a drawer, and everything that comes up from the bottom can be pulled down again.
+
+**On a phone**
+
+- On a page below another, a swipe to the right goes back: to where the reader was when the page was opened from this site, otherwise to the page named at the top. It never starts from a table, a chart, a row of tabs or the very edge of the screen, which is the browser's own.
+- The menu comes in from the right over about half the screen, with the page still in sight beside it. A tap on the page, a swipe to the right, the × or Back closes it.
+- The filters, the sort order and Share open at half the screen at most and grow when they are scrolled. Each is dragged down by its title to close it, besides the ×, a tap outside and Back.
+- The order of the list is chosen in the same kind of sheet as the filters. The small menu it used to be moved with the page.
+- One tap anywhere on a row of the list opens the chain. The market-cap rank, the stage and the marks in the row opened a note instead.
+- In the search window, scrolling the results puts the keyboard away.
+- A phone no longer offers a name or a postal address for the search boxes and the address check.
+
+**Everywhere**
+
+- In the lists of the questions and the signature pages, the mark and the name of a chain open its page.
+- The language button shows the name of the other language only: 中文 on English pages, English on Chinese ones, EN on a phone.
+- Counts say that chains "offer" or "support" post-quantum signatures on mainnet everywhere, the data files and the open API among them. On some of these chains no wallet for holders is confirmed.
+- News lines no longer open with "Says": the label beside them already tells who said it.
+- Chinese pages use Chinese quotation marks throughout.
+- On the cards of the largest coins, the name stands out from the answer under it.
+
+**The daily patrol**
+
+- When only the block data could be published, the issue says what went out: releases and commit counts go with it, and only the market-cap ranks and the link-preview cards wait.
+- The test that every button answers leaves its own measuring out of the three seconds a button has.
+
 ## 0.7.42 — December 26, 2026
 
 Events that outside outlets had reported and our timelines lacked are in, each read at its source: 40 events on 25 chains. Thirty chains were read again, sentence by sentence, against their sources: 40 corrections on 20 chains. One chain changes stage: Arweave, 0 to 1. Its founder set out the core team's plan for a post-quantum hard fork on 12 December, and we had missed the post. That makes 18 chains at stage 0 and 42 at stage 1.

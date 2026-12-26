@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -461,8 +461,7 @@ test.describe('Home', () => {
     await closeFilters(page, phone);
     await expect.poll(() => hash(page)).toContain('cons=PoW');
     // 2. a sort, from the sort menu (phones show cards, without the table's head)
-    await page.locator('#sortdd .dd-btn').click();
-    await page.locator('#sortdd [role=option][aria-selected="false"]').first().click();
+    await pickSort(page, '[aria-selected="false"]');
     await expect.poll(() => hash(page)).toContain('sort=');
     const h2 = hash(page);
     // 3. the stage chart's link to the table, from the chart
@@ -550,15 +549,15 @@ test.describe('Home', () => {
     }
   });
 
-  test('Sort menu: mouse', async ({ page }) => {
-    const btn = page.locator('#sortdd .dd-btn'), list = page.locator('#sortdd .dd-list');
+  test('Sort menu: mouse', async ({ page, phone }) => {
+    const btn = page.locator('#sortdd .dd-btn'), list = page.locator(SORTS);
     await btn.click(); await expect(list).toBeVisible();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     await list.locator('[role=option][data-v="name"]').click();
     await expect(list).toBeHidden();
     expect(hash(page)).toContain('sort=name');
     await btn.click(); await expect(list).toBeVisible();
-    await page.locator('h1').click(); // a click outside closes it
+    if (phone) await page.mouse.click(120, 40); else await page.locator('h1').click(); // a click outside closes it
     await expect(list).toBeHidden();
   });
 

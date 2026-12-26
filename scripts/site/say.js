@@ -378,7 +378,7 @@ const PQSay = (() => {
       if (f.to >= 4) { const o = chain(c, f.up); return { ...o, sub: z(`${d}起能用`, `First usable ${d}`), t: o.t, q: z(`${d}的新变化，改了什么：`, `New on ${d}. What changed:`) }; }
       const was = DID(null, f.from, 1) || z("还在测试", "was still testing");
       return { tone: "no", who: c.id, h: NOW(f.to), sub: f.to === 2 && c.cc ? `${on}${z("，", ". ")}${contractLine(c)}` : z(`${on}，今天还用不上`, `${on}. Holders can't use it yet`), fig: stairs({ ...c, s: f.to }),
-        t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance: ${["no public plan", "its developers are now studying it", "it now has a proposal", `it now runs on ${c.tk || "a testnet"}`][f.to]} (${d}).`) : z(`${n}的抗量子进度改了：现在是「${STEPS()[f.to]}」。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "testnet only"][f.to]}.`),
+        t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance: ${["no public plan", "its developers are now studying it", "it now has a proposal", `it now runs on ${c.tk || "a testnet"}`][f.to]} (${d}).`) : z(`${n}的抗量子进度改了：现在是“${STEPS()[f.to]}”。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "testnet only"][f.to]}.`),
         q: z("凭什么这么说，出处在这：", "What changed, with its source:") };
     }
     /* a progress line of the page is written for readers who know the subject; here it is one plain sentence by its kind,
@@ -650,7 +650,7 @@ const PQSay = (() => {
   /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
   withPl("iss", (f, o) => {
-    const r = (f.rows || []).map((x) => (x.x && !isZh() ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`「${n}」`, `“${n}”`) + (i === 4 ? z("（主网已支持，要自己开启）", " (mainnet supports it, off by default)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
+    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`“${n}”`, `“${n}”`) + (i === 4 ? z("（主网已支持，要自己开启）", " (mainnet supports it, off by default)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
     if (!r.length) return { h: o.t, m: [], e };
     const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
     if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从${S[x.m[0]]}到${S[x.m[1]]}。`, `${d} update: ${x.n} went from ${S[x.m[0]]} to ${S[x.m[1]]}.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }

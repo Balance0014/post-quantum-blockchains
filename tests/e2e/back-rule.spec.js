@@ -7,7 +7,7 @@
 //    closed another way;
 //  - the language switch keeps the choices and adds no entry.
 // Each page is entered from /method/, so "leaving" is a change of path.
-const { test, expect, pathOf } = require('./helpers');
+const { test, expect, pathOf, pickSort } = require('./helpers');
 
 /* everything on the page that folds, except the phone's menu (a reader does not open that to read the page) */
 const openContent = (page) => page.evaluate(() => {
@@ -61,7 +61,7 @@ const PAGES = [
     out.push(await f('cat'), await f('stage'), await f('cons'));
     await page.locator('#q').fill('co'); await page.waitForTimeout(200); out.push(true);
     const sb = page.locator('#sortdd .dd-btn');
-    if (await sb.isVisible()) { await sb.click(); await page.locator('#sortdd [role=option][aria-selected="false"]').nth(1).click(); out.push(true); } else out.push(false);
+    if (await sb.isVisible()) { await pickSort(page, '[data-v="since_d"]'); out.push(true); } else out.push(false);
     out.push(await f('fam'));
     const all = page.locator('#showall button');
     if (await all.isVisible()) { await all.click(); out.push(true); }

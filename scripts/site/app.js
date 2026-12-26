@@ -2513,6 +2513,7 @@ function shareFill(p, o) {
 }
 let tmFrom = null; /* the badge button near the end of a chain page and where the page stood: the panel opens at the top, and × or Escape brings the reader back (0.7.35) */
 function shareClose(focus) {
+  document.documentElement.classList.remove("share-open");
   document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); const p = document.getElementById(b.getAttribute("aria-controls")), in_ = p.contains(document.activeElement); p.hidden = true; p._me = (p._me || 0) + 1; if (focus || in_) { /* what had the focus is gone with the panel, however it was closed */ if (tmFrom) { scrollTo(0, tmFrom[1]); tmFrom[0].focus({ preventScroll: true }); } else b.focus({ preventScroll: !focus }); } });
   if (focus) tmFrom = null;
   OVL.end("share");
@@ -2552,17 +2553,21 @@ function shareWarm(e) {
   if (im && !im.dataset.warm) { im.dataset.warm = "1"; new Image().src = im.dataset.src; }
 }
 if (typeof document !== "undefined" && document.addEventListener) ["pointerover", "focusin", "touchstart"].forEach((k) => document.addEventListener(k, shareWarm, { passive: true }));
+const shSheet = () => matchMedia("(max-width:640px),(max-height:520px)").matches; /* where style.css makes the panel a sheet */
 function shareOpen(b, viaLink) {
   shareClose();
   const p = document.getElementById(b.getAttribute("aria-controls")), live = SHARE_LIVE[p.id];
   if (live) shareFill(p, live());
   /* the phone sheet's title row and its close button are added as it opens: no page carries a copy of them in each panel */
-  if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild); }
+  if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild);
+    /* 0.7.43: like every sheet, it opens at half the screen and grows once it is scrolled; its title row is dragged down to close it */
+    dragOff(p, { host: p.querySelector(".sp-top"), can: () => shSheet(), done: () => shareClose(true) });
+    p.addEventListener("scroll", () => { if (p.scrollTop > 4) p.classList.add("tall"); }, { passive: true }); }
   /* the platform addresses of a prerendered page are made as the panel opens (they are three encodings of the text on every panel) */
   if (!p.querySelector("a[data-net]")) { const t = document.createElement("div"); setHTML(t, shareNets(p.dataset.u, p.dataset.t)); p.querySelector(".sp-sys").after(...t.children); }
   /* 0.7.32: the ready comparison picture, one tap from every Share panel (added as it opens, like the platforms) */
   const act = p.querySelector(".sp-act"); if (act && !act.querySelector("[data-board]")) { const t = document.createElement("div"); setHTML(t, `<a class="shm" data-board href="${esc(makeURL("k=board"))}" ${rnd(L("sh_board"), ICON_BOARD)}</a>`); act.append(t.firstElementChild); }
-  p.hidden = false; b.setAttribute("aria-expanded", "true");
+  p.hidden = false; b.setAttribute("aria-expanded", "true"); p.classList.remove("tall"); p.scrollTop = 0; if (shSheet() && !viaLink) document.documentElement.classList.add("share-open");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
   sharePlace(p, b);
@@ -2597,7 +2602,7 @@ function initShare() {
     if (!e.target.closest(".share") || e.target.classList.contains("share")) shareClose();
   });
   document.addEventListener("keydown", (e) => { const b = document.querySelector(".share-b[aria-expanded='true']"); if (!b) return; if (e.key === "Escape") shareClose(true); else tabIn(e, document.getElementById(b.getAttribute("aria-controls"))); });
-  document.addEventListener("toggle", (e) => { const p = e.target.closest && e.target.closest(".share-pop"), b = p && !p.hidden && document.querySelector(`.share-b[aria-controls="${p.id}"]`); if (b) sharePlace(p, b); }, true);
+  document.addEventListener("toggle", (e) => { const p = e.target.closest && e.target.closest(".share-pop"), b = p && !p.hidden && document.querySelector(`.share-b[aria-controls="${p.id}"]`); if (b) { if (e.target.open) p.classList.add("tall"); sharePlace(p, b); } }, true);
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
   /* a link to #d-embed opens the menu and its embed section */
@@ -5090,7 +5095,7 @@ function renderProse() {
   const [bo, bc, sp] = lang === "zh" ? ["〔", "〕", "<wbr>"] : ["[", "]", " "]; /* <wbr>: Safari does not break a line between two pieces that each hold together */
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
   const named = (x) => !(x.chain && x.chain.own) ? (x.chain ? chainIcon(x.chain, 20) + " " : "") + esc(x.text) : x.text.startsWith(x.chain.name) ? `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.chain.name)}</span></a>${esc(x.text.slice(x.chain.name.length))}` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}" aria-label="${esc(x.chain.name)}">${chainIcon(x.chain, 20)}</a>${esc(x.text)}`; /* 0.7.41, 0.7.43: a row about one chain leads to that chain's page by its mark and its name */
-  const li = (x) => typeof x === "string" ? esc(x) : named(x) + x.src.map((a) => `${sp}${a.text.length > (lang === "zh" ? 16 : 28) ? `${bo}${srcA(a)}\u2060${bc}` : `<span class="nb-w">${bo}${srcA(a)}${bc}</span>`}`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone); a long one breaks between its words, or it runs past the edge of a phone (0.7.31), and never just before its closing bracket (0.7.43) */
+  const li = (x) => typeof x === "string" ? esc(x) : named(x) + x.src.map((a) => `${sp}<span${lang === "zh" ? ' class="nb-l"' : a.text.length > 28 ? "" : ' class="nb-w"'}>${bo}${srcA(a)}${bc}</span>`).join(""); /* 0.7.28: a bracketed link is one piece ("〔出 / 处〕" broke across lines on a phone); a long one breaks between its words, or it runs past the edge of a phone (0.7.31), in Chinese every one goes to the next line whole when it fits there: browsers left the closing bracket alone at the start of a line, and Safari broke inside a nowrap piece (0.7.43) */
   /* 0.7.31 (P215): the list page's cards (logo, name, signature) and rows (with what to turn it on, what to do with the coins already held) */
   const coin = (x) => `<a class="qls-c" href="${esc(siteLink(x.href))}">${chainIcon(x.chain, 32)}<span><b>${esc(x.name)}</b><small>${esc(x.sig)}</small></span></a>`;
   const rows = (b) => `<div class="qls-t"><div class="qls-h" aria-hidden="true">${L("ql_h").map((x) => `<span>${esc(x)}</span>`).join("")}</div><ul>${b.rows.map((x) => `<li>${coin(x)}<div class="qls-w"><span class="vh">${esc(L("ql_h")[1])}${CO()}</span><b class="qls-k k-${x.tool.kind}">${QL_IC[x.tool.kind]}${esc(L("ql_kind")[x.tool.kind])}</b><a href="${esc(x.tool.url)}" target="_blank" rel="noopener">${esc(x.tool.text)} ↗</a></div><div class="qls-o"><span class="qls-ol">${esc(L("ql_old_l"))}</span>${oldCoins(x.old)}</div></li>`).join("")}</ul></div>`;

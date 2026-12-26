@@ -7,7 +7,7 @@
 //  - every filter chip and menu option alone and combined with one other filter: the chip's count, the "N of 106" count and
 //    the rows agree with the data; the remove × and "Clear all" put the counts back;
 //  - the sort and the filters survive a reload and Back.
-const { test, expect } = require('./helpers');
+const { test, expect, pickSort } = require('./helpers');
 
 const RAW = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed); // 0.7.17: the table lists the listed chains; the watchlist is a block of its own
 const TOTAL = RAW.length;
@@ -83,8 +83,7 @@ test.describe('Chains table: sorting', () => {
     const opts = await page.locator('#sortdd [role=option]').evaluateAll((o) => o.map((x) => [x.dataset.v, x.textContent.trim()]));
     expect(opts.map((o) => o[0])).toEqual(['default', 'stage_d', 'since_d', 'since', 'prog', 'name']);
     for (const [v, text] of opts) {
-      await page.locator('#sortdd .dd-btn').click();
-      await page.locator(`#sortdd [role=option][data-v="${v}"]`).click();
+      await pickSort(page, `[data-v="${v}"]`);
       await expect(page.locator('#sort-v')).toHaveText(text);
       await expect(page.locator(`#sortdd [role=option][data-v="${v}"]`)).toHaveAttribute('aria-selected', 'true');
       if (v === 'default') expect(hash(page)).not.toContain('sort='); else expect(hash(page)).toContain(`sort=${v}`);

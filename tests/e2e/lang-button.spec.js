@@ -4,7 +4,7 @@ test('the language button: its words, its size, its full name, and the place kep
   await page.goto(u('chains/ethereum/'));
   const b = page.locator('#lang'), say = lang === 'en' ? '中文' : phone ? 'EN' : 'English';
   expect((await b.innerText()).trim()).toBe(say);
-  await expect(b).toHaveAccessibleName(lang === 'en' ? '切换到中文' : 'Switch to English');
+  await expect(b).toHaveAccessibleName(lang === 'en' ? '切换到中文' : 'Switch to English (EN)');
   const r = await b.boundingBox(); if (phone) { expect(r.width).toBeGreaterThanOrEqual(44); expect(r.height).toBeGreaterThanOrEqual(44); }
   await expect(b.locator('svg, img')).toHaveCount(0);
   const line = await page.evaluate(() => { const l = [...document.querySelectorAll('.top .brand, .top .tools > *')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect()); return { wrap: Math.max(...l.map((x) => x.top)) - Math.min(...l.map((x) => x.bottom)), wide: document.documentElement.scrollWidth - innerWidth }; });

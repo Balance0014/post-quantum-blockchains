@@ -27339,7 +27339,7 @@
    ],
    "intro": {
     "en": "Parano1d (NOID) is a proof-of-work layer-1 chain that proves ownership with proofs instead of signatures. Mainnet genesis was on 21 August 2026. The README credits its design to 'Ignotus Nemo'.",
-    "zh": "Parano1d（NOID）是工作量证明一层链，用证明代替签名来确认所有权。主网于 2026 年 8 月 21 日创世。代码库自述设计与开发者署名为 「Ignotus Nemo」。"
+    "zh": "Parano1d（NOID）是工作量证明一层链，用证明代替签名来确认所有权。主网于 2026 年 8 月 21 日创世。代码库自述设计与开发者署名为「Ignotus Nemo」。"
    },
    "intro_sources": [
     "https://github.com/ignotusnemo/parano1d/blob/main/README.md",
@@ -36941,7 +36941,7 @@
    ],
    "intro": {
     "en": "Genoryn Krypton (GNR) is a private proof-of-work cryptocurrency: every transfer is hidden with zero-knowledge proofs. Mainnet launched on 3 November 2026. The site says its creator, 'Zarazi Sokani', is a pseudonym.",
-    "zh": "Genoryn Krypton（GNR）是隐私型工作量证明加密货币，每笔转账都用零知识证明隐藏。主网于 2026 年 11 月 3 日上线。官网称创建者 「Zarazi Sokani」 是化名。"
+    "zh": "Genoryn Krypton（GNR）是隐私型工作量证明加密货币，每笔转账都用零知识证明隐藏。主网于 2026 年 11 月 3 日上线。官网称创建者「Zarazi Sokani」是化名。"
    },
    "intro_sources": [
     "https://genoryn.io",

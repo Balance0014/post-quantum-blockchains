@@ -150,6 +150,29 @@ test.describe('the sheets from the bottom', () => {
     await expect(page).toHaveURL(/stage=4/); await expect(page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).not.toHaveClass(/sheet-open/);
   });
+  test('Share opens at half the screen, grows when it is scrolled, and is dragged away by its title', async ({ page, u }) => {
+    for (const [path, which] of [['chains/bitcoin/', 0], ['milestones/', 1]]) {
+      await page.goto(u(path)); await settle(page);
+      const btn = page.locator('main .share-b').nth(which), pop = page.locator('.share-pop:not([hidden])'), sel = '.share-pop:not([hidden])';
+      const open = async () => { await btn.tap(); await expect(pop).toBeVisible(); await settle(page); };
+      await open(); const y = await page.evaluate(() => scrollY);
+      let b = await box(page, sel); expect(b.h, path).toBeLessThanOrEqual(b.vh / 2 + 1);
+      for (const net of ['x', 'telegram']) await expect(pop.locator(`[data-net="${net}"]`), `${path}: ${net} without a scroll`).toBeInViewport({ ratio: 1 });
+      await pop.locator('details.sp-txt > summary').tap(); await expect(pop, 'a part opened in it makes room').toHaveClass(/tall/); await settle(page);
+      await pop.locator('.sp-x').tap(); await open(); await expect(pop, 'the next time it opens at half again').not.toHaveClass(/tall/);
+      if (await pop.evaluate((e) => { e.scrollTop = 40; return e.scrollTop > 4; })) await expect(pop).toHaveClass(/tall/);
+      await settle(page);
+      await expect(pop.locator('.sp-x'), 'the close button stays while the rest scrolls').toBeInViewport({ ratio: 1 });
+      await pop.evaluate((e) => { e.scrollTop = 0; }); await settle(page);
+      b = await box(page, sel); let t = await box(page, `${sel} .sp-top`); const mid = t.y + t.h / 2;
+      await finger(page, [...line(90, mid, 90, mid + 220), ...line(90, mid + 220, 90, mid + 6)]); await settle(page); await expect(pop, 'brought back it stays').toBeVisible(); expect(await shift(page, sel)).toBe(0);
+      await finger(page, line(90, mid, 90, Math.min(mid + 420, b.vh - 4))); await expect(pop).toHaveCount(0); await expect(btn).toHaveAttribute('aria-expanded', 'false');
+      expect(await page.evaluate(() => [scrollY, getComputedStyle(document.documentElement).overflowY]), 'the page behind has not moved and scrolls again').toEqual([y, 'visible']);
+      await open(); await page.touchscreen.tap(150, 40); await expect(pop, 'a tap outside').toHaveCount(0);
+      await open(); await page.goBack(); await expect(pop, 'Back').toHaveCount(0); await expect(btn).toBeVisible();
+      await open(); await pop.locator('.sp-x').tap(); await expect(pop, 'the close button').toHaveCount(0);
+    }
+  });
   test('the order of the list is chosen in the same kind of sheet', async ({ page, u }) => {
     await page.goto(u('#chains')); await settle(page);
     const first = () => page.locator('#tbody tr.row').first().getAttribute('data-id'), was = await first(), sheet = page.locator('.dd-pop.dd-sheet');
@@ -201,4 +224,19 @@ test.describe('one touch, one thing', () => {
     for (const [p, sel] of [['', '#check-q'], ['quantum-address-check/', '#adr-in'], ['', '#q']]) { await page.goto(u(p)); await expect(page.locator(sel), sel).toHaveAttribute('type', 'search'); await expect(page.locator(sel)).toHaveAttribute('autocomplete', 'off'); }
     await page.goto(u('quantum-address-check/')); await expect(page.locator('#adr-in')).not.toHaveAttribute('name', /./); await expect(page.locator('#adr-in')).toHaveAttribute('enterkeyhint', 'go');
   });
+});
+
+test('In the lists about chains no line begins with a closing bracket or a question mark', async ({ page, u }) => {
+  for (const path of ['ml-dsa/', 'quantum-resistant-blockchains/']) {
+    await page.goto(u(path)); await page.waitForSelector('html[data-app="ready"]');
+    for (const w of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width: w, height: 760 });
+      const bad = await page.evaluate(() => { const out = [], r = document.createRange();
+        for (const li of document.querySelectorAll('ul.by-coin li')) { const t = document.createTreeWalker(li, NodeFilter.SHOW_TEXT); let mid = null, none = false; // none: Safari gives the first character of a new line no width and the place where the line before ended
+          while (t.nextNode()) for (let i = 0; i < t.currentNode.length; i++) { r.setStart(t.currentNode, i); r.setEnd(t.currentNode, i + 1); const q = r.getClientRects()[0]; if (!q || !q.width) { none = !!q; continue; }
+            const m = (q.top + q.bottom) / 2; if (mid !== null && !none && m - mid > 10 && /[〕\]？?]/.test(t.currentNode.data[i])) out.push(li.textContent.slice(0, 40)); mid = m; none = false; } }
+        return [out, document.documentElement.scrollWidth - innerWidth]; });
+      expect(bad, `${path} at ${w}`).toEqual([[], 0]);
+    }
+  }
 });

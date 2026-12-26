@@ -55,6 +55,7 @@ test.describe('Menus: the site\'s own, on a desktop and as a sheet on a phone', 
     await expect(pop).toHaveAttribute('aria-label', /.+/);
     await expect(pop.locator('[role=listbox]')).toBeFocused(); // not the search box: no keyboard jumps up over the list
     await expect(page.locator('.dd-scrim')).toBeVisible();
+    await pop.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished))); // it slides in (0.7.43)
     const vp = page.viewportSize(), box = await pop.boundingBox();
     expect(Math.round(box.width), 'as wide as the screen').toBe(vp.width);
     expect(Math.abs(box.y + box.height - vp.height), 'on the bottom edge').toBeLessThan(2);

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """0.7.43: how the words of the pages read.
 
-- A Chinese page quotes with 「」, never “ ” (the titles of English documents, printed as published, are left alone).
+- A Chinese page quotes with 「」, never “ ”. Left alone: the titles of English documents, printed as published, and the ready-made texts of a Share
+  panel, which leave the site and carry no corner brackets (12-23; tests/test_progress_board.py, tests/test_share_text.py).
 - A post's summary on the home page's news card starts after "Says (that)"; what followed as ", and that it …" reads on as ", and it …".
 
   python3 -B tests/test_phone_words.py
@@ -25,6 +26,7 @@ TITLES = ('“Harvest Now Decrypt Later”',)  # a paper's own title
 
 def visible(page):
     page = page.split('window.PQ=')[0]
+    page = re.sub(r'<div class="sp-l"><pre class="mono">.*?</pre>', '', page, flags=re.S)
     return html.unescape(re.sub(r'<[^>]+>', '\n', re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)))
 
 
