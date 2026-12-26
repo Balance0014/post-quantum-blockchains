@@ -3,7 +3,7 @@
 // the Star link in the phone menu, the page behind the phone menu and the search held still, a footer "More" that does not repeat
 // the main links, /compare/ naming the chains picked in its title, /changes/ corrections under h3, page words the search knows,
 // and 44 px tap areas on the short links a phone reader taps.
-const { test, expect } = require('./helpers');
+const { test, expect, flipTheme } = require('./helpers');
 
 const FOLD_PAGES = ['', 'method/', 'changes/', 'data/', 'designers/', 'official/', 'chains/bitcoin/', 'attention/', 'milestones/'];
 
@@ -50,7 +50,7 @@ test('the header stands still when the script takes over', async ({ page, u }) =
     await page.goto(u(p)); const before = await look();
     await page.unroute(/\.js(\?|$)/);
     await page.goto(u(p)); await page.waitForFunction(() => document.documentElement.dataset.app === 'ready'); const after = await look();
-    expect(before.length, p).toBeGreaterThan(3);
+    expect(before.length, p).toBeGreaterThan(2); // a phone's home page: the name, the language, the menu
     expect(after.map((a, i) => [a.k, Math.abs(a.l - (before[i] || {}).l) > 2 || Math.abs(a.w - (before[i] || {}).w) > 2]).filter((x) => x[1]).map((x) => x[0]), `/${p}`).toEqual([]);
   }
 });
@@ -66,11 +66,11 @@ test('no page is wider than the screen on a tablet either (641 to 1180 px)', asy
   expect(wide).toEqual([]);
 });
 
-test('one page-title size, no eyebrow above a title, one back link', async ({ page, u }) => {
+test('one page-title size, no eyebrow above a title, one back link', async ({ page, u, phone }) => {
   const sizes = new Set();
   for (const p of ['', 'method/', 'about/', 'changes/', 'compare/', 'chains/bitcoin/', 'view/stage-4/', 'designers/', 'attention/', 'x/', 'data/', 'questions/']) {
     await page.goto(u(p));
-    sizes.add(await page.locator('h1').first().evaluate((h) => getComputedStyle(h).fontSize));
+    if (p || !phone) sizes.add(await page.locator('h1').first() /* 0.7.44: on a phone the home page's question is larger, it is the page's one message */.evaluate((h) => getComputedStyle(h).fontSize));
     expect(await page.locator('#app .eyebrow + h1, #app .eyebrow + h1 + *').count(), p).toBe(0);
   }
   expect([...sizes], 'one H1 size').toHaveLength(1);
@@ -92,17 +92,17 @@ test('a page with contents marks the section being read, on a phone and a comput
   }
 });
 
-test('the 404 page has the site header and footer; its buttons are one height', async ({ page, u }) => {
+test('the 404 page has the site header and footer; its buttons are one height', async ({ page, u, phone }) => {
   await page.goto(u('no-such-page/'));
   await expect(page.locator('header.top #lang')).toBeVisible();
-  await expect(page.locator('header.top #theme')).toBeVisible();
+  await expect(page.locator(phone ? 'header.top details.menu > summary' : 'header.top #theme')).toBeVisible();
   await expect(page.locator('footer.site .fmain a')).toHaveCount(4);
   const hs = await page.locator('.nf-l:not([hidden]) .btn, .nf-l:not([hidden]) input').evaluateAll((a) => a.map((e) => Math.round(e.getBoundingClientRect().height)));
   expect(new Set(hs).size, hs.join()).toBe(1);
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
-  await page.locator('#theme').click();
+  await flipTheme(page);
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).not.toBe(before);
-  await page.locator('#theme').click();
+  await flipTheme(page);
 });
 
 test('the phone menu carries the Star link and holds the page still; so does the search', async ({ page, u, phone }) => {

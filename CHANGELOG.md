@@ -2,6 +2,64 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.44 — December 26, 2026
+
+Three chains join the list at stage 1: Waves, DigiByte and Ergo. Three more are pending listing: Secret Network, MANTRA Chain and LMEOW. Eighty-nine chains were corrected after another reading of their sources: 189 corrections, each with its source on the page of corrections. No chain already listed changes stage.
+
+**The first screen of a phone**
+
+- The question, the search box and one large number: how many of the chains here offer post-quantum signatures on mainnet. Its whole line opens those chains.
+- Five coins stand under the search box, one press from their pages. The six stages are a list of rows under the first screen.
+- The switch between dark and light is the last line of the menu.
+- The news card holds the newest entry and stands still. It turned a page every 4.5 seconds, and the button to stop it could not be seen there.
+
+**A page stands still once it is drawn**
+
+- A page has the looks of all of itself from the first moment. The part below the first screen used to stand there bare until the stylesheet came, and the page then changed its height: the home page by 1,600 pixels on a phone, Updates by 26,000.
+- On the attention page the two charts keep the height they are drawn in.
+
+**Going back on a phone**
+
+- "All chains" at the top of a chain's page, and a swipe to the right on a page opened from elsewhere, lead to the list and no longer to the top of the home page.
+- A page or a panel left halfway, because a call or a system window took the finger away, returns to its place at the next touch.
+- The first press on a button right after a page opens is no longer lost, and a finger resting on the empty part of the menu closes it when it lifts.
+- An iPhone no longer offers to fill in a contact over the search boxes. It did so for the word "name".
+
+**Buttons and links with words on them**
+
+- They open no explanation when the pointer passes over them: Updates, the search button, the filters, the names in the list, "Report an error" and the links to sources. What a filter option means stands behind the "?" of its row. Icons, terms with a dotted line and the date of an archived source still answer the pointer.
+
+**Shared links**
+
+- A link to one section of a chain's page, or to an address that has moved, now counts where the reader came from (X, Telegram, LinkedIn or a letter) as a link to the page itself does. It was lost on the way.
+
+**Fonts**
+
+- In Safari, every word of a page could vanish for a moment on a first visit, when the fonts arrived from Google. A page now takes its fonts from the site itself. Only a picture drawn in the browser still asks Google for them. The first words show as early as they did before.
+
+**Chains**
+
+- Waves checks post-quantum signatures only on Stagenet, its developers' network, where we found no way to get test coins and no transaction since the rule was switched on. It is at stage 1.
+- DigiByte has a draft plan and a research blueprint. A core developer of Ergo proposed a hash-based signature. Neither has code for its main network.
+- Secret Network waits because a new machine needs a governance vote before it can join mainnet, MANTRA Chain because the version its mainnet runs was published without its source code, LMEOW because its mainnet is three days old.
+- Several pages now say what a holder can lose by switching too early or without a new backup, among them Nexus, ZETAPHY, Splendor Quantum, Algorand, Aptos and NEAR.
+- Eighteen pages say more about what a backup brings back and what it does not. Bittensor's says never to attach a key to a multisig's own address, and Zcash's that the pause of Sapling withdrawals may come sooner than 12 January 2027.
+- QuantumCoin's page said the reverse of how its two signatures protect an account: both must be broken to forge a transfer.
+
+**Authorities**
+
+- The press release of the US National Security Agency of 2 December, which asks for the move to start at once, is on the official timeline.
+
+**Search results**
+
+- Four English pages carry the words people search for in the title a search engine shows: the list of quantum-resistant coins, the privacy coins, the quantum threat and XRP Ledger. The headings on the pages are the same.
+
+**The checks behind the site**
+
+- The daily check for sentences that call a pull request open reads every sentence of a chain's page, not only its timeline and its table of signatures.
+- A change is tested in about half the time. A test about room on the screen runs in all eight browsers and any other in four, and a proposed change is asked only for the links it adds. The main branch still asks for every link.
+- The page on how much the site stores (docs/archive.md) has measured figures.
+
 ## 0.7.43 — December 26, 2026
 
 The site on a phone, gone through by hand on an iPhone. A swipe to the right goes back, the menu is a drawer, and everything that comes up from the bottom can be pulled down again.

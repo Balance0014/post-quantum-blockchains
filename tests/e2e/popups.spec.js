@@ -29,7 +29,7 @@ for (const w of [1280, 1100, 1000, 820]) test(`Everything that opens stays insid
 // screen, the page dark and nothing to press. Whatever is open afterwards stands whole inside the screen; what has closed leaves nothing dark.
 const OPEN = [
   ['share, home list', '', '.toolbar .share-b'], ['share, a chart', 'attention/', '.att-fig-h .share-b'], ['share, a chain', 'chains/bitcoin/', '.dhead .share-b'],
-  ['menu', '', 'header.top details.menu > summary, header.top .ng-b'], ['search', '', '#hd-check'],
+  ['menu', '', 'header.top details.menu > summary, header.top .ng-b'], ['search', 'method/', '#hd-check'],
   ['filters', '', '#fopen'], ['sort', '', '#sortdd .dd-btn'], ['chain list', 'x/', '#pk-xc-b'], ['image maker, its lists', 'make/?k=overview&s=pick&c=btc,eth', '#app .dd-btn'], ['image maker, share', 'make/?k=compare&s=pick&c=btc,eth', '#app .share-b'],
 ];
 const LAYER = '.share-pop, .menu-pop, .ng-pop, .fd-box, #fsheet[role=dialog], .dd-pop, .pk-p, #pop';
@@ -55,7 +55,7 @@ for (const [name, path, opener] of OPEN) test(`Open, then the screen changes siz
 });
 
 // 0.7.41: with a window open over the page, Tab goes round inside it, both ways, and what opened it has the focus again once it is closed
-for (const [name, path, opener] of [...OPEN.slice(0, 3), ['menu', '', 'header.top details.menu > summary'], ['search', '', '#hd-check'], ['filters', '', '#fopen']]) test(`Tab stays inside what is open, and Escape goes back to its button (${name})`, async ({ page, u }) => {
+for (const [name, path, opener] of [...OPEN.slice(0, 3), ['menu', '', 'header.top details.menu > summary'], ['search', 'method/', '#hd-check'], ['filters', '', '#fopen']]) test(`Tab stays inside what is open, and Escape goes back to its button (${name})`, async ({ page, u }) => {
   await page.goto(u(path)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
   const b = page.locator(opener).locator('visible=true').first(); test.skip(!(await b.count()), 'not on this screen');
   await b.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(450);

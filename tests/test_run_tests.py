@@ -16,13 +16,13 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import run_tests  # noqa: E402
 
 
-def go(files):
+def go(files, *args):
     with tempfile.TemporaryDirectory() as t:
         for name, text in files.items():
             (Path(t) / name).write_text(text, encoding='utf-8')
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = run_tests.main(['--jobs', '3'], Path(t))
+            code = run_tests.main(['--jobs', '3', *args], Path(t))
         return code, out.getvalue()
 
 
@@ -40,6 +40,19 @@ class RunTests(unittest.TestCase):
 
     def test_no_files_is_a_failure(self):
         self.assertEqual(go({})[0], 1)
+
+    def test_the_two_halves_are_every_file_once(self):
+        files, seen = {f'test_{c}.py': 'pass' for c in 'abcde'}, []
+        for part in ('1/2', '2/2'):
+            code, out = go(files, '--part', part)
+            self.assertEqual(code, 0)
+            seen += [line.split()[-1] for line in out.splitlines() if line.startswith('ok')]
+        self.assertEqual(sorted(seen), sorted(files))
+        wf = (ROOT / '.github/workflows/data-checks.yml').read_text(encoding='utf-8')
+        self.assertEqual([wf.count(f'run_tests.py --part {p}') for p in ('1/2', '2/2')], [1, 1])
+
+    def test_the_slow_files_named_are_there(self):
+        self.assertEqual([f for f in run_tests.SLOW if not (ROOT / 'tests' / f).is_file()], [])
 
     def test_pull_requests_and_the_patrol_use_it(self):
         for p in ('.github/workflows/data-checks.yml', 'scripts/main_checks.sh'):

@@ -91,7 +91,7 @@ test.describe('The host fails a page', () => {
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
     await expect.poll(() => page.evaluate(() => caches.keys()).catch(() => []), { timeout: 15000 }).not.toEqual(expect.arrayContaining(before.filter((n) => n.startsWith('pq-pages-'))));
     const after = await page.evaluate(() => caches.keys());
-    expect(after.every((n) => n.endsWith('next-build') || !n.startsWith('pq-'))).toBe(true);
+    expect(after.every((n) => n.endsWith('next-build') || n === 'pq-fonts' || !n.startsWith('pq-')), 'the fonts stay: their names change with their bytes').toBe(true);
   });
 });
 

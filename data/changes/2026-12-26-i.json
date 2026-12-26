@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-26",
+ "kind": "corrections",
+ "version": "0.7.44",
+ "title": {
+  "en": "Published counts of exposed coins, and two missed items: {n} chains",
+  "zh": "补上已发表的公钥暴露统计和两处漏收：{n} 条链"
+ },
+ "about": "A search for published counts of coins behind exposed public keys, and a second read of eight pages by a model that had taken no part in writing them. Each point below was then opened at its source once more. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "midstate",
+   "short": {
+    "en": "release 6.7.0",
+    "zh": "6.7.0 版"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Release 6.7.0 of 27 November 2026 added.",
+     "zh": "补上 2026-11-27 的 6.7.0 版。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "rime-network",
+   "short": {
+    "en": "node connections",
+    "zh": "节点连接"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Node connections use a hybrid key exchange with ML-KEM-768. We had not said so.",
+     "zh": "节点连接用加了 ML-KEM-768 的混合密钥交换。此前没有写。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "counts of exposed coins",
+    "zh": "公钥已暴露的币有多少"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "A published count of the coins behind exposed public keys added. We had written that there was none.",
+     "zh": "补上已发表的公钥已暴露的币的统计。此前写的是没有。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "which accounts cannot add a key",
+    "zh": "哪些账户加不了密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The advice for holders now says, next to how to add a key, that Top Level Accounts cannot. It stood in another section.",
+     "zh": "「持币人要做什么」里，在怎么加密钥的旁边写明顶级名称账户加不了。此前写在别的栏里。"
+    }
+   ]
+  }
+ ]
+}

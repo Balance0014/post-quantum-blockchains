@@ -2,7 +2,7 @@
 // The background of a text is found by laying the backgrounds of its ancestors over each other (a page, a card, a badge); a text over a picture
 // or a gradient is measured against the colour under it that is nearest to the text. The only text left out is the big faint watermark behind
 // the attention chart (the faint one; the decorative 404 numeral; the small signature under each chart is measured like any text), and what WCAG leaves out: a disabled control.
-const { test, expect } = require('./helpers');
+const { test, expect, flipTheme } = require('./helpers');
 
 const PAGES = ['', 'attention/', 'milestones/', 'changes/', 'x/', 'compare/bitcoin-vs-ethereum/', 'make/', 'method/', 'designers/', 'view/',
   'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/near/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html',
@@ -100,7 +100,7 @@ test.describe('Theme: the chosen one is kept, with no flash of the other', () =>
       note();
     });
     await page.goto(u(''));
-    await page.locator('#theme').click({ force: true });
+    await flipTheme(page);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const shows = async (what) => {
       await expect(page.locator('html'), what).toHaveAttribute('data-theme', 'light');

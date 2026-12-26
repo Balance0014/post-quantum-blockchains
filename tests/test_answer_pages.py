@@ -131,7 +131,9 @@ class AnswerPages(unittest.TestCase):
                 title = text_of(re.search(r'<h1>(.*?)</h1>', h, re.S).group(1))
                 # 0.7.30: the question this page owns; no count in it ("29 blockchains" read as 29 plain Yes answers, and seven are Partly)
                 self.assertTrue(title.startswith('Which cryptocurrencies are quantum resistant?' if lang == 'en' else '抗量子币和区块链有哪些？'), title)
-                self.assertEqual(text_of(re.search(r'<title>(.*?)</title>', h).group(1)), title)
+                tab = text_of(re.search(r'<title>(.*?)</title>', h).group(1))  # 0.7.44: in English the words people search for
+                self.assertEqual(tab, title) if lang == 'zh' else self.assertTrue(tab.startswith('Quantum resistant crypto list'), tab)
+                self.assertEqual(text_of(re.search(r'<meta property="og:title" content="(.*?)"', h).group(1)), title, 'a shared link asks what the page asks')
                 for sec, want in (('default', lambda c: c['stage'] == 5), ('opt-in', lambda c: c['stage'] == 4 and ANS.has_tool(c.get('pq_tool'))),
                                   ('no-wallet', lambda c: c['stage'] == 4 and not ANS.has_tool(c.get('pq_tool')))):
                     items = self.section_items(h, sec)

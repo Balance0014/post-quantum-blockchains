@@ -256,7 +256,9 @@
    "q": "Gb",
    "go": null,
    "lang": "en",
-   "none": true,
+   "has": [
+    "digibyte"
+   ],
    "absent": [
     "dogecoin"
    ]
@@ -498,7 +500,9 @@
    "q": "ggb",
    "lang": "en",
    "go": null,
-   "none": true
+   "absent": [
+    "dogecoin"
+   ]
   },
   {
    "q": "BTB",

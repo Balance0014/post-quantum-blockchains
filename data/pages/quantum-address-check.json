@@ -1921,8 +1921,8 @@
   },
   "apt": {
    "t": {
-    "en": "Switching is optional; we confirmed no wallet for it. Before changing keys, check your wallet can still sign afterwards.",
-    "zh": "不换也行，不会自动迁移。没核实到支持的钱包；换新密钥前，先确认钱包换完还能签名。"
+    "en": "Switching is optional. Before changing the key of an account you already have, check that your wallet can still sign afterwards.",
+    "zh": "换不换自己决定。给现有账户换新密钥前，先确认钱包换完还能签名。"
    }
   },
   "xtz": {
@@ -1939,8 +1939,8 @@
   },
   "sui": {
    "t": {
-    "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it.",
-    "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效"
+    "en": "Moving is optional. If you add an ML-DSA-65 key to your address as an alias, the old key works until you remove it, and sites that sign you in by signature may reject the new key until they support aliases.",
+    "zh": "换不换由持币人决定。若只给现有地址加 ML-DSA-65 密钥作别名，旧密钥移除前仍有效；靠签名登录的网站要支持别名，才认得新密钥。"
    }
   },
   "doge": {
@@ -1973,8 +1973,8 @@
     "zh": "这个地址可换可不换。"
    },
    "t": {
-    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
-    "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
+    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
+    "zh": "如果你的 ZEC 还在旧的 Sapling 池或 FROST 多签里，开发方请你现在就转出来：有提案要从 2027-01-12 起暂停 Sapling 转出，攻击手段有进展还可能提前，别拖到最后一天。其余的，Zodl 钱包的开发方建议转到较新的 Ironwood 池，或抗量子透明地址；后者的金额和余额都公开。"
    }
   },
   "bch": {
@@ -2015,8 +2015,8 @@
   },
   "tao": {
    "t": {
-    "en": "the project's guide says most holders should wait.",
-    "zh": "项目的指南说多数持币人应该再等等。"
+    "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline.",
+    "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。"
    }
   },
   "kas": {

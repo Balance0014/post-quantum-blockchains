@@ -75,7 +75,7 @@ TOOL_HOSTS = {'address': ('https://mempool.space', 'https://blockstream.info',
 
 def csp_meta(page, analytics, connect=()):
     """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
-    hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
+    hosts (the images drawn in the browser: cards.js); inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
     event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
     Analytics script and its beacon address. (A meta policy cannot set frame-ancestors; GitHub Pages sends no headers.)"""
     def h(text):
@@ -85,7 +85,7 @@ def csp_meta(page, analytics, connect=()):
     scripts = ["'self'", "'unsafe-hashes'" if attrs else '', *sorted({h(b) for b in blocks} | {h(a) for a in attrs}),
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
-             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
+             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "'self' https://fonts.gstatic.com"),
              ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", ' '.join(["'self'", *(['https://cloudflareinsights.com'] if analytics else []), *connect])),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
@@ -93,6 +93,36 @@ def csp_meta(page, analytics, connect=()):
 
 def add_csp(page, analytics, connect=()):
     return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics, connect), 1)
+
+
+# 0.7.44: the three fonts are files of the site, named in the page itself. As a stylesheet of Google's that came after the first paint they
+# made an iPhone draw the page, take every word away for 0.1 to 0.2 s and draw it again (measured on video in WebKit; Chromium and Firefox did
+# not). "optional": a font that is not there at once is left for the next page, so no text moves. The ranges are those of Google's own cut,
+# less the dagger (U+2020): it stands on most pages, and for that one mark a phone fetched the 85 KB of latin-ext before its first paint.
+FONT_DIR = ROOT / 'scripts' / 'site' / 'fonts'
+FONT_FACES = [('Inter', 'Inter', '400 600'), ('JetBrains Mono', 'JetBrainsMono', '500 600'), ('Space Grotesk', 'SpaceGrotesk', '500 600')]
+FONT_RANGES = {'latin': 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+               'latin-ext': 'U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'}
+
+
+def font_files():
+    """{the name a font has on the site: its bytes}. The name changes with the bytes, so the service worker can keep a font for good (sw.js)."""
+    return {f'{p.stem}.{hashlib.sha256(p.read_bytes()).hexdigest()[:8]}.woff2': p.read_bytes() for p in sorted(FONT_DIR.glob('*.woff2'))}
+
+
+FONT_JS = 'try{var f=document.getElementById("ff");if(localStorage.getItem("pq-ff")===f.getAttribute("data-h"))f.media="all"}catch(e){}'
+
+
+def font_css(base):
+    names = {n.split('.')[0]: n for n in font_files()}
+    h = hashlib.sha256(''.join(names.values()).encode()).hexdigest()[:8]
+    # 0.7.45: named, and left alone until this browser has them: a first visit draws at once with the letters of its own system, app.js fetches the
+    # fonts when the page has loaded, and the next page has them from its first frame. Named outright they stood in the queue before the first paint
+    # (Lighthouse, phone: 1.1 s became 2.1 to 2.7 s); no page changes its letters while it is open.
+    return f'<style id="ff" media="not all" data-h="{h}">' + ''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:optional;src:url({base}assets/fonts/{names[f'{f}-{r}']}) format('woff2');unicode-range:{u}}}"
+                               for r, u in reversed(FONT_RANGES.items()) for fam, f, w in FONT_FACES) + '</style><script>' + FONT_JS + '</script>'
+
+
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -179,13 +209,17 @@ def search_tokens(data, mrank):
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
 
+# the same switch as the last line of the menu: a phone shows it in place of the header's (0.7.44)
+THEME_M = ('<button type="button" class="mn-th" id="theme-m"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+           '<path d="M8 2.4a5.6 5.6 0 010 11.2z" fill="currentColor"/></svg><span>{}</span></button>')
+
 NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
 if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
-var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
+var t=e.target.closest("#theme,#theme-m");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
-function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync();
+function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l;document.getElementById("theme-m").lastElementChild.textContent=l}}sync();
 var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;visibility:hidden;font:10px/1 sans-serif;left:0;top:0";s.textContent="x";document.body.appendChild(s);
 function big(){var h=s.getBoundingClientRect().height;d.classList.toggle("bt",h>14||parseFloat(getComputedStyle(d).fontSize)>=24);d.classList.toggle("bx",h>12)}big();addEventListener("resize",big)})()"""
 NF_JS = r"""
@@ -1193,37 +1227,13 @@ def split_top(sel):
 
 
 # how much of a page's HTML counts as its first screen (on the home page: the answer, the figures and the first two charts)
-CRITICAL_CHARS = 26000
-
-# 0.7.29 moved the chain list up to the first screen of the home page, under the answer; the 26000 characters then ended inside
-# the filter sheet (30 KB of chips, a closed sheet on a phone), so the list's own rules (its heading row, the table, the rows)
-# were missing from the inline style: the phone painted the list 12 px low and moved it when the stylesheet arrived (CLS 0.16
-# to 0.20 in CI Lighthouse, home 92 and zh home 89). When the window cuts into the list, it runs on through the list's first
-# FIRST_ROWS rows, so everything a reader sees in the first screen is drawn once, in its place.
-FIRST_ROWS = 8
-
-
-def first_screen(app_html):
-    """The part of a page's app HTML that is its first screen: CRITICAL_CHARS characters, and when those cut into the chain
-    list (#chains), on to the end of its first FIRST_ROWS rows."""
-    end = CRITICAL_CHARS
-    i = app_html.find('id="chains"')
-    if 0 <= i < end:
-        t = app_html.find('<tbody id="tbody"', i)
-        if t >= 0:
-            for _ in range(FIRST_ROWS):
-                n = app_html.find('</tr>', t)
-                if n < 0:
-                    break
-                t = n + 5
-            end = max(end, t)
-    return app_html[:end]
-
-
+# 0.7.44: a page has the rules for all of itself in its head, not only for its first 26,000 characters: with those alone the part below stood there
+# without its looks until the stylesheet came, and the page then changed its height (the home page by 1,600 px, a chain's by 500). It costs 2 to 5 KB a page,
+# compressed. What the reader has to do something for first (SHUT, a pointer's looks) still waits for the stylesheet.
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
-RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
+RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
 
 
 def sel_needs(sel):
@@ -1247,10 +1257,10 @@ SHUT = re.compile(r'\.(?:share-pop|sp-[\w-]+|dd-list)\b')
 
 
 def critical_css(css, first_html):
-    """The rules the first screen can use: every selector whose classes, ids and elements all occur in first_html.
+    """The rules a page can use before anything is pressed: every selector whose classes, ids and elements all occur in first_html, the page's own.
     The full stylesheet still loads (without blocking the first paint) and covers everything else, the looks under a pointer among it
     (0.7.31: :hover and :active are 2.5 KB that nothing on the first paint can show)."""
-    have = {('.', c) for v in re.findall(r'class="([^"]*)"', first_html) for c in v.split()}
+    have = {('.', c) for v in re.findall(r'class="?((?<=")[^"]*|[^\s">]+)', first_html) for c in v.split()}  # class=grp too: the list's headings are written without quotes, and stood 14 px too high until 0.7.44
     have |= {('.', c) for c in RUNTIME_CLASSES}
     have |= {('#', i) for i in re.findall(r'id="([^"]*)"', first_html)}
     have |= {('t', t.lower()) for t in re.findall(r'<([a-zA-Z][a-zA-Z0-9]*)', first_html)} | {('t', 'html'), ('t', 'body')}
@@ -1582,13 +1592,33 @@ def chart_files(names):
     return [f'charts/{n}{s}.{x}' for n in names if not n.startswith('cards/') for s in ('', '-zh') for x in ('png', 'svg')]
 
 
+# 0.7.44: a page that only leads on (a share address, an address that moved) hands over where the reader came from. The page it opens saw our own
+# site as the referrer and no ?via=, so a visit from a shared link was counted nowhere. The same places as arrivals() in scripts/site/app.js,
+# which counts the visit once and takes ?via= off the address again; tests/e2e/arrivals.spec.js opens every kind of these pages from each place.
+VIA = json.loads(re.search(r'^const VIA = (\[.*?\]);$', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'), re.M).group(1))  # the one list
+LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r='';try{r=new URL(document.referrer).hostname}catch(e){}"
+           f"if(!/^({'|'.join(VIA)})$/.test(v))v="
+           "/(^|\\.)(linkedin\\.com|lnkd\\.in|com\\.linkedin\\.android)$/.test(r)?'linkedin':"
+           "/(^|\\.)(t\\.co|x\\.com|twitter\\.com)$/.test(r)?'x':/(^|\\.)(t\\.me|telegram\\.org|telegram\\.me)$/.test(r)?'tg':'';"
+           "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
+
+
+def lead_on(to):
+    return f'<script>{LEAD_ON}({json.dumps(to)});</script>'
+
+
+def moved_page(lang, to, title, line, canonical=None):
+    """A page that only leads to another one: by script, so ?via= and the place the reader came from go along; without scripts by a refresh."""
+    return (f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript><link rel="canonical" href="{ORIGIN + (canonical or to)}"><title>{title}</title>{lead_on(to)}</head>'
+            f'<body><p>{line}</p></body></html>\n')
+
+
 def version_stub(lang, version, verify):
     """/v/<version>/ of a version without pictures: it leads to /verify/ (`verify`: its path), which names the version's data files."""
     to = f'{verify}?id=v{version}'
     line = f'数据版本 v{version} 的数据文件' if lang == 'zh' else f'The data files of data version v{version}'
-    return (f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + verify}"><title>v{version}</title></head>'
-            f'<body><p><a href="{to}">{line}</a></p></body></html>\n')
+    return moved_page(lang, to, f'v{version}', f'<a href="{to}">{line}</a>', verify)
 
 
 def verify_rows(archs):
@@ -3607,7 +3637,7 @@ def layer2_page(views):
 
 # /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
 # on AI_CHECKED. A line changes only after that page is read again.
-AI_CHECKED = '2026-12-25'
+AI_CHECKED = '2026-12-26'
 AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
 AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
 AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
@@ -3615,6 +3645,7 @@ AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
 AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
 AI_BN254 = 'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
 AI_ETH = 'https://ethereum.org/roadmap/security/ai-resilience/'
+AI_NSA = 'https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF'  # refuses programs: linked for readers, not read or quoted
 AI_PAPER1, AI_PAPER2 = 'https://hexagonmath.org/abs/2612.02490', 'https://hexagonmath.org/abs/2612.03048'
 
 
@@ -3659,8 +3690,8 @@ def ai_page(views):
                       '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('No official statement we could read names secp256k1 or Ed25519. The NSA’s own advisory did not open for us, so we do not quote it.',
-                      '我们能读到的官方声明，都没有点名 secp256k1 或 Ed25519。NSA 自己的通告我们打不开，所以不引用。'),
+                 item('None of the official statements quoted on this page names secp256k1 or Ed25519. The NSA published its own advisory in December 2026. The full text is on its file site, which refuses programs, so we use nothing from it; you can open it yourself. ',
+                      '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。美国国安局 2026 年 12 月另外发过一份通告，全文在它的文件网站上，那里拒绝程序读取，所以这里没有用它的内容；你可以自己打开看。', a(AI_NSA, 'NSA advisory', '美国国安局通告')),
                  item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
                       '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',
@@ -3748,6 +3779,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
+        # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
+        'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
@@ -3940,6 +3973,7 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
+        'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
         'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and what holders can do now.",
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
@@ -4021,6 +4055,7 @@ def answer_pages(views, head, asof, gov=None):
         'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
                     'zh': f"核对日期 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
+        'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which privacy coins are quantum resistant? ({ANS.month(asof, 'en')})", 'zh': f"隐私币抗量子吗？（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
                  'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
@@ -4139,7 +4174,7 @@ def in_search(d, rel):
 # its menu) and how it left: /_/made/<style>/<kind>/
 MADE_STYLES = ('board', 'chain', 'number', 'flash', 'compare', 'gov', 'designer', 'overview', 'page', 'attention', 'eco', 'said', 'steps')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
-MARKERS = ('err', 'from/x', 'from/tg', 'from/mail', 'from/linkedin') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+MARKERS = ('err',) + tuple(f'from/{v}' for v in VIA) + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():
@@ -4253,6 +4288,7 @@ def main():
     css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
     page_tpl = (SITE_SRC / 'page.html').read_text(encoding='utf-8')
+    fonts_css = font_css(base)
     page_tpl = re.sub(r'[ \t]*<!--.*?-->\n?', '', page_tpl, flags=re.S)  # our own notes stay in the source (0.7.32)
     page_tpl = re.sub(r'\n[ \t]+(?=<)', '\n', page_tpl)  # the template's indentation is not sent (the home page's size limit is tight)
 
@@ -4397,7 +4433,9 @@ def main():
                     ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['title'], 'url': url, 'numberOfItems': len(items), 'itemListElement': items})
                 d = {k: x for k, x in d.items() if k not in ('qa', 'sf_ids')}
                 d['sf_ids'] = doc.get('sf_ids', [])
-            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], ld))
+            tab = d.pop('tab_en', '') if lang == 'en' else ''
+            d.pop('tab_en', None)
+            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), (tab or d['title']) + t['title_tail'], d['desc'], ld))
         if att:  # quantum attention: X post counts by week, with the peaks
             url = ORIGIN + path_for(lang, 'attention/')
             ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['att_title'].split(' · ')[0], 'description': t['att_desc'], 'url': url,
@@ -4512,6 +4550,9 @@ def main():
     for og in OG_IMAGE.values():  # the share card, one per language
         shutil.copyfile(SITE_SRC / og, out / 'assets' / og)
     shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
+    (out / 'assets' / 'fonts').mkdir()
+    for name, b in {**font_files(), **{p.name: p.read_bytes() for p in FONT_DIR.glob('*-OFL.txt')}}.items():
+        (out / 'assets' / 'fonts' / name).write_bytes(b)
     copy_archive(out, archs)
     for a in [a for a in archs if not has_pictures(a)]:
         for lang in ('en', 'zh'):
@@ -4560,9 +4601,7 @@ def main():
     for sub, l in (('badges', 'en'), ('badges/zh', 'zh')):
         to = path_for(l, 'data/') + '#embed'
         (out / sub / 'index.html').write_text(
-            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(TEXT[l]["data_title"])}</title></head>'
-            f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
+            moved_page(l, to, esc(TEXT[l]["data_title"]), f'<a href="{to}">{esc(TEXT[l]["data_title"])}</a>'), encoding='utf-8')
     # 0.7.14: /use/ became the "Credit" section of the data page; the old address keeps working (noindex, out of the sitemap)
     for l in ('en', 'zh'):
         to = path_for(l, 'data/') + '#license'
@@ -4570,9 +4609,7 @@ def main():
         dest = out / ('zh' if l == 'zh' else '') / 'use' / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(
-            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-            f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
+            moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # the withdrawn /notes/ addresses: one redirect page each, in both languages, to the edge case that replaced them
     # (noindex, left out of the sitemap; scripts/validate.py allows nothing else under /notes/)
     ec = next((d for d in tpages if d['slug'] == 'edge-cases'), None)
@@ -4588,9 +4625,7 @@ def main():
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
-                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-                f'<body><p>{line}</p></body></html>\n', encoding='utf-8')
+                moved_page(l, to, esc(name), f'{line}'), encoding='utf-8')
     for rel, cid in CHAIN_REDIRECTS.items():
         v = next(x for x in views + watch if x['id'] == cid)
         for l in ('en', 'zh'):
@@ -4598,9 +4633,7 @@ def main():
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
-                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
-                f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
+                moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
     write_feeds(out, changes, base, names)
@@ -4680,12 +4713,13 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
+            'fonts': fonts_css,
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'og_title': esc(OG_TITLE[rel][lang] if rel in OG_TITLE else (d.get('doc') or {}).get('title') or title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'], 'other_s': f'<span class="lg-s" aria-hidden="true">{t["other_s"]}</span>' if t.get('other_s') else '',
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
-            'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
+            'logo': LOGO_SVG, 'theme_label': esc(t['theme']), 'theme_m': THEME_M.format(esc(t['theme'])),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps') and not (k in ('changes', 'flash') and (d.get('month') or (d.get('page') == 'changes' and d.get('index'))))}),  # the stream is in the HTML; nothing in the browser draws it again, nor the rest of /changes/ (its corrections and images are markup)
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
@@ -4700,7 +4734,7 @@ def main():
         fill['stray'] = STRAY_JS
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False), base, None if tool else ('/zh/' if lang == 'zh' else '/') + rel)
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_by[lang], page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
+        crit = critical_css(css_by[lang], re.sub(r'<script\b.*?</script>', '', page[page.index('<body>'):], flags=re.S))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
@@ -4739,7 +4773,7 @@ def main():
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
             f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
             f'<meta name="twitter:image:alt" content="{esc(alt)}">'
-            f'<script>location.replace({json.dumps(to)});</script></head>'
+            f'{lead_on(to)}</head>'
             f'<body><p>{esc(desc)}</p><p><a href="{esc(to)}">{esc(title)}</a></p>'
             f'<footer class="site"><p>{esc(embeds.CREDIT_ZH if lang == "zh" else embeds.CREDIT_EN)}</p></footer></body></html>\n'
         )
@@ -4839,8 +4873,8 @@ def main():
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_no', 'nf_why', 'nf_rules', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token', 'nf_closed', 'nf_addr', 'ac_go')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
-    # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
-    # until loaded, as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
+    # page for as long as either took): the first screen's rules are inline, the fonts never hold it (font_css,
+    # as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
     # 0.7.25: the site's own header (menu, language, theme, Star) and footer, taken from the home page of each language as built
     # above; the Chinese pair waits in a <template> (no repeated ids) and replaces the English one under /zh/
     def nf_chrome(l):
@@ -4861,8 +4895,7 @@ def main():
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
         + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
-        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=optional" media="print" onload="this.media=\'all\'">'
+        + font_css(base) +
         f'<style>{nf_crit}</style><noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
         f'<noscript><link rel="stylesheet" href="{nf_sheet}"></noscript></head><body>'
         + nf_head +

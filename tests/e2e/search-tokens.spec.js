@@ -87,7 +87,7 @@ test.describe('Search: tokens and near misses', () => {
     await page.locator('#check-q').fill('QOM');
     await expect(page.locator('#check-l .cl-none')).toContainText(no);
     await expect(page.locator('#check-l [role="option"]').first()).toContainText('QoreChain');
-    await page.locator('#hd-check').click();
+    await page.goto(u('method/')); await page.locator('#hd-check').click();
     await page.locator('#fd-q').fill('QOM');
     await expect(page.locator('#fd-l .cl-none')).toContainText(no);
     await expect(page.locator('#fd-l [role="option"]').first()).toContainText('QoreChain');

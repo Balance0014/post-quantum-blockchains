@@ -128,6 +128,17 @@
   "https://github.com/dashpay/platform/pull/7648": "2026-12-26: wallet or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
   "https://github.com/dashpay/platform/pull/7651": "2026-12-26: wallet or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
   "https://github.com/dashpay/platform/pull/7657": "2026-12-26: wallet or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
-  "https://github.com/kaspanet/rusty-kaspa/pull/1214": "2026-12-26: prices for the SLH-DSA opcode on the pq branch, one per parameter set; the opcode and its 12 sets are in the rows of 13 and 17 December."
+  "https://github.com/kaspanet/rusty-kaspa/pull/1214": "2026-12-26: prices for the SLH-DSA opcode on the pq branch, one per parameter set; the opcode and its 12 sets are in the rows of 13 and 17 December.",
+  "https://github.com/dashpay/platform/pull/7689": "2026-12-26: wallet, SDK or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
+  "https://github.com/dashpay/platform/pull/7702": "2026-12-26: wallet, SDK or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
+  "https://github.com/dashpay/platform/pull/7735": "2026-12-26: wallet, SDK or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
+  "https://github.com/dashpay/platform/pull/7736": "2026-12-26: wallet, SDK or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
+  "https://github.com/dashpay/platform/pull/7750": "2026-12-26: wallet, SDK or example-app work for the post-quantum Platform addresses and keys that the row of 24 December (Dash Platform v5.2.0-dev.1) already describes; no new scheme, no new network.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/29": "2026-12-26: moves or exposes code in the library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/32": "2026-12-26: moves or exposes code in the library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
+  "https://github.com/leanEthereum/leanVM/pull/1261": "2026-12-26: moves or exposes code in the library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
+  "https://github.com/zcash/zips/pull/1627": "2026-12-26: a draft its author marks as not ready for review. It would encrypt note contents with ML-KEM-1024 and changes no signature; a row is added if it is merged or formally submitted.",
+  "https://github.com/sei-protocol/axion/pull/607": "2026-12-26: lets validators that were away sync across epochs; no new scheme.",
+  "https://github.com/bsv-blockchain/ts-stack/pull/1970": "2026-12-26: merged on 24 December. Another WOTS+ locking script in the software kit that the row of 15 December (@bsv/templates 2.4.0) already covers; a row is added if a release or a mainnet spend uses it."
  }
 }
