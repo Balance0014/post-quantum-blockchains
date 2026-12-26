@@ -701,7 +701,7 @@ class ZhText(HTMLParser):
         self.buf = []
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'span' and ('class', 'nb-w') in attrs:
+        if tag == 'span' and (('class', 'nb-w') in attrs or ('class', 'nb-l') in attrs):
             self.hy += 1
             return
         self.flush()

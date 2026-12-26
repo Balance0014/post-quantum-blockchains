@@ -124,7 +124,7 @@ class Reader(HTMLParser):
             return
         if tag == 'html':
             self.share['lang'] = a.get('lang') or ''
-        if tag == 'span' and a.get('class') == 'nb-w':  # a hyphenated name kept on one line (app.js zhKeep): the text around it is one run
+        if tag == 'span' and a.get('class') in ('nb-w', 'nb-l'):  # a hyphenated name kept on one line (app.js zhKeep): the text around it is one run
             self.stack.append(('span#nbw', False, False))
             return
         self.fresh = False

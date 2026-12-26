@@ -9,7 +9,7 @@ signature was first recorded. A build whose page still has the recorded signatur
 new release or a new block height moves no date. When the words change, the signature no longer matches: record it.
 
 What the signature reads: the text inside <main>, each piece once, in any order (a table sorted by market cap may re-order).
-A span that only keeps a number and its word on one line (class nb-w), a no-break space or a word joiner is layout, not words: text
+A span that only keeps a number and its word on one line (class nb-w or nb-l), a no-break space or a word joiner is layout, not words: text
 reads on through it, so a new line-break rule moves no date.
 What it leaves out, because it moves without the page's content changing (SKIP and AS_OF below): the share panel and citations
 (they carry the version), a chain's market-cap rank, the counts of posts on X, the links to neighbouring chains, the image
@@ -57,11 +57,11 @@ class Words(HTMLParser):
         if tag == 'wbr':
             return
         a = dict(attrs)
-        self.on = self.on and tag == 'span' and a.get('class') == 'nb-w'
+        self.on = self.on and tag == 'span' and a.get('class') in ('nb-w', 'nb-l')
         if tag in VOID:
             return
         off = tag in NOT_TEXT or bool(SKIP & set((a.get('class') or '').split())) or a.get('data-ref') in SKIP_REF or a.get('id') in SKIP_ID or 'data-live' in a
-        self.stack.append((tag, off, tag == 'span' and a.get('class') == 'nb-w'))
+        self.stack.append((tag, off, tag == 'span' and a.get('class') in ('nb-w', 'nb-l')))
         self.off += off
         self.main += tag == 'main'
 

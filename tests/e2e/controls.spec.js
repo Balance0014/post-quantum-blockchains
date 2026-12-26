@@ -186,7 +186,7 @@ test.describe('Tap targets on a phone: every page type', () => {
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button, summary')].filter((e) => e.offsetParent).map((e) => {
         const q = e.getBoundingClientRect(); if (!q.width) return null;
-        let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
+        let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w') || par.classList.contains('nb-l')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;
         if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b); }
