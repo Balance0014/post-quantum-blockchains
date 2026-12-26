@@ -657,10 +657,13 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
+                # 0.7.45: the strength level of the set, and who states it; null = no one does
+                require(r.get('level') is None or (type(r['level']) is int and 1<=r['level']<=5),f'sig_sets level is a whole number from 1 to 5, or null: {w}')
+                require(r.get('level_by') in ((None,) if r.get('level') is None else ('standard','project')),f'sig_sets level_by is standard or project, and stands only beside a level: {w}')
                 # 0.7.27: conformance = why a set named ML-DSA is not shown to be FIPS 204 ML-DSA itself (its source never says so, or no conformance test); such a set never counts as ML-DSA on mainnet
                 require(r.get('conformance') is None or (isinstance(r['conformance'],dict) and str(r['conformance'].get('en') or '').strip() and str(r['conformance'].get('zh') or '').strip()),f'sig_sets conformance is {{en, zh}}: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
