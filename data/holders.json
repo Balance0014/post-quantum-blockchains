@@ -718,8 +718,8 @@
  },
  "raqcoin": {
   "today": {
-   "en": "Every address signs with Rainbow or UOV; new keys use configuration 274 by default.",
-   "zh": "每个地址都用 Rainbow 或 UOV 签名；新密钥默认用配置 274。"
+   "en": "Addresses sign with Rainbow or UOV; new keys use configuration 274 by default.",
+   "zh": "地址用 Rainbow 或 UOV 签名；新密钥默认用配置 274。"
   },
   "signal": {
    "en": "Watch for any public analysis of configuration 274; none found as of 2026-11-27.",
@@ -741,8 +741,8 @@
  },
  "mochimo": {
   "today": {
-   "en": "Every Mochimo transfer is signed with a WOTS+ one-time signature, so post-quantum signing is the default.",
-   "zh": "Mochimo 每笔转账都用 WOTS+ 一次性签名，抗量子签名就是默认。"
+   "en": "Mochimo transfers are signed with a WOTS+ one-time signature, so post-quantum signing is the default.",
+   "zh": "Mochimo 转账用 WOTS+ 一次性签名，抗量子签名就是默认。"
   },
   "signal": {
    "en": "Watch for the code of the proof-of-stake node, which is not public yet; Mochimo says signing stays WOTS+.",
@@ -754,8 +754,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every transfer is signed with WOTS+, a one-time signature, not a NIST standard on its own.",
-   "zh": "每笔转账都用 WOTS+ 一次性签名；它单独使用并非 NIST 标准。"
+   "en": "Transfers are signed with WOTS+, a one-time signature, not a NIST standard on its own.",
+   "zh": "转账用 WOTS+ 一次性签名；它单独使用并非 NIST 标准。"
   },
   "signs": {
    "en": "WOTS+ one-time signatures",
@@ -764,8 +764,8 @@
  },
  "qrl": {
   "today": {
-   "en": "Every QRL 1.x mainnet account signs with XMSS, a hash-based scheme, and has since the June 2018 launch.",
-   "zh": "QRL 1.x 主网的所有账户自 2018 年 6 月上线起，就使用基于哈希的 XMSS 签名。"
+   "en": "QRL 1.x mainnet accounts sign with XMSS, a hash-based scheme, and have since the June 2018 launch.",
+   "zh": "QRL 1.x 主网的账户自 2018 年 6 月上线起使用基于哈希的 XMSS 签名。"
   },
   "signal": {
    "en": "Watch for the announcement of QRL 2.0 RC1 and then its mainnet, which moves to ML-DSA and proof of stake; the project says launch depends on audits.",
@@ -777,8 +777,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every account has signed with XMSS, a hash-based scheme, since the June 2018 launch.",
-   "zh": "从 2018 年 6 月上线起，每个账户都用基于哈希的 XMSS 签名。"
+   "en": "Accounts have signed with XMSS, a hash-based scheme, since the June 2018 launch.",
+   "zh": "从 2018 年 6 月上线起，账户用基于哈希的 XMSS 签名。"
   },
   "signs": {
    "en": "XMSS, with QRL's own parameters",
@@ -787,8 +787,8 @@
  },
  "tidecoin": {
   "today": {
-   "en": "Every Tidecoin mainnet transfer is signed with Falcon-512.",
-   "zh": "Tidecoin 主网每笔转账都用 Falcon-512 签名。"
+   "en": "Tidecoin mainnet transfers are signed with Falcon-512.",
+   "zh": "Tidecoin 主网转账用 Falcon-512 签名。"
   },
   "signal": {
    "en": "The 1.0.0 final release is out, and ML-DSA in its upgrade code is still not active; watch for an activation.",
@@ -800,8 +800,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every transfer is signed with Falcon-512, the original version, not FIPS 206.",
-   "zh": "每笔转账都用 Falcon-512 签名，是最初版 Falcon，不是 FIPS 206。"
+   "en": "Transfers are signed with Falcon-512, the original version, not FIPS 206.",
+   "zh": "转账用 Falcon-512 签名，是最初版 Falcon，不是 FIPS 206。"
   },
   "signs": {
    "en": "Falcon-512",
@@ -810,21 +810,21 @@
  },
  "abelian": {
   "today": {
-   "en": "Every Abelian mainnet transfer uses the project's own lattice-based PQRingCT or PQRingCTX scheme, which is not ML-DSA.",
-   "zh": "Abelian 主网每笔转账都用自研的格密码方案 PQRingCT 或 PQRingCTX，不是 ML-DSA。"
+   "en": "Abelian mainnet transfers use the project's own lattice-based PQRingCT or PQRingCTX scheme, which is not ML-DSA.",
+   "zh": "Abelian 主网转账用自研的格密码方案 PQRingCT 或 PQRingCTX，不是 ML-DSA。"
   },
   "signal": {
    "en": "Watch for a confirmed date for Blanc, the next hard fork (its roadmap says 2027, to be confirmed), and for Abelian's report on whether the flaw disclosed in October was ever used.",
    "zh": "关注下一次硬分叉 Blanc 的确定日期（路线图写 2027 年，待定），以及 Abelian 关于 10 月公开的漏洞是否被用过的说明。"
   },
   "action": {
-   "en": "Most holders have nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis. If you made a wallet with the abewalletmlp command line and others may have seen what it printed, make a new one with v3.1.0 and move your coins. If you run a node, use abec v3.3.0 or later, which fixes the flaw disclosed in October 2026.",
-   "zh": "大多数人不用动：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。用命令行工具 abewalletmlp 建过钱包、当时屏幕上的内容可能被人看到的，用 v3.1.0 新建一个，把币转过去。运行节点的，要用 abec v3.3.0 或更新的版本，它修复了 2026 年 10 月公开的漏洞。"
+   "en": "Most holders have nothing to move: Abelian has used these schemes for transfers since the April 2022 genesis. If you made a wallet with the abewalletmlp command line and others may have seen what it printed, make a new one with v3.1.0 and move your coins. If you run a node, use abec v3.3.0 or later, which fixes the flaw disclosed in October 2026.",
+   "zh": "大多数人不用动：Abelian 自 2022 年 4 月创世起，转账就用这些方案。用命令行工具 abewalletmlp 建过钱包、当时屏幕上的内容可能被人看到的，用 v3.1.0 新建一个，把币转过去。运行节点的，要用 abec v3.3.0 或更新的版本，它修复了 2026 年 10 月公开的漏洞。"
   },
   "stage": 5,
   "answer": {
-   "en": "Every transfer uses the project's own lattice-based scheme, not a NIST standard.",
-   "zh": "每笔转账都用项目自己的格密码方案，不是 NIST 标准。"
+   "en": "Transfers use the project's own lattice-based scheme, not a NIST standard.",
+   "zh": "转账用项目自己的格密码方案，不是 NIST 标准。"
   },
   "signs": {
    "en": "PQRingCT or PQRingCTX (lattice-based)",
@@ -869,8 +869,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every transfer is signed with Ed25519 plus ML-DSA, or an older hybrid of the same kind.",
-   "zh": "每笔转账都用 Ed25519 加 ML-DSA 签名，或用同类的旧版混合签名。"
+   "en": "Transfers are signed with Ed25519 plus ML-DSA, or an older hybrid of the same kind.",
+   "zh": "转账用 Ed25519 加 ML-DSA 签名，或用同类的旧版混合签名。"
   },
   "signs": {
    "en": "Hybrid of Ed25519 and ML-DSA-44",
@@ -925,8 +925,8 @@
  },
  "xcoin": {
   "today": {
-   "en": "Every xCoin mainnet transfer is signed with ML-DSA-65 by default. Addresses made by the default wallet also carry an SLH-DSA fallback.",
-   "zh": "xCoin 主网每笔转账默认用 ML-DSA-65 签名。默认钱包生成的地址还自带 SLH-DSA 备用路径。"
+   "en": "xCoin mainnet transfers are signed with ML-DSA-65 by default. Addresses made by the default wallet also carry an SLH-DSA fallback.",
+   "zh": "xCoin 主网转账默认用 ML-DSA-65 签名。默认钱包生成的地址还自带 SLH-DSA 备用路径。"
   },
   "signal": {
    "en": "It is already at stage 5; watch for node releases that change consensus (the latest, v31.99.1, did not).",
@@ -948,8 +948,8 @@
  },
  "qtcchain": {
   "today": {
-   "en": "Every qtcchain mainnet transfer is signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
-   "zh": "qtcchain 主网每笔转账默认用 ML-DSA-44 签名，SLH-DSA 作为备用。"
+   "en": "qtcchain mainnet transfers are signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
+   "zh": "qtcchain 主网转账默认用 ML-DSA-44 签名，SLH-DSA 作为备用。"
   },
   "signal": {
    "en": "It is already at stage 5; watch for releases that change mainnet consensus (the latest, v0.2.5, did not).",
@@ -961,8 +961,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every mainnet transfer is signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
-   "zh": "主网每笔转账默认用 ML-DSA-44 签名，SLH-DSA 作后备。"
+   "en": "Mainnet transfers are signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
+   "zh": "主网转账默认用 ML-DSA-44 签名，SLH-DSA 作后备。"
   },
   "signs": {
    "en": "ML-DSA-44; SLH-DSA as a fallback",
@@ -2254,8 +2254,8 @@
  },
  "splendor-quantum": {
   "today": {
-   "en": "Native SPLD on Splendor Quantum uses ML-DSA-65 by default: every address and every transfer is signed with it. The official Splendor Wallet app (iPhone and Android) and a Chrome extension both sign with it.",
-   "zh": "Splendor Quantum 上的原生 SPLD 默认使用 ML-DSA-65：每个地址和每笔转账都用它签名。官方手机钱包 Splendor Wallet（iOS、安卓）和 Chrome 扩展都用它签名。"
+   "en": "Native SPLD on Splendor Quantum uses ML-DSA-65 by default: addresses and transfers are signed with it. The official Splendor Wallet app (iPhone and Android) and a Chrome extension both sign with it.",
+   "zh": "Splendor Quantum 上的原生 SPLD 默认使用 ML-DSA-65：地址和转账用它签名。官方手机钱包 Splendor Wallet（iOS、安卓）和 Chrome 扩展都用它签名。"
   },
   "signal": {
    "en": "Watch for the bridge from legacy chain 2691 to be published, which starts the 90-day 1:1 migration window, and for validator admission to open.",
@@ -2267,8 +2267,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every address and transfer of native SPLD uses ML-DSA-65 by default.",
-   "zh": "原生 SPLD 的地址和转账默认都用 ML-DSA-65。"
+   "en": "Addresses and transfers of native SPLD use ML-DSA-65 by default.",
+   "zh": "原生 SPLD 的地址和转账默认用 ML-DSA-65。"
   },
   "signs": {
    "en": "ML-DSA-65",
@@ -2289,8 +2289,8 @@
  },
  "qbit": {
   "today": {
-   "en": "Qbit mainnet is post-quantum by default: new outputs are P2MR and every spend carries an SLH-DSA-family signature (a reduced-usage profile, not FIPS 205). The project also has a Chrome wallet, Qbit Wallet, that signs with SLH-DSA.",
-   "zh": "Qbit 主网默认抗量子：新输出是 P2MR，每次花费带 SLH-DSA 家族签名（缩减用量的配置，非 FIPS 205）。项目还有 Chrome 钱包 Qbit Wallet，用 SLH-DSA 签名。"
+   "en": "Qbit mainnet is post-quantum by default: new outputs are P2MR and spends carry an SLH-DSA-family signature (a reduced-usage profile, not FIPS 205). The project also has a Chrome wallet, Qbit Wallet, that signs with SLH-DSA.",
+   "zh": "Qbit 主网默认抗量子：新输出是 P2MR，花费时带 SLH-DSA 家族签名（缩减用量的配置，非 FIPS 205）。项目还有 Chrome 钱包 Qbit Wallet，用 SLH-DSA 签名。"
   },
   "signal": {
    "en": "Watch for a soft fork that activates one of the reserved P2MR leaf versions for another signature system.",
@@ -2302,8 +2302,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Every spend carries a hash-based SLH-DSA-family signature, in a non-standard form.",
-   "zh": "每次花费都带 SLH-DSA 家族的哈希签名，用的是非标准参数。"
+   "en": "Spends carry a hash-based SLH-DSA-family signature, in a non-standard form.",
+   "zh": "花费时带 SLH-DSA 家族的哈希签名，用的是非标准参数。"
   },
   "signs": {
    "en": "SLH-DSA-SHA2-128s-bounded30 (non-standard)",
@@ -2312,21 +2312,21 @@
  },
  "discrete": {
   "today": {
-   "en": "Discrete is post-quantum by default: every spend is authorized by an ML-DSA-65 signature, and the chain has no elliptic-curve outputs.",
-   "zh": "Discrete 默认抗量子：每次花费都由 ML-DSA-65 签名授权，链上没有椭圆曲线输出。"
+   "en": "Discrete is post-quantum by default: spends are authorized by ML-DSA-65 signatures, and the chain has no elliptic-curve outputs.",
+   "zh": "Discrete 默认抗量子：花费由 ML-DSA-65 签名授权，链上没有椭圆曲线输出。"
   },
   "signal": {
    "en": "Watch for confidential amounts (Phase 2), which the project says ship only after independent review.",
    "zh": "关注保密金额（第二阶段）；项目称它要等独立审查之后才会发布。"
   },
   "action": {
-   "en": "No signature to change: every spend has always needed ML-DSA-65, so no coins sit under classical keys. Payments that outdated software sent to one of your subaddresses may not show in v.0.9.11: start simplewallet with --legacy-scan-window and rescan, as the release notes say.",
-   "zh": "签名不用换：每次花费一直都要用 ML-DSA-65，没有传统密钥下的币要搬。过时软件付到你子地址的款，在 v.0.9.11 里可能不显示：照发布说明，给 simplewallet 加上 --legacy-scan-window 再重新扫描。"
+   "en": "No signature to change: spends have needed ML-DSA-65 from the start, so no coins sit under classical keys. Payments that outdated software sent to one of your subaddresses may not show in v.0.9.11: start simplewallet with --legacy-scan-window and rescan, as the release notes say.",
+   "zh": "签名不用换：花费一直要用 ML-DSA-65，没有传统密钥下的币要搬。过时软件付到你子地址的款，在 v.0.9.11 里可能不显示：照发布说明，给 simplewallet 加上 --legacy-scan-window 再重新扫描。"
   },
   "stage": 5,
   "answer": {
-   "en": "Every spend needs an ML-DSA-65 signature, and has since the July 2026 genesis.",
-   "zh": "从 2026 年 7 月创世起，每次花费都要 ML-DSA-65 签名。"
+   "en": "Spends need an ML-DSA-65 signature, and have since the July 2026 genesis.",
+   "zh": "从 2026 年 7 月创世起，花费要 ML-DSA-65 签名。"
   },
   "signs": {
    "en": "ML-DSA-65",
@@ -2343,13 +2343,13 @@
    "zh": "关注 VDF 共识阶段在主网激活（待社区投票），以及签名参数的任何变动。"
   },
   "action": {
-   "en": "Nothing to move: every key on Dilithion's own chain uses post-quantum ML-DSA-65 by default. If you run a node, mine or use the project's own wallet, upgrade to v4.6.0 or later before block 145,000, expected around January 2027.",
+   "en": "Nothing to move: keys on Dilithion's own chain use post-quantum ML-DSA-65 by default. If you run a node, mine or use the project's own wallet, upgrade to v4.6.0 or later before block 145,000, expected around January 2027.",
    "zh": "没有需要迁移的币：Dilithion 自己链上的密钥默认就用抗量子的 ML-DSA-65 签名。自己跑节点、挖矿或用官方钱包的，要在第 145,000 个区块（项目估计 2027 年 1 月前后）之前升级到 v4.6.0 或更新的版本。"
   },
   "stage": 5,
   "answer": {
-   "en": "Every transfer is signed with ML-DSA-65; the chain has no ECDSA path.",
-   "zh": "每笔转账都用 ML-DSA-65 签名，链上没有 ECDSA 路径。"
+   "en": "Transfers are signed with ML-DSA-65; the chain has no ECDSA path.",
+   "zh": "转账用 ML-DSA-65 签名，链上没有 ECDSA 路径。"
   },
   "signs": {
    "en": "ML-DSA-65",
@@ -2358,8 +2358,8 @@
  },
  "parano1d": {
   "today": {
-   "en": "Parano1d is post-quantum by default: ownership is a secret, and each spend carries a hash-based zero-knowledge proof instead of a public-key signature.",
-   "zh": "Parano1d 默认抗量子：所有权是一个秘密，每次花费带基于哈希的零知识证明，不用公钥签名。"
+   "en": "Parano1d is post-quantum by default: ownership is a secret, and a spend carries a hash-based zero-knowledge proof instead of a public-key signature.",
+   "zh": "Parano1d 默认抗量子：所有权是一个秘密，花费时带基于哈希的零知识证明，不用公钥签名。"
   },
   "signal": {
    "en": "Watch for independent review of the threat model and the proof stack.",
@@ -2371,8 +2371,8 @@
   },
   "stage": 5,
   "answer": {
-   "en": "Each spend carries a hash-based proof of a secret, its own design, not a signature.",
-   "zh": "每次花费附带基于哈希的秘密证明；证明是项目自研，不是签名。"
+   "en": "A spend carries a hash-based proof of a secret, its own design, not a signature.",
+   "zh": "花费时附带基于哈希的秘密证明；证明是项目自研，不是签名。"
   },
   "signs": {
    "en": "Hash-based ownership proofs, no signature",
@@ -2456,8 +2456,8 @@
  },
  "quantaureum": {
   "today": {
-   "en": "Every transaction is signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
-   "zh": "每笔交易都用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
+   "en": "Transactions are signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+   "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
   },
   "signal": {
    "en": "Watch for open validator onboarding, an outside explorer or node, an audit, and a switch to FIPS 204 ML-DSA.",
@@ -4117,8 +4117,8 @@
  },
  "blazar-bot-chain": {
   "today": {
-   "en": "Every coin on Blazar Bot Chain is spent with an ML-DSA-65 signature; the chain accepts no other signature type.",
-   "zh": "Blazar Bot Chain 上每一笔花费都用 ML-DSA-65 签名；链不接受别的签名类型。"
+   "en": "Coins on Blazar Bot Chain are spent with an ML-DSA-65 signature; the chain accepts no other signature type.",
+   "zh": "Blazar Bot Chain 上的币用 ML-DSA-65 签名来花；链不接受别的签名类型。"
   },
   "signal": {
    "en": "An independent audit, a second block explorer, and SLH-DSA, which has a reserved number and is not active.",
@@ -4235,8 +4235,8 @@
  },
  "iceroot": {
   "today": {
-   "en": "On the public testnet every account signs with ML-DSA-65. There is no mainnet yet, and testnet tokens have no value.",
-   "zh": "公开测试网上所有账户都用 ML-DSA-65 签名。主网还没有上线，测试币没有价值。"
+   "en": "On the public testnet, accounts sign with ML-DSA-65. There is no mainnet yet, and testnet tokens have no value.",
+   "zh": "公开测试网上的账户用 ML-DSA-65 签名。主网还没有上线，测试币没有价值。"
   },
   "signal": {
    "en": "Mainnet, which the project plans for 5 February 2027.",
@@ -4670,8 +4670,8 @@
  },
  "lmeow": {
   "today": {
-   "en": "Only the coin on LMEOW's own chain is quantum-resistant: every transfer there is signed with ML-DSA-65. The Solana token of the same name is not.",
-   "zh": "只有 LMEOW 自己链上的币抗量子：那里每笔转账都用 ML-DSA-65 签名。Solana 上的同名代币不是。"
+   "en": "Only the coin on LMEOW's own chain is quantum-resistant: transfers there are signed with ML-DSA-65. The Solana token of the same name is not.",
+   "zh": "只有 LMEOW 自己链上的币抗量子：那里的转账用 ML-DSA-65 签名。Solana 上的同名代币不是。"
   },
   "signal": {
    "en": "Watch for an outside audit, and for mainnet reaching 90 days in a row on 23 March 2027.",
@@ -4781,7 +4781,7 @@
      "zh": "MultiversX"
     },
     "en": "It recommends that anyone who has lost the recovery words and holds only a PEM file or an old single-account keystore create a new wallet and move the coins there, because the planned change relies on the recovery phrase.",
-    "zh": "建议丢了助记词、手里只剩 PEM 文件或旧的单账户 keystore 的人，新建钱包并把币转过去：计划中的更换办法要靠助记词。",
+    "zh": "建议丢了助记词、手里只剩密钥文件的人，新建钱包并把币转过去：计划中的更换办法要靠助记词。",
     "url": "https://x.com/MultiversX/status/2115833933409796474"
    }
   ]
