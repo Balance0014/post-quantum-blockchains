@@ -9519,14 +9519,14 @@
      "date": "2018-06-18",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet genesis block (ABCMint codebase; timestamp fixed in the node's source code). Every transfer is signed with Rainbow.",
-     "zh": "主网创世区块（ABCMint 代码库，时间戳写在节点源代码里）。每笔转账都用 Rainbow 签名。",
+     "name": "Mainnet genesis block (ABCMint codebase; timestamp fixed in the node's source code). At launch transfers were signed with Rainbow(16,32,32,32).",
+     "zh": "主网创世区块（ABCMint 代码库，时间戳写在节点源代码里）。上线时用 Rainbow(16,32,32,32) 签名。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/main.cpp#L2840",
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Raqcoin's chain launched with every transfer signed with Rainbow(16,32,32,32), a set proposed as quantum-resistant that was broken classically in 2022.",
-      "zh": "Raqcoin 的链上线，每笔转账用 Rainbow(16,32,32,32) 签名；这组曾被提为抗量子的参数 2022 年被经典计算机攻破。"
+      "en": "Raqcoin's chain launched with Rainbow(16,32,32,32) signatures, a set proposed as quantum-resistant that was broken by classical computers in 2022.",
+      "zh": "Raqcoin 的链上线，上线时用 Rainbow(16,32,32,32) 签名；这组曾被提为抗量子的参数 2022 年被经典计算机攻破。"
      },
      "extra_sources": [
       "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
@@ -9972,14 +9972,14 @@
      "date": "2018-06-25",
      "type": "mainnet",
      "grade": "official",
-     "name": "Mainnet launches; every transfer is signed with WOTS+ one-time signatures.",
-     "zh": "主网上线，每笔转账都用 WOTS+ 一次性签名。",
+     "name": "Mainnet launches, with WOTS+ one-time signatures for transfers.",
+     "zh": "主网上线，转账用 WOTS+ 一次性签名。",
      "source_url": "https://github.com/mochimodev/mochimo/wiki",
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Mochimo launched its mainnet, with every transfer signed by quantum-resistant one-time WOTS+ signatures.",
-      "zh": "Mochimo 主网上线，每笔转账都用抗量子的一次性 WOTS+ 签名。"
+      "en": "Mochimo launched its mainnet, with quantum-resistant one-time WOTS+ signatures for transfers.",
+      "zh": "Mochimo 主网上线，转账用抗量子的一次性 WOTS+ 签名。"
      },
      "extra_sources": [
       "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L764-L773",
@@ -10265,8 +10265,8 @@
      "date": "2018-06-26",
      "type": "mainnet",
      "grade": "primary",
-     "name": "QRL mainnet launches. Every account signs with XMSS, a hash-based scheme.",
-     "zh": "QRL 主网上线，所有账户都使用基于哈希的 XMSS 签名。",
+     "name": "QRL mainnet launches. Accounts sign with XMSS, a hash-based scheme.",
+     "zh": "QRL 主网上线，账户用基于哈希的 XMSS 签名。",
      "status": {
       "en": "Live",
       "zh": "运行中"
@@ -10275,8 +10275,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "QRL launched its mainnet, with every account signing with quantum-resistant XMSS signatures.",
-      "zh": "QRL 主网上线，每个账户都用抗量子的 XMSS 签名。"
+      "en": "QRL launched its mainnet, with quantum-resistant XMSS signatures for accounts.",
+      "zh": "QRL 主网上线，账户用抗量子的 XMSS 签名。"
      },
      "extra_sources": [
       "https://www.theqrl.org/2/"
@@ -28013,8 +28013,8 @@
     "date": "2026-01-28",
     "basis": "genesis",
     "event": {
-     "en": "First block of the current mainnet; every transfer is signed with Dilithium.",
-     "zh": "现行主网的第一个区块；每笔转账都用 Dilithium 签名。"
+     "en": "First block of the current mainnet; transfers are signed with Dilithium.",
+     "zh": "现行主网的第一个区块；转账用 Dilithium 签名。"
     },
     "source_url": "https://explorer.dilithion.org/api/blocks.php?height=1",
     "grade": "primary"
@@ -29705,8 +29705,8 @@
     "zh": "项目方所说的主网上线时间；现在这条链的第 1 个区块是 2023-01-13。项目方称，上线以来每笔交易都用 Winternitz 一次性签名。",
     "pq": "usability",
     "news": {
-     "en": "Minima launched its mainnet, where every transaction carries a quantum-resistant Winternitz signature.",
-     "zh": "Minima 主网上线，每笔交易都带抗量子的 Winternitz 签名。"
+     "en": "Minima launched its mainnet, which by its own account has signed with quantum-resistant Winternitz signatures since launch.",
+     "zh": "Minima 主网上线，项目方称上线以来用抗量子的 Winternitz 签名。"
     }
    },
    "milestones": [
@@ -29724,8 +29724,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Minima launched its mainnet, where every transaction carries a quantum-resistant Winternitz signature.",
-      "zh": "Minima 主网上线，每笔交易都带抗量子的 Winternitz 签名。"
+      "en": "Minima launched its mainnet, which by its own account has signed with quantum-resistant Winternitz signatures since launch.",
+      "zh": "Minima 主网上线，项目方称上线以来用抗量子的 Winternitz 签名。"
      },
      "extra_sources": [
       "https://explorer.minima.global/blocks/0x981DC715296DD2E6F7D9DCC15EFC008FB410FC21277D52400FE47FA004C1E389"
@@ -45614,8 +45614,8 @@
     "zh": "主网启动，花费规则只接受抗量子签名。",
     "pq": "core",
     "news": {
-     "en": "BTX mainnet started with quantum-resistant signatures only.",
-     "zh": "BTX 主网启动即只用抗量子签名。"
+     "en": "BTX mainnet started; spending needs a quantum-resistant signature.",
+     "zh": "BTX 主网启动，花费要用抗量子签名。"
     }
    },
    "milestones": [
@@ -45634,8 +45634,8 @@
      "pq": "core",
      "progress": true,
      "news": {
-      "en": "BTX mainnet started with quantum-resistant signatures only.",
-      "zh": "BTX 主网启动即只用抗量子签名。"
+      "en": "BTX mainnet started; spending needs a quantum-resistant signature.",
+      "zh": "BTX 主网启动，花费要用抗量子签名。"
      },
      "extra_sources": [
       "https://btxscan.io/block/1"
@@ -51075,8 +51075,8 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
-    "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+    "text": "Mainnet starts, with ML-DSA-65 signatures for transfers from the first block.",
+    "zh": "主网启动，从第一个区块起转账用 ML-DSA-65 签名。",
     "pq": "usability",
     "news": {
      "en": "LMEOW, a meme coin on its own chain, launched its mainnet with quantum-resistant ML-DSA-65 signatures.",
@@ -51088,8 +51088,8 @@
      "date": "2026-12-23",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet starts, with ML-DSA-65 signatures on every transfer from the first block.",
-     "zh": "主网启动，从第一个区块起每笔转账都用 ML-DSA-65 签名。",
+     "name": "Mainnet starts, with ML-DSA-65 signatures for transfers from the first block.",
+     "zh": "主网启动，从第一个区块起转账用 ML-DSA-65 签名。",
      "status": {
       "en": "Live",
       "zh": "运行中"
