@@ -23,7 +23,7 @@
   },
   "chains.code.note": {
    "missing": 12,
-   "why": "About the code repository, not the signatures. Under review: shown nowhere since 0.7.45."
+   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Limits found while checking\"; the field itself is our record."
   },
   "chains.consensus": {
    "missing": 10,
@@ -63,7 +63,7 @@
   },
   "chains.listing.note": {
    "missing": 11,
-   "why": "Why a chain is listed or pending. Under review: the text of the listed ones is shown nowhere since 0.7.45."
+   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Limits found while checking\"; the field itself is our record."
   },
   "chains.milestones[].group": {
    "missing": 15,
@@ -83,7 +83,7 @@
   },
   "chains.no_team_note": {
    "missing": 1,
-   "why": "That no team is known. Under review."
+   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Limits found while checking\"; the field itself is our record."
   },
   "chains.pq_mainnet_since.event": {
    "missing": 44,

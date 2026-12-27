@@ -6849,7 +6849,7 @@ function flashCard(items, withNames, fold) {
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
 const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => made("flash", "download")));
 /* a section folded behind its heading with a count, closed on a phone and open from 641px up (the evidence block's pattern; initFoldPh opens it) */
-const foldSec = (id, h, n, body, cls = "", closed = false) => `<section class="dsec ${cls}" id="${id}" aria-labelledby="${id}-h"><details class="dsc ev-d fold-ph${closed ? " fold-closed" : ""}"><summary><h2 id="${id}-h">${esc(h)}</h2><span class="ev-n">${esc(L("ev_n")(n))}</span>${ICON_CHEV}</summary><div class="ev-b">${body}</div></details></section>`;
+const foldSec = (id, h, n, body, cls = "", closed = false) => `<section class="dsec ${cls}" id="${id}" aria-labelledby="${id}-h"><details class="dsc ev-d fold-ph${closed ? " fold-closed" : ""}"><summary><h2 id="${id}-h">${esc(h)}</h2>${n ? `<span class="ev-n">${esc(L("ev_n")(n))}</span>` : ""/* no count, no unit: Chinese read a lone "条" */}${ICON_CHEV}</summary><div class="ev-b">${body}</div></details></section>`;
 const initFoldPh = () => { if (matchMedia("(min-width:641px)").matches) document.querySelectorAll("details.fold-ph:not(.fold-closed)").forEach((d) => { d.open = true; }); };
 /* the project team's block on every chain page (requirement §8, after L2BEAT): the existing badge and its embed code, and the
    chain's latest card in the image maker. Stage names only: never "certified", "secure" or "rated" */
