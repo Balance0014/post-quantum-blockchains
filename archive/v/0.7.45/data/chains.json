@@ -88,13 +88,13 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-    "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+    "text": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+    "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款有两笔，都在 12 月、都用 Ledger，没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
-     "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
+     "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and two withdrawals on record.",
+     "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有两笔。"
     }
    },
    "milestones": [
@@ -487,13 +487,13 @@
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
-     "name": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-     "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+     "name": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+     "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款有两笔，都在 12 月、都用 Ledger，没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
      "status": {
       "en": "Open on mainnet; third party, no outside audit",
       "zh": "主网可用；第三方，没有外部审计"
      },
-     "source_url": "https://github.com/starknet-innovation/qsb-app/blob/c5b4e3ce4f18ee1551ed7f1605d8a092fd28a771/docs/STATUS.md",
+     "source_url": "https://github.com/starknet-innovation/qsb-app/blob/1e382eb32234e9de7b6683142277dd9e215024d5/docs/STATUS.md",
      "extra_sources": [
       "https://qsbvault.app/v1/config",
       "https://mempool.space/tx/5bea4bf97d1d74751296852434e7f3fda441c2f7a383da9a5928f59ff5d5efc9"
@@ -503,8 +503,8 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
-      "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
+      "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and two withdrawals on record.",
+      "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有两笔。"
      }
     }
    ],
@@ -821,7 +821,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "watch": [
     {
      "type": "file",
@@ -1354,8 +1354,8 @@
      "date": "2026-12-08",
      "type": "research",
      "grade": "official",
-     "name": "The Ethereum Foundation makes post-quantum and AI resilience the top priority of everyone who works there, ahead of other roadmaps, and favors a mainnet release of Hegotá in Q1 2027.",
-     "zh": "以太坊基金会宣布：应对量子和 AI 威胁是全体人员的第一要务，排在其他路线图前面；基金会倾向 2027 年第一季度在主网发布 Hegotá。",
+     "name": "The Ethereum Foundation makes post-quantum and AI resilience the top priority of everyone who works there, ahead of other roadmaps, and favors a mainnet release of Hegotá in Q1 2027. It says users can already protect a wallet by entering what it calls \"bunker mode\". The official page for holders says (24 December) that most need no migration, and that specialist setups can lock you out of your account.",
+     "zh": "以太坊基金会宣布：应对量子和 AI 威胁是全体人员的第一要务，排在其他路线图前面；基金会倾向 2027 年第一季度在主网发布 Hegotá。文中说，用户现在就能用它称为「bunker mode」的办法保护钱包；官方的持币人页面则说，多数人（页面更新于 12-24）不用迁移，这类专门设置可能把自己锁在账户外面。",
      "status": {
       "en": "Statement; the date is a preference",
       "zh": "声明；日期是倾向，不是定案"
@@ -1367,7 +1367,10 @@
      "news": {
       "en": "The Ethereum Foundation made quantum resistance the top priority of its whole staff and favors the Hegotá upgrade in Q1 2027.",
       "zh": "以太坊基金会把抗量子列为全员第一要务，倾向 2027 年第一季度发布 Hegotá 升级。"
-     }
+     },
+     "extra_sources": [
+      "https://pq.ethereum.org/for-you/"
+     ]
     },
     {
      "date": "2026-12-10",
@@ -2037,7 +2040,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -2708,7 +2711,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "x_talk": [
     {
      "date": "2026-12-26",
@@ -3213,8 +3216,8 @@
      "source_url": "https://github.com/XRPLF/rippled/commit/f7ec38c8",
      "verified": true,
      "news": {
-      "en": "XRP Ledger added quantum-resistant Dilithium keys to an experimental test branch.",
-      "zh": "XRP Ledger 在实验分支里加入了抗量子的 Dilithium 密钥。"
+      "en": "The XRP Ledger's official code repository has quantum-resistant Dilithium keys on an experimental branch.",
+      "zh": "XRP Ledger 官方代码仓的实验分支里，已有抗量子的 Dilithium 密钥。"
      },
      "pq": "core",
      "extra_sources": [
@@ -3418,7 +3421,7 @@
    "code": {
     "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "basis_cite": {
     "url": "https://pages.xrpl.foundation/quantum-migration/",
     "label": {
@@ -3436,8 +3439,8 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "In the public alphanet branch, 2026-09-13",
-      "zh": "公开的 alphanet 分支，2026-09-13"
+      "en": "AlphaNet code, 2025-12-23",
+      "zh": "AlphaNet 的代码，2025-12-23"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/PublicKey.h#L63",
      "note": {
@@ -3448,8 +3451,8 @@
       "en": "built from pre-standard Dilithium code; not tested against FIPS 204",
       "zh": "用标准之前的 Dilithium 代码构建，没有对照 FIPS 204 测试"
      },
-     "since_source": "https://github.com/XRPLF/rippled/commit/f7ec38c8",
-     "since_date": "2026-09-13",
+     "since_source": "https://github.com/Transia-RnD/rippled/commit/f5d78179c9d1fbaf8bff8b77a052e263df90faa1",
+     "since_date": "2025-12-23",
      "level": 2,
      "level_by": "standard"
     },
@@ -3610,8 +3613,8 @@
     "https://xrpl.org/about/history"
    ],
    "exposure": {
-    "figure": "60.4% of XRP held in accounts, public key on chain",
-    "figure_zh": "账户里 60.4% 的 XRP，公钥已在链上",
+    "figure": "At least 60.4% of XRP held in accounts, public key on chain",
+    "figure_zh": "账户里至少 60.4% 的 XRP，公钥已在链上",
     "en": "41.7 billion XRP in the 1,534,737 accounts that the ledger state proves have sent a transaction, which puts their public key on chain; the XRPL Foundation read every account of Mainnet ledger 108,968,490. The key can be replaced without changing the address. We have not repeated the count.",
     "zh": "指 1,534,737 个账户里的 417 亿枚 XRP：账本状态证明它们发过交易，公钥因此已在链上。XRPL 基金会读取了主网第 108,968,490 个账本的每个账户。密钥可以更换，地址不变。我们没有重算。",
     "publisher": "XRPL Foundation",
@@ -3998,6 +4001,25 @@
      }
     },
     {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "An Anza developer opens SIMD-0791, a draft to raise the size limit of v1 and v2 transactions from 8 KiB to 12 KiB, so that more fits beside a post-quantum signature: one ML-DSA-44 signature with its key takes 3,734 bytes.",
+     "zh": "Anza 的开发者提交草案 SIMD-0791：把 v1、v2 交易的大小上限从 8 KiB 提到 12 KiB，给抗量子签名腾地方。一个 ML-DSA-44 签名连同公钥要占 3,734 字节。",
+     "status": {
+      "en": "Draft; not merged",
+      "zh": "草案；未合并"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/791",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A draft proposal would let Solana transactions grow to 12 KiB, to make room for quantum-resistant signatures.",
+      "zh": "一份草案提议把 Solana 的交易上限提到 12 KiB，给抗量子签名腾地方。"
+     }
+    },
+    {
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
@@ -4314,7 +4336,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "closed_unmerged": [
     {
      "name": "Firedancer #9446",
@@ -4844,7 +4866,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -5163,7 +5185,7 @@
      "zh": "未找到公开的节点代码库"
     }
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "checks": [
     {
      "date": "2026-11-27",
@@ -6050,7 +6072,7 @@
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "available",
     "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
@@ -6357,8 +6379,8 @@
      "date": "2026-12-06",
      "type": "proposal",
      "grade": "primary",
-     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork. ML-DSA-87 was added on 12 December. It also has a code for Falcon-512 and, since 17 December, one for SHRINCS; both are accepted only on local test networks until their standards are final.",
-     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里。12 月 12 日又加入 ML-DSA-87。草案里还有 Falcon-512 的编号，12 月 17 日又加入 SHRINCS；标准定稿之前，这两种只在本地测试网接受。",
+     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork, first posted for discussion on 3 December. ML-DSA-87 was added on 12 December. It also has a code for Falcon-512 and, since 17 December, one for SHRINCS; both are accepted only on local test networks until their standards are final.",
+     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里，12 月 3 日先贴出来讨论。12 月 12 日又加入 ML-DSA-87。草案里还有 Falcon-512 的编号，12 月 17 日又加入 SHRINCS；标准定稿之前，这两种只在本地测试网接受。",
      "status": {
       "en": "Open pull request; not merged, not active",
       "zh": "合并请求仍开着；未合并、未启用"
@@ -6453,7 +6475,7 @@
      "dogecoinfoundation/libdogecoin"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "basis_cite": {
     "url": "https://github.com/dogecoin/dips/pull/12",
     "label": {
@@ -6704,13 +6726,13 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
-    "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
-    "pq": "core",
+    "date": "2026-12-23",
+    "text": "Research Lab meeting: most agreed that after FCMP++ wallets should move holders to a new recovery phrase, and may refuse to send without one; the network would not enforce it. The 25-word phrase is the private key itself, so whoever works out the key has the phrase.",
+    "zh": "研究实验室会议：多数人同意，FCMP++ 上线后由钱包引导持币人换新助记词，不换可能不能付款；网络本身不强制。25 词助记词写的就是私钥，谁算出私钥就等于拿到它。",
+    "pq": "usability",
     "news": {
-     "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
-     "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
+     "en": "Monero researchers want wallets to move holders to new recovery phrases after the next upgrade; signatures would still not be quantum-resistant.",
+     "zh": "门罗研究者想在下次升级后让钱包引导持币人换助记词；签名仍不抗量子。"
     }
    },
    "milestones": [
@@ -6718,8 +6740,8 @@
      "date": "2022-09-08",
      "type": "research",
      "grade": "primary",
-     "name": "Core developer tevador opens Research Lab issue #106: once elliptic curves can be broken, the key exchange in each payment is the weakest point for the privacy of past payments. Of two ways out he finds a post-quantum key exchange not viable (its keys are too large) and sketches payments with no key exchange on the chain.",
-     "zh": "核心开发者 tevador 开了门罗研究实验室议题 #106：椭圆曲线一旦能被攻破，每笔付款里的密钥交换就是过去付款隐私最弱的一环。他写了两条路：改用抗量子密钥交换，他认为行不通（密钥太大）；或者让链上不再出现密钥交换，他给出了设想。",
+     "name": "Research Lab contributor tevador opens Research Lab issue #106: once elliptic curves can be broken, the key exchange in each payment is the weakest point for the privacy of past payments. Of two ways out he finds a post-quantum key exchange not viable (its keys are too large) and sketches payments with no key exchange on the chain.",
+     "zh": "研究贡献者 tevador 开了门罗研究实验室议题 #106：椭圆曲线一旦能被攻破，每笔付款里的密钥交换就是过去付款隐私最弱的一环。他写了两条路：改用抗量子密钥交换，他认为行不通（密钥太大）；或者让链上不再出现密钥交换，他给出了设想。",
      "status": {
       "en": "Research discussion; not adopted",
       "zh": "研究讨论；没有被采纳"
@@ -6729,8 +6751,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A core Monero developer asked how past payments could stay private once quantum computers break elliptic curves, and sketched one way.",
-      "zh": "门罗核心开发者发起讨论：怎样做到抗量子的隐私，让过去的付款在椭圆曲线被攻破后仍然保密。"
+      "en": "A Monero research contributor asked how past payments could stay private once quantum computers break elliptic curves, and sketched one way.",
+      "zh": "门罗的一位研究贡献者发起讨论：怎样做到抗量子的隐私，让过去的付款在椭圆曲线被攻破后仍然保密。"
      }
     },
     {
@@ -6908,8 +6930,8 @@
      "name": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
      "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
      "status": {
-      "en": "Draft; updated 22 December 2026",
-      "zh": "草案；2026-12-22 更新过"
+      "en": "Draft; updated 26 December 2026",
+      "zh": "草案；2026-12-26 更新过"
      },
      "source_url": "https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801",
      "verified": true,
@@ -6917,6 +6939,28 @@
      "news": {
       "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
       "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "research",
+     "grade": "primary",
+     "name": "Research Lab meeting: most agreed that after FCMP++ wallets should move holders to a new recovery phrase, and may refuse to send without one; the network would not enforce it. The 25-word phrase is the private key itself, so whoever works out the key has the phrase.",
+     "zh": "研究实验室会议：多数人同意，FCMP++ 上线后由钱包引导持币人换新助记词，不换可能不能付款；网络本身不强制。25 词助记词写的就是私钥，谁算出私钥就等于拿到它。",
+     "status": {
+      "en": "Under discussion; not decided",
+      "zh": "讨论中；没有定案"
+     },
+     "source_url": "https://libera.monerologs.net/monero-research-lab/20261223",
+     "verified": true,
+     "progress": false,
+     "pq": "usability",
+     "extra_sources": [
+      "https://github.com/monero-project/meta/issues/1511"
+     ],
+     "news": {
+      "en": "Monero researchers want wallets to move holders to new recovery phrases after the next upgrade; signatures would still not be quantum-resistant.",
+      "zh": "门罗研究者想在下次升级后让钱包引导持币人换助记词；签名仍不抗量子。"
      }
     }
    ],
@@ -6956,7 +7000,7 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "x_talk": [
     {
      "date": "2026-12-11",
@@ -8712,7 +8756,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -10693,7 +10737,7 @@
      "theQRL/go-qrllib"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "native",
     "en": "Every QRL 1.x account has signed with XMSS since the June 2018 launch, so there are no classical-key coins to move. Moving to QRL 2.0 is a separate step, planned through a smart contract.",
@@ -17451,7 +17495,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -25639,7 +25683,7 @@
      "WhiteBIT-Exchange/wbt"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-27",
    "checks": [
     {
      "date": "2026-11-27",
@@ -29951,14 +29995,14 @@
     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "One release brings together the security fixes merged since 15 December. The flaw rated critical: a node took a block's own word for which blocks were final; now it counts only validators' votes it has checked. Fixes that change the network's rules wait until the operators set a start height.",
-    "zh": "12 月 15 日以来合并的漏洞修复，合成一版发布。评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。会改动网络规则的修复，要等运营方设定启用高度才生效。",
+    "date": "2026-12-25",
+    "text": "Another series of security fixes was merged. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+    "zh": "又合并一批漏洞修复，其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
-     "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
+     "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
+     "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
     }
    },
    "milestones": [
@@ -30103,6 +30147,26 @@
       "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
       "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "code",
+     "grade": "primary",
+     "name": "Another series of security fixes was merged. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+     "zh": "又合并一批漏洞修复，其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+     "status": {
+      "en": "Merged; not in a release yet",
+      "zh": "已合并；还没随版本发布"
+     },
+     "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
+      "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
+     }
     }
    ],
    "unverified": [
@@ -30146,7 +30210,7 @@
      "zh": "主网链 ID 1668 和创世时间与 README 网络表一致；未把节点构建与运行中的程序对应起来。"
     }
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "native",
     "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. Whether this held from genesis could not be checked, because the RPC does not return historical state.",
@@ -31524,7 +31588,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "available",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
@@ -43319,7 +43383,7 @@
    "code": {
     "repo": "nimiq/core-rs-albatross"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-27",
    "extra_sources": [
     {
      "label": "Mainnet 1.7.0: Remove ZKP",
