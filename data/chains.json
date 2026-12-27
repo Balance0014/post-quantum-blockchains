@@ -2700,7 +2700,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "x_talk": [
     {
      "date": "2026-12-26",
@@ -3202,8 +3202,8 @@
      "source_url": "https://github.com/XRPLF/rippled/commit/f7ec38c8",
      "verified": true,
      "news": {
-      "en": "XRP Ledger added quantum-resistant Dilithium keys to an experimental test branch.",
-      "zh": "XRP Ledger 在实验分支里加入了抗量子的 Dilithium 密钥。"
+      "en": "The XRP Ledger's official code repository has quantum-resistant Dilithium keys on an experimental branch.",
+      "zh": "XRP Ledger 官方代码仓的实验分支里，已有抗量子的 Dilithium 密钥。"
      },
      "pq": "core",
      "extra_sources": [
@@ -3407,7 +3407,7 @@
    "code": {
     "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "basis_cite": {
     "url": "https://pages.xrpl.foundation/quantum-migration/",
     "label": {
@@ -3425,8 +3425,8 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "In the public alphanet branch, 2026-09-13",
-      "zh": "公开的 alphanet 分支，2026-09-13"
+      "en": "AlphaNet code, 2025-12-23",
+      "zh": "AlphaNet 的代码，2025-12-23"
      },
      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/PublicKey.h#L63",
      "note": {
@@ -3437,8 +3437,8 @@
       "en": "built from pre-standard Dilithium code; not tested against FIPS 204",
       "zh": "用标准之前的 Dilithium 代码构建，没有对照 FIPS 204 测试"
      },
-     "since_source": "https://github.com/XRPLF/rippled/commit/f7ec38c8",
-     "since_date": "2026-09-13",
+     "since_source": "https://github.com/Transia-RnD/rippled/commit/f5d78179c9d1fbaf8bff8b77a052e263df90faa1",
+     "since_date": "2025-12-23",
      "level": 2,
      "level_by": "standard"
     },
@@ -3599,8 +3599,8 @@
     "https://xrpl.org/about/history"
    ],
    "exposure": {
-    "figure": "60.4% of XRP held in accounts, public key on chain",
-    "figure_zh": "账户里 60.4% 的 XRP，公钥已在链上",
+    "figure": "At least 60.4% of XRP held in accounts, public key on chain",
+    "figure_zh": "账户里至少 60.4% 的 XRP，公钥已在链上",
     "en": "41.7 billion XRP in the 1,534,737 accounts that the ledger state proves have sent a transaction, which puts their public key on chain; the XRPL Foundation read every account of Mainnet ledger 108,968,490. The key can be replaced without changing the address. We have not repeated the count.",
     "zh": "指 1,534,737 个账户里的 417 亿枚 XRP：账本状态证明它们发过交易，公钥因此已在链上。XRPL 基金会读取了主网第 108,968,490 个账本的每个账户。密钥可以更换，地址不变。我们没有重算。",
     "publisher": "XRPL Foundation",
@@ -3984,6 +3984,25 @@
      }
     },
     {
+     "date": "2026-12-23",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "An Anza developer opens SIMD-0791, a draft to raise the size limit of v1 and v2 transactions from 8 KiB to 12 KiB, so that more fits beside a post-quantum signature: one ML-DSA-44 signature with its key takes 3,734 bytes.",
+     "zh": "Anza 的开发者提交草案 SIMD-0791：把 v1、v2 交易的大小上限从 8 KiB 提到 12 KiB，给抗量子签名腾地方。一个 ML-DSA-44 签名连同公钥要占 3,734 字节。",
+     "status": {
+      "en": "Draft; not merged",
+      "zh": "草案；未合并"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/791",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A draft proposal would let Solana transactions grow to 12 KiB, to make room for quantum-resistant signatures.",
+      "zh": "一份草案提议把 Solana 的交易上限提到 12 KiB，给抗量子签名腾地方。"
+     }
+    },
+    {
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
@@ -4300,7 +4319,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "closed_unmerged": [
     {
      "name": "Firedancer #9446",
@@ -5143,7 +5162,7 @@
      "zh": "未找到公开的节点代码库"
     }
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "checks": [
     {
      "date": "2026-11-27",
@@ -6675,13 +6694,13 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
-    "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
-    "pq": "core",
+    "date": "2026-12-23",
+    "text": "At the Research Lab meeting, participants largely agreed that wallets should move holders to a new recovery phrase after the planned FCMP++ upgrade; wallets may refuse to send without one. It would be a rule of the wallets, not of the network. The 25-word phrase holds the private key itself, so whoever works that key out has the phrase.",
+    "zh": "研究实验室会议上，多数人同意：计划中的 FCMP++ 升级之后，钱包要引导持币人换新助记词，不换可能就不能付款。这是钱包的规则，不是网络的规则。25 词助记词写的就是私钥本身，谁算出私钥，就等于拿到助记词。",
+    "pq": "usability",
     "news": {
-     "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
-     "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
+     "en": "Monero researchers largely agreed that wallets should move holders to new recovery phrases after the planned upgrade; signatures would still not be quantum-resistant.",
+     "zh": "门罗研究者多数同意：计划中的升级之后，钱包要引导持币人换新助记词；签名仍不抗量子。"
     }
    },
    "milestones": [
@@ -6689,8 +6708,8 @@
      "date": "2022-09-08",
      "type": "research",
      "grade": "primary",
-     "name": "Core developer tevador opens Research Lab issue #106: once elliptic curves can be broken, the key exchange in each payment is the weakest point for the privacy of past payments. Of two ways out he finds a post-quantum key exchange not viable (its keys are too large) and sketches payments with no key exchange on the chain.",
-     "zh": "核心开发者 tevador 开了门罗研究实验室议题 #106：椭圆曲线一旦能被攻破，每笔付款里的密钥交换就是过去付款隐私最弱的一环。他写了两条路：改用抗量子密钥交换，他认为行不通（密钥太大）；或者让链上不再出现密钥交换，他给出了设想。",
+     "name": "Research Lab contributor tevador opens Research Lab issue #106: once elliptic curves can be broken, the key exchange in each payment is the weakest point for the privacy of past payments. Of two ways out he finds a post-quantum key exchange not viable (its keys are too large) and sketches payments with no key exchange on the chain.",
+     "zh": "研究贡献者 tevador 开了门罗研究实验室议题 #106：椭圆曲线一旦能被攻破，每笔付款里的密钥交换就是过去付款隐私最弱的一环。他写了两条路：改用抗量子密钥交换，他认为行不通（密钥太大）；或者让链上不再出现密钥交换，他给出了设想。",
      "status": {
       "en": "Research discussion; not adopted",
       "zh": "研究讨论；没有被采纳"
@@ -6700,8 +6719,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A core Monero developer asked how past payments could stay private once quantum computers break elliptic curves, and sketched one way.",
-      "zh": "门罗核心开发者发起讨论：怎样做到抗量子的隐私，让过去的付款在椭圆曲线被攻破后仍然保密。"
+      "en": "A Monero research contributor asked how past payments could stay private once quantum computers break elliptic curves, and sketched one way.",
+      "zh": "门罗的一位研究贡献者发起讨论：怎样做到抗量子的隐私，让过去的付款在椭圆曲线被攻破后仍然保密。"
      }
     },
     {
@@ -6879,8 +6898,8 @@
      "name": "Monero contributor tevador publishes Jamtis-383, a draft address format for the FCMP++ upgrade. It would hide transaction details from a quantum computer that does not know the address, and leaves a hook for a later post-quantum migration. The draft says the move to 383-bit curves would make today's addresses unusable.",
      "zh": "门罗贡献者 tevador 公布 Jamtis-383：为 FCMP++ 升级准备的新地址格式草案。量子计算机如果不知道收款地址，就看不出交易细节；草案还为以后的抗量子迁移留了接口。草案写明，换到 383 位曲线后，现在的地址将不能再用。",
      "status": {
-      "en": "Draft; updated 22 December 2026",
-      "zh": "草案；2026-12-22 更新过"
+      "en": "Draft; updated 26 December 2026",
+      "zh": "草案；2026-12-26 更新过"
      },
      "source_url": "https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801",
      "verified": true,
@@ -6888,6 +6907,28 @@
      "news": {
       "en": "A draft Monero address format would hide payment details from quantum computers; it does not make spending quantum-resistant.",
       "zh": "门罗的新地址草案能让量子计算机看不到付款细节；它不能让转账签名抗量子。"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "research",
+     "grade": "primary",
+     "name": "At the Research Lab meeting, participants largely agreed that wallets should move holders to a new recovery phrase after the planned FCMP++ upgrade; wallets may refuse to send without one. It would be a rule of the wallets, not of the network. The 25-word phrase holds the private key itself, so whoever works that key out has the phrase.",
+     "zh": "研究实验室会议上，多数人同意：计划中的 FCMP++ 升级之后，钱包要引导持币人换新助记词，不换可能就不能付款。这是钱包的规则，不是网络的规则。25 词助记词写的就是私钥本身，谁算出私钥，就等于拿到助记词。",
+     "status": {
+      "en": "Under discussion; nothing decided or released",
+      "zh": "讨论中；没有定下来，也没有发布"
+     },
+     "source_url": "https://libera.monerologs.net/monero-research-lab/20261223",
+     "verified": true,
+     "progress": false,
+     "pq": "usability",
+     "extra_sources": [
+      "https://github.com/monero-project/meta/issues/1511"
+     ],
+     "news": {
+      "en": "Monero researchers largely agreed that wallets should move holders to new recovery phrases after the planned upgrade; signatures would still not be quantum-resistant.",
+      "zh": "门罗研究者多数同意：计划中的升级之后，钱包要引导持币人换新助记词；签名仍不抗量子。"
      }
     }
    ],
@@ -6927,7 +6968,7 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "x_talk": [
     {
      "date": "2026-12-11",
@@ -29970,7 +30011,7 @@
      "zh": "主网链 ID 1668 和创世时间与 README 网络表一致；未把节点构建与运行中的程序对应起来。"
     }
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "native",
     "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. Whether this held from genesis could not be checked, because the RPC does not return historical state.",

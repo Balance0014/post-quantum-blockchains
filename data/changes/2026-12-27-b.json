@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27",
+ "kind": "corrections",
+ "version": "0.7.46",
+ "title": {
+  "en": "Dates and figures read again: {n} chains",
+  "zh": "日期和数字重新核过：{n} 条链"
+ },
+ "about": "Two chain pages were read again sentence by sentence against their sources. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "a date and a share",
+    "zh": "一个日期、一个比例"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The Dilithium keys on AlphaNet are now dated 23 December 2025, when the code appeared. We had dated them to 13 September 2026, when it was in the official repository.",
+     "zh": "AlphaNet 的 Dilithium 密钥，日期改成代码出现的 2025-12-23。此前写的 2026-09-13，是它在官方代码仓里的日期。"
+    },
+    {
+     "field": "note",
+     "en": "The share of XRP whose public key is on chain now reads \"at least 60.4%\". The source has not settled every account.",
+     "zh": "公钥已在链上的 XRP 占比，改成「至少 60.4%」。出处还没查完所有账户。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "what January brings",
+    "zh": "1 月上线的是什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The January 2027 target now says that contracts will be able to check post-quantum signatures and that accounts still cannot sign with them.",
+     "zh": "2027 年 1 月的目标写明：合约能验抗量子签名，账户还不能用它签名。"
+    }
+   ]
+  }
+ ]
+}
