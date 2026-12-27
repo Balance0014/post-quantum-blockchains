@@ -8674,7 +8674,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -10643,7 +10643,7 @@
      "theQRL/go-qrllib"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "native",
     "en": "Every QRL 1.x account has signed with XMSS since the June 2018 launch, so there are no classical-key coins to move. Moving to QRL 2.0 is a separate step, planned through a smart contract.",
@@ -17355,7 +17355,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -25480,7 +25480,7 @@
      "WhiteBIT-Exchange/wbt"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-27",
    "checks": [
     {
      "date": "2026-11-27",
@@ -31335,7 +31335,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "available",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
@@ -43000,7 +43000,7 @@
    "code": {
     "repo": "nimiq/core-rs-albatross"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-27",
    "extra_sources": [
     {
      "label": "Mainnet 1.7.0: Remove ZKP",
