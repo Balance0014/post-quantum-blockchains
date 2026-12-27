@@ -86,6 +86,17 @@ class Fresh(unittest.TestCase):
                     self.assertNotIn(sentence, outside, f'{lang} {v["id"]}: old news presented as new: {outside}')
         self.assertGreaterEqual(found, 28, 'every chain with news carries its sentence (both languages), but Starknet in English, whose hook is the limit a holder must know')
 
+    def test_a_comparison_names_the_one_or_two_chains_that_have_them_and_says_mainnet(self):
+        # 0.7.46: "2 of these 4 offer them today" named neither the two nor the network
+        for ids, live in ((('bitcoin', 'bittensor', 'zcash', 'solana'), ('bittensor', 'zcash')), (('bitcoin', 'zcash', 'solana'), ('zcash',)),
+                          (('bitcoin', 'ethereum', 'solana'), ()), (('bitcoin', 'algorand'), ('algorand',)), (('algorand', 'zcash', 'near', 'solana'), ())):
+            for lang in ('en', 'zh'):
+                first = say(lang, [{'t': 'cmp', 'cs': [S.mini(self.by[i], lang) for i in ids]}])[0].split('\n')[0]
+                self.assertIn('mainnet' if lang == 'en' else '主网', first)
+                self.assertNotRegex(first, r'today|今天')
+                for i in live:
+                    self.assertIn(S.mini(self.by[i], lang)['n'], first)
+
     def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
         # Bitcoin: the exposed coins and the question stay; Zcash: which coins it covers; Aztec: the reason
         for lang, cid, needles in (('en', 'bitcoin', ['Are yours among them?']), ('zh', 'bitcoin', ['你的在不在里面？']),

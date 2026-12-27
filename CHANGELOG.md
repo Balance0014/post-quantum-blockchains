@@ -8,9 +8,9 @@ Chain pages again name the wallet or command that signs with post-quantum keys, 
 
 - For each chain where holders can opt in, or where mainnet accepts these signatures, a line names the wallet or command, or says that we have confirmed none, with its source.
 - What we found wanting while checking a chain is back on its page, in a fold of its own, and in llms-full.txt. For Quantaureum and Soqucoin one fact stands in the open, right under the stage.
-- An old kind of key that is still accepted comes with the day of the upgrade that ended it, where that day is on record.
+- An old kind of key that is still accepted comes with the day of the upgrade that ended it, where that day is on record. For Raqcoin, the page also says how its wallet shows one.
 - Cellframe, Bitway and Asentum: the page says which coin it speaks of, as the same name is also a token on other networks.
-- Texts for sharing: Bittensor and Zcash no longer tell a holder to move coins; Canton Network's says that the project calls it live and that we have not confirmed it; Starknet's agrees with its page; a comparison says that it speaks of mainnet.
+- Texts for sharing: Bittensor and Zcash no longer tell a holder to move coins; Canton Network's says that the project calls it live and that we have not confirmed it; Starknet's agrees with its page; a comparison names the one or two chains that have the signatures and says that it speaks of mainnet.
 - The address check starts with Bitcoin's earliest payments and Ethereum accounts that delegate to a contract, and has two addresses to try.
 - The milestones page counts the 13 chains that added these signatures later in the list's own two groups.
 - A link to one entry of Updates keeps its place in the address after a refresh.

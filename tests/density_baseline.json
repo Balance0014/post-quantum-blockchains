@@ -3465,8 +3465,8 @@
  },
  "en /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 45,
-  "long": 5,
+  "ext_links": 47,
+  "long": 6,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 3
@@ -12073,8 +12073,8 @@
  },
  "zh /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 45,
-  "long": 9,
+  "ext_links": 47,
+  "long": 10,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 3

@@ -180,14 +180,16 @@ const PQSay = (() => {
       h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, `${a} [has no] quantum-resistant signatures yet`);
     } else if (N === 2) {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
-      if (ok.length === 2) h = z(`${pair}\n[今天都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures`);
+      if (ok.length === 2) h = z(`${pair}的主网\n[都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures on mainnet`);
       else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
-      else if (ok.length && no.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${nm(no[0])}还没有`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
+      else if (ok.length && no.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${nm(no[0])}主网还没有`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
       else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
-      else if (ok.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
+      else if (ok.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
       else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
-    } else h = ok.length === N ? z(`这 ${N} 条链\n[今天都能用]抗量子签名`, `[All ${N} chains] offer quantum-resistant signatures today`)
-      : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]\n今天能用抗量子签名`, `[${ok.length} of these ${N}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures today`)
+    } else h = ok.length === N ? z(`这 ${N} 条链的主网\n[都能用]抗量子签名`, `[All ${N} chains] offer quantum-resistant signatures on mainnet`)
+      /* 0.7.46: one or two are named, and it says mainnet; "2 of these 4" sent the reader to the rows below to find out which */
+      : ok.length <= 2 && ok.length ? ((w, opt) => z(`[${w}]的主网\n${opt ? "可以选用" : "能用"}抗量子签名`, opt ? `[${w}] let${ok.length === 1 ? "s" : ""} holders opt in to quantum-resistant signatures on mainnet` : `[${w}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures on mainnet`))(join(ok.map(nm)), ok.every((c) => c.u !== "default"))
+      : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]的主网\n能用抗量子签名`, `[${ok.length} of these ${N}] offer quantum-resistant signatures on mainnet`)
         : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
     const o = { tone: "v", h, fig: onSteps(cs), t: did(cs), t2: `${isZh() ? h.replace(/[[\]]/g, "").replace(/([^，])\n(?=\S)/, N === 2 ? "$1，" : "$1").replace(/\n/g, "") : plain(h)}${z("。", ".")}`, q: z(N === 2 ? "两条链的抗量子进度，并排看：" : `${N} 条链的抗量子进度，并排看：`, "What each one still lacks, side by side:") };
     /* hook: who is ahead; value: where each one stands in plain words; end: add your own */

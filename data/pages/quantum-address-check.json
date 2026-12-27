@@ -540,15 +540,15 @@
   "exs": [
    {
     "t": {
-     "en": "Solana",
-     "zh": "Solana"
+     "en": "Solana: answers for this address",
+     "zh": "Solana：直接判断这个地址"
     },
     "a": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
    },
    {
     "t": {
-     "en": "Cardano",
-     "zh": "Cardano"
+     "en": "Cardano: the rule only",
+     "zh": "Cardano：只讲规则"
     },
     "a": "addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9"
    }

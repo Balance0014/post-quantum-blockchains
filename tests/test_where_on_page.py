@@ -63,10 +63,11 @@ class WhereOnPage(unittest.TestCase):
                 n += 1
         self.assertGreater(n, 20)
 
-    def test_the_coin_meant_is_on_the_page(self):
+    def test_the_coin_meant_and_how_to_tell_an_old_key_are_on_the_page(self):
         for cid, h in HOLDERS.items():
-            for lang in ('en', 'zh') if isinstance(h, dict) and h.get('which') else ():
-                self.assertIn(flat(h['which'][lang]), self.page(cid, lang)[0], f'{cid}.{lang}')
+            for k in ('which', 'old_key'):
+                for lang in ('en', 'zh') if isinstance(h, dict) and h.get(k) else ():
+                    self.assertIn(flat(h[k][lang]), self.page(cid, lang)[0], f'{cid}.{k}.{lang}')
 
     def test_an_old_key_comes_with_the_day_that_ended_it(self):
         seen = set()
