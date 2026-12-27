@@ -693,7 +693,7 @@ const PQSay = (() => {
   /* 0.7.36: the space between Chinese and Latin goes in last, over the joined lines ("BNB Chain还在提案") */
   function post(o) { return isZh() ? cj(now(post0(o))) : now(post0(o)); }
   function post0(o) {
-    const fits = (s) => xlen(s) + 1 + X_LINK <= X_MAX;
+    const fits = (s) => xlen(isZh() ? cj(now(s)) : now(s)) + 1 + X_LINK <= X_MAX; /* 0.7.46: measured as it goes out: the spaces cj() adds made three comparisons one character too long */
     if (o.pl) { /* hook, value, reason to click, then the pointing finger and the link: the value lines go first when it is too long, never the hook, the reason or the link */
       const make = (m, e, h = o.pl.h) => `${h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
       /* what the reader needs comes first: meaning, then number or action, then the news. The news goes in as line 2 where it fits, else it

@@ -1024,6 +1024,12 @@ def recent_work(c, checked):
 
 
 RECENT_WORK_DAYS = 45
+def limits_text(v, lang):
+    """A chain's `note` for a static page. English pages write "25 Dec 2026", as app.js does (ISO_DAY there), never 2026-12-25."""
+    t = (v.get('note') or {}).get(lang) or ''
+    return t if lang == 'zh' else re.sub(r'(?<![\w/.-])\d{4}-\d\d-\d\d(?![\w/]|-\w)', lambda m: S._day(m.group(), 'en'), t)
+
+
 LIMITS_H = {'en': 'Limits found while checking', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
 
 
@@ -4718,7 +4724,7 @@ def main():
                 title = (f'{nm}{sp}称主网已能用抗量子签名，我们还没核实到' if lang == 'zh' else f'{nm} says its mainnet has post-quantum signatures; not confirmed') if f.get('cl') else (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
                          else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{', not live on mainnet' if f.get('nl') else ''}")
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
-                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc, (v.get('note') or {}).get(lang) or '')
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc, limits_text(v, lang))
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                    'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '签名算法明细' if lang == 'zh' else 'Signature algorithms',
@@ -4732,7 +4738,7 @@ def main():
                 title = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：记下 {k} 步" + (f"，最近一步 {f['d']}" if f['d'] else '') if lang == 'zh'
                          else f"{nm}: {k} dated step{'' if k == 1 else 's'} toward quantum resistance" + (f", latest on {S._day(f['d'], 'en')}" if f['d'] else ''))
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：按日期记下的每一步和出处。" if lang == 'zh' else f"{nm} progress on quantum resistance: each dated step and its source.")
-                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc, (v.get('note') or {}).get(lang) or '')
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc, limits_text(v, lang))
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                    'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '进展' if lang == 'zh' else 'Progress',
