@@ -52313,6 +52313,12 @@
     "zh": "RLB 是 Rollbit 加密赌场与交易平台的代币，是以太坊上的 ERC-20 代币，不是任何独立网络的燃料币或质押币。"
    },
    "source": "https://etherscan.io/token/0x046eee2cc3188071c02bfc1745a6b17c656e3f3d"
+  },
+  {
+   "coingecko_id": "celium",
+   "name": "lium",
+   "symbol": "SN51",
+   "reason": "app"
   }
  ]
 }
