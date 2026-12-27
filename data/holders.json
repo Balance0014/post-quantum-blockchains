@@ -436,15 +436,15 @@
      "zh": "十家 Zcash 机构（联名提案）",
      "en": "Ten Zcash organizations (joint proposal)"
     },
-    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live, or sooner if attacks improve. It is not decided.",
-    "zh": "提议暂停从旧 Sapling 池转出，直到抗量子的恢复办法上线；攻击手段有进展会提前。还没有定案。",
+    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. The proposal says that method may not cover keys exported from zcashd or keys not made from a recovery phrase: such funds would have to leave before the pause. It is not decided.",
+    "zh": "提议暂停从旧 Sapling 池转出，直到抗量子的恢复办法上线（争取 1 月）；攻击手段有进展会提前。提案写明：从 zcashd 导出的密钥、不是由助记词生成的密钥，这个办法可能管不了，要赶在暂停前转出。还没有定案。",
     "due": "2027-01-12",
     "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
    }
   ],
   "optional_for": {
-   "en": "for new post-quantum transparent addresses",
-   "zh": "只用于新的抗量子透明地址"
+   "en": "for new post-quantum transparent addresses, whose amounts and balances are public",
+   "zh": "只用于新的抗量子透明地址，金额和余额公开"
   }
  },
  "dogecoin": {
