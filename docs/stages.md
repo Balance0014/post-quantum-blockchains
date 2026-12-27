@@ -32,19 +32,16 @@ Rules:
 7. An account whose own code checks a signature counts only where the protocol defines the verifier and the whole transaction, fee included, is authorized with no classical signature (the exception in rule 3 is Starknet).
 8. Where a chain's node code is not public, chain data must carry the whole proof: an address whose post-quantum key is set, read from the network's own API or explorer, and an accepted action of that address after the key was set; the project's documentation and example code tell us how to read it and are not the proof, and the page says the code is closed.
 
-## The answer on a chain page
+## What a chain page says
 
-A chain page opens with "Is X quantum resistant?" and one word. The word follows from the stage, by one rule for every chain (`scripts/answer.py`; run it to print all of them):
+A chain page states facts with their day and source, and answers four questions in this order:
 
-| Answer | When |
-| --- | --- |
-| Yes | Stage 5: transfers require a post-quantum signature, or a new wallet gets one by default in every official wallet |
-| Partly | Stage 4: mainnet lets holders choose a post-quantum signature, and it is not the default. Also stage 5 while the chain still accepts keys on publicly broken parameters |
-| Not yet | Stages 0 to 3 |
+1. **Where it stands:** the stage the chain has reached, and the day and source of each step on the way.
+2. **Which signatures it uses:** one sentence put together from the chain's signature table (`sig_sets` in `data/chains.json`, with the classical signature from `data/holders.json`) by `scripts/sigline.py`: the default, what can be chosen, and old keys that are still accepted. A parameter set that was publicly broken is named with the year. Below it: whether the sets are standard, whether an attack has been published, and whether an audit was found.
+3. **The next step and official dates:** who officially asked holders to move coins, or proposed to stop old addresses, and when; then what the next stage still needs and any target date the project has published. Not shown when there is nothing.
+4. **What happened recently:** the chain's milestones and news, newest first. What only the project itself says is marked.
 
-After "Partly" at stage 4 the reason names what stands in a holder's way: which wallet has it, the command line only, developer tools only, or no wallet or tool confirmed. A wallet whose own documentation says it is not for mainnet funds yet is named with that warning and is not recorded as a tool (`pq_tool`). The list of quantum-resistant chains shows the opt-in chains with a wallet or command (`pq_tool.use` is `wallet` or `command`) apart from those without one.
-
-A chain pending listing gets "Not confirmed yet". The word says what the network offers a holder, not how strong a scheme is; it is not a security rating. The reason, the signature in use and the timing of the plan are the chain's lines in `data/holders.json` (`answer`, `signs`, `when`), and `scripts/validate.py` lets them name only schemes and years the chain's own record already has.
+It does not say whether a chain can withstand a quantum computer, and gives no advice. Until version 0.7.44 a chain page opened with the word Yes, Partly or Not yet, derived from the stage; the word was dropped because it read as a verdict on safety, which the stages do not measure.
 
 ## What evidence each stage needs
 
@@ -175,7 +172,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colors
 | --- | --- | --- |
 | [`data/chains.json`](../data/chains.json) | People, through pull requests | Stage, milestones, summaries, algorithm labels, the endpoint and repository to check, the top-`TOP_N` coins left out |
 | [`data/network.json`](../data/network.json) | [`scripts/patrol.py`](../scripts/patrol.py), daily | Newest block, latest release, commits in 90 days, watched proposals, status |
-| [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; and the reason after Yes, Partly or Not yet (`answer`), the signature in use (`signs`) and the plan's timing (`when`); written only from the chain's record. For some chains also `asks`: the questions a holder really asks (is my public key already visible, what will I have to do later, is a new key enough, is a post-quantum address private, what about past private payments), each answered in at most three short sentences with its own primary source; only where a source answers it, never resting on an X post, and a date goes in `when`, called a target |
+| [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; the classical signature in use (`classic`, or `signs`), official calls to move coins (`calls`) and the plan's timing (`when`); written only from the chain's record. For some chains also `asks`: the questions a holder really asks (is my public key already visible, what will I have to do later, is a new key enough, is a post-quantum address private, what about past private payments), each answered in at most three short sentences with its own primary source; only where a source answers it, never resting on an X post, and a date goes in `when`, called a target |
 | [`data/privacy-coins.json`](../data/privacy-coins.json) | People, through pull requests | The privacy-coin page: for each privacy coin tracked here, whether coins could be stolen and whether past payments could be read, each with its source, and the stage it was written at (the build stops when the chain's stage moves); the coins we have not checked, by name |
 | [`data/page-dates.json`](../data/page-dates.json) | [`scripts/page_dates.py`](../scripts/page_dates.py) `--record`, after a build | For each page in the sitemap, the day its own words last changed (the sitemap's `lastmod`) and a signature of those words; `tests/test_page_dates.py` fails when a change is not recorded |
 | [`data/stage-history.json`](../data/stage-history.json) | People, through pull requests | Method versions with the day each took effect, each chain's first published stage and every stage change since, with reason and source. A chain added after the first release needs its `first` entry (the day it was listed and the release): the "New" tag reads it for 14 days, and `scripts/validate.py` fails a chain without one |

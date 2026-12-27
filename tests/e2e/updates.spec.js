@@ -88,17 +88,21 @@ test.describe('The stream', () => {
     const data = await (await request.get('data/chains.json')).json();
     const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
     await page.goto(u('changes/'));
-    const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: x.querySelector('.upd-ck').textContent.trim(),
+    const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: (x.querySelector('.upd-ck') || { textContent: '' }).textContent.trim(),
+      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);
     const label = lang === 'zh' ? '这条链最近一步' : 'Latest step on this chain', none = lang === 'zh' ? '这条链还没有进展记录' : 'No step on record for this chain yet';
     for (const r of rows) {
+      if (r.told) continue; // 0.7.45: where a chain stands is said once per chain and day
+      expect(r.st, `${r.id}: its stage is on none of its entries of that day`).toBeTruthy();
       expect(+r.st[0], r.id).toBe(stage[r.id]);
       expect(r.src).toMatch(/^https:\/\/(x|twitter)\.com\//);
       if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
     }
     // the progress entries carry the same stage, and no post is tagged as progress
-    const prog = await page.locator('#stream .upd-p:has(a.upd-c)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .upd-now .badge').textContent.match(/\d/)[0]]));
+    const prog = await page.locator('#stream .upd-p:has(a.upd-c):has(> .upd-now)').evaluateAll((l) => l.map((x) => [x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], +x.querySelector(':scope > .upd-now .badge').textContent.match(/\d/)[0]]));
+    expect(prog.length).toBeGreaterThan(0);
     expect(prog.filter(([id, s]) => stage[id] !== s)).toEqual([]);
     const tag = lang === 'zh' ? '项目进展' : 'Project progress';
     expect(rows.filter((r) => r.k.includes(tag))).toEqual([]);
@@ -139,14 +143,14 @@ test.describe('The news card on the first screen', () => {
     for (const e of await page.locator('#stream .upd').evaluateAll((l) => l.map((x) => ({ k: x.id, id: (x.querySelector('a.upd-c') || { getAttribute: () => '' }).getAttribute('href').split('/chains/')[1], x: x.classList.contains('upd-x') })))) if (e.id && !seen.has(e.id)) { seen.add(e.id); want.push(e); }
     await page.goto(u(''));
     const got = await page.locator('.news-l .news-a').evaluateAll((l) => l.map((a) => ({ k: a.hash.slice(1), x: !!a.querySelector('.upd-k') })));
-    expect(got.length).toBeGreaterThan(3);
+    expect(got.length).toBe(3); // 0.7.45: the three newest, and they stand still
     expect(got.map((g) => g.k)).toEqual(want.slice(0, got.length).map((w) => w.k));
     expect(got.map((g) => g.x), 'a post says that it is one').toEqual(want.slice(0, got.length).map((w) => w.x));
     // on a computer on the first screen, beside the question; on a phone under the answer and the stages
     const q = await page.locator('.news').boundingBox(), h = await page.locator('.hero').boundingBox(), vh = page.viewportSize().height;
     if (!phone) expect(q.y + q.height).toBeLessThan(vh);
     else { const s = await page.locator('.sst').boundingBox(); expect(q.y, 'under the list of stages (0.7.44)').toBeGreaterThanOrEqual(s.y + s.height); }
-    if (phone) { expect(q.height, 'its name, the chain, and the sentence on two lines').toBeLessThan(145); await expect(page.locator('.news-l > li:visible')).toHaveCount(1); }
+    if (phone) { expect(q.height, 'its name and three entries, each on two or three lines').toBeLessThan(330); await expect(page.locator('.news-l > li:visible')).toHaveCount(3); }
     else expect(q.x).toBeGreaterThanOrEqual(h.x + h.width);
     await expect(page.locator('.news-go')).toBeVisible(); await expect(page.locator('.news-go')).toHaveAttribute('href', /\/changes\/$/);
     // one news block on the page
@@ -156,46 +160,24 @@ test.describe('The news card on the first screen', () => {
     await expect(page.locator(`#${got[0].k}`)).toBeInViewport();
   });
 
-  test('on a computer it moves on by itself, waits under the pointer and with the keyboard inside, and Pause stops it; on a phone it stands still', async ({ page, u, phone }) => {
+  test('the three newest, each with its chain and its day, stand still', async ({ page, u }) => {
     await page.clock.install();
     await page.goto(u(''));
-    await page.locator('.news').scrollIntoViewIfNeeded();
-    const at = () => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')));
-    const tick = async () => { await page.clock.runFor(4500); return at(); }; // one step of the card (NEWS_MS): a longer run holds two steps when a slow machine has let real time pass in between
-    expect(await at()).toBe(0);
-    if (phone) { expect(await tick()).toBe(0); await expect(page.locator('.news-p')).toBeHidden(); return; }
-    expect(await tick()).toBe(1);
-    await page.locator('.news').hover();
-    expect(await tick(), 'under the pointer').toBe(1);
-    await page.mouse.move(2, 700);
-    await page.locator('.news-a').nth(1).focus();
-    expect(await tick(), 'while the keyboard is on an entry').toBe(1);
-    const b = page.locator('.news-p');
-    await b.focus();
-    await page.keyboard.press('Enter');
-    await expect(b).toHaveAttribute('aria-pressed', 'true');
-    await b.evaluate((e) => e.blur());
-    expect(await tick(), 'paused').toBe(1);
-    await b.focus(); await page.keyboard.press('Enter'); await b.evaluate((e) => e.blur());
-    expect(await tick()).toBe(2);
-  });
-
-  test('with less motion asked for it stands still; on a computer it can be scrolled by hand', async ({ page, u, phone }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.install();
-    await page.goto(u(''));
+    const look = () => page.locator('.news-l > li').evaluateAll((l) => l.map((x) => [x.querySelector('.news-n').textContent.trim(), x.querySelector('time').textContent.trim(), Math.round(x.getBoundingClientRect().top), x.getClientRects().length]));
+    const a = await look();
+    expect(a).toHaveLength(3);
+    for (const [name, day, , shown] of a) { expect(name).not.toBe(''); expect(day).toMatch(/\d/); expect(shown).toBe(1); }
     await page.clock.runFor(20000);
-    expect(await page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on')))).toBe(0);
-    if (!phone) expect(await page.locator('.news-w').evaluate((e) => getComputedStyle(e).overflowY)).toBe('auto');
+    expect(await look()).toEqual(a);
+    await expect(page.locator('.news button')).toHaveCount(0);
   });
 
-  test('nothing on the first screen shifts when the card appears or moves on; Share keeps its size', async ({ page, u, phone }) => {
+  test('nothing on the first screen shifts when the card appears; Share keeps its size', async ({ page, u, phone }) => {
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
     await page.locator('.news').scrollIntoViewIfNeeded();
     const box = () => page.evaluate(() => ['.hero', '.hero .shb, .hero [data-share]', '.news', '#chains'].map((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
     const a = await box();
-    if (!phone) await expect.poll(() => page.locator('.news-l > li').evaluateAll((l) => l.findIndex((x) => x.classList.contains('on'))), { timeout: 9000 }).toBe(1);
     await page.waitForTimeout(700);
     expect(await box()).toEqual(a);
     expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);

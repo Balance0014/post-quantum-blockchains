@@ -64,7 +64,7 @@ const PQSay = (() => {
     const who = (cn, en) => { hw = true; return z(`${hd(c)}${cn}`, `${hd(c)}${en}`); };
     const x = c.x ? plain(expoT(c.x)).trim() : "";
     let h, e, m = [c.v], hm = null;
-    const seeTodo = z("看看你要做什么。", "See what you need to do."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
+    const seeTodo = z("看看它的下一步。", "See what comes next."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
     if (c.u === "default") {
       if (native && c.ns) { /* no sourced start date (share.py ns): the page says so, and the post claims no start */
         h = c.ns === 2 ? who(`${n} 现在只接受抗量子签名。`, `${n} accepts only quantum-resistant signatures today.`) : who(`${n} 默认就用抗量子签名。`, `${n} uses quantum-resistant signatures by default.`);
@@ -182,7 +182,7 @@ const PQSay = (() => {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
       if (ok.length === 2) h = z(`${pair}\n[今天都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures`);
       else if (no.length === 2) h = z(`${pair}\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures yet`);
-      else if (ok.length && no.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${nm(no[0])}还不能`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
+      else if (ok.length && no.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${nm(no[0])}还没有`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
       else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
       else if (ok.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
       else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
@@ -502,14 +502,6 @@ const PQSay = (() => {
     chm: (f) => { const y = f.m.slice(0, 4), mo = +f.m.slice(5), en = `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mo - 1]} ${y}`, one = f.n === 1;
       return { tone: "v", h: z(`${y} 年 ${mo} 月${f.so ? "到现在" : ""}，\n[${f.n} 条]区块链有抗量子动态`, `${en}${f.so ? " so far" : ""}: [${f.n} blockchain${one ? "" : "s"}]\nwith post-quantum news`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo(),
         t: z(`${y} 年 ${mo} 月${f.so ? "到现在" : ""}，${f.n} 条区块链有抗量子动态，共 ${f.k} 条，每条都附出处。`, `${en}${f.so ? " so far" : ""}: post-quantum news from ${f.n} blockchain${one ? "" : "s"}, ${f.k} ${f.k === 1 ? "entry" : "entries"}, each with its source.`), q: z("是哪几条、各做了什么：", "Which ones, and what they did:") }; },
-    /* 0.7.32: a dated update says what changed, chain by chain (share.py issue_rows): a stage change as the two steps, anything else in the
-       update's own short line. One chain: its name, the change and the steps; several: a row each */
-    iss: (f) => { const cap1 = (t) => (/^[a-z]+(?:[ -]|$)/.test(t || "") ? t[0].toUpperCase() + t.slice(1) : t), r = (f.rows || []).map((x) => ({ ...x, ...(x.x ? { x: cap1(x.x) } : {}) })), one = r.length === 1 && r[0], m = one && one.m, up = (x) => x.m && x.m[1] >= 4;
-      return { tone: r.some(up) ? "yes" : r.some((x) => x.m) ? "no" : "v", ...(one ? { who: one.id, nm: one.n } : {}), asis: 1,
-        h: m ? `${STEPS()[m[0]]} →\n[${STEPS()[m[1]]}]` : one ? one.x : z(`${date(f.d)}更新：[改了什么]`, `${date(f.d)} update: [what changed]`),
-        sub: one ? (m && one.x ? [z(`${one.x}（${date(f.d)}更新）`, `${one.x} (${date(f.d)} update)`), z(`${date(f.d)}更新`, `${date(f.d)} update`)] : z(`${date(f.d)}更新`, `${date(f.d)} update`)) : "",
-        fig: m ? { k: "stairs", at: m[1], id: one.id } : one || !r.length ? logo() : { k: "rows", rows: r, n: f.n },
-        t: z(`${date(f.d)}这次更新改了哪些记录，每一条都附出处。`, `What the ${date(f.d)} update changed, each change with its source.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }; },
     /* 0.7.32: the post-quantum progress board (share.py board_facts): the largest chains side by side, the same cells for each */
     board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
@@ -521,8 +513,8 @@ const PQSay = (() => {
       t: z(`${f.n} 人设计了送美国标准局 NIST 评选的抗量子签名，方案一共 ${f.a} 套。`, `${f.n} people designed the ${f.a} quantum-resistant signatures sent to NIST, the US standards body.`), q: z("他们是谁、设计走到了哪一轮：", "Who they are, and how far each design got:") }),
     x: (f) => ({ tone: "v", h: z(`${f.c} 条链的团队\n[在 X 上怎么说]\n抗量子`, `What ${f.c} blockchain teams [say on X] about quantum computers`), sub: z("每条都链到原帖", "Each one links to the original post"), fig: { k: "grid", ids: f.ids || [], all: f.c },
       t: z(`${f.n} 条帖子，看 ${f.c} 条区块链的团队和研究者怎么说抗量子。`, `${f.n} posts on X show what the teams behind ${f.c} blockchains say about quantum computers.`), q: z("你的币的团队说了什么：", "What your coin's team said:") }),
-    questions: (f) => ({ tone: "v", h: z("[我的币]扛得住\n量子计算机吗？", "Can [my coin] withstand a quantum computer?"), sub: z(`${f.n} 个常见问题，几句话说清`, `${f.n} common questions, answered in a few lines`), fig: logo("?"),
-      t: z(`你的币扛得住量子计算机吗？持币人最常问的 ${f.n} 个问题，几句话说清。`, `Can your coin withstand a quantum computer? ${f.n} questions holders ask most, answered in a few lines.`), q: z("先看第一个：", "Start with the first one:") }),
+    questions: (f) => ({ tone: "v", h: z("[我的币]抗量子\n走到哪一步了？", "How far has [my coin] got with quantum resistance?"), sub: z(`${f.n} 个常见问题，几句话说清`, `${f.n} common questions, answered in a few lines`), fig: logo("?"),
+      t: z(`你的币，抗量子走到哪一步了？持币人最常问的 ${f.n} 个问题，几句话说清。`, `How far has your coin got with quantum resistance? ${f.n} questions holders ask most, answered in a few lines.`), q: z("先看第一个：", "Start with the first one:") }),
     removedc: (f) => ({ tone: "v", h: z(`${f.n}\n[已移出]`, `${f.n}\n[Removed]`), sub: z("不再计入本站任何数字", "No longer counted anywhere on this site"), fig: logo(),
       t: z(`${f.n} 已移出本站，原因和出处写在页面上。`, `${f.n} was removed from this site. The page gives the reason and the source.`), q: z("原因和出处：", "The reason and the source:") }),
     /* 0.7.27: the answer pages (build_site.answer_pages), each with the counts it answers with */
@@ -537,16 +529,16 @@ const PQSay = (() => {
     "quantum-threat": (f) => ({ tone: "no", h: z("量子计算机\n[威胁的是什么]", "What a quantum computer [threatens] for crypto holders"),
       sub: z(`${f.n} 条链里，${f.u} 条今天能换用抗量子签名`, `Holders can switch to post-quantum signatures on ${f.u} of ${f.n} chains today`), fig: logo("?"),
       t: z(`量子计算机威胁的是持币人的签名：公钥已经公开的币首当其冲。本站跟踪的 ${f.n} 条区块链里，${f.u} 条的主网支持抗量子签名。`, `A quantum computer threatens the signatures that hold crypto, starting with coins whose public key is already on chain. ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet.`),
-      q: z("哪些币已经暴露、今天能做什么：", "Which coins are exposed, and what to do today:") }),
+      q: z("哪些币的公钥已经公开、出处在哪：", "Which coins have exposed public keys, with sources:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
       t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用密码里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
       q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
-    "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子吗？]", "Are Ethereum layer 2s\n[quantum resistant?]"),
-      sub: z("还不能：普通账户仍用 ECDSA 签名", "Not today: ordinary accounts still sign with ECDSA"), fig: logo("?"),
-      t: z("以太坊 layer 2 还不能抗量子：普通账户仍用 ECDSA 签名。各条链自己说过什么，都附日期和出处。", "Ethereum layer 2s are not quantum resistant today: ordinary accounts still sign with ECDSA. What each network has said, dated and sourced."),
+    "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
+      sub: z("普通账户仍用 ECDSA 签名", "Ordinary accounts still sign with ECDSA"), fig: logo("?"),
+      t: z("以太坊 layer 2 的普通账户仍用 ECDSA 签名。各条链自己说过什么，都附日期和出处。", "On Ethereum layer 2s, ordinary accounts still sign with ECDSA. What each network has said, dated and sourced."),
       q: z("各条链打算怎么做：", "What each network plans:") }),
-    "quantum-resistant-privacy-coins": (f) => ({ tone: "no", h: z("[隐私币]\n抗量子吗？", "Are [privacy coins] quantum resistant?"),
+    "quantum-resistant-privacy-coins": (f) => ({ tone: "no", h: z("[隐私币]的\n抗量子进度", "[Privacy coins] and quantum resistance"),
       sub: z(`${f.n} 个币，两个问题分开答：会被偷吗，会被读出来吗`, `${f.n} coins, two answers each: theft, and past payments`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo("?"),
       t: z(`大的隐私币还没有用抗量子签名保护隐私付款。我们逐个看了 ${f.n} 个：币会不会被偷，过去的付款会不会被读出来。`, `No large privacy coin protects private payments with post-quantum signatures yet. We looked at ${f.n}: could coins be stolen, and could past payments be read?`),
       q: z("每个币的答案和出处：", "The answers for each coin, with sources:") }),
@@ -585,8 +577,8 @@ const PQSay = (() => {
       t: z("给你的币做一张抗量子进度图：选好链，写上名字，就能下载。", "Make an image of your coin's progress on quantum resistance: pick it, add your name, download."), q: z("现在就做一张：", "Make yours:") }),
     fix: () => ({ tone: "v", h: z("发现写错了？\n[告诉我们]", "Spotted a mistake?\n[Tell us]"), sub: z("带上出处，2 天内回复", "Bring a source, we reply within 2 days"), fig: logo("!"),
       t: z("发现哪条链写错了？带上出处告诉我们，2 天内回复。", "Spotted a mistake about a blockchain? Send us the source and we reply within 2 days."), q: z("在这里提交：", "Report it here:") }),
-    views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按能用与否分组]`, `${f.n} blockchains, [grouped by what holders can do]`), sub: z("你的币走到哪一步了？", "Where is your coin?"), fig: logo(),
-      t: z(`${f.n} 条区块链，按持币人今天能做什么分了组。`, `${f.n} blockchains, grouped by what a holder can do today.`), q: z("你的币走到哪一步了：", "Find where yours stands:") }),
+    views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按阶段分组]`, `${f.n} blockchains, [grouped by stage]`), sub: z("你的币走到哪一步了？", "Where is your coin?"), fig: logo(),
+      t: z(`${f.n} 条区块链，按抗量子进度分了组。`, `${f.n} blockchains, grouped by stage.`), q: z("你的币走到哪一步了：", "Find where yours stands:") }),
     /* a published number on its own (the maker's "Number" style): coins whose public key is visible */
     expo: (f) => { const x = f.c.x; return { tone: "no", who: f.c.id, h: z(`[${x.b}]\n公钥已经公开`, `[${x.a}]\nhave public keys\nexposed on chain`), sub: x.top ? z(`只算余额最大的 ${x.top} 个账户`, `Counting only the ${x.top} largest accounts`) : x.p ? z(`占已发行的 ${x.p}`, `That is ${x.p} of the supply issued`) : "", fig: stairs(f.c),
       t: plain(expoT(x)).trim(), q: z("哪些地址已经公开：", "Which addresses are exposed:") }; },
@@ -617,7 +609,7 @@ const PQSay = (() => {
     const left = (st) => [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，主网还用不上。", "Its developers are studying it; nothing is live on mainnet yet."),
       !c.cc ? z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet.") : /合约|contract/i.test(c.v || "") ? "" : `${contractLine(c)}${z("。", ".")}`,
       z(`已经在${c.tk || "测试网"}上跑，真币还用不上。`, `It runs on ${c.tk || "a testnet"}, but not yet for real coins.`), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][st];
-    if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看你要做什么。", "See what you need to do.") }; }
+    if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看它的下一步。", "See what comes next.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: the text leads with what happened (f.nw: the sentence of the entry behind it, or the change's own reason), then says where that leaves the chain. No day in it where the source gives none */
       const own = f.nw && f.nw[isZh() ? "zh" : "en"], fr = own ? (f.nd ? own : freshOf(f.nw)) : freshOf(c.nw);
       return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
@@ -647,20 +639,7 @@ const PQSay = (() => {
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: f.n === 1 && k === "list" && f.c ? z("看看它走到哪一步、还差什么。", "See how far it has got and what is left.") : f.n === 1 && /^(view|list|group)$/.test(k) ? z("看看是哪一条。", "See which one.") : endOf(k) }; }); /* 0.7.36: one chain is not "which ones" */
-  /* a dated update: the chains and what changed, never only a count; as many groups as fit one post, the rest counted */
   const POST_ROOM = 280 - 23 - 1 - 6;
-  withPl("iss", (f, o) => {
-    const r = (f.rows || []).map((x) => (x.x ? { ...x, x: x.x.replace(/[「『]/g, "“").replace(/[」』]/g, "”") } : x)), e = z("每一条改动的出处都在这里。", "See each change and its source."), d = date(f.d), S = STEPS().map((n, i) => z(`“${n}”`, `“${n}”`) + (i === 4 ? z("（主网已支持，要自己开启）", " (mainnet supports it, off by default)") : i === 5 ? z("（默认就用）", " (used by default)") : "")) /* 0.7.39: the site's stage name, and what it means beside it: these words leave the site */, fit = (h, m) => xlen(h) + xlen(m) + xlen(e) <= POST_ROOM;
-    if (!r.length) return { h: o.t, m: [], e };
-    const mv = r.filter((x) => x.m), more = (k) => (k > 0 ? z(`，另有 ${k} 条链的记录有改动`, `; ${k} more blockchain${k === 1 ? "" : "s"} updated`) : "");
-    if (r.length === 1) { const x = r[0]; return { h: x.m ? z(`${d}更新：${x.n} 从${S[x.m[0]]}到${S[x.m[1]]}。`, `${d} update: ${x.n} went from ${S[x.m[0]]} to ${S[x.m[1]]}.`) : z(`${d}更新，${x.n}：${x.x}。`, `${d} update, ${x.n}: ${x.x}.`), m: x.m && x.x ? [`${o.sub[0].replace(/[（(][^（(]*$/, "").trim()}${z("。", ".")}`] : [], e }; }
-    if (mv.length) { const g = [...new Set(mv.map((x) => x.m[1]))].sort((a, b) => b - a).map((s) => mv.filter((x) => x.m[1] === s));
-      for (let k = g.length; k >= 1; k--) { const on = g.slice(0, k), n = on.flat().length;
-        const h = z(`${d}更新：${on.map((xs) => `${join(xs.map((x) => x.n))}${xs.every((x) => x.m[1] > x.m[0]) ? "升" : "改"}到${S[xs[0].m[1]]}`).join("，")}${more(f.n - n)}。`, `${d} update: ${on.map((xs, i) => `${join(xs.map((x) => x.n))} ${i ? "" : "moved "}to ${S[xs[0].m[1]]}`).join(", ")}${more(f.n - n)}.`);
-        if (fit(h, "") || k === 1) return { h, m: [], e }; } }
-    for (let k = Math.min(3, r.length); ; k--) { const h = z(`${d}更新了 ${join(r.slice(0, k).map((x) => x.n))}${f.n > k ? `等 ${f.n} 条链` : ""}的记录。`, `${d} update: ${f.n > k ? `${r.slice(0, k).map((x) => x.n).join(", ")} and ${f.n - k} more blockchain${f.n - k === 1 ? "" : "s"}` : join(r.slice(0, k).map((x) => x.n))}.`);
-      const m = r.slice(0, k).map((x) => z(`${x.n}：${x.x}。`, `${x.n}: ${x.x}.`)); if (k > 1 && !fit(h, m[0])) continue; return { h, m, e }; }
-  });
   /* the board: which chains stand on which step, from the furthest */
   withPl("board", (f) => ({ h: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步了？截至 ${date(f.d)}。`, `How far have the ${f.rows.length} largest blockchains got with quantum resistance? As of ${date(f.d)}.`),
     m: [...new Set(f.rows.map((r) => r.s))].sort((a, b) => b - a).map((s) => z(`${STEPS()[s]}：${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}。`, `${STEPS()[s]}: ${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}.`)),

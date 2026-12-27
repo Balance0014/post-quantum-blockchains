@@ -182,11 +182,9 @@ test.describe('Updates (/changes/)', () => {
     const odd = await page.locator('#stream .upd').evaluateAll((ls) => ls.filter((l) => { const n = l.querySelectorAll('.upd-n a').length;
       return !l.querySelector('.upd-t').textContent.trim() || (n ? !new RegExp(`^\\s*${n}\\s?(chains|条链)$`).test(l.querySelector('.upd-c').lastChild.textContent) : !l.matches(':has(a.upd-c)')); }).map((l) => l.textContent.slice(0, 60)));
     expect(odd).toEqual([]);
-    const pos = await page.evaluate(() => ['#stream', '.rel, .rel-none', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
+    const pos = await page.evaluate(() => ['#stream', '.rel, .rel-none'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos.every((x) => x >= 0)).toBe(true);
-    expect(pos, 'the stream, then the stage changes, then the corrections').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
-    await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
-    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站改动（\d+\s处）$/ : /^Changes to this site’s records \(\d+\)$/);
+    expect(pos, 'the stream, then the stage changes').toEqual([...pos].sort((a, b) => a - b)); // 0.7.31: the stream is the page (P216)
     // the menus call it by the new name too
     const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
     expect(nav).toContain(lang === 'zh' ? '动态' : 'Updates');

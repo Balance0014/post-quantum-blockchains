@@ -18,8 +18,12 @@ quota is used up (403 or 429 with a rate-limit signal), the link is reported as 
 
 On a pull request the check is told the base commit (--base-rev) and asks only for the links the pull request adds or changes
 (12-26: until then it asked for all 5,000 again, 20 minutes a run, to say of the old ones only that they had been broken before). Nothing is
-hidden: the run on main (no --base-rev) asks for every link and fails on every broken one, and the weekly patrol opens its issue for
+hidden: the run on main (--warn) asks for every link and warns of every broken one, and the daily patrol opens its issue for
 each. When the base commit cannot be read every link is asked for, as without it.
+
+12-27: a page that somebody else took down overnight does not hold a release that has nothing to do with it (Pali's wallet deleted one an hour
+after it had opened on the same pull request). So the pull request keeps the links that opened on an earlier run (--seen FILE, kept 14 days):
+one of those that no longer opens is a warning and is mended the same day; a new link that has never opened still fails.
 
 Block explorer pages for readers (network.view_url and network.check.view_url in chains.json) are not evidence, and they are other
 people's sites that refuse or time out CI machines now and then (12-16: two pull requests held for an explorer that answered 403 to the
@@ -33,9 +37,12 @@ Usage:
   python3 scripts/check_links.py               # exit 1 on any broken link
   python3 scripts/check_links.py --report FILE # also write a Markdown report (used by the weekly patrol)
   python3 scripts/check_links.py --base-rev SHA  # pull request: only the links that are not on SHA
+  python3 scripts/check_links.py --base-rev SHA --seen FILE  # and: one that opened on an earlier run of it only warns
+  python3 scripts/check_links.py --warn          # main: every broken link is a warning, exit 0
   python3 scripts/check_links.py --state data/source-state.json --report FILE   # patrol: also keeps the soft view_url failures day to day
 """
 import argparse
+import calendar
 import json
 import os
 import ssl
@@ -386,11 +393,26 @@ def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_
     return asked
 
 
+SEEN_DAYS = 14
+
+
+def went_away(broken, results, seen, today):
+    """(broken, gone, seen): a link that opened on an earlier run of this pull request, within SEEN_DAYS, and no longer does is gone, not broken.
+    seen: {link: the last day it opened}, brought up to date with this run."""
+    lo = time.strftime('%Y-%m-%d', time.gmtime(calendar.timegm(time.strptime(today, '%Y-%m-%d')) - SEEN_DAYS * 86400))
+    kept = {u: d for u, d in seen.items() if d >= lo}
+    gone = [r for r in broken if r[0] in kept]
+    kept.update({u: today for u, (status, _) in results.items() if 200 <= status < 400 or status == 405})
+    return [r for r in broken if r[0] not in kept], gone, kept
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report')
     ap.add_argument('--state', help='the patrol: file that keeps the soft view_url failures from one day to the next (data/source-state.json)')
     ap.add_argument('--base-rev', help='a pull request\'s base commit: links already in its data are left to the run on main')
+    ap.add_argument('--seen', help='a pull request\'s file of the links that opened on an earlier run: one that no longer opens only warns')
+    ap.add_argument('--warn', action='store_true', help='main: broken links are warnings; the daily patrol opens their issue')
     args = ap.parse_args()
     links = collect()
     x_links = {u: w for u, w in links.items() if urlparse(u).netloc.lower() in NO_REQUEST_HOSTS}
@@ -418,9 +440,16 @@ def main():
         print(f'  EXPLORER PAGE NOT JUDGED (warning, never fails the run) {status or note}: {u} (in {links[u]})')
     broken, excused, limited = classify(results, links, allowed)
     broken += [(u, s, n, links[u]) for u, s, n in entering]  # failed on two days in a row: the patrol's issue lists it
-    print(f'{len(links)} links: {len(links) - len(broken) - len(excused) - len(limited)} open, '
+    gone = []
+    if args.seen:
+        f = Path(args.seen)
+        broken, gone, seen = went_away(broken, results, json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}, time.strftime('%Y-%m-%d', time.gmtime()))
+        f.write_text(json.dumps(seen, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    for u, status, note, w in gone:
+        print(f'::warning::went away since an earlier run, mend it today: {u} ({status or note}, in {w})')
+    print(f'{len(links)} links: {len(links) - len(broken) - len(gone) - len(excused) - len(limited)} open, '
           f'{len(excused)} on allowlisted hosts did not answer, {len(limited)} rate limited and not judged '
-          f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(broken)} broken; '
+          f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(broken)} broken, {len(gone)} gone since an earlier run; '
           f'{len(x_links)} links to X not requested, {len(soft)} explorer pages not judged')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
@@ -428,6 +457,8 @@ def main():
         print(line)
     for url, status, note, where in broken:
         print(f'  BROKEN {status or note}: {url} (in {where})')
+        if args.warn:
+            print(f'::warning::source link does not open, mend it today: {url} ({status or note}, in {where})')
     if args.report:
         lines = [f'{len(links)} source links checked on {time.strftime("%Y-%m-%d", time.gmtime())}; '
                  f'{len(broken)} broken, {len(limited)} rate limited (not judged). {len(x_links)} links to X are not '
@@ -440,7 +471,7 @@ def main():
             lines += ['| Link | Answer | Where |', '|---|---|---|']
             lines += [f'| {u} | {s or n} | `{w}` |' for u, s, n, w in broken]
         Path(args.report).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    sys.exit(1 if broken else 0)
+    sys.exit(1 if broken and not args.warn else 0)
 
 
 if __name__ == '__main__':

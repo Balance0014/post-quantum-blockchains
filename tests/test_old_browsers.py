@@ -66,8 +66,6 @@ out.hy = ["ML-DSA-65 and Falcon-512", "x ML-DSA-65.", "a.b-c d-e/f g-h", "(2026-
   .map((s) => [s.replace(OLD_HY, (w) => "[" + w + "]"), hyphenated(s, (w) => "[" + w + "]")]);
 // 3. cut after a mark
 out.sa = ["你好，世界，再见", "你好，", "，你好", "无逗号", "a，，b", ""].map((s) => [s.split(/(?<=，)/).filter(Boolean), splitAfter(s, "，")]);
-// 4. the verdict
-out.vd = ["今天 12 条；其中 3 条。", "x；", "A is 5. 6 more. Then 7", "no split here", "a；b；c", "v 1.2. 3 x"].map((s) => [s.split(/(?<=；)|(?<=\.) (?=\d)/).filter(Boolean), splitVerdict(s)]);
 // 5. glossary terms: a term starting with a letter or digit is not one inside a longer word or name
 const terms = ["BIP", "ML-DSA", "Falcon", "公钥", "ECDSA"];
 const mk = (lb) => new RegExp(terms.map((t) => { const e = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return /^[\x00-\x7f]/.test(t) ? (lb ? "(?<![A-Za-z0-9-])" : "") + e + "(?:-[0-9]+)?(?![A-Za-z0-9])" : e; }).sort((a, b) => b.length - a.length).join("|"), lb ? "" : "g");

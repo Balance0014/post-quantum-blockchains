@@ -1,68 +1,45 @@
 // What a holder on a phone reads first and can find out by touch (0.7.32, the phone walk of 0.7.31):
-//  - a chain page opens its first card with what holders do today; the steps and the holder's further questions follow. A computer keeps the steps first;
-//  - the † of the home list is explained in words right over the first cards that carry it, in the sentence a computer shows in a tip, and
-//    a finger on the mark opens that tip;
+//  - a chain page opens with the steps, then the signatures; every coin has the same cells in the home list;
 //  - enlarged to 150%, the hint in the coin search is whole and a chart's title has the whole width of its card.
 const { test, expect } = require('./helpers');
 
 const CHAINS = ['bitcoin', 'ethereum', 'tron', 'algorand', 'starknet', 'litecoin', 'raqcoin', 'qrl', 'zcash', 'mochimo'];
 
-test('A chain page: what holders do today is on a phone\'s first screen, over the steps; on a computer it follows the steps', async ({ page, u, phone }) => {
+test('A chain page: the steps begin on a phone\'s first screen, then the signatures, then what comes next', async ({ page, u }) => {
   for (const c of CHAINS) {
     await page.goto(u(`chains/${c}/`));
-    const at = await page.evaluate(() => { const y = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; }; const card = y('.answer'), asks = [...document.querySelectorAll('#ha-act .ask')].map((e) => e.getBoundingClientRect().top);
-      return { card, h: y('#ha-act > h2'), act: y('#ha-act > .hs-b'), first: y('#ha-act > .hs-b p'), steps: y('#ha-plan'), sig: y('#ha-sig'), asks: asks.length ? Math.min(...asks) : null, H: innerHeight, w: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+    const at = await page.evaluate(() => ({ y: ['#ha-plan', '#ha-sig', '#ha-next', '#d-prog'].map((s) => document.querySelector(s)).filter(Boolean).map((e) => e.getBoundingClientRect().top), H: innerHeight, w: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     expect(at.w, `${c}: slides sideways`).toBeLessThanOrEqual(0);
-    expect(at.act.top, `${c}: the answer under its question`).toBeGreaterThanOrEqual(at.h.bottom - 1 - (phone ? 0 : 40));
-    if (at.asks !== null) expect(at.asks, `${c}: the further questions under the steps`).toBeGreaterThan(at.steps.bottom - 1);
-    if (phone) {
-      expect(at.h.top - at.card.top, `${c}: the card opens with it`).toBeLessThan(40);
-      expect(at.first.bottom, `${c}: on the first screen`).toBeLessThanOrEqual(at.H);
-      expect(at.act.bottom, `${c}: over the steps`).toBeLessThanOrEqual(at.steps.top);
-      expect(at.sig.top, `${c}: the signature used now under the steps`).toBeGreaterThanOrEqual(at.steps.bottom);
-    } else expect(at.h.top, `${c}: a computer keeps the steps first`).toBeGreaterThanOrEqual(at.steps.bottom);
+    expect(at.y[0], `${c}: the steps on the first screen`).toBeLessThan(at.H);
+    expect(at.y, `${c}: one order`).toEqual([...at.y].sort((a, b) => a - b));
   }
 });
 
-test('The home list on a phone says what † means over the first cards that carry it, in the words of the tip; a finger on the mark opens the card', async ({ page, u, phone }) => {
+test('every coin has the same cells in the home list: no † and no sentence of its own under a stage', async ({ page, u }) => {
   await page.goto(u(''));
-  if (!phone) { await expect(page.locator('.dg-key:visible'), 'a computer has the tip').toHaveCount(0); return; }
-  // the mark stands on stages and on dates: the line says what it means for the ones the list carries
-  const words = await page.evaluate(() => { const tips = [...document.querySelectorAll('#tbody .dg')].map((e) => e.dataset.tip), has = (k) => tips.some((t) => t.includes(L(k).replace(/^† /, '')));
-    return has('since_dagger') && has('dagger_key') ? L('dagger_both') : has('since_dagger') ? '† ' + L('since_dagger') : L('dagger_key'); });
-  const look = () => page.evaluate(() => { const seen = (e) => e.getClientRects().length > 0, m = [...document.querySelectorAll('#tbody .dg')].find(seen), k = [...document.querySelectorAll('.dg-key')].filter(seen);
-    return { mark: m && m.getBoundingClientRect().top, keys: k.map((e) => [e.textContent.replace(/\u00a0/g, ' '), e.getBoundingClientRect().top]), heads: [...document.querySelectorAll('#tbody tr.grp')].filter(seen).map((e) => e.getBoundingClientRect().top) }; });
-  const a = await look();
-  expect(a.mark, 'a card of the first ones carries the mark').toBeTruthy();
-  expect(a.keys.map((k) => k[0])).toEqual([words]);
-  expect(a.keys[0][1]).toBeLessThan(a.mark);
-  expect(a.heads.filter((y) => y > a.keys[0][1] && y < a.mark), 'no other group begins between the words and the mark').toEqual([]);
-  // a list with no groups says it over the list; a list whose cards carry no mark does not say it
-  const seen = new Set();
-  for (const q of ['sort=name', 'stage=0', 'stage=2', 'stage=4', 'stage=5']) {
-    await page.goto('about:blank');
-    await page.goto(u(`#chains?${q}`));
-    const b = await look();
-    expect(b.keys.length, q).toBe(b.mark === undefined ? 0 : 1);
-    if (b.mark !== undefined) expect(b.keys[0][1], q).toBeLessThan(b.mark);
-    seen.add(b.keys.length);
-  }
-  expect([...seen].sort(), 'both kinds of list were seen').toEqual([0, 1]);
-  // 0.7.43: the words stand over the list, so a finger on the mark is a finger on the card: it opens the chain's page, where the mark explains itself (next test)
-  await page.goto(u(''));
-  const m = page.locator('#tbody .dg:visible').first(); await m.scrollIntoViewIfNeeded();
-  const id = await m.evaluate((e) => e.closest('tr.row').dataset.id), r = await m.boundingBox();
-  await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
-  await page.waitForURL((x) => x.pathname.endsWith(`/chains/${id}/`));
+  await expect(page.locator('#tbody .dg, #tbody .con-n, .dg-key')).toHaveCount(0);
 });
 
 // 0.7.40: on a chain's page a finger on the mark went to the link or the word beside it, and nothing explained the mark
+// 0.7.45: the list has no dagger any more; that a step is the project's own word, not checked by us, is said in words on the chain's page
+test('The list has no dagger; a chain whose latest step is its own word says so on its page, in sight', async ({ page, u, lang }) => {
+  await page.goto(u(''));
+  await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+  await expect(page.locator('#chains .dg, .dg-key')).toHaveCount(0);
+  for (const id of ['mochimo', 'xrp-ledger', 'qrl']) {
+    await page.goto(u(`chains/${id}/`));
+    await expect(page.locator('.tl .own').first(), id).toBeVisible();
+    await expect(page.locator('.tl .own').first(), id).toContainText(lang === 'zh' ? '项目自己说的' : /project/i);
+  }
+});
+
 test('A finger on a dagger of a chain page opens its explanation', async ({ page, u }, info) => {
   test.skip(!/-i?phone$/.test(info.project.name), 'touch, on a phone');
   let seen = 0;
-  for (const id of ['mochimo', 'neptune-privacy', 'quantaureum', 'cellframe']) {
+  for (const id of ['raqcoin', 'cellframe', 'xrp-ledger', 'splendor-quantum']) {
     await page.goto(u(`chains/${id}/`));
     await expect(page.locator('html[data-app="ready"]')).toBeAttached();
+    await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { d.open = true; })); // 0.7.45: the tables with the marks are folded
     for (const m of await page.locator('main .dg:visible').all()) {
       await m.evaluate((e) => e.scrollIntoView({ block: 'center' })); /* off the bars at the top */
       const tip = await m.getAttribute('data-tip'), r = await m.boundingBox(), url = page.url();

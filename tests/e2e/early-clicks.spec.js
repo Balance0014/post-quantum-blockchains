@@ -57,6 +57,16 @@ test.describe('A tap before app.js is not lost', () => {
     await expect(page.locator('.share-b').first()).toHaveAttribute('aria-expanded', 'true');
   });
 
+  test('the search shortcut pressed early opens the search when the script is ready', async ({ page, u, phone }) => {
+    test.skip(phone, 'a keyboard shortcut');
+    await holdApp(page, 3000);
+    await early(page, u, 'chains/bitcoin/');
+    await page.keyboard.press('ControlOrMeta+KeyK');
+    await ready(page);
+    await expect(page.locator('#fd')).toBeVisible();
+    await expect(page.locator('#fd-q')).toBeFocused();
+  });
+
   test('text typed early is kept and searched', async ({ page, u }) => {
     await holdApp(page, 3000);
     await early(page, u);

@@ -19,8 +19,8 @@
   {
    "id": "my-coin",
    "h": {
-    "en": "Can my coin withstand a quantum attack today?",
-    "zh": "我的币今天扛得住量子攻击吗？"
+    "en": "How far has my coin got with quantum resistance?",
+    "zh": "我的币，抗量子走到哪一步了？"
    },
    "body": [
     {
@@ -31,8 +31,8 @@
     },
     {
      "p": {
-      "en": "Look the coin up: its page shows its stage and what a holder can do today.",
-      "zh": "查一下这个币：页面写着阶段和持币人今天能做什么。"
+      "en": "Look the coin up: its page shows the stage, the signatures in use, the next step and what happened recently.",
+      "zh": "查一下这个币：页面写着走到哪一步、用什么签名、下一步和最近发生了什么。"
      }
     },
     {
@@ -42,6 +42,13 @@
        "text": {
         "en": "Look up a coin",
         "zh": "查一个币"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-address-check/",
+       "text": {
+        "en": "See if an address has shown its public key",
+        "zh": "查一个地址的公钥公开了没有"
        }
       },
       {
@@ -110,32 +117,6 @@
        "text": {
         "en": "The stages in full",
         "zh": "阶段的完整定义"
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "what-to-do",
-   "h": {
-    "en": "Do I need to do anything now?",
-    "zh": "我现在需要做什么吗？"
-   },
-   "body": [
-    {
-     "p": {
-      "en": "On a chain below stage 4 there is no post-quantum step to take yet. Only chains at stage 4 or 5 offer one today; the home table shows each chain's stage.",
-      "zh": "阶段低于 4 的链，今天还没有可做的抗量子步骤；只有阶段 4、5 的链有，首页表格列出每条链的阶段。"
-     }
-    },
-    {
-     "links": [
-      {
-       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-address-check/",
-       "text": {
-        "en": "Check a wallet address",
-        "zh": "查一个钱包地址"
        }
       }
      ]
@@ -348,8 +329,8 @@
     },
     {
      "p": {
-      "en": "We check it, reply on the issue and list the change on the corrections page.",
-      "zh": "我们核对后在议题里回复，并在更正页列出改动。"
+      "en": "We check it and reply on the issue; a correction is recorded there.",
+      "zh": "我们核对后在议题里回复，更正也记在那里。"
      }
     },
     {

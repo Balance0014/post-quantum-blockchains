@@ -1,5 +1,5 @@
 """check_links on a pull request (--base-rev) asks only for the links the pull request adds or changes, and they must open; a run without
-a base (main, the weekly patrol) asks for all of them and fails on every broken one. Offline: answers are given, no request is made; the base commit is a throwaway git repository.
+a base (main, the daily patrol) asks for all of them. A link that opened on an earlier run of the pull request and was taken down since only warns, and so does every one on main. Offline: answers are given, no request is made; the base commit is a throwaway git repository.
 
   python3 -B tests/test_check_links_base.py
 """
@@ -90,6 +90,20 @@ class BaseLinks(unittest.TestCase):
         self.assertEqual(self.run_main(), (1, sorted([OLD_404, GOOD, NEW_BAD])))
         self.assertEqual(self.run_main('--base-rev', '0' * 40), (1, sorted([OLD_404, GOOD, NEW_BAD])))
 
+    def test_a_link_taken_down_since_an_earlier_run_only_warns(self):
+        import time
+        f, day = self.repo / 'seen.json', lambda n: time.strftime('%Y-%m-%d', time.gmtime(time.time() - n * 86400))
+        self.assertEqual(self.run_main('--base-rev', self.rev, '--seen', str(f))[0], 1, 'it has never opened')
+        self.assertEqual(json.loads(f.read_text()), {}, 'a link that did not open is not kept')
+        f.write_text(json.dumps({NEW_BAD: day(1)}))
+        self.assertEqual(self.run_main('--base-rev', self.rev, '--seen', str(f))[0], 0)
+        self.assertEqual(json.loads(f.read_text()), {NEW_BAD: day(1)}, 'the day it last opened stays')
+        f.write_text(json.dumps({NEW_BAD: day(C.SEEN_DAYS + 1)}))
+        self.assertEqual(self.run_main('--base-rev', self.rev, '--seen', str(f))[0], 1, 'and it is no excuse for ever')
+
+    def test_main_warns(self):
+        self.assertEqual(self.run_main('--warn')[0], 0)
+
     def test_an_unknown_commit_is_not_guessed(self):
         self.assertIsNone(C.base_links('0' * 40))
 
@@ -104,6 +118,8 @@ class Wiring(unittest.TestCase):
         wf = (ROOT / '.github/workflows/data-checks.yml').read_text(encoding='utf-8')
         self.assertIn('--base-rev "$BASE_SHA"', wf)
         self.assertIn("github.event_name == 'pull_request'", wf)
+        self.assertIn('check_links.py --warn', wf)
+        self.assertNotIn('--warn', (ROOT / '.github/workflows/patrol.yml').read_text(encoding='utf-8'), 'the patrol fails, and so opens the issue')
         self.assertNotIn('--base-rev', (ROOT / '.github/workflows/patrol.yml').read_text(encoding='utf-8'))
 
 

@@ -13,6 +13,7 @@ from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
 import answer as ANS
+import sigline as SGL
 import said as SAID_PAIRS
 import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
@@ -656,10 +657,13 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
+                # 0.7.45: the strength level of the set, and who states it; null = no one does
+                require(r.get('level') is None or (type(r['level']) is int and 1<=r['level']<=5),f'sig_sets level is a whole number from 1 to 5, or null: {w}')
+                require(r.get('level_by') in ((None,) if r.get('level') is None else ('standard','project')),f'sig_sets level_by is standard or project, and stands only beside a level: {w}')
                 # 0.7.27: conformance = why a set named ML-DSA is not shown to be FIPS 204 ML-DSA itself (its source never says so, or no conformance test); such a set never counts as ML-DSA on mainnet
                 require(r.get('conformance') is None or (isinstance(r['conformance'],dict) and str(r['conformance'].get('en') or '').strip() and str(r['conformance'].get('zh') or '').strip()),f'sig_sets conformance is {{en, zh}}: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
@@ -680,6 +684,13 @@ def validate_chains():
                 if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
                 if r.get('track_text') is not None:
                     bilingual(r['track_text'],f'{w}.track_text'); require('或' not in r['track_text']['zh'] and ' or ' not in r['track_text']['en'],f'sig_sets track_text names one exact status, no either-or: {w}')
+                # 0.7.45: neither "none found" nor "publicly broken": nobody looked yet (unchecked), or an attack is published that breaks nothing in practice (weakened)
+                k=r.get('attack')
+                if k is not None:
+                    require(r.get('break') is None and k.get('state') in ('unchecked','weakened') and set(k)<=({'state'} if k.get('state')=='unchecked' else {'state','date','url','url2','note'}),f'sig_sets attack is {{state: unchecked}} or {{state: weakened, date, url, url2, note}}, and never beside break: {w}')
+                    if k['state']=='weakened':
+                        require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(k.get('date'))),f'sig_sets attack date: {w}'); https(k.get('url'),f'{w}.attack.url'); bilingual(k.get('note'),f'{w}.attack.note')
+                        if k.get('url2') is not None: https(k['url2'],f'{w}.attack.url2')
                 b=r.get('break')
                 if b is not None:
                     require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')
@@ -917,9 +928,32 @@ def restage_errors(chains,history):
                 out.append(f"{cid}: the stage change of {h['date']} cites {h.get('source_url')}, which no timeline row has: the updates page cannot say when it happened")
     return out
 
-# 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
-# recorded tool; the reason after it (`answer`), the signature used now (`signs`) and the plan's timing (`when`) are the chain's own
-# data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
+# 0.7.45: a chain page's signature sentence is put together from the table (scripts/sigline.py): red when the table has a scheme the
+# sentence lacks, or it speaks of every payment. An official call (`calls`) carries its day, who made it, both languages and its source.
+CALL_KEYS={'date','by','en','zh','due','url'}
+def holder_facts_errors(chains,holders,last=None):
+    out=[]
+    for c in chains:
+        h=holders.get(c['id']) or {}
+        out+=[f'signature sentence, {x}' for x in SGL.errors(c,h,lambda d,l:d)]
+        for n,x in enumerate(h.get('calls') or []):
+            at=f"{c['id']}.calls[{n}]"
+            if set(x)-CALL_KEYS or not {'date','by','en','zh','url'}<=set(x):
+                out.append(f"{at}: needs date, by, en, zh and url (due where the call names a day), nothing else"); continue
+            for k in ('date','due'):
+                if k in x and not re.fullmatch(r'20\d\d-\d\d-\d\d',x[k]):
+                    out.append(f'{at}.{k}: a full day, YYYY-MM-DD: {x[k]}')
+            if last and x['date']>last:
+                out.append(f"{at}.date: later than the data: {x['date']}")
+            if not x['url'].startswith('https://') or not all((x['by'].get(l) or '').strip() and x[l].strip() for l in ('en','zh')):
+                out.append(f'{at}: who made the call and the sentence in both languages, and an https source')
+            if not x['en'].endswith('.') or not x['zh'].endswith('。'):
+                out.append(f'{at}: whole sentences')
+    return out
+
+
+# 0.7.30: the classical signature a chain uses now (`signs`), the plan's timing (`when`) and the line on where a holder stands (`answer`) are
+# the chain's own data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
 ANSWER_MAX={'en':115,'zh':46}
 SCHEMES=re.compile(r'ML-DSA(?:-\d+)?|SLH-DSA|ML-KEM|FN-DSA|Falcon(?:-\d+)?|SPHINCS\+|XMSS|WOTS\+|Dilithium\d?|HAWK|UOV|Rainbow|Lamport|Winternitz|ECDSA|Schnorr|[Ee]d25519|[Ss]r25519|secp256k1|BLS')
 OPENS_YES=re.compile(r'(?i)^(?:yes|no|partly|not yet)\b|^(?:能|不能|还不能|部分能)[，。：]')
@@ -932,7 +966,7 @@ def answer_errors(chains,holders):
             x=h.get(k)
             if x is None:
                 if k=='answer':
-                    out.append(f'{cid}.answer: missing: the reason that follows Yes, Partly or Not yet at the top of its page')
+                    out.append(f'{cid}.answer: missing: one sentence on where a holder stands today')
                 if k=='signs':  # 0.7.30: found in the node code or official documentation for every chain, with its source
                     out.append(f'{cid}.signs: missing: the signature ordinary accounts use today, from the node code or official documentation')
                 continue
@@ -944,8 +978,8 @@ def answer_errors(chains,holders):
                     out.append(f'{cid}.{k}.{lang}: {len(t)} characters, at most {ANSWER_MAX[lang]}: {t}')
                 if k=='answer' and (OPENS_YES.search(t) or not t.endswith('。' if lang=='zh' else '.')):
                     out.append(f'{cid}.answer.{lang}: give the reason as a sentence, without the word that comes before it: {t}')
-                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # "Partly" with a vague reason says nothing
-                    out.append(f'{cid}.answer: stage 4 answers "Partly", so the reason names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
+                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # a vague line says nothing
+                    out.append(f'{cid}.answer: at stage 4 it names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
                 new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()}|{y for y in re.findall(r'20\d\d',t) if y not in own})
                 if new:
                     out.append(f"{cid}.{k}.{lang}: names {', '.join(new)}, which the chain's own record does not: add the sourced fact there first")
@@ -1331,7 +1365,9 @@ def validate():
     bad=holder_copy_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'One text, two versions (0.7.32):\n'+'\n'.join('  data/chains.json '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
-    require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    require(not bad,'Where a holder stands, the signature now and the plan (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    bad=holder_facts_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'The signature sentence and the official calls of a chain page (0.7.45):\n'+'\n'.join('  '+x for x in bad))
     bad=asks_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'Holder questions and plan timing (0.7.31):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
@@ -1479,10 +1515,10 @@ def major_errors(site):
         for k in ('major','coverage','post_quantum_mainnet_since'):
             if k not in c: out.append(f'index.json: {c["id"]} has no {k}')
     for rel in ('index.html','zh/index.html'):
-        # 0.7.26: the major chains' count is the number that opens exactly them (the lede names all chains first)
-        m=re.search(r'<a class="v-k" href="#chains\?cat=needs_upgrade&(?:amp;)?scope=top">(\d+)</a>',(site/rel).read_text(encoding='utf-8'))
+        # 0.7.45: the count stands in the title of the stage chart (the sentence under the question is gone)
+        m=re.search(r'<h2 id="fig-stages-h">(?:\d+ of )?(\d+)(?:\xa0|&nbsp;| )(?:major chains|条主流链)',(site/rel).read_text(encoding='utf-8'))
         got=int(m.group(1)) if m else None
-        if got!=n: out.append(f'{rel}: the sentence says {got} major chains, index.json flags {n}')
+        if got!=n: out.append(f'{rel}: the title of the chart says {got} major chains, index.json flags {n}')
     llms=(site/'llms.txt').read_text(encoding='utf-8')
     m=re.search(r'Of the (\d+) major chains',llms)
     if not m or int(m.group(1))!=n: out.append(f'llms.txt: major chains {m and m.group(1)}, index.json flags {n}')
@@ -1509,6 +1545,6 @@ if __name__=='__main__':
         print(f'OK: every source on the updates pages of {args.site} is named by its title, not a file name')
         bad=major_errors(args.site)
         require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
-        print('OK: index.json, the home sentence and llms.txt count the same major chains')
+        print('OK: index.json, the title of the stage chart and llms.txt count the same major chains')
     else:
         validate()

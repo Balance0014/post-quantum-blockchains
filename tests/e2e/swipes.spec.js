@@ -1,7 +1,7 @@
 // 0.7.43: what a phone's reader does with a finger. A swipe to the right on a page below another goes back; the menu, the filter sheet and the
 // sort sheet are dragged away; every one follows the finger, can be taken back before it lifts, and has a button that does the same.
 // Real touches in Chromium (the browser decides itself whether a touch scrolls the page); the same steps as made events in WebKit.
-const { test, expect, pathOf } = require('./helpers');
+const { test, expect, pathOf, settle } = require('./helpers');
 const ROOT = '/post-quantum-blockchains/';
 test.beforeEach(({ phone }) => test.skip(!phone, 'fingers only'));
 
@@ -111,10 +111,7 @@ test.describe('a swipe to the right goes back', () => {
 
 /* where a panel stands: its box, and whether the page behind can still be scrolled */
 const box = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; });
-/* long enough for what a press starts, then until every slide has ended (3 s at most): a busy cloud machine was still sliding a sheet up after 300 ms (26 December).
-   What a scroll drives and what never ends are left out */
-const settle = async (page) => { await page.waitForTimeout(300); await page.evaluate(() => Promise.race([new Promise((ok) => setTimeout(ok, 3000)),
-  Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && a.timeline === document.timeline && a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => { /* taken back */ })))])); };
+const openFilters = async (page) => { await page.locator('#fopen').tap(); await expect(page.locator('#fsheet')).toHaveClass(/\bopen\b/); await settle(page); };
 
 test.describe('the menu is a drawer from the right', () => {
   const openMenu = async (page) => { await page.locator('header details.menu > summary').tap(); await expect(page.locator('details.menu[open]')).toHaveCount(1); await settle(page); };
@@ -151,7 +148,7 @@ test.describe('the menu is a drawer from the right', () => {
 test.describe('the sheets from the bottom', () => {
   test('the filters open at half the screen, are dragged away by their title and keep what was chosen', async ({ page, u }) => {
     await page.goto(u('#chains')); await settle(page);
-    await page.locator('#fopen').tap(); await settle(page);
+    await openFilters(page);
     let b = await box(page, '#fsheet'); expect(b.h).toBeLessThanOrEqual(b.vh / 2 + 1); expect(Math.abs(b.y + b.h - b.vh)).toBeLessThan(2);
     await page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]').tap(); await settle(page);
     const t = await box(page, '#fsheet .fs-h'), mid = t.y + t.h / 2;

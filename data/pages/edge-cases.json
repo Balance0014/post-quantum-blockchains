@@ -2,6 +2,7 @@
  "slug": "edge-cases",
  "group": "research",
  "foot": "about",
+ "menu": false,
  "updated": "2026-12-23",
  "nav": {
   "en": "Edge cases",

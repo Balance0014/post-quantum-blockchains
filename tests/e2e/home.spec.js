@@ -23,11 +23,11 @@ const expectAtTable = (page) => expect.poll(() => page.evaluate(() => { const t 
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: the question, the coin search under it, the answer as a lede with three linked numbers and one "?", Share; one native-chains card, and one card for quantum talk on X', async ({ page, lang, phone }) => {
-    // the head (12-03, 0.7.14): h1 (a question) → the search → the lede with the answer → Share, nothing else (no scope lines, no folded list)
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
-    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
-      .toEqual(['h1', 'form', 'lede', 'sst', 'share']);
+  test('First screen: the question, the coin search, how all chains stand by stage, Share; and one card for quantum talk on X', async ({ page, lang, phone }) => {
+    // 0.7.45: facts only: the title asks how far the chains have got, and the sentence that said the six numbers once more is gone
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '每条链的抗量子，走到哪一步了？' : 'How far has each blockchain got with quantum resistance?');
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.pg-share') ? 'share' : e.className)))
+      .toEqual(['h1', 'form', 'sst', 'share']);
     // 0.7.33: under the answer, how all listed chains stand by stage: six links whose numbers add up to every chain, over a bar true to them
     const strip = await page.locator('.hero .sst-k').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), Number(a.querySelector('b').textContent), Math.round(a.getBoundingClientRect().height), a.querySelector('.sst-l').textContent]));
     const byStage = await page.evaluate(() => [0, 1, 2, 3, 4, 5].map((s) => window.PQ.chains.filter((c) => c.stage === s).length));
@@ -42,39 +42,7 @@ test.describe('Home', () => {
     await page.goto(page.url().split('#')[0]);
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
-    const lede = page.locator('.hero .hero-lede');
-    // 0.7.26 (A5): all listed chains (of them on mainnet: by default, opt-in), then the major chains that need upgrading (of them on mainnet)
-    expect((await lede.textContent()).match(/\d+/g), 'the lede gives the six figures').toHaveLength(6);
-    // 0.7.14 (A2): the numbers are links of one look (all but the count of all chains); one "?" holds the definitions; no dotted words in the sentence
-    await expect(lede.locator('a.v-k')).toHaveCount(5);
-    await expect(lede.locator('.term:not(.i)')).toHaveCount(0);
-    await expect(lede.locator('.term.i')).toHaveCount(1);
-    const sets = await lede.locator('a.v-k').evaluateAll((as) => as.map((a) => [Number(a.textContent), a.getAttribute('href')]));
-    expect(new Set(sets.map((x) => x[1])).size, 'five different sets').toBe(5);
-    expect(sets[1][0] + sets[2][0], 'default and opt-in add up to all on mainnet').toBe(sets[0][0]);
-    // each number opens the table on exactly that many chains, and the count beside the heading says the same
-    for (const [n, h] of sets) {
-      await page.goto(page.url().split('#')[0]);
-      await page.locator(`.hero a.v-k[href="${h}"]`).click();
-      await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(n);
-      expect(Number((await page.locator('#count').textContent()).match(/\d+/)[0])).toBe(n);
-      // and the reader is taken to the table (老板 12-17: the number was pressed, nothing seemed to happen, the table had changed further down); pressed again from the top, again
-      await expectAtTable(page);
-      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-      await page.locator(`.hero a.v-k[href="${h}"]`).click();
-      await expectAtTable(page);
-    }
-    await page.goto(page.url().split('#')[0]);
-    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with its date and what it did
-    await expect(page.locator('.entries .entry')).toHaveCount(1);
-    await expect(page.locator('.entries .entry .en-n b')).toHaveCount(1);
-    await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
-    // 0.7.29 (12-22 review B2): each chain's date sits on its name's line, and what it did lately is shown whole, never cut with an ellipsis
-    const act = await page.locator('.entries .en-nat .nat-d').evaluateAll((ws) => ws.map((w) => w.getAttribute('datetime')));
-    expect(act).toHaveLength(8);
-    expect(act, 'most recently active first').toEqual([...act].sort().reverse());
-    const cut = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.filter((w) => !w.textContent.trim() || w.scrollWidth > w.clientWidth + 1 || getComputedStyle(w).textOverflow === 'ellipsis').map((w) => w.textContent));
-    expect(cut, 'every sentence shown whole').toEqual([]);
+    await expect(page.locator('.entries')).toHaveCount(0); // 0.7.45: the card of native chains said the table's rows once more
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
@@ -154,16 +122,6 @@ test.describe('Home', () => {
       for (const { id, g, r } of got) if (g && Math.abs(g - r) > Math.max(80, r / 4)) bad.push(`${w}px ${id}: placeholder ${g}, real ${r}`);
     }
     expect(bad).toEqual([]);
-  });
-
-  // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
-  test('The "milestone in the last 90 days" card lists its chains newest first, by the date each row shows', async ({ page }) => {
-    const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-    const day = (t) => { const m = t.trim().match(/^(\d{4})-(\d\d)-(\d\d)$/) || t.trim().match(/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
-      return m[0].includes('-') ? `${m[1]}${m[2]}${m[3]}` : `${m[3]}${String(MON[m[2]]).padStart(2, '0')}${m[1].padStart(2, '0')}`; };
-    const ds = (await page.locator('.qcard.q-move .qd').allTextContents()).map(day); // the folded rows too
-    expect(ds.length).toBeGreaterThan(2);
-    expect(ds).toEqual([...ds].sort().reverse());
   });
 
   // 12-03: the sparkline was cut in two after its draw-in (a dash pattern measured against pathLength); once drawn, and with
@@ -315,7 +273,7 @@ test.describe('Home', () => {
   test('Phone list: compact rows by default; "Details" shows the rest and stays chosen', async ({ page, phone, u }) => {
     if (!phone) { await expect(page.locator('.dens')).toBeHidden(); return; }
     const row = page.locator('#tbody tr.row:visible').first(), h = async () => (await row.boundingBox()).height;
-    await expect(row.locator('.c-latest .d')).toBeVisible();
+    await expect(row.locator('.c-latest')).toContainText(/20\d\d/); // the day of its latest step
     await expect(row.locator('.c-algo')).toBeHidden();
     expect(await h()).toBeLessThan(80);
     await page.locator('[data-dens="f"]').click();
@@ -516,39 +474,6 @@ test.describe('Home', () => {
     await expect.poll(() => new URL(page.url()).searchParams.get('q'), { message: 'the name looked up is in the address (0.7.8 第 11 条)' }).toBe('Bernstein');
   });
 
-  test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {
-    await unfold(page, phone, '#questions');
-    const n = await page.locator('[data-fold]').count();
-    expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) {
-      const b = page.locator('[data-fold]').nth(i);
-      await b.scrollIntoViewIfNeeded();
-      const hidden = b.locator('xpath=ancestor::ul[1]').locator('li[data-x]');
-      await b.click();
-      await expect(b).toHaveAttribute('aria-expanded', 'true');
-      await expect(hidden.first()).toBeVisible();
-      await b.scrollIntoViewIfNeeded();
-      // measured in the page at the moment of the click: while the page settles, a real click may scroll first
-      const [before, after] = await b.evaluate((el) => { const y = el.getBoundingClientRect().top; el.click(); return [y, el.getBoundingClientRect().top]; });
-      await expect(b).toHaveAttribute('aria-expanded', 'false');
-      await expect(hidden.first()).toBeHidden();
-      expect(Math.abs(after - before), 'the button stays where the reader clicked it').toBeLessThan(2);
-    }
-  });
-
-  test('Question cards: "show in the table" buttons filter the table', async ({ page, phone }) => {
-    const n = await page.locator('[data-view]').count();
-    expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) {
-      await unfold(page, phone, '#questions');
-      const b = page.locator('[data-view]').nth(i);
-      const v = await b.getAttribute('data-view');
-      await b.click();
-      expect(hash(page)).toContain(`view=${v}`);
-      await expect(page.locator('#chains')).toBeInViewport();
-    }
-  });
-
   test('Sort menu: mouse', async ({ page, phone }) => {
     const btn = page.locator('#sortdd .dd-btn'), list = page.locator(SORTS);
     await btn.click(); await expect(list).toBeVisible();
@@ -620,12 +545,11 @@ test.describe('Home', () => {
     expect(tw, 'table width against its box').toBeLessThanOrEqual(bw);
   });
 
-  test('After "show in the table", scrolling back up is not undone a moment later', async ({ page, phone }) => {
+  test('After a stage of the first screen is pressed, scrolling back up is not undone a moment later', async ({ page, phone }) => {
     /* reduced motion: the jump to the table is instant, so the reader can take over at once in every browser
        (WebKit lets a running smooth scroll win over a scroll made from a script) */
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await unfold(page, phone, '#questions');
-    await page.locator('[data-view]').first().click();
+    await page.locator('.hero .sst-k').nth(3).click();
     await page.waitForTimeout(150);
     /* the reader takes over (a wheel turn or a touch) and goes back to the top of the page */
     await page.evaluate((k) => { window.dispatchEvent(new Event(k)); window.scrollTo(0, 0); }, phone ? 'touchstart' : 'wheel');
@@ -667,16 +591,6 @@ test.describe('Home', () => {
     const id = await r.getAttribute('data-id');
     await r.locator('a').first().click();
     await page.waitForURL(`**/chains/${id}/`);
-  });
-
-  test('Where contracts can check a signature but holders cannot sign with one, the home list says so, on a phone too', async ({ page, u }) => {
-    await page.goto(u(''));
-    const n = page.locator('#tbody tr[data-id="bnb-chain"] .con-n');
-    await expect(n).toHaveCount(1);
-    await n.scrollIntoViewIfNeeded();
-    await expect(n).toBeVisible(); // 0.7.40: the line was in the page and hidden by the compact rows
-    const [a, b] = await page.evaluate(() => ['.con-n', '.badge'].map((s) => document.querySelector(`#tbody tr[data-id="bnb-chain"] ${s}`).getBoundingClientRect().toJSON()));
-    expect(a.top, 'under the stage, not over it').toBeGreaterThanOrEqual(b.bottom - 1);
   });
 
   test('Milestone page: range buttons on the month chart', async ({ page, phone, u, lang }) => {
@@ -766,21 +680,12 @@ test.describe('Home', () => {
 });
 
 test.describe('Categories', () => {
-  test('One entry card (the native chains), its count from the data; it opens the table on its category', async ({ page, u, request }) => {
-    const all = (await (await request.get('data/chains.json')).json()).chains.filter(require('./listing-rule').isListed); // the chains pending listing are in no count
-    const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
-    await page.goto(u(''));
-    await expect(page.locator('.entries .entry')).toHaveCount(1);
-    await expect(page.locator('.entry.en-nat .en-n b')).toContainText(String(native));
-    for (const cat of ['native']) {
-      await page.locator(`.entry .en-go[data-cat="${cat}"]`).click();
-      expect(hash(page)).toContain(`cat=${cat}`);
-      const ids = await rows(page).evaluateAll((rs) => rs.map((r) => r.dataset.id));
-      expect(ids.length).toBeGreaterThan(0);
-      const want = all.filter((c) => (cat === 'native' ? c.kind === 'native' && c.network_status === 'mainnet' : c.kind === 'upgrading' && c.network_status === 'mainnet')).map((c) => c.id);
-      for (const id of ids) expect(want, `${id} belongs to ${cat}`).toContain(id);
-      await page.goto(u(''));
-    }
+  test('The address of the native chains opens the table on them', async ({ page, u, request }) => {
+    const want = (await (await request.get('data/chains.json')).json()).chains.filter(require('./listing-rule').isListed).filter((c) => c.kind === 'native' && c.network_status === 'mainnet').map((c) => c.id);
+    await page.goto(u('#chains?cat=native'));
+    const ids = await rows(page).evaluateAll((rs) => rs.map((r) => r.dataset.id));
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(want, `${id} is native`).toContain(id);
   });
 });
 
@@ -809,22 +714,14 @@ test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
   // 0.7.44: the question, the box, five coins, the address check and one large number; the six stages are a list under it
-  test('First screen: one large number whose whole line opens its chains, the two ways under it, five coins, and a bar true to the counts', async ({ page, lang }) => {
-    const n = await page.evaluate(() => { const c = window.PQ.chains; return { all: c.length, s4: c.filter((x) => x.stage === 4).length, s5: c.filter((x) => x.stage === 5).length, top: c.filter((x) => x.rank != null && x.category === 'needs_upgrade').sort((a, b) => a.rank - b.rank).slice(0, 5).map((x) => x.id) }; });
-    const vh = page.viewportSize().height, big = page.locator('.v-big .v-k');
-    await expect(big).toHaveText(String(n.s4 + n.s5)); expect(await big.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(52);
-    const row = await page.locator('.v-big').boundingBox(); expect(row.y + row.height, 'the number stands on the first screen').toBeLessThan(vh); expect(row.height).toBeGreaterThanOrEqual(44);
-    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).className, [row.x + row.width - 8, row.y + row.height / 2]), 'the whole line is the link').toBe('v-k');
-    const bar = await page.locator('.v-bar i').evaluateAll((is) => is.map((i) => i.getBoundingClientRect().width)), sum = bar.reduce((a, x) => a + x, 0);
-    [n.s5, n.s4, n.all - n.s4 - n.s5].forEach((x, i) => expect(Math.abs(bar[i] / sum - x / n.all), 'the bar is true to the counts').toBeLessThan(0.02));
-    for (const [i, s] of [5, 4].entries()) { const k = page.locator('.v-kk').nth(i), b = await k.boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44); await expect(k).toContainText(String(n[`s${s}`])); expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).getAttribute('href'), [b.x + b.width - 4, b.y + b.height / 2])).toBe(`#chains?stage=${s}`); }
+  test('First screen: five coins that fit their buttons at any width, then the six stages as rows a finger can press', async ({ page, lang }) => {
+    const n = await page.evaluate(() => ({ top: window.PQ.chains.filter((x) => x.rank != null && x.category === 'needs_upgrade').sort((a, b) => a.rank - b.rank).slice(0, 5).map((x) => x.id) })), vh = page.viewportSize().height;
     expect(await page.locator('.mk-chips a').evaluateAll((as) => as.map((a) => a.getAttribute('href').split('/').slice(-2)[0]))).toEqual(n.top);
     for (const w of [320, 360, 393]) { await page.setViewportSize({ width: w, height: vh });
       const bad = await page.locator('.mk-chips a').evaluateAll((as) => as.filter((a) => { const r = a.getBoundingClientRect(); return r.height < 44 || a.scrollWidth > a.clientWidth + 1 || r.right > innerWidth - 15; }).map((a) => a.textContent)); expect(bad, `${w} px: a coin does not fit its button`).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); }
     const rows = await page.locator('.sst-k').evaluateAll((as) => as.map((a) => { const r = a.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.top)]; }));
     rows.forEach(([h, y], i) => { expect(h).toBeGreaterThanOrEqual(48); if (i) expect(y).toBeGreaterThan(rows[i - 1][1]); });
-    await expect(page.locator('.v-p').first(), 'the marks between the parts are for a sentence').toBeHidden();
     await expect(page.locator('.sst-h a')).toHaveText(lang === 'zh' ? /^看全部/ : /^All chains/); await page.locator('.sst-h a').tap(); await expectAtTable(page);
   });
 
@@ -835,11 +732,14 @@ test.describe('Phone first', () => {
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await expect(find).toBeHidden();
     const html = page.locator('html'), was = await html.getAttribute('data-theme'), sum = page.locator('header details.menu > summary');
     await sum.tap(); const sw = page.locator('#theme-m'), said = await sw.textContent(); expect(await sw.evaluate((e) => !e.nextElementSibling)).toBe(true);
-    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    // 0.7.45: Safari reads the colour of its bars again only when something new stands at both edges: two strips of the page's colour, gone at once
+    await page.evaluate(() => { window.dye = []; new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => { if (n.className === 'bar-dye') { const r = n.getBoundingClientRect(); window.dye.push([Math.round(r.top) === 0, Math.round(r.bottom) === innerHeight, r.height >= 12, getComputedStyle(n).backgroundColor === getComputedStyle(document.body).backgroundColor]); } }))).observe(document.body, { childList: true }); });
+    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said);
+    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 
-  test('First screen: the question, the coin search and the answer (no separate button)', async ({ page }) => {
-    for (const sel of ['h1', '#check-q', '.hero .hero-lede']) await expect(page.locator(sel)).toBeInViewport();
+  test('First screen: the question, the coin search and the first stages (no separate button)', async ({ page }) => {
+    for (const sel of ['h1', '#check-q', '.hero .sst-k >> nth=0']) await expect(page.locator(sel)).toBeInViewport();
     await expect(page.locator('#check button[type=submit]')).toBeHidden();
     await page.locator('#check-q').fill('eth');
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
@@ -908,14 +808,6 @@ test.describe('Phone first', () => {
     expect(await fig.locator('tbody th').allInnerTexts()).not.toContainEqual(expect.stringMatching(/, custom scheme|自研方案$/));
   });
 
-  test('Folded blocks open with one tap on their header row', async ({ page }) => {
-    const card = page.locator('#questions .qcard').first();
-    await expect(card.locator('.qr')).toBeHidden();
-    await card.locator('.qh').click();
-    await expect(card.locator('.qr')).toBeVisible();
-    await expect(card.locator('.mf-b')).toHaveAttribute('aria-expanded', 'true');
-  });
-
   // 0.7.44: 8.8: the news card has its name and the way to the rest on a line of its own, and the six stages are a list of rows a finger can press (they were six small numbers side by side).
   // 8.4 with the site's own letters; a phone whose first visit shows its system's wider ones has 8.7
   test('The home page is at most 8.8 screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
@@ -954,7 +846,7 @@ test.describe('Phone first', () => {
 test.describe('All pages', () => {
   test('Home: links to our pages open, outside links open a new tab', async ({ page, u, request }) => {
     await page.goto(u(''));
-    expect(await ownLinks(page, request)).toBeGreaterThan(70);
+    expect(await ownLinks(page, request)).toBeGreaterThan(60);
     await outsideLinks(page);
   });
 
@@ -1131,6 +1023,15 @@ test.describe('All pages', () => {
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0d0c13');
   });
 
+  test('Home: a tab left open takes the theme chosen in another tab when it is looked at again', async ({ page, u }) => {
+    await page.goto(u('')); const html = page.locator('html');
+    for (const t of ['light', 'dark']) {
+      await page.evaluate((v) => { localStorage.setItem('pq-theme', v); document.dispatchEvent(new Event('visibilitychange')); }, t);
+      await expect(html).toHaveAttribute('data-theme', t);
+      await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', t);
+    }
+  });
+
   test('Home: a visitor who chose light gets light', async ({ page, u }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(u(''));
@@ -1156,14 +1057,13 @@ test.describe('All pages', () => {
 // Rule L (boss 12-03): token economics are visible in the table, not only as a filter
 test.describe('Consensus in the table', () => {
   for (const w of [375, 1440]) {
-    test(`At ${w}px the Bitcoin row shows PoW next to its ticker, with its definition; the consensus options sit with the other filters`, async ({ page, u, isMobile, browserName }) => {
+    test(`At ${w}px the Bitcoin row shows its ticker alone (0.7.45: the consensus is on its own page); the consensus options sit with the other filters`, async ({ page, u, isMobile, browserName }) => {
       test.skip(isMobile || browserName !== 'chromium', 'the width is set by the test');
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto(u(''));
       const sub = page.locator('tr.row[data-id="bitcoin"] .sub');
       await expect(sub).toBeVisible();
-      await expect(sub).toContainText(/BTC\s·\sPoW\s·\s/);
-      await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
+      await expect(sub).toHaveText('BTC');
       // the consensus options are a row under "More filters", beside the category (0.7.33)
       const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');
       await expect(sel).toHaveCount(1);
@@ -1235,11 +1135,11 @@ for (const start of ['#chains?cat=needs_upgrade&scope=top&view=use', '#chains?q=
 }
 
 // 0.7.8 §五.2: the big "6" in the home answer filters the table; Back shows every chain again, as the address says
-test('Home "6" then Back (§5.2): the table matches the address again', async ({ page, u }) => {
+test('Home: a stage, then Back (§5.2): the table matches the address again', async ({ page, u }) => {
   await page.goto(u(''));
   const all = +(await page.locator('#count').textContent()).match(/\d+/)[0];
-  await page.locator('.hero-lede a.v-k[href*="view=use"]').first().click(); // 0.7.14: the number is the link
-  await expect.poll(() => new URL(page.url()).hash).toContain('view=use');
+  await page.locator('.hero .sst-k').nth(4).click();
+  await expect.poll(() => new URL(page.url()).hash).toContain('stage=4');
   await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBeLessThan(all);
   await page.goBack();
   await expect.poll(() => new URL(page.url()).hash).toBe('');

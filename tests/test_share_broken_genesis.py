@@ -53,7 +53,7 @@ class BrokenGenesis(unittest.TestCase):
             for lang in ('en', 'zh'):
                 with self.subTest(chain=cid, lang=lang):
                     pops = self.pops(lang, cid)
-                    self.assertGreaterEqual(len(pops), 3, 'the page, its signature section and its progress section')
+                    self.assertGreaterEqual(len(pops), 1, 'the share menu of the page')
                     for pid, t in pops:
                         self.assertIsNone(CLAIM[lang].search(t), f'{pid}: {t}')
                         if cid in self.broken:

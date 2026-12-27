@@ -29,19 +29,15 @@ jobs:
           node-version: '22'
       - name: 'Every workflow file parses (a file GitHub cannot read runs none of its checks and cannot report it itself)'
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
-      - name: 'Build the website under its published path, and beside it a second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
-        run: |  # both at once since 0.7.35 (one after the other: 5 minutes)
-          python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve" & second=$!
-          python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
-          wait "$second"
+      - name: Build the website under its published path
+        run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
       - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
       - name: Pack the built site for the test jobs
-        # 0.7.36: 1.8 GB went to each of 19 machines (2 min 45 s, and once it arrived cut short). Compressed, and the second build without its
-        # copies of the old versions, which no test opens there
-        run: tar --zstd -cf "$RUNNER_TEMP/site.tar.zst" --exclude='serve/pqb-same-day/v' -C "$RUNNER_TEMP" serve && ls -l "$RUNNER_TEMP/site.tar.zst"
+        # 0.7.36: 1.8 GB went to each of 19 machines (2 min 45 s, and once it arrived cut short). Compressed
+        run: tar --zstd -cf "$RUNNER_TEMP/site.tar.zst" -C "$RUNNER_TEMP" serve && ls -l "$RUNNER_TEMP/site.tar.zst"
       - uses: actions/upload-artifact@v4
         with:
           name: built-site-for-browser-tests

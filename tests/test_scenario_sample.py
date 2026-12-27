@@ -163,21 +163,6 @@ class ScenarioSample(unittest.TestCase):
                     n = len(re.findall(r'<tr class="sig-r', html))
                     if n != len(rows):
                         faults.append(f'{cid} {lang}: signature table has {n} rows, data has {len(rows)}')
-                    if 'sigs-sum' not in html:
-                        faults.append(f'{cid} {lang}: no summary sentence')
-                    sum_m = re.search(r'<p class="sigs-sum"[^>]*>(.*?)</p>', html, re.S)
-                    if sum_m and not text_of(sum_m.group(1)).strip():
-                        faults.append(f'{cid} {lang}: empty summary sentence')
-                # availability
-                cov = coverage_of(rep)
-                word = (COV_ZH if lang == 'zh' else COV_EN)[cov]
-                own = rep.get('test_network')  # its own experiment, not the public testnet holders know: the page says "test network" (tnSay in app.js)
-                if cov == 'testnet' and own and 'public testnet' not in own['kind']['en']:
-                    word = '仅独立测试网' if lang == 'zh' else 'Test network only'
-                if cov == 'none' and rep.get('status_note'):
-                    word = rep['status_note'][lang]  # the project reports it live and we could not confirm it: the same words as everywhere (Canton, 0.7.41)
-                if word not in shown:
-                    faults.append(f'{cid} {lang}: availability {word!r} not on the page')
                 # agility
                 ag = (AG_ZH if lang == 'zh' else AG_EN)[rep['agility']]
                 if ag not in shown:

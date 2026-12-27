@@ -12,6 +12,7 @@ const CASES = read('address_cases.json').cases;
 const REC = read('fixtures/address-answers.json');
 const DOC = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/pages/quantum-address-check.json'), 'utf8'));
 const U = DOC.ui, PQAddr = require('../../scripts/site/address.js'), HOSTS = PQAddr.HOSTS;
+const CHAIN = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/chains.json'), 'utf8')).chains.map((c) => [c.id, c]));
 const by = (id) => CASES.find((c) => c.id === id);
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
 const M = 'https://mempool.space/api', B = 'https://blockstream.info/api';
@@ -65,13 +66,11 @@ test.describe('The address check', () => {
       await expect(page.locator('.adr-why'), c.id).not.toBeEmpty();
       await expect(page.locator('#adr-out'), c.id).not.toContainText(/\{|undefined|NaN|null/);
       const local = PQAddr.local(asked1(c)), code = asked1(c).chain, chain = DOC.chains[code] ? DOC.chains[code].id : DOC.own[code];
-      if (c.expect.k !== 'burn') { // the other two answers, for every chain: can it switch, and is there anything to do today
-        await expect(page.locator('.adr-q dt'), c.id).toHaveCount(2);
+      if (c.expect.k !== 'burn') { // 0.7.45: then the chain's own stage, with the way to its page; no word on what to do, and the warning against scams
         await expect(page.locator('.adr-q a'), c.id).toHaveAttribute('href', new RegExp(`/chains/${chain}/$`));
-        // the chain's own record, word for word (0.7.41: "nothing to switch to" stood beside Dash's and TON's advice; tests/test_address_today.py)
-        const k = c.expect.k, act = DOC.act[code], own = act[c.expect.vis === true || k === 'unread' || k === 'nokey' ? 'yes' : c.expect.vis === false ? 'no' : ''] || {}, dd = page.locator('.adr-q dd').last();
-        await expect(dd.locator('b'), c.id).toHaveText((own.b || act.b || U.today.b)[lang]);
-        expect((await dd.innerText()).replace(/\u00a0/g, ' ').toLowerCase(), c.id).toContain((k === 'pq' && code !== 'qrl' ? U.today.yes : own.t || act.t)[lang].toLowerCase());
+        const x = CHAIN[chain], t = (await page.locator('.adr-q a').innerText()).replace(/\s+/g, ' ');
+        expect(t, c.id).toContain(lang === 'zh' ? `阶段 ${x.stage}` : `stage ${x.stage}`);
+        expect(t.toLowerCase(), c.id).toContain((lang === 'zh' ? x.zh_name || x.name : x.name).toLowerCase());
         await expect(page.locator('.adr-r > .note-small').first(), c.id).toHaveText(U.scam[lang]);
       }
       if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[chain === 'ethereum' ? 'eth' : 'all'][lang]);
@@ -112,13 +111,12 @@ test.describe('The address check', () => {
     await expect(msg(page)).toHaveText('');
   });
 
-  test('A 3… address whose keys could not be read is not a dead end: what to assume, what to do, where to go next (0.7.36)', async ({ page, u, lang }) => {
+  test('A 3… address whose keys could not be read is not a dead end: what is known, and where to go next (0.7.36)', async ({ page, u, lang }) => {
     await answer(page, 'p2sh-spent-coins', (x) => (/\/txs/.test(x) ? 'down' : ''));
     await page.goto(u('quantum-address-check/'));
     await check(page, by('p2sh-spent-coins').input, 'btc');
     await expect(title(page)).toHaveText(U.v.unread[lang]);
-    await expect(page.locator('#adr-out')).toContainText(U.m.unread[lang]);
-    await expect(page.locator('.adr-r h3').first()).toHaveText(U.do[lang]);
+    await expect(page.locator('.adr-why')).toHaveText(U.k.unread[lang]);
     await expect(page.locator('.adr-q a')).toHaveAttribute('href', /chains\/bitcoin\/$/);
     await expect(page.locator('.adr-go .share-b'), 'no finding, so nothing to share').toHaveCount(0);
   });

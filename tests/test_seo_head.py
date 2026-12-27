@@ -89,7 +89,7 @@ def header_date(page, lang):
     """The day at the top of the page: said once, in the answer sentence (0.7.30)."""
     top = shown('<main>' + re.sub(r'<div class="pg-share">.*', '', page[page.index('<h1'):page.index('class="card answer')], flags=re.S) + '</main>')
     if lang == 'en':
-        days = re.findall(r'checked (\d{1,2} \w{3} \d{4})', top)
+        days = re.findall(r'[Cc]hecked (\d{1,2} \w{3} \d{4})', top)
         assert len(days) == 1, days
         return datetime.strptime(days[0], '%d %b %Y').strftime('%Y-%m-%d')
     days = re.findall(r'(\d{4}-\d{2}-\d{2}) 核对', top)
@@ -186,22 +186,15 @@ class BuiltSite(unittest.TestCase):
             with self.subTest(chain=cid, lang=lang):
                 d = meta(page, 'description')
                 self.assertLessEqual(len(d), B.DESC_MAX[lang], d)
-                # 0.7.30: the page's own answer first (the word, the day, the reason), then the stage
-                head = re.match(r'.+?: (Yes|Partly|Not yet) \(last checked (\d{4}-\d{2}-\d{2})\)\. ' if lang == 'en' else r'.+?：(能|部分能|还不能)（最近核对 (\d{4}-\d{2}-\d{2})）：', d)
-                self.assertIsNotNone(head, f'the description starts with the answer and the check date: {d}')
-                rest = re.sub(r' ?Stage \d on the 0–5 scale: [^.]+\.|阶段 \d（0–5）：[^。]+。', '', d[head.end():]).strip()
-                self.assertTrue(rest, f'the description carries the reason too: {d}')
-                self.assertRegex(rest, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
-                text = shown(page)
-                self.assertTrue(text_after(text, f"{head.group(1)}{', checked' if lang == 'en' else '，'}"), f'the page does not open with the same answer: {d}')
-                for s in sentences(rest):
-                    self.assertIn(s.strip(), text, f'{d}: not on the page')
+                # 0.7.45: the stage and the day it was checked, then what the chain signs with (a chain pending listing says so instead)
+                self.assertRegex(d, r'(?:: stage \d \(0–5\), [^.]+|pending listing, evidence incomplete) \(last checked \d{4}-\d{2}-\d{2}\)\.' if lang == 'en' else r'(?:在第 \d 阶段（0–5），[^，]+，最近核对 \d{4}-\d{2}-\d{2}|待收录，证据还不完整（最近核对 \d{4}-\d{2}-\d{2}）)。')
+                self.assertRegex(d, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
                 self.assertEqual(d, meta(page, 'og:description'))
 
     def test_a_description_names_the_stage_the_page_shows(self):
         """12-25: the 18 chains pending listing said "has no stage yet" in search results and link previews, above a page that shows one.
         Every chain page, listed or pending, in both languages: each description (search, link preview, structured data) that speaks of a
-        stage gives the number and the name of the badge under the title; a pending chain's always does, and says that it is pending."""
+        stage gives the number and the name of the badge under the title; a pending chain's says that it is pending."""
         seen = {'listed': 0, 'watch': 0}
         for lang, pre in (('en', ''), ('zh', 'zh/')):
             for f in sorted((self.site / pre / 'chains').glob('*/index.html')):
@@ -218,13 +211,12 @@ class BuiltSite(unittest.TestCase):
                 with self.subTest(chain=f.parent.name, lang=lang):
                     for d in descs:
                         self.assertNotRegex(d, r'(?i)no stage|not (?:been )?rated|unrated|(?:没有|尚未|还没|未)评定', 'the page shows a stage')
-                        said = re.findall(r'(?i)stage (\d)[^.]*?(?:: ([^.]+))?\.' if lang == 'en' else r'阶段 (\d)[^。]*?(?:：([^。]+))?。', d)
+                        said = re.findall(r'(?i)stage (\d) \(0–5\), ([\w -]+?) \(last' if lang == 'en' else r'第 (\d) 阶段（0–5），([^，。]+)，', d)
                         self.assertEqual({k for k, _ in said} - {n}, set(), d)
                         # stage 0 of a listed chain is worded as what it lacks, a public plan (build_site.chain_desc)
                         if n != '0' or pending:
                             self.assertEqual({w.lower() for _, w in said} - {name.lower()}, set(), d)
                         if pending:
-                            self.assertTrue(said, f'no stage in it: {d}')
                             self.assertIn('待收录' if lang == 'zh' else 'pending listing', d)
         self.assertEqual(seen['listed'], 2 * len(self.chains))
         self.assertEqual(seen['watch'], 2 * len(_WATCH))
@@ -250,8 +242,6 @@ class BuiltSite(unittest.TestCase):
                     self.assertEqual(header_date(page, lang), reviewed, 'the header shows last_reviewed')
                     self.assertEqual(said, reviewed)
                     self.assertEqual(self.faq(page)['dateModified'], reviewed)
-                    ans = re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)
-                    self.assertIn(reviewed if lang == 'zh' else B.say_date(reviewed, 'en'), shown('<main>' + ans + '</main>'))
 
     def test_home_data_and_llms_files_give_the_data_date(self):
         asof = datetime.strptime(re.search(r'data as of (\d{1,2} \w{3} \d{4})', shown(self.home['en'])).group(1), '%d %b %Y').strftime('%Y-%m-%d')
@@ -289,19 +279,14 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['item'] for x in crumbs], [O + pre, f'{O}{pre}chains/{cid}/'])
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
-                # 0.7.31: the plan is told by the steps, whose heading is no question, so it is part of the first answer; each question a
-                # holder asks (data/holders.json) is one here too. "quantum safe?" is asked in English only
-                self.assertEqual(len(qs), (4 if lang == 'en' else 3) + page.count('<div class="ask">'), [q['name'] for q in qs])
-                self.assertIn('<section class="steps" id="ha-plan"><h2>', page)
+                # 0.7.45: where it stands, which signatures, what comes next (a chain with nothing ahead has two)
+                self.assertIn(len(qs), (2, 3), [q['name'] for q in qs])
                 text = shown(page)
-                h1 = shown('<main>' + re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1) + '</main>').strip()
-                self.assertEqual(qs[0]['name'], h1, 'the first question is the page heading')
-                nm = next(c.get('zh_name') if lang == 'zh' and c.get('zh_name') else c['name'] for c in self.chains if c['id'] == cid)
                 for q in qs:
-                    # the page's words, with nothing but the chain's name before a heading that stands under it on the page
-                    self.assertIn(q['name'] if q['name'] in text else q['name'].removeprefix(f"{nm}{'：' if lang == 'zh' else ': '}"), text)
                     # word for word; a label that ends its line on the page ("ECDSA", "Timing") gets its full stop or colon here
-                    for s in sentences(q['acceptedAnswer']['text']):
+                    words = re.sub(r'^(?:Stage \d on the 0–5 scale: [^.]+\.|走到第 \d 阶段（0–5）：[^。]+。)\s*', '', q['acceptedAnswer']['text'])  # the badge under the title, as a sentence
+                    for n, s in enumerate(sentences(words)):
+                        s = s[:1].lower() + s[1:] if n == 0 and s.strip() not in text and s.startswith(('Since', 'Mainnet launched')) else s  # it begins a sentence here
                         for part in [s] if s.strip() in text else re.split(r'(?<=[:：])', s):
                             self.assertIn(part.strip().rstrip('.:。：'), text, f'{q["name"]}: not on the page: {s}')
 

@@ -44,6 +44,17 @@ class Phrases(unittest.TestCase):
         self.assertTrue(density.is_template_row('Status: Open · Source ↗', 'en'))
         self.assertFalse(density.is_template_row('Status: Open · github.com · Source ↗', 'en'))
 
+    # 0.7.45: the label that opens a row's details is not a sentence; a real one, twice, still is
+    def test_the_label_of_a_row_is_not_a_sentence_but_a_real_repeat_is(self):
+        for x in ('代码（不算里程碑） · 状态：已合并；', 'Research (Not counted as a milestone) · Status: Plan;', 'Source ↗ Archived ↗', '主网：ECDSA（secp256k1）；'):
+            self.assertTrue(density.ROW_LABEL.fullmatch(x), x)
+        page = '<html><body><main>' + '<p>代码 · 状态：已合并；节点从这一版起接受新的签名。</p>' * 2 + '</main></body></html>'
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'index.html'
+            f.write_text(page, encoding='utf-8')
+            r = density.check_page(f, 'zh')
+        self.assertEqual([x for x, _ in r['repeated']], ['节点从这一版起接受新的签名。'])
+
     # 12-22: the patrol adds "Archived ↗" after the source link; the row is still the template (the 12-22 patrol failed on Avalanche)
     def test_status_row_with_archived_link_is_a_template(self):
         self.assertTrue(density.is_template_row('Status: Open draft; not merged · Source ↗ Archived ↗', 'en'))

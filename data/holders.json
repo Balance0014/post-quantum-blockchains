@@ -49,6 +49,24 @@
      }
     ]
    }
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 Schnorr（secp256k1）",
+    "en": "ECDSA or Schnorr (secp256k1)"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-04-14",
+    "by": {
+     "zh": "BIP-361 的六位作者（草案）",
+     "en": "The six authors of BIP-361 (draft)"
+    },
+    "zh": "提议分两步停用旧签名：先禁止往量子计算机能攻破的地址转币，再过两年，只凭 ECDSA 或 Schnorr 签名就转不出币，要走救援办法。没有启用日期。",
+    "en": "They propose to retire the old signatures in two steps: first no payments to addresses a quantum computer could break, then, two years later, no spending with ECDSA or Schnorr alone, only through a rescue method. No activation date is set.",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+   }
   ]
  },
  "ethereum": {
@@ -76,6 +94,12 @@
   "when": {
    "en": "Favoured by the Foundation: Q1 2027. Ethlabs target: H1 2027. Core developers: no date.",
    "zh": "基金会倾向 2027 Q1，Ethlabs 目标 2027 H1，核心开发者未定。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "bnb-chain": {
@@ -103,6 +127,12 @@
   "when": {
    "en": "Target: checks for contracts on mainnet in mid to late January 2027; no date for accounts.",
    "zh": "目标：2027 年 1 月中下旬主网合约可验签；账户没有日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "xrp-ledger": {
@@ -130,6 +160,12 @@
   "signs": {
    "en": "ECDSA (secp256k1) or Ed25519",
    "zh": "ECDSA（secp256k1）或 Ed25519"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）或 Ed25519",
+    "en": "ECDSA (secp256k1) or Ed25519"
+   }
   }
  },
  "solana": {
@@ -157,6 +193,12 @@
   "when": {
    "en": "Target: mainnet in February 2027, with Solana 3.0.",
    "zh": "目标：2027 年 2 月随 Solana 3.0 上主网。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "tron": {
@@ -222,7 +264,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  }
  },
  "hyperliquid": {
   "today": {
@@ -275,7 +323,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  }
  },
  "zcash": {
   "today": {
@@ -358,7 +412,40 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 RedDSA",
+    "en": "ECDSA or RedDSA"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-23",
+    "by": {
+     "zh": "Zcash 基金会",
+     "en": "Zcash Foundation"
+    },
+    "en": "It asked anyone holding ZEC in a FROST multisig to move it out now: the planned post-quantum recovery will not cover such funds.",
+    "zh": "要求把 ZEC 放在 FROST 多签里的人现在转出；计划中的抗量子恢复办法不包括这种资金。",
+    "url": "https://forum.zcashcommunity.com/t/60479"
+   },
+   {
+    "date": "2026-12-22",
+    "by": {
+     "zh": "十家 Zcash 机构（联名提案）",
+     "en": "Ten Zcash organizations (joint proposal)"
+    },
+    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. The proposal says that method may not cover keys exported from zcashd or keys not made from a recovery phrase: such funds would have to leave before the pause. It is not decided.",
+    "zh": "提议暂停从旧 Sapling 池转出，直到抗量子的恢复办法上线（争取 1 月）；攻击手段有进展会提前。提案写明：从 zcashd 导出的密钥、不是由助记词生成的密钥，这个办法可能管不了，要赶在暂停前转出。还没有定案。",
+    "due": "2027-01-12",
+    "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
+   }
+  ],
+  "optional_for": {
+   "en": "for new post-quantum transparent addresses, whose amounts and balances are public",
+   "zh": "只用于新的抗量子透明地址，金额和余额公开"
+  }
  },
  "dogecoin": {
   "today": {
@@ -411,7 +498,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  }
  },
  "monero": {
   "today": {
@@ -491,7 +584,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "CLSAG 环签名（Ed25519 曲线）",
+    "en": "CLSAG ring signatures (Ed25519 curve)"
+   }
+  }
  },
  "nexus": {
   "today": {
@@ -514,6 +613,16 @@
   "signs": {
    "en": "Brainpool P-512 ECDSA by default; Falcon-512 if you switch",
    "zh": "默认 Brainpool P-512 ECDSA；可换成 Falcon-512"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（brainpoolP512t1）",
+    "en": "ECDSA (brainpoolP512t1)"
+   },
+   "also": {
+    "zh": "旧式交易的 ECDSA（sect571r1）",
+    "en": "ECDSA (sect571r1) on legacy transactions"
+   }
   }
  },
  "starknet": {
@@ -537,6 +646,16 @@
   "signs": {
    "en": "Stark-curve ECDSA; Falcon-512 or SLH-DSA if you deploy such an account",
    "zh": "Stark 曲线 ECDSA；可部署 Falcon-512 或 SLH-DSA 账户"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（Stark 曲线）",
+    "en": "ECDSA (Stark curve)"
+   },
+   "also": {
+    "zh": "以太坊式账户合约的 ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1) in Ethereum-style account contracts"
+   }
   }
  },
  "algorand": {
@@ -560,6 +679,12 @@
   "signs": {
    "en": "Ed25519 by default; Falcon-1024 if you opt in",
    "zh": "默认 Ed25519；可选 Falcon-1024"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "nervos-ckb": {
@@ -583,6 +708,12 @@
   "signs": {
    "en": "secp256k1 by default; SLH-DSA if you opt in",
    "zh": "默认 secp256k1；可选 SLH-DSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "raqcoin": {
@@ -882,7 +1013,8 @@
   "signs": {
    "en": "secp256k1; ML-DSA-65 pairing documented for testnet only",
    "zh": "secp256k1；ML-DSA-65 配对只见于测试网文档"
-  }
+  },
+  "classic": null
  },
  "bitcoin-cash": {
   "today": {
@@ -903,12 +1035,18 @@
    "zh": "有一份草案提出混合签名，但没有节点版本包含它。"
   },
   "signs": {
-   "en": "Schnorr (secp256k1)",
-   "zh": "Schnorr（secp256k1）"
+   "zh": "ECDSA 或 Schnorr（secp256k1）",
+   "en": "ECDSA or Schnorr (secp256k1)"
   },
   "when": {
    "en": "Proposed in the draft: lock-in on 15 Nov 2027, mainnet from 15 May 2028.",
    "zh": "草案提议：2027-11-15 锁定，主网 2028-05-15 起。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 Schnorr（secp256k1）",
+    "en": "ECDSA or Schnorr (secp256k1)"
+   }
   }
  },
  "litecoin": {
@@ -984,7 +1122,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 Schnorr（secp256k1）",
+    "en": "ECDSA or Schnorr (secp256k1)"
+   }
+  }
  },
  "ethereum-classic": {
   "today": {
@@ -1011,6 +1155,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "dash": {
@@ -1038,7 +1188,25 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
-  }
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-17",
+    "by": {
+     "zh": "Dash Core 开发者（DIP 草案）",
+     "en": "Dash Core developers (draft DIP)"
+    },
+    "zh": "提议启用后，超过 100 DASH 的一笔币不能只凭 ECDSA 签名花费；部分主节点押金例外。没有启用日期。",
+    "en": "They propose that, once active, a coin of more than 100 DASH cannot be spent with an ECDSA signature alone; some masternode collateral is exempt. No activation date is set.",
+    "url": "https://github.com/dashpay/dips/pull/212"
+   }
+  ]
  },
  "kaspa": {
   "today": {
@@ -1059,8 +1227,8 @@
    "zh": "地址用 Schnorr 公钥；抗量子代码正在公开测试网上试，主网没有启用。"
   },
   "signs": {
-   "en": "Schnorr",
-   "zh": "Schnorr"
+   "zh": "Schnorr（secp256k1）；也接受 ECDSA（secp256k1）",
+   "en": "Schnorr (secp256k1); ECDSA (secp256k1) also accepted"
   },
   "when": {
    "en": "Core developer's target: end of January 2027. Not decided.",
@@ -1091,7 +1259,17 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "Schnorr（secp256k1）",
+    "en": "Schnorr (secp256k1)"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  }
  },
  "beldex": {
   "today": {
@@ -1118,6 +1296,12 @@
   "when": {
    "en": "Target: a post-quantum hard fork in Q1 2027.",
    "zh": "目标：2027 年第一季度做抗量子硬分叉。"
+  },
+  "classic": {
+   "default": {
+    "zh": "CLSAG 环签名（Ed25519 曲线）",
+    "en": "CLSAG ring signatures (Ed25519 curve)"
+   }
   }
  },
  "cardano": {
@@ -1171,6 +1355,24 @@
      }
     ]
    }
+  ],
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-07",
+    "by": {
+     "zh": "CIP 草案「Legacy Signature Retirement」的作者",
+     "en": "Authors of the draft CIP \"Legacy Signature Retirement\""
+    },
+    "zh": "提议由链上治理定一个截止日，至少提前一年通知；截止后，只凭 Ed25519 签名转不出币，主人另有找回办法。草案没有定日期。",
+    "en": "They propose that on-chain governance set a deadline with at least one year of notice. After it, an Ed25519 signature alone would not spend; owners would have a recovery method. The draft sets no date.",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1347"
+   }
   ]
  },
  "near": {
@@ -1194,6 +1396,16 @@
   "signs": {
    "en": "Ed25519 or secp256k1 by default; ML-DSA-65 if you add a key",
    "zh": "默认 Ed25519 或 secp256k1；可添加 ML-DSA-65"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "avalanche": {
@@ -1221,6 +1433,12 @@
   "when": {
    "en": "Ava Labs' target for Quill on the C-Chain: Q1 2027, after an audit.",
    "zh": "Ava Labs 的目标：审计通过后，2027 年第一季度 Quill 上 C 链。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "polkadot": {
@@ -1248,6 +1466,12 @@
   "when": {
    "en": "Parity's target for accounts on parachains: the end of Q1 2027.",
    "zh": "Parity 的目标：2027 年第一季度末前，平行链可用。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Sr25519、Ed25519 或 ECDSA（secp256k1）",
+    "en": "Sr25519, Ed25519 or ECDSA (secp256k1)"
+   }
   }
  },
  "cosmos": {
@@ -1269,12 +1493,22 @@
    "zh": "Cosmos Hub 的账户和验证者只用传统密钥签名。"
   },
   "signs": {
-   "en": "secp256k1",
-   "zh": "secp256k1"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "Draft target: the Cosmos Hub on ML-DSA-65 by the end of H1 2027.",
    "zh": "草案目标：Cosmos Hub 在 2027 年 6 月底前用上 ML-DSA-65。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "internet-computer": {
@@ -1298,6 +1532,16 @@
   "signs": {
    "en": "Elliptic-curve keys",
    "zh": "椭圆曲线密钥"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519 或 ECDSA（secp256k1 或 P-256）",
+    "en": "Ed25519 or ECDSA (secp256k1 or P-256)"
+   },
+   "also": {
+    "zh": "通行密钥、RSA 或合约签名（BLS）",
+    "en": "passkeys (WebAuthn), RSA or canister signatures (BLS)"
+   }
   }
  },
  "stellar": {
@@ -1373,6 +1617,24 @@
      }
     ]
    }
+  ],
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-06-09",
+    "by": {
+     "zh": "Stellar 发展基金会",
+     "en": "Stellar Development Foundation"
+    },
+    "zh": "计划以后停止接受 Ed25519 签名；时间看量子计算的进展和生态准备情况，要征求社区意见。账户可以加抗量子签名者，地址不变。",
+    "en": "It plans to stop accepting Ed25519 signatures later; the date depends on quantum progress and readiness, with community input. Accounts would add a post-quantum signer and keep their address.",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+   }
   ]
  },
  "ton": {
@@ -1396,6 +1658,12 @@
   "signs": {
    "en": "Ed25519",
    "zh": "Ed25519"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "sui": {
@@ -1419,6 +1687,16 @@
   "signs": {
    "en": "Classical keys by default; ML-DSA-65 if you opt in",
    "zh": "默认传统密钥；可选 ML-DSA-65"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1 或 P-256）或通行密钥（P-256）",
+    "en": "ECDSA (secp256k1 or P-256) or P-256 passkeys"
+   }
   }
  },
  "hedera": {
@@ -1431,8 +1709,8 @@
    "zh": "HIP-1594（ML-DSA-87 密钥类型）仍是未合并草案；目标 2027 年第一季度上测试网。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to its hash functions, not account keys or signatures.",
-   "zh": "现在什么都不用做。「Hedera 抗量子」的说法指的是它的哈希函数，不是账户密钥或签名。"
+   "en": "No post-quantum signature is available for accounts on mainnet. Statements about quantum resistance on Hedera refer to its hash functions, not to account keys or signatures.",
+   "zh": "主网账户还没有抗量子签名可用。关于 Hedera 抗量子的说法，指的是它的哈希函数，不是账户密钥或签名。"
   },
   "stage": 1,
   "answer": {
@@ -1446,6 +1724,12 @@
   "when": {
    "en": "Target: ML-DSA-87 account keys on the testnet in Q1 2027.",
    "zh": "目标：2027 年第一季度在测试网提供 ML-DSA-87 账户密钥。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519 或 ECDSA（secp256k1）",
+    "en": "Ed25519 or ECDSA (secp256k1)"
+   }
   }
  },
  "xdc-network": {
@@ -1473,6 +1757,12 @@
   "when": {
    "en": "XDC Network says no activation date is confirmed.",
    "zh": "XDC Network 称还没有确定的激活日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "canton-network": {
@@ -1500,6 +1790,16 @@
   "when": {
    "en": "Canton's targets: key changes on existing wallets in Q1 2027, all methods by July 2027.",
    "zh": "Canton 的目标：2027 年第一季度现有钱包可换密钥，7 月前方法配齐。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "ECDSA（P-256、P-384 或 secp256k1）",
+    "en": "ECDSA (P-256, P-384 or secp256k1)"
+   }
   }
  },
  "bittensor": {
@@ -1523,6 +1823,12 @@
   "signs": {
    "en": "Sr25519, Ed25519, or ECDSA for EVM accounts; ML-DSA or Falcon if you opt in",
    "zh": "默认 Ed25519/Sr25519，EVM 用 ECDSA；可选抗量子密钥"
+  },
+  "classic": {
+   "default": {
+    "zh": "Sr25519、Ed25519 或 ECDSA（secp256k1）",
+    "en": "Sr25519, Ed25519 or ECDSA (secp256k1)"
+   }
   }
  },
  "cronos": {
@@ -1544,12 +1850,22 @@
    "zh": "抗量子密钥只在 Cronos POS 链（同用 CRO）的公开测试网能用，主网还没有。"
   },
   "signs": {
-   "en": "secp256k1",
-   "zh": "secp256k1"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "Target: Cronos POS Chain mainnet on 12 January 2027; no date for Cronos (EVM).",
    "zh": "目标：Cronos POS 链主网 2027-01-12；Cronos（EVM）没有日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "mantle": {
@@ -1577,6 +1893,12 @@
   "when": {
    "en": "The roadmap gives no dates.",
    "zh": "路线图没有给出日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "kcc": {
@@ -1600,6 +1922,12 @@
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "polygon": {
@@ -1627,6 +1955,12 @@
   "when": {
    "en": "Target: a roadmap in early 2027.",
    "zh": "目标：2027 年初公布路线图。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "gate-layer": {
@@ -1650,6 +1984,12 @@
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "injective": {
@@ -1677,6 +2017,12 @@
   "when": {
    "en": "No date: the testnet follows the vote, and a roadmap is promised.",
    "zh": "没有日期：测试网在投票之后，路线图也只是承诺。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "pi-network": {
@@ -1700,6 +2046,12 @@
   "signs": {
    "en": "Ed25519",
    "zh": "Ed25519"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "stacks": {
@@ -1727,7 +2079,25 @@
   "when": {
    "en": "Targets: vault on mainnet in February 2027, network upgrade on 31 March 2027.",
    "zh": "目标：2027 年 2 月主网保险库，2027-03-31 网络升级。"
-  }
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-12",
+    "by": {
+     "zh": "Stacks Labs 工程师（SIP 草案）",
+     "en": "Stacks Labs engineers (draft SIP)"
+    },
+    "zh": "草案写明：原有账户不会自动变成抗量子账户，用户应趁 ECDSA 还没被破解，把资产迁到新地址。草案还没有通过。",
+    "en": "The draft says that existing accounts do not become post-quantum by themselves, and that users should migrate to a new address before ECDSA keys can be broken. It is not adopted.",
+    "url": "https://github.com/stacksgov/sips/pull/287"
+   }
+  ]
  },
  "whitechain": {
   "today": {
@@ -1748,8 +2118,14 @@
    "zh": "账户用的还是和以太坊一类的传统签名，也没找到公开的抗量子工作。"
   },
   "signs": {
-   "en": "Classical EVM-style signatures",
-   "zh": "和以太坊一类的传统签名"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "memecore": {
@@ -1771,8 +2147,14 @@
    "zh": "账户用的还是和以太坊一类的传统签名，也没找到公开的抗量子工作。"
   },
   "signs": {
-   "en": "Classical EVM-style signatures",
-   "zh": "和以太坊一类的传统签名"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "x-layer": {
@@ -1794,12 +2176,18 @@
    "zh": "合约能验证抗量子签名，普通账户用 ECDSA 签名。"
   },
   "signs": {
-   "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
-   "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
   },
   "when": {
    "en": "No date: OKX's CEO says post-quantum wallets can be made now, but OKX Wallet says it is still preparing them.",
    "zh": "没有日期：OKX 的 CEO 说现在就能建抗量子钱包，OKX 钱包官方号说还在准备。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "bitway": {
@@ -1821,8 +2209,18 @@
    "zh": "BTW 是 BNB Chain 和以太坊代币（ECDSA），另有自己的链；没找到抗量子工作。"
   },
   "signs": {
-   "en": "ECDSA on BNB Chain and Ethereum; classical Cosmos SDK keys on its own chain",
-   "zh": "BNB Chain 和以太坊上用 ECDSA；它自己的链用传统的 Cosmos SDK 密钥"
+   "en": "ECDSA (secp256k1), on its own chain, BNB Chain and Ethereum",
+   "zh": "ECDSA（secp256k1），自己的链、BNB Chain 和以太坊上都是"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "ECDSA（P-256）",
+    "en": "ECDSA (P-256)"
+   }
   }
  },
  "pearl": {
@@ -1844,8 +2242,14 @@
    "zh": "Pearl 主网接受 XMSS 签名的转账，但官方钱包不支持，要自备工具。"
   },
   "signs": {
-   "en": "Classical P2TR outputs, or P2MR outputs with XMSS",
-   "zh": "传统的 P2TR 输出，或用 XMSS 的 P2MR 输出"
+   "en": "Schnorr (secp256k1) on P2TR outputs; XMSS on P2MR outputs",
+   "zh": "P2TR 输出用 Schnorr（secp256k1）；P2MR 输出用 XMSS"
+  },
+  "classic": {
+   "default": {
+    "zh": "Schnorr（secp256k1）",
+    "en": "Schnorr (secp256k1)"
+   }
   }
  },
  "splendor-quantum": {
@@ -1869,7 +2273,19 @@
   "signs": {
    "en": "ML-DSA-65",
    "zh": "ML-DSA-65"
-  }
+  },
+  "calls": [
+   {
+    "date": "2026-11-13",
+    "by": {
+     "zh": "Splendor Labs",
+     "en": "Splendor Labs"
+    },
+    "zh": "宣布旧链 2691 上的 SPLD 会按 1:1 换到 Splendor Quantum，从官方桥公布那天起有 90 天。桥还没有开放；它要求持币人在此之前不要销毁或转出代币。",
+    "en": "It announced that SPLD on the old chain 2691 will move 1:1 to Splendor Quantum within 90 days of the official bridge going live. The bridge is not open; until then it asks holders not to burn or send tokens.",
+    "url": "https://splendor.org/news/splendor-quantum-migration"
+   }
+  ]
  },
  "qbit": {
   "today": {
@@ -1984,6 +2400,12 @@
   "signs": {
    "en": "secp256k1 by default; ML-DSA if you opt in",
    "zh": "默认 secp256k1；可选 ML-DSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "qorechain": {
@@ -2080,6 +2502,12 @@
   "when": {
    "en": "Target: a roadmap in January 2027.",
    "zh": "目标：2027 年 1 月公布路线图。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）或 BLS（BLS12-381）",
+    "en": "ECDSA (secp256k1) or BLS (BLS12-381)"
+   }
   }
  },
  "flare": {
@@ -2107,6 +2535,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "vechain": {
@@ -2130,6 +2564,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "aptos": {
@@ -2153,6 +2593,16 @@
   "signs": {
    "en": "Classical keys by default; SLH-DSA-SHA2-128s if you switch",
    "zh": "默认传统密钥；可换成 SLH-DSA-SHA2-128s"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1）或通行密钥（P-256）",
+    "en": "ECDSA (secp256k1) or P-256 passkeys"
+   }
   }
  },
  "provenance": {
@@ -2178,8 +2628,18 @@
    "zh": "目标：2027 年第一季度打基础，第二季度改共识，账户从第二季度起。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1)",
-   "zh": "ECDSA（secp256k1）"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "celestia": {
@@ -2201,13 +2661,35 @@
    "zh": "账户用 ECDSA 签名；ML-DSA-65 账户已合入，但没开启、没发布。"
   },
   "signs": {
-   "en": "ECDSA",
-   "zh": "ECDSA"
+   "zh": "ECDSA（secp256k1）；也接受 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "Targets: ML-DSA-65 accounts in late Q1 2027; no new ECDSA accounts from Q3 2027.",
    "zh": "目标：2027 年第一季度末上线，第三季度起不再新建 ECDSA 账户。"
-  }
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "ECDSA（P-256）",
+    "en": "ECDSA (P-256)"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-04",
+    "by": {
+     "zh": "Celestia 官方博客",
+     "en": "Celestia, on its blog"
+    },
+    "zh": "计划从 v14（2027 年第三季度）起不再新建 ECDSA 账户，并加入冻结现有 ECDSA 账户的功能；强制迁移暂不做，等有必要的指引再说。",
+    "en": "It plans to stop new ECDSA accounts from v14 (Q3 2027) and to add a way to freeze existing ones. A forced migration is put off until guidance says it is needed.",
+    "url": "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/"
+   }
+  ]
  },
  "bittorrent-chain": {
   "today": {
@@ -2230,6 +2712,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "bitcoin-sv": {
@@ -2257,6 +2745,12 @@
   "when": {
    "en": "Target: 31 March 2027, in the BSV Association's roadmap.",
    "zh": "目标：2027-03-31（BSV 协会的路线图）。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "terra-classic": {
@@ -2278,12 +2772,22 @@
    "zh": "账户用 ECDSA 签名；抗量子路线图还只是讨论。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1)",
-   "zh": "ECDSA（secp256k1）"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "No date has been given.",
    "zh": "没有给出日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "tezos": {
@@ -2311,6 +2815,12 @@
   "when": {
    "en": "If governance adopts the proposed Vienna upgrade: around 25 February 2027.",
    "zh": "若治理通过 Vienna 升级提议：约 2027-02-25。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519、ECDSA（secp256k1 或 P-256）或 BLS",
+    "en": "Ed25519, ECDSA (secp256k1 or P-256) or BLS"
+   }
   }
  },
  "sei": {
@@ -2332,9 +2842,31 @@
    "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有它的代码。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1)",
-   "zh": "ECDSA（secp256k1）"
-  }
+   "en": "ECDSA (secp256k1); Sr25519 or ECDSA (P-256) also accepted",
+   "zh": "ECDSA（secp256k1）；也接受 Sr25519 或 ECDSA（P-256）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Sr25519 或 ECDSA（P-256）",
+    "en": "Sr25519 or ECDSA (P-256)"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-07-27",
+    "by": {
+     "zh": "Sei 团队（SIP-5）",
+     "en": "The Sei team (SIP-5)"
+    },
+    "zh": "规定链上治理以后可以定一个区块：从那时起，EVM 账户不能再用传统签名发交易，没绑定抗量子密钥的账户也发不了。区块还没有定。",
+    "en": "It lets governance set a block after which EVM accounts can no longer send transactions with classical signatures; an account without a bound post-quantum key could not send any. No block is set.",
+    "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
+   }
+  ]
  },
  "plasma": {
   "today": {
@@ -2355,8 +2887,14 @@
    "zh": "文档和 GitHub 组织里都没找到抗量子工作。"
   },
   "signs": {
-   "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
-   "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "gnosis": {
@@ -2378,8 +2916,14 @@
    "zh": "没找到 Gnosis Chain 的抗量子计划；Gnosis 那个演示做的是以太坊应用。"
   },
   "signs": {
-   "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
-   "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "monad": {
@@ -2407,6 +2951,12 @@
   "when": {
    "en": "Targets: precompiles and an account testnet in January 2027, accounts in Q1, consensus in H1.",
    "zh": "目标：2027 年 1 月预编译和账户测试网，第一季度账户，上半年共识。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "ozone-chain": {
@@ -2434,6 +2984,12 @@
   "when": {
    "en": "Nothing planned for accounts; the roadmap targets channels between nodes in Q1 2027.",
    "zh": "账户没有计划；路线图的目标是 2027 年第一季度建节点通道。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "beam": {
@@ -2457,6 +3013,12 @@
   "signs": {
    "en": "ECDSA",
    "zh": "ECDSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "thorchain": {
@@ -2478,8 +3040,18 @@
    "zh": "账户和金库用传统签名；ML-DSA-65 账户还没合并。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1); vaults also use Ed25519",
-   "zh": "ECDSA（secp256k1）；金库还用 Ed25519"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519",
+   "en": "ECDSA (secp256k1); Ed25519 also accepted"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "decred": {
@@ -2501,8 +3073,18 @@
    "zh": "花费用 secp256k1 签名；只有混币用了抗量子密钥交换。"
   },
   "signs": {
-   "en": "secp256k1; Ed25519 is also accepted",
-   "zh": "secp256k1；也接受 Ed25519"
+   "zh": "ECDSA（secp256k1）；也接受 Schnorr 或 Ed25519",
+   "en": "ECDSA (secp256k1); Schnorr (secp256k1) or Ed25519 also accepted"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Schnorr（secp256k1）或 Ed25519",
+    "en": "Schnorr (secp256k1) or Ed25519"
+   }
   }
  },
  "kaia": {
@@ -2530,6 +3112,12 @@
   "when": {
    "en": "Targets: account keys on mainnet by the end of Q1 2027, consensus by the end of 2027.",
    "zh": "目标：2027 年第一季度末主网账户密钥，2027 年底共识。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "conflux": {
@@ -2557,6 +3145,12 @@
   "when": {
    "en": "Targets: contract wallets around mid-2027, hard forks within 2028, full migration by 2029.",
    "zh": "目标：2027 年年中合约钱包，2028 年内硬分叉，2029 年完成迁移。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "soon": {
@@ -2580,6 +3174,12 @@
   "signs": {
    "en": "Ed25519",
    "zh": "Ed25519"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "iota": {
@@ -2607,6 +3207,16 @@
   "when": {
    "en": "A blog post mentions a path for users in 2027.",
    "zh": "官方博客提到 2027 年给用户一条途径。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1 或 P-256）或通行密钥（P-256）",
+    "en": "ECDSA (secp256k1 or P-256) or P-256 passkeys"
+   }
   }
  },
  "arweave": {
@@ -2630,6 +3240,16 @@
   "signs": {
    "en": "RSA by default; ECDSA (secp256k1) also supported",
    "zh": "默认 RSA；也支持 ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "RSA（4096 位）",
+    "en": "RSA (4096-bit)"
+   },
+   "also": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "akash": {
@@ -2651,12 +3271,22 @@
    "zh": "Akash 只接受传统签名（secp256k1 等）；ML-DSA-65 只是草案。"
   },
   "signs": {
-   "en": "secp256k1",
-   "zh": "secp256k1"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "Targets in the draft AEP-97: a public testnet by 15 February 2027, mainnet by 31 March 2027.",
    "zh": "AEP-97 草案的目标：2027-02-15 前公开测试网，2027-03-31 前主网。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "theta": {
@@ -2680,6 +3310,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "genoryn": {
@@ -2749,6 +3385,12 @@
   "signs": {
    "en": "Standard Ethereum key pairs",
    "zh": "标准的以太坊密钥对"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "fetch-ai": {
@@ -2770,8 +3412,18 @@
    "zh": "现有网络没有公布抗量子计划；公布的计划针对主网还没上线的 ASI Chain。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1)",
-   "zh": "ECDSA（secp256k1）"
+   "zh": "ECDSA（secp256k1）；也接受 Ed25519 或 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); Ed25519 or ECDSA (P-256) also accepted"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "kite-2": {
@@ -2793,8 +3445,14 @@
    "zh": "没找到抗量子计划或代码；账户是标准的 EVM 钱包。"
   },
   "signs": {
-   "en": "EVM-compatible; Ethereum's client signs with ECDSA (secp256k1)",
-   "zh": "兼容 EVM；以太坊客户端用 ECDSA 签名（secp256k1）"
+   "zh": "ECDSA（secp256k1）",
+   "en": "ECDSA (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "kvanta5": {
@@ -2864,7 +3522,8 @@
   "signs": {
    "en": "ML-DSA-65 per the project; testnet only, not checked",
    "zh": "项目称 ML-DSA-65；仅测试网，未核实"
-  }
+  },
+  "classic": null
  },
  "retium": {
   "today": {
@@ -2887,7 +3546,8 @@
   "signs": {
    "en": "ML-DSA-44 in the SDK; no mainnet",
    "zh": "SDK 用 ML-DSA-44；没有主网"
-  }
+  },
+  "classic": null
  },
  "ritual": {
   "today": {
@@ -2910,12 +3570,22 @@
   "signs": {
    "en": "secp256k1; P-256 or secp256k1 for passkeys",
    "zh": "secp256k1；通行密钥用 P-256 或 secp256k1"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "通行密钥（P-256）",
+    "en": "P-256 passkeys"
+   }
   }
  },
  "q-bitx": {
   "today": {
-   "en": "On mainnet, the desktop and Android wallets make post-quantum (Dilithium) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-   "zh": "主网上，桌面钱包和安卓钱包生成抗量子（Dilithium）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+   "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
+   "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
   },
   "signal": {
    "en": "Watch for the node's own wallet to make post-quantum addresses by default too, and for an independent audit.",
@@ -2927,12 +3597,26 @@
   },
   "stage": 4,
   "answer": {
-   "en": "The desktop and Android wallets make Dilithium addresses; the node defaults to classical.",
-   "zh": "桌面和安卓钱包生成 Dilithium 地址；节点自带钱包默认仍是传统地址。"
+   "en": "The desktop and Android wallets make ML-DSA-65 addresses; the node defaults to classical.",
+   "zh": "桌面和安卓钱包生成 ML-DSA-65 地址；节点自带钱包默认仍是传统地址。"
   },
   "signs": {
-   "en": "Dilithium3 in the desktop and Android wallets; ECDSA by default in the node's own wallet",
-   "zh": "桌面和安卓钱包用 Dilithium3；节点自带钱包默认 ECDSA"
+   "en": "ECDSA by default in the node's own wallet; ML-DSA-65 in the desktop and Android wallets",
+   "zh": "节点自带钱包默认 ECDSA；桌面和安卓钱包用 ML-DSA-65"
+  },
+  "classic": {
+   "default": {
+    "en": "ECDSA (the node's own wallet)",
+    "zh": "ECDSA（节点自带钱包）"
+   },
+   "also": {
+    "en": "Schnorr (secp256k1)",
+    "zh": "Schnorr（secp256k1）"
+   }
+  },
+  "optional_for": {
+   "en": "the default in the desktop and Android wallets",
+   "zh": "桌面和安卓钱包默认用它"
   }
  },
  "pqch": {
@@ -2977,8 +3661,18 @@
    "zh": "抗量子账户要用节点命令行；没确认有钱包应用支持，Ledger 不支持。"
   },
   "signs": {
-   "en": "secp256k1 by default; ML-DSA-65 if you opt in",
-   "zh": "默认 secp256k1；可选 ML-DSA-65"
+   "en": "ECDSA (secp256k1) by default; ML-DSA-65 if you opt in",
+   "zh": "默认 ECDSA（secp256k1）；可选 ML-DSA-65"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "Ed25519 或 ECDSA（P-256）",
+    "en": "Ed25519 or ECDSA (P-256)"
+   }
   }
  },
  "zetaphy": {
@@ -3002,6 +3696,12 @@
   "signs": {
    "en": "secp256k1 by default; ML-DSA-44 if you opt in",
    "zh": "默认 secp256k1；可自选 ML-DSA-44"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "adi": {
@@ -3025,6 +3725,12 @@
   "signs": {
    "en": "ECDSA",
    "zh": "ECDSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "aztec": {
@@ -3052,6 +3758,12 @@
   "when": {
    "en": "Targets: Alpha V7 in Q1 2027; a fully post-quantum network by the end of 2027.",
    "zh": "目标：2027 年第一季度 Alpha V7；2027 年底前全网抗量子。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Schnorr（Aztec 自己的曲线）或 ECDSA（secp256k1 或 P-256）",
+    "en": "Schnorr (Grumpkin) or ECDSA (secp256k1 or P-256)"
+   }
   }
  },
  "quantum-bitcoin": {
@@ -3075,7 +3787,8 @@
   "signs": {
    "en": "ML-DSA-87 on a research network; no mainnet",
    "zh": "研究网络用 ML-DSA-87；没有主网"
-  }
+  },
+  "classic": null
  },
  "nimiq": {
   "today": {
@@ -3102,6 +3815,16 @@
   "when": {
    "en": "Target: hybrid signatures in 2027, the main pieces by 2029.",
    "zh": "目标：2027 年推出混合签名，2029 年前主要部分到位。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   },
+   "also": {
+    "zh": "通行密钥 P-256（ES256）",
+    "en": "P-256 passkeys (ES256)"
+   }
   }
  },
  "rime-network": {
@@ -3110,8 +3833,8 @@
    "zh": "尚无主网。公开测试网上，官方钱包默认地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名；这是钱包的默认设置，不是共识规则。"
   },
   "signs": {
-   "en": "ML-DSA-65 plus SLH-DSA on a testnet (wallet default)",
-   "zh": "测试网钱包默认：ML-DSA-65 加 SLH-DSA"
+   "en": "ML-DSA-65 plus SLH-DSA on a testnet; no mainnet",
+   "zh": "测试网用 ML-DSA-65 加 SLH-DSA；没有主网"
   },
   "signal": {
    "en": "Watch for a mainnet launch and an audit of the code.",
@@ -3125,7 +3848,8 @@
   "answer": {
    "en": "Only its public testnet accepts post-quantum signatures; there is no mainnet.",
    "zh": "只有公开测试网接受抗量子签名，还没有主网。"
-  }
+  },
+  "classic": null
  },
  "neural-engine-byte": {
   "today": {
@@ -3148,6 +3872,12 @@
   "answer": {
    "en": "You can opt in with its desktop wallet; ordinary addresses still use Ed25519.",
    "zh": "可以用它的桌面钱包启用；普通地址仍用 Ed25519。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519",
+    "en": "Ed25519"
+   }
   }
  },
  "sonic": {
@@ -3175,6 +3905,12 @@
   "when": {
    "en": "Targets: validator keys in Q1 2027; accounts later, with no date.",
    "zh": "目标：2027 年第一季度做验证者密钥；账户在之后，没有日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "neo": {
@@ -3198,6 +3934,12 @@
   "signs": {
    "en": "ECDSA (secp256r1 by default)",
    "zh": "ECDSA（默认 secp256r1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（P-256）",
+    "en": "ECDSA (P-256)"
+   }
   }
  },
  "zano": {
@@ -3225,6 +3967,16 @@
   "when": {
    "en": "Target: Gateway keys on testnet in the week of 22 December 2026.",
    "zh": "目标：2026-12-22 这一周 Gateway 密钥上测试网。"
+  },
+  "classic": {
+   "default": {
+    "zh": "CLSAG 环签名（Ed25519 曲线）",
+    "en": "CLSAG ring signatures (Ed25519 curve)"
+   },
+   "also": {
+    "zh": "旧输入的旧式环签名",
+    "en": "NLSAG ring signatures on older inputs"
+   }
   }
  },
  "mina": {
@@ -3252,7 +4004,13 @@
    "en": "Target for hashed keys: February 2027. A post-quantum signature is only under study for mid 2027.",
    "zh": "公钥哈希的目标：2027 年 2 月。抗量子签名只是在考虑中，时间约 2027 年年中。"
   },
-  "stage": 1
+  "stage": 1,
+  "classic": {
+   "default": {
+    "zh": "Schnorr（Pallas 曲线）",
+    "en": "Schnorr (Pallas curve)"
+   }
+  }
  },
  "kusama": {
   "today": {
@@ -3275,7 +4033,13 @@
    "en": "Sr25519, Ed25519 or ECDSA",
    "zh": "Sr25519、Ed25519 或 ECDSA"
   },
-  "stage": 1
+  "stage": 1,
+  "classic": {
+   "default": {
+    "zh": "Sr25519、Ed25519 或 ECDSA（secp256k1）",
+    "en": "Sr25519, Ed25519 or ECDSA (secp256k1)"
+   }
+  }
  },
  "btx": {
   "today": {
@@ -3344,7 +4108,12 @@
   "signs": {
    "en": "ML-DSA-87, per the project’s site",
    "zh": "ML-DSA-87（据项目官网）"
-  }
+  },
+  "said": {
+   "en": "ML-DSA-87",
+   "zh": "ML-DSA-87"
+  },
+  "classic": null
  },
  "blazar-bot-chain": {
   "today": {
@@ -3390,6 +4159,12 @@
   "signs": {
    "en": "Schnorr and ECDSA",
    "zh": "Schnorr 和 ECDSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "Schnorr 或 ECDSA（secp256k1）",
+    "en": "Schnorr or ECDSA (secp256k1)"
+   }
   }
  },
  "arc": {
@@ -3413,6 +4188,12 @@
   "signs": {
    "en": "ECDSA",
    "zh": "ECDSA"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "tempo": {
@@ -3440,6 +4221,16 @@
   "when": {
    "en": "Target: 12 January 2027 on mainnet for post-quantum account keys; the whole upgrade by the end of Q1 2027.",
    "zh": "目标：2027-01-12 主网启用抗量子账户密钥；2027 年第一季度末完成整个升级。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "ECDSA（P-256）或通行密钥（P-256）",
+    "en": "ECDSA (P-256) or P-256 passkeys"
+   }
   }
  },
  "iceroot": {
@@ -3463,7 +4254,8 @@
   "signs": {
    "en": "ML-DSA-65 (testnet)",
    "zh": "ML-DSA-65（测试网）"
-  }
+  },
+  "classic": null
  },
  "iotex": {
   "today": {
@@ -3486,6 +4278,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "casper": {
@@ -3509,12 +4307,18 @@
   "signs": {
    "en": "Ed25519 or ECDSA (secp256k1)",
    "zh": "Ed25519 或 ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "Ed25519 或 ECDSA（secp256k1）",
+    "en": "Ed25519 or ECDSA (secp256k1)"
+   }
   }
  },
  "syscoin": {
   "today": {
-   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA.",
-   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）里的智能账户可以要求 SLH-DSA 签名。"
+   "en": "No post-quantum signature is available on Syscoin mainnet. The code is in open pull requests and no activation height is set. Transactions use ECDSA (secp256k1). On test networks, smart accounts in Syscoin's Pali wallet can require SLH-DSA in the released version 4.0.121; code merged on 26 December for the next version drops this.",
+   "zh": "Syscoin 主网上还不能使用抗量子签名。代码还在未合并的 PR 里，启用高度未定。交易用 ECDSA（secp256k1）签名。测试网上，Pali 钱包（Syscoin 官方）已发布的 4.0.121 版里，智能账户可以要求 SLH-DSA 签名；12 月 26 日合并的下一版代码已撤掉这项。"
   },
   "signal": {
    "en": "Merge of the 6.0.0 pull request, a public testnet release and an activation height.",
@@ -3530,8 +4334,14 @@
    "zh": "Syscoin 的抗量子代码还没合并，也没启用。"
   },
   "signs": {
-   "en": "ECDSA (secp256k1)",
-   "zh": "ECDSA（secp256k1）"
+   "zh": "ECDSA 或 Schnorr（secp256k1）",
+   "en": "ECDSA or Schnorr (secp256k1)"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 Schnorr（secp256k1）",
+    "en": "ECDSA or Schnorr (secp256k1)"
+   }
   }
  },
  "firo": {
@@ -3555,7 +4365,25 @@
   "signs": {
    "en": "ECDSA (secp256k1) and Spark proofs",
    "zh": "ECDSA（secp256k1）和 Spark 证明"
-  }
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）；Spark 花费用零知识证明",
+    "en": "ECDSA (secp256k1); Spark spends use zero-knowledge proofs"
+   }
+  },
+  "calls": [
+   {
+    "date": "2026-12-21",
+    "by": {
+     "zh": "Firo 团队",
+     "en": "The Firo team"
+    },
+    "zh": "计划 2027 年第一季度末前，把 Spark 里的币经透明地址迁到新的 P-384 池；P-384 不抗量子。团队还建议留一个紧急开关，风险大时可以强制迁移。",
+    "en": "It plans to move coins in Spark through transparent addresses into a new P-384 pool by the end of Q1 2027; P-384 is not quantum-resistant. It also recommends an emergency switch that could force a migration.",
+    "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597"
+   }
+  ]
  },
  "nexa": {
   "today": {
@@ -3578,6 +4406,12 @@
   "signs": {
    "en": "Schnorr (secp256k1)",
    "zh": "Schnorr（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "Schnorr（secp256k1）",
+    "en": "Schnorr (secp256k1)"
+   }
   }
  },
  "core-dao": {
@@ -3601,6 +4435,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "qubic": {
@@ -3624,6 +4464,12 @@
   "signs": {
    "en": "SchnorrQ (FourQ)",
    "zh": "SchnorrQ（FourQ）"
+  },
+  "classic": {
+   "default": {
+    "zh": "SchnorrQ（FourQ 曲线）",
+    "en": "SchnorrQ (FourQ)"
+   }
   }
  },
  "waves": {
@@ -3651,6 +4497,16 @@
   "when": {
    "en": "No date is set for mainnet.",
    "zh": "主网没有公布日期。"
+  },
+  "classic": {
+   "default": {
+    "zh": "Curve25519 签名",
+    "en": "Curve25519 signatures"
+   },
+   "also": {
+    "zh": "以太坊式交易的 ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1) on Ethereum-style transactions"
+   }
   }
  },
  "digibyte": {
@@ -3709,7 +4565,13 @@
      }
     ]
    }
-  ]
+  ],
+  "classic": {
+   "default": {
+    "zh": "ECDSA 或 Schnorr（secp256k1）",
+    "en": "ECDSA or Schnorr (secp256k1)"
+   }
+  }
  },
  "ergo": {
   "today": {
@@ -3732,6 +4594,12 @@
   "signs": {
    "en": "Schnorr (secp256k1)",
    "zh": "Schnorr（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "Schnorr（secp256k1）",
+    "en": "Schnorr (secp256k1)"
+   }
   }
  },
  "secret-network": {
@@ -3753,12 +4621,22 @@
    "zh": "计划先给 10 个项目金库账户换抗量子密钥；主网现在还没有。"
   },
   "signs": {
-   "en": "secp256k1",
-   "zh": "secp256k1"
+   "zh": "ECDSA（secp256k1）；也接受 ECDSA（P-256）",
+   "en": "ECDSA (secp256k1); ECDSA (P-256) also accepted"
   },
   "when": {
    "en": "No mainnet date.",
    "zh": "主网日期未定。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   },
+   "also": {
+    "zh": "ECDSA（P-256）",
+    "en": "ECDSA (P-256)"
+   }
   }
  },
  "mantra": {
@@ -3782,6 +4660,12 @@
   "signs": {
    "en": "ECDSA (secp256k1)",
    "zh": "ECDSA（secp256k1）"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
   }
  },
  "lmeow": {
@@ -3806,5 +4690,41 @@
    "en": "ML-DSA-65",
    "zh": "ML-DSA-65"
   }
+ },
+ "jetsam": {
+  "today": {
+   "en": "Jetsam is post-quantum by default: a coin belongs to whoever knows a secret, and a spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+   "zh": "Jetsam 默认抗量子：谁知道一个秘密值，币就归谁；花费时带一份基于哈希的零知识证明，不用公钥签名。"
+  },
+  "signal": {
+   "en": "Watch for an independent audit of the proof system.",
+   "zh": "关注证明系统的独立审计。"
+  },
+  "action": {
+   "en": "Nothing to move: every JTM has been protected this way since the first block. Back up the wallet's master secret; the project has no recovery service.",
+   "zh": "没有需要迁移的币：从第一个区块起，JTM 都是这样保护的。请备份钱包的主秘密，项目不提供找回。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "A spend carries a hash-based proof of a secret, not a signature; the proof design is Parano1d's.",
+   "zh": "花费时附带基于哈希的秘密证明，不是签名；证明的设计来自 Parano1d。"
+  },
+  "signs": {
+   "en": "Hash-based ownership proofs, no signature",
+   "zh": "基于哈希的所有权证明，没有数字签名"
+  },
+  "classic": null,
+  "calls": [
+   {
+    "date": "2026-12-24",
+    "by": {
+     "zh": "Jetsam 开发者",
+     "en": "The Jetsam developers"
+    },
+    "en": "wJTM on Base is moving to a new contract. They say holders have nothing to do, since balances are re-created at the same addresses, and ask them not to burn old wJTM until the switch is complete.",
+    "zh": "Base 上的 wJTM 正在换新合约。他们说持币人不用操作，余额会按原地址重新发到新合约；切换完成前，请大家不要销毁旧 wJTM。",
+    "url": "https://github.com/jetsam-chain/jetsam/releases/tag/v1.7.4"
+   }
+  ]
  }
 }

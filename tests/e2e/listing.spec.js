@@ -136,13 +136,14 @@ test.describe('watchlist', () => {
     await page.goto(u(''));
     const box = page.locator('#watchlist');
     await box.scrollIntoViewIfNeeded();
+    await box.locator('> summary').click(); // 0.7.45: the list itself is a fold, and Back finds it open
     const before = await page.evaluate(() => Math.round(window.scrollY));
     const link = box.locator('.watch-n a').first();
     const href = await link.getAttribute('href');
     await link.click();
     await expect(page).toHaveURL(new RegExp(href.replace(/^\.?\//, '').replace(/\/$/, '')));
     await page.goBack();
-    await expect(page.locator('#watchlist')).toBeVisible();
+    await expect(page.locator('#watchlist .watch-n a').first()).toBeVisible();
     await page.waitForTimeout(400);
     expect(Math.abs((await page.evaluate(() => Math.round(window.scrollY))) - before)).toBeLessThan(200);
     // the language switch on a watch chain's page stays on that chain's page
@@ -159,6 +160,8 @@ test.describe('watchlist', () => {
     const box = page.locator('#watchlist');
     const total = await box.locator('.watch-i').count(), first = phone ? 4 : 11;
     test.skip(total <= first, 'every row fits');
+    await expect(box.locator('.watch-i:visible'), 'shut at first (0.7.45)').toHaveCount(0);
+    await box.locator('> summary').click();
     await expect(box.locator('.watch-i:visible')).toHaveCount(first);
     await box.locator('[data-wf]').click();
     await expect(box.locator('.watch-i:visible')).toHaveCount(total);

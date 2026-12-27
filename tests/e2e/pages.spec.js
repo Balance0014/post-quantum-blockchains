@@ -58,7 +58,7 @@ const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) 
 // a sentence that stands twice in the running text of a page (Rule C, 'Each thing said once' below)
 const repeated = (main) => {
   /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
+  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
   const zh = document.documentElement.lang.startsWith('zh');
   const seen = new Map();
   const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
@@ -586,35 +586,13 @@ test.describe('Weekly changes page', () => {
   });
 });
 
-// 12-03: with the daily patrol, a patrol issue can land on a day that already has a corrections issue. same_day_build.py builds
-// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Updates", and each issue opens at its own address
-test.describe('Changes: a patrol issue on the same day as a corrections issue', () => {
-  test('/changes/ stays "Updates" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
-    const B = `/pqb-same-day/${lang === 'zh' ? 'zh/' : ''}`;
-    if ((await request.get(B + 'changes/')).status() !== 200) {
-      expect(process.env.CI, 'CI builds the same-day site first (e2e.yml)').toBeFalsy();
-      test.skip(true, 'run python3 -B tests/e2e/same_day_build.py <serve dir> first');
-    }
-    await page.goto(B + 'changes/');
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    await expect(page.locator('#stream .upd').first()).toBeVisible();
-    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
-    const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
-    const patrol = hrefs.find((h) => /\/changes\/\d{4}-\d{2}-\d{2}-patrol\/$/.test(h));
-    expect(patrol, 'the list links the patrol issue at changes/<date>-patrol/').toBeTruthy();
-    const corr = patrol.replace(/-patrol\/$/, '/');
-    expect(hrefs, 'and the corrections issue of the same day at changes/<date>/').toContain(corr);
-    // the patrol issue's own page shows its change
-    await page.locator('section.watch details.att-fold > summary').click(); // the issue list is one fold on /changes/ (0.7.14): a reader opens it first
-    await page.locator(`section.watch a[href$="${patrol.split('/changes/')[1]}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`${patrol}$`));
-    await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
-    // the corrections issue keeps its address and its corrections
-    expect((await page.goto(corr)).status()).toBe(200);
-    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '动态' : 'Updates');
-    expect(await page.locator('.cr-g').count()).toBeGreaterThan(0);
-    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
-  });
+// 0.7.45: a record of what a release corrected in our own data is no page of the site; its old address leads to Updates
+test('an old record of corrections leads to Updates, and no page links one', async ({ page, u, lang }) => {
+  await page.goto(u('changes/2026-12-23-b/'));
+  await expect(page).toHaveURL(/\/changes\/$/);
+  await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
+  for (const path of ['changes/', 'chains/zcash/', 'about/']) { await page.goto(u(path)); expect(await page.locator('a[href*="/changes/20"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /changes\/\d{4}-\d\d-\d\d/.test(h) && !/github\.com/.test(h)))).toEqual([]); }
+  await expect(page.locator('a[href$="/tree/main/data/changes"]')).toBeVisible();
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
@@ -706,6 +684,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     test.skip(r.status() === 404, 'data/authority-timeline.json not published yet, so the page is not built');
     await page.goto(u('official/'));
     await expect(page.locator('.of-today')).toBeAttached();
+    await expect(page.locator('details.of-all'), 'closed at first').not.toHaveAttribute('open', /.*/); // 27 December: a click made by the script opened it on every visit
     await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
     // a phone draws the second timeline as a row of year buttons (0.7.25) instead of crowded points: a year opens its files
     const pt = page.locator('.of-n').last();
@@ -814,15 +793,15 @@ test.describe('Lists of X posts say each thing once', () => {
 
 test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
-    test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
+    test(`/chains/${id}/: no verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
-      await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
-      await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
+      // 0.7.45: the credit is the footer's alone
+      await expect(page.locator('main .crd')).toHaveCount(0);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      /* 0.7.30: the answer under the title is the one sentence, at every stage; 0.7.31: the card opens with the steps */
-      await expect(page.locator('.dhead .ans')).toHaveCount(1);
+      /* 0.7.45: no sentence of verdict under the title; the card opens with the steps */
+      await expect(page.locator('.dhead .ans')).toHaveCount(0);
       expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
       await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
       const facts = await page.locator('.answer').innerText();
@@ -894,7 +873,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview but offers no image to download; the share panel ends with the ID of the archived original, once (not in the hero)', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview but offers no image to download, and shows no number of ours', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
@@ -906,19 +885,7 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
     await expect(page.locator('.dhead .share-pop img:not(.embx img):not(.sp-img img)')).toHaveCount(0);
     await expect(page.locator('.dhead .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
-    await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
-    const crd = page.locator('.dhead .share-pop .crd');
-    await expect(crd).toHaveCount(1);
-    // 0.7.29 (老板 12-21, "@balance0014 … 可以不用展现"): no address, @balance0014, version or date on the page; the credit rides on what
-    // leaves (shared text, cards, the citation panel). The foot keeps the ID, which opens the original
-    await expect(crd).toHaveText(lang === 'zh' ? /^编号\s+v[\d.]+-bitcoin$/ : /^ID\s+v[\d.]+-bitcoin$/);
-    // the ID opens the original on /verify/, or the data of its version when the pictures were not kept (docs/archive.md)
-    const id = (await crd.first().locator('a').textContent()).trim();
-    await page.goto(u('verify/'));
-    await page.locator('#vf-q').fill(id);
-    await page.locator('#vf-f button[type=submit]').click();
-    await expect(page).toHaveURL(/(\/v\/[\d.]+\/#bitcoin|\/verify\/\?id=v[\d.]+-bitcoin)$/);
-    if (page.url().includes('?id=')) await expect(page.locator('#vf-a li a').first()).toHaveAttribute('href', new RegExp(`/archive/v/${id.replace(/^v|-bitcoin$/g, '')}/data/chains\\.csv$`));
+    await expect(page.locator('main .crd')).toHaveCount(0); // 0.7.45: no number of ours on the page or in its panel
   });
 
   test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
@@ -1021,9 +988,9 @@ test.describe('Warning labels', () => {
   test('Raqcoin reads like every other coin: no line, label or colour of its own; the old set in the signature table; the old view address opens its page', async ({ page, u }) => {
     await page.goto(u('chains/raqcoin/'));
     await expect(page.locator('.answer .risk, .answer .facts-note, .answer .lims, .list-notes, .nteam, #watch-note')).toHaveCount(0);
-    // the one exception: why an old address should move, said once, in the slot on what holders can do
-    await expect(page.locator('#ha-act')).toContainText(/broken in 2022|2022\s*年已被攻破/);
-    const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-act').remove(); return document.querySelector('.dhead').textContent + a.textContent; }); // the slot stands first on a phone, so it is taken out, not cut from the text
+    // beside the signatures in use, once: the old keys, that they are broken, and that the chain still accepts them
+    await expect(page.locator('#ha-sig')).toContainText(/broken in 2022|2022\s*年已被公开攻破/);
+    const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-sig').remove(); return document.querySelector('.dhead').textContent + a.textContent; });
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
     await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
     await openEverything(page);
@@ -1045,18 +1012,6 @@ test.describe('Warning labels', () => {
     const cells = await page.locator('#tbody tr.row td.c-chain').evaluateAll((es) => es.map((e) => ({ id: e.parentNode.dataset.id, own: [...e.querySelectorAll('span')].map((x) => x.classList[0]).filter((k) => !['cic', 'nmr', 'nmt', 'sub', 'newb', 'rk', 'sdot', 'term'].includes(k)) })));
     expect(cells.length).toBeGreaterThan(90);
     expect(cells.filter((x) => x.own.length)).toEqual([]);
-  });
-  test('The native-chain card on the home page: four chains on a phone, one per row, with a link to all; from 641px every chain it names, side by side', { tag: '@fit' }, async ({ page, u }) => {
-    await page.goto(u(''));
-    const li = page.locator('.en-nat .en-l li');
-    const n = await li.count();
-    expect(n).toBeGreaterThanOrEqual(8);
-    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'shown').toBe(await page.evaluate(() => innerWidth <= 640) ? 4 : n);
-    await expect(page.locator('.en-nat .en-go')).toBeVisible();
-    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].filter((e) => e.offsetHeight).map((e) => e.getBoundingClientRect().width) }));
-    // 0.7.29 (12-22 review B2): each chain's recent line is shown whole, so a phone gives each chain the full row; a wider screen sets them side by side
-    const narrow = await page.evaluate(() => innerWidth <= 640);
-    for (const x of w.li) if (narrow) expect(x, 'each chain takes the row').toBeGreaterThan(w.ul * 0.95); else expect(x, 'chains side by side').toBeLessThan(w.ul * 0.6);
   });
   test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
     await page.goto(u('?shot=1'));
@@ -1119,7 +1074,9 @@ test.describe('Chain timelines', () => {
       const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
       const texts = await rows.locator('.txt').allTextContents();
       for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于\s\d/i);
-      const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
+      // 0.7.45: what stands under the next step (an official call with its date and source) is not said again as a row
+      const above = await page.locator('#ha-next .calls a[href]').evaluateAll((as) => as.map((x) => x.getAttribute('href')));
+      const dates = ms.filter((m) => m.verified !== false && m.date && !above.includes(m.source_url)).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
       // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
       expect(await rows.count(), id).toBe(dates.length);
@@ -1133,17 +1090,17 @@ test.describe('Chain timelines', () => {
     }
   });
 
-  test('At most six rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
+  test('At most four rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
     const n = await rows.count();
-    test.skip(n <= 6, 'needs a chain with more than six rows');
-    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    test.skip(n <= 4, 'needs a chain with more than four rows');
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(4);
     const b = page.locator('#d-prog .tl-more button');
     await b.click();
     await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(n);
     await b.click();
-    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(4);
   });
 
   test('The timeline leads with its latest event, without a duplicate summary', async ({ page, u }) => {
@@ -1157,11 +1114,11 @@ test.describe('Chain timelines', () => {
     }
   });
 
-  test('A row has one type label; a status that repeats it is not written', async ({ page, u }) => {
+  test('A row is one sentence and its source; its kind and status open under it, and a status that repeats the kind is not written', async ({ page, u }) => {
     for (const id of ['bitcoin', 'ethereum', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => li.querySelectorAll('.ttag').length !== 1
-        || /^(Status|状态)[:：]\s*(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test((li.querySelector('.l2') || {}).textContent || '')).map((li) => li.textContent.slice(0, 80)));
+      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => { const d = li.querySelector('.tl-d'), t = d ? d.textContent : '';
+        return !li.querySelector('.txt').textContent.trim() || d && (d.open || /(Status: |状态：)(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test(t)); }).map((li) => li.textContent.slice(0, 80)));
       expect(bad, id).toEqual([]);
     }
   });
@@ -1186,10 +1143,9 @@ test.describe('Dates', () => {
   test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const ans = await page.locator('.dhead .ans').innerText(), meta = await page.locator('.dhead .meta').innerText();
-      expect(ans, `${id}: the check date`).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2}\s核对：/ : /, checked \d{1,2} \w{3} \d{4}:/);
-      expect(meta, `${id}: the date is said once`).not.toMatch(/\d{4}/);
-      expect(ans + meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
+      const meta = await page.locator('.dhead .meta').innerText();
+      expect(meta.match(lang === 'zh' ? /\d{4}-\d{2}-\d{2}/g : /\d{1,2} \w{3} \d{4}/g), `${id}: the check date, once`).toHaveLength(1);
+      expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
     await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
@@ -1198,8 +1154,8 @@ test.describe('Dates', () => {
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    // 0.7.30: the date is in the answer, once; its definition lists each part's own date
-    const day = page.locator('.dhead .ans .term').filter({ hasText: /^(checked \d|\d{4}-\d{2}-\d{2}\s核对)/ });
+    // the date is beside the stage, once; its definition lists each part's own date
+    const day = page.locator('.dhead .chk .term');
     await expect(day).toHaveCount(1);
     await expect(day).toHaveAttribute('data-def', /(Network and code data|网络和代码数据)[:：]/);
   });

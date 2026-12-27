@@ -11,7 +11,7 @@ test('every expand/collapse is the one component: its chevron, no browser triang
   const seen = new Set();
   for (const p of FOLD_PAGES) {
     await page.goto(u(p));
-    const rows = await page.evaluate(() => [...document.querySelectorAll('details:not(.menu):not(.att-menu) > summary:not(.att-ev summary)')].filter((s) => s.getClientRects().length).map((s) => {
+    const rows = await page.evaluate(() => [...document.querySelectorAll('details:not(.menu):not(.att-menu) > summary:not(.att-ev summary, .tl-d > summary)')].filter((s) => s.getClientRects().length).map((s) => {
       const cs = getComputedStyle(s);
       return { cls: s.parentElement.className, dsc: s.parentElement.classList.contains('dsc'), chev: !!s.querySelector(':scope > .chev'), list: cs.listStyleType, display: cs.display, h: s.getBoundingClientRect().height, fs: cs.fontSize, fw: cs.fontWeight };
     }));
@@ -24,6 +24,11 @@ test('every expand/collapse is the one component: its chevron, no browser triang
     }
   }
   expect([...seen].length, [...seen].join(' ')).toBe(1);
+  // 0.7.45: under a row of a chain's record the fold is the chevron alone, at the end of its sentence; what a finger meets is 44 px
+  await page.goto(u('chains/bitcoin/'));
+  const marks = await page.locator('.tl-d > summary').evaluateAll((all) => all.filter((s) => s.getClientRects().length).map((s) => [!!s.querySelector(':scope > .chev'), getComputedStyle(s).listStyleType, s.getBoundingClientRect().height - 2 * parseFloat(getComputedStyle(s, '::after').top) >= 43.5].join()));
+  expect(marks.length).toBeGreaterThan(1);
+  expect([...new Set(marks)]).toEqual(['true,none,true']);
   // 0.7.31: a peak on /attention/ is a row of a list that opens where it stands; it carries the same chevron, no triangle, and is as tall as a finger needs
   await page.goto(u('attention/'));
   const peaks = await page.locator('.att-ev summary').evaluateAll((all) => all.map((s) => [!!s.querySelector(':scope > .chev'), getComputedStyle(s).listStyleType, s.getBoundingClientRect().height >= 43.5].join()));
@@ -138,10 +143,8 @@ test('/compare/ names the chains picked in the tab title and the description', a
   await expect(page).not.toHaveTitle(lang === 'zh' ? /以太坊、/ : /Ethereum, /);
 });
 
-test('/changes/: each correction is under an h3, and the page writes its dates one way', async ({ page, u, lang }) => {
+test('/changes/: the page writes its dates one way', async ({ page, u, lang }) => {
   await page.goto(u('changes/'));
-  expect(await page.locator('.cr-g h2').count()).toBe(0);
-  expect(await page.locator('.cr-g h3').count()).toBeGreaterThan(0);
   const days = await page.locator('.rel-days .rel-d').allInnerTexts();
   for (const d of days) expect(d.trim(), d).toMatch(lang === 'zh' ? /^(事情发生：)?(\d{4}-\d{2}(-\d{2})?|出处没写日期|没有新动作)$/ : /^(Happened: )?((\d{1,2} )?[A-Z][a-z]{2} \d{4}|No date given|No new step)$/);
 });

@@ -1,11 +1,12 @@
 // the per-chain "Signature algorithms" table (sig_sets): Raqcoin's six configurations plus legacy and mixed, no sideways page scroll
-const { test, expect } = require('./helpers');
+const { test, expect, openEverything } = require('./helpers');
 
 test.describe('Signature algorithms', () => {
   test('Raqcoin lists every configuration and the page does not scroll sideways', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const rows = page.locator('table.sigtab tbody tr.sig-r');
     await expect(rows).toHaveCount(8);
+    await openEverything(page); // 0.7.45: the table stands in a fold
     const t = await page.locator(".sigs").first().innerText();
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
@@ -15,7 +16,7 @@ test.describe('Signature algorithms', () => {
   test('one table of six columns: no overflow at 390 and 1024, no clipped cell, a visible label on every phone cell, the legacy row last, in the same style as the others', async ({ page, u }) => {
     for (const w of [390, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto(u('chains/raqcoin/'));
+      await page.goto(u('chains/raqcoin/')); await openEverything(page);
       const r = await page.evaluate(() => {
         const t = document.querySelector('table.sigtab'), box = t.closest('.sigs').getBoundingClientRect();
         const rows = [...t.querySelectorAll('tr.sig-r')];
@@ -36,9 +37,17 @@ test.describe('Signature algorithms', () => {
   });
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
-    const sum = await page.locator('.sigs-sum').innerText();
-    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用7个参数集都是非标准参数，没有已公开的攻击。$/ : /Default: Rainbow\. All 7 current parameter sets are non-standard; none has a published break\.$/);
+    const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
+    expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow 1 级（16,72,8,48）/ : /Default Rainbow level 1 \(16,72,8,48\)/);
+    expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\).*2022/ : /Old keys Rainbow\(16,32,32,32\), publicly broken in 2022/);
+    expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /non-standard parameters; no published break of these parameter sets found/);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
+  });
+  test('a selected scheme whose parameter set the project has not named is called selected, not non-standard', async ({ page, u, lang }) => {
+    await page.goto(u('chains/mantle/')); // proposes FN-DSA (FIPS 206, in development) without naming a set
+    const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
+    expect(sum).toMatch(lang === 'zh' ? /FN-DSA ?（参数没写明） ?：FIPS 206 制定中/ : /FN-DSA \([^)]*\): FIPS 206 /);
+    expect(sum).not.toContain(lang === 'zh' ? '非标准参数' : 'on-standard parameters');
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
     await page.goto(u('chains/litecoin/'));
@@ -47,18 +56,20 @@ test.describe('Signature algorithms', () => {
 });
 
 test('pre-standard versions are named as such, with the exact FIPS number only on ML-DSA and SLH-DSA rows', async ({ page, u, lang }) => {
-  await page.goto(u('chains/cellframe/'));
+  await page.goto(u('chains/cellframe/')); await openEverything(page);
   const t = await page.locator(".sigs").first().innerText();
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第2轮）' : 'Pre-standard(round2)');
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第3轮）' : 'Pre-standard(round3)');
   expect(t).not.toContain('FIPS 204/205');
-  expect(t).not.toContain(lang === 'zh' ? '非标准参数' : 'Non-standard parameters');
-  expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '现用的3个参数集都是标准前版本，与NIST正式标准不兼容' : 'All3currentparametersetsarepre-standardversions');
-  await page.goto(u('chains/dogecoin/'));
+  // the three older schemes the node still accepts were never standard drafts of today's names: their rows, the last three, say so; no row above them does
+  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => x.includes(lang === 'zh' ? '非标准参数' : 'Non-standard parameters'));
+  expect(own).toEqual([false, false, false, false, true, true, true]);
+  expect((await page.locator('#ha-sig').innerText()).replace(/\s+/g, '')).toMatch(lang === 'zh' ? /Dilithium、Falcon、SPHINCS\+：标准前版本/ : /Dilithium,Falcon,SPHINCS\+:pre-standardversions?/i);
+  await page.goto(u('chains/dogecoin/')); await openEverything(page);
   expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });
 
-test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ lang }) => {
+test('every chain with sig_sets shows its table (or the one line when the list is empty), and its lines at the top say no more than the table', async ({ lang }) => {
   // the built HTML on disk, no browser: 96 pages in a browser ran past 90 s on a phone engine
   test.setTimeout(240_000);
   const fs = require('fs'), path = require('path');
@@ -70,23 +81,25 @@ test('every chain with sig_sets shows its table (or the one line when the list i
   expect(ids.length).toBeGreaterThan(20);
   for (const [id, n, notLive] of ids) {
     const html = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8');
-    const sumM = html.match(/<p class="sigs-sum"[^>]*>([\s\S]*?)<\/p>/);
-    expect(sumM, `${id}: no status sentence`).toBeTruthy();
-    const sum = text(sumM[1]);
+    // 0.7.45: the sentence under the table is gone; what it said stands in the lines at the top (#ha-sig) and, where there is nothing to describe, in the fold
+    const line = text((html.match(/<section[^>]*id="ha-sig"[\s\S]*?<\/section>/) || [''])[0]), all = text(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+    expect(line, `${id}: no signature lines`).toBeTruthy();
     if (n === 0) {
       // 0.7.29: no post-quantum signature to describe (Nimiq has none, Ozone Chain only claims one), so the one line says so, and the
       // section offers no share (a share of "0 parameter sets" said a standard and break status, and linked to a page never built)
-      expect(sum, id).toContain(lang === 'zh' ? '未找到可核实的抗量子签名实现' : 'No verifiable post-quantum signature implementation found');
+      expect(all, id).toContain(lang === 'zh' ? '未找到可核实的抗量子签名实现' : 'No verifiable post-quantum signature implementation found');
       expect(html.includes('id="sh-sec-d-sigs"'), `${id}: no share of an empty signature section`).toBe(false);
       continue;
     }
-    expect(text((html.match(/<h3[^>]*id="d-sigs"[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || ''), id).toBe(lang === 'zh' ? '签名算法明细' : 'Signature algorithms');
+expect(html.includes('id="d-sigs"'), id).toBe(true);
     expect(/class="[^"]*\bsigtab\b/.test(html), `${id}: no table`).toBe(true);
     const rows = [...html.matchAll(/<tr class="sig-r[^"]*"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1])));
     expect(rows.length, id).toBe(n);
-    if (notLive) expect(sum, id).toContain(claims.includes(id) ? (lang === 'zh' ? '项目称主网已启用，我们尚未核实' : 'Reported live on mainnet; not confirmed by us') : lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
-    if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
-    expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
+    if (notLive) { // nothing of it on mainnet: the lines do not say it is, and a project's own claim is called one
+      expect(line, `${id}: not on mainnet`).not.toMatch(lang === 'zh' ? /(默认|可选) ?(ML-DSA|SLH-DSA|Falcon|XMSS)/ : /(Default|Optional) (ML-DSA|SLH-DSA|Falcon|XMSS)/);
+      if (claims.includes(id)) expect(all, id).toMatch(lang === 'zh' ? /称主网[^。]{0,40}[，；]我们还没有核实/ : /not (yet )?(been )?(confirmed|verified)/);
+    }
+    if (!/没有数字签名|no digital signature/.test(line)) expect(line, `${id}: whether an attack is published`).toMatch(lang === 'zh' ? /公开的?攻击|被公开攻破/ : /published (attack|break)|publicly broken/);
     // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
     for (const r of rows) {
       const t = r[3] || '';
@@ -107,22 +120,18 @@ test('no rendered chain page says "204/205": each standard is named on its own',
   for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
 });
 
-test('Mochimo shows its algorithm summary and its progress list', async ({ page, u }) => {
+test('Mochimo: its signature on the page, its table in the fold, its progress and what the project says on X', async ({ page, u, lang }) => {
   await page.goto(u('chains/mochimo/'));
-  await expect(page.locator('#d-algo .algo-fact')).toHaveCount(4);
+  await expect(page.locator('#ha-sig')).toContainText('WOTS+');
+  await expect(page.locator('#d-algo table.sigtab')).toBeHidden();
+  await page.locator('#d-algo details > summary').first().click();
   await expect(page.locator('#d-algo table.sigtab')).toBeVisible();
-  const details = page.locator('#d-algo .algo-details');
-  await expect(details.locator('.algo-field-list')).toBeHidden();
-  await details.locator('summary').click();
-  await expect(details.locator('.algo-field-list')).toBeVisible();
-  const progress = page.locator('#d-prog .progress-body');
+  await expect(page.locator('#d-algo')).toContainText(lang === 'zh' ? '签名方案' : 'Signature scheme');
+  const progress = page.locator('#d-prog');
   await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
   await expect(progress.locator('.timeline .body a').first()).toBeVisible();
-  await expect(progress.locator('.prog-watch .progress-context')).toBeVisible();
   await expect(progress.locator('.xtalk')).toBeHidden();
-  await progress.locator('.prog-x summary').click();
+  await progress.locator('.prog-x summary').first().click();
   await expect(progress.locator('.xtalk a[href*="/status/"]').first()).toBeVisible();
-  const share = page.locator('#sh-sec-d-prog');
-  await expect(share).toHaveAttribute('data-t', /\$MCM/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });

@@ -51,9 +51,9 @@ class SignatureRows(unittest.TestCase):
             for part in r['text']['en'].split('. ')[0].split(': ', 1)[1].split('; '):
                 bits = part.split(' · ')
                 self.assertEqual(len(bits), 3, part)
-                self.assertRegex(bits[2], r'^((?:in the README )?since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
+                self.assertRegex(bits[2], r'^((?:in the (?:README|code) )?since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
             for part in r['text']['zh'].split('。')[0].split('：', 1)[1].split('；'):
-                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档)?)?|20\d\d 年第.季度起|日期没找到)$')
+                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档|在代码中)?)?|20\d\d 年第.季度起|日期没找到)$')
 
     def test_a_day_is_a_start_not_something_else(self):
         v = {'timeline': [{'date': '2026-02-03', 'en': 'New rules from block 3,426,263.'}], 'since': {'date': '2020-01-01'}}
@@ -140,7 +140,7 @@ class TheTable(unittest.TestCase):
         """The lists under /view/ show that column for every chain at stage 0 or 3 to 5; stages 1 and 2 have a table of their own there."""
         shown = {}
         for p in [self.site / 'zh/index.html', *(self.site / 'zh/view').glob('*/index.html')]:
-            for k, d in re.findall(r'<tr class="row" data-id="([\w-]+)">(?:(?!</tr>).)*?<td class="c-latest"><div class="latest[^"]*"><span class="d">(?:<span class="lk">[^<]*</span>)?([\d-]+)', p.read_text(encoding='utf-8'), re.S):
+            for k, d in re.findall(r'<tr class="row" data-id="([\w-]+)">(?:(?!</tr>).)*?<td class="c-latest"><div class="latest[^"]*">(?:<span class="dl">(?:[^<]|<span[^>]*>[^<]*</span>)*</span>)?<span class="d">([\d-]+)', p.read_text(encoding='utf-8'), re.S):
                 shown.setdefault(k, set()).add(d)
         self.assertGreater(len(shown), 90)
         self.assertEqual({k: {self.rows[k]['latest_milestone']} for k in shown}, shown)

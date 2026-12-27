@@ -77,97 +77,47 @@ class SearchAnswers(unittest.TestCase):
         cls.use = n[4] + n[5]
 
     # --- the home page ---
-    def test_home_answer_is_visible_and_the_faq_says_the_same(self):
-        for lang, pre in LANGS:
-            with self.subTest(lang=lang):
-                page = read(self.site, pre.rstrip('/'))
-                faqs = [b for b in blocks(page) if b['@type'] == 'FAQPage']
-                self.assertEqual(len(faqs), 1)
-                (q,) = faqs[0]['mainEntity']
-                block = re.search(r'<div class="fig hq-ans">.*?</section>', page, re.S).group(0)
-                self.assertEqual(text_of(re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S).group(1)), q['name'])
-                self.assertEqual(shown_lines(block.split('</h2>')[1].split('<p class="hq-go">')[0], lang, tight=True), q['acceptedAnswer']['text'])
-                self.assertEqual(faqs[0]['dateModified'], self.asof)
-                self.assertEqual(q['name'], 'How many major chains offer post-quantum signatures today?' if lang == 'en' else '主流链里，今天有几条能用抗量子签名？')
-                self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
-
-    def test_home_answer_numbers_equal_the_data(self):
-        """0.7.28 (老板 12-21 "做减法"): the home card, and so its FAQ, is the one sentence and the names; the all-chains count, where
-        Bitcoin and Ethereum stand and the date are in the full answer, which llms.txt keeps (checked here) and the answer page gives."""
+    def test_the_full_answer_s_numbers_equal_the_data(self):
+        """The full answer, which llms.txt keeps (checked here) and the answer page gives; the home page says it in its charts."""
         views = B.site_views()[4]
         major = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])
         usable = [v for v in major if v['stage'] >= 4]
         llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
-        for lang, pre in LANGS:
-            card = next(b for b in blocks(read(self.site, pre.rstrip('/'))) if b['@type'] == 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']
-            nm = lambda v: v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
-            with self.subTest(lang=lang):
-                for v in usable:
-                    self.assertIn(nm(v), card)
-                self.assertNotIn('Counting all' if lang == 'en' else '全部', card, 'the home card is one sentence and the names')
-                if lang == 'en':
-                    self.assertTrue(card.startswith(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:'), card)
-                else:
-                    self.assertTrue(card.startswith(f'需要升级的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：'), card)
-                    continue  # llms.txt is English
-                a = next(x for x in llms.split('\n') if x.startswith('- How many major chains offer post-quantum signatures today? '))
-                self.assertIn(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:', a)
-                self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
-                self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
-                for v in usable:
-                    self.assertIn(nm(v), a)
-                for v in major[:2]:
-                    self.assertIn(f'stage {v["stage"]}', a)
-                    self.assertIn(nm(v), a)
+        nm = lambda v: v['name']
+        a = next(x for x in llms.split('\n') if x.startswith('- How many major chains offer post-quantum signatures today? '))
+        self.assertIn(f'Of the {len(major)} major chains that need upgrading, {len(usable)} offer post-quantum signatures on mainnet:', a)
+        self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
+        self.assertIn(f'Data as of {B.say_date(self.asof, "en")}.', a)
+        for v in usable:
+            self.assertIn(nm(v), a)
+        for v in major[:2]:
+            self.assertIn(f'stage {v["stage"]}', a)
+            self.assertIn(nm(v), a)
 
     def test_home_answer_stays_inside_the_size_limit(self):
         subprocess.run([sys.executable, '-B', str(ROOT / 'tests/test_page_size.py'), str(self.site)], check=True, stdout=subprocess.DEVNULL)
 
     # --- the chain pages ---
-    def test_chain_faq_answers_the_searchers_question_with_facts(self):
+    def test_chain_faq_states_facts(self):
         for c in self.chains:
             for lang, pre in LANGS:
                 with self.subTest(chain=c['id'], lang=lang):
-                    page = read(self.site, f"{pre}chains/{c['id']}")
-                    qs = next(b for b in blocks(page) if b['@type'] == 'FAQPage')['mainEntity']
-                    if lang == 'zh':  # 0.7.30: not asked in Chinese; the page does not use the word 安全 for it
-                        self.assertFalse([q for q in qs if '安全' in q['name'] + q['acceptedAnswer']['text']])
-                        continue
-                    q, = [q for q in qs if 'quantum safe?' in q['name']]
-                    nm = c['name']
-                    # a long name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
-                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?'))
-                    a = q['acceptedAnswer']['text']
-                    self.assertIn(a, shown_lines(re.search(r'<h2>' + re.escape(q['name']) + r'</h2>\s*<div class="hs-b">(.*?)</div>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang, tight=True))
-                    if c['stage']:  # stage 0 says that no public plan has been found instead
-                        self.assertRegex(a, rf"stage (?:stays at )?{c['stage']} ?\(|stage {c['stage']}\b")
-                    else:
-                        self.assertIn('no public plan found', a)
-                    # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
-                    self.assertEqual(B.banned_words(a), [], a)
-                    self.assertNotRegex(a.replace("not a security rating", '').replace('不是安全评级', ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
+                    qs = next(b for b in blocks(read(self.site, f"{pre}chains/{c['id']}")) if b['@type'] == 'FAQPage')['mainEntity']
+                    first = qs[0]['acceptedAnswer']['text']
+                    self.assertRegex(first, rf"[Ss]tage {c['stage']}\b" if lang == 'en' else rf"第 {c['stage']} 阶段")
+                    for q in qs:
+                        self.assertEqual(B.banned_words(q['acceptedAnswer']['text']), [])
+                        self.assertNotRegex(q['name'] + q['acceptedAnswer']['text'], r'(?i)\b(safe|secure|insecure|unsafe)\b|安全')
 
-    def test_a_chain_whose_contracts_check_such_signatures_speaks_of_ordinary_transfers(self):
-        # Stellar, 12-22: a contract account's transfer on mainnet already carries an ML-DSA-87 signature
-        page = shown(read(self.site, 'chains/stellar'))
-        self.assertIn("Ordinary transfers on Stellar's mainnet have no post-quantum signature yet", page)
-        self.assertNotIn("No post-quantum signature on Stellar's mainnet", page)
-
-    def test_a_chain_that_says_it_is_live_and_could_not_be_confirmed_gets_neither_yes_nor_no(self):
-        # Canton, 12-26: the first sentence said "reports it live", this answer said its mainnet has none
-        page = shown(read(self.site, 'chains/canton-network'))
-        self.assertIn('Canton reports post-quantum signatures live on mainnet since 19 Dec 2026.', page)
-        self.assertIn('We could not confirm it, so the stage stays at 1 (Research).', page)
-        self.assertNotIn("Ordinary transfers on Canton Network's mainnet have no", page)
+    def test_a_chain_that_says_it_is_live_and_could_not_be_confirmed_says_so(self):
+        # Canton, 12-26: its team reports it live since 19 December and no open interface shows it
+        self.assertRegex(shown(read(self.site, 'chains/canton-network')), 'no open interface shows whether it ran')
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
-        self.assertIn("No post-quantum signature on Bitcoin's mainnet yet (stage 2, Proposal). A record of what is live, not a security rating.", shown_lines(re.search(r'<h2>Is Bitcoin quantum safe\?</h2>\s*<div class="hs-b">(.*?)</div>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
         self.assertIn('Coins with exposed public keys', en)
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
-        zh = shown(read(self.site, 'zh/chains/bitcoin'))
-        self.assertIn('还不能', zh)
-        self.assertNotIn('量子安全吗', zh)
+        self.assertNotIn('量子安全吗', shown(read(self.site, 'zh/chains/bitcoin')))
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:
@@ -176,19 +126,18 @@ class SearchAnswers(unittest.TestCase):
             self.assertEqual(len(re.findall(r'name="description"', page)), 1)
 
     def test_chain_snippets_answer_the_query_with_the_fact_and_its_date(self):
-        """0.7.30: the title is the question people type, in one pattern for every chain, with the answer and the month
-        (tests/test_chain_answer.py); the description opens with the page's own answer and the day it was checked."""
+        """0.7.45: the title states the stage; the description opens with the stage and the day it was checked, then names the signatures the page
+        shows (tests/test_chain_answer.py reads every chain)."""
         for cid in ('solana', 'bnb-chain', 'xrp-ledger', 'zcash'):
             for lang, pre in LANGS:
                 page = read(self.site, f'{pre}chains/{cid}')
                 title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
                 desc = meta(page, 'description')
-                text = shown(page)
-                claim = re.split(r'(?<=\d) ?: |核对 ?：', text_of(re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)), maxsplit=1)[1].strip()
-                self.assertIn(claim, desc, f'{cid} {lang}: the description gives the page\'s first sentence: {desc}')
+                stage = re.search(r'<header class="dhead.*?class="badge[^"]*\bs([0-5])\b', page, re.S).group(1)
+                for t in (title, desc):
+                    self.assertIn(f'阶段 {stage}' if lang == 'zh' and t is title else f'第 {stage} 阶段' if lang == 'zh' else f'stage {stage}', t)
                 self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
                 self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')
-                self.assertIn(claim, text)
                 if lang == 'zh':
                     self.assertFalse(re.search(r'[A-Za-z]{4,} (?:is|of) ', desc.replace('BNB Chain', '').replace('XRP Ledger', '')), desc)
 

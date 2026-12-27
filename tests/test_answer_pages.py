@@ -98,7 +98,7 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对日期 ' + self.day(slug)), pd.group(1))
+                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对于 ' + self.day(slug)), pd.group(1))
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 
     def test_structured_data(self):
@@ -156,12 +156,12 @@ class AnswerPages(unittest.TestCase):
                             old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
                             for k, w in old.items():
                                 self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
-                # 0.7.32: the coins most readers hold open the page, by market cap, each with the word its own page answers with
+                # 0.7.32: the coins most readers hold open the page, by market cap, each with the stage its own page has
                 top = sorted((c for c in self.chains if c.get('mcap_rank')), key=lambda c: c['mcap_rank'])[:B.LARGEST]
                 items = self.section_items(h, 'largest')
                 self.assertEqual([re.search(r'/chains/([a-z0-9-]+)/', li)[1] for li in items], [c['id'] for c in top])
                 for c, li in zip(top, items):
-                    self.assertIn(ANS.WORDS[ANS.verdict(c['stage'], 'broken' in c['algo_chips'])][lang], text_of(li), c['id'])
+                    self.assertIn(str(c['stage']), text_of(li), c['id'])
                 self.assertLess(h.index('id="largest"'), h.index('id="default"'))
                 # the bar: the same three groups, one number each, together the chains with these signatures on mainnet
                 parts = re.findall(r'<a href="#([a-z-]+)" class="p\d" style="flex-grow:(\d+)"><b>(\d+)</b>', h)
@@ -234,7 +234,8 @@ class AnswerPages(unittest.TestCase):
                     for li in items:
                         self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
                 qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
-                self.assertIn('Compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
+                why = next(r['conformance'][lang] for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if c['id'] == 'q-bitx' for r in c['sig_sets'] if r.get('conformance'))
+                self.assertIn(why.lower(), text_of(qb).lower(), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
                     li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')

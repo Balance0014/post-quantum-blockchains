@@ -166,7 +166,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .callout.warn,.stale{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 .stale{margin:0;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);font-size:var(--t-md);border:1px solid}
 /* definitions: every label explains itself on hover, focus or tap */
-.zh-keep{white-space:nowrap}
+.zh-keep{white-space:nowrap}.bar-dye{position:fixed;left:0;right:0;height:16px;z-index:999;background:var(--bg);pointer-events:none}
 .term{border-bottom:1px dotted color-mix(in srgb,currentColor 55%,transparent);cursor:help}
 :is(h1,h2,h3) .term.nb{white-space:nowrap} /* a short defined term in a heading is never split */
 @media (max-width:640px){:is(h1,h2,h3) .term.nb{white-space:normal}} /* phones: wrap rather than widen the page */
@@ -213,19 +213,15 @@ nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{co
 .news{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
 .news-h{display:flex;align-items:center;gap:6px;padding:11px 16px 10px;border-bottom:1px solid var(--line)}
 .news-h h2{margin:0;font-size:var(--t-base);font-weight:600;line-height:1.5}.news-go{margin-left:auto;font-size:var(--t-sm);color:var(--accent-ink);text-decoration:none;white-space:nowrap}
-.news-p{font-size:var(--t-sm);margin-left:8px;opacity:0}.news-p:focus-visible,.news-p[aria-pressed="true"]{opacity:1}@media (hover:hover){.news:hover .news-p{opacity:1}}
-.news-w{position:relative;height:216px;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
-.news-l{list-style:none;margin:0;padding:0}.news-l li + li{border-top:1px solid var(--line)}.news-l .on{background:color-mix(in srgb,var(--accent-ink) 9%,transparent)}
+.news-l{list-style:none;margin:0;padding:0}.news-l li + li{border-top:1px solid var(--line)}
 .news-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 16px 9px 44px;color:inherit;text-decoration:none}.news-a:focus-visible{outline-offset:-3px}
 .news-n{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;min-width:0;font-weight:600;font-size:var(--t-md);color:var(--ink)}.news-n .chl{min-width:0}.news-n .cic{margin-left:-28px;margin-right:4px}.news-n .upd-k{padding:0 8px;font-size:var(--t-xs);font-weight:500}
 .news-a time{min-width:4em;text-align:right;font-size:var(--t-xs);line-height:21px;color:var(--ink-3);white-space:nowrap}
-.news-t,.news-ck{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.news-ck{white-space:nowrap;text-overflow:ellipsis}.news-ck b{font-weight:600;color:var(--accent-ink)}
-@media (prefers-reduced-motion:reduce){.news-w{overflow-y:auto}.news-p{display:none}}
+.news-t{grid-column:1/-1;overflow:hidden;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}.news-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 @media (min-width:1000px){#overview{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px}#overview>*{align-self:start}}
-/* 0.7.44: where the card is one line wide (a phone) it holds the newest entry alone and stands still, with the way to the rest beside its name: it turned a page every 4.5 s, and "Pause" could not be seen there */
-@media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}.news-p,.news-l li:not(:first-child){display:none}
-  .news-w{height:auto;-webkit-mask:none;mask:none}.news-l .on{background:none}
-  .news-a{gap:2px 8px;padding:0 12px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-ck{display:none}.news-a time{min-width:0}}
+/* on a phone the way to the rest stands beside the card's name */
+@media (max-width:999px){.news{border-radius:var(--r-lg)}.news-h{padding:0 12px;border:0}.news-go{display:flex;align-items:center;gap:4px;min-height:44px}
+  .news-a{gap:2px 8px;padding:10px 12px}.news-n{flex-wrap:nowrap}.news-n .cic{margin:0 4px 0 0}.news-a time{min-width:0}}
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -645,27 +641,20 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .wy-d{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--ink-3);margin-inline-end:4px;white-space:nowrap}
 .wy-here{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-xs);line-height:20px;white-space:nowrap}
 .wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
-.wy-a{white-space:nowrap}
+.wy-a{white-space:nowrap}.wy-ss{display:block;margin-top:var(--sp-1)}.wy-a[data-n]{display:inline-block;max-width:100%;white-space:normal;margin-right:var(--sp-3)}
+@media (max-width:640px){.wy-ss .wy-a[data-n],.wy-ss~.wy-a,.solo-a{display:inline-flex;align-items:center;min-height:44px}} /* one source a line: each its own 44 px, or the second lies over the first */
+.tl-src>a:has(+.tl-d){display:inline-block;padding-right:38px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-38px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
+.prose li>.nb-w{display:inline-block;max-width:100%;white-space:normal} /* Safari let the closing bracket stick out of the column */
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
 .wy-nx dt{font-weight:600;color:var(--accent-ink)}
 .wy-nx dd{margin:0;min-width:0}
 .wy-s.later .wy-nx{padding:0;border:0;color:var(--ink-2)}.wy-s.later .wy-nx dt{color:inherit}
-.wy-t{margin:0}.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
+.wy-t{margin:0}.wy-t .zh-keep{display:inline-block;max-width:100%;white-space:normal}/* whole on one line while there is room for it: at doubled text "2027 年第一季度：" is wider than a phone's column */.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
 .wy-past{color:var(--warn);font-size:var(--t-sm)}
-.answer .holder{padding-top:var(--sp-5);margin-top:var(--sp-1)}
 .answer .row-btns{margin-top:var(--sp-3)}
-/* 0.7.32: a phone shows first what a holder does today; it stood under the steps, below the first screen on nearly every chain. Only the
-   look changes: in the page, and for a screen reader, the steps still come first. The holder's further questions stay under the steps */
-@media (max-width:640px){
-  .answer > .holder,.answer > .holder > #ha-act{display:contents}
-  #ha-act > :is(h2,.hs-b){order:-1}
-  #ha-act > .hs-b{padding-bottom:var(--sp-4);margin-bottom:var(--sp-2);border-bottom:1px solid var(--line)}
-  .answer #ha-sig{margin-top:var(--sp-2);padding-top:var(--sp-4);border-top:1px solid var(--line)}
-}
 /* 0.7.32: the † of the home list: on a phone its meaning is written over the list, and a finger's width around the mark opens its tip */
-.dg-key{display:none;margin:0;font-size:var(--t-sm);color:var(--ink-3)}
-@media (max-width:640px){.dg-key:not([hidden]){display:block}.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
+@media (max-width:640px){.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
 .wy-foot{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ink-3);font-size:var(--t-sm);line-height:1.6}.wy-foot p{margin:0}
 @media (max-width:640px){
   .steps h2{font-size:20px}
@@ -906,7 +895,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 /* the dot belongs to the name's last word: out of the flow, it stands where the text ends, so it can neither drop to a line by itself nor
    stand at the end of the widest line when the name takes two (0.7.31). 1lh = the line's height; .45em for browsers without it */
 .nmt{min-width:0;padding-right:18px}.nmt.one{white-space:nowrap}.nmt .sdot{position:absolute;margin:.45em 0 0 8px;margin-top:calc((1lh - 8px)/2)}@media (max-width:360px){.nmt{padding-right:0}.nmr{gap:2px}}@media (max-width:350px){.nmt .nm{font-size:var(--t-sm)}}
-@media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt{white-space:nowrap}} /* on a computer every name stands on one line, its dot with it even before the web font is there; the milestone column gives the room */.nmt .newb{vertical-align:middle;margin-left:6px}
+@media (min-width:1200px){.ledger .c-chain{width:276px}tr.row .nmt{white-space:nowrap}} /* on a computer every name stands on one line, its dot with it even before the web font is there; the milestone column gives the room */@media (min-width:981px){html.bt td.c-chain .nmr{min-width:max-content}}/* with large text the column is as wide as its names: they lay over the stage once the line under them was the ticker alone (0.7.45) */.nmt .newb{vertical-align:middle;margin-left:6px}
 .sdot{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:var(--unk);cursor:help}
 .sdot.ok{background:var(--ok)}.sdot.quiet{background:var(--warn)}.sdot.stalled{background:var(--bad)}.sdot.old{background:transparent;box-shadow:inset 0 0 0 1.5px var(--unk)}
 .sdot.ok::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:breathe 2.6s ease-out infinite}
@@ -1103,7 +1092,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1380px}
-@media (max-width:640px){#chains{contain-intrinsic-size:auto 2300px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
+@media (max-width:640px){#chains{contain-intrinsic-size:auto 1385px}} /* 0.7.17: the watchlist block sits under the table; 0.7.24: phone cards take up to two lines for the signature and the latest milestone */
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
@@ -1112,10 +1101,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .figs{contain-intrinsic-size:auto 570px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 660px}
-.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 380px} /* the home answer card: 330 to 455 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
-.layer.below-fold{contain-intrinsic-size:auto 730px} /* the progress strip, the native-chains card with each recent-work line whole, the X card: 620 to 920 px on a phone (0.7.32: four chains there) */
+.layer.below-fold{contain-intrinsic-size:auto 260px} /* the attention card: 235 to 300 px on a phone (0.7.45) */
 @media (min-width:641px){
-  #chains{contain-intrinsic-size:auto 2640px}
+  #chains{contain-intrinsic-size:auto 1750px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
   #chains .fs-b>.filters>.frow{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
   #chains .fs-b>.filters>.moref{grid-column:1/-1}
@@ -1123,8 +1111,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 880px}
   #fig-algo{contain-intrinsic-size:auto 750px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
-  .layer.below-fold{contain-intrinsic-size:auto 880px} /* 710 to 1060 px from 641 to 900 */
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 255px} /* 245 to 295 px from 641 to 900 */
+  .layer.below-fold{contain-intrinsic-size:auto 240px}
   footer.site{contain-intrinsic-size:auto 126px}
 }
 @media (min-width:900px){
@@ -1133,16 +1120,15 @@ footer.site{contain-intrinsic-size:auto 280px}
   #data,#contact,#how{contain-intrinsic-size:auto 700px}
 }
 @media (min-width:901px){
-  #chains{contain-intrinsic-size:auto 3000px}
+  #chains{contain-intrinsic-size:auto 2310px}
   #charts{contain-intrinsic-size:auto 1480px}
   .figs{contain-intrinsic-size:auto 840px}
   #fig-algo{contain-intrinsic-size:auto 655px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
-  .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
+  .layer.below-fold{contain-intrinsic-size:auto 210px}
 }
 @media (min-width:1000px){
-  #chains{contain-intrinsic-size:auto 2200px}
+  #chains{contain-intrinsic-size:auto 1650px}
 }
 }
 
@@ -1237,7 +1223,6 @@ footer.site{contain-intrinsic-size:auto 280px}
 .etag{font:inherit;font-size:13px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-sm);border:1px dashed var(--line-2);background:transparent;color:var(--ink-3);cursor:pointer;white-space:nowrap}
 .etag:focus-visible{border-style:solid;border-color:var(--ink-3);color:var(--ink)}@media (hover:hover){.etag:hover{border-style:solid;border-color:var(--ink-3);color:var(--ink)}}
 .etag.static{cursor:help}
-
 
 /* signature size scatter (P108) */
 .sigsz{margin:var(--sp-6) 0 var(--sp-4);padding:var(--sp-4) var(--sp-4) var(--sp-1);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
@@ -1972,7 +1957,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){.en-n{flex-wrap:nowrap}.en-n > span{min-width:0}} /* phones: the sentence wraps beside its number, not on a line below it */
 @media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
-.since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}td .con-n{white-space:normal;max-width:17em;line-height:1.4}
+.since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .dot-key{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);margin:0 0 var(--sp-2)}.dot-key .tk{display:inline-flex;align-items:center;gap:6px}.dot-key .sdot{cursor:auto}.dk-s{display:none}@media (max-width:640px){.dot-key{font-size:var(--t-xs);gap:2px 8px}.dot-key .tk{gap:4px}.dk-l{display:none}.dot-key .dk-s{display:inline}.dot-key{margin-bottom:0}}
 .dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
 .sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
@@ -2637,8 +2622,8 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, and the notice on their pages */
 .wtag{display:inline-block;flex:none;font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:var(--r-sm);color:var(--ink);background:var(--sunk);border:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
 .dhead h1 .wtag{margin-left:var(--sp-2);font-size:var(--t-xs)}
-.watchbox{margin-top:var(--sp-6);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
-.watch-h{display:flex;align-items:baseline;gap:var(--sp-2);margin:0 0 var(--sp-1);font-size:var(--t-md)}
+.watchbox{margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.watch-h h3{margin:0;font-size:var(--t-md);color:var(--ink)}.watchbox[open]{padding-bottom:var(--sp-4)}
 .watch-t{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--t-sm)}
 .watch-t th,.watch-t td{text-align:left;vertical-align:top;padding:var(--sp-3) var(--sp-2);border-top:1px solid var(--line)}
 .watch-t th{font-weight:400}
@@ -2746,7 +2731,7 @@ html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
 html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
 html.bt .rel-rows .rel-r{white-space:normal}
 html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{width:auto}html.bt .cr-t :is(th,td){overflow-wrap:anywhere}html.bt .news-h{flex-wrap:wrap}
-html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}@media (min-width:1000px){html.bt .news-w{height:380px}}
+html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}
 @media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 .goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{min-width:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
@@ -2893,20 +2878,22 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .dhead h1 > .dh-n{flex:1;min-width:0;overflow-wrap:anywhere}
 .dhead .ans{margin:0;max-width:75ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);text-wrap:pretty}
 .dhead .ans b{font-weight:700}
-.holder .hs{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:4px var(--sp-4);align-items:baseline}
-.holder .hs h2{font-size:15px;font-weight:400;line-height:1.6;color:var(--ink-3)}
-.hs-b{display:grid;gap:4px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
-.hs-b p{margin:0;max-width:75ch}
-.hs-b b{color:var(--ink)}
-/* a holder's questions: a line each in the same two columns, under what a holder does */
-.ask{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:4px var(--sp-4);align-items:baseline;margin-top:8px}
-.ask h3{margin:0;font-size:15px;font-weight:400;line-height:1.6;color:var(--ink-3)}
-.ask-a{display:grid;gap:4px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
-.ask-a p{margin:0;max-width:75ch}
-.ask-src{white-space:nowrap}
-.ask-src .bp-src{font-size:inherit;margin-inline-end:4px}
-@media (max-width:900px){.ask-src .bp-src{position:relative}.ask-src .bp-src::after{content:"";position:absolute;inset:-14px -5px}} /* a lone arrow was 21 px to a finger (0.7.32) */
-@media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}
+/* 0.7.45: the chain page's questions, one section each in the first card, all built alike: heading, then its lines */
+.answer>.hs{border-top:1px solid var(--line);padding-top:var(--sp-5);margin-top:var(--sp-2);min-width:0}
+section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
+.hs-k{margin:0;max-width:75ch;font-size:16px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+.hs-f{margin:var(--sp-3) 0 0;display:grid;gap:8px;font-size:15px;line-height:1.6}
+.hs-f>div{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:0 var(--sp-4)}
+.hs-f dt{color:var(--ink-3)}.hs-f dd{margin:0;color:var(--ink-2)}
+.calls{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);font-size:15px;line-height:1.65;color:var(--ink-2)}
+.calls li{max-width:min(75ch,var(--read));overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
+.calls+.wys{margin-top:var(--sp-4)}section.hs>h2+.wys{margin-top:0}
+.tl .own{color:var(--ink-3)}
+.tl .body{max-width:var(--read)}.tl .l1{display:block}.tl .txt,.tl-src,.tl-d{display:inline}.tl-src{white-space:nowrap}.tl-d p{white-space:normal;word-break:normal}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:38px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px -8px 0}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}@supports (-moz-appearance:none){.tl-d[open]{display:contents}} /* Firefox made the opened text as wide as its longest line, and the page with it */.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
+.folds{display:grid;border-top:1px solid var(--line)}.folds>.dsec{border-bottom:1px solid var(--line);margin:0;padding:0}.folds>.dsec>details>summary{min-height:56px;display:flex;align-items:center}.folds>.dsec>details>summary h2{font-size:18px}.folds .ev-b{padding-bottom:var(--sp-5)}
+.sig-more{margin-top:var(--sp-2)}
+@media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}
+
 /* 0.7.31: text at 150% on a phone (a page 268px wide) and the narrowest phones: one rule for the whole site. Nothing holds its line any more, nothing in a row or a grid keeps
    more room than the page has; a box that scrolls sideways by itself (a wide table, code) goes on doing so. tests/e2e/large-text.spec.js looks at every page type */
 @media (max-width:340px){
@@ -2954,10 +2941,6 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .adr-lim{color:var(--ink-2)}.prose :is(#adr-key,#adr-who){max-width:var(--read)}
 .adr-go{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 /* 0.7.41: a result is one sentence, its reason, two answers about the chain; the rest is folded. A choice only the reader can make has two buttons */
-.adr-q{display:grid;gap:var(--sp-2);margin:0;padding-top:var(--sp-3);border-top:1px solid var(--line)}
-.adr-q dt{font-weight:600;color:var(--ink-2)}
-.adr-q dd{margin:0}
-.adr-q dd a{white-space:nowrap}
 .prose .adr-r :is(p,ul,dl){margin-top:0;margin-bottom:0}
 .adr-r .dsc>:not(summary){margin-top:var(--sp-2)}
 .adr-p{display:grid;gap:var(--sp-2);max-width:76ch}
@@ -3076,7 +3059,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .ch-top>.toolbar{grid-column:1/-1;order:1}
 .ch-top>.dens{order:0;width:auto;padding:0;border-color:transparent}
 html:not([data-app="ready"]) .dens{visibility:hidden}
-.latest .lk{display:none}
+.latest .dl{display:none}
 @media (min-width:981px){
   .ch-top{grid-template-columns:auto minmax(0,1fr)}.ch-top>.toolbar{grid-column:2}.ch-top>.dens{display:none}
   /* one line for the name and one for the rest: a row is as low as on the top data sites, so three or more stand on the first screen */
@@ -3110,18 +3093,16 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
   #chains .ledger:not(.full) tr.row td.c-latest{grid-column:2;grid-row:2;justify-self:end}
   #chains .ledger:not(.full) tr.row :is(td.c-algo,td.c-cov,.latest .x,.since-s){display:none}
   #chains .ledger:not(.full) tr.row td.c-latest:has(.x.na){display:none}
-  #chains .ledger:not(.full) .latest .lk{display:inline}
-  #chains .ledger:not(.full) .latest .d{font:400 var(--t-xs)/1.4 var(--f-body);color:var(--ink-3);white-space:nowrap}
+  #chains .ledger:not(.full) .latest .d{display:none}
+  #chains .ledger:not(.full) .latest .dl{display:inline;font:400 var(--t-xs)/1.4 var(--f-body);color:var(--ink-3);white-space:nowrap}
   /* the finger's area of a dagger stays inside the screen; where two stand over each other the upper one keeps its whole area */
   #chains .ledger:not(.full) tr.row .dg::after{left:auto;right:-17px;transform:translateY(-50%)}#chains .ledger:not(.full) tr.row .c-stage .dg{z-index:1}
   /* sorted by the day it was first usable, the row shows that day */
-  #chains .ledger:not(.full) #tbody[data-sort^="since"] tr.row:has(.since-s:not(.con-n)) td.c-latest{display:none}
-  #chains .ledger:not(.full) #tbody[data-sort^="since"] .since-s:not(.con-n){display:block}
+  #chains .ledger:not(.full) #tbody[data-sort^="since"] tr.row:has(.since-s) td.c-latest{display:none}
+  #chains .ledger:not(.full) #tbody[data-sort^="since"] .since-s{display:block}
   /* the sentence under a stage (contracts can check these signatures…) has a line of its own under the name: beside it, it ran into the rank */
-  #chains .ledger:not(.full) tr.row:has(.con-n) td.c-stage{display:contents}#chains .ledger:not(.full) tr.row:has(.con-n) .stagecell{grid-column:2;grid-row:1;align-self:end;justify-self:end}#chains .ledger:not(.full) tr.row td.c-stage .con-n.since-s{display:block;grid-column:1/-1;grid-row:3;max-width:none;margin:0}
-  .ledger.full tr.row:has(.con-n) td.c-stage{display:contents}.ledger.full tr.row:has(.con-n) .con-n{grid-column:1/-1;max-width:none;margin:0}
+
 }
-@media (min-width:341px) and (max-width:980px){.ledger.full tr.row:has(.con-n) .stagecell{grid-column:2;grid-row:1;align-self:start;justify-items:end}}
 /* a narrow screen or larger letters: the name has a line of its own, the stage and the day stand under it */
 @media (max-width:340px){#chains .ledger:not(.full) tr.row{grid-template-columns:auto minmax(0,1fr)}#chains .ledger:not(.full) tr.row td.c-chain{grid-row:1;grid-column:1/-1}#chains .ledger:not(.full) tr.row td.c-stage{grid-row:2}#chains .ledger:not(.full) tr.row td.c-latest{grid-row:3;grid-column:1/-1;justify-self:start}}
 @media (max-width:980px){html.bt #chains .ledger:not(.full) tr.row{grid-template-columns:auto minmax(0,1fr)}html.bt #chains .ledger:not(.full) tr.row td.c-chain{grid-row:1;grid-column:1/-1}html.bt #chains .ledger:not(.full) tr.row :is(td.c-stage,td.c-latest){grid-row:2}}
