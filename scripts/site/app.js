@@ -479,7 +479,7 @@ const UI = {
     vf_from: (v, d) => `Data version ${v} is from ${d}.`, vf_none: (v) => `After v${v} we keep the pictures of only the first version of each month, so this version has its data files only. Compare your screenshot with them:`,
     vf_where: "Where to find the ID", vf_rows: (v) => [["A downloaded chart", `Share a chart, then download it: its last line reads "chart v${v}-C03". Enter that to open the original picture.`],
       ["The attention chart", `Its last lines read "chart v${v}-attention". Enter that to get its numbers.`],
-      ["A blockchain", `On a chain's page, press Share: the last line of the panel reads "ID v${v}-bitcoin". The stage cards of older versions print it at the bottom right. Enter that to see the chain's stage, the reason for it and the day we checked it.`],
+      ["A blockchain", `The stage cards of older versions print it at the bottom right, such as "v0.7.32-bitcoin". Enter that to see the chain's stage, the reason for it and the day we checked it.`],
       ["Images without an ID", "Images from the image maker, the image that goes out with a share, and link previews carry no ID. They print a web address at the bottom: open it to see what the page says today."]],
     vf_cnow: "This is the newest version. The chain's stage now, and the reason for it:", vf_cold: (v, now) => `We kept no picture of ${v}. This is the chain's stage now (v${now}); for its stage in ${v}, see its row in chains.csv below.`,
     vf_ctake: "Getting this chain's stage…", vf_cchk: (d) => `Checked ${d}`, vf_cpage: "See all the evidence →", vf_cfail: "The stage could not be loaded. Open the chain's page →", vf_files: "The data files of this version:", vf_ifail: "The picture did not load. Reload the page, or compare with the data files below.",
@@ -893,7 +893,7 @@ const UI = {
     vf_from: (v, d) => `数据版本 ${v}，日期 ${d}。`, vf_none: (v) => `v${v} 之后，每个月只保留第一个版本的图，所以这个版本只有数据文件。请用它们核对截图：`,
     vf_where: "编号在哪儿", vf_rows: (v) => [["下载的图表", `点图表的「分享」再点下载，图的最下面一行写着「图号 v${v}-C03」。填进来，打开那张图的原图。`],
       ["关注度的图", `图下面写着「图号 v${v}-attention」，填进来看它的数字。`],
-      ["一条链", `在这条链的页面点「分享」，最下面一行写着「编号 v${v}-bitcoin」；旧版本的阶段卡印在右下角。填进来，看到它的阶段、依据和核对日期。`],
+      ["一条链", `旧版本的阶段卡印在右下角，例如「v0.7.32-bitcoin」。填进来，看到它的阶段、依据和核对日期。`],
       ["没有编号的图", "做图页做的图、随分享发出的图、链接预览图都不印编号。图的最下面印着网址，打开就是那一页现在的内容。"]],
     vf_cnow: "这是最新的版本。这条链现在的阶段和依据：", vf_cold: (v, now) => `${v} 没有留图。下面是这条链现在（v${now}）的阶段；${v} 那时的阶段，在 chains.csv 里它的那一行。`,
     vf_ctake: "正在取这条链的阶段…", vf_cchk: (d) => `核对日期 ${d}`, vf_cpage: "看全部依据 →", vf_cfail: "没取到这条链的阶段。打开它的页面看 →", vf_files: "这个版本的数据文件：", vf_ifail: "原图没加载出来。刷新页面再试，或用下面的数据文件核对。",
@@ -4571,7 +4571,7 @@ function renderData() {
     <details class="dsc att-fold dcb-f"><summary>${esc(L("dp_cite_h"))}${ICON_CHEV}</summary><div class="att-fold-b">${citeBox}<p class="row-btns"><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff\u00a0↗</a></p></div></details>`;
   const ref = `<details class="dsc att-fold dref" id="reference"><summary><h2>${esc(L("dp_ref_h"))}</h2>${ICON_CHEV}</summary><div class="att-fold-b">
     ${H("files", L("data_dl_h"), "h3")}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div>
-    <p class="fine-note">${esc(L("dp_sums"))}</p>
+    <p class="fine-note"><a href="${href("verify/")}">${esc(L("vf_nav"))}</a>${SEP(L("vf_nav"))}${esc(L("dp_sums"))}</p>
     ${H("api", L("api_h"), "h3")}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
     <p class="note-small">${esc(L("api_freq")(D.release.version)).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>
