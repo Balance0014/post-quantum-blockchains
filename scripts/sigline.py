@@ -99,14 +99,14 @@ def checks(c):
 
 
 def made_before(c, r, lang):
-    """How a holder tells an old key: made before the day the default of today took over ("made before the 1 February 2023 upgrade"). Only where
+    """How a holder tells an old key: made before the day the default of today took over ("made before 1 February 2023"). Only where
     the table dates today's default and the old set was in use earlier; without that day nothing is said (0.7.46)."""
     d = next((x.get('since_date') for x in rows(c, 'default')), None)
     first = r.get('since_date') or next(iter(re.findall(r'\d{4}-\d{2}-\d{2}', (r.get('since') or {}).get('en', ''))), '')
     if not d or not first or first >= d:
         return ''
     y, m, day = (int(x) for x in d.split('-'))
-    return f'{d} 升级前生成的' if lang == 'zh' else f"made before the upgrade of {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
+    return f'{d} 升级前生成' if lang == 'zh' else f"made before {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
 
 
 def items(c, h, lang):

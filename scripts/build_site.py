@@ -4698,8 +4698,8 @@ def main():
                 f = S.sigs_facts(v, lang)
                 # the share title says the finding, as the share text does (A17): how many sets, and whether any is live on mainnet
                 k, sp = f['n'], ' ' if nm[-1].isascii() else ''
-                title = (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，项目方称主网已可用，我们还没核实到' if f.get('cl') else '，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
-                         else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{'; the project says mainnet has it, we have not confirmed it' if f.get('cl') else ', not live on mainnet' if f.get('nl') else ''}")
+                title = (f'{nm}{sp}称主网已能用抗量子签名，我们还没核实到' if lang == 'zh' else f'{nm} says its mainnet has post-quantum signatures; not confirmed') if f.get('cl') else (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
+                         else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{', not live on mainnet' if f.get('nl') else ''}")
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
                 write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc)
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",

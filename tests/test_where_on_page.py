@@ -83,7 +83,7 @@ class WhereOnPage(unittest.TestCase):
         base = {'stage': 5, 'sig_sets': [{'role': 'default', 'scheme': 'B', 'since_date': '2023-02-01'}, {'role': 'legacy', 'scheme': 'A', 'since': {'en': 'Start not found'}}]}
         self.assertEqual(sigline.made_before(base, base['sig_sets'][1], 'en'), '')
         base['sig_sets'][1]['since'] = {'en': '2018-06-18'}
-        self.assertEqual(sigline.made_before(base, base['sig_sets'][1], 'en'), 'made before the upgrade of 1 February 2023')
+        self.assertEqual(sigline.made_before(base, base['sig_sets'][1], 'en'), 'made before 1 February 2023')
         base['sig_sets'][0]['since_date'] = '2018-01-01'
         self.assertEqual(sigline.made_before(base, base['sig_sets'][1], 'zh'), '')
 

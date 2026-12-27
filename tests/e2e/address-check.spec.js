@@ -61,6 +61,8 @@ test.describe('The address check', () => {
       now = c.id; asked.length = 0;
       await page.clock.setFixedTime(REC[c.id] ? new Date(REC[c.id].at) : new Date()); // "not visible" needs data that is current: the page's clock stands where the recording was made
       await page.goto(u('quantum-address-check/'));
+      const times = async () => (await elsewhere(page)).toLowerCase().split(c.input.toLowerCase()).length - 1, own = await times(); // the page's two examples are addresses too: what is typed may not add one
+      expect(own, `${c.id}: only an example stands in the page`).toBeLessThanOrEqual(U.exs.some((x) => x.a === c.input) ? 2 : 0);
       await check(page, c.input, c.as);
       await expect(title(page), c.id).toHaveText(headOf(c)[lang]);
       await expect(page.locator('.adr-why'), c.id).not.toBeEmpty();
@@ -74,11 +76,24 @@ test.describe('The address check', () => {
         await expect(page.locator('.adr-r > .note-small').first(), c.id).toHaveText(U.scam[lang]);
       }
       if (c.expect.vis === false) await expect(page.locator('.adr-lim'), `${c.id}: the limits are on the result`).toHaveText(U.lim[chain === 'ethereum' ? 'eth' : 'all'][lang]);
-      expect((await elsewhere(page)).toLowerCase(), `${c.id}: the address is only in the box`).not.toContain(c.input.toLowerCase());
+      expect(await times(), `${c.id}: the address is only in the box`).toBe(own);
       expect(page.url()).toBe(SITE + u('quantum-address-check/'));
       expect(asked.length > 0, `${c.id}: asked ${asked.length}`).toBe(!local);
       for (const a of asked) expect(a.headers.referer, 'no referrer').toBeUndefined();
     }
+  });
+
+  test('The two examples answer differently, by their form alone, and ask nobody (0.7.46)', async ({ page, u, lang }) => {
+    const asked = await answer(page, 'sol-wallet'), heads = [];
+    await page.goto(u('quantum-address-check/'));
+    for (const x of U.exs) {
+      await page.locator('#adr-ex button').filter({ hasText: x.t[lang] || x.t }).click();
+      await expect(box(page)).toHaveValue(x.a);
+      await expect(title(page)).toBeVisible();
+      heads.push(await title(page).innerText());
+    }
+    expect(new Set(heads).size).toBe(2);
+    expect(asked).toEqual([]);
   });
 
   test('No source, one source, a busy one, an odd one: a clear message, never a wrong answer', async ({ page, u, lang }) => {

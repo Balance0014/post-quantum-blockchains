@@ -1305,7 +1305,7 @@
  },
  "en /chains/aere-network/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 7,
   "phrases": 2,
   "repeated": 0,
@@ -1353,7 +1353,7 @@
  },
  "en /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 32,
   "long": 5,
   "phrases": 2,
   "repeated": 0,
@@ -1377,7 +1377,7 @@
  },
  "en /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 40,
   "long": 5,
   "phrases": 6,
   "repeated": 1,
@@ -1601,7 +1601,7 @@
  },
  "en /chains/bittensor/": {
   "chips_card": 0,
-  "ext_links": 41,
+  "ext_links": 42,
   "long": 7,
   "phrases": 3,
   "repeated": 1,
@@ -2562,7 +2562,7 @@
  "en /chains/lmeow/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 2,
+  "long": 1,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 3
@@ -2825,7 +2825,7 @@
  },
  "en /chains/near/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 30,
   "long": 5,
   "phrases": 3,
   "repeated": 0,
@@ -2921,7 +2921,7 @@
  },
  "en /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 51,
+  "ext_links": 52,
   "long": 6,
   "phrases": 6,
   "repeated": 0,
@@ -2945,7 +2945,7 @@
  },
  "en /chains/neural-engine-byte/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 4,
   "phrases": 2,
   "repeated": 1,
@@ -2993,7 +2993,7 @@
  },
  "en /chains/nexus/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 3,
   "phrases": 1,
   "repeated": 0,
@@ -3073,7 +3073,7 @@
  },
  "en /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 5,
   "phrases": 1,
   "repeated": 0,
@@ -3209,7 +3209,7 @@
  },
  "en /chains/q-bitx/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 25,
   "long": 5,
   "phrases": 0,
   "repeated": 1,
@@ -3355,7 +3355,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 5,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 3
  },
@@ -3402,7 +3402,7 @@
  "en /chains/quantumcoin/": {
   "chips_card": 0,
   "ext_links": 37,
-  "long": 3,
+  "long": 4,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 3
@@ -3729,7 +3729,7 @@
  },
  "en /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 45,
+  "ext_links": 46,
   "long": 7,
   "phrases": 5,
   "repeated": 1,
@@ -3777,7 +3777,7 @@
  },
  "en /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 36,
+  "ext_links": 37,
   "long": 6,
   "phrases": 3,
   "repeated": 0,
@@ -4009,7 +4009,7 @@
  },
  "en /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 37,
+  "ext_links": 38,
   "long": 6,
   "phrases": 4,
   "repeated": 1,
@@ -4185,7 +4185,7 @@
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 45,
+  "ext_links": 47,
   "long": 8,
   "phrases": 3,
   "repeated": 0,
@@ -4209,7 +4209,7 @@
  },
  "en /chains/zetaphy/": {
   "chips_card": 0,
-  "ext_links": 23,
+  "ext_links": 24,
   "long": 4,
   "phrases": 3,
   "repeated": 1,
@@ -4584,6 +4584,14 @@
   "src_alone": 0
  },
  "en /changes/2026-12-26/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-27-b/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -9905,7 +9913,7 @@
  },
  "zh /chains/aere-network/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 8,
   "phrases": 8,
   "repeated": 0,
@@ -9953,7 +9961,7 @@
  },
  "zh /chains/algorand/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 32,
   "long": 7,
   "phrases": 12,
   "repeated": 0,
@@ -9977,7 +9985,7 @@
  },
  "zh /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 39,
+  "ext_links": 40,
   "long": 9,
   "phrases": 6,
   "repeated": 0,
@@ -10201,7 +10209,7 @@
  },
  "zh /chains/bittensor/": {
   "chips_card": 0,
-  "ext_links": 41,
+  "ext_links": 42,
   "long": 9,
   "phrases": 11,
   "repeated": 1,
@@ -11347,7 +11355,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 3,
-  "phrases": 7,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 3
  },
@@ -11425,7 +11433,7 @@
  },
  "zh /chains/near/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 30,
   "long": 6,
   "phrases": 10,
   "repeated": 0,
@@ -11521,7 +11529,7 @@
  },
  "zh /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 51,
+  "ext_links": 52,
   "long": 6,
   "phrases": 7,
   "repeated": 0,
@@ -11545,7 +11553,7 @@
  },
  "zh /chains/neural-engine-byte/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 6,
   "phrases": 6,
   "repeated": 1,
@@ -11593,7 +11601,7 @@
  },
  "zh /chains/nexus/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 3,
   "phrases": 7,
   "repeated": 0,
@@ -11673,7 +11681,7 @@
  },
  "zh /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 5,
   "phrases": 3,
   "repeated": 0,
@@ -11809,7 +11817,7 @@
  },
  "zh /chains/q-bitx/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 25,
   "long": 5,
   "phrases": 6,
   "repeated": 1,
@@ -12066,7 +12074,7 @@
  "zh /chains/raqcoin/": {
   "chips_card": 0,
   "ext_links": 45,
-  "long": 8,
+  "long": 9,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 3
@@ -12329,7 +12337,7 @@
  },
  "zh /chains/starknet/": {
   "chips_card": 0,
-  "ext_links": 45,
+  "ext_links": 46,
   "long": 16,
   "phrases": 12,
   "repeated": 1,
@@ -12377,7 +12385,7 @@
  },
  "zh /chains/sui/": {
   "chips_card": 0,
-  "ext_links": 36,
+  "ext_links": 37,
   "long": 7,
   "phrases": 7,
   "repeated": 0,
@@ -12609,7 +12617,7 @@
  },
  "zh /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 37,
+  "ext_links": 38,
   "long": 10,
   "phrases": 13,
   "repeated": 1,
@@ -12785,7 +12793,7 @@
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 45,
+  "ext_links": 47,
   "long": 7,
   "phrases": 7,
   "repeated": 0,
@@ -12809,7 +12817,7 @@
  },
  "zh /chains/zetaphy/": {
   "chips_card": 0,
-  "ext_links": 23,
+  "ext_links": 24,
   "long": 5,
   "phrases": 12,
   "repeated": 1,
@@ -13184,6 +13192,14 @@
   "src_alone": 0
  },
  "zh /changes/2026-12-26/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-27-b/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,

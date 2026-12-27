@@ -87,9 +87,9 @@ class Fresh(unittest.TestCase):
         self.assertGreaterEqual(found, 28, 'every chain with news carries its sentence (both languages), but Starknet in English, whose hook is the limit a holder must know')
 
     def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
-        # Bitcoin: the exposed coins and the question stay; Zcash: what to do; Aztec: the reason
+        # Bitcoin: the exposed coins and the question stay; Zcash: which coins it covers; Aztec: the reason
         for lang, cid, needles in (('en', 'bitcoin', ['Are yours among them?']), ('zh', 'bitcoin', ['你的在不在里面？']),
-                                   ('en', 'zcash', ['move']), ('en', 'aztec', ['hash'])):
+                                   ('en', 'zcash', ['new quantum-resistant address']), ('en', 'aztec', ['hash'])):
             p = say(lang, [{'t': 'chain', 'c': S.post_of(self.by[cid], lang, '2026-12-17'), 'up': self.up}])[0]
             for n in needles:
                 self.assertIn(n, p, f'{lang} {cid}: {p}')

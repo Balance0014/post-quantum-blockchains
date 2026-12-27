@@ -18,7 +18,7 @@
  },
  "lede": {
   "en": "A future quantum computer would start from your public key. On Bitcoin (except bc1p… addresses), Ethereum, XRP and TRON it goes on chain when you first send. It is public already in Bitcoin’s earliest payments (2009–2010, mostly) and on Ethereum accounts that delegate to a contract. With bc1p… addresses, and on Solana, Stellar and Kaspa, the address itself is the key, so it is public from the start. No publicly known quantum computer can work out a private key from a public one today.",
-  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币（bc1p 开头的地址除外）、以太坊、XRP、波场，第一次转出时公钥才上链；比特币最早的付款（多在 2009–2010 年）和委托给合约的以太坊账户，已经公开；bc1p 地址和 Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
+  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币（bc1p 开头的地址除外）、以太坊、XRP、波场，第一次转出时公钥才上链；比特币最早的付款（多为 2009、2010 年）和委托给合约的以太坊账户，已经公开；bc1p 地址和 Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
  },
  "ui": {
   "label": {

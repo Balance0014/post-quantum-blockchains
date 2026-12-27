@@ -447,8 +447,8 @@
    "zh": "只用于新的抗量子透明地址，金额和余额公开"
   },
   "where": {
-   "en": "Zkool; Zodl on Android and iPhone, from version 3.23.0",
-   "zh": "Zkool；Zodl 安卓版和 iPhone 版，3.23.0 起",
+   "en": "Zkool; Zodl 3.23.0 on Android and iPhone",
+   "zh": "Zkool；手机上的 Zodl 3.23.0 起",
    "src": [
     {
      "n": "Zkool",
@@ -764,11 +764,11 @@
    }
   },
   "where": {
-   "en": "Quantum Purse, a third-party wallet; we found no official one",
-   "zh": "第三方钱包 Quantum Purse；没找到官方钱包",
+   "en": "Quantum Purse, a third-party wallet; no official one found",
+   "zh": "第三方的 Quantum Purse；没找到官方钱包",
    "src": [
     {
-     "n": "Quantum Purse",
+     "n": "",
      "url": "https://github.com/quantumpurse/quantum-purse"
     }
    ]
@@ -912,8 +912,8 @@
    "zh": "Dilithium，NIST 第二轮的旧版本"
   },
   "which": {
-   "en": "CELL on Cellframe's own network, not the CELL tokens on Ethereum and BNB Chain",
-   "zh": "Cellframe 自己网络上的 CELL，不含以太坊和 BNB Chain 上的 CELL 代币"
+   "en": "CELL on Cellframe's own network, not on Ethereum or BNB Chain",
+   "zh": "Cellframe 网络上的 CELL，不含以太坊、BNB Chain 上的"
   }
  },
  "quantumcoin": {
@@ -1470,8 +1470,8 @@
    }
   },
   "where": {
-   "en": "On the command line, near-cli-rs; NEAR says Meteor Wallet too",
-   "zh": "命令行工具 near-cli-rs；NEAR 称 Meteor Wallet 也行",
+   "en": "near-cli-rs on the command line; NEAR says Meteor Wallet too",
+   "zh": "命令行 near-cli-rs；NEAR 称 Meteor 钱包也行",
    "src": [
     {
      "n": "",
@@ -1771,8 +1771,8 @@
    }
   },
   "where": {
-   "en": "On the command line and in the TypeScript SDK; the Slush wallet has it in a version for developers",
-   "zh": "命令行和 TypeScript SDK；Slush 钱包只有面向开发者的测试版",
+   "en": "Command line and TypeScript SDK; Slush wallet: developer version only",
+   "zh": "命令行、TypeScript SDK；Slush 钱包只有开发者测试版",
    "src": [
     {
      "n": "",
@@ -2315,8 +2315,8 @@
    }
   },
   "which": {
-   "en": "BTW is a token on BNB Chain and Ethereum, where accounts sign with ECDSA; this page is about Bitway's own chain",
-   "zh": "BTW 是 BNB Chain 和以太坊上的代币，那里的账户用 ECDSA 签名；这一页说的是 Bitway 自己的链"
+   "en": "Bitway's own chain; the BTW token is on BNB Chain and Ethereum (ECDSA)",
+   "zh": "Bitway 链；BTW 代币在 BNB Chain、以太坊，用 ECDSA"
   }
  },
  "pearl": {
@@ -2721,8 +2721,8 @@
    }
   },
   "where": {
-   "en": "The TypeScript SDK, a developer tool, from version 8.0; we have not confirmed a wallet",
-   "zh": "开发工具 TypeScript SDK，8.0 版起；没核实到能用的钱包",
+   "en": "TypeScript SDK 8.0 (for developers); no wallet confirmed",
+   "zh": "开发工具 TypeScript SDK 8.0 起；没核实到钱包",
    "src": [
     {
      "n": "",
@@ -3651,8 +3651,8 @@
   },
   "classic": null,
   "which": {
-   "en": "ASE is an ERC-20 token on Ethereum today, held with ECDSA keys; this page is about Asentum's own chain",
-   "zh": "ASE 现在是以太坊上的 ERC-20 代币，用 ECDSA 密钥持有；这一页说的是 Asentum 自己的链"
+   "en": "Asentum's own chain; ASE today is an ERC-20 token (ECDSA)",
+   "zh": "Asentum 链；ASE 代币目前在以太坊上，用 ECDSA"
   }
  },
  "retium": {
@@ -3749,8 +3749,8 @@
    "zh": "桌面和安卓钱包默认用它"
   },
   "where": {
-   "en": "The desktop and Android wallets; in the node's own wallet, the command getnewaddress \"\" pq",
-   "zh": "桌面钱包和安卓钱包；节点自带钱包要输入命令 getnewaddress \"\" pq",
+   "en": "Its desktop and Android wallets; node wallet: getnewaddress \"\" pq",
+   "zh": "桌面、安卓钱包；节点钱包要 getnewaddress \"\" pq",
    "src": [
     {
      "n": "",
@@ -4041,7 +4041,7 @@
   },
   "where": {
    "en": "The project's desktop wallet, v0.2.0",
-   "zh": "项目的桌面钱包 v0.2.0",
+   "zh": "项目的 v0.2.0 桌面钱包",
    "src": [
     {
      "n": "",
