@@ -53,6 +53,15 @@ class Merge(unittest.TestCase):
         self.assertEqual(R.merge([r('a', 1), r('b', 1)], [r('a', 2), r('b', 1), r('n', 1)], [r('a', 1), r('b', 7)]), [r('a', 2), r('b', 7), r('n', 1)])
 
 
+class BlockData(unittest.TestCase):
+    def test_new_and_changed_chains_are_read_again(self):
+        c = lambda i, probe: {'id': i, 'network': {'probe': probe}, 'words': 'any'}
+        base, main = {'chains': [c('a', 1), c('b', 1), c('gone', 1)]}, {'chains': [c('new', 1), c('a', 1), c('b', 2)]}
+        patrol = {'at': 27, 'chains': {'a': 'A', 'b': 'B', 'gone': 'G'}}
+        got, again = R.block_data(base, main, patrol, {'at': 26, 'chains': {'new': 'N', 'a': 'old', 'b': 'old'}})
+        self.assertEqual((got, again), ({'at': 27, 'chains': {'new': 'N', 'a': 'A', 'b': 'B'}}, ['new', 'b']))
+
+
 class Publish(unittest.TestCase):
     """The day of issue #198: a version is merged between the patrol's checkout and its push."""
 

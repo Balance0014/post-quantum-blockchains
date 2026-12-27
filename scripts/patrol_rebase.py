@@ -7,7 +7,8 @@ files is the wrong tool, so this does not use one. Run in a checkout whose HEAD 
 
 1. takes the new main as it is, with every word a person wrote in it;
 2. puts what the patrol read (READ) into it field by field: a field changes only where the patrol changed it and main did
-   not. Where both changed a field, main's value stays;
+   not. Where both changed a field, main's value stays. A chain that is new on main, or whose endpoint or repositories
+   main changed, is read again there: the patrol did not read it, or read the old one;
 3. makes every other file the patrol commits again from that data (ranks in chains.json, README, tables, charts, share
    image, page dates) and runs the checks of a pull request on the result (scripts/main_checks.sh);
 4. pushes; when main moved again it starts over, three times at most. When the checks fail on the new main the block data
@@ -34,6 +35,7 @@ MADE = ['data/chains.json', 'data/og-published.json', 'data/page-dates.json', 't
 GONE = object()
 FONTS = 'sudo apt-get install -y -qq fonts-noto-cjk fonts-inter > /dev/null'
 IMAGE = 'python3 -B scripts/og_image.py --check || { ' + FONTS + '; CHROME="$(command -v google-chrome || command -v chromium)" python3 -B scripts/og_image.py; }'
+AGAIN = 'python3 -B scripts/patrol.py --no-changes-file --only '
 REGEN = {False: ['python3 -B scripts/rank.py --sync', 'python3 -B scripts/export.py > /dev/null', IMAGE], True: ['python3 -B scripts/export.py > /dev/null']}
 CHECK = {False: 'OG_RECORD=1 bash scripts/main_checks.sh', True: 'python3 -B scripts/validate.py'}
 
@@ -65,6 +67,14 @@ def merge(base, patrol, main):
     return main
 
 
+def block_data(base_chains, main_chains, patrol, main):
+    """network.json for main's chains, a chain's reading always whole: the patrol's, and the ids of the chains it does not hold for main."""
+    asks = lambda doc: {c['id']: [c.get(k) for k in ('network', 'code', 'watch')] for c in doc['chains']}
+    was, now = asks(base_chains), asks(main_chains)
+    again = [i for i in now if i not in patrol['chains'] or was.get(i) != now[i]]
+    return {**patrol, 'chains': {i: patrol['chains'].get(i) or main['chains'].get(i) or {} for i in now}}, again
+
+
 def sh(cmd, log=None):
     if not log:
         return subprocess.run(cmd, shell=True).returncode
@@ -88,11 +98,18 @@ def once(ours, base, net, log):
     """One try on the newest main: 'pushed', 'same' (main has it all), 'red' (the checks failed) or 'moved'."""
     git('fetch', '-q', 'origin', 'main')
     git('checkout', '-q', '-f', '--detach', 'FETCH_HEAD')
+    again = []
     for p in [NET] if net else READ:
         patrol, main = at(ours, p), at('HEAD', p)
-        new = merge(at(base, p), patrol, main)
+        if p == NET:
+            new, again = block_data(at(base, 'data/chains.json'), at('HEAD', 'data/chains.json'), patrol, main)
+        else:
+            new = merge(at(base, p), patrol, main)
         if new is not main and new is not GONE and new != main:
             Path(p).write_text(json.dumps(new, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    if again:
+        print('read again on the new main:', ', '.join(again), flush=True)
+        sh(AGAIN + ','.join(again))
     if any(sh(c) for c in REGEN[net]) or sh(CHECK[net], log):
         return 'red'
     git('add', *(p for p in (READ + MADE) if Path(p).exists()))

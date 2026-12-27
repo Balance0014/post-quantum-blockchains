@@ -132,6 +132,7 @@ jobs:
         id: publish
         if: steps.valid.outputs.ok == 'true'
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # scripts/patrol.py, for a chain that is read again
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git add data/og-published.json data/page-dates.json tests/density_baseline.json data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
@@ -149,6 +150,7 @@ jobs:
         id: netonly
         if: steps.valid.outputs.ok != 'true'
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # scripts/patrol.py, for a chain that is read again
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # 12-22: a page-text check that failed (density, a repeated sentence) held back every chain's block data for two
