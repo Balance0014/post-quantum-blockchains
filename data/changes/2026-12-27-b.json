@@ -1,7 +1,7 @@
 {
  "date": "2026-12-27",
  "kind": "corrections",
- "version": "0.7.46",
+ "version": "0.7.45",
  "title": {
   "en": "Dates, figures and exceptions read again: {n} chains",
   "zh": "日期、数字和例外重新核过：{n} 条链"
