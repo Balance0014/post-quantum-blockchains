@@ -819,7 +819,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "watch": [
     {
      "type": "file",
@@ -4849,7 +4849,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",

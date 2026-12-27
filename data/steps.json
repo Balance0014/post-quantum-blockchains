@@ -243,8 +243,8 @@
     }
    },
    "need": {
-    "zh": "先做完 TIP-899 的独立审计，再由治理投票在主网启用",
-    "en": "An independent review of TIP-899, then a governance vote that switches it on"
+    "zh": "先做完 TIP-899 的独立审计，代码进主网用的正式版，再由治理投票启用",
+    "en": "An independent review of TIP-899, a mainnet release with the code, then a governance vote that switches it on"
    },
    "targets": [
     {
