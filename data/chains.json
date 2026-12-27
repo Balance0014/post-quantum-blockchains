@@ -7127,8 +7127,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "Not every Nexus account is post-quantum. Code commits are spread over two branches.",
-    "zh": "并非所有 Nexus 账户都抗量子。代码提交分布在两个分支上。"
+    "en": "Not every Nexus account is post-quantum. The code is developed on two branches of the repository.",
+    "zh": "并非所有 Nexus 账户都抗量子。代码分在两个分支上开发。"
    },
    "latest_step": {
     "date": "2019-11-12",
