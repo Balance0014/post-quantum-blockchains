@@ -3,10 +3,10 @@
  "kind": "corrections",
  "version": "0.7.46",
  "title": {
-  "en": "Dates and figures read again: {n} chains",
-  "zh": "日期和数字重新核过：{n} 条链"
+  "en": "Dates, figures and exceptions read again: {n} chains",
+  "zh": "日期、数字和例外重新核过：{n} 条链"
  },
- "about": "Two chain pages were read again sentence by sentence against their sources. Not written by the patrol.",
+ "about": "The pages of these chains were read again sentence by sentence against their sources. Not written by the patrol.",
  "chains": [
   {
    "chain": "xrp-ledger",
@@ -38,6 +38,20 @@
      "field": "data",
      "en": "The January 2027 target now says that contracts will be able to check post-quantum signatures and that accounts still cannot sign with them.",
      "zh": "2027 年 1 月的目标写明：合约能验抗量子签名，账户还不能用它签名。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "which Sapling keys the recovery may miss",
+    "zh": "哪些 Sapling 密钥可能恢复不了"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The row on the proposed Sapling pause left out an exception in the proposal: the planned recovery may not cover keys exported from zcashd or keys not made from a recovery phrase. It is there now.",
+     "zh": "提议暂停 Sapling 转出的那一条，漏写了提案里的例外：从 zcashd 导出的密钥、不是由助记词生成的密钥，计划中的恢复办法可能管不了。现已补上。"
     }
    ]
   }
