@@ -139,6 +139,9 @@
   "https://github.com/leanEthereum/leanVM/pull/1261": "2026-12-26: moves or exposes code in the library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
   "https://github.com/zcash/zips/pull/1627": "2026-12-26: a draft its author marks as not ready for review. It would encrypt note contents with ML-KEM-1024 and changes no signature; a row is added if it is merged or formally submitted.",
   "https://github.com/sei-protocol/axion/pull/607": "2026-12-26: lets validators that were away sync across epochs; no new scheme.",
-  "https://github.com/bsv-blockchain/ts-stack/pull/1970": "2026-12-26: merged on 24 December. Another WOTS+ locking script in the software kit that the row of 15 December (@bsv/templates 2.4.0) already covers; a row is added if a release or a mainnet spend uses it."
+  "https://github.com/bsv-blockchain/ts-stack/pull/1970": "2026-12-26: merged on 24 December. Another WOTS+ locking script in the software kit that the row of 15 December (@bsv/templates 2.4.0) already covers; a row is added if a release or a mainnet spend uses it.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/34": "2026-12-27: renames names inside the formal proofs; no new scheme or parameter.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/33": "2026-12-27: regenerates the assembly and the Lean proofs for leanXMSS; no new scheme or parameter.",
+  "https://github.com/neo-project/neo/pull/4999": "2026-12-27: merged on 26 December. Makes the signature checks that are already in the code faster; its author states no change to consensus behavior."
  }
 }

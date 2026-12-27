@@ -29755,14 +29755,14 @@
     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "One release brings together the security fixes merged since 15 December. The flaw rated critical: a node took a block's own word for which blocks were final; now it counts only validators' votes it has checked. Fixes that change the network's rules wait until the operators set a start height.",
-    "zh": "12 月 15 日以来合并的漏洞修复，合成一版发布。评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。会改动网络规则的修复，要等运营方设定启用高度才生效。",
+    "date": "2026-12-25",
+    "text": "Another series of security fixes was merged, not yet in a release. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+    "zh": "又合并一批漏洞修复，还没随版本发布。其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
-     "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
+     "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
+     "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
     }
    },
    "milestones": [
@@ -29906,6 +29906,26 @@
      "news": {
       "en": "Quantaureum, a quantum-resistant chain, released fixes for a batch of security flaws, one of them rated critical.",
       "zh": "抗量子链 Quantaureum 修好一批漏洞，其中一处评为「严重」。"
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "code",
+     "grade": "primary",
+     "name": "Another series of security fixes was merged, not yet in a release. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+     "zh": "又合并一批漏洞修复，还没随版本发布。其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+     "status": {
+      "en": "Merged; not in a release yet",
+      "zh": "已合并；还没随版本发布"
+     },
+     "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
+      "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
      }
     }
    ],
