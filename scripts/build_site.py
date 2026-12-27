@@ -3802,7 +3802,7 @@ def answer_pages(views, head, asof, gov=None):
             d = since_day(v, r) or (named_day(v, r) if r['role'] in ('proposed', 'experimental') else None)
             if not d and re.search(r'20\d\d', (r.get('since') or {}).get('en') or ''):
                 en, zh = r['since']['en'].split('; start on mainnet')[0], r['since']['zh'].split('；主网从哪天')[0]
-                d = (re.sub(r'20\d\d-\d\d-\d\d', lambda m: say_date(m.group(0), 'en'), en[:1].lower() + en[1:]), zh)  # a day of something else (a README, when it was read): the record's own words say of what
+                d = (re.sub(r'20\d\d-\d\d(?:-\d\d)?', lambda m: say_since(m.group(0), 'en'), en[:1].lower() + en[1:]), zh)  # a day of something else (a README, when it was read): the record's own words say of what
             role, at = r['role'], on_test(v, r) if st == 'test' else None
             if at:
                 role, d = at[0], at[1] or d

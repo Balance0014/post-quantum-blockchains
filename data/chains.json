@@ -11904,8 +11904,8 @@
       "state": "unchecked"
      },
      "note": {
-      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. We could not open the papers on attacks against it, so that part is not checked.",
-      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。针对它的攻击论文我们打不开，所以这一格没核实。"
+      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. We have not checked published attacks against it.",
+      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。针对它的公开攻击，我们还没核实。"
      },
      "track_text": {
       "en": "published in 2013, never in the NIST competition",
