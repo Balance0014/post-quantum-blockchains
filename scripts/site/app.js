@@ -2285,7 +2285,7 @@ function fig(o) {
   const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
   /* A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the chart's numbers */
   const own = FIG_SHARE[o.id], url = own ? `${D.site_url}charts/${own}/` : `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`;
-  const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
+  const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
   return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${hT(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<div class="fig-sh">${share}</div>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
@@ -6441,6 +6441,7 @@ function renderVerify() {
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <div class="prose arch" id="vf-a" hidden></div>
     <h2 id="vf-w">${esc(L("vf_where"))}</h2><ul class="vf-w" aria-labelledby="vf-w">${L("vf_rows")(D.release.data_version).map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ul>
+    <h2 id="vf-l">${esc(L("vf_list"))}</h2><p>${esc(L("vf_rule")(D.last_all))}</p><p><a class="vf-all" href="${D.repo}/tree/main/archive/v">${esc(L("vf_all"))}</a></p><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.filter((x) => x.f == null).reverse().reduce((g, x) => g.set(x.d, [...(g.get(x.d) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
   const box = document.getElementById("vf-q"), msg = document.getElementById("vf-m"), ans = document.getElementById("vf-a");
