@@ -2,6 +2,16 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.47 — December 27, 2026
+
+Six chain pages corrected after every sentence was compared with its source. No chain changes stage.
+
+- Algorand: the Dilithium code was proposed on 2 August 2021 and merged on 11 August; the page had put both on the first day.
+- Bitcoin SV: two of the four post-quantum documents were updated on 19 December; all four were merged earlier.
+- Zcash: the roadmap with post-quantum encryption and a new shielded pool is Zcash's, as Zodl describes it.
+- Minima: mainnet launched in March 2023, as the project states; 13 January 2023 is the date of block 1.
+- Cardano and Litecoin: a half sentence under "Limits found while checking" is written out.
+
 ## 0.7.46 — December 27, 2026
 
 Chain pages again name the wallet or command that signs with post-quantum keys, and say how to tell an old key.

@@ -18,7 +18,7 @@
   "https://github.com/ethereum/EIPs/pull/13012": "2026-12-23: open update listing the Hegotá system contracts, including the registration contracts of EIP-8483, which is listed.",
   "https://github.com/ethereum/EIPs/pull/13015": "2026-12-23: open work-in-progress draft for a shared key-storage contract (EIP-8571) by outside authors; it helps accounts change keys but specifies no post-quantum scheme.",
   "https://github.com/ethereum/EIPs/pull/13019": "2026-12-23: open update to EIP-8530 (BLS to XMSS for validators) to match the Izar specification; same signature family.",
-  "https://github.com/ethereum/EIPs/pull/12998": "2026-12-23: draft devnet update to EIP-8483, which is listed; same scheme.",
+  "https://github.com/ethereum/EIPs/pull/12998": "2026-12-27: merged on 26 December. Updates EIP-8483, which is listed: validator and builder proofs can no longer be swapped, the registration fee is dropped, encoding and addresses change. The key sizes, leanXMSS and the Draft status on our page stay the same.",
   "https://github.com/ethereum/EIPs/pull/12997": "2026-12-23: default-account draft closed by its author in favour of #12993.",
   "https://github.com/ethereum/EIPs/pull/12993": "2026-12-23: open early work-in-progress draft by a contributor for a default frame-transaction account that would use the listed leanSPHINCS verifier; no number yet. Look again when it has one.",
   "https://github.com/ethereum/EIPs/pull/12996": "2026-12-23: fixes example key lengths in EIP-8559; no scheme change.",
@@ -142,6 +142,11 @@
   "https://github.com/bsv-blockchain/ts-stack/pull/1970": "2026-12-26: merged on 24 December. Another WOTS+ locking script in the software kit that the row of 15 December (@bsv/templates 2.4.0) already covers; a row is added if a release or a mainnet spend uses it.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/34": "2026-12-27: renames names inside the formal proofs; no new scheme or parameter.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/33": "2026-12-27: regenerates the assembly and the Lean proofs for leanXMSS; no new scheme or parameter.",
-  "https://github.com/neo-project/neo/pull/4999": "2026-12-27: merged on 26 December. Makes the signature checks that are already in the code faster; its author states no change to consensus behavior."
+  "https://github.com/neo-project/neo/pull/4999": "2026-12-27: merged on 26 December. Makes the signature checks that are already in the code faster; its author states no change to consensus behavior.",
+  "https://github.com/neo-project/neo/pull/4950": "2026-12-27: already on the timeline (25 December). The page says the code is merged and not activated, which this pull request does not contradict.",
+  "https://github.com/leanEthereum/leanPCS/pull/28": "2026-12-27: open; a benchmark that proves an ML-DSA-87 check with Lean proofs, in a research library. It changes nothing on Ethereum.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/55": "2026-12-27: tests that this library agrees with leanVM and lean-xmss-specs; no new scheme or parameter.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/43": "2026-12-27: renames the npm package and adds a release workflow; no new scheme or parameter.",
+  "https://github.com/near/near-signer-connector-rs/pull/3": "2026-12-27: automatic dependency update of the ml-dsa library from 0.1.2 to 0.1.3; no new scheme or parameter."
  }
 }
