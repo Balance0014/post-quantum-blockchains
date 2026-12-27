@@ -83,7 +83,7 @@ test.describe('Downloads and copies', () => {
   for (const p of PAGES) {
     test(`/${p}: every download saves a real file`, async ({ page, u }) => {
       await page.goto(u(p));
-      const ctl = page.locator('a[download], button[data-att-dl]');
+      const ctl = page.locator('a[download]:not([data-dn]), button[data-att-dl]'); // not the hidden link the page adds beside a button for one second as it saves (fileDown): counted, it moved every number after it, and the controls behind it were never pressed
       const n = await ctl.count();
       if (p === 'attention/') expect(n, 'the chart offers SVG and PNG').toBeGreaterThanOrEqual(2);
       // the updates page gains a download with each news item (over 100 by 0.7.33; 3 to 6 minutes when each was pressed): the same code serves
@@ -110,7 +110,7 @@ test.describe('Downloads and copies', () => {
     await page.goto(u('verify/'));
     const v = await page.locator('.page a.mono[href*="/v/"]').first().getAttribute('href');
     await page.goto(v);
-    const links = page.locator('a[download]');
+    const links = page.locator('a[download]:not([data-dn])');
     expect(await links.count()).toBeGreaterThan(4); // a version after 0.7.32 has its five charts here as PNG; the rest opens in the repository (docs/archive.md)
     for (const i of [0, 1, 2, 3]) { // the first charts: the same code serves all of them
       const el = links.nth(i);
