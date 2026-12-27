@@ -106,7 +106,7 @@ def made_before(c, r, lang):
     if not d or not first or first >= d:
         return ''
     y, m, day = (int(x) for x in d.split('-'))
-    return f'{d} 升级前生成' if lang == 'zh' else f"made before {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
+    return f'{d} 前生成' if lang == 'zh' else f"made before {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
 
 
 def items(c, h, lang):

@@ -999,7 +999,7 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls', 'where', 'which', 'limit', 'old_key'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls', 'where', 'which', 'limit'):
         if h.get(k):
             out[k] = h[k]
     if c['stage'] == 4 and not (all((h.get('where') or {}).get(l) for l in ('en', 'zh')) and all(x['url'].startswith('https://') for x in h['where'].get('src') or [{'url': ''}])):

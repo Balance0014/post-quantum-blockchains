@@ -39,7 +39,7 @@ test.describe('Signature algorithms', () => {
     await page.goto(u('chains/raqcoin/'));
     const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
     expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow 1 级（16,72,8,48）/ : /Default Rainbow level 1 \(16,72,8,48\)/);
-    expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\)，2023-02-01 升级前生成，2022/ : /Old keys Rainbow\(16,32,32,32\), made before 1 February 2023, publicly broken in 2022/);
+    expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\)，2023-02-01 前生成，2022/ : /Old keys Rainbow\(16,32,32,32\), made before 1 February 2023, publicly broken in 2022/);
     expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /non-standard parameters; no published break of these parameter sets found/);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });

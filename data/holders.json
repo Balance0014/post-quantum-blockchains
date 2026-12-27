@@ -1,5 +1,5 @@
 {
- "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one). where (stage 4 only): the wallet or command that signs this way, and what we could not confirm, with its source; on the page under the signatures. which: the coin the page speaks of, where the same name is also a token on other networks. limit: a fact that changes what the stage means, said in the open right under it, with its source. old_key: how a holder tells an old key in the wallet, read in its code or documents.",
+ "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one). where (stage 4 only): the wallet or command that signs this way, and what we could not confirm, with its source; on the page under the signatures. which: the coin the page speaks of, where the same name is also a token on other networks. limit: a fact that changes what the stage means, said in the open right under it, with its source.",
  "bitcoin": {
   "today": {
    "en": "There is no post-quantum address to move coins to yet. For now, what differs is whether an address's public key is already visible. Addresses starting with 1, 3 or bc1q keep it hidden until the first spend. Taproot (bc1p) addresses, addresses already spent from and the oldest coins (P2PK) already show it (BIP-360 exposure table).",
@@ -639,8 +639,8 @@
    }
   },
   "where": {
-   "en": "The node's command profiles/update; we have not confirmed a wallet",
-   "zh": "节点命令 profiles/update；没核实到钱包",
+   "en": "The node's command line; we have not confirmed a wallet",
+   "zh": "节点命令行；没核实到钱包",
    "src": [
     {
      "n": "",
@@ -795,20 +795,6 @@
   "signs": {
    "en": "Rainbow or UOV (multivariate)",
    "zh": "Rainbow 或 UOV（多变量）"
-  },
-  "old_key": {
-   "en": "The wallet command validateaddress shows the public key; an old one is 152,097 bytes (304,194 characters)",
-   "zh": "钱包命令 validateaddress 会显示公钥；152,097 字节（304,194 个字符）的是旧密钥",
-   "src": [
-    {
-     "n": "rpcwallet.cpp",
-     "url": "https://github.com/RAQ-coin/Raqcoin/blob/91946b74e96fde5eb6362a153c7c830446c71bb3/src/rpcwallet.cpp#L1534-L1541"
-    },
-    {
-     "n": "key.h",
-     "url": "https://github.com/RAQ-coin/Raqcoin/blob/91946b74e96fde5eb6362a153c7c830446c71bb3/src/key.h#L19"
-    }
-   ]
   }
  },
  "mochimo": {
@@ -3787,8 +3773,8 @@
    "zh": "桌面和安卓钱包默认用它"
   },
   "where": {
-   "en": "Its desktop and Android wallets; node wallet: getnewaddress \"\" pq",
-   "zh": "桌面、安卓钱包；节点钱包要 getnewaddress \"\" pq",
+   "en": "Its desktop and Android wallets; the node wallet too, as an option",
+   "zh": "桌面、安卓钱包；节点钱包可选",
    "src": [
     {
      "n": "",

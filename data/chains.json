@@ -9770,8 +9770,8 @@
      },
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/key.cpp#L112-L115",
      "note": {
-      "en": "Still verified with no height condition (key.cpp L112). An old public key is 152,097 bytes: read from the source code, not run in a wallet.",
-      "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。旧公钥长 152,097 字节：按源码读出，没有在钱包里跑过。"
+      "en": "Still verified with no height condition (key.cpp L112).",
+      "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
      },
      "zh_name": "彩虹",
      "since_tag": "genesis",
@@ -38392,8 +38392,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default. The site states a premine with half of it locked, but names no person or entity responsible for it.",
-    "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。"
+    "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default. The site states a premine with half of it locked, but names no person or entity responsible for it.",
+    "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。"
    },
    "four": {
     "today": {
@@ -38401,8 +38401,8 @@
      "zh": "花费币靠哈希锁，并在 STARK 证明中验证；节点源码里没有找到椭圆曲线签名代码。"
     },
     "watch": {
-     "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000, so replace any old address you have given out. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default. The site states a premine with half of it locked, but names no person or entity responsible for it.",
-     "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别；给出去的旧地址要换掉。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。"
+     "en": "This is a fork of Neptune Cash and shares its design. No audit was found. Coins sent to an old short address are recognised only if they were confirmed before block 97,000. Leviathan, a separate layer 2 from the same project, is on a public testnet; its command-line wallet signs with Falcon-512 by default. The site states a premine with half of it locked, but names no person or entity responsible for it.",
+     "zh": "这是 Neptune Cash 的分叉，沿用同一套设计。未找到审计。发到旧短地址的币，只有在第 97,000 个区块之前确认的才会被识别。同一项目的二层 Leviathan 在公开测试网上，它的命令行钱包默认用 Falcon-512 签名。官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。"
     },
     "can": {
      "en": "Stop using short (dCTIDH) addresses from before v0.3: payments from block 97,000 on are not recognised. Move their coins to a current address. Other coins stay; back up the wallet.",
@@ -40611,8 +40611,8 @@
     "zh": "公钥的长度决定用 Dilithium 还是 ECDSA 验证。"
    },
    "note": {
-    "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and the wQBX bridge are run by the team. Older node wallet backups may hold Dilithium private keys unencrypted; an older encrypted wallet stores them encrypted only after the upgrade to v0.4.2 and one unlock. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
-    "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和 wQBX 跨链桥由团队自己运营。节点钱包以前的备份里，Dilithium 私钥可能没有加密；加密过的旧钱包，升级到 v0.4.2 并解锁一次之后，这些私钥才转成加密存放。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
+    "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and the wQBX bridge are run by the team. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
+    "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和 wQBX 跨链桥由团队自己运营。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
    },
    "four": {
     "today": {
@@ -40620,8 +40620,8 @@
      "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
     },
     "watch": {
-     "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and the wQBX bridge are run by the team. Older node wallet backups may hold Dilithium private keys unencrypted; an older encrypted wallet stores them encrypted only after the upgrade to v0.4.2 and one unlock. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
-     "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和 wQBX 跨链桥由团队自己运营。节点钱包以前的备份里，Dilithium 私钥可能没有加密；加密过的旧钱包，升级到 v0.4.2 并解锁一次之后，这些私钥才转成加密存放。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
+     "en": "The node's own wallet still makes classical addresses by default, no audit was found, and the explorer and the wQBX bridge are run by the team. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
+     "zh": "节点自带钱包默认仍生成传统地址；未找到审计；区块浏览器和 wQBX 跨链桥由团队自己运营。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
     },
     "can": {
      "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved. With the node wallet, make a new backup after creating new addresses.",
