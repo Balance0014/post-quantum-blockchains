@@ -41669,7 +41669,7 @@
     {
      "scheme": "SLH-DSA",
      "family": "hash",
-     "params": "SLH-DSA-SHA2-128s, SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",
@@ -41681,11 +41681,34 @@
      "since_date": "2026-12-15",
      "source": "https://github.com/burnt-labs/xion/blob/7527d0d20985542e562f912a7c5c05aecc14f8f8/internal/pqverify/pqverify.go#L182-L186",
      "note": {
-      "en": "Contract-callable check only, not an account signature (SHAKE added by #890). In release candidate v36.0.0-rc2, in no final release.",
-      "zh": "只是合约可调用的验签查询，不是账户签名（SHAKE 由 #890 加入）。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+      "en": "Contract-callable check only, not an account signature. In release candidate v36.0.0-rc2, in no final release.",
+      "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
      },
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "since_source": "https://github.com/burnt-labs/xion/pull/780"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHAKE-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "PR #890, 2026-12-22",
+      "zh": "PR #890，2026-12-22"
+     },
+     "since_date": "2026-12-22",
+     "source": "https://github.com/burnt-labs/xion/blob/7527d0d20985542e562f912a7c5c05aecc14f8f8/internal/pqverify/pqverify.go#L182-L186",
+     "note": {
+      "en": "Contract-callable check only, not an account signature. In release candidate v36.0.0-rc2, in no final release.",
+      "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+     },
+     "level": 1,
+     "level_by": "standard",
+     "since_source": "https://github.com/burnt-labs/xion/pull/890"
     }
    ],
    "intro": {

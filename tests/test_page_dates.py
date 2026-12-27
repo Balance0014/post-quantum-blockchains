@@ -140,10 +140,14 @@ class Sitemap(unittest.TestCase):
         # one chain's sentence changes: only pages that show it move
         h = root / 'data/holders.json'
         d = json.loads(h.read_text(encoding='utf-8'))
-        d['dogecoin']['answer']['en'] = 'Coins are spent with ECDSA alone; this line is a test.'
+        word = 'ECDSA (a test curve)'  # the page shows this field (0.7.45: `answer` stands on no page any more)
+        d['dogecoin']['classic']['default']['en'] = word
         h.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
-        b2 = dates(build(root, self.t / 'c' / 'post-quantum-blockchains'))
-        self.assertEqual({p for p in b2 if b2[p] != moved[p]} - {'', 'zh/'}, {'chains/dogecoin/'})
+        c2 = build(root, self.t / 'c' / 'post-quantum-blockchains')
+        b2 = dates(c2)
+        went = {p for p in b2 if b2[p] != moved[p]} - {'', 'zh/'}
+        self.assertIn('chains/dogecoin/', went)
+        self.assertEqual({p for p in went if word not in (c2 / p / 'index.html').read_text(encoding='utf-8')}, set(), 'a page moved that does not show the changed words')
         self.assertTrue(old and c)
 
 
