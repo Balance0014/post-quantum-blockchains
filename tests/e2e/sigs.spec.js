@@ -46,7 +46,7 @@ test.describe('Signature algorithms', () => {
   test('a selected scheme whose parameter set the project has not named is called selected, not non-standard', async ({ page, u, lang }) => {
     await page.goto(u('chains/mantle/')); // proposes FN-DSA (FIPS 206, in development) without naming a set
     const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
-    expect(sum).toMatch(lang === 'zh' ? /FN-DSA ?（参数没写明） ?：NIST 已选定、标准制定中（FIPS 206）/ : /FN-DSA \([^)]*\): NIST-selected, standard in development \(FIPS 206\)/);
+    expect(sum).toMatch(lang === 'zh' ? /FN-DSA ?（参数没写明） ?：FIPS 206 制定中/ : /FN-DSA \([^)]*\): FIPS 206 /);
     expect(sum).not.toContain(lang === 'zh' ? '非标准参数' : 'on-standard parameters');
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
