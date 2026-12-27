@@ -2795,7 +2795,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 5,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3354,7 +3354,7 @@
  "en /chains/quantaureum/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 4,
+  "long": 5,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 3
@@ -3978,7 +3978,7 @@
  "en /chains/tron/": {
   "chips_card": 0,
   "ext_links": 30,
-  "long": 6,
+  "long": 7,
   "phrases": 2,
   "repeated": 1,
   "src_alone": 3
@@ -4009,8 +4009,8 @@
  },
  "en /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 32,
-  "long": 5,
+  "ext_links": 37,
+  "long": 6,
   "phrases": 4,
   "repeated": 1,
   "src_alone": 3
@@ -10266,7 +10266,7 @@
  "zh /chains/bnb-chain/": {
   "chips_card": 0,
   "ext_links": 30,
-  "long": 6,
+  "long": 7,
   "phrases": 10,
   "repeated": 0,
   "src_alone": 2
@@ -11395,7 +11395,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 5,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -11955,7 +11955,7 @@
   "chips_card": 0,
   "ext_links": 23,
   "long": 5,
-  "phrases": 4,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 3
  },
@@ -12609,8 +12609,8 @@
  },
  "zh /chains/verona/": {
   "chips_card": 0,
-  "ext_links": 32,
-  "long": 9,
+  "ext_links": 37,
+  "long": 10,
   "phrases": 13,
   "repeated": 1,
   "src_alone": 3
