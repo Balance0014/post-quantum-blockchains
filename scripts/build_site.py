@@ -1438,7 +1438,6 @@ def chain_desc(v, lang, card):
     with. Keys on broken parameters that are still accepted are always named: "stage 5" alone would hide them."""
     zh, s, d = lang == 'zh', v['stage'], chain_date(v)
     name, gap = ANS.full_name(v, lang), '' if zh else ' '
-    sig = v['sigl'][lang]
     out = (f'{name}{"" if name[-1] == "）" else " "}在第 {s} 阶段（0–5），{STAGE_NAMES["zh"][s]}，最近核对 {d}。' if zh else
            f'{name}: stage {s} (0–5), {STAGE_NAMES["en"][s].lower()} (last checked {d}).')
     by = lambda *roles: [r for r in v.get('sig_sets') or [] if r['role'] in roles]
@@ -3929,7 +3928,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'what-to-do', 'h': {'en': 'Where the chains stand', 'zh': '各条链走到哪一步'},
              'body': [{'list': [{'en': f'{use} chains, at stage 4 or 5, have post-quantum signatures on mainnet.', 'zh': f'{use} 条链在阶段 4、5，主网有抗量子签名。'},
                                 {'text': {'en': f"Bitcoin: stage {btc['stage']}, {STAGE_NAMES['en'][btc['stage']].lower()}.", 'zh': f"比特币：阶段 {btc['stage']}，{STAGE_NAMES['zh'][btc['stage']]}。"}, 'src': [chain_l(btc)], 'chain': mark(btc)},
-                                {'en': f'The other chains have none on mainnet; their pages give each step with its date and source.', 'zh': '其他链的主网还没有；链页面写明每一步的日期和出处。'}]},
+                                {'en': 'The other chains have none on mainnet; their pages give each step with its date and source.', 'zh': '其他链的主网还没有；链页面写明每一步的日期和出处。'}]},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a wallet address', 'zh': '查一个钱包地址'}},
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
