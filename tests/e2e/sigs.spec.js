@@ -43,6 +43,12 @@ test.describe('Signature algorithms', () => {
     expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /non-standard parameters; no published break of these parameter sets found/);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
+  test('a selected scheme whose parameter set the project has not named is called selected, not non-standard', async ({ page, u, lang }) => {
+    await page.goto(u('chains/mantle/')); // proposes FN-DSA (FIPS 206, in development) without naming a set
+    const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
+    expect(sum).toMatch(lang === 'zh' ? /FN-DSA ?（参数没写明） ?：NIST 已选定、标准制定中（FIPS 206）/ : /FN-DSA \([^)]*\): NIST-selected, standard in development \(FIPS 206\)/);
+    expect(sum).not.toContain(lang === 'zh' ? '非标准参数' : 'on-standard parameters');
+  });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
     await page.goto(u('chains/litecoin/'));
     await expect(page.locator('table.sigtab')).toHaveCount(0);
