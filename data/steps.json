@@ -452,8 +452,8 @@
     "1": {
      "date": "2021-08-02",
      "url": "https://github.com/algorand/go-algorand/pull/2678",
-     "zh": "把 Dilithium 签名接进节点软件的开发分支，同年 11 月换成 Falcon。",
-     "en": "Put Dilithium signatures into a development branch of its node software; Falcon replaced them that November."
+     "zh": "提出把 Dilithium 签名接进节点软件，8 月 11 日合并进开发分支；同年 11 月换成 Falcon（PR #3179）。",
+     "en": "A pull request put Dilithium signatures into the node software; it was merged into a development branch on 11 August. Falcon replaced them that November (pull request #3179)."
     },
     "3": {
      "date": "2026-08-08",

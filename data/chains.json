@@ -5342,8 +5342,8 @@
     "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。"
    },
    "note": {
-    "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
-    "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
+    "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. The Zcash roadmap that Zodl describes then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
+    "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 介绍的 Zcash 路线是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
    },
    "latest_step": {
     "date": "2026-12-23",
@@ -6120,8 +6120,8 @@
      "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
     },
     "watch": {
-     "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. Zodl's plan then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
-     "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 的计划是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
+     "en": "Spending from a post-quantum address costs more: under the draft fee rule, which Zkool already uses, each such input counts as 10 fee actions. The draft wallet rules also reuse one post-quantum address for every payment, so anyone can link them. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says. ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only. Zodl's maker says support varies across wallets, hardware wallets and exchanges: check before sending to one. Nobody needs your seed phrase to help you move, the proposal warns. The Zcash roadmap that Zodl describes then adds post-quantum encryption and a new shielded pool, with no dates. Shielded Labs is working on post-quantum cryptography for the shielded pool and targets an implementation by the end of 2027, as the basis for a later upgrade. Since NU8 no new ZEC can enter the old Sapling pool; it can only be moved out.",
+     "zh": "从抗量子地址花钱手续费更高：按草案里的收费规则（Zkool 已经照用），这样的每笔输入算 10 个计费单位。草案里的钱包规则还让一个抗量子地址反复使用，任何人都能把收到的款项串起来。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 介绍的 Zcash 路线是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
     },
     "can": {
      "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
@@ -8163,8 +8163,8 @@
      "date": "2021-08-02",
      "type": "code",
      "grade": "primary",
-     "name": "go-algorand pull request #2678 adds Dilithium, a post-quantum signature scheme, to the keys that certify the chain's state, in a development branch of the node software. Falcon replaced it that November.",
-     "zh": "go-algorand 的 PR #2678 在节点软件的开发分支里，为证明链上状态的密钥加入抗量子签名 Dilithium；同年 11 月换成 Falcon。",
+     "name": "go-algorand pull request #2678, opened on 2 August 2021 and merged into a development branch on 11 August, adds Dilithium, a post-quantum signature scheme, to the keys that certify the chain's state. Falcon replaced it that November (#3179, merged on the 16th).",
+     "zh": "go-algorand 的 PR #2678 于 2021-08-02 提出、8 月 11 日合并进节点软件的开发分支，为证明链上状态的密钥加入抗量子签名 Dilithium；同年 11 月换成 Falcon（#3179，16 日合并）。",
      "status": {
       "en": "Opened; merged into a development branch on 2021-08-11; replaced by Falcon in November 2021 (#3179)",
       "zh": "已提出；2021-08-11 合并进开发分支；2021 年 11 月换成 Falcon（#3179）"
@@ -14785,8 +14785,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Whether the plan becomes a LIP with code, and which scheme Bitcoin settles on, since the plan follows it for non-MWEB transactions. It is one developer's text, which the official Litecoin account shared as the developers' plan.",
-    "zh": "计划是否变成带代码的 LIP，以及比特币最终选哪种方案，因为计划让非 MWEB 交易跟随它。计划是一位开发者写的，由莱特币官方账号作为开发者的计划转发。"
+    "en": "The plan is not a LIP yet. For non-MWEB transactions it follows whichever scheme Bitcoin chooses, and Bitcoin has not chosen one. It is one developer's text, which the official Litecoin account shared as the developers' plan.",
+    "zh": "计划还没有写成 LIP；非 MWEB 交易要跟随比特币的方案，而比特币还没选定。计划是一位开发者写的，由莱特币官方账号作为开发者的计划转发。"
    },
    "four": {
     "today": {
@@ -14794,8 +14794,8 @@
      "zh": "莱特币还没有抗量子签名或迁移工具；开发者 2026-12-21 发布了计划。MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
     },
     "watch": {
-     "en": "Whether the plan becomes a LIP with code, and which scheme Bitcoin settles on, since the plan follows it for non-MWEB transactions. It is one developer's text, which the official Litecoin account shared as the developers' plan.",
-     "zh": "计划是否变成带代码的 LIP，以及比特币最终选哪种方案，因为计划让非 MWEB 交易跟随它。计划是一位开发者写的，由莱特币官方账号作为开发者的计划转发。"
+     "en": "The plan is not a LIP yet. For non-MWEB transactions it follows whichever scheme Bitcoin chooses, and Bitcoin has not chosen one. It is one developer's text, which the official Litecoin account shared as the developers' plan.",
+     "zh": "计划还没有写成 LIP；非 MWEB 交易要跟随比特币的方案，而比特币还没选定。计划是一位开发者写的，由莱特币官方账号作为开发者的计划转发。"
     },
     "can": {
      "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -16824,8 +16824,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
-    "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
+    "en": "Cardano's own software does not implement CIP-0206 yet. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+    "zh": "Cardano 自己的软件还没有实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
    },
    "four": {
     "today": {
@@ -16833,8 +16833,8 @@
      "zh": "协议层没有：Cardano 交易签名用的是 Ed25519。"
     },
     "watch": {
-     "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
-     "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
+     "en": "Cardano's own software does not implement CIP-0206 yet. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+     "zh": "Cardano 自己的软件还没有实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
     },
     "can": {
      "en": "Nothing to do now: there is nothing post-quantum to switch to on mainnet yet.",
@@ -29643,14 +29643,24 @@
      "supports": "Winternitz one-time signature code (BouncyCastle, SHA3-256, w = 8)."
     },
     {
-     "en": "transactions have been signed this way since mainnet launch,",
-     "zh": "主网上线以来交易就这样签名，",
+     "en": "transactions have been signed this way",
+     "zh": "主网上线以来",
      "url": "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
      "label": {
       "en": "Minima blog: signed with WOTS since 2023",
       "zh": "Minima 博客：2023 年起用 WOTS 签名"
      },
      "supports": "\"Since mainnet launched in March 2023, every transaction has been signed with Winternitz one-time signatures (WOTS)\"."
+    },
+    {
+     "en": "since mainnet launch,",
+     "zh": "交易就这样签名，",
+     "url": "https://explorer.minima.global/blocks/0x981DC715296DD2E6F7D9DCC15EFC008FB410FC21277D52400FE47FA004C1E389",
+     "label": {
+      "en": "First block: 13 January 2023",
+      "zh": "首个区块：2023-01-13"
+     },
+     "supports": "The explorer dates block 1 to 2023-01-13 12:30 UTC (read on 2026-12-24)."
     },
     {
      "en": "and mainnet is running.",
@@ -29715,6 +29725,7 @@
    ],
    "pq_mainnet_since": {
     "date": "2023-01-13",
+    "launch": "2023-03",
     "basis": "genesis",
     "event": {
      "en": "Block 1 of the running chain; the project dates its mainnet launch to March 2023.",
@@ -32717,8 +32728,8 @@
      ],
      "pq": "core",
      "news": {
-      "en": "BSV merged four quantum-resistant script and wallet standards; none changes the protocol.",
-      "zh": "BSV 合并了四份抗量子脚本和钱包规范，都不改协议。"
+      "en": "BSV updated two of its four merged quantum-resistant script and wallet standards; none changes the protocol.",
+      "zh": "BSV 更新了四份已合并的抗量子脚本和钱包规范中的两份，四份都不改协议。"
      }
     },
     {

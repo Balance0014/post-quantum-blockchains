@@ -114,7 +114,8 @@ def basis_day(c, rec, basis_src):
     """The day of the present step: since when mainnet has it (stages 4 and 5), else the day of the newest milestone the stage sentence cites;
     at stage 0 the day we last looked."""
     if c['stage'] >= 4:
-        return (c.get('pq_mainnet_since') or {}).get('date')
+        since = c.get('pq_mainnet_since') or {}
+        return since.get('launch') or since.get('date')   # 0.7.47: the project's own launch month, where block 1 carries another date (Minima)
     if c['stage'] == 0:
         return c['last_reviewed']
     if (rec.get('now') or {}).get('date'):

@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-27",
+ "kind": "corrections",
+ "version": "0.7.47",
+ "title": {
+  "en": "Dates and wording corrected against the sources: {n} chains",
+  "zh": "照原始出处改正日期和说法：{n} 条链"
+ },
+ "about": "Every sentence of the list was compared with its source on 27 December 2026; these are the ones that were wrong. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "proposed and merged on two days",
+    "zh": "提出和合并是两天"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The Dilithium code was proposed on 2 August 2021 and merged on 11 August. We had written that it was in the development branch on 2 August. The change to Falcon that November now names its pull request.",
+     "zh": "Dilithium 代码 2021-08-02 提出，8 月 11 日合并。此前写成 8 月 2 日就进了开发分支。同年 11 月换成 Falcon，补上了对应的 PR。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "two of four documents updated",
+    "zh": "更新的是四份中的两份"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "On 19 December 2026 two of the four post-quantum documents were updated. The headline had said that all four were merged that day; they were merged on 14 and 16 December.",
+     "zh": "2026-12-19 更新的是四份抗量子规范中的两份。标题此前写成四份都在那天合并，实际合并是 12 月 14 日和 16 日。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "whose roadmap it is",
+    "zh": "路线图是谁的"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Post-quantum encryption and a new shielded pool are part of the Zcash roadmap that Zodl describes. We had called it Zodl's plan.",
+     "zh": "抗量子加密和新的屏蔽池，是 Zodl 介绍的 Zcash 路线。此前写成 Zodl 自己的计划。"
+    }
+   ]
+  },
+  {
+   "chain": "minima",
+   "short": {
+    "en": "mainnet launch in March 2023",
+    "zh": "主网 2023 年 3 月上线"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The stage is now dated from March 2023, when the project says mainnet launched. We had shown 13 January 2023, which is the date of block 1 of the running chain; the two are now told apart.",
+     "zh": "「上线起」的日期改成项目方说的 2023 年 3 月。此前写的 2023-01-13 是现在这条链第 1 个区块的日期，两个日期现在分开写。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "an unfinished sentence",
+    "zh": "半句话写完整"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The limits now say that Cardano's own software does not implement CIP-0206 yet. The sentence had been left unfinished.",
+     "zh": "「核对时发现的限制」改成：Cardano 自己的软件还没有实现 CIP-0206。此前是半句话。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "an unfinished sentence",
+    "zh": "半句话写完整"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The limits now say that the plan is not a LIP yet and that Bitcoin, which it follows for non-MWEB transactions, has not chosen a scheme. The sentence had been left unfinished.",
+     "zh": "「核对时发现的限制」改成：计划还没有写成 LIP；非 MWEB 交易要跟随比特币的方案，而比特币还没选定。此前是半句话。"
+    }
+   ]
+  }
+ ]
+}

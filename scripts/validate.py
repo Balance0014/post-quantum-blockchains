@@ -494,6 +494,7 @@ def validate_chains():
             w=f'{cid}.pq_mainnet_since'
             require(c['stage']>=4,f'Only stage 4 and 5 chains have a post-quantum mainnet date: {w}')
             require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',since.get('date') or '') and date.fromisoformat(since['date'])<=date.fromisoformat(c['last_reviewed']),f'Date (YYYY-MM-DD, not after last_reviewed): {w}')
+            require('launch' not in since or re.fullmatch(r'\d{4}-\d{2}(-\d{2})?',since['launch']) and since['launch'][:7]!=since['date'][:7],f'Launch as the project dates it (YYYY-MM or YYYY-MM-DD), only where it differs from the date: {w}')
             require(since.get('basis') in {'genesis','relaunch','activation','deployment'} and since.get('grade') in {'primary','official'},f'Basis or grade: {w}')
             bilingual(since.get('event'),f'{w}.event')
             https(since.get('source_url'),w)
