@@ -7,6 +7,7 @@ Each release opens with a short summary; the details follow.
 Chain pages again name the wallet or command that signs with post-quantum keys, and say how to tell an old key.
 
 - For each chain where holders can opt in, or where mainnet accepts these signatures, a line names the wallet or command, or says that we have confirmed none, with its source.
+- The address of a comparison keeps answering when a coin leaves the 20 largest or two coins swap places: it leads to the comparison as it is today. The image maker links a pair in the right order, whichever coin was picked first.
 - What we found wanting while checking a chain is back on its page, in a fold of its own, and in llms-full.txt. It now also says where no node code, no second explorer or no responsible person was found. For Quantaureum and Soqucoin one fact stands in the open, right under the stage.
 - An old kind of key that is still accepted comes with the day of the upgrade that ended it, where that day is on record.
 - Cellframe, Bitway and Asentum: the page says which coin it speaks of, as the same name is also a token on other networks.

@@ -4540,6 +4540,21 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
                 moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
+    # 0.7.46: /compare/<a>-vs-<b>/ is built for the 20 largest coins, in the order of their rank, so a day's ranks end addresses (27 December:
+    # TON left, 19 pages in each language answered 404; two coins that swap places turn an address round). Every pair ever published
+    # (data/og-published.json keeps their cards) leads on: to the pair as it is written today, or to /compare/ with the two coins chosen
+    by, live = {v['id']: v for v in views}, {rel for l, rel, *_ in pages if l == 'en' and rel.startswith('compare/')}
+    for a, b in sorted({tuple(m.group(1).split('-vs-')) for m in (re.fullmatch(r'en/compare/([a-z0-9-]+-vs-[a-z0-9-]+)\.png', x) for x in OGP.load()['cards']) if m}):
+        if f'compare/{a}-vs-{b}/' in live:
+            continue
+        for l in ('en', 'zh'):
+            two = [v['zh_name'] if l == 'zh' and v['zh_name'] else v['name'] for v in (by[a], by[b])] if a in by and b in by else []
+            rel = f'compare/{b}-vs-{a}/' if f'compare/{b}-vs-{a}/' in live else 'compare/'
+            to = path_for(l, rel) + (f'?c={a},{b}' if two and rel == 'compare/' else '')
+            title = esc((f'{two[0]}和{two[1]}' if l == 'zh' else f'{two[0]} and {two[1]}') if two else ('并排比较' if l == 'zh' else 'Compare chains'))
+            dest = out / ('zh' if l == 'zh' else '') / f'compare/{a}-vs-{b}' / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(moved_page(l, to, title, f'<a href="{to}">{title}</a>', path_for(l, rel)), encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
     write_feeds(out, streams, base, names)

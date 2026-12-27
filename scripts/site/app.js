@@ -7147,7 +7147,7 @@ function mkLanding(st) {
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r);
   if (st.k === "eco" || st.k === "board") return D.site_url; /* the home page, where the table of every chain is */
-  if (st.k === "compare" || st.k === "steps") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
+  if (st.k === "compare" || st.k === "steps") { const t = top20().map((c) => c.id); /* 0.7.46: the page of a pair is named in the order of rank, whichever coin was picked first */ return st.c.length === 2 && st.c.every((id) => t.includes(id)) ? `${D.site_url}compare/${t.filter((id) => st.c.includes(id)).join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
