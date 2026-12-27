@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "kind": "corrections",
+ "version": "0.7.45",
+ "about": "A project being listed is one row here, with the fact its stage rests on (stage_basis in data/chains.json).",
+ "title": {
+  "en": "Jetsam is listed",
+  "zh": "Jetsam 正式收录"
+ },
+ "chains": [
+  {
+   "chain": "jetsam",
+   "short": {
+    "en": "listed at stage 5",
+    "zh": "收录，阶段 5"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 27 December 2026 at stage 5. On its mainnet a coin is owned through a secret, and each spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+     "zh": "2026-12-27 起收录，阶段 5。主网上的币靠一个秘密值持有，花费时附带一份哈希型零知识证明，不用公钥签名。"
+    }
+   ]
+  }
+ ]
+}

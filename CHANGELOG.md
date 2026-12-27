@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.45 — December 27, 2026
 
-A chain's page now answers four questions, with dates and sources: which stage it has reached, which signatures it uses, what comes next and on which official date, and what happened recently. The site states facts and leaves the judgment to the reader. No chain changes stage.
+A chain's page now answers four questions, with dates and sources: which stage it has reached, which signatures it uses, what comes next and on which official date, and what happened recently. The site states facts and leaves the judgment to the reader. No listed chain changes stage. Jetsam joins the list at stage 5.
 
 **What went**
 
@@ -15,6 +15,7 @@ A chain's page now answers four questions, with dates and sources: which stage i
 
 - The signatures stand one line per role: used by default, optional, proposed, and old keys that are still accepted. Each names its parameters and their NIST level. A set that has been publicly broken is named with the year.
 - For every chain, the page says whether its signature is a NIST standard and whether a published attack is known.
+- The classical signature mainnet uses was read again for 106 chains, in the node code where it is public and in the official documentation where it is not. Where several are accepted, the default and the others stand apart.
 - Announced dates come first, the nearest one at the top.
 - A proposal closed without being merged moves into the fold of older work.
 
