@@ -4801,6 +4801,38 @@
      "quote": "Mined by ordinary computers, no special hardware"
     }
    ]
+  },
+  "multiversx": {
+   "name": "MultiversX",
+   "basis": "fetched",
+   "checked_at": "2026-12-27",
+   "consensus": "PoS",
+   "consensus_detail": "Secure Proof of Stake (SPoS): validators stake EGLD and sign blocks with BLS",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": "unverified",
+   "issuance_detail": "Mainnet started with 20 million EGLD. The mainnet settings turn on tail inflation from epoch 1951: 8.757% a year at the start, with a floor of 2%.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.multiversx.com/learn/consensus",
+     "quote": "Secure Proof‑of‑Stake (SPoS)"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L21-L26",
+     "quote": "StartYearInflation = 0.08757"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L3",
+     "quote": "GenesisTotalSupply = \"20000000000000000000000000\" #20MIL eGLD"
+    }
+   ],
+   "sources": [
+    "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L3-L26",
+    "https://gateway.multiversx.com/network/economics"
+   ]
   }
  }
 }

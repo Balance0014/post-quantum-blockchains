@@ -2804,6 +2804,25 @@
     "en": "A developer opened code for ML-DSA-65 accounts; it was merged into a development branch the next day. No release includes it.",
     "zh": "开发者提交 ML-DSA-65 账户代码，次日合并进开发分支。还没有版本包含它。"
    }
+  },
+  "multiversx": {
+   "need": {
+    "en": "A MultiversX specification for the new account keys, published by the team",
+    "zh": "团队公开发布的账户新密钥规范"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://x.com/MultiversX/status/2115833933409796474"
+   },
+   "now": {
+    "date": "2026-10-29",
+    "url": "https://x.com/MultiversX/status/2115833933409796474",
+    "en": "MultiversX published how accounts would register a post-quantum key and keep their address. There are no dates, and we found no public code.",
+    "zh": "MultiversX 公布了账户怎样登记抗量子密钥、地址不变。没有给出日期，也没有找到公开的代码。"
+   }
   }
  }
 }

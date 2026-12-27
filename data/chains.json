@@ -51069,6 +51069,222 @@
    "agility_note": null,
    "pq_code": null,
    "x_talk": []
+  },
+  {
+   "id": "multiversx",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-27",
+   "name": "MultiversX",
+   "aliases": [
+    "Elrond",
+    "EGLD"
+   ],
+   "ticker": "EGLD",
+   "kind": "upgrading",
+   "coingecko_id": "elrond-erd-2",
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "MultiversX's own account published how accounts could change to post-quantum keys at the same address. It mentions draft specifications and prototypes; we found neither in public.",
+    "zh": "MultiversX 官方号公布了账户怎样换成抗量子密钥、地址不变。文中提到规范草稿和原型，我们没有找到公开的。"
+   },
+   "algo": {
+    "en": "None yet (planned: ML-DSA first; Falcon considered)",
+    "zh": "尚无（计划：首选 ML-DSA，也考虑 Falcon）"
+   },
+   "algo_chips": [
+    "fips204",
+    "falcon"
+   ],
+   "pq_code": "private",
+   "consensus": {
+    "en": "Proof of Stake (PoS) · SPoS",
+    "zh": "权益证明（PoS）· SPoS"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Spending rules would change through a network upgrade; the plan lets an account change its kind of key again later.",
+    "zh": "花费规则要靠网络升级来改；按方案，账户以后还能再换密钥种类。"
+   },
+   "four": {
+    "today": {
+     "en": "MultiversX mainnet has no post-quantum signature yet. Accounts sign with Ed25519.",
+     "zh": "MultiversX 主网还没有抗量子签名。账户用 Ed25519 签名。"
+    },
+    "watch": {
+     "en": "From the day the plan is switched on, coins in an account with no new key cannot be spent until one is registered. No date is given.",
+     "zh": "按方案，启用那天起，还没登记新密钥的账户收得到币，要先登记才能花。没有给出日期。"
+    },
+    "can": {
+     "en": "There is no post-quantum step to take on mainnet now.",
+     "zh": "主网上目前没有可做的抗量子操作。"
+    },
+    "next": {
+     "en": "A public MultiversX test network or published code for the account upgrade.",
+     "zh": "MultiversX 公开测试网，或公开账户升级的代码。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-10-29",
+     "type": "research",
+     "grade": "official",
+     "name": "MultiversX publishes \"MultiversX Accounts Unlock Post-Quantum Security Foundations\". Accounts would register a new key and keep their address; from an upgrade on, Ed25519 signatures would no longer spend. ML-DSA is the first candidate and Falcon is being considered. Whoever registers late would prove knowledge of the account seed. No dates.",
+     "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再花币。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
+     "status": {
+      "en": "Plan; no dates",
+      "zh": "方案；没有日期"
+     },
+     "source_url": "https://x.com/MultiversX/status/2115833933409796474",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "MultiversX published a plan to move accounts to quantum-resistant keys at the same address; no dates.",
+      "zh": "MultiversX 公布方案：账户换成抗量子密钥，地址不变；没有给出日期。"
+     }
+    }
+   ],
+   "latest_step": {
+    "date": "2026-10-29",
+    "text": "MultiversX publishes \"MultiversX Accounts Unlock Post-Quantum Security Foundations\". Accounts would register a new key and keep their address; from an upgrade on, Ed25519 signatures would no longer spend. ML-DSA is the first candidate and Falcon is being considered. Whoever registers late would prove knowledge of the account seed. No dates.",
+    "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再花币。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
+    "pq": "core",
+    "news": {
+     "en": "MultiversX published a plan to move accounts to quantum-resistant keys at the same address; no dates.",
+     "zh": "MultiversX 公布方案：账户换成抗量子密钥，地址不变；没有给出日期。"
+    }
+   },
+   "checks": [
+    {
+     "date": "2026-12-27",
+     "type": "research",
+     "nothing_found": true,
+     "grade": "primary",
+     "name": "Mainnet reports node version v2.1.11. In that version user transactions are checked with Ed25519; we found no post-quantum signature in its cryptography library (mx-chain-crypto-go).",
+     "zh": "主网报的节点版本是 v2.1.11。这一版用 Ed25519 验用户交易；在它用的密码库 mx-chain-crypto-go 里没有找到抗量子签名。",
+     "status": {
+      "en": "Nothing found there",
+      "zh": "这些地方没有找到"
+     },
+     "source_url": "https://github.com/multiversx/mx-chain-go/blob/e984788ddee0f0fed944c4673ac2dad0d3212ec9/factory/crypto/cryptoComponents.go#L166",
+     "verified": true,
+     "extra_sources": [
+      "https://gateway.multiversx.com/network/config"
+     ]
+    }
+   ],
+   "searched": [
+    "multiversx/mx-chain-go v2.1.11 (the version mainnet reports): no dilithium, ML-DSA, falcon, sphincs or quantum in .go, .toml or .md files of the parts read",
+    "GitHub search of the multiversx organization for \"quantum\": no repository"
+   ],
+   "sources": [
+    "https://x.com/MultiversX/status/2115833933409796474",
+    "https://github.com/multiversx/mx-chain-go/blob/e984788ddee0f0fed944c4673ac2dad0d3212ec9/factory/crypto/cryptoComponents.go#L166",
+    "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L3-L26",
+    "https://docs.multiversx.com/learn/consensus"
+   ],
+   "basis_cite": {
+    "url": "https://x.com/MultiversX/status/2115833933409796474",
+    "label": {
+     "en": "The article by MultiversX on X",
+     "zh": "MultiversX 在 X 上的长文"
+    },
+    "supports": "The account plan: register a new key, keep the address, Ed25519 stops spending at activation; ML-DSA first."
+   },
+   "code": {
+    "repo": "multiversx/mx-chain-go"
+   },
+   "network": {
+    "probe": null,
+    "no_probe_reason": {
+     "en": "The project's own API returns the latest block (metachain block 46,695,404 read on 27 December 2026), but this site's checker has no reader for that format.",
+     "zh": "官方接口读得到最新区块（2026-12-27 读到元链第 46,695,404 个区块），但本站的检查程序还不会读这种格式。"
+    },
+    "block_interval_s": 0.6,
+    "block_interval_source": "https://gateway.multiversx.com/network/config",
+    "view_url": "https://explorer.multiversx.com/"
+   },
+   "intro": {
+    "en": "MultiversX, called Elrond until 2022, is a proof-of-stake chain split into three shards and a metachain. Its mainnet started in July 2020.",
+    "zh": "MultiversX 是权益证明链，2022 年前叫 Elrond，分成三个分片和一条元链。主网 2020 年 7 月启动。"
+   },
+   "intro_sources": [
+    "https://docs.multiversx.com/welcome/terminology",
+    "https://gateway.multiversx.com/network/config",
+    "https://docs.multiversx.com/learn/consensus"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Plan, 2026-10-29",
+      "zh": "方案，2026-10-29"
+     },
+     "since_date": "2026-10-29",
+     "source": "https://x.com/MultiversX/status/2115833933409796474",
+     "note": {
+      "en": "First candidate for signing transactions.",
+      "zh": "交易签名的首选。"
+     },
+     "level": null
+    },
+    {
+     "scheme": "FN-DSA",
+     "family": "lattice",
+     "params": "parameter set not stated",
+     "param_std": true,
+     "track": "sel",
+     "role": "proposed",
+     "since": {
+      "en": "Plan, 2026-10-29",
+      "zh": "方案，2026-10-29"
+     },
+     "since_date": "2026-10-29",
+     "source": "https://x.com/MultiversX/status/2115833933409796474",
+     "note": {
+      "en": "Also being considered, with later Falcon variants.",
+      "zh": "也在考虑，包括以后的 Falcon 变体。"
+     },
+     "level": null
+    }
+   ],
+   "note": {
+    "en": "From the day the plan is switched on, coins in an account with no new key cannot be spent until one is registered. No date is given.",
+    "zh": "按方案，启用那天起，还没登记新密钥的账户收得到币，要先登记才能花。没有给出日期。"
+   },
+   "holder_can_use_today": {
+    "en": "MultiversX mainnet has no post-quantum signature yet. Accounts sign with Ed25519.",
+    "zh": "MultiversX 主网还没有抗量子签名。账户用 Ed25519 签名。"
+   },
+   "x_talk": [
+    {
+     "date": "2026-10-29",
+     "who": "MultiversX",
+     "relation": {
+      "en": "Official MultiversX account",
+      "zh": "MultiversX 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says accounts would move to post-quantum keys and keep their address, with ML-DSA as the first candidate; people who lost their recovery words should prepare a new wallet.",
+      "zh": "称账户会换成抗量子密钥、地址不变，首选 ML-DSA；丢了助记词的人，建议先备好新钱包。"
+     },
+     "url": "https://x.com/MultiversX/status/2115833933409796474",
+     "checked": "2026-12-27"
+    }
+   ]
   }
  ],
  "not_listed_reasons": {

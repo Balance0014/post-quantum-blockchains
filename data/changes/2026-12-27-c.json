@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "kind": "corrections",
+ "version": "0.7.46",
+ "title": {
+  "en": "MultiversX is listed",
+  "zh": "MultiversX 正式收录"
+ },
+ "about": "A project being listed is one row here, with the fact its stage rests on (stage_basis in data/chains.json).",
+ "chains": [
+  {
+   "chain": "multiversx",
+   "short": {
+    "en": "listed at stage 1",
+    "zh": "收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed at stage 1. On 29 October 2026 its own account published how MultiversX accounts could change to post-quantum keys at the same address; there are no dates and we found no public code.",
+     "zh": "收录，阶段 1。2026-10-29 官方号公布了账户怎样换成抗量子密钥、地址不变；没有给出日期，也没有找到公开的代码。"
+    }
+   ]
+  }
+ ]
+}

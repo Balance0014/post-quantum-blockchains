@@ -338,6 +338,10 @@
   "jetsam": {
    "date": "2026-12-27",
    "version": "0.7.45"
+  },
+  "multiversx": {
+   "date": "2026-12-27",
+   "version": "0.7.46"
   }
  },
  "changes": {

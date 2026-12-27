@@ -4726,5 +4726,64 @@
     "url": "https://github.com/jetsam-chain/jetsam/releases/tag/v1.7.4"
    }
   ]
+ },
+ "multiversx": {
+  "today": {
+   "en": "MultiversX mainnet has no post-quantum signature yet. Accounts sign with Ed25519.",
+   "zh": "MultiversX 主网还没有抗量子签名。账户用 Ed25519 签名。"
+  },
+  "signal": {
+   "en": "A public MultiversX test network or published code for the account upgrade.",
+   "zh": "MultiversX 公开测试网，或公开账户升级的代码。"
+  },
+  "action": {
+   "en": "There is no post-quantum step to take on mainnet now.",
+   "zh": "主网上目前没有可做的抗量子操作。"
+  },
+  "stage": 1,
+  "answer": {
+   "en": "There is no post-quantum signature yet; the team has published a plan.",
+   "zh": "还没有抗量子签名；团队公布了方案。"
+  },
+  "signs": {
+   "en": "Ed25519",
+   "zh": "Ed25519"
+  },
+  "when": {
+   "en": "The plan gives no dates.",
+   "zh": "方案里没有日期。"
+  },
+  "classic": {
+   "default": {
+    "en": "Ed25519",
+    "zh": "Ed25519"
+   }
+  },
+  "asks": [
+   {
+    "k": "exposed",
+    "en": "Yes, from the start: a MultiversX address is the public key itself, written another way.",
+    "zh": "一开始就公开：MultiversX 地址就是公钥换了个写法。",
+    "src": [
+     {
+      "url": "https://docs.multiversx.com/welcome/terminology",
+      "en": "MultiversX terminology: addresses",
+      "zh": "MultiversX 术语表：地址"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "date": "2026-10-29",
+    "by": {
+     "en": "MultiversX",
+     "zh": "MultiversX"
+    },
+    "en": "It recommends that anyone who has lost the recovery words and holds only a PEM file or an old single-account keystore create a new wallet and move the coins there, because the planned change relies on the recovery phrase.",
+    "zh": "建议丢了助记词、手里只剩 PEM 文件或旧的单账户 keystore 的人，新建钱包并把币转过去：计划中的更换办法要靠助记词。",
+    "url": "https://x.com/MultiversX/status/2115833933409796474"
+   }
+  ]
  }
 }
