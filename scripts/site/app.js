@@ -498,7 +498,7 @@ const UI = {
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
     cum_note: (n, a, b, m) => `${a} chains live; ${b} with a target date (${m} for mainnet, ${b - m} earlier); ${n - a - b} with neither.`,
-    cum_h: (n) => [`On mainnet: ${n} chains, added up by start date`, (a, b) => `${a} from day one, ${b} added later and opt-in`],
+    cum_h: (n) => [`On mainnet: ${n} chains, added up by start date`, (a, b, c) => `${a} from day one; on ${b}, holders can opt in; on ${c}, mainnet accepts them, no wallet or command confirmed`],
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: (q) => `“${q}” is in the algorithm or a label of`, cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
@@ -543,7 +543,7 @@ const UI = {
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
-    k_std: "Standard and attacks", std_is: "NIST standard", std_nopar: "parameters not stated", std_conf: "standard sizes; nothing shows it is FIPS 204", std_none: "no published attack found", std_none_p: "no published break of these parameter sets found", std_none_o: "no published attack found on the others", std_hit: "a published attack exists", tl_own: "the project's own word", tl_tech: "Technical details", sigs_more: (n) => `Show ${n} more sets`,
+    k_where: "Where it works", k_which: "Which coin", k_std: "Standard and attacks", std_is: "NIST standard", std_nopar: "parameters not stated", std_conf: "standard sizes; nothing shows it is FIPS 204", std_none: "no published attack found", std_none_p: "no published break of these parameter sets found", std_none_o: "no published attack found on the others", std_hit: "a published attack exists", tl_own: "the project's own word", tl_tech: "Technical details", sigs_more: (n) => `Show ${n} more sets`,
     sigs_h: "Signature details", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, src_w: "Source", sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_conf: "not shown to be FIPS 204", sigs_std: { conf: "Standard sizes, conformance not tested", true: "Standard parameters", spec: "Parameters as published", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed, not enabled", experimental: "Experimental, not enabled", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found", sigs_at: { unchecked: "Not checked", weakened: "Published attack, not a practical break" },
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "What happened recently", d_ev_h: "Sources", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", recent_l: "Recently", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
@@ -912,7 +912,7 @@ const UI = {
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
     cum_note: (n, a, b, m) => `${a} 条链已支持；${b} 条有目标日期（主网 ${m}，更早一步 ${b - m}）；${n - a - b} 条没有。`,
-    cum_h: (n) => [`主网已支持：${n} 条，按开始的日期往上加`, (a, b) => `${a} 条从第一天就是，${b} 条是后来加上、用户自己选用`],
+    cum_h: (n) => [`主网已支持：${n} 条，按开始的日期往上加`, (a, b, c) => `${a} 条从第一天就是，${b} 条能自己选用，${c} 条主网接受、没核实到能用的钱包或命令`],
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: (q) => `算法或标签里带「${q}」的链`, cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
@@ -957,7 +957,7 @@ const UI = {
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
-    k_std: "标准和攻击", std_is: "NIST 标准", std_nopar: "参数没写明", std_conf: "长度同标准，没有证据表明就是 FIPS 204", std_none: "没查到公开的攻击", std_none_p: "没查到针对这几组参数的公开破解", std_none_o: "其余没查到公开的攻击", std_hit: "已有公开的攻击", tl_own: "项目自己说的", tl_tech: "技术细节", sigs_more: (n) => `显示其余 ${n} 组`,
+    k_where: "哪里能用", k_which: "指哪种币", k_std: "标准和攻击", std_is: "NIST 标准", std_nopar: "参数没写明", std_conf: "长度同标准，没有证据表明就是 FIPS 204", std_none: "没查到公开的攻击", std_none_p: "没查到针对这几组参数的公开破解", std_none_o: "其余没查到公开的攻击", std_hit: "已有公开的攻击", tl_own: "项目自己说的", tl_tech: "技术细节", sigs_more: (n) => `显示其余 ${n} 组`,
     sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, src_w: "出处", sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_conf: "没有证据表明就是 FIPS 204", sigs_std: { conf: "长度同标准参数，没做一致性测试", true: "标准参数", spec: "方案公布的参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提出，未启用", experimental: "实验版本，未启用", validators: "仅验证者", verify: "仅验证" }, sigs_none: "没查到公开的攻击", sigs_at: { unchecked: "没核实", weakened: "有公开攻击，没有实际攻破" },
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "最近发生了什么", d_ev_h: "出处", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", recent_l: "最近在做什么", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
@@ -2769,7 +2769,7 @@ function cumHTML() {
   const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length, nat = live.filter((c) => c.category === "native").length, set = new Set(D.ahead.goals.map((g) => g.id)).size;
   const half = ([t, s]) => `<div class="cum-h"><h3>${esc(t)}</h3><p>${lang === "zh" ? s.match(/[^，]+，?/g).map((x) => `<span class="nb-w">${esc(x)}</span>`).join("") : esc(s)}</p></div>`, [lh, ls] = L("cum_h")(live.length);
   return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_all")(D.chains.length), title: L("cum_title"), sub: esc(L("cum_note")(D.chains.length, live.length, set, new Set(D.ahead.goals.filter((g) => ["mainnet", "default"].includes(g.due)).map((g) => g.id)).size)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="cum-2">${half([lh, ls(nat, live.length - nat)])}<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
+    body: `<div class="cum-2">${half([lh, ls(nat, ...((t) => [t, live.length - nat - t])(live.filter((c) => c.category !== "native" && c.ht).length))])}<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">${WM_BOX}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
       </div>
       <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${half(L("gz_side")(set))}${goalsChart()}</div>${catKeys(live, true).replace("</div>", `<span class="goal-key"><i class="goal-d"></i>${esc(L("gz_key")[0])}</span><span class="goal-key"><i class="goal-d pre"></i>${esc(L("gz_key")[1])}</span></div>`)}${undLine()}${goalsList()}` });
@@ -3933,6 +3933,10 @@ function stepsCard(c) {
    a published break or none) and the audit. Nothing here is written by hand */
 function signsBox(c) {
   const a = c.audit, rows = c.sigi[lang].map(([k, v]) => [k, esc(v)]), std = stdSay(c);
+  /* 0.7.46: where a holder finds it, and which coin the page speaks of: both were in the data and on no page (tests/test_where_on_page.py) */
+  const w = c.hold && c.hold.where, wh = c.hold && c.hold.which;
+  if (w) rows.push([L("k_where"), `${esc(T(w))} ${w.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}`]);
+  if (wh) rows.unshift([L("k_which"), esc(T(wh))]);
   if (std) rows.push([L("k_std"), esc(std)]);
   if (a && a.value !== "na" && c.stage >= 3) rows.push([L("k_audit_short"), `${esc(L("audit")[a.value])}${a.auditor ? esc(PAR((lang === "zh" ? a.auditor.replace(/; /g, "、") : a.auditor) + (a.date ? " · " + fmtDate(a.date) : ""))) : ""}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}`]);
   else if (c.stage >= 3 && !a) rows.push([L("k_audit_short"), esc(L("audit").unknown)]);
@@ -4931,6 +4935,7 @@ function renderDisclaimer() {
    answers it. The box has no name and the form has nowhere to go (method="dialog" outside a dialog does nothing), so an address
    can never end up in our address bar, with or without the script; and no spelling service, autofill or keyboard learns it. An iPhone offers "AutoFill Contact" over any box whose words say name or address, whatever its type (0.7.44, on a real one): this one has to say address; no other box does */
 const toolHTML = (u) => `<form class="adr" id="adr" method="dialog" novalidate><label class="adr-l" for="adr-in">${esc(u.label)}</label><div class="adr-row"><input id="adr-in" type="text" enterkeyhint="go" placeholder="${esc(u.ph)}" aria-describedby="adr-key adr-who" ${RAW}><button type="submit" class="btn primary">${esc(u.go)}</button></div>
+    <p class="adr-ex" id="adr-ex">${esc(u.ex)} ${u.exs.map((x) => `<button type="button" class="btn" data-a="${esc(x.a)}">${esc(x.t)}</button>`).join(" ")}</p>
     <p class="adr-m" id="adr-m" role="status"></p><p class="adr-key" id="adr-key">${esc(u.key)}</p><p class="note-small" id="adr-who">${esc(u.who)}${lang === "zh" ? "" : " "}<a href="#privacy">${esc(u.whol)}</a></p><noscript><p class="note-small">${esc(u.nojs)}</p></noscript></form><div id="adr-out"></div><!--pg-share-->`;
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 const QL_IC = Object.fromEntries(Object.entries({
@@ -6664,6 +6669,7 @@ const PLACE = (() => {
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
     [300, 800].forEach((t) => setTimeout(go, t));
     /* the early script took a plain #section off the address so the browser would not jump to it; it goes back now */
+    const addr = () => setTimeout(P.back, 60); if (document.readyState === "complete") addr(); else window.addEventListener("load", addr, { once: true }); /* 0.7.46: right after the load, not 1.6 s later: a reader who refreshed and copied the address lost the place */
     setTimeout(() => { go(true); stop(); root.classList.remove("pq-cv"); P.back(); }, 1600);
   };
   P.back = () => { if (window.PQ_HASH && !location.hash) try { history.replaceState(history.state, "", window.PQ_HASH); } catch (e) { return; /* refused: kept for the next try */ } window.PQ_HASH = "";

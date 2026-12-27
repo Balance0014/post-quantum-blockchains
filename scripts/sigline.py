@@ -98,6 +98,17 @@ def checks(c):
     return 'verify' if 'contract' in t else 'peers' if 'other chains' in t else None
 
 
+def made_before(c, r, lang):
+    """How a holder tells an old key: made before the day the default of today took over ("made before the 1 February 2023 upgrade"). Only where
+    the table dates today's default and the old set was in use earlier; without that day nothing is said (0.7.46)."""
+    d = next((x.get('since_date') for x in rows(c, 'default')), None)
+    first = r.get('since_date') or next(iter(re.findall(r'\d{4}-\d{2}-\d{2}', (r.get('since') or {}).get('en', ''))), '')
+    if not d or not first or first >= d:
+        return ''
+    y, m, day = (int(x) for x in d.split('-'))
+    return f'{d} 升级前生成的' if lang == 'zh' else f"made before the upgrade of {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
+
+
 def items(c, h, lang):
     """[(label, text)]: one line per role, in the order a reader asks. c: the chain's record (stage, kind, sig_sets), h: its entry of data/holders.json."""
     zh, J = lang == 'zh', lambda rs, d=(): join(names(rs, lang, d), lang)
@@ -119,8 +130,10 @@ def items(c, h, lang):
         for r in hits:
             y = (r.get('break') or {}).get('date', '')[:4]
             hit = (f'，{y} 年已被公开攻破' if zh else f', publicly broken in {y}') if y else ''
-            out.append(('legacy', f"{name(r)}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
-        rest = [name(r) for r in old if r not in hits]  # one line for them all
+            mb = made_before(c, r, lang)
+            mb = (f'，{mb}' if zh else f', {mb}') if mb else ''
+            out.append(('legacy', f"{name(r)}{mb}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
+        rest = [name(r) + ((f'（{mb}）' if zh else f' ({mb})') if mb else '') for r, mb in ((r, made_before(c, r, lang)) for r in old if r not in hits)]  # one line for them all
         if rest:
             out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + ('，链上仍接受' if zh else ', still accepted')))
     else:

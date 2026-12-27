@@ -999,9 +999,11 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls', 'where', 'which'):
         if h.get(k):
             out[k] = h[k]
+    if c['stage'] == 4 and not (all((h.get('where') or {}).get(l) for l in ('en', 'zh')) and all(x['url'].startswith('https://') for x in h['where'].get('src') or [{'url': ''}])):
+        sys.exit(f"data/holders.json: {c['id']} is at stage 4 and has no `where` (the wallet or command, or that none is confirmed, with its source)")
     if not (h.get('answer') or LST.is_watch(c)):
         sys.exit(f"data/holders.json: {c['id']} is missing answer (where a holder stands today)")
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
@@ -1153,7 +1155,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4 and not LIVE_STATUS.match((m.get('status') or {}).get('en') or '')}
                      for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
-        'nothing': ours['nothing'], 'tool': c.get('pq_tool'),
+        'nothing': ours['nothing'], 'tool': c.get('pq_tool'), 'ht': 1 if c['stage'] == 4 and ANS.has_tool(c.get('pq_tool')) else 0,  # a wallet or command a holder can switch with (the milestones' three groups)
+       
         'unverified': c.get('unverified', []),
         'sources': srcs,
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
@@ -2126,7 +2129,7 @@ def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'ht', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
@@ -4695,8 +4698,8 @@ def main():
                 f = S.sigs_facts(v, lang)
                 # the share title says the finding, as the share text does (A17): how many sets, and whether any is live on mainnet
                 k, sp = f['n'], ' ' if nm[-1].isascii() else ''
-                title = (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
-                         else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{', not live on mainnet' if f.get('nl') else ''}")
+                title = (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，项目方称主网已可用，我们还没核实到' if f.get('cl') else '，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
+                         else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{'; the project says mainnet has it, we have not confirmed it' if f.get('cl') else ', not live on mainnet' if f.get('nl') else ''}")
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
                 write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc)
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",

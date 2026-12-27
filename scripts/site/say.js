@@ -181,14 +181,14 @@ const PQSay = (() => {
     } else if (N === 2) {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
       if (ok.length === 2) h = z(`${pair}\n[今天都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures`);
-      else if (no.length === 2) h = z(`${pair}\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures yet`);
+      else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
       else if (ok.length && no.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${nm(no[0])}还没有`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
       else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
       else if (ok.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
       else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
     } else h = ok.length === N ? z(`这 ${N} 条链\n[今天都能用]抗量子签名`, `[All ${N} chains] offer quantum-resistant signatures today`)
       : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]\n今天能用抗量子签名`, `[${ok.length} of these ${N}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures today`)
-        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures yet`);
+        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
     const o = { tone: "v", h, fig: onSteps(cs), t: did(cs), t2: `${isZh() ? h.replace(/[[\]]/g, "").replace(/([^，])\n(?=\S)/, N === 2 ? "$1，" : "$1").replace(/\n/g, "") : plain(h)}${z("。", ".")}`, q: z(N === 2 ? "两条链的抗量子进度，并排看：" : `${N} 条链的抗量子进度，并排看：`, "What each one still lacks, side by side:") };
     /* hook: who is ahead; value: where each one stands in plain words; end: add your own */
     const WHERE = [z("还没有计划", "no public plan yet"), z("还在研究", "still studying it"), z("还在提案，没上线", "a proposal, not live"), z("只在测试网上", "on a testnet only"), z("能用，要自己开启", "live, but you turn it on yourself"), z("默认就用", "on by default")];
@@ -429,9 +429,9 @@ const PQSay = (() => {
       /* the same count as the page's own line: none live on mainnet (proposals, a testnet or a default-off branch) is said first. nb: the
          chain still accepts an older set with a published break, so the text says nothing about breaks, not "none found" (its row is on the page) */
       const all = k === 1 ? z("", "") : z("都", ""), none = k === 1 ? "not live on mainnet" : "none live on mainnet";
-      const h = f.c.pf ? z(`${n} 用 [${sch}] 证明\n不是签名`, `${n} uses [${sch}] proofs,\nnot signatures`) : f.nl ? z(`${n} 的 ${k} 个签名参数集\n[主网${all}还没启用]`, `${n}: ${k} signature parameter set${s1},\n[${none}]`) : f.vf ? z(`${n} 能验证 [${sch}] 签名\n普通账户还不能用它签名`, `${n} can check [${sch}] signatures;\nordinary accounts cannot sign with them`) : z(`${n} 用 [${sch}]\n${k} 个签名参数集`, `${n} signs with [${sch}]\n${k} parameter set${s1}`);
+      const h = f.c.pf ? z(`${n} 用 [${sch}] 证明\n不是签名`, `${n} uses [${sch}] proofs,\nnot signatures`) : f.cl ? z(`${n} 称主网已能用抗量子签名\n[我们还没核实到]`, `${n} says its mainnet has them:\n[we have not confirmed it]`) : f.nl ? z(`${n} 的 ${k} 个签名参数集\n[主网${all}还没启用]`, `${n}: ${k} signature parameter set${s1},\n[${none}]`) : f.vf ? z(`${n} 能验证 [${sch}] 签名\n普通账户还不能用它签名`, `${n} can check [${sch}] signatures;\nordinary accounts cannot sign with them`) : z(`${n} 用 [${sch}]\n${k} 个签名参数集`, `${n} signs with [${sch}]\n${k} parameter set${s1}`);
       const sub = z(`${f.cf ? "长度同标准参数，没做一致性测试" : std ? `${std} 个是标准参数` : "没有一个是标准参数"}${f.nb ? "" : `，${cb ? `${cb} 个已有公开攻击` : "未发现公开攻击"}`}`, `${f.cf ? "standard sizes, conformance not tested" : std ? `${std} standard` : "none standard"}${f.nb ? "" : `, ${cb ? `${cb} with a published break` : "no published break found"}`}`);
-      const hook = f.nl ? (f.pr ? z(`${hd(f.c)}${n} 有 ${k} 个抗量子签名参数集已提出，主网${all}还没启用。`, `${hd(f.c)}${n} has ${k} quantum-resistant signature parameter set${s1} proposed, ${none}.`)
+      const hook = f.cl && f.c.hk ? z(`${hd(f.c)}${f.c.hk}`, `${hd(f.c)}${f.c.hk}`) : f.nl ? (f.pr ? z(`${hd(f.c)}${n} 有 ${k} 个抗量子签名参数集已提出，主网${all}还没启用。`, `${hd(f.c)}${n} has ${k} quantum-resistant signature parameter set${s1} proposed, ${none}.`)
         : z(`${hd(f.c)}${n} 有 ${k} 个抗量子签名参数集，主网${all}还没启用。`, `${hd(f.c)}${n} has ${k} quantum-resistant signature parameter set${s1}, ${none}.`))
         : f.vf ? z(`${hd(f.c)}${n} 能验证 ${sch} 签名，但普通账户还不能用它签名。`, `${hd(f.c)}${n} can check ${sch} signatures, but ordinary accounts cannot sign with them yet.`)
         : f.c.pf ? z(`${hd(f.c)}${n} 用 ${k} 组证明参数保护币，不用签名。`, `${hd(f.c)}${n} protects coins with ${k} proof parameter set${s1}, not with signatures.`)

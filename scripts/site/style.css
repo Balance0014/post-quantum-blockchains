@@ -2923,6 +2923,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .adr-row{display:flex;gap:var(--sp-2)}
 .adr-row input{flex:1;min-width:0;min-height:48px;padding:0 var(--sp-3);font:500 16px/1.4 var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line-3);border-radius:var(--r-md)}
 .adr-row input[aria-invalid]{border-color:var(--bad)}
+.adr-ex{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:14px;color:var(--ink-2)}.adr-ex .btn{min-height:44px}
 .adr-row .btn{min-height:48px;padding:0 var(--sp-5)}
 .adr-row .btn[aria-busy]{opacity:.6}
 .adr-m:empty{display:none}

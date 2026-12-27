@@ -2,6 +2,18 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.46 — December 27, 2026
+
+Chain pages again name the wallet or command that signs with post-quantum keys, and say how to tell an old key.
+
+- For each chain where holders can opt in, or where mainnet accepts these signatures, a line names the wallet or command, or says that we have confirmed none, with its source.
+- An old kind of key that is still accepted comes with the day of the upgrade that ended it, where that day is on record.
+- Cellframe, Bitway and Asentum: the page says which coin it speaks of, as the same name is also a token on other networks.
+- Texts for sharing: Bittensor and Zcash no longer tell a holder to move coins; Canton Network's says that the project calls it live and that we have not confirmed it; Starknet's agrees with its page; a comparison says that it speaks of mainnet.
+- The address check starts with Bitcoin's earliest payments and Ethereum accounts that delegate to a contract, and has two addresses to try.
+- The milestones page counts the 13 chains that added these signatures later in the list's own two groups.
+- A link to one entry of Updates keeps its place in the address after a refresh.
+
 ## 0.7.45 — December 27, 2026
 
 A chain's page now answers four questions, with dates and sources: which stage it has reached, which signatures it uses, what comes next and on which official date, and what happened recently. The site states facts and leaves the judgment to the reader. No listed chain changes stage. Jetsam joins the list at stage 5.

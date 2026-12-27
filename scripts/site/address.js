@@ -574,5 +574,7 @@ function initAddress() {
     if (r.k === "down" && navigator.onLine === false) { say(lang === "zh" ? "现在没有网络，连上后再查。" : "You are offline. Connect, then check again.", true); addEventListener("online", () => { if (me === run) say(""); }, { once: true }); return; } /* 0.7.41: waiting a minute does not help here */
     say(""); result(r);
   }
+  /* 0.7.46: two addresses to try, answered by their form alone: nothing is sent anywhere */
+  for (const b of document.querySelectorAll("#adr-ex button")) b.addEventListener("click", () => { inp.value = b.dataset.a; check(parse(b.dataset.a)); });
   form.addEventListener("submit", (e) => { e.preventDefault(); let p; try { p = parse(inp.value); } catch (x) { p = { err: "other" }; } check(p); });
 }
