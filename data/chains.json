@@ -10201,8 +10201,8 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "go-qrl pull request #155 is merged into the dev branch: QRL 2.0's execution clients identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024. The consensus client, qrysm, still uses secp256k1 for this.",
-    "zh": "go-qrl PR #155 合并进 dev 分支：QRL 2.0 执行层节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024。共识层客户端 qrysm 仍用 secp256k1。",
+    "text": "go-qrl pull request #155 is merged into the dev branch: QRL 2.0's execution clients identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024. The consensus client, qrysm, has the same change in its main developer's copy; the project's own repository still uses secp256k1.",
+    "zh": "go-qrl PR #155 合并进 dev 分支：QRL 2.0 执行层节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024。共识层客户端 qrysm 的同类改动写在主要开发者自己的副本里，项目的代码库仍用 secp256k1。",
     "pq": "core",
     "news": {
      "en": "In QRL's next version, execution-layer nodes identify each other with Falcon-1024 and agree keys with ML-KEM-1024; it is not live yet.",
@@ -10460,8 +10460,8 @@
      "date": "2026-12-23",
      "type": "code",
      "grade": "primary",
-     "name": "go-qrl pull request #155 is merged into the dev branch: QRL 2.0's execution clients identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024. The consensus client, qrysm, still uses secp256k1 for this.",
-     "zh": "go-qrl PR #155 合并进 dev 分支：QRL 2.0 执行层节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024。共识层客户端 qrysm 仍用 secp256k1。",
+     "name": "go-qrl pull request #155 is merged into the dev branch: QRL 2.0's execution clients identify each other with Falcon-1024 keys and agree session keys with ML-KEM-1024. The consensus client, qrysm, has the same change in its main developer's copy; the project's own repository still uses secp256k1.",
+     "zh": "go-qrl PR #155 合并进 dev 分支：QRL 2.0 执行层节点互认身份用 Falcon-1024、协商密钥用 ML-KEM-1024。共识层客户端 qrysm 的同类改动写在主要开发者自己的副本里，项目的代码库仍用 secp256k1。",
      "status": {
       "en": "Merged into the dev branch; QRL 2.0 is not on mainnet",
       "zh": "已合并进 dev 分支；QRL 2.0 尚未上主网"
@@ -10476,7 +10476,8 @@
      },
      "checked": false,
      "extra_sources": [
-      "https://github.com/theQRL/qrysm/blob/main/beacon-chain/p2p/utils.go"
+      "https://github.com/theQRL/qrysm/blob/main/beacon-chain/p2p/utils.go",
+      "https://github.com/cyyber/qrysm/commit/a6877a2d34dec1e2ca5feba9965a521063904578"
      ]
     }
    ],
@@ -10847,6 +10848,7 @@
     "https://docs.theqrl.org/build/fundamentals/ots-keys"
    ],
    "searched": [
+    "2026-12-27: theQRL/qrysm main and dev still use libp2p noise and secp256k1 node keys; cyyber/qrysm main has them replaced (commits babbbfc, a6877a2)",
     "2026-12-24: theQRL/qrysm main read: beacon-chain/p2p/utils.go makes secp256k1 keys and options.go uses libp2p noise; theQRL/test-zond pull request #40 (merged 2026-12-19) describes the public RC1 network"
    ],
    "agility_note": {
@@ -11444,6 +11446,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-26",
+     "who": "Abelian",
+     "relation": {
+      "zh": "Abelian 官方号",
+      "en": "Official Abelian account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "引述联合创始人 Duncan Wong：椭圆曲线密钥从 256 位加长到 384 位，对普通计算机很有用，对量子计算机上的 Shor 算法只能拖延时间。",
+      "en": "Quotes co-founder Duncan Wong: going from 256-bit to 384-bit elliptic-curve keys helps a lot against ordinary computers but only buys time against Shor's algorithm on a quantum computer."
+     },
+     "url": "https://x.com/PQabelian/status/2136794213501239602",
+     "checked": "2026-12-27"
+    },
     {
      "date": "2026-12-23",
      "who": "Abelian",

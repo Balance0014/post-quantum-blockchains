@@ -21,6 +21,20 @@
      "zh": "收录，阶段 1。2026-10-29 官方号公布了账户怎样换成抗量子密钥、地址不变；没有给出日期，也没有找到公开的代码。"
     }
    ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "consensus client: change written, not merged",
+    "zh": "共识层客户端：改动已写好，未合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "23 December: the consensus client's move to post-quantum node keys exists in its main developer's copy, not yet in the project's repository.",
+     "zh": "12 月 23 日那条补充：共识层客户端换抗量子节点密钥的代码，已在主要开发者的副本里，还没合并进项目的代码库。"
+    }
+   ]
   }
  ]
 }
