@@ -132,7 +132,7 @@
     {
      "date": "2027-01",
      "due": "mainnet",
-     "zh": "主网合约可验抗量子签名；账户还不能用它签",
+     "zh": "主网合约可验抗量子签名，账户还不能用它签",
      "en": "Contracts check post-quantum signatures on mainnet; accounts still cannot sign with them",
      "set_by": "team",
      "url": "https://docs.bnbchain.org/announce/hooke-bsc/",

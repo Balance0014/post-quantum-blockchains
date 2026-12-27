@@ -1349,8 +1349,8 @@
      "date": "2026-12-08",
      "type": "research",
      "grade": "official",
-     "name": "The Ethereum Foundation makes post-quantum and AI resilience the top priority of everyone who works there, ahead of other roadmaps, and favors a mainnet release of Hegotá in Q1 2027.",
-     "zh": "以太坊基金会宣布：应对量子和 AI 威胁是全体人员的第一要务，排在其他路线图前面；基金会倾向 2027 年第一季度在主网发布 Hegotá。",
+     "name": "The Ethereum Foundation makes post-quantum and AI resilience the top priority of everyone who works there, ahead of other roadmaps, and favors a mainnet release of Hegotá in Q1 2027. It says users can already protect a wallet by entering what it calls \"bunker mode\". The official page for holders says (24 December) that most need no migration, and that specialist setups can lock you out of your account.",
+     "zh": "以太坊基金会宣布：应对量子和 AI 威胁是全体人员的第一要务，排在其他路线图前面；基金会倾向 2027 年第一季度在主网发布 Hegotá。文中说，用户现在就能用它称为「bunker mode」的办法保护钱包；官方的持币人页面则说，多数人（页面更新于 12-24）不用迁移，这类专门设置可能把自己锁在账户外面。",
      "status": {
       "en": "Statement; the date is a preference",
       "zh": "声明；日期是倾向，不是定案"
@@ -1362,7 +1362,10 @@
      "news": {
       "en": "The Ethereum Foundation made quantum resistance the top priority of its whole staff and favors the Hegotá upgrade in Q1 2027.",
       "zh": "以太坊基金会把抗量子列为全员第一要务，倾向 2027 年第一季度发布 Hegotá 升级。"
-     }
+     },
+     "extra_sources": [
+      "https://pq.ethereum.org/for-you/"
+     ]
     },
     {
      "date": "2026-12-10",
@@ -2032,7 +2035,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -6350,8 +6353,8 @@
      "date": "2026-12-06",
      "type": "proposal",
      "grade": "primary",
-     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork. ML-DSA-87 was added on 12 December. It also has a code for Falcon-512 and, since 17 December, one for SHRINCS; both are accepted only on local test networks until their standards are final.",
-     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里。12 月 12 日又加入 ML-DSA-87。草案里还有 Falcon-512 的编号，12 月 17 日又加入 SHRINCS；标准定稿之前，这两种只在本地测试网接受。",
+     "name": "Draft DIP for OP_CHECKSIGPQVERIFY opened as a pull request in dogecoin/dips (not merged): an opcode to verify ML-DSA-44 or SLH-DSA-SHA2-128s signatures at consensus, with a reference implementation on a developer's fork, first posted for discussion on 3 December. ML-DSA-87 was added on 12 December. It also has a code for Falcon-512 and, since 17 December, one for SHRINCS; both are accepted only on local test networks until their standards are final.",
+     "zh": "OP_CHECKSIGPQVERIFY 的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：用操作码在共识层验证 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名，参考实现在一位开发者的分叉仓里，12 月 3 日先贴出来讨论。12 月 12 日又加入 ML-DSA-87。草案里还有 Falcon-512 的编号，12 月 17 日又加入 SHRINCS；标准定稿之前，这两种只在本地测试网接受。",
      "status": {
       "en": "Open pull request; not merged, not active",
       "zh": "合并请求仍开着；未合并、未启用"
@@ -6446,7 +6449,7 @@
      "dogecoinfoundation/libdogecoin"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-27",
    "basis_cite": {
     "url": "https://github.com/dogecoin/dips/pull/12",
     "label": {
@@ -6695,12 +6698,12 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "At the Research Lab meeting, participants largely agreed that wallets should move holders to a new recovery phrase after the planned FCMP++ upgrade; wallets may refuse to send without one. It would be a rule of the wallets, not of the network. The 25-word phrase holds the private key itself, so whoever works that key out has the phrase.",
-    "zh": "研究实验室会议上，多数人同意：计划中的 FCMP++ 升级之后，钱包要引导持币人换新助记词，不换可能就不能付款。这是钱包的规则，不是网络的规则。25 词助记词写的就是私钥本身，谁算出私钥，就等于拿到助记词。",
+    "text": "Research Lab meeting: most agreed that after FCMP++ wallets should move holders to a new recovery phrase, and may refuse to send without one; the network would not enforce it. The 25-word phrase is the private key itself, so whoever works out the key has the phrase.",
+    "zh": "研究实验室会议：多数人同意，FCMP++ 上线后由钱包引导持币人换新助记词，不换可能不能付款；网络本身不强制。25 词助记词写的就是私钥，谁算出私钥就等于拿到它。",
     "pq": "usability",
     "news": {
-     "en": "Monero researchers largely agreed that wallets should move holders to new recovery phrases after the planned upgrade; signatures would still not be quantum-resistant.",
-     "zh": "门罗研究者多数同意：计划中的升级之后，钱包要引导持币人换新助记词；签名仍不抗量子。"
+     "en": "Monero researchers want wallets to move holders to new recovery phrases after the next upgrade; signatures would still not be quantum-resistant.",
+     "zh": "门罗研究者想在下次升级后让钱包引导持币人换助记词；签名仍不抗量子。"
     }
    },
    "milestones": [
@@ -6913,11 +6916,11 @@
      "date": "2026-12-23",
      "type": "research",
      "grade": "primary",
-     "name": "At the Research Lab meeting, participants largely agreed that wallets should move holders to a new recovery phrase after the planned FCMP++ upgrade; wallets may refuse to send without one. It would be a rule of the wallets, not of the network. The 25-word phrase holds the private key itself, so whoever works that key out has the phrase.",
-     "zh": "研究实验室会议上，多数人同意：计划中的 FCMP++ 升级之后，钱包要引导持币人换新助记词，不换可能就不能付款。这是钱包的规则，不是网络的规则。25 词助记词写的就是私钥本身，谁算出私钥，就等于拿到助记词。",
+     "name": "Research Lab meeting: most agreed that after FCMP++ wallets should move holders to a new recovery phrase, and may refuse to send without one; the network would not enforce it. The 25-word phrase is the private key itself, so whoever works out the key has the phrase.",
+     "zh": "研究实验室会议：多数人同意，FCMP++ 上线后由钱包引导持币人换新助记词，不换可能不能付款；网络本身不强制。25 词助记词写的就是私钥，谁算出私钥就等于拿到它。",
      "status": {
-      "en": "Under discussion; nothing decided or released",
-      "zh": "讨论中；没有定下来，也没有发布"
+      "en": "Under discussion; not decided",
+      "zh": "讨论中；没有定案"
      },
      "source_url": "https://libera.monerologs.net/monero-research-lab/20261223",
      "verified": true,
@@ -6927,8 +6930,8 @@
       "https://github.com/monero-project/meta/issues/1511"
      ],
      "news": {
-      "en": "Monero researchers largely agreed that wallets should move holders to new recovery phrases after the planned upgrade; signatures would still not be quantum-resistant.",
-      "zh": "门罗研究者多数同意：计划中的升级之后，钱包要引导持币人换新助记词；签名仍不抗量子。"
+      "en": "Monero researchers want wallets to move holders to new recovery phrases after the next upgrade; signatures would still not be quantum-resistant.",
+      "zh": "门罗研究者想在下次升级后让钱包引导持币人换助记词；签名仍不抗量子。"
      }
     }
    ],
@@ -29797,8 +29800,8 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "Another series of security fixes was merged, not yet in a release. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
-    "zh": "又合并一批漏洞修复，还没随版本发布。其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+    "text": "Another series of security fixes was merged. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+    "zh": "又合并一批漏洞修复，其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -29953,8 +29956,8 @@
      "date": "2026-12-25",
      "type": "code",
      "grade": "primary",
-     "name": "Another series of security fixes was merged, not yet in a release. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
-     "zh": "又合并一批漏洞修复，还没随版本发布。其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+     "name": "Another series of security fixes was merged. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+     "zh": "又合并一批漏洞修复，其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
      "status": {
       "en": "Merged; not in a release yet",
       "zh": "已合并；还没随版本发布"
