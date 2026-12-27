@@ -11,7 +11,7 @@
  "market_cap": {
   "source": "CoinGecko /coins/markets, top 200 by market cap (rank, id, symbol and name only)",
   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=200&page=1&sparkline=false",
-  "queried_at_utc": "2026-12-27T03:49:41Z"
+  "queried_at_utc": "2026-12-27T11:24:10Z"
  },
  "chains": [
   {
@@ -7336,7 +7336,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "starknet",
-   "mcap_rank": 98,
+   "mcap_rank": 94,
    "projects_id": "starknet",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -8105,7 +8105,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "algorand",
-   "mcap_rank": 66,
+   "mcap_rank": 65,
    "projects_id": "algorand",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -17512,7 +17512,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "near",
-   "mcap_rank": 26,
+   "mcap_rank": 27,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
@@ -18143,7 +18143,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "avalanche-2",
-   "mcap_rank": 30,
+   "mcap_rank": 29,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -18987,7 +18987,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "cosmos",
-   "mcap_rank": 96,
+   "mcap_rank": 97,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -20865,7 +20865,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "sui",
-   "mcap_rank": 36,
+   "mcap_rank": 34,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -21954,7 +21954,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "xdce-crowd-sale",
-   "mcap_rank": 88,
+   "mcap_rank": 89,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -24107,7 +24107,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "polygon-ecosystem-token",
-   "mcap_rank": 86,
+   "mcap_rank": 85,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -24533,7 +24533,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "injective-protocol",
-   "mcap_rank": 95,
+   "mcap_rank": 96,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -24994,7 +24994,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "blockstack",
-   "mcap_rank": 113,
+   "mcap_rank": 114,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -25576,7 +25576,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "memecore",
-   "mcap_rank": 59,
+   "mcap_rank": 60,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -25707,7 +25707,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "okb",
-   "mcap_rank": 44,
+   "mcap_rank": 43,
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
@@ -26174,7 +26174,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bitway",
-   "mcap_rank": 97,
+   "mcap_rank": 98,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -26358,7 +26358,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "pearl-2",
-   "mcap_rank": 85,
+   "mcap_rank": 86,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -30191,7 +30191,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "filecoin",
-   "mcap_rank": 106,
+   "mcap_rank": 105,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -30495,7 +30495,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "flare-networks",
-   "mcap_rank": 110,
+   "mcap_rank": 112,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -30965,7 +30965,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "aptos",
-   "mcap_rank": 116,
+   "mcap_rank": 117,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
@@ -32014,7 +32014,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "celestia",
-   "mcap_rank": 132,
+   "mcap_rank": 131,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -32452,7 +32452,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "bittorrent",
-   "mcap_rank": 105,
+   "mcap_rank": 106,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -33135,7 +33135,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "tezos",
-   "mcap_rank": 141,
+   "mcap_rank": 140,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -33839,7 +33839,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "sei-network",
-   "mcap_rank": 142,
+   "mcap_rank": 143,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -34493,7 +34493,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "plasma",
-   "mcap_rank": 186,
+   "mcap_rank": 185,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -34632,7 +34632,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "gnosis",
-   "mcap_rank": 152,
+   "mcap_rank": 153,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -34816,7 +34816,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "monad",
-   "mcap_rank": 131,
+   "mcap_rank": 132,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -35321,7 +35321,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "ozone-chain",
-   "mcap_rank": 143,
+   "mcap_rank": 144,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -36260,7 +36260,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kaia",
-   "mcap_rank": 156,
+   "mcap_rank": 158,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -36502,7 +36502,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "conflux-token",
-   "mcap_rank": 167,
+   "mcap_rank": 169,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -36869,7 +36869,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "soon-2",
-   "mcap_rank": 194,
+   "mcap_rank": 195,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -36985,7 +36985,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "adi-token",
-   "mcap_rank": 118,
+   "mcap_rank": 119,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -37161,7 +37161,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "iota",
-   "mcap_rank": 200,
+   "mcap_rank": 199,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -37467,7 +37467,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "arweave",
-   "mcap_rank": 181,
+   "mcap_rank": 179,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -38819,7 +38819,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "fetch-ai",
-   "mcap_rank": 150,
+   "mcap_rank": 151,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -39021,7 +39021,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kite-2",
-   "mcap_rank": 148,
+   "mcap_rank": 147,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -46341,7 +46341,7 @@
    "pinyin": [],
    "network_status": "mainnet",
    "layer": "L1",
-   "mcap_rank": 82,
+   "mcap_rank": 83,
    "unverified": [],
    "last_reviewed": "2026-12-26",
    "name": "Midnight",

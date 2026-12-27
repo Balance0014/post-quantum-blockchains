@@ -99,6 +99,7 @@
    "intersectmbo/ouroboros-consensus": "2026-12-27",
    "iotaledger/iota": "2026-12-27",
    "iotexproject/iotex-core": "2026-12-27",
+   "jetsam-chain/jetsam": "2026-12-27",
    "kaiachain/kaia": "2026-12-27",
    "kaspanet/rusty-kaspa": "2026-12-27",
    "kcc-community/kcc": "2026-12-27",
@@ -212,25 +213,6 @@
      "title": "Widen script and storage limits for post-quantum keys and signatures"
     },
     "why": "merged into the main line"
-   },
-   "https://github.com/neo-project/neo/pull/4999": {
-    "chain": "neo",
-    "first": "2026-12-27",
-    "pr": {
-     "author_association": "CONTRIBUTOR",
-     "base": "master-n3",
-     "created_at": "2026-12-26T00:19:58Z",
-     "default_branch": "master-n3",
-     "draft": false,
-     "html_url": "https://github.com/neo-project/neo/pull/4999",
-     "number": 4999,
-     "pull_request": {
-      "merged_at": "2026-12-26T08:10:49Z"
-     },
-     "state": "closed",
-     "title": "Optimize post-quantum verification zero-skips and heap allocations"
-    },
-    "why": "merged into the main line"
    }
   },
   "seen": {
@@ -254,6 +236,7 @@
    "https://github.com/celestiaorg/celestia-app/pull/8984": "2026-12-23",
    "https://github.com/celestiaorg/celestia-app/pull/9016": "2026-12-23",
    "https://github.com/dashpay/dash/pull/8420": "2026-12-24",
+   "https://github.com/dashpay/dash/pull/8555": "2026-12-27",
    "https://github.com/dashpay/platform/pull/7141": "2026-12-24",
    "https://github.com/dashpay/platform/pull/7628": "2026-12-25",
    "https://github.com/dashpay/platform/pull/7630": "2026-12-25",
@@ -387,7 +370,6 @@
   "pull:aptos-foundation/AIPs#642": "merged:fac4486f8709affad296de28cce004c8b7360636",
   "pull:aptos-labs/aptos-core#18293": "merged:919f6ed53b749b9c4cc46a7a61291141445e8e29",
   "pull:aptos-labs/aptos-core#18300": "merged:8b09ec9792389c717dd3643a8e8b7b7649361756",
-  "pull:aptos-labs/aptos-core#21235": "merged:1d4ec6ce8131fba8f0f29a3ff8cb779409aeab1f",
   "pull:aptos-labs/aptos-core#21254": "faf5419b8916059ab5fdf5b647a32d20f0c25f4e",
   "pull:aptos-labs/aptos-core#21279": "merged:b1ad699578b586e1c427e56523f19dbcae2419bb",
   "pull:aptos-labs/aptos-core#21282": "merged:35322f72eea47b0c758d3ebc46d56b5da04883b2",
@@ -548,12 +530,11 @@
   "pull:near/nearcore#15878": "merged:b3c6a7fec8cc4456ef8473f630e8959430fe649a",
   "pull:near/nearcore#17110": "merged:c9056ea1ccc2b4ae0236a518123d000a496b3179",
   "pull:near/nearcore#17123": "merged:c06480c998982a9b727c7f6eb633b20fbdb5b654",
-  "pull:near/nearcore#17188": "3e60975c9c63fa8a778771d74d3763e0a3e33ccb",
   "pull:neo-project/neo#4307": "df5a52eae79927fd9b44dcc6544e4803e925cd4c",
   "pull:neo-project/neo#4929": "merged:b13ce37ba5c8688a1309e39a9c01ae1f5cfb19f7",
   "pull:neo-project/neo#4944": "0e49e4fed392d44fa9032a0a1070186748cac871",
   "pull:neo-project/neo#4950": "merged:a6d148255538c08b5b810261cda3abff34ba7d29",
-  "pull:neo-project/neo#5000": "9e44983484388ced178e1eb55fe58699b49b906e",
+  "pull:neo-project/neo#5000": "3b6fd43215c0a6023fcd1f9283931e8b0a95dde6",
   "pull:nervosnetwork/rfcs#448": "fb238472852f12e16221900b38297183e614083a",
   "pull:pearl-research-labs/pearl#111": "2d27c8b759670d3f8f04d73fa79e7da8e07d4e4a",
   "pull:pearl-research-labs/pearl#137": "merged:f5832be155450d3a4134fc8b15e53a0341e2c6dc",
@@ -578,6 +559,7 @@
   "pull:solana-foundation/solana-improvement-documents#461": "2d4d74901f8ac1faedf425c8d9f39f7340c846c5",
   "pull:solana-foundation/solana-improvement-documents#759": "merged:cf1532e655ed42225b7ee8ecd462df005fae121d",
   "pull:solana-foundation/solana-improvement-documents#772": "merged:7882c0df1c35c8cf6074c93b4c8ba001c6d5a8e5",
+  "pull:solana-foundation/solana-improvement-documents#791": "000fcbeabdde3299f0ce799ce9ea3ab8ffadbba1",
   "pull:stacks-network/stacks-core#7988": "9e71215dee38c5aca453819a3fa2171cf40d3498",
   "pull:stacksgov/sips#287": "61243f6ec08a0e7536c2aee0ceb3154fa79bf332",
   "pull:stellar/stellar-protocol#1946": "merged:24c9ac826185d9ea1c73ac5b24fc82d38310febe",

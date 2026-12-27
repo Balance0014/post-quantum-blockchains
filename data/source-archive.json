@@ -261,6 +261,10 @@
    "snapshot": "https://web.archive.org/web/20261204115432/https://docs.memecore.com/llms.txt",
    "date": "2026-12-04"
   },
+  "https://docs.neptune.cash/print.html": {
+   "snapshot": "https://web.archive.org/web/20250619125531/https://docs.neptune.cash/print.html",
+   "date": "2025-06-19"
+  },
   "https://docs.retium.org/whitepaper": {
    "snapshot": "https://web.archive.org/web/20261204115009/https://docs.retium.org/whitepaper",
    "date": "2026-12-04"
@@ -284,6 +288,10 @@
   "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases": {
    "snapshot": "https://web.archive.org/web/20260905212436/https://docs.sui.io/develop/transactions/transaction-auth/address-aliases",
    "date": "2026-09-05"
+  },
+  "https://docs.syscoin.org/docs/intro/status": {
+   "snapshot": "https://web.archive.org/web/20261226110404/https://docs.syscoin.org/docs/intro/status",
+   "date": "2026-12-26"
   },
   "https://docs.thorchain.org/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.thorchain.org/llms.txt",
@@ -1042,9 +1050,14 @@
   "https://docs.kaia.io/llms.txt": "2026-12-09",
   "https://docs.minima.global/docs/run-a-node/minima-core": "2026-12-27",
   "https://docs.monad.xyz": "2026-12-09",
+  "https://docs.monad.xyz/developer-essentials/post-quantum": "2026-12-27",
   "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview": "2026-12-23",
+  "https://docs.retium.org/developers/changelog": "2026-12-27",
   "https://docs.stable.xyz/en/reference/mainnet-information": "2026-12-09",
   "https://docs.stable.xyz/en/reference/tokenomics": "2026-12-09",
+  "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures": "2026-12-27",
+  "https://docs.syscoin.org/docs/architecture/post-quantum": "2026-12-27",
+  "https://docs.tempo.xyz/docs/concepts/fees": "2026-12-27",
   "https://docs.thetatoken.org/llms.txt": "2026-12-09",
   "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": "2026-12-11",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",
