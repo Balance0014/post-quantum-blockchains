@@ -655,6 +655,7 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .answer .row-btns{margin-top:var(--sp-3)}
 /* 0.7.32: the † of the home list: on a phone its meaning is written over the list, and a finger's width around the mark opens its tip */
 @media (max-width:640px){.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
+.wy-lim{margin:var(--sp-3) 0 0;line-height:1.7}.nt-b{margin:0;line-height:1.8;max-width:var(--read)}
 .wy-foot{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ink-3);font-size:var(--t-sm);line-height:1.6}.wy-foot p{margin:0}
 @media (max-width:640px){
   .steps h2{font-size:20px}
@@ -2923,6 +2924,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .adr-row{display:flex;gap:var(--sp-2)}
 .adr-row input{flex:1;min-width:0;min-height:48px;padding:0 var(--sp-3);font:500 16px/1.4 var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line-3);border-radius:var(--r-md)}
 .adr-row input[aria-invalid]{border-color:var(--bad)}
+.adr-ex{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:15px;color:var(--ink-2)}.adr-ex .btn{min-height:44px}
 .adr-row .btn{min-height:48px;padding:0 var(--sp-5)}
 .adr-row .btn[aria-busy]{opacity:.6}
 .adr-m:empty{display:none}

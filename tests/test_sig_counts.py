@@ -65,7 +65,7 @@ class Counts(unittest.TestCase):
 
 class NothingToSwitchTo(unittest.TestCase):
     def test_not_where_it_is_the_default(self):
-        h = {k: {'en': 'x', 'zh': 'x'} for k in B.HOLDER_KEYS} | {'answer': {'en': 'x', 'zh': 'x'}}
+        h = {k: {'en': 'x', 'zh': 'x'} for k in B.HOLDER_KEYS} | {'answer': {'en': 'x', 'zh': 'x'}, 'where': {'en': 'x', 'zh': 'x', 'src': [{'n': '', 'url': 'https://example.org/'}]}}
         for stage, want in ((1, True), (4, True), (5, None)):
             self.assertEqual(B.holder_lines({'id': 'a', 'stage': stage}, {'a': h, 'b': h}).get('noact'), want, stage)
 

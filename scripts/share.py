@@ -703,6 +703,8 @@ def sigs_facts(v, lang):
         f['cf'] = 1
     if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
         f['nl'] = 1
+        if 'not confirmed' in (hook_of(v, 'en') or ''):  # the project says it is live, we have not confirmed it (Canton): never "not live"
+            f['cl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):
             f['pr'] = 1
     if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'experimental', 'testnet', 'verify') for r in rows):

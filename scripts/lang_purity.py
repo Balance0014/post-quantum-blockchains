@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 # Purse: Quantum Purse, a wallet's name written the same in both languages of data/holders.json, which data_names() does not read (0.7.30).
+# algokey: Algorand's command-line tool, named in data/holders.json (0.7.46).
 # SoquShield: Soqucoin's phone wallet, for the same reason (0.7.43).
 # libevm: Ava Labs' repository, named in the update of 16 Dec; the chain's own sentence no longer names it (0.7.30).
 # SVM: the Solana virtual machine, written after its Chinese name as EVM is (SOON's introduction, 0.7.31).
@@ -52,7 +53,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # The services the address check asks (SoChain to TzKT), Trezor, CashAddr and tz… (address forms): /quantum-address-check/ (0.7.41).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
-A Z AI API CSV LogicSig Balance Zhao ChenxingLi JaredTate Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
+A Z AI API CSV algokey LogicSig Balance Zhao ChenxingLi JaredTate Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
 OpenAI Tornado Cash ETHFALCON PRNG OV NIST FIPS SP CSWP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS CLSAG RedDSA NLSAG
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic

@@ -999,9 +999,11 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks', 'calls', 'where', 'which', 'limit'):
         if h.get(k):
             out[k] = h[k]
+    if c['stage'] == 4 and not (all((h.get('where') or {}).get(l) for l in ('en', 'zh')) and all(x['url'].startswith('https://') for x in h['where'].get('src') or [{'url': ''}])):
+        sys.exit(f"data/holders.json: {c['id']} is at stage 4 and has no `where` (the wallet or command, or that none is confirmed, with its source)")
     if not (h.get('answer') or LST.is_watch(c)):
         sys.exit(f"data/holders.json: {c['id']} is missing answer (where a holder stands today)")
     # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
@@ -1022,6 +1024,13 @@ def recent_work(c, checked):
 
 
 RECENT_WORK_DAYS = 45
+def limits_text(v, lang):
+    """A chain's `note` for a static page. English pages write "25 Dec 2026", as app.js does (ISO_DAY there), never 2026-12-25."""
+    t = (v.get('note') or {}).get(lang) or ''
+    return t if lang == 'zh' else re.sub(r'(?<![\w/.-])\d{4}-\d\d-\d\d(?![\w/]|-\w)', lambda m: S._day(m.group(), 'en'), t)
+
+
+LIMITS_H = {'en': 'Limits found while checking', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
 
 
 _XC_DOC = {}
@@ -1153,7 +1162,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4 and not LIVE_STATUS.match((m.get('status') or {}).get('en') or '')}
                      for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
-        'nothing': ours['nothing'], 'tool': c.get('pq_tool'),
+        'nothing': ours['nothing'], 'tool': c.get('pq_tool'), 'ht': 1 if c['stage'] == 4 and ANS.has_tool(c.get('pq_tool')) else 0,  # a wallet or command a holder can switch with (the milestones' three groups)
+       
         'unverified': c.get('unverified', []),
         'sources': srcs,
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
@@ -2126,7 +2136,7 @@ def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'ht', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
@@ -2499,7 +2509,7 @@ def write_llms_full(out, views, asof, release, base, watch=()):
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         src = [f"- {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}"] if v['basis_src'] else []
         lines += [f"## {name_tk(v)}", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
-                  f"- Basis: {' '.join(v['basis']['en'].split())}", *src, f'- Last checked: {chain_date(v)}',
+                  f"- Basis: {' '.join(v['basis']['en'].split())}", *src, *([f"- {LIMITS_H['en']}: {' '.join(v['note']['en'].split())}"] if v.get('note') else []), f'- Last checked: {chain_date(v)}',
                   f"- Page: {o}chains/{v['id']}/ (Chinese: {o}zh/chains/{v['id']}/)", '']
     lines += watch_lines(watch, 'en', o, '#')  # a top-level heading: every `## ` section of this file is one listed chain
     (out / 'llms-full.txt').write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
@@ -4536,6 +4546,21 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(
                 moved_page(l, to, esc(name), f'<a href="{to}">{esc(name)}</a>'), encoding='utf-8')
+    # 0.7.46: /compare/<a>-vs-<b>/ is built for the 20 largest coins, in the order of their rank, so a day's ranks end addresses (27 December:
+    # TON left, 19 pages in each language answered 404; two coins that swap places turn an address round). Every pair ever published
+    # (data/og-published.json keeps their cards) leads on: to the pair as it is written today, or to /compare/ with the two coins chosen
+    by, live = {v['id']: v for v in views}, {rel for l, rel, *_ in pages if l == 'en' and rel.startswith('compare/')}
+    for a, b in sorted({tuple(m.group(1).split('-vs-')) for m in (re.fullmatch(r'en/compare/([a-z0-9-]+-vs-[a-z0-9-]+)\.png', x) for x in OGP.load()['cards']) if m}):
+        if f'compare/{a}-vs-{b}/' in live:
+            continue
+        for l in ('en', 'zh'):
+            two = [v['zh_name'] if l == 'zh' and v['zh_name'] else v['name'] for v in (by[a], by[b])] if a in by and b in by else []
+            rel = f'compare/{b}-vs-{a}/' if f'compare/{b}-vs-{a}/' in live else 'compare/'
+            to = path_for(l, rel) + (f'?c={a},{b}' if two and rel == 'compare/' else '')
+            title = esc((f'{two[0]}和{two[1]}' if l == 'zh' else f'{two[0]} and {two[1]}') if two else ('并排比较' if l == 'zh' else 'Compare chains'))
+            dest = out / ('zh' if l == 'zh' else '') / f'compare/{a}-vs-{b}' / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(moved_page(l, to, title, f'<a href="{to}">{title}</a>', path_for(l, rel)), encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
     write_feeds(out, streams, base, names)
@@ -4656,7 +4681,7 @@ def main():
 
     # Dedicated share addresses for a chain section or the signature-size chart: X strips a #fragment, so the
     # preview image has to live on a crawlable path. The page names that image, then the browser opens the section.
-    def write_share(lang, rel, title, desc, canon_rel, image_rel, dest_hash, alt):
+    def write_share(lang, rel, title, desc, canon_rel, image_rel, dest_hash, alt, limits=''):
         t = TEXT[lang]
         to = path_for(lang, canon_rel) + dest_hash
         canon = ORIGIN + path_for(lang, canon_rel)
@@ -4677,6 +4702,7 @@ def main():
             f'<meta name="twitter:image:alt" content="{esc(alt)}">'
             f'{lead_on(to)}</head>'
             f'<body><p>{esc(desc)}</p><p><a href="{esc(to)}">{esc(title)}</a></p>'
+            + (f'<details class="nt-d"><summary>{esc(LIMITS_H[lang])}</summary><p>{esc(limits)}</p></details>' if limits else '') +
             f'<footer class="site"><p>{esc(embeds.CREDIT_ZH if lang == "zh" else embeds.CREDIT_EN)}</p></footer></body></html>\n'
         )
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
@@ -4695,10 +4721,10 @@ def main():
                 f = S.sigs_facts(v, lang)
                 # the share title says the finding, as the share text does (A17): how many sets, and whether any is live on mainnet
                 k, sp = f['n'], ' ' if nm[-1].isascii() else ''
-                title = (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
+                title = (f'{nm}{sp}称主网已能用抗量子签名，我们还没核实到' if lang == 'zh' else f'{nm} says its mainnet has post-quantum signatures; not confirmed') if f.get('cl') else (f'{nm}{sp}用抗量子证明保护币，不用签名' if lang == 'zh' else f'{nm}: quantum-resistant proofs, not signatures') if SIG.proof_only(v) else (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
                          else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{', not live on mainnet' if f.get('nl') else ''}")
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
-                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc)
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc, limits_text(v, lang))
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                    'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '签名算法明细' if lang == 'zh' else 'Signature algorithms',
@@ -4712,7 +4738,7 @@ def main():
                 title = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：记下 {k} 步" + (f"，最近一步 {f['d']}" if f['d'] else '') if lang == 'zh'
                          else f"{nm}: {k} dated step{'' if k == 1 else 's'} toward quantum resistance" + (f", latest on {S._day(f['d'], 'en')}" if f['d'] else ''))
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：按日期记下的每一步和出处。" if lang == 'zh' else f"{nm} progress on quantum resistance: each dated step and its source.")
-                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc)
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc, limits_text(v, lang))
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                    'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '进展' if lang == 'zh' else 'Progress',

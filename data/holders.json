@@ -1,5 +1,5 @@
 {
- "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one).",
+ "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one). where (stage 4 only): the wallet or command that signs this way, and what we could not confirm, with its source; on the page under the signatures. which: the coin the page speaks of, where the same name is also a token on other networks. limit: a fact that changes what the stage means, said in the open right under it, with its source.",
  "bitcoin": {
   "today": {
    "en": "There is no post-quantum address to move coins to yet. For now, what differs is whether an address's public key is already visible. Addresses starting with 1, 3 or bc1q keep it hidden until the first spend. Taproot (bc1p) addresses, addresses already spent from and the oldest coins (P2PK) already show it (BIP-360 exposure table).",
@@ -445,6 +445,20 @@
   "optional_for": {
    "en": "for new post-quantum transparent addresses, whose amounts and balances are public",
    "zh": "只用于新的抗量子透明地址，金额和余额公开"
+  },
+  "where": {
+   "en": "Zkool; Zodl 3.23.0 on Android and iPhone",
+   "zh": "Zkool；手机上的 Zodl 3.23.0 起",
+   "src": [
+    {
+     "n": "Zkool",
+     "url": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.1"
+    },
+    {
+     "n": "Zodl",
+     "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446"
+    }
+   ]
   }
  },
  "dogecoin": {
@@ -623,6 +637,16 @@
     "zh": "旧式交易的 ECDSA（sect571r1）",
     "en": "ECDSA (sect571r1) on legacy transactions"
    }
+  },
+  "where": {
+   "en": "The node's command line; we have not confirmed a wallet",
+   "zh": "节点命令行；没核实到钱包",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44"
+    }
+   ]
   }
  },
  "starknet": {
@@ -656,6 +680,16 @@
     "zh": "以太坊式账户合约的 ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1) in Ethereum-style account contracts"
    }
+  },
+  "where": {
+   "en": "The Bramble wallet; not audited, and its docs say “not for mainnet funds yet”",
+   "zh": "Bramble 钱包；没经过审计，文档写着还不要用于主网资金",
+   "src": [
+    {
+     "n": "Bramble",
+     "url": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/README.md"
+    }
+   ]
   }
  },
  "algorand": {
@@ -685,6 +719,20 @@
     "zh": "Ed25519",
     "en": "Ed25519"
    }
+  },
+  "where": {
+   "en": "Pera Wallet; on the command line, algokey",
+   "zh": "Pera 钱包；命令行工具 algokey",
+   "src": [
+    {
+     "n": "Pera",
+     "url": "https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/"
+    },
+    {
+     "n": "algokey",
+     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable"
+    }
+   ]
   }
  },
  "nervos-ckb": {
@@ -714,6 +762,16 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "where": {
+   "en": "Quantum Purse, a third-party wallet; no official one found",
+   "zh": "第三方的 Quantum Purse；没找到官方钱包",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/quantumpurse/quantum-purse"
+    }
+   ]
   }
  },
  "raqcoin": {
@@ -852,6 +910,10 @@
   "signs": {
    "en": "Dilithium, an older version (NIST round 2)",
    "zh": "Dilithium，NIST 第二轮的旧版本"
+  },
+  "which": {
+   "en": "CELL on Cellframe's own network, not on Ethereum or BNB Chain",
+   "zh": "Cellframe 网络上的 CELL，不含以太坊、BNB Chain 上的"
   }
  },
  "quantumcoin": {
@@ -990,6 +1052,16 @@
   "signs": {
    "en": "ML-DSA-44",
    "zh": "ML-DSA-44"
+  },
+  "limit": {
+   "en": "Before block 131,000, anyone can spend coins sent to script or multisig outputs.",
+   "zh": "第 131,000 个区块之前，发到脚本或多签输出的币，任何人都能花走。",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/soqucoin/soqucoin/blob/68b3ed073fada6ffcdef119f27a7b5bceb2ac7c6/src/chainparams.cpp#L372-L415"
+    }
+   ]
   }
  },
  "qanplatform": {
@@ -1406,6 +1478,16 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "where": {
+   "en": "near-cli-rs on the command line; NEAR says Meteor Wallet too",
+   "zh": "命令行 near-cli-rs；NEAR 称 Meteor 钱包也行",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0"
+    }
+   ]
   }
  },
  "avalanche": {
@@ -1697,6 +1779,16 @@
     "zh": "ECDSA（secp256k1 或 P-256）或通行密钥（P-256）",
     "en": "ECDSA (secp256k1 or P-256) or P-256 passkeys"
    }
+  },
+  "where": {
+   "en": "Command line and TypeScript SDK; Slush wallet: developer version only",
+   "zh": "命令行、TypeScript SDK；Slush 钱包只有开发者测试版",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
+    }
+   ]
   }
  },
  "hedera": {
@@ -1829,6 +1921,16 @@
     "zh": "Sr25519、Ed25519 或 ECDSA（secp256k1）",
     "en": "Sr25519, Ed25519 or ECDSA (secp256k1)"
    }
+  },
+  "where": {
+   "en": "On the command line, btcli; we have not confirmed any other tool",
+   "zh": "命令行工具 btcli；别的工具没核实到",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
+    }
+   ]
   }
  },
  "cronos": {
@@ -2221,6 +2323,10 @@
     "zh": "ECDSA（P-256）",
     "en": "ECDSA (P-256)"
    }
+  },
+  "which": {
+   "en": "Bitway's own chain; the BTW token is on BNB Chain and Ethereum (ECDSA)",
+   "zh": "Bitway 链；BTW 代币在 BNB Chain、以太坊，用 ECDSA"
   }
  },
  "pearl": {
@@ -2250,6 +2356,16 @@
     "zh": "Schnorr（secp256k1）",
     "en": "Schnorr (secp256k1)"
    }
+  },
+  "where": {
+   "en": "Your own tools; the official wallet does not support it yet",
+   "zh": "要自备工具；官方钱包还不支持",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/pearl-research-labs/pearl/issues/113"
+    }
+   ]
   }
  },
  "splendor-quantum": {
@@ -2406,6 +2522,16 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "where": {
+   "en": "The project's Quantum Wallet; no outside review",
+   "zh": "项目自己的 Quantum Wallet；没经外部审查",
+   "src": [
+    {
+     "n": "",
+     "url": "https://aere.network/tools/pqwallet/README.md"
+    }
+   ]
   }
  },
  "qorechain": {
@@ -2475,6 +2601,20 @@
   "signs": {
    "en": "Dilithium3, the round-3 version, not ML-DSA-65",
    "zh": "Dilithium3（第三轮版本，不是 ML-DSA-65）"
+  },
+  "limit": {
+   "en": "The project contradicts itself: its README says mainnet is running, its whitepaper and docs/NETWORK.md say it is still in the testnet phase.",
+   "zh": "项目说法互相矛盾：README 写主网在运行，白皮书和 docs/NETWORK.md 写还在测试网阶段。",
+   "src": [
+    {
+     "n": "README",
+     "url": "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
+    },
+    {
+     "n": "NETWORK.md",
+     "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/NETWORK.md#L3"
+    }
+   ]
   }
  },
  "filecoin": {
@@ -2603,6 +2743,16 @@
     "zh": "ECDSA（secp256k1）或通行密钥（P-256）",
     "en": "ECDSA (secp256k1) or P-256 passkeys"
    }
+  },
+  "where": {
+   "en": "TypeScript SDK 8.0 (for developers); no wallet confirmed",
+   "zh": "开发工具 TypeScript SDK 8.0 起；没核实到钱包",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
+    }
+   ]
   }
  },
  "provenance": {
@@ -3523,7 +3673,11 @@
    "en": "ML-DSA-65 per the project; testnet only, not checked",
    "zh": "项目称 ML-DSA-65；仅测试网，未核实"
   },
-  "classic": null
+  "classic": null,
+  "which": {
+   "en": "Asentum's own chain; ASE today is an ERC-20 token (ECDSA)",
+   "zh": "Asentum 链；ASE 代币目前在以太坊上，用 ECDSA"
+  }
  },
  "retium": {
   "today": {
@@ -3617,6 +3771,16 @@
   "optional_for": {
    "en": "the default in the desktop and Android wallets",
    "zh": "桌面和安卓钱包默认用它"
+  },
+  "where": {
+   "en": "Its desktop and Android wallets; the node wallet too, as an option",
+   "zh": "桌面、安卓钱包；节点钱包可选",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml"
+    }
+   ]
   }
  },
  "pqch": {
@@ -3673,6 +3837,16 @@
     "zh": "Ed25519 或 ECDSA（P-256）",
     "en": "Ed25519 or ECDSA (P-256)"
    }
+  },
+  "where": {
+   "en": "The node's command line; no wallet app confirmed, and Ledger does not support it",
+   "zh": "节点命令行；没核实到钱包应用，Ledger 不支持",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0"
+    }
+   ]
   }
  },
  "zetaphy": {
@@ -3702,6 +3876,16 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "where": {
+   "en": "The project's own web wallet",
+   "zh": "项目自己的网页钱包",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/pospos191-alt/zetaphy/blob/main/README.md"
+    }
+   ]
   }
  },
  "adi": {
@@ -3878,6 +4062,16 @@
     "zh": "Ed25519",
     "en": "Ed25519"
    }
+  },
+  "where": {
+   "en": "The project's desktop wallet, v0.2.0",
+   "zh": "项目的 v0.2.0 桌面钱包",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0"
+    }
+   ]
   }
  },
  "sonic": {

@@ -239,11 +239,13 @@ test.describe('No meta labels in the chrome', () => {
     }
     /* every chain whose signatures have no official wallet or tool: the first line says so */
     await page.goto(u('make/'));
-    const half = await page.evaluate(() => D.chains.filter((c) => c.card.u === 'nowallet' || c.card.u === 'notool' || c.card.u === 'sdk').map((c) => c.id));
-    for (const id of half) {
+    const half = await page.evaluate(() => D.chains.filter((c) => c.card.u === 'nowallet' || c.card.u === 'notool' || c.card.u === 'sdk').map((c) => [c.id, (D.hk || {})[c.id] || '']));
+    for (const [id, own] of half) {
       await page.goto(u(`chains/${id}/`));
       const t = await page.locator('.dhead [data-shu]').getAttribute('data-t');
-      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*(official|only a developer tool)/);
+      // a chain with a sentence of its own in the data (0.7.46: Starknet) says that one, word for word; every other says the general one
+      if (own) expect(t.split('\n')[0], id).toContain(own);
+      else expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*(official|only a developer tool)/);
     }
   });
 });

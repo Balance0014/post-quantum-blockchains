@@ -303,6 +303,13 @@ class OwnPageOnly(Built):
             with self.subTest(page=p):
                 self.assertEqual([x[:80] for x in re.findall(r'<!--.*?-->', self.html(p), re.S) if 'Cloudflare' not in x and len(x) > 24], [])
 
+    def test_a_count_beside_a_fold_has_its_number(self):
+        """0.7.46: a fold with nothing to count showed the Chinese unit alone, a lone "条"."""
+        for lang in ('', 'zh/'):
+            for f in sorted((self.site / lang / 'chains').glob('*/index.html')):
+                for x in re.findall(r'class="ev-n">([^<]*)<', f.read_text(encoding='utf-8')):
+                    self.assertRegex(x, r'\d', f'{lang}{f.parent.name}')
+
     def test_a_chain_has_one_name(self):
         """0.7.31: "Gate Layer / GateChain" was the one record with two names, and the one row of two lines on a computer. The other name
         belongs in aliases, where search finds it."""
