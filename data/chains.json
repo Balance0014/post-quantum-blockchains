@@ -86,13 +86,13 @@
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-    "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+    "text": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+    "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款有两笔，都在 12 月、都用 Ledger，没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
-     "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
+     "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and two withdrawals on record.",
+     "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有两笔。"
     }
    },
    "milestones": [
@@ -485,13 +485,13 @@
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
-     "name": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists one completed withdrawal, of 5 December, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-     "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款只有一笔（12 月 5 日），没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+     "name": "Starknet Innovation writes that its vault service, built on PQB, is open to anyone on Bitcoin mainnet. It lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+     "zh": "Starknet Innovation 写明，它用 PQB 做的金库服务已在比特币主网对所有人开放。有记录的完整取款有两笔，都在 12 月、都用 Ledger，没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
      "status": {
       "en": "Open on mainnet; third party, no outside audit",
       "zh": "主网可用；第三方，没有外部审计"
      },
-     "source_url": "https://github.com/starknet-innovation/qsb-app/blob/c5b4e3ce4f18ee1551ed7f1605d8a092fd28a771/docs/STATUS.md",
+     "source_url": "https://github.com/starknet-innovation/qsb-app/blob/1e382eb32234e9de7b6683142277dd9e215024d5/docs/STATUS.md",
      "extra_sources": [
       "https://qsbvault.app/v1/config",
       "https://mempool.space/tx/5bea4bf97d1d74751296852434e7f3fda441c2f7a383da9a5928f59ff5d5efc9"
@@ -501,8 +501,8 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and one withdrawal on record.",
-      "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有一笔。"
+      "en": "A third party opened a quantum-resistant vault for bitcoin to anyone; no outside audit yet, and two withdrawals on record.",
+      "zh": "第三方的比特币抗量子金库对所有人开放；还没有外部审计，有记录的取款只有两笔。"
      }
     }
    ],
