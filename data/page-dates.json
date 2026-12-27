@@ -129,7 +129,7 @@
   "changes/2026-11/": ["2026-12-27", "7c6732f1a757b035"],
   "changes/2026-12/": ["2026-12-27", "395daf9346aae383"],
   "compare/": ["2026-12-27", "fa348c4efaac28c2"],
-  "data/": ["2026-12-27", "06138b78ae50f5bb"],
+  "data/": ["2026-12-27", "1a03dd5529f79d17"],
   "designers/": ["2026-12-27", "092eab919a8dd72d"],
   "did-ai-break-bitcoin/": ["2026-12-27", "4af76a4a767a129c"],
   "disclaimer/": ["2026-12-25", "19c528c833ab1096"],
@@ -147,7 +147,7 @@
   "quantum-resistant-privacy-coins/": ["2026-12-27", "bc990805ddd00f7b"],
   "quantum-threat/": ["2026-12-27", "976b1793bd7eba9c"],
   "questions/": ["2026-12-27", "8dbe971beb349fca"],
-  "verify/": ["2026-12-27", "68ef4662bfda23b2"],
+  "verify/": ["2026-12-27", "6035bd82bcda3dbe"],
   "x/": ["2026-12-27", "5ef707dc352183e1"],
   "zh/": ["2026-12-27", "1c7fbca8c25bce73"],
   "zh/about/": ["2026-12-26", "0140664708ac2282"],
@@ -277,7 +277,7 @@
   "zh/changes/2026-11/": ["2026-12-27", "721a3a9e0123fa1f"],
   "zh/changes/2026-12/": ["2026-12-27", "04d1489464d1dbba"],
   "zh/compare/": ["2026-12-27", "f946436cf7c98db7"],
-  "zh/data/": ["2026-12-27", "6df46919f3dfe758"],
+  "zh/data/": ["2026-12-27", "a2345b904ee42874"],
   "zh/designers/": ["2026-12-27", "454c4ba056e0fbca"],
   "zh/did-ai-break-bitcoin/": ["2026-12-27", "52d30517f1723045"],
   "zh/disclaimer/": ["2026-12-25", "1e4ab0ec4dfbb48e"],
@@ -295,7 +295,7 @@
   "zh/quantum-resistant-privacy-coins/": ["2026-12-27", "9155bbd52c515c62"],
   "zh/quantum-threat/": ["2026-12-27", "45b5083ae0af4b3e"],
   "zh/questions/": ["2026-12-27", "2425ab50132fff30"],
-  "zh/verify/": ["2026-12-27", "581a656170c08da9"],
+  "zh/verify/": ["2026-12-27", "60f56a839b3eb3b2"],
   "zh/x/": ["2026-12-27", "3db84d386bd057ed"]
  }
 }
