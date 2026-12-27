@@ -149,7 +149,9 @@ async function checkGroup(page, group, bad) {
   const chip = (k, v) => { const l = page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`); return { locator: (s) => l.locator(s), getAttribute: (a) => l.getAttribute(a),
     click: async () => { const inside = await l.evaluate((b) => !!b.closest('details.moref > *:not(summary)')); // 0.7.33: the panel lies over the second row of the stage chips: a reader closes it to press one of those
       await page.locator('#fsheet details.moref').evaluate((d, o) => { d.open = o || matchMedia('(max-width:640px)').matches; }, inside);
-      await l.scrollIntoViewIfNeeded(); /* a phone's sheet grows to its full height once it is scrolled (0.7.43, 180 ms): scroll first, so that the click below waits until the chip stands still */ await l.click(); } }; };
+      await l.scrollIntoViewIfNeeded(); /* a phone's sheet grows to its full height once it is scrolled (0.7.43, 180 ms): scroll first, then wait until it stands still. A mouse pressed on a moving chip is let go beside it (0.7.45, 1 press in 90) */
+      await l.evaluate((b) => new Promise((ok) => { let y = NaN, same = 0; const f = () => { const t = b.getBoundingClientRect().top; same = t === y ? same + 1 : 0; y = t; if (same >= 8) ok(); else requestAnimationFrame(f); }; f(); }));
+      await l.click(); } }; };
   for (const [k, v] of chips) {
     const n = +(await chip(k, v).locator('.n').textContent());
     if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }

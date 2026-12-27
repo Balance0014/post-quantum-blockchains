@@ -1074,7 +1074,9 @@ test.describe('Chain timelines', () => {
       const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
       const texts = await rows.locator('.txt').allTextContents();
       for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于\s\d/i);
-      const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
+      // 0.7.45: what stands under the next step (an official call with its date and source) is not said again as a row
+      const above = await page.locator('#ha-next .calls a[href]').evaluateAll((as) => as.map((x) => x.getAttribute('href')));
+      const dates = ms.filter((m) => m.verified !== false && m.date && !above.includes(m.source_url)).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
       // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
       expect(await rows.count(), id).toBe(dates.length);

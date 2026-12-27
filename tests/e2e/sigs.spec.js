@@ -38,7 +38,7 @@ test.describe('Signature algorithms', () => {
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
-    expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow\(16,72,8,48\)/ : /Default Rainbow\(16,72,8,48\)/);
+    expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow 1 级（16,72,8,48）/ : /Default Rainbow level 1 \(16,72,8,48\)/);
     expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\).*2022/ : /Old keys Rainbow\(16,32,32,32\), publicly broken in 2022/);
     expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /non-standard parameters; no published break of these parameter sets found/);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
@@ -55,7 +55,9 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第2轮）' : 'Pre-standard(round2)');
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第3轮）' : 'Pre-standard(round3)');
   expect(t).not.toContain('FIPS 204/205');
-  expect(t).not.toContain(lang === 'zh' ? '非标准参数' : 'Non-standard parameters');
+  // the three older schemes the node still accepts were never standard drafts of today's names: their rows, the last three, say so; no row above them does
+  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => x.includes(lang === 'zh' ? '非标准参数' : 'Non-standard parameters'));
+  expect(own).toEqual([false, false, false, false, true, true, true]);
   expect((await page.locator('#ha-sig').innerText()).replace(/\s+/g, '')).toMatch(lang === 'zh' ? /Dilithium、Falcon、SPHINCS\+：标准前版本/ : /Dilithium,Falcon,SPHINCS\+:pre-standardversions?/i);
   await page.goto(u('chains/dogecoin/')); await openEverything(page);
   expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');

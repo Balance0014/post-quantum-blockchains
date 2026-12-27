@@ -643,7 +643,7 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
 .wy-a{white-space:nowrap}.wy-ss{display:block;margin-top:var(--sp-1)}.wy-a[data-n]{display:inline-block;max-width:100%;white-space:normal;margin-right:var(--sp-3)}
 @media (max-width:640px){.wy-ss .wy-a[data-n],.wy-ss~.wy-a,.solo-a{display:inline-flex;align-items:center;min-height:44px}} /* one source a line: each its own 44 px, or the second lies over the first */
-.tl-src>a:has(+.tl-d){display:inline-block;padding-right:32px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-32px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
+.tl-src>a:has(+.tl-d){display:inline-block;padding-right:38px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-38px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
 .prose li>.nb-w{display:inline-block;max-width:100%;white-space:normal} /* Safari let the closing bracket stick out of the column */
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
 .wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
@@ -2886,10 +2886,10 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .hs-f>div{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:0 var(--sp-4)}
 .hs-f dt{color:var(--ink-3)}.hs-f dd{margin:0;color:var(--ink-2)}
 .calls{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);font-size:15px;line-height:1.65;color:var(--ink-2)}
-.calls li{max-width:75ch;overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
+.calls li{max-width:min(75ch,var(--read));overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
 .calls+.wys{margin-top:var(--sp-4)}section.hs>h2+.wys{margin-top:0}
 .tl .own{color:var(--ink-3)}
-.tl .body{max-width:var(--read)}.tl .l1{display:block}.tl .txt,.tl-src,.tl-d{display:inline}.tl-src{white-space:nowrap}.tl-d p{white-space:normal;word-break:normal}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
+.tl .body{max-width:var(--read)}.tl .l1{display:block}.tl .txt,.tl-src,.tl-d{display:inline}.tl-src{white-space:nowrap}.tl-d p{white-space:normal;word-break:normal}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:38px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px -8px 0}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}@supports (-moz-appearance:none){.tl-d[open]{display:contents}} /* Firefox made the opened text as wide as its longest line, and the page with it */.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
 .folds{display:grid;border-top:1px solid var(--line)}.folds>.dsec{border-bottom:1px solid var(--line);margin:0;padding:0}.folds>.dsec>details>summary{min-height:56px;display:flex;align-items:center}.folds>.dsec>details>summary h2{font-size:18px}.folds .ev-b{padding-bottom:var(--sp-5)}
 .sig-more{margin-top:var(--sp-2)}
 @media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}

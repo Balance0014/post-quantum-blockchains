@@ -3863,7 +3863,7 @@ function tlItem(m) {
   /* the fold's mark is in the source's own piece, which never breaks: it cannot stand alone at the start of a line (0.7.45) */
   const fold = tech || st ? `<details class="tl-d"><summary aria-label="${esc(L("tl_tech"))}">${ICON_CHEV}</summary><p>${more.map(esc).join(" · ")}</p></details>` : "";
   return `<li class="tl s${ts}${own ? " off" : ""}${m.np ? " np" : ""}"><span class="when${m.date ? "" : " nd"}">${m.date ? esc(fmtDate(m.date)) : ""}</span><span class="pin" aria-hidden="true"></span>
-    <div class="body"><div class="l1"><span class="txt">${esc(lead(m))}${own ? `${lang === "zh" ? "" : " "}<span class="own">${esc(PAR(L("tl_own")).trim())}</span>` : ""}</span>${m.url || fold ? `${SEP(lead(m))}<div class="tl-src">${m.url ? srcRow(m.url) + arcLink(m.arc) : ""}${fold}</div>` : ""}</div></div></li>`;
+    <div class="body"><div class="l1"><span class="txt">${esc(lead(m))}${own ? `${lang === "zh" ? "" : " "}<span class="own">${esc(PAR(L("tl_own")).trim())}</span>` : ""}</span>${m.url || fold ? `${SEP(lead(m)) || "<wbr>"}<div class="tl-src">${m.url ? srcRow(m.url) + arcLink(m.arc) : ""}${fold}</div>` : ""}</div></div></li>`;
 }
 function scale6(s) {
   return `<div class="scale6" role="img" aria-label="${esc(stageTitle(s))}">${[0, 1, 2, 3, 4, 5].map((i) =>
