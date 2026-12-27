@@ -34,7 +34,7 @@ BLOCK = {'p', 'li', 'dd', 'dt', 'figcaption', 'blockquote', 'h1', 'h2', 'h3', 'h
          'header', 'footer', 'aside', 'details', 'figure', 'br'}
 EXPLAIN = {'p', 'li', 'dd', 'figcaption', 'blockquote'}  # blocks that count as explanations (not headings, labels or buttons)
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'table', 'nav', 'button', 'select', 'textarea', 'label', 'head', 'pre', 'code'}
-SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli',
+SKIP_CLASS = {'nt-b', 'nt-d', 'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli',
               'own'}  # own: "(the project's own word)" after a row of the timeline, a label (0.7.45)
 WM_CLASS = {'crd', 'wm', 'svg-wm'}  # the credit/watermark line under a figure or card: left out of the phrase check
 MIN_PHRASE = {'zh': 10, 'en': 30}

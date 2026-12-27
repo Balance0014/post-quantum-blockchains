@@ -1,0 +1,141 @@
+{
+ "about": "Fields of data/chains.json and data/holders.json with a text for readers that a chain page does not show, with the number of times and the reason (tests/test_fields_on_page.py). Whoever takes a field off the page adds it here in the same change.",
+ "fields": {
+  "chains.algo_label": {
+   "missing": 11,
+   "why": "A short form for charts and pictures; the page has the signature table and its line."
+  },
+  "chains.avail_note": {
+   "missing": 3,
+   "why": "Where the network is a developer or test network only; the step a chain has reached names that network."
+  },
+  "chains.basis_cite.label": {
+   "missing": 93,
+   "why": "The title of a source; the page shows the source by its site and file name."
+  },
+  "chains.basis_parts[]": {
+   "missing": 96,
+   "why": "The page says the same in the steps of \"Where it stands\", each with its own date and source."
+  },
+  "chains.checks[].status": {
+   "missing": 100,
+   "why": "A one-line state of a check of ours; the entry itself, with what we read and where, is in the progress list."
+  },
+  "chains.code.note": {
+   "missing": 12,
+   "why": "About the code repository, not the signatures. Under review: shown nowhere since 0.7.45."
+  },
+  "chains.consensus": {
+   "missing": 10,
+   "why": "A layer 2 has no consensus of its own; its page names the layer instead."
+  },
+  "chains.flag_label.broken": {
+   "missing": 1,
+   "why": "A label of the old warning chips; the old set and its break stand in the line on signatures and in the table."
+  },
+  "chains.flag_label.noaudit": {
+   "missing": 1,
+   "why": "A label of the old warning chips; the audit has a line of its own."
+  },
+  "chains.flag_label.var": {
+   "missing": 1,
+   "why": "A label of the old warning chips; \"non-standard parameters\" stands in the line on standards."
+  },
+  "chains.four.can": {
+   "missing": 95,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "chains.four.next": {
+   "missing": 95,
+   "why": "What the next stage needs; the page says it in \"What comes next\"."
+  },
+  "chains.four.today": {
+   "missing": 95,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "chains.holder_can_use_today": {
+   "missing": 140,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "chains.latest_step.news": {
+   "missing": 1,
+   "why": "The sentence of a call to holders; the page has the call itself, with who said it and when."
+  },
+  "chains.listing.note": {
+   "missing": 11,
+   "why": "Why a chain is listed or pending. Under review: the text of the listed ones is shown nowhere since 0.7.45."
+  },
+  "chains.milestones[].group": {
+   "missing": 15,
+   "why": "One sentence for several chains that did the same on one day; it is used on the Updates page."
+  },
+  "chains.milestones[].news": {
+   "missing": 9,
+   "why": "The entry stands in the page in its longer form, or as a call to holders."
+  },
+  "chains.milestones[].status": {
+   "missing": 55,
+   "why": "The state is left out where the entry is the step the chain has reached, or a later entry took its place."
+  },
+  "chains.network.no_probe_reason": {
+   "missing": 1,
+   "why": "For the patrol: how the block is read. The page shows the block itself."
+  },
+  "chains.no_team_note": {
+   "missing": 1,
+   "why": "That no team is known. Under review."
+  },
+  "chains.pq_mainnet_since.event": {
+   "missing": 44,
+   "why": "The page has the day in the step reached, and the event in the progress list."
+  },
+  "chains.scheme_label.slhdsa": {
+   "missing": 1,
+   "why": "A label of the old chips; the table names the scheme."
+  },
+  "chains.sig_sets[].conformance": {
+   "missing": 2,
+   "why": "The page says it in one form for all chains: \"same sizes as the standard, no evidence that it is\"."
+  },
+  "chains.stage_basis": {
+   "missing": 94,
+   "why": "The page says the same in the steps of \"Where it stands\", each with its own date and source."
+  },
+  "chains.stage_basis_more.label": {
+   "missing": 1,
+   "why": "The text of a link to the method page."
+  },
+  "chains.x_talk[].relation": {
+   "missing": 249,
+   "why": "Who posted; the page shows the account and its name in one form for all chains."
+  },
+  "holders.action": {
+   "missing": 140,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "holders.answer": {
+   "missing": 140,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "holders.asks[]": {
+   "missing": 17,
+   "why": "Questions on what a holder would have to do later: advice, not shown since 0.7.45. The facts are in the next step and in the calls."
+  },
+  "holders.signal": {
+   "missing": 140,
+   "why": "What to watch for; the page says it in \"What comes next\"."
+  },
+  "holders.signs": {
+   "missing": 70,
+   "why": "A sentence written by hand; the page puts it together from the signature table since 0.7.45, so the two cannot differ."
+  },
+  "holders.today": {
+   "missing": 140,
+   "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
+  },
+  "holders.when": {
+   "missing": 51,
+   "why": "The target dates; the page has them in \"What comes next\", with who set them and the source."
+  }
+ }
+}

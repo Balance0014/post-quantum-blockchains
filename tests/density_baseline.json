@@ -3353,8 +3353,8 @@
  },
  "en /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 5,
+  "ext_links": 25,
+  "long": 6,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 3
@@ -3649,7 +3649,7 @@
  },
  "en /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 4,
   "phrases": 3,
   "repeated": 0,
@@ -11961,8 +11961,8 @@
  },
  "zh /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 5,
+  "ext_links": 25,
+  "long": 6,
   "phrases": 6,
   "repeated": 0,
   "src_alone": 3
@@ -12257,8 +12257,8 @@
  },
  "zh /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 26,
-  "long": 4,
+  "ext_links": 27,
+  "long": 5,
   "phrases": 8,
   "repeated": 0,
   "src_alone": 3

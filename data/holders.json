@@ -1,5 +1,5 @@
 {
- "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one). where (stage 4 only): the wallet or command that signs this way, and what we could not confirm, with its source; on the page under the signatures. which: the coin the page speaks of, where the same name is also a token on other networks.",
+ "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one. Beside them, for the answer at the top of a listed chain's page: answer (one line, the reason behind Yes / Partly / Not yet; the word itself comes from the rule in scripts/answer.py, never from here), signs (the signature mainnet uses now, in the words of the chain's own record; left out when the record does not name one) and when (the plan's timing, only where the record gives one). where (stage 4 only): the wallet or command that signs this way, and what we could not confirm, with its source; on the page under the signatures. which: the coin the page speaks of, where the same name is also a token on other networks. limit: a fact that changes what the stage means, said in the open right under it, with its source.",
  "bitcoin": {
   "today": {
    "en": "There is no post-quantum address to move coins to yet. For now, what differs is whether an address's public key is already visible. Addresses starting with 1, 3 or bc1q keep it hidden until the first spend. Taproot (bc1p) addresses, addresses already spent from and the oldest coins (P2PK) already show it (BIP-360 exposure table).",
@@ -1052,6 +1052,16 @@
   "signs": {
    "en": "ML-DSA-44",
    "zh": "ML-DSA-44"
+  },
+  "limit": {
+   "en": "Before block 131,000, anyone can spend coins sent to script or multisig outputs.",
+   "zh": "第 131,000 个区块之前，发到脚本或多签输出的币，任何人都能花走。",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/soqucoin/soqucoin/blob/68b3ed073fada6ffcdef119f27a7b5bceb2ac7c6/src/chainparams.cpp#L372-L415"
+    }
+   ]
   }
  },
  "qanplatform": {
@@ -2591,6 +2601,20 @@
   "signs": {
    "en": "Dilithium3, the round-3 version, not ML-DSA-65",
    "zh": "Dilithium3（第三轮版本，不是 ML-DSA-65）"
+  },
+  "limit": {
+   "en": "The project contradicts itself: its README says mainnet is running, its whitepaper and docs/NETWORK.md say it is still in the testnet phase.",
+   "zh": "项目说法互相矛盾：README 写主网在运行，白皮书和 docs/NETWORK.md 写还在测试网阶段。",
+   "src": [
+    {
+     "n": "README",
+     "url": "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
+    },
+    {
+     "n": "NETWORK.md",
+     "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/NETWORK.md#L3"
+    }
+   ]
   }
  },
  "filecoin": {

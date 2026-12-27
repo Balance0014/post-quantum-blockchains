@@ -13681,8 +13681,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "An XMSS-Lite vault appears only in a retired Solana bridge design document; no XMSS code is in the node. Public blocks do not establish user adoption or independent security certification. Witness v6 is planned for block 131,000; it is not live. Until then, do not send coins to script or multisig outputs: anyone can spend them.",
-    "zh": "XMSS-Lite 只出现在一份已停用的 Solana 跨链桥设计文档里；节点代码里没有 XMSS。公开出块不代表有用户采用，也不代表通过独立安全认证。witness v6 计划在第 131,000 个区块启用；尚未生效。在那之前不要把币发到脚本或多签输出：任何人都能花走。"
+    "en": "An XMSS-Lite vault appears only in a retired Solana bridge design document; no XMSS code is in the node. Public blocks do not establish user adoption or independent security certification. Witness v6 is planned for block 131,000; it is not live. Until then, anyone can spend coins sent to script or multisig outputs.",
+    "zh": "XMSS-Lite 只出现在一份已停用的 Solana 跨链桥设计文档里；节点代码里没有 XMSS。公开出块不代表有用户采用，也不代表通过独立安全认证。witness v6 计划在第 131,000 个区块启用；尚未生效。在那之前，发到脚本或多签输出的币，任何人都能花走。"
    },
    "latest_step": {
     "date": "2026-12-18",
