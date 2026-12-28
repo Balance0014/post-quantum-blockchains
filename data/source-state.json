@@ -6,7 +6,7 @@
   "https://eips.ethereum.org/EIPS/eip-8425": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8558": "Draft",
   "https://github.com/0xPolygon/bor/pull/1404": "merged|ready|StateSync Unit Tests on RPC Methods",
-  "https://github.com/0xPolygon/bor/pull/2516": "open|draft|core/vm: add ML-DSA-65 and SLH-DSA-SHA2-128s verify precompiles",
+  "https://github.com/0xPolygon/bor/pull/2516": "open|draft|core/vm: add ML-DSA-65 verify precompile",
   "https://github.com/0xsoniclabs/sonic/pull/1404": "open|draft|Infrastructure for Sonic-specific precompiled contracts",
   "https://github.com/AztecProtocol/governance/pull/19": "merged|ready|AZIP-8: Public Key hash to mitigate Harvest-Now-X-Later risks",
   "https://github.com/DigiByte-Core/digibyte/issues/97": "open|None|Implement CRYSTALS-Dilithium signatures to make quantum secure",
@@ -397,13 +397,13 @@
   "https://explorer.solana.com/": "2026-12-17",
   "https://explorer.theqrl.org/": "2026-12-17",
   "https://iotexscan.io/": "2026-12-24",
+  "https://mantlescan.xyz/": "2026-12-28",
   "https://monadscan.com/": "2026-12-17",
   "https://plasmascan.to/": "2026-12-17",
   "https://polygonscan.com/": "2026-12-17",
   "https://scan.cellframe.net/": "2026-12-25",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
-  "https://voyager.online/": "2026-12-28",
   "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }
