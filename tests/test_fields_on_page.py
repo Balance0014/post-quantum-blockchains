@@ -3,7 +3,10 @@
 0.7.45 took whole blocks off the chain pages while the data kept them, among them the limits found on each chain (`note`, 140 chains):
 "anyone can spend them", "the project contradicts itself". No check noticed. Here each field with an English and a Chinese text, in
 data/chains.json and data/holders.json, is looked for on the page of its chain, in both languages. A field that is missing on more chains
-than the register allows fails; so does a register entry nobody needs any more. Whoever takes a field off the page writes the reason there."""
+than the register allows fails; so does a register entry nobody needs any more. Whoever takes a field off the page writes the reason there.
+Six fields move with no edit of theirs: a block leaves a page after some days, a word of the network state stands on it one day and not the
+next, every post adds an entry. A patrol of 28 December failed on such a count. These have a share of their entries as the limit (`share`)
+instead of a number (`missing`): new entries never fail it, a block that disappears does."""
 import collections
 import html
 import json
@@ -46,14 +49,14 @@ def texts(x, path):
 
 
 def missing(site):
-    """{field: [chains whose page lacks it, in either language]}, and the fields there are."""
+    """{field: [chains whose page lacks it, in either language]}, and {field: how many entries there are}."""
     chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
     holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
-    out, fields = collections.defaultdict(list), set()
+    out, fields = collections.defaultdict(list), collections.Counter()
     for c in chains:
         page = {lang: words((site / d / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8')) for lang, d in (('en', ''), ('zh', 'zh'))}
         for path, x in [*texts(c, 'chains'), *texts(holders.get(c['id'], {}), 'holders')]:
-            fields.add(path)
+            fields[path] += 1
             if not all(flat(x[lang]) in page[lang] for lang in page):
                 out[path].append(c['id'])
     return out, fields
@@ -65,12 +68,17 @@ def faults(found, fields, register):
         r = register.get(path)
         if not r:
             bad.append(f'{path}: in the data and not on the page of {len(ids)} chains ({", ".join(ids[:5])}); show it, or write in {REGISTER.name} why not')
+        elif 'share' in r:
+            if len(ids) > r['share'] * fields[path]:
+                bad.append(f'{path}: not on the page for {len(ids)} of {fields[path]} entries, the register allows a share of {r["share"]}')
         elif len(ids) > r['missing']:
             bad.append(f'{path}: not on the page {len(ids)} times, the register allows {r["missing"]}')
     for path, r in register.items():
         if len(r.get('why', '')) < 20:
             bad.append(f'{path}: the register gives no reason')
-        if path in fields and not found.get(path):
+        if ('share' in r) == ('missing' in r):
+            bad.append(f'{path}: the register needs either `missing` or `share`')
+        if path in fields and not found.get(path) and 'share' not in r:
             bad.append(f'{path}: is on every page now; take it out of the register')
     return bad
 
@@ -88,10 +96,14 @@ class FieldsOnPage(unittest.TestCase):
 
     def test_the_check_itself(self):
         reg = {'a': {'missing': 1, 'why': 'said by the steps in other words'}}
-        self.assertEqual(faults({'a': ['x']}, {'a'}, reg), [])
-        self.assertEqual(len(faults({'a': ['x', 'y']}, {'a'}, reg)), 1)
-        self.assertEqual(len(faults({'b': ['x']}, {'b'}, {})), 1)
-        self.assertEqual(len(faults({}, {'a'}, reg)), 1)
+        self.assertEqual(faults({'a': ['x']}, {'a': 2}, reg), [])
+        self.assertEqual(len(faults({'a': ['x', 'y']}, {'a': 2}, reg)), 1)
+        self.assertEqual(len(faults({'b': ['x']}, {'b': 1}, {})), 1)
+        self.assertEqual(len(faults({}, {'a': 2}, reg)), 1)
+        grows = {'a': {'share': 0.5, 'why': 'every post of the day adds one'}}
+        self.assertEqual(faults({'a': ['x'] * 500}, {'a': 1000}, grows), [])
+        self.assertEqual(faults({}, {'a': 1000}, grows), [])
+        self.assertEqual(len(faults({'a': ['x'] * 501}, {'a': 1000}, grows)), 1)
         self.assertEqual(flat('On 17 December 2026 it began.'), flat('On 2026-12-17 it began'))
 
 

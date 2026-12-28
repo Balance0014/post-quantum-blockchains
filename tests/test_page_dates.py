@@ -98,6 +98,33 @@ class Sitemap(unittest.TestCase):
             self.assertTrue('2026-10-23' <= day <= latest, f'{p}: {day}')
         self.assertGreater(len({v[0] for v in self.ledger.values()}), 1, 'one day for every page is what 0.7.30 replaced')
 
+    def test_what_the_networks_do_today_moves_no_date(self):
+        """12-28: two chains had no recent block, the home page counted 104 running instead of 105, and every check of main went red.
+        Every state a machine can read, on every fourth chain: no page of the sitemap changes its words, the home page included."""
+        root = self.t / 'states'
+        root.mkdir()
+        for d in NEEDED:
+            if (ROOT / d).is_dir():
+                shutil.copytree(ROOT / d, root / d, ignore=shutil.ignore_patterns('node_modules', '__pycache__'))
+        for f in ROOT.iterdir():
+            if f.is_file():
+                shutil.copy2(f, root / f.name)
+        net = root / 'data/network.json'
+        doc = json.loads(net.read_text(encoding='utf-8'))
+        for i, (_, e) in enumerate(sorted(doc['chains'].items())):
+            e['status'] = ('stalled', 'unknown', 'ok', 'quiet')[i % 4]
+            b = e.get('block') or {}
+            if b.get('ok') and i % 4 < 2:
+                b['age_minutes'] = e['threshold_min'] + 500.5
+                if i % 4 == 0:
+                    e['check'] = dict(b)
+        net.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
+        s = build(root, self.t / 's' / 'post-quantum-blockchains')
+        self.assertIn('sdot stalled', (s / 'index.html').read_text(encoding='utf-8'), 'the simulated states changed nothing')
+        was, now = (dict(PD.sitemap_pages(x)) for x in (self.site, s))
+        self.assertEqual({p: sorted(set(PD.words(was[p])) ^ set(PD.words(now[p]))) for p in was
+                          if PD.signature(was[p]) != PD.signature(now[p])}, {})
+
     def test_the_next_day_moves_no_date(self):
         root = self.t / 'repo'
         root.mkdir()
