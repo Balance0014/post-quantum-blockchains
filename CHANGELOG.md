@@ -7,6 +7,7 @@ Each release opens with a short summary; the details follow.
 The daily X counts for 27 December, and three new posts. No chain changes stage.
 
 - The attention page has the counts of 27 December.
+- The X counts of each chain run to 27 December.
 - New posts by Injective, BNB Chain and the Bitcoin developer Jeremy Rubin are summed up on their chain pages.
 
 ## 0.7.48 — December 28, 2026
