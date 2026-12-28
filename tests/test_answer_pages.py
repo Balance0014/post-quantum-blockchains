@@ -190,7 +190,7 @@ class AnswerPages(unittest.TestCase):
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
                 want['mainnet'].add(c['id'])
-            elif any(ml(r) and r['role'] == 'testnet' for r in rs) and own_testnet(c) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
+            elif any(ml(r) and r['role'] in ('testnet', 'dedicated_testnet') for r in rs) and own_testnet(c) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
                 want['testnet'].add(c['id'])
             elif any(ml(r) for r in rs):
                 want['proposals'].add(c['id'])

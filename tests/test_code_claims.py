@@ -116,6 +116,25 @@ class Quiet(unittest.TestCase):
         self.assertEqual(check([c], [PRS[('go-ethereum', 36137)]]), {})
 
 
+class MainnetWording(unittest.TestCase):
+    def test_none_live_or_on_mainnet_can_describe_code_already_merged(self):
+        for chain, line in (
+            ('Neo', 'None live (verification code merged, not activated: Falcon-1024 padded, SQIsign-I, UOV-Is-pkc)'),
+            ('Waves', 'None on mainnet (merged code: account scripts can require ML-DSA-44, ML-DSA-65 or ML-DSA-87, FIPS 204)'),
+        ):
+            with self.subTest(chain=chain):
+                self.assertEqual(K.says({'stage': 1, 'pq_code': 'merged', 'algo': {'en': line}}, {}), ('merged', []))
+
+    def test_dogecoin_and_thorchain_code_denials_still_count(self):
+        for chain, line in (
+            ('Dogecoin', 'Draft proposals and reference code for post-quantum signatures exist, including open pull requests in dogecoin/dips; none is merged, and Dogecoin consensus verifies no post-quantum signature.'),
+            ('THORChain', 'Accounts and vaults use classical signatures; ML-DSA-65 accounts are not merged.'),
+        ):
+            with self.subTest(chain=chain):
+                denied = line.split('; ', 1)[1]
+                self.assertEqual(K.says({'stage': 1, 'pq_code': 'merged', 'note': {'en': line}}, {}), ('merged', [denied]))
+
+
 class Standing(unittest.TestCase):
     def test_it_stays_raised_when_the_pull_request_leaves_the_window_and_keeps_its_first_day(self):
         first = check(day='2026-12-22')

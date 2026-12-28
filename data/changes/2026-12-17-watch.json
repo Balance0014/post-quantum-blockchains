@@ -17,7 +17,7 @@
    "items": [
     {
      "field": "data",
-     "en": "Pending listing since 17 Dec 2026. That day it lacked: a mainnet running for 90 days in a row; one proof from outside the project. The repository states the chain was re-minted on 21 September 2026; it also states there is no third-party audit. It counts in no total from that day; its stage and sources are unchanged.",
+     "en": "Pending listing since 17 Dec 2026. That day it lacked: a mainnet running for 90 days in a row; one proof from outside the project. The repository states the chain restarted from a new genesis block on 21 September 2026; it also states there is no third-party audit. It counts in no total from that day; its stage and sources are unchanged.",
      "zh": "2026-12-17 起为「待收录」。当时还缺：主网连续运行满 90 天；至少一个不属于项目方的证明。仓库说明该链于 2026 年 9 月 21 日重新铸造；仓库也写明没有第三方审计。从那天起不计入任何数字；阶段和出处没变。"
     }
    ]
@@ -227,7 +227,7 @@
    "items": [
     {
      "field": "data",
-     "en": "Pending listing since 17 Dec 2026. That day it lacked: public code that matches the running network; a mainnet running for 90 days in a row. The site describes the public network as testnet; the public repositories hold SDKs and the token contract, not the node. It counts in no total from that day; its stage and sources are unchanged.",
+     "en": "Pending listing since 17 Dec 2026. That day it lacked: public code that matches the running network; a mainnet running for 90 days in a row. The site describes the public network as a testnet; the public repositories hold SDKs and the token contract, not the node. It counts in no total from that day; its stage and sources are unchanged.",
      "zh": "2026-12-17 起为「待收录」。当时还缺：公开代码，并说清和正在跑的网络对应；主网连续运行满 90 天。官网显示公开网络仍是测试网；公开仓库只有 SDK 和代币合约，没有节点代码。从那天起不计入任何数字；阶段和出处没变。"
     }
    ]

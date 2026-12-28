@@ -19,6 +19,7 @@ import answer as ANS
 import attention
 import steps as STEPS
 from sig_scatter import proof_only
+from sigline import DISPLAY_ROLES
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -701,13 +702,13 @@ def sigs_facts(v, lang):
         f['pre'] = pre
     if use and all(r.get('conformance') for r in use):  # standard sizes, never shown to be the standard (Q-BitX): neither "standard" nor "non-standard"
         f['cf'] = 1
-    if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
+    if rows and all(r.get('role') in ('proposed', 'scheduled', 'experimental', 'testnet', 'dedicated_testnet') for r in rows):
         f['nl'] = 1
         if 'not confirmed' in (hook_of(v, 'en') or ''):  # the project says it is live, we have not confirmed it (Canton): never "not live"
             f['cl'] = 1
-        if all(r.get('role') == 'proposed' for r in rows):
+        if all(r.get('role') in ('proposed', 'scheduled') for r in rows):
             f['pr'] = 1
-    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'experimental', 'testnet', 'verify') for r in rows):
+    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'scheduled', 'experimental', 'testnet', 'dedicated_testnet', 'verify') for r in rows):
         f['vf'] = 1  # mainnet only checks such signatures (Stellar, Cosmos Hub): "signs with ML-DSA" would be wrong
     if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
         f['on'] = 1
@@ -726,7 +727,9 @@ def sigs_rows(v, lang):
     rows = v.get('sig_sets') or []
     out = []
     for r in rows:
-        bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
+        role = r.get('role')
+        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        bits = [label]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
         par = r.get('params', '')

@@ -33,7 +33,9 @@ class Goals(Built):
             with self.subTest(lang=lang):
                 self.assertEqual(sorted((i, unescape(u)) for _, i, _, u, _ in rows), want, 'one row per date, with its source')
                 self.assertTrue(all(plain(w) and plain(k) and plain(by) for w, _, k, _, by in rows), 'when, what and who')
-                self.assertEqual(len(re.findall(r'<span class="goal-d(?: pre)?"', fig)), len(want), 'one ring per date in the chart')
+                marks = re.findall(r'<a class="goal-d(?: pre)?" href="[^"]*/chains/([a-z0-9-]+)/" title="([^"]+)"', fig)
+                self.assertEqual(sorted(i for i, _ in marks), sorted(i for i, _ in want), 'one linked ring per date')
+                self.assertTrue(all(' · ' in unescape(label) for _, label in marks), 'the chain and its date label every ring')
                 n = [int(x) for x in re.findall(r'\d+', plain(re.search(r'<p class="goal-sum">(.*?)</p>', box, re.S)[1]))]
                 folds = re.findall(r'<details class="dsc goal-f"><summary>(.*?)</summary>(.*?)</details>', box, re.S)
                 named = [sorted(set(re.findall(r'/chains/([a-z0-9-]+)/', b))) for _, b in folds]

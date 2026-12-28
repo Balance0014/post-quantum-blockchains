@@ -4,6 +4,7 @@ name: Browser tests
 # the embed picker, keyboard use, Back and Forward, the language switch, links that open with filters or at a section,
 # and the 404 page. The run's summary page shows the result as a table of page × control × run; the full report,
 # with a trace of anything that failed, is kept as the "browser-test-report" artifact.
+# Re-run red jobs on this commit with: gh run rerun <run-id> --failed
 on:
   pull_request:
   workflow_dispatch:
@@ -18,9 +19,27 @@ jobs:
   # 1.3), 60 job-minutes a run.
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 70  # 20 for the build; the small-change path runs a phone's tests here too
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Classify the changes in the checked-out PR merge
+        id: scope
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          scope=full
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            scope=$(python3 -B scripts/browser_scope.py "$PR_BASE" "$PR_HEAD") || scope=full
+          fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          if [ "$scope" = small ]; then
+            echo "Small prose or page-date edit: one phone browser instead of the whole matrix." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,12 +54,30 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
+      - name: "W3C's HTML checker on the small-change path"
+        if: steps.scope.outputs.scope == 'small'
+        run: |
+          npm install --no-audit --no-fund --no-save --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.12.22
+          python3 -B scripts/html_check.py "$RUNNER_TEMP/serve/post-quantum-blockchains" "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
+      # a word can become a key of the page (the glossary's terms), so even a small change is read once in a phone's browser (0.7.50)
+      - name: One phone browser on the small-change path
+        if: steps.scope.outputs.scope == 'small'
+        working-directory: tests/e2e
+        env:
+          SERVE_DIR: ${{ runner.temp }}/serve
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npx playwright test --grep-invert "Speed:" --project=zh-phone
       - name: Pack the built site for the test jobs
+        if: steps.scope.outputs.scope != 'small'
         # 0.7.36: 1.8 GB went to each of 19 machines (2 min 45 s, and once it arrived cut short). Compressed
         run: tar --zstd -cf "$RUNNER_TEMP/site.tar.zst" -C "$RUNNER_TEMP" serve && ls -l "$RUNNER_TEMP/site.tar.zst"
       - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.scope != 'small'
         with:
           name: built-site-for-browser-tests
+          overwrite: true
           path: ${{ runner.temp }}/site.tar.zst
           compression-level: 0
           retention-days: 1
@@ -51,6 +88,7 @@ jobs:
   e2e:
     name: e2e (${{ matrix.id }})
     needs: build
+    if: needs.build.outputs.scope != 'small'
     runs-on: ubuntu-24.04
     timeout-minutes: 75  # (26 Dec: 45 left no room for a cloud machine at half speed) the Chinese desktop job takes 26 to 28 minutes and was cut off at 30 on a slow machine (22 December)
     strategy:
@@ -84,11 +122,20 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/download-artifact@v4
+        id: site
+        continue-on-error: ${{ github.run_attempt > 1 }}
         with:
           name: built-site-for-browser-tests
           path: ${{ runner.temp }}/dl
       - name: Unpack the built site
+        if: steps.site.outcome == 'success'
         run: tar --zstd -xf "$RUNNER_TEMP/dl/site.tar.zst" -C "$RUNNER_TEMP" && rm -rf "$RUNNER_TEMP/dl"
+      - name: Rebuild the site on a re-run if the artifact is unavailable
+        if: steps.site.outcome == 'failure'
+        run: |
+          python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
+          sudo apt-get install -y --no-install-recommends pngquant
+          python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
       - name: Install Playwright with ${{ matrix.engine }}
         working-directory: tests/e2e
         run: |
@@ -125,7 +172,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-test-report-${{ strategy.job-index }}
+          name: browser-test-report-${{ strategy.job-index }}-attempt-${{ github.run_attempt }}
           path: |
             tests/e2e/report
             tests/e2e/test-results

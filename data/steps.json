@@ -8,8 +8,8 @@
     "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3"
    },
    "need": {
-    "zh": "新签名提案 BIP 363 合并为草案，有代码和测试网",
-    "en": "SHRINCS signature draft (BIP 363) merged, plus code and a test network running it"
+    "zh": "还需把新签名提案 BIP 363 合并为草案，并有代码和测试网",
+    "en": "Merge the SHRINCS signature draft (BIP 363) and provide code and a test network running it"
    },
    "targets": [
     {
@@ -65,7 +65,7 @@
    },
    "now": {
     "zh": "账户能用 leanSPHINCS 签名授权转账（EIP-8141 草案），只限 hegota-devnet-0，那是为 Hegotá 升级搭的开发网络（开发者用的测试网）。",
-    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a developer network (a test network for developers) for the Hegotá upgrade."
+    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a test network for developers working on the Hegotá upgrade."
    },
    "need": {
     "zh": "Hegotá 升级定下激活日期，先测试网、后主网",
@@ -75,8 +75,8 @@
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "Hegotá 升级上主网，账户可用抗量子签名（EIP-8141）",
-     "en": "Hegotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141)",
+     "zh": "Hegotá 升级上主网，账户可用抗量子签名（EIP-8141；基金会倾向目标，仍需核心开发者排期及测试网演练）",
+     "en": "Hegotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; Foundation preference, pending core-developer scheduling and testnet rehearsals)",
      "set_by": "foundation",
      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
      "checked": true,
@@ -193,7 +193,7 @@
      "date": "2026-01-26",
      "url": "https://github.com/anza-xyz/solana-sdk/pull/537",
      "zh": "常给 Anza 节点软件写代码的开发者提交了 Falcon 签名的代码草稿。",
-     "en": "A regular contributor to Anza's node software opened draft code for Falcon signatures."
+     "en": "A regular contributor to Anza's node software submitted draft code for Falcon signatures."
     },
     "2": {
      "date": "2026-12-23",
@@ -209,14 +209,14 @@
    },
    "need": {
     "zh": "主网打开抗量子签名（devnet 哪天开还没公布）",
-    "en": "Post-quantum signatures switched on on mainnet (no date given for devnet yet)"
+    "en": "Post-quantum signatures enabled on mainnet (no date given for devnet yet)"
    },
    "targets": [
     {
      "date": "2027-02",
      "due": "mainnet",
-     "zh": "主网抗量子签名，随 Solana 3.0",
-     "en": "Post-quantum signatures on mainnet, with Solana 3.0",
+     "zh": "主网抗量子签名，随 Solana 3.0（需 SIMD-0759 提案定稿并经验证者激活 feature gate）",
+     "en": "Post-quantum signatures on mainnet, with Solana 3.0 (requires finalizing SIMD-0759 and validator feature-gate activation)",
      "set_by": "team",
      "url": "https://github.com/solana-foundation/solana-com/blob/248ae2165b1c3999f962915fa162bee1627abcc5/apps/media/content/upgrades/post-quantum-transaction-signing.mdx",
      "checked": true,
@@ -250,8 +250,8 @@
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "抗量子签名",
-     "en": "Post-quantum signatures",
+     "zh": "主网抗量子签名（需先发起并经超级代表链上投票通过，目前尚未发起主网投票）",
+     "en": "Post-quantum signatures on mainnet (requires a Super Representative proposal and on-chain vote; no mainnet vote has been called yet)",
      "set_by": "founder",
      "url": "https://x.com/justinsuntron/status/2129055170843885774",
      "checked": false,
@@ -345,7 +345,7 @@
    "now": {
     "date": "2026-03-02",
     "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
-    "en": "A Dogecoin Foundation developer opened code for Falcon-512 and Dilithium2 signatures, with a draft proposal. Dogecoin itself has merged none of it, and its consensus verifies no post-quantum signature.",
+    "en": "A Dogecoin Foundation developer submitted code for Falcon-512 and Dilithium2 signatures, with a draft proposal. Dogecoin itself has merged none of it, and its consensus verifies no post-quantum signature.",
     "zh": "狗狗币基金会的开发者提交了 Falcon-512、Dilithium2 签名的代码，并附提案草案。狗狗币本身都没有合并，共识不验证任何抗量子签名。"
    }
   },
@@ -429,7 +429,7 @@
      "date": "2026-02-26",
      "url": "https://sepolia.voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5",
      "zh": "第一个 Falcon-512 账户类先在公开测试网声明，几小时后上主网。",
-     "en": "The first Falcon-512 account class was declared on the public testnet, hours before mainnet."
+     "en": "The first Falcon-512 account template was registered on the public testnet hours before it was registered on mainnet."
     }
    }
   },
@@ -508,14 +508,14 @@
    },
    "need": {
     "zh": "节点团队把 CHIP-2026-06 纳入网络升级",
-    "en": "Node teams take CHIP-2026-06 into a network upgrade"
+    "en": "Node software teams include CHIP-2026-06 in a network upgrade"
    },
    "targets": [
     {
      "date": "2028-05-15",
      "due": "mainnet",
-     "zh": "主网启用",
-     "en": "Proposed mainnet activation",
+     "zh": "草案提议的主网启用日期（需先达成共识并在 2027 年 11 月锁定）",
+     "en": "Proposed mainnet activation (subject to consensus acceptance and lock-in in November 2027)",
      "set_by": "draft",
      "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/a1f52fd11ad1a080aa5758949596120e30d8bf1a/README.md",
      "checked": true,
@@ -572,14 +572,13 @@
      "date": "2026-12-03",
      "url": "https://github.com/ethereumclassic/ECIPs/pull/592",
      "zh": "提出一条抗量子账户路径的草案。",
-     "en": "Drafted a post-quantum path for accounts."
+     "en": "Drafted a plan for accounts to use post-quantum signatures."
     }
    },
    "need": {
-    "zh": "Mordor 测试网定下分叉区块，或有客户端实现 ECIP-1133",
-    "en": "A fork block on the Mordor testnet, or a client that implements ECIP-1133"
+    "zh": "Mordor 测试网定下第二次分叉的区块，或有客户端实现 ECIP-1133",
+    "en": "A block for the second fork (ECIP-1133) on the Mordor testnet, or a client that implements it"
    },
-   "plan": {},
    "code": {
     "state": "unmerged",
     "covers": "contracts_only",
@@ -588,12 +587,27 @@
    "proposal": {
     "kind": "merged",
     "url": "https://github.com/ethereumclassic/ECIPs/pull/592"
-   }
+   },
+   "targets": [
+    {
+     "date": "2027-02",
+     "due": "testnet",
+     "zh": "两次分叉的第一次：先打基础，还没有抗量子账户",
+     "en": "First of two forks: groundwork, no post-quantum accounts yet",
+     "set_by": "draft",
+     "url": "https://cc.ethereumclassic.org/calls/65",
+     "checked": true,
+     "by": {
+      "zh": "第 65 次社区会议上说的目标，还没定区块",
+      "en": "an aim stated on community call 65, no block set"
+     }
+    }
+   ]
   },
   "dash": {
    "need": {
-    "zh": "合并一份抗量子 DIP（#200 或 #202），或发布带这些密钥的版本",
-    "en": "A post-quantum DIP merged (#200 or #202), or a Dash Core release with these keys"
+    "zh": "还需合并一份抗量子 DIP（#200 或 #202），或发布带这些密钥的版本",
+    "en": "Either merge a post-quantum DIP (#200 or #202) or release Dash Core with these keys"
    },
    "targets": [
     {
@@ -667,7 +681,7 @@
    "now": {
     "date": "2025-11-15",
     "url": "https://github.com/kaspanet/rusty-kaspa/pull/761",
-    "en": "A core developer opened prototype code for Falcon-512 signatures. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
+    "en": "A core developer submitted prototype code for Falcon-512 signatures. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
     "zh": "核心开发者提交了 Falcon-512 签名的原型代码。2026-12-13 的路线图改选哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
    }
   },
@@ -681,8 +695,8 @@
     }
    },
    "need": {
-    "zh": "CIP-0206 在公开测试网上运行",
-    "en": "CIP-0206 running on a public testnet"
+    "zh": "CIP-0206 还没在公开测试网上运行",
+    "en": "CIP-0206 still has to run on a public testnet"
    },
    "targets": [
     {
@@ -690,6 +704,19 @@
      "due": "mainnet",
      "zh": "持币人可开始迁移（最小模式）",
      "en": "Holders can start migrating (minimum mode)",
+     "set_by": "draft",
+     "url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+     "checked": true,
+     "by": {
+      "zh": "IOG 研究者的路线图草案",
+      "en": "from a draft roadmap by IOG researchers"
+     }
+    },
+    {
+     "date": "2029-12",
+     "due": "mainnet",
+     "zh": "迁移截止日（以届时准备好为前提）",
+     "en": "Migration deadline, if everything is ready by then",
      "set_by": "draft",
      "url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
      "checked": true,
@@ -747,8 +774,8 @@
   },
   "avalanche": {
    "need": {
-    "zh": "一份抗量子 ACP 合并（ACP-312 到 314 都是草案）",
-    "en": "A post-quantum ACP merged (ACP-312, ACP-313 and ACP-314 are still drafts)"
+    "zh": "还需合并一份抗量子 ACP（ACP-312 到 314 都是草案）",
+    "en": "Merge a post-quantum ACP (ACP-312, ACP-313 and ACP-314 are still drafts)"
    },
    "code": {
     "state": "unmerged",
@@ -763,8 +790,8 @@
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "抗量子多签 Quill 过审后上 C 链（Quill 页面写的）",
-     "en": "Quill, a post-quantum multisig signer, on the C-Chain after an audit (from Quill's page)",
+     "zh": "抗量子多签 Quill 上 C 链（Quill 页面写的目标；需先通过外部审计、ACP 提案及社区/验证者激活流程）",
+     "en": "Quill, a post-quantum multisig signer, on the C-Chain (target from Quill's page; requires an independent audit, an approved ACP, and validator/network activation)",
      "set_by": "team",
      "url": "https://www.avalanche.com/quill",
      "checked": true
@@ -773,14 +800,14 @@
    "now": {
     "date": "2026-12-04",
     "url": "https://github.com/ava-labs/avalanchego/pull/6480",
-    "en": "An Ava Labs developer opened prototype code for post-quantum signatures; the company's roadmap followed three days later, without dates. No post-quantum ACP is merged.",
+    "en": "An Ava Labs developer submitted prototype code for post-quantum signatures; the company's roadmap followed three days later, without dates. No post-quantum ACP is merged.",
     "zh": "Ava Labs 的开发者提交了抗量子签名的原型代码，三天后公布路线图，没有日期。还没有抗量子 ACP 合并。"
    }
   },
   "polkadot": {
    "need": {
-    "zh": "RFC #165 合并（其中 SLH-DSA 账户不用等 NIST 定稿）",
-    "en": "RFC #165 merged (its SLH-DSA accounts need not wait for NIST)"
+    "zh": "还需合并 RFC #165（其中 SLH-DSA 账户不用等 NIST 定稿）",
+    "en": "Merge RFC #165 (its SLH-DSA accounts need not wait for NIST)"
    },
    "targets": [
     {
@@ -814,7 +841,7 @@
   "cosmos": {
    "need": {
     "zh": "Hub 节点软件 Gaia 换上 Cosmos SDK v0.56，再提出升级",
-    "en": "A Gaia release on Cosmos SDK v0.56, then the Hub's upgrade proposals"
+    "en": "A Gaia release built with Cosmos SDK v0.56, then the Hub's upgrade proposals"
    },
    "targets": [
     {
@@ -845,7 +872,7 @@
    "now": {
     "date": "2026-05-19",
     "url": "https://github.com/cometbft/cometbft/pull/5875",
-    "en": "The core team opened code for ML-DSA-65 validator keys. SDK v0.55.0 supports such keys, but the Cosmos Hub runs v0.53.9 and signs only with classical keys.",
+    "en": "The core team submitted code for ML-DSA-65 validator keys. SDK v0.55.0 supports such keys, but the Cosmos Hub runs v0.53.9 and signs only with classical keys.",
     "zh": "核心团队提交了 ML-DSA-65 验证者密钥的代码。Cosmos SDK v0.55.0 已支持这种密钥，但 Cosmos Hub 运行 v0.53.9，只用传统密钥签名。"
    }
   },
@@ -953,7 +980,7 @@
      "date": "2026-11-26",
      "url": "https://www.sui.io/post-quantum",
      "zh": "测试网打开 ML-DSA-65 账户。",
-     "en": "ML-DSA-65 accounts were switched on on testnet."
+     "en": "ML-DSA-65 accounts were enabled on testnet."
     }
    },
    "need": {
@@ -984,8 +1011,8 @@
   },
   "hedera": {
    "need": {
-    "zh": "HIP-1594（ML-DSA-87 密钥）合并进提案库",
-    "en": "HIP-1594 (ML-DSA-87 keys) merged into the HIP repository"
+    "zh": "HIP-1594（ML-DSA-87 密钥）还没合并",
+    "en": "HIP-1594 (ML-DSA-87 keys) still has to be merged"
    },
    "targets": [
     {
@@ -1022,8 +1049,8 @@
   },
   "xdc-network": {
    "need": {
-    "zh": "出现抗量子签名的 XIP，或验证者原型合并进主分支",
-    "en": "An XIP for post-quantum signatures, or a validator prototype merged into the main branch"
+    "zh": "还需有抗量子签名的 XIP，或把验证者原型合并进主分支",
+    "en": "Publish a post-quantum signature XIP, or merge a validator prototype into the main branch"
    },
    "plan": {},
    "code": {
@@ -1077,7 +1104,7 @@
     "covers": "accounts_and_nodes",
     "url": "https://www.canton.network/canton-network-press-releases/canton-network-fast-tracks-its-first-post-quantum-upgrade",
     "zh": "项目说主网已排期启用，没有公开接口能核实",
-    "en": "The project scheduled it for mainnet; no open interface shows that it ran"
+    "en": "The project scheduled it for mainnet; no public interface shows whether the upgrade took effect"
    },
    "proposal": {
     "kind": "plan",
@@ -1086,7 +1113,7 @@
    "now": {
     "date": "2026-05-19",
     "url": "https://github.com/digital-asset/canton/commit/8d252e6592354ac244eb65c850c4ef2a9a9b63c2",
-    "en": "A test with ML-DSA-65 appeared in the public code, then experimental. Canton 3.7.7 ships it; the vote set the mainnet switch for 19 December 2026, and no open interface shows whether it ran.",
+    "en": "A test with ML-DSA-65 appeared in the public code, then experimental. Canton 3.7.7 ships it; the vote set the mainnet switch for 19 December 2026, but no public interface shows whether the upgrade took effect.",
     "zh": "公开代码里出现 ML-DSA-65 的测试，当时是实验功能。Canton 3.7.7 已提供；投票把主网启用排在 2026-12-19，没有公开接口能看出它是否完成。"
    }
   },
@@ -1096,7 +1123,7 @@
      "date": "2026-10-08",
      "url": "https://github.com/RaoFoundation/subtensor/pull/3220",
      "zh": "核心维护者提交 ML-DSA-65 和 Falcon 钱包的代码。",
-     "en": "Core maintainers opened code for ML-DSA-65 and Falcon wallets."
+     "en": "Core maintainers submitted code for ML-DSA-65 and Falcon wallets."
     },
     "3": {
      "date": "2026-11-06",
@@ -1126,7 +1153,7 @@
      "date": "2026-11-13",
      "url": "https://github.com/crypto-org-chain/cronos/pull/2263",
      "zh": "Cronos 提出代码，测试抗量子验证者密钥；12 月 9 日合并，保持关闭。",
-     "en": "Cronos opened code that tests post-quantum validator keys; merged on 9 December, switched off."
+     "en": "Cronos submitted code that tests post-quantum validator keys; merged on 9 December, switched off."
     }
    },
    "now": {
@@ -1154,8 +1181,8 @@
   },
   "mantle": {
    "need": {
-    "zh": "mantle-v2 合并抗量子改动，或团队发布协议规范",
-    "en": "A post-quantum change merged in mantle-v2, or a protocol specification from the team"
+    "zh": "还需在 mantle-v2 合并抗量子改动，或由团队发布协议规范",
+    "en": "Merge a post-quantum change into mantle-v2, or publish a team protocol specification"
    },
    "plan": {
     "url": "https://x.com/Mantle_Official/status/2128505666126147973"
@@ -1182,8 +1209,8 @@
   },
   "polygon": {
    "need": {
-    "zh": "PR #2516 合并，并排进硬分叉",
-    "en": "PR #2516 merged and scheduled into a hard fork"
+    "zh": "还需合并 PR #2516 和 #2724，并把改动排进硬分叉",
+    "en": "Merge PRs #2516 and #2724 and schedule the change for a hard fork"
    },
    "targets": [
     {
@@ -1211,14 +1238,14 @@
    },
    "now": {
     "date": "2026-10-26",
-    "en": "A developer opened code for ML-DSA-65 and SLH-DSA checks in the node software bor; it is not merged. Polygon Labs says the checks run on a devnet, with the Amoy testnet next.",
+    "en": "A developer submitted code for ML-DSA-65 and SLH-DSA checks in the node software bor; it is not merged. Polygon Labs says the checks run on a devnet, with the Amoy testnet next.",
     "zh": "开发者给节点软件 bor 提交 ML-DSA-65 和 SLH-DSA 验签的代码，还没有合并。Polygon Labs 称验证已在开发网上线，接下来是 Amoy 测试网。"
    }
   },
   "stacks": {
    "need": {
-    "zh": "SIP #287 或之后的抗量子 SIP 合并",
-    "en": "SIP #287 or a later post-quantum SIP merged"
+    "zh": "还需合并 SIP #287 或之后的抗量子 SIP",
+    "en": "Merge SIP #287 or a later post-quantum SIP"
    },
    "targets": [
     {
@@ -1258,6 +1285,7 @@
   },
   "x-layer": {
    "now": {
+    "date": "2026-12-18",
     "zh": "节点版本 v0.0.8.2 写明了供合约使用的 ML-DSA-65 和 SLH-DSA 验签功能、地址和生效区块；没有找到它公开的提案流程。",
     "en": "Node release v0.0.8.2 specifies ML-DSA-65 and SLH-DSA signature checks for contracts, with addresses and activation blocks; we found no public proposal process."
    },
@@ -1297,7 +1325,7 @@
   "pearl": {
    "need": {
     "zh": "新钱包默认就用抗量子签名（完整的 P2MR 钱包还没有）",
-    "en": "New wallets using it by default (there is no full P2MR wallet yet)"
+    "en": "New wallets use P2MR by default (there’s no full P2MR wallet yet)"
    },
    "tool": {
     "kind": "none",
@@ -1366,8 +1394,8 @@
   },
   "filecoin": {
    "need": {
-    "zh": "一份抗量子 FIP 合并进提案库",
-    "en": "A post-quantum FIP merged"
+    "zh": "还需把一份抗量子 FIP 合并进提案库",
+    "en": "Merge a post-quantum FIP"
    },
    "targets": [
     {
@@ -1448,7 +1476,7 @@
      "date": "2025-12-09",
      "url": "https://github.com/aptos-labs/aptos-core/pull/18293",
      "zh": "为密码学库提交基于哈希的抗量子签名代码。",
-     "en": "Opened code for a hash-based post-quantum signature in its cryptography library."
+     "en": "Submitted code for a hash-based post-quantum signature in its cryptography library."
     },
     "2": {
      "date": "2025-12-10",
@@ -1460,7 +1488,7 @@
      "date": "2026-12-09",
      "url": "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618",
      "zh": "测试网打开抗量子账户。",
-     "en": "Post-quantum accounts were switched on on testnet."
+     "en": "Post-quantum accounts were enabled on testnet."
     }
    },
    "need": {
@@ -1488,6 +1516,24 @@
      "set_by": "team",
      "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
      "checked": true
+    },
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "打基础，还没有抗量子密钥",
+     "en": "Groundwork phase, no post-quantum keys yet",
+     "set_by": "team",
+     "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+     "checked": true
+    },
+    {
+     "date": "2027-Q2",
+     "due": "mainnet",
+     "zh": "验证者改用 ML-DSA-65",
+     "en": "Validators move to ML-DSA-65",
+     "set_by": "team",
+     "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+     "checked": true
     }
    ],
    "code": {
@@ -1500,8 +1546,8 @@
   },
   "celestia": {
    "need": {
-    "zh": "一份抗量子签名的 CIP 合并进提案库",
-    "en": "A CIP for post-quantum signatures merged"
+    "zh": "还需把一份抗量子签名的 CIP 合并进提案库",
+    "en": "Merge a CIP for post-quantum signatures"
    },
    "targets": [
     {
@@ -1583,8 +1629,8 @@
   },
   "terra-classic": {
    "need": {
-    "zh": "classic-terra/core 合并抗量子签名，或发布协议规范",
-    "en": "Post-quantum signing merged into classic-terra/core, or a protocol specification"
+    "zh": "合并抗量子签名到 classic-terra/core，或发布协议规范",
+    "en": "Merge post-quantum signing into classic-terra/core, or publish a protocol specification"
    },
    "plan": {
     "url": "https://discourse.luncgoblins.com/t/486"
@@ -1624,7 +1670,7 @@
    "now": {
     "date": "2026-09-24",
     "zh": "账户能在公开测试网上用 ML-DSA-44 授权转账：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet。主网上关闭。",
-    "en": "Accounts can authorize transfers with ML-DSA-44 on public test networks: Quantumnet, and since 18 December Vnet and Viennanet. Switched off on mainnet."
+    "en": "Accounts can authorize transfers with ML-DSA-44 on Quantumnet and, since 18 December, on Vnet and Viennanet, all public test networks. Switched off on mainnet."
    },
    "need": {
     "zh": "Vienna 升级提案经治理通过，并在主网激活",
@@ -1634,8 +1680,8 @@
     {
      "date": "2027-02-25",
      "due": "mainnet",
-     "zh": "升级在主网启用",
-     "en": "The upgrade activates",
+     "zh": "Vienna 升级在主网启用（前提是 Vienna A 或 Vienna B 提案通过 Tezos 链上治理投票）",
+     "en": "The Vienna upgrade activates on mainnet (if Vienna A or Vienna B passes Tezos's on-chain governance vote)",
      "set_by": "draft",
      "url": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "checked": true,
@@ -1652,8 +1698,8 @@
   },
   "sei": {
    "need": {
-    "zh": "ML-DSA-44 账户授权在 Sei 公开测试网上跑起来",
-    "en": "ML-DSA-44 account authorization running on the Sei public testnet"
+    "zh": "ML-DSA-44 账户授权还没在 Sei 公开测试网上运行",
+    "en": "ML-DSA-44 account authorization still has to run on the Sei public testnet"
    },
    "plan": {
     "url": "https://github.com/sei-protocol/sips/blob/HEAD/sips/sip-5.md"
@@ -1709,6 +1755,15 @@
      "set_by": "team",
      "url": "https://monad.xyz/blog/post-quantum-roadmap",
      "checked": true
+    },
+    {
+     "date": "2027-H1",
+     "due": "mainnet",
+     "zh": "抗量子共识",
+     "en": "Post-quantum consensus",
+     "set_by": "team",
+     "url": "https://monad.xyz/blog/pqai-readiness-q1-2027",
+     "checked": true
     }
    ],
    "code": {
@@ -1726,8 +1781,8 @@
   },
   "thorchain": {
    "need": {
-    "zh": "抗量子账户方案合并，或发布规范",
-    "en": "A post-quantum account design merged or published as a specification"
+    "zh": "还需合并抗量子账户方案，或把方案发布为规范",
+    "en": "Either merge a post-quantum account design or publish it as a specification"
    },
    "code": {
     "state": "merged",
@@ -1737,14 +1792,14 @@
    "now": {
     "date": "2026-12-03",
     "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
-    "en": "Developers opened code for ML-DSA-65 accounts; it is not merged. Code for a node's ML-DSA-65 key was merged on 22 December 2026 and is not used to sign so far.",
+    "en": "Developers submitted code for ML-DSA-65 accounts; it is not merged. Code for a node's ML-DSA-65 key was merged on 22 December 2026 and is not used to sign so far.",
     "zh": "开发者提交了 ML-DSA-65 账户的代码，还没有合并。节点 ML-DSA-65 密钥的代码于 2026-12-22 合入，还没有地方用它签名。"
    }
   },
   "decred": {
    "need": {
-    "zh": "一份抗量子签名提案合并进提案库 decred/dcps",
-    "en": "A post-quantum signature proposal merged into decred/dcps"
+    "zh": "还需把抗量子签名提案合并进 decred/dcps",
+    "en": "Merge a post-quantum signature proposal into decred/dcps"
    },
    "code": {
     "state": "no_record"
@@ -1752,7 +1807,7 @@
    "now": {
     "date": "2021-09-07",
     "url": "https://github.com/decred/cspp/pull/73",
-    "en": "A core developer opened code for a post-quantum key exchange in the coin-mixing software; it shipped in January 2022. No post-quantum signature work or proposal exists.",
+    "en": "A core developer submitted code for a post-quantum key exchange in the coin-mixing software; it shipped in January 2022. No post-quantum signature work or proposal exists.",
     "zh": "核心开发者为混币软件提交抗量子密钥交换的代码，2022 年 1 月随版本发布。没有抗量子签名的工作或提案。"
    }
   },
@@ -1782,6 +1837,19 @@
      "say": {
       "zh": "2027 年第一季度末前",
       "en": "By end of Q1 2027"
+     }
+    },
+    {
+     "date": "2027",
+     "due": "mainnet",
+     "zh": "主网共识也抗量子",
+     "en": "Post-quantum consensus on mainnet",
+     "set_by": "team",
+     "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+     "checked": true,
+     "say": {
+      "zh": "2027 年底前",
+      "en": "By the end of 2027"
      }
     }
    ],
@@ -1813,7 +1881,7 @@
     }
    },
    "now": {
-    "en": "Accounts can sign with four post-quantum schemes, ML-DSA-44 among them, only on the development network net8888 (a test network for developers).",
+    "en": "Accounts can sign with four post-quantum schemes, ML-DSA-44 among them, only on net8888, a test network for developers.",
     "zh": "账户能用四种抗量子签名（包括 ML-DSA-44），只限开发网络 net8888（开发者用的测试网）。",
     "date": "2026-12-07"
    },
@@ -1829,6 +1897,32 @@
      "say": {
       "zh": "2027 年年中",
       "en": "Mid-2027"
+     }
+    },
+    {
+     "date": "2028",
+     "due": "mainnet",
+     "zh": "协议改动通过硬分叉上线",
+     "en": "Protocol changes by hard fork",
+     "set_by": "team",
+     "url": "https://forum.conflux.fun/t/24813",
+     "checked": true,
+     "say": {
+      "zh": "2028 年内",
+      "en": "Within 2028"
+     }
+    },
+    {
+     "date": "2029",
+     "due": "mainnet",
+     "zh": "全部迁移完成",
+     "en": "Full migration",
+     "set_by": "team",
+     "url": "https://forum.conflux.fun/t/24813",
+     "checked": true,
+     "say": {
+      "zh": "2029 年",
+      "en": "2029"
      }
     }
    ],
@@ -1888,8 +1982,8 @@
     {
      "date": "2027-03-31",
      "due": "mainnet",
-     "zh": "ML-DSA-65 账户密钥",
-     "en": "ML-DSA-65 account keys",
+     "zh": "ML-DSA-65 账户密钥（草案 AEP-97 须定稿、完成前置提案 AEP-64/79/95 并经治理升级批准）",
+     "en": "ML-DSA-65 account keys (requires finalizing draft AEP-97, prerequisite AEPs 64/79/95, and governance upgrade approval)",
      "set_by": "draft",
      "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md",
      "checked": true,
@@ -2019,16 +2113,16 @@
      "date": "2026-04-27",
      "url": "https://github.com/AztecProtocol/governance/pull/19",
      "zh": "提出大部分公钥改存哈希，防「先收集、后破解」（AZIP-8）。",
-     "en": "Proposed storing most public keys as hashes against harvest-now attacks (AZIP-8)."
+     "en": "Proposed storing hashes of most public keys to guard against attacks that collect data now for later use (AZIP-8)."
     }
    },
    "now": {
     "zh": "核心提案 AZIP-8 并入提案库（状态 Accepted）：大部分公钥改存哈希，防「先收集、后破解」。",
-    "en": "AZIP-8, a Core proposal to store most public keys as hashes against harvest-now attacks, was merged as Accepted."
+    "en": "AZIP-8, a Core proposal, was merged as Accepted. It would store hashes of most public keys to guard against attacks that collect data now for later use."
    },
    "need": {
-    "zh": "抗量子签名账户在公开测试网上运行",
-    "en": "A post-quantum signature account running on the public testnet"
+    "zh": "抗量子签名账户还没在公开测试网上运行",
+    "en": "A post-quantum signature account still has to run on the public testnet"
    },
    "targets": [
     {
@@ -2084,7 +2178,7 @@
      "date": "2029",
      "due": "mainnet",
      "zh": "主要部分到位",
-     "en": "Main pieces in place",
+     "en": "Key parts of the quantum-resistance plan in place",
      "set_by": "team",
      "url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/",
      "checked": true,
@@ -2141,8 +2235,8 @@
   },
   "neo": {
    "need": {
-    "zh": "一份抗量子提案（NEP）合并，现在都是草案",
-    "en": "A post-quantum proposal (NEP) merged; today all are drafts"
+    "zh": "还需合并一份抗量子提案（NEP），目前都还是草案",
+    "en": "Merge a post-quantum proposal (NEP). All are still drafts"
    },
    "code": {
     "state": "merged",
@@ -2194,8 +2288,8 @@
   },
   "mina": {
    "need": {
-    "zh": "一份抗量子提案（MIP）合并，或团队发布协议规范",
-    "en": "A post-quantum proposal (MIP) merged, or a specification from the team"
+    "zh": "还需合并一份抗量子提案（MIP），或由团队发布协议规范",
+    "en": "Either merge a post-quantum proposal (MIP) or have the team publish a specification"
    },
    "targets": [
     {
@@ -2206,6 +2300,19 @@
      "set_by": "team",
      "url": "https://www.o1labs.org/blog/path-to-post-quantum-security",
      "checked": true
+    },
+    {
+     "date": "2027-06",
+     "due": "mainnet",
+     "zh": "下一次升级，o1Labs 称会考虑抗量子签名",
+     "en": "An upgrade for which o1Labs will consider post-quantum signatures",
+     "set_by": "team",
+     "url": "https://www.o1labs.org/blog/path-to-post-quantum-security",
+     "checked": true,
+     "say": {
+      "zh": "约 2027 年年中",
+      "en": "Around mid-2027"
+     }
     }
    ],
    "code": {
@@ -2224,8 +2331,8 @@
     "url": "https://forum.polkadot.network/t/13232"
    },
    "need": {
-    "zh": "RFC #165 草案合并，或 Kusama 的抗量子代码合并",
-    "en": "RFC #165 merged, or post-quantum code merged for Kusama"
+    "zh": "还需合并 RFC #165 草案，或合并 Kusama 的抗量子代码",
+    "en": "Either merge RFC #165 or merge post-quantum code for Kusama"
    },
    "code": {
     "state": "no_record"
@@ -2255,11 +2362,11 @@
    ],
    "audit": {
     "value": "unknown",
-    "en": "The project's MiCA paper says Hashlock audited its smart contracts and protocol in 2025. We found no published report.",
-    "zh": "项目的 MiCA 文件称 Hashlock 在 2025 年审计过智能合约和协议。我们没有找到公开的报告。",
-    "source_url": "https://www.naox.org/mica-compliance-white-paper",
+    "en": "The project says Hashlock audited its token, governance and bridge contracts, and that its node software has had no independent audit. We found no published report.",
+    "zh": "项目称 Hashlock 审计过它的代币、治理和跨链桥合约，节点程序还没有做过独立审计。我们没有找到公开的报告。",
+    "source_url": "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks",
     "grade": "official",
-    "date": "2026-12-24"
+    "date": "2026-12-29"
    }
   },
   "injective": {
@@ -2306,9 +2413,6 @@
     "zh": "公开抗量子账户签名的规范或代码",
     "en": "A published specification or code for post-quantum account signatures"
    },
-   "plan": {
-    "url": "https://ozonechain.io/roadmap/"
-   },
    "code": {
     "state": "no_record"
    },
@@ -2319,9 +2423,20 @@
    "now": {
     "date": "2023-09-21",
     "url": "https://web.archive.org/web/20230921221041/https://ozonechain.io/roadmap/",
-    "en": "A copy of the roadmap saved that day planned to explore new post-quantum signature schemes in Q3 2024. It has been moved since; we found no published code or named algorithm.",
+    "en": "A copy of the roadmap saved that day planned to explore new post-quantum signature schemes in Q3 2024. The roadmap has since moved the target date; we found no published code or named algorithm.",
     "zh": "当天存下的路线图写着 2024 年第三季度探索新的抗量子签名方案。后来改过期；没找到公开的代码，也没看到写明算法。"
-   }
+   },
+   "targets": [
+    {
+     "date": "2027-Q1",
+     "due": "mainnet",
+     "zh": "节点之间的通道；账户没有日期",
+     "en": "Channels between nodes; no date for accounts",
+     "set_by": "team",
+     "url": "https://ozonechain.io/roadmap/",
+     "checked": true
+    }
+   ]
   },
   "quantum-bitcoin": {
    "audit": {
@@ -2423,7 +2538,7 @@
     "url": "https://github.com/tempoxyz/tempo/pull/9781"
    },
    "need": {
-    "en": "The T15 upgrade switched on in the public testnet, with post-quantum account keys",
+    "en": "Enable the T15 upgrade on the public testnet, with post-quantum account keys",
     "zh": "公开测试网启用带抗量子账户密钥的 T15 升级"
    },
    "targets": [
@@ -2471,7 +2586,7 @@
     "url": "https://docs.iceroot.com/network/status/"
    },
    "need": {
-    "en": "The mainnet started, with the same signatures",
+    "en": "Mainnet launches using the same signatures",
     "zh": "主网上线，用同样的签名"
    },
    "targets": [
@@ -2500,15 +2615,15 @@
     "url": "https://github.com/iotexproject/iips/pull/95"
    },
    "need": {
-    "en": "The upgrade running on a public testnet, where an account signs with a post-quantum key",
-    "zh": "公开测试网运行这次升级，账户能用抗量子密钥签名"
+    "en": "The upgrade still has to run on a public testnet, where an account signs with a post-quantum key",
+    "zh": "这次升级还没在公开测试网运行；要让账户能用抗量子密钥签名"
    },
    "targets": [
     {
      "date": "2027-03",
      "due": "mainnet",
-     "zh": "抗量子升级上主网",
-     "en": "Post-quantum upgrade on mainnet",
+     "zh": "抗量子升级上主网（须经独立审计、Canary 测试网演练及主网硬分叉治理批准）",
+     "en": "Post-quantum upgrade on mainnet (subject to independent security audits, Canary Testnet rehearsal, and explicit mainnet hard-fork governance approval)",
      "set_by": "team",
      "url": "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/",
      "checked": true
@@ -2526,8 +2641,8 @@
   },
   "casper": {
    "need": {
-    "en": "A post-quantum proposal merged into Casper's proposal repository (CEPs)",
-    "zh": "抗量子提案合并进 Casper 的提案库（CEP）"
+    "en": "Merge a post-quantum proposal into Casper’s proposal repository (CEPs)",
+    "zh": "还需把抗量子提案合并进 Casper 的提案库（CEP）"
    },
    "targets": [
     {
@@ -2552,8 +2667,8 @@
   },
   "syscoin": {
    "need": {
-    "en": "Pull request #654 merged, or the design accepted as a Syscoin proposal",
-    "zh": "PR #654 合并，或设计成为 Syscoin 的正式提案"
+    "en": "Either merge pull request #654 or accept the design as a Syscoin proposal",
+    "zh": "还需合并 PR #654，或将设计接纳为 Syscoin 正式提案"
    },
    "code": {
     "state": "unmerged",
@@ -2572,15 +2687,15 @@
   },
   "firo": {
    "need": {
-    "en": "A merged proposal or a published specification for post-quantum addresses",
-    "zh": "抗量子地址的提案合并，或规范发布"
+    "en": "Either merge a proposal or publish a specification for post-quantum addresses",
+    "zh": "还需合并抗量子地址提案，或发布相应规范"
    },
    "targets": [
     {
      "date": "2027-04",
      "due": "mainnet",
-     "zh": "抗量子透明地址（估计）",
-     "en": "Post-quantum transparent addresses (estimate)",
+     "zh": "抗量子透明地址（估计；须先经社区反馈定案并硬分叉启用）",
+     "en": "Post-quantum transparent addresses (estimate; subject to community feedback, final design choice, and hard-fork activation)",
      "set_by": "team",
      "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
      "checked": true
@@ -2588,8 +2703,8 @@
     {
      "date": "2027",
      "due": "mainnet",
-     "zh": "迁到抗量子的 Spark 后继协议（估计）",
-     "en": "Move to a post-quantum successor to Spark (estimate)",
+     "zh": "迁到抗量子的 Spark 后继协议（估计；须经社区共识与协议升级）",
+     "en": "Move to a post-quantum successor to Spark (estimate; subject to community consensus and protocol upgrade)",
      "set_by": "team",
      "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
      "checked": true
@@ -2609,7 +2724,7 @@
    "now": {
     "date": "2023-01-02",
     "url": "https://gitlab.com/nexa/nexa/-/merge_requests/172",
-    "en": "A core developer opened code that links a Falcon-512 library into the node. A 2026 strategy plans Falcon on testnet first, then mainnet in 2027; no transaction can use it yet.",
+    "en": "A core developer submitted code that links a Falcon-512 library into the node. A 2026 strategy plans Falcon on testnet first, then mainnet in 2027; no transaction can use it yet.",
     "zh": "核心开发者提交代码，把 Falcon-512 库接进节点。2026 年的迁移策略计划先上测试网，2027 年上主网；还没有交易能用 Falcon。"
    },
    "need": {
@@ -2715,8 +2830,8 @@
   },
   "digibyte": {
    "need": {
-    "en": "A post-quantum proposal merged into DigiByte-Core/dips",
-    "zh": "抗量子提案合并进 DigiByte-Core/dips"
+    "en": "Merge a post-quantum proposal into DigiByte-Core/dips",
+    "zh": "还需把抗量子提案合并进 DigiByte-Core/dips"
    },
    "code": {
     "state": "no_record"
@@ -2747,8 +2862,8 @@
   },
   "ergo": {
    "need": {
-    "en": "A formal proposal merged into ergoplatform/eips",
-    "zh": "正式提案合并进 ergoplatform/eips"
+    "en": "Merge a formal proposal into ergoplatform/eips",
+    "zh": "还需把正式提案合并进 ergoplatform/eips"
    },
    "code": {
     "state": "no_core_code",
@@ -2790,8 +2905,8 @@
   },
   "mantra": {
    "need": {
-    "en": "The ML-DSA-65 account code running on a public testnet, or a published specification",
-    "zh": "ML-DSA-65 账户代码在公开测试网运行，或发布正式规范"
+    "en": "The ML-DSA-65 account code still has to run on a public testnet, or be published as a specification",
+    "zh": "ML-DSA-65 账户代码还要在公开测试网运行，或发布正式规范"
    },
    "code": {
     "state": "test_branch",
@@ -2801,8 +2916,21 @@
    "now": {
     "date": "2026-12-16",
     "url": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
-    "en": "A developer opened code for ML-DSA-65 accounts; it was merged into a development branch the next day. No release includes it.",
+    "en": "A developer submitted an ML-DSA-65 account patch. It was merged into a development branch the next day and has yet to ship.",
     "zh": "开发者提交 ML-DSA-65 账户代码，次日合并进开发分支。还没有版本包含它。"
+   }
+  },
+  "multiversx": {
+   "need": {
+    "en": "A MultiversX specification for the new account keys, published by the team",
+    "zh": "团队公开发布的账户新密钥规范"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://x.com/MultiversX/status/2115833933409796474"
    }
   }
  }

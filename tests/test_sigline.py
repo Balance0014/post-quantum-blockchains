@@ -61,7 +61,7 @@ class Sentence(unittest.TestCase):
         # no mainnet: the line says nothing of one (Retium, 0.7.45: "Mainnet: ML-DSA-44 in the SDK")
         none = {'classic': None, 'signs': {'en': 'ML-DSA-44 in the SDK; no mainnet', 'zh': 'SDK 用 ML-DSA-44；没有主网'}}
         two = {**c, 'stage': 2, 'kind': 'native', 'network_status': 'testnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-44', 'role': 'testnet'}]}
-        self.assertEqual(SGL.items(two, none, 'zh'), [('测试网', 'ML-DSA-44')])
+        self.assertEqual(SGL.items(two, none, 'zh'), [('抗量子账户签名', '主网还没有'), ('测试网', 'ML-DSA-44')])
         self.assertEqual(SGL.errors(two, none, None), [])
 
     def test_a_scheme_missing_from_the_sentence_is_red(self):
@@ -73,6 +73,24 @@ class Sentence(unittest.TestCase):
             self.assertTrue(SGL.errors(c, HOLD['raqcoin'], DAY))
         finally:
             SGL.line = real
+
+    def test_display_roles_keep_the_recorded_name_and_date(self):
+        c = {'id': 'sample', 'stage': 2, 'kind': 'upgrading',
+             'sig_sets': [{'scheme': 'leanXMSS', 'role': 'dedicated_testnet',
+                           'since': {'en': 'orb-devnet-0, 2026-12-17', 'zh': 'orb-devnet-0，2026-12-17'}},
+                          {'scheme': 'ML-DSA', 'role': 'scheduled',
+                           'since': {'en': 'Scheduled for T15', 'zh': '排在 T15'}},
+                          {'scheme': 'XMSS', 'role': 'scheduled',
+                           'since': {'en': 'Scheduled for block 131,000, about 2027-01-13', 'zh': '约 2027-01-13'}}]}
+        h = {'classic': {'default': {'en': 'Ed25519', 'zh': 'Ed25519'}}}
+        self.assertIn(('专用测试网', 'orb-devnet-0 上的 leanXMSS'), SGL.items(c, h, 'zh'))
+        c['sig_sets'].insert(0, {'scheme': 'leanSPHINCS', 'role': 'dedicated_testnet', 'since': {'en': 'hegota-devnet-0, 2026-12-14', 'zh': 'hegota-devnet-0，2026-12-14'}})
+        c['sig_sets'][1]['note'] = {'en': 'Validator keys only', 'zh': '只管验证者密钥'}
+        self.assertIn(('Dedicated test network', 'leanSPHINCS on hegota-devnet-0, leanXMSS for validators on orb-devnet-0'), SGL.items(c, h, 'en'))  # Ethereum: which runs where
+        self.assertIn(('Scheduled, not active yet', 'ML-DSA'), SGL.items(c, h, 'en'))
+        self.assertIn(('Scheduled, not active yet', 'XMSS, about 13 January 2027'), SGL.items(c, h, 'en'))
+        self.assertIn('抗量子', SGL.line(c, h, 'zh'))
+        self.assertEqual(SGL.errors(c, h, DAY), [])
 
     def test_an_official_call_needs_its_day_its_author_and_its_source(self):
         c = BY['zcash']

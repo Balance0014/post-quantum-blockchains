@@ -218,7 +218,7 @@ test.describe('List order: the rules', () => {
     const zh = (await page.locator('html').getAttribute('lang')).startsWith('zh');
     const t = await page.locator('#sortdd [role=option]').allTextContents();
     expect(t).toEqual(zh ? ['按类别分组（默认）', '阶段：高的在前', '抗量子首次可用：新的在前', '抗量子首次可用：早的在前', '最新里程碑：新的在前', '名称：A 到 Z']
-      : ['By category (default)', 'Stage: highest first', 'First usable: newest first', 'First usable: oldest first', 'Latest milestone: newest first', 'Name: A to Z']);
+      : ['By category (default)', 'Stage: highest first', 'Usable since: newest first', 'Usable since: oldest first', 'Latest milestone: newest first', 'Name: A to Z']);
     expect(await page.evaluate(() => ['stage_a', 'prog_a', 'name_d'].map((k) => L('sort_' + k)))).toEqual(zh ? ['阶段：低的在前', '最新里程碑：早的在前', '名称：Z 到 A'] : ['Stage: lowest first', 'Latest milestone: oldest first', 'Name: Z to A']);
   });
 

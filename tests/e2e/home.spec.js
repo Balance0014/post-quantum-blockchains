@@ -25,7 +25,7 @@ test.describe('Home', () => {
 
   test('First screen: the question, the coin search, how all chains stand by stage, Share; and one card for quantum talk on X', async ({ page, lang, phone }) => {
     // 0.7.45: facts only: the title asks how far the chains have got, and the sentence that said the six numbers once more is gone
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '每条链的抗量子，走到哪一步了？' : 'How far has each blockchain got with quantum resistance?');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '每条链的抗量子，走到哪一步了？' : 'How far along is each blockchain with quantum resistance?');
     expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.pg-share') ? 'share' : e.className)))
       .toEqual(['h1', 'form', 'sst', 'share']);
     // 0.7.33: under the answer, how all listed chains stand by stage: six links whose numbers add up to every chain, over a bar true to them

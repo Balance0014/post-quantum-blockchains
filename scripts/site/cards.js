@@ -207,6 +207,23 @@
   const FIG = {
     /* the six steps: `at` is the step reached (null: none, all lit), the icon stands on it */
     stairs(x, B, f, tone, fl) { return FIG.steps(x, B, { labels: PQSay.STEPS(), at: f.at, id: f.id, all: f.at == null, num: 1 }, tone, fl); },
+    chainSteps(x, B, f, tone, fl) {
+      const labels = PQSay.STEPS(), px = 38, row = 92, gap = 14; /* 11.4 px on a phone 360 wide; a name on two lines stays closer to itself than to the next row */
+      const cols = B.W > 800 ? 3 : 2, w = (B.W - gap * (cols - 1)) / cols;
+      const start = B.Y + B.H - row * Math.ceil(labels.length / cols);
+      const plot = { ...B, H: start - B.Y - 12 };
+      if (plot.H < 108) { CUTS.push("chain stage legend"); return true; }
+      FIG.steps(x, plot, { labels, at: f.at, id: f.id, num: 1, legend: true }, tone, fl);
+      labels.forEach((t, i) => {
+        const X = B.X + i % cols * (w + gap), Y = start + Math.floor(i / cols) * row;
+        const fill = i === f.at ? TONE[tone][0] : C.label;
+        const lines = fitText(x, t, w - 40, [px], 1, 2, row, () => ({ wt: 700, px, fill }));
+        if (!lines) { CUTS.push(t); return; }
+        fnt(x, 700, px); x.fillStyle = fill; text(x, String(i), X, Y + px);
+        drawLines(x, lines.ls, X + 36, Y + px, lines.lh);
+      });
+      return true;
+    },
     steps(x, B, f, tone, fl) {
       const n = f.labels.length, gap = Math.round(B.W * 0.019), w = (B.W - gap * (n - 1)) / n, lp = B.W > 800 ? 30 : 24;
       /* A13 (0.7.26): a label keeps within its own step (a gap between neighbours). 0.7.25: a stage name too wide for its step even at the smallest size (the pages' names, "No public work") goes on two lines */
@@ -220,19 +237,20 @@
       if (zig) lines.forEach((l, i) => { fnt(x, 700, Math.max(fl, lp - 4), -1); if (x.measureText(l[0]).width > room && / /.test(l[0])) lines[i] = split2(l[0]); });
       const odd = zig ? Math.max(...lines.filter((l, i) => !(i % 2)).map((l) => l.length)) : 0, deep = zig ? odd + Math.max(...lines.filter((l, i) => i % 2).map((l) => l.length)) : 0;
       const lh = f.small ? lp * 2.5 : zig ? lp * (0.6 + deep * 1.1) : two ? lp * 2.8 : lp * 1.75, base = B.Y + B.H - lh;
-      const d = f.id ? Math.min(Math.round(w * 0.92), 110) : 0, hi0 = B.H - lh - (d ? d + 24 : 0), lo = hi0 * 0.145;
+      const d = f.id ? Math.min(Math.round(w * 0.92), f.legend ? 54 : 110) : 0, hi0 = B.H - (f.legend ? 0 : lh) - (d ? d + 24 : 0), lo = f.legend ? Math.min(40, hi0 * 0.8) : hi0 * 0.145;
+      const floorY = f.legend ? B.Y + B.H : base;
       /* under a wide figure the steps above the icon may rise past it: no empty band over a chain on a low step */
-      const hi = d && B.W > 800 && f.at ? Math.min(B.H - lh, lo + (hi0 - lo) * (n - 1) / f.at) : hi0, hOf = (i) => lo + (hi - lo) * i / (n - 1);
+      const hi = d && B.W > 800 && f.at ? Math.min(B.H - (f.legend ? 0 : lh), lo + (hi0 - lo) * (n - 1) / f.at) : hi0, hOf = (i) => lo + (hi - lo) * i / (n - 1);
       for (let i = 0; i < n; i++) {
         const X = B.X + i * (w + gap), h = hOf(i), on = i === f.at;
-        step(x, X, base - h, w, h, on ? TONE[tone] : f.all || i < f.at ? C.lit : C.dark);
+        step(x, X, floorY - h, w, h, on ? TONE[tone] : f.all || i < f.at ? C.lit : C.dark);
         /* a long name under the first or last step keeps to the figure's own edges when the figure is as wide as the picture */
         /* 0.7.40: the step says which one it is, as on the picture of all chains */
-        if (f.num) { fnt(x, 700, fl + 2, 0); x.fillStyle = on || f.all || i < f.at ? "#ffffff" : C.label; x.textAlign = "center"; text(x, String(i), X + w / 2, base - Math.max(9, Math.min(16, (h - fl) / 2))); x.textAlign = "left"; }
+        if (f.num) { fnt(x, 700, fl + 2, 0); x.fillStyle = on || f.all || i < f.at ? "#ffffff" : C.label; x.textAlign = "center"; text(x, String(i), X + w / 2, floorY - Math.max(9, Math.min(16, (h - fl) / 2))); x.textAlign = "left"; }
         const mid = (t) => { if (B.W < 800) return X + w / 2; fnt(x, 700, lp, 0); const half = Math.min(x.measureText(t).width, room) / 2; return Math.max(B.X + half, Math.min(B.X + B.W - half, X + w / 2)); };
-        lines[i].forEach((t, j) => label(x, t, mid(t), base + lp * (1.4 + (j + (zig && i % 2 ? odd : 0)) * 1.1), room, on ? TONE[tone][0] : C.label, lp, fl));
+        if (!f.legend) lines[i].forEach((t, j) => label(x, t, mid(t), base + lp * (1.4 + (j + (zig && i % 2 ? odd : 0)) * 1.1), room, on ? TONE[tone][0] : C.label, lp, fl));
         if (f.small) label(x, f.small[i], X + w / 2, base + lp * 2.5, w - 8, on ? TONE[tone][0] : C.label, lp, fl, 500);
-        if (on && f.id) stand(x, f.id, X + w / 2, base - h, d, TONE[tone][0]);
+        if (on && f.id) stand(x, f.id, X + w / 2, floorY - h, d, TONE[tone][0]);
       }
       return true;
     },
@@ -974,6 +992,7 @@
     const figY = o.big ? (job.by ? 244 : 200) : job.by ? 96 : 64; /* 0.7.41: a maker's name moves the big line down 44 px, so the figure under it as well */
     const B = stacked ? { X: pad, Y: bottom - figH, W: CW, H: figH } : fig.k === "grid" ? { X: W - pad - sideW, Y: job.by ? 106 : 66, W: sideW, H: bottom - (job.by ? 106 : 66) } : fig.k === "logo" ? { X: W - pad - sideW, Y: 110, W: sideW, H: bottom - 110 - 40 } : { X: W - pad - sideW, Y: figY, W: sideW, H: bottom - figY };
     if (sq && fig.k === "logo") { const w = Math.min(CW, B.H * 1.22); B.W = Math.min(w, 640); B.X = W - pad - B.W; }
+    if (job.f.t === "chain" && fig.k === "stairs") { FIG.chainSteps(x, B, fig, tone, fl); return; }
     if (!FIG[fig.k](x, B, fig, tone, fl)) FIG.grid(x, B, { ids: [...new Set(fig.cols.flatMap((c) => c.ids))] }, tone);
   }
 

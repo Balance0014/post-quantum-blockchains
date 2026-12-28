@@ -99,7 +99,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
     if (!want.length) continue;
     expect((await l.locator('a[href*="/chains/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href').match(/\/chains\/([^/]+)/)[1]))).sort(), f).toEqual(want);
     await expect(l.locator('.cic')).toHaveCount(want.length);
-    await expect(l).toContainText(lang === 'zh' ? '日期暂无出处' : 'no sourced date');
+    await expect(l).toContainText(lang === 'zh' ? '日期暂无出处' : 'we haven’t found a source for their start dates');
   }
 });
 

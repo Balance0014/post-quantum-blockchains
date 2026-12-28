@@ -159,7 +159,7 @@
      "track": {"enum": ["std", "sel", "hash", "round3", "dropped", "var", "custom", "pre2", "pre3"]},
      "basis": {"enum": ["FIPS 204", "FIPS 205", "SP 800-208"], "description": "Optional: the NIST standard this row is based on while using non-standard parameters."},
      "param_tag": {"enum": ["pre", "r2"], "description": "Optional: pre = a pre-standard version (round 2 or 3 Dilithium, SPHINCS+ or original Falcon), r2 = a NIST round 2 parameter set."},
-     "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed", "experimental", "validators", "verify"]},
+     "role": {"enum": ["default", "selectable", "legacy", "testnet", "dedicated_testnet", "proposed", "scheduled", "experimental", "validators", "verify"]},
      "zh_name": {"type": "string", "description": "Optional short Chinese nickname of the scheme, shown beside its name on the Chinese page."},
      "since": {"type": "object", "required": ["en", "zh"]},
      "since_date": {"type": "string", "description": "Optional day (YYYY-MM-DD) shown under the since text."},

@@ -39,7 +39,7 @@ The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map]
 
 **Crypto-agility:** Key configuration selects the signing scheme. Existing keys do not change automatically.
 
-**Limits:** Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so their coins can move; coins left on them are at risk and should move to new keys. Whether the official client's prebuilt signing library does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.
+**Limits:** Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so holders can move the associated coins. Coins still controlled by those keys are at risk and should be moved to new keys. We didn’t check whether the official client’s prebuilt signing library also supports the older keys. NIST UOV candidate parameters are not Raqcoin deployment parameters.
 
 Sources:
 
@@ -61,7 +61,7 @@ Sources:
 
 **Crypto-agility:** One active signing scheme in the reviewed material.
 
-**Limits:** The switch to proof of stake rests on the project's website alone; the public node repository still shows PoW code. The signing scheme remained WOTS+. No claim that a future protocol upgrade could never change it.
+**Limits:** The switch to proof of stake rests on the project's website alone; the public node repository still shows PoW code. The signing scheme remained WOTS+. A future protocol upgrade could still change the signing scheme.
 
 Sources:
 
@@ -123,7 +123,7 @@ Sources:
 
 **Cryptographic use:** Falcon-512 active; Falcon-1024 and ML-DSA exist in upgrade code.
 
-**Crypto-agility:** Multiple schemes are implemented behind an activation gate.
+**Crypto-agility:** The code implements multiple schemes, but they require activation before they can be used.
 
 **Limits:** Implemented upgrade support does not establish that it is active on mainnet.
 
@@ -312,7 +312,7 @@ Sources:
 
 **Cryptographic use:** ML-DSA-65 primary signing; SLH-DSA-SHA2-128s fallback leaves.
 
-**Crypto-agility:** Cross-family fallback requires committing to the alternative spending leaf in advance.
+**Crypto-agility:** To fall back to a different signature family, the alternative spending option must be committed to in the spending tree in advance.
 
 **Limits:** This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised.
 
@@ -327,13 +327,13 @@ Sources:
 
 **Milestone:** Mainnet genesis was July 15, 2026; Qbit Core v1.0.0 followed on July 16.
 
-**Consensus:** SHA-256 PoW with an AuxPoW merge-mining lane feeding the same chain.
+**Consensus:** The chain supports both SHA-256 proof of work and AuxPoW merge mining.
 
 **Cryptographic use:** OP_CHECKSIGPQC with a single SLH-DSA-SHA2-128s-bounded30 profile inside P2MR outputs.
 
 **Crypto-agility:** One active profile; reserved leaf versions allow a later soft fork to add another.
 
-**Limits:** The bounded profile is not a FIPS 205 parameter set and is safe only up to 2^30 signatures per key.
+**Limits:** The bounded profile is not a FIPS 205 parameter set. It has a limit of 2^30 signatures per key.
 
 Sources:
 
@@ -407,7 +407,7 @@ Sources:
 
 **Milestone:** Type-0x50 ML-DSA transactions were enabled on chain 2800 from block 19,900,000 (September 23, 2026).
 
-**Consensus:** QBFT with ten validators, all run by the Aere Foundation at review.
+**Consensus:** QBFT with ten validators. At the time of review, the Aere Foundation ran all ten validators.
 
 **Cryptographic use:** Opt-in ML-DSA-44/65/87 transactions beside the default secp256k1 path; Falcon-512 and SLH-DSA validator seals.
 
@@ -433,7 +433,7 @@ Sources:
 
 **Crypto-agility:** Coins are locked by scripts, so the locking logic is programmable; the signature primitive itself is fixed in the node.
 
-**Limits:** One-time keys depend on correct use tracking, and the Winternitz key-tree construction is not a standardized scheme.
+**Limits:** One-time keys require an accurate record of which keys have already been used. The Winternitz key-tree construction is not a standardized scheme.
 
 Sources:
 

@@ -88,7 +88,7 @@
 <text x="176" y="704" font-size="12.5" fill="#6e6c66">Dec · Mainnet launch</text>
 <rect x="176" y="716" width="9" height="9" fill="#2a78d6" rx="1.5"/>
 <text x="189" y="726" font-size="14" fill="#0b0b0b">Falcon-512 live; ML-DSA in upgrade code</text>
-<text x="176" y="746" font-size="12.5" fill="#52514e">Agility: upgrade-gated scheme support</text>
+<text x="176" y="746" font-size="12.5" fill="#52514e">Agility: more schemes after activation</text>
 <text x="176" y="766" font-size="12.5" fill="#6e6c66">Multi-scheme upgrade not active on mainnet</text>
 <text x="32" y="835" font-size="24" fill="#0b0b0b" font-weight="700">2021</text>
 <text x="32" y="855" font-size="12.5" fill="#6e6c66">1 project</text>
@@ -165,7 +165,7 @@
 <rect x="176" y="1339" width="9" height="9" fill="#eb6834" rx="1.5"/>
 <text x="189" y="1349" font-size="14" fill="#0b0b0b">Winternitz OTS key tree</text>
 <text x="176" y="1369" font-size="12.5" fill="#52514e">Agility: programmable scripts (KISS VM)</text>
-<text x="176" y="1389" font-size="12.5" fill="#6e6c66">One-time keys; use counter matters</text>
+<text x="176" y="1389" font-size="12.5" fill="#6e6c66">One-time keys: track which keys were used</text>
 <text x="32" y="1458" font-size="24" fill="#0b0b0b" font-weight="700">2025</text>
 <text x="32" y="1478" font-size="12.5" fill="#6e6c66">1 project</text>
 <rect x="156" y="1426" width="379" height="129" fill="#ffffff" rx="8" stroke="#e2e0d9"/>
@@ -212,7 +212,7 @@
 <rect x="176" y="1782" width="9" height="9" fill="#2a78d6" rx="1.5"/>
 <rect x="189" y="1782" width="9" height="9" fill="#eb6834" rx="1.5"/>
 <text x="202" y="1792" font-size="14" fill="#0b0b0b">ML-DSA-65; SLH-DSA fallback</text>
-<text x="176" y="1812" font-size="12.5" fill="#52514e">Agility: precommitted fallback leaves</text>
+<text x="176" y="1812" font-size="12.5" fill="#52514e">Agility: set up fallback options in advance</text>
 <text x="176" y="1832" font-size="12.5" fill="#6e6c66">Fallback key must be in the spending tree</text>
 <rect x="549" y="1718" width="379" height="129" fill="#ffffff" rx="8" stroke="#e2e0d9"/>
 <rect x="555" y="1728" width="5" height="109" fill="#2b3440" rx="2.5"/>

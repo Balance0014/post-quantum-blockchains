@@ -46,7 +46,7 @@
    "zh": "会发给谁"
   },
   "nojs": {
-   "en": "The check needs JavaScript. Without it, the list below tells you by the type of address.",
+   "en": "Without JavaScript, see below when each address type reveals its public key.",
    "zh": "查询需要 JavaScript。没有它，也可以按下面的地址类型自己判断。"
   },
   "busy": {
@@ -58,7 +58,7 @@
    "zh": "还在等查询服务回应…"
   },
   "slowdash": {
-   "en": "Dash’s service takes one question every ten seconds, so this can need half a minute…",
+   "en": "Dash accepts one request every ten seconds, so the check can take half a minute…",
    "zh": "达世币的查询服务每十秒只回答一个问题，可能要等半分钟…"
   },
   "v": {
@@ -129,7 +129,7 @@
   },
   "k": {
    "spent": {
-    "en": "This address has been spent from, and every spend writes its public key on chain.",
+    "en": "Coins have been spent from this address. Each spend puts its public key on chain.",
     "zh": "这个地址花过币，每次花费都会把公钥写在链上。"
    },
    "wait": {
@@ -137,19 +137,19 @@
     "zh": "这个地址有一笔花费正在等待确认，公钥已经随它公开。"
    },
    "script": {
-    "en": "This address has been spent from. That published its script, and the public key can be read in it.",
+    "en": "A spend from this address published its script, and the public key can be read in it.",
     "zh": "这个地址花过币，它的脚本随之公开，里面能读到公钥。"
    },
    "scripts": {
-    "en": "This address has been spent from. That published its script, and {keys} public keys can be read in it.",
+    "en": "A spend from this address published its script, and {keys} public keys can be read in it.",
     "zh": "这个地址花过币，它的脚本随之公开，里面能读到 {keys} 个公钥。"
    },
    "tap": {
-    "en": "An address that starts with {pre} is itself a public key. Anyone who has the address has the key, spent from or not.",
+    "en": "An address that starts with {pre} is itself a public key. Anyone who has the address has the key, whether or not any coins have been spent from it.",
     "zh": "{pre} 开头的地址本身就是公钥。有没有花过都一样，谁有这个地址，谁就有公钥。"
    },
    "p2pk": {
-    "en": "Nothing has been spent from this address, but an early type of payment to it wrote the full public key on chain, in block {b}.",
+    "en": "No coins have been spent from this address, but an early type of payment to it wrote the full public key on chain, in block {b}.",
     "zh": "这个地址没有花过币，但区块 {b} 里有一笔早期类型的付款，把完整的公钥写在了链上。"
    },
    "p2pks": {
@@ -157,11 +157,11 @@
     "zh": "这个地址收过 2009、2010 年常见的一种付款，那种付款把完整的公钥写在了链上。"
    },
    "twin": {
-    "en": "This address has not been spent from, but the same key has: its {form} address was spent from, which made the key public.",
+    "en": "No coins have been spent from this address. A spend from the {form} address for the same key made the key public.",
     "zh": "这个地址没有花过币，但同一把密钥的 {form} 地址花过，公钥因此已经公开。"
    },
    "key": {
-    "en": "This public key is on chain: coins were sent to it directly, or an address made from it has been spent from.",
+    "en": "This public key is on chain: coins were sent to it directly, or coins were spent from an address made from it.",
     "zh": "这个公钥已经在链上：有人直接付款给它，或者由它生成的地址花过币。"
    },
    "keynew": {
@@ -221,23 +221,23 @@
     "zh": "它在以太坊上没有发过交易，而同一个地址在 {net} 上是智能合约。如果它是你的智能钱包，请改查控制它的所有者地址。"
    },
    "nokey": {
-    "en": "This address has been spent from, so its script is public. We found no public key in it.",
+    "en": "A spend exposed this address’s script. We found no public key in it.",
     "zh": "这个地址花过币，脚本已经公开，但里面没有找到公钥。"
    },
    "unread": {
-    "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. We could not read this one just now.",
+    "en": "A spend from this address made its script public, and scripts usually hold the keys. We could not read this one just now.",
     "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。这次没能读出来。"
    },
    "unreads": {
-    "en": "This address has been spent from, so its script is public, and scripts usually hold the keys. This page does not read scripts on {c}.",
+    "en": "A spend from this address made its script public, and scripts usually hold the keys. This page does not read scripts on {c}.",
     "zh": "这个地址花过币，脚本已经公开，而脚本里通常带着公钥。{c} 的脚本，本页不读。"
    },
    "early": {
-    "en": "Nothing has been spent from it. Early payments could write the full key on chain, and the service that lists them did not answer.",
+    "en": "No coins have been spent from this address. Early payments could write the full key on chain, and the service that lists them did not answer.",
     "zh": "这个地址没有花过币。但早期有一类付款会把完整公钥写在链上，能查这类付款的服务这次没有回应。"
    },
    "utxono": {
-    "en": "Nothing has been spent from this address, so it has not published its key on {c}.",
+    "en": "No spends from this address. Its public key hasn’t been exposed on {c}.",
     "zh": "这个地址没有花过币，所以没有在 {c} 上公开过公钥。"
    },
    "unused": {
@@ -265,7 +265,7 @@
     "zh": "它归程序或网络本身管，不是谁的钱包。"
    },
    "progsol": {
-    "en": "This is a program’s address, such as a token account. Check your wallet’s own address, the one you receive on.",
+    "en": "This is a program’s address, such as a token account. Check the address you use to receive funds in your wallet.",
     "zh": "这是程序的地址，比如代币账户。请改查你钱包自己的收款地址。"
    },
    "burn": {
@@ -285,7 +285,7 @@
     "zh": "它属于应用、多签，或者公钥不在地址里的账户。那把公钥在发出第一笔交易时公开。"
    },
    "scr": {
-    "en": "It stands for a script. The keys in a script become visible when it is first spent from.",
+    "en": "This address represents a script. Its keys appear on chain at the first spend.",
     "zh": "它代表一段脚本。第一次从它转出时，脚本里的公钥才会公开。"
    },
    "pq": {
@@ -313,7 +313,7 @@
     "zh": "Hedera 把每个账户的公钥存在公开记录里。这里只讲规则，没有查过这个账户。"
    },
    "unsure": {
-    "en": "Aptos counts no transactions from it, but some kinds are not counted. If you have ever sent from it, the key is visible.",
+    "en": "Aptos’s counter shows zero transactions from this address, but it doesn’t include every type of transaction. If you have ever sent from it, the key is visible.",
     "zh": "Aptos 没有记到它发过交易，但有一类交易不计数。只要你从它转出过，公钥就已经公开。"
    },
    "down": {
@@ -327,7 +327,7 @@
   },
   "maybe": {
    "sol": {
-    "en": "A token account can look the same. Check the wallet address you receive on.",
+    "en": "A token account can look the same. Check the address where your wallet receives funds.",
     "zh": "代币账户可能长得一样，请用你钱包的收款地址来查。"
    },
    "dot": {
@@ -449,7 +449,7 @@
     "zh": "回应的格式读不懂"
    },
    "alone": {
-    "en": "answered, but its word alone is not enough here",
+    "en": "Responded, but this result needs confirmation from another source.",
     "zh": "已回应，但只有它一家说，这里不采用"
    },
    "old": {
@@ -540,6 +540,20 @@
   "exs": [
    {
     "t": {
+     "en": "Bitcoin",
+     "zh": "比特币"
+    },
+    "a": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+   },
+   {
+    "t": {
+     "en": "Ethereum",
+     "zh": "以太坊"
+    },
+    "a": "0x28C6c06298d514Db089934071355E5743bf21d60"
+   },
+   {
+    "t": {
      "en": "Solana: answers for this address",
      "zh": "Solana：直接判断这个地址"
     },
@@ -547,7 +561,7 @@
    },
    {
     "t": {
-     "en": "Cardano: the rule only",
+     "en": "Cardano: how this address type works",
      "zh": "Cardano：只讲规则"
     },
     "a": "addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9"
@@ -736,7 +750,7 @@
       },
       {
        "text": {
-        "en": "{c}: when the wallet’s contract goes live, which its first transfer does.",
+        "en": "{c}: when the wallet’s first transfer deploys its contract.",
         "zh": "{c}：钱包合约上链时，通常就是第一次转出。"
        },
        "src": [
@@ -800,7 +814,7 @@
       },
       {
        "text": {
-        "en": "{c}: 0x… with 64 digits. We give the rule and do not look it up.",
+        "en": "{c}: 0x… with 64 digits. Guidance only; no address lookup.",
         "zh": "{c}：0x… 加 64 位。只讲规则，不查链上。"
        },
        "src": [
@@ -896,7 +910,7 @@
       },
       {
        "text": {
-        "en": "{c}: q… addresses. The rule only; not looked up.",
+        "en": "{c}: q… addresses. Type guide only, no lookup.",
         "zh": "{c}：q… 地址。只讲规则。"
        },
        "src": [
@@ -912,7 +926,7 @@
       },
       {
        "text": {
-        "en": "{c}: addr1… addresses. We give only the rule here.",
+        "en": "{c}: addr1… addresses. Type guide, no address lookup.",
         "zh": "{c}：addr1… 开头的，也只讲规则。"
        },
        "src": [
@@ -983,7 +997,7 @@
       },
       {
        "text": {
-        "en": "{c}: most accounts. ECDSA accounts and multisigs are a hash.",
+        "en": "{c}: most accounts. ECDSA and multisig addresses contain a hash.",
         "zh": "{c}：多数账户。ECDSA 和多签账户是哈希。"
        },
        "src": [
@@ -1047,7 +1061,7 @@
       },
       {
        "text": {
-        "en": "{c}: ordinary accounts. Falcon accounts and apps are a hash.",
+        "en": "{c}: ordinary accounts. Falcon and app addresses hold hashes.",
         "zh": "{c}：普通账户。Falcon 和应用账户是哈希。"
        },
        "src": [
@@ -1153,7 +1167,8 @@
       }
      ]
     }
-   ]
+   ],
+   "toc": false
   },
   {
    "id": "limits",
@@ -1181,19 +1196,19 @@
        ]
       },
       {
-       "en": "The same key used on a chain we did not ask, or shared as an xpub.",
+       "en": "The same key used on a chain we didn’t check, or shared as an xpub.",
        "zh": "在没查的链上用过、或当作 xpub 给过别人的同一把密钥。"
       },
       {
-       "en": "For 0x… we also ask BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche.",
+       "en": "We also check 0x… on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche.",
        "zh": "0x… 地址还会查 BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。"
       },
       {
-       "en": "On Hedera, Sui, Cardano and Bitcoin Cash we give the rule; your address is not looked up.",
+       "en": "For Hedera, Sui, Cardano and Bitcoin Cash, we describe the address type without a lookup.",
        "zh": "Hedera、Sui、Cardano、比特币现金只讲规则，不查你的地址。"
       },
       {
-       "en": "On Aptos, a counter of 0 does not prove that nothing was sent, so we say we could not tell.",
+       "en": "On Aptos, a transaction count of 0 doesn’t establish that the address has never sent a transaction, so we say we couldn’t tell.",
        "zh": "Aptos 的计数为 0 不能证明没发过，所以会说没查到。"
       }
      ]
@@ -1350,7 +1365,7 @@
        ]
       },
       {
-       "en": "Any other address is answered in your browser, and nothing is sent.",
+       "en": "For other addresses, the browser checks locally and sends nothing.",
        "zh": "其他链的地址只在你的浏览器里判断，什么都不发出。"
       },
       {
@@ -1380,7 +1395,7 @@
        "zh": "只要有一家显示公钥已公开就够了，上了链就撤不回来。"
       },
       {
-       "en": "“Not visible” needs a service whose data is current. Where we ask two, they must agree.",
+       "en": "“Not visible” needs current data. If we query two services, their results must agree.",
        "zh": "「没有看到」要求数据是最新的；问两家的，两家要一致。"
       },
       {

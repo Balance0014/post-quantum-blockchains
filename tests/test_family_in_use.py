@@ -49,7 +49,7 @@ class FamilyInUse(unittest.TestCase):
         for c in data:
             if c['stage'] < 3:
                 continue
-            use = B.LIVE_ROLES if c['stage'] >= 4 else ('testnet',)
+            use = B.LIVE_ROLES if c['stage'] >= 4 else ('testnet', 'dedicated_testnet')
             sets = c.get('sig_sets') or []
             live, first, roles = {key(s) for s in sets if s['role'] in use}, B.schemes(c)[0][0], B.scheme_roles(c)
             self.assertTrue(live, f"{c['id']}: stage {c['stage']} but no signature set is in use")

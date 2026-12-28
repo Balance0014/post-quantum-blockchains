@@ -28,7 +28,7 @@ import listing  # noqa: E402
 # bucket because the data records it separately from verify-only.
 ROLE_OF = {
     'default': 'mainnet', 'selectable': 'mainnet', 'legacy': 'mainnet',
-    'proposed': 'proposal', 'experimental': 'experimental', 'testnet': 'testnet',
+    'proposed': 'proposal', 'experimental': 'experimental', 'testnet': 'testnet', 'dedicated_testnet': 'testnet', 'scheduled': 'proposal',
     'verify': 'verify', 'validators': 'validators',
 }
 COV_ROLE = {

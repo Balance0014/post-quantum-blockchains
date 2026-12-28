@@ -10,7 +10,7 @@
    "why": "Where the network is a developer or test network only; the step a chain has reached names that network."
   },
   "chains.basis_cite.label": {
-   "missing": 93,
+   "missing": 94,
    "why": "The title of a source; the page shows the source by its site and file name."
   },
   "chains.basis_parts[]": {
@@ -42,19 +42,19 @@
    "why": "A label of the old warning chips; \"non-standard parameters\" stands in the line on standards."
   },
   "chains.four.can": {
-   "missing": 95,
+   "missing": 96,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.four.next": {
-   "missing": 95,
+   "missing": 96,
    "why": "What the next stage needs; the page says it in \"What comes next\"."
   },
   "chains.four.today": {
-   "missing": 95,
+   "missing": 96,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.holder_can_use_today": {
-   "missing": 140,
+   "missing": 141,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.latest_step.news": {
@@ -114,11 +114,11 @@
    "why": "Who posted; the page shows the account and its name in one form for all chains. Moves: every post adds one."
   },
   "holders.action": {
-   "missing": 140,
+   "missing": 141,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.answer": {
-   "missing": 140,
+   "missing": 141,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.asks[]": {
@@ -126,7 +126,7 @@
    "why": "Questions on what a holder would have to do later: advice, not shown since 0.7.45. The facts are in the next step and in the calls."
   },
   "holders.signal": {
-   "missing": 140,
+   "missing": 141,
    "why": "What to watch for; the page says it in \"What comes next\"."
   },
   "holders.signs": {
@@ -134,12 +134,12 @@
    "why": "A sentence written by hand; the page puts it together from the signature table since 0.7.45, so the two cannot differ."
   },
   "holders.today": {
-   "missing": 140,
+   "missing": 141,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.when": {
-   "missing": 51,
-   "why": "Under review: what comes next on the page has the first official date; on 16 of the 51 chains (read one by one, 27 December 2026) a later target in this text is missing there, to be added as dated targets."
+   "missing": 52,
+   "why": "The dates in this text stand as dated targets in what comes next on the page (data/steps.json); on 29 December 2026 the later targets of 8 chains were added there. Where the text says that no date is set, the page gives no date."
   }
  }
 }

@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.50",
+ "title": {
+  "en": "New steps read on 29 December: {n} chains",
+  "zh": "12 月 29 日读到的新进展：{n} 条链"
+ },
+ "about": "Waves' vote was read from a Testnet node, Ethereum Classic's plan from its community call notes, and Dash's merged code from its pull request. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "waves",
+   "short": {
+    "en": "the Testnet vote has passed",
+    "zh": "Testnet 投票通过"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December 2026: feature 27 was approved on Testnet and takes effect at block 4,398,000.",
+     "zh": "补上 2026-12-28：第 27 号功能在 Testnet 投票通过，到第 4,398,000 个区块启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 December 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "the first fork aims for February",
+    "zh": "第一次分叉争取 2 月"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December 2026: community call 65 aims for the first fork on the Mordor testnet in February 2027. That fork adds no post-quantum signature.",
+     "zh": "补上 2026-12-28：第 65 次社区会议争取 2027 年 2 月在 Mordor 测试网做第一次分叉，这次分叉不加抗量子签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 December 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "a stricter rule for Platform master keys",
+    "zh": "Platform 主密钥规则变严"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December 2026: Dash Platform merged a rule that a new identity master key must be a combined key or SLH-DSA (pull request #7966).",
+     "zh": "补上 2026-12-28：Dash Platform 合入规则，身份新的主密钥必须是组合密钥或 SLH-DSA（PR #7966）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 December 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  }
+ ]
+}

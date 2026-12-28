@@ -373,7 +373,7 @@ def validate_chains():
         choice=any(r['role']=='selectable' and (r['scheme'],r['params']) not in [(d_['scheme'],d_['params']) for d_ in c['sig_sets'] if d_['role']=='default'] for r in c.get('sig_sets') or [])
         require(not (live and choice) or c.get('agility')=='yes',f'a holder can choose between schemes, so agility is yes: {cid}')
         rows_ = c.get('sig_sets') or []
-        if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
+        if rows_ and all(r.get('role') in ('proposed','scheduled','experimental','testnet','dedicated_testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
             en_ = ((c.get('agility_note') or {}).get('en') or '')
             require(c.get('agility') == 'fork' or 'abstraction' in en_ or 'is a contract' in en_ or 'with no change to the protocol' in en_,f'agility is fork when every signature row is a proposal, experimental branch or testnet (or the note shows a live mechanism such as account abstraction): {cid}')
         # 12-18: availability is one of six, derived from the stage unless the entry says `avail` (contract wallets only / validators only)
@@ -385,7 +385,7 @@ def validate_chains():
         pc=c.get('pq_code')
         require(pc in (None,'none','unmerged','branch','merged','demo','private','closed','running'),f'pq_code is none, unmerged, branch, merged, demo, private, closed or running: {cid}')
         require(pc is None or c['stage']<3,f'pq_code only below stage 3; from stage 3 record the audit: {cid}')
-        named=[m['name'][:70] for m in c['milestones'] if m['type']=='code' and m.get('pq')=='core']+[s['scheme'] for s in c.get('sig_sets') or [] if s.get('role') in ('experimental','testnet','verify')]
+        named=[m['name'][:70] for m in c['milestones'] if m['type']=='code' and m.get('pq')=='core']+[s['scheme'] for s in c.get('sig_sets') or [] if s.get('role') in ('experimental','testnet','dedicated_testnet','verify')]
         require(c['stage']>2 or pc or not named,f'{cid}: the page would say there is no post-quantum signature code, but its record names some ({named[:2]}); write pq_code')
         for f in ['algo','holder_can_use_today','consensus','stage_basis']:
             bilingual(c[f],f'{cid}.{f}')
@@ -406,7 +406,7 @@ def validate_chains():
         elif c['stage']==3:  # the page writes "On testnet: <every scheme>", so each one must be on a testnet (12-23: TRON's ML-DSA-44 was only built)
             for chip,words in (('fips204',('ml-dsa','dilithium')),('falcon',('falcon','fn-dsa')),('fips205',('slh-dsa','sphincs'))):
                 roles={s['role'] for s in c.get('sig_sets') or [] if any(w in s['scheme'].lower() for w in words)}
-                require(chip not in c['algo_chips'] or not roles or roles&{'testnet','default','selectable'},f'{cid}: the page would say "On testnet" for {chip}, but its signature table says {sorted(roles)}; write algo_label')
+                require(chip not in c['algo_chips'] or not roles or roles&{'testnet','dedicated_testnet','default','selectable'},f'{cid}: the page would say "On testnet" for {chip}, but its signature table says {sorted(roles)}; write algo_label')
         # an optional link from the stage text to a section of the method page
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
@@ -675,7 +675,7 @@ def validate_chains():
                     if old in sc and new not in sc: require(r.get('track') in ('pre2','pre3') and r.get('param_tag')=='pre',f'{old} is a pre-standard version (track pre2 or pre3, param_tag pre), not {new}: {w}')
                 if r.get('track')=='std': require('ML-DSA' in sc or 'SLH-DSA' in sc,f'track std (FIPS 204 or 205) needs ML-DSA or SLH-DSA in the scheme: {w}')
                 if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
-                require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify'),f'sig_sets role: {w}')
+                require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify',*SGL.DISPLAY_ROLES),f'sig_sets role: {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
                 if 'since_source' in r: https(r['since_source'],f'{w}.since_source'); require(r['since_source']!=r['source'],f'sig_sets since_source is the page that proves the day, when source does not: {w}')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
