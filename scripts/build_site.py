@@ -2406,7 +2406,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
-             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3). '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for 90 days in a row). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',

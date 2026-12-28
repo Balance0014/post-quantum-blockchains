@@ -2,7 +2,7 @@
 
 A continuously maintained, source-checked map of post-quantum cryptography in blockchains: which networks use it, for what, and with which limits. Projects can submit themselves, and every entry shows the date it was last checked.
 
-**[Open the website](https://balance0014.github.io/post-quantum-blockchains/)**: the chains that need upgrading (including those in the CoinGecko top 200), the post-quantum native chains and the post-quantum projects not yet on mainnet, rated from stage 0 to 5 and checked every day ([how it's rated](docs/stages.md)).
+**[Open the website](https://balance0014.github.io/post-quantum-blockchains/)**: the chains that need upgrading (including those in the CoinGecko top 200) and the post-quantum native chains, rated from stage 0 to 5 and checked every day ([how it's rated](docs/stages.md)).
 
 **[Submit a project](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [Browse the projects](docs/projects.md) · [Resources](docs/resources.md) · [Compare signature sizes](docs/signature-sizes.md) · [Download CSV](data/projects.csv) · [Report a correction](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [中文](README.zh-CN.md)
 

@@ -2,7 +2,7 @@
 
 一张持续维护、逐条核对出处的全景图，记录抗量子密码在区块链里的应用：哪些网络在用、用在哪里、有什么限制。项目方可以自己提交，每一条都标着最后核对的日期。
 
-**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和主网未上线的抗量子项目，每条评定阶段 0 到 5，每天巡查一次（[阶段判定规则](docs/stages.md)，英文）。
+**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，每条评定阶段 0 到 5，每天巡查一次（[阶段判定规则](docs/stages.md)，英文）。
 
 **[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [项目对比](docs/projects.md) · [资源列表](docs/resources.md) · [签名尺寸](docs/signature-sizes.md) · [下载 CSV](data/projects.csv) · [纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [English](README.md)
 
