@@ -697,7 +697,7 @@
       const hs = ts.map((a) => pv * 2 + ic + 6 + a.reduce((q, l) => q + l.length, 0) * lh + 4), tot = hs.reduce((a, b) => a + b, 0) + gap * (R.length - 1); return tot <= bottom - top ? { px, lh, ts, hs, gap, pv, ic, left: (bottom - top - tot) / R.length } : null; };
     for (const px of sizesFrom(38, READ, 1)) if ((L2 = fit(px, 10, 12, en ? 1.24 : 1.34))) break;
     for (const px of L2 ? [] : sizesFrom(READ + 1, READ, 1)) if ((L2 = fit(px, 8, 7, en ? 1.19 : 1.28))) break;
-    for (const px of L2 ? [] : sizesFrom(READ, fl, 1)) if ((L2 = fit(px, 7, 3, en ? 1.13 : 1.22) || fit(px, 7, 3, en ? 1.13 : 1.22, 44))) break;
+    for (const px of L2 ? [] : sizesFrom(READ, fl, 1)) if ((L2 = fit(px, 7, 3, en ? 1.13 : 1.22) || fit(px, 6, 3, en ? 1.13 : 1.22, 40))) break;
     if (!L2) { CUTS.push("board: the rows do not fit"); return; }
     const IC1 = L2.ic, extra = Math.min(L2.left, 26); let Y = top;
     R.forEach((r, i) => {

@@ -87,3 +87,10 @@ test('From a chain page: "Compare", then one of the largest others, gives the ta
   await expect(page.locator('main')).toContainText('Zcash');
   await expect(page.locator('.cmp-one')).toHaveCount(0);
 });
+
+test('The comparison names both of a chain’s signatures, however long the names are', async ({ page, u }) => {
+  await page.goto(u('compare/?c=ethereum,conflux'));
+  await expect(page.locator('td[data-c="conflux"] .tags').first()).toBeVisible();
+  const r = await page.evaluate(() => ['ethereum', 'conflux'].map((id) => ({ names: D.chains.find((c) => c.id === id).tags.t.map((t) => t[0]), text: document.querySelector(`td[data-c="${id}"] .tags`).textContent })));
+  for (const { names, text } of r) for (const n of names) expect(text).toContain(n);
+});

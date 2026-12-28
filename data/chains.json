@@ -1069,8 +1069,8 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; not accepted yet.",
-     "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；尚未被收录。"
+     "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; no upgrade includes it yet.",
+     "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；还没排进任何升级。"
     }
    },
    "milestones": [
@@ -1729,8 +1729,8 @@
      "name": "Kushal Babel and Jan Camenisch open a draft EIP, \"Codeless Post-Quantum EOAs\" (EIP-8585, #13034), built on EIP-8141. Someone could open an ordinary account with any signature scheme that has a verifier, and existing accounts could swap keys at the same address, with no code to deploy.",
      "zh": "Kushal Babel 和 Jan Camenisch 提交 EIP 草案「Codeless Post-Quantum EOAs」（EIP-8585，#13034），以 EIP-8141 为基础：新开普通账户时，可以选任何有验证器的签名方案；老账户在原地址上直接换密钥，不用部署代码。",
      "status": {
-      "en": "Open pull request; not merged",
-      "zh": "未合并的 PR"
+      "en": "Draft; merged into the EIPs repository on 28 December 2026",
+      "zh": "草案；2026-12-28 并入 EIPs 仓库"
      },
      "source_url": "https://github.com/ethereum/EIPs/pull/13034",
      "verified": true,
@@ -1738,9 +1738,13 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; not accepted yet.",
-      "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；尚未被收录。"
-     }
+      "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; no upgrade includes it yet.",
+      "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；还没排进任何升级。"
+     },
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8585.md",
+      "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md"
+     ]
     }
    ],
    "unverified": [],
@@ -10251,8 +10255,8 @@
     "zh": "QRL 12 月 25 日周报称，Qrysm 已把节点发现使用的节点密钥改为 Falcon-1024。12 月 28 日读代码：改动在一位开发者自己的副本里，还没进项目的代码库，那里生成节点密钥仍用 secp256k1。",
     "pq": "core",
     "news": {
-     "en": "QRL’s December 25 update says Qrysm moved its node discovery to Falcon-1024 node keys.",
-     "zh": "QRL 12 月 25 日周报称，Qrysm 已把节点发现使用的节点密钥改为 Falcon-1024。"
+     "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; on December 28 that code was still in a developer’s own copy.",
+     "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；12 月 28 日读代码，改动还在一位开发者自己的副本里。"
     },
     "is_check_date": false
    },
@@ -10541,8 +10545,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "QRL’s December 25 update says Qrysm moved its node discovery to Falcon-1024 node keys.",
-      "zh": "QRL 12 月 25 日周报称，Qrysm 已把节点发现使用的节点密钥改为 Falcon-1024。"
+      "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; on December 28 that code was still in a developer’s own copy.",
+      "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；12 月 28 日读代码，改动还在一位开发者自己的副本里。"
      },
      "checked": false,
      "extra_sources": [

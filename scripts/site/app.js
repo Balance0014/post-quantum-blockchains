@@ -1983,10 +1983,10 @@ if (!PRE) addEventListener("popstate", (e) => {
 /* the hit areas of the timeline dots (24 px on a desktop, 44 px on a phone) overlap where the dots lie close: a press goes to the dot whose
    centre is nearest to it, not to the one drawn on top. The list under the chart stays the accessible way to every chain. */
 if (!PRE) document.addEventListener("click", (e) => {
-  const t = e.target.closest && e.target.closest("a.pt");
+  const t = e.target.closest && e.target.closest("a.pt, a.of-n");
   if (!t || !e.detail) return;
   let best = t, bd = Infinity;
-  t.parentElement.querySelectorAll("a.pt").forEach((d) => { const r = d.getBoundingClientRect(), k = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (k < bd) { bd = k; best = d; } });
+  t.parentElement.querySelectorAll(t.matches("a.pt") ? "a.pt" : "a.of-n").forEach((d) => { const r = d.getBoundingClientRect(), k = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (k < bd) { bd = k; best = d; } });
   if (best !== t) { e.preventDefault(); e.stopImmediatePropagation(); best.click(); }
 }, true);
 if (!PRE) document.addEventListener("click", (e) => {
@@ -1994,7 +1994,7 @@ if (!PRE) document.addEventListener("click", (e) => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
   const to = a.href;
   e.preventDefault();
-  if (o) OVL.end(o.id, () => { location.assign(to); });
+  if (o) { OVL.end(o.id, () => { location.assign(to); }); if (o.id === "find") o.close(); } /* the search is shut too: a page kept as it was left still had it lying over it (0.7.50) */
   else { const t = OVL.then; OVL.then = () => { if (t) t(); location.assign(to); }; } /* the entry of an overlay just closed is still going */
 }, false);
 /* 0.7.8 §五.1 (专页 12-10): a page's view choices (a range, weeks or months, a country, "show all") are in the address
@@ -2151,9 +2151,9 @@ const FIRST = 20, FIRST_M = 12; /* phones show twelve compact rows before "Show 
 const WHOLE = 15; /* a list this short is shown whole: pressed "8 chains", the reader sees all eight (0.7.35) */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 /* 0.7.31 (P215): the signature column names at most two, each with how far it is; two that are equally far share the word. The whole sentence is on the chain's page */
-function sigTags({ t, m }) {
+function sigTags({ t, m }, wide) { /* wide: the comparison, where a tag may take a second line, keeps both names */
   if (!t.length) return `<span class="na">${esc(L("tag_none"))}</span>`;
-  if (t.length === 2 && t[0][1] === t[1][1] && (t[0][0] + t[1][0]).length + (L("tag_role")[t[0][1]] || L("role_not_live")[t[0][1]]).length * (lang === "zh" ? 2 : 1) >= 28) { t = t.slice(0, 1); m += 1; } /* two long names wrap the tag onto a second line (0.7.50: leanSPHINCS and leanXMSS): the first, and one more in the count */
+  if (!wide && t.length === 2 && t[0][1] === t[1][1] && (t[0][0] + t[1][0]).length + (L("tag_role")[t[0][1]] || L("role_not_live")[t[0][1]]).length * (lang === "zh" ? 2 : 1) >= 28) { t = t.slice(0, 1); m += 1; } /* two long names wrap the tag onto a second line (0.7.50: leanSPHINCS and leanXMSS): the first, and one more in the count */
   const same = t.length === 2 && t[0][1] === t[1][1], rows = same ? [[`${t[0][0]}${lang === "zh" ? "、" : ", "}${t[1][0]}`, t[0][1]]] : t, word = (r) => L("tag_role")[r] || L("role_not_live")[r];
   const more = m ? ` <span class="tg-m" role="img" aria-label="${esc(L("tag_more")(m))}">+${m}</span>` : "";
   return `<div class="tags">${rows.map(([n, r], i) => `<span class="chip tg-${r}">${n ? `<b>${esc(n)}</b> · ` : ""}${esc(word(r))}${i === rows.length - 1 ? more : ""}</span>`).join(" ")}</div>`;
@@ -3481,9 +3481,10 @@ function initCheckList() {
     ul.hidden = false; fit(true); inp.setAttribute("aria-expanded", "true"); act = -1;
   };
   inp.addEventListener("input", () => { document.getElementById("check-x").hidden = true; show(false); }); /* what was said about the last name goes with the next letter */
+  inp.addEventListener("click", () => { if (ul.hidden && norm(inp.value)) show(false); }); /* back with a name still in the box: a press on it (or the down key) brings its list again (0.7.50) */
   inp._showDym = () => show(true); inp._shut = close;
   inp.addEventListener("keydown", (e) => {
-    if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); return; }
+    if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); else if (e.key === "ArrowDown" && ul.hidden && norm(inp.value)) { e.preventDefault(); show(false); } return; }
     const n = opts();
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark((act + (e.key === "ArrowDown" ? 1 : n - 1 + (act < 0 ? 1 : 0))) % n); }
     else if (e.key === "Enter" && act >= 0) { e.preventDefault(); if (act >= hits.length) all(); else location.href = chainURL(hits[act].id); }
@@ -7033,7 +7034,7 @@ function renderCompare() {
   const rows = [
     ["c_stage", lad, (c) => c.stage],
     ["c_goal", cmpGoal],
-    ["c_scheme", (c) => sigTags(c.tags)],
+    ["c_scheme", (c) => sigTags(c.tags, true)],
     ["ql_h", (c) => c.stage === 4 ? oldCoins(S[c.id].old) : esc(L(c.gen_open ? "nat_open" : c.mig_part ? "mig_part" : c.stage === 5 ? "c_old5" : "c_old0"))],
     ["c_audit", (c) => esc(auditSay(c))], /* the words of the chain's own page */
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],

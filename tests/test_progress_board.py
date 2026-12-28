@@ -83,11 +83,20 @@ class ProgressBoard(unittest.TestCase):
                     self.assertTrue(r['g']['t'] and r['g']['b'], f'{who}: a date and who set it')
 
     def test_a_long_condition_stays_on_the_chains_page(self):
-        for lang, t, want in (('en', 'Upgrade on mainnet (EIP-8141; Foundation preference, pending rehearsals)', 'Upgrade on mainnet (EIP-8141)'),
-                              ('en', 'Signatures on mainnet (requires an audit, an approved proposal and a vote of the validators)', 'Signatures on mainnet'),
-                              ('en', 'A vote (not a launch)', 'A vote (not a launch)'), ('zh', '升级上主网（EIP-8141；仍需排期）', '升级上主网（EIP-8141）'),
-                              ('zh', '主网抗量子签名（需提案定稿并经验证者激活后才会启用）', '主网抗量子签名'), ('zh', '提案（不是上线）', '提案（不是上线）')):
+        for lang, t, want in (('en', 'Upgrade on mainnet (EIP-8141; Foundation preference, pending rehearsals)', 'Upgrade on mainnet (EIP-8141; not final)'),
+                              ('en', 'Signatures on mainnet (requires an audit, an approved proposal and a vote of the validators)', 'Signatures on mainnet (not final)'),
+                              ('en', 'A vote (not a launch)', 'A vote (not a launch)'), ('zh', '升级上主网（EIP-8141；仍需排期）', '升级上主网（EIP-8141；还没最后定）'),
+                              ('zh', '主网抗量子签名（需提案定稿、通过外部审计，并经验证者投票激活后才会启用）', '主网抗量子签名（还没最后定）'), ('zh', '提案（不是上线）', '提案（不是上线）')):
             self.assertEqual(S.brief_goal(t, lang), want)
+        # no chain's row may lose a condition in silence: what is left out leaves "not final" behind
+        steps = STEPS.load()['chains']
+        for lang, word, need in (('en', 'not final', r'requires|pending|subject to'), ('zh', '还没最后定', '需|须|前提')):
+            for cid, st in steps.items():
+                g = STEPS.goal_of(st, lang, self.board('en')['job']['f']['d'])
+                s = (g or {}).get('s') or ''
+                b = S.brief_goal(s, lang)
+                if b != s and re.search(need, s) and not re.search(need, b):
+                    self.assertIn(word, b, f'{lang} {cid}: {s!r}')
 
     def test_any_chain_fits_the_same_row(self):
         """The five change with the market: every ranked chain gives a whole row, in the site's plain words."""

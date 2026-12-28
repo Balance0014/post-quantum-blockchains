@@ -115,6 +115,14 @@ test('the suggestions are shut when the page is left, so Back does not find them
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
   await expect(page.locator('#check-l')).toBeHidden();
   await expect(page.locator('#check-q')).toHaveAttribute('aria-expanded', 'false');
+  // back with the name still in the box: the down key, or a press on the box, brings the list again
+  await page.locator('#check-q').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#check-l')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#check-l')).toBeHidden();
+  await page.locator('#check-q').click();
+  await expect(page.locator('#check-l')).toBeVisible();
 });
 
 test('the count and its copy icon have room beside Compact at phone widths', async ({ page, u, phone }) => {

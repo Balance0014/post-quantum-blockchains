@@ -107,7 +107,7 @@
   "https://github.com/bsv-blockchain/bsv-wallet/pull/131": "2026-12-25: setup-screen and lookup-speed changes to the wallet vault already listed; no scheme change.",
   "https://github.com/tempoxyz/tempo/pull/10088": "2026-12-25: gas estimation fix for post-quantum account owners that arrive with T15, which is listed.",
   "https://github.com/ethereum/consensus-specs/pull/6092": "2026-12-25: open docstring fix for the key order of XMSSPubkey under EIP-8483, which is listed.",
-  "https://github.com/ethereum/EIPs/pull/13034": "2026-12-28: open; now numbered EIP-8585. It is on the Ethereum timeline (24 December) and defines no new signature scheme. Look again if it merges.",
+  "https://github.com/ethereum/EIPs/pull/13034": "2026-12-29: merged on 28 December 2026 as EIP-8585, status Draft. It is on the Ethereum timeline (24 December), defines no new signature scheme and is not in the Hegotá list (EIP-8081). Look again if its status changes.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/3": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/9": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/12": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",

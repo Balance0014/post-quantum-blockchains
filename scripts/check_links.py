@@ -194,6 +194,7 @@ def base_links(rev):
 # answer still fails, so a moved or deleted page is still loud. Each entry has the day it was found; re-check it every quarter.
 BOT_BLOCKS_403 = {
     'etc.blockscout.com': 'found 2026-12-22: 403 from CI and from curl, /api/v2/stats is the source of the Ethereum Classic block interval',
+    'www.reddit.com': 'found 2026-12-28: 403 to GitHub Actions runners, while the cited post opened with plain curl the same day',
 }
 
 # 12-22: hosts that time out from every GitHub Actions runner, on every retry, and answer people and plain curl from elsewhere at once.

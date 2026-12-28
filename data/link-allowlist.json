@@ -156,10 +156,6 @@
   {
    "host": "bitcointalk.org",
    "reason": "The forum answers 403 to GitHub Actions runners; the cited topic opened with plain curl when checked on 2026-12-26 (UTC)."
-  },
-  {
-   "host": "www.reddit.com",
-   "reason": "Reddit answers 403 to GitHub Actions runners; the cited post opened with plain curl when checked on 2026-12-28 (UTC)."
   }
  ]
 }

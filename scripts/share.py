@@ -499,13 +499,19 @@ def plain_word(t):
 
 
 def brief_goal(t, lang):
-    """The next step as a board row says it: what a plan still needs (a long note in brackets at its end, "requires an audit and a vote") stays on
-    the chain's page, the row says who set the date; a short note ("EIP-8141", "estimate") is kept (0.7.50: such notes had pushed the letters under a phone's size)."""
+    """The next step as a board row says it: what a plan still needs (a long note in brackets at its end, "requires an audit and a vote") is said
+    in full on the chain's page and as "not final" here, never left out in silence; a short note ("EIP-8141", "estimate") is kept (0.7.50: such
+    notes had pushed the letters under a phone's size)."""
     m = re.search(r'（([^（）]*)）$' if lang == 'zh' else r' \(([^()]*)\)$', t)
     if not m:
         return t
-    first = re.split('；' if lang == 'zh' else '; ', m[1])[0]
-    return t[:m.start()] + ((f'（{first}）' if lang == 'zh' else f' ({first})') if len(first) <= (16 if lang == 'zh' else 36) else '')
+    zh = lang == 'zh'
+    first, *rest = re.split('；' if zh else '; ', m[1])
+    keep = [first] if len(first) <= (20 if zh else 36) else []
+    left = '；'.join(rest if keep else [first, *rest])
+    if re.search(r'需|须|前提|待' if zh else r'\b(?:requires?|needs?|pending|subject to|if|until|awaiting)\b', left):
+        keep.append('还没最后定' if zh else 'not final')
+    return t[:m.start()] + ((f'（{"；".join(keep)}）' if zh else f' ({"; ".join(keep)})') if keep else '')
 
 
 def board_facts(views, lang, asof, steps=None):
