@@ -1923,7 +1923,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 6,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2322,7 +2322,7 @@
  "en /chains/injective/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 4,
+  "long": 5,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -10531,7 +10531,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 9,
-  "phrases": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -10930,7 +10930,7 @@
  "zh /chains/injective/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 4,
+  "long": 5,
   "phrases": 5,
   "repeated": 0,
   "src_alone": 1

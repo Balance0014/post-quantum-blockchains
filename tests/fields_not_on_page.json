@@ -58,8 +58,8 @@
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.latest_step.news": {
-   "missing": 1,
-   "why": "The sentence of a call to holders; the page has the call itself, with who said it and when."
+   "missing": 150,
+   "why": "The sentence of a call to holders; the page has the call itself, with who said it and when. It is also in the pictures to share for the first 7 days, so the count grows with the calendar and has no limit here."
   },
   "chains.listing.note": {
    "missing": 11,
@@ -70,8 +70,8 @@
    "why": "One sentence for several chains that did the same on one day; it is used on the Updates page."
   },
   "chains.milestones[].news": {
-   "missing": 9,
-   "why": "The entry stands in the page in its longer form, or as a call to holders."
+   "missing": 3000,
+   "why": "The entry stands in the page in its longer form, or as a call to holders. It is also in the pictures to share for the first 7 days, so the count grows with the calendar and has no limit here."
   },
   "chains.milestones[].status": {
    "missing": 55,

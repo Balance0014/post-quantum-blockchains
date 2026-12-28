@@ -18,7 +18,7 @@
   "https://github.com/ethereum/EIPs/pull/13012": "2026-12-23: open update listing the Hegotá system contracts, including the registration contracts of EIP-8483, which is listed.",
   "https://github.com/ethereum/EIPs/pull/13015": "2026-12-23: open work-in-progress draft for a shared key-storage contract (EIP-8571) by outside authors; it helps accounts change keys but specifies no post-quantum scheme.",
   "https://github.com/ethereum/EIPs/pull/13019": "2026-12-23: open update to EIP-8530 (BLS to XMSS for validators) to match the Izar specification; same signature family.",
-  "https://github.com/ethereum/EIPs/pull/12998": "2026-12-27: merged on 26 December. Updates EIP-8483, which is listed: validator and builder proofs can no longer be swapped, the registration fee is dropped, encoding and addresses change. The key sizes, leanXMSS and the Draft status on our page stay the same.",
+  "https://github.com/ethereum/EIPs/pull/12998": "2026-12-28: updates EIP-8483, already on the timeline (11 December), for hegota-devnet-2: the registration fee is gone and validators and builders sign under separate domains. Key sizes and leanXMSS parameters are as before.",
   "https://github.com/ethereum/EIPs/pull/12997": "2026-12-23: default-account draft closed by its author in favour of #12993.",
   "https://github.com/ethereum/EIPs/pull/12993": "2026-12-23: open early work-in-progress draft by a contributor for a default frame-transaction account that would use the listed leanSPHINCS verifier; no number yet. Look again when it has one.",
   "https://github.com/ethereum/EIPs/pull/12996": "2026-12-23: fixes example key lengths in EIP-8559; no scheme change.",

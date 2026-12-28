@@ -2277,8 +2277,8 @@
    "now": {
     "date": "2026-12-04",
     "url": "https://x.com/injective/status/2128854796216226150",
-    "en": "Injective said accounts and consensus are to use ML-DSA-65 signatures. A public testnet for them is in an on-chain vote until 27 December; no code is public.",
-    "zh": "官方号写明，账户和共识的签名都要换成 ML-DSA-65。公开测试网正在链上投票，12 月 27 日截止；代码没有公开。"
+    "en": "Injective said accounts and consensus are to use ML-DSA-65 signatures. An on-chain vote backed a public testnet for them on 27 December; no code is public.",
+    "zh": "官方号写明，账户和共识的签名都要换成 ML-DSA-65。公开测试网 12 月 27 日获链上投票通过；代码没有公开。"
    }
   },
   "beldex": {

@@ -15582,8 +15582,8 @@
      "zh": "计划涵盖 Core 链上的 DASH，目前都没有启用，也没有进入正式版。草案 dips #212 提出：开启后，超过 100 DASH 的币不能只凭 ECDSA 签名花出。它没有定日期，主线代码里也还没有这项冻结。"
     },
     "can": {
-     "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
-     "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
+     "en": "No post-quantum address can be used yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
+     "zh": "抗量子地址目前还不能用。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
     },
     "next": {
      "en": "A release of Dash Core with these keys, or one of the open DIPs merged: #200 covers masternode keys, #202 the new outputs.",
@@ -15591,14 +15591,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-25",
-    "text": "The rules for spending post-quantum outputs are merged into Dash Core (pull request #8421): a coin can be locked to a script that checks an SLH-DSA-SHA2-128s or ML-DSA-65 signature. They sit behind a switch that nothing turns on yet.",
-    "zh": "花抗量子输出的规则合并进 Dash Core（PR #8421）：币可以锁在一段脚本里，花的时候验 SLH-DSA-SHA2-128s 或 ML-DSA-65 签名。规则由一个开关控制，目前还没有任何地方打开它。",
+    "date": "2026-12-27",
+    "text": "Dash Core gives post-quantum outputs an address, starting with dash1x on mainnet (pull request #8555). Until their spending rule is active, anyone could spend what is sent there, so the wallet does not pay to it.",
+    "zh": "Dash Core 给抗量子输出加上地址，主网上以 dash1x 开头（PR #8555）。花费规则启用之前，谁都能花走转进去的币，所以钱包不向它付款。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Dash merged the rules for spending with quantum-resistant signatures; they are switched off.",
-     "zh": "达世币合入用抗量子签名花币的规则；还没有启用。"
+     "en": "Dash gave future quantum-resistant outputs an address format; payments to it are still blocked in its wallet.",
+     "zh": "达世币给以后的抗量子输出定了地址格式；钱包目前还不能向它付款。"
     }
    },
    "milestones": [
@@ -15862,6 +15862,24 @@
       "en": "Dash merged the rules for spending with quantum-resistant signatures; they are switched off.",
       "zh": "达世币合入用抗量子签名花币的规则；还没有启用。"
      }
+    },
+    {
+     "date": "2026-12-27",
+     "type": "code",
+     "grade": "primary",
+     "name": "Dash Core gives post-quantum outputs an address, starting with dash1x on mainnet (pull request #8555). Until their spending rule is active, anyone could spend what is sent there, so the wallet does not pay to it.",
+     "zh": "Dash Core 给抗量子输出加上地址，主网上以 dash1x 开头（PR #8555）。花费规则启用之前，谁都能花走转进去的币，所以钱包不向它付款。",
+     "status": {
+      "en": "Merged; not in a release",
+      "zh": "已合并；还没有进入发布版"
+     },
+     "source_url": "https://github.com/dashpay/dash/pull/8555",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Dash gave future quantum-resistant outputs an address format; payments to it are still blocked in its wallet.",
+      "zh": "达世币给以后的抗量子输出定了地址格式；钱包目前还不能向它付款。"
+     }
     }
    ],
    "unverified": [],
@@ -15904,7 +15922,7 @@
      "dashpay/platform"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-28",
    "checks": [],
    "sig_sets": [
     {
@@ -24553,8 +24571,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
-    "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
+    "en": "Proposal 729, passed on 27 December 2026, gives support, not code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
+    "zh": "第 729 号提案 2026-12-27 通过，给的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
    },
    "four": {
     "today": {
@@ -24562,8 +24580,8 @@
      "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（及以太坊式）签名。"
     },
     "watch": {
-     "en": "Proposal 729 asks for support, not for code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
-     "zh": "第 729 号提案要的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
+     "en": "Proposal 729, passed on 27 December 2026, gives support, not code. It says a technical roadmap will follow. Mainnet nodes run version 1.21.1, released on 8 December 2026; its source code is not public. The team stopped publishing source code on 9 September 2026 and does not say whether it will resume.",
+     "zh": "第 729 号提案 2026-12-27 通过，给的是支持，不是代码。正文说之后会公布技术路线图。主网现在跑的是 2026-12-08 发布的 1.21.1 版；这一版的源码没有公开。官方从 2026-09-09 起不再公布源码，没说以后会不会补。"
     },
     "can": {
      "en": "Nothing to do now. Proposal 729 aims to let accounts change keys and keep their address.",
@@ -24575,18 +24593,18 @@
     }
    },
    "stage_basis": {
-    "en": "Injective's official account named ML-DSA-65 for accounts and consensus on 2026-12-04; Frontier, a testnet for it, is in an on-chain vote, and no code is public.",
-    "zh": "Injective 官方号 2026-12-04 写明账户和共识打算用 ML-DSA-65；试用它的测试网 Frontier 正在链上投票，代码没有公开。"
+    "en": "Injective's official account named ML-DSA-65 for accounts and consensus on 2026-12-04; an on-chain vote backed Frontier, a testnet for it, on 2026-12-27, and no code is public.",
+    "zh": "Injective 官方号 2026-12-04 写明账户和共识打算用 ML-DSA-65；试用它的测试网 Frontier 2026-12-27 获链上投票通过，代码没有公开。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "Proposal 729 put to an on-chain vote by a member of the Injective Labs team: launch Frontier, a public post-quantum testnet with ML-DSA-65 accounts, trading and validator signatures. A text proposal; voting ends on 27 December 2026, and a technical roadmap is promised.",
-    "zh": "Injective Labs 的一名团队成员把第 729 号提案提交链上投票：上线公开抗量子测试网 Frontier，账户、交易和验证者签名都用 ML-DSA-65。这是文字提案；投票到 2026 年 12 月 27 日结束，并承诺公布技术路线图。",
+    "date": "2026-12-27",
+    "text": "Proposal 729 passed with 12.36 million INJ for, 8.49 million abstaining and 0.08 million against. Contributors are now to work toward opening the testnet; the text gives no date.",
+    "zh": "第 729 号提案投票通过：赞成 1,236 万 INJ，弃权 849 万，反对 8 万。正文说，之后由贡献者推进测试网上线，没有给日期。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Injective put a public quantum-resistant testnet, Frontier, to an on-chain vote that ends on 27 December.",
-     "zh": "Injective 把公开抗量子测试网 Frontier 提交链上投票，12 月 27 日结束。"
+     "en": "Injective holders voted for Frontier, its quantum-resistant testnet; it has no opening date.",
+     "zh": "Injective 投票通过了抗量子测试网 Frontier；还没有开放日期。"
     }
    },
    "milestones": [
@@ -24641,11 +24659,11 @@
      "date": "2026-12-23",
      "type": "research",
      "grade": "primary",
-     "name": "Proposal 729 put to an on-chain vote by a member of the Injective Labs team: launch Frontier, a public post-quantum testnet with ML-DSA-65 accounts, trading and validator signatures. A text proposal; voting ends on 27 December 2026, and a technical roadmap is promised.",
-     "zh": "Injective Labs 的一名团队成员把第 729 号提案提交链上投票：上线公开抗量子测试网 Frontier，账户、交易和验证者签名都用 ML-DSA-65。这是文字提案；投票到 2026 年 12 月 27 日结束，并承诺公布技术路线图。",
+     "name": "Proposal 729 put to an on-chain vote by a member of the Injective Labs team: launch Frontier, a public post-quantum testnet with ML-DSA-65 accounts, trading and validator signatures. A text proposal; voting ran until 27 December 2026, and a technical roadmap is promised.",
+     "zh": "Injective Labs 的一名团队成员把第 729 号提案提交链上投票：上线公开抗量子测试网 Frontier，账户、交易和验证者签名都用 ML-DSA-65。这是文字提案；投票到 2026 年 12 月 27 日为止；正文承诺公布技术路线图。",
      "status": {
-      "en": "In voting; nothing live",
-      "zh": "投票中；没有功能上线"
+      "en": "Voted on until 27 December",
+      "zh": "投票到 12 月 27 日"
      },
      "source_url": "https://injhub.com/proposal/729/",
      "extra_sources": [
@@ -24655,8 +24673,30 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Injective put a public quantum-resistant testnet, Frontier, to an on-chain vote that ends on 27 December.",
-      "zh": "Injective 把公开抗量子测试网 Frontier 提交链上投票，12 月 27 日结束。"
+      "en": "Injective put a public quantum-resistant testnet, Frontier, to an on-chain vote.",
+      "zh": "Injective 把公开抗量子测试网 Frontier 提交链上投票。"
+     }
+    },
+    {
+     "date": "2026-12-27",
+     "type": "research",
+     "grade": "primary",
+     "name": "Proposal 729 passed with 12.36 million INJ for, 8.49 million abstaining and 0.08 million against. Contributors are now to work toward opening the testnet; the text gives no date.",
+     "zh": "第 729 号提案投票通过：赞成 1,236 万 INJ，弃权 849 万，反对 8 万。正文说，之后由贡献者推进测试网上线，没有给日期。",
+     "status": {
+      "en": "Passed; the testnet is not live",
+      "zh": "已通过；测试网还没上线"
+     },
+     "source_url": "https://injhub.com/proposal/729/",
+     "extra_sources": [
+      "https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Injective holders voted for Frontier, its quantum-resistant testnet; it has no opening date.",
+      "zh": "Injective 投票通过了抗量子测试网 Frontier；还没有开放日期。"
      }
     }
    ],
@@ -24737,7 +24777,7 @@
      "zh": "节点源代码自 2026 年 9 月 9 日起不公开"
     }
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-28",
    "checks": [
     {
      "date": "2026-12-24",
@@ -24780,7 +24820,7 @@
      "en": "Injective proposal 729",
      "zh": "Injective 第 729 号提案"
     },
-    "supports": "Proposal text: \"launch of Frontier, Injective's first public post-quantum testnet\"; \"Injective has been actively developing post-quantum security using ML-DSA-65\"; \"Disclosure: I am a member of the Injective Labs team.\" Read on 2026-12-24 from the chain; the same address submitted the v1.21.0 mainnet upgrade (proposal 717, passed)."
+    "supports": "Proposal text: \"launch of Frontier, Injective's first public post-quantum testnet\"; \"Injective has been actively developing post-quantum security using ML-DSA-65\"; \"Disclosure: I am a member of the Injective Labs team.\" Read on 2026-12-24 from the chain; the same address submitted the v1.21.0 mainnet upgrade (proposal 717, passed). Read again on 2026-12-28: status PROPOSAL_STATUS_PASSED, voting ended 2026-12-27 15:32:06 UTC."
    },
    "sig_sets": [
     {
