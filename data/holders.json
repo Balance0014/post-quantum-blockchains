@@ -1245,8 +1245,8 @@
    "zh": "计划 2027 年 1 月发布的 Dash Core 25.0（含 ML-DSA 主节点密钥）；计划中的 25.1 才会给所有人加入新地址类型。"
   },
   "action": {
-   "en": "There is no post-quantum address yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
-   "zh": "目前还没有抗量子地址。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
+   "en": "No post-quantum address can be used yet. Dash's own advice is not to reuse addresses, and to move coins off any address already spent from to a fresh one. Its plan leaves the new addresses optional. It says today's hardware wallets cannot create post-quantum keys or signatures. A separate undated draft could later stop amounts over 100 DASH from being spent with an ECDSA signature alone.",
+   "zh": "抗量子地址目前还不能用。官方建议：地址不要重复使用；花过币的地址，把剩下的币转到新地址。按计划，新地址类型自愿使用。官方说，现在的硬件钱包还生成不了抗量子密钥和签名。另有未定日期的草案：超过 100 DASH 的币，以后可能不能只凭 ECDSA 签名转出。"
   },
   "stage": 1,
   "answer": {
@@ -2100,8 +2100,8 @@
    "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（及以太坊式）签名。"
   },
   "signal": {
-   "en": "Watch for the public launch of Frontier, the post-quantum testnet being voted on until 27 December 2026.",
-   "zh": "关注抗量子测试网 Frontier 何时向公众开放；投票到 2026 年 12 月 27 日结束。"
+   "en": "Watch for the public launch of Frontier, the post-quantum testnet backed by a vote on 27 December 2026.",
+   "zh": "关注抗量子测试网 Frontier 何时向公众开放；2026 年 12 月 27 日的投票已通过。"
   },
   "action": {
    "en": "Nothing to do now. Proposal 729 aims to let accounts change keys and keep their address.",

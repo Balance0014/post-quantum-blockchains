@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.48 — December 28, 2026
+
+Injective's vote on a quantum-resistant testnet has passed. No chain changes stage.
+
+- Injective: proposal 729 passed on 27 December with 12.36 million INJ for, 8.49 million abstaining and 0.08 million against. It backs the testnet Frontier, which has no opening date.
+- Dash: post-quantum outputs have an address format in Dash Core's development code; the wallet refuses to pay to such an address for now.
+
 ## 0.7.47 — December 27, 2026
 
 Six chain pages corrected after every sentence was compared with its source. No chain changes stage.

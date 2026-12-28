@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-28",
+ "kind": "corrections",
+ "version": "0.7.48",
+ "title": {
+  "en": "New steps read on 28 December: {n} chains",
+  "zh": "12 月 28 日读到的新进展：{n} 条链"
+ },
+ "about": "The result of Injective's vote was read from the chain, and Dash's merged code from its pull request. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "injective",
+   "short": {
+    "en": "the testnet vote has passed",
+    "zh": "测试网投票通过"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 27 December 2026: proposal 729 passed. The page had said that the vote was still open.",
+     "zh": "补上 2026-12-27：第 729 号提案通过。此前写的是正在投票。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 27 December 2026.",
+     "zh": "现为 2026-12-27。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "an address format for post-quantum outputs",
+    "zh": "抗量子输出有了地址格式"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 27 December 2026: Dash Core merged an address format for post-quantum outputs (pull request #8555). The wallet refuses to pay to one for now.",
+     "zh": "补上 2026-12-27：Dash Core 合入抗量子输出的地址格式（PR #8555），钱包目前拒绝向它付款。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 27 December 2026.",
+     "zh": "现为 2026-12-27。"
+    }
+   ]
+  }
+ ]
+}

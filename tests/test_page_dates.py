@@ -136,7 +136,12 @@ class Sitemap(unittest.TestCase):
         b = build(root, self.t / 'b' / 'post-quantum-blockchains')
         a, moved = dates(self.site), dates(b)
         self.assertNotEqual((self.site / 'chains/bitcoin/index.html').read_bytes(), (b / 'chains/bitcoin/index.html').read_bytes(), 'the simulated day changed nothing')
-        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in ('', 'zh/', 'changes/', 'zh/changes/')}, {})
+        # a chain whose own target day has just passed does change its page (0.7.48: Zano's testnet week ended on 28 December)
+        steps = json.loads((root / 'data/steps.json').read_text(encoding='utf-8'))
+        ends = {str(x['id'] if isinstance(x, dict) and 'id' in x else k) for box in steps.values() if isinstance(box, dict) for k, x in box.items() if isinstance(x, dict)
+                for t in x.get('targets', []) if min(day, recorded) <= t.get('date', '') < nxt and len(t['date']) == 10}
+        due = {f'{lang}chains/{c}/' for c in ends for lang in ('', 'zh/')}
+        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in {'', 'zh/', 'changes/', 'zh/changes/'} | due}, {})
         # one chain's sentence changes: only pages that show it move
         h = root / 'data/holders.json'
         d = json.loads(h.read_text(encoding='utf-8'))
