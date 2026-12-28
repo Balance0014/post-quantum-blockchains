@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-27",
+ "checked_on": "2026-12-28",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8425": "Draft",
@@ -158,6 +158,7 @@
   "https://github.com/dashpay/dash/pull/8419": "merged|ready|feat: add SLH-DSA-SHA2-128s (FIPS 205) from the slhdsa-c subtree",
   "https://github.com/dashpay/dash/pull/8420": "merged|ready|feat: script trees and signature message of post-quantum outputs (partial bitcoin#19953, bitcoin#27122, bitcoin#26934)",
   "https://github.com/dashpay/dash/pull/8421": "merged|ready|feat(consensus): leaf scripts of post-quantum outputs (partial bitcoin#19953, bitcoin#22428, bitcoin#24217)",
+  "https://github.com/dashpay/dash/pull/8555": "merged|ready|feat: DIP-0018 addresses for post-quantum outputs, refused by the wallet until their spend rule exists",
   "https://github.com/dashpay/dashwallet-ios/pull/1700": "merged|ready|feat(wallet): pay post-quantum Platform addresses from protocol 16",
   "https://github.com/dashpay/dashwallet-ios/pull/1707": "merged|ready|feat(wallet): spend from the wallet's own post-quantum Platform addresses",
   "https://github.com/dashpay/dashwallet-ios/pull/1708": "merged|ready|feat(wallet): receive on the wallet's own post-quantum Platform addresses from protocol 16",
@@ -354,7 +355,7 @@
   "https://github.com/ton-blockchain/mytonctrl/releases/tag/v2.21.0": "2026-12-21T12:11:00Z|published|release|v2.21.0",
   "https://github.com/ton-blockchain/ton/pull/2671": "open|ready|TVM: add MLDSA44_CHKSIGNU",
   "https://github.com/tron-nile-testnet/nile-testnet/pull/105": "open|ready|feat(proposal): add ECDSA signature ban proposal",
-  "https://github.com/tron-nile-testnet/nile-testnet/pull/106": "open|ready|feat(crypto): add ML-DSA-65 with four verification modes",
+  "https://github.com/tron-nile-testnet/nile-testnet/pull/106": "open|ready|feat(crypto): add ML-DSA-65 with a shared native and TVM switch",
   "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1": "2026-06-30T09:03:46Z|published|release|GreatVoyage-Nile-v4.8.2-PQ1-build1",
   "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.3-PQ1-build1": "2026-12-07T10:41:50Z|published|release|GreatVoyage-Nile-v4.8.3-PQ1-build1(Antisthenes)",
   "https://github.com/tronprotocol/java-tron/issues/6793": "closed|completed|[Feature] TRON Post-Quantum Signature Migration",
@@ -402,6 +403,7 @@
   "https://scan.cellframe.net/": "2026-12-25",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
+  "https://voyager.online/": "2026-12-28",
   "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }
