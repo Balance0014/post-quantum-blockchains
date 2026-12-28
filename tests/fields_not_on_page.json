@@ -1,5 +1,5 @@
 {
- "about": "Fields of data/chains.json and data/holders.json with a text for readers that a chain page does not show, with the number of times and the reason (tests/test_fields_on_page.py). Whoever takes a field off the page adds it here in the same change.",
+ "about": "Fields of data/chains.json and data/holders.json with a text for readers that a chain page does not show, with the number of times (`missing`) or, for a field that moves by itself, the largest share of its entries (`share`), and the reason (tests/test_fields_on_page.py). Whoever takes a field off the page adds it here in the same change.",
  "fields": {
   "chains.algo_label": {
    "missing": 11,
@@ -18,8 +18,8 @@
    "why": "The page says the same in the steps of \"Where it stands\", each with its own date and source."
   },
   "chains.checks[].status": {
-   "missing": 100,
-   "why": "A one-line state of a check of ours; the entry itself, with what we read and where, is in the progress list."
+   "share": 0.8,
+   "why": "A one-line state of a check of ours; the entry itself, with what we read and where, is in the progress list. Moves: a short state such as \"Running\" can match the network state of the day (Asentum, 28 December 2026)."
   },
   "chains.code.note": {
    "missing": 12,
@@ -58,8 +58,8 @@
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.latest_step.news": {
-   "missing": 150,
-   "why": "The sentence of a call to holders; the page has the call itself, with who said it and when. It is also in the pictures to share for the first 7 days, so the count grows with the calendar and has no limit here."
+   "share": 0.1,
+   "why": "The sentence of a call to holders; the page has the call itself, with who said it and when. Moves: it is also in the pictures to share for the first 7 days."
   },
   "chains.listing.note": {
    "missing": 11,
@@ -70,12 +70,12 @@
    "why": "One sentence for several chains that did the same on one day; it is used on the Updates page."
   },
   "chains.milestones[].news": {
-   "missing": 3000,
-   "why": "The entry stands in the page in its longer form, or as a call to holders. It is also in the pictures to share for the first 7 days, so the count grows with the calendar and has no limit here."
+   "share": 0.1,
+   "why": "The entry stands in the page in its longer form, or as a call to holders. Moves: it is also in the pictures to share for the first 7 days."
   },
   "chains.milestones[].status": {
-   "missing": 55,
-   "why": "The state is left out where the entry is the step the chain has reached, or a later entry took its place."
+   "share": 0.2,
+   "why": "The state is left out where the entry is the step the chain has reached, or a later entry took its place. Moves: a short state such as \"Running\" can match the network state of the day."
   },
   "chains.network.no_probe_reason": {
    "missing": 1,
@@ -88,6 +88,10 @@
   "chains.pq_mainnet_since.event": {
    "missing": 44,
    "why": "The page has the day in the step reached, and the event in the progress list."
+  },
+  "chains.recent_work": {
+   "share": 1,
+   "why": "What the team shipped lately. Moves: shown for 45 days, then not at all (recent_work in scripts/build_site.py)."
   },
   "chains.scheme_label.slhdsa": {
    "missing": 1,
@@ -106,8 +110,8 @@
    "why": "The text of a link to the method page."
   },
   "chains.x_talk[].relation": {
-   "missing": 5000,
-   "why": "Who posted; the page shows the account and its name in one form for all chains. One more with every post, so there is no limit here."
+   "share": 0.9,
+   "why": "Who posted; the page shows the account and its name in one form for all chains. Moves: every post adds one."
   },
   "holders.action": {
    "missing": 140,
