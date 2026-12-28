@@ -75,6 +75,16 @@ class AnswerPages(unittest.TestCase):
         self.assertIsNotNone(m, f'section {sec}')
         return re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
 
+    def test_the_plain_list_is_the_sitemap(self):
+        raw = (self.site / 'pages.txt').read_bytes()
+        self.assertFalse(raw.startswith(b'\xef\xbb\xbf'), 'plain UTF-8, nothing before the first address')
+        got = raw.decode('utf-8').splitlines()
+        self.assertEqual(got, re.findall(r'<loc>([^<]+)</loc>', self.sitemap), 'the same pages, one address a line')
+        self.assertEqual(len(got), len(set(got)))
+        self.assertGreater(len(got), 200)
+        self.assertNotRegex('\n'.join(got), r'-vs-|/designers/[^/\s]+/|/view/', 'no page about one person or one pair')
+        self.assertNotIn('pages.txt', (self.site / 'robots.txt').read_text(encoding='utf-8'))
+
     def test_head_sitemap_and_links(self):
         home = {lang: self.page(pre, '') for lang, pre in LANGS}
         for slug in SLUGS:
