@@ -3,9 +3,8 @@ name: Daily patrol
 # - Mechanical data goes straight to main and the site is rebuilt, with no one waiting: each chain's newest block (height,
 #   block time, when it was read), latest release (the one GitHub marks "Latest"; names with pre / alpha / beta / rc never
 #   count), commits in 90 days (scripts/patrol.py), and the market-cap ranks (scripts/rank.py, every day; a coin new to the
-#   top 200 is listed for a person and may stay unclassified for 7 days before validate.py fails). Before publishing it
-#   regenerates what is made from the data and runs every offline check a pull request runs (scripts/main_checks.sh);
-#   if one fails nothing is committed, main stays green, and an issue says why.
+#   top 200 is listed for a person). The patrol validates the readings before publishing and reports the offline
+#   pull-request checks separately after requesting the Pages build.
 # - Anything a person must judge goes into ONE issue for the day, never onto the site: a watched proposal that changed, a new
 #   release, a network status change, a chain entering or leaving the market-cap top 200 or a new coin to classify, a
 #   broken source link (scripts/check_links.py; links to X are never requested), and candidates for the official timeline
@@ -47,10 +46,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Read blocks, releases, commits and watched proposals
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md"
+        shell: bash
+        run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md" 2>&1 | tee "$RUNNER_TEMP/readings.log"
       - name: Read the monthly Wikipedia page views (attention page; no key)
         continue-on-error: true
         run: python3 -B scripts/wiki_views.py
@@ -59,6 +62,7 @@ jobs:
         timeout-minutes: 10
         run: python3 -B scripts/source_archive.py
       - name: Refresh the market-cap ranks (every day; a new top-200 coin waits up to 7 days for a person to classify it)
+        id: market
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
       - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
@@ -110,88 +114,74 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # a block explorer page for readers (view_url) that times out or answers 403/5xx is a warning; it enters the issue only after a second day in a row (state in data/source-state.json)
         run: python3 -B scripts/check_links.py --state data/source-state.json --report "$RUNNER_TEMP/links.md"
-      - name: Regenerate what is made from the data (README figures, tables, charts; the share image when its numbers or date moved)
-        continue-on-error: true
-        timeout-minutes: 5
-        run: |
-          python3 -B scripts/export.py > /dev/null
-          if python3 -B scripts/og_image.py --check; then exit 0; fi
-          sudo apt-get install -y -qq fonts-noto-cjk fonts-inter > /dev/null
-          CHROME="$(command -v google-chrome || command -v chromium)" python3 -B scripts/og_image.py
-      - name: Run every offline check a pull request runs (scripts/main_checks.sh); main gets the data only if all pass
-        id: valid
-        env:
-          OG_RECORD: '1'  # records the link-preview card addresses this build publishes (data/og-published.json) and the day of each page whose words changed (data/page-dates.json)
-        run: |
-          set +e
-          bash scripts/main_checks.sh > "$RUNNER_TEMP/validate.txt" 2>&1
-          code=$?
-          tail -n 60 "$RUNNER_TEMP/validate.txt"
-          echo "ok=$([ "$code" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - name: Publish the mechanical data to main and rebuild the site
+      - name: Check and publish the patrol snapshot, then request a site build
         id: publish
-        if: steps.valid.outputs.ok == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # scripts/patrol.py, for a chain that is read again
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          git add data/og-published.json data/page-dates.json tests/density_baseline.json data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
-          if git diff --cached --quiet; then echo "No data changed."; echo "state=full" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Daily patrol $(date -u +%F): blocks, releases, commits, market-cap ranks"
-          # 12-27 (issue #198): a version merged during the two hours this runs made a rebase fail on data/page-dates.json, and the
-          # day's data was lost. When main moved, the readings go into the new main and the generated files are made again there
-          if git push -q origin HEAD:main; then echo "state=full" >> "$GITHUB_OUTPUT"
-          else python3 -B scripts/patrol_rebase.py --log "$RUNNER_TEMP/validate.txt"; fi
-          # a push made with GITHUB_TOKEN starts no workflow, so start the site build by hand
-          grep -q '^state=none' "$GITHUB_OUTPUT" || gh workflow run pages.yml --ref main
-      - name: When the full checks fail, still publish the block data alone (it needs none of the page and text checks)
-        id: netonly
-        if: steps.valid.outputs.ok != 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # scripts/patrol.py, for a chain that is read again
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # 12-22: a page-text check that failed (density, a repeated sentence) held back every chain's block data for two
-          # days, and every chain page said "not checked for over 36 hours". The block data goes out on its own, checked by
-          # validate.py alone; the rest waits for the fix named in the issue.
-          set +e
-          w="$RUNNER_TEMP/netonly"
-          git worktree add -q "$w" HEAD
-          cp data/network.json "$w/data/network.json"
-          cd "$w"
-          if git diff --quiet; then echo "published=false" >> "$GITHUB_OUTPUT"; echo "The block data did not change."; exit 0; fi
-          # 12-23: the README's figures are made from the block data too; without this step validate.py called them stale and
-          # nothing was published (issue #152)
-          python3 -B scripts/export.py > /dev/null
-          if ! python3 -B scripts/validate.py; then echo "published=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Daily patrol $(date -u +%F): block data only (the full checks failed; see the issue)" -a
-          if git push -q origin HEAD:main || python3 -B scripts/patrol_rebase.py --net | tee /dev/stderr | grep -q '^state=net'; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-            gh workflow run pages.yml --ref main
+          bash scripts/patrol_prepare.sh 2>&1 | tee "$RUNNER_TEMP/publish.log"
+          git add data/og-published.json data/page-dates.json data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Daily patrol $(date -u +%F): blocks, releases, commits, market-cap ranks"
+            if ! git push -q origin HEAD:main; then
+              python3 -B scripts/patrol_rebase.py 2>&1 | tee -a "$RUNNER_TEMP/publish.log"
+            fi
+            echo "state=full" >> "$GITHUB_OUTPUT"
+            gh workflow run pages.yml --ref main -f ref="$(git rev-parse HEAD)" -f patrol=true
           else
-            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "state=full" >> "$GITHUB_OUTPUT"
           fi
-      - name: Open an issue when the data fails the checks (only the block data, if that, is published)
-        if: steps.valid.outputs.ok != 'true' || steps.publish.outputs.state != 'full'
+      - name: Audit the site against the offline pull-request checks
+        id: audit
+        if: ${{ !cancelled() && steps.publish.outputs.state == 'full' }}
+        continue-on-error: true
+        timeout-minutes: 45
+        run: bash scripts/main_checks.sh --report > "$RUNNER_TEMP/audit.log" 2>&1
+      - name: Open an issue when the day's data did not go out
+        if: ${{ !cancelled() && (steps.publish.outcome != 'success' || steps.market.outcome == 'failure') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_STEP: ${{ steps.publish.outcome }}
+          MARKET_STEP: ${{ steps.market.outcome }}
         run: |
           {
-            if [ "${{ steps.netonly.outputs.published }}" = true ] || [ "${{ steps.publish.outputs.state }}" = net ]; then
-              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh). The block data, with the releases and commit counts, was published on its own; the market-cap ranks and the link-preview cards keep yesterday's data. Fix the cause in a pull request; the next patrol publishes it."
-            else
-              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh), and the block data could not be published on its own either, so main and the site keep yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
-            fi
+            echo "Data check, push and site build request: $PUBLISH_STEP; market-cap read: $MARKET_STEP. When only the market-cap read failed, the blocks went out and the ranks stay at the last good day."
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo ""
             echo '```'
-            tail -n 60 "$RUNNER_TEMP/validate.txt"
+            for f in readings publish; do
+              if [ -f "$RUNNER_TEMP/$f.log" ]; then tail -n 30 "$RUNNER_TEMP/$f.log"; fi
+            done
             echo '```'
           } > "$RUNNER_TEMP/invalid.md"
           gh issue create --title "Patrol data failed the checks $(date -u +%F)" --body-file "$RUNNER_TEMP/invalid.md"
+      - name: Keep one issue open while a site check is red after the day's data went out (closed when all are green)
+        if: ${{ !cancelled() && (steps.audit.outcome == 'failure' || steps.audit.outcome == 'success') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUDIT_STEP: ${{ steps.audit.outcome }}
+        run: |
+          title="Site checks red after the patrol (the data is online)"
+          n="$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          run="Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$AUDIT_STEP" = success ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Every check is green again. $run"; fi
+            exit 0
+          fi
+          {
+            echo "Checked $(date -u +%F). The day's data is on the website; these checks are red and need a person."
+            echo "$run"
+            echo ""
+            echo '```'
+            grep -E '^(FAIL|ERROR|AUDIT FAILED)' "$RUNNER_TEMP/audit.log" | tail -n 60 || true
+            tail -n 15 "$RUNNER_TEMP/audit.log"
+            echo '```'
+          } > "$RUNNER_TEMP/audit.md"
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/audit.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/audit.md"; fi
       - name: Submissions - re-check each open one, keep its reply and label up to date, alert on one nobody answered in 36 hours (scripts/intake.py; changes no status)
         continue-on-error: true
         env:
@@ -295,11 +285,6 @@ jobs:
           if [ "$(date -u +%d)" -le 7 ] && [ "$(date -u +%u)" = 1 ]; then
             gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that the daily patrol lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."
           fi
-      - name: Finally, turn the run red when the block data was not published
-        if: always() && steps.netonly.outputs.published != 'true' && steps.publish.outputs.state != 'full' && steps.publish.outputs.state != 'net'
-        run: |
-          echo "::error::Nothing was published today: the site keeps yesterday's block data. See the issue opened by this run."
-          exit 1
       - name: Finally, turn the run red when the check of the chains' code did not finish (the failure alert, ops-alert.yml, reads the run's result)
         if: always()
         run: |

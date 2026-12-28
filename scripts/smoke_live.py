@@ -226,7 +226,7 @@ def main():
         print(f"{'ok  ' if hours <= NET_MAX_HOURS else 'FAIL'} network data checked {at:%Y-%m-%d %H:%M} UTC ({hours:.0f} h ago)")
         if hours > NET_MAX_HOURS:
             problems.append(f'data/network.json was last checked {hours:.0f} hours ago (limit {NET_MAX_HOURS}): the daily patrol has not published; '
-                            'see the Daily patrol runs and any "Patrol data failed validation" issue')
+                            'see the Daily patrol runs and any "Patrol data failed the checks" issue')
     except (ValueError, KeyError, TypeError):
         problems.append(f'data/network.json answered {code} without a readable checked_at_utc')
     if args.version:

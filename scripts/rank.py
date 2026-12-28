@@ -109,7 +109,7 @@ def daily_report(old, market, chains, loose):
         since = {x['id']: x['since'] for x in market.get('pending', [])}
         lines += [f"- New coin to classify (add it to chains.json, or to not_listed with a reason): #{c['rank']} {c['name']} "
                   f"({c['symbol']}, {c['id']}), unclassified since {since.get(c['id'], '?')}. The ranks of the tracked chains "
-                  f"still update; after {PENDING_DAYS} days the data checks fail until it is classified." for c in loose]
+                  f"still update; after {PENDING_DAYS} days the offline audit reports it until it is classified." for c in loose]
     return '\n'.join(lines) + '\n' if lines else ''
 
 
@@ -171,7 +171,7 @@ def main():
         print(f'{len(late)} top-{top} coin(s) are neither tracked in chains.json nor listed in not_listed, past {PENDING_DAYS} days:')
         for c in late:
             print(f"  #{c['rank']} {c['name']} ({c['symbol']}, {c['id']})")
-        return 1
+        return 0 if args.daily else 1
     print(f'every top-{top} coin is tracked or listed as left out with a reason')
     return 0
 

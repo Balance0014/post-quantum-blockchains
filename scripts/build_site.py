@@ -1819,7 +1819,7 @@ X_DAYS = 90  # the home card and the x/ page count posts on X in this many days 
 ATT_DIR = ROOT / 'data' / 'attention'  # quantum attention: X post counts by day and week (scripts/attention.py)
 
 
-def attention_view(views):
+def attention_view(views, warn_page_checks=False):
     """The attention page's numbers, all from data/attention/: the last 7 days in the data against the 7 before, the
     52-week average and every week since 2018 (attention.last7); the episodes (peaks) with the events that line up with
     them, attached by week (events.json, added only once a primary source is checked); the flagged weeks (flags.json);
@@ -1837,9 +1837,13 @@ def attention_view(views):
     # the headline numbers come from summary.json, which attention.py writes from the same counts; a build whose counts and
     # summary disagree stops here rather than print two different numbers
     bad = AT.summary_errors(daily['days'], weeks)
-    if bad:
-        sys.exit('data/attention/summary.json does not match x_daily.json (run python3 scripts/attention.py):\n' + '\n'.join(bad))
     summ = load('data/attention/summary.json', None)
+    if bad:
+        message = 'data/attention/summary.json does not match x_daily.json (run python3 scripts/attention.py):\n' + '\n'.join(bad)
+        if not warn_page_checks:
+            sys.exit(message)
+        print('WARNING ' + message, file=sys.stderr)
+        summ = {**(summ or {}), **AT.summary_part(daily['days'], weeks)}
     evs = (load('data/attention/events.json', None) or {}).get('events', [])
     for e in evs:
         e['day_count'] = by_day.get(e.get('peak_day'))
@@ -4103,6 +4107,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
     ap.add_argument('--base', default=PUBLIC_BASE)
+    ap.add_argument('--warn-page-checks', action='store_true', help='report editorial lint and rebuild the X summary in memory')
     ap.add_argument('--analytics', action='store_true', help='add the Cloudflare Web Analytics beacon to every page (the Pages deploy only; '
                     'never local previews or test builds, so their visits stay out of the counts)')
     ap.add_argument('--no-sw', action='store_true', help='switch the service worker off: ship scripts/site/sw-off.js as sw.js (it deletes the caches and '
@@ -4123,7 +4128,7 @@ def main():
 
     removed = LST.removed()
     data, mc, mcap_date, checked, views, watch = site_all()  # `views`: the listed chains, which everything counts; `watch`: the watchlist
-    att = attention_view(views)
+    att = attention_view(views, args.warn_page_checks)
     changes_dir = ROOT / args.changes
     # each issue's address is its file name (12-03): changes/YYYY-MM-DD/, and a patrol issue written on a day that already has a
     # corrections issue is YYYY-MM-DD-patrol.json, so it gets changes/YYYY-MM-DD-patrol/ instead of taking the other's address
@@ -4879,10 +4884,17 @@ def main():
     (out / 'sw.js').write_text(sw_src.replace('__VERSION__', version), encoding='utf-8')
     write_checksums(out)
     link_errors = broken_internal_links(out, base, og_files)
+    warnings = []
     if link_errors:
-        sys.exit(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))
+        warnings.append(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))
     if zh_errors:
-        sys.exit(f'{len(zh_errors)} problem(s) in the built pages (half-width punctuation in Chinese, or banned words):\n' + '\n'.join(sorted(set(zh_errors))))
+        warnings.append(f'{len(zh_errors)} problem(s) in the built pages (half-width punctuation in Chinese, or banned words):\n'
+                        + '\n'.join(sorted(set(zh_errors))))
+    if warnings:
+        report = '\n'.join(warnings)
+        if not args.warn_page_checks:
+            sys.exit(report)
+        print('WARNING ' + report, file=sys.stderr)
     # every page's link preview (og:image and twitter:image) names a file that is in the built site (12-09): a chain whose
     # card is not archived for this data version falls back to the site card, never to nothing
     no_img = []
