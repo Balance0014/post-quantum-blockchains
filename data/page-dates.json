@@ -1,7 +1,7 @@
 {
  "about": "For each page in the sitemap: the day its own words last changed, and a signature of those words. Written by scripts/page_dates.py --record; the sitemap reads its lastmod here.",
  "pages": {
-  "": ["2026-12-28", "395dd51dc52c9004"],
+  "": ["2026-12-28", "2c297749ccde9834"],
   "about/": ["2026-12-26", "5cc89945a9c1e654"],
   "attention/": ["2026-12-28", "582b2bdd7f51adb0"],
   "chains/abelian/": ["2026-12-27", "67314573b9deaeba"],
@@ -149,7 +149,7 @@
   "questions/": ["2026-12-27", "8dbe971beb349fca"],
   "verify/": ["2026-12-28", "ede55958b974d0cb"],
   "x/": ["2026-12-28", "75920b98c241a00f"],
-  "zh/": ["2026-12-28", "834cbe0a0668a047"],
+  "zh/": ["2026-12-28", "1f9f70789ee9a784"],
   "zh/about/": ["2026-12-26", "0140664708ac2282"],
   "zh/attention/": ["2026-12-28", "ae2c2e087d086f74"],
   "zh/chains/abelian/": ["2026-12-27", "deddbc35d1fd1a6b"],
