@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "title": {
+  "en": "Newer Bitcoin figure, and a source link that opens",
+  "zh": "比特币换成新数，KVANTA5 换成打得开的出处"
+ },
+ "about": "The exposed-coins figure was read on Glassnode's own page. The research note and the letter from two US House committees were read in full; the letter is on the official timeline. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "newer figure for exposed coins",
+    "zh": "已暴露的币换成新数"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins with a visible public key: 5.45 million BTC (27.1%) on 27 December 2026. The page showed 6.04 million (30.2%), from Glassnode's May 2026 study. Glassnode can revise past figures, so the two are not a like-for-like change.",
+     "zh": "公钥已公开的币：2026-12-27 是 545 万枚（27.1%）。原来写 604 万枚（30.2%），出自 Glassnode 2026 年 5 月的研究。Glassnode 可能会修订以前的数，两个数不能直接相减当成变化。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 22 December 2026: Anthropic's research note on the first version of the ten developers' design.",
+     "zh": "补上 2026-12-22：Anthropic 的研究笔记，审的是十位开发者设计的第一版。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "source link that opens",
+    "zh": "换成打得开的出处"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Block 1 now links to the project's own explorer. The address used before answered with an error. The date is unchanged.",
+     "zh": "第 1 个区块的出处换成项目自己的区块浏览器，原来的网址打不开。日期没有变。"
+    }
+   ]
+  }
+ ]
+}
