@@ -142,7 +142,7 @@
   "method/": ["2026-12-28", "660855820e1c7a94"],
   "milestones/": ["2026-12-28", "bb1fa897d0ed82f6"],
   "ml-dsa/": ["2026-12-28", "e5a1187296a2066e"],
-  "official/": ["2026-12-28", "26dc4a5251d95606"],
+  "official/": ["2026-12-28", "898a29780d4ceb4c"],
   "quantum-address-check/": ["2026-12-28", "363cf40f24c15b29"],
   "quantum-resistant-blockchains/": ["2026-12-28", "7c0234fb45193102"],
   "quantum-resistant-privacy-coins/": ["2026-12-27", "bc990805ddd00f7b"],
@@ -291,12 +291,12 @@
   "zh/method/": ["2026-12-28", "1f9bfb7d7e096ad3"],
   "zh/milestones/": ["2026-12-28", "8c6ef5566ab7a2ce"],
   "zh/ml-dsa/": ["2026-12-28", "a076ca2727a4268b"],
-  "zh/official/": ["2026-12-28", "788a94b31743d33e"],
+  "zh/official/": ["2026-12-28", "4dea1ba36c1853ce"],
   "zh/quantum-address-check/": ["2026-12-28", "f21a15c317c3f344"],
   "zh/quantum-resistant-blockchains/": ["2026-12-28", "39afdc3a8b28bd9d"],
   "zh/quantum-resistant-privacy-coins/": ["2026-12-27", "9155bbd52c515c62"],
   "zh/quantum-threat/": ["2026-12-28", "54bbd75c802a4a68"],
-  "zh/questions/": ["2026-12-28", "d70b01437018adfd"],
+  "zh/questions/": ["2026-12-28", "61e7f15a75ba18cd"],
   "zh/verify/": ["2026-12-28", "d670c46dd039ee2a"],
   "zh/x/": ["2026-12-28", "62373c0fafd7097b"]
  }

@@ -24080,7 +24080,10 @@
      "news": {
       "en": "Mantle published a plan: the signers who control contract upgrades move to quantum-resistant keys in four steps; no dates.",
       "zh": "Mantle 发布计划：控制合约升级的签名者分四步换成抗量子密钥；没有给出日期。"
-     }
+     },
+     "extra_sources": [
+      "https://x.com/Mantle_Official/status/2132815470982210035"
+     ]
     }
    ],
    "unverified": [],
@@ -31030,7 +31033,10 @@
      "news": {
       "en": "Flare published a plan for quantum-resistant signature checks and hybrid accounts, targeted for Q2 2027; nothing live.",
       "zh": "Flare 发布抗量子签名验证和混合账户的计划，目标 2027 年第二季度；目前都未上线。"
-     }
+     },
+     "extra_sources": [
+      "https://x.com/FlareNetworks/status/2132545715960459575"
+     ]
     }
    ],
    "unverified": [],

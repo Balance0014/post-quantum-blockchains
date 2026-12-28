@@ -120,7 +120,7 @@
     {
      "p": {
       "en": "Addresses alone do not show that they come from one phrase. A large quantum computer could work out the private key behind one exposed public key, but child keys are made with a hash, so that key does not lead back to the phrase. The exception, stated in BIP-32: with the extended public key (xpub) and one ordinary child private key, every key in that branch can be derived.",
-      "zh": "光凭地址，看不出它们来自同一套助记词。量子计算机能从已公开的公钥算出那一个地址的私钥，但子密钥是用哈希算出来的，不能靠它倒推助记词。例外：扩展公钥（xpub）也泄露了，再加上其中一个普通子私钥，就能算出这一支下面的全部密钥（BIP-32 写明）。"
+      "zh": "光凭地址，看不出它们来自同一套助记词。足够大的量子计算机能从已公开的公钥算出那一个地址的私钥，但子密钥是用哈希算出来的，不能靠它倒推助记词。例外：扩展公钥（xpub）也泄露了，再加上其中一个普通子私钥，就能算出这一支下面的全部密钥（BIP-32 写明）。"
      },
      "faq": true
     },
