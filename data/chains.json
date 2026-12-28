@@ -509,6 +509,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-27",
+     "who": "Jeremy Rubin",
+     "relation": {
+      "en": "Bitcoin developer, author of BIP 119",
+      "zh": "比特币开发者，BIP 119 作者"
+     },
+     "role": "researcher",
+     "type": "proposal",
+     "summary": {
+      "en": "Releases RegScript, an alpha redesign of Bitcoin Script: wallets could add new signature schemes, SLH-DSA among them, without a further consensus upgrade. Bitcoin would first have to activate RegScript itself.",
+      "zh": "发布 RegScript（alpha 版），重新设计比特币脚本：钱包以后可以自己加新的签名方案，包括 SLH-DSA，不用每次再改共识。前提是比特币先启用 RegScript 本身。"
+     },
+     "url": "https://x.com/JeremyRubin/status/2137243894882406465",
+     "checked": "2026-12-28"
+    },
+    {
      "date": "2026-12-23",
      "who": "Adam Back",
      "relation": {
@@ -2705,6 +2721,22 @@
    ],
    "last_reviewed": "2026-12-27",
    "x_talk": [
+    {
+     "date": "2026-12-27",
+     "who": "BNB Chain",
+     "relation": {
+      "en": "Official BNB Chain account",
+      "zh": "BNB Chain 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says that with the Hooke mainnet upgrade BSC will support opt-in post-quantum signatures, while existing wallets and transactions keep working as usual. No activation day is named.",
+      "zh": "称 Hooke 升级上主网后，BSC 会支持自愿选用的抗量子签名，现有钱包和交易照常使用；没说哪天启用。"
+     },
+     "url": "https://x.com/BNBCHAIN/status/2137247180691853487",
+     "checked": "2026-12-28"
+    },
     {
      "date": "2026-12-26",
      "who": "BNB Chain",
@@ -24702,6 +24734,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-27",
+     "who": "Injective",
+     "relation": {
+      "en": "Official Injective account",
+      "zh": "Injective 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says the vote on launching the Frontier testnet has passed, and that releasing this first public post-quantum testnet comes next; it gives no date.",
+      "zh": "称启动 Frontier 测试网的投票已通过，下一步是正式发布这个抗量子测试网，时间没说。"
+     },
+     "url": "https://x.com/injective/status/2137229300999069881",
+     "checked": "2026-12-28"
+    },
     {
      "date": "2026-12-24",
      "who": "Injective",

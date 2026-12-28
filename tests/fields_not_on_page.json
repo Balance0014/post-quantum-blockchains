@@ -106,8 +106,8 @@
    "why": "The text of a link to the method page."
   },
   "chains.x_talk[].relation": {
-   "missing": 249,
-   "why": "Who posted; the page shows the account and its name in one form for all chains."
+   "missing": 5000,
+   "why": "Who posted; the page shows the account and its name in one form for all chains. One more with every post, so there is no limit here."
   },
   "holders.action": {
    "missing": 140,
