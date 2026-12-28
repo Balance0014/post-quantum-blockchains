@@ -482,6 +482,28 @@
      }
     },
     {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "primary",
+     "name": "Anthropic publishes research notes, by its AI model Claude, on the ten developers' first design, which still had the Tripwire rule dropped on 17 December. They report no break of SHRINCS and suggest rules for backups, contracts and signing devices. The repository calls its contents rough notes.",
+     "zh": "Anthropic 公开一份研究笔记，由它的 AI 模型 Claude 写成，审的是十位开发者的第一版设计，当时还带着 12 月 17 日已去掉的 Tripwire 规则。笔记没有说 SHRINCS 被攻破，对备用密钥、合约和签名设备提了规则建议。代码库写明这些是粗略的笔记。",
+     "status": {
+      "en": "Research note; Bitcoin unchanged",
+      "zh": "研究笔记；比特币没有变"
+     },
+     "source_url": "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/README.md",
+     "extra_sources": [
+      "https://github.com/anthropics/crypto-notes/blob/main/README.md"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "AI research notes on an early Bitcoin quantum-resistant design suggest rules and report no break; the design had already been revised.",
+      "zh": "一份 AI 写的研究笔记审了比特币抗量子设计的早期版本，提了规则建议，没有说被攻破；那份设计此前已经改版。"
+     }
+    },
+    {
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
@@ -867,13 +889,13 @@
     "date": "2026-04-14"
    },
    "exposure": {
-    "figure": "6.04 million BTC (30.2% of issued supply)",
-    "figure_zh": "604 万枚 BTC（占已发行量的 30.2%）",
-    "en": "Bitcoin in outputs whose public key is already visible on chain. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30). In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets (Glassnode).",
-    "zh": "指公钥已在链上公开的那些输出里的比特币。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包（Glassnode）。",
+    "figure": "5.45 million BTC (27.1% of issued supply)",
+    "figure_zh": "545 万枚 BTC（占已发行量的 27.1%）",
+    "en": "Bitcoin in outputs whose public key is already visible on chain, on 27 December 2026. That is 1.78 million BTC less than 30 days earlier, the largest 30-day drop on record (Glassnode). Glassnode can revise past figures. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30).",
+    "zh": "指 2026-12-27 公钥已在链上公开的那些输出里的比特币，比 30 天前少 178 万枚，是有记录以来最大的 30 天降幅（Glassnode）。Glassnode 可能会修订以前的数。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。",
     "publisher": "Glassnode",
-    "date": "2026-05-20",
-    "source_url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+    "date": "2026-12-27",
+    "source_url": "https://quantum.glassnode.com/",
     "grade": "primary",
     "explain": {
      "en": "Exposed public key: visible on chain. Always for old P2PK and for Taproot (P2TR) outputs; for P2PKH, P2WPKH and P2SH only once the address has sent coins. Until then only a hash of the key is visible.",
@@ -893,8 +915,11 @@
      "url": "https://delvingbitcoin.org/t/2158"
     },
     {
-     "label": "Glassnode, The Week Onchain, week 49, 2026: 341,000 BTC moved off exposed addresses",
-     "url": "https://research.glassnode.com/the-week-onchain-week-49-2026/"
+     "label": {
+      "en": "Glassnode: how it measures exposed bitcoin (May 2026)",
+      "zh": "Glassnode：已暴露的比特币怎么算（2026 年 5 月）"
+     },
+     "url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/"
     }
    ],
    "basis_cite": {
@@ -39471,7 +39496,7 @@
      "en": "Block 1 of the mainnet, mined 2026-06-02 02:39:19 UTC. The genesis block fixed in the node code is dated 2026-05-29.",
      "zh": "主网第 1 个区块，2026-06-02 02:39:19 UTC 挖出。节点代码里写定的创世区块日期是 2026-05-29。"
     },
-    "source_url": "https://api.kvanta5.live/block/1",
+    "source_url": "https://kvanta5.org/explorer/api/block/1",
     "grade": "primary"
    },
    "algo": {
@@ -39610,8 +39635,8 @@
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp",
-    "https://api.kvanta5.live/block/1",
-    "https://api.kvanta5.live/block/225033",
+    "https://kvanta5.org/explorer/api/block/1",
+    "https://kvanta5.org/explorer/api/block/225033",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/devfund.h",
     "https://kvanta5.org/"
    ],

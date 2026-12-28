@@ -428,7 +428,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await drawn(page);
     const bad = await page.evaluate(() => {
       const seg = new Intl.Segmenter('zh', { granularity: 'word' }), out = [];
-      for (const t of ['暂无抗量子签名方案', '余额最大的 1,000 个账户里有 2,050 万枚 ETH', '604 万枚 BTC（占已发行量的 30.2%）', '20.5 million ETH in the 1,000 largest accounts', '6.04 million BTC (30.2% of issued supply)',
+      for (const t of ['暂无抗量子签名方案', '余额最大的 1,000 个账户里有 2,050 万枚 ETH', '545 万枚 BTC（占已发行量的 27.1%）', '20.5 million ETH in the 1,000 largest accounts', '5.45 million BTC (27.1% of issued supply)',
         'Basis: no post-quantum signature on mainnet (stage 2)', '依据：主网没有抗量子签名（阶段 2）', 'Bitcoin · Stage 2 · Proposal',
         'CIP-0206 runs on a public testnet; see #113, BIP-360, BIP 360 and ML-DSA-65 in data v0.7.5', 'CIP-0206 在公开测试网上运行，见 #113、BIP-360 和 ML-DSA-65，数据版本 v0.7.5']) {
         const starts = new Set([...seg.segment(t)].map((g) => g.index));
