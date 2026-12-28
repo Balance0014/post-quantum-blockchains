@@ -2153,7 +2153,7 @@ let expanded = false, openY = 0; /* openY: where the "Show all" button sat on sc
 /* 0.7.31 (P215): the signature column names at most two, each with how far it is; two that are equally far share the word. The whole sentence is on the chain's page */
 function sigTags({ t, m }) {
   if (!t.length) return `<span class="na">${esc(L("tag_none"))}</span>`;
-  if (t.length === 2 && t[0][1] === t[1][1] && (t[0][0] + t[1][0]).length + (L("tag_role")[t[0][1]] || L("role_not_live")[t[0][1]]).length * (lang === "zh" ? 2 : 1) >= 30) { t = t.slice(0, 1); m += 1; } /* two long names wrap the tag onto a second line (0.7.50: leanSPHINCS and leanXMSS): the first, and one more in the count */
+  if (t.length === 2 && t[0][1] === t[1][1] && (t[0][0] + t[1][0]).length + (L("tag_role")[t[0][1]] || L("role_not_live")[t[0][1]]).length * (lang === "zh" ? 2 : 1) >= 28) { t = t.slice(0, 1); m += 1; } /* two long names wrap the tag onto a second line (0.7.50: leanSPHINCS and leanXMSS): the first, and one more in the count */
   const same = t.length === 2 && t[0][1] === t[1][1], rows = same ? [[`${t[0][0]}${lang === "zh" ? "、" : ", "}${t[1][0]}`, t[0][1]]] : t, word = (r) => L("tag_role")[r] || L("role_not_live")[r];
   const more = m ? ` <span class="tg-m" role="img" aria-label="${esc(L("tag_more")(m))}">+${m}</span>` : "";
   return `<div class="tags">${rows.map(([n, r], i) => `<span class="chip tg-${r}">${n ? `<b>${esc(n)}</b> · ` : ""}${esc(word(r))}${i === rows.length - 1 ? more : ""}</span>`).join(" ")}</div>`;
@@ -3496,6 +3496,7 @@ function initCheckList() {
   });
   /* left while typing: the list goes. A press on "Check" takes the focus first and draws the list after: that one must not go with it (0.7.42) */
   inp.addEventListener("blur", () => { clearTimeout(late); if (!held) late = setTimeout(close, 100); });
+  window.addEventListener("pagehide", close); /* a phone keeps the page as it was left: back from a coin, its list still lay open under the box (0.7.50) */
   const away = (e) => { if (held && !(e.target.closest && e.target.closest("#check"))) close(); };
   document.addEventListener("pointerup", away); document.addEventListener("focusin", away); /* pointerup: a finger that scrolls the page sends none */
   document.addEventListener("keydown", (e) => { if (held && e.key === "Escape") close(); });

@@ -422,8 +422,8 @@ test.describe('Data page', () => {
   test('a developer network is said to be a test network where the page first names it', async ({ page, u, lang }) => {
     for (const id of ['ethereum', 'conflux']) {
       await page.goto(u(`chains/${id}/`));
-      const first = (await page.locator('main').innerText()).split('\n').find((l) => (lang === 'zh' ? /开发网络/ : /developer network|development network/i).test(l));
-      expect(first, id).toContain(lang === 'zh' ? '（开发者用的测试网）' : '(a test network for developers)');
+      const first = (await page.locator('main').innerText()).split('\n').find((l) => (lang === 'zh' ? /开发网络/ : /devnet|net8888/i).test(l));
+      expect(first, id).toContain(lang === 'zh' ? '（开发者用的测试网）' : 'a test network for developers');
     }
   });
 
@@ -691,9 +691,13 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     // 0.7.40: two documents a day apart had two dots on one spot, and only one of them could be pressed
     const at = await page.locator('.of-n').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).filter((b) => b.width).map((b) => b.left + b.width / 2));
     expect(at.slice(1).filter((v, i) => v - at[i] < 3), 'no two dots on one spot').toEqual([]);
-    const n = (await pt.isVisible()) ? pt : page.locator('.of-axis .of-dy').last();
-    await n.scrollIntoViewIfNeeded();
-    await n.click();
+    if (await pt.isVisible()) for (const n of [page.locator('.of-n').nth(-2), pt]) { // 0.7.50: two dots 26 days apart lie partly on each other; the pointer takes the nearest one, so each opens its own
+      await n.scrollIntoViewIfNeeded();
+      const b = await n.boundingBox();
+      await page.mouse.move(b.x + b.width / 2 - 1, b.y + b.height / 2);
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      await expect(n).toHaveClass(/(^| )on( |$)/);
+    } else { const n = page.locator('.of-axis .of-dy').last(); await n.scrollIntoViewIfNeeded(); await n.click(); }
     await expect(page.locator('#of-panel a[href^="https://"]').first()).toBeVisible();
     await expect(page).toHaveURL(/official\/$/);
   });

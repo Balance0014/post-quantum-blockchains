@@ -498,6 +498,16 @@ def plain_word(t):
     return re.sub(r'\bopt-in\b', 'optional', t)
 
 
+def brief_goal(t, lang):
+    """The next step as a board row says it: what a plan still needs (a long note in brackets at its end, "requires an audit and a vote") stays on
+    the chain's page, the row says who set the date; a short note ("EIP-8141", "estimate") is kept (0.7.50: such notes had pushed the letters under a phone's size)."""
+    m = re.search(r'（([^（）]*)）$' if lang == 'zh' else r' \(([^()]*)\)$', t)
+    if not m:
+        return t
+    first = re.split('；' if lang == 'zh' else '; ', m[1])[0]
+    return t[:m.start()] + ((f'（{first}）' if lang == 'zh' else f' ({first})') if len(first) <= (16 if lang == 'zh' else 36) else '')
+
+
 def board_facts(views, lang, asof, steps=None):
     """The post-quantum progress board (0.7.32): one picture that compares the largest chains, drawn at every deploy and in the image maker.
     Each row has the same cells for every chain: the step it has reached, its newest step on record in the plain words its page shows (or
@@ -510,7 +520,7 @@ def board_facts(views, lang, asof, steps=None):
         if lt.get('date'):
             r['l'] = [lt['date'], '' if lt.get('checked') else plain_word(after_name(_one(lt.get('news') or lt, lang), v, lang))]  # '': the day of a check that found nothing new
         if g:
-            r['g'] = {k: x for k, x in g.items() if k != 'u'}
+            r['g'] = {k: brief_goal(x, lang) if k == 's' else x for k, x in g.items() if k != 'u'}
         rows.append(r)
     return {'t': 'board', 'd': asof, 'rows': rows}
 

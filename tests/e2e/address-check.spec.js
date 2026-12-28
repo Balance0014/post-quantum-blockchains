@@ -61,8 +61,8 @@ test.describe('The address check', () => {
       now = c.id; asked.length = 0;
       await page.clock.setFixedTime(REC[c.id] ? new Date(REC[c.id].at) : new Date()); // "not visible" needs data that is current: the page's clock stands where the recording was made
       await page.goto(u('quantum-address-check/'));
-      const times = async () => (await elsewhere(page)).toLowerCase().split(c.input.toLowerCase()).length - 1, own = await times(); // the page's two examples are addresses too: what is typed may not add one
-      expect(own, `${c.id}: only an example stands in the page`).toBeLessThanOrEqual(U.exs.some((x) => x.a === c.input) ? 2 : 0);
+      const times = async () => (await elsewhere(page)).toLowerCase().split(c.input.toLowerCase()).length - 1, own = await times(); // the page's examples are addresses too: what is typed may not add one
+      expect(own, `${c.id}: only an example stands in the page`).toBeLessThanOrEqual(U.exs.some((x) => x.a.toLowerCase() === c.input.toLowerCase()) ? 2 : 0);
       await check(page, c.input, c.as);
       await expect(title(page), c.id).toHaveText(headOf(c)[lang]);
       await expect(page.locator('.adr-why'), c.id).not.toBeEmpty();
@@ -83,17 +83,23 @@ test.describe('The address check', () => {
     }
   });
 
-  test('The two examples answer differently, by their form alone, and ask nobody (0.7.46)', async ({ page, u, lang }) => {
-    const asked = await answer(page, 'sol-wallet'), heads = [];
-    await page.goto(u('quantum-address-check/'));
+  test('The examples: Bitcoin and Ethereum are looked up; Solana and Cardano answer by their form alone, differently, and ask nobody (0.7.50)', async ({ page, u, lang }) => {
+    let now = '';
+    await quick(page);
+    const asked = await answer(page, () => now), heads = [];
     for (const x of U.exs) {
+      const local = PQAddr.local(asked1({ input: x.a }));
+      now = local ? '' : CASES.find((c) => c.input === x.a).id; asked.length = 0;
+      await page.clock.setFixedTime(now ? new Date(REC[now].at) : new Date());
+      await page.goto(u('quantum-address-check/'));
       await page.locator('#adr-ex button').filter({ hasText: x.t[lang] || x.t }).click();
       await expect(box(page)).toHaveValue(x.a);
       await expect(title(page)).toBeVisible();
-      heads.push(await title(page).innerText());
+      if (local) heads.push(await title(page).innerText()); else await expect(title(page)).toHaveText(headOf(CASES.find((c) => c.id === now))[lang]);
+      expect(asked.length > 0, x.t.en).toBe(!local);
     }
+    expect(heads.length).toBe(2);
     expect(new Set(heads).size).toBe(2);
-    expect(asked).toEqual([]);
   });
 
   test('No source, one source, a busy one, an odd one: a clear message, never a wrong answer', async ({ page, u, lang }) => {

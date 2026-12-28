@@ -78,9 +78,16 @@ class ProgressBoard(unittest.TestCase):
                     self.assertTrue(r['l'][1] and full[-len(r['l'][1]) + 1:] == r['l'][1][1:], f'{who}: {r["l"][1]!r} is not {full!r}')
                     self.assertRegex(full[:len(full) - len(r['l'][1])], r'^$|^' + re.escape(S.mini(v, lang)['n']) + r"(?:['’]s |\s*的?\s*)$", who)
                 g = STEPS.goal_of(steps.get(r['id'], {}), lang, f['d'])
-                self.assertEqual(r.get('g'), {k: x for k, x in g.items() if k != 'u'} if g else None, who)
+                self.assertEqual(r.get('g'), {k: S.brief_goal(x, lang) if k == 's' else x for k, x in g.items() if k != 'u'} if g else None, who)
                 if g:
                     self.assertTrue(r['g']['t'] and r['g']['b'], f'{who}: a date and who set it')
+
+    def test_a_long_condition_stays_on_the_chains_page(self):
+        for lang, t, want in (('en', 'Upgrade on mainnet (EIP-8141; Foundation preference, pending rehearsals)', 'Upgrade on mainnet (EIP-8141)'),
+                              ('en', 'Signatures on mainnet (requires an audit, an approved proposal and a vote of the validators)', 'Signatures on mainnet'),
+                              ('en', 'A vote (not a launch)', 'A vote (not a launch)'), ('zh', '升级上主网（EIP-8141；仍需排期）', '升级上主网（EIP-8141）'),
+                              ('zh', '主网抗量子签名（需提案定稿并经验证者激活后才会启用）', '主网抗量子签名'), ('zh', '提案（不是上线）', '提案（不是上线）')):
+            self.assertEqual(S.brief_goal(t, lang), want)
 
     def test_any_chain_fits_the_same_row(self):
         """The five change with the market: every ranked chain gives a whole row, in the site's plain words."""

@@ -108,6 +108,15 @@ test('three home search suggestions fit in the phone visual viewport with the ke
   expect(await list.evaluate((e) => e.style.getPropertyValue('--check-room'))).toBe('');
 });
 
+test('the suggestions are shut when the page is left, so Back does not find them open', async ({ page, u }) => {
+  await page.goto(u(''));
+  await page.locator('#check-q').fill('near');
+  await expect(page.locator('#check-l')).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await expect(page.locator('#check-l')).toBeHidden();
+  await expect(page.locator('#check-q')).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('the count and its copy icon have room beside Compact at phone widths', async ({ page, u, phone }) => {
   test.skip(!phone, 'phone only');
   await page.setViewportSize({ width: 360, height: 844 });
@@ -137,11 +146,19 @@ test('a key pressed while the filter sheet is still moving is the key that count
   await page.addStyleTag({ content: '#chains .fsheet.open{transition-duration:1500ms !important;transition-timing-function:linear !important}' });
   const button = page.locator('#fopen'), key = page.locator('#fsheet [data-f="stage"], #fsheet .frow button').nth(2);
   await button.click();
-  await page.waitForTimeout(1000);
-  const at = await key.boundingBox(), was = await key.getAttribute('aria-pressed');
-  await page.mouse.move(at.x + at.width / 2, at.y + 4);
+  /* the sheet nearly stands still while the finger goes down and has slid on when it lifts: the same on a fast and on a slow machine */
+  const slide = (time) => page.evaluate((ms) => {
+    const a = document.getElementById('fsheet').getAnimations().find((x) => x.effect.getKeyframes().some((k) => k.transform));
+    if (!a) return false;
+    a.playbackRate = 0.0001; a.currentTime = ms;
+    return a.playState === 'running';
+  }, time);
+  await expect.poll(() => slide(1000)).toBe(true);
+  const at = await key.boundingBox(), was = await key.getAttribute('aria-pressed'), x = at.x + at.width / 2, y = at.y + 4;
+  await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.waitForTimeout(350);
+  expect(await slide(1400)).toBe(true);
+  expect(await key.evaluate((e, p) => e.contains(document.elementFromPoint(p[0], p[1])), [x, y]), 'the key has left the finger').toBe(false);
   await page.mouse.up();
   await expect(key).not.toHaveAttribute('aria-pressed', was);
   await expect(page.locator('#fsheet')).toHaveClass(/open/);
