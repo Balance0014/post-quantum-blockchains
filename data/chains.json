@@ -10228,8 +10228,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "XMSS is stateful. Each address can sign a fixed number of times, and a one-time key index must never be used twice, so the wallet has to keep track. 65 million of the 105 million QRL existed when the mainnet started. The Falcon-1024 node keys reported for Qrysm on December 25 were still in a developer’s own copy on December 28; the project’s repository created secp256k1 node keys.",
-    "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。12 月 25 日周报说的 Qrysm 新节点密钥（Falcon-1024），12 月 28 日读代码时还在一位开发者自己的副本里；项目的代码库生成节点密钥仍用 secp256k1。"
+    "en": "XMSS is stateful. Each address can sign a fixed number of times, and a one-time key index must never be used twice, so the wallet has to keep track. 65 million of the 105 million QRL existed when the mainnet started. Node keys in the project’s repository are still secp256k1; the Falcon-1024 version is not merged there.",
+    "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。节点密钥在项目的代码库里仍是 secp256k1，Falcon-1024 那版还没合并。"
    },
    "four": {
     "today": {
@@ -10237,8 +10237,8 @@
      "zh": "QRL 1.x 主网的账户自 2018 年 6 月上线起使用基于哈希的 XMSS 签名。"
     },
     "watch": {
-     "en": "XMSS is stateful. Each address can sign a fixed number of times, and a one-time key index must never be used twice, so the wallet has to keep track. 65 million of the 105 million QRL existed when the mainnet started. The Falcon-1024 node keys reported for Qrysm on December 25 were still in a developer’s own copy on December 28; the project’s repository created secp256k1 node keys.",
-     "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。12 月 25 日周报说的 Qrysm 新节点密钥（Falcon-1024），12 月 28 日读代码时还在一位开发者自己的副本里；项目的代码库生成节点密钥仍用 secp256k1。"
+     "en": "XMSS is stateful. Each address can sign a fixed number of times, and a one-time key index must never be used twice, so the wallet has to keep track. 65 million of the 105 million QRL existed when the mainnet started. Node keys in the project’s repository are still secp256k1; the Falcon-1024 version is not merged there.",
+     "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。主网启动时已有 6,500 万 QRL，上限是 1.05 亿。节点密钥在项目的代码库里仍是 secp256k1，Falcon-1024 那版还没合并。"
     },
     "can": {
      "en": "Nothing to move now. Once the QRL 2.0 mainnet opens (no date yet), coins are to be moved to it through a smart contract. Each signature uses up a one-time key that must never sign twice, so use a wallet that keeps count for you. An address can sign only a set number of times: 1,024 by default, 256 on a Ledger. Move your coins out before the last one, or what is left is lost.",
@@ -10255,8 +10255,8 @@
     "zh": "QRL 12 月 25 日周报称，Qrysm 已把节点发现使用的节点密钥改为 Falcon-1024。12 月 28 日读代码：改动在一位开发者自己的副本里，还没进项目的代码库，那里生成节点密钥仍用 secp256k1。",
     "pq": "core",
     "news": {
-     "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; on December 28 that code was still in a developer’s own copy.",
-     "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；12 月 28 日读代码，改动还在一位开发者自己的副本里。"
+     "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; as of December 28 the code was not merged into the project.",
+     "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；截至 12 月 28 日，代码还没合并进项目。"
     },
     "is_check_date": false
    },
@@ -10545,8 +10545,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; on December 28 that code was still in a developer’s own copy.",
-      "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；12 月 28 日读代码，改动还在一位开发者自己的副本里。"
+      "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; as of December 28 the code was not merged into the project.",
+      "zh": "QRL 称 Qrysm 的节点密钥已改用抗量子的 Falcon-1024；截至 12 月 28 日，代码还没合并进项目。"
      },
      "checked": false,
      "extra_sources": [
