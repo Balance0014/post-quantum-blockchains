@@ -1,7 +1,7 @@
 {
  "about": "For each page in the sitemap: the day its own words last changed, and a signature of those words. Written by scripts/page_dates.py --record; the sitemap reads its lastmod here.",
  "pages": {
-  "": ["2026-12-28", "e0a8ce7f29bdf48f"],
+  "": ["2026-12-28", "f6c4f8fd72d71e30"],
   "about/": ["2026-12-28", "625410265b0cf18c"],
   "attention/": ["2026-12-28", "f974dba2c9e6f56f"],
   "chains/abelian/": ["2026-12-28", "508f49de411cd8a5"],
@@ -129,7 +129,7 @@
   "changes/2026-10/": ["2026-12-28", "89b6e6961d9b1b01"],
   "changes/2026-11/": ["2026-12-28", "b261a86a48b85bcd"],
   "changes/2026-12/": ["2026-12-28", "92aaf1c2dd4e4665"],
-  "compare/": ["2026-12-28", "c4b23240e19a296e"],
+  "compare/": ["2026-12-28", "d66c358e8eebf25b"],
   "data/": ["2026-12-28", "7638e36f20de9300"],
   "designers/": ["2026-12-28", "7e451c4228ecbb7c"],
   "did-ai-break-bitcoin/": ["2026-12-27", "4af76a4a767a129c"],
