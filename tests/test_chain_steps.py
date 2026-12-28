@@ -60,7 +60,7 @@ class Steps(Built):
                     continue
                 seen += 1
                 h = f.read_text(encoding='utf-8')
-                self.assertIn('项目自己说的' if lang == 'zh' else "the project's own word", plain(h[:h.find('window.PQ=')]), f'{c["id"]} {lang}')
+                self.assertIn('项目自己说的' if lang == 'zh' else "Project statement", plain(h[:h.find('window.PQ=')]), f'{c["id"]} {lang}')
         self.assertGreater(seen, 40)
 
     def test_the_same_grid_on_every_page(self):

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
 # what the next stage asks for (docs/stages.md), said for a chain of which nothing more exact is on record; the key is the present stage
 NEED = {0: {'en': 'A roadmap, proposal or code published by the core team; any one of them counts', 'zh': '核心团队公开的路线图、提案或代码，有一样就算'},
-        1: {'en': 'A post-quantum proposal merged into the repository, or a core-team specification', 'zh': '一份抗量子提案合并进提案库，或核心团队发布协议规范'},
+        1: {'en': 'Merge a post-quantum proposal into the repository, or publish a core-team specification', 'zh': '还需把抗量子提案合并进提案库，或由核心团队发布协议规范'},
         2: {'en': 'A public testnet where holders can sign transfers with a post-quantum signature', 'zh': '公开测试网上，持币人能用抗量子签名授权转账'},
         3: {'en': 'Mainnet letting holders choose a post-quantum signature', 'zh': '主网上，持币人可以选用抗量子签名'},
         4: {'en': 'New wallets using a post-quantum signature by default; today it is a choice', 'zh': '新钱包默认就用抗量子签名，现在要自己选'}}

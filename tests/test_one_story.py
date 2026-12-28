@@ -159,7 +159,7 @@ class OneStory(Built):
             for p, bad in (('', r'NIST standard|(?<!Not shown to be )FIPS 204 Final|[Ss]tandard parameters|FIPS 204 is final'), ('zh/', r'NIST (?:正式)?标准|是标准参数|(?<!同)标准参数|已经定稿')):
                 text = ' '.join(chunks(self.page(f"{p}chains/{c['id']}")))
                 self.assertNotRegex(text, bad, c['id'])
-                self.assertRegex(text, 'nothing shows it is FIPS 204' if not p else '没有证据表明就是 FIPS 204')
+                self.assertRegex(text, 'unverified FIPS 204 conformance' if not p else '没有证据表明就是 FIPS 204')
 
     def test_an_official_date_for_some_systems_names_them_in_the_label(self):
         """The EU's 2030 (critical infrastructure only) and the UK's 2031 read "Transition complete by", as if for everything."""

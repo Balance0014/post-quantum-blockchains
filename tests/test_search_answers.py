@@ -111,7 +111,7 @@ class SearchAnswers(unittest.TestCase):
 
     def test_a_chain_that_says_it_is_live_and_could_not_be_confirmed_says_so(self):
         # Canton, 12-26: its team reports it live since 19 December and no open interface shows it
-        self.assertRegex(shown(read(self.site, 'chains/canton-network')), 'no open interface shows whether it ran')
+        self.assertRegex(shown(read(self.site, 'chains/canton-network')), 'no public interface shows whether the upgrade took effect')
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))

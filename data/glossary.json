@@ -239,7 +239,7 @@
     "zh": "公钥暴露"
    },
    "def": {
-    "en": "A public key that is already visible on chain, because the address is the key itself or the address has spent before. These are the coins a quantum computer could attack.",
+    "en": "A public key that is already visible on chain, because the address is the key itself or coins have previously been spent from that address. These are the coins a quantum computer could attack.",
     "zh": "公钥已经出现在链上，比如地址本身就是公钥，或者这个地址花过钱；量子计算机能攻击的就是这类币。"
    },
    "match": {
@@ -300,7 +300,7 @@
     "zh": "P2MR（BIP-360）"
    },
    "def": {
-    "en": "A new Bitcoin output type from BIP-360, Pay-to-Merkle-Root (P2MR), that keeps the public key hidden while coins sit; it adds no post-quantum signature.",
+    "en": "A new Bitcoin output type from BIP-360, Pay-to-Merkle-Root (P2MR), that keeps the public key hidden while the coins remain unspent; it adds no post-quantum signature.",
     "zh": "比特币提案 BIP-360 里的新输出类型（付款给默克尔根），币存着时不暴露公钥；它本身不带抗量子签名。"
    },
    "match": {
@@ -320,7 +320,7 @@
     "zh": "先收集、后解密"
    },
    "def": {
-    "en": "Storing encrypted data today to decrypt once quantum computers can. For signatures, the matching risk is that any public key already published could later yield its private key.",
+    "en": "Storing encrypted data now so it can be decrypted later, once quantum computers can decrypt it. For signatures, the matching risk is that any public key already published could later yield its private key.",
     "zh": "先把今天的加密数据存下来，等量子计算机成熟再解密。放到签名上，对应的风险是：公钥一旦公开，将来就可能被算出私钥。"
    },
    "match": {

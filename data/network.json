@@ -4502,6 +4502,29 @@
     "last_commit": "2026-11-27"
    },
    "status": "ok"
+  },
+  "multiversx": {
+   "threshold_min": 10,
+   "block": {
+    "ok": false,
+    "source": null,
+    "error": {
+     "en": "The project's own API returns the latest block (metachain block 46,695,404 read on 27 December 2026), but this site's checker has no reader for that format.",
+     "zh": "官方接口读得到最新区块（2026-12-27 读到元链第 46,695,404 个区块），但本站的检查程序还不会读这种格式。"
+    }
+   },
+   "code": {
+    "repo": "multiversx/mx-chain-go",
+    "release": "v2.1.11",
+    "release_date": "2026-12-02",
+    "prerelease": false,
+    "branch": "master",
+    "commits_90d": 130,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-27T02:39:20Z",
+    "last_commit": "2026-12-02"
+   },
+   "status": "unknown"
   }
  }
 }

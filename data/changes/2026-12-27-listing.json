@@ -17,7 +17,7 @@
    "items": [
     {
      "field": "data",
-     "en": "Listed on 27 December 2026 at stage 5. On its mainnet a coin is owned through a secret, and each spend carries a hash-based zero-knowledge proof of it instead of a public-key signature.",
+     "en": "Listed on 27 December 2026 at stage 5. On its mainnet, whoever knows the secret can spend the coin. Each spend uses a hash-based zero-knowledge proof of that secret instead of a public-key signature.",
      "zh": "2026-12-27 起收录，阶段 5。主网上的币靠一个秘密值持有，花费时附带一份哈希型零知识证明，不用公钥签名。"
     }
    ]

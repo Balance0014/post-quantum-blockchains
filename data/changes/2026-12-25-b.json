@@ -2,7 +2,7 @@
  "date": "2026-12-25",
  "kind": "corrections",
  "version": "0.7.37",
- "about": "Found on 2026-12-25 while the pages of ten large chains were read again sentence by sentence; each point was then opened at its source.",
+ "about": "Found on 2026-12-25 while the pages of ten large chains were read again sentence by sentence. We then verified each point against its original source.",
  "title": {
   "en": "Large chains read again: {n} chains corrected or completed",
   "zh": "大链逐句重读：{n} 条链有更正或补充"

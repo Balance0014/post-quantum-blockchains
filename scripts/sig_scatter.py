@@ -18,7 +18,7 @@ if str(ROOT / 'scripts') not in sys.path:
 # proposal or roadmap says so (a trial, an evaluation or "we will follow Bitcoin" has no row). 'notsig' is a proof in place of a signature.
 FAMILIES = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'notsig')
 USE_ROLES = frozenset({'default', 'selectable', 'validators'})
-ROLE_NEAR = ('testnet', 'verify', 'proposed', 'experimental')  # what is not in use, the nearest to use first
+ROLE_NEAR = ('testnet', 'dedicated_testnet', 'verify', 'proposed', 'scheduled', 'experimental')  # what is not in use, the nearest to use first
 
 
 def current_sets(chain):
@@ -64,7 +64,7 @@ def short_names(rows):
     return out
 
 
-ROLE_ORDER = ('default', 'selectable', 'validators', 'testnet', 'verify', 'experimental', 'proposed')
+ROLE_ORDER = ('default', 'selectable', 'validators', 'testnet', 'dedicated_testnet', 'verify', 'experimental', 'proposed', 'scheduled')
 
 
 def sig_tags(chain, planned=None):
@@ -104,7 +104,7 @@ def family_roles(chain):
         return out
     for f in families_of(chain):
         roles = {r['role'] for r in current_sets(chain) if r['family'] == f}
-        if not roles & USE_ROLES and not (chain['stage'] == 3 and 'testnet' in roles):
+        if not roles & USE_ROLES and not (chain['stage'] == 3 and TESTNET_ROLES & roles):
             out[f] = next(r for r in ROLE_NEAR if r in roles)
     return out
 
@@ -129,7 +129,7 @@ def family_schemes(chains, most=3):
 
 # USE_ROLES above are the ones in use on mainnet: holders or validators sign with the set. A chain whose contracts can only check such a
 # signature (Stellar, Cosmos: 'verify') is not among them.
-TESTNET_ROLES = frozenset({'testnet'})
+TESTNET_ROLES = frozenset({'testnet', 'dedicated_testnet'})
 
 # Signature rows that name more than one parameter set expand to one point each.
 MULTI = (

@@ -88,7 +88,42 @@ def rows(c, *roles):
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
          'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
-         'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed')}
+         'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'),
+         'pq_not_live': ('抗量子账户签名', 'Post-quantum accounts')}
+
+
+DISPLAY_ROLES = {'dedicated_testnet': ('专用测试网', 'Dedicated test network'),
+                 'scheduled': ('已排期，还没启用', 'Scheduled, not active yet')}
+LABEL.update(DISPLAY_ROLES)
+MONTH = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+# a network of its own by its name in the row's date text: AlphaNet, Edgenet, net8888, orb-devnet-0; Testnet, Devnet and Mainnet are no names
+NET = re.compile(r'\b(?!(?:Test|Dev|Main)net\b)(?:[A-Z][A-Za-z]*[nN]et|[a-z]+-devnet-\d+|net\d+)\b')
+
+
+def on_nets(rs, lang):
+    """The rows of dedicated test networks, each scheme with the network it runs on and, where its note says so, that it is the validators' own or
+    that the operator alone submits: "leanSPHINCS on hegota-devnet-0, leanXMSS for validators on orb-devnet-0" (0.7.50: two lists side by side said
+    nothing of which runs where)."""
+    zh, by = lang == 'zh', {}
+    for r in rs:
+        n = (r.get('note') or {}).get('en', '')
+        by.setdefault((tuple(dict.fromkeys(NET.findall(r['since']['en']))), n.startswith('Validator'), 'the operator can submit' in n), []).append(r)
+    out = []
+    for (ns, val, op), xs in by.items():
+        t, at = join(names(xs, lang), lang), join(list(ns), lang) if ns else ''
+        t = (f'{at} 上' if at else '') + ('验证者用的 ' if val else '的 ' if at else '') + t if zh else t + (' for validators' if val else '') + (f' on {at}' if at else '')
+        out.append(t + (('，交易由运营方提交' if zh else ', transactions submitted by its operator') if op else ''))
+    return ('、' if zh else ', ').join(out)
+
+
+def due(r, lang):
+    """The day a scheduled row is to start on mainnet: the last day its date text names, "about" where the text says so."""
+    t = r['since']['en']
+    d = re.findall(r'\d{4}-\d{2}-\d{2}', t)
+    if not d:
+        return ''
+    y, m, day = (int(x) for x in d[-1].split('-'))
+    return ('约 ' if 'about' in t else '') + d[-1] if lang == 'zh' else ('about ' if 'about' in t else '') + f'{day} {MONTH[m - 1]} {y}'
 
 
 def checks(c):
@@ -106,7 +141,7 @@ def made_before(c, r, lang):
     if not d or not first or first >= d:
         return ''
     y, m, day = (int(x) for x in d.split('-'))
-    return f'{d} 前生成' if lang == 'zh' else f"made before {day} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[m - 1]} {y}"
+    return f'{d} 前生成' if lang == 'zh' else f"made before {day} {MONTH[m - 1]} {y}"
 
 
 def items(c, h, lang):
@@ -141,17 +176,30 @@ def items(c, h, lang):
             out += [(k, x) for k, x in zip(('classic', 'also'), a) if x]  # which one is the default stays clear (0.7.45)
         if h.get('said'):  # a chain with no mainnet and no table: only the project's word
             out.append(('said', h['said'][lang]))
+        # said in so many words, so that a list of plans is not read as something to use (0.7.50); a project's claim we could not check says that
+        out.append(('pq_not_live', (('主网能不能用，我们还没核实到', 'Not confirmed on mainnet') if c.get('avail_note') and c['stage'] < 3 else ('主网还没有', 'None on mainnet'))[not zh]))
         if rows(c, 'verify'):
             k = checks(c) or 'verify'
             out.append((k, J(rows(c, 'verify')) + ('' if k == 'verify' else '，只用来核对其他链的签名' if zh else ' for the signatures of other chains')))
-        out += [(k, J(rows(c, k))) for k in ('testnet', 'experimental', 'proposed') if rows(c, k)]
-    tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-', t) else t[:1].upper() + t[1:]
+        if rows(c, 'testnet'):
+            out.append(('testnet', J(rows(c, 'testnet'))))
+        if rows(c, 'dedicated_testnet'):
+            out.append(('dedicated_testnet', on_nets(rows(c, 'dedicated_testnet'), lang)))
+        days = {}  # one line for each day
+        for r in rows(c, 'scheduled'):
+            days.setdefault(due(r, lang), []).append(r)
+        out += [('scheduled', J(rs) + ((f'，{d}' if zh else f', {d}') if d else '')) for d, rs in days.items()]
+        out += [(k, J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
+    tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-|lean', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
 
 
 def line(c, h, lang, say_date=None):
     """The same in one line of text, for the places without a table (search descriptions, llms.txt)."""
-    xs = items(c, h, lang)
+    return said(items(c, h, lang), lang)
+
+
+def said(xs, lang):
     return ('；'.join(f'{k}：{t}' for k, t in xs) + '。' if lang == 'zh' else '; '.join(f'{k}: {t}' for k, t in xs) + '.') if xs else ''
 
 
@@ -177,6 +225,14 @@ def errors(c, h, say_date):
         for r in rows(c, 'default', 'selectable', 'validators', 'legacy') if c['stage'] >= 4 else []:
             if name(r).replace(' (', '（').replace(')', '）') not in t and name(r) not in t and r['scheme'].replace(' (BLAKE2s)', '') not in t:
                 out.append(f"{c['id']}.{lang}: the table has {name(r)} ({r['role']}), the sentence does not: {t}")
+        if lang == 'zh' and c['stage'] < 4 and '抗量子' not in t:
+            out.append(f"{c['id']}.zh: the signature summary must say 抗量子")
+        for r in rows(c, *DISPLAY_ROLES) if c['stage'] < 4 else []:
+            label = DISPLAY_ROLES[r['role']][lang == 'en']
+            text = ' '.join(x for k, x in items(c, h, lang) if k == label).lower()
+            want = [r['scheme'], *(NET.findall(r['since']['en']) if r['role'] == 'dedicated_testnet' else [due(r, lang)])]
+            if not text or not all(x.lower() in text for x in want):
+                out.append(f"{c['id']}.{lang}: {name(r)} is missing its recorded role, network or day")
         if ABSOLUTE[lang].search(t):
             out.append(f"{c['id']}.{lang}: says every, each, all or only: {t}")
     if unfilled(c, h):
