@@ -1008,7 +1008,7 @@ Object.assign(UI.en, {
   x_rule_link: "How we collect posts on X", x_h1: "Updates: posts on X",
   upd_lede: "Each chain’s progress and what projects say on X, dated and sourced.", upd_how: "How this page counts",
   upd_tabs: "Which updates to show", upd_all: "All", upd_prog: "Progress", upd_x: "Posts on X", upd_post: "Post", upd_ck: "Latest step on this chain", upd_none: "No step on record for this chain yet", upd_now: "Now:", upd_con: "Contracts can verify these signatures, but holders can’t use them to authorize transfers yet.", upd_con_t: "Contracts on the testnet can verify these signatures, but holders can’t use them to authorize transfers yet.", upd_con_a: "Contract accounts can use these signatures; ordinary accounts cannot yet",
-  upd_more: (n) => `Show all ${n} updates`,
+  upd_more: (n, from) => from ? `Show all ${n} updates since ${from}` : `Show all ${n} updates`,
   um_nd: (m) => `${m}, exact day not published`, upd_note: (x) => `Updates since ${fmtDate(D.since)}. Older progress is on each chain’s page, older posts under ${x}. Progress also lists plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage. “Latest step on this chain” is its newest entry on record: code, a proposal, a testnet or mainnet, or its plan when there is nothing more. It is not a check of the post above it. “Now” is the chain’s stage today, not the result of that entry.`,
 });
 Object.assign(UI.zh, {
@@ -1032,7 +1032,7 @@ Object.assign(UI.zh, {
   x_rule_link: "X 上的发言怎么收录", x_h1: "动态：X 上的发言",
   upd_lede: "各条链的进展和项目方在 X 上的发言，附日期和出处。", upd_how: "这一页怎么数",
   upd_tabs: "看哪一类动态", upd_all: "全部", upd_prog: "项目进展", upd_x: "X 上的发言", upd_post: "发言", upd_ck: "这条链最近一步", upd_none: "这条链还没有进展记录", upd_now: "现在：", upd_con: "合约能验证，持币人还不能用它转账", upd_con_t: "测试网的合约能验证，持币人还不能用它转账", upd_con_a: "合约账户能用，普通账户还不能",
-  upd_more: (n) => `显示全部 ${n} 条`,
+  upd_more: (n, from) => from ? `显示 ${from} 以来的全部 ${n} 条` : `显示全部 ${n} 条`,
   um_nd: (m) => `${m}，没有公布哪一天`, upd_note: (x) => `动态的起始日期：${D.since}。更早的进展在各条链的页面，更早的发言在「${x}」。「项目进展」也列出计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段。「这条链最近一步」取它有出处的最新一条：代码、提案、测试网或主网；只有计划的，写计划。它不是在核对上面那句发言。「现在」是这条链今天的阶段，不是那条动态的结论。`,
 });
 /* the algorithm map: NIST families and statuses */
@@ -4392,15 +4392,17 @@ function updDays(rows, ids) {
 const ymLab = (m) => L("x_month")(+m.slice(0, 4), +m.slice(5, 7));
 /* the month pages: how the whole stream is reached without script, and by search engines */
 const monthsNav = (now) => ((D.months || []).length ? `<nav class="st-months" aria-label="${esc(L("um_nav"))}"><span>${esc(L("um_nav"))}</span>${D.months.map(([m, n]) => `<a class="btn sm" href="${href(`changes/${m}/`)}"${m === now ? ' aria-current="page"' : ""}>${esc(ymLab(m))}<span class="n mono">${n}</span></a>`).join("")}</nav>` : "");
+/* the month pages keep every month, this page the last 90 days: where they hold more, the button says since when */
+const updMore = (n) => L("upd_more")(n, D.since && (D.months || []).some(([m]) => m < D.since.slice(0, 7)) ? fmtDate(D.since) : "");
 function streamHTML() {
   const R = D.stream, [all, np] = D.stotal || [0, 0];
   if (!R.length) return `<p>${esc(L("lp_none"))}</p>`;
   return `<div class="stream" id="stream" data-v="">${updDays(R)}</div>
-    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(L("upd_more")(all))}</button>` : ""}${monthsNav()}<details class="dsc nt-in"><summary>${esc(L("upd_how"))}${ICON_CHEV}</summary><p class="note-small">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></details></div>`;
+    <div class="st-f">${all > ST_N ? `<button type="button" class="btn st-more" id="st-more" aria-expanded="false" data-n="${all}" data-np="${np}">${esc(updMore(all))}</button>` : ""}${monthsNav()}<details class="dsc nt-in"><summary>${esc(L("upd_how"))}${ICON_CHEV}</summary><p class="note-small">${L("upd_note")(`<a href="${href("x/")}">${esc(L("upd_x"))}</a>`)}</p></details></div>`;
 }
 function initStream() {
   const st = document.getElementById("stream"), more = document.getElementById("st-more"), tabs = document.querySelectorAll(".upd-tabs a"); if (!st) return;
-  const lab = () => { if (!more) return; const n = +(st.dataset.v ? more.dataset.np : more.dataset.n), open = st.classList.contains("all"); more.hidden = n <= ST_N; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? L("show_less") : L("upd_more")(n); };
+  const lab = () => { if (!more) return; const n = +(st.dataset.v ? more.dataset.np : more.dataset.n), open = st.classList.contains("all"); more.hidden = n <= ST_N; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? L("show_less") : updMore(n); };
   const page = st.closest(".page"), hv = { "": "", s: "#stages", p: "#progress" };
   const show = () => { st.dataset.v = HASH() === "#progress" ? "p" : HASH() === "#stages" ? "s" : ""; page.dataset.v = st.dataset.v; tabs.forEach((a) => { if (a.dataset.v === st.dataset.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); lab(); };
   /* All and Project progress are the same page: no reload, one step in the history each, the address says which */
@@ -4425,7 +4427,8 @@ function initStream() {
       if (initial && item && PLACE.pending) return; /* PLACE owns the saved scroll position on a reload or return */
       li.scrollIntoView({ block: initial && item ? "start" : "center" });
     };
-    if (!item && day && day < D.from_day) loadOlder().then(go, () => location.replace(`${monthURL(day)}#${id}`)); else go(); };
+    if (!item && day && D.since && day.slice(0, 7) < D.since.slice(0, 7)) location.replace(`${monthURL(day)}#${id}`); /* 0.7.55: older than this page goes back: on the page of its month */
+    else if (!item && day && day < D.from_day) loadOlder().then(go, () => location.replace(`${monthURL(day)}#${id}`)); else go(); };
   window.addEventListener("hashchange", () => at()); window.addEventListener("popstate", show); at(true);
   PLACE.extra = () => (st.dataset.v ? { w: 1 } : {}); /* a tab is on: the page is shown once this script has drawn it */
 }
@@ -6222,9 +6225,11 @@ function renderOfficial() {
       <div class="of-panel ld-panel" id="ld-panel" aria-live="polite"></div>
     </figure>`;
   }
+  /* what: the panel under the chart (wide screens). The list with the same quotes is not on the screen there, so the panel always prints them (0.7.55: it had none) */
   function quoteHTML(n, what = true) {
-    return `<div class="of-d">${what ? `<p class="of-pt">${esc(T(n.what))}</p>` : ""}${n.fw && (what || n.fu) ? `<p class="of-pt note-small">${what ? `<b>${esc(T(n.fw))}</b> · ${esc(L("of_for"))}${CO()}${esc(T(n.who))}` : `<b>${esc(T(n.fw))}</b>`}${n.fu ? ` · <a href="${esc(n.fu)}" target="_blank" rel="noopener">${esc(L("of_basis"))}\u00a0↗</a>` : ""}</p>` : ""}${quoted(n.quote)}
-      <p class="note-small cite"><span lang="${T(n.doc) && n.doc.zh !== n.doc.en ? lang : "en"}">${esc(T(n.doc) || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))}\u00a0↗</a></p>${n.snote ? `<p class="note-small">${esc(T(n.snote))}</p>` : ""}${n.row && n.row.scope && once("scope:" + T(n.row.name)) ? `<p class="note-small">${esc(T(n.row.scope))}</p>` : ""}</div>`;
+    const one = (k) => what || once(k);
+    return `<div class="of-d">${what ? `<p class="of-pt">${esc(T(n.what))}</p>` : ""}${n.fw && (what || n.fu) ? `<p class="of-pt note-small">${what ? `<b>${esc(T(n.fw))}</b> · ${esc(L("of_for"))}${CO()}${esc(T(n.who))}` : `<b>${esc(T(n.fw))}</b>`}${n.fu ? ` · <a href="${esc(n.fu)}" target="_blank" rel="noopener">${esc(L("of_basis"))}\u00a0↗</a>` : ""}</p>` : ""}${quoted(n.quote, what ? plain : undefined)}
+      <p class="note-small cite"><span lang="${T(n.doc) && n.doc.zh !== n.doc.en ? lang : "en"}">${esc(T(n.doc) || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))}\u00a0↗</a></p>${n.snote && one("snote:" + T(n.snote)) ? `<p class="note-small">${esc(T(n.snote))}</p>` : ""}${n.row && n.row.scope && one("scope:" + T(n.row.name)) ? `<p class="note-small">${esc(T(n.row.scope))}</p>` : ""}</div>`;
   }
   /* 3. what it means for coins */
   const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p><b>${esc(L("of_mean_a"))}</b></p><p class="of-scope">${esc(T(TL.scope))}</p>

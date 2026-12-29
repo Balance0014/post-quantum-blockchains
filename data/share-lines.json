@@ -242,7 +242,7 @@
  },
  "x-layer": {
   "stage": 2,
-  "en": "The new checks are for contracts. Holders still cannot sign transfers with these keys.",
+  "en": "Only contracts can check them. Holders still can’t sign transfers with these keys.",
   "zh": "新功能只供合约使用，持币人还不能用这类密钥给转账签名。",
   "src": "hold.today"
  },

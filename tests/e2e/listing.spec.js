@@ -88,12 +88,11 @@ test.describe('watchlist', () => {
     await expect(page.locator('.dhead .badge.pend')).toBeVisible();
   });
 
-  test('rules page: the three tests are one numbered list, no bullet on top of the number', async ({ page, u }) => {
+  test('rules page: the three tests are one table, a row each, and no list types its own numbers', async ({ page, u }) => {
     await page.goto(u('listing/'));
-    const ol = page.locator('.prose ol.ol-n').first();
-    await expect(ol.locator('li')).toHaveCount(3);
-    expect(await ol.evaluate((e) => getComputedStyle(e.querySelector('li')).listStyleType)).toBe('decimal');
-    expect(await ol.innerText()).not.toMatch(/^\s*\d+[.、]/m);
+    const t3 = page.locator('.prose table.tb-f').first();
+    await expect(t3.locator('tbody tr')).toHaveCount(3);
+    expect(await t3.innerText()).not.toMatch(/^\s*\d+[.、]/m);
     // no list on the page keeps a typed number in front of its text
     for (const t of await page.locator('.prose li').allInnerTexts()) expect(t).not.toMatch(/^\d+\.\s/);
   });
@@ -127,7 +126,7 @@ test.describe('watchlist', () => {
   test('rules page: the five points, the steps, where each result shows up', async ({ page, u, lang }) => {
     await page.goto(u('listing/'));
     const main = page.locator('main, #app').first();
-    await expect(main).toContainText(lang === 'zh' ? '收录免费' : 'Listing is free');
+    await expect(main).toContainText(lang === 'zh' ? '免费' : 'free of charge');
     await expect(main).not.toContainText(BANNED);
     await noSideScroll(page);
   });

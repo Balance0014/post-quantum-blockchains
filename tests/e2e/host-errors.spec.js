@@ -98,9 +98,9 @@ test.describe('The host fails a page', () => {
 });
 
 // the visitor has stored a copy of the home page (visited before), or has not
-async function visit(page, site, u, stored) {
+async function visit(page, site, u, before) {
   const home = BASE + u('');
-  if (stored) {
+  if (before) {
     await page.goto(site.origin + home);
     await ready(page);
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));

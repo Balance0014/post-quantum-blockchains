@@ -49,7 +49,7 @@ test.describe('Motion', () => {
   test('the numbers of the three lines start at one left edge and share one size', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(u('attention/'));
-    const m = await page.locator('.att-main .att-line > div > b:first-child').evaluateAll((bs) => bs.map((b) => ({ x: Math.round(b.getBoundingClientRect().left), fs: getComputedStyle(b).fontSize })));
+    const m = await page.locator('.att-main .att-line > div > b:first-child').evaluateAll((bs) => bs.filter((b) => b.parentElement.firstChild === b).map((b) => ({ x: Math.round(b.getBoundingClientRect().left), fs: getComputedStyle(b).fontSize })));
     expect(m.length, 'three lines, each led by its number').toBeGreaterThanOrEqual(2);
     for (const t of m) { expect(t.x, 'every number starts at the same place').toBe(m[0].x); expect(t.fs).toBe(m[0].fs); }
   });

@@ -24,6 +24,13 @@ for (const p of ['official/', 'zh/official/']) {
         return dates.flatMap(([a, x]) => texts.filter(([, y]) => x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom).map(([b]) => `${a} on ${b}`));
       }));
       expect(hits).toEqual([]);
+      /* a date opened from the chart shows the document's own words */
+      const quotes = shown.flatMap((x) => x.ms.map((m) => m.quote)), flat = (s) => s.replace(/\s+/g, ' ');
+      for (let i = 0; i < n; i++) {
+        await page.locator(`.ld-n[data-ld="${i}"]`).dispatchEvent('click');
+        const said = flat(await page.locator('#ld-panel .of-q').innerText());
+        expect(quotes.some((q) => said.includes(flat(q).slice(0, 40))), `date ${i}: ${said}`).toBe(true);
+      }
     }
     /* solid is a rule, outline is anything else */
     const marks = await page.locator(phone ? '.ld-it .ld-mk' : '.ld-n .ld-mk').evaluateAll((a) => a.filter((e) => e.classList.contains('f-rule')).length);

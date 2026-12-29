@@ -41,10 +41,11 @@ test('from page to page the head stays put: the title on one line across the men
   const at = {};
   for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'milestones/', 'changes/', 'attention/', 'x/', 'official/', 'quantum-threat/', 'topics/', 'did-ai-break-bitcoin/', 'questions/', 'method/', 'data/', 'verify/', 'make/', 'fix/', 'about/', 'listing/']) {
     await page.goto(u(p));
-    at[p] = await page.evaluate(() => { const h = [...document.querySelectorAll('#app h1')].find((e) => e.getClientRects().length), r = h.getBoundingClientRect(), n = h.nextElementSibling, lede = n && n.matches('p:not(.pg-date, .note-small)') && n.getClientRects().length ? [Math.round(n.getBoundingClientRect().top - r.bottom), getComputedStyle(n).fontSize].join() : ''; return { x: Math.round(r.left), y: Math.round(r.top + scrollY), lede }; });
+    at[p] = await page.evaluate(() => { const h = [...document.querySelectorAll('#app h1')].find((e) => e.getClientRects().length), r = h.getBoundingClientRect(), n = h.nextElementSibling, lede = n && n.matches('p:not(.pg-date, .note-small)') && n.getClientRects().length ? [Math.round(n.getBoundingClientRect().top - r.bottom), getComputedStyle(n).fontSize].join() : ''; return { x: Math.round(r.left), y: Math.round(r.top + scrollY), lede, up: !!document.querySelector('#app .crumb') }; });
   }
-  const odd = (k) => { const v = Object.values(at).map((o) => o[k]).filter((x) => x !== ''), most = v.sort((a, b) => v.filter((x) => x === b).length - v.filter((x) => x === a).length)[0]; return Object.entries(at).filter(([, o]) => o[k] !== '' && o[k] !== most).map(([p, o]) => `${p} ${k}=${o[k]}, the others ${most}`); };
-  expect([...odd('x'), ...odd('y'), ...odd('lede')]).toEqual([]);
+  // 0.7.55: a page under Topics has the way back above its title, so those stand on a line of their own
+  const odd = (k, up) => { const L = Object.entries(at).filter(([, o]) => k !== 'y' || o.up === up), v = L.map(([, o]) => o[k]).filter((x) => x !== ''), most = v.sort((a, b) => v.filter((x) => x === b).length - v.filter((x) => x === a).length)[0]; return L.filter(([, o]) => o[k] !== '' && o[k] !== most).map(([p, o]) => `${p} ${k}=${o[k]}, the others ${most}`); };
+  expect([...odd('x'), ...odd('y', false), ...odd('y', true), ...odd('lede')]).toEqual([]);
 });
 
 // the header is drawn before the script runs: when it takes over, nothing in it may move (24 December: the search box was 58 px wider for the first moment of every page)

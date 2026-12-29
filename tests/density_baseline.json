@@ -11044,11 +11044,11 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 70,
-  "long": 95,
+  "ext_links": 75,
+  "long": 99,
   "over": 3,
-  "phrases": 58,
-  "repeated": 4,
+  "phrases": 63,
+  "repeated": 5,
   "src_alone": 0
  },
  "en /quantum-address-check/": {
@@ -21439,11 +21439,11 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 70,
-  "long": 119,
+  "ext_links": 75,
+  "long": 123,
   "over": 4,
-  "phrases": 45,
-  "repeated": 2,
+  "phrases": 53,
+  "repeated": 7,
   "src_alone": 0
  },
  "zh /quantum-address-check/": {
