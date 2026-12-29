@@ -49088,7 +49088,6 @@
       "with": [
        "ML-DSA-65"
       ],
-      "optional": true,
       "source": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/crypto/src/transactions/verifier.rs#L55-L68"
      }
     }
