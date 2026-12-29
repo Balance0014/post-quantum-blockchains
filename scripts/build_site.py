@@ -21,6 +21,7 @@ import schema_check
 import listing as LST
 import answer as ANS
 import sigline as SGL
+import signed_by as SB
 import sig_scatter as SIG
 import page_dates as PD
 from rank import TOP_N
@@ -562,16 +563,6 @@ def algo_params(c, sizes):
     if not levels:
         return {'level': 'not_stated', 'params': params, 'open': []}
     return {'level': levels, 'params': params, 'open': open_}
-
-
-# "ML-DSA-44 together with Schnorr" and "Ed25519 plus ML-DSA-65 (both signatures required)" are hybrid signatures too: until 0.7.31 those
-# two pages said "Hybrid signature: No" under a table that said the opposite (tests/test_pq_pages.py holds the two together)
-HYBRID = re.compile(r'\bhybrid\b|paired with|together with|both (?:signatures )?required', re.I)
-def hybrid_of(c):
-    """True when the chain's own scheme is hybrid; 'some' when only one of its account types is (Starknet's Bramble class, 12-24)."""
-    if HYBRID.search(c['algo']['en']):
-        return True
-    return 'some' if any(r['role'] in ('default', 'selectable') and HYBRID.search(r['note']['en']) for r in c.get('sig_sets') or [] if r.get('note')) else False
 
 
 COVERAGE = {5: 'default', 4: 'optin', 3: 'testnet'}
@@ -1118,6 +1109,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     bgrade = next((m.get('grade', 'primary') for m in c.get('milestones', []) if m.get('source_url') == bsrc), 'primary')
     since = c.get('pq_mainnet_since')
     scode = (STEPS.load()['chains'].get(c['id'], {}).get('code') or {}).get('state')
+    sgg = SB.groups(c, bool(((holders or {}).get(c['id']) or {}).get('classic')))
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'listing': listing_view(c),  # scripts/listing.py decides what this means; never read it directly
@@ -1145,7 +1137,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(r'ha(?:ve|s) to be moved|must be moved', c['migration'].get('en') or '') else {}),
         **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked', (c.get('migration') or {}).get('en') or '') else {}),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': 'library' if c.get('pq_code') == 'merged' and scode == 'merged_library_only' else c.get('pq_code'), **({'unv': True} if scode == 'running_mainnet_not_verified' and c['stage'] < 4 else {}), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': hybrid_of(c),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': 'library' if c.get('pq_code') == 'merged' and scode == 'merged_library_only' else c.get('pq_code'), **({'unv': True} if scode == 'running_mainnet_not_verified' and c['stage'] < 4 else {}), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1177,6 +1169,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'hold': holder_lines(c, holders) if holders is not None else None,
         'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},  # what it signs with, from its signature table
         'sigi': {lang: SGL.items(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
+        'sigc': {lang: SGL.card(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
+        'sgg': sgg, 'sgn': SB.options(sgg), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
     }
 
 
@@ -2133,16 +2127,18 @@ def one_per_chain(rows, n):
 
 # what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
 WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
-              'algo', 'sfam', 'ssf', 'mig', 'audit')  # the fields the filters and the search read
+              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'mig', 'audit')  # the fields the filters and the search read
 
 
 def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'ht', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'ht', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'sgn',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
+    if v.get('sgm'):  # two post-quantum signatures: the same kind of mathematics or not (the filter's explanation names the chains)
+        h['sgm'] = v['sgm']
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
         h['agility'] = v['agility']
     # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date
@@ -2232,7 +2228,7 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
                'data_version', 'data_checked', 'listing', 'signature_sets',
                'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end',
-               'latest_milestone')  # columns are only added at the end, never moved; listing: listed or watch
+               'latest_milestone', 'signatures_per_payment')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
@@ -2396,7 +2392,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
                     release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v),
-                    *xc_csv(v), (prog['last'] or {}).get('date', '')])
+                    *xc_csv(v), (prog['last'] or {}).get('date', ''), SB.csv_of(v['sgg'])])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -4256,7 +4252,7 @@ def main():
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
         stp = STEPS.load()['chains']
-        side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
+        side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'sgn': v['sgt'][lang], 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
         cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']

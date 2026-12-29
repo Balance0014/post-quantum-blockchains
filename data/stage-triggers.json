@@ -1418,6 +1418,35 @@
      "next": "watch for a release and a testnet upgrade"
     }
    ]
+  },
+  "falcon-pl": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "ScottDog-dev/falcon-pl-releases",
+     "pattern": "(?i)\\bmainnet\\b",
+     "since": "2026-12-29",
+     "label": "a Falcon PL node release whose notes name mainnet",
+     "next": "mainnet may have started: read its first block and start the 90 days"
+    }
+   ],
+   "holds": {
+    "network": "Falcon testnet",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://falcon-fpl.com/api/status",
+      "method": "GET",
+      "path": "networkLive",
+      "op": "equals",
+      "value": true,
+      "label": "Falcon PL's testnet is live (its signature scheme is set by the network profile)"
+     }
+    ]
+   }
+  },
+  "frostbit": {
+   "none": "Stage 5 needs ordinary 0x addresses to stop being the default; the project says they stay unchanged and sets no date, so there is nothing a probe could watch for yet"
   }
  }
 }

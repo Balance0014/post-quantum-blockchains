@@ -169,11 +169,9 @@ class Page(unittest.TestCase):
         self.assertIn('上月同期70帖', re.sub(r'\s+', '', zh))
         self.assertRegex(zh, r'截至 2026-12-21\s*。')
         self.assertNotIn('Community talk on X', text('chains/bitcoin/index.html'))
-        csvs = (self.site / 'data/chains.csv').read_text(encoding='utf-8').splitlines()
-        head = csvs[0].split(',')
-        self.assertEqual(head[-6:-1], ['x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end'])
-        row = next(x for x in csvs if x.startswith('raqcoin,'))
-        self.assertRegex(row, r',140,70,14,28,2026-12-21,[^,]*$')
+        with open(self.site / 'data/chains.csv', encoding='utf-8') as f:
+            row = next(r for r in csv.DictReader(f) if r['id'] == 'raqcoin')  # by name: a new column goes to the end (0.7.52)
+        self.assertEqual([row[k] for k in ('x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')], ['140', '70', '14', '28', '2026-12-21'])
 
     def test_the_counts_are_a_download(self):
         """0.7.31: one row per chain and day in data/x-posts-daily.csv; a day without a count is an empty cell, a counted 0 stays 0."""

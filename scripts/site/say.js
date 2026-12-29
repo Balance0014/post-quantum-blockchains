@@ -259,6 +259,13 @@ const PQSay = (() => {
     "audit-none-found": ["的抗量子代码[没找到审计]", "have [no audit we could find] of their quantum-resistant code", "has [no audit we could find] of its quantum-resistant code"],
     "audit-partial": ["的抗量子代码[只审计了一部分]", "have quantum-resistant code that is [only partly audited]", "has quantum-resistant code that is [only partly audited]"],
     "audit-audited": ["的抗量子代码[有审计报告]", "have [an audit] of their quantum-resistant code", "has [an audit] of its quantum-resistant code"],
+    /* how many signatures one payment needs (0.7.52); a chain counts by any way it offers, on mainnet or a testnet; "classical" is mainnet's only way */
+    "sgn-one": ["的付款[一个抗量子签名]就够", "take [one quantum-resistant signature] per payment", "takes [one quantum-resistant signature] per payment"],
+    "sgn-both": ["的付款能让[传统和抗量子签名]一起签", "can check [a classical and a quantum-resistant signature] together", "can check [a classical and a quantum-resistant signature] together"],
+    "sgn-pqs": ["的付款能让[两种抗量子签名]一起签", "can check [two quantum-resistant signatures] together", "can check [two quantum-resistant signatures] together"],
+    "sgn-proof": ["付款[不用签名，用证明]", "take [a proof, not a signature], for a payment", "takes [a proof, not a signature], for a payment"],
+    "sgn-classical": ["的主网[只用传统签名]", "use [only classical signatures] on mainnet", "uses [only classical signatures] on mainnet"],
+    "sgn-unknown": ["一笔付款要几个签名，我们[还没查到]", "need a number of signatures per payment [we could not confirm]", "needs a number of signatures per payment [we could not confirm]"],
     "burn-true": ["[会销毁]一部分币", "[burn] some of their coins", "[burns] some of its coins"],
     "cons-bft": CONS("[指定节点名单]", "a [list of trusted nodes]"), "cons-dpos": CONS("[投票选出的节点]", "[elected] block producers"), "cons-hybrid": ["[挖矿和质押]一起用", "combine [mining and staking]", "combines [mining and staking]"],
     "cons-other": CONS("[别的办法]", "[another kind] of consensus"), "cons-poa": CONS("[授权节点]", "[approved] block producers"), "cons-pom": CONS("[自称的「数学证明」]", "what the project calls [Proof of Math]"),

@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.52",
+ "title": {
+  "en": "Falcon PL and FrostBit are pending listing; a second Ethereum test network",
+  "zh": "Falcon PL 和 FrostBit 列入待收录；以太坊第二个抗量子开发网络"
+ },
+ "about": "Falcon PL's wallet and node code were read at fixed commits, and its testnet was asked which signature scheme it runs. The Ethereum network's specification and settings were read on its own pages. FrostBit's node code was read at a fixed commit, and its mainnet was asked for the block that switched pq1 addresses on. For every way of signing on mainnets and test networks, the code that checks a payment was read for how many signatures it needs. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "falcon-pl",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 29 Dec 2026. Entered as pending listing at stage 3: transfers are signed with Falcon-512, but only its public testnet is running.",
+     "zh": "2026-12-29 收录。列入待收录，阶段 3：转账用 Falcon-512 签名，但目前只有公开测试网在运行。"
+    }
+   ]
+  },
+  {
+   "chain": "frostbit",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 29 Dec 2026. Entered as pending listing at stage 4: holders can choose ML-DSA-65 addresses on mainnet, but 90 days in a row are not confirmed yet.",
+     "zh": "2026-12-29 收录。列入待收录，阶段 4：持币人可以在主网上自选 ML-DSA-65 地址，但连续运行 90 天还没有确认。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "a second developer network",
+    "zh": "第二个开发网络"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December: orb-devnet-1, a developer network for post-quantum consensus. Validators only.",
+     "zh": "补上 12 月 28 日：测试抗量子共识的开发网络 orb-devnet-1，只涉及验证者。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected: orb-devnet-0 was still shown as running; its operators took it down on 26 December.",
+     "zh": "更正：orb-devnet-0 还写着「运行中」，运营方已在 12 月 26 日撤下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Dec 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "Anthropic research notes",
+    "zh": "Anthropic 研究笔记"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 22 December: Anthropic's research notes on an early version of the ten developers' design.",
+     "zh": "补上 12 月 22 日：Anthropic 对十位开发者方案早期版本的研究笔记。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "EVM window",
+    "zh": "EVM 窗口"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: the signature line said both signatures are always required. Inside an open window, an EVM transaction carries ECDSA alone.",
+     "zh": "更正：签名那一行原来写两个签名都必需。EVM 交易在打开的窗口内只带 ECDSA 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "iceroot",
+   "short": {
+    "en": "a second key",
+    "zh": "第二把密钥"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: an account can register a second ML-DSA-65 key, and both must then sign.",
+     "zh": "补上：账户可以再登记一把 ML-DSA-65 密钥，之后两把都要签。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "IIP-64 revision merged",
+    "zh": "IIP-64 修订已合并"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Corrected: the change to IIP-64 that follows Ethereum’s EIP-8141 was merged on 28 December; the page said it was open.",
+     "zh": "更正：IIP-64 跟以太坊 EIP-8141 一致的改动 12 月 28 日已合并，页面原来写还没合并。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "how Petra accounts sign",
+    "zh": "Petra 账户怎么签"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Added: Aptos Labs says quantum-resistant accounts made in Petra need both Ed25519 and SLH-DSA.",
+     "zh": "补上：Aptos Labs 说，在 Petra 里建的抗量子账户要 Ed25519 和 SLH-DSA 两个签名都过。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "validator keys merged",
+    "zh": "验证者密钥已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December: six pull requests for post-quantum validator keys are merged into the next version’s branch. The page still said they were open.",
+     "zh": "补上 12 月 28 日：六个验证者抗量子密钥的 PR 合并进下一版的分支；页面原来还写没合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Dec 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  }
+ ]
+}

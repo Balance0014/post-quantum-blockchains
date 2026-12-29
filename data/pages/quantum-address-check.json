@@ -1200,8 +1200,8 @@
        "zh": "在没查的链上用过、或当作 xpub 给过别人的同一把密钥。"
       },
       {
-       "en": "We also check 0x… on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche.",
-       "zh": "0x… 地址还会查 BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。"
+       "en": "We also check 0x… on six other networks, named in the next section.",
+       "zh": "0x… 地址还会查另外六条链，名单在下一节。"
       },
       {
        "en": "For Hedera, Sui, Cardano and Bitcoin Cash, we describe the address type without a lookup.",
@@ -1277,6 +1277,10 @@
        ]
       },
       {
+       "en": "An address that has sent nothing on Ethereum: PublicNode on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche too.",
+       "zh": "在以太坊上没发过交易的地址，还会发给 PublicNode 的另外六条链：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。"
+      },
+      {
        "text": {
         "en": "Litecoin: Litecoin Space and SoChain. Dogecoin and Zcash: SoChain.",
         "zh": "莱特币：Litecoin Space、SoChain。狗狗币、Zcash：SoChain。"
@@ -1322,8 +1326,8 @@
       },
       {
        "text": {
-        "en": "Aptos: Aptos Labs and PublicNode. Cosmos Hub: PublicNode. Dash: Chainz.",
-        "zh": "Aptos：Aptos Labs、PublicNode。Cosmos Hub：PublicNode。达世币：Chainz。"
+        "en": "Aptos: Aptos Labs and PublicNode. Cosmos Hub: PublicNode.",
+        "zh": "Aptos：Aptos Labs、PublicNode。Cosmos Hub：PublicNode。"
        },
        "src": [
         {
@@ -1332,7 +1336,15 @@
           "en": "Aptos Labs",
           "zh": "Aptos Labs"
          }
-        },
+        }
+       ]
+      },
+      {
+       "text": {
+        "en": "Dash: Chainz; PublicNode is asked for the block height only.",
+        "zh": "达世币：Chainz；另向 PublicNode 只问区块高度。"
+       },
+       "src": [
         {
          "href": "https://chainz.cryptoid.info/api.dws",
          "text": {

@@ -81,16 +81,27 @@ class Privacy(unittest.TestCase):
 
     def test_the_page_names_every_receiver_beside_the_box(self):
         """The line under the box links the section that names them; a host the script asks and the section leaves out fails here."""
-        names = {'mempool.space': 'mempool.space', 'blockstream.info': 'blockstream.info', 'sochain.com': 'SoChain', 'litecoinspace.org': 'Litecoin Space', 'xrplcluster.com': 'XRPL Cluster',
-                 'api.trongrid.io': 'TronGrid', 'toncenter.com': 'Toncenter', 'api.mainnet.aptoslabs.com': 'Aptos Labs', 'api.tzkt.io': 'TzKT', 'chainz.cryptoid.info': 'Chainz',
-                 'mainnet-idx.4160.nodely.dev': 'Nodely'}
+        # 0.7.52: each host with its chain and its name, and one sentence of the list must hold both. "PublicNode" anywhere used to do for all
+        # of its hosts, so the six networks asked about an address that has sent nothing on Ethereum were named nowhere
+        who = {'mempool.space': ('Bitcoin', '比特币', 'mempool.space'), 'blockstream.info': ('Bitcoin', '比特币', 'blockstream.info'), 'sochain.com': ('Bitcoin', '比特币', 'SoChain'),
+               'ethereum-rpc.publicnode.com': ('Ethereum', '以太坊', 'PublicNode'), 'eth.api.pocket.network': ('Ethereum', '以太坊', 'Pocket Network'),
+               'bsc-rpc.publicnode.com': ('BNB Chain', 'BNB Chain', 'PublicNode'), 'base-rpc.publicnode.com': ('Base', 'Base', 'PublicNode'),
+               'arbitrum-one-rpc.publicnode.com': ('Arbitrum One', 'Arbitrum One', 'PublicNode'), 'polygon-bor-rpc.publicnode.com': ('Polygon', 'Polygon', 'PublicNode'),
+               'optimism-rpc.publicnode.com': ('OP Mainnet', 'OP Mainnet', 'PublicNode'), 'avalanche-c-chain-rpc.publicnode.com': ('Avalanche', 'Avalanche', 'PublicNode'),
+               'litecoinspace.org': ('Litecoin', '莱特币', 'Litecoin Space'), 'xrplcluster.com': ('XRP', 'XRP', 'XRPL Cluster'), 'api.trongrid.io': ('TRON', '波场', 'TronGrid'),
+               'tron-rpc.publicnode.com': ('TRON', '波场', 'PublicNode'), 'toncenter.com': ('TON', 'TON', 'Toncenter'), 'api.mainnet.aptoslabs.com': ('Aptos', 'Aptos', 'Aptos Labs'),
+               'aptos-rest.publicnode.com': ('Aptos', 'Aptos', 'PublicNode'), 'api.tzkt.io': ('Tezos', 'Tezos', 'TzKT'), 'chainz.cryptoid.info': ('Dash', '达世币', 'Chainz'),
+               'dash-rpc.publicnode.com': ('Dash', '达世币', 'PublicNode'), 'cosmos-rest.publicnode.com': ('Cosmos Hub', 'Cosmos Hub', 'PublicNode'),
+               'mainnet-idx.4160.nodely.dev': ('Algorand', 'Algorand', 'Nodely'), 'near.api.pocket.network': ('NEAR', 'NEAR', 'Pocket Network')}
         sec = next(s for s in DOC['sections'] if s['id'] == 'privacy')
         for lang in ('en', 'zh'):
-            t = json.dumps([[r.get('text', r)[lang] for r in b['list']] for b in sec['body'] if 'list' in b], ensure_ascii=False)
+            rows = [r.get('text', r)[lang] for b in sec['body'] if 'list' in b for r in b['list']]
+            said, t = [x for r in rows for x in re.split(r'\. |。', r)], json.dumps(rows, ensure_ascii=False)
             for h in B.TOOL_HOSTS['address']:
                 host = h.split('//')[1]
-                want = 'PublicNode' if host.endswith('publicnode.com') else 'Pocket Network' if host.endswith('pocket.network') else names[host]
-                self.assertIn(want, t, f'{host} receives an address and is not named ({lang})')
+                self.assertIn(host, who, f'{host} is asked by the script: name it on the page, then here')
+                coin, name = who[host][lang == 'zh'], who[host][2]
+                self.assertTrue(any(coin in x and name in x for x in said), f'{host} is asked and no sentence names {name} with {coin} ({lang})')
             # the promise of 0.7.31, word for word (0.7.41: visits and errors are not counted on this page either)
             self.assertIn({'en': 'This page keeps nothing: no analytics, no cookies, no address in links or shared images.', 'zh': '本页不留任何记录：不做访问统计，不用 Cookie，链接和分享图里也没有地址。'}[lang], t)
             self.assertIn('href="#privacy"', re.search(r'id="adr-who">.*', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')).group(0))

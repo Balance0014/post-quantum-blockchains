@@ -2,6 +2,19 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.52 — December 29, 2026
+
+Every chain now says how many signatures one payment needs: a single one, a classical and a post-quantum one together, or two post-quantum ones together. No chain changes stage.
+
+- The line stands on each chain's page under its signatures, apart for what mainnet uses by default, what a holder can choose and what runs on a testnet. A chain whose mainnet takes classical signatures only says that; one that uses a proof in place of a signature says that too. Where two post-quantum signatures sign together, the line says whether they rest on the same kind of mathematics.
+- The same answer is a filter on the home page, a row in the comparison, the column `signatures_per_payment` in `chains.csv` and a field of the same name in the API. In `chains.json` each signature set has `signed_by`: the signatures that must verify and the code that checks them. The older field `combo` stays, with the same values, for those who read it; use `signed_by`. A test now fails when a field that an earlier version published is missing from the public files. On the site the line takes the place of the yes or no line "Hybrid signature" in the algorithm details.
+- Address check: the list of who receives an address now names the six other networks PublicNode is asked about when an address has sent nothing on Ethereum. The page asked them before and did not say so. A test now fails when the page's script asks a service the list does not name.
+- Updates: the tag of a stage change stands on the day the change happened; seven stood on a later entry with the same source.
+- Two chains are pending listing: Falcon PL (stage 3) and FrostBit (stage 4).
+- Sei: the pull request with keys for validators was merged into the v6.9 release branch on 28 December; the page had said it was not.
+- Ethereum: orb-devnet-1, a developer network for post-quantum consensus, is added; orb-devnet-0 was taken down on 26 December. Bitcoin: Anthropic's research notes of 22 December.
+- QoreChain: inside an open window an EVM transaction carries ECDSA alone; the page had said that both signatures are always needed.
+
 ## 0.7.51 — December 29, 2026
 
 Q-BitX moves from stage 4 to stage 5, Bitcoin's exposed coins have a newer figure, and projects without a mainnet are described the same way on every page. No rule changes.

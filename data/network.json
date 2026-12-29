@@ -4528,6 +4528,85 @@
     "last_commit": "2026-12-02"
    },
    "status": "unknown"
+  },
+  "falcon-pl": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 1526201,
+    "time_utc": "2026-12-29T04:20:33Z",
+    "queried_at_utc": "2026-12-29T04:22:35Z",
+    "age_minutes": 2.0,
+    "source": "https://falcon-fpl.com/api/status",
+    "reads": 2,
+    "heights_seen": [
+     1526162,
+     1526201
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "ScottDog-dev/Falcon-PL",
+    "release": "v2.10.3",
+    "release_date": "2026-11-02",
+    "tag_only": true,
+    "branch": "main",
+    "commits_90d": 228,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-29T04:23:00Z",
+    "last_commit": "2026-12-28"
+   },
+   "code_also": [
+    {
+     "repo": "ScottDog-dev/falcon-pl-releases",
+     "release": "v2.11.29",
+     "release_date": "2026-12-28",
+     "prerelease": false,
+     "branch": "main",
+     "commits_90d": 9,
+     "bot_commits_90d": 0,
+     "queried_at_utc": "2026-12-29T04:23:08Z",
+     "last_commit": "2026-10-22"
+    },
+    {
+     "repo": "ScottDog-dev/Falcon-faucet-wallet",
+     "branch": "main",
+     "commits_90d": 257,
+     "bot_commits_90d": 1,
+     "queried_at_utc": "2026-12-29T04:23:32Z",
+     "last_commit": "2026-12-28"
+    }
+   ],
+   "status": "ok"
+  },
+  "frostbit": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 263315,
+    "time_utc": "2026-12-29T04:23:35Z",
+    "queried_at_utc": "2026-12-29T04:25:37Z",
+    "age_minutes": 2.0,
+    "source": "https://frostbit.io/rpc",
+    "reads": 2,
+    "heights_seen": [
+     263294,
+     263315
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "commonstate-labs/frostbit",
+    "release": "v1.1.1",
+    "release_date": "2026-12-27",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 32,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-29T04:25:43Z",
+    "last_commit": "2026-12-27"
+   },
+   "status": "ok"
   }
  }
 }

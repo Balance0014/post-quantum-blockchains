@@ -14,6 +14,7 @@ import patrol
 import stage_triggers
 import answer as ANS
 import sigline as SGL
+import signed_by as SB
 import said as SAID_PAIRS
 import steps as STEPS
 from rank import TOP_N, PENDING_DAYS, overdue
@@ -658,7 +659,7 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','signed_by','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
@@ -680,7 +681,7 @@ def validate_chains():
                 if 'since_source' in r: https(r['since_source'],f'{w}.since_source'); require(r['since_source']!=r['source'],f'sig_sets since_source is the page that proves the day, when source does not: {w}')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
                 require(r.get('since_date') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(r['since_date'])),f'sig_sets since_date is a day: {w}')
-                require(r.get('combo') in (None,'and'),f'sig_sets combo is and (both must verify), or unset when the rule is unconfirmed: {w}')
+                for e in SB.errors(r,w): require(False,e)  # how many signatures one payment needs (scripts/signed_by.py)
                 require(r.get('zh_name') is None or (isinstance(r['zh_name'],str) and r['zh_name'].strip()),f'sig_sets zh_name is a short Chinese nickname: {w}')
                 if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
                 if r.get('track_text') is not None:

@@ -78,6 +78,11 @@ test.describe('The stream', () => {
     expect(await page.evaluate(() => document.querySelector('.week-c').getBoundingClientRect().top < document.querySelector('.upd-tabs').getBoundingClientRect().top)).toBe(true);
     const marks = await page.locator('#stream .upd-mv').evaluateAll((l) => l.map((x) => x.closest('.upd').id));
     expect(new Set(marks).size).toBe(marks.length);
+    // 0.7.52: a tag stands on the day the box counts by, never on a later entry from the same address (Injective: 4 December, tagged on 27 December)
+    const off = await page.locator('#stream .upd').evaluateAll((l) => l.filter((x) => x.querySelector('.upd-mv')).map((x) => {
+      const [, id, day] = x.id.match(/^u-(.+)-(\d{4}-\d{2}(?:-\d{2})?)(?:-\d+)?$/), t = x.querySelector('.upd-mv').textContent.match(/\d/g).map(Number);
+      return [x.id, window.PQ.stage90.some((s) => s.id === id && s.from === t[0] && s.to === t[1] && (!s.event || s.event === day))]; }).filter(([, ok]) => !ok));
+    expect(off).toEqual([]);
     expect(marks.length).toBeLessThanOrEqual(await page.evaluate(() => window.PQ.stage90.length));
     await page.locator('[data-tos]').click();
     await expect(page).toHaveURL(/#stages$/);

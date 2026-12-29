@@ -118,9 +118,9 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-24",
-   "steps": 32,
-   "checked": "2026-12-26",
+   "newest": "2026-12-28",
+   "steps": 33,
+   "checked": "2026-12-29",
    "rows": [
     {
      "said": {
@@ -354,9 +354,9 @@
   },
   "sei": {
    "stage": 2,
-   "newest": "2026-12-23",
-   "steps": 12,
-   "checked": "2026-12-26",
+   "newest": "2026-12-28",
+   "steps": 13,
+   "checked": "2026-12-29",
    "rows": [
     {
      "said": {
@@ -367,8 +367,8 @@
      },
      "found": {
       "k": "off",
-      "zh": "12 月 20 日通过；现在网络用的软件里还没有它的代码。",
-      "en": "Passed on 20 December. The software the network runs has no code for it yet.",
+      "zh": "12 月 20 日通过；现在网络用的软件里还没有这种账户的代码。",
+      "en": "Passed on 20 December. The live software has no code for these accounts yet.",
       "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132"
      }
     },

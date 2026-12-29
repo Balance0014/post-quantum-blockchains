@@ -2979,12 +2979,12 @@
  },
  "sei": {
   "today": {
-   "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-   "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+   "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+   "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
   },
   "signal": {
-   "en": "Watch for the SIP-5 pull requests to be merged into sei-chain and released, and for a testnet that accepts ML-DSA-44 accounts.",
-   "zh": "关注 SIP-5 的 PR 合并进 sei-chain 并发版，以及接受 ML-DSA-44 账户的测试网。"
+   "en": "Watch for the account part of SIP-5 to reach sei-chain, and for a testnet that accepts ML-DSA-44 accounts.",
+   "zh": "关注 SIP-5 的账户部分进入 sei-chain，以及接受 ML-DSA-44 账户的测试网。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -2992,8 +2992,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network lacks its code.",
-   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有它的代码。"
+   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network has no code for such accounts.",
+   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有这种账户的代码。"
   },
   "signs": {
    "en": "ECDSA (secp256k1); Sr25519 or ECDSA (P-256) also accepted",
@@ -4959,5 +4959,68 @@
     "url": "https://x.com/MultiversX/status/2115833933409796474"
    }
   ]
+ },
+ "falcon-pl": {
+  "today": {
+   "en": "On the public testnet, accounts sign transfers with Falcon-512. There is no mainnet yet, and testnet coins have no value.",
+   "zh": "公开测试网上的账户用 Falcon-512 签转账。主网还没有上线，测试币没有价值。"
+  },
+  "signal": {
+   "en": "Mainnet. The whitepaper puts an external audit before it and gives no date.",
+   "zh": "主网。白皮书写明主网之前要先做外部审计，没有给出日期。"
+  },
+  "action": {
+   "en": "There is nothing to move. The wallet can be tried on the testnet with free test coins.",
+   "zh": "没有需要迁移的币。可以用免费测试币在测试网上试用钱包。"
+  },
+  "stage": 3,
+  "answer": {
+   "en": "Only its public testnet accepts post-quantum signatures; there is no mainnet.",
+   "zh": "只有公开测试网接受抗量子签名，还没有主网。"
+  },
+  "signs": {
+   "en": "Falcon-512 (testnet)",
+   "zh": "Falcon-512（测试网）"
+  },
+  "classic": null
+ },
+ "frostbit": {
+  "today": {
+   "en": "Opt-in only. The project's command-line wallet can create a pq1 address, which spends with ML-DSA-65. There is no browser wallet for it yet, and ordinary 0x addresses still use ECDSA.",
+   "zh": "需自己启用。项目的命令行钱包可以创建 pq1 地址，花费时用 ML-DSA-65 签名。浏览器钱包还不支持创建，普通 0x 地址仍用 ECDSA。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1) by default; ML-DSA-65 if you opt in",
+   "zh": "默认 ECDSA（secp256k1）；可自选 ML-DSA-65"
+  },
+  "signal": {
+   "en": "The project leaves post-quantum consensus signatures to a later stage and gives no date.",
+   "zh": "项目把共识签名换成抗量子算法放在以后的阶段，没有给出日期。"
+  },
+  "action": {
+   "en": "Create a pq1 address with the project's command-line wallet and move FB to it from the 0x address. An existing 0x address can't be converted. Keep the wallet file and its password.",
+   "zh": "用项目的命令行钱包创建 pq1 地址，再把 FB 从 0x 地址转过去。现有的 0x 地址不能直接转换。钱包文件和密码都要留好。"
+  },
+  "stage": 4,
+  "answer": {
+   "en": "You can opt in with the project's command-line wallet; ordinary addresses still use ECDSA.",
+   "zh": "可以用项目的命令行钱包启用；普通地址仍用 ECDSA。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "where": {
+   "en": "The project's command-line wallet, pq-wallet",
+   "zh": "项目的命令行钱包 pq-wallet",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/commonstate-labs/frostbit/releases/tag/v1.1.1"
+    }
+   ]
+  }
  }
 }

@@ -69,7 +69,7 @@ class Pages(unittest.TestCase):
                     self.assertGreater(at[2], 0, 'an official call is always shown')
                 sig = text_of(re.search(r'<section class="hs" id="ha-sig">(.*?)</section>', body, re.S).group(1))
                 flat = lambda x: re.sub(r'\s', '', x)
-                for k, x in SGL.items(c, H[c['id']], lang):
+                for k, x in SGL.card(c, H[c['id']], lang):
                     self.assertIn(flat(k + x), flat(sig))
 
     def test_1_the_facts_shown_before_all_remain(self):
@@ -122,7 +122,7 @@ class Pages(unittest.TestCase):
         n = len(self.chains)
         page = lambda rel: (self.site / rel / 'index.html').read_text(encoding='utf-8')
         H = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
-        chain = lambda cid: lambda s, lang: [self.assertIn(re.sub(r'\s', '', k + x), re.sub(r'\s', '', ' '.join(s))) for k, x in SGL.items(by[cid], H[cid], lang)]
+        chain = lambda cid: lambda s, lang: [self.assertIn(re.sub(r'\s', '', k + x), re.sub(r'\s', '', ' '.join(s))) for k, x in SGL.card(by[cid], H[cid], lang)]
 
         def the_list(s, lang):
             name = lambda c: c.get('zh_name') or c['name'] if lang == 'zh' else c['name']

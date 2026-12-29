@@ -130,5 +130,21 @@ class MorningReading(unittest.TestCase):
         self.assertEqual(sorted(V.KINDS), sorted(re.findall(r'\b(type|reference|syntax|range|other|no-js|no-css|no-run)\b', listed)))
 
 
+class Sweep(unittest.TestCase):
+    """0.7.52: a program that walks the site without our files is counted apart; a file that is really gone is not taken for one."""
+    row = staticmethod(lambda page, kind='no-js', hour='01', where='CN', browser='Unknown', n=1: {'count': n, 'dimensions': {
+        'requestPath': f'/post-quantum-blockchains/_/err/{kind}/{page}/', 'datetimeHour': f'2026-12-28T{hour}:00:00Z', 'countryName': where, 'userAgentBrowser': browser}})
+
+    def test_page_after_page_in_one_hour_is_a_sweep(self):
+        got = [self.row(f'chains/c{i}', k) for i in range(V.SWEEP) for k in ('no-js', 'no-css')]
+        self.assertEqual(len(V.sweeps(got + [self.row('chains/x', hour='23')])), 2 * V.SWEEP)
+        self.assertIn('推断', V.report('2026-12-28', {}, {}, swept=20))
+
+    def test_a_real_fault_stays_in_the_count(self):
+        many = [f'chains/c{i}' for i in range(V.SWEEP)]
+        for got in ([self.row(p) for p in many[1:]], [self.row(p, 'type') for p in many], [self.row(p, hour=f'{i:02d}') for i, p in enumerate(many)],
+                    [self.row(p, where=f'C{i}') for i, p in enumerate(many)], [self.row(p, n=2 if i == 0 else 1) for i, p in enumerate(many)]):
+            self.assertEqual(V.sweeps(got), [])
+
 if __name__ == '__main__':
     unittest.main()
