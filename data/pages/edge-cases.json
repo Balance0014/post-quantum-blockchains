@@ -31,8 +31,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Kaspa's proposal repository, kaspanet/kips, has no merged proposal for a post-quantum signature. KIP-22, opened by a core developer in October 2026, only hides public keys and is not merged. On 25 December 2026 the developers opened testnet 14 to anyone, with hash-based signatures switched on from the first block.",
-      "zh": "Kaspa 的提案库 kaspanet/kips 里，没有合并过抗量子签名的提案。核心开发者 2026 年 10 月提出的 KIP-22 只隐藏公钥，也没合并。2026-12-25，开发者向所有人开放测试网 14，从第一个区块起就打开哈希签名。"
+      "en": "Kaspa's proposal repository, kaspanet/kips, has no merged proposal for a post-quantum signature. KIP-22, opened by a core developer in October 2026, only hides public keys and is not merged. On 25 December 2026 the developers opened a separate public testnet, TN14, to anyone, with hash-based signatures switched on from the first block.",
+      "zh": "Kaspa 的提案库 kaspanet/kips 里，没有合并过抗量子签名的提案。核心开发者 2026 年 10 月提出的 KIP-22 只隐藏公钥，也没合并。2026-12-25，开发者另开了一个谁都能用的公开测试网 TN14，从第一个区块起就打开哈希签名。"
      }
     },
     {
