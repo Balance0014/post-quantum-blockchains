@@ -1499,6 +1499,7 @@
     "en": "p…, a script",
     "zh": "p…，是脚本"
    },
+   "when": "first",
    "w": {
     "en": "Depends on the script",
     "zh": "看脚本怎么写"
