@@ -4,17 +4,19 @@ issue", where none of its checks run) is caught before it is pushed. A job that 
 jobs still named the old lines, so every scheduled run would have skipped them, with nothing red.
 
 A broken workflow cannot report on itself, so this runs from other workflows (lint.yml and e2e.yml) and before each local
-push. Usage: python3 -B scripts/workflow_check.py [files...]  (default: .github/workflows/*.yml)"""
+push. An outside tool that is not pinned to one exact version is a problem too (0.7.55): "v4" is whatever its owner makes of it
+that day. .github/dependabot.yml proposes the new versions once a week. Usage: python3 -B scripts/workflow_check.py [files...]  (default: .github/workflows/*.yml)"""
 import glob
 import re
 import sys
-
-import yaml
+from pathlib import Path
 
 
 def problems(path):
+    import yaml  # here, so the unit test of loose() needs nothing installed
+    text = Path(path).read_text(encoding='utf-8')
     try:
-        doc = yaml.safe_load(open(path, encoding='utf-8'))
+        doc = yaml.safe_load(text)
     except yaml.YAMLError as e:
         return [f'not valid YAML: {str(e).splitlines()[0]} ({getattr(e, "problem_mark", "")})'.strip()]
     if not isinstance(doc, dict):
@@ -46,7 +48,17 @@ def problems(path):
                 out.append(f'job {jid} step {i + 1}: name is not plain text (quote it)')
             if not ('run' in st or 'uses' in st):
                 out.append(f'job {jid} step {i + 1} ({st.get("name", "")[:40]}) has neither run nor uses')
-    return out
+    return out + loose(text)
+
+
+def loose(text):
+    """The outside tools of a workflow that may change under us: an action by a tag instead of a commit, a package without a version."""
+    text = '\n'.join(x for x in text.splitlines() if not x.lstrip().startswith('#'))
+    acts = [f'{a} is not pinned to a commit (write owner/name@<40 characters> # v1.2.3)' for a in re.findall(r'uses:\s*[\'"]?([^\s\'"#]+)', text)
+            if not a.startswith('./') and not re.search(r'@[0-9a-f]{40}$', a)]
+    npx = [f'npx {n} has no exact version' for n in re.findall(r'npx --yes (\S+)', text) if not re.search(r'.@\d+\.\d+\.\d+$', n)]
+    pip = [f'pip package {n} has no exact version' for line in re.findall(r'pip install ([^&|\n]+)', text) for n in line.split() if not n.startswith('-') and '==' not in n]
+    return acts + npx + pip
 
 
 def main(files):
