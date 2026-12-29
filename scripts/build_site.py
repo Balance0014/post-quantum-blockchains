@@ -3620,15 +3620,15 @@ def layer2_page(views):
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
              'tl': {'en': 'Plans, none decided. On Scroll we found no statement.', 'zh': '都还是打算，没有定下来；Scroll 没找到表态。'},
              'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'Notes', 'zh': '前提和备注'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
-                 net('Arbitrum', '2027', '2027 年', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
-                 net('Base', 'First quarter of 2027; the whole stack, first half', '2027 年第一季度；整个协议栈是上半年', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
+                 net('Arbitrum', '2027: Offchain Labs finishes its own part', '2027 年：Offchain Labs 做完自己那部分', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
+                 net('Base', 'First quarter of 2027: post-quantum signatures and account migration; first half: the whole stack', '2027 年第一季度：抗量子签名和账户迁移；上半年：整个协议栈', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
                  net('Optimism', '2027; wallets moved by 2029', '2027 年；钱包 2029 年迁完', ('Governance approval; Ethereum must upgrade first', '要等治理批准，也要等以太坊先升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
                  net('ZKsync', 'No date', '没给日期', ('Depends on Ethereum’s roadmap', '要看以太坊的路线图'), a(ZKSYNC_LIVE, '23 December 2026', '2026-12-23'), a(ZKSYNC_PQ, '8 December', '12-08')),
                  net('Linea', 'No date', '没给日期', ('Waits for Ethereum’s standards', '等以太坊的标准定稿'), a(LINEA_PQ, '17 December 2026', '2026-12-17')),
                  net('Scroll', 'No date', '没给日期', ('No statement found on its blog or forum (25 December 2026)', '博客和论坛上没找到表态（2026-12-25 查）'), a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'account types', '账户类型'))]}},
                  {'list': [
                      item('Arbitrum: an existing account would register a post-quantum key and keep its address.', 'Arbitrum：现有账户登记一把抗量子密钥，地址不变。', a(ARB_PQ, 'source', '出处')),
-                     item('Base: a working group of 33 founding members, Coinbase, Ledger and Uniswap among them, starts in January.', 'Base：工作组 2027 年 1 月开始，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap。', a(BASE_GROUP, 'source', '出处'))]}]},
+                     item('Base: a working group of 33 founding members, Coinbase, Ledger and Uniswap among them, announced on 17 December, starts in January.', 'Base：12-17 宣布的工作组 2027 年 1 月开始，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap。', a(BASE_GROUP, 'source', '出处'))]}]},
             {'id': 'tracked', 'h': {'en': 'Related networks we track', 'zh': '本站也收录的相关网络'},
              'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
             {'id': 'differs', 'h': {'en': 'Where the risk differs from Ethereum', 'zh': '风险和以太坊不同的地方'},
@@ -3769,6 +3769,9 @@ def answer_pages(views, head, asof, gov=None):
     checked_note = {'en': f"Last checked {say_date(asof, 'en')}", 'zh': f'最近核对 {asof}'}
     checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
                    'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
+    # 0.7.55: a page's day is the newest review among what it lists, not the day of the site's data
+    note_of = lambda d: {'en': f"Last checked {say_date(d, 'en')}", 'zh': f'最近核对 {d}'}
+    day_of = lambda vs, *more: max([v['reviewed'] for v in vs if v.get('reviewed')] + [d for d in more if d])
     not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
                   'zh': '这里只记录已上线、有出处的内容；不是安全评级，也不是投资建议。'}
     join = lambda xs, lang: ('、' if lang == 'zh' else ', ').join(xs) if lang == 'zh' or len(xs) < 3 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
@@ -3807,7 +3810,7 @@ def answer_pages(views, head, asof, gov=None):
     top3 = lambda vs: '、'.join(nm(v)['zh'] if callable(nm) else v['name'] for v in sorted(vs, key=lambda v: v.get('rank') or 10 ** 6)[:3])  # the largest three, in the Chinese description
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': f'{use} chains accept post-quantum signatures on mainnet; on {dflt} of them new wallets use one by default.', 'zh': f'{use} 条链的主网能用抗量子签名，其中 {dflt} 条的新钱包默认就用。'}, asof), 'checked': checked_note, 'checked_def': checked_def,
+        'topic': ('coins', {'en': f'{use} chains accept post-quantum signatures on mainnet; on {dflt} of them new wallets use one by default.', 'zh': f'{use} 条链的主网能用抗量子签名，其中 {dflt} 条的新钱包默认就用。'}, day_of([v for v in views if v['stage'] >= 4])), 'checked': note_of(day_of([v for v in views if v['stage'] >= 4])), 'checked_def': checked_def,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
         'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
@@ -3901,7 +3904,7 @@ def answer_pages(views, head, asof, gov=None):
                 [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
         # 0.7.31 (P218): a row says which parameter set, in what role, since when. Block heights, protocol and version numbers are on the
         # chain's own page; sets with the same role and day share one entry
-        rows = {}
+        rows, row_src = {}, {}  # 0.7.55: a row opens its own source; every row of a chain opened the first one's
         for r in pick:
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
@@ -3916,6 +3919,7 @@ def answer_pages(views, head, asof, gov=None):
             elif role == 'testnet':  # out in a release; the chain's page has no testnet of it
                 role = 'released'
             rows.setdefault((role, d), [])
+            row_src.setdefault((role, d), r.get('source'))
             if ps not in rows[role, d]:
                 rows[role, d].append(ps)
 
@@ -3946,16 +3950,16 @@ def answer_pages(views, head, asof, gov=None):
         elif st != 'live' and v['stage'] >= 4 and others:
             o = ', '.join(others)
             note = {'en': f'Its mainnet signs with {o}, not ML-DSA', 'zh': f"主网上用的是 {'、'.join(others)}，不是 ML-DSA"}
-        src = {'src': [{'href': pick[0]['source'], 'text': source_kind(pick[0]['source'])}]} if pick and pick[0].get('source') else {'en': '—', 'zh': '—'}
+        src = lambda u: {'src': [{'href': u, 'text': source_kind(u)}]} if u else {'en': '—', 'zh': '—'}
         two = lambda f: {'en': f(0), 'zh': f(1)}
         first = {'t': n, 'chain': mark(v)}
         return [[dict(first, sub=note) if not k and note['en'] else first,
                  two(lambda i: set_names(sets, i)),
-                 two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src] for k, ((role, d), sets) in enumerate(rows.items())]
+                 two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
     ML_NOT = [ML_COLS[0], ML_COLS[1], {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Date', 'zh': '日期'}, ML_COLS[4]]  # not on mainnet: nobody chooses it there
     pages.append({
         'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('algos', {'en': f'{len(ml_live)} chains on mainnet, {len(ml_test)} on a test network only.', 'zh': f'主网能用的有 {len(ml_live)} 条，只在测试网的有 {len(ml_test)} 条。'}, asof), 'checked': checked_note, 'checked_def': checked_def,
+        'topic': ('algos', {'en': f'{len(ml_live)} chains on mainnet, {len(ml_test)} on a test network only.', 'zh': f'主网能用的有 {len(ml_live)} 条，只在测试网的有 {len(ml_test)} 条。'}, day_of(ml_live + ml_test + ml_plan)), 'checked': note_of(day_of(ml_live + ml_test + ml_plan)), 'checked_def': checked_def,
         'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
         'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml_live)} on mainnet ({month['en']})",
                   'zh': f"哪些区块链用 ML-DSA 签名？主网能用 {len(ml_live)} 条（{month['zh']}）"},
@@ -4003,7 +4007,7 @@ def answer_pages(views, head, asof, gov=None):
     qa_row = lambda q, ans, who, href, day: [{'en': q[0], 'zh': q[1]}, {'en': ans[0], 'zh': ans[1]}, {'t': {'en': who[0], 'zh': who[1]}, 'href': href}, {'en': day[0], 'zh': day[1]}]
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('threat', {'en': 'Today’s quantum computers cannot break the signatures; coins whose public key is already on chain would be reached first.', 'zh': '现在的量子计算机还破解不了签名；以后够强了，公钥已经公开的币最先受影响。'}, asof), 'checked': checked_note, 'checked_def': checked_def,
+        'topic': ('threat', {'en': 'Today’s quantum computers cannot break the signatures; coins whose public key is already on chain would be reached first.', 'zh': '现在的量子计算机还破解不了签名；以后够强了，公钥已经公开的币最先受影响。'}, day_of(expo, (nist or {}).get('checked_at') or (gov or {}).get('checked_at'))), 'checked': note_of(day_of(expo, (nist or {}).get('checked_at') or (gov or {}).get('checked_at'))), 'checked_def': checked_def,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and where chains stand', 'zh': '量子计算机对持币人有什么威胁？'},
@@ -4360,7 +4364,7 @@ def main():
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
         stp = STEPS.load()['chains']
-        side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': (lambda g: g and dict(g, **({'k': 'set' if any(r['role'] == 'scheduled' for r in v.get('sig_sets') or []) else 'plan'} if g.get('s') else {})))(STEPS.goal_of(stp.get(v['id'], {}), lang, asof)), 'sgn': v['sgt'][lang], 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
+        side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'sgn': v['sgt'][lang], 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
         cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
