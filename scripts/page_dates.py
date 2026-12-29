@@ -18,7 +18,7 @@ downloads of recent news, and the "As of <data date>" that opens a list.
 Usage:
   python3 -B scripts/page_dates.py --record <site> [--day YYYY-MM-DD]   give every new or changed page this day (default: today, UTC)
                                                          and drop pages that left the sitemap; commit data/page-dates.json. The daily
-                                                         patrol does this after its build (scripts/main_checks.sh with OG_RECORD=1)
+                                                         patrol does this after its build (scripts/patrol_prepare.sh)
   python3 -B scripts/page_dates.py --check <site>       list the pages whose words changed and were not recorded (exit 1)"""
 import datetime
 import hashlib

@@ -15,6 +15,10 @@ on:
         description: 'Tag or commit on main to build and publish (empty: the newest main)'
         required: false
         default: ''
+      patrol:
+        description: 'Report editorial checks while publishing a Daily patrol snapshot'
+        type: boolean
+        default: false
 permissions:
   contents: read
   pages: write
@@ -25,6 +29,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      site_size: ${{ steps.size.outcome }}
+    env:
+      PATROL: ${{ inputs.patrol && github.actor == 'github-actions[bot]' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,7 +51,10 @@ jobs:
         with:
           node-version: '22'
       - name: Build the site (Node renders each page ahead of time)
-        run: python3 -B scripts/build_site.py --out _site --analytics
+        run: |
+          args=()
+          if [ "$PATROL" = true ]; then args+=(--warn-page-checks); fi
+          python3 -B scripts/build_site.py --out _site --analytics "${args[@]}"
       - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
@@ -54,12 +65,17 @@ jobs:
           path: ${{ runner.temp }}/archive-png
           key: archive-png-${{ hashFiles('scripts/shrink_archive.py', 'archive/v/*/SHA256SUMS') }}
           restore-keys: archive-png-
-      - name: Make the archived pictures smaller, then check the size of the whole site
+      - name: Make the archived pictures smaller
         run: |
           # a roll back to a commit from before these scripts builds as it did then
           [ -f scripts/shrink_archive.py ] || exit 0
           pip install --quiet Pillow==12.3.0
           python3 -B scripts/shrink_archive.py _site --cache "$RUNNER_TEMP/archive-png"
+      - name: Check the website's 800 MB budget
+        id: size
+        continue-on-error: ${{ inputs.patrol && github.actor == 'github-actions[bot]' }}
+        run: |
+          [ -f scripts/shrink_archive.py ] || exit 0
           python3 -B scripts/site_size.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -94,7 +110,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
-      RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+      RESULT: ${{ (contains(needs.*.result, 'failure') || needs.build.outputs.site_size == 'failure') && 'failure' || 'success' }}
     steps:
       - name: Check the published site (live-smoke.yml)
         if: ${{ needs.deploy.result == 'success' }}
