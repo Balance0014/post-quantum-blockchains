@@ -5022,5 +5022,77 @@
     }
    ]
   }
+ },
+ "nostra": {
+  "today": {
+   "en": "Yes, on Nostra's own chain: a payment needs two post-quantum signatures. The $NOSTRA token on Robinhood Chain uses ordinary signatures.",
+   "zh": "可以，限 Nostra 自己的链：付款要两个抗量子签名。Robinhood Chain 上的 $NOSTRA 代币用的是普通签名。"
+  },
+  "signal": {
+   "en": "Watch for an outside audit, and for mainnet reaching 90 days in a row on 14 March 2027.",
+   "zh": "关注外部审计，以及主网 2027 年 3 月 14 日能否连续运行满 90 天。"
+  },
+  "action": {
+   "en": "Coins on Nostra: nothing to move, signed with both since the first block. The $NOSTRA token on Robinhood Chain does not have this protection.",
+   "zh": "Nostra 链上的币不用动，从第一个区块起就用两个签名。Robinhood Chain 上的 $NOSTRA 代币没有这层保护。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "A payment needs two post-quantum signatures; the token on Robinhood Chain does not have them.",
+   "zh": "付款要两个抗量子签名；Robinhood Chain 上的代币没有。"
+  },
+  "signs": {
+   "en": "ML-DSA-65 and SLH-DSA-SHA2-128s together",
+   "zh": "ML-DSA-65 和 SLH-DSA-SHA2-128s 一起签"
+  },
+  "classic": null
+ },
+ "lataris": {
+  "today": {
+   "en": "Yes: a transfer on mainnet is signed with ML-DSA-65 by default. The desktop, browser and Android wallets make these addresses.",
+   "zh": "可以：主网转账默认用 ML-DSA-65 签名。桌面、浏览器和安卓钱包创建的就是这种地址。"
+  },
+  "signal": {
+   "en": "Watch for an outside audit, and for mainnet reaching 90 days in a row on 14 March 2027.",
+   "zh": "关注外部审计，以及主网 2027 年 3 月 14 日能否连续运行满 90 天。"
+  },
+  "action": {
+   "en": "Nothing to move: coins have been signed with ML-DSA-65 since the first block.",
+   "zh": "不用动：从第一个区块起，币就用 ML-DSA-65 签名。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "Transfers use ML-DSA-65 by default.",
+   "zh": "转账默认用 ML-DSA-65。"
+  },
+  "signs": {
+   "en": "ML-DSA-65",
+   "zh": "ML-DSA-65"
+  },
+  "classic": null
+ },
+ "scruple": {
+  "today": {
+   "en": "Yes: a transfer on mainnet is signed with SQIsign by default. The scheme is still a NIST candidate, not a standard.",
+   "zh": "可以：主网转账默认用 SQIsign 签名。这种方案还是 NIST 候选，不是标准。"
+  },
+  "signal": {
+   "en": "Watch for an outside audit, and for mainnet reaching 90 days in a row on 4 March 2027.",
+   "zh": "关注外部审计，以及主网 2027 年 3 月 4 日能否连续运行满 90 天。"
+  },
+  "action": {
+   "en": "Nothing to move: coins have been signed with SQIsign since the first block.",
+   "zh": "不用动：从第一个区块起，币就用 SQIsign 签名。"
+  },
+  "stage": 5,
+  "answer": {
+   "en": "Transfers use SQIsign by default, a candidate that is not a standard yet.",
+   "zh": "转账默认用 SQIsign，它还是候选，不是标准。"
+  },
+  "signs": {
+   "en": "SQIsign Level 1",
+   "zh": "SQIsign 第 1 级"
+  },
+  "classic": null
  }
 }

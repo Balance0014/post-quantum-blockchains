@@ -24,7 +24,9 @@
   "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)": "美国国家网络总监办公室（ONCD）、美国国家安全局（NSA）和美国网络安全与基础设施安全局（CISA）",
   "German Federal Office for Information Security (BSI)": "德国「联邦信息安全办公室」（BSI）",
   "Financial Services Commission of South Korea (FSC)": "韩国金融委员会（FSC）",
-  "US House Financial Services and Intelligence committees": "美国众议院金融服务委员会和情报委员会"
+  "US House Financial Services and Intelligence committees": "美国众议院金融服务委员会和情报委员会",
+  "Reserve Bank of India (RBI)": "印度储备银行（印度央行，RBI）",
+  "Department of Science and Technology, India (DST)": "印度科技部（DST）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
@@ -66,6 +68,18 @@
   "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf": {
    "en": "House letter",
    "zh": "众议院联名信"
+  },
+  "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RTP28122026FL57078AE9E02048F9AB3BCB6845175643.PDF": {
+   "en": "RBI report",
+   "zh": "印度央行报告"
+  },
+  "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf": {
+   "en": "India roadmap",
+   "zh": "印度国家路线图"
+  },
+  "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1330": {
+   "en": "RBI committee",
+   "zh": "印度央行委员会报告"
   }
  },
  "schedule": {

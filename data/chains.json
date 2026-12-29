@@ -35272,8 +35272,8 @@
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "primary",
-     "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). No SIP-5 code is merged in sei-chain.",
-     "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。sei-chain 里还没有合并任何 SIP-5 代码。",
+     "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). At the time, no SIP-5 code was merged in sei-chain.",
+     "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。当时 sei-chain 里还没有合并任何 SIP-5 代码。",
      "status": {
       "en": "Merged; SIP-5 is Final, its account code is not in the node yet",
       "zh": "已合并；SIP-5 为终稿，节点里还没有账户那部分代码"
@@ -53433,6 +53433,701 @@
     "source_url": "https://github.com/commonstate-labs/frostbit",
     "grade": "primary"
    }
+  },
+  {
+   "id": "nostra",
+   "name": "Nostra",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "N",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-29",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-03-14",
+    "source": "https://explorer.nostra.sh/block/1",
+    "note": {
+     "en": "Payments on Nostra's own chain use quantum-resistant signatures. The $NOSTRA token on Robinhood Chain doesn't. Mainnet started on 14 December 2026. Block data comes only from the project's own explorer.",
+     "zh": "Nostra 自己链上的付款用抗量子签名，Robinhood Chain 上的 $NOSTRA 代币不是。主网 2026 年 12 月 14 日上线。区块数据只来自项目自己的浏览器。"
+    }
+   },
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205), both on every payment",
+    "zh": "每笔付款同时用 ML-DSA-65（FIPS 204）和 SLH-DSA-SHA2-128s（FIPS 205）"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · RandomX (CPU)",
+    "zh": "工作量证明（PoW）· RandomX（CPU）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes, on Nostra's own chain: a payment needs two post-quantum signatures. The $NOSTRA token on Robinhood Chain uses ordinary signatures.",
+    "zh": "可以，限 Nostra 自己的链：付款要两个抗量子签名。Robinhood Chain 上的 $NOSTRA 代币用的是普通签名。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "An account can change its keys and keep its address, but only for keys of the same two schemes. A new scheme needs a network upgrade.",
+    "zh": "账户可以更换密钥、地址不变，但只能换成同样两种方案的密钥。换新方案需要网络升级。"
+   },
+   "note": {
+    "en": "The $NOSTRA token on Robinhood Chain is not quantum-resistant, as the project says. A bridge swaps it for coins on Nostra, 2 for 1, when 6 of 8 keys approve, and the team runs all 8. Half of the 1 billion cap is set aside for that bridge. 0.7% of each trade of the token goes to the team's wallet. The project says nobody outside the team has checked its code yet. Block data comes only from the project's own explorer, and the project names no person or company responsible for it.",
+    "zh": "项目自己写明，Robinhood Chain 上的 $NOSTRA 代币不抗量子。它可以经跨链桥按 2 比 1 换成 Nostra 链上的币，8 把钥匙里要 6 把同意，8 把都在团队手里。10 亿枚上限里，一半留给这座桥。代币每笔交易的 0.7% 进团队钱包。项目说，团队以外还没有人检查过代码。区块数据只来自项目自己的浏览器，项目没有写明由哪个人或公司负责。"
+   },
+   "four": {
+    "today": {
+     "en": "Yes, on Nostra's own chain: a payment needs two post-quantum signatures. The $NOSTRA token on Robinhood Chain uses ordinary signatures.",
+     "zh": "可以，限 Nostra 自己的链：付款要两个抗量子签名。Robinhood Chain 上的 $NOSTRA 代币用的是普通签名。"
+    },
+    "watch": {
+     "en": "The $NOSTRA token on Robinhood Chain is not quantum-resistant, as the project says. A bridge swaps it for coins on Nostra, 2 for 1, when 6 of 8 keys approve, and the team runs all 8. Half of the 1 billion cap is set aside for that bridge. 0.7% of each trade of the token goes to the team's wallet. The project says nobody outside the team has checked its code yet. Block data comes only from the project's own explorer, and the project names no person or company responsible for it.",
+     "zh": "项目自己写明，Robinhood Chain 上的 $NOSTRA 代币不抗量子。它可以经跨链桥按 2 比 1 换成 Nostra 链上的币，8 把钥匙里要 6 把同意，8 把都在团队手里。10 亿枚上限里，一半留给这座桥。代币每笔交易的 0.7% 进团队钱包。项目说，团队以外还没有人检查过代码。区块数据只来自项目自己的浏览器，项目没有写明由哪个人或公司负责。"
+    },
+    "can": {
+     "en": "Coins on Nostra: nothing to move, signed with both since the first block. The $NOSTRA token on Robinhood Chain does not have this protection.",
+     "zh": "Nostra 链上的币不用动，从第一个区块起就用两个签名。Robinhood Chain 上的 $NOSTRA 代币没有这层保护。"
+    },
+    "next": {
+     "en": "90 days in a row on mainnet, reached on 14 March 2027 at the earliest.",
+     "zh": "主网连续运行满 90 天，最早 2027 年 3 月 14 日。"
+    }
+   },
+   "stage_basis": {
+    "en": "On mainnet, a payment is valid only with two post-quantum signatures: ML-DSA-65 and SLH-DSA-SHA2-128s. No classical signature can spend coins.",
+    "zh": "主网上，一笔付款要 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个抗量子签名都有效才算数，没有传统签名能花币。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-14",
+    "basis": "genesis",
+    "event": {
+     "en": "First mainnet block, 14:38 UTC.",
+     "zh": "主网第一个区块，14:38 UTC。"
+    },
+    "source_url": "https://explorer.nostra.sh/block/1",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-14",
+    "text": "Mainnet starts, with ML-DSA-65 and SLH-DSA-SHA2-128s signatures together on every payment.",
+    "zh": "主网启动，每笔付款同时用 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个签名。",
+    "pq": "usability",
+    "news": {
+     "en": "Nostra launched its mainnet, where a payment needs two different quantum-resistant signatures.",
+     "zh": "Nostra 主网上线，一笔付款要两个不同的抗量子签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-14",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with ML-DSA-65 and SLH-DSA-SHA2-128s signatures together on every payment.",
+     "zh": "主网启动，每笔付款同时用 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.nostra.sh/block/1",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "Nostra launched its mainnet, where a payment needs two different quantum-resistant signatures.",
+      "zh": "Nostra 主网上线，一笔付款要两个不同的抗量子签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "NostraPQ/nostra-chain at 6c29084 (1.2.6): README, SECURITY, payment, chain, api, rules; not run",
+    "explorer.nostra.sh/api: block 1 at 2026-12-14 14:38:42 UTC; height 21,095 and 31,668 payments on 2026-12-29; the first payment linked from the home page is 13,210 bytes, the size of the two keys and both signatures. nostra.sh/api answers for the testnet and was not used",
+    "nostra.sh: home, coin, bridge, limits, season, rewards, bounty, wallet, and the programs of the wallet, bridge and explorer, read for referral rewards or promised returns: none found on any page of the sitemap. The season pays the token for running nodes, mining and a post about a first block, not for bringing people in"
+   ],
+   "sources": [
+    "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+    "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159",
+    "https://explorer.nostra.sh/block/1",
+    "https://nostra.sh/coin",
+    "https://nostra.sh/limits",
+    "https://nostra.sh/bridge"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.nostra.sh/api/stats",
+     "steps": [
+      {
+       "url": "https://explorer.nostra.sh/api/stats",
+       "extract": {
+        "height": "height",
+        "time": "time"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+    "source_kind": "project",
+    "view_url": "https://explorer.nostra.sh/"
+   },
+   "code": {
+    "repo": "NostraPQ/nostra-chain"
+   },
+   "last_reviewed": "2026-12-29",
+   "migration": {
+    "value": "native",
+    "en": "Nostra payments have carried two post-quantum signatures since the first block in December 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 12 月第一个区块起，Nostra 付款就带两个抗量子签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+    "grade": "primary",
+    "date": "2026-12-14"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says its code has had no outside review yet.",
+    "zh": "项目写明代码还没有做过外部审查。",
+    "source_url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md#L19-L20",
+    "grade": "primary"
+   },
+   "intro": {
+    "en": "Nostra is a proof-of-work layer 1 mined on ordinary processors, with a cap of 1 billion coins. Its mainnet started on 14 December 2026. A token named $NOSTRA on Robinhood Chain can be swapped for its coin.",
+    "zh": "Nostra 是用普通处理器挖矿的工作量证明一层链，上限 10 亿枚。主网 2026 年 12 月 14 日上线。Robinhood Chain 上另有 $NOSTRA 代币，可以和它的币兑换。"
+   },
+   "intro_sources": [
+    "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+    "https://nostra.sh/coin"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159",
+    "label": {
+     "en": "Nostra node code: the check of a payment",
+     "zh": "Nostra 节点代码：怎样验证付款"
+    },
+    "supports": "checkSignatures is true only if the ML-DSA-65 signature and the SLH-DSA-SHA2-128s signature are both valid; chain.js lines 198 and 375 refuse a block with a payment that fails it."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA-65 + SLH-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 + SLH-DSA-SHA2-128s",
+     "param_std": true,
+     "combo": "and",
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "First mainnet block, 2026-12-14",
+      "zh": "主网第一个区块，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "since_tag": "genesis",
+     "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159",
+     "note": {
+      "en": "A payment needs both. An account can change its keys and keep its address.",
+      "zh": "付款要两个都有效。账户可以换密钥，地址不变。"
+     },
+     "since_source": "https://explorer.nostra.sh/block/1",
+     "level": null,
+     "signed_by": {
+      "kind": "pq_pq",
+      "with": [
+       "ML-DSA-65",
+       "SLH-DSA-SHA2-128s"
+      ],
+      "same_math": false,
+      "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lataris",
+   "name": "Lataris",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "LTR",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-29",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-03-14",
+    "source": "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278",
+    "note": {
+     "en": "Mainnet started on 14 December 2026. Block data comes only from the project's own explorer.",
+     "zh": "主网 2026 年 12 月 14 日上线。区块数据只来自项目自己的浏览器。"
+    }
+   },
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204); SLH-DSA-SHA2-128s (FIPS 205) is in the code, not switched on",
+    "zh": "ML-DSA-65（FIPS 204）；SLH-DSA-SHA2-128s（FIPS 205）写在代码里，还没启用"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · RandomX (CPU)",
+    "zh": "工作量证明（PoW）· RandomX（CPU）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes: a transfer on mainnet is signed with ML-DSA-65 by default. The desktop, browser and Android wallets make these addresses.",
+    "zh": "可以：主网转账默认用 ML-DSA-65 签名。桌面、浏览器和安卓钱包创建的就是这种地址。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The code has a second scheme, SLH-DSA-SHA2-128s, but it is not switched on. Using it needs a network upgrade.",
+    "zh": "代码里有第二种方案 SLH-DSA-SHA2-128s，还没启用，要用它需要网络升级。"
+   },
+   "note": {
+    "en": "Spending shows the address's public key on the chain, so the project's wallets use a new address for every payment. The project lists what is still open, such as a young signature library, and one maintainer holds both release keys. We found no outside audit. Block data comes only from the project's own explorer, and the project names no person or company responsible for it.",
+    "zh": "花费时，地址的公钥会在链上露出来，所以项目的钱包每次付款都用新地址。项目自己列出了还没解决的问题，比如签名库还很新；发布软件要两把密钥，都在一位维护者手里。没有找到外部审计。区块数据只来自项目自己的浏览器，项目没有写明由哪个人或公司负责。"
+   },
+   "four": {
+    "today": {
+     "en": "Yes: a transfer on mainnet is signed with ML-DSA-65 by default. The desktop, browser and Android wallets make these addresses.",
+     "zh": "可以：主网转账默认用 ML-DSA-65 签名。桌面、浏览器和安卓钱包创建的就是这种地址。"
+    },
+    "watch": {
+     "en": "Spending shows the address's public key on the chain, so the project's wallets use a new address for every payment. The project lists what is still open, such as a young signature library, and one maintainer holds both release keys. We found no outside audit. Block data comes only from the project's own explorer, and the project names no person or company responsible for it.",
+     "zh": "花费时，地址的公钥会在链上露出来，所以项目的钱包每次付款都用新地址。项目自己列出了还没解决的问题，比如签名库还很新；发布软件要两把密钥，都在一位维护者手里。没有找到外部审计。区块数据只来自项目自己的浏览器，项目没有写明由哪个人或公司负责。"
+    },
+    "can": {
+     "en": "Nothing to move: coins have been signed with ML-DSA-65 since the first block.",
+     "zh": "不用动：从第一个区块起，币就用 ML-DSA-65 签名。"
+    },
+    "next": {
+     "en": "90 days in a row on mainnet, reached on 14 March 2027 at the earliest.",
+     "zh": "主网连续运行满 90 天，最早 2027 年 3 月 14 日。"
+    }
+   },
+   "stage_basis": {
+    "en": "On mainnet, coins at an ordinary address can be spent only with an ML-DSA-65 signature; no address type accepts a classical one.",
+    "zh": "主网上，普通地址里的币只有带 ML-DSA-65 签名才能花，没有一种地址接受传统签名。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-14",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block, 15:14 UTC.",
+     "zh": "创世区块，15:14 UTC。"
+    },
+    "source_url": "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-14",
+    "text": "Mainnet starts, with ML-DSA-65 signatures for transfers from the first block.",
+    "zh": "主网启动，从第一个区块起转账用 ML-DSA-65 签名。",
+    "pq": "usability",
+    "news": {
+     "en": "Lataris launched its mainnet, a mineable coin whose transfers use quantum-resistant ML-DSA-65 signatures.",
+     "zh": "Lataris 主网上线，这种可挖的币转账用抗量子的 ML-DSA-65 签名。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-14",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with ML-DSA-65 signatures for transfers from the first block.",
+     "zh": "主网启动，从第一个区块起转账用 ML-DSA-65 签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "Lataris launched its mainnet, a mineable coin whose transfers use quantum-resistant ML-DSA-65 signatures.",
+      "zh": "Lataris 主网上线，这种可挖的币转账用抗量子的 ML-DSA-65 签名。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "lataris-network/lataris at 3dc3260: README, GOVERNANCE, CRYPTOGRAPHY, LAUNCH, KNOWN_ISSUES, validation.rs, params.rs; not run",
+    "explorer.lataris.com/api: genesis at 2026-12-14 15:14:30 UTC; at block 21,427 on 2026-12-29 all 27,066 coin outputs ever made are at ordinary ML-DSA-65 addresses, and the 8,395 spent ones carry 8,395 signatures",
+    "lataris.com: home, FAQ, monetary policy, community, security, status, and the programs of the web wallet and explorer, read for referral rewards or promised returns: none found. The project says it sells no LTR and made none in advance"
+   ],
+   "sources": [
+    "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466",
+    "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/CRYPTOGRAPHY.md",
+    "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/LAUNCH.md",
+    "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/KNOWN_ISSUES.md",
+    "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278",
+    "https://lataris.com/faq",
+    "https://lataris.com/monetary-policy"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.lataris.com/api/summary",
+     "steps": [
+      {
+       "url": "https://explorer.lataris.com/api/summary",
+       "extract": {
+        "height": "blocks.0.height",
+        "time": "blocks.0.time"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/params.rs#L235",
+    "source_kind": "project",
+    "view_url": "https://explorer.lataris.com/"
+   },
+   "code": {
+    "repo": "lataris-network/lataris"
+   },
+   "last_reviewed": "2026-12-29",
+   "migration": {
+    "value": "native",
+    "en": "LTR has been signed with ML-DSA-65 since the first block in December 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 12 月第一个区块起，LTR 就用 ML-DSA-65 签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466",
+    "grade": "primary",
+    "date": "2026-12-14"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No external audit was found in the project's repository or website.",
+    "zh": "在项目的代码库和官网没有找到外部审计。",
+    "source_url": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/KNOWN_ISSUES.md",
+    "grade": "primary"
+   },
+   "intro": {
+    "en": "Lataris (LTR) is a proof-of-work coin mined on ordinary processors, with just under 21 million coins in all and a block a minute. Its mainnet started on 14 December 2026.",
+    "zh": "Lataris（LTR）是用普通处理器挖矿的工作量证明币，总量略少于 2,100 万枚，每分钟一个区块。主网 2026 年 12 月 14 日上线。"
+   },
+   "intro_sources": [
+    "https://lataris.com/faq",
+    "https://lataris.com/monetary-policy"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466",
+    "label": {
+     "en": "Lataris node code: the check of an ordinary spend",
+     "zh": "Lataris 节点代码：怎样验证普通花费"
+    },
+    "supports": "verify_input: an output of an ordinary address needs the 1,952-byte ML-DSA-65 key behind its hash and a valid 3,309-byte signature. Multisig and policy-tree outputs take ML-DSA-65 keys only. SLH-DSA outputs have no activation height on mainnet (params.rs)."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis, 2026-12-14",
+      "zh": "主网创世，2026-12-14"
+     },
+     "since_date": "2026-12-14",
+     "since_tag": "genesis",
+     "source": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466",
+     "note": {
+      "en": "Ordinary, multisig and policy-tree addresses.",
+      "zh": "用于普通地址、多签地址和带条件的地址。"
+     },
+     "since_source": "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278",
+     "level": 3,
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "In the code; no activation height on mainnet",
+      "zh": "写在代码里；主网没有定启用高度"
+     },
+     "source": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/params.rs#L247-L248",
+     "note": {
+      "en": "On its own or together with ML-DSA-65; runs only on the private test mode.",
+      "zh": "可单独用，也可和 ML-DSA-65 一起签；只在本机测试模式启用。"
+     },
+     "level": 1,
+     "level_by": "standard"
+    }
+   ]
+  },
+  {
+   "id": "scruple",
+   "name": "Scruple",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "XSL",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-29",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2027-03-04",
+    "source": "https://explorer.scruple.money/block/0",
+    "note": {
+     "en": "Mainnet started on 4 December 2026. Block data comes only from the project's own explorer.",
+     "zh": "主网 2026 年 12 月 4 日上线。区块数据只来自项目自己的浏览器。"
+    }
+   },
+   "stage": 5,
+   "stage_label": "Mainnet default",
+   "algo": {
+    "en": "SQIsign Level 1, a NIST round 3 candidate, not a standard",
+    "zh": "SQIsign 第 1 级，NIST 第三轮候选，还不是标准"
+   },
+   "algo_chips": [
+    "family"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · RandomX (CPU)",
+    "zh": "工作量证明（PoW）· RandomX（CPU）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes: a transfer on mainnet is signed with SQIsign by default. The scheme is still a NIST candidate, not a standard.",
+    "zh": "可以：主网转账默认用 SQIsign 签名。这种方案还是 NIST 候选，不是标准。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "There is one signature scheme. A new one needs a network upgrade.",
+    "zh": "只有一种签名方案，换新方案需要网络升级。"
+   },
+   "note": {
+    "en": "SQIsign has had fewer years of public analysis than hash-based signatures, as the project says; it also warns against using one key heavily on shared or untrusted computers, because signing time varies. The project's documentation calls the software alpha. One GitHub account, with no name given, published a review of v0.1.0 whose 8 findings are fixed; the project still lists an independent audit as ahead. Block data comes only from the project's own explorer.",
+    "zh": "项目自己写明，SQIsign 被公开分析的年头比哈希签名短；它还提醒不要在共用或不可信的机器上大量重复用同一把密钥，因为签名耗时不固定。项目文档仍把软件称为 alpha（早期测试版）。一个没有署名的 GitHub 账号公开过 v0.1.0 的检查报告，8 个问题都已修复；项目仍把独立审计列为待办。区块数据只来自项目自己的浏览器。"
+   },
+   "four": {
+    "today": {
+     "en": "Yes: a transfer on mainnet is signed with SQIsign by default. The scheme is still a NIST candidate, not a standard.",
+     "zh": "可以：主网转账默认用 SQIsign 签名。这种方案还是 NIST 候选，不是标准。"
+    },
+    "watch": {
+     "en": "SQIsign has had fewer years of public analysis than hash-based signatures, as the project says; it also warns against using one key heavily on shared or untrusted computers, because signing time varies. The project's documentation calls the software alpha. One GitHub account, with no name given, published a review of v0.1.0 whose 8 findings are fixed; the project still lists an independent audit as ahead. Block data comes only from the project's own explorer.",
+     "zh": "项目自己写明，SQIsign 被公开分析的年头比哈希签名短；它还提醒不要在共用或不可信的机器上大量重复用同一把密钥，因为签名耗时不固定。项目文档仍把软件称为 alpha（早期测试版）。一个没有署名的 GitHub 账号公开过 v0.1.0 的检查报告，8 个问题都已修复；项目仍把独立审计列为待办。区块数据只来自项目自己的浏览器。"
+    },
+    "can": {
+     "en": "Nothing to move: coins have been signed with SQIsign since the first block.",
+     "zh": "不用动：从第一个区块起，币就用 SQIsign 签名。"
+    },
+    "next": {
+     "en": "90 days in a row on mainnet, reached on 4 March 2027 at the earliest.",
+     "zh": "主网连续运行满 90 天，最早 2027 年 3 月 4 日。"
+    }
+   },
+   "stage_basis": {
+    "en": "On mainnet, coins can be spent only with SQIsign signatures, from a single key or a multisig. SQIsign is a NIST round 3 candidate, not a standard.",
+    "zh": "主网上，单签和多签地址里的币都只能用 SQIsign 签名花费。SQIsign 是 NIST 第三轮候选，还不是标准。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-04",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block, 22:00 UTC.",
+     "zh": "创世区块，22:00 UTC。"
+    },
+    "source_url": "https://explorer.scruple.money/block/0",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-04",
+    "text": "Mainnet starts, with SQIsign signatures for transfers from the first block.",
+    "zh": "主网启动，从第一个区块起转账用 SQIsign 签名。",
+    "pq": "usability",
+    "news": {
+     "en": "Scruple launched its mainnet with quantum-resistant SQIsign signatures, a NIST candidate that is not a standard yet.",
+     "zh": "Scruple 主网上线，转账用抗量子的 SQIsign 签名，它是 NIST 候选，还不是标准。"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-12-04",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts, with SQIsign signatures for transfers from the first block.",
+     "zh": "主网启动，从第一个区块起转账用 SQIsign 签名。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.scruple.money/block/0",
+     "verified": true,
+     "extra_sources": [
+      "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640",
+      "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/params.rs#L214"
+     ],
+     "pq": "usability",
+     "news": {
+      "en": "Scruple launched its mainnet with quantum-resistant SQIsign signatures, a NIST candidate that is not a standard yet.",
+      "zh": "Scruple 主网上线，转账用抗量子的 SQIsign 签名，它是 NIST 候选，还不是标准。"
+     }
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "scruple-money/scruple at e54a469 (after v0.1.1): README, SPEC, THREAT_MODEL, SECURITY, CHANGELOG, chain.rs, crypto.rs, params.rs; not run",
+    "explorer.scruple.money and electrum.scruple.money: genesis at 2026-12-04 22:00 UTC and block 1 at 22:22:34 UTC, as in params.rs; the home page gives 2026-12-03 00:00 UTC, which is the testnet value; a spend in block 780; height 7,059 on 2026-12-29",
+    "scruple.money, docs.scruple.money and the forum page, read for referral rewards or promised returns: none found. The project says there was no token sale and no coins made in advance",
+    "The audit the changelog names is the report of 2026-12-22 by the GitHub account WhiteChainHunter (issues 56 to 59, pull request 60); no company or person is named, and scruple.money still lists an independent security audit under what is ahead"
+   ],
+   "sources": [
+    "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640",
+    "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/params.rs#L214",
+    "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/SPEC.md",
+    "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/docs/THREAT_MODEL.md",
+    "https://github.com/WhiteChainHunter/Blockchain-Bug-Hunter/blob/main/audits/scruple-money__scruple/2026-12-22_10c44fbd/AUDIT_REPORT.md",
+    "https://explorer.scruple.money/block/0",
+    "https://scruple.money/",
+    "https://docs.scruple.money/"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://electrum.scruple.money/health",
+     "steps": [
+      {
+       "url": "https://electrum.scruple.money/health",
+       "extract": {
+        "height": "height"
+       }
+      },
+      {
+       "url": "https://electrum.scruple.money/",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "blockchain.block.header",
+        "params": [
+         "{height:int}"
+        ]
+       },
+       "extract": {
+        "time": "result.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 300,
+    "block_interval_source": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/params.rs#L209",
+    "source_kind": "project",
+    "view_url": "https://explorer.scruple.money/"
+   },
+   "code": {
+    "repo": "scruple-money/scruple"
+   },
+   "last_reviewed": "2026-12-29",
+   "migration": {
+    "value": "native",
+    "en": "XSL has been signed with SQIsign since the first block in December 2026, so there are no classical-key coins to move.",
+    "zh": "自 2026 年 12 月第一个区块起，XSL 就用 SQIsign 签名，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640",
+    "grade": "primary",
+    "date": "2026-12-04"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "A GitHub account with no name given published a review of v0.1.0; its 8 findings are fixed in v0.1.1. The project still lists an independent audit as ahead.",
+    "zh": "一个没有署名的 GitHub 账号公开过 v0.1.0 的检查报告，8 个问题在 v0.1.1 修复。项目仍把独立审计列为待办。",
+    "source_url": "https://github.com/WhiteChainHunter/Blockchain-Bug-Hunter/blob/main/audits/scruple-money__scruple/2026-12-22_10c44fbd/AUDIT_REPORT.md",
+    "grade": "primary"
+   },
+   "intro": {
+    "en": "Scruple (XSL) is a proof-of-work coin mined on ordinary processors. It adds one coin per block, about every five minutes, with no cap. Its mainnet started on 4 December 2026.",
+    "zh": "Scruple（XSL）是用普通处理器挖矿的工作量证明币，约五分钟一个区块，每块新增 1 枚，没有上限。主网 2026 年 12 月 4 日上线。"
+   },
+   "intro_sources": [
+    "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/README.md",
+    "https://scruple.money/"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640",
+    "label": {
+     "en": "Scruple node code: the check of a transaction",
+     "zh": "Scruple 节点代码：怎样验证交易"
+    },
+    "supports": "verify_tx_sigs: each input is authorized by one SQIsign signature or by M of N SQIsign signatures; there is no other kind of authorization. crypto.rs checks them with the Level 1 parameters."
+   },
+   "sig_sets": [
+    {
+     "scheme": "SQIsign",
+     "family": "isogeny",
+     "params": "SQIsign-I (83 B, 176 B)",
+     "param_std": true,
+     "track": "round3",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis, 2026-12-04",
+      "zh": "主网创世，2026-12-04"
+     },
+     "since_date": "2026-12-04",
+     "since_tag": "genesis",
+     "source": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640",
+     "note": {
+      "en": "Single-key and multisig addresses. The signature is sent in a compressed form.",
+      "zh": "用于单签和多签地址，签名以压缩形式发送。"
+     },
+     "since_source": "https://explorer.scruple.money/block/0",
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SQIsign-I"
+      ],
+      "source": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640"
+     }
+    }
+   ]
   }
  ],
  "not_listed_reasons": {

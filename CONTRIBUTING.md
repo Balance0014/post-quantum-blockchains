@@ -65,7 +65,7 @@ Tests must not hard-code values the daily patrol changes: market-cap ranks, the 
 
 Maintainers review evidence before merging. Promotional copy, price targets and unsupported whole-chain security labels will not be added. Source disagreement is useful information; describe it rather than hiding it.
 
-Contributions to data, charts and prose are published under the repository's license for them (CC BY 4.0 from version 0.6.0, see [LICENSE](LICENSE)); script contributions follow MIT, as described in [LICENSE](LICENSE). Submit only work you have the right to contribute. Linked third-party material keeps its own license.
+Contributions to data, charts and prose are published under the repository's license for them (CC BY 4.0 from version 0.6.0, see [LICENSE](LICENSE)); contributions to the programs are published under PolyForm Shield 1.0.0 from version 0.7.54, as described in [LICENSE](LICENSE). Submit only work you have the right to contribute. Linked third-party material keeps its own license.
 
 ## Migration research notes
 

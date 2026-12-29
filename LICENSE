@@ -47,10 +47,25 @@ was checked ("checked <date>"), keep your copy up to date, and, if you like,
 tell us about your use in a "Used by" issue:
 https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml
 
-Scripts
--------
-Original scripts in scripts/ and workflow configuration in .github/ are
-licensed under the MIT License in LICENSES/MIT.txt.
+Programs
+--------
+From version 0.7.54, the original programs in this repository are licensed
+under the PolyForm Shield License 1.0.0: the scripts, the website's own code
+in scripts/site/, the tests, the workflow configuration in .github/ and the
+calculation code in research/.
+Full terms: LICENSES/PolyForm-Shield-1.0.0.md
+Canonical license: https://polyformproject.org/licenses/shield/1.0.0
+
+In short: use, change and share the programs for any purpose, commercial use
+included, except to provide a product that competes with this website. The
+license text decides, not this summary. It covers the programs only. The
+data, the charts and the text stay under CC BY 4.0, and the official badge,
+card and other embeds may be shown on any site.
+
+Required Notice: Copyright (c) 2026 Balance Zhao (https://balance0014.github.io/post-quantum-blockchains/)
+
+Versions up to and including 0.7.53 were released under the MIT License
+(LICENSES/MIT.txt), and copies of those versions stay under it.
 
 Third-party material
 --------------------
