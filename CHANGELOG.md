@@ -2,6 +2,17 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.53 — December 29, 2026
+
+One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. No stage changes because of it.
+
+- Method: keys for validators only do not reach stage 3, and an account contract counts for stage 4 only where every account on the chain is a contract. A block explorer that shows the transaction is evidence; it is no longer named among the things that are not.
+- Questions, edge cases and the list of quantum-resistant chains: a core team's roadmap is enough for stage 1; stages 1 and 2 also count encryption and node connections; a merged proposal is evidence of stage 2, not of a feature on mainnet.
+- Listing: one list of reasons for removal. Signs of activity are asked only of chains we find ourselves, never of a submission.
+- The submission forms: every submission is answered; "not public" and "not yet" are answers. The automatic reply took "none" for a missing mainnet date and asked for it again.
+- The list of chains by stage: stage 5 is post-quantum by default, by a signature or by a proof in its place.
+- README: of the 20 projects of 28 November, 15 use post-quantum signatures by default and 5 as an option; Aere Network was counted on the wrong side.
+
 ## 0.7.52 — December 29, 2026
 
 Every chain now says how many signatures one payment needs: a single one, a classical and a post-quantum one together, or two post-quantum ones together. No chain changes stage.

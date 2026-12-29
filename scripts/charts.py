@@ -70,11 +70,12 @@ def status(project):
     """'default', 'optin' or 'offmain'.
 
     Not on mainnet: network_status isn't 'mainnet'. Opt-in or demo: every use other than a
-    validity proof has 'opt-in' or 'demonstration' in its scope. Otherwise on by default.
+    validity proof and validators' seals has 'opt-in' or 'demonstration' in its scope. Otherwise on by default.
     """
     if project['network_status'] != 'mainnet':
         return 'offmain'
     scopes = [u['scope'].lower() for u in project['crypto_uses'] if role(u) != PROOFS]
+    scopes = [s for s in scopes if ' seal' not in s] or scopes  # 0.7.53: validators' seals are no holder's transaction (Aere: opt-in, counted as default)
     if scopes and all('opt-in' in s or 'demonstration' in s for s in scopes):
         return 'optin'
     return 'default'

@@ -45,7 +45,7 @@ It does not say whether a chain can withstand a quantum computer, and gives no a
 
 ## What evidence each stage needs
 
-Node code means the software that validates blocks and transactions on the official network: the full node, validator client or runtime. An SDK, wallet library, explorer or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.
+Node code means the software that validates blocks and transactions on the official network: the full node, validator client or runtime. An SDK, wallet library or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.
 
 | Stage | What must be shown | What counts as proof | Not enough on its own |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ The market-cap cut-off is `TOP_N` in [`scripts/rank.py`](../scripts/rank.py) (no
 
 - **Chains that need upgrading, among the largest coins.** Every coin in the CoinGecko top `TOP_N` by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, tokenized funds and commodities, wrapped and staked tokens, and exchange, app, governance or meme tokens without their own network are left out. Each coin left out is in `not_listed` in `data/chains.json` with its reason, and [`scripts/rank.py`](../scripts/rank.py) and `validate.py` fail CI when a top-`TOP_N` coin is in neither list.
 - **Outside the largest coins.** Outside the top 200, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top 200 must pass the same three listing tests. The three tests are in [the listing bar](methodology.md#the-listing-bar); `validate.py` fails a listed chain that needs upgrading, is outside the top `TOP_N` and is at stage 0, unless it was in the top `TOP_N` before or `data/chains.json` records why it is listed (`found_by`: many people searching or talking, or submitted).
-- **Post-quantum native and pre-mainnet projects.** Projects with public code or a running network, plus at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A project without a running mainnet is pending listing until its mainnet has run for 90 days in a row ([the three tests](methodology.md)). Projects with only a white paper are kept as leads, not listed.
+- **Post-quantum native and pre-mainnet projects.** Of those we find ourselves, we add projects with public code or a running network and at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A submitted project needs no sign of activity, only the three tests. A project without a running mainnet is pending listing until its mainnet has run for 90 days in a row ([the three tests](methodology.md)). Projects with only a white paper are kept as leads, not listed.
 
 ## Network status
 
