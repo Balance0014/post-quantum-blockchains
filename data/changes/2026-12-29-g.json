@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.56",
+ "title": {
+  "en": "Starknet poll result; QuantumCoin, IceRoot and Cellframe signature rows corrected",
+  "zh": "Starknet 投票结果；更正 QuantumCoin、Iceroot、Cellframe 的签名"
+ },
+ "about": "The poll was read on its own page. For each signature row, the code that checks a transfer was read at a fixed commit.",
+ "chains": [
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "base-layer poll closed",
+    "zh": "底层链投票出结果"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The poll on the consensus and finality design of the planned Starknet L1 closed on 29 December: 94.08% of the voting power cast was in favor. It is non-binding. The row for its opening on 22 December now shows the result.",
+     "zh": "计划中的 Starknet L1 的共识与最终性设计投票 12 月 29 日结束：投出的投票权 94.08% 赞成，不具约束力。12 月 22 日开始投票的那一条改为写结果。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "scheme 2 is not accepted for transfers",
+    "zh": "转账不收方案编号 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Signature scheme 2 was listed as an old set still accepted. Its nodes do not take transfers signed with it, so its row is removed.",
+     "zh": "方案编号 2 原来列为「旧的、仍接受」。它的节点不收用它签的转账，这一行已去掉。"
+    }
+   ]
+  },
+  {
+   "chain": "iceroot",
+   "short": {
+    "en": "ML-DSA-65 only",
+    "zh": "只认 ML-DSA-65"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "It was listed as also taking a classical and a post-quantum signature together. Its node code accepts ML-DSA-65 only; a second key is of the same kind.",
+     "zh": "原来写成也能传统加抗量子一起签。它的节点代码只认 ML-DSA-65；第二把密钥也是同一种。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "old signatures: read in the node code",
+    "zh": "旧签名：读的是节点代码"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "BLISS, qTESLA and Picnic were said to be still accepted on chain. That was read in the node code of 23 December; which version mainnet nodes run was not found.",
+     "zh": "BLISS、qTESLA、Picnic 原来写「链上仍接受」。这是在 12 月 23 日的节点代码里读到的；主网节点在跑哪一版没查到。"
+    }
+   ]
+  }
+ ]
+}
