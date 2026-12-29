@@ -6,7 +6,6 @@ against today; what is missing is our check, possible from `eligible_on`, and th
   python3 -B tests/test_listing_days.py
 """
 import json
-import re
 import sys
 import tempfile
 import unittest

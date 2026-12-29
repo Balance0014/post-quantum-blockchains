@@ -163,7 +163,40 @@ def parse_time(v, fmt):
     return datetime.fromtimestamp(n, timezone.utc)
 
 
+# Pin identities already documented by the project. An endpoint can answer for a different network.
+EVM_IDS = {'ethereum': 1, 'bnb-chain': 56, 'polygon': 137, 'avalanche': 43114,
+           'aere-network': 2800, 'quantaureum': 1668}
+
+
+class WrongChain(ValueError):
+    pass
+
+
+def identified_probe(cid, probe):
+    if cid in EVM_IDS and probe and probe.get('preset') == 'evm':
+        return {**probe, 'expected_chain_id': EVM_IDS[cid]}
+    return probe
+
+
+def not_lower(block, was):
+    """A height below the last one read from the same source is a lagging node, another network or a restarted chain: that one chain
+    could not be checked, with the reason, and the other chains go out as usual. The next day's read starts from this failed one,
+    so a chain that really restarted is counted again a day later."""
+    was = was or {}
+    if block.get('ok') and was.get('ok') and was.get('source') == block.get('source') and block['height'] < was['height']:
+        return {'ok': False, 'queried_at_utc': block['queried_at_utc'], 'source': block['source'],
+                'error': f"answered block {block['height']}, below {was['height']} read there before"}
+    return block
+
+
 def latest_block(probe):
+    if 'expected_chain_id' in probe:
+        url = probe['url'].rstrip('/')
+        body = {'jsonrpc': '2.0', 'id': 1, 'method': 'eth_chainId', 'params': []}
+        raw, _ = http(url, 'POST', body, probe.get('headers'))
+        identity = int(json.loads(raw)['result'], 16)
+        if identity != probe['expected_chain_id']:
+            raise WrongChain(f'{url}: expected chain {probe["expected_chain_id"]}, got {identity}')
     spec = PRESETS[probe['preset']](probe['url'].rstrip('/')) if 'preset' in probe else probe
     values = {}
     for step in spec['steps']:
@@ -192,6 +225,8 @@ def read_probe(probe):
         try:
             h, t = latest_block(probe)
             reads.append((h, t, now_utc()))
+        except WrongChain:
+            raise
         except Exception as e:  # one failed read is not a failed probe while another read answers
             err = e
         if len(reads) >= READS_MIN and reads[-1][0] == reads[-2][0]:
@@ -324,7 +359,7 @@ def watch_state(w):
 
 # ---------- status and changes ----------
 
-def read_again(chains, entries, wait=time.sleep, read=None):
+def read_again(chains, entries, wait=time.sleep, read=None, last=lambda cid, slot: None):
     """Chains whose last answer is 'could not be checked' because the block was old or the endpoint failed are read once more, RETRY_WAIT_S later.
     One slow block is ordinary (12-17: Bitcoin's newest was 61.5 minutes old against a limit of 60, and its page said for a day that the network could not be checked)."""
     read = read or read_probe
@@ -338,7 +373,7 @@ def read_again(chains, entries, wait=time.sleep, read=None):
     fixed = []
     for i in late:
         try:
-            b = read(chains[i]['network']['probe'])
+            b = not_lower(read(identified_probe(i, chains[i]['network']['probe'])), last(i, 'block'))
         except Exception as e:  # the first answer stays
             print(f'{i:<22} read again: {str(e)[:120]}', flush=True)
             continue
@@ -441,6 +476,9 @@ def main():
         # a partial run reads a few chains: the file keeps the start of its last full run, or every other chain
         # would claim a check it did not have (12-17: --only adi made 107 chains look 12 hours fresher)
         result['checked_at_utc'], result['window_start'] = old['checked_at_utc'], old['window_start']
+    def last(cid, slot):
+        return ((old or {}).get('chains', {}).get(cid) or {}).get(slot)
+
     failures = 0
     for c in chains:
         if only and c['id'] not in only:
@@ -450,7 +488,7 @@ def main():
         if probe:
             q = now_utc()
             try:
-                entry['block'] = read_probe(probe)
+                entry['block'] = not_lower(read_probe(identified_probe(c['id'], probe)), last(c['id'], 'block'))
             except Exception as e:  # report and keep going: one dead endpoint must not stop the patrol
                 failures += 1
                 entry['block'] = {'ok': False, 'queried_at_utc': iso(q), 'source': probe['url'], 'error': str(e)[:200]}
@@ -460,7 +498,7 @@ def main():
             if check and not (b.get('ok') and b['age_minutes'] <= entry['threshold_min']):
                 q = now_utc()
                 try:
-                    entry['check'] = read_probe(check)
+                    entry['check'] = not_lower(read_probe(identified_probe(c['id'], check)), last(c['id'], 'check'))
                 except Exception as e:
                     failures += 1
                     entry['check'] = {'ok': False, 'queried_at_utc': iso(q), 'source': check['url'], 'error': str(e)[:200]}
@@ -499,7 +537,7 @@ def main():
         b = entry['block']
         print(f"{c['id']:<22} {entry['status']:<8} " + (f"#{b['height']} {b['age_minutes']}m" if b.get('ok') else f"block: {b.get('error')}"), flush=True)
     if not only and not args.dry_run:
-        read_again({c['id']: c for c in chains}, result['chains'])
+        read_again({c['id']: c for c in chains}, result['chains'], last=last)
     today = start.strftime('%Y-%m-%d')
     items = changes(chains, old, result, today) if old else []
     if args.dry_run:

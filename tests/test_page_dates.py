@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
+import built  # tests/built.py: the one built site
 import page_dates as PD  # noqa: E402
 
 NEEDED = ('scripts', 'data', 'archive', 'charts', 'docs', 'research')
@@ -78,7 +79,7 @@ class Sitemap(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.t = Path(cls.tmp.name)
-        cls.site = build(ROOT, cls.t / 'a' / 'post-quantum-blockchains')
+        cls.site = built.site()
         cls.ledger = PD.load()
 
     @classmethod

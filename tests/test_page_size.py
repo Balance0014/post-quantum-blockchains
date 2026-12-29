@@ -17,8 +17,9 @@ fit a new field: the data rows (window.PQ) are budgeted per listed chain and per
 drawn, and the inline style as one flat figure. The client script is a separate file (app.js), not part of the page. Each figure is
 the measured size at 0.7.20 plus about 5%.
 
-Reads a built site: python3 -B tests/test_page_size.py [site dir] (default _site; built into a temporary folder if absent)."""
+Reads a built site: python3 -B tests/test_page_size.py [site dir] (default PQ_SITE or _site; built into a temporary folder if absent)."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -49,7 +50,7 @@ def parts(html):
 
 
 def main():
-    site = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / '_site'
+    site = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ.get('PQ_SITE') or ROOT / '_site')
     tmp = None
     if not (site / 'index.html').exists():
         tmp = tempfile.TemporaryDirectory()

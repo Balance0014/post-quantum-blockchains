@@ -152,9 +152,13 @@ class OneStory(Built):
         return re.sub(r'<(script|style|svg|template)\b.*?</\1>', '', (self.site / rel / 'index.html').read_text(encoding='utf-8'), flags=re.S)
 
     def test_a_set_never_shown_to_be_a_standard_is_not_called_one(self):
-        """Q-BitX: the sizes of ML-DSA-65 and no test against FIPS 204; its page said "FIPS 204, final" and "standard parameters"."""
+        """A chain whose only sets are marked `conformance` (sizes of a standard, never shown to be it). Q-BitX was one until its code was compared with the
+        FIPS 204 reference code file by file on 29 December 2026: its page now has to say the standard, and not the old doubt."""
         only = [c for c in self.chains if c.get('sig_sets') and all(s.get('conformance') for s in c['sig_sets'])]
-        self.assertTrue(only, 'no chain left to test on: take this test out with the rule')
+        for p, good, old in (('', 'NIST standard', 'unverified FIPS 204 conformance|not shown to be FIPS 204'), ('zh/', 'NIST 标准', '没有证据表明就是 FIPS 204|没做一致性测试')):
+            text = ' '.join(chunks(self.page(p + 'chains/q-bitx')))
+            self.assertIn(good, text)
+            self.assertNotRegex(text, old)
         for c in only:
             for p, bad in (('', r'NIST standard|(?<!Not shown to be )FIPS 204 Final|[Ss]tandard parameters|FIPS 204 is final'), ('zh/', r'NIST (?:正式)?标准|是标准参数|(?<!同)标准参数|已经定稿')):
                 text = ' '.join(chunks(self.page(f"{p}chains/{c['id']}")))

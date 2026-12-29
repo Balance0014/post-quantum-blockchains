@@ -96,12 +96,13 @@ class Publish(unittest.TestCase):
         git(self.person, 'commit', '-q', '-m', 'a version')
         git(self.person, 'push', '-q', 'origin', 'HEAD:main')
 
-    def run_it(self, check='true', net_check='true', **kw):
+    def run_it(self, check='true'):
         here = os.getcwd()
         os.chdir(self.bot)
         try:
-            with mock.patch.object(R, 'REGEN', {False: [MAKE], True: ['true']}), mock.patch.object(R, 'CHECK', {False: check, True: net_check}), contextlib.redirect_stdout(io.StringIO()):
-                return R.publish(**kw)
+            with mock.patch.object(R, 'PREPARE', MAKE + ' && ' + check), \
+                 mock.patch.object(R.rank, 'sync_ranks'), contextlib.redirect_stdout(io.StringIO()):
+                return R.publish()
         finally:
             os.chdir(here)
 
@@ -122,21 +123,18 @@ class Publish(unittest.TestCase):
     def test_main_moves_again_during_the_checks(self):
         real, left = R.sh, ['newer words']
 
-        def sh(cmd, log=None):
-            if cmd == 'true' and left:
+        def sh(cmd):
+            if cmd.startswith(MAKE) and left:
                 self.release(left.pop())
-            return real(cmd, log)
+            return real(cmd)
         with mock.patch.object(R, 'sh', sh):
             self.assertEqual(self.run_it(), 'full')
         self.assertEqual(self.on_main('page-dates'), {'x': ['newer words', 200]})
 
-    def test_red_on_the_new_main_still_publishes_the_blocks(self):
-        self.assertEqual(self.run_it(check='false'), 'net')
-        self.assertEqual((self.on_main('network')['chains'], self.on_main('chains')['chains'][0]), ({'x': 200}, {'id': 'x', 'words': 'new words', 'rank': 5}))
-
-    def test_nothing_goes_out_when_both_are_red(self):
-        self.assertEqual(self.run_it(check='false', net_check='false'), 'none')
+    def test_rejected_data_leaves_both_snapshots_unchanged(self):
+        self.assertEqual(self.run_it(check='false'), 'none')
         self.assertEqual(self.on_main('network')['chains'], {'x': 100})
+        self.assertEqual(self.on_main('market_cap')['ranks'], {'x': 5})
 
 
 class Workflow(unittest.TestCase):
@@ -144,7 +142,7 @@ class Workflow(unittest.TestCase):
         y = (ROOT / '.github/workflows/patrol.yml').read_text(encoding='utf-8')
         self.assertEqual(set(re.search(r'git add (data/[^\n]*)', y).group(1).split()), set(R.READ + R.MADE))
         self.assertNotIn('--rebase', y)
-        self.assertEqual(y.count('scripts/patrol_rebase.py'), 2)
+        self.assertEqual(y.count('scripts/patrol_rebase.py'), 1)
 
 
 if __name__ == '__main__':

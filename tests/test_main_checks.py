@@ -1,9 +1,4 @@
-"""The daily patrol publishes to main after scripts/main_checks.sh passes, so that script must hold every offline check a
-pull request runs (.github/workflows/data-checks.yml, job "validate"). Before 0.7.4 the patrol ran validate.py only, and the
-density, share-image and archive checks turned main red the next day (12-09). This fails when the two lists differ.
-
-  python3 -B tests/test_main_checks.py
-"""
+"""The offline audit covers the pull-request checks and runs after the deployment request."""
 import re
 import unittest
 from pathlib import Path
@@ -33,24 +28,21 @@ class SameChecks(unittest.TestCase):
         # the generated files: export.py is run again and must change none of them
         self.assertIn("'scripts/export.py'], check=True", script)
 
-    def test_patrol_records_and_commits_the_page_dates(self):
-        """0.7.30: a patrol that changes a page's words records the day; if it did not, the checks would stop every patrol after it."""
-        script = (ROOT / 'scripts' / 'main_checks.sh').read_text(encoding='utf-8')
-        rec, test = script.find('scripts/page_dates.py --record _site'), script.find('scripts/run_tests.py')
-        self.assertTrue(0 < rec < test, 'recorded before the tests read it')
-        y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
-        self.assertIn("OG_RECORD: '1'", y)
-        self.assertRegex(y, r'git add [^\n]*data/page-dates\.json')
-        # 0.7.31: the text limit does not hold back data; the patrol records the new counts instead
-        self.assertRegex(script, r'OG_RECORD:-\}" \]; then\n  python3 -B scripts/density\.py [^\n]*--raise-baseline')
-        self.assertRegex(y, r'git add [^\n]*tests/density_baseline\.json')
+    def test_patrol_regenerates_its_ledgers_before_publication(self):
+        prep = (ROOT / 'scripts' / 'patrol_prepare.sh').read_text(encoding='utf-8')
+        self.assertLess(prep.index('scripts/build_site.py'), prep.index('scripts/page_dates.py --record'))
+        self.assertIn('scripts/og_published.py --record', prep)
 
-    def test_patrol_publishes_only_after_main_checks(self):
+    def test_data_gate_precedes_push_and_audit_follows_dispatch(self):
         y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
-        checks, publish = y.find('bash scripts/main_checks.sh'), y.find('git push -q origin HEAD:main')
-        self.assertGreater(checks, 0, 'patrol.yml does not run scripts/main_checks.sh')
-        self.assertLess(checks, publish, 'patrol.yml must run scripts/main_checks.sh before it pushes to main')
-        self.assertIn("if: steps.valid.outputs.ok == 'true'", y[y.rfind('- name:', 0, publish):publish])
+        gate = y.index('bash scripts/patrol_prepare.sh')
+        push = y.index('git push -q origin HEAD:main')
+        deploy = y.index('gh workflow run pages.yml')
+        audit = y.index('bash scripts/main_checks.sh --report')
+        self.assertEqual([gate, push, deploy, audit], sorted((gate, push, deploy, audit)))
+        step = y[y.index('      - name: Audit the site'):audit]
+        self.assertIn('continue-on-error: true', step)
+        self.assertIn("steps.audit.outcome == 'failure'", y[audit:])
 
 
 if __name__ == '__main__':

@@ -28,6 +28,11 @@
      "field": "note",
      "en": "Added: before v0.4.0 the node wallet could send change to a classical address.",
      "zh": "补上：v0.4.0 以前，节点钱包的找零可能进了传统地址。"
+    },
+    {
+     "field": "note",
+     "en": "ML-DSA-65 is now shown as the NIST standard. The signing code matches the FIPS 204 reference code file by file, apart from settings and a name prefix. The page had said this was not shown.",
+     "zh": "ML-DSA-65 改记为 NIST 标准：签名代码和 FIPS 204 的参考代码逐个文件比过，只差设置和一个名字前缀。原来写「没有证据表明就是 FIPS 204」。"
     }
    ]
   },

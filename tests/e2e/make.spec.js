@@ -96,17 +96,6 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     expect(out).toEqual([]);
   });
 
-  test('All text on the images meets WCAG AA on the ground it is drawn on (12-16)', async ({ page, u }) => {
-    await page.goto(u('make/'));
-    await drawn(page);
-    const low = await page.evaluate(() => {
-      const C = window.PQCards.colors, lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
-      const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-      return [['ink', C.ink], ['ink2', C.ink2], ['bold', C.bold], ['foot', C.foot], ['label', C.label], ...Object.entries(C.TONE).map(([k, v]) => [k, v[0]])].map(([k, c]) => [k, cr(c, C.bg)]).filter(([, r]) => r < 4.5);
-    });
-    expect(low).toEqual([]);
-  });
-
   test('The card of the 20 largest chains holds whatever number is live: none, one, three, four or ten, with or without an official wallet (12-16)', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
@@ -700,13 +689,20 @@ test.describe('/make/: said and found, and timelines (0.7.37)', () => {
     expect(r.h).toBe(lang === 'zh' ? '项目方说的（大意）' : 'What the project said, in short');
   });
 
-  test('Text on the light ground, and on the tiles of both grounds, meets WCAG AA', async ({ page, u }) => {
+  test('Text on the light and dark grounds and tiles meets WCAG AA', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
     const low = await page.evaluate(() => {
       const lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
       const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-      return ['colors', 'light'].flatMap((g) => { const C = window.PQCards[g]; return [['ink', C.ink], ['ink2', C.ink2], ['foot', C.foot], ['label', C.label], ...['v', 'yes', 'no'].map((k) => [k, C.TONE[k][0]])].flatMap(([k, c]) => [['ground', C.bg], ['tile', C.tile]].map(([w, b]) => [g, k, w, cr(c, b)])); }).filter((x) => !(x[3] >= 4.5));
+      return ['colors', 'light'].flatMap((g) => {
+        const C = window.PQCards[g];
+        const text = [['ink', C.ink], ['ink2', C.ink2], ['foot', C.foot], ['label', C.label],
+          ...Object.entries(C.TONE).map(([k, v]) => [k, v[0]])];
+        const pairs = text.flatMap(([k, c]) => [['ground', C.bg], ['tile', C.tile]].map(([w, b]) => [g, k, w, cr(c, b)]));
+        if (g === 'colors') pairs.push([g, 'bold', 'ground', cr(C.bold, C.bg)]);
+        return pairs;
+      }).filter(([, , , ratio]) => !(ratio >= 4.5));
     });
     expect(low).toEqual([]);
   });
