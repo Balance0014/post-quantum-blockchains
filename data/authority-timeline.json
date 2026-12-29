@@ -206,6 +206,24 @@
    "quote_verified_in_fetched_source": true
   },
   {
+   "date": "2025-06-11",
+   "body": "EU PQC Workstream (NIS Cooperation Group)",
+   "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1 (v1.1)",
+   "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+   "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
+   "summary_en": "EU roadmap: all Member States start a national transition strategy by end-2026; high-risk use cases are transitioned by end-2030; medium-risk use cases are completed by end-2035 and low-risk ones as far as feasible (a coordinated recommendation to Member States, not an EU regulation).",
+   "summary_zh": "欧盟路线图：成员国 2026 年底前启动国家迁移战略；高风险场景最迟 2030 年底前完成；中风险场景 2035 年底前完成，低风险场景尽可能完成（面向成员国的协调建议，不是欧盟法规）。",
+   "category": "deadline",
+   "deadline_years": [
+    2026,
+    2030,
+    2035
+   ],
+   "note": "Roadmap document of the NIS Cooperation Group's PQC Workstream, 11 June 2025; the news page of 23 June 2025 in the entry above announces it.",
+   "quote_words": 14,
+   "quote_verified_in_fetched_source": true
+  },
+  {
    "date": "2025-06-23",
    "body": "European Commission (for the Member States' NIS Cooperation Group)",
    "title": "EU reinforces its cybersecurity with post-quantum cryptography",
@@ -237,6 +255,24 @@
    "quote_verified_in_fetched_source": true
   },
   {
+   "date": "2025-09-22",
+   "body": "Australian Signals Directorate (ACSC)",
+   "title": "Planning for post-quantum cryptography",
+   "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+   "quote": "By end of 2030: Organisations should have completed their PQC transition.",
+   "summary_en": "ASD recommends that organizations have a refined plan to transition to PQC by end of 2026, have commenced the transition by end of 2028 and have completed it by end of 2030 (a recommendation, not a legal mandate).",
+   "summary_zh": "ASD 建议各机构 2026 年底前有细化的抗量子迁移计划，2028 年底前已开始迁移，2030 年底前完成（建议，非法律强制）。",
+   "category": "deadline",
+   "deadline_years": [
+    2026,
+    2028,
+    2030
+   ],
+   "note": "Date is the page's 'last updated' date (22 Sep 2025). The ISM's own wording on 2030 ('RSA will not be approved beyond 2030') is on the deadline ladder on /official/.",
+   "quote_words": 11,
+   "quote_verified_in_fetched_source": true
+  },
+  {
    "date": "2026-01-23",
    "body": "Cybersecurity and Infrastructure Security Agency (CISA)",
    "title": "Product Categories for Technologies That Use Post-Quantum Cryptography Standards",
@@ -248,6 +284,26 @@
    "deadline_years": [],
    "note": "Issued under EO 14306. CISA says the list is updated regularly.",
    "quote_words": 15,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-05",
+   "body": "Department of Science and Technology, India (DST)",
+   "title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (report)",
+   "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+   "quote": "Full PQC Adoption by 2029. Other enterprises will follow the baseline timelines of 2028, 2030, and 2033 respectively",
+   "summary_en": "A government task force recommends that India's critical sectors, banks included, fully adopt post-quantum cryptography by the end of 2029 and other enterprises by the end of 2033.",
+   "summary_zh": "印度政府的工作组建议：银行等关键行业 2029 年底前全面采用抗量子密码，其他企业 2033 年底前。",
+   "category": "deadline",
+   "deadline_years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2033
+   ],
+   "note": "Section 9.0, page 36 of the PDF (critical sectors: 2027 foundations, 2028 high-priority systems, 2029 full adoption; other enterprises: 2028, 2030, 2033). The same dates with days, 31 December each year, are in Annexure C, pages 104 to 116. The section is titled 'Recommendations of the Task Force'. The cover says May 2026; no day is given. Whole PDF searched on 2026-12-29 (Beijing): no mention of blockchain.",
+   "quote_words": 18,
    "quote_verified_in_fetched_source": true
   },
   {
@@ -380,6 +436,20 @@
    "quote_verified_in_fetched_source": true
   },
   {
+   "date": "2026-12-02",
+   "body": "National Security Agency (NSA)",
+   "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "quote": "Organizations must prioritize the transition to PQC before outdated systems can be exploited.",
+   "summary_en": "NSA tells those who run or supply US national security systems to speed up the move now. First steps: list where quantum-vulnerable algorithms are used, and adopt CNSA 2.0. No new deadline.",
+   "summary_zh": "美国国安局建议国家安全系统立即加快换成抗量子密码。先清点哪里在用易受量子攻击的算法，优先落实 CNSA 2.0。没有新期限。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). This entry rests on the press release only; the advisory it announces is on a site that refuses programs and is not used here.",
+   "quote_words": 13,
+   "quote_verified_in_fetched_source": true
+  },
+  {
    "date": "2026-12-03",
    "body": "NIST (U.S. Department of Commerce)",
    "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
@@ -408,53 +478,21 @@
    "quote_verified_in_fetched_source": true
   },
   {
-   "date": "2025-09-22",
-   "body": "Australian Signals Directorate (ACSC)",
-   "title": "Planning for post-quantum cryptography",
-   "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
-   "quote": "By end of 2030: Organisations should have completed their PQC transition.",
-   "summary_en": "ASD recommends that organizations have a refined plan to transition to PQC by end of 2026, have commenced the transition by end of 2028 and have completed it by end of 2030 (a recommendation, not a legal mandate).",
-   "summary_zh": "ASD 建议各机构 2026 年底前有细化的抗量子迁移计划，2028 年底前已开始迁移，2030 年底前完成（建议，非法律强制）。",
+   "date": "2026-12-09",
+   "body": "Reserve Bank of India (RBI)",
+   "title": "“Q-SAFE” Committee Report: Framework for a Quantum Secure and Adaptive Financial Ecosystem",
+   "url": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1330",
+   "quote": "accelerated BFSI/CII targets of 2027 for foundational readiness, 2028 for high-priority migration and 2029 for full PQC adoption",
+   "summary_en": "A central bank committee recommends that banks, payment firms and others in finance lay the groundwork by the end of 2027, move high-priority systems by the end of 2028 and work towards full or hybrid adoption by the end of 2029, following the national roadmap of May 2026. These are recommendations, not the bank's orders.",
+   "summary_zh": "印度央行的专家委员会建议银行、支付机构等金融业机构分三步：2027 年底前打好基础，2028 年底前迁完高优先级系统，2029 年底前朝全面采用推进，混合方案也算；照的是 2026 年 5 月的国家路线图。这是委员会的建议，不是央行的命令。",
    "category": "deadline",
    "deadline_years": [
-    2026,
+    2027,
     2028,
-    2030
+    2029
    ],
-   "note": "Date is the page's 'last updated' date (22 Sep 2025). The ISM's own wording on 2030 ('RSA will not be approved beyond 2030') is on the deadline ladder on /official/.",
-   "quote_words": 11,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2025-06-11",
-   "body": "EU PQC Workstream (NIS Cooperation Group)",
-   "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1 (v1.1)",
-   "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
-   "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
-   "summary_en": "EU roadmap: all Member States start a national transition strategy by end-2026; high-risk use cases are transitioned by end-2030; medium-risk use cases are completed by end-2035 and low-risk ones as far as feasible (a coordinated recommendation to Member States, not an EU regulation).",
-   "summary_zh": "欧盟路线图：成员国 2026 年底前启动国家迁移战略；高风险场景最迟 2030 年底前完成；中风险场景 2035 年底前完成，低风险场景尽可能完成（面向成员国的协调建议，不是欧盟法规）。",
-   "category": "deadline",
-   "deadline_years": [
-    2026,
-    2030,
-    2035
-   ],
-   "note": "Roadmap document of the NIS Cooperation Group's PQC Workstream, 11 June 2025; the news page of 23 June 2025 in the entry above announces it.",
-   "quote_words": 14,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2026-12-02",
-   "body": "National Security Agency (NSA)",
-   "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
-   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "quote": "Organizations must prioritize the transition to PQC before outdated systems can be exploited.",
-   "summary_en": "NSA tells those who run or supply US national security systems to speed up the move now. First steps: list where quantum-vulnerable algorithms are used, and adopt CNSA 2.0. No new deadline.",
-   "summary_zh": "美国国安局建议国家安全系统立即加快换成抗量子密码。先清点哪里在用易受量子攻击的算法，优先落实 CNSA 2.0。没有新期限。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). This entry rests on the press release only; the advisory it announces is on a site that refuses programs and is not used here.",
-   "quote_words": 13,
+   "note": "Recommendation 7. Paragraph 4.3.4 sets the three steps at December 2027, December 2028 and December 2029, aligned with the DST national roadmap; 4.3.5 says the timelines may need review; 4.3.21 asks for an inventory of critical systems by 31 December 2027. Chapter 3 says the scope and reporting obligations for banks would need to be defined by RBI. The bank's own web edition was read on 2026-12-29 (Beijing); it does not mention blockchains, and its only date for digital signatures is the United States one. Paragraph 4.3.51 has the wording on hybrid adoption.",
+   "quote_words": 18,
    "quote_verified_in_fetched_source": true
   },
   {
@@ -498,7 +536,7 @@
    "summary_zh": "印度央行的年度报告说，要应对量子风险，金融业需要提前采用抗量子密码。只是提醒，没定日子，也不强制。",
    "category": "risk-warning",
    "deadline_years": [],
-   "note": "Chapter II, paragraph II.20, printed page 16, page 38 of the PDF. The whole PDF was read on 2026-12-29 (Beijing) in the Internet Archive's copy of 2026-12-28, because the official file timed out. LiveMint quotes the same sentence. The report also names the bank's Q-SAFE committee, whose report of December 2026 makes 21 recommendations; that report was not read.",
+   "note": "Chapter II, paragraph II.20, printed page 16, page 38 of the PDF. The whole PDF was read on 2026-12-29 (Beijing) in the Internet Archive's copy of 2026-12-28, because the official file timed out. LiveMint quotes the same sentence. The report also names the bank's Q-SAFE committee, whose report of 9 December 2026 has its own entry.",
    "quote_words": 12,
    "quote_verified_in_fetched_source": true
   }
