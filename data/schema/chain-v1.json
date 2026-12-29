@@ -147,7 +147,7 @@
   },
   "signature_sets": {
    "type": "array",
-   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, testnet, proposed), since, the published break of this exact parameter set (null = none found) and the source.",
+   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, scheduled, testnet, dedicated_testnet, experimental, proposed, validators: block signing only, verify: contracts can check it), since, the published break of this exact parameter set (null = none found) and the source.",
    "items": {
     "type": "object",
     "required": ["scheme", "family", "params", "param_std", "track", "role", "since", "source"],

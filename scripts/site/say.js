@@ -679,7 +679,7 @@ const PQSay = (() => {
     "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on mainnet, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
     "fig-years": (o) => ({ t: z(`${o.y0} 年第一条链用上抗量子签名，${o.y} 年最多，一年来了 ${o.k} 条。`, `The first blockchain got quantum-resistant signatures in ${o.y0}. The busiest year was ${o.y}, with ${o.k}.`), q: z("每一年都有谁：", "Who arrived each year:") }),
     "fig-months": (o) => ({ t: z(`${o.n} 条区块链的抗量子进展，逐月画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains, month by month in one chart.`), q: z("哪几个月动作最多：", "Which months were the busiest:") }),
-    "fig-algo": (o) => ({ t: z(`${o.n} 条区块链选定了抗量子方案，${o.k} 条选了${o.f}签名。`, `${o.k} of the ${o.n} blockchains that have chosen a quantum-resistant scheme chose ${o.f.toLowerCase()} signatures.`), q: z("你的链选了哪一种：", "Which kind yours chose:") }),
+    "fig-algo": (o) => ({ t: z(`${o.n} 条区块链在用、在试或提议了抗量子方案，${o.k} 条是${o.f}签名。`, `Of the ${o.n} blockchains that use, test or propose a quantum-resistant scheme, ${o.k} have ${o.f.toLowerCase()} signatures.`), q: z("你的链是哪一种：", "Which kind yours has:") }),
   };
 
   /* ---------- the text to post ---------- */

@@ -307,6 +307,8 @@ class AnswerPages(unittest.TestCase):
                     self.assertNotRegex(a['href'], r'^https://(?:[\w-]+\.)*(?:x|twitter)\.com(?:/|$)', 'no answer rests on an X post')
                 self.assertNotRegex(c[k]['en'], r'(?i)\b(?:safe|secure|price|invest)\b')
                 self.assertNotRegex(c[k]['zh'], r'安全|后量子|价格')
+            # 0.7.53: which signature spends the coins, never our guess whether they would be stolen
+            self.assertNotRegex(c['theft']['en'] + c['theft']['zh'], r'(?i)\bpossible\b|steal|stolen|有可能|偷')
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 h = self.page(pre, slug)
@@ -315,7 +317,7 @@ class AnswerPages(unittest.TestCase):
                 self.assertNotIn(list_title.split('？' if lang == 'zh' else '?')[0], title, 'it does not repeat the question of the list page')
                 items = self.section_items(h, 'larger') + self.section_items(h, 'built-in')
                 self.assertEqual(len(items), 2 * len(ids))
-                t, p = ('Theft: ', 'Past payments: ') if lang == 'en' else ('被偷：', '过去的付款：')
+                t, p = ('Spending: ', 'Past payments: ') if lang == 'en' else ('花币：', '过去的付款：')
                 for i in range(0, len(items), 2):
                     self.assertTrue(text_of(items[i]).startswith(t) and text_of(items[i + 1]).startswith(p), items[i])
                 # each coin's card starts with its mark and name, linked to its own page (0.7.31: the link was a third bracket after the first answer)

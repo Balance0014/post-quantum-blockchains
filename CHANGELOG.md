@@ -11,6 +11,10 @@ One question, one answer: the pages, the forms and the files were read side by s
 - Listing: one list of reasons for removal. Signs of activity are asked only of chains we find ourselves, never of a submission.
 - The submission forms: every submission is answered; "not public" and "not yet" are answers. The automatic reply took "none" for a missing mainnet date and asked for it again.
 - The list of chains by stage: stage 5 is post-quantum by default, by a signature or by a proof in its place.
+- Downloads and their description say the same. The API description no longer writes the number of major chains by hand (it said 69; there were 71), names the coverage value `contract` and the real last column, and no longer promises the algorithm on a card. `default_signature` in `chains.csv` is `proof` for the five chains that use a proof in place of a signature. The field list names every role of a signature set and says which entry `latest_milestone` takes for a chain built post-quantum. A test now compares the description with the files.
+- The chart of signature families counts chains that use, test or propose a scheme; its title and its text for sharing said that they had chosen it.
+- Government deadlines: "Today" and the years to 2035 follow the reader's day; they stood still at the day the page was written.
+- Privacy coins: the page names the signature that spends the coins, in place of "Possible".
 - README: of the 20 projects of 28 November, 15 use post-quantum signatures by default and 5 as an option; Aere Network was counted on the wrong side.
 
 ## 0.7.52 — December 29, 2026

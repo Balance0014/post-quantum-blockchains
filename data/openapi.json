@@ -127,7 +127,7 @@
    "get": {
     "operationId": "getChainsCsv",
     "summary": "One row per chain, for spreadsheets",
-    "description": "UTF-8, comma-separated, header row first; columns are described on the data page. The last column, listing, is listed or watch ('Pending listing'): chains pending listing are in the file but are not counted in any figure on the site.",
+    "description": "UTF-8, comma-separated, header row first; columns are described on the data page. Columns are only added at the end, never moved; the last one is signatures_per_payment. The column listing is listed or watch ('Pending listing'): chains pending listing are in the file, but the site's figures for listed chains leave them out.",
     "responses": {
      "200": {
       "description": "OK",
@@ -146,7 +146,7 @@
   "/data/network.json": {
    "get": {
     "operationId": "getNetwork",
-    "summary": "The latest weekly network check: newest block and code activity per chain",
+    "summary": "The latest network check: newest block and code activity per chain",
     "responses": {
      "200": {
       "description": "OK",
@@ -268,7 +268,7 @@
   "/badges/card/{id}.svg": {
    "get": {
     "operationId": "getCard",
-    "summary": "Card with the stage, algorithm and the date checked (English; /badges/card/zh/{id}.svg for Chinese)",
+    "summary": "Card with the stage and the date checked (English; /badges/card/zh/{id}.svg for Chinese)",
     "parameters": [
      {
       "name": "id",
@@ -400,16 +400,17 @@
         },
         "major": {
          "type": "boolean",
-         "description": "True for the chains the site counts as major: ranked in the CoinGecko top 200 and needing an upgrade. The number of true values is the site's \"69 major chains\"."
+         "description": "True for the chains the site counts as major: ranked in the CoinGecko top 200 and needing an upgrade."
         },
         "coverage": {
          "enum": [
           "default",
           "optin",
+          "contract",
           "testnet",
           "none"
          ],
-         "description": "How the chain offers post-quantum signatures: default (new accounts get them), optin (by choice), testnet (testnet only), none."
+         "description": "How the chain offers post-quantum signatures: default (new accounts get them), optin (by choice), contract (in contract wallets only), testnet (testnet only), none."
         },
         "post_quantum_mainnet_since": {
          "type": [
@@ -442,7 +443,7 @@
           "listed",
           "watch"
          ],
-         "description": "listed: counted on the site. watch ('Pending listing'): not counted anywhere; the chain has its own page and file, and its badge is grey. See the chain file for what is missing."
+         "description": "listed: counted on the site. watch ('Pending listing'): counted apart, never among the listed chains; the chain has its own page and file, and its badge is grey. See the chain file for what is missing."
         }
        }
       }

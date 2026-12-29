@@ -90,4 +90,19 @@ test.describe('Dates in other time zones', () => {
       }
     }
   });
+
+  // 0.7.53: every reader saw the same day, and it was the day the page was written: "Today · 29 December" on 2 January, 9 years to 2035 in 2027
+  test('/official/: "Today", "this year" and the years to 2035 follow the day the page is opened', async ({ page, u, request }) => {
+    const Y = new Date(await checkDay(request)).getUTCFullYear() + 1;
+    await page.clock.setFixedTime(new Date(Date.UTC(Y, 0, 2, 12)));
+    await page.goto(u('official/'));
+    await expect(page.locator('.of-cd b')).toHaveText(String(2035 - Y));
+    await expect.poll(() => page.locator('.ld-now').textContent()).toContain(String(Y));
+    expect(await page.locator('.ld-ty').evaluate((e) => e.closest('.ld-yg').dataset.y)).toBe(String(Y));
+    // the line stands after the last deadline that has passed
+    const [before, after] = await page.evaluate(() => { const n = document.querySelector('.ld-now'), all = [...document.querySelectorAll('.ld-it')], is = (e) => n.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING;
+      return [all.filter((e) => !is(e)).map((e) => e.dataset.at), all.filter(is).map((e) => e.dataset.at)]; });
+    expect(before.filter((d) => d >= `${Y}-01-02`)).toEqual([]);
+    expect(after.filter((d) => d < `${Y}-01-02`)).toEqual([]);
+  });
 });
