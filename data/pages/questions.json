@@ -276,10 +276,10 @@
        }
       },
       {
-       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-threat/",
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-threat/#exposed",
        "text": {
-        "en": "What is exposed today",
-        "zh": "今天哪些币已经暴露"
+        "en": "Coins whose public key is already visible",
+        "zh": "哪些币的公钥已经公开"
        }
       },
       {
@@ -394,8 +394,8 @@
    "body": [
     {
      "label": {
-      "en": "The three tests:",
-      "zh": "三项检验是："
+      "en": "A coin outside the top {{top_n}} must pass three tests:",
+      "zh": "市值前 {{top_n}} 名以外的，要过三项检验："
      },
      "list": [
       {
@@ -426,8 +426,8 @@
     },
     {
      "p": {
-      "en": "Each coin left out is listed with its reason.",
-      "zh": "每个未收录的币都写了原因。"
+      "en": "Top {{top_n}} coins left out are listed with the reason. A project pending listing has a page that says what is missing; a declined request gets the reason in our reply.",
+      "zh": "市值前 {{top_n}} 名里没收录的，逐个列出原因。待收录的，页面上写明还缺什么；拒绝的，回复里写明原因。"
      }
     },
     {
@@ -509,8 +509,8 @@
       {
        "href": "https://balance0014.github.io/post-quantum-blockchains/data/#license",
        "text": {
-        "en": "Data, credit and embeds",
-        "zh": "数据、署名和嵌入"
+        "en": "How to credit us",
+        "zh": "怎么署名"
        }
       }
      ]

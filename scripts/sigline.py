@@ -90,7 +90,7 @@ def rows(c, *roles):
 
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
-         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
+         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('能验证，不能用来签', 'Checks, cannot sign'), 'testnet': ('测试网', 'Testnet'),
          'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'),
          'pq_not_live': ('抗量子账户签名', 'Post-quantum accounts')}
 

@@ -74,7 +74,7 @@
      },
      "p": {
       "en": "A problem statement describes a problem and specifies no protocol change, so the two statements left Cardano at stage 1. CIP-0206 specifies a protocol change and is merged into Cardano's repository, so Cardano is at stage 2; that an outside team wrote it does not change this. Stage 3 needs it running on a public testnet.",
-      "zh": "问题陈述只描述问题、不提协议改动，所以那两份没有让 Cardano 升级。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响判定。到阶段 3 要等它在公开测试网上运行。"
+      "zh": "问题陈述只描述问题、不提协议改动，所以那两份没有让 Cardano 的阶段上调。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响判定。到阶段 3 要等它在公开测试网上运行。"
      }
     }
    ],

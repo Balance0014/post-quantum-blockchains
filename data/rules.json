@@ -131,8 +131,8 @@
    "zh": "节点代码公开，任何人能自己跑节点来核对。"
   },
   "test-days": {
-   "en": "Mainnet has run for {mainnet_days} days in a row. A relaunch restarts the count.",
-   "zh": "主网连续运行满 {mainnet_days} 天。重启主网从头算。"
+   "en": "Mainnet has run for {mainnet_days} days in a row. If mainnet starts again from a new genesis block, the count starts again too.",
+   "zh": "主网连续运行满 {mainnet_days} 天。主网重新创世的，从头算。"
   },
   "test-blocks-short": {
    "en": "the mainnet produces blocks and its block data is public",

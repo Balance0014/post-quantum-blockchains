@@ -3007,7 +3007,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 /* ---------- 0.7.44: the first screen of a phone: the question, the box, one number ----------
    The words are the ones a computer shows; here the number that matters is large, the marks between the parts are left out, and the six stages are a list of
    rows under the first screen. Five sizes of type: 13, 14, 16, 30, 52 */
-.sst-h,.mk-chips,.v-bar,.mn-th{display:none}
+.mk-chips,.v-bar,.mn-th{display:none}.sst-h{grid-column:1/-1;font-size:var(--t-sm);color:var(--ink-2)}.sst-h b{font-weight:600}.sst-h a{display:none}
 @media (min-width:641px){.v-kk,.v-big:lang(zh){white-space:nowrap}}
 @media (max-width:640px){
   /* the theme switch is the last line of the menu, on every page: hidden on the home page alone, the language button beside it would stand elsewhere there */

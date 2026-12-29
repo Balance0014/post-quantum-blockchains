@@ -106,6 +106,10 @@
     "en": "This address uses post-quantum signatures",
     "zh": "这个地址用的就是抗量子签名"
    },
+   "tz5": {
+    "en": "Tezos mainnet has not switched this post-quantum address on",
+    "zh": "Tezos 主网还没有启用这种抗量子地址"
+   },
    "nokey": {
     "en": "No public key found in its script",
     "zh": "它的脚本里没有找到公钥"
@@ -119,12 +123,12 @@
     "zh": "没查到：不能确定公钥有没有公开"
    },
    "down": {
-    "en": "Could not check this address",
-    "zh": "这次没有查到结果"
+    "en": "Could not confirm whether the public key is visible",
+    "zh": "这次没能确认公钥有没有公开"
    },
    "differ": {
-    "en": "Could not check: the sources disagree",
-    "zh": "这次没有查到结果：两个来源说法不一"
+    "en": "Could not confirm: the sources disagree",
+    "zh": "这次没能确认：两个来源说法不一"
    }
   },
   "k": {
@@ -368,8 +372,8 @@
    }
   },
   "evm": {
-   "en": "One key, every EVM network: what is visible on one counts on all of them, {evm} included.",
-   "zh": "所有 EVM 网络用的是同一把密钥：在一个网络上公开，就等于在全部网络上公开，包括 {evm}。"
+   "en": "The same 0x… address is one key on every EVM network: what is visible on one counts on all of them, {evm} included.",
+   "zh": "同一个 0x… 地址，在所有 EVM 网络上是同一把密钥：在一个网络上公开，就等于在全部网络上公开，包括 {evm}。"
   },
   "holds": {
    "en": "Holds {x}",
@@ -403,16 +407,16 @@
   },
   "skip": {
    "forms": {
-    "en": "Not checked: the other addresses the same key can have.",
-    "zh": "没有查到：同一把密钥的其他地址。"
+    "en": "We did not look up the other addresses the same key can have.",
+    "zh": "没去查：同一把密钥的其他地址。"
    },
    "nets": {
-    "en": "Not checked: {nets}.",
-    "zh": "没有查到：{nets}。"
+    "en": "We did not look at {nets}.",
+    "zh": "没去查：{nets}。"
    },
    "acct": {
-    "en": "Not checked: which key signs for this account now.",
-    "zh": "没有查到：这个账户现在由哪把密钥签名。"
+    "en": "We did not look up which key signs for this account now.",
+    "zh": "没去查：这个账户现在由哪把密钥签名。"
    }
   },
   "how": {
@@ -509,8 +513,8 @@
     "zh": "这是测试网地址。请粘贴主网地址。没有发出任何内容。"
    },
    "future": {
-    "en": "This kind of address is not in use yet, so there is no key to look for. Nothing was sent.",
-    "zh": "这种地址还没有启用，没有公钥可查。没有发出任何内容。"
+    "en": "This page does not support this kind of address yet. Nothing was sent.",
+    "zh": "本页还不支持这种地址，没有发出任何内容。"
    },
    "name": {
     "en": "Paste the address behind this name. We do not look names up, and nothing was sent.",

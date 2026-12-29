@@ -6,7 +6,7 @@ each answered by one page in its title and first paragraph, on a site built from
   signatures) and /quantum-threat/ (the quantum computer threat to crypto holders) exist in English and Chinese, are indexable,
   in the sitemap with their language alternates, with a canonical address, a description and a link-preview image;
 - the first paragraph opens with the data date and its numbers equal counts made here from data/chains.json; the lists hold
-  exactly the chains counted, each linking its chain page and a source; a "Checked on" line follows the answer;
+  exactly the chains counted, each linking its chain page and a source; a "Last checked" line follows the answer;
 - /quantum-resistant-privacy-coins/ (0.7.31): two separate answers per coin, theft and past payments; coins not tracked named as not checked;
 - their structured data parses: a FAQPage whose answer is the first paragraph word for word, and an ItemList of the chains listed;
 - the home page, the questions page and the chain pages link them; llms.txt lists them;
@@ -108,7 +108,7 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.day(slug), 'en') if lang == 'en' else '核对于 ' + self.day(slug)), pd.group(1))
+                    self.assertTrue(text_of(pd.group(1)).startswith('Last checked ' + say(self.day(slug), 'en') if lang == 'en' else '最近核对 ' + self.day(slug)), pd.group(1))
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 
     def test_structured_data(self):

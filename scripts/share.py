@@ -652,7 +652,7 @@ ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
            'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '仅验证'},
+           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
 }
 
 

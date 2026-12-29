@@ -41,7 +41,7 @@ test.describe('Signature algorithms', () => {
     expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow 1 级（16,72,8,48）/ : /Default Rainbow level 1 \(16,72,8,48\)/);
     expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\)，2023-02-01 前生成，2022/ : /Old keys Rainbow\(16,32,32,32\), made before 1 February 2023, publicly broken in 2022/);
     expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /[Nn]on-standard parameters; no published break of these parameter sets found/);
-    await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '两种抗量子一起签（数学基础相同）' : '2 post-quantum signatures (same math)' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
+    await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '两种抗量子都要（数学基础相同）' : '2 post-quantum signatures (same math)' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a selected scheme whose parameter set the project has not named is called selected, not non-standard', async ({ page, u, lang }) => {
     await page.goto(u('chains/mantle/')); // proposes FN-DSA (FIPS 206, in development) without naming a set
