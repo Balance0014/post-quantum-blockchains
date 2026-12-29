@@ -61,7 +61,7 @@ class Signature(unittest.TestCase):
 
     def test_what_moves_without_a_change_does_not(self):
         for rest in ('<div class="pg-share">v0.7.31</div>', '<pre class="cite">data checked 2 Dec 2026</pre>', '<span data-ref="bg_rank">#9</span>',
-                     '<div data-live>#900,123 · 04:00 UTC</div>', '<nav class="cnav"><a>Is Y quantum resistant?</a></nav>', '<p class="pg-date">Checked on 2 Dec 2026</p>', '<script>1</script>'):
+                     '<div data-live>#900,123 · 04:00 UTC</div>', '<nav class="cnav"><a>Is Y quantum resistant?</a></nav>', '<p class="pg-date">Last checked 2 Dec 2026</p>', '<script>1</script>'):
             self.assertEqual(self.sig(), self.sig(rest=rest), rest)
         self.assertEqual(self.sig(rest='<p>As of 1 Dec 2026, 3 chains.</p>'), self.sig(rest='<p>As of 2 Dec 2026, 3 chains.</p>'))
         self.assertEqual(self.sig(rest='<p>截至 <span class="nb-w">2026-12-01</span>，3 条</p>'), self.sig(rest='<p>截至 <span class="nb-w">2026-12-02</span>，3 条</p>'))

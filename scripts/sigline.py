@@ -37,11 +37,11 @@ def join(xs, lang):
 
 
 def level(rs, lang):
-    """The strength levels the sets state ("1 级", "levels 3 and 5"), or nothing while one of them has none on record."""
+    """The strength levels the sets state ("NIST 第 1 类", "NIST categories 3 and 5", as in the glossary), or nothing while one of them has none on record."""
     ns = sorted({str(r['level']) for r in rs if r.get('level') is not None})
     if not ns or any(r.get('level') is None for r in rs):
         return ''
-    return '、'.join(ns) + ' 级' if lang == 'zh' else ('level ' if len(ns) == 1 else 'levels ') + join(ns, 'en')
+    return f"NIST 第 {'、'.join(ns)} 类" if lang == 'zh' else ('NIST category ' if len(ns) == 1 else 'NIST categories ') + join(ns, 'en')
 
 
 def names(rows, lang, default=()):
@@ -61,7 +61,7 @@ def names(rows, lang, default=()):
             out.append(f"{s} {cn}个一起签" if zh and n == 2 else f"{s} {cn} 个一起签" if zh else f"{s} {'as a pair' if n == 2 else 'together'}")
         elif lv and not any(FULL.match(r.get('params') or '') for r in rs):
             par = re.search(r'\([^)]*\)', ns[0]) if len(rs) == 1 else None
-            par = par[0] if par else ''  # "Rainbow（3、5 级）": its own 、 kept apart from the one between schemes
+            par = par[0] if par else ''  # "Rainbow（NIST 第 3、5 类）": its own 、 kept apart from the one between schemes
             out.append((f"{s} {lv}{par.replace('(', '（').replace(')', '）')}" if len(rs) == 1 else f'{s}（{lv}）') if zh else f"{s} {lv}{' ' + par if par else ''}")
         elif any(s == r['scheme'] for r in default) and (s in known or any('(' in n for n in ns)):
             out.append(f'{s} 的另外 {len(ns)} 组参数' if zh else f"{len(ns)} other {s} parameter set{'' if len(ns) == 1 else 's'}")
@@ -90,7 +90,7 @@ def rows(c, *roles):
 
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
-         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('仅验证', 'Checks'), 'testnet': ('测试网', 'Testnet'),
+         'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('能验证，不能用来签', 'Checks, cannot sign'), 'testnet': ('测试网', 'Testnet'),
          'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'),
          'pq_not_live': ('抗量子账户签名', 'Post-quantum accounts')}
 
@@ -170,10 +170,12 @@ def items(c, h, lang):
             hit = (f'，{y} 年已被公开攻破' if zh else f', publicly broken in {y}') if y else ''
             mb = made_before(c, r, lang)
             mb = (f'，{mb}' if zh else f', {mb}') if mb else ''
-            out.append(('legacy', f"{name(r)}{mb}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
-        rest = [name(r) + ((f'（{mb}）' if zh else f' ({mb})') if mb else '') for r, mb in ((r, made_before(c, r, lang)) for r in old if r not in hits)]  # one line for them all
-        if rest:
-            out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + ('，链上仍接受' if zh else ', still accepted')))
+            out.append(('legacy', f"{name(r)}{mb}{hit}{still(r, zh)}"))
+        for by in (None, 'code'):  # one line for them all; those only the code was read for have their own
+            rs = [r for r in old if r not in hits and r.get('accepted_in') == by]
+            rest = [name(r) + ((f'（{mb}）' if zh else f' ({mb})') if mb else '') for r, mb in ((r, made_before(c, r, lang)) for r in rs)]
+            if rest:
+                out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + still(rs[0], zh)))
     else:
         if a[0]:
             out += [(k, x) for k, x in zip(('classic', 'also'), a) if x]  # which one is the default stays clear (0.7.45)
@@ -200,6 +202,13 @@ def items(c, h, lang):
         out += [(k, J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
     tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-|lean', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
+
+
+def still(r, zh):
+    """An old signature is still accepted: by the chain, or by the node code alone where which version mainnet's nodes run is not known (accepted_in: code, 0.7.56)."""
+    if r.get('accepted_in') == 'code':
+        return '，节点代码仍接受' if zh else ', still accepted by the node code'
+    return '，链上仍接受' if zh else ', still accepted'
 
 
 def card(c, h, lang):

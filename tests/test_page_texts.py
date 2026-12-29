@@ -28,8 +28,8 @@ def lost(doc, page, lang):
     have = flat(re.sub(r'<[^>]+>', '', re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)))
     out = []
     for t in texts(doc.get('sections') or [], lang):
-        # a value put in at build time ({top_n}) and a date (the page writes it its own way) split the sentence; each part has to be there
-        if not t.startswith('https://') and not all(flat(x) in have for x in re.split(r'\{\w+\}|\d{4}-\d\d-\d\d', re.sub(r'\[([^\]]*)\]\([^)]*\)|[*`]', r'\1', t))):
+        # a value put in at build time ({top_n}) and a date (the page writes it its own way) split the sentence, and so does (1), which the page makes a list of; each part has to be there
+        if not t.startswith('https://') and not all(flat(x) in have for x in re.split(r'\{\w+\}|\d{4}-\d\d-\d\d|[(（][1-3][)）]', re.sub(r'\[([^\]]*)\]\([^)]*\)|[*`]', r'\1', t))):
             out.append(t[:90])
     return out
 

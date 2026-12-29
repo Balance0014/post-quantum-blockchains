@@ -1,12 +1,12 @@
 {
  "slug": "edge-cases",
  "group": "research",
- "foot": "about",
+ "foot": "none",
  "menu": false,
  "updated": "2026-12-29",
  "nav": {
   "en": "Edge cases",
-  "zh": "边界案例"
+  "zh": "难判的几条"
  },
  "title": {
   "en": "Edge cases: how we rate the hard ones",
@@ -19,10 +19,233 @@
  "faq": true,
  "sections": [
   {
+   "id": "at-a-glance",
+   "h": {
+    "en": "All at a glance",
+    "zh": "一张表看完"
+   },
+   "toc": false,
+   "body": [
+    {
+     "table": {
+      "cols": [
+       {
+        "en": "Case",
+        "zh": "哪一条"
+       },
+       {
+        "en": "Stage",
+        "zh": "阶段"
+       },
+       {
+        "en": "Because",
+        "zh": "凭什么"
+       },
+       {
+        "en": "What is still missing",
+        "zh": "还差什么"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "t": {
+          "en": "Kaspa",
+          "zh": "Kaspa"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#kaspa"
+        },
+        {
+         "en": "3",
+         "zh": "3"
+        },
+        {
+         "en": "An open testnet takes hash-based signatures",
+         "zh": "公开测试网能用哈希签名"
+        },
+        {
+         "en": "Switched on in mainnet",
+         "zh": "主网启用"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Cardano",
+          "zh": "Cardano"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#cardano"
+        },
+        {
+         "en": "2",
+         "zh": "2"
+        },
+        {
+         "en": "CIP-0206, a protocol change, is merged",
+         "zh": "合并了带协议改动的 CIP-0206"
+        },
+        {
+         "en": "A public testnet that runs it",
+         "zh": "在公开测试网上运行"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Bitcoin",
+          "zh": "比特币"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#bitcoin"
+        },
+        {
+         "en": "2",
+         "zh": "2"
+        },
+        {
+         "en": "BIP-360 and BIP-361 are merged as drafts",
+         "zh": "BIP-360、BIP-361 已合并，仍是草案"
+        },
+        {
+         "en": "A post-quantum signature on a testnet",
+         "zh": "有抗量子签名进入测试网"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "XDC Network",
+          "zh": "XDC Network"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#validators"
+        },
+        {
+         "en": "1",
+         "zh": "1"
+        },
+        {
+         "en": "Unmerged prototype for validator signatures",
+         "zh": "未合并的验证者签名原型"
+        },
+        {
+         "en": "Something holders can sign with",
+         "zh": "持币人能用的签名"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Starknet",
+          "zh": "Starknet"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#starknet"
+        },
+        {
+         "en": "4",
+         "zh": "4"
+        },
+        {
+         "en": "Post-quantum account classes are available on mainnet",
+         "zh": "主网已有可选用的抗量子账户类"
+        },
+        {
+         "en": "A post-quantum default for new accounts",
+         "zh": "新账户默认就用"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Stellar",
+          "zh": "Stellar"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#starknet"
+        },
+        {
+         "en": "2",
+         "zh": "2"
+        },
+        {
+         "en": "Only contracts can check post-quantum signatures",
+         "zh": "只有合约能验证抗量子签名"
+        },
+        {
+         "en": "A post-quantum signer on ordinary accounts",
+         "zh": "普通账户能加抗量子签名"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Ethereum and Solana",
+          "zh": "以太坊、Solana"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#test-networks"
+        },
+        {
+         "en": "3",
+         "zh": "3"
+        },
+        {
+         "en": "An open test network takes post-quantum transfers",
+         "zh": "有谁都能用的测试网接受抗量子签名的转账"
+        },
+        {
+         "en": "Mainnet",
+         "zh": "主网支持"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "Hyperliquid",
+          "zh": "Hyperliquid"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#test-networks"
+        },
+        {
+         "en": "2",
+         "zh": "2"
+        },
+        {
+         "en": "Its testnet registers a post-quantum key; no use found",
+         "zh": "测试网能登记抗量子密钥，没找到有人用上"
+        },
+        {
+         "en": "Chain data that shows such a key in use",
+         "zh": "链上看得到有人用这种密钥"
+        }
+       ],
+       [
+        {
+         "t": {
+          "en": "DAC, Qubitcoin, Fhenix",
+          "zh": "DAC、Qubitcoin、Fhenix"
+         },
+         "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#quantum-name"
+        },
+        {
+         "en": "Not listed",
+         "zh": "不收录"
+        },
+        {
+         "en": "“Quantum” in the name or marketing, signatures unchanged",
+         "zh": "名字或宣传里有「量子」，签名没换"
+        },
+        {
+         "en": "A post-quantum signature",
+         "zh": "抗量子签名"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "kaspa",
    "h": {
     "en": "Kaspa: no proposal merged, but a public testnet has the signatures switched on → stage 3",
-    "zh": "Kaspa：提案没有合并，但公开测试网已打开这种签名 →阶段 3"
+    "zh": "Kaspa：提案没有合并，但公开测试网已打开这种签名 → 阶段 3"
    },
    "body": [
     {
@@ -31,8 +254,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Kaspa's proposal repository, kaspanet/kips, has no merged proposal for a post-quantum signature. KIP-22, opened by a core developer in October 2026, only hides public keys and is not merged. On 25 December 2026 the developers opened a separate public testnet, TN14, to anyone, with hash-based signatures switched on from the first block.",
-      "zh": "Kaspa 的提案库 kaspanet/kips 里，没有合并过抗量子签名的提案。核心开发者 2026 年 10 月提出的 KIP-22 只隐藏公钥，也没合并。2026-12-25，开发者另开了一个谁都能用的公开测试网 TN14，从第一个区块起就打开哈希签名。"
+      "en": "No proposal with post-quantum signatures is merged in kaspanet/kips; KIP-22 (October 2026) only hides public keys and is not merged either. On 25 December 2026 developers opened a public testnet, TN14, with hash-based signatures on from its first block.",
+      "zh": "提案库 kaspanet/kips 没有合并过抗量子签名的提案；2026 年 10 月的 KIP-22 只隐藏公钥，也没合并。2026-12-25，开发者开了公开测试网 TN14，从第一个区块起就能用哈希签名。"
      }
     },
     {
@@ -41,8 +264,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "An open pull request alone is stage 1. A stage does not need the ones before it: stage 3 asks for a public testnet where holders can authorize a transfer with a post-quantum signature, shown by released node code and a setting read from the chain. Testnet 14 has both. Current mainnet releases leave it switched off, so it is not stage 4.",
-      "zh": "只有打开的 PR 时，记阶段 1。升到后面的阶段，不要求前面每一步都走过：阶段 3 要的是一个公开测试网，持币人能在上面用抗量子签名授权转账，凭发布的节点代码加上链上读到的设置。测试网 14 两样都有。现在的主网版本没有启用，所以不到阶段 4。"
+      "en": "Steps can be skipped. Stage 3 asks for a public testnet where holders can authorize transfers with it, shown by released node code and on-chain settings. TN14 has both; today’s mainnet has it switched off, so not stage 4.",
+      "zh": "不要求一步步走。阶段 3 看的是：持币人能在公开测试网上用它授权转账，有已发布的节点代码和链上设置为证。TN14 两样都有；现在的主网没有启用，所以不到阶段 4。"
      }
     }
    ],
@@ -54,7 +277,7 @@
    "id": "cardano",
    "h": {
     "en": "Cardano: the problem statements did not count; the merged CIP-0206 does → stage 2",
-    "zh": "Cardano：问题陈述不算，合并的 CIP-0206 才算 →阶段 2"
+    "zh": "Cardano：问题陈述不算，合并的 CIP-0206 才算 → 阶段 2"
    },
    "body": [
     {
@@ -63,8 +286,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Cardano's official repository, cardano-foundation/CIPs, merged two problem statements, CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). On 2026-12-08 it merged CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300). CIP-0206 was written by an outside team, Quantova Inc; its status is Proposed and it lists no implementation yet.",
-      "zh": "Cardano 的提案库 cardano-foundation/CIPs 先合并了两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。2026-12-08 又合并了 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，PR #1300），作者是外部团队 Quantova Inc，状态为 Proposed，还没有列出实现。"
+      "en": "Two problem statements were merged first: CPS-0027 (12 May 2026) and CPS-0030 (19 August). CIP-0206, functions that check ML-DSA and SLH-DSA (PR #1300), followed on 8 December 2026. It comes from an outside team, Quantova Inc, with status Proposed and no implementation listed.",
+      "zh": "先合并了两份问题陈述：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。2026-12-08 又合并了 CIP-0206（验证 ML-DSA、SLH-DSA 的内置函数，PR #1300），作者是外部团队 Quantova Inc，状态 Proposed，没有列出实现。"
      }
     },
     {
@@ -73,8 +296,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A problem statement describes a problem and specifies no protocol change, so the two statements left Cardano at stage 1. CIP-0206 specifies a protocol change and is merged into Cardano's repository, so Cardano is at stage 2; that an outside team wrote it does not change this. Stage 3 needs it running on a public testnet.",
-      "zh": "问题陈述只描述问题、不提协议改动，所以那两份没有让 Cardano 升级。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响判定。到阶段 3 要等它在公开测试网上运行。"
+      "en": "A problem statement proposes no change, so those two did not raise the stage. CIP-0206 does, and it is merged: stage 2. That its author is an outside team makes no difference.",
+      "zh": "问题陈述不提改动，所以那两份没有让 Cardano 的阶段上调。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响。"
      }
     }
    ],
@@ -86,7 +309,7 @@
    "id": "bitcoin",
    "h": {
     "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
-    "zh": "比特币：提案合并了，但只藏公钥 →阶段 2 封顶，到不了阶段 3"
+    "zh": "比特币：提案合并了，但只藏公钥 → 阶段 2 封顶，到不了阶段 3"
    },
    "body": [
     {
@@ -95,8 +318,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "BIP-360 (P2MR, a new output type that keeps the public key hidden while the coins remain unspent) and BIP-361 (a migration and legacy-signature sunset plan) are merged into the BIPs repository as drafts. Neither adds a post-quantum signature.",
-      "zh": "BIP-360（P2MR，一种钱存着时不暴露公钥的新输出类型）和 BIP-361（迁移和旧签名退役计划）已以草案状态合并进 BIPs 库。两者都不带抗量子签名。"
+      "en": "BIP-360 (P2MR, an output that keeps the public key hidden while coins rest) and BIP-361 (moving coins and retiring old signatures) are merged as drafts. Neither has a post-quantum signature.",
+      "zh": "BIP-360（P2MR，钱存着时不暴露公钥的新输出类型）和 BIP-361（迁移和旧签名退役计划）已以草案状态合并。两份都不带抗量子签名。"
      }
     },
     {
@@ -105,8 +328,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A merged proposal (still a draft) gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on a public testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
-      "zh": "有已合并的提案（仍是草案），所以是阶段 2。阶段 3 要求持币人能在公共测试网上用抗量子签名授权转账；隐藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
+      "en": "Merged proposals make stage 2. Hiding a public key reduces exposure but is not a post-quantum signature; stage 3 waits for one on a public testnet.",
+      "zh": "有已合并的提案，所以是阶段 2。隐藏公钥只减少暴露，不是抗量子签名；要等有抗量子签名进入公开测试网，才到阶段 3。"
      }
     }
    ],
@@ -117,8 +340,8 @@
   {
    "id": "validators",
    "h": {
-    "en": "XDC Network: only validator signatures change → holders' keys unchanged, stage 1",
-    "zh": "XDC Network：只改验证者签名 → 不算持币人的保护，阶段 1"
+    "en": "XDC Network: a prototype for validator signatures → holders' keys unchanged, stage 1",
+    "zh": "XDC Network：只是验证者签名的原型 → 不算持币人的保护，阶段 1"
    },
    "body": [
     {
@@ -137,8 +360,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "The stage indicates whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1). Its page lists it, but our count of post-quantum steps in the last 90 days leaves it out.",
-      "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1）。链页的「进展」里照样列出，只是不算进近 90 天的进展条数。"
+      "en": "A stage says whether holders can protect their own coins. Validator signatures protect blocks and consensus, not accounts, so this counts as research. The chain’s page still shows it, outside the 90-day count.",
+      "zh": "阶段看的是持币人能不能保护自己的币。验证者签名只管出块和共识，所以记为研究。链页「进展」里照样列出，只是不算进近 90 天的条数。"
      }
     }
    ],
@@ -153,8 +376,8 @@
     "zh": "Starknet（阶段 4）和 Stellar（阶段 2）：账户合约什么时候算数"
    },
    "tl": {
-    "en": "Rule 3's one exception: on Starknet, the account contract does the signing.",
-    "zh": "规则第 3 条的唯一例外：Starknet 由账户合约负责签名。"
+    "en": "Third-party contracts set no stage. One exception: on Starknet, the account contract does the signing.",
+    "zh": "第三方合约不影响阶段。唯一例外：Starknet 由账户合约负责签名。"
    },
    "body": [
     {
@@ -163,8 +386,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. We read 7 post-quantum account classes declared on mainnet, using Falcon-512 or SLH-DSA. Among them are two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, S2morrow, published by an individual developer, and the class of the Bramble wallet. None has a published audit.",
-      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。我们在主网上读到 7 个已声明的抗量子账户类（Falcon-512 或 SLH-DSA），其中有 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版）的两个、个人开发者发布的 S2morrow 和 Bramble 钱包的账户类。都没有公开审计。"
+      "en": "On Starknet every account is a contract. We read 7 post-quantum account classes declared on mainnet (Falcon-512 or SLH-DSA): two from OpenZeppelin Contracts for Cairo v4.1.0-rc.0 (a pre-release), others from individual developers, such as S2morrow and Bramble. None has a public audit.",
+      "zh": "Starknet 上每个账户都是合约。我们在主网上读到 7 个抗量子账户类（Falcon-512 或 SLH-DSA）：两个来自 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版），其余来自 S2morrow、Bramble 等个人开发者。都没有公开审计。"
      }
     },
     {
@@ -173,8 +396,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
-      "zh": "规则第 3 条，第三方钱包、保险库和合约不调整阶段。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可选」，阶段 4。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不下调阶段，只说明证据到哪为止。"
+      "en": "Starknet is the exception because its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
+      "zh": "Starknet 是例外，因为协议本来就把签名交给账户合约，所以主网上能直接用的账户类算阶段 4。页面写明作者，并标「未找到审计」。"
      }
     },
     {
@@ -183,8 +406,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Both chains let a mainnet contract check a post-quantum signature, so they can look alike. The difference is what an account is. On Starknet every account is a contract and the protocol has no signature of its own, so the account class a holder deploys is the account. On Stellar, accounts are built into the protocol and sign with Ed25519; since Protocol 30 a Soroban contract can verify ML-DSA, but a holder gets that only by moving funds into a contract account someone else wrote, which rule 3 does not count. Stellar stays at stage 2 until post-quantum signers can be added to ordinary accounts (addresses starting with G), which the Stellar Development Foundation plans for 2027 (a plan, so not rated).",
-      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通账户（地址以 G 开头）能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不计入阶段判定），Stellar 才会往上走。"
+      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must move into somebody’s contract, which does not count. It moves up when an ordinary G… account can add a post-quantum signer; the Stellar Development Foundation aims for 2027.",
+      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，不算。等 G 开头的普通账户能加抗量子签名，阶段才会上调；Stellar 发展基金会的目标是 2027 年。"
      }
     }
    ],
@@ -226,8 +449,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A test network counts when the project runs it on the chain's own protocol and anyone can use it, for as long as it runs (rule 6). So Ethereum and Solana are at stage 3. Hyperliquid stays at stage 2 until the chain itself shows such a key in use (rule 8).",
-      "zh": "测试网由项目方运行、跑这条链自己的协议、任何人都能用，就算数，前提是它还在运行（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥真的在用（规则 8）。"
+      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone: Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such keys in use.",
+      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用。"
      }
     }
    ],
@@ -247,8 +470,8 @@
    "body": [
     {
      "p": {
-      "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and projects with no mainnet yet, which wait as pending listing. We group chains by whether they have a mainnet and whether new wallets used post-quantum signatures by default at launch. These are the cases where that needs a rule:",
-      "zh": "每条链归入三类之一：需要升级的链、原生抗量子链，以及还没有主网、先列为「待收录」的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
+      "en": "Two facts decide: is the mainnet live, and did its new wallets start with post-quantum signatures? That gives three groups: chains that need upgrading, post-quantum native chains, and projects without a mainnet, which wait as Pending listing.",
+      "zh": "只看两个事实：主网上线了没有，起步时新钱包默认是不是抗量子签名。由此分三类：需要升级的链、原生抗量子链，和还没有主网、先列「待收录」的项目。"
      }
     },
     {
@@ -263,7 +486,7 @@
       },
       {
        "en": "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It can be listed once it passes the three listing tests, {{mainnet_days}} days in a row among them.",
-       "zh": "主网创世即为原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。"
+       "zh": "还没主网的项目，从主网创世那天算原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
@@ -288,18 +511,70 @@
   {
    "id": "quantum-name",
    "h": {
-    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name, signatures unchanged → not listed",
+    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name or marketing, signatures unchanged → not listed",
     "zh": "DAC、Qubitcoin 和 Fhenix：名字或宣传里有「量子」，签名没换 → 不收录"
    },
    "body": [
     {
-     "label": {
-      "en": "What happened:",
-      "zh": "事实："
-     },
-     "p": {
-      "en": "DAC (Quantum Chain): section 2 of its yellow paper v1.3.1 says transactions are still signed with standard ECDSA (secp256k1), and section 4 explains why it did not choose Dilithium, SPHINCS+ or XMSS. Qubitcoin (github.com/super-quantum/qubitcoin) is a Bitcoin fork that replaces proof of work with a quantum-circuit puzzle; its signatures are still secp256k1. Fhenix is a fully homomorphic encryption coprocessor on Ethereum and Arbitrum: its \"quantum\" refers to keeping data confidential, and users still sign with Ethereum wallets.",
-      "zh": "DAC（Quantum Chain）：黄皮书 v1.3.1 第 2 节写明交易签名仍是标准 ECDSA（secp256k1），第 4 节说明为什么没选 Dilithium、SPHINCS+ 和 XMSS。Qubitcoin（github.com/super-quantum/qubitcoin）是比特币分叉，换的是量子电路工作量证明，签名仍是 secp256k1。Fhenix 是以太坊和 Arbitrum 上的全同态加密协处理器，它说的「量子」指数据保密，用户仍用以太坊钱包签名。"
+     "table": {
+      "cols": [
+       {
+        "en": "Project",
+        "zh": "项目"
+       },
+       {
+        "en": "What is “quantum” about it",
+        "zh": "它说的「量子」"
+       },
+       {
+        "en": "Signatures",
+        "zh": "签名"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "en": "DAC (Quantum Chain)",
+         "zh": "DAC（Quantum Chain）"
+        },
+        {
+         "en": "Its yellow paper, section 4, says why it did not choose Dilithium, SPHINCS+ or XMSS",
+         "zh": "黄皮书第 4 节写明为什么没选 Dilithium、SPHINCS+ 和 XMSS"
+        },
+        {
+         "en": "Standard ECDSA (secp256k1), section 2",
+         "zh": "标准 ECDSA（secp256k1），见第 2 节"
+        }
+       ],
+       [
+        {
+         "en": "Qubitcoin",
+         "zh": "Qubitcoin"
+        },
+        {
+         "en": "A Bitcoin fork with quantum-circuit proof of work",
+         "zh": "比特币分叉，挖矿换成量子电路工作量证明"
+        },
+        {
+         "en": "Still secp256k1",
+         "zh": "仍是 secp256k1"
+        }
+       ],
+       [
+        {
+         "en": "Fhenix",
+         "zh": "Fhenix"
+        },
+        {
+         "en": "Encrypted computing for Ethereum and Arbitrum: “quantum” is about data privacy",
+         "zh": "以太坊和 Arbitrum 上的加密计算，指数据保密"
+        },
+        {
+         "en": "Users sign with Ethereum wallets",
+         "zh": "用户仍用以太坊钱包签名"
+        }
+       ]
+      ]
      }
     },
     {
@@ -354,15 +629,15 @@
       },
       {
        "text": {
-        "en": "Paper 1 gives quasi-polynomial-time quantum algorithms for lattice problems, including random search Module-LWE instances under the conditions in its abstract.",
-        "zh": "论文 1 给出格问题的准多项式时间量子算法，包括摘要所列条件下的随机的搜索型 Module-LWE 实例。"
+        "en": "Paper 1 gives a much faster quantum method for specific lattice problems, under the conditions in its abstract.",
+        "zh": "论文 1 给出一种快得多的量子算法，只针对特定的格问题，还要满足摘要里列的条件。"
        },
        "src": [
         {
          "href": "https://github.com/anthropics/formal-math/tree/main/lattices",
          "text": {
-          "en": "Papers and proofs",
-          "zh": "论文和证明"
+          "en": "Papers (quasi-polynomial time, Module-LWE)",
+          "zh": "论文（准多项式时间、Module-LWE）"
          }
         }
        ]
@@ -478,7 +753,7 @@
   }
  ],
  "lede": {
-  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
-  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进提案库，第三方写的代码什么时候算数。"
+  "en": "Where the rules leave room, this is how we judged real chains.",
+  "zh": "规则没写死的地方，我们按真实的链逐条判。先看表，点名字看细节。"
  }
 }

@@ -18,7 +18,7 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     r.forEach((x, i) => { expect(x.n).toBe(5); expect(x.now, x.id).toBe(stages[i]); expect(x.colour, x.id).toBe(x.badge); });
     const heads = await page.locator('table.cmp').first().locator('tbody th').allTextContents();
     expect(heads.join('|')).not.toMatch(/Use today|Next to watch|今天能用|下一步看什么/);
-    const ROWS = [/^(Stage|阶段)/, /^(Target date|目标日期)/, /^(Signatures|签名)$/, /^(Signatures per payment|几个一起签)/, /^(Coins you already hold|旧币要做什么)/, /^(Outside audit|这部分代码的外部审计)/, /^(Exposure data|公钥暴露数据)/];
+    const ROWS = [/^(Stage|阶段)/, /^(Target date|目标日期)/, /^(Signatures|签名)$/, /^(Signatures per payment|一笔转账要几种签名)/, /^(Coins you already hold|原来的币怎么办)/, /^(Outside audit|这部分代码的外部审计)/, /^(Exposure data|公钥暴露数据)/];
     expect(heads.map((h) => ROWS.findIndex((r) => r.test(h.trim())))).toEqual(ROWS.map((_, i) => i)); // 0.7.52: named, not counted
     for (const id of ['near', 'algorand']) await expect(page.locator(`table.cmp td[data-c="${id}"] svg`).first(), `${id}: how the coins already held move`).toBeVisible();
   });

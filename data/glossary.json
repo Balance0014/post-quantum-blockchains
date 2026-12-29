@@ -300,8 +300,8 @@
     "zh": "P2MR（BIP-360）"
    },
    "def": {
-    "en": "A new Bitcoin output type from BIP-360, Pay-to-Merkle-Root (P2MR), that keeps the public key hidden while the coins remain unspent; it adds no post-quantum signature.",
-    "zh": "比特币提案 BIP-360 里的新输出类型（付款给默克尔根），币存着时不暴露公钥；它本身不带抗量子签名。"
+    "en": "A new Bitcoin address type from BIP-360, Pay-to-Merkle-Root (P2MR), that keeps the public key hidden while the coins remain unspent; it adds no post-quantum signature.",
+    "zh": "比特币提案 BIP-360 里的新地址类型（付款给默克尔根），币存着时不暴露公钥；它本身不带抗量子签名。"
    },
    "match": {
     "en": [

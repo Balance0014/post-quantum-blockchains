@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.56",
+ "title": {
+  "en": "Starknet poll result; which signatures QuantumCoin and IceRoot accept",
+  "zh": "Starknet 投票结果；QuantumCoin 和 Iceroot 收哪些签名"
+ },
+ "about": "The poll was read on its own page. For each signature row, the code that checks a transfer was read at a fixed commit.",
+ "chains": [
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "base-layer poll closed",
+    "zh": "底层链投票出结果"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The poll on the consensus and finality design of the planned Starknet L1 closed on 29 December: 94.08% of the voting power cast was in favor. It is non-binding.",
+     "zh": "计划中的 Starknet L1 的共识与最终性设计投票 12 月 29 日结束：投出的投票权 94.08% 赞成，不具约束力。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "which signatures a payment can use",
+    "zh": "付款收哪些签名"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Payments are accepted with four kinds of signature. If the project turns on its emergency mode, only the two that include SLH-DSA are accepted.",
+     "zh": "付款收四种签名。项目开了应急模式，就只收带 SLH-DSA 的两种。"
+    }
+   ]
+  },
+  {
+   "chain": "iceroot",
+   "short": {
+    "en": "testnet: ML-DSA-65 only",
+    "zh": "测试网只收 ML-DSA-65"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Nodes on its testnet accept ML-DSA-65 signatures only.",
+     "zh": "测试网的节点只收 ML-DSA-65 签名。"
+    }
+   ]
+  }
+ ]
+}

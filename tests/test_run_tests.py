@@ -49,14 +49,15 @@ class RunTests(unittest.TestCase):
             seen += [line.split()[-1] for line in out.splitlines() if line.startswith('ok')]
         self.assertEqual(sorted(seen), sorted(files))
         wf = (ROOT / '.github/workflows/data-checks.yml').read_text(encoding='utf-8')
-        self.assertEqual([wf.count(f'run_tests.py --part {p}') for p in ('1/2', '2/2')], [1, 1])
+        self.assertEqual([wf.count(f'checks.py tests --part {p}') for p in ('1/2', '2/2')], [1, 1])
 
     def test_the_slow_files_named_are_there(self):
         self.assertEqual([f for f in run_tests.SLOW if not (ROOT / 'tests' / f).is_file()], [])
 
     def test_pull_requests_and_the_patrol_use_it(self):
-        for p in ('.github/workflows/data-checks.yml', 'scripts/main_checks.sh'):
-            self.assertIn('python3 -B scripts/run_tests.py', (ROOT / p).read_text(encoding='utf-8'), p)
+        import checks
+        self.assertEqual([c[2:] for _, c in checks.groups()['tests']], [['scripts/run_tests.py']])
+        self.assertIn('checks.py data site tests', (ROOT / 'scripts/main_checks.sh').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

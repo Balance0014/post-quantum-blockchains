@@ -38,7 +38,7 @@
  "bitcoin-cash": {
   "stage": 1,
   "en": "Not in the network itself. Third-party vault contracts add a quantum-resistant way to spend, but they are not audited.",
-  "zh": "网络本身还没有。第三方保险库合约能加一种抗量子的花币方式，但没有经过审计。",
+  "zh": "网络本身还没有。第三方保险库合约能加一种抗量子的付款方式，但没有经过审计。",
   "src": "hold.today"
  },
  "bittensor": {
@@ -242,7 +242,7 @@
  },
  "x-layer": {
   "stage": 2,
-  "en": "The new checks are for contracts. Holders still cannot sign transfers with these keys.",
+  "en": "Only contracts can check them. Holders still can’t sign transfers with these keys.",
   "zh": "新功能只供合约使用，持币人还不能用这类密钥给转账签名。",
   "src": "hold.today"
  },

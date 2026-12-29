@@ -594,7 +594,7 @@ def progress(c, checked):
               'url': last.get('source_url'), 'type': last['type']} if last else None
     # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
     # progress (progress: false) still shows there, marked as not counted
-    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and DATED.match(m.get('date') or '')]
+    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and ANS.own_step(m) and DATED.match(m.get('date') or '')]
     # 0.7.39: a post-quantum native chain's newest row is one about its post-quantum work, not upkeep, so that the table, the comparison and
     # the home card of native chains (native_activity) name the same one (Raqcoin and QRL had two "latest" on one page)
     if category_of(c) == 'native':
@@ -650,7 +650,7 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: {total} chains rated 0 to 5, with sources',
-           'home_desc': '{live} of {total} blockchains offer post-quantum signatures on mainnet: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
+           'home_desc': '{live} of {total} blockchains offer post-quantum signatures on mainnet: {default} by default, {optin} as an opt-in. Look up your coin to see whether you can use them today.',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided',
            'data_title': 'Data, API and embeds',
@@ -667,7 +667,7 @@ TEXT = {
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_token': '{n}{s} is a token, not a chain ({r}), so it has no page here. What it can do about quantum attacks depends on the chain it is held on.',
-           'nf_addr': 'This looks like an address, not a coin.', 'ac_go': 'Check a wallet address',
+           'nf_addr': 'This looks like an address, not a coin.', 'ac_go': 'Quantum address check',
            'nf_no': 'We have no page for “{q}”.', 'nf_why': 'If it is a chain, we have not listed it.', 'nf_rules': 'Listing rules', 'nf_closed': '{n}{s} has no page yet. {note}',
            'nf_tok': ['A token follows the chain it is held on: ', 'TRON', ' (TRC-20), ', 'Ethereum', ' (ERC-20), ', 'BNB Chain', ' (BEP-20) or ', 'Solana', ' (SPL).'],
            'about_title': 'About this tracker: who builds it and how stages are set',
@@ -680,7 +680,7 @@ TEXT = {
            'of_title_t': 'Government deadlines'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'EN: Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
-           'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
+           'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。查你的币现在能不能用。',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定',
            'data_title': '数据、接口和嵌入',
@@ -691,13 +691,13 @@ TEXT = {
            'feed_title': '变化记录',
            'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子关注度：X 上谈量子和加密的帖子，按周',
-           'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
+           'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。',
            'x_title': '各条链在 X 上怎么谈抗量子',
            'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_token': '{n}{s}是代币，不是链（{r}），所以本站没有它的页面。它能不能应对量子攻击，取决于它放在哪条链上。',
-           'nf_addr': '这看起来是一个地址，不是币。', 'ac_go': '查一个钱包地址',
+           'nf_addr': '这看起来是一个地址，不是币。', 'ac_go': '地址公钥自查',
            'nf_no': '本站没有「{q}」的页面。', 'nf_why': '如果它是一条链，本站还没有收录它。', 'nf_rules': '收录规则', 'nf_closed': '{n}{s}暂时没有页面。{note}',
            'nf_tok': ['代币跟着所在的链走，看', '波场', '（TRC-20）、', '以太坊', '（ERC-20）、', 'BNB Chain', '（BEP-20）或 ', 'Solana', '（SPL）。'],
            'about_title': '关于本站：谁在做、阶段怎么定',
@@ -901,6 +901,36 @@ def link_label(u):
     return None
 
 
+def source_kind(u):
+    """A source in one or two words, for a table's source column (0.7.56: every row said "source"): PR #12, SIP-5, code, or what kind of page it is."""
+    lb, (hst, path) = link_label(u) or {}, re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?', u).groups()
+    m = re.search(r'/merge_requests/(\d+)', path or '')
+    p = re.search(r'\b(bip|eip|cip|sip|tip|zip|nep|aip|cap|xls|sep|kip|mip|bep|aep|iip)-?0*(\d+)\b', path or '', re.I)
+    if m:
+        return {'en': f'MR !{m.group(1)}', 'zh': f'MR !{m.group(1)}'}
+    if re.match(r'(PR|Issue) #', lb.get('en', '')):
+        return {'en': lb['en'], 'zh': lb['zh']}
+    if p:
+        return {'en': f'{p.group(1).upper()}-{p.group(2)}', 'zh': f'{p.group(1).upper()}-{p.group(2)}'}
+    if re.search(r'\.(go|rs|py|h|c|cpp|cc|java|scala|js|ts|kt|sh|sol|cairo)$', path or ''):
+        return {'en': 'Code', 'zh': '代码'}
+    if hst in ('github.com', 'gitlab.com') or (path or '').endswith('.pdf'):
+        return {'en': 'Document', 'zh': '文档'}
+    # a link is never named by its raw address (scripts/validate.py link_text_errors)
+    if hst == 'x.com':
+        return {'en': 'X post', 'zh': 'X 帖子'}
+    m = re.search(r'/proposals?/(\d+)', path or '')
+    if m:
+        return {'en': f'Proposal {m.group(1)}', 'zh': f'提案 {m.group(1)}'}
+    if re.match(r'(forum|gov|governance|research)\.', hst) or hst == 'delvingbitcoin.org' or '/t/' in (path or ''):
+        return {'en': 'Forum', 'zh': '论坛'}
+    if hst.startswith('blog.') or re.match(r'/(blog|news)/', path or ''):
+        return {'en': 'Blog', 'zh': '博客'}
+    if hst.startswith('docs.') or re.match(r'/docs/', path or ''):
+        return {'en': 'Docs', 'zh': '文档'}
+    return {'en': 'Website', 'zh': '官网'}
+
+
 # The three categories the whole site uses, from two facts and nothing else (not the stage, not the market cap):
 # is there a mainnet, and did that mainnet start with post-quantum signatures by default (docs/stages.md, "Categories").
 CATEGORIES = ('needs_upgrade', 'native', 'pre_mainnet')
@@ -1022,7 +1052,7 @@ def limits_text(v, lang):
     return t if lang == 'zh' else re.sub(r'(?<![\w/.-])\d{4}-\d\d-\d\d(?![\w/]|-\w)', lambda m: S._day(m.group(), 'en'), t)
 
 
-LIMITS_H = {'en': 'Limits found while checking', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
+LIMITS_H = {'en': 'Caveats we found', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
 
 
 _XC_DOC = {}
@@ -1054,7 +1084,7 @@ def own_checks(c):
     said "we checked on 2 December" under a header that said 24 December (0.7.41). validate.py check_day_errors compares the two."""
     day, ls, none = c['last_reviewed'], c['latest_step'], c.get('nothing_public')
     dated = lambda x: x and {k: OWN_DAY.sub(day, s) if isinstance(s, str) else s for k, s in x.items()}
-    own = none is not None or not any(m.get('date') for m in c.get('milestones') or [])  # the newest step is a check of ours, not an event
+    own = none is not None or not any(m.get('date') and ANS.own_step(m) for m in c.get('milestones') or [])  # the newest step is a check of ours, not an event
     return {'nothing': none and dict(none, checked=day), 'noview': dated((c.get('network') or {}).get('view_none')),
             'latest': {'date': day if own and ls.get('is_check_date') else ls.get('date'), **(dated if own else dict)({'en': ls.get('text'), 'zh': ls.get('zh')}),
                        'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))}}
@@ -1148,7 +1178,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'].replace('`', ''), 'zh': (m.get('zh') or '').replace('`', '') or None,
-                      'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
+                      'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False, **({'own': False} if m.get('own') is False else {}),
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned";
                       # 0.7.30: never one whose own status says it is live (contract-level checks on Stellar and X Layer, a mainnet's launch)
@@ -1171,7 +1201,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},  # what it signs with, from its signature table
         'sigi': {lang: SGL.items(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
         'sigc': {lang: SGL.card(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
-        'sgg': sgg, 'sgn': SB.options(sgg), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
+        'sgg': sgg, 'sgn': SB.options(sgg), **({'pr': SB.needs(c), 'pair_rule': c['pair_rule']} if c.get('pair_rule') else {}), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
     }
 
 
@@ -1380,7 +1410,7 @@ def fit_text(text, room, lang):
 META_RANGE = {'en': (110, 160), 'zh': (50, 90)}
 META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data date
     'designers/': ('Every submission links to its source.', '每项提交都附出处链接。'),
-    'designers/*': ('Rounds and sources are listed, checked {d}.', '页面列出各项提交的轮次和出处，核对于 {d}。'),
+    'designers/*': ('Rounds and sources are listed, checked {d}.', '页面列出各项提交的轮次和出处，最近核对 {d}。'),
     'changes/': ('Newest first, by chain.', '新的在前，写明是哪条链。'),
     'changes/*': ('Each row names the chain and the change.', '每行写明是哪条链、改了什么。'),
     'compare/': ('Pick chains to compare their stage, whether holders can use post-quantum signatures today, and the scheme.',
@@ -1388,7 +1418,7 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
-    'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
+    'listing/': ('The three tests, what is declined, and what happens after you submit.', '三项检验怎么算过、哪些直接拒绝、提交之后怎样，都写在这页。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
                 '阶段从 0（暂无公开进展）到 5（主网默认），每个阶段都对应出处。'),
 }
@@ -1396,6 +1426,20 @@ META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
 META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
     'make/': ('Make a share image of any chain or chart, with text ready to post.', '给任意一条链或图表做一张分享图，配好可以直接发的文字。'),
 }
+
+
+
+def own_description(lang, rel):
+    """0.7.56 (the SEO page's wording): what a searcher reads for the posts page and the months of Updates, where the page's own first line
+    explains how the entries are counted; '' for every other page."""
+    if rel == 'x/':
+        return ('各条链的官方账号和核心人物在 X 上怎么说抗量子计划，写明日期，附原帖链接。' if lang == 'zh' else
+                'What each project’s official account and core people have said on X about post-quantum signatures, with the date and a link to each post.')
+    m = re.fullmatch(r'changes/(\d{4})-(\d{2})/', rel)
+    if not m:
+        return ''
+    return (f'{m[1]} 年 {int(m[2])} 月各条链在抗量子上做了什么、说了什么：上线、测试网、提案，新的在前，附出处。' if lang == 'zh' else
+            f'What blockchains did and said about post-quantum signatures in {calendar.month_name[int(m[2])]} {m[1]}: launches, testnets and proposals, newest first, with sources.')
 
 
 def meta_description(desc, lang, rel, asof):
@@ -1532,7 +1576,8 @@ def chain_ld(v, nm, lang, card, url, home):
 OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
 PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
 PAGE_GROUPS = ('research', 'about')
-PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
+PAGE_FOOT = ('', 'about', 'data', 'cite', 'none')  # none: how we judge, not what a holder asks; one link, on the method page.
+# footer column: the menu group's own by default
 
 
 # Every data version keeps its data files for good in archive/v/<version>/ (scripts/archive.py); the first version of each month,
@@ -1711,6 +1756,8 @@ def text_pages():
         why = next((s for s in by['questions']['sections'] if s['id'] == 'missing'), None)
         if why:
             why['body'] = who_is_listed(by['listing']) + why['body']
+    for sec in by['listing']['sections'] if 'listing' in by else []:  # the rule is one sentence in data/rules.json and a list of three on the page
+        sec['body'] = [x for b in sec['body'] for x in (who_is_listed(by['listing'])[1:] if '(1)' in (b.get('p') or {'en': ''})['en'] else [b])]
     return out
 
 
@@ -1731,6 +1778,22 @@ def who_is_listed(listing):
 TOOL_JS = 's.async=false;var t=document.createElement("script");t.async=false;t.src="{src}";t.onerror=function(){pqE("js",t.src)};document.body.appendChild(t);'
 
 
+def check_table(t, where):
+    """A table of a text page (0.7.56): {cols: [{en, zh}], rows: [[cell, ...]]}. A cell is {en, zh}, or {t: {en, zh}} with any of href (where its words
+    lead), chain (the mark before them), src (sources after them), sub ({en, zh}, a second line) and id (an anchor for the row; in its first cell)."""
+    two = lambda x: isinstance(x, dict) and set(x) == {'en', 'zh'} and x['en'] and x['zh']
+    if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls'} or not t['rows'] or not all(map(two, t['cols'])):
+        sys.exit(f'{where}: a table needs cols and rows, each heading in en and zh')
+    # 0.7.56: a column that says the same in every row belongs in the sentence above; one that is nearly all "—" is not a column
+    for i, h in enumerate(t['cols']):
+        said = [json.dumps(r[i], ensure_ascii=False, sort_keys=True) for r in t['rows']]
+        if i and len(said) > 2 and (len(set(said)) == 1 or sum('"—"' in x for x in said) * 2 > len(said)):
+            sys.exit(f'{where}: the column "{h["en"]}" says one thing in every row, or nothing in most: say it above the table')
+    for r in t['rows']:
+        if len(r) != len(t['cols']) or not all(two(c) or isinstance(c, dict) and (two(c.get('t')) or c.get('src') and 't' not in c) and set(c) <= {'t', 'href', 'chain', 'src', 'sub', 'id', 'by'} and two(c.get('sub', {'en': '-', 'zh': '-'})) for c in r):
+            sys.exit(f'{where}: a row of the table does not fit its columns: {json.dumps(r, ensure_ascii=False)[:200]}')
+
+
 def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
     """A text page's titles in both languages, sections of known blocks, and no banned word."""
     for k in keys:
@@ -1745,8 +1808,10 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
             kinds = set(b) - {'label', 'faq', 'ordered', 'coin'} - ({'fold'} if b.get('fold') is True and 'label' in b and all('chain' in x for x in b.get('list', [{}])) else set())
-            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
-                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, cards or rows (the list page); faq can only be true')
+            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows', 'table', 'rows_of'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
+                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, table, cards or rows (the list page); faq can only be true')
+            if 'table' in b:
+                check_table(b['table'], f'{where}: section {sec["id"]}')
             # href is one https URL, or {en, zh} when each language links to its own page
             urls = lambda h: [h.get('en'), h.get('zh')] if isinstance(h, dict) else [h]
             link_ok = lambda a: all(str(u or '').startswith('https://') for u in urls(a.get('href'))) and a.get('text', {}).get('en') and a['text'].get('zh')
@@ -1783,6 +1848,13 @@ def glossary():
         if banned_words(json.dumps(x, ensure_ascii=False)):
             sys.exit(f'{GLOSSARY}: term {i + 1} uses a banned word: {banned_words(json.dumps(x, ensure_ascii=False))}')
     return g['terms']
+
+
+def table_text(t, lang):
+    """A table read out row by row, for the structured data: the first cell, then the others with what their column is called."""
+    s, c, e = ('：', '；', '。') if lang == 'zh' else (': ', '; ', '.')
+    say = lambda x: x if isinstance(x, str) else '—' if 't' not in x else x['t'] + (f"（{x['sub']}）" if x.get('sub') and lang == 'zh' else f" ({x['sub']})" if x.get('sub') else '')
+    return ('' if lang == 'zh' else ' ').join(f"{say(r[0])}{s}{c.join(say(x).rstrip('。.') for x in r[1:] if say(x) != '—')}{e}" for r in t['rows'])
 
 
 def page_text(x, lang):
@@ -2043,7 +2115,7 @@ STREAM_TYPES = ('mainnet', 'testnet', 'wallet', 'code', 'proposal', 'thirdparty'
 def checked_step(v):
     """"Latest step on this chain", shown beside a post on X: the chain's newest step on record, something that exists (code, a proposal, a testnet,
     mainnet), not a plan or a statement; where the chain has only those, the newest of them. None when nothing is on record."""
-    rows = [t for t in v['timeline'] if DATED.match(t.get('date') or '') and not t.get('checked')]
+    rows = [t for t in v['timeline'] if DATED.match(t.get('date') or '') and not t.get('checked') and ANS.own_step(t)]
     t = max([t for t in rows if t['type'] != 'research'] or rows, key=lambda t: day_of(t['date']), default=None)
     return {'d': t['date'], 't': t.get('news') or {'en': t['en'], 'zh': t.get('zh') or t['en']}} if t else None
 
@@ -2128,7 +2200,7 @@ def one_per_chain(rows, n):
 
 # what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
 WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
-              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'mig', 'audit')  # the fields the filters and the search read
+              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'pr', 'mig', 'audit')  # the fields the filters and the search read
 
 
 def home_view(v, lang):
@@ -2140,6 +2212,8 @@ def home_view(v, lang):
     h = {k: v[k] for k in keep}
     if v.get('sgm'):  # two post-quantum signatures: the same kind of mathematics or not (the filter's explanation names the chains)
         h['sgm'] = v['sgm']
+    if v.get('pr'):  # how binding a pair of signatures is
+        h['pr'] = v['pr']
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
         h['agility'] = v['agility']
     # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date
@@ -2300,11 +2374,11 @@ def llms_answers(views, head, asof, base, lang):
              (f'每条链同理，换成 data/chains/{{id}}.json；全部链见 {o}data/chains/index.json。署名：见文末「如何引用」。' if zh else
               f'Any chain the same way: data/chains/{{id}}.json. Every chain: {o}data/chains/index.json. Credit: see "How to cite" at the end.'), '',
              '## 简答' if zh else '## Short answers', '',
-             (f'数据核对于 {asof}。每个回答都在所链接的页面上，附出处。' if zh else f'Data checked {asof}. Each answer is on the linked page, with its source.'), '']
+             (f'数据最近核对 {asof}。每个回答都在所链接的页面上，附出处。' if zh else f'Data checked {asof}. Each answer is on the linked page, with its source.'), '']
     lines.append(f'- {hq}{"" if zh else " "}{flat(ha, lang)} [{"全部链" if zh else "All chains"}]({o}) · [{"进度清单" if zh else "Status list"}]({o}view/)')
     for v in two:
         a = page_answer(v, lang)
-        lines.append(f'- {a["q"]}{"：" if zh else ": "}{stage_line(v, lang)}{"" if zh else " "}{v["sigl"][lang]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
+        lines.append(f'- {a["q"]}{"：" if zh else ": "}{stage_line(v, lang)}{"" if zh else " "}{v["sigl"][lang]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，最近核对 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
     if zh:
         lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条的主网支持（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
                      f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能不能用抗量子签名分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
@@ -2348,14 +2422,14 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              f'- 接口：[data/chains/index.json]({o}data/chains/index.json) 列出所有链，data/chains/{{id}}.json 是单条链；[OpenAPI 3.1 描述]({o}data/openapi.json)',
              f'- 代码仓库：{REPO}', '',
              '## 如何引用',
-             f'{t["brand"]}（版本 {release["version"]}，数据核对于 {asof}）。{oz} 。请引用链页面和你读到它的日期；出处变了，阶段就会变。', '',
+             f'{t["brand"]}（版本 {release["version"]}，数据最近核对 {asof}）。{oz} 。请引用链页面和你读到它的日期；出处变了，阶段就会变。', '',
              '转载或使用数据时，请写这一行署名：', '', embeds.CREDIT_ZH, '',
              f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）']
     lines += watch_lines(watch, 'zh', o)  # before the list of chains, which stays the last section
     lines += ['', '## 收录的链']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"；主网使用抗量子签名始于 {v['since']['date']}" if v['since'] else ''
-        lines.append(f"- [{name_tk(v, 1)}]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
+        lines.append(f"- [{name_tk(v, 1)}]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；最近核对 {chain_date(v)}")
     (out / 'zh').mkdir(exist_ok=True)
     (out / 'zh' / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -2821,12 +2895,33 @@ def person_slugs(people):
     return out
 
 
+# 0.7.41: where ML-DSA stands is what the chain's own page says. Canton (stage 1, no testnet on its page) stood here as "on a testnet only", and
+# Aptos as "planned" a day after its page said the developer network has it
+def on_test(v, r):
+    """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
+    or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
+    if r['role'] in SIG.TESTNET_ROLES:
+        # 0.7.56: or a test network of the project's own where the set is switched on, by that network's own record (Waves on Stagenet, at stage 1)
+        return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' or (r['role'] == 'dedicated_testnet' and r.get('since_date')) else None
+    names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
+    for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
+        for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'scheduled', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
+            if any(n in s for n in names) and not re.search(r'\b(?:no|not|without|yet)\b', s, re.I):
+                return ('devnet' if re.search(r'devnet|developer network', s, re.I) else 'testnet', t['date'])
+    return None
+
+
 def designer_uses(views, people):
     """({NIST submission id: the chains that use, test or propose it}, {the same id: the chains whose set is named after it but not shown to be
     it}), biggest first, as in the table. 0.7.39: the second list is said apart and never counted, so the ML-DSA card and /ml-dsa/ hold the same
     chains."""
     uses, apart = {}, {}
     mini = lambda v: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}
+    KEY = {'crystals-dilithium': 'mldsa', 'falcon': 'falcon', 'sphincs-plus': 'slhdsa', 'rainbow': 'rainbow', 'uov': 'uov', 'sqisign': 'sqisign'}
+
+    def where(v, aid):  # 0.7.56: "56 chains" read as 56 in use; the card counts mainnet, testnet and plans apart, on /ml-dsa/'s terms
+        rs = [r for r in v.get('sig_sets') or [] if (SIG.is_mldsa(r) if aid == 'crystals-dilithium' else KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r])))]
+        return 'live' if v['stage'] >= 4 and any(r['role'] in ('default', 'selectable', 'validators') for r in rs) else 'test' if any(on_test(v, r) for r in rs) else 'plan'
     for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
         # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
         # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
@@ -2838,7 +2933,7 @@ def designer_uses(views, people):
         aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
         for aid, var in aids:
             if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
-                uses[aid].append(dict(mini(v), **({'var': True} if var else {})))
+                uses[aid].append(dict(mini(v), at=where(v, aid), **({'var': True} if var else {})))
     return uses, apart
 
 
@@ -2903,7 +2998,8 @@ def timeline_view(T, lab):
 
 NIST_IR8547 = 'https://csrc.nist.gov/pubs/ir/8547/final'
 DEADLINES = 'data/authority-deadlines.json'
-LADDER_KINDS = ('start', 'deprecated', 'complete', 'disallow')
+LADDER_KINDS = ('start', 'plan', 'deprecated', 'complete', 'disallow')
+LADDER_FORCE = ('rule', 'guidance', 'advice', 'unstated')
 LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part), then the rest in file order
 LADDER_YEARS = (2024, 2035)
 
@@ -2944,10 +3040,12 @@ def deadline_ladder(F):
                           "name_en": "United States (NIST)", "name_zh": "美国（NIST）",   # text in brackets shows smaller
                           "scope_note_en": "...", "scope_note_zh": "...",   # optional, both: who the row binds, shown under each quote
                           "milestones": [{"year": 2035, "date_if_exact": null or "2030-12-31",
-                                          "kind": "start" | "deprecated" | "complete" | "disallow",
+                                          "kind": "start" | "plan" (a plan is due, not the move) | "deprecated" | "complete" | "disallow",
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
                                           "doc_title_zh": "..." (optional; the English title shows when missing),
-                                          "url": "https://...", "quote": "verbatim sentence", "verified": true}]}]}
+                                          "url": "https://...", "quote": "verbatim sentence", "verified": true,
+                                          "force": "rule" | "guidance" | "advice" | "unstated", "force_en", "force_zh", "who_en", "who_zh", "force_quote", "force_url" (all or none),
+                                          "source_note_en", "source_note_zh" (optional, shown by the source)}]}]}
     Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'at', 'says', 'kind', 'what': {en, zh},
     'body', 'doc', 'quote', 'url'}]}], 'checked', 'years': [first, last]}, or None when the file is missing."""
     if not F:
@@ -2964,8 +3062,15 @@ def deadline_ladder(F):
             d = m.get('date_if_exact')
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
+            # 0.7.56: how binding the date is, for whom, and the words that say so; all of it or none (a date not read for it yet shows no tag)
+            fk = ('force', 'force_en', 'force_zh', 'who_en', 'who_zh', 'force_quote', 'force_url')
+            if m.get('force') and (m['force'] not in LADDER_FORCE or not all(m.get(k) for k in fk)):
+                sys.exit(f'{w} {m["year"]}: force is one of {LADDER_FORCE} and comes with {", ".join(fk[1:])}')
+            bind = {'force': m['force'], 'fw': {'en': m['force_en'], 'zh': m['force_zh']}, 'who': {'en': m['who_en'], 'zh': m['who_zh']}, **({'fu': m['force_url']} if m['force_url'] != m['url'] else {})} if m.get('force') else {}
+            if m.get('source_note_en'):
+                bind['snote'] = {'en': m['source_note_en'], 'zh': m['source_note_zh']}
             nodes.append({'year': m['year'], 'date': d, **deadline_day(m), 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']}, **({'part': {'en': m['part_en'], 'zh': m['part_zh']}} if m.get('part_en') else {}),
-                          'body': m.get('body', ''), 'doc': same_doc(m, j['milestones'][:i]), 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': same_doc(m, j['milestones'][:i]), 'quote': m['quote'], 'url': m['url'], **bind})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['at'], LADDER_KINDS.index(n['kind'])))
@@ -3414,7 +3519,20 @@ def address_page(d, views, lang):
     # 0.7.41: chains with a way of their own to write an EVM address (xdc…, gno:0x…): their key follows Ethereum's rule, their rows are their own
     rule = d['chains'].get('eth', {}).get('rule', '')
     d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
-    word = {'{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
+    # 0.7.56: one table, largest coin first: a row per kind of address, and how the check treats it ('how', held against address.js in tests/test_address_check.py)
+    order = sorted(d['chains'].values(), key=lambda x: (by[x['id']]['rank'] is None, by[x['id']]['rank'] or 0, x['id']))
+    pos, cov = {x['id']: i for i, x in enumerate(order)}, d['ui']['cov']
+    ranked = lambda rs: sorted((r for r in rs if r['c'] in d['chains']), key=lambda r: pos[d['chains'][r['c']]['id']])
+    mk = lambda r: (lambda v: {'t': name(v), 'chain': {'id': v['id'], 'name': name(v), 'icon': v['icon']}})(by[d['chains'][r['c']]['id']])
+    tables = {
+        'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **({'id': r['id']} if r.get('id') else {})), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
+                                               {'src': r['src']}] for r in ranked(d['rows'])]},
+        'asks': {'cols': ['Coin' if lang == 'en' else '币', 'Sent to (each name opens its own page)' if lang == 'en' else '发给谁（点名字看它自己的说明）'], 'group': True, 'mute': [1], 'cls': 'as',
+                 'rows': [[mk(r), {'t': (r['t'] + ('：' if lang == 'zh' else ': ') if r.get('t') else '') + r['to'], 'by': r['src']}] for r in ranked(d['asks'])]}}
+    d = {**d, 'sections': [{**s, 'body': [{'table': tables[b['rows_of']]} if 'rows_of' in b else b for b in s['body']]} for s in d['sections']]}
+    # 0.7.56: the heading counted 25 chains and named 30 more under Ethereum: those looked up or read from the address, then those with the rule only
+    n_rule = sum(1 for x in order if x['how'] == 'rule')
+    word = {'{chains}': str(len(order) - n_rule + len(d['evm_asked']) + len(d['evm_untracked'])), '{rules}': str(n_rule + len(d['evm']) - len(d['evm_asked'])), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm']), '{evm-rule}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'] if x not in d['evm_asked'])}
 
     def walk(x, at=None):
         if isinstance(x, dict):
@@ -3430,7 +3548,7 @@ def address_page(d, views, lang):
         for a, b in word.items():
             x = x.replace(a, b)
         return x.replace('{c}', name(at)) if at else x
-    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'own')}
+    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'evm_asked', 'evm_untracked', 'own', 'rows', 'asks')}
 
 
 def ml_dsa_link(v):
@@ -3464,6 +3582,26 @@ SCROLL_DOC = 'https://docs.scroll.io/en/technology/chain/accounts/'
 ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
 
 
+TOPIC_GROUPS = (('coins', {'en': 'Coins and chains', 'zh': '币和链'}), ('threat', {'en': 'The quantum threat', 'zh': '量子威胁'}), ('algos', {'en': 'Signature schemes', 'zh': '签名算法'}))
+
+
+def topics_page(pages, views):
+    """/topics/ (0.7.56): every answer page as one row: its question, the answer in one sentence, the day it was last checked. A page joins by carrying
+    `topic`: (group, the sentence, the day); it then stays out of the top menu and gets a link back here (tests/test_topics.py)."""
+    site, got = ORIGIN + PUBLIC_BASE, [p for p in pages if p.get('topic')]
+    cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Last checked', 'zh': '核对'}]
+    return {
+        'slug': 'topics', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Topics', 'zh': '专题'}, 'nav': {'en': 'Topics', 'zh': '专题'},
+        'title': {'en': 'Topics: questions about quantum computers and crypto', 'zh': '专题：量子计算机和加密货币的常见疑问'},
+        'desc': {'en': 'Which coins are quantum resistant, what a quantum computer threatens and which chains use ML-DSA: one sentence each, with a page of sources behind it.',
+                 'zh': '哪些币抗量子、量子计算机威胁什么、哪些链用 ML-DSA：每个问题一句话答案，点进去看名单、日期和出处。'},
+        'sections': [{'id': g, 'h': h, 'toc': False, 'body': [{'table': {'cols': cols, 'mute': [1], 'cls': 'q', 'rows': [
+            [{'t': p['qa']['q'], 'href': f"{site}{p['slug']}/"}, p['topic'][1], {'en': say_date(p['topic'][2], 'en'), 'zh': p['topic'][2]}] for p in got if p['topic'][0] == g]}}]}
+                     for g, h in TOPIC_GROUPS],
+        'sf': {'n': len(got), 'u': sum(1 for v in views if v['stage'] >= 4)},
+    }
+
+
 def layer2_page(views):
     """The answer page for Ethereum layer 2s: one answer for all of them, then what each has said itself."""
     site = ORIGIN + PUBLIC_BASE
@@ -3482,49 +3620,44 @@ def layer2_page(views):
     def chain_item(v):
         s = v['stage']
         # none of these networks has it on mainnet, which the page says once above the list: not again in every line
-        sig = lambda lang: SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang)
-        return of(item(f"{v['name']}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {sig('en')}",
-                    f"{v['zh_name'] or v['name']}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{sig('zh')}",
+        # nor the NIST category, which the chain's own page gives (0.7.56)
+        sig = lambda lang: re.sub(r'(?<=[A-Za-z0-9])和 ', ' 和 ', re.sub(r'（NIST 第 [\d、]+ 类）| \(NIST categor(?:y|ies) [\d, and]+\)', '', SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang)))
+        l1 = v['id'] == 'polygon'  # it settles nothing on Ethereum but checkpoints: its own page says so
+        return of(item(f"{v['name']}{' (not an L2)' if l1 else ''}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {sig('en')}",
+                    f"{v['zh_name'] or v['name']}{'（不是 layer 2）' if l1 else ''}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{sig('zh')}",
                     {'href': f"{site}chains/{v['id']}/", 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}), v)
+    def net(n, en, zh, plan, *src):
+        return [{'t': {'en': n, 'zh': n}, 'chain': dict(of({'text': {'en': n}})['chain'], own=False)}, {'en': en, 'zh': zh}, {'en': plan[0], 'zh': plan[1]}, {'src': list(src)}]
+    can = by.get('starknet', {}).get('stage', 0) >= 4  # the one layer 2 here with post-quantum signatures on mainnet
     arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
     op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
     lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
     return {
-        'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Ethereum layer 2s', 'zh': '以太坊 layer 2'},
-        'checked': {'en': f"Checked on {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'核对于 {LAYER2_CHECKED}'},
+        'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
+        'topic': ('coins', {'en': 'Ordinary accounts on Arbitrum, Base, Optimism and three others cannot use post-quantum signatures yet' + ('; on Starknet holders can opt in.' if can else '.'), 'zh': 'Arbitrum、Base 等六条的普通账户还不能用' + ('；Starknet 可以自选。' if can else '。')}, LAYER2_CHECKED),
+        'checked': {'en': f"Last checked {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'最近核对 {LAYER2_CHECKED}'},
         'checked_def': {'en': "Each network's own posts and documents, linked below.", 'zh': '下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
         'title': {'en': 'Ethereum layer 2 quantum resistance: Arbitrum, Base, Optimism and others',
                   'zh': '以太坊 layer 2 的抗量子进度：Arbitrum、Base、Optimism 等'},
         'desc': {'en': 'What Arbitrum, Base, Optimism, ZKsync, Linea, Scroll and other Ethereum layer 2s have said about post-quantum signatures, dated and sourced.',
                  'zh': 'Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 等以太坊 layer 2 对抗量子签名说过什么，写明日期和出处。'},
-        'lede': {'en': 'Ordinary accounts on Arbitrum, Base, OP Mainnet (Optimism), ZKsync, Linea and Scroll still sign with ECDSA keys, the same kind as on Ethereum, '
-                       'whose mainnet has no post-quantum signature for accounts. Arbitrum, OP Labs, ZKsync and Linea tie new account signatures to Ethereum’s upgrades; '
-                       'Base targets the first quarter of 2027.',
-                 'zh': 'Arbitrum、Base、OP Mainnet（Optimism）、ZKsync、Linea 和 Scroll 上的普通账户仍用 ECDSA 密钥签名，和以太坊是同一类；'
-                       '以太坊主网的账户还没有抗量子签名。Arbitrum、OP Labs、ZKsync 和 Linea 表示账户签名跟着以太坊的升级走；Base 把目标定在 2027 年第一季度。'},
+        'lede': {'en': 'Ordinary accounts on Arbitrum, Base, Optimism, ZKsync, Linea and Scroll cannot use post-quantum signatures yet: they sign with ECDSA, as Ethereum does. Of these six, Base has the earliest target, the first quarter of 2027.' + (' On Starknet, holders can opt in today.' if can else ''),
+                 'zh': 'Arbitrum、Base、Optimism、ZKsync、Linea、Scroll 的普通账户还不能用抗量子签名，和以太坊一样用 ECDSA。这六条里目标最早的是 Base：2027 年第一季度。' + ('Starknet 今天就能自己选用。' if can else '')},
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
-             'body': [{'list': [of(x) for x in (
-                 item('Arbitrum, 17 December 2026: Offchain Labs proposed a roadmap. An existing account would register a post-quantum key and keep its address. It aims to finish its work in 2027; upgrades need Arbitrum DAO approval.',
-                      'Arbitrum，2026-12-17：Offchain Labs 提出路线图。现有账户登记一把抗量子密钥，地址不变。它的目标是 2027 年完成自己的工作，升级要经 Arbitrum DAO 批准。',
-                      a(ARB_PQ, 'source', '出处')),
-                 item('Base, 4 December 2026: targets the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the whole stack. Targets, not commitments. On 17 December it announced a working group of 33 founding members, including Coinbase, Ledger and Uniswap, that starts in January.',
-                      'Base，2026-12-04：目标是 2027 年第一季度支持抗量子签名和账户迁移，2027 年上半年升级整个协议栈。这是目标，不是承诺。12-17 宣布成立工作组，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap，2027 年 1 月开始。',
-                      a(BASE_PQ, 'source', '出处'), a(BASE_GROUP, 'December 17 post', '12-17 的文章')),
-                 item('Optimism, 16 December 2026: OP Labs targets 2027 for native post-quantum accounts on OP Stack chains, following Ethereum’s upgrade, and 2029 for wallets to finish moving. Governance must approve.',
-                      'Optimism，2026-12-16：OP Labs 的目标是 2027 年让 OP Stack 链原生支持抗量子账户（跟随以太坊的升级），2029 年完成钱包迁移。需经治理批准。',
-                      a(OP_PQ, 'source', '出处'), a(OP_PQ_FIRST, 'January 2026 post', '2026 年 1 月的文章')),
-                 item('ZKsync, 23 December 2026: accounts still use the same elliptic-curve signatures as Ethereum. Changing them is a separate step that follows Ethereum’s post-quantum roadmap. No date.',
-                      'ZKsync，2026-12-23：账户仍用和以太坊一样的椭圆曲线签名。换签名是另一步，跟着以太坊的抗量子路线图走，没有给日期。',
-                      a(ZKSYNC_LIVE, 'source', '出处'), a(ZKSYNC_PQ, '8 December post', '12-08 的文章')),
-                 item('Linea, 17 December 2026: post-quantum accounts come in step with Ethereum as its standards are finalized. No date.',
-                      'Linea，2026-12-17：抗量子账户随以太坊的标准定稿同步推进，没有给日期。',
-                      a(LINEA_PQ, 'source', '出处')),
-                 item('Scroll: no statement on post-quantum signatures found on its blog or governance forum, checked 25 December 2026. Its documents say it has the same account types as Ethereum.',
-                      'Scroll：博客和治理论坛上没有找到关于抗量子签名的表态（2026-12-25 查）。它的文档写明账户类型和以太坊一样。',
-                      a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'documents', '文档')))]}]},
-            {'id': 'tracked', 'h': {'en': 'Networks with their own page here', 'zh': '本站有单独页面的链'},
+             'tl': {'en': 'Plans, none decided. On Scroll we found no statement.', 'zh': '都还是打算，没有定下来；Scroll 没找到表态。'},
+             'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'Notes', 'zh': '前提和备注'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
+                 net('Arbitrum', '2027: Offchain Labs finishes its own part', '2027 年：Offchain Labs 做完自己那部分', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
+                 net('Base', 'First quarter of 2027: post-quantum signatures and account migration; first half: the whole stack', '2027 年第一季度：抗量子签名和账户迁移；上半年：整个协议栈', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
+                 net('Optimism', 'OP Labs’ targets: native post-quantum accounts on OP Stack chains in 2027, wallets moved by 2029', 'OP Labs 的目标：OP Stack 链 2027 年原生支持抗量子账户，钱包 2029 年迁完', ('Governance approval; Ethereum must upgrade first', '要等治理批准，也要等以太坊先升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
+                 net('ZKsync', 'No date', '没给日期', ('Depends on Ethereum’s roadmap', '要看以太坊的路线图'), a(ZKSYNC_LIVE, '23 December 2026', '2026-12-23'), a(ZKSYNC_PQ, '8 December', '12-08')),
+                 net('Linea', 'No date', '没给日期', ('Waits for Ethereum’s standards', '等以太坊的标准定稿'), a(LINEA_PQ, '17 December 2026', '2026-12-17')),
+                 net('Scroll', 'No date', '没给日期', ('Same account types as Ethereum; no statement found on its blog or forum (25 December 2026)', '账户类型和以太坊一样；博客和论坛上没找到表态（2026-12-25 查）'), a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'account types', '账户类型'))]}},
+                 {'list': [
+                     item('Arbitrum: an existing account would register a post-quantum key and keep its address.', 'Arbitrum：现有账户登记一把抗量子密钥，地址不变。', a(ARB_PQ, 'source', '出处')),
+                     item('Base: a working group of 33 founding members, Coinbase, Ledger and Uniswap among them, announced on 17 December, starts in January.', 'Base：12-17 宣布的工作组 2027 年 1 月开始，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap。', a(BASE_GROUP, 'source', '出处'))]}]},
+            {'id': 'tracked', 'h': {'en': 'Related networks we track', 'zh': '本站也收录的相关网络'},
              'body': [{'list': [chain_item(by[c]) for c in LAYER2_CHAINS if c in by]}]},
             {'id': 'differs', 'h': {'en': 'Where the risk differs from Ethereum', 'zh': '风险和以太坊不同的地方'},
              'body': [{'list': [
@@ -3583,58 +3716,52 @@ def ai_page(views):
     a = lambda href, en='source', zh='出处': {'href': href, 'text': {'en': en, 'zh': zh}}
     item = lambda en, zh, *src: {'text': {'en': en, 'zh': zh}, 'src': list(src)} if src else {'en': en, 'zh': zh}
 
-    def of(cid, en, zh, href):
+    two = lambda x: {'en': x[0], 'zh': x[1]}
+
+    def said(day, who, what, *src):
+        return [{'en': say_date(day, 'en'), 'zh': day}, dict({'t': two(who)}, src=list(src)), two(what)]
+
+    def of(cid, what, where, href):
         v = by[cid]
-        return {**item(f"{v['name']}: {en}", f"{v['zh_name'] or v['name']}：{zh}", {'href': f'{site}chains/{cid}/', 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}, a(href)),
-                'chain': {'id': cid, 'name': v['name'], 'icon': v['icon']}}
+        return [{'t': {'en': v['name'], 'zh': v['zh_name'] or v['name']}, 'chain': {'id': cid, 'name': v['name'], 'icon': v['icon']}}, two(what), two(where), {'src': [dict(a(href), text=source_kind(href))]}]
     return {
         'slug': 'did-ai-break-bitcoin', 'group': 'research', 'foot': 'data', 'menu': False,
-        'checked': {'en': f"Checked on {say_date(AI_CHECKED, 'en')}", 'zh': f'核对于 {AI_CHECKED}'},
+        'topic': ('threat', {'en': 'No published method can break them.', 'zh': '目前没有公开的方法能破解。'}, AI_CHECKED),
+        'checked': {'en': f"Last checked {say_date(AI_CHECKED, 'en')}", 'zh': f'最近核对 {AI_CHECKED}'},
         'checked_def': {'en': 'Each statement was read at the address linked beside it.', 'zh': '每条说法都在旁边链接的原文读过。'},
         'nav': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'},
         'title': {'en': "Did AI break Bitcoin's signatures? What was disclosed in December 2026", 'zh': 'AI 攻破比特币的签名了吗？2026 年 12 月公布了什么'},
         'desc': {'en': 'No published method breaks the curve behind Bitcoin and Ethereum signatures. What AI labs and governments said in December 2026, with sources.',
                  'zh': '目前没有公开的方法能破解比特币和以太坊签名用的曲线。AI 公司和政府在 2026 年 12 月说了什么，逐条附出处。'},
-        'lede': {'en': f"Not that anyone has shown: as of {say_date(AI_CHECKED, 'en')}, no published method breaks secp256k1, the curve behind Bitcoin and Ethereum signatures. "
-                       'Two AI labs did find weaknesses in some cryptography in use today and told the US government. They have not published the method or named the curves, so nobody outside can say how far it reaches.',
-                 'zh': f'没有人公开证明过：截至 {AI_CHECKED}，没有公开的方法能破解 secp256k1，也就是比特币和以太坊签名用的曲线。'
-                       '但有两家 AI 公司确实在部分现用密码里找到了弱点，并报告给了美国政府。他们没有公开方法，也没有点名是哪些曲线，所以外界无法判断影响有多大。'},
+        'lede': {'en': f"No published method can break them, as of {say_date(AI_CHECKED, 'en')}. "
+                       'Two AI labs found weaknesses in some cryptography in use and told the US government, but published no method and named no curve, so nobody outside can say how far it reaches.',
+                 'zh': f'目前没有公开的方法能破解（截至 {AI_CHECKED}）。'
+                       '两家 AI 公司在部分现用的密码学算法里找到了弱点，报给了美国政府；方法没公开，也没点名是哪些曲线，外界还判断不了影响有多大。'},
         'sections': [
             {'id': 'disclosed', 'h': {'en': 'What was disclosed', 'zh': '公布了什么'},
-             'body': [{'list': [
-                 item('2 December 2026, US government (ONCD, NSA and CISA): AI companies disclosed discoveries that affect some cryptography in use. The agencies do not see an immediate and widespread threat, and ask everyone to upgrade quickly. They name no algorithm, curve or date.',
-                      '2026-12-02，美国政府（ONCD、NSA、CISA）：AI 公司披露的发现影响部分现用密码。三家机构认为目前没有即时、大范围的威胁，要求尽快升级；没有点名算法、曲线，也没有给日期。', a(AI_US)),
-                 item('2 and 3 December 2026, UK (NCSC) and Germany (BSI): both ask organisations to move to post-quantum cryptography promptly. BSI sees no immediate, large-scale danger, and says timelines may have to be shortened a lot if AI makes further major progress.',
-                      '2026-12-02 和 12-03，英国（NCSC）和德国（BSI）：都要求各机构尽快换成抗量子密码。BSI 认为目前没有即时、大范围的危险，同时写明：如果 AI 再有重大进展，迁移时间表可能要大幅提前。',
-                      a('https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography', 'NCSC', 'NCSC'),
-                      a('https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html', 'BSI, in German', 'BSI，德文')),
-                 item('3 December 2026, NIST: it keeps its confidence in its post-quantum standards and will soon publish a tighter timetable for retiring quantum-vulnerable cryptography.',
-                      '2026-12-03，NIST：对自己的抗量子标准仍有信心，很快会公布更紧的停用时间表，针对量子计算机能破解的密码。', a(AI_NIST)),
-                 item('5 December 2026, OpenAI and Anthropic: each found the weaknesses with models it had not released. They lie in the mathematics itself, do not touch NIST’s post-quantum standards and are not an immediate threat to the public. The methods stay unpublished.',
-                      '2026-12-05，OpenAI 和 Anthropic：两家各自用未发布的模型发现了这些弱点。弱点在数学本身，不影响 NIST 的抗量子标准，对公众没有即时威胁。方法不公开。', a(AI_LABS, 'Anthropic', 'Anthropic'), a(AI_LABS2, 'OpenAI', 'OpenAI')),
-                 item('6 December 2026, Ethereum Foundation researchers: treat BN254, a curve used by some proof systems and by Tornado Cash, as insecure even without a quantum computer. Ordinary wallets are not affected.',
-                      '2026-12-06，以太坊基金会研究员：BN254 应当视为已经不可靠，没有量子计算机也一样；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。', a(AI_BN254)),
-                 item('15 and 16 December 2026, two preprints: a faster method in theory for elliptic curves in general. Both pages say the text is mostly AI-generated and that no person has checked it; the second calls the attack impractical for secp256k1 at present.',
-                      '2026-12-15 和 12-16，两篇预印本：从理论上给出对一般椭圆曲线更快的解法。两篇的页面都写明文字主要由 AI 生成、没有人核验过；第二篇写明目前对 secp256k1 不实用。', a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}]},
+             'tl': {'en': 'Only the last entry names Bitcoin’s curve, secp256k1.', 'zh': '只有最后一条点名了比特币用的曲线 secp256k1。'},
+             'body': [{'table': {'cols': [{'en': 'Date', 'zh': '日期'}, {'en': 'Who', 'zh': '谁'}, {'en': 'What they said', 'zh': '说了什么'}], 'rows': [
+                 said('2026-12-02', ('US government (ONCD, NSA, CISA)', '美国政府（ONCD、NSA、CISA）'), ('AI companies’ discoveries affect some cryptography in use. No immediate, widespread threat; upgrade quickly.', 'AI 公司的发现影响部分现用的密码学算法。目前没有即时、大范围的威胁，要求尽快升级。'), a(AI_US)),
+                 said('2026-12-02', ('UK (NCSC)', '英国（NCSC）'), ('Organisations should move to post-quantum cryptography promptly.', '各机构要尽快换成抗量子密码。'), a('https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography')),
+                 said('2026-12-03', ('Germany (BSI)', '德国（BSI）'), ('The same, and no immediate, large-scale danger. Timelines may shorten a lot if AI makes further major progress.', '同样要求尽快换；目前没有即时、大范围的危险。AI 再有重大进展，时间表可能大幅提前。'), a('https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html', 'source, in German', '出处，德文')),
+                 said('2026-12-03', ('NIST', 'NIST'), ('It keeps its confidence in its post-quantum standards; a tighter timetable for retiring quantum-vulnerable cryptography comes soon.', '对自己的抗量子标准仍有信心；很快为易受量子攻击的算法公布更紧的停用时间表。'), a(AI_NIST)),
+                 said('2026-12-05', ('OpenAI and Anthropic', 'OpenAI 和 Anthropic'), ('Each found weaknesses in the mathematics, with unreleased models. NIST’s post-quantum standards are not touched; no immediate threat to the public.', '各自用未发布的模型，在数学本身找到弱点。不影响 NIST 的抗量子标准，对公众没有即时威胁。'), a(AI_LABS, 'Anthropic', 'Anthropic'), a(AI_LABS2, 'OpenAI', 'OpenAI')),
+                 said('2026-12-06', ('Ethereum Foundation researchers', '以太坊基金会研究员'), ('Treat BN254, a curve used by some proof systems and by Tornado Cash, as insecure even without a quantum computer. Ordinary wallets are not affected.', 'BN254 应当视为已经不可靠，没有量子计算机也一样；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。'), a(AI_BN254)),
+                 said('2026-12-15', ('Two preprints, 15 and 16 December', '两篇预印本，12-15 和 12-16'), ('A faster method in theory. Mostly AI-generated text that no person has checked. The second names secp256k1: impractical for it at present.', '理论上更快的解法。文字主要由 AI 生成，没有人核验过。第二篇点名 secp256k1：目前不实用。'), a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('None of the official statements quoted on this page names secp256k1 or Ed25519. The NSA published its own advisory in December 2026. The full text is on its file site, which refuses programs, so we use nothing from it; you can open it yourself. ',
-                      '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。美国国安局 2026 年 12 月另外发过一份通告，全文在它的文件网站上，那里拒绝程序读取，所以这里没有用它的内容；你可以自己打开看。', a(AI_NSA, 'NSA advisory', '美国国安局通告')),
-                 item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing holders need to do.',
-                      '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
-                 item('Bitcoin developers do not agree on how bad it is. One cryptographer argues that leaving secp256k1 quickly must come first, and also writes that nobody outside knows how bad the attack is.',
-                      '比特币开发者对严重程度看法不一。一位密码学家认为应当把尽快弃用 secp256k1 放在首位，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
+                 item('No official statement on this page names secp256k1 or Ed25519.', '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。'),
+                 item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts; holders need to do nothing.', '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
+                 item('Bitcoin developers disagree. One cryptographer wants secp256k1 retired first, and also writes that nobody outside knows how bad the attack is.', '比特币开发者看法不一。一位密码学家主张先尽快弃用 secp256k1，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588')),
+                 item('The NSA also has an advisory (December 2026). We could not open the original, so it is not used here.', '美国国安局另有一份通告（2026 年 12 月）。没能打开原文，所以没用它。', a(AI_NSA, 'NSA advisory', '美国国安局通告'))]}]},
             {'id': 'chains', 'h': {'en': 'What chains are doing about it', 'zh': '各条链在做什么'},
              'tl': {'en': 'All of these are drafts, discussions or plans. A larger elliptic curve is not post-quantum: a large enough quantum computer would break it too.',
                     'zh': '下面都还是草案、讨论或计划。换成更大的椭圆曲线不等于抗量子：足够大的量子计算机同样能破解。'},
-             'body': [{'list': [
-                 of('bitcoin', 'ten developers propose Waystone, an output type that takes a P-521 signature, the hash-based SHRINCS, or both. A design, not adopted.',
-                    '十位开发者提出 Waystone，一种新的输出类型，可用 P-521 签名、哈希签名 SHRINCS，或两者一起。是设计稿，没有被采纳。', 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'),
-                 of('zcash', 'a draft rule, held in reserve, to freeze the shielded pools if an attack on their curves becomes imminent. It changes nothing today.',
-                    '一份备用的规则草案：如果对所用曲线的攻击迫近，就冻结屏蔽池。今天什么都不改变。', 'https://github.com/zcash/zips/pull/1540'),
-                 of('monero', 'researchers discuss 384-bit curves for the next hard fork. No decision.', '研究人员在讨论下一次硬分叉改用 384 位曲线，还没有决定。', 'https://github.com/monero-project/research-lab/issues/170'),
-                 of('firo', 'the team plans a move to P-384 by the end of the first quarter of 2027, and post-quantum transparent addresses separately.',
-                    '团队计划在 2027 年第一季度末前换成 P-384，抗量子的透明地址另外做。', 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}]},
+             'body': [{'table': {'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'What is on the table', 'zh': '在做什么'}, {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
+                 of('bitcoin', ('Waystone, from ten developers: an output that takes a P-521 signature, the hash-based SHRINCS, or both', '十位开发者提出 Waystone：新的输出类型，可用 P-521 签名、哈希签名 SHRINCS，或两者一起'), ('A design, not adopted', '设计稿，没有被采纳'), 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'),
+                 of('zcash', ('Freeze the shielded pools if an attack on their curves becomes imminent', '对所用曲线的攻击迫近时，冻结屏蔽池'), ('A draft held in reserve; nothing changes today', '备用草案，今天什么都不改变'), 'https://github.com/zcash/zips/pull/1540'),
+                 of('monero', ('384-bit curves in the next hard fork', '下一次硬分叉改用 384 位曲线'), ('Under discussion', '研究人员在讨论，没有决定'), 'https://github.com/monero-project/research-lab/issues/170'),
+                 of('firo', ('A move to P-384; post-quantum transparent addresses separately', '换成 P-384；抗量子的透明地址另外做'), ('P-384: planned by the end of March 2027', 'P-384：计划 2027 年第一季度末前'), 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}}]},
             {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
              'body': [{'list': [
                  item('Bitcoin, Ethereum: there is no post-quantum signature to move to on mainnet yet, and no official advice to move coins.', '比特币、以太坊：主网上还没有可以换过去的抗量子签名，也没有官方建议转移币。'),
@@ -3667,9 +3794,11 @@ def answer_pages(views, head, asof, gov=None):
     major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
     major_use = [v for v in major if v['stage'] >= 4]
     big = major[:2]
-    checked_note = {'en': f"Checked on {say_date(asof, 'en')}", 'zh': f'核对于 {asof}'}
     checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
                    'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
+    # 0.7.56: a page's day is the newest review among what it lists, not the day of the site's data
+    note_of = lambda d: {'en': f"Last checked {say_date(d, 'en')}", 'zh': f'最近核对 {d}'}
+    day_of = lambda vs, *more: max([v['reviewed'] for v in vs if v.get('reviewed')] + [d for d in more if d])
     not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
                   'zh': '这里只记录已上线、有出处的内容；不是安全评级，也不是投资建议。'}
     join = lambda xs, lang: ('、' if lang == 'zh' else ', ').join(xs) if lang == 'zh' or len(xs) < 3 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
@@ -3707,45 +3836,46 @@ def answer_pages(views, head, asof, gov=None):
               ''.join(f"{nm(v)['zh']}处于{stage_l(v['stage'])['zh']}。" for v in big))
     top3 = lambda vs: '、'.join(nm(v)['zh'] if callable(nm) else v['name'] for v in sorted(vs, key=lambda v: v.get('rank') or 10 ** 6)[:3])  # the largest three, in the Chinese description
     pages.append({
-        'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Quantum-resistant blockchains', 'zh': '抗量子区块链名单'}, 'checked': checked_note, 'checked_def': checked_def,
+        'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': False,
+        'topic': ('coins', {'en': f'{use} chains accept post-quantum signatures on mainnet; on {dflt} of them new wallets use one by default.', 'zh': f'{use} 条链的主网能用，其中 {dflt} 条的新钱包默认就用。'}, day_of([v for v in views if v['stage'] >= 4])), 'checked': note_of(day_of([v for v in views if v['stage'] >= 4])), 'checked_def': checked_def,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
         'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
-        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
-                 'zh': f'{dflt} 条区块链默认用抗量子签名，如 {top3(d5)}；另有 {optin} 条可以自选，如 {top3(d4_use)}。每条都写明方案、起始日期和出处。'},
+        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can switch to them on {optin} more. The list, each with its scheme, start date and primary source.',
+                 'zh': f'{dflt} 条区块链默认用抗量子签名，如 {top3(d5)}；另有 {optin} 条能用，但要自己换，如 {top3(d4_use)}。每条都写明方案、起始日期和出处。'},
         # 0.7.30: people ask which coins, so the first sentence names them all, then the count (every coin the same way; what its page says after the
         # answer word stays on its page)
         'lede': {'en': f"{join([v['name'] for v in d5], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
                        + f": {dflt} of the {total} blockchains we track, as of {say_date(asof, 'en')}. "
-                       + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
+                       + (f"On {len(d4_use)} more they work, but holders must switch with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
                        + (f"Another {len(d4_no)} chains accept these signatures on mainnet, but we haven’t verified a wallet or a command holders can run to use them. " if d4_no else '')
                        + f"That makes {use} with post-quantum signatures on mainnet. "
                        + (f"Of the {len(major)} major chains that need upgrading, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
                           f"None of the {len(major)} major chains that need upgrading offers them yet. ") + big_en,
                  'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5], 'zh')}"
                        + f"，在本站跟踪的 {total} 条区块链里共 {dflt} 条（截至 {asof}）。"
-                       + (f"另有 {len(d4_use)} 条，持币人能用钱包或命令自选：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
+                       + (f"另有 {len(d4_use)} 条能用，但要持币人自己用钱包或命令换：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
                        + (f"还有 {len(d4_no)} 条主网已接受这类签名，但没核实到持币人能用的钱包或命令。" if d4_no else '')
                        + f"主网能用抗量子签名的合计 {use} 条。"
                        + (f"需要升级的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
                           f"需要升级的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
         # the picture of the three groups; the sentence above, with every name, stays on the page as its text (0.7.31)
-        'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'主网上能用抗量子签名的有 {use} 条'}, 'text': {'en': 'The same list as one sentence', 'zh': '这份名单的文字版'},
+        'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'{use} 条链的主网接受抗量子签名'}, 'text': {'en': 'Show it as text', 'zh': '展开成文字'},
                 'parts': [{'id': i, 'n': len(vs), 'a': a, 'b': b} for i, vs, a, b in (
-                    ('default', d5, {'en': 'On by default', 'zh': '默认就是'}, {'en': 'new wallets use it', 'zh': '新钱包就在用'}),
-                    ('opt-in', d4_use, {'en': 'Holders opt in', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
-                    ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'No tool verified', 'zh': '没核实到工具'})) if vs]},
+                    ('default', d5, {'en': 'Mainnet default', 'zh': '主网默认'}, {'en': 'new wallets use it', 'zh': '新钱包就在用'}),
+                    ('opt-in', d4_use, {'en': 'Mainnet opt-in', 'zh': '主网可选'}, {'en': 'holders must switch', 'zh': '要自己换，有工具'}),
+                    ('no-wallet', d4_no, {'en': 'Mainnet opt-in', 'zh': '主网可选'}, {'en': 'no tool confirmed', 'zh': '没核实到工具'})) if vs]},
         'sections': [
             {'id': 'largest', 'h': {'en': f'Where the {len(top)} largest coins stand on quantum resistance', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
              'body': [{'p': can_of(top)},
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]}]},
-            {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
+            {'id': 'default', 'h': {'en': f'Mainnet default · {len(d5)}', 'zh': f'主网默认 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
-            *([{'id': 'opt-in', 'h': {'en': f'Holders opt in · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
-                'body': [{'p': {'en': 'Classical signatures are still the default. Use these tools to opt in.', 'zh': '默认还是传统签名，抗量子签名用下面的工具打开。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
-            *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no verified official wallet or command-line tool · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
+            *([{'id': 'opt-in', 'h': {'en': f'Mainnet opt-in: works, but holders must switch · {len(d4_use)}', 'zh': f'主网可选：能用，但要自己换 · {len(d4_use)} 条'},
+                'body': [{'p': {'en': 'Mainnet already supports post-quantum signatures, but coins stay on classical ones until their holder switches, with the wallet or command below.', 'zh': '主网已经支持抗量子签名，不换就还是传统签名。用下面的钱包或命令换。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+            *([{'id': 'no-wallet', 'h': {'en': f'Mainnet opt-in: no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网可选：还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},
              'body': [{'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: node code or a release, plus chain data that shows it is switched on.',
@@ -3770,20 +3900,6 @@ def answer_pages(views, head, asof, gov=None):
     is_dil = lambda r: bool(re.search(r'dilithium|ml-dsa', r['scheme'], re.I)) and not is_ml(r)
     LIVE = ('default', 'selectable', 'validators')
 
-    # 0.7.41: where ML-DSA stands is what the chain's own page says. Canton (stage 1, no testnet on its page) stood here as "on a testnet only", and
-    # Aptos as "planned" a day after its page said the developer network has it
-    def on_test(v, r):
-        """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
-        or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
-        if r['role'] in SIG.TESTNET_ROLES:
-            return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' else None
-        names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
-        for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
-            for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'scheduled', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
-                if any(n in s for n in names) and not re.search(r'\b(?:no|not|without|yet)\b', s, re.I):
-                    return ('devnet' if re.search(r'devnet|developer network', s, re.I) else 'testnet', t['date'])
-        return None
-
     def ml_status(v):
         rs = v.get('sig_sets') or []
         ms = [r for r in rs if is_ml(r)]
@@ -3800,18 +3916,25 @@ def answer_pages(views, head, asof, gov=None):
     grp = lambda k: order(v for v in views if ml_of[v['id']] == k)
     ml_live, ml_test, ml_plan, ml_pre = grp('live'), grp('test'), grp('plan'), grp('pre')
     ml = ml_live + ml_test + ml_plan
-    ROLE_W = {'default': ('default', '默认'), 'selectable': ('opt-in', '自选'), 'validators': ('validators', '验证人'), 'testnet': ('testnet', '测试网'), 'devnet': ('developer network', '开发网'), 'released': ('in a release', '已随版本发布'),
-              'proposed': ('planned', '打算用'), 'experimental': ('experimental build', '实验版本'), 'verify': ('verification only', '只做验证'), 'legacy': ('legacy', '旧版')}
+    ROLE_W = {'default': ('default', '默认'), 'selectable': ('opt-in', '自选'), 'validators': ('by validators', '验证人用'), 'testnet': ('testnet', '测试网'), 'devnet': ('developer network', '开发网'), 'released': ('in a release', '已随版本发布'),
+              'proposed': ('planned', '打算用'), 'experimental': ('test build', '实验版本'), 'verify': ('verification only', '只做验证'), 'legacy': ('legacy', '旧版')}
     ROLE_W.update({k: (en, zh) for k, (zh, en) in SGL.DISPLAY_ROLES.items()})
+    ROLE_W.update({'dedicated_testnet': ('separate testnet', '专用测试网'), 'released': ('released', '随版本发布'), 'proposed': ('proposed', ROLE_W['proposed'][1])})  # short enough for the phone's middle column
     PRE_W = {'pre2': ('NIST round 2', 'NIST 第二轮'), 'pre3': ('NIST round 3', 'NIST 第三轮')}
 
-    def ml_item(v):
+    ML_COLS = [{'en': 'Chain', 'zh': '链'}, {'en': 'Parameters', 'zh': '哪组参数'}, {'en': 'How it is used', 'zh': '怎么用'}, {'en': 'Date', 'zh': '日期'}, {'en': 'Source', 'zh': '出处'}]
+
+    # on a network of the project's own at stage 1: what it is and what it checks, or it reads as holders signing there
+    ML_STAGENET = {'waves': {'en': 'on Stagenet, its experimental network, for account scripts only', 'zh': '实验网 Stagenet，只验账户脚本'}}
+
+    def ml_rows(v):
+        """The rows of one chain: one per role and day, its note under its name in the first (0.7.56; a list of long lines before)."""
         n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
         pick = ([r for r in rs if is_ml(r) and r['role'] in LIVE] if st == 'live' else [r for r in rs if is_ml(r) and on_test(v, r)] if st == 'test' else
                 [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
         # 0.7.31 (P218): a row says which parameter set, in what role, since when. Block heights, protocol and version numbers are on the
         # chain's own page; sets with the same role and day share one entry
-        rows = {}
+        rows, row_src = {}, {}  # 0.7.56: a row opens its own source; every row of a chain opened the first one's
         for r in pick:
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
@@ -3826,55 +3949,70 @@ def answer_pages(views, head, asof, gov=None):
             elif role == 'testnet':  # out in a release; the chain's page has no testnet of it
                 role = 'released'
             rows.setdefault((role, d), [])
+            row_src.setdefault((role, d), (r.get('source'), r.get('since_source') if v['id'] in ML_STAGENET else None))
             if ps not in rows[role, d]:
                 rows[role, d].append(ps)
 
-        def piece(role, d, sets, i):
-            lang, w = ('en', 'zh')[i], ROLE_W.get(role, (role, role))[i]
-            named = [SIG.params_zh(x).replace(', ', '、') if i else x for x in sets]
-            when = d[i][:1].lower() + d[i][1:] if isinstance(d, tuple) else ({'proposed': '{}', 'scheduled': '{}', 'experimental': '{}', 'released': '{}'}.get(role) or ('{}起' if i and d[5] == 'Q' else '{} 起' if i else 'since {}')).format(say_since(d, lang)) if d else ('出处没写日期' if i else 'the source gives no date')
-            return ' · '.join([('、' if i else ', ').join(named), w, when])
+        def set_names(sets, i):
+            # 0.7.56: "ML-DSA-44/65/87": three full names took three lines on a phone
+            ns = [m[1] for x in sets for m in [re.fullmatch(r'ML-DSA-(\d\d(?:, -\d\d)*)', x)] if m]
+            if len(ns) == len(sets):
+                return 'ML-DSA-' + '/'.join(sorted({n for s in ns for n in s.split(', -')}))
+            return ('、' if i else ', ').join(SIG.params_zh(x).replace(', ', '、') if i else 'set not stated' if x == 'parameter set not stated' else x for x in sets)
+
+        def when(role, d, i):
+            lang = ('en', 'zh')[i]
+            if not isinstance(d, str):
+                return d[i][:1].upper() + d[i][1:] if d else ('出处没写日期' if i else 'The source gives no date')
+            # 0.7.56: a day beside "planned" read as the day it is planned for: the words say what happened that day
+            w = {'proposed': ('', ' 提出'), 'scheduled': ('', '')}.get(role, ('Since ', ' 起'))
+            return say_since(d, lang) + (w[1] if say_since(d, lang)[-1:].isdigit() else w[1].strip()) if i else w[0] + say_since(d, lang)
         # the same sets in the same role twice (a second proposal, or a row without a day): the earliest day says it
         rows = {k: s for k, s in rows.items() if not any(o != k and o[0] == k[0] and isinstance(o[1], str) and set(s) <= set(t) and (not isinstance(k[1], str) or o[1] < k[1]) for o, t in rows.items())}
-        text = {'en': f"{n['en']}: " + '; '.join(piece(*k, s, 0) for k, s in rows.items()), 'zh': f"{n['zh']}：" + '；'.join(piece(*k, s, 1) for k, s in rows.items())}
+        note = {'en': '', 'zh': ''}
         others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
-        if st == 'plan':  # 0.7.39: "proposed" beside a chain at stage 1 read as stage 2, which has that name: the row says the stage itself
-            text = {'en': f"{text['en']}. Now at stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{text['zh']}。现在是第 {v['stage']} 阶段「{STAGE_NAMES['zh'][v['stage']]}」"}
+        if st == 'plan' or v['id'] in ML_STAGENET:  # 0.7.39: "proposed" beside a chain at stage 1 read as stage 2, which has that name: the row says the stage itself
+            note = {'en': f"Stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}", 'zh': f"阶段 {v['stage']}「{STAGE_NAMES['zh'][v['stage']]}」"}
+            if v['id'] in ML_STAGENET:
+                note = {'en': f"{note['en']}; {ML_STAGENET[v['id']]['en']}", 'zh': f"{note['zh']}；{ML_STAGENET[v['id']]['zh']}"}
         if st == 'pre':
             r0 = pick[0]
             w = r0.get('conformance') or dict(zip(('en', 'zh'), (lambda t: (f"{t[0]} Dilithium, the version before FIPS 204", f"{t[1]}的 Dilithium，FIPS 204 之前的版本"))(PRE_W.get(r0.get('track'), ('pre-standard', '标准之前')))))
-            text = {'en': text['en'] + f". {w['en'][0].upper() + w['en'][1:]}.", 'zh': text['zh'] + f"。{w['zh']}。"}
+            note = {'en': w['en'][0].upper() + w['en'][1:], 'zh': w['zh']}
         elif st != 'live' and v['stage'] >= 4 and others:
             o = ', '.join(others)
-            text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {'、'.join(others)}，不是 ML-DSA。"}
-        src = [chain_l(v)]
-        if pick and pick[0].get('source'):
-            src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
-        return {'text': text, 'src': src, 'chain': mark(v)}
+            note = {'en': f'Its mainnet signs with {o}, not ML-DSA', 'zh': f"主网上用的是 {'、'.join(others)}，不是 ML-DSA"}
+        # the code shows the check exists, the network's own record since when: a source each
+        src = lambda u, day=None: {'src': [{'href': u, 'text': source_kind(u)}] + ([{'href': day, 'text': {'en': 'Record', 'zh': '启用记录'}}] if day else [])} if u else {'en': '—', 'zh': '—'}
+        two = lambda f: {'en': f(0), 'zh': f(1)}
+        first = {'t': n, 'chain': mark(v)}
+        return [[dict(first, sub=note) if not k and note['en'] else first,
+                 two(lambda i: set_names(sets, i)),
+                 two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(*row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
+    ML_NOT = [ML_COLS[0], ML_COLS[1], {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Date', 'zh': '日期'}, ML_COLS[4]]  # not on mainnet: nobody chooses it there
     pages.append({
-        'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note, 'checked_def': checked_def,
+        'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False,
+        'topic': ('algos', {'en': f'{len(ml_live)} chains on mainnet, {len(ml_test)} on a test network only.', 'zh': f'主网能用的有 {len(ml_live)} 条，只在测试网的有 {len(ml_test)} 条。'}, day_of(ml_live + ml_test + ml_plan)), 'checked': note_of(day_of(ml_live + ml_test + ml_plan)), 'checked_def': checked_def,
         'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
-        'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml)} chains ({month['en']})",
-                  'zh': f"哪些区块链用 ML-DSA 签名？{len(ml)} 条链（{month['zh']}）"},
-        'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with its parameter sets and source.',
+        'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml_live)} on mainnet ({month['en']})",
+                  'zh': f"哪些区块链用 ML-DSA 签名？主网能用 {len(ml_live)} 条（{month['zh']}）"},
+        'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with parameter sets and source.',
                  'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
-        'lede': {'en': f"As of {say_date(asof, 'en')}, {len(ml)} of the {total} blockchains we track use or propose ML-DSA, the NIST FIPS 204 signature standard formerly called CRYSTALS-Dilithium. "
-                       f"On {len(ml_live)} of them, ML-DSA signatures are live on mainnet; on {len(ml_test)}, ML-DSA runs only on a test network; on {len(ml_plan)}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them)."
-                       + (f" {len(ml_pre)} more, not counted in the {len(ml)}, sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA." if ml_pre else ''),
-                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA（NIST FIPS 204 签名标准）。"
-                       f"其中 {len(ml_live)} 条的主网支持 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段，或只能验这种签名（持币人不能用它签）。"
-                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条（不在这 {len(ml)} 条里）在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
+        'lede': {'en': f"ML-DSA signatures work on mainnet on {len(ml_live)} of the {total} blockchains we track; on {len(ml_test)} they run only on a test network, and on {len(ml_plan)} they are proposed, in research or verification only (as of {say_date(asof, 'en')}). "
+                       'It is NIST’s FIPS 204, formerly CRYSTALS-Dilithium.',
+                 'zh': f'主网能用 ML-DSA 签名的有 {len(ml_live)} 条；只在测试网的有 {len(ml_test)} 条；还在提案、研究，或只能验证的有 {len(ml_plan)} 条（本站跟踪 {total} 条，截至 {asof}）。'
+                       'ML-DSA 是 NIST 的 FIPS 204 标准，前身是 CRYSTALS-Dilithium。'},
         'sections': [
             {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
-             'body': [{'list': [ml_item(v) for v in ml_live]}]},
+             'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_live for r in ml_rows(v)]}}]},
             *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a test network only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
-                'body': [{'list': [ml_item(v) for v in ml_test]}]}] if ml_test else []),
+                'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_test for r in ml_rows(v)]}}]}] if ml_test else []),
             {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
-             'body': [{'list': [ml_item(v) for v in ml_plan]},
+             'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_plan for r in ml_rows(v)]}},
                       *([{'p': {'en': '“Verification only”: mainnet checks ML-DSA signatures, in contracts or from other chains; accounts do not sign with it.',
                                 'zh': '「只做验证」指主网能验证 ML-DSA 签名（合约里的或其他链的），账户本身不用它签名。'}}] if any(is_ml(r) and r['role'] == 'verify' for v in ml_plan for r in v['sig_sets']) else [])]},
             *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
-                'body': [{'list': [ml_item(v) for v in ml_pre]}]}] if ml_pre else []),
+                'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_pre for r in ml_rows(v)]}}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
              'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
                              'zh': 'ML-DSA 是基于格的签名，NIST 于 2024 年 8 月发布为 FIPS 204，有三组参数：ML-DSA-44、ML-DSA-65 和 ML-DSA-87。'}},
@@ -3891,64 +4029,59 @@ def answer_pages(views, head, asof, gov=None):
     expo = sorted((v for v in views if v.get('expo') and v['expo'].get('figure')), key=lambda v: v['rank'] or 9999)
     nist = next((j for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-nist'), None)
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
+    # 0.7.56: the federal deadline moved to its own row in the data (EO 14412) and fell off this page
+    eo = next((x for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-eo' for x in j['milestones'] if x.get('verified') and x['year'] == 2031), None)
+    eo_li = [(2031, {'text': {'en': 'US federal high-value and high-impact systems: post-quantum signatures by 31 December 2031, key establishment by 31 December 2030.', 'zh': '美国联邦的高价值、高影响系统：2031-12-31 前改用抗量子签名，密钥建立 2030-12-31 前。'}, 'src': [{'href': eo['url'], 'text': {'en': 'Executive Order 14412', 'zh': '第 14412 号行政令'}}]})] if eo else []
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
     no_use = total - use  # chains whose own page says Not yet
+    btc_m = btc and btc.get('expo') and (re.match(r'([\d.]+ million) BTC', btc['expo']['figure']), re.match(r'([\d.,]+ 万枚) BTC', btc['expo'].get('figure_zh') or ''))
+    btc_n = btc_m and all(btc_m) and [m[1] for m in btc_m]
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
-    exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
-                                   'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
-                          'src': [chain_l(v), {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}], 'chain': mark(v)}
+    exp_row = lambda v: [{'t': nm(v), 'chain': mark(v)}, {'en': v['expo']['figure'], 'zh': v['expo'].get('figure_zh') or v['expo']['figure']},
+                         {'t': {'en': v['expo'].get('publisher') or '—', 'zh': v['expo'].get('publisher_zh') or v['expo'].get('publisher') or '—'}, 'href': v['expo']['source_url']},
+                         {'en': say_date(v['expo']['date'], 'en') if v['expo'].get('date') else '—', 'zh': v['expo'].get('date') or '—'}]
+    qa_row = lambda q, ans, who, href, day: [{'en': q[0], 'zh': q[1]}, {'en': ans[0], 'zh': ans[1]}, {'t': {'en': who[0], 'zh': who[1]}, 'href': href}, {'en': day[0], 'zh': day[1]}]
     pages.append({
-        'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note, 'checked_def': checked_def,
+        'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False,
+        'topic': ('threat', {'en': 'Today’s quantum computers cannot break the signatures; coins whose public key is already on chain would be reached first.', 'zh': '现在的量子计算机还破解不了签名；以后够强了，公钥已经公开的币最先受影响。'}, day_of(expo, (nist or {}).get('checked_at') or (gov or {}).get('checked_at'))), 'checked': note_of(day_of(expo, (nist or {}).get('checked_at') or (gov or {}).get('checked_at'))), 'checked_def': checked_def,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and where chains stand', 'zh': '量子计算机对持币人有什么威胁？'},
         'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, and which coins are exposed.",
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币的公钥已经公开、各条链走到哪一步，都附出处。'},
         # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
-        'lede': {'en': "Quantum computers cannot break Bitcoin's signatures today, because none powerful enough exists (NIST, October 2026), but a large enough future one could work out a private key from its public key and sign for the coins (BIP-360). "
-                       f"On {'most' if 2 * no_use > total else 'many'} of the {total} chains we list, holders cannot use post-quantum signatures today: {no_use} do not accept them on mainnet (as of {say_date(asof, 'en')}). "
-                       + (f"Coins whose public key is already on chain are exposed first: for Bitcoin, {btc['expo']['figure']}{' as of ' + say_date(btc['expo']['date'], 'en') if btc['expo'].get('date') else ''}, per {btc['expo'].get('publisher')}." if btc and (btc.get('expo') or {}).get('figure') else
-                          'Coins whose public key is already on chain are exposed first.'),
-                 'zh': "今天的量子计算机还破解不了比特币的签名，因为足够强的还没造出来（NIST，2026 年 10 月）；但将来足够大的量子计算机，可以从公钥推出私钥，再替持币人签名转走币（BIP-360）。"
-                       f"本站收录的 {total} 条链里，{'大多数' if 2 * no_use > total else '不少'}链的持币人今天还用不上抗量子签名：{no_use} 条主网不接受（截至 {asof}）。"
-                       + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}，据 {btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}{'，截至 ' + btc['expo']['date'] if btc['expo'].get('date') else ''}。" if btc and (btc.get('expo') or {}).get('figure') else
-                          '公钥已经公开在链上的币首当其冲。')},
+        'lede': {'en': "Today's quantum computers cannot break Bitcoin's signatures: none is powerful enough (NIST, October 2026). A large enough one could work out a private key from its public key (BIP-360), so coins whose public key is already on chain would be reached first.",
+                 'zh': '现在的量子计算机还破解不了比特币的签名：足够强的还没造出来（NIST，2026 年 10 月）。以后够强了，能从公钥推出私钥（BIP-360），所以公钥已经公开的币最先受影响。'},
+        'nums': [{'n': {'en': 'None yet', 'zh': '目前没有'}, 't': {'en': 'can break the signatures in use', 'zh': '能破解现用签名的量子计算机'}, 's': {'en': 'NIST, October 2026', 'zh': 'NIST，2026 年 10 月'}, 'href': IR8547_URL},
+                 {'n': {'en': f'{no_use} of {total}', 'zh': f'{no_use} 条'}, 't': {'en': 'chains have no post-quantum signatures on mainnet', 'zh': '链的主网还不能用抗量子签名'}, 's': {'en': f"as of {say_date(asof, 'en')}", 'zh': f'本站收录 {total} 条，截至 {asof}'}, 'href': site + 'quantum-resistant-blockchains/'},
+                 *([{'n': {'en': btc_n[0], 'zh': btc_n[1]}, 't': {'en': 'BTC sit where the public key is already on chain', 'zh': 'BTC 的公钥已经公开'}, 's': {'en': f"{btc['expo']['publisher']}, {say_date(btc['expo']['date'], 'en')}", 'zh': f"{btc['expo'].get('publisher_zh') or btc['expo']['publisher']}，{btc['expo']['date']}"}, 'href': site + 'quantum-threat/#exposed'}] if btc_n else [])],
         'sections': [
             {'id': 'bitcoin', 'h': {'en': "Can a quantum computer break Bitcoin's signatures?", 'zh': '量子计算机能破解比特币的签名吗？'},
-             'body': [{'list': [
-                 {'text': {'en': 'Not one that exists: NIST writes that “there are no existing cryptanalytically relevant quantum computers”.', 'zh': '现有的不能：NIST 写明，目前没有能破解现用密码的量子计算机。'},
-                  'src': [{'href': IR8547_URL, 'text': {'en': 'NIST IR 8547, October 2026', 'zh': 'NIST IR 8547，2026 年 10 月'}}]},
-                 {'text': {'en': "A large enough one could: BIP-360 says Shor's algorithm on it “allows the derivation of private keys from public keys”. It also says it is unclear when or if such a machine will come.",
-                           'zh': '足够大的可以：BIP-360 写明，在这样的机器上运行 Shor 算法，能从公钥推出私钥；它也写明，这种机器什么时候出现、会不会出现，都还不清楚。'},
-                  'src': [{'href': BIP360_URL, 'text': {'en': 'BIP-360, draft', 'zh': 'BIP-360（草案）'}}]},
-                 {'text': {'en': 'How large: Google researchers estimated in March 2026 that fewer than 500,000 physical qubits could do it in a few minutes, about 20 times fewer than earlier estimates.',
-                           'zh': '要多大：谷歌研究人员 2026 年 3 月估算，不到 50 万个物理量子比特，几分钟就能做到，约为以前估算的二十分之一。'},
-                  'src': [{'href': 'https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/', 'text': {'en': 'Google Research, March 2026', 'zh': '谷歌研究院，2026 年 3 月'}},
-                          {'href': 'https://arxiv.org/abs/2603.28846', 'text': {'en': 'the paper', 'zh': '论文'}}]},
-                 {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]},
+             'body': [{'table': {'cols': [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Who says so', 'zh': '谁说的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [
+                 qa_row(('Can one that exists do it?', '现有的能吗？'), ('No. None powerful enough exists.', '不能，足够强的还没有。'), ('NIST IR 8547', 'NIST IR 8547'), IR8547_URL, ('October 2026', '2026 年 10 月')),
+                 qa_row(('And a large enough one?', '足够大的呢？'), ('Yes: it could work out the private key from the public key. When or if one will come is unclear.', '能从公钥推出私钥。什么时候出现、会不会出现，都还不清楚。'), ('BIP-360, draft', 'BIP-360（草案）'), BIP360_URL, ('December 2026', '2026 年 12 月')),
+                 qa_row(('How large?', '要多大？'), ('Google researchers estimate fewer than 500,000 physical qubits, in a few minutes: about one twentieth of earlier estimates.', '谷歌研究人员估算：不到 50 万个物理量子比特，几分钟；约为此前估算的二十分之一。'), ('Google Research', '谷歌研究院'), 'https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/', ('March 2026', '2026 年 3 月')),
+                 qa_row(('And a payment waiting to confirm?', '转账等待确认时呢？'), ('Its public key shows too. In the paper’s model, 13 to 37 networked machines derive the private key in about 21 seconds and beat confirmation 96.6% of the time on Bitcoin, 9.8% on Ethereum. No such machine exists.', '公钥也是公开的。按论文的模型，13 到 37 台联网的机器约 21 秒算出私钥，赶在确认前得手的概率：比特币 96.6%，以太坊 9.8%。这样的机器还不存在。'), ('Paper led by Google researchers, table 1', '谷歌研究人员领衔的论文，表 1'), 'https://arxiv.org/abs/2612.13694', ('December 2026', '2026 年 12 月'))]}},
+                      {'p': {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}},
+                      {'links': [{'href': 'https://arxiv.org/abs/2603.28846', 'text': {'en': 'Google’s March paper', 'zh': '谷歌 3 月的论文'}}]},
                       {'links': [{'href': site + 'did-ai-break-bitcoin/', 'text': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}}]}]},
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
-             'tl': {'en': 'A public key shows on chain when coins are spent from an address or the address is reused, and in some output types from the start.',
-                    'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
-             'body': [{'list': [x for v in expo for x in [exp_item(v), *([
-                 {'text': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.',
-                           'zh': '截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包。'},
-                  'src': [{'href': 'https://research.glassnode.com/the-week-onchain-week-49-2026/', 'text': {'en': 'Glassnode', 'zh': 'Glassnode'}}], 'chain': mark(v)}] if v['id'] == 'bitcoin' else [])]]
-                 + [{'text': {'en': 'A payment waiting to confirm shows its public key too. A December 2026 paper led by Google researchers estimates that 13 to 37 networked quantum computers could work out the private key in about 21 seconds; '
-                                    'in its model that beats confirmation 96.6% of the time on Bitcoin and 9.8% on Ethereum. No such machine exists today.',
-                              'zh': '转账等待确认时，公钥也是公开的。谷歌研究人员领衔的论文（2026 年 12 月）估算：13 到 37 台联网的量子计算机约 21 秒就能算出私钥；按论文的模型，赶在确认之前得手的概率，比特币是 96.6%，以太坊是 9.8%。这样的机器今天还不存在。'},
-                     'src': [{'href': 'https://arxiv.org/abs/2612.13694', 'text': {'en': 'paper, table 1', 'zh': '论文表 1'}}]}]}]},
+             'tl': {'en': 'Some addresses show their public key only once coins are sent from them; others show it from the start.',
+                    'zh': '有些地址转出时才公开公钥，有些从一开始就公开。'},
+             'body': [{'table': {'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'Coins with a public key on chain', 'zh': '公钥已公开的币'}, {'en': 'Who counted', 'zh': '谁统计的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [exp_row(v) for v in expo]}},
+                      {'p': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.', 'zh': '截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包。'}},
+                      {'links': [{'href': 'https://research.glassnode.com/the-week-onchain-week-49-2026/', 'text': {'en': 'Glassnode, week 49', 'zh': 'Glassnode 第 49 周'}}]}]},
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
              'body': [{'p': {'en': 'We do not forecast a year. Governments have set dates for their own systems, not for blockchains:',
                              'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},
-                      *([{'list': [{'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]} for x in sorted(nist_ms, key=lambda x: x['year'])]}] if nist_ms else []),
+                      *([{'list': [li for _, li in sorted([(x['year'], {'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]}) for x in nist_ms] + eo_li, key=lambda t: t[0])]}] if nist_ms else []),
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
             {'id': 'what-to-do', 'h': {'en': 'Where the chains stand', 'zh': '各条链走到哪一步'},
              'body': [{'list': [{'en': f'{use} chains, at stage 4 or 5, have post-quantum signatures on mainnet.', 'zh': f'{use} 条链在阶段 4、5，主网有抗量子签名。'},
                                 {'text': {'en': f"Bitcoin: stage {btc['stage']}, {STAGE_NAMES['en'][btc['stage']].lower()}.", 'zh': f"比特币：阶段 {btc['stage']}，{STAGE_NAMES['zh'][btc['stage']]}。"}, 'src': [chain_l(btc)], 'chain': mark(btc)},
                                 {'en': 'The other chains have none on mainnet; their pages give each step with its date and source.', 'zh': '其他链的主网还没有；链页面写明每一步的日期和出处。'}]},
                       {'p': not_rating},
-                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Check a wallet address', 'zh': '查一个钱包地址'}},
+                      {'links': [{'href': site + 'quantum-address-check/', 'text': {'en': 'Quantum address check', 'zh': '地址公钥自查'}},
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
                                  {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
         ],
@@ -3967,7 +4100,7 @@ def answer_pages(views, head, asof, gov=None):
     for x in pc['pending']:
         if x['id'] in at:  # listed since: the page says it has no answer yet, and the build goes on
             print(f"WARNING {PRIVACY_COINS}: {x['id']} is listed now: write its two answers and move it to `coins`")
-    P_LABEL = {'theft': {'en': 'Spending: ', 'zh': '花币：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
+    P_LABEL = {'theft': {'en': 'Payments: ', 'zh': '付款签名：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
 
     def privacy_item(c, k):
         text = {lang: f"{P_LABEL[k][lang]}{c[k][lang]}" for lang in ('en', 'zh')}
@@ -3978,23 +4111,22 @@ def answer_pages(views, head, asof, gov=None):
     p_old, p_new = [c for c in pc['coins'] if c['group'] == 'classical'], [c for c in pc['coins'] if c['group'] == 'native']
     names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
     pages.append({
-        'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Privacy coins', 'zh': '隐私币'},
-        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
-                    'zh': f"核对于 {pc['reviewed']}。传统签名要远比今天强大的量子计算机才破得了。"},
+        'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
+        'topic': ('coins', {'en': f'{len(p_new)} small coins were built with post-quantum signatures; Zcash has them only on addresses whose payments are public, Monero not yet.', 'zh': f'{len(p_new)} 个小币一开始就用抗量子签名；Zcash 只有付款公开的那类地址能用，门罗币还没有。'}, pc['reviewed']),
+        'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}",
+                    'zh': f"最近核对 {pc['reviewed']}"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
         'desc': {'en': 'For Zcash, Monero and other privacy coins: which signature spends the coins, and could a quantum computer read past payments? Two answers per coin, with sources.',
-                 'zh': 'Zcash、门罗币等隐私币：花币靠哪种签名，量子计算机会不会读出过去的付款？每个币分开回答，都附出处。'},
-        'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
-                       'The large privacy coins do not protect private payments with it yet: Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. '
-                       'Past payments are a separate matter: a later upgrade cannot hide what is already on chain.',
-                 'zh': f"从一开始就用抗量子密码的隐私币有 {names(p_new, 'zh')}，但都是小币。"
-                       '大的隐私币还没有用它保护隐私付款：Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。'
-                       '过去的付款是另一回事：已经在链上的内容，以后再升级也藏不回去。'},
+                 'zh': 'Zcash、门罗币等隐私币：付款用哪种签名，量子计算机会不会读出过去的付款？每个币分开回答，都附出处。'},
+        'lede': {'en': f"{names(p_new, 'en')} were built with post-quantum cryptography, and all are small; Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. "
+                       'Past payments are a separate matter: no upgrade can hide what is already on chain.',
+                 'zh': f"{len(p_new)} 个小币一开始就用抗量子密码：{names(p_new, 'zh')}；Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。"
+                       '已上链的付款，升级也藏不回去。'},
         'sections': [
             {'id': 'larger', 'h': {'en': 'Privacy coins that still need an upgrade', 'zh': '还需要升级的隐私币'},
-             'tl': {'en': 'Two questions for each: which signature spends the coins, and could a quantum computer read past payments?', 'zh': '每个币两个问题：花币靠哪种签名，量子计算机会不会读出过去的付款。'},
+             'tl': {'en': 'Two questions for each: which signature spends the coins, and could a quantum computer read past payments?', 'zh': '每个币两个问题：付款用哪种签名，量子计算机会不会读出过去的付款。'},
              'body': [privacy_block(c) for c in p_old]},
             {'id': 'built-in', 'h': {'en': 'Privacy coins built on post-quantum cryptography', 'zh': '一开始就用抗量子密码的隐私币'}, 'body': [privacy_block(c) for c in p_new]},
             {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
@@ -4003,6 +4135,7 @@ def answer_pages(views, head, asof, gov=None):
                                *({'text': {'en': f"{x['name']}: we have not answered these two questions yet.", 'zh': f"{x['name']} 的这两个问题，我们还没有写结论。"} if x['id'] in at else
                                    {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
                                   'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'its page', 'zh': '它的页面'} if x['id'] in at else {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
+                      {'p': {'en': "Breaking classical signatures takes a quantum computer far larger than today's.", 'zh': '传统签名要远比今天强大的量子计算机才破得了。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
                                  {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},
@@ -4010,6 +4143,7 @@ def answer_pages(views, head, asof, gov=None):
         'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '哪些隐私币用抗量子密码？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
         'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })
+    pages.append(topics_page(pages, views))
     for p in pages:
         check_text_doc(p, f'answer page {p["slug"]}')
     return pages
@@ -4039,6 +4173,15 @@ def recent_events(views, upto, days=90, since=None):
             e = {**e, 'en': g['en'].format(n=n), 'zh': g['zh'].format(n=n), 'ids': [x['id'] for x in sets[k]]}
         rows.append(e)
     return sorted(rows, key=lambda x: (x['date'], x['id']), reverse=True)
+
+
+def stage_moves(views, lo, hi):
+    """The stage changes a chain made itself after lo and up to hi, dated by the day it happened (share.py event_date), newest first: the
+    /changes/ table and its week box. 0.7.56: a change without such a day only corrected our own record or followed a change of the
+    rules, and one that happened before lo was read by us late; both stay in the chain's stage history, not here."""
+    out = [{'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'), 'event': S.event_date(v, h)}
+           for v in views for h in v['history'] if h.get('from') is not None and h['from'] != h['to'] and h['date'] <= hi and not S.own_correction(v, h)]
+    return sorted((x for x in out if x['event'] and lo < x['event'] <= hi), key=lambda x: (x['event'], x['id']), reverse=True)
 
 
 def release_diff(views, release, hist):
@@ -4174,11 +4317,7 @@ def main():
     # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
     # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
     hi90 = stream_upto(views, checked, release['date'])
-    # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': share.py event_date, or None) as well as the day we rated it ('date'); the page leads with the event's day
-    stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
-                       'event': S.event_date(v, h), **({'own': 1} if S.own_correction(v, h) else {})}
-                      for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
-                     key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
+    stage90 = stage_moves(views, lo90, hi90)
     asof = data_as_of(views, checked)
     streams = {lang: stream(views, hi90, lang) for lang in ('en', 'zh')}
     kept = {lang: stream(views, hi90, lang, min(MONTHS_FROM + '-01', stream_since(hi90))) for lang in ('en', 'zh')}  # what the month pages hold
@@ -4344,7 +4483,7 @@ def main():
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
                 item = lambda x: x if isinstance(x, str) else x['text']
                 ans = lambda sec: ' '.join(((b['label'] + ('' if b['label'][-1] in '。，：；！？、' else ' ')) if b.get('label') and not b.get('faq') else '') + b['p'] if 'p' in b
-                                           else ' '.join(map(item, b['list'])) if 'list' in b else b.get('note', '')
+                                           else ' '.join(map(item, b['list'])) if 'list' in b else table_text(b['table'], lang) if 'table' in b else b.get('note', '')
                                            for b in sec['body'] if 'links' not in b and (b.get('faq') or not any(x.get('faq') for x in sec['body']))).strip()
                 ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url,
                       'mainEntity': [{'@type': 'Question', 'name': sec['h'], 'url': f"{url}#{sec['id']}",
@@ -4360,6 +4499,7 @@ def main():
                     ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['title'], 'url': url, 'numberOfItems': len(items), 'itemListElement': items})
                 d = {k: x for k, x in d.items() if k not in ('qa', 'sf_ids')}
                 d['sf_ids'] = doc.get('sf_ids', [])
+            d['topic'] = bool(d.get('topic'))
             tab = d.pop('tab_en', '') if lang == 'en' else ''
             d.pop('tab_en', None)
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), (tab or d['title']) + t['title_tail'], d['desc'], ld))
@@ -4545,7 +4685,7 @@ def main():
         for l in ('en', 'zh'):
             to = path_for(l, target)
             name = next(sec['h'][l] for sec in ec['sections'] if sec['id'] == anchor)
-            line = (f'这一页已撤下，内容见边界案例：<a href="{to}">{esc(name)}</a>' if l == 'zh' else
+            line = (f'这一页已撤下，内容见「难判的几条」：<a href="{to}">{esc(name)}</a>' if l == 'zh' else
                     f'This page has been withdrawn. See the edge case: <a href="{to}">{esc(name)}</a>')
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -4632,7 +4772,8 @@ def main():
             desc = lead
             # 0.7.30: an answer page whose first sentence is longer than a search result shows (sixteen coin names) has its own short description
             own = (d.get('doc') or {}).get('desc') if rel.strip('/') in ANSWER_SLUGS else None
-            if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
+            # 0.7.56: or whose whole sentences that fit are too few to say what the page is about ("No published method can break them": break what?)
+            if own and (len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang] or (len(lead) > META_RANGE[lang][1] and len(fit_text(lead, META_RANGE[lang][1], lang)) < META_RANGE[lang][0])):
                 desc = own
             if (d.get('doc') or {}).get('tool'):  # 0.7.41: a page that is a tool says what it does with what is typed; its intro is background
                 desc = d['doc']['desc']
@@ -4646,7 +4787,7 @@ def main():
             desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
         # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
-        desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''
+        desc = own_description(lang, rel) or (fit_text(desc, OG_DESC_MAX, lang) if desc else '')
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
         # each structured-data object in its own script element; a description in it is the page's

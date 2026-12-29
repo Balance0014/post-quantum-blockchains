@@ -905,19 +905,29 @@ test.describe('All pages', () => {
     await page.goto(u(''));
     // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
     await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
-    for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/',
-      'compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/' /* 0.7.32: until then only a link inside a page led to these four */]) {
+    for (const p of ['attention/', 'method/', 'data/', 'about/', 'questions/', 'official/', 'designers/', 'milestones/', 'changes/',
+      'compare/', 'topics/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
       expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
     }
-    // the header bar did not get longer for it: the lists stand under Tracker, and Tracker is marked while one of them is open
+    // the header bar did not get longer for it: Topics stands first under Research, and Research is marked while it is open
     await expect(page.locator('#nav > .ng')).toHaveCount(5);
-    for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/']) await expect(page.locator(`#ng-tracker a[href$="/${u(p)}"]`)).toHaveCount(1);
-    await page.goto(u('quantum-resistant-privacy-coins/'));
-    await expect(page.locator('[aria-controls="ng-tracker"]')).toHaveAttribute('data-cur', '');
-    await expect(page.locator('#ng-tracker [aria-current="page"]')).toHaveCount(1);
+    // 0.7.56: the answer pages left the menu for /topics/, the disclaimer and the listing rules left it too; the footer keeps them
+    for (const p of ['disclaimer/', 'listing/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'ml-dsa/', 'quantum-threat/', 'did-ai-break-bitcoin/']) {
+      await expect(page.locator(`:is(#nav, #mnav) a[href$="/${u(p)}"]`)).toHaveCount(0);
+      expect(await page.locator(`#foot a[href$="/${u(p)}"]`).count(), `footer links to ${p}`).toBeGreaterThan(0);
+    }
+    // how we judge the hard cases: not in the menu nor the footer nor Topics, one link on the method page
+    const ec = `a[href$="/${u('edge-cases/')}"]`;
+    await expect(page.locator(ec)).toHaveCount(0);
+    for (const [p, n] of [['topics/', 0], ['method/', 1]]) { await page.goto(u(p)); await expect(page.locator(ec), p).toHaveCount(n); }
+    await page.goto(u(''));
+    await expect(page.locator('#ng-research a').first()).toHaveAttribute('href', new RegExp(`/${u('topics/')}$`));
+    await page.goto(u('topics/'));
+    await expect(page.locator('[aria-controls="ng-research"]')).toHaveAttribute('data-cur', '');
+    await expect(page.locator('#ng-research [aria-current="page"]')).toHaveCount(1);
     await page.goto(u(''));
     // Updates (0.7.31, P205) and quantum attention are top-level entries: no dropdown to open, and first in the phone menu
     for (const p of ['changes/', 'attention/']) {

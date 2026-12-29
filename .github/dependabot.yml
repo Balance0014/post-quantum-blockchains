@@ -1,0 +1,14 @@
+# 0.7.56: the outside tools are pinned to one exact version (scripts/workflow_check.py keeps it so). Once a week a new version is
+# proposed as one pull request; nothing changes until it has passed the checks and been read.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly, day: monday, time: '02:00'}
+    open-pull-requests-limit: 1
+    groups: {actions: {patterns: ['*']}}
+  - package-ecosystem: npm
+    directory: /tests/e2e
+    schedule: {interval: weekly, day: monday, time: '02:00'}
+    open-pull-requests-limit: 1
+    groups: {browser-tests: {patterns: ['*']}}

@@ -29,8 +29,8 @@
   "asks": [
    {
     "k": "later",
-    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit old addresses. Tests sent payments without a soft fork, which ordinary wallets can’t do.",
-    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址。不用软分叉的试验做成过，普通钱包用不了。",
+    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft of its own beside Waystone, would later limit old addresses. Tests sent payments without a soft fork, which ordinary wallets can’t do.",
+    "zh": "等有了抗量子地址，要把币转过去。BIP-361（和 Waystone 不是同一份草案）还打算以后限制旧地址。不用软分叉的试验做成过，普通钱包用不了。",
     "src": [
      {
       "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
@@ -2607,8 +2607,8 @@
    "zh": "Dilithium3（第三轮版本，不是 ML-DSA-65）"
   },
   "limit": {
-   "en": "The project contradicts itself: its README says mainnet is running, its whitepaper and docs/NETWORK.md say it is still in the testnet phase.",
-   "zh": "项目说法互相矛盾：README 写主网在运行，白皮书和 docs/NETWORK.md 写还在测试网阶段。",
+   "en": "Mainnet is running: we read a Dilithium3 transaction on it. The whitepaper and docs/NETWORK.md still say testnet phase.",
+   "zh": "主网在运行：我们读到了主网上 Dilithium3 签名的交易。白皮书和 docs/NETWORK.md 还写着测试网阶段。",
    "src": [
     {
      "n": "README",
@@ -5090,8 +5090,8 @@
    "zh": "转账默认用 SQIsign，它还是候选，不是标准。"
   },
   "signs": {
-   "en": "SQIsign Level 1",
-   "zh": "SQIsign 第 1 级"
+   "en": "SQIsign (NIST category 1)",
+   "zh": "SQIsign（NIST 第 1 类）"
   },
   "classic": null
  }

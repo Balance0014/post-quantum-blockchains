@@ -125,12 +125,12 @@
    "src_zh": "NIST IR 8547（2026 年 10 月）第 2 节"
   },
   "NIST deprecates quantum-vulnerable public-key cryptography": {
-   "zh": "NIST 弃用易受量子攻击的公钥密码",
+   "zh": "NIST 弃用易受量子攻击的公钥密码学算法",
    "timing_zh": "2030 年后",
    "src_zh": "NIST IR 8547"
   },
   "NIST disallows quantum-vulnerable public-key cryptography": {
-   "zh": "NIST 禁用易受量子攻击的公钥密码",
+   "zh": "NIST 禁用易受量子攻击的公钥密码学算法",
    "timing_zh": "2035 年后",
    "src_zh": "NIST IR 8547"
   },
@@ -176,7 +176,7 @@
    "src_zh": "欧盟委员会新闻稿（2025-06-23）"
   },
   "NIST: a revised, more aggressive timeline for retiring quantum-vulnerable cryptography": {
-   "zh": "NIST：修订后更紧的停用时间表（针对易受量子攻击的密码）",
+   "zh": "NIST：修订后更紧的停用时间表（针对易受量子攻击的密码学算法）",
    "timing_zh": "很快；没有给出日期",
    "src_zh": "NIST 声明（2026-12-03）"
   },

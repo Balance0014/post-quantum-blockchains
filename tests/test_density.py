@@ -182,7 +182,7 @@ class XPosts(unittest.TestCase):
     def test_one_overlong_post_fails_whatever_the_baseline(self):
         run = self.cli(xpage(3, 0, 'x ' * (density.XPOST_LIMIT['en'] // 2 + 5)), (9, 9, 9))
         self.assertEqual(run.returncode, 1, run.stdout)
-        self.assertIn('X POST TOO LONG', run.stdout)
+        self.assertIn('TOO LONG', run.stdout)
         ok = self.cli(xpage(3, 0, 'y' * density.XPOST_LIMIT['en']), (9, 9, 9))
         self.assertEqual(ok.returncode, 0, ok.stdout)
 

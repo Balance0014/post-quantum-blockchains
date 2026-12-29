@@ -45,8 +45,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "No post-quantum signature exists yet, only elliptic-curve ones.",
-    "zh": "目前还没有抗量子签名，花费用的是椭圆曲线签名。",
+    "en": "Monero has no post-quantum signature yet, only elliptic-curve ones.",
+    "zh": "门罗币还没有抗量子签名，只有椭圆曲线签名。",
     "src": [
      {
       "href": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
@@ -83,8 +83,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Elliptic-curve, also in MWEB. A guard against fake coins is planned.",
-    "zh": "隐私部分 MWEB 也用椭圆曲线签名。计划给它加的，是防凭空造币的开关。",
+    "en": "Elliptic-curve, also in MWEB. Its plan only stops fake coins.",
+    "zh": "椭圆曲线，隐私部分 MWEB 也是；计划只防凭空造币，不换签名。",
     "src": [
      {
       "href": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
@@ -153,7 +153,7 @@
    "stage": 1,
    "theft": {
     "en": "Elliptic-curve; post-quantum address types aim for February 2027.",
-    "zh": "花费用椭圆曲线签名；新地址类型用抗量子签名，目标是 2027 年 2 月。",
+    "zh": "椭圆曲线；计划 2027 年 2 月推出用抗量子签名的新地址。",
     "src": [
      {
       "href": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
@@ -184,7 +184,7 @@
    "stage": 1,
    "theft": {
     "en": "Elliptic-curve so far; the post-quantum code is not released.",
-    "zh": "支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。",
+    "zh": "椭圆曲线；抗量子工作还是计划和未发布的代码。",
     "src": [
      {
       "href": "https://blog.zano.org/zanos-post-quantum-roadmap/",
@@ -206,7 +206,7 @@
    "stage": 1,
    "theft": {
     "en": "Classical, both for transparent coins and in Spark, its private part.",
-    "zh": "传统密码，透明币和隐私部分 Spark 都一样。",
+    "zh": "传统签名，透明币和隐私部分 Spark 都一样。",
     "src": [
      {
       "href": "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260",

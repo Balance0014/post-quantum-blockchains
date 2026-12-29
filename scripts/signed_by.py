@@ -16,9 +16,9 @@ MATH = {True: ('数学基础相同', 'same math'), False: ('数学基础不同',
 ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
 NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
 plain = lambda k: k.split(':')[0]  # the kind as the data names it
-LABEL = ('几个一起签', 'Per payment')
-WORDS = {'one': ('单一签', '1 post-quantum signature'), 'classical_pq': ('传统加抗量子一起签', 'classical + post-quantum'),
-         'pq_pq': ('两种抗量子一起签', '2 post-quantum signatures'), 'classical_pq_pq': ('传统加两种抗量子一起签', 'classical + 2 post-quantum'),
+LABEL = ('一笔转账要几种签名', 'Signatures per payment')
+WORDS = {'one': ('一种抗量子签名', '1 post-quantum signature'), 'classical_pq': ('传统和抗量子两种都要', 'classical + post-quantum'),
+         'pq_pq': ('两种抗量子都要', '2 post-quantum signatures'), 'classical_pq_pq': ('传统的和两种抗量子的都要', 'classical + 2 post-quantum'),
          'proof': ('不用签名，用证明', 'a proof, no signature'), 'classical': ('只用传统签名', 'classical only'),
          'unknown': ('没查到', 'not confirmed'), 'none': ('还没有能用的签名', 'nothing to sign with yet')}
 WHERE = {'default': ('默认', 'default'), 'mainnet': ('主网', 'mainnet'), 'selectable': ('可选', 'optional'), 'testnet': ('测试网', 'testnet')}
@@ -71,7 +71,7 @@ def options(gs):
 
 
 def say(gs, lang):
-    """默认：单一签；可选：传统加抗量子一起签. One word for all where every place has the same."""
+    """默认：一种抗量子签名；可选：传统和抗量子两种都要. One word for all where every place has the same."""
     i = 0 if lang == 'zh' else 1
     live = {k for w, ks in gs if w in ('default', 'selectable') for k in ks} - {'classical'}
     if live:  # 0.7.53: a testnet that signs in no other way than mainnet already does adds nothing here (Aptos); the table and the CSV keep it
@@ -104,6 +104,33 @@ def csv_of(gs):
     return '; '.join((f'{w}: ' if w else '') + ', '.join(ks) for w, ks in bare(gs))
 
 
+NEEDS = {'every': ('每笔必须', 'Required for every payment'), 'wallet': ('钱包默认', 'Wallet default'), 'choice': ('可以选', 'Optional')}
+LISTS = {'both': ('classical_pq', 'classical_pq_pq'), 'pqs': ('pq_pq', 'classical_pq_pq')}  # the two lists of chains where more than one signature must verify
+
+
+def needs(c):
+    """{list: {'h': every | wallet | choice, 'on': {en, zh} where one lane alone has the rule, 'c': 1 where a classical signature is needed as well}}, from
+    pair_rule of the chain. The word goes with the combination, not with the chain: QuantumCoin asks for a classical signature every time and for two
+    post-quantum ones only where the holder chose so (0.7.56)."""
+    ks = {(r.get('signed_by') or {}).get('kind') for r in c.get('sig_sets') or [] if r['role'] in ROLE}
+    return {x['list']: {'h': x['how'], **({'on': x['on']} if x.get('on') else {}), **({'c': 1} if x['list'] == 'pqs' and 'pq_pq' not in ks else {})}
+            for x in c.get('pair_rule') or []}
+
+
+def rule_errors(c, classic):
+    """What is wrong with pair_rule: every chain on one of the two lists says how binding the pair is, with the line of code, and no other chain does."""
+    rs, out = c.get('pair_rule') or [], []
+    want, got = [f for f in options(groups(c, classic)) if f in LISTS], [x.get('list') for x in rs]
+    if sorted(want) != sorted(map(str, got)):
+        out.append(f"{c['id']}: pair_rule is for the lists {want}, it has {got}")
+    for x in rs:
+        if set(x) - {'list', 'how', 'on', 'source'} or x.get('how') not in NEEDS or not re.match(r'https://\S+$', str(x.get('source') or '')):
+            out.append(f"{c['id']}: pair_rule has list, how ({', '.join(NEEDS)}), source, and on where one lane alone has the rule: {x}")
+        if 'on' in x and not (x['on'].get('en') and x['on'].get('zh')):
+            out.append(f"{c['id']}: pair_rule on needs en and zh")
+    return out
+
+
 def errors(r, w):
     """What is wrong with the field on one row of sig_sets."""
     s, out = r.get('signed_by'), []
@@ -113,7 +140,7 @@ def errors(r, w):
         return [f'{w}: signed_by is missing (how many signatures one payment needs)'] if r['role'] in NEED else []
     if r['role'] not in NEED:
         return [f"{w}: signed_by stands on a {r['role']} row, which no holder signs with"]
-    if set(s) - {'kind', 'with', 'source', 'same_math', 'optional', 'looked'} or s.get('kind') not in KINDS:
+    if set(s) - {'kind', 'with', 'source', 'same_math', 'optional', 'optional_with', 'looked'} or s.get('kind') not in KINDS:
         return [f'{w}: signed_by has an unknown kind or key']
     k, names = s['kind'], s.get('with') or []
     if k == 'unknown':
@@ -128,6 +155,10 @@ def errors(r, w):
         out.append(f'{w}: same_math (true or false) goes with two post-quantum signatures, and with nothing else')
     if s.get('optional') not in (None, True) or s.get('looked'):
         out.append(f'{w}: optional is true or absent; looked goes with unknown')
+    # 0.7.56: a second key may be of the same kind (Iceroot: two ML-DSA-65 keys), so the other way to sign is named, not guessed
+    alt = s.get('optional_with') or []
+    if bool(alt) != bool(s.get('optional') and k == 'one') or alt and sum(bool(CLASSICAL.search(n)) for n in alt) != 1 or alt and len(alt) != 2:
+        out.append(f'{w}: optional on a single signature names the pair the holder may ask for (optional_with: one classical, one post-quantum)')
     if ' + ' in r['scheme'] and k == 'one':
         out.append(f"{w}: {r['scheme']} is one signature by signed_by")
     return out

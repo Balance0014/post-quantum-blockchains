@@ -176,7 +176,7 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
 
 # short names for the government timeline image (one line each at legible size); the page keeps the full names
 GOV_SHORT = {'us-nist': ('US · NIST', '美国 · NIST'), 'us-nsa': ('US · NSA', '美国 · NSA'), 'eu': ('EU', '欧盟'), 'uk': ('UK', '英国'),
-             'canada': ('Canada', '加拿大'), 'germany': ('Germany + 17 EU', '德国 + 17 国'), 'australia': ('Australia', '澳大利亚'),
+             'canada': ('Canada', '加拿大'), 'germany': ('Germany + 17 EU', '德国 + 17 国'), 'us-eo': ('US · EO 14412', '美国 · 行政令'), 'australia': ('Australia', '澳大利亚'),
              'india': ('India', '印度')}
 
 
@@ -652,7 +652,7 @@ ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
            'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '仅验证'},
+           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
 }
 
 
@@ -746,6 +746,8 @@ def sigs_rows(v, lang):
     for r in rows:
         role = r.get('role')
         label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        if r.get('accepted_in') == 'code':  # only the code was read (scripts/sigline.py still)
+            label = 'Legacy, still accepted by the node code' if lang == 'en' else '节点代码仍接受'
         bits = [label]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))

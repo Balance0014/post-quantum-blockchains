@@ -1047,7 +1047,7 @@
     "state": "merged_library_only",
     "covers": "accounts_and_nodes",
     "url": "https://github.com/hiero-ledger/hiero-cryptography/pull/820",
-    "zh": "并入了密码库，网络还没用上",
+    "zh": "并入了密码学库，网络还没用上",
     "en": "Merged into the cryptography library; the network does not use it yet"
    },
    "proposal": {
@@ -1316,8 +1316,25 @@
     {
      "date": "2026-12-23",
      "due": "testnet",
-     "zh": "测试网上试账户升级。合约验签已启用：测试网 2026-12-12，主网 2026-12-23",
-     "en": "Account upgrades tried on testnet. Contract checks are already on: testnet 12 December 2026, mainnet 23 December 2026",
+     "zh": "账户升级，先在测试网上试",
+     "en": "Account upgrades, to be tried on testnet first",
+     "done": {
+      "zh": "合约验签：测试网 2026-12-12、主网 2026-12-23 已启用",
+      "en": "Signature checks in contracts: on since 12 December 2026 on testnet, 23 December on mainnet",
+      "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
+      "src": [
+       {
+        "zh": "测试网",
+        "en": "testnet",
+        "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable"
+       },
+       {
+        "zh": "主网",
+        "en": "mainnet",
+        "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
+       }
+      ]
+     },
      "set_by": "team",
      "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
      "checked": true,
@@ -1331,8 +1348,8 @@
     "1": {
      "date": "2026-12-11",
      "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8",
-     "zh": "节点软件带上两个供合约用的抗量子验签功能，第二天在测试网打开。",
-     "en": "Node software carried two post-quantum signature checks for contracts; the testnet turned them on the next day."
+     "zh": "节点软件带上两个供合约用的抗量子验签功能。第二天测试网打开的是合约验签，账户还不能用。",
+     "en": "Node software carried two post-quantum signature checks for contracts. The testnet turned them on the next day, for contracts only."
     }
    }
   },

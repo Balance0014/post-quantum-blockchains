@@ -101,6 +101,42 @@ class BaseLinks(unittest.TestCase):
         f.write_text(json.dumps({NEW_BAD: day(C.SEEN_DAYS + 1)}))
         self.assertEqual(self.run_main('--base-rev', self.rev, '--seen', str(f))[0], 1, 'and it is no excuse for ever')
 
+    def answers(self, given, *args):
+        """main() with these answers for every link: (exit status, what it printed)."""
+        out = io.StringIO()
+        with mock.patch.object(C, 'DATA', self.repo / 'data'), mock.patch.object(C, 'allowlist', dict), mock.patch.object(C, 'view_only', set), \
+                mock.patch.object(C, 'recheck_timeouts', lambda r: []), mock.patch.object(sys, 'argv', ['check_links.py', *args]), \
+                mock.patch.object(C, 'fetch', given), contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as end:
+            C.main()
+        return end.exception.code, out.getvalue()
+
+    def test_nothing_outside_can_be_read_and_the_release_goes_on(self):  # P376
+        for a in (TIMEOUT, (0, 'URLError: <urlopen error [Errno 111] Connection refused>'), (503, ''), (403, 'Forbidden')):
+            for args in ((), ('--base-rev', self.rev)):
+                code, said = self.answers(lambda u: a, *args)
+                self.assertEqual((code, 'BROKEN' in said, 'NOT JUDGED, source (warning, never fails the run)' in said), (0, False, True), (a, args))
+        self.assertEqual(self.answers(lambda u: (429, ''))[0], 0)
+
+    def test_what_is_sure_still_fails_and_is_told_apart(self):  # P376
+        for a in ((404, ''), (410, ''), (400, ''), (0, 'URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed>'),
+                  (0, 'URLError: <urlopen error [Errno -2] Name or service not known>')):  # new.example is a host the base does not have: a slip in the name
+            code, said = self.answers(lambda u: a, '--base-rev', self.rev)
+            self.assertEqual((code, 'BROKEN' in said, 'NOT JUDGED' in said), (1, True, False), a)
+        dns = (0, 'URLError: <urlopen error [Errno -2] Name or service not known>')
+        self.assertEqual(self.answers(lambda u: dns)[0], 0, 'a host the data has long linked to: the network, not the link')
+
+    def test_a_source_silent_for_two_days_enters_the_patrol_issue(self):  # P376: not judged is not forgotten
+        import time
+        f, r = self.repo / 'state.json', self.repo / 'r.md'
+        given = lambda u: OK if u != NEW_BAD else TIMEOUT
+        self.assertEqual(self.answers(given, '--state', str(f), '--report', str(r))[0], 0)
+        doc = json.loads(f.read_text())
+        self.assertEqual(list(doc['view_soft']), [NEW_BAD])
+        doc['view_soft'][NEW_BAD] = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 86400))
+        f.write_text(json.dumps(doc))
+        self.assertEqual(self.answers(given, '--state', str(f), '--report', str(r))[0], 1)
+        self.assertIn(f'| {NEW_BAD} |', r.read_text())
+
     def test_main_warns(self):
         self.assertEqual(self.run_main('--warn')[0], 0)
 

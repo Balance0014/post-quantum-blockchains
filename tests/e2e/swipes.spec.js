@@ -236,14 +236,14 @@ test.describe('one touch, one thing', () => {
     await q.tap(); await expect(q).toBeFocused(); await page.keyboard.type('l'); await expect(q).toHaveValue('al');
   });
   test('the mark and the name of a line about a chain open its page', async ({ page, u }) => {
-    for (const p of ['ml-dsa/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'edge-cases/', 'quantum-threat/']) {
+    for (const p of ['ml-dsa/', 'quantum-resistant-privacy-coins/', 'topics/', 'did-ai-break-bitcoin/', 'edge-cases/', 'quantum-threat/']) {
       await page.goto(u(p)); await page.evaluate(() => document.querySelectorAll('details.fold-l').forEach((d) => { d.open = true; }));
       const off = await page.evaluate(() => [...document.querySelectorAll('.prose :is(ul,ol) img.cic, .qa-coin img.cic')].filter((i) => !(i.closest('a') || { getAttribute: () => '' }).getAttribute('href').includes('/chains/')).map((i) => i.closest('li, .qa-coin').textContent.trim().slice(0, 50)));
       expect(off, p).toEqual([]);
     }
-    await page.goto(u('ml-dsa/')); const a = page.locator('.prose li a.li-c').first(), to = await a.getAttribute('href'); await a.locator('img').tap(); await page.waitForURL((x) => x.pathname === to);
-    expect((await page.goBack(), await page.locator('.prose li a.li-c').count())).toBeGreaterThan(40);
-    await expect(page.locator('.prose li').first().locator('a[href*="/chains/"]')).toHaveCount(2); // the question link stays
+    await page.goto(u('ml-dsa/')); const a = page.locator('.prose .tb-ml tbody th a').first(), to = await a.getAttribute('href'); await a.locator('img').tap(); await page.waitForURL((x) => x.pathname === to);
+    expect((await page.goBack(), await page.locator('.prose .tb-ml tbody th a').count())).toBeGreaterThan(40);
+    await expect(page.locator('.prose .tb-ml tbody tr').first().locator('a')).toHaveCount(2); // the source link beside it stays a link of its own
   });
   test('no box but the address one speaks of a name or an address: an iPhone would offer to fill in a contact', async ({ page, u }) => { // tried on a real one, 26 December: the words decide it, not the kind of box
     for (const p of ['', 'compare/', 'designers/', 'quantum-address-check/']) { await page.goto(u(p));

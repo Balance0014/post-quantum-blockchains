@@ -15,8 +15,10 @@ test.describe('/changes/: the stream first, the rest folded', () => {
     const months = [...html.matchAll(/<nav class="st-months"[\s\S]*?<\/nav>/g)][0][0].match(/href="[^"]*changes\/\d{4}-\d{2}\/"/g).map((h) => h.slice(6, -1));
     const ids = [];
     for (const m of months) ids.push(...[...(await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}${m}`)).text()).matchAll(/<li class="upd [^"]*" id="(u-[^"]+)"/g)].map((x) => x[1]));
-    expect(ids.length, 'every entry is on a month page').toBe(total);
-    expect(new Set(ids).size).toBe(total);
+    // the month pages keep every month; this page shows the last 90 days of them
+    const since = await page.evaluate(() => D.since.slice(0, 7)), here = ids.filter((id) => /-(\d{4}-\d{2})(?:-\d{2})?(?:-x)?(?:-\d+)?$/.exec(id)[1] >= since);
+    expect(here.length, 'every entry is on a month page').toBe(total);
+    expect(new Set(ids).size).toBe(ids.length);
     // the order: the stream, then the folded images
     const pos = await page.evaluate(() => ['#stream', 'details.fl-fold'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
     expect(pos[0]).toBeGreaterThan(-1); expect(pos[1]).toBeGreaterThan(pos[0]);
@@ -42,7 +44,12 @@ test.describe('/changes/: the stream first, the rest folded', () => {
 
   test('an older entry is reached by its own address, after Back the list is as it was left, and a month page stands without script', async ({ page, u, browser }) => {
     await page.goto(u('changes/'));
-    const month = await page.locator('.st-months a').last().getAttribute('href');
+    const since = await page.evaluate(() => D.since.slice(0, 7)), months = await page.locator('.st-months a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    const month = months.filter((h) => /(\d{4}-\d{2})\/$/.exec(h)[1] >= since).pop(), gone = months.filter((h) => /(\d{4}-\d{2})\/$/.exec(h)[1] < since)[0];
+    if (gone) { // an entry older than the page goes back: its address leads to the page of its month
+      await page.goto(gone); const old = await page.locator('#stream .upd').last().getAttribute('id');
+      await page.goto(u(`changes/#${old}`)); await page.waitForURL((x) => x.pathname === gone); await expect(page.locator(`#${old}`)).toBeInViewport();
+    }
     await page.goto(month);
     const key = await page.locator('#stream .upd').last().getAttribute('id');
     await page.goto(u(`changes/#${key}`));

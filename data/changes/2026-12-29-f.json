@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "title": {
+  "en": "Latest step: the chain's own work only",
+  "zh": "「最近一步」只写这条链自己的"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "other teams' products are no longer shown as the latest step",
+    "zh": "别的团队的产品不再当作最近一步"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 19 Dec 2026.",
+     "zh": "现为 2026-12-19。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "other teams' products are no longer shown as the latest step",
+    "zh": "别的团队的产品不再当作最近一步"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "other teams' products are no longer shown as the latest step",
+    "zh": "别的团队的产品不再当作最近一步"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "gnosis",
+   "short": {
+    "en": "other teams' products are no longer shown as the latest step",
+    "zh": "别的团队的产品不再当作最近一步"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now 23 Dec 2026.",
+     "zh": "现为 2026-12-23。"
+    }
+   ]
+  }
+ ]
+}

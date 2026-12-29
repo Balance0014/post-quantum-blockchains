@@ -26,6 +26,24 @@ class SourceArchive(unittest.TestCase):
         live = S.source_urls(json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains'])
         self.assertFalse([u for u in live if S.NEVER.match(u)])
 
+    def test_a_new_copy_is_read_from_the_address_the_answer_leads_to(self):  # 12-29
+        for at, h in (('https://web.archive.org/web/20261229081500/https://a.org/x', {}), ('https://web.archive.org/save/x', {'Content-Location': '/web/20261229081500/https://a.org/x'})):
+            with mock.patch.object(S, 'get', lambda url, timeout=40: (at, h, b'')):
+                self.assertEqual(S.save('https://a.org/x'), {'snapshot': 'https://web.archive.org/web/20261229081500/https://a.org/x', 'date': '2026-12-29'})
+        with mock.patch.object(S, 'get', lambda url, timeout=40: ('https://web.archive.org/save/x', {}, b'')):
+            self.assertIsNone(S.save('https://a.org/x'))
+
+    def test_the_other_files_count_too_and_keep_their_copies(self):  # 12-29: main() dropped every copy whose source was not in chains.json
+        doc = json.dumps({'a': [{'url': 'https://gov.example/a'}, 'https://x.com/a/status/1', {'q': 'text https://not.a/link', 'g': 'https://github.com/a/b'}]})
+        self.assertEqual(S.more_urls(lambda n: doc), ['https://gov.example/a'])
+        self.assertGreater(len(S.more_urls()), 100)
+        kept = {'https://gov.example/a': {'snapshot': 'https://web.archive.org/web/20261229081500/https://gov.example/a', 'date': '2026-12-29'}}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(S, 'OUT', Path(d) / 'a.json'), mock.patch.object(S, 'more_urls', return_value=list(kept)), \
+                mock.patch.object(sys, 'argv', ['x', '--lookups', '0']):
+            S.OUT.write_text(json.dumps({'snapshots': kept, 'tried': {}}))
+            S.main()
+            self.assertEqual(json.loads(S.OUT.read_text())['snapshots'], kept)
+
     def test_capped_and_a_failure_is_skipped(self):
         urls = [f'https://example.org/{i}' for i in range(10)]
         calls = []
@@ -33,7 +51,7 @@ class SourceArchive(unittest.TestCase):
             calls.append(url)
             raise OSError('network down')
         with tempfile.TemporaryDirectory() as d, mock.patch.object(S, 'OUT', Path(d) / 'a.json'), \
-                mock.patch.object(S, 'source_urls', return_value=urls), mock.patch.object(S, 'get', fake_get), \
+                mock.patch.object(S, 'source_urls', return_value=urls), mock.patch.object(S, 'more_urls', return_value=[]), mock.patch.object(S, 'get', fake_get), \
                 mock.patch.object(S.time, 'sleep'), mock.patch.object(sys, 'argv', ['x', '--lookups', '3']):
             S.main()
             doc = json.loads((Path(d) / 'a.json').read_text(encoding='utf-8'))

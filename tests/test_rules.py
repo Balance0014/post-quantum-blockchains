@@ -56,6 +56,12 @@ class Rules(unittest.TestCase):
                         bad += [f'{f}: {name}.{lang}: {s[:70]}' for f, x in flat.items() if PLAIN.sub('', s) in x]
         self.assertEqual(bad, [], 'written by hand beside data/rules.json')
 
+    def test_the_market_cap_cut_said_by_hand_in_the_share_texts(self):
+        # say.js is read by the pictures' program as it is, so its words hold the number itself
+        said = re.findall(r'(?:top |前 )(\d{3})', (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8'))
+        self.assertGreater(len(said), 3)
+        self.assertEqual(set(said), {str(rules.RULES['numbers']['top_n'])})
+
     def test_every_place_has_its_words_and_every_rule_a_place(self):
         used = set()
         for f, t in texts().items():
