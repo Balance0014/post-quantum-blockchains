@@ -2,7 +2,7 @@
  "slug": "questions",
  "group": "about",
  "faq": true,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "nav": {
   "en": "Questions and glossary",
   "zh": "常见问题和术语表"
@@ -229,8 +229,8 @@
     },
     {
      "p": {
-      "en": "Only primary sources count: code, releases, chain data or a merged proposal.",
-      "zh": "只算原始出处：代码、发布版本、链上数据或已合并的提案。"
+      "en": "Primary sources: code, releases, chain data, proposals; for stage 1, core team roadmaps.",
+      "zh": "只算原始出处：代码、发布、链上数据、提案；阶段 1 也认核心团队的路线图。"
      }
     },
     {
@@ -413,6 +413,32 @@
      ]
     },
     {
+     "label": {
+      "en": "The three tests:",
+      "zh": "三项检验是："
+     },
+     "list": [
+      {
+       "en": "the mainnet produces blocks and its block data is public",
+       "zh": "主网在出块，区块数据公开"
+      },
+      {
+       "en": "the node code is public",
+       "zh": "节点代码公开"
+      },
+      {
+       "en": "the mainnet has run for 90 days in a row",
+       "zh": "主网连续运行满 90 天"
+      }
+     ]
+    },
+    {
+     "p": {
+      "en": "A project short of one, such as the 90 days, can wait in Pending listing.",
+      "zh": "只差某一项的（比如没满 90 天），先进待收录。"
+     }
+    },
+    {
      "p": {
       "en": "Left out: stablecoins, wrapped coins, staking tokens, tokens without their own chain.",
       "zh": "不收：稳定币、包装币、质押凭证、没有自己链的代币。"
@@ -426,6 +452,13 @@
     },
     {
      "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/listing/",
+       "text": {
+        "en": "How a project gets listed",
+        "zh": "怎样才能被收录"
+       }
+      },
       {
        "href": "https://balance0014.github.io/post-quantum-blockchains/method/#coverage",
        "text": {

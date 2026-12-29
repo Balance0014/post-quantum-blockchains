@@ -57,6 +57,13 @@ class SignedBy(unittest.TestCase):
     def test_three_signatures_count_under_both_kinds(self):
         self.assertEqual(SB.options([['default', ['classical_pq_pq']]]), ['both', 'pqs'])
 
+    def test_two_post_quantum_signatures_are_a_choice(self):
+        # the list's title says "can opt for" (sgn_t in app.js); the day a chain asks for two by default, the title has to change
+        for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']:
+            for r in c.get('sig_sets') or []:
+                if (r.get('signed_by') or {}).get('kind') in ('pq_pq', 'classical_pq_pq'):
+                    self.assertNotEqual(r['role'], 'default', c['id'])
+
     def test_two_post_quantum_signatures_say_whether_they_share_their_math(self):
         for same, zh, en in ((True, '数学基础相同', 'same math'), (False, '数学基础不同', 'different math')):
             for kind in ('pq_pq', 'classical_pq_pq'):

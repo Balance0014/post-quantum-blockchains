@@ -1,5 +1,5 @@
 {
- "about": "The answers of /quantum-resistant-privacy-coins/ (0.7.31): for each privacy coin we track, whether a large enough quantum computer could steal coins (theft) and whether it could read past payments (past), each from a primary source opened on `reviewed`. `stage` is the chain's stage when the answers were written: the build stops when it differs, so nobody forgets to rewrite them. `not_checked`: privacy coins in CoinGecko's ten largest that we do not track; they are named as not checked, never as stage 0. `pending`: privacy coins still pending listing here; named with a link to their page, without an answer.",
+ "about": "The answers of /quantum-resistant-privacy-coins/ (0.7.31): for each privacy coin we track, which signature spends the coins (theft) and whether it could read past payments (past), each from a primary source opened on `reviewed`. `stage` is the chain's stage when the answers were written: the build stops when it differs, so nobody forgets to rewrite them. `not_checked`: privacy coins in CoinGecko's ten largest that we do not track; they are named as not checked, never as stage 0. `pending`: privacy coins still pending listing here; named with a link to their page, without an answer.",
  "reviewed": "2026-12-22",
  "coins": [
   {
@@ -7,8 +7,8 @@
    "group": "classical",
    "stage": 4,
    "theft": {
-    "en": "Possible for private (shielded) coins and older addresses. Coins on a new Bonsai address need a post-quantum signature to move.",
-    "zh": "隐私池（屏蔽池）和旧地址里的币有可能。新的 Bonsai 地址上的币，要抗量子签名才能转走。",
+    "en": "Elliptic-curve; on new Bonsai addresses, post-quantum.",
+    "zh": "隐私池（屏蔽池）和旧地址用椭圆曲线，新的 Bonsai 地址用抗量子签名。",
     "src": [
      {
       "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
@@ -45,8 +45,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. No post-quantum signature exists yet.",
-    "zh": "有可能。目前还没有抗量子签名。",
+    "en": "No post-quantum signature exists yet, only elliptic-curve ones.",
+    "zh": "目前还没有抗量子签名，花费用的是椭圆曲线签名。",
     "src": [
      {
       "href": "https://github.com/insight-decentralized-consensus-lab/post-quantum-monero/blob/8eeb4e795e95019cfd70eef696c1d84047b2be84/writeups/semitechnical_summary.MD",
@@ -83,8 +83,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible, in MWEB (its private part) too. The plan adds a guard against counterfeit coins there.",
-    "zh": "有可能，隐私部分 MWEB 也一样。计划给 MWEB 加的，是防凭空造币的开关。",
+    "en": "Elliptic-curve, also in MWEB. A guard against fake coins is planned.",
+    "zh": "隐私部分 MWEB 也用椭圆曲线签名。计划给它加的，是防凭空造币的开关。",
     "src": [
      {
       "href": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
@@ -114,8 +114,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. Coins are spent with classical signatures.",
-    "zh": "有可能。花费用的是传统签名。",
+    "en": "With a classical signature.",
+    "zh": "用传统签名。",
     "src": [
      {
       "href": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
@@ -152,8 +152,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible once an address has been spent from. New post-quantum address types are a target for February 2027.",
-    "zh": "花过一次的地址有可能。新的抗量子地址类型，目标是 2027 年 2 月。",
+    "en": "Elliptic-curve; post-quantum address types aim for February 2027.",
+    "zh": "花费用椭圆曲线签名；新地址类型用抗量子签名，目标是 2027 年 2 月。",
     "src": [
      {
       "href": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
@@ -183,8 +183,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. Spends use elliptic-curve signatures; the post-quantum work is a plan and code that is not released.",
-    "zh": "有可能。支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。",
+    "en": "Elliptic-curve so far; the post-quantum code is not released.",
+    "zh": "支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。",
     "src": [
      {
       "href": "https://blog.zano.org/zanos-post-quantum-roadmap/",
@@ -205,8 +205,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. Neither transparent coins nor Spark, its private part, has post-quantum protection yet.",
-    "zh": "有可能。透明币和隐私部分 Spark 都还没有抗量子保护。",
+    "en": "Classical, both for transparent coins and in Spark, its private part.",
+    "zh": "传统密码，透明币和隐私部分 Spark 都一样。",
     "src": [
      {
       "href": "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260",
@@ -236,8 +236,8 @@
    "group": "classical",
    "stage": 1,
    "theft": {
-    "en": "Possible. The roadmap plans a post-quantum hard fork for Q1 2027.",
-    "zh": "有可能。路线图计划 2027 年第一季度做抗量子硬分叉。",
+    "en": "Classical; a post-quantum hard fork is planned for Q1 2027.",
+    "zh": "传统签名；路线图计划 2027 年第一季度做抗量子硬分叉。",
     "src": [
      {
       "href": "https://beldex.io/roadmap",
@@ -258,8 +258,8 @@
    "group": "classical",
    "stage": 2,
    "theft": {
-    "en": "Possible. Accounts sign with Schnorr or ECDSA.",
-    "zh": "有可能。账户用 Schnorr 或 ECDSA 签名。",
+    "en": "Accounts sign with Schnorr or ECDSA, both classical.",
+    "zh": "账户用 Schnorr 或 ECDSA，都是传统签名。",
     "src": [
      {
       "href": "https://aztec.network/blog/post-quantum-aztec",

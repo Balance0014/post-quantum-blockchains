@@ -55,7 +55,7 @@ def outputs():
                   'source_url': refs[p['sources'][0]]['url']} for p in parameters]
     lines = ['# Project comparison', '',
         f'Every network in the map: what is deployed, where, and with which limits. Each entry shows the date its claims were last checked; the first 17 were reviewed **October 23, 2026**. [Methodology](methodology.md) · [Release-day checks](release-review.md) · [Resources](resources.md) · [Submit a project]({SUBMIT})', '',
-        'The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map](../charts/algorithm-map.svg) are drawn from the same data. The timeline uses the milestone shown. The cryptography listed reflects the review date; it may have been introduced after the chain launched. QANplatform is a testnet; Starknet is an L2.', '',
+        'The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map](../charts/algorithm-map.svg) were drawn for this list; the timeline still reads it, and the map now follows the website\'s data. The timeline uses the milestone shown. The cryptography listed reflects the review date; it may have been introduced after the chain launched. QANplatform is a testnet; Starknet is an L2.', '',
         '| Project | Consensus | Milestone | Signing / proof scope |',
         '| --- | --- | --- | --- |']
     for p in projects:

@@ -1409,7 +1409,7 @@
  },
  "en /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 44,
   "long": 5,
   "phrases": 6,
   "repeated": 1,
@@ -1473,7 +1473,7 @@
  },
  "en /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 20,
   "long": 3,
   "phrases": 1,
   "repeated": 0,
@@ -1699,7 +1699,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 7,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 2
  },
@@ -2489,11 +2489,11 @@
  },
  "en /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 33,
   "long": 6,
   "phrases": 4,
   "repeated": 0,
-  "src_alone": 1
+  "src_alone": 3
  },
  "en /chains/kaspa/share/progress/": {
   "chips_card": 0,
@@ -2802,7 +2802,7 @@
  "en /chains/monad/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 6,
+  "long": 7,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 2
@@ -9201,7 +9201,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 0,
   "repeated": 1,
@@ -10017,7 +10017,7 @@
  },
  "zh /chains/aptos/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 44,
   "long": 9,
   "phrases": 6,
   "repeated": 0,
@@ -10081,9 +10081,9 @@
  },
  "zh /chains/asentum/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 20,
   "long": 4,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -11097,11 +11097,11 @@
  },
  "zh /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 33,
   "long": 8,
-  "phrases": 8,
+  "phrases": 9,
   "repeated": 0,
-  "src_alone": 1
+  "src_alone": 3
  },
  "zh /chains/kaspa/share/progress/": {
   "chips_card": 0,
@@ -11411,7 +11411,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 8,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12155,7 +12155,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 5,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 3
  },
@@ -12707,7 +12707,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 7,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12874,8 +12874,8 @@
  "zh /changes/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 33,
-  "phrases": 31,
+  "long": 34,
+  "phrases": 32,
   "repeated": 0,
   "src_alone": 0
  },
@@ -16907,7 +16907,7 @@
   "chips_card": 0,
   "ext_links": 5,
   "long": 6,
-  "phrases": 17,
+  "phrases": 18,
   "repeated": 3,
   "src_alone": 0
  },
@@ -17809,7 +17809,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 1,
   "repeated": 1,

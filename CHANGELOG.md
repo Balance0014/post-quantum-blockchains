@@ -2,6 +2,28 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.53 — December 29, 2026
+
+One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. Kaspa moves from stage 1 to 3.
+
+- Kaspa: testnet 14, open to anyone since 25 December, has hash-based signatures switched on; read in the node release and in a block. Current mainnet releases leave it switched off.
+- Roles of test signatures: Aptos has ML-DSA-44 switched on in devnet (it was listed as proposed); Quantum Bitcoin's ML-DSA-87 is experimental code, as only the operator can submit transactions. BNB Chain's two are for contracts on the Chapel testnet, and the page says so.
+- Ethereum: a payment on hegota-devnet-0 needs one signature. Monad: a second target for January, checks for contracts on mainnet.
+- Method: keys for validators only do not reach stage 3, and an account contract counts for stage 4 only where every account on the chain is a contract. A block explorer that shows the transaction is evidence; it is no longer named among the things that are not.
+- Questions, edge cases and the list of quantum-resistant chains: a core team's roadmap is enough for stage 1; stages 1 and 2 also count encryption and node connections; a merged proposal is evidence of stage 2, not of a feature on mainnet.
+- Listing: one list of reasons for removal. Signs of activity are asked only of chains we find ourselves, never of a submission.
+- The submission forms: every submission is answered; "not public" and "not yet" are answers. The automatic reply took "none" for a missing mainnet date and asked for it again.
+- The list of chains by stage: stage 5 is post-quantum by default, by a signature or by a proof in its place.
+- Downloads and their description say the same. The API description no longer writes the number of major chains by hand (it said 69; there were 71), names the coverage value `contract` and the real last column, and no longer promises the algorithm on a card. `default_signature` in `chains.csv` is `proof` for the five chains that use a proof in place of a signature. The field list names every role of a signature set and says which entry `latest_milestone` takes for a chain built post-quantum. A test now compares the description with the files.
+- The chart of signature families counts chains that use, test or propose a scheme; its title and its text for sharing said that they had chosen it.
+- Government deadlines: "Today" and the years to 2035 follow the reader's day; they stood still at the day the page was written.
+- Privacy coins: the page names the signature that spends the coins, in place of "Possible".
+- README: of the 20 projects of 28 November, 15 use post-quantum signatures by default and 5 as an option; Aere Network was counted on the wrong side.
+- Sei: the code for validators' keys in the live client is merged, not in open pull requests. It is not released; the stage stays 2.
+- A shared address with a choice in it (a filtered list, a comparison, a tab of the updates) opens on that choice. It showed the whole list for a second or two first.
+- The list of chains whose payments take two post-quantum signatures, and the lists beside it, are named after what a payment can do: both chains offer it as a choice.
+- The three listing tests are written out where the questions and the method name them; two values missing from the field list of the CSV are described.
+
 ## 0.7.52 — December 29, 2026
 
 Every chain now says how many signatures one payment needs: a single one, a classical and a post-quantum one together, or two post-quantum ones together. No chain changes stage.

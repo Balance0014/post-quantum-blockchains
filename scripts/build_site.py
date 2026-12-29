@@ -1236,7 +1236,7 @@ def split_top(sel):
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
-RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
+RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'q-wait', 'q-h1'}
 
 
 def sel_needs(sel):
@@ -2386,7 +2386,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         s = v['since'] or {}
         mig, aud, prog = v['mig'] or {}, v['audit'] or {}, v['prog']
         w.writerow([v['id'], v['name'], v['ticker'], v['group'], v['kind'], v['rank'] or '', v['stage'], STAGE_NAMES['en'][v['stage']],
-                    v['algo']['en'], 'post-quantum' if v['stage'] == 5 else 'classical', status_csv(v), level_csv(v['ap']) if v['stage'] >= 3 else 'not_applicable',
+                    v['algo']['en'], 'classical' if v['stage'] < 5 else 'proof' if SIG.proof_only(v) else 'post-quantum', status_csv(v), level_csv(v['ap']) if v['stage'] >= 3 else 'not_applicable',
                     'yes' if v['oldk'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
@@ -3743,8 +3743,8 @@ def answer_pages(views, head, asof, gov=None):
             *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no verified official wallet or command-line tool · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},
-             'body': [{'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
-                             'zh': '主网支持抗量子签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
+             'body': [{'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: node code or a release, plus chain data that shows it is switched on.',
+                             'zh': '主网支持抗量子签名（阶段 4 或 5），并且有原始出处证明（节点代码或发布版本，加上能看出已经启用的链上数据），才列在上面。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
                                  {'href': site + 'quantum-resistant-privacy-coins/', 'text': {'en': 'Privacy coins', 'zh': '隐私币'}},
@@ -3962,7 +3962,7 @@ def answer_pages(views, head, asof, gov=None):
     for x in pc['pending']:
         if x['id'] in at:  # listed since: the page says it has no answer yet, and the build goes on
             print(f"WARNING {PRIVACY_COINS}: {x['id']} is listed now: write its two answers and move it to `coins`")
-    P_LABEL = {'theft': {'en': 'Theft: ', 'zh': '被偷：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
+    P_LABEL = {'theft': {'en': 'Spending: ', 'zh': '花币：'}, 'past': {'en': 'Past payments: ', 'zh': '过去的付款：'}}
 
     def privacy_item(c, k):
         text = {lang: f"{P_LABEL[k][lang]}{c[k][lang]}" for lang in ('en', 'zh')}
@@ -3974,13 +3974,13 @@ def answer_pages(views, head, asof, gov=None):
     names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Privacy coins', 'zh': '隐私币'},
-        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. “Possible” means with a quantum computer far larger than any that exists today.",
-                    'zh': f"核对于 {pc['reviewed']}。「有可能」指将来出现远比今天强大的量子计算机时。"},
+        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
+                    'zh': f"核对于 {pc['reviewed']}。传统签名要远比今天强大的量子计算机才破得了。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
-        'desc': {'en': 'For Zcash, Monero and other privacy coins: could a quantum computer steal coins, and could it read past payments? Two answers per coin, with sources.',
-                 'zh': 'Zcash、门罗币等隐私币：量子计算机会不会偷走币，会不会读出过去的付款？每个币分开回答，都附出处。'},
+        'desc': {'en': 'For Zcash, Monero and other privacy coins: which signature spends the coins, and could a quantum computer read past payments? Two answers per coin, with sources.',
+                 'zh': 'Zcash、门罗币等隐私币：花币靠哪种签名，量子计算机会不会读出过去的付款？每个币分开回答，都附出处。'},
         'lede': {'en': f"{names(p_new, 'en')} are built on post-quantum cryptography; all are small coins. "
                        'The large privacy coins do not protect private payments with it yet: Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. '
                        'Past payments are a separate matter: a later upgrade cannot hide what is already on chain.',
@@ -3989,7 +3989,7 @@ def answer_pages(views, head, asof, gov=None):
                        '过去的付款是另一回事：已经在链上的内容，以后再升级也藏不回去。'},
         'sections': [
             {'id': 'larger', 'h': {'en': 'Privacy coins that still need an upgrade', 'zh': '还需要升级的隐私币'},
-             'tl': {'en': 'Two questions for each: could a quantum computer steal coins, and could it read past payments?', 'zh': '每个币两个问题：量子计算机会不会偷走币，会不会读出过去的付款。'},
+             'tl': {'en': 'Two questions for each: which signature spends the coins, and could a quantum computer read past payments?', 'zh': '每个币两个问题：花币靠哪种签名，量子计算机会不会读出过去的付款。'},
              'body': [privacy_block(c) for c in p_old]},
             {'id': 'built-in', 'h': {'en': 'Privacy coins built on post-quantum cryptography', 'zh': '一开始就用抗量子密码的隐私币'}, 'body': [privacy_block(c) for c in p_new]},
             {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
@@ -4763,7 +4763,7 @@ def main():
             return f'需要升级的 {n} 条主流区块链里，{k} 条的主网支持抗量子签名' if zh else f'{k} of the {n} major blockchains that need upgrading support quantum-resistant signatures on mainnet'
         if f['t'] == 'yrs':
             return f'{f["y"]} 年最多：{f["k"]} 条链用上抗量子签名（第一条在 {f["y0"]} 年）' if zh else f'{f["k"]} blockchains got post-quantum signatures in {f["y"]}, the busiest year (the first in {f["y0"]})'
-        return f'已选定抗量子方案的 {f["n"]} 条链里，{f["k"]} 条选了{f["f"]}签名' if zh else f'{f["k"]} of the {f["n"]} blockchains that have chosen a post-quantum scheme chose {f["f"].lower()} signatures'
+        return f'{f["n"]} 条链在用、在试或提议了抗量子方案，{f["k"]} 条是{f["f"]}签名' if zh else f'Of the {f["n"]} blockchains that use, test or propose a post-quantum scheme, {f["k"]} have {f["f"].lower()} signatures'
     for lang in ('en', 'zh'):
         for cid, rel in S.CHART_PAGES:
             f, art = S.chart_facts(cid, views, lang, checked)

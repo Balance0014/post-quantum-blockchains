@@ -285,5 +285,11 @@
    "en": "Contracts on Arc's mainnet can check a quantum-resistant signature, but accounts cannot sign with one yet.",
    "zh": "Arc 主网上的合约已能验证抗量子签名，但账户还不能用它签名。"
   }
+ },
+ "kaspa": {
+  "stage": 3,
+  "en": "A core developer's target for mainnet is the end of January 2027; it is not decided.",
+  "zh": "核心开发者想在 2027 年 1 月底上主网，还没有定。",
+  "src": "hold.when"
  }
 }

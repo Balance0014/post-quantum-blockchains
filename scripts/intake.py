@@ -74,7 +74,7 @@ HEADINGS = {  # form heading -> key, in English and Chinese
     'affiliation': ('Your relationship to the project', '你和这个项目的关系'),
 }
 EMPTY = {'', '_no response_', 'none', 'n/a', 'na', '-', '无'}
-NO_NETWORK = {'none', 'n/a', 'no mainnet', '无', '没有', '无主网'}
+NO_NETWORK = {'none', 'n/a', 'no mainnet', 'not yet', 'not live yet', '无', '没有', '无主网', '还没有', '还没上线', '未上线'}  # what the form tells people to write
 RESOURCE_WORDS = ('wallet', 'library', 'sdk', 'standard', 'proposal', 'research', '钱包', '库', '标准', '提案', '研究')
 
 
@@ -318,13 +318,13 @@ def checks(issue, fetcher=fetch, today=None, extra_text=''):
         rows.append((u, 'opened' if st == 'ok' else 'not_found' if st == 'http' else 'retry'))
     repos = {r for r in (repo_of(u) for u in every) if r}
     name = f.get('name', '')
-    required = [k for k in ('name', 'links', 'responsible', 'presale', 'mainnet') if blank(f.get(k))]
+    required = [k for k in ('name', 'links', 'responsible', 'presale', 'mainnet') if blank(f.get(k)) and not (k == 'mainnet' and f.get(k) and parse_date(f[k]) == 'none')]
     chosen = [k for k in ('category', 'status') if blank(f.get(k))]
     resource = any(w in (f.get('category') or '').lower() for w in RESOURCE_WORDS)
     upgrade = 'existing chain' in (f.get('category') or '').lower() or '已上线的老链' in (f.get('category') or '')
     md = parse_date(f.get('mainnet', ''))
     mn = {'state': 'blank'}
-    if not blank(f.get('mainnet')):
+    if md == 'none' or not blank(f.get('mainnet')):  # 0.7.53: "none" is what the form asks for, and was read as no answer
         if md == 'none':
             mn = {'state': 'none'}
         elif md is None:

@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.53",
+ "title": {
+  "en": "Kaspa moves to stage 3; roles of test-network signatures corrected",
+  "zh": "Kaspa 升到阶段 3；更正几处测试网签名的角色"
+ },
+ "about": "Each item was read again in the node code or on the network named in its source.",
+ "chains": [
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "stage 1 raised to 3",
+    "zh": "阶段 1 升到 3"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "1 → 3: the public testnet 14 has hash-based signatures switched on; we read it in the node release and in a block. The testnet was on the page since 25 December, but the stage had not moved. Current mainnet releases leave it switched off.",
+     "zh": "1 → 3：公开测试网 14 已打开哈希签名，节点版本和区块里都读到了。这个测试网 12 月 25 日就写在页上，阶段却没有跟着改。现在的主网版本没有启用。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "ML-DSA-44 is on in devnet",
+    "zh": "ML-DSA-44 在开发网已打开"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "ML-DSA-44 for accounts was listed as proposed; it is switched on in devnet, and off on testnet and mainnet.",
+     "zh": "账户用的 ML-DSA-44 原来写「提案」；它在开发网已打开，测试网和主网都关着。"
+    }
+   ]
+  },
+  {
+   "chain": "quantum-bitcoin",
+   "short": {
+    "en": "research network, not open",
+    "zh": "研究网络，不对外开放"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "ML-DSA-87 is now listed as experimental code: on the hosted network only the operator can submit transactions. It was listed as a test network.",
+     "zh": "ML-DSA-87 改列为实验代码：托管的网络上只有运营方能提交交易；原来列为测试网。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "one signature on hegota-devnet-0",
+    "zh": "hegota-devnet-0 上一个签名就够"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "How many signatures a payment needs on hegota-devnet-0: one leanSPHINCS signature, read from a transfer and the code of its account. We had written that we found none to read.",
+     "zh": "hegota-devnet-0 上一笔付款要几个签名：一个 leanSPHINCS 就够，从一笔转账和它的账户代码里读到；原来写没找到可读的。"
+    }
+   ]
+  },
+  {
+   "chain": "midstate",
+   "short": {
+    "en": "two signature types to choose from",
+    "zh": "两种签名可以选"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Switching without a fork: yes. A holder can already pick WOTS or MSS. It said a fork was needed.",
+     "zh": "不分叉能不能换：能，持币人现在就能在 WOTS 和 MSS 之间选；原来写要分叉。"
+    }
+   ]
+  },
+  {
+   "chain": "arweave",
+   "short": {
+    "en": "a hard fork is needed",
+    "zh": "需要硬分叉"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Switching without a fork: no, by the founder’s plan. It said unknown.",
+     "zh": "不分叉能不能换：不能，按创始人的计划要硬分叉；原来写未知。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "what an EVM transaction needs",
+    "zh": "EVM 交易要什么签名"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The reason for the stage now says that EVM transactions need only ECDSA inside the window.",
+     "zh": "阶段依据写明：窗口打开后，EVM 交易只需 ECDSA。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "a January target on mainnet added",
+    "zh": "补上 1 月主网的目标"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "A second January 2027 target added: contracts on mainnet can check post-quantum signatures. The page listed only the testnet one.",
+     "zh": "补上 2027 年 1 月的另一个目标：主网合约可验抗量子签名；原来只列了测试网那件。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "what is already on is named",
+    "zh": "写明已经启用的"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The passed target for account upgrades now says that contract checks are already on: testnet on 12 December, mainnet on 23 December 2026.",
+     "zh": "目标日已过的「试账户升级」旁边写明合约验签已启用：测试网 2026-12-12，主网 2026-12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "the first version named ML-DSA-44",
+    "zh": "最初的版本写 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The step now says that BEP-736 named ML-DSA-44 when it was first merged and ML-DSA-65 since 17 December 2026. Its source showed the first version, and the sentence did not say so.",
+     "zh": "这一步写明 BEP-736 首次合并时写 ML-DSA-44，2026-12-17 起改为 ML-DSA-65。原来的出处是最初那一版，句子没有说明。"
+    }
+   ]
+  }
+ ]
+}

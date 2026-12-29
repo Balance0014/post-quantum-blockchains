@@ -659,7 +659,7 @@ def validate_chains():
             require({r.get('family') for r in sets}!={'own'},f"sig_sets: a design of the project's own stands beside the family it is built on (or notsig), so the family table can place it: {cid}")
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','signed_by','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','since_source','contracts_on','signed_by','combo','param_tag','basis','break','source','note','track_text','conformance','level','level_by','attack'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
@@ -677,6 +677,7 @@ def validate_chains():
                 if r.get('track')=='std': require('ML-DSA' in sc or 'SLH-DSA' in sc,f'track std (FIPS 204 or 205) needs ML-DSA or SLH-DSA in the scheme: {w}')
                 if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
                 require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify',*SGL.DISPLAY_ROLES),f'sig_sets role: {w}')
+                require('contracts_on' not in r or r.get('role')=='testnet' and re.fullmatch(r'[A-Z][\w-]*',str(r['contracts_on'])) and r['contracts_on'] in r['since']['en'],f'sig_sets contracts_on is the name of the testnet where contracts alone can check it (role testnet; the name stands in since too): {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
                 if 'since_source' in r: https(r['since_source'],f'{w}.since_source'); require(r['since_source']!=r['source'],f'sig_sets since_source is the page that proves the day, when source does not: {w}')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')

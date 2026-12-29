@@ -2,7 +2,7 @@
  "slug": "listing",
  "group": "about",
  "foot": "about",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "nav": {
   "en": "How a project gets listed",
   "zh": "怎样才能被收录"
@@ -178,8 +178,8 @@
     },
     {
      "p": {
-      "en": "A listed project leaves the main table only when one of these is confirmed at its source, and data/removed.json records the date, the reason and the source: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) fraud is found. A project that meets a criterion for rejection is removed the same day. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
-      "zh": "已收录的项目只有出现下面三种情形之一、并对照出处核实后，才会移出主表，并记入 data/removed.json（日期、原因、出处）：（a）连续 30 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）发现欺诈。触犯直接拒绝规则的项目当天移出。动态页记录事实和出处，旧地址显示一条简短说明，不报错。"
+      "en": "A listed project leaves the main table only when one of these is confirmed at its source: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) it meets any criterion under “What is declined at once”, fraud included, and then it is removed the same day. data/removed.json records the date, the reason and the source. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
+      "zh": "已收录的项目只有出现下面三种情形之一、并对照出处核实后，才会移出主表：（a）连续 30 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）碰到「直接拒绝的情况」里的任何一条（欺诈也在内），当天移出。日期、原因和出处记入 data/removed.json。动态页记录事实和出处，旧地址显示一条简短说明，不报错。"
      }
     }
    ]

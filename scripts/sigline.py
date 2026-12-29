@@ -99,8 +99,8 @@ DISPLAY_ROLES = {'dedicated_testnet': ('专用测试网', 'Dedicated test networ
                  'scheduled': ('已排期，还没启用', 'Scheduled, not active yet')}
 LABEL.update(DISPLAY_ROLES)
 MONTH = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
-# a network of its own by its name in the row's date text: AlphaNet, Edgenet, net8888, orb-devnet-0; Testnet, Devnet and Mainnet are no names
-NET = re.compile(r'\b(?!(?:Test|Dev|Main)net\b)(?:[A-Z][A-Za-z]*[nN]et|[a-z]+-devnet-\d+|net\d+)\b')
+# a network of its own by its name in the row's date text: AlphaNet, Edgenet, net8888, orb-devnet-0, TN14; Testnet, Devnet and Mainnet are no names
+NET = re.compile(r'\b(?!(?:Test|Dev|Main)net\b)(?:[A-Z][A-Za-z]*[nN]et|[a-z]+-devnet-\d+|net\d+|TN\d+)\b')
 
 
 def on_nets(rs, lang):
@@ -184,8 +184,13 @@ def items(c, h, lang):
         if rows(c, 'verify'):
             k = checks(c) or 'verify'
             out.append((k, J(rows(c, 'verify')) + ('' if k == 'verify' else '，只用来核对其他链的签名' if zh else ' for the signatures of other chains')))
-        if rows(c, 'testnet'):
-            out.append(('testnet', J(rows(c, 'testnet'))))
+        tn, by_net = rows(c, 'testnet'), {}
+        for r in tn:  # a testnet where contracts can check it and nobody can sign with it: said so, with the testnet's name (0.7.53)
+            if r.get('contracts_on'):
+                by_net.setdefault(r['contracts_on'], []).append(r)
+        out += [('verify', f'{J(rs)}，在 {n} 测试网' if zh else f'{J(rs)} on the {n} testnet') for n, rs in by_net.items()]
+        if any(not r.get('contracts_on') for r in tn):
+            out.append(('testnet', J([r for r in tn if not r.get('contracts_on')])))
         if rows(c, 'dedicated_testnet'):
             out.append(('dedicated_testnet', on_nets(rows(c, 'dedicated_testnet'), lang)))
         days = {}  # one line for each day

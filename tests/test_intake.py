@@ -155,6 +155,14 @@ class Reply(unittest.TestCase):
         t2, _ = reply(form(status='Testnet', mainnet='none'))
         self.assertIn('testnet only', t2)
 
+    def test_no_mainnet_yet_is_an_answer(self):
+        """0.7.53: the form says to write "none" or "not yet"; both were taken for an empty or an unreadable date, and the issue was marked as waiting for material."""
+        for x in ('none', 'not yet', '无', '还没有'):
+            _, c = reply(form(status='Testnet', mainnet=x))
+            self.assertEqual(c['mainnet']['state'], 'none', x)
+            self.assertNotIn('mainnet', I.gaps(c), x)
+            self.assertNotIn('mainnet_date', I.gaps(c), x)
+
 
 class Hostile(unittest.TestCase):
     def check_clean(self, body):

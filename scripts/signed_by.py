@@ -73,6 +73,9 @@ def options(gs):
 def say(gs, lang):
     """默认：单一签；可选：传统加抗量子一起签. One word for all where every place has the same."""
     i = 0 if lang == 'zh' else 1
+    live = {k for w, ks in gs if w in ('default', 'selectable') for k in ks} - {'classical'}
+    if live:  # 0.7.53: a testnet that signs in no other way than mainnet already does adds nothing here (Aptos); the table and the CSV keep it
+        gs = [[w, ks] for w, ks in gs if w != 'testnet' or not set(ks) <= live]
     word = lambda k: WORDS[plain(k)][i] + (('（%s）', ' (%s)')[i] % MATH[k.endswith(':same')][i] if ':' in k else '')
     one = lambda ks: ('、', ' or ')[i].join(map(word, ks)).replace('1 post-quantum signature or 2 post', '1 or 2 post')
     if [w for w, _ in gs] == ['mainnet']:

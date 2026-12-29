@@ -171,3 +171,54 @@ test.describe('The chosen theme is set before any style or script arrives', () =
     }
   }
 });
+
+// 0.7.53: an address with a choice in it (a filtered list, a comparison, a tab, a filter) was painted as it was built, with every chain or
+// Bitcoin, Ethereum and Solana, until app.js had come and made the choice: the first thing a reader of a shared link saw was not what the link
+// said. Now nothing of the page's content but a heading that is true either way is seen before that (q-wait in page.html).
+const CHOICE = ['view/?sgn=pqs', 'view/?stage=4', 'view/?c=btc,eth', 'compare/?c=bitcoin,ethereum', 'make/?k=chain&c=solana', 'designers/?q=lange', 'fix/?id=bitcoin',
+  '#chains?sgn=pqs', 'changes/#stages', 'changes/#progress', 'x/#x?c=bitcoin', 'x/#m-2026-11', 'attention/#v?range=max', 'official/#v?c=us'];
+const watch = () => {
+  const seen = window.__seen = [], q = (e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility === 'visible'; };
+  const look = () => {
+    const app = document.getElementById('app'), ready = document.documentElement.getAttribute('data-app') === 'ready';
+    if (app && !ready) for (const e of app.querySelectorAll('h1,h2,p,li,td,button,select,input')) if (q(e)) { const t = e.tagName + ' ' + (e.textContent || '').trim().slice(0, 60); if (!seen.includes(t)) seen.push(t); }
+    if (!ready) requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+};
+
+test.describe('A shared address shows its choice first', () => {
+  for (const path of CHOICE) {
+    test(`${path}: nothing else is seen before it`, async ({ page, site, u }) => {
+      site.rules.delay.push({ match: 'assets/app.js', ms: 1200 });
+      await page.addInitScript(watch);
+      await page.goto(site.origin + BASE + u(path), { waitUntil: 'commit' });
+      await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 20000 });
+      expect(await page.evaluate(() => getComputedStyle(document.getElementById('app')).visibility), 'shown once it is ready').toBe('visible');
+      const seen = await page.evaluate(() => window.__seen), h1 = await page.evaluate(() => 'H1 ' + (document.querySelector('#app h1')?.textContent || '').trim().slice(0, 60));
+      expect(seen.filter((t) => t !== h1), 'seen before the choice was made').toEqual([]);
+    });
+  }
+
+  test('a slow line: after a second one line says that the page is on its way, and it goes when the page is there', async ({ page, site, u, lang }) => {
+    site.rules.delay.push({ match: 'assets/app.js', ms: 3500 });
+    await page.goto(site.origin + BASE + u('view/?stage=4'), { waitUntil: 'commit' });
+    const say = () => page.evaluate(() => { const m = document.getElementById('main'), s = m && getComputedStyle(m, '::before'); return s && s.opacity !== '0' ? s.content : ''; /* WebKit answers '' once the movement is over */ }).catch(() => '');
+    await expect.poll(say, { timeout: 3400, intervals: [100] }).toContain(lang === 'zh' ? '正在打开' : 'Opening');
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 20000 });
+    expect(await page.evaluate(() => getComputedStyle(document.getElementById('main'), '::before').content)).toBe('none');
+  });
+
+  test('what an ad or a share adds to an address holds nothing, and a page without the script shows the list as built', async ({ page, site, u }) => {
+    site.rules.delay.push({ match: 'assets/app.js', ms: 4000 });
+    for (const path of ['view/?via=x', 'view/?utm_source=t&fbclid=1', 'compare/?via=linkedin', '#chains']) {
+      await page.goto(site.origin + BASE + u(path), { waitUntil: 'commit' });
+      await expect(page.locator('#app h1').first(), path).toBeVisible({ timeout: 3500 });
+      expect(await page.evaluate(() => document.documentElement.classList.contains('q-wait')), path).toBe(false);
+    }
+    site.rules.delay.length = 0;
+    site.rules.fail.push({ match: 'assets/app.js', status: 503 });
+    await page.goto(site.origin + BASE + u('view/?stage=4'), { waitUntil: 'commit' });
+    await expect(page.locator('#app h1')).toBeVisible({ timeout: 9000 });
+  });
+});

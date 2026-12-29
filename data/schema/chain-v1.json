@@ -147,7 +147,7 @@
   },
   "signature_sets": {
    "type": "array",
-   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, testnet, proposed), since, the published break of this exact parameter set (null = none found) and the source.",
+   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, scheduled, testnet, dedicated_testnet, experimental, proposed, validators: block signing only, verify: contracts can check it), since, the published break of this exact parameter set (null = none found) and the source.",
    "items": {
     "type": "object",
     "required": ["scheme", "family", "params", "param_std", "track", "role", "since", "source"],
@@ -164,6 +164,7 @@
      "since": {"type": "object", "required": ["en", "zh"]},
      "since_date": {"type": "string", "description": "Optional day (YYYY-MM-DD) shown under the since text."},
      "track_text": {"type": "object", "description": "Optional exact wording of the NIST track for this row, in English and Chinese (no either-or)."},
+     "contracts_on": {"type": "string", "description": "Optional, on a testnet row: the name of the testnet where contracts can check this signature; accounts there cannot sign with it."},
      "since_tag": {"enum": ["genesis", "fork"], "description": "Optional: the set exists since the genesis block, or was added by a hard fork."},
      "signed_by": {"type": ["object", "null"], "required": ["kind"], "description": "How many signatures one payment needs. with: every signature that must verify; source: the line that checks them; same_math: whether two post-quantum signatures rest on the same kind of mathematics; optional: true where the holder can change the rule (kind is then the default); looked: where we looked, for unknown. Not on rows no holder signs with (validators, verify, scheduled, experimental, proposed); null on a testnet row that is no payment.",
       "properties": {"kind": {"enum": ["one", "classical_pq", "pq_pq", "classical_pq_pq", "unknown"]}, "with": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}, "same_math": {"type": "boolean"}, "optional": {"const": true}, "looked": {"type": "object"}}},
